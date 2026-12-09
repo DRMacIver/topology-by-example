@@ -77,13 +77,15 @@ abbrev IsSplendidSpace (X : Type u) [TopologicalSpace X] : Prop :=
   IsGoodSpace X ∧ ∀ C : Set X, C.Countable → (closure C).Countable
 
 /-- A topological space `X` is a *Jakovlev space* if it is uncountable, regular, `T₁`, and
-partitioned into layers `L : ℕ → Set X` such that each `x ∈ L n` has a countable open neighborhood
-in `⋃ k ≤ n, L k` and every infinite subset of `L n` has an accumulation point. -/
+partitioned into layers `L : ℕ → Set X` such that each `x ∈ L n` has a compact countable open
+neighborhood `U` with `U \ {x} ⊆ ⋃ k < n, L k` and every infinite subset of `L n` has an
+accumulation point. -/
 abbrev IsJakovlevSpace (X : Type u) [TopologicalSpace X] : Prop :=
   RegularSpace X ∧ T1Space X ∧ ¬ Countable X ∧
     ∃ L : ℕ → Set X, Pairwise (fun m n => Disjoint (L m) (L n)) ∧
       (⋃ n, L n = univ) ∧
-      (∀ n, ∀ x ∈ L n, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ U.Countable ∧ U ⊆ ⋃ k ≤ n, L k) ∧
+      (∀ n, ∀ x ∈ L n, ∃ U : Set X, IsOpen U ∧ IsCompact U ∧ x ∈ U ∧ U.Countable ∧
+        U \ {x} ⊆ ⋃ k < n, L k) ∧
       (∀ n, ∀ S : Set X, S ⊆ L n → S.Infinite → ∃ x : X, AccPt x (𝓟 S))
 
 /-- A family `K` of countable subsets of `α` is a *cofinal Kurepa family* on `α` if every countable
@@ -442,11 +444,11 @@ def VekslerNowhereDenseOrderNoMaximalBetaNatRemainder : Prop :=
 
 /-- Existence of a totally MAD family in ZFC [pearl-2007-open-problems-ii, Ch. 19 (Hrušák–Simon),
 Problem 8, p. 182; Type A (ZFC)]. Does there exist in ZFC a totally MAD family on `ℕ` (a MAD family
-`𝒜` such that for every infinite `ℬ ⊆ 𝒜`, no subfamily of cardinality `< 𝔠` is totally bounded with
-respect to `ℬ`)? -/
+`𝒜` such that for every infinite `ℬ ⊆ 𝒜`, no subfamily `𝒞 ⊆ 𝒜 \ ℬ` of cardinality `< 𝔠` is totally
+bounded with respect to `ℬ`)? -/
 def DowTotallyMadFamilyZfc : Prop :=
   ∃ 𝒜 : Set (Set ℕ), CardinalCharacteristics.IsMADFamily 𝒜 ∧
-    ∀ ℬ ⊆ 𝒜, ℬ.Infinite → ∀ 𝒞 ⊆ 𝒜, #𝒞 < Cardinal.continuum.{0} →
+    ∀ ℬ ⊆ 𝒜, ℬ.Infinite → ∀ 𝒞 ⊆ 𝒜 \ ℬ, #𝒞 < Cardinal.continuum.{0} →
       ∃ (ℬ' : Set (Set ℕ)) (h : ℬ' → Finset ℕ), ℬ' ⊆ ℬ ∧ ℬ'.Infinite ∧
         ∀ A ∈ 𝒞, (A ∩ ⋃ B : ℬ', B.val \ (h B : Set ℕ)).Finite
 
@@ -613,11 +615,12 @@ def NyikosAxiomOmegaImpliesIndependenceAlephOne : Prop :=
 
 /-- Does Axiom `Ω` negate Stick (`•|`)? [pearl-2007-open-problems-ii, Ch. 24 (Nyikos), Problem 8,
 p. 214; Type B (Conditional)]. Does Axiom `Ω` (`ℕ* ≃ₜ ω₁*`) negate the stick principle (a family
-of `ℵ₁` countable subsets of `ω₁` guessing every uncountable subset of `ω₁` by inclusion)? -/
+of `ℵ₁` countably infinite subsets of `ω₁` guessing every uncountable subset of `ω₁` by
+inclusion)? -/
 def NyikosAxiomOmegaNegatesStick : Prop :=
   AxiomOmegaProp →
     ¬ ∃ 𝒜 : Set (Set OrdinalCombinatorics.OmegaOne),
-      #𝒜 ≤ Cardinal.aleph 1 ∧ (∀ A ∈ 𝒜, A.Countable) ∧
+      #𝒜 ≤ Cardinal.aleph 1 ∧ (∀ A ∈ 𝒜, A.Countable ∧ A.Infinite) ∧
       ∀ X : Set OrdinalCombinatorics.OmegaOne, ¬ X.Countable → ∃ A ∈ 𝒜, A ⊆ X
 
 /-- Does Axiom `Ω` negate Club (`♣`)? [pearl-2007-open-problems-ii, Ch. 24 (Nyikos), Problem 8,
@@ -962,10 +965,13 @@ def VaughanScarboroughStoneUrysohnZfc : Prop :=
 /-- Tree-like continuum self-map hitting an indecomposable subcontinuum
 [pearl-2007-open-problems-ii, Ch. 30 (Bellamy), Conjecture 1, p. 259; Type A (ZFC)]. For every
 tree-like continuum `X` and continuous map `f : X → X`, must there exist an indecomposable
-subcontinuum `W ⊆ X` such that `f '' W ∩ W` is nonempty? -/
+subcontinuum `W ⊆ X` such that `f '' W ∩ W` is nonempty? A one-point continuum counts as
+indecomposable here (otherwise the arc refutes the conjecture), so the degenerate case is the
+fixed-point disjunct. -/
 def BellamyTreeLikeMapHitsIndecomposableSubcontinuum : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsTreeLikeContinuum X →
     ∀ f : X → X, Continuous f →
+      (∃ x : X, f x = x) ∨
       ∃ W : Set X, IsCompact W ∧ IsConnected W ∧ IsIndecomposableContinuum ↥W ∧
         (f '' W ∩ W).Nonempty
 

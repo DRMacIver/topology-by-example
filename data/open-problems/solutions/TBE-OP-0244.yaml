@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0244
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0244.disproved
+notes: >-
+  No. Dekui Peng, arXiv:2211.06831, Appendix A, Theorem A.2, obtains a stronger
+  lower bound on the density and local weight of nontrivial quotients.
+  For the separable metrizable case, we use a semidirect product of a circle
+  power with a discrete simple group larger than the continuum. A homomorphism
+  to a separable metrizable group kills the simple group by cardinality.
+  Continuity and conjugation then force it to vanish on every single-coordinate
+  circle, hence on the whole product. The simple group is PSL(2) over a rational
+  function field with more than continuum many variables.

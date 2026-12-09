@@ -480,17 +480,22 @@ open subsets is compact. -/
 abbrev IsSemispectralSpace (X : Type) [TopologicalSpace X] : Prop :=
   ∀ U V : Set X, IsCompact U → IsOpen U → IsCompact V → IsOpen V → IsCompact (U ∩ V)
 
-/-- A map `f : X → Y` is *spectral* if it is continuous and the preimage of every compact open
-subset of `Y` is compact in `X`. -/
+/-- An open subset `U` of `X` is *intersection compact open (ICO)* (Hochster; Echi–Marzougui–Salhi,
+*Open Problems in Topology II*, Ch. 61, p. 670) if `U ∩ Q` is compact for every compact open `Q`. -/
+abbrev IsIcoSet {X : Type} [TopologicalSpace X] (U : Set X) : Prop :=
+  IsOpen U ∧ ∀ Q : Set X, IsCompact Q → IsOpen Q → IsCompact (U ∩ Q)
+
+/-- A map `f : X → Y` between semispectral spaces is *spectral* (Hochster; OPIT II, Ch. 61,
+p. 670) if it is continuous and preimages of ICO sets are ICO sets. -/
 abbrev IsSpectralMap {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     (f : X → Y) : Prop :=
-  Continuous f ∧ ∀ U : Set Y, IsCompact U → IsOpen U → IsCompact (f ⁻¹' U)
+  Continuous f ∧ ∀ U : Set Y, IsIcoSet U → IsIcoSet (f ⁻¹' U)
 
-/-- A semispectral space is *H-spectralifiable* (Hochster) if it is `T₀` and admits a basis of
-compact open sets. -/
+/-- A semispectral space is *H-spectralifiable* (Hochster; OPIT II, Ch. 61, p. 671) if it is `T₀`
+and admits a basis of ICO sets. -/
 abbrev IsHSpectralifiable (X : Type) [TopologicalSpace X] : Prop :=
   T0Space X ∧ IsSemispectralSpace X ∧
-    ∃ B : Set (Set X), IsTopologicalBasis B ∧ ∀ U ∈ B, IsCompact U ∧ IsOpen U
+    ∃ B : Set (Set X), IsTopologicalBasis B ∧ ∀ U ∈ B, IsIcoSet U
 
 /-- A *Jacobson spectral* (`jacspectral`) space: a spectral space in which every closed subset is
 the closure of its closed points. -/
@@ -1744,18 +1749,16 @@ def LvivMultiplicativeTauNormalFunctorIsPower : Prop :=
 
 /-! ## Chapter 61: Bizerte–Sfax–Tunis Seminar -/
 
-/-- `S`-ifiable semispectral spaces versus Hochster spectralifiable spaces
-[pearl-2007-open-problems-ii, Ch. 61, Problem BST 1, p. 671; Type A (ZFC)]. Must every
-semispectral space admitting a reflection into the category of spectral spaces and spectral maps
-be H-spectralifiable? -/
+/-- `S`-ifiability of semispectral spaces [pearl-2007-open-problems-ii, Ch. 61, Problem BST 1,
+p. 671; Type A (ZFC)]. Does every semispectral space admit a reflection (`S`-ification) into the
+category of spectral spaces and spectral maps (maps pulling back ICO sets to ICO sets)? -/
 def BstSemispectralSIfiableIsHSpectralifiable : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsSemispectralSpace X →
-    (∃ (Y : Type) (_ : TopologicalSpace Y) (p : X → Y),
+    ∃ (Y : Type) (_ : TopologicalSpace Y) (p : X → Y),
       IsSpectralSpace Y ∧ IsSpectralMap p ∧
       ∀ (Z : Type) [TopologicalSpace Z], IsSpectralSpace Z →
         ∀ f : X → Z, IsSpectralMap f →
-          ∃! g : Y → Z, IsSpectralMap g ∧ ∀ x : X, g (p x) = f x) →
-    IsHSpectralifiable X
+          ∃! g : Y → Z, IsSpectralMap g ∧ ∀ x : X, g (p x) = f x
 
 /-- Reflectivity of Jacobson spectral spaces in `Top` [pearl-2007-open-problems-ii, Ch. 61,
 Problem BST 2, p. 671; Type A (ZFC)]. Does every topological space admit a reflection into the
@@ -1768,17 +1771,16 @@ def BstEveryTopSpaceJacspectralifiable : Prop :=
         ∀ f : X → Z, Continuous f →
           ∃! g : Y → Z, Continuous g ∧ ∀ x : X, g (p x) = f x
 
-/-- `GS`-ifiable semispectral spaces versus H-spectralifiable spaces [pearl-2007-open-problems-ii,
-Ch. 61, Problem BST 3, p. 671; Type A (ZFC)]. Must every semispectral space admitting a reflection
-into the category of Goldman spectral spaces and spectral maps be H-spectralifiable? -/
+/-- `GS`-ifiability of semispectral spaces [pearl-2007-open-problems-ii, Ch. 61, Problem BST 3,
+p. 671; Type A (ZFC)]. Does every semispectral space admit a reflection (`GS`-ification) into the
+category of Goldman spectral spaces and spectral maps? -/
 def BstSemispectralGoldspectralifiableIsHSpectralifiable : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsSemispectralSpace X →
-    (∃ (Y : Type) (_ : TopologicalSpace Y) (p : X → Y),
+    ∃ (Y : Type) (_ : TopologicalSpace Y) (p : X → Y),
       IsGoldSpectralSpace Y ∧ IsSpectralMap p ∧
       ∀ (Z : Type) [TopologicalSpace Z], IsGoldSpectralSpace Z →
         ∀ f : X → Z, IsSpectralMap f →
-          ∃! g : Y → Z, IsSpectralMap g ∧ ∀ x : X, g (p x) = f x) →
-    IsHSpectralifiable X
+          ∃! g : Y → Z, IsSpectralMap g ∧ ∀ x : X, g (p x) = f x
 
 /-- Regular homeomorphisms of `ℝ^p` with bounded orbits [pearl-2007-open-problems-ii, Ch. 61,
 Problem BST 5, p. 672; Type A (ZFC)]. For `p ≥ 3`, is every regular homeomorphism of `ℝ^p` whose
@@ -2415,7 +2417,7 @@ def MoscowCkStratifiableTimesPolish : Prop :=
 /-- Smirnov–Stoyanov conjecture on compact `G`-extensions [pearl-2007-open-problems-ii, Ch. 66,
 Section 5, p. 723; Type A (ZFC)]. If a locally compact Hausdorff group `G` acts continuously on a
 Tychonoff space `X` whose semilattice `K_G(X)` of compact Hausdorff `G`-extensions has a least
-element (equivalently, is a lattice), must `X` be locally compact? -/
+element (equivalently, is a complete lattice), must `X` be locally compact? -/
 def MoscowSmirnovStoyanovLocallyCompactGroupLatticeExtension : Prop :=
   ∀ (G X : Type) [Group G] [TopologicalSpace G] [TopologicalSpace X],
     IsTopologicalGroup G → T2Space G → LocallyCompactSpace G → T35Space X →

@@ -37,8 +37,9 @@ It covers far more than this site does, and is the place to look for a space or 
 </ul>
 <p>The two differ in emphasis. Here every value and theorem is proved in the Lean proof assistant before it is listed;
 definitions follow Lean’s library Mathlib wherever it has one, and, as in π-Base, compactness, regularity and normality
-include no separation axiom; and the site covers far fewer spaces and properties, aiming instead to
-settle every combination of a few properties at a time. π-Base does not endorse this project; its material is used
+include no separation axiom. Alongside the catalogue, this project develops complete and partial classifications in
+focused monographs, formalised cardinal-function theory, a countable-transitive-model forcing library, and a formalized
+open-problems desk. π-Base does not endorse this project; its material is used
 under its licence, as set out <a href="#pi-base">below</a>.</p>
 
 <h2 id="method">Method</h2>
@@ -53,10 +54,13 @@ and theorems about constructions such as disjoint sums and products), and the pa
 <p><strong>Monographs.</strong> Properties are studied in chosen collections, each presented as a monograph in the <cite>Topology by Example</cite> series (numbered volumes, companion works, and work-in-progress drafts). For each collection, a decision
 procedure takes a combination of their values and looks for a theorem that rules it out or an
 example built from a few basic examples{% set cg = site.combine_groups() %}{% for g in cg %}{% if loop.first %} as their {{ g.words.name }}{% if loop.length > 1 %} ({% endif %}{% else %}as their {{ g.words.name }} in {% for sid in g.studies %}{{ site.link("slice", sid, root) }}{% if not loop.last %}{{ " and " if loop.revindex == 2 else ", " }}{% endif %}{% endfor %}{{ "; " if not loop.last else ")" }}{% endif %}{% endfor %}. Every build checks each answer: every refutation really violates its theorem, and every example really has exactly the stated combination of values. Some monographs are complete (up to explicit conditional results); others are published explicitly as partial classifications where open problems remain or work is still in progress, showing the verified examples, conditional results (with their extra assumptions stated) and remaining unresolved candidates separately. Leaving a candidate unresolved records only a gap in this catalogue, not an open problem in the literature.</p>
-<p><strong>Axioms beyond ZFC.</strong> Everything is proved in ZFC, the usual foundation, unless it says otherwise. A
-result that needs more, such as the continuum hypothesis, says so and takes the
-<a href="{{ root }}axioms/index.html">axiom</a> as a hypothesis of its formal statement; the consistency of each such
-axiom with ZFC, and of its negation where that is used, is cited from the literature rather than formalised.</p>
+{% set stbe = site.monograph_by_id.get("set-theory-by-example") %}
+{% set card_mono = site.monograph_by_id.get("cardinal-invariants") %}
+<p><strong>Axioms beyond ZFC and machine-checked forcing.</strong> Everything is proved in ZFC, the usual foundation, unless it says otherwise. A
+result that needs more, such as the continuum hypothesis, ⋄<sub>stat</sub>, OCA, or the Proper Forcing Axiom (PFA), says so and takes the
+<a href="{{ root }}axioms/index.html">axiom</a> as a hypothesis of its formal statement. Rather than relying only on literature citations, the companion work
+{% if stbe and stbe.page_href %}<a href="{{ root }}{{ stbe.page_href }}"><cite>Set Theory by Example</cite></a>{% else %}<cite>Set Theory by Example</cite>{% endif %} and {% if site.has_lean_role("forcing") %}<a href="{{ root }}lean/index.html#role-forcing">the Lean 4 forcing library</a>{% else %}the Lean 4 forcing library{% endif %} construct fifteen countable transitive models of ZFC—including Gödel’s <i>L</i>, the Laver model, Souslin-preserving NSV models, and Baumgartner’s PFA model from a supercompact cardinal—to machine-check syntactic ZFC independence for nineteen core axioms and certify every multi-axiom joint-consistency regime used across the series.</p>
+<p><strong>Cardinal functions, open problems, and formalised textbooks.</strong> Beyond binary property profiles, the repository develops fifteen topological cardinal functions and the Classic Six classification ({% if card_mono and card_mono.page_href %}<a href="{{ root }}{{ card_mono.page_href }}"><cite>Cardinal Functions of Topological Spaces</cite></a>{% else %}<cite>Cardinal Functions of Topological Spaces</cite>{% endif %}{% if site.has_lean_role("cardinals") %}, <a href="{{ root }}lean/index.html#role-cardinals">formalised in Lean 4</a>{% endif %}), hosts a public desk of formalized <a href="{{ root }}problems/index.html">open problems in pure topology</a> with a kernel-checked leaderboard, and maintains isolated complete formalisations of Engelking’s <cite>General Topology</cite> and Halbeisen’s <cite>Combinatorial Set Theory</cite>.</p>
 
 <h2 id="lean">What “proved in Lean” means here</h2>
 <p>Every theorem, every known property value of a space and every combination listed as occurring or impossible is a statement checked by the

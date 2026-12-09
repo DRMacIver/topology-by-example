@@ -16,6 +16,8 @@ public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.AppertSpace
+public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingPart01
@@ -26,13 +28,16 @@ public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
+public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
 public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.CompactHausdorffBatch8ConnectedOstaszewski
 public import TopologyByExample.Spaces.CompactHausdorffBatch8Fedorchuk77
 public import TopologyByExample.Spaces.CompactHausdorffBatch9LuzinCompactS
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
+public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
+public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
@@ -43,9 +48,17 @@ public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
+public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.MisraPart03
+public import TopologyByExample.Spaces.MisraPart04
+public import TopologyByExample.Spaces.MisraPart05
+public import TopologyByExample.Spaces.NovakCompleteNormal
+public import TopologyByExample.Spaces.NovakPair
+public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePower
+public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.PowerCardinalities
@@ -53,6 +66,7 @@ public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.RSWPol
 public import TopologyByExample.Spaces.RadialInterval
+public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RayExtensionComb
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RealLine
@@ -61,6 +75,7 @@ public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.UltrafilterAttachment
+public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcPathTools
@@ -158,6 +173,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TriageBatch8Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
@@ -1035,6 +1051,9 @@ example : ¬(CompactSpace TopologyByExample.OmegaOne) :=
 -- omega-one: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.OmegaOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.OmegaOne.not_countableChainCondition
+-- omega-one: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.OmegaOne) :=
+    TopologyByExample.omegaOne_not_finitelyManyOrbits
 -- omega-one: first-countable = true
 example : FirstCountableTopology TopologyByExample.OmegaOne :=
     TopologyByExample.OmegaOne.instFirstCountableTopology

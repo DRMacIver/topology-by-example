@@ -27,6 +27,8 @@ public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
+public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
+public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
@@ -44,6 +46,8 @@ public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.Mysior
 public import TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion
+public import TopologyByExample.Spaces.NovakCompleteNormal
+public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatHewittStar

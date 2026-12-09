@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4792
+resolution: disproved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4792.disproved"
+notes: >
+  Disproves QagtPartQ3.GansterJafariFirmlyThetaContCharacterization (Ganster-Jafari, QAGT 39(2),
+  Question 3.7, p. 4). Let Y = WithTop Ω₁ (representing ω₁ + 1 in Type 0) with order topology τ₀,
+  and partition Ω₁ into limits, odd successors O, and even successors A. Endow Y with the simple
+  expansion τ = τ₀[U₀] where U₀ = {⊤} ∪ O. Every τ₀-closed set is θ-closed by regularity of τ₀,
+  and every θ-closed set is τ₀-closed (any unbounded subset of Ω₁ has a limit point in closure of
+  any τ-open neighborhood of ⊤), so thetaTop Y = τ₀ is compact Hausdorff (hence regular and T₁).
+  Inclusion f : A → Y from discrete A is firmly θ-continuous by compactness of (Y, τ_θ), yet
+  ⊤ ∉ thetaClosure A (as A ∩ cl_τ(U₀) = ∅) while A ⊆ thetaClosure A is cofinal in Ω₁, so
+  thetaClosure (range f) is not τ₀-closed and hence not θ-compact.
+  Not claimed as new; may be folklore.

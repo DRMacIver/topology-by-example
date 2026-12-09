@@ -1,0 +1,22 @@
+problem_id: TBE-OP-2253
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2253.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/204
+notes: 'Yes: the countable power J^N of Johnstone''s non-sober dcpo J = N x (N u {infinity}) is C_sigma-determined
+  (D. Zhao, Directed complete posets determined by Scott closed set lattices and related work, Questions
+  Answers Gen. Topology 40 (2022), 91-106, Problem 9). This is the case I = N of Theorem 4.7 of Y. Chen
+  and X. He, C_sigma-unique dcpos: intrinsic characterizations and counterexamples, arXiv:2609.40191 (preprint;
+  C_sigma-unique there means C_sigma-determined), which proves it for every power J^I. The Lean proof
+  follows the structure of their Theorems 4.3, 4.6 and 4.7 with the agents'' own streamlining: a reconstruction
+  criterion stated with generators whose principal ideals are finite (the truncations of a point at height
+  n in its first n coordinates) instead of generators with C_sigma-unique principal ideals, and the hypothesis
+  that bounded irreducible Scott-closed sets have suprema in place of local domination; the case analysis
+  for J and the order-theoretic compactness argument are the agents'' own. The results of Ho, Goubault-Larrecq,
+  Jung and Xi quoted by Chen and He (their Proposition 4.1) were not read; the parts needed are proved
+  directly. The arXiv version (v1) of Chen and He and Zhao''s problem article were read directly. Not
+  claimed as new.'

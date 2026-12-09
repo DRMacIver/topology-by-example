@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4143
+resolution: proved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4143.proved"
+notes: >
+  Proves Opit2Ch01To17.GeorgiouIliadisMynardLocallyFiniteSierpinskiConsonance
+  (Georgiou–Iliadis–Mynard, Open Problems in Topology II, Ch. 3, Problem 8, locally finite case,
+  p. 16). Follows directly from the general result proved in TbeOp3876: for any topological space
+  Z admitting an embedding e : S ↪ Z of the Sierpiński space, post-composition C(Y, S) → C(Y, Z)
+  induces both the compact-open and Isbell topologies from C(Y, Z), so Z-consonance of Y implies
+  S-consonance and hence full consonance of Y. Not claimed as new; may be folklore.

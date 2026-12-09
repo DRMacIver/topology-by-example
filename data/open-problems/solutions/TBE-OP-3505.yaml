@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3505
+resolution: proved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3505.proved
+notes: >-
+  The one-point Lindelöfization used for TBE-OP-2722 is real-harmonic and fails
+  Michael's q-space condition. Every countable sequence of neighborhoods of
+  its exceptional point contains a common infinite set of isolated points.
+  A sequence of distinct points from this set has no cluster point.

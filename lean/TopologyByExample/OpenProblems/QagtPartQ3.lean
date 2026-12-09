@@ -257,13 +257,14 @@ abbrev IsCellularEntourage {X : Type} (E : Set (X × X)) : Prop :=
 abbrev IsLocallyFiniteEntourage {X : Type} (E : Set (X × X)) : Prop :=
   ∀ x : X, {y : X | (x, y) ∈ E}.Finite ∧ {y : X | (y, x) ∈ E}.Finite
 
-/-- A family `ℰ` of subsets of `X × X` is a *coarse structure* on `X`. -/
+/-- A family `ℰ` of subsets of `X × X` is a (connected) *coarse structure* on `X`. -/
 abbrev IsCoarseStructureOn (X : Type) (ℰ : Set (Set (X × X))) : Prop :=
   {p : X × X | p.1 = p.2} ∈ ℰ ∧
   (∀ E ∈ ℰ, ∀ F : Set (X × X), F ⊆ E → F ∈ ℰ) ∧
   (∀ E ∈ ℰ, ∀ F ∈ ℰ, E ∪ F ∈ ℰ) ∧
   (∀ E ∈ ℰ, {p : X × X | (p.2, p.1) ∈ E} ∈ ℰ) ∧
-  ∀ E ∈ ℰ, ∀ F ∈ ℰ, {p : X × X | ∃ z : X, (p.1, z) ∈ E ∧ (z, p.2) ∈ F} ∈ ℰ
+  (∀ E ∈ ℰ, ∀ F ∈ ℰ, {p : X × X | ∃ z : X, (p.1, z) ∈ E ∧ (z, p.2) ∈ F} ∈ ℰ) ∧
+  ∀ x y : X, ({(x, y)} : Set (X × X)) ∈ ℰ
 
 /-- A coarse structure `ℰ` on `ℕ` is *finitary* if every entourage in `ℰ` is finitary. -/
 abbrev IsFinitaryCoarseNat (ℰ : Set (Set (ℕ × ℕ))) : Prop :=
@@ -390,12 +391,15 @@ abbrev IsCellularTPointUltrafilter (U : Ultrafilter ℕ) : Prop :=
     ∀ E : ℕ → Set (ℕ × ℕ), (∀ n, IsFinitaryEntourage (E n) ∧ IsCellularEntourage (E n)) →
       Monotone E → ∃ A ∈ U, ∀ n, IsEDiscreteNat (E n) A
 
-/-- A free ultrafilter `U` on `ℕ` is an *`OK_𝔠`-point* (Kunen). -/
+/-- A free ultrafilter `U` on `ℕ` is an *`OK_𝔠`-point* (Kunen): for every sequence `(A n)` of
+members of `U` there are `𝔠` members `V i` of `U` such that, for every `n ≥ 1`, the intersection
+of any `n` distinct `V i` is almost contained in `A n`. -/
 abbrev IsOKContinuumPoint (U : Ultrafilter ℕ) : Prop :=
   SetTheory.IsFreeUltrafilter U ∧
     ∀ A : ℕ → Set ℕ, (∀ n, A n ∈ U) →
       ∃ (ι : Type) (V : ι → Set ℕ), #ι = Cardinal.continuum.{0} ∧ (∀ i, V i ∈ U) ∧
-        ∀ (n : ℕ) (f : Fin n → ι), Injective f → ((⋂ j : Fin n, V (f j)) \ A n).Finite
+        ∀ (n : ℕ), 1 ≤ n → ∀ f : Fin n → ι, Injective f →
+          ((⋂ j : Fin n, V (f j)) \ A n).Finite
 
 /-- A free ultrafilter `U` on `ℕ` is *discrete* if every injection `ℕ → ℝ` maps some member of
 `U` onto a discrete subspace of `ℝ`. -/
@@ -463,11 +467,12 @@ abbrev IsCSigmaDetermined (P : Type) [PartialOrder P] : Prop :=
 /-- Underlying carrier of Johnstone's non-sober dcpo `J = ℕ × (ℕ ∪ {∞})`. -/
 abbrev JohnstoneCarrier : Type := ℕ × Option ℕ
 
-/-- The partial order on Johnstone's dcpo `J` (where `none` denotes `∞`). -/
+/-- The partial order on Johnstone's dcpo `J` (where `none` denotes `∞`):
+`(m, n) ≤ (m', n')` iff either `m = m'` and `n ≤ n'`, or `n' = ∞` and `n ≤ m'`. -/
 abbrev johnstoneLe (a b : JohnstoneCarrier) : Prop :=
   match a.2, b.2 with
   | some n, some n' => a.1 = b.1 ∧ n ≤ n'
-  | some n, none => n ≤ b.1
+  | some n, none => a.1 = b.1 ∨ n ≤ b.1
   | none, some _ => False
   | none, none => a.1 = b.1
 
@@ -2011,26 +2016,34 @@ Type A (ZFC)]. Is `C_p(ℕ*, [0, 1])` discretely `g`-selective? -/
 def TkachukBetaNatRemainderCpIDiscretelyGSelective : Prop :=
   IsDiscretelyGSelective (CpUnitInterval BetaNatRemainder)
 
-/-- Punctured compacta of countable tightness are cellular-compact [qagt-v41n2-p75-tkachuk,
-Problem 52, p. 37; Type A (ZFC)]. If `X` is a compact Hausdorff space of countable tightness,
-must `X \ {p}` be cellular-compact for every `p ∈ X`? -/
+/-- Non-cellular-compactness of punctured compacta of countable tightness
+[qagt-v41n2-p75-tkachuk, Problem 52, p. 37 (= p. 111); Type A (ZFC)]. If `X` is a compact
+Hausdorff space of countable tightness, must `X \ {p}` fail to be cellular-compact for every
+non-isolated point `p ∈ X`? (The printed text of Theorem 5.54 and Problems 52–54 in Tkachuk's
+2023 survey drops "not" and "non-isolated"; by Theorem 5.53(f) on the same page, non-cellular-
+compactness of `X \ {p}` for non-isolated `p` is equivalent to the existence of a disjoint local
+`π`-base at `p`.) -/
 def TkachukCompactCountablyTightPuncturedCellularCompact : Prop :=
   ∀ (X : Type) [TopologicalSpace X] (p : X), CompactSpace X → T2Space X → CountablyTightSpace X →
-    IsCellularCompact ({p}ᶜ : Set X)
+    ¬ IsOpen ({p} : Set X) → ¬ IsCellularCompact ({p}ᶜ : Set X)
 
-/-- Punctured compact sequential spaces are cellular-compact in ZFC [qagt-v41n2-p75-tkachuk,
-Problem 53, p. 37; Type A (ZFC)]. In ZFC, if `X` is a compact Hausdorff sequential space, must
-`X \ {p}` be cellular-compact for every `p ∈ X`? -/
+/-- Non-cellular-compactness of punctured compact sequential spaces in ZFC
+[qagt-v41n2-p75-tkachuk, Problem 53, p. 37 (= p. 111); Type A (ZFC)]. In ZFC, if `X` is a compact
+Hausdorff sequential space, must `X \ {p}` fail to be cellular-compact for every non-isolated
+point `p ∈ X`? (Restores the omitted "not" and "non-isolated" in Tkachuk's 2023 survey, matching
+Theorem 5.53(f) and Theorem 5.54 under `2^ω < 2^{ω₁}`.) -/
 def TkachukCompactSequentialPuncturedCellularCompactZfc : Prop :=
   ∀ (X : Type) [TopologicalSpace X] (p : X), CompactSpace X → T2Space X → SequentialSpace X →
-    IsCellularCompact ({p}ᶜ : Set X)
+    ¬ IsOpen ({p} : Set X) → ¬ IsCellularCompact ({p}ᶜ : Set X)
 
-/-- Punctured compact Fréchet–Urysohn spaces are cellular-compact in ZFC [qagt-v41n2-p75-tkachuk,
-Problem 54, p. 37; Type A (ZFC)]. In ZFC, if `X` is a compact Hausdorff Fréchet–Urysohn space,
-must `X \ {p}` be cellular-compact for every `p ∈ X`? -/
+/-- Non-cellular-compactness of punctured compact Fréchet–Urysohn spaces in ZFC
+[qagt-v41n2-p75-tkachuk, Problem 54, p. 37 (= p. 111); Type A (ZFC)]. In ZFC, if `X` is a compact
+Hausdorff Fréchet–Urysohn space, must `X \ {p}` fail to be cellular-compact for every
+non-isolated point `p ∈ X`? (Restores the omitted "not" and "non-isolated" in Tkachuk's 2023
+survey, matching Theorem 5.53(f).) -/
 def TkachukCompactFrechetPuncturedCellularCompactZfc : Prop :=
   ∀ (X : Type) [TopologicalSpace X] (p : X), CompactSpace X → T2Space X → FrechetUrysohnSpace X →
-    IsCellularCompact ({p}ᶜ : Set X)
+    ¬ IsOpen ({p} : Set X) → ¬ IsCellularCompact ({p}ᶜ : Set X)
 
 /-- Dense countably compact subspace in `C_p(X, [0, 1])` implies cellular compactness
 [qagt-v41n2-p75-tkachuk, Problem 55, p. 39; Type A (ZFC)]. If `C_p(X, [0, 1])` has a dense
@@ -2778,5 +2791,31 @@ def DikranjanLocallyCompactGroupSubgroupOfLocallyCompactMinimal : Prop :=
     IsTopologicalGroup G → T2Space G → LocallyCompactSpace G →
     ∃ (M : Type) (_ : Group M) (_ : TopologicalSpace M) (ι : G →* M),
       IsMinimalGroup M ∧ LocallyCompactSpace M ∧ IsEmbedding (ι : G → M)
+
+/-! ### Follow-up formulations for faithful-as-printed statements -/
+
+/-- Realizing `Ind(X) = m` with exact cardinality `n ≥ 2` of maximal-`Ind` closed sets
+(follow-up to `TBE-OP-4780`, excluding the `m = 1, n = 1` clopen-complement obstruction)
+[qagt-v42n1-p1-georgiou, Question 3.38, p. 20; Type A (ZFC)]. For all positive integers `m ≥ 1`
+and `n ≥ 2`, does there exist an Alexandroff `T₀`-space `X` with `Ind(X) = m` and exactly `n`
+closed subsets `F` satisfying `Ind_F(X) = m`? -/
+def GeorgiouAlexandroffT0LargeIndExactKernelCardGeTwo : Prop :=
+  ∀ m n : ℕ, 0 < m → 2 ≤ n →
+    ∃ (X : Type) (_ : TopologicalSpace X),
+      IsAlexandroffSpace X ∧ T0Space X ∧ ExactLargeInd m X ∧
+      #{F : Set X | IsClosed F ∧ LargeIndAtClosedLe m X F ∧
+        ¬ LargeIndAtClosedLe (m - 1) X F} = (n : Cardinal.{0})
+
+/-- Realizing `Ind(X) = m ≥ 2` with exact cardinality `n ≥ 1` of maximal-`Ind` closed sets
+(follow-up to `TBE-OP-4780`, excluding the `m = 1, n = 1` clopen-complement obstruction)
+[qagt-v42n1-p1-georgiou, Question 3.38, p. 20; Type A (ZFC)]. For all integers `m ≥ 2` and
+`n ≥ 1`, does there exist an Alexandroff `T₀`-space `X` with `Ind(X) = m` and exactly `n` closed
+subsets `F` satisfying `Ind_F(X) = m`? -/
+def GeorgiouAlexandroffT0LargeIndGeTwoExactKernelCard : Prop :=
+  ∀ m n : ℕ, 2 ≤ m → 0 < n →
+    ∃ (X : Type) (_ : TopologicalSpace X),
+      IsAlexandroffSpace X ∧ T0Space X ∧ ExactLargeInd m X ∧
+      #{F : Set X | IsClosed F ∧ LargeIndAtClosedLe m X F ∧
+        ¬ LargeIndAtClosedLe (m - 1) X F} = (n : Cardinal.{0})
 
 end TopologyByExample.OpenProblems.QagtPartQ3

@@ -11,7 +11,8 @@ contributors or pull requests resolve different problems concurrently.
    `lean/TopologyByExample/OpenProblems/Solutions/` (without modifying the target statement),
    with zero `sorry` and only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
    For non-ZFC consistency or independence results (`Type C`), include a formalized forcing
-   notion extending `lean/Textbooks/Halbeisen`.
+   notion building on the CTM forcing library under `lean/TopologyByExample/Forcing/` (and/or
+   `lean/Textbooks/Halbeisen/`).
    - Use **your own name** in `Copyright` and `Authors:`, and an honest AI disclosure in the
      module docstring naming the AI system and the human who directed it (see `AGENTS.md`).
    - Do **not** edit `lean/TopologyByExample.lean` or `lean/TopologyByExample/OpenProblems/Solutions.lean`:
@@ -41,3 +42,10 @@ notes: "Short description of the proof or formalization."
 
 The filename stem must match `problem_id` exactly (`TBE-OP-4633.yaml` ↔ `problem_id: TBE-OP-4633`).
 The site build, leaderboard, and `tools/pick_problem.py` aggregate every `*.yaml` file in this directory automatically.
+
+## Statements that are boring as printed
+
+If a Lean statement differs from its source or exploits a formalization vacuity, report or fix it as a bug rather than claiming credit. By contrast, if a statement faithfully reflects the printed source and turns out to have a trivial or degenerate answer because the source itself omitted an apparently intended hypothesis:
+
+- Verified resolutions of the statement as printed still earn full leaderboard points; do not retroactively alter the original statement to invalidate prior resolutions.
+- When we notice that adding the probably-intended hypothesis makes the question genuinely interesting and still open (not also trivially settled or already resolved in the literature), add one or more new catalogue entries linked via `"follow_up_to": "<ORIGINAL-ID>"` with fresh `TBE-OP-XXXX` IDs and Lean `Prop` declarations (if it is unclear which hypothesis was intended and several variants are clearly interesting, adding a couple is welcome). Contributors resolving an as-printed statement are welcome to note any candidate intended hypotheses in their PR.

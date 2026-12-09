@@ -36,6 +36,7 @@ public import TopologyByExample.Spaces.DispersionDouble
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DoubledDiscreteReals
 public import TopologyByExample.Spaces.DuncanSpace
+public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.HewittCondensedBernsteinCone
 public import TopologyByExample.Spaces.HewittCondensedLongPlank
@@ -50,6 +51,9 @@ public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.MixedRay
+public import TopologyByExample.Spaces.NovakCompleteNormal
+public import TopologyByExample.Spaces.NovakPair
+public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.ParacompactCantorChains
@@ -153,6 +157,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TriageBatch9Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterCardinalities
@@ -1150,6 +1155,9 @@ example : Nonempty TopologyByExample.RealsCocountablePoint :=
     inferInstance
 -- reals-continuum-power
 noncomputable example : TopologicalSpace TopologyByExample.RealsContinuumPower := inferInstance
+-- reals-continuum-power: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealsContinuumPower :=
+    TopologyByExample.realsContinuumPower_admitsTopologicalGroupStructure
 -- reals-continuum-power: baire = true
 example : BaireSpace TopologyByExample.RealsContinuumPower :=
     TopologyByExample.RealsContinuumPower.baireSpace

@@ -1,0 +1,22 @@
+problem_id: TBE-OP-3135
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3135.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/189
+notes: 'No (Problem 90 of V. V. Tkachuk, "C_p-theory in 2022", Questions Answers Gen. Topology 41 (2023),
+  read): there is a Tychonoff space X all of whose countable subsets are closed such that C_p(X,[0,1])
+  has no dense cofinally Polish subspace. Example 6.4 of A. V. Osipov, "On properties close to Polish
+  cofinality in spaces of Baire-one and continuous functions", arXiv:2610.04487v1 (unrefereed arXiv preprint,
+  read in full), together with its Theorem 4.3, is stated there to answer Problems 89 and 90; the preprint
+  attributes its space to T. Isiwata, Topology Proc. 11 (1986), Example 2 (not read). The Lean proof uses
+  the subspace of (ω₂+1) × (ω+1) consisting of the points (β, n) with β < ω₂ a successor and n < ω, the
+  points (α, ω) with α < ω₂ of cofinality ω₁, and the points (ω₂, n) with n < ω, a variant of the space
+  described in the preprint; all of its countable subsets are closed, and the parity function on {(ω₂,
+  n)} has no continuous extension into [0,1], so X is not ω-full. The proofs for this space, and the implication
+  from a dense cofinally Polish subspace of C_p(X,[0,1]) to ω-fullness, are the agents'' own (Osipov''s
+  proof of that implication cites V. V. Tkachuk, RACSAM 115 (2021), Theorem 3.3, which was not read).
+  Not checked by a human. Not claimed as new.'

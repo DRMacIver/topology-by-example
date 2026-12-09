@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3999
+resolution: proved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3999.proved
+notes: >-
+  Send the open disk to one chosen point of the circle and fix the boundary.
+  Each fiber is a singleton or is joined to the origin by radial segments.
+  At every other boundary value, lifts of a sequence converging to that value
+  eventually coincide with the sequence on the boundary. This proves the stated
+  cluster-point condition. The exceptional fiber is connected and is not closed.
+  Lelek’s original Houston Problem 216, p. 397, was not independently consulted.

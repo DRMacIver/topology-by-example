@@ -202,17 +202,21 @@ abbrev IsTopologicalField (K : Type u) [Field K] [TopologicalSpace K] : Prop :=
 abbrev IsOmegaBounded (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ A : Set X, A.Countable → IsCompact (closure A)
 
-/-- A space `X` has a *continuous separating family* (Bennett--Lutzer) if there is a family
-`{U_x : x ∈ X}` of open sets with `x ∈ U_x`, `⋂_{x ∈ X} U_x` separating points (i.e., `y ≠ x →
-y ∉ U_x ∨ x ∉ U_y`), and such that for every `x` and `y ∈ U_x` there exists an open neighborhood
-`V` of `x` with `y ∈ U_z` for all `z ∈ V` (equivalently `{(x, y) | y ∈ U_x}` is open in `X × X`
-and separates distinct points symmetrically, i.e., `X` has a continuous symmetric neighborhood
-assignment separating points, matching Bennett--Lutzer's continuous weak separating family). -/
+/-- A space `X` is *`ω`-monolithic* if every countable subset has closure with countable network. -/
+abbrev IsOmegaMonolithic (X : Type u) [TopologicalSpace X] : Prop :=
+  ∀ A : Set X, A.Countable → HasCountableNetwork (closure A)
+
+/-- A space `X` has a *continuous separating family* (equivalently, is *continuously Urysohn*;
+Stepanova / Bennett--Lutzer) if there is a family `f : X → X → X → ℝ` of continuous `[0, 1]`-valued
+functions separating distinct points (`x ≠ y → f x y x ≠ f x y y`) that depends continuously on
+`(x, y) ∈ X × X \ Δ` with respect to the topology of uniform convergence on `C(X, [0, 1])`. -/
 abbrev HasContinuousSeparatingFamily (X : Type u) [TopologicalSpace X] : Prop :=
-  ∃ U : X → Set X,
-    (∀ x : X, IsOpen (U x) ∧ x ∈ U x) ∧
-    (∀ x y : X, x ≠ y → y ∉ U x ∨ x ∉ U y) ∧
-    IsOpen {p : X × X | p.2 ∈ U p.1}
+  ∃ f : X → X → X → ℝ,
+    (∀ x y : X, Continuous (f x y) ∧ ∀ z : X, 0 ≤ f x y z ∧ f x y z ≤ 1) ∧
+    (∀ x y : X, x ≠ y → f x y x ≠ f x y y) ∧
+    ∀ x y : X, x ≠ y → ∀ ε : ℝ, 0 < ε →
+      ∃ U V : Set X, IsOpen U ∧ IsOpen V ∧ x ∈ U ∧ y ∈ V ∧
+        ∀ x' ∈ U, ∀ y' ∈ V, ∀ z : X, |f x' y' z - f x y z| < ε
 
 /-- A LOTS `(Y, ≤)` is a *LOTS extension* of a GO-space `X` if `X` embeds densely into `Y`. -/
 abbrev IsLotsExtension (X : Type u) [TopologicalSpace X] (Y : Type u) [TopologicalSpace Y] : Prop :=
@@ -279,10 +283,25 @@ subsets. -/
 abbrev IsFSigmaSet {X : Type u} [TopologicalSpace X] (A : Set X) : Prop :=
   ∃ F : ℕ → Set X, (∀ n, IsClosed (F n)) ∧ A = ⋃ n, F n
 
-/-- A subset `A` of a topological space `X` is *`F_{σδ}`* (i.e. `Π⁰₃`) if it is a countable
+/-- A subset `A` of a topological space `X` is *`F_{σδ}`* (i.e. `Π⁰₃` / `M₂`) if it is a countable
 intersection of `F_σ` sets. -/
 abbrev IsFSigmaDeltaSet {X : Type u} [TopologicalSpace X] (A : Set X) : Prop :=
   ∃ A' : ℕ → Set X, (∀ n, IsFSigmaSet (A' n)) ∧ A = ⋂ n, A' n
+
+/-- A subset `A` of a topological space `X` is *`G_{δσ}`* (i.e. `Σ⁰₃` / `A₂`) if it is a countable
+union of `G_δ` sets. -/
+abbrev IsGDeltaSigmaSet {X : Type u} [TopologicalSpace X] (A : Set X) : Prop :=
+  ∃ A' : ℕ → Set X, (∀ n, IsGδ (A' n)) ∧ A = ⋃ n, A' n
+
+/-- A subset `A` of a topological space `X` is *`G_{δσδ}`* (i.e. `Π⁰₄` / `M₃`) if it is a countable
+intersection of `G_{δσ}` sets. -/
+abbrev IsGDeltaSigmaDeltaSet {X : Type u} [TopologicalSpace X] (A : Set X) : Prop :=
+  ∃ A' : ℕ → Set X, (∀ n, IsGDeltaSigmaSet (A' n)) ∧ A = ⋂ n, A' n
+
+/-- A subset `A` of a topological space `X` is *`F_{σδσ}`* (i.e. `Σ⁰₄` / `A₃`) if it is a countable
+union of `F_{σδ}` sets. -/
+abbrev IsFSigmaDeltaSigmaSet {X : Type u} [TopologicalSpace X] (A : Set X) : Prop :=
+  ∃ A' : ℕ → Set X, (∀ n, IsFSigmaDeltaSet (A' n)) ∧ A = ⋃ n, A' n
 
 /-- A subset `A` of a topological space `X` is *analytic* (`Σ¹₁`) if it is empty or the
 continuous image of Baire space `ℕ → ℕ`. -/
@@ -640,12 +659,14 @@ abbrev IsAlpha1Space (X : Type u) [TopologicalSpace X] : Prop :=
     ∃ t : ℕ → X, Tendsto t atTop (𝓝 x) ∧
       ∀ n, ∃ N : ℕ, ∀ k ≥ N, s n k ∈ range t
 
-/-- A topological space `X` is an *`α_{1.5}`-space* (Shakhmatov / Nogura--Shakhmatov) if for
-every `x` and every sequence of infinite-range sequences converging to `x`, there is a sequence
-`t → x` containing all but finitely many terms of `s n` for infinitely many `n`. -/
+/-- A topological space `X` is an *`α_{1.5}`-space* (Nyikos / Nogura--Shakhmatov) if for
+every `x` and every sequence of infinite-range sequences converging to `x` with pairwise disjoint
+ranges, there is a sequence `t → x` containing all but finitely many terms of `s n` for infinitely
+many `n`. -/
 abbrev IsAlphaThreeHalvesSpace (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ (x : X) (s : ℕ → ℕ → X),
     (∀ n, Tendsto (s n) atTop (𝓝 x) ∧ (range (s n)).Infinite) →
+    Pairwise (fun m n => Disjoint (range (s m)) (range (s n))) →
     ∃ t : ℕ → X, Tendsto t atTop (𝓝 x) ∧
       {n : ℕ | ∃ N : ℕ, ∀ k ≥ N, s n k ∈ range t}.Infinite
 
@@ -666,16 +687,15 @@ abbrev IsAlpha4Space (X : Type u) [TopologicalSpace X] : Prop :=
     ∃ t : ℕ → X, Tendsto t atTop (𝓝 x) ∧
       {n : ℕ | ((range (s n)) ∩ range t).Nonempty}.Infinite
 
-/-- A topological space `X` has the *Ramsey property* (Scheepers / Shakhmatov) if for every `x`
-and every countable family of sequences converging to `x` and every `2`-coloring of their terms,
-there is a monochromatic sequence converging to `x` meeting infinitely many of them. -/
+/-- A topological space `X` has the *Ramsey property* (Nogura--Shakhmatov) if for every `x` and
+every double sequence `s n m` with `lim_n lim_m s n m = x` (each row `s n` converges to a point
+`y n`, and `y n → x`), there is an infinite set `I ⊆ ℕ` such that `s n m → x` as `n < m` run
+through `I`: every neighbourhood of `x` contains `s n m` for all `n < m` in `I` beyond some `k`. -/
 abbrev HasRamseyProperty (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ (x : X) (s : ℕ → ℕ → X) (c : ℕ × ℕ → Bool),
-    (∀ n, Tendsto (s n) atTop (𝓝 x)) →
-    ∃ (b : Bool) (t : ℕ → ℕ × ℕ),
-      Tendsto (fun k => s (t k).1 (t k).2) atTop (𝓝 x) ∧
-      (∀ k, c (t k) = b) ∧
-      (range (fun k => (t k).1)).Infinite
+  ∀ (x : X) (s : ℕ → ℕ → X) (y : ℕ → X),
+    (∀ n, Tendsto (s n) atTop (𝓝 (y n))) → Tendsto y atTop (𝓝 x) →
+    ∃ I : Set ℕ, I.Infinite ∧
+      ∀ U ∈ 𝓝 x, ∃ k : ℕ, ∀ n ∈ I, ∀ m ∈ I, k < n → n < m → s n m ∈ U
 
 /-- A space `X` is a *`QN`-space* (Bukovský--Recław--Repický) if every sequence of continuous
 real-valued functions converging pointwise to `0` converges quasi-normally to `0`. -/
@@ -823,14 +843,14 @@ abbrev IsPseudoAlephOneCompact (X : Type u) [TopologicalSpace X] : Prop :=
 
 /-- A topological group `G` is *`τ`-stable* (Arhangel'skii / Tkachenko) if every continuous
 homomorphic image `H` of `G` that admits a continuous bijection onto a space of weight `≤ τ`
-itself has weight `≤ τ`. -/
+itself has network weight `≤ τ` (a network of cardinality `≤ τ`). -/
 abbrev IsTauStableGroup (G : Type) [Group G] [TopologicalSpace G] (τ : Cardinal.{0}) : Prop :=
   IsTopologicalGroup G ∧ T2Space G ∧
   ∀ (H : Type) [Group H] [TopologicalSpace H] (φ : G →* H)
     (Y : Type) [TopologicalSpace Y] (ψ : H → Y),
     IsTopologicalGroup H → T2Space H → Continuous φ → Surjective φ →
     T2Space Y → Continuous ψ → Bijective ψ → topWeight Y ≤ τ →
-    topWeight H ≤ τ
+    ∃ 𝒩 : Set (Set H), #𝒩 ≤ τ ∧ IsNetwork 𝒩
 
 /-- A topological group `G` is *hereditarily `ℝ`-factorizable* if every subgroup of `G` (with
 the subspace topology) is `ℝ`-factorizable. -/
@@ -1120,7 +1140,7 @@ topological group be `ω`-monolithic? -/
 def ArhangelskiiCountablyCompactSequentialGroupOmegaMonolithic : Prop :=
   ∀ (G : Type) [Group G] [TopologicalSpace G],
     IsTopologicalGroup G → T2Space G → CountablyCompactSpace G → SequentialSpace G →
-    IsMonolithicSpace G
+    IsOmegaMonolithic G
 
 /-- Arhangel'skii Problem 10.18(b) (p. 44): Must every countably compact sequential Hausdorff
 topological group be `ω`-bounded? -/
@@ -1139,7 +1159,7 @@ def ArhangelskiiZfcNonmetrizableRaikovCompleteFrechetGroup : Prop :=
 Fréchet--Urysohn Hausdorff topological group be metrizable? -/
 def ArhangelskiiOmegaMonolithicRaikovCompleteFrechetGroupMetrizable : Prop :=
   ∀ (G : Type) [Group G] [TopologicalSpace G],
-    IsRaikovCompleteGroup G → IsMonolithicSpace G → FrechetUrysohnSpace G →
+    IsRaikovCompleteGroup G → IsOmegaMonolithic G → FrechetUrysohnSpace G →
     MetrizableSpace G
 
 /-- Arhangel'skii Problem 10.21(a) (p. 44): Does every compact Hausdorff topological group
@@ -1235,12 +1255,12 @@ def NamiokaPolZfcScatteredNamiokaCompactNoKadecNorm : Prop :=
       (∀ (f : C(K, ℝ)) (r : ℝ), 0 ≤ r → ((∀ x, |f x| ≤ r) ↔ ‖Φ f‖ ≤ r)) →
       ¬ HasKadecNorm V
 
-/-- Godefroy Problem 3.4 (p. 185): Does there exist a Baire space `B`, a compact Hausdorff space
-`K`, and a separately continuous function `f : B × K → ℝ` that has no point of joint continuity
-in `B × K`? -/
+/-- Godefroy Problem 3.4 (p. 185): Does there exist a nonempty Baire space `B`, a nonempty compact
+Hausdorff space `K`, and a separately continuous function `f : B × K → ℝ` that has no point of
+joint continuity in `B × K`? -/
 def GodefroyBaireTimesCompactSeparatelyContinuousNoJointContinuity : Prop :=
   ∃ (B K : Type) (_ : TopologicalSpace B) (_ : TopologicalSpace K) (f : B × K → ℝ),
-    BaireSpace B ∧ CompactSpace K ∧ T2Space K ∧
+    Nonempty B ∧ Nonempty K ∧ BaireSpace B ∧ CompactSpace K ∧ T2Space K ∧
     (∀ b : B, Continuous (fun k : K => f (b, k))) ∧
     (∀ k : K, Continuous (fun b : B => f (b, k))) ∧
     ∀ p : B × K, ¬ ContinuousAt f p
@@ -1293,17 +1313,17 @@ def HattoriOhtaSeparableMetricUniqueMidsetEmbedsInReal : Prop :=
     SeparableSpace X → MetrizableSpace X → HasUniqueMidsetProperty X →
     ∃ e : X → ℝ, IsEmbedding e
 
-/-- Tamano / Gruenhage (Section 3, p. 206): Is a regular `T₁` space having a cover by closed
-countably compact sets with a `σ`-discrete closed network for the cover necessarily a Nagami
-`Σ`-space (i.e., with a `σ`-locally finite closed network)? -/
+/-- Tamano / Gruenhage (Section 3, p. 206): Does every Nagami `Σ`-space (a regular `T₁` space
+with a cover by closed countably compact sets and a `σ`-locally finite closed network for the
+cover) have a cover by closed countably compact sets with a `σ`-discrete closed network for the
+cover? The converse holds because a discrete family is locally finite. -/
 def TamanoSigmaSpaceSigmaDiscreteClosedNetworkEquivalence : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
-    RegularSpace X → T1Space X →
-    (∃ (𝒞 : Set (Set X)) (ℱ : ℕ → Set (Set X)),
+    IsNagamiSigmaSpace X →
+    ∃ (𝒞 : Set (Set X)) (ℱ : ℕ → Set (Set X)),
       (⋃₀ 𝒞 = univ) ∧ (∀ C ∈ 𝒞, IsClosed C ∧ CountablyCompactSpace C) ∧
       (∀ n, (∀ F ∈ ℱ n, IsClosed F) ∧ IsDiscreteFamily (fun F : ℱ n => F.val)) ∧
-      ∀ C ∈ 𝒞, ∀ U : Set X, IsOpen U → C ⊆ U → ∃ n, ∃ F ∈ ℱ n, C ⊆ F ∧ F ⊆ U) →
-    IsNagamiSigmaSpace X
+      ∀ C ∈ 𝒞, ∀ U : Set X, IsOpen U → C ⊆ U → ∃ n, ∃ F ∈ ℱ n, C ⊆ F ∧ F ⊆ U
 
 /-- Gruenhage (Section 3, p. 206): If `X` is a Tychonoff space such that `C_p(X)` is a
 Lindelöf `Σ`-space and has `ω₁` as a caliber, must `X` be cosmic? -/
@@ -1574,12 +1594,13 @@ def MarciszewskiUEquivPreservesScatteredMetrizable : Prop :=
     MetrizableSpace Y ∧ ScatteredSpace Y
 
 /-- Marciszewski Question 3.5(a) (p. 356): Are there infinitely many pairwise non-homeomorphic
-spaces `C_p(X)` for countable Tychonoff spaces `X` such that `C_p(X)` is an `F_{σδ}` subset of
-`ℝ^X`? -/
+spaces `C_p(X)` for countable Tychonoff spaces `X` such that `C_p(X)` is in the exact Borel class
+`M₃ \ A₃` (`G_{δσδ} \ F_{σδσ}`) in `ℝ^X`? -/
 def MarciszewskiInfinitelyManyNonhomeoCpCountableBorelClassM3 : Prop :=
   ∃ (X : ℕ → Type) (_ : ∀ n, TopologicalSpace (X n)),
     (∀ n, Countable (X n) ∧ T35Space (X n) ∧
-      IsFSigmaDeltaSet {f : X n → ℝ | Continuous f}) ∧
+      IsGDeltaSigmaDeltaSet {f : X n → ℝ | Continuous f} ∧
+      ¬ IsFSigmaDeltaSigmaSet {f : X n → ℝ | Continuous f}) ∧
     ∀ m n : ℕ, m ≠ n → IsEmpty (CpSpace (X m) ≃ₜ CpSpace (X n))
 
 /-- Marciszewski Question 3.5(b) (p. 356): Are there continuum many pairwise non-homeomorphic
@@ -1751,10 +1772,10 @@ def PolTorunczykProductDimLtNIffUnstableIntersection : Prop :=
     (CoveringDimLe (n - 1) (X × Y) ↔ HasUnstableIntersection X Y n)
 
 /-- Dranishnikov / Pol--Toruńczyk (Section 5C, p. 403): For every compact metric space `X` and
-every decomposition `X = A ∪ B`, must `dim X ≤ dim(A × B) + 1`? -/
+every decomposition `X = A ∪ B` into nonempty sets, must `dim X ≤ dim(A × B) + 1`? -/
 def DranishnikovCompactUnionDimLeProductPlusOne : Prop :=
   ∀ (X : Type) [TopologicalSpace X] (A B : Set X) (n : ℕ),
-    CompactSpace X → MetrizableSpace X → A ∪ B = univ →
+    CompactSpace X → MetrizableSpace X → A ∪ B = univ → A.Nonempty → B.Nonempty →
     CoveringDimLe n (A × B) → CoveringDimLe (n + 1) X
 
 /-- Kulesza Conjecture / Pol--Toruńczyk (Section 6A, p. 403): For every nondecreasing

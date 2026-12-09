@@ -225,7 +225,7 @@ def test_real_catalogue_and_solutions_load():
     assert DEFAULT_SOLUTIONS_PATH.is_dir()
     assert not (DEFAULT_SOLUTIONS_PATH.parent / "solutions.yaml").exists()
     cat = load_open_problems_catalogue(DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH)
-    assert cat.total == 4830
+    assert cat.total >= 4830
     yaml_files = sorted(DEFAULT_SOLUTIONS_PATH.glob("*.yaml"))
     entries = [yaml.safe_load(f.read_text(encoding="utf-8")) for f in yaml_files]
     solved_ids = {e["problem_id"] for e in entries}
@@ -239,8 +239,13 @@ def test_real_catalogue_and_solutions_load():
     assert len(cat.by_domain) == 10
     solved_by = {r.contributor: r.solved for r in cat.contributor_leaderboard()}
     assert solved_by["deklanw"] == 3
+    assert solved_by["David R. MacIver"] >= 39
     assert solved_by["lucaswiman"] >= 17
     assert sum(solved_by.values()) == cat.solved_count
+    assert {e.id for e in cat.follow_ups("TBE-OP-2409")} >= {"TBE-OP-4949", "TBE-OP-4950"}
+    assert {e.id for e in cat.follow_ups("TBE-OP-4780")} >= {"TBE-OP-4951", "TBE-OP-4952"}
+    assert {e.id for e in cat.follow_ups("TBE-OP-0750")} >= {"TBE-OP-4953", "TBE-OP-4954"}
+    assert {e.id for e in cat.follow_ups("TBE-OP-3574")} >= {"TBE-OP-4955"}
 
 
 def test_solutions_loader_validation_and_legacy_file(tmp_path):
@@ -367,16 +372,19 @@ def test_open_problems_site_fixture_build(tmp_path):
     # Every page renders with valid HTML and zero broken internal links/anchors.
     assert (out_dir / "problems" / "index.html").is_file()
     assert (out_dir / "problems" / "leaderboard.html").is_file()
+    assert (out_dir / "problems" / "resolved" / "index.html").is_file()
     assert (out_dir / "problems" / "faq.html").is_file()
     assert (out_dir / "static" / "problems-index.js").is_file()
+    assert (out_dir / "static" / "resolved-index.js").is_file()
     assert (out_dir / "problems" / "tbe-op-0001.html").is_file()
     assert (out_dir / "problems" / "tbe-op-0003.html").is_file()
     assert (out_dir / "problems" / "domain" / "set-theoretic-topology.html").is_file()
 
-    # Main page reflects catalogue open count and links to leaderboard + FAQ.
+    # Main page reflects catalogue open count and links to leaderboard, resolved log, and FAQ.
     home = (out_dir / "index.html").read_text(encoding="utf-8")
     assert "<strong>2</strong> open problems" in home
     assert 'href="problems/leaderboard.html"' in home
+    assert 'href="problems/resolved/index.html"' in home
     assert 'href="problems/faq.html"' in home
 
     # Solved problem page displays verified resolution banner, credit, and labels pre-resolution notes.
@@ -408,17 +416,201 @@ def test_open_problems_site_fixture_build(tmp_path):
     assert "2<sup>ℵ<sub>0</sub></sup>" in dom
     assert "2<sup>ℵ<sub>0</sub></sup>" in json.loads(index_js.split("=", 1)[1].rstrip().rstrip(";"))[0]["th"]
 
-    # Leaderboard renders contributor and agent standings.
+    # Problems index includes both top and bottom numbered pagination containers.
+    prob_idx = (out_dir / "problems" / "index.html").read_text(encoding="utf-8")
+    assert 'id="op-pager"' in prob_idx
+    assert 'id="op-pager-bottom"' in prob_idx
+
+    # Leaderboard renders contributor and agent standings, and links out to the resolved log
+    # rather than inlining the full chronological table.
     lb = (out_dir / "problems" / "leaderboard.html").read_text(encoding="utf-8")
     assert "Ada Lovelace" in lb
     assert "158" in lb
     assert "Claude Code / Claude Opus" in lb
+    assert 'href="../problems/resolved/index.html"' in lb
+    assert "toy_sharpness_disproved" not in lb
+    assert "TBE-OP-0003" not in lb
 
-    # FAQ covers quickstart, pick_problem.py, and forcing policy.
+    # Dedicated verified resolutions log renders the chronological entries and client index.
+    res_p1 = (out_dir / "problems" / "resolved" / "index.html").read_text(encoding="utf-8")
+    assert "TBE-OP-0003" in res_p1
+    assert "TBE-OP-0004" in res_p1
+    assert "toy_sharpness_disproved" in res_p1
+    assert "Showing 1–2 of 2 verified resolutions." in res_p1
+    res_index_js = (out_dir / "static" / "resolved-index.js").read_text(encoding="utf-8")
+    res_data = json.loads(res_index_js.split("=", 1)[1].rstrip().rstrip(";"))
+    assert [row["i"] for row in res_data] == ["TBE-OP-0003", "TBE-OP-0004"]
+
+    # FAQ covers quickstart, pick_problem.py, forcing policy, and follow-up policy.
     faq = (out_dir / "problems" / "faq.html").read_text(encoding="utf-8")
     assert "lake exe cache get" in faq
     assert "tools/pick_problem.py" in faq
     assert "lean/Textbooks/Halbeisen" in faq
+    assert "follow-up" in faq.lower()
+    assert "keep" in lb.lower() or "follow-up" in lb.lower()
+
+
+def test_follow_up_links_validation_cli_and_site(tmp_path, capsys):
+    import shutil
+
+    from test_site import FIXTURE, leanify
+
+    cat_path, sol_path = _make_fixture_catalogue(tmp_path)
+    raw = json.loads(cat_path.read_text(encoding="utf-8"))
+    # Link TBE-OP-0002 as a follow-up to solved TBE-OP-0003, plus add a second follow-up TBE-OP-0005.
+    raw["problems"][1]["follow_up_to"] = "TBE-OP-0003"
+    raw["problems"].append(
+        {
+            "id": "TBE-OP-0005",
+            "rank": 5,
+            "title": "Second strengthened variant",
+            "domain": "frontier-mined",
+            "domain_label": "Project Frontier & Dataset-Mined Conjectures",
+            "wave": "Core",
+            "provenance": "literature",
+            "logical_type": "Type A (ZFC)",
+            "importance_score": 80,
+            "tier": "B",
+            "statement_prose": "Does the second strengthened variant hold?",
+            "standing_assumptions": ["Tychonoff space"],
+            "origin_authors": ["Example Author"],
+            "source_id": "steen-seebach-2e",
+            "locator": "Follow-up variant 2",
+            "axioms_or_forcing_note": "",
+            "status_notes": "Follow-up with extra hypothesis.",
+            "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SecondVariant",
+            "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+            "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+            "lean_line": 40,
+            "follow_up_to": "TBE-OP-0003",
+        }
+    )
+    raw["total_problems"] = len(raw["problems"])
+    cat_path.write_text(json.dumps(raw, indent=2), encoding="utf-8")
+
+    cat = load_open_problems_catalogue(cat_path, sol_path)
+    assert cat.follow_up_parent(cat.by_id["TBE-OP-0002"]).id == "TBE-OP-0003"
+    assert [e.id for e in cat.follow_ups("TBE-OP-0003")] == ["TBE-OP-0002", "TBE-OP-0005"]
+    assert cat.follow_ups("TBE-OP-0001") == ()
+
+    # CLI JSON, text, and prompt formats surface follow-up relationships.
+    rc = pick_problem.main([
+        "--catalogue", str(cat_path),
+        "--solutions", str(sol_path),
+        "--id", "TBE-OP-0003",
+        "--format", "json",
+    ])
+    assert rc == 0
+    j_parent = json.loads(capsys.readouterr().out)["problems"][0]
+    assert j_parent["follow_up_to"] is None
+    assert j_parent["follow_ups"] == ["TBE-OP-0002", "TBE-OP-0005"]
+
+    rc = pick_problem.main([
+        "--catalogue", str(cat_path),
+        "--solutions", str(sol_path),
+        "--id", "TBE-OP-0002",
+        "--format", "prompt",
+    ])
+    assert rc == 0
+    prompt_child = capsys.readouterr().out
+    assert "**Follow-up to**: `TBE-OP-0003`" in prompt_child
+
+    # Site pages link parent <-> follow-up problems reciprocally.
+    content_dir = leanify(shutil.copytree(FIXTURE, tmp_path / "content_fu"))
+    out_dir = tmp_path / "site_fu"
+    build_site(
+        out_dir,
+        content_dir,
+        config=SiteConfig(
+            lean_dir=None,
+            open_problems_catalogue=cat_path,
+            open_problems_solutions=sol_path,
+        ),
+        with_sources=False,
+    )
+    p3 = (out_dir / "problems" / "tbe-op-0003.html").read_text(encoding="utf-8")
+    assert "Follow-up problems" in p3
+    assert "TBE-OP-0002" in p3 and "TBE-OP-0005" in p3
+    assert 'href="../problems/tbe-op-0002.html"' in p3
+
+    p2 = (out_dir / "problems" / "tbe-op-0002.html").read_text(encoding="utf-8")
+    assert "<dt>Follow-up to</dt>" in p2
+    assert 'href="../problems/tbe-op-0003.html"' in p2
+
+    # Unknown and self-referential follow_up_to are rejected.
+    bad_unknown = tmp_path / "cat_unknown.json"
+    raw_bad = json.loads(cat_path.read_text(encoding="utf-8"))
+    raw_bad["problems"][0]["follow_up_to"] = "TBE-OP-9999"
+    bad_unknown.write_text(json.dumps(raw_bad), encoding="utf-8")
+    with pytest.raises(ValueError, match="unknown follow_up_to"):
+        load_open_problems_catalogue(bad_unknown, sol_path)
+
+    bad_self = tmp_path / "cat_self.json"
+    raw_self = json.loads(cat_path.read_text(encoding="utf-8"))
+    raw_self["problems"][0]["follow_up_to"] = "TBE-OP-0001"
+    bad_self.write_text(json.dumps(raw_self), encoding="utf-8")
+    with pytest.raises(ValueError, match="cannot set follow_up_to to itself"):
+        load_open_problems_catalogue(bad_self, sol_path)
+
+
+def test_resolved_log_pagination_and_empty_state(tmp_path):
+    import shutil
+
+    from test_site import FIXTURE, leanify
+    from topology_by_example.site.build import Site
+
+    assert Site.resolved_log_pagination(1, 1) == [1]
+    assert Site.resolved_log_pagination(3, 5) == [1, 2, 3, 4, 5]
+    assert Site.resolved_log_pagination(1, 12) == [1, 2, 3, None, 12]
+    assert Site.resolved_log_pagination(5, 12) == [1, 2, 3, 4, 5, 6, 7, None, 12]
+    assert Site.resolved_log_pagination(6, 12) == [1, None, 4, 5, 6, 7, 8, None, 12]
+
+    content_dir = leanify(shutil.copytree(FIXTURE, tmp_path / "content"))
+    cat_path, sol_path = _make_fixture_catalogue(tmp_path)
+
+    # With page size 1, the 2 solutions split across index.html and page-2.html.
+    out_paged = tmp_path / "site_paged"
+    build_site(
+        out_paged,
+        content_dir,
+        config=SiteConfig(
+            lean_dir=None,
+            open_problems_catalogue=cat_path,
+            open_problems_solutions=sol_path,
+            resolved_log_page_size=1,
+        ),
+        with_sources=False,
+    )
+    p1 = (out_paged / "problems" / "resolved" / "index.html").read_text(encoding="utf-8")
+    p2 = (out_paged / "problems" / "resolved" / "page-2.html").read_text(encoding="utf-8")
+    assert not (out_paged / "problems" / "resolved" / "page-3.html").exists()
+
+    assert "TBE-OP-0003" in p1 and "TBE-OP-0004" not in p1
+    assert "Showing 1–1 of 2 verified resolutions (page 1 of 2)." in p1
+    assert 'href="../../problems/resolved/page-2.html" rel="next"' in p1
+
+    assert "TBE-OP-0004" in p2 and "TBE-OP-0003" not in p2
+    assert "Showing 2–2 of 2 verified resolutions (page 2 of 2)." in p2
+    assert 'href="../../problems/resolved/index.html" rel="prev"' in p2
+    assert 'href="../../problems/resolved/index.html" aria-current="true"' in p2
+
+    # Empty solutions directory still produces a valid resolved log page with empty state.
+    empty_sol = tmp_path / "empty_solutions"
+    empty_sol.mkdir()
+    out_empty = tmp_path / "site_empty"
+    build_site(
+        out_empty,
+        content_dir,
+        config=SiteConfig(
+            lean_dir=None,
+            open_problems_catalogue=cat_path,
+            open_problems_solutions=empty_sol,
+        ),
+        with_sources=False,
+    )
+    empty_page = (out_empty / "problems" / "resolved" / "index.html").read_text(encoding="utf-8")
+    assert "No verified resolutions merged yet" in empty_page
+    assert not (out_empty / "problems" / "resolved" / "page-2.html").exists()
 
 
 def test_site_js_open_problems_helpers():
@@ -439,6 +631,22 @@ def test_site_js_open_problems_helpers():
     if (f2.length !== 2) throw new Error("prov filter failed");
     const picked = s.pickWeightedProblem(list.slice(0, 2), "flagship", () => 0.01);
     if (!picked || picked.i !== "TBE-OP-0001") throw new Error("weighted pick failed");
+    const rlist = [
+      {{i:"TBE-OP-0003", t:"Sharpness", dt:"2026-12-08", res:"disproved", rl:"Disproved", c:"Ada Lovelace", gh:"ada", a:"Claude Code / Claude Opus", ld:"Foo.disproved"}},
+      {{i:"TBE-OP-0004", t:"Conditional", dt:"2026-12-07", res:"literature_resolution", rl:"Literature formalization", c:"Grace Hopper", gh:"grace", a:"Codex / GPT-5", ld:"Bar.proved"}}
+    ];
+    const rf1 = s.filterResolvedLog(rlist, {{contributor:"Ada Lovelace"}});
+    if (rf1.length !== 1 || rf1[0].i !== "TBE-OP-0003") throw new Error("resolved contrib filter failed");
+    const rf2 = s.filterResolvedLog(rlist, {{resolution:"literature_resolution"}});
+    if (rf2.length !== 1 || rf2[0].i !== "TBE-OP-0004") throw new Error("resolved type filter failed");
+    const rf3 = s.filterResolvedLog(rlist, {{agent:"Codex / GPT-5", q:"Bar.proved"}});
+    if (rf3.length !== 1 || rf3[0].i !== "TBE-OP-0004") throw new Error("resolved agent/query filter failed");
+    const p1 = JSON.stringify(s.paginationItems(1, 5));
+    if (p1 !== "[1,2,3,4,5]") throw new Error("paginationItems small failed: " + p1);
+    const p2 = JSON.stringify(s.paginationItems(1, 20));
+    if (p2 !== "[1,2,3,null,20]") throw new Error("paginationItems start failed: " + p2);
+    const p3 = JSON.stringify(s.paginationItems(10, 20));
+    if (p3 !== "[1,null,8,9,10,11,12,null,20]") throw new Error("paginationItems mid failed: " + p3);
     console.log("OK");
     """
     res = subprocess.run([node_bin, "-e", script], check=True, capture_output=True, text=True)

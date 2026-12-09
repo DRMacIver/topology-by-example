@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1880
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1901.disproved_compact_cp
+notes: >-
+  No. A continuous map from the real line into a countably tight compact Hausdorff
+  space has nonmetrizable range. Evaluation at the single coordinate transfers
+  this map to the one-coordinate power and the pointwise function space on a
+  singleton, which is Lindelöf. This refutes the metrizability part of V. V.
+  Tkachuk, Condensations of Cp(X) onto σ-compact spaces (2009), Problem 4.4.
+  No negative conclusion about cosmicity follows.

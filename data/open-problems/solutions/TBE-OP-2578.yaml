@@ -1,0 +1,24 @@
+problem_id: TBE-OP-2578
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2578.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/206
+notes: 'No: [0, 1]^{ω₁} does not have the complete invariance property; some nonempty closed subset is
+  not the fixed-point set of any continuous self-map. This formalizes the case κ = ω₁ of P. Koszmider,
+  ''On the complete invariance property in some uncountable products'', Canad. Math. Bull. 35 (1992),
+  221–229, Theorem 16 (a ZFC theorem: no uncountable product of compact convex subsets of normed spaces
+  with at least two points has the property), which answers Weiss''s question; the paper was read in full.
+  The text of the question in van Mill and Reed''s Open Problems in Topology was not read; its wording
+  was taken from the catalogue and from Koszmider''s introduction. The Lean proof follows Koszmider''s
+  plan (countable dependence of coordinates (Mibu''s theorem, Theorem 2), a closure argument for the dependence
+  sets, Lemma 8, and a contradiction with the fixed-point property of Tychonoff cubes, Theorem 4), with
+  simplifications of the agents'' own: the cube is indexed by ω₁ ⊕ ω₁ and transferred to ω₁ by a bijection;
+  an explicit closed set, defined from one fixed cofinal sequence for each countable limit ordinal, replaces
+  the inverse-limit construction of the splitting set (Theorem 13); a single closure ordinal replaces
+  the club and stationary sets (Lemma 3, Theorem 12); the complement of the closed set of coordinates
+  is not reduced to a countable set, which makes Lemmas 9 and 10 unnecessary; and Lemmas 5 and 6 are merged
+  into one interpolation argument without metrics. Not checked by a human. Not claimed as new.'

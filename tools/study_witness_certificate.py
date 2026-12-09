@@ -40,7 +40,6 @@ from topology_by_example.recipe_validation import validate_unconditional_recipe
 
 from topology_by_example.sparse_studies import (
     partition_witness_shards,
-    recipe_type,
     register_recipe,
 )
 
@@ -106,28 +105,38 @@ def counting_declarations(witnesses, n, *, ambient=()):
             "  TopologyByExample.Slices.Sparse.bitRows_injective witnessWord witnessWord_bounded witnessWord_strictMono.injective",
         ]
     else:
-        word_chunks = [(lo, min(lo + chunk_size, m)) for lo in range(0, m, chunk_size)]
-        for idx, (clo, chi) in enumerate(word_chunks):
-            c_idx_name = "_i" if chi - clo == 1 else "i"
+        table_type = "TopologyByExample.Slices.NatTable"
+        word_chunks = [word_values[lo:lo + chunk_size] for lo in range(0, m, chunk_size)]
+
+        def tree(values):
+            if len(values) == 1:
+                return f"(.leaf {values[0]})"
+            mid = len(values) // 2
+            return f"(.branch {mid} {tree(values[:mid])} {tree(values[mid:])})"
+
+        for idx, values in enumerate(word_chunks):
             lines += [
-                f"/-- Chunk {idx} of `witnessWord` covering witness indices `{clo}` to `{chi - 1}`. -/",
-                f"def witnessWordChunk{idx} ({c_idx_name} : Fin {m}) : Nat := {lookup(word_values[clo:chi], clo)}",
+                f"/-- Balanced lookup subtree {idx} of the witness table. -/",
+                f"def witnessTableChunk{idx} : {table_type} := {tree(values)}",
             ]
 
         def dispatch_word(lo, hi):
             if hi - lo == 1:
-                return f"witnessWordChunk{lo} i"
+                return f"witnessTableChunk{lo}"
             mid = lo + (hi - lo) // 2
-            split = word_chunks[mid][0]
-            return f"(if i.val < {split} then {dispatch_word(lo, mid)} else {dispatch_word(mid, hi)})"
+            size = sum(len(values) for values in word_chunks[lo:mid])
+            return f"(.branch {size} {dispatch_word(lo, mid)} {dispatch_word(mid, hi)})"
 
         lines += [
+            "/-- The increasing witness table, checked structurally in one traversal. -/",
+            f"def witnessTable : {table_type} := {dispatch_word(0, len(word_chunks))}",
             "/-- The strictly increasing natural-number encodings of the selected witness assignments. -/",
-            f"def witnessWord (i : Fin {m}) : Nat := {dispatch_word(0, len(word_chunks))}",
+            f"def witnessWord (i : Fin {m}) : Nat := witnessTable.get i.val",
             "/-- The selected witness assignments in increasing order of their natural-number encodings. -/",
             f"def witnessRows (i : Fin {m}) (j : Fin {n}) : Bool := (witnessWord i).testBit j.val",
+            f"private theorem witnessTable_checked : witnessTable.summary = some ⟨{m}, {word_values[0]}, {word_values[-1]}⟩ := by decide +kernel",
             "theorem witnessWord_strictMono : StrictMono witnessWord :=",
-            "  Fin.strictMono_iff_lt_succ.mpr (by decide +kernel)",
+            f"  {table_type}.strictMono_get witnessTable_checked",
             f"theorem witnessWord_bounded : ∀ i, witnessWord i < 2 ^ {n} := fun i ↦",
             f"  Nat.lt_of_le_of_lt (witnessWord_strictMono.monotone (show i ≤ ⟨{m - 1}, of_decide_eq_true rfl⟩ from Nat.le_of_lt_succ i.isLt)) (by decide +kernel)",
             "theorem witnessRows_injective : Function.Injective witnessRows :=",
@@ -181,6 +190,7 @@ Authors: David R. MacIver
 """
 _REQUIRED_IMPORTS = (
     "TopologyByExample.Prelude", "TopologyByExample.Crosswalk.AssertDecl", "TopologyByExample.Slices.SparseBounds",
+    "TopologyByExample.Slices.NatTable",
 )
 _CORE_REQUIRED_IMPORTS = ("TopologyByExample.Prelude",)
 
@@ -245,26 +255,27 @@ def _select_witnesses(content, inventory, *, ambient=()):
         raise ValueError("unknown ambient property")
     # Anonymous construction nodes and proof caches belong to this rendering only.
     scratch = replace(content, spaces=dict(content.spaces))
-    selected, seen = [], set()
-    for row in inventory["rows"]:
+    selected, seen, used_facts = [], set(), set()
+    closures = {}
 
-        def proof_cost(recipe):
-            expression = parse_expr(recipe)
-            validate_unconditional_recipe(scratch, expression)
-            typ = recipe_type(scratch, expression)
-            return (1 if "Ordinal.{" in typ else 0), len(typ), len(recipe), recipe
+    def proof_facts(sid):
+        """The distinct fact nodes the proof engine must reconstruct for this row."""
+        if sid not in closures:
+            facts, pending = set(), [(sid, p) for p in (*properties, *ambient)]
+            while pending:
+                key = pending.pop()
+                if key in facts:
+                    continue
+                facts.add(key)
+                derivation = space_row(scratch, key[0]).derivations[key[1]]
+                if not derivation.asserted:
+                    pending.extend((subject, prop) for subject, prop, _ in derivation.premises)
+            closures[sid] = facts
+        return closures[sid]
 
-        recipes = sorted(row["verified_witnesses"], key=proof_cost)
-        if not recipes:
-            continue
-        pattern = row["pattern"]
-        if len(pattern) != len(properties) or set(pattern) - {"0", "1"}:
-            raise ValueError("invalid witness pattern")
-        if pattern in seen:
-            raise ValueError("duplicate witness pattern")
-        seen.add(pattern)
-        # A failed suggestion aborts, rather than silently dropping a claimed witness.
-        recipe = recipes[0]
+    def candidate(recipe, pattern):
+        # Every proposed alternative must pass the same checks. An invalid
+        # alternative is an error, not silently discarded during cost selection.
         expression = parse_expr(recipe)
         validate_unconditional_recipe(scratch, expression)
         raw_row = evaluate(scratch, expression, ())
@@ -289,6 +300,31 @@ def _select_witnesses(content, inventory, *, ambient=()):
             value = current.derivations.get(pid)
             if value is None or value.status != "lean" or value.value != (bit == "1"):
                 raise ValueError(f"inventory value is not verified: {recipe}/{pid}")
+        return recipe, expression, sid
+
+    for row in inventory["rows"]:
+        if not row["verified_witnesses"]:
+            continue
+        pattern = row["pattern"]
+        if len(pattern) != len(properties) or set(pattern) - {"0", "1"}:
+            raise ValueError("invalid witness pattern")
+        if pattern in seen:
+            raise ValueError("duplicate witness pattern")
+        seen.add(pattern)
+        candidates = [candidate(recipe, pattern) for recipe in sorted(set(row["verified_witnesses"]))]
+
+        def proof_cost(item):
+            recipe, _, sid = item
+            new = proof_facts(sid) - used_facts
+            typ = scratch.spaces[sid].lean["type"]
+            # Declaration overhead plus repeated carrier elaboration, charging
+            # only facts not already selected. This is a deterministic cost
+            # proxy, not a prediction of seconds or proof authority.
+            work = sum(64 + len(scratch.spaces[s].lean["type"]) for s, _ in new)
+            return work, len(new), "Ordinal.{" in typ, len(typ), len(recipe), recipe
+
+        recipe, expression, sid = min(candidates, key=proof_cost)
+        used_facts.update(proof_facts(sid))
         selected.append((len(selected), pattern, recipe, expression, sid))
     return scratch, properties, selected
 
@@ -650,7 +686,8 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
                 ImportSpec("public import" if m in shard_public_mods else "import", m)
                 for m in dict.fromkeys(shard_mods)
             ),
-            scoped_heartbeats(shard_body, skip_private_terms=True),
+            scoped_heartbeats("\n".join(line.rstrip() for line in shard_body.splitlines()) + "\n",
+                              skip_private_terms=True),
         )
 
     core_defs = _study_row_defs(scratch, properties, ambient=ambient)

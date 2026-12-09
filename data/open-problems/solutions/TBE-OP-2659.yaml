@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2659
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon (High)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2659.disproved
+notes: >
+  No: formalizes the ZFC counterexample of P. J. Nyikos, 'D-spaces, trees, and an answer to a
+  problem of Buzyakova', Topology Proceedings 38 (2011), 361-373 (Example 1.4, Theorems 1.9-1.11,
+  Corollary 1.12). For a stationary, co-stationary subset E of omega_1 (obtained via Ulam's
+  splitting theorem), the tree T(E) of nonempty closed bounded subsets of E with the interval
+  topology is regular and T_1, satisfies L(S) = e(S) = |S| for every subspace S (using
+  co-stationarity of E to obtain uncountable levels for subspaces of size aleph_1 and partitioning
+  by max into aleph_1 antichains above aleph_1), yet fails to be a D-space (using stationarity of
+  E for a countable-intersection Baire argument on cofinal upward-closed sets). Not claimed as new.

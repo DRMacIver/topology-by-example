@@ -301,12 +301,12 @@ def IsTotallyMinimalGroup (G : Type u) [Group G] [TopologicalSpace G] : Prop :=
 
 /-- A Hausdorff topological group `G` is *locally minimal* if there is a neighborhood `V` of `1`
 such that no strictly coarser Hausdorff group topology keeps `V` a neighborhood of `1`. -/
-def IsLocallyMinimalGroup (G : Type u) [Group G] [TopologicalSpace G] : Prop :=
+def IsLocallyMinimalGroup (G : Type u) [Group G] [t : TopologicalSpace G] : Prop :=
   IsTopologicalGroup G ∧ T2Space G ∧
     ∃ V : Set G, V ∈ 𝓝 (1 : G) ∧
       ∀ t' : TopologicalSpace G,
         @IsTopologicalGroup G t' _ → @T2Space G t' →
-        ‹TopologicalSpace G› ≤ t' → V ∈ @nhds G t' 1 → t' = ‹TopologicalSpace G›
+        t ≤ t' → V ∈ @nhds G t' 1 → t' = t
 
 /-- A Hausdorff topological group `G` is *Raĭkov-complete* if it is closed in every Hausdorff
 topological group containing it as a topological subgroup. -/

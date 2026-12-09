@@ -133,6 +133,14 @@ def _format_text_entry(
     ]
     if entry.axioms_or_forcing_note:
         lines.append(f"  Axioms:    {entry.axioms_or_forcing_note}")
+    if entry.follow_up_to:
+        parent = cat.follow_up_parent(entry)
+        parent_desc = f"{entry.follow_up_to} — {parent.title}" if parent else entry.follow_up_to
+        lines.append(f"  Follow-up: follows up on {parent_desc}")
+    follow_ups = cat.follow_ups(entry.id)
+    if follow_ups:
+        fu_str = ", ".join(f"{fu.id} ({fu.status.upper()})" for fu in follow_ups)
+        lines.append(f"  Follow-ups: {fu_str}")
     if entry.status_notes:
         lines.append(f"  Notes:     {entry.status_notes}")
     if entry.solution is not None:
@@ -175,6 +183,8 @@ def _entry_to_json(entry: OpenProblemEntry, cat: OpenProblemsCatalogue, repo_roo
         "locator": entry.locator,
         "axioms_or_forcing_note": entry.axioms_or_forcing_note,
         "status_notes": entry.status_notes,
+        "follow_up_to": entry.follow_up_to or None,
+        "follow_ups": [fu.id for fu in cat.follow_ups(entry.id)],
         "history_and_significance": hist,
         "lean_name": entry.lean_name,
         "lean_module": entry.lean_module,
@@ -270,7 +280,7 @@ def main(argv: list[str] | None = None) -> int:
         for p in picked:
             cit = cat.source_citation(p.source_id)
             lean_src = extract_lean_declaration_source(p, REPO_ROOT)
-            blocks.append(format_agent_prompt(p, cit, lean_src))
+            blocks.append(format_agent_prompt(p, cit, lean_src, follow_up_parent=cat.follow_up_parent(p)))
         print("\n---\n\n".join(blocks))
         return 0
 

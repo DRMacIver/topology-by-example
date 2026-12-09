@@ -3,10 +3,12 @@
 
 The module \texttt{TopologyByExample.Cardinals.Inequalities} proves the full
 elementary Hasse poset across all fifteen cardinal functions, the algebraic
-join law $w(X) \le \max(\card{X}, \chi(X))$, and seven exponential $\ZFC$
+join law $w(X) \le \max(\card{X}, \chi(X))$, and nine exponential $\ZFC$
 bounds---culminating in the deep transfinite-recursion theorems of
 Arhangel'ski\u{\i}~\cite{arhangelskii-1969} and
-Hajnal--Juh\'asz~\cite{hajnal-juhasz-1967}.  In this chapter we present the
+Hajnal--Juh\'asz~\cite{hajnal-juhasz-1967}, together with the two non-regular
+Hausdorff bounds $w(X) \le 2^{2^{d(X) L(X)}}$ and
+$d(X) \le \chi(X)^{c(X) L(X)}$.  In this chapter we present the
 complete inequality web and give self-contained mathematical accounts of the
 key proofs as formalised in Lean~4.
 
@@ -284,23 +286,122 @@ $V(x, \xi)$ for $(x, \xi) \in A_\gamma$, contradicting maximality of $A_\gamma$.
 Thus $F = X$ and $\card{X} \le 2^\kappa$.
 \end{proof}
 
+\section{Two Sharp Non-Regular Hausdorff Bounds}
+\label{sec:sharp-hausdorff}
+
+Version~0.2.0 adds two further pure-$\ZFC$ Hausdorff inequalities in
+\texttt{Inequalities.lean} that sharpen both the $\ZFC$ and $\GCH$ upper-bound
+covers without requiring regularity.
+
+\begin{theorem}[Double-exponential weight bound via $d$ and $L$]
+\label{thm:weight-dL}
+For every Hausdorff space $X$,
+\[
+  w(X) \le 2^{2^{d(X) \cdot L(X)}}
+  \qquad (\texttt{weight\_le\_two\_pow\_two\_pow\_density\_mul\_lindelofDegree}).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $d = d(X)$ and $L = L(X)$, and fix a dense subset $D \subseteq X$ with
+$\card{D} \le d$.  For each function $f : L \to \pow{D}$, define the set
+\[
+  N(f) = \bigcap_{i < L} \bigl(X \setminus \cl{f(i)}\bigr).
+\]
+We claim that $\{N(f) : f \in \pow{D}^L\}$ is a network for $X$ (hence
+$\nw(X) \le (2^d)^L = 2^{d \cdot L}$).  Indeed, given an open set $U \subseteq X$
+and $x \in U$, for every $y \in X \setminus U$ Hausdorff separation gives
+disjoint open neighbourhoods $V_y \ni y$ and $W_y \ni x$.  The open cover
+$\{U\} \cup \{V_y : y \in X \setminus U\}$ of $X$ admits a subcover
+$\mathcal{V}$ of size at most $L$.  Enumerating $\mathcal{V} \setminus \{U\}$
+(padding with $\emptyset$) via a map $f : L \to \pow{D}$ taking each
+$O \in \mathcal{V} \setminus \{U\}$ to $O \cap D$:
+\begin{itemize}
+  \item For every $O = V_y \in \mathcal{V} \setminus \{U\}$, the open
+  neighbourhood $W_y$ of $x$ is disjoint from $V_y \cap D$, so
+  $x \notin \cl{V_y \cap D}$, giving $x \in N(f)$.
+  \item For every $z \in X \setminus U$, some open $O \in \mathcal{V} \setminus \{U\}$
+  contains $z$; since $D$ is dense, every open neighbourhood of $z$ meets
+  $O \cap D$, so $z \in \cl{O \cap D}$ and thus $z \notin N(f)$.  Hence
+  $N(f) \subseteq U$.
+\end{itemize}
+Consequently, every open set $U \subseteq X$ is uniquely determined by
+$\{f \in \pow{D}^L : N(f) \subseteq U\}$, which embeds the topology $\tau_X$
+into $\pow{\pow{D}^L}$.  Therefore
+\[
+  w(X) \le \card{\tau_X} \le 2^{(2^d)^L} = 2^{2^{d \cdot L}}. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Hausdorff density bound via $\chi$, $c$, and $L$]
+\label{thm:density-chi-cL}
+For every Hausdorff space $X$,
+\[
+  d(X) \le \chi(X)^{c(X) \cdot L(X)}
+  \qquad (\texttt{density\_le\_character\_pow\_cellularity\_mul\_lindelofDegree}).
+\]
+In particular, every ccc Lindel\"of Hausdorff space with $\chi(X) \le \cont$
+satisfies $d(X) \le \cont$ (\texttt{density\_le\_continuum\_of\_ccc\_lindelof\_character\_le\_continuum}).
+\end{theorem}
+
+\begin{proof}
+Let $\lambda = \max(c(X), L(X)) \ge \aleph_0$, $\kappa = \chi(X) \ge \aleph_0$,
+and $\mu = \kappa^\lambda$.  Notice that $\mu^\lambda = \mu$ and
+$\lambda^+ \le 2^\lambda \le \mu$.  At each $x \in X$, fix a local open base
+$\{B(x, i) : i < \kappa\}$.  Starting from $A_0 = \{x_0\}$ (if $X \ne \emptyset$),
+construct an increasing transfinite sequence $\langle A_\alpha : \alpha < \lambda^+ \rangle$
+of subsets of $X$, each of cardinality at most $\mu$: at stage $\alpha$, set
+$S_\alpha = \{x_0\} \cup \bigcup_{\beta < \alpha} A_\beta$, and for every
+$\lambda \times \lambda$-indexed family $F : \lambda \times \lambda \to \mathrm{Option}(S_\alpha \times \kappa)$,
+if the union of closures
+$C(F) = \bigcup_{j < \lambda} \cl{\bigcup_{i < \lambda} B(F(j, i))}$
+fails to cover $X$, add one chosen point $p(F) \in X \setminus C(F)$ to
+$A_\alpha$.  Since there are at most $(\mu \cdot \kappa + 1)^{\lambda \cdot \lambda} = \mu^\lambda = \mu$
+such families $F$, every $\card{A_\alpha} \le \mu$, so
+$A = \bigcup_{\alpha < \lambda^+} A_\alpha$ satisfies $\card{A} \le \lambda^+ \cdot \mu = \mu$.
+
+We claim that $A$ is dense in $X$.  Suppose for contradiction that some open
+set $V \ni p$ is disjoint from $A$.  By Hausdorff separation, each
+$y \in X \setminus V$ has disjoint open sets $G_y \ni y$ and $W_y \ni p$.
+Covering $X$ by $\{V\} \cup \{G_y : y \in X \setminus V\}$ yields a subcover
+$\mathcal{V}$ of size at most $L(X) \le \lambda$; let
+$\mathcal{V}' = \mathcal{V} \setminus \{V\}$.  For each $O = G_y \in \mathcal{V}'$,
+choose by Zorn's lemma a maximal pairwise disjoint family $\mathcal{A}_O$ of
+basic open sets $B(a, i)$ ($a \in A$, $i < \kappa$) disjoint from $W_y$.
+Since $c(X) \le \lambda$, each $\card{\mathcal{A}_O} \le \lambda$, so by
+regularity of $\lambda^+$ all centres $a \in A$ appearing across
+$\bigcup_{O \in \mathcal{V}'} \mathcal{A}_O$ lie in some $S_\gamma$
+($\gamma < \lambda^+$).  Encoding $\langle \mathcal{A}_O : O \in \mathcal{V}' \rangle$
+as a family $F : \lambda \times \lambda \to \mathrm{Option}(S_\gamma \times \kappa)$,
+each open set $W_y \ni p$ is disjoint from $\bigcup \mathcal{A}_O$, whence
+$p \notin C(F)$.  Thus stage $\gamma$ placed a point
+$x = p(F) \in A_\gamma \setminus C(F) \subseteq A \subseteq X \setminus V$.
+Pick $O = G_y \in \mathcal{V}'$ with $x \in G_y$; then
+$x \notin \cl{W_y}$ (since $G_y \cap W_y = \emptyset$) and
+$x \notin \cl{\bigcup \mathcal{A}_O}$ (since $x \notin C(F)$).  Hence some
+basic open $B(x, i)$ lies inside $(X \setminus \cl{W_y}) \cap (X \setminus \cl{\bigcup \mathcal{A}_O})$,
+contradicting maximality of $\mathcal{A}_O$.  Therefore $A$ is dense and
+$d(X) \le \mu = \chi(X)^{c(X) \cdot L(X)}$.
+\end{proof}
+
 \section{Corollaries at \texorpdfstring{$\aleph_0$}{aleph-0}, \texorpdfstring{$\cont$}{c}, \texorpdfstring{$\CH$}{CH}, and \texorpdfstring{$\GCH$}{GCH}}
 \label{sec:exp-corollaries}
 
-Evaluating \cref{thm:elementary-exp,thm:arhangelskii,thm:hajnal-juhasz} at
-$\aleph_0$ (using $2^{\aleph_0} = \cont$ and $\cont^{\aleph_0} = \cont$) gives
-the five exponential constraints active in the Classic Six $\ZFC$ ruleset
+Evaluating \cref{thm:elementary-exp,thm:arhangelskii,thm:hajnal-juhasz,thm:density-chi-cL}
+at $\aleph_0$ (using $2^{\aleph_0} = \cont$ and $\cont^{\aleph_0} = \cont$)
+gives the six exponential constraints active in the Classic Six $\ZFC$ ruleset
 (\texttt{Inequalities.lean}):
 
-\begin{corollary}[The five $\ZFC$ exponential constraints at $\aleph_0$]
-\label{cor:five-zfc-exp}
+\begin{corollary}[The six $\ZFC$ exponential constraints at $\aleph_0$]
+\label{cor:six-zfc-exp}
 For every infinite Hausdorff space $X$:
 \begin{align*}
   w(X) = \aleph_0 &\implies \card{X} \le \cont, \\
   \card{X} = \aleph_0 &\implies w(X) \le \cont, \\
   d(X) \le \cont \;\land\; \chi(X) = \aleph_0 &\implies \card{X} \le \cont, \\
   \chi(X) = \aleph_0 \;\land\; L(X) = \aleph_0 &\implies \card{X} \le \cont, \\
-  c(X) = \aleph_0 \;\land\; \chi(X) = \aleph_0 &\implies \card{X} \le \cont.
+  c(X) = \aleph_0 \;\land\; \chi(X) = \aleph_0 &\implies \card{X} \le \cont, \\
+  c(X) = \aleph_0 \;\land\; L(X) = \aleph_0 \;\land\; \chi(X) \le \cont &\implies d(X) \le \cont.
 \end{align*}
 \end{corollary}
 
@@ -308,15 +409,22 @@ Under $\CH$ ($\cont = \aleph_1$), no cardinal lies strictly between $\aleph_0$
 and $\cont$ (\texttt{not\_strict\_between\_aleph0\_continuum\_of\_ch}).  Under
 $\GCH$ ($2^\kappa = \kappa^+$ for all infinite $\kappa$), no cardinal lies
 strictly between $\kappa$ and $2^\kappa$ (\texttt{not\_strict\_between\_of\_gch}),
-which turns all five general exponential bounds of
-\cref{thm:elementary-exp,thm:arhangelskii,thm:hajnal-juhasz} into exact
-no-intermediate-cardinal rules on weak orders:
+which turns all six general exponential bounds of
+\cref{thm:elementary-exp,thm:arhangelskii,thm:hajnal-juhasz,thm:weight-dL}
+into exact no-intermediate-cardinal rules on weak orders:
 \begin{itemize}
   \item no cardinal $u$ satisfies $w(X) < u < \card{X}$ or $\card{X} < u < w(X)$;
   \item no cardinal $u$ satisfies $\max(c(X), \chi(X)) < u < \card{X}$ or
   $\max(L(X), \chi(X)) < u < \card{X}$;
   \item no pair of cardinals $u < v$ satisfies $d(X) < u < v < \card{X}$ (from
-  Posp\'{\i}\v{s}il's double-exponential bound $\card{X} \le 2^{2^{d(X)}}$).
+  Posp\'{\i}\v{s}il's double-exponential bound $\card{X} \le 2^{2^{d(X)}}$);
+  \item no pair of cardinals $u < v$ satisfies $\max(d(X), L(X)) < u < v < w(X)$
+  (from \cref{thm:weight-dL}, $w(X) \le 2^{2^{d(X) L(X)}}$).
 \end{itemize}
-As we will prove in \cref{ch:classification}, these rules carve the $2{,}862$
-$\ZFC$-valid weak orders down to $703$ under $\CH$ and $306$ under $\GCH$.
+As we will prove in \cref{ch:classification}, these rules carve the $2{,}854$
+$\ZFC$-valid weak orders down to $699$ under $\CH$ and $304$ under $\GCH$.
+Furthermore, \cref{thm:density-chi-cL} ($d(X) \le \chi(X)^{c(X) L(X)}$) imposes
+a sharp cofinality barrier on the residual $\GCH$ frontier: whenever a Hausdorff
+space satisfies $\max(c(X), L(X)) < \chi(X) < d(X)$ under $\GCH$, the exponent
+identity $\kappa^\lambda = \kappa$ for regular $\kappa > \lambda$ forces
+$\chi(X)$ to be \emph{singular} with $\mathrm{cf}(\chi(X)) \le \max(c(X), L(X))$.

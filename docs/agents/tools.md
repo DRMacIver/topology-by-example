@@ -145,6 +145,10 @@ and condition implications, enumerates their study projections with SAT, and
 emits a chunked Lean candidate-cover certificate. All lookup tables and the proof
 tree are generated together from the same payload. Balanced lookup trees and
 small `decide +kernel` checks avoid the memory cost of a monolithic kernel check.
+Branch selection gives greater weight to shorter residual clauses. Installed
+bundles check the Boolean tree in `CandidateTable`, which imports only the generic
+checker; `CandidateCoverage` connects it to the shared topology theory afterward.
+Lake can therefore begin the finite check without waiting for topology proof providers.
 Each chunk is checked by `Certificate.checkMask`, with the partial assignment at
 its root written as two numeric bit masks (coordinates fixed true, fixed false);
 clause satisfaction is proved by direct terms from `Sparse.Satisfies`'s lemmas.
@@ -164,8 +168,8 @@ and leaf semantics with independent exhaustive enumeration on small theories.
 ## Study witness certificates
 
 `tools/study_witness_certificate.py --inventory FILE.json --output FILE.lean`
-selects a recorded verified recipe with a short expanded Lean carrier type for
-each witnessed pattern,
+selects a recorded verified recipe for each witnessed pattern by the additional
+proof nodes and carrier expressions it requires, accounting for already selected facts,
 validates its operators and transitive axiom requirements, and rechecks its
 signed properties with the current canonical evaluator. Contradictory rows,
 unknown values and duplicate patterns are rejected. Recipe nodes are registered
@@ -173,7 +177,8 @@ only in a scratch content view. Output comments and optional `--manifest FILE`
 use normalized recipes.
 
 The existing conditional-proof engine reconstructs each fact with no extra
-axioms assumed. Closed intermediate lemmas are shared across witnesses, and
+axioms assumed. Closed intermediate lemmas and repeated side-condition proofs
+are shared across witnesses, and
 each final signed-property conjunction has an `assert_standard_axioms` check.
 The generated file must pass Lean before its witnesses are certified. Optional
 `--rows` also emits row equalities and existence theorems for the ordered study
@@ -183,6 +188,20 @@ below connects these bounds to the candidate cover; the standalone witness tool
 does not classify unwitnessed rows. Outputs belong under `work/`. Tests cover stale claims,
 contradictory evaluator results, invalid recipes, duplicate patterns and
 multiline recipe normalization.
+
+`tools/gen_study_bundles.py --reselect-witnesses STUDY [STUDY ...]` additionally
+compares installed recipes with fully proved named spaces in the specified
+studies, preserving the requested rows and axioms. Review affected monograph
+tables and prose before retaining new recipes: a published volume may teach a
+fixed witness basis even when other spaces realise the same profiles.
+Ordinary regeneration retains the recorded selected recipes. `--refresh-imports`
+recomputes explicit import plans after changing import discovery. Both operations
+produce unchecked sources until the Lean build and standard-axiom checks pass.
+
+Large witness tables use `Slices.NatTable`: a balanced tree whose checked summary
+proves its length, endpoint bounds and strict ordering in one traversal. Small
+tables retain direct lookup functions. Every lookup and ordering certificate is
+checked by Lean's kernel.
 
 A large inventory is rendered by the bundle as `WitnessCore`, parallel `WitnessShardNN`
 modules and an `AllWitnessRows` facade. In the shards each shared fact whose tactic

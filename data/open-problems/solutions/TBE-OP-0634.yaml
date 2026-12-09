@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0634
+resolution: proved
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0634.proved
+notes: >
+  Yes: C_p([0, 1], [0, 1]) has the Banakh property (Tkachuk, QAGT 41(2) (2023), Problem 83). The
+  proof constructs closed nowhere dense sets F_k of functions failing to oscillate by at least
+  1/3 on dyadic intervals of scale 2^(-k) and shows via a Baire-category argument on [0, 1] that
+  no sequence in C_p([0, 1], [0, 1]) escaping every F_k can converge pointwise. Literature
+  search was limited and found no published answer for the [0, 1]-valued case; not claimed as
+  new.

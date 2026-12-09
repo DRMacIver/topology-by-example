@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0747
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon (High)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0747.proved
+notes: >
+  Yes: formalizes the ZFC theorem of A. Dow and J. R. Porter, 'Cardinalities of H-closed spaces',
+  Topology Proceedings 7 (1982), 27–50, and N. A. Carlson and J. R. Porter, 'On the cardinality
+  of Hausdorff spaces and H-closed spaces', Topology and its Applications 159 (2012), 2952–2961
+  (Theorem 3.4, Proposition 2.12, Theorem 4.4, Corollary 4.6). Using an ultrafilter-based hat
+  operator built from neighborhoods and dense open sets together with a decreasing theta-base and
+  Hodel's omega_1-closing-off argument, every Hausdorff H-closed space with countable closed
+  pseudocharacter has cardinality at most continuum. Not claimed as new.

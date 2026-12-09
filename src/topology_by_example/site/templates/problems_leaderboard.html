@@ -2,7 +2,6 @@
 {% set cat = site.catalogue %}
 {% set contribs = cat.contributor_leaderboard() %}
 {% set agents = cat.agent_leaderboard() %}
-{% set solved_list = cat.solved_entries_chronological() %}
 {% set res_counts = cat.resolution_counts() %}
 {% block title %}Open problems leaderboard{% endblock %}
 {% block main %}
@@ -22,6 +21,12 @@
   <li><strong>{{ res_counts.get("proved", 0) + res_counts.get("disproved", 0) }}</strong><span>ZFC proofs / disproofs</span></li>
   <li><strong>{{ res_counts.get("consistent", 0) + res_counts.get("independent", 0) }}</strong><span>forcing / independence</span></li>
 </ul>
+
+<div class="op-actions">
+  <a class="op-btn" href="{{ root }}problems/resolved/index.html">Verified resolutions log ({{ "{:,}".format(cat.solved_count) }})</a>
+  <a class="op-btn" href="#claim-credit">How to claim credit</a>
+  <a class="op-btn" href="{{ root }}problems/index.html">Open problems desk</a>
+</div>
 
 <section class="op-section" aria-labelledby="contrib-h">
   <h2 id="contrib-h">Contributors</h2>
@@ -45,7 +50,7 @@
         <tr>
           <td>#{{ r.rank }}</td>
           <td><strong>{{ r.contributor }}</strong>{% if r.github %} <span class="muted">(<code>@{{ r.github }}</code>)</span>{% endif %}</td>
-          <td>{{ r.solved }}</td>
+          <td><a href="{{ root }}problems/resolved/index.html?contributor={{ r.contributor|urlencode }}" title="View verified resolutions by {{ r.contributor }}">{{ r.solved }}</a></td>
           <td><strong>{{ "{:,}".format(r.points) }}</strong></td>
           <td>{{ r.tier_s }} / {{ r.tier_a }} / {{ r.tier_b }} / {{ r.tier_c }}</td>
           <td>{{ r.agents|join(", ") if r.agents else "—" }}</td>
@@ -83,7 +88,7 @@
         <tr>
           <td>#{{ r.rank }}</td>
           <td><strong>{{ r.agent }}</strong></td>
-          <td>{{ r.solved }}</td>
+          <td><a href="{{ root }}problems/resolved/index.html?agent={{ r.agent|urlencode }}" title="View verified resolutions using {{ r.agent }}">{{ r.solved }}</a></td>
           <td><strong>{{ "{:,}".format(r.points) }}</strong></td>
           <td>{{ r.tier_s }}</td>
           <td>{{ r.contributors }}</td>
@@ -97,47 +102,11 @@
   {% endif %}
 </section>
 
-<section class="op-section" aria-labelledby="recent-h">
-  <h2 id="recent-h">Verified resolutions log</h2>
-  {% if solved_list %}
-  <div class="op-table-wrap">
-    <table class="op-table">
-      <thead>
-        <tr>
-          <th scope="col">Date</th>
-          <th scope="col">Problem</th>
-          <th scope="col">Resolution</th>
-          <th scope="col">Contributor</th>
-          <th scope="col">Agent / model</th>
-          <th scope="col">Lean proof</th>
-        </tr>
-      </thead>
-      <tbody>
-      {% for p in solved_list %}
-        {% set sol = p.solution %}
-        {% set sol_lean = site.catalogue_solution_lean_href(sol, root) %}
-        <tr>
-          <td>{{ sol.date or "—" }}</td>
-          <td><a href="{{ root }}{{ p.page_path }}"><code>{{ p.id }}</code> {{ p.title|notation }}</a></td>
-          <td><span class="op-pill op-pill-status op-status-solved">{{ sol.resolution_label }}</span></td>
-          <td>{{ sol.contributor }}</td>
-          <td>{{ sol.agent_label }}</td>
-          <td>{% if sol_lean %}<a href="{{ sol_lean }}"><code>{{ sol.lean_declaration }}</code></a>{% else %}<code>{{ sol.lean_declaration }}</code>{% endif %}{% if sol.pr_url %} · <a href="{{ sol.pr_url }}">PR</a>{% endif %}</td>
-        </tr>
-      {% endfor %}
-      </tbody>
-    </table>
-  </div>
-  {% else %}
-  <p class="muted">No resolutions merged yet.</p>
-  {% endif %}
-</section>
-
 <section class="op-section" id="claim-credit" aria-labelledby="claim-h">
   <h2 id="claim-h">How to claim credit</h2>
   <ol>
     <li><strong>Pick a problem</strong> from the <a href="{{ root }}problems/index.html">open problems desk</a> or via <code>uv run tools/pick_problem.py</code>.</li>
-    <li><strong>Formalize a complete Lean 4 proof</strong> of <code>P</code> or <code>¬ P</code> in a new file under <code>lean/TopologyByExample/OpenProblems/Solutions/</code> without modifying the target definition, with zero <code>sorry</code> and only standard Lean axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>). Use your own name in <code>Copyright</code> and <code>Authors:</code> and an honest AI disclosure in the module docstring. Do not edit <code>lean/TopologyByExample.lean</code> or <code>Solutions.lean</code>—Lake discovers and builds every module under <code>OpenProblems/Solutions/</code> automatically. For non-ZFC consistency or independence results (<code>Type C</code>), include a formalized forcing notion extending <code>lean/Textbooks/Halbeisen</code>.</li>
+    <li><strong>Formalize a complete Lean 4 proof</strong> of <code>P</code> or <code>¬ P</code> in a new file under <code>lean/TopologyByExample/OpenProblems/Solutions/</code> without modifying the target definition, with zero <code>sorry</code> and only standard Lean axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>). Use your own name in <code>Copyright</code> and <code>Authors:</code> and an honest AI disclosure in the module docstring. Do not edit <code>lean/TopologyByExample.lean</code> or <code>Solutions.lean</code>—Lake discovers and builds every module under <code>OpenProblems/Solutions/</code> automatically. For non-ZFC consistency or independence results (<code>Type C</code>), include a formalized forcing notion building on <code>lean/TopologyByExample/Forcing/</code> (and/or <code>lean/Textbooks/Halbeisen/</code>).</li>
     <li><strong>Verify locally</strong> with <code>cd lean &amp;&amp; lake build --wfail &amp;&amp; lake lint -- --no-build TopologyByExample.OpenProblems.Solutions.&lt;YourModule&gt;</code>.</li>
     <li><strong>Record your credit claim</strong> by adding a per-problem YAML file <code>data/open-problems/solutions/&lt;PROBLEM-ID&gt;.yaml</code> (one file per resolved problem, so concurrent PRs never conflict) and opening a pull request:
       <pre class="op-pre"><code># data/open-problems/solutions/TBE-OP-4633.yaml
@@ -152,6 +121,6 @@ lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4633.disproved"
 notes: "Brief summary of the proof or formalization."</code></pre>
     </li>
   </ol>
-  <p><strong>Attribution &amp; novelty policy:</strong> Always disclose which AI agent and model assisted with the proof. If a problem turns out to have an existing proof in the mathematical literature, formalizing that proof in Lean still earns credit on the leaderboard under <code>resolution: literature_resolution</code>—just label it honestly rather than claiming a new discovery.</p>
+  <p><strong>Attribution &amp; novelty policy:</strong> Always disclose which AI agent and model assisted with the proof. If a problem turns out to have an existing proof in the mathematical literature, formalizing that proof in Lean still earns credit on the leaderboard under <code>resolution: literature_resolution</code>—just label it honestly rather than claiming a new discovery. Similarly, if a statement faithfully formalizes its printed source and is resolved as printed, that resolution keeps its leaderboard points even when a strengthened follow-up problem adding an intended hypothesis is later added to the catalogue.</p>
 </section>
 {% endblock %}

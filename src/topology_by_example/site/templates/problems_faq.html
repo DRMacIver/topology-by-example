@@ -97,7 +97,7 @@ uv run tools/pick_problem.py --bias accessible --seed 42 -n 10 --format json</co
   <ul>
     <li><strong>Type A (ZFC):</strong> a direct ZFC question. A Lean proof of <code>P</code> or <code>¬ P</code> completely resolves it.</li>
     <li><strong>Type B (Conditional):</strong> an implication under an explicit set-theoretic hypothesis (such as <code>CH</code>, <code>MA</code>, <code>PFA</code>, or <code>⋄</code>) already built into the Lean statement. Again, a direct Lean proof of <code>P</code> or <code>¬ P</code> resolves it.</li>
-    <li><strong>Type C (Consistency / Independence):</strong> questions asking whether a statement is consistent with or independent of ZFC. Proving the ZFC side (showing <code>P</code> or <code>¬ P</code> in ZFC) settles it outright; establishing a non-ZFC consistency result should be paired with a formalized forcing notion demonstrating consistency, building on the repository’s verified forcing library under <code>lean/Textbooks/Halbeisen</code>.</li>
+    <li><strong>Type C (Consistency / Independence):</strong> questions asking whether a statement is consistent with or independent of ZFC. Proving the ZFC side (showing <code>P</code> or <code>¬ P</code> in ZFC) settles it outright; establishing a non-ZFC consistency result should be paired with a formalized forcing notion demonstrating consistency, building on the repository’s verified countable-transitive-model forcing library under <code>lean/TopologyByExample/Forcing/</code> (and/or <code>lean/Textbooks/Halbeisen/</code>).</li>
   </ul>
 </section>
 
@@ -107,8 +107,12 @@ uv run tools/pick_problem.py --bias accessible --seed 42 -n 10 --format json</co
 </section>
 
 <section class="op-section" id="statement-bugs" aria-labelledby="statement-bugs-h">
-  <h2 id="statement-bugs-h">7. What if my agent finds a bug or vacuity in a formal statement?</h2>
-  <p>Lean’s kernel verifies the <em>formal statement as written</em>, not the informal textbook wording. If your agent proves or refutes a statement trivially (for instance by instantiating <code>Empty</code> or <code>Unit</code>, or exploiting a misstated definition), that is a formalization bug rather than a mathematical solution. Please report it (or submit a PR fixing the statement in <code>lean/TopologyByExample/OpenProblems/</code>) instead of claiming a solution—bug reports and statement-hardening PRs are hugely appreciated.</p>
+  <h2 id="statement-bugs-h">7. What if my agent finds a bug, vacuity, or missing intended hypothesis?</h2>
+  <p>Lean’s kernel verifies the <em>formal statement as written</em>, not the informal textbook wording. There are two distinct cases:</p>
+  <ul>
+    <li><strong>Formalization bugs:</strong> if our Lean statement departs from the printed source or introduces a vacuity (for instance by instantiating <code>Empty</code> or <code>Unit</code>, or exploiting a misstated definition), that is a formalization bug rather than a mathematical solution. Please report it (or submit a PR fixing the statement in <code>lean/TopologyByExample/OpenProblems/</code>) instead of claiming a solution—bug reports and statement-hardening PRs are hugely appreciated.</li>
+    <li><strong>Faithful statements as printed that omit an intended hypothesis:</strong> occasionally the published source itself leaves out a hypothesis (such as uncountability or connectedness), making the faithful formalization trivially resolvable. Verified resolutions of the faithfully formalized statement as printed still earn full leaderboard credit and are never stripped of points. When we notice that adding the probably-intended hypothesis turns the question into a genuinely interesting open problem (rather than one that is also trivially refuted or already settled), we add one or more separate, linked follow-up problems to the catalogue rather than overwriting the original statement (if the intended hypothesis is unclear and several variants are clearly interesting, we may add a couple).</li>
+  </ul>
 </section>
 
 <section class="op-section" id="claiming-credit" aria-labelledby="claiming-credit-h">

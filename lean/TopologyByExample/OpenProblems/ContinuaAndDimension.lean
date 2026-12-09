@@ -371,8 +371,8 @@ def DendroidMonotoneMeanIsDendrite : Prop :=
 /-- Weak orderability of locally compact spaces with a continuous weak selection
 [pearl-2007-open-problems-ii, Ch. 17 (Gutev–Nogura), Question 3, p. 163; Type A (ZFC)]. Must
 every locally compact Hausdorff space admitting a continuous weak selection be weakly
-orderable? (The general non-locally-compact question was answered negatively by
-Hrušák–Martínez-Ruiz 2009; the locally compact case remains open.) -/
+orderable? (Hrušák and Martínez-Ruiz, Fund. Math. 203 (2009), are reported to give a separable
+locally compact counterexample.) -/
 def LocallyCompactWeakSelectionWeaklyOrderable : Prop :=
   ∀ (X : Type) [TopologicalSpace X], LocallyCompactSpace X → T2Space X →
     HasWeakSelection X → IsWeaklyOrderable X
@@ -517,9 +517,9 @@ Ch. 18 (Pol), Question 2.2, p. 282; Type A (ZFC)]. Does there exist a chainable 
 compact Hausdorff space `X` with `ind(X) < Ind(X)`? -/
 def ChainableCompactIndLtLargeInd : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    CompactSpace X ∧ T2Space X ∧
+    CompactSpace X ∧ ConnectedSpace X ∧ T2Space X ∧
     (∀ (k : ℕ) (U : Fin k → Set X), (∀ i, IsOpen (U i)) → (⋃ i, U i = univ) →
-      ∃ f : X → unitInterval, Continuous f ∧
+      ∃ f : X → unitInterval, Continuous f ∧ Surjective f ∧
         ∀ t : unitInterval, ∃ i : Fin k, f ⁻¹' {t} ⊆ U i) ∧
     ∃ n : ℕ, SmallInductiveDimLe n X ∧ ¬ LargeInductiveDimLe n X
 
@@ -596,12 +596,14 @@ def NormalUnionTwoZeroDimLargeIndTwo : Prop :=
 
 /-- Separable metric union `X = X₁ ∪ X₂` with `dim(X) > dim(X₁ × X₂) + 1`
 [pearl-2007-open-problems-ii, Ch. 57 (Chatyrko), Question 17, p. 631; Type A (ZFC)]. Does there
-exist a separable metrizable space `X = X₁ ∪ X₂` with `dim(X) > dim(X₁ × X₂) + 1`? -/
+exist a separable metrizable space `X = X₁ ∪ X₂`, with `X₁` and `X₂` nonempty, such that
+`dim(X) > dim(X₁ × X₂) + 1`? -/
 def SeparableMetricUnionDimGtProductPlusOne : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     SeparableSpace X ∧ MetrizableSpace X ∧
     ∃ (X₁ X₂ : Set X) (d : ℕ),
-      X₁ ∪ X₂ = univ ∧ CoveringDimLe d (↥X₁ × ↥X₂) ∧ ¬ CoveringDimLe (d + 1) X
+      X₁ ∪ X₂ = univ ∧ X₁.Nonempty ∧ X₂.Nonempty ∧ CoveringDimLe d (↥X₁ × ↥X₂) ∧
+        ¬ CoveringDimLe (d + 1) X
 
 /-- Oscillating power dimensions of a finite-dimensional metrizable space
 [pearl-2007-open-problems-ii, Ch. 67 (Kulesza–Levy–Matveev), Question 3, p. 728;

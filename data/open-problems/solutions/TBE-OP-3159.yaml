@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3159
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3159.proved
+notes: >
+  Yes: every first-countable Lindelof Tychonoff space whose C_p(X) is exponentially omega-
+  dominated has countable i-weight. By Arhangel'skii's cardinality bound |X| <= c, and
+  exponential omega-domination yields a countable family of continuous real functions separating
+  points. Formalizes V. V. Tkachuk, 'Exponential domination in function spaces', Comment. Math.
+  Univ. Carolin. 61 (2020), no. 3, 397-408, Theorem 3.19 / Corollary 3.20. Not claimed as new.

@@ -18,6 +18,7 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.AlexandroffPlank
 public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.BaloghSpaces
+public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CHBouquetProfiles
 public import TopologyByExample.Spaces.CWManifoldLandmarks
@@ -28,7 +29,10 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
+public import TopologyByExample.Spaces.DeletedOrdinalProperties
+public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedRadius
+public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
@@ -36,6 +40,8 @@ public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.Earring
 public import TopologyByExample.Spaces.FortissimoCardinalities
+public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
+public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.GolombSpace
 public import TopologyByExample.Spaces.HalfDisc
 public import TopologyByExample.Spaces.IndiscretePair
@@ -44,6 +50,7 @@ public import TopologyByExample.Spaces.KhalimskyLine
 public import TopologyByExample.Spaces.KhalimskySequenceInterval
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LeftRayOmegaPlusOne
+public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.MisraPart01
 public import TopologyByExample.Spaces.MisraPart02
 public import TopologyByExample.Spaces.MisraPart03
@@ -64,6 +71,7 @@ public import TopologyByExample.Spaces.SplitOriginHewittCorkscrew
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.Torus
+public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AlexandroffCountablyMetacompact
 public import TopologyByExample.Theorems.AlexandroffMetacompact
 public import TopologyByExample.Theorems.AlexandrovSpaces
@@ -169,6 +177,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TriageBatch3Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
@@ -1884,6 +1893,15 @@ example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
     WeaklyLocallyCompactSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.weaklyLocallyCompactSpace
+-- right-order-rational-unit-interval: c-space = true
+example : TopologyByExample.CSpace (Topology.WithUpper (Icc (0 : ℚ) 1)) :=
+    TopologyByExample.rightOrderRationalUnitInterval_cSpace
+-- right-order-rational-unit-interval: coherent = true
+example : TopologyByExample.CoherentSpace (Topology.WithUpper (Icc (0 : ℚ) 1)) :=
+    TopologyByExample.rightOrderRationalUnitInterval_coherentSpace
+-- right-order-rational-unit-interval: compact-open-basis = false
+example : ¬(PrespectralSpace (Topology.WithUpper (Icc (0 : ℚ) 1))) :=
+    TopologyByExample.rightOrderRationalUnitInterval_not_prespectralSpace
 -- right-order-rational-unit-interval: countable = true
 example : Countable (Topology.WithUpper (Icc (0 : ℚ) 1)) :=
     TopologyByExample.RightOrderSourceRepresentatives.rational_interval_countable

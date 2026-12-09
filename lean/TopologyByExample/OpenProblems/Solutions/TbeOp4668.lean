@@ -1,0 +1,2436 @@
+/-
+Copyright (c) 2026 Evgenii Pavlov. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Evgenii Pavlov
+-/
+module
+
+public import TopologyByExample.OpenProblems.QagtPartQ2
+
+/-!
+# TBE-OP-4668: A union of two homeomorphic images of Vitali sets can have the Baire property
+
+We disprove `QagtPartQ2.ChatyrkoNyagahakwaHomeoImagesVitaliUnionNoBaireProperty`
+(Chatyrko and Nyagahakwa, *Vitali selectors in topological groups and related semigroups of sets*,
+QAGT 33(2), Question 3.1, p. 97).
+
+## Counterexample
+
+Take `G = ℝ`, `Q = ℚ`, and `n = 0` (two homeomorphisms `id` and `f : ℝ ≃ₜ ℝ`).
+On the nonempty complete metric space `H = {f : ℝ ≃ₜ ℝ | ∃ C, ∀ x, |f x - x| ≤ C}` with metric
+`d(f, g) = sup_x |f x - g x| + sup_x |f⁻¹ x - g⁻¹ x|`, every nonempty alternating word `w` in
+`g_q(x) = x + q` (`q ∈ ℚ \ {0}`) and `h_r(x) = f(f⁻¹(x) + r)` (`r ∈ ℚ \ {0}`) and every rational
+open interval `(a, b)` defines an open dense set `U(w, a, b) = {f ∈ H | ∃ x ∈ (a, b), w_f(x) ≠ x}`
+(proved by strong induction on `|w|`, using conjugation for odd/L-starting words and a local
+piecewise-linear tent perturbation for even `R..L` words).
+
+By the Baire Category Theorem in `H`, pick `f ∈ ⋂ U(w, a, b)`. Then `M = ⋃_{w ≠ ε} Fix(w_f)` is
+meagre in `ℝ`, and on `E = ℝ \ M` the bipartite graph between `ℝ / ℚ` and `f(ℝ / ℚ)` with edge
+set `E` is a simple forest. Orienting every edge toward a chosen root in its component splits
+`E = A ∪ B` with `A` and `f⁻¹(B)` each meeting every `ℚ`-coset in at most one point. Extending them
+to Vitali `ℚ`-selectors `V₀, V₁` yields `E ⊆ V₀ ∪ f(V₁)`, so `(V₀ ∪ f(V₁))ᶜ ⊆ M` is meagre and
+`V₀ ∪ f(V₁)` has the Baire property (witnessed by `U = univ`).
+
+This formalization was generated with Gemini 4 Neon in Antigravity and submitted by
+Evgenii Pavlov. Codex prepared the submission.
+-/
+
+@[expose] public noncomputable section
+
+namespace TopologyByExample.OpenProblems.Solutions.TbeOp4668
+
+open TopologyByExample.OpenProblems TopologyByExample.OpenProblems.QagtPartQ2
+open Set Topology Filter
+
+/-! ### 1. Complete metric space of bounded-displacement homeomorphisms of `ℝ` -/
+
+/-- Homeomorphisms `f : ℝ ≃ₜ ℝ` of bounded displacement `sup_x |f x - x| < ∞`. -/
+@[ext]
+structure BddHomeo where
+  /-- The underlying homeomorphism `ℝ ≃ₜ ℝ`. -/
+  toHomeomorph : ℝ ≃ₜ ℝ
+  /-- Bounded displacement bound. -/
+  bdd : ∃ C : ℝ, ∀ x : ℝ, |toHomeomorph x - x| ≤ C
+
+instance : Inhabited BddHomeo :=
+  ⟨⟨Homeomorph.refl ℝ, ⟨0, fun x => by simp⟩⟩⟩
+
+private lemma bddHomeo_symm_bdd (f : BddHomeo) :
+    ∃ C : ℝ, ∀ x : ℝ, |f.toHomeomorph.symm x - x| ≤ C := by
+  rcases f.bdd with ⟨C, hC⟩
+  refine ⟨C, fun x => ?_⟩
+  have h := hC (f.toHomeomorph.symm x)
+  rw [f.toHomeomorph.apply_symm_apply, abs_sub_comm] at h
+  exact h
+
+private lemma bddAbove_fwd (f g : BddHomeo) :
+    BddAbove (range fun x : ℝ => |f.toHomeomorph x - g.toHomeomorph x|) := by
+  rcases f.bdd with ⟨Cf, hCf⟩
+  rcases g.bdd with ⟨Cg, hCg⟩
+  refine ⟨Cf + Cg, ?_⟩
+  rintro _ ⟨x, rfl⟩
+  calc |f.toHomeomorph x - g.toHomeomorph x|
+      = |(f.toHomeomorph x - x) + (x - g.toHomeomorph x)| := by ring_nf
+    _ ≤ |f.toHomeomorph x - x| + |x - g.toHomeomorph x| := abs_add_le _ _
+    _ = |f.toHomeomorph x - x| + |g.toHomeomorph x - x| := by rw [abs_sub_comm x]
+    _ ≤ Cf + Cg := add_le_add (hCf x) (hCg x)
+
+private lemma bddAbove_bwd (f g : BddHomeo) :
+    BddAbove (range fun x : ℝ => |f.toHomeomorph.symm x - g.toHomeomorph.symm x|) := by
+  rcases bddHomeo_symm_bdd f with ⟨Cf, hCf⟩
+  rcases bddHomeo_symm_bdd g with ⟨Cg, hCg⟩
+  refine ⟨Cf + Cg, ?_⟩
+  rintro _ ⟨x, rfl⟩
+  calc |f.toHomeomorph.symm x - g.toHomeomorph.symm x|
+      = |(f.toHomeomorph.symm x - x) + (x - g.toHomeomorph.symm x)| := by ring_nf
+    _ ≤ |f.toHomeomorph.symm x - x| + |x - g.toHomeomorph.symm x| := abs_add_le _ _
+    _ = |f.toHomeomorph.symm x - x| + |g.toHomeomorph.symm x - x| := by rw [abs_sub_comm x]
+    _ ≤ Cf + Cg := add_le_add (hCf x) (hCg x)
+
+/-- Forward uniform distance `sup_x |f x - g x|`. -/
+def distFwd (f g : BddHomeo) : ℝ :=
+  ⨆ x : ℝ, |f.toHomeomorph x - g.toHomeomorph x|
+
+/-- Backward uniform distance `sup_x |f⁻¹ x - g⁻¹ x|`. -/
+def distBwd (f g : BddHomeo) : ℝ :=
+  ⨆ x : ℝ, |f.toHomeomorph.symm x - g.toHomeomorph.symm x|
+
+private lemma le_distFwd (f g : BddHomeo) (x : ℝ) :
+    |f.toHomeomorph x - g.toHomeomorph x| ≤ distFwd f g :=
+  le_ciSup (bddAbove_fwd f g) x
+
+private lemma le_distBwd (f g : BddHomeo) (x : ℝ) :
+    |f.toHomeomorph.symm x - g.toHomeomorph.symm x| ≤ distBwd f g :=
+  le_ciSup (bddAbove_bwd f g) x
+
+private lemma distFwd_nonneg (f g : BddHomeo) : 0 ≤ distFwd f g :=
+  le_trans (abs_nonneg _) (le_distFwd f g 0)
+
+private lemma distBwd_nonneg (f g : BddHomeo) : 0 ≤ distBwd f g :=
+  le_trans (abs_nonneg _) (le_distBwd f g 0)
+
+private lemma distFwd_le_iff {f g : BddHomeo} {C : ℝ} :
+    distFwd f g ≤ C ↔ ∀ x : ℝ, |f.toHomeomorph x - g.toHomeomorph x| ≤ C := by
+  constructor
+  · intro h x; exact le_trans (le_distFwd f g x) h
+  · intro h; exact ciSup_le h
+
+private lemma distBwd_le_iff {f g : BddHomeo} {C : ℝ} :
+    distBwd f g ≤ C ↔ ∀ x : ℝ, |f.toHomeomorph.symm x - g.toHomeomorph.symm x| ≤ C := by
+  constructor
+  · intro h x; exact le_trans (le_distBwd f g x) h
+  · intro h; exact ciSup_le h
+
+private lemma distFwd_self (f : BddHomeo) : distFwd f f = 0 := by
+  apply le_antisymm _ (distFwd_nonneg f f)
+  exact ciSup_le fun x => by simp
+
+private lemma distBwd_self (f : BddHomeo) : distBwd f f = 0 := by
+  apply le_antisymm _ (distBwd_nonneg f f)
+  exact ciSup_le fun x => by simp
+
+private lemma distFwd_comm (f g : BddHomeo) : distFwd f g = distFwd g f := by
+  simp only [distFwd, abs_sub_comm]
+
+private lemma distBwd_comm (f g : BddHomeo) : distBwd f g = distBwd g f := by
+  simp only [distBwd, abs_sub_comm]
+
+private lemma distFwd_triangle (f g h : BddHomeo) :
+    distFwd f h ≤ distFwd f g + distFwd g h := by
+  refine ciSup_le fun x => ?_
+  calc |f.toHomeomorph x - h.toHomeomorph x|
+      = |(f.toHomeomorph x - g.toHomeomorph x) + (g.toHomeomorph x - h.toHomeomorph x)| := by
+        ring_nf
+    _ ≤ |f.toHomeomorph x - g.toHomeomorph x| + |g.toHomeomorph x - h.toHomeomorph x| :=
+        abs_add_le _ _
+    _ ≤ distFwd f g + distFwd g h := add_le_add (le_distFwd f g x) (le_distFwd g h x)
+
+private lemma distBwd_triangle (f g h : BddHomeo) :
+    distBwd f h ≤ distBwd f g + distBwd g h := by
+  refine ciSup_le fun x => ?_
+  calc |f.toHomeomorph.symm x - h.toHomeomorph.symm x|
+      = |(f.toHomeomorph.symm x - g.toHomeomorph.symm x) +
+          (g.toHomeomorph.symm x - h.toHomeomorph.symm x)| := by ring_nf
+    _ ≤ |f.toHomeomorph.symm x - g.toHomeomorph.symm x| +
+          |g.toHomeomorph.symm x - h.toHomeomorph.symm x| := abs_add_le _ _
+    _ ≤ distBwd f g + distBwd g h := add_le_add (le_distBwd f g x) (le_distBwd g h x)
+
+instance : MetricSpace BddHomeo where
+  dist f g := distFwd f g + distBwd f g
+  dist_self f := by simp [distFwd_self, distBwd_self]
+  dist_comm f g := by rw [distFwd_comm, distBwd_comm]
+  dist_triangle f g h := by linarith [distFwd_triangle f g h, distBwd_triangle f g h]
+  eq_of_dist_eq_zero {f g} hfg := by
+    have hf0 : distFwd f g = 0 := le_antisymm (by linarith [distBwd_nonneg f g])
+      (distFwd_nonneg f g)
+    apply BddHomeo.ext
+    apply Homeomorph.ext
+    intro x
+    have hx : |f.toHomeomorph x - g.toHomeomorph x| ≤ 0 := hf0 ▸ le_distFwd f g x
+    exact sub_eq_zero.mp (abs_nonpos_iff.mp hx)
+
+private lemma dist_bddHomeo_eq (f g : BddHomeo) :
+    dist f g = distFwd f g + distBwd f g := rfl
+
+private lemma abs_apply_sub_le_dist (f g : BddHomeo) (x : ℝ) :
+    |f.toHomeomorph x - g.toHomeomorph x| ≤ dist f g := by
+  rw [dist_bddHomeo_eq]
+  linarith [le_distFwd f g x, distBwd_nonneg f g]
+
+private lemma abs_symm_sub_le_dist (f g : BddHomeo) (x : ℝ) :
+    |f.toHomeomorph.symm x - g.toHomeomorph.symm x| ≤ dist f g := by
+  rw [dist_bddHomeo_eq]
+  linarith [le_distBwd f g x, distFwd_nonneg f g]
+
+/-- Uniform limit of a uniformly Cauchy sequence of functions `ℕ → ℝ → ℝ`. -/
+private lemma exists_uniform_limit (F : ℕ → ℝ → ℝ) (hcont : ∀ n, Continuous (F n))
+    (hcauchy : ∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N, ∀ x, |F m x - F n x| ≤ ε) :
+    ∃ L : ℝ → ℝ, Continuous L ∧ ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ x, |F n x - L x| ≤ ε := by
+  have hpt : ∀ x : ℝ, ∃ y : ℝ, Tendsto (fun n => F n x) atTop (𝓝 y) := fun x => by
+    apply cauchySeq_tendsto_of_complete
+    rw [Metric.cauchySeq_iff]
+    intro ε hε
+    obtain ⟨N, hN⟩ := hcauchy (ε / 2) (half_pos hε)
+    exact ⟨N, fun m hm n hn => by
+      rw [Real.dist_eq]
+      exact lt_of_le_of_lt (hN m hm n hn x) (half_lt_self hε)⟩
+  choose L hL using hpt
+  have hunif : ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ x, |F n x - L x| ≤ ε := fun ε hε => by
+    obtain ⟨N, hN⟩ := hcauchy ε hε
+    refine ⟨N, fun n hn x => ?_⟩
+    have hlim : Tendsto (fun m => |F n x - F m x|) atTop (𝓝 |F n x - L x|) :=
+      ((tendsto_const_nhds.sub (hL x)).abs)
+    exact le_of_tendsto hlim (eventually_atTop.mpr ⟨N, fun m hm => hN n hn m hm x⟩)
+  have hLcont : Continuous L := by
+    rw [Metric.continuous_iff]
+    intro x ε hε
+    obtain ⟨N, hN⟩ := hunif (ε / 3) (by positivity)
+    obtain ⟨δ, hδ, hFN⟩ := Metric.continuous_iff.mp (hcont N) x (ε / 3) (by positivity)
+    refine ⟨δ, hδ, fun y hy => ?_⟩
+    rw [Real.dist_eq]
+    have h1 : |L y - F N y| ≤ ε / 3 := by rw [abs_sub_comm]; exact hN N le_rfl y
+    have h2 : |F N y - F N x| < ε / 3 := by simpa [Real.dist_eq] using hFN y hy
+    have h3 : |F N x - L x| ≤ ε / 3 := hN N le_rfl x
+    have htri1 : |L y - F N x| ≤ |L y - F N y| + |F N y - F N x| := by
+      have : L y - F N x = (L y - F N y) + (F N y - F N x) := by ring
+      rw [this]; exact abs_add_le _ _
+    have htri2 : |L y - L x| ≤ |L y - F N x| + |F N x - L x| := by
+      have : L y - L x = (L y - F N x) + (F N x - L x) := by ring
+      rw [this]; exact abs_add_le _ _
+    linarith
+  exact ⟨L, hLcont, hunif⟩
+
+instance : CompleteSpace BddHomeo := by
+  refine Metric.complete_of_cauchySeq_tendsto fun u hu => ?_
+  have hcauchy_fwd : ∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N, ∀ x,
+      |(u m).toHomeomorph x - (u n).toHomeomorph x| ≤ ε := fun ε hε => by
+    obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.mp hu ε hε
+    exact ⟨N, fun m hm n hn x => le_of_lt (lt_of_le_of_lt (abs_apply_sub_le_dist (u m) (u n) x)
+      (hN m hm n hn))⟩
+  have hcauchy_bwd : ∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N, ∀ x,
+      |(u m).toHomeomorph.symm x - (u n).toHomeomorph.symm x| ≤ ε := fun ε hε => by
+    obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.mp hu ε hε
+    exact ⟨N, fun m hm n hn x => le_of_lt (lt_of_le_of_lt (abs_symm_sub_le_dist (u m) (u n) x)
+      (hN m hm n hn))⟩
+  obtain ⟨F, hFcont, hFunif⟩ :=
+    exists_uniform_limit (fun n => (u n).toHomeomorph) (fun n => (u n).toHomeomorph.continuous)
+      hcauchy_fwd
+  obtain ⟨G, hGcont, hGunif⟩ :=
+    exists_uniform_limit (fun n => (u n).toHomeomorph.symm)
+      (fun n => (u n).toHomeomorph.continuous_invFun) hcauchy_bwd
+  have hFG : ∀ x, F (G x) = x := fun x => by
+    apply eq_of_forall_dist_le
+    intro ε hε
+    rw [Real.dist_eq]
+    obtain ⟨δ, hδ, hFc⟩ := Metric.continuous_iff.mp hFcont (G x) (ε / 2) (half_pos hε)
+    obtain ⟨N₁, hN₁⟩ := hFunif (ε / 2) (half_pos hε)
+    obtain ⟨N₂, hN₂⟩ := hGunif (δ / 2) (half_pos hδ)
+    let N := max N₁ N₂
+    have h1 : |F (G x) - F ((u N).toHomeomorph.symm x)| < ε / 2 := by
+      have hlt : dist ((u N).toHomeomorph.symm x) (G x) < δ := by
+        rw [Real.dist_eq]
+        exact lt_of_le_of_lt (hN₂ N (le_max_right _ _) x) (half_lt_self hδ)
+      rw [abs_sub_comm]
+      simpa [Real.dist_eq] using hFc ((u N).toHomeomorph.symm x) hlt
+    have h2 : |F ((u N).toHomeomorph.symm x) - x| ≤ ε / 2 := by
+      rw [abs_sub_comm]
+      have h := hN₁ N (le_max_left _ _) ((u N).toHomeomorph.symm x)
+      rwa [(u N).toHomeomorph.apply_symm_apply] at h
+    have htri : |F (G x) - x| ≤ |F (G x) - F ((u N).toHomeomorph.symm x)| +
+        |F ((u N).toHomeomorph.symm x) - x| := by
+      have : F (G x) - x = (F (G x) - F ((u N).toHomeomorph.symm x)) +
+          (F ((u N).toHomeomorph.symm x) - x) := by ring
+      rw [this]; exact abs_add_le _ _
+    linarith
+  have hGF : ∀ x, G (F x) = x := fun x => by
+    apply eq_of_forall_dist_le
+    intro ε hε
+    rw [Real.dist_eq]
+    obtain ⟨δ, hδ, hGc⟩ := Metric.continuous_iff.mp hGcont (F x) (ε / 2) (half_pos hε)
+    obtain ⟨N₁, hN₁⟩ := hGunif (ε / 2) (half_pos hε)
+    obtain ⟨N₂, hN₂⟩ := hFunif (δ / 2) (half_pos hδ)
+    let N := max N₁ N₂
+    have h1 : |G (F x) - G ((u N).toHomeomorph x)| < ε / 2 := by
+      have hlt : dist ((u N).toHomeomorph x) (F x) < δ := by
+        rw [Real.dist_eq]
+        exact lt_of_le_of_lt (hN₂ N (le_max_right _ _) x) (half_lt_self hδ)
+      rw [abs_sub_comm]
+      simpa [Real.dist_eq] using hGc ((u N).toHomeomorph x) hlt
+    have h2 : |G ((u N).toHomeomorph x) - x| ≤ ε / 2 := by
+      rw [abs_sub_comm]
+      have h := hN₁ N (le_max_left _ _) ((u N).toHomeomorph x)
+      rwa [(u N).toHomeomorph.symm_apply_apply] at h
+    have htri : |G (F x) - x| ≤ |G (F x) - G ((u N).toHomeomorph x)| +
+        |G ((u N).toHomeomorph x) - x| := by
+      have : G (F x) - x = (G (F x) - G ((u N).toHomeomorph x)) +
+          (G ((u N).toHomeomorph x) - x) := by ring
+      rw [this]; exact abs_add_le _ _
+    linarith
+  have hFbdd : ∃ C : ℝ, ∀ x : ℝ, |F x - x| ≤ C := by
+    obtain ⟨N, hN⟩ := hFunif 1 zero_lt_one
+    rcases (u N).bdd with ⟨C, hC⟩
+    refine ⟨C + 1, fun x => ?_⟩
+    calc |F x - x|
+        = |(F x - (u N).toHomeomorph x) + ((u N).toHomeomorph x - x)| := by ring_nf
+      _ ≤ |F x - (u N).toHomeomorph x| + |(u N).toHomeomorph x - x| := abs_add_le _ _
+      _ = |(u N).toHomeomorph x - F x| + |(u N).toHomeomorph x - x| := by rw [abs_sub_comm (F x)]
+      _ ≤ 1 + C := add_le_add (hN N le_rfl x) (hC x)
+      _ = C + 1 := add_comm _ _
+  let lim : BddHomeo := ⟨⟨⟨F, G, hGF, hFG⟩, hFcont, hGcont⟩, hFbdd⟩
+  refine ⟨lim, Metric.tendsto_atTop.mpr fun ε hε => ?_⟩
+  obtain ⟨N₁, hN₁⟩ := hFunif (ε / 4) (by positivity)
+  obtain ⟨N₂, hN₂⟩ := hGunif (ε / 4) (by positivity)
+  refine ⟨max N₁ N₂, fun n hn => ?_⟩
+  rw [dist_bddHomeo_eq]
+  have h1 : distFwd (u n) lim ≤ ε / 4 :=
+    distFwd_le_iff.mpr (hN₁ n (le_of_max_le_left hn))
+  have h2 : distBwd (u n) lim ≤ ε / 4 :=
+    distBwd_le_iff.mpr (hN₂ n (le_of_max_le_right hn))
+  linarith
+
+/-! ### 2. Alternating words and joint continuity of evaluation -/
+
+/-- The two sides of an alternating word (`L` for `x ↦ x + q`, `R` for `x ↦ f(f⁻¹(x) + r)`). -/
+inductive Side where
+  | L
+  | R
+  deriving DecidableEq
+
+/-- A nonzero rational number. -/
+abbrev Qnz := {q : ℚ // q ≠ 0}
+
+/-- One step of an alternating word. -/
+abbrev Step := Side × Qnz
+
+/-- Adjacent steps in `w` have opposite `Side`s. -/
+def IsAltChain : List Step → Prop
+  | [] => True
+  | [_] => True
+  | a :: b :: rest => a.1 ≠ b.1 ∧ IsAltChain (b :: rest)
+
+/-- A nonempty alternating word in `L` and `R`. -/
+def IsAltWord (w : List Step) : Prop :=
+  w ≠ [] ∧ IsAltChain w
+
+private lemma isAltChain_append_iff {l₁ l₂ : List Step} :
+    IsAltChain (l₁ ++ l₂) ↔
+      IsAltChain l₁ ∧ IsAltChain l₂ ∧
+        ∀ a b, l₁.getLast? = some a → l₂.head? = some b → a.1 ≠ b.1 := by
+  induction l₁ with
+  | nil => simp [IsAltChain]
+  | cons x xs ih =>
+    cases xs with
+    | nil =>
+      cases l₂ with
+      | nil => simp [IsAltChain]
+      | cons y ys => simp [IsAltChain]; tauto
+    | cons x' xs' =>
+      simp only [List.cons_append, IsAltChain, List.getLast?_cons_cons]
+      rw [← List.cons_append, ih]
+      tauto
+
+private lemma isAltChain_parity : ∀ (l : List Step), IsAltChain l →
+    ∀ a b, l.head? = some a → l.getLast? = some b →
+      (Even l.length → a.1 ≠ b.1) ∧ (Odd l.length → a.1 = b.1) := by
+  intro l
+  induction l with
+  | nil => intro _ _ _ h; simp at h
+  | cons x xs ih =>
+    intro hcl a b ha hb
+    simp only [List.head?_cons, Option.some.injEq] at ha; subst ha
+    cases xs with
+    | nil =>
+      simp only [List.getLast?_singleton, Option.some.injEq] at hb; subst hb
+      exact ⟨fun h => by simp at h, fun _ => rfl⟩
+    | cons y ys =>
+      have hxy : x.1 ≠ y.1 := hcl.1
+      have ih' := ih hcl.2 y b rfl (by simpa [List.getLast?_cons_cons] using hb)
+      constructor
+      · intro hev
+        have hodd : Odd (y :: ys).length := by
+          rcases hev with ⟨k, hk⟩
+          simp only [List.length_cons] at hk ⊢
+          exact ⟨k - 1, by omega⟩
+        have := ih'.2 hodd
+        rwa [← this]
+      · intro hodd
+        have hev : Even (y :: ys).length := by
+          rcases hodd with ⟨k, hk⟩
+          simp only [List.length_cons] at hk ⊢
+          exact ⟨k, by omega⟩
+        have hne := ih'.1 hev
+        cases h1 : x.1 <;> cases h2 : y.1 <;> cases h3 : b.1 <;> simp_all
+
+private lemma countable_side : Countable Side := by
+  have hinj : Function.Injective (fun s : Side => match s with | .L => false | .R => true) := by
+    intro a b h; cases a <;> cases b <;> simp_all
+  exact Function.Injective.countable hinj
+
+private lemma countable_step : Countable Step := by
+  have : Countable Side := countable_side
+  infer_instance
+
+/-- Action of a single step on `ℝ` for `f : BddHomeo`. -/
+def evalStep (f : BddHomeo) : Step → ℝ ≃ₜ ℝ
+  | (.L, q) => Homeomorph.addRight (q.val : ℝ)
+  | (.R, r) => f.toHomeomorph.symm.trans ((Homeomorph.addRight (r.val : ℝ)).trans f.toHomeomorph)
+
+/-- Action of a word (applied right-to-left) on `ℝ`. -/
+def evalWord (f : BddHomeo) : List Step → ℝ ≃ₜ ℝ
+  | [] => Homeomorph.refl ℝ
+  | s :: ws => (evalWord f ws).trans (evalStep f s)
+
+@[simp]
+private lemma evalWord_nil (f : BddHomeo) (x : ℝ) : evalWord f [] x = x := rfl
+
+@[simp]
+private lemma evalWord_cons (f : BddHomeo) (s : Step) (ws : List Step) (x : ℝ) :
+    evalWord f (s :: ws) x = evalStep f s (evalWord f ws x) := rfl
+
+private lemma evalWord_append (f : BddHomeo) (w₁ w₂ : List Step) (x : ℝ) :
+    evalWord f (w₁ ++ w₂) x = evalWord f w₁ (evalWord f w₂ x) := by
+  induction w₁ with
+  | nil => rfl
+  | cons s ws ih => simp [evalWord_cons, ih]
+
+private lemma continuous_bddHomeo_eval :
+    Continuous (fun p : BddHomeo × ℝ => p.1.toHomeomorph p.2) := by
+  rw [Metric.continuous_iff]
+  rintro ⟨f, x⟩ ε hε
+  obtain ⟨δ, hδ, hfc⟩ := Metric.continuous_iff.mp f.toHomeomorph.continuous x (ε / 2) (half_pos hε)
+  refine ⟨min δ (ε / 2), lt_min hδ (half_pos hε), ?_⟩
+  rintro ⟨g, y⟩ hgy
+  rw [Prod.dist_eq, max_lt_iff] at hgy
+  have h1 : |g.toHomeomorph y - f.toHomeomorph y| < ε / 2 :=
+    lt_of_le_of_lt (abs_apply_sub_le_dist g f y) (lt_of_lt_of_le hgy.1 (min_le_right _ _))
+  have h2 : |f.toHomeomorph y - f.toHomeomorph x| < ε / 2 := by
+    simpa [Real.dist_eq] using hfc y (lt_of_lt_of_le hgy.2 (min_le_left _ _))
+  rw [Real.dist_eq]
+  calc |g.toHomeomorph y - f.toHomeomorph x|
+      = |(g.toHomeomorph y - f.toHomeomorph y) + (f.toHomeomorph y - f.toHomeomorph x)| := by
+        ring_nf
+    _ ≤ |g.toHomeomorph y - f.toHomeomorph y| + |f.toHomeomorph y - f.toHomeomorph x| :=
+        abs_add_le _ _
+    _ < ε / 2 + ε / 2 := add_lt_add h1 h2
+    _ = ε := add_halves ε
+
+private lemma continuous_bddHomeo_symm_eval :
+    Continuous (fun p : BddHomeo × ℝ => p.1.toHomeomorph.symm p.2) := by
+  rw [Metric.continuous_iff]
+  rintro ⟨f, x⟩ ε hε
+  obtain ⟨δ, hδ, hfc⟩ :=
+    Metric.continuous_iff.mp f.toHomeomorph.continuous_invFun x (ε / 2) (half_pos hε)
+  refine ⟨min δ (ε / 2), lt_min hδ (half_pos hε), ?_⟩
+  rintro ⟨g, y⟩ hgy
+  rw [Prod.dist_eq, max_lt_iff] at hgy
+  have h1 : |g.toHomeomorph.symm y - f.toHomeomorph.symm y| < ε / 2 :=
+    lt_of_le_of_lt (abs_symm_sub_le_dist g f y) (lt_of_lt_of_le hgy.1 (min_le_right _ _))
+  have h2 : |f.toHomeomorph.symm y - f.toHomeomorph.symm x| < ε / 2 := by
+    simpa [Real.dist_eq] using hfc y (lt_of_lt_of_le hgy.2 (min_le_left _ _))
+  rw [Real.dist_eq]
+  calc |g.toHomeomorph.symm y - f.toHomeomorph.symm x|
+      = |(g.toHomeomorph.symm y - f.toHomeomorph.symm y) +
+          (f.toHomeomorph.symm y - f.toHomeomorph.symm x)| := by ring_nf
+    _ ≤ |g.toHomeomorph.symm y - f.toHomeomorph.symm y| +
+          |f.toHomeomorph.symm y - f.toHomeomorph.symm x| := abs_add_le _ _
+    _ < ε / 2 + ε / 2 := add_lt_add h1 h2
+    _ = ε := add_halves ε
+
+private lemma continuous_evalStep (s : Step) :
+    Continuous (fun p : BddHomeo × ℝ => evalStep p.1 s p.2) := by
+  rcases s with ⟨side, q⟩
+  cases side with
+  | L => exact continuous_snd.add continuous_const
+  | R =>
+    have h1 : Continuous (fun p : BddHomeo × ℝ => p.1.toHomeomorph.symm p.2 + (q.val : ℝ)) :=
+      continuous_bddHomeo_symm_eval.add continuous_const
+    exact continuous_bddHomeo_eval.comp (continuous_fst.prodMk h1)
+
+private lemma continuous_evalWord (w : List Step) :
+    Continuous (fun p : BddHomeo × ℝ => evalWord p.1 w p.2) := by
+  induction w with
+  | nil => exact continuous_snd
+  | cons s ws ih =>
+    exact (continuous_evalStep s).comp (continuous_fst.prodMk ih)
+
+/-! ### 3. Local piecewise-linear tent perturbation -/
+
+/-- Piecewise-linear tent homeomorphism moving `z` to `z + η` and fixing `ℝ \ (z - δ, z + δ)`. -/
+private def tentFwd (z δ η : ℝ) (t : ℝ) : ℝ :=
+  if t ≤ z - δ then t
+  else if t ≤ z then (z - δ) + ((δ + η) / δ) * (t - (z - δ))
+  else if t ≤ z + δ then (z + η) + ((δ - η) / δ) * (t - z)
+  else t
+
+private def tentBwd (z δ η : ℝ) (t : ℝ) : ℝ :=
+  if t ≤ z - δ then t
+  else if t ≤ z + η then (z - δ) + (δ / (δ + η)) * (t - (z - δ))
+  else if t ≤ z + δ then z + (δ / (δ - η)) * (t - (z + η))
+  else t
+
+private lemma tentFwd_bwd {z δ η : ℝ} (hδ : 0 < δ) (hη0 : 0 < η) (hηδ : η < δ) (t : ℝ) :
+    tentFwd z δ η (tentBwd z δ η t) = t := by
+  have h1 : 0 < δ + η := by linarith
+  have h2 : 0 < δ - η := by linarith
+  dsimp only [tentBwd]
+  split_ifs with hA hB hC
+  · dsimp only [tentFwd]; simp [hA]
+  · dsimp only [tentFwd]
+    have hgt : ¬ (z - δ) + δ / (δ + η) * (t - (z - δ)) ≤ z - δ := by
+      have : 0 < δ / (δ + η) * (t - (z - δ)) := mul_pos (by positivity) (by linarith)
+      linarith
+    have hle : (z - δ) + δ / (δ + η) * (t - (z - δ)) ≤ z := by
+      have : δ / (δ + η) * (t - (z - δ)) ≤ δ := by
+        rw [div_mul_eq_mul_div, div_le_iff₀ h1]
+        nlinarith
+      linarith
+    simp only [hgt, hle, ↓reduceIte]
+    field_simp; ring
+  · dsimp only [tentFwd]
+    have hgt1 : ¬ z + δ / (δ - η) * (t - (z + η)) ≤ z - δ := by
+      have : 0 < δ / (δ - η) * (t - (z + η)) := mul_pos (by positivity) (by linarith)
+      linarith
+    have hgt2 : ¬ z + δ / (δ - η) * (t - (z + η)) ≤ z := by
+      have : 0 < δ / (δ - η) * (t - (z + η)) := mul_pos (by positivity) (by linarith)
+      linarith
+    have hle : z + δ / (δ - η) * (t - (z + η)) ≤ z + δ := by
+      have : δ / (δ - η) * (t - (z + η)) ≤ δ := by
+        rw [div_mul_eq_mul_div, div_le_iff₀ h2]
+        nlinarith
+      linarith
+    simp only [hgt1, hgt2, hle, ↓reduceIte]
+    field_simp; ring
+  · dsimp only [tentFwd]
+    have h1' : ¬ t ≤ z - δ := by linarith
+    have h2' : ¬ t ≤ z := by linarith
+    simp only [h1', h2', hC, ↓reduceIte]
+
+private lemma tentBwd_fwd {z δ η : ℝ} (hδ : 0 < δ) (hη0 : 0 < η) (hηδ : η < δ) (t : ℝ) :
+    tentBwd z δ η (tentFwd z δ η t) = t := by
+  have h1 : 0 < δ + η := by linarith
+  have h2 : 0 < δ - η := by linarith
+  dsimp only [tentFwd]
+  split_ifs with hA hB hC
+  · dsimp only [tentBwd]; simp [hA]
+  · dsimp only [tentBwd]
+    have hgt : ¬ (z - δ) + (δ + η) / δ * (t - (z - δ)) ≤ z - δ := by
+      have : 0 < (δ + η) / δ * (t - (z - δ)) := mul_pos (by positivity) (by linarith)
+      linarith
+    have hle : (z - δ) + (δ + η) / δ * (t - (z - δ)) ≤ z + η := by
+      have : (δ + η) / δ * (t - (z - δ)) ≤ δ + η := by
+        rw [div_mul_eq_mul_div, div_le_iff₀ hδ]
+        nlinarith
+      linarith
+    simp only [hgt, hle, ↓reduceIte]
+    field_simp; ring
+  · dsimp only [tentBwd]
+    have hgt1 : ¬ (z + η) + (δ - η) / δ * (t - z) ≤ z - δ := by
+      have : 0 < (δ - η) / δ * (t - z) := mul_pos (by positivity) (by linarith)
+      linarith
+    have hgt2 : ¬ (z + η) + (δ - η) / δ * (t - z) ≤ z + η := by
+      have : 0 < (δ - η) / δ * (t - z) := mul_pos (by positivity) (by linarith)
+      linarith
+    have hle : (z + η) + (δ - η) / δ * (t - z) ≤ z + δ := by
+      have : (δ - η) / δ * (t - z) ≤ δ - η := by
+        rw [div_mul_eq_mul_div, div_le_iff₀ hδ]
+        nlinarith
+      linarith
+    simp only [hgt1, hgt2, hle, ↓reduceIte]
+    field_simp; ring
+  · dsimp only [tentBwd]
+    have h1' : ¬ t ≤ z - δ := by linarith
+    have h2' : ¬ t ≤ z + η := by linarith
+    simp only [h1', h2', hC, ↓reduceIte]
+
+private lemma continuous_tentFwd {z δ η : ℝ} (hδ : 0 < δ) : Continuous (tentFwd z δ η) := by
+  have hc1 : Continuous (fun t : ℝ => (z - δ) + ((δ + η) / δ) * (t - (z - δ))) := by fun_prop
+  have hc2 : Continuous (fun t : ℝ => (z + η) + ((δ - η) / δ) * (t - z)) := by fun_prop
+  have hpart1 : Continuous (fun t : ℝ =>
+      if t ≤ z + δ then (z + η) + ((δ - η) / δ) * (t - z) else t) := by
+    refine Continuous.if_le hc2 continuous_id continuous_id continuous_const fun t ht => ?_
+    rw [ht]; field_simp; ring
+  have hpart2 : Continuous (fun t : ℝ =>
+      if t ≤ z then (z - δ) + ((δ + η) / δ) * (t - (z - δ))
+      else if t ≤ z + δ then (z + η) + ((δ - η) / δ) * (t - z) else t) := by
+    refine Continuous.if_le hc1 hpart1 continuous_id continuous_const fun t ht => ?_
+    have hle : z ≤ z + δ := by linarith
+    rw [ht]; simp only [hle, ↓reduceIte]; field_simp; ring
+  refine Continuous.if_le continuous_id hpart2 continuous_id continuous_const fun t ht => ?_
+  have hle : z - δ ≤ z := by linarith
+  rw [ht]; simp only [hle, ↓reduceIte]; ring
+
+private lemma continuous_tentBwd {z δ η : ℝ} (hδ : 0 < δ) (hη0 : 0 < η) (hηδ : η < δ) :
+    Continuous (tentBwd z δ η) := by
+  have h1 : 0 < δ + η := by linarith
+  have h2 : 0 < δ - η := by linarith
+  have hc1 : Continuous (fun t : ℝ => (z - δ) + (δ / (δ + η)) * (t - (z - δ))) := by fun_prop
+  have hc2 : Continuous (fun t : ℝ => z + (δ / (δ - η)) * (t - (z + η))) := by fun_prop
+  have hpart1 : Continuous (fun t : ℝ =>
+      if t ≤ z + δ then z + (δ / (δ - η)) * (t - (z + η)) else t) := by
+    refine Continuous.if_le hc2 continuous_id continuous_id continuous_const fun t ht => ?_
+    rw [ht]; field_simp; ring
+  have hpart2 : Continuous (fun t : ℝ =>
+      if t ≤ z + η then (z - δ) + (δ / (δ + η)) * (t - (z - δ))
+      else if t ≤ z + δ then z + (δ / (δ - η)) * (t - (z + η)) else t) := by
+    refine Continuous.if_le hc1 hpart1 continuous_id continuous_const fun t ht => ?_
+    have hle : z + η ≤ z + δ := by linarith
+    rw [ht]; simp only [hle, ↓reduceIte]; field_simp; ring
+  refine Continuous.if_le continuous_id hpart2 continuous_id continuous_const fun t ht => ?_
+  have hle : z - δ ≤ z + η := by linarith
+  rw [ht]; simp only [hle, ↓reduceIte]; ring
+
+private def tentHomeo {z δ η : ℝ} (hδ : 0 < δ) (hη0 : 0 < η) (hηδ : η < δ) : ℝ ≃ₜ ℝ where
+  toFun := tentFwd z δ η
+  invFun := tentBwd z δ η
+  left_inv := tentBwd_fwd hδ hη0 hηδ
+  right_inv := tentFwd_bwd hδ hη0 hηδ
+  continuous_toFun := continuous_tentFwd hδ
+  continuous_invFun := continuous_tentBwd hδ hη0 hηδ
+
+private lemma tentFwd_eq_self {z δ η t : ℝ} (h : |t - z| ≥ δ) : tentFwd z δ η t = t := by
+  dsimp only [tentFwd]
+  rcases le_or_gt t (z - δ) with hle | hgt
+  · simp [hle]
+  · have hge : t ≥ z + δ := by
+      rcases le_abs.mp h with h1 | h2 <;> linarith
+    have hgt1 : ¬ t ≤ z - δ := not_le.mpr hgt
+    have hgt2 : ¬ t ≤ z := by linarith
+    rcases eq_or_lt_of_le hge with rfl | hgt3
+    · simp only [hgt1, hgt2, le_rfl, ↓reduceIte]
+      have hδpos : δ ≠ 0 := by linarith
+      field_simp; ring
+    · have hgt3' : ¬ t ≤ z + δ := by linarith
+      simp only [hgt1, hgt2, hgt3', ↓reduceIte]
+
+private lemma tentBwd_eq_self {z δ η t : ℝ} (hδ : 0 < δ) (hη0 : 0 < η) (hηδ : η < δ)
+    (h : |t - z| ≥ δ) : tentBwd z δ η t = t := by
+  have hf := tentFwd_eq_self (z := z) (δ := δ) (η := η) h
+  have := tentBwd_fwd (z := z) hδ hη0 hηδ t
+  rwa [hf] at this
+
+private lemma tentFwd_at_center {z δ η : ℝ} (hδ : 0 < δ) : tentFwd z δ η z = z + η := by
+  dsimp only [tentFwd]
+  have h1 : ¬ z ≤ z - δ := by linarith
+  simp only [h1, le_rfl, ↓reduceIte]
+  field_simp; ring
+
+private lemma tentFwd_mem_ball {z δ η t : ℝ} (hδ : 0 < δ) (hη0 : 0 < η) (hηδ : η < δ)
+    (ht : |t - z| ≤ δ) : |tentFwd z δ η t - z| ≤ δ := by
+  rw [abs_le] at ht ⊢
+  dsimp only [tentFwd]
+  split_ifs with hA hB hC
+  · constructor <;> linarith
+  · have h1 : 0 ≤ (δ + η) / δ * (t - (z - δ)) := mul_nonneg (by positivity) (by linarith)
+    have h2 : (δ + η) / δ * (t - (z - δ)) ≤ δ + η := by
+      rw [div_mul_eq_mul_div, div_le_iff₀ hδ]; nlinarith
+    constructor <;> linarith
+  · have h1 : 0 ≤ (δ - η) / δ * (t - z) := mul_nonneg (by positivity) (by linarith)
+    have h2 : (δ - η) / δ * (t - z) ≤ δ - η := by
+      rw [div_mul_eq_mul_div, div_le_iff₀ hδ]; nlinarith
+    constructor <;> linarith
+  · constructor <;> linarith
+
+private lemma tentBwd_disp {z δ η t : ℝ} (hδ : 0 < δ) (hη0 : 0 < η) (hηδ : η < δ) :
+    |tentBwd z δ η t - t| ≤ η := by
+  have h1 : 0 < δ + η := by linarith
+  have h2 : 0 < δ - η := by linarith
+  dsimp only [tentBwd]
+  split_ifs with hA hB hC
+  · simp [hη0.le]
+  · rw [abs_le]
+    have hdiff : (z - δ) + δ / (δ + η) * (t - (z - δ)) - t =
+        -(η / (δ + η)) * (t - (z - δ)) := by field_simp; ring
+    rw [hdiff]
+    have hlo : 0 ≤ η / (δ + η) * (t - (z - δ)) := mul_nonneg (by positivity) (by linarith)
+    have hhi : η / (δ + η) * (t - (z - δ)) ≤ η := by
+      rw [div_mul_eq_mul_div, div_le_iff₀ h1]; nlinarith
+    constructor <;> linarith
+  · rw [abs_le]
+    have hdiff : z + δ / (δ - η) * (t - (z + η)) - t =
+        -(η / (δ - η)) * ((z + δ) - t) := by field_simp; ring
+    rw [hdiff]
+    have hlo : 0 ≤ η / (δ - η) * ((z + δ) - t) := mul_nonneg (by positivity) (by linarith)
+    have hhi : η / (δ - η) * ((z + δ) - t) ≤ η := by
+      rw [div_mul_eq_mul_div, div_le_iff₀ h2]; nlinarith
+    constructor <;> linarith
+  · simp [hη0.le]
+
+/-- Perturbed homeomorphism `f ∘ φ` in `BddHomeo`. -/
+private def perturbBdd (f : BddHomeo) (z : ℝ) {δ η : ℝ} (hδ : 0 < δ) (hη0 : 0 < η)
+    (hηδ : η < δ) : BddHomeo where
+  toHomeomorph := (tentHomeo (z := z) hδ hη0 hηδ).trans f.toHomeomorph
+  bdd := by
+    rcases f.bdd with ⟨C, hC⟩
+    refine ⟨C + 2 * δ, fun t => ?_⟩
+    change |f.toHomeomorph (tentFwd z δ η t) - t| ≤ C + 2 * δ
+    by_cases ht : |t - z| ≤ δ
+    · have hft : |tentFwd z δ η t - z| ≤ δ := tentFwd_mem_ball hδ hη0 hηδ ht
+      have hdiff : |tentFwd z δ η t - t| ≤ 2 * δ := by
+        calc |tentFwd z δ η t - t|
+            = |(tentFwd z δ η t - z) + (z - t)| := by ring_nf
+          _ ≤ |tentFwd z δ η t - z| + |z - t| := abs_add_le _ _
+          _ = |tentFwd z δ η t - z| + |t - z| := by rw [abs_sub_comm z]
+          _ ≤ δ + δ := add_le_add hft ht
+          _ = 2 * δ := by ring
+      calc |f.toHomeomorph (tentFwd z δ η t) - t|
+          = |(f.toHomeomorph (tentFwd z δ η t) - tentFwd z δ η t) + (tentFwd z δ η t - t)| := by
+            ring_nf
+        _ ≤ |f.toHomeomorph (tentFwd z δ η t) - tentFwd z δ η t| + |tentFwd z δ η t - t| :=
+            abs_add_le _ _
+        _ ≤ C + 2 * δ := add_le_add (hC _) hdiff
+    · rw [tentFwd_eq_self (le_of_not_ge ht)]
+      linarith [hC t]
+
+private lemma dist_perturbBdd_lt (f : BddHomeo) (z : ℝ) {δ η ε : ℝ}
+    (hδ : 0 < δ) (hη0 : 0 < η) (hηδ : η < δ) (hε : 0 < ε)
+    (hfcont : ∀ s, |s - z| ≤ δ → |f.toHomeomorph s - f.toHomeomorph z| < ε / 4)
+    (hηε : η < ε / 4) :
+    dist (perturbBdd f z hδ hη0 hηδ) f < ε := by
+  rw [dist_bddHomeo_eq]
+  have hfwd : distFwd (perturbBdd f z hδ hη0 hηδ) f ≤ ε / 2 := by
+    rw [distFwd_le_iff]
+    intro t
+    change |f.toHomeomorph (tentFwd z δ η t) - f.toHomeomorph t| ≤ ε / 2
+    by_cases ht : |t - z| ≤ δ
+    · have h1 := hfcont (tentFwd z δ η t) (tentFwd_mem_ball hδ hη0 hηδ ht)
+      have h2 := hfcont t ht
+      calc |f.toHomeomorph (tentFwd z δ η t) - f.toHomeomorph t|
+          = |(f.toHomeomorph (tentFwd z δ η t) - f.toHomeomorph z) +
+              (f.toHomeomorph z - f.toHomeomorph t)| := by ring_nf
+        _ ≤ |f.toHomeomorph (tentFwd z δ η t) - f.toHomeomorph z| +
+              |f.toHomeomorph z - f.toHomeomorph t| := abs_add_le _ _
+        _ = |f.toHomeomorph (tentFwd z δ η t) - f.toHomeomorph z| +
+              |f.toHomeomorph t - f.toHomeomorph z| := by rw [abs_sub_comm (f.toHomeomorph z)]
+        _ ≤ ε / 4 + ε / 4 := by linarith
+        _ = ε / 2 := by ring
+    · rw [tentFwd_eq_self (le_of_not_ge ht), sub_self, abs_zero]
+      positivity
+  have hbwd : distBwd (perturbBdd f z hδ hη0 hηδ) f ≤ η := by
+    rw [distBwd_le_iff]
+    intro y
+    change |tentBwd z δ η (f.toHomeomorph.symm y) - f.toHomeomorph.symm y| ≤ η
+    exact tentBwd_disp hδ hη0 hηδ
+  linarith
+
+/-! ### 4. Openness and density of `U(w, a, b)` by strong induction on `|w|` -/
+
+/-- Rational open interval parameters `a < b`. -/
+abbrev RatInt := {p : ℚ × ℚ // p.1 < p.2}
+
+/-- The set of `f ∈ BddHomeo` for which `w_f` does not fix `(a, b)` pointwise. -/
+private def openSetU (w : List Step) (I : RatInt) : Set BddHomeo :=
+  {f | ∃ x ∈ Ioo (I.val.1 : ℝ) (I.val.2 : ℝ), evalWord f w x ≠ x}
+
+private lemma isOpen_openSetU (w : List Step) (I : RatInt) : IsOpen (openSetU w I) := by
+  have heq : openSetU w I = ⋃ x ∈ Ioo (I.val.1 : ℝ) (I.val.2 : ℝ),
+      {f : BddHomeo | evalWord f w x ≠ x} := by ext f; simp [openSetU]
+  rw [heq]
+  refine isOpen_biUnion fun x _ => ?_
+  have hcont : Continuous (fun f : BddHomeo => evalWord f w x) :=
+    (continuous_evalWord w).comp (continuous_id.prodMk continuous_const)
+  exact isOpen_ne_fun hcont continuous_const
+
+/-- If `f` avoids fixing any rational interval under `w`, then `Fix(w_f)` is closed and nowhere
+dense. -/
+private lemma isNowhereDense_fix_of_forall_ratInt (f : BddHomeo) (w : List Step)
+    (h : ∀ I : RatInt, f ∈ openSetU w I) :
+    IsNowhereDense {x : ℝ | evalWord f w x = x} := by
+  have hcl : IsClosed {x : ℝ | evalWord f w x = x} :=
+    isClosed_eq (evalWord f w).continuous continuous_id
+  rw [IsNowhereDense, hcl.closure_eq]
+  by_contra hne
+  obtain ⟨x, hx⟩ := Set.ne_empty_iff_nonempty.mp hne
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp isOpen_interior x hx
+  obtain ⟨a, ha1, ha2⟩ := exists_rat_btwn (by linarith : x - ε < x)
+  obtain ⟨b, hb1, hb2⟩ := exists_rat_btwn (by linarith : x < x + ε)
+  have hab : a < b := by exact_mod_cast lt_trans ha2 hb1
+  obtain ⟨y, hyI, hyne⟩ := h ⟨(a, b), hab⟩
+  have hyball : y ∈ Metric.ball x ε := by
+    rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+    exact ⟨by linarith [hyI.1], by linarith [hyI.2]⟩
+  exact hyne (interior_subset (hball hyball))
+
+private lemma exists_ratInt_subset_open {U : Set ℝ} (hUo : IsOpen U) (hne : U.Nonempty) :
+    ∃ I : RatInt, Ioo (I.val.1 : ℝ) (I.val.2 : ℝ) ⊆ U := by
+  obtain ⟨x, hx⟩ := hne
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hUo x hx
+  obtain ⟨a, ha1, ha2⟩ := exists_rat_btwn (by linarith : x - ε < x)
+  obtain ⟨b, hb1, hb2⟩ := exists_rat_btwn (by linarith : x < x + ε)
+  have hab : a < b := by exact_mod_cast lt_trans ha2 hb1
+  refine ⟨⟨(a, b), hab⟩, fun y hy => hball ?_⟩
+  rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+  exact ⟨by linarith [hy.1], by linarith [hy.2]⟩
+
+/-- Alternating words of length `2k` starting with `R` and ending with `L` decompose as `k`
+`(R, L)` pairs. -/
+private def pairsToWord : List (Qnz × Qnz) → List Step
+  | [] => []
+  | (r, q) :: rest => (.R, r) :: (.L, q) :: pairsToWord rest
+
+private lemma length_pairsToWord (ps : List (Qnz × Qnz)) :
+    (pairsToWord ps).length = 2 * ps.length := by
+  induction ps with
+  | nil => rfl
+  | cons p rest ih => simp [pairsToWord, ih]; omega
+
+private lemma pairsToWord_append (l₁ l₂ : List (Qnz × Qnz)) :
+    pairsToWord (l₁ ++ l₂) = pairsToWord l₁ ++ pairsToWord l₂ := by
+  induction l₁ with
+  | nil => rfl
+  | cons p rest ih => simp [pairsToWord, ih]
+
+private lemma isAltWord_pairsToWord {ps : List (Qnz × Qnz)} (hne : ps ≠ []) :
+    IsAltWord (pairsToWord ps) := by
+  induction ps with
+  | nil => exact (hne rfl).elim
+  | cons p rest ih =>
+    rcases p with ⟨r, q⟩
+    cases rest with
+    | nil => exact ⟨by simp [pairsToWord], ⟨by simp, trivial⟩⟩
+    | cons p' rest' =>
+      have ih' := ih (List.cons_ne_nil _ _)
+      rcases p' with ⟨r', q'⟩
+      refine ⟨by simp [pairsToWord], ?_⟩
+      exact ⟨by simp, by simp, ih'.2⟩
+
+private lemma exists_pairs_of_RL_word (w : List Step) (hw : IsAltWord w)
+    (heven : Even w.length)
+    (hhead : ∀ s, w.head? = some s → s.1 = .R) :
+    ∃ ps : List (Qnz × Qnz), ps ≠ [] ∧ w = pairsToWord ps := by
+  match w with
+  | [] => exact (hw.1 rfl).elim
+  | [s] =>
+    simp at heven
+  | [s₁, s₂] =>
+    have hs1 : s₁.1 = .R := hhead s₁ rfl
+    have hs2 : s₂.1 = .L := by
+      have hne : s₁.1 ≠ s₂.1 := hw.2.1
+      cases h2 : s₂.1 <;> simp_all
+    refine ⟨[(s₁.2, s₂.2)], by simp, ?_⟩
+    rcases s₁ with ⟨a₁, q₁⟩; rcases s₂ with ⟨a₂, q₂⟩
+    dsimp only at hs1 hs2; subst hs1; subst hs2; rfl
+  | s₁ :: s₂ :: s₃ :: rest =>
+    have hs1 : s₁.1 = .R := hhead s₁ rfl
+    have hch1 : s₁.1 ≠ s₂.1 := hw.2.1
+    have hch2 : s₂.1 ≠ s₃.1 := hw.2.2.1
+    have hs2 : s₂.1 = .L := by cases h2 : s₂.1 <;> simp_all
+    have hs3 : s₃.1 = .R := by cases h3 : s₃.1 <;> simp_all
+    have hw' : IsAltWord (s₃ :: rest) := ⟨List.cons_ne_nil _ _, hw.2.2.2⟩
+    have heven' : Even (s₃ :: rest).length := by
+      rcases heven with ⟨k, hk⟩
+      simp only [List.length_cons] at hk ⊢
+      exact ⟨k - 1, by omega⟩
+    obtain ⟨ps, hpsne, hps⟩ :=
+      exists_pairs_of_RL_word (s₃ :: rest) hw' heven' (fun s hs => by
+        simp only [List.head?_cons, Option.some.injEq] at hs; subst hs; exact hs3)
+    refine ⟨(s₁.2, s₂.2) :: ps, List.cons_ne_nil _ _, ?_⟩
+    rcases s₁ with ⟨a₁, q₁⟩; rcases s₂ with ⟨a₂, q₂⟩
+    dsimp only at hs1 hs2; subst hs1; subst hs2
+    simp [pairsToWord, hps]
+
+private lemma mem_tails_iff {α : Type*} {t l : List α} :
+    t ∈ l.tails ↔ ∃ pref, pref ++ t = l := by
+  induction l with
+  | nil =>
+    simp only [List.tails, List.mem_singleton]
+    constructor
+    · intro h; exact ⟨[], by simpa using h⟩
+    · rintro ⟨p, hp⟩; cases p <;> simp_all
+  | cons a rest ih =>
+    simp only [List.tails, List.mem_cons]
+    constructor
+    · rintro (rfl | h)
+      · exact ⟨[], rfl⟩
+      · obtain ⟨p, hp⟩ := ih.mp h
+        exact ⟨a :: p, by simp [hp]⟩
+    · rintro ⟨p, hp⟩
+      cases p with
+      | nil => exact Or.inl (by simpa using hp)
+      | cons b bs =>
+        simp only [List.cons_append, List.cons.injEq] at hp
+        exact Or.inr (ih.mpr ⟨bs, hp.2⟩)
+
+/-- Evaluate `pairsToWord` inductively on a perturbed homeomorphism `g` that agrees with `f` on
+all intermediate values `B_j` and `C_j`. -/
+private lemma evalWord_pairsToWord_eq {f g : BddHomeo} (ps : List (Qnz × Qnz)) (x : ℝ)
+    (hB : ∀ t ∈ List.tails ps, ∀ p rest, t = p :: rest →
+      let y := evalWord f (pairsToWord rest) x + (p.2.val : ℝ)
+      g.toHomeomorph.symm y = f.toHomeomorph.symm y)
+    (hC : ∀ t ∈ List.tails ps, ∀ p rest, t = p :: rest →
+      let c := f.toHomeomorph.symm (evalWord f (pairsToWord rest) x + (p.2.val : ℝ)) +
+        (p.1.val : ℝ)
+      g.toHomeomorph c = f.toHomeomorph c) :
+    evalWord g (pairsToWord ps) x = evalWord f (pairsToWord ps) x := by
+  induction ps with
+  | nil => rfl
+  | cons p rest ih =>
+    have hmem_self : (p :: rest) ∈ List.tails (p :: rest) := mem_tails_iff.mpr ⟨[], rfl⟩
+    have hrest_eq : evalWord g (pairsToWord rest) x = evalWord f (pairsToWord rest) x := by
+      apply ih
+      · intro t ht p' rest' hteq
+        obtain ⟨pref, hpref⟩ := mem_tails_iff.mp ht
+        exact hB t (mem_tails_iff.mpr ⟨p :: pref, by simp [hpref]⟩) p' rest' hteq
+      · intro t ht p' rest' hteq
+        obtain ⟨pref, hpref⟩ := mem_tails_iff.mp ht
+        exact hC t (mem_tails_iff.mpr ⟨p :: pref, by simp [hpref]⟩) p' rest' hteq
+    simp only [pairsToWord, evalWord_cons, evalStep, Homeomorph.trans_apply,
+      Homeomorph.coe_addRight, hrest_eq]
+    rw [hB (p :: rest) hmem_self p rest rfl]
+    exact hC (p :: rest) hmem_self p rest rfl
+
+private lemma isAltWord_pairsToWord_append_R (ps : List (Qnz × Qnz)) (hps : ps ≠ []) (r : Qnz) :
+    IsAltWord (pairsToWord ps ++ [(.R, r)]) := by
+  induction ps with
+  | nil => exact (hps rfl).elim
+  | cons p rest ih =>
+    rcases p with ⟨r₀, q₀⟩
+    cases rest with
+    | nil => exact ⟨by simp [pairsToWord], ⟨by simp, by simp, trivial⟩⟩
+    | cons p' rest' =>
+      have ih' := ih (List.cons_ne_nil _ _)
+      rcases p' with ⟨r', q'⟩
+      refine ⟨by simp [pairsToWord], ?_⟩
+      exact ⟨by simp, by simp, ih'.2⟩
+
+private lemma exists_pos_lt_list_dist (z : ℝ) (l : List ℝ) (h : ∀ y ∈ l, y ≠ z) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ y ∈ l, δ ≤ |y - z| := by
+  induction l with
+  | nil => exact ⟨1, zero_lt_one, fun _ hy => (List.not_mem_nil hy).elim⟩
+  | cons a rest ih =>
+    obtain ⟨δ, hδ, hrest⟩ := ih (fun y hy => h y (List.mem_cons_of_mem a hy))
+    have ha : 0 < |a - z| := abs_pos.mpr (sub_ne_zero.mpr (h a List.mem_cons_self))
+    refine ⟨min δ |a - z|, lt_min hδ ha, fun y hy => ?_⟩
+    rcases List.mem_cons.mp hy with rfl | hy'
+    · exact min_le_right _ _
+    · exact le_trans (min_le_left _ _) (hrest y hy')
+
+private lemma isOpen_dense_iInter_list {α : Type*} [TopologicalSpace α] (l : List (Set α))
+    (h : ∀ s ∈ l, IsOpen s ∧ Dense s) :
+    IsOpen (⋂ s ∈ l, s) ∧ Dense (⋂ s ∈ l, s) := by
+  induction l with
+  | nil => simp [dense_univ]
+  | cons a rest ih =>
+    have ha := h a List.mem_cons_self
+    have hr := ih (fun s hs => h s (List.mem_cons_of_mem a hs))
+    have heq : (⋂ s ∈ (a :: rest), s) = a ∩ ⋂ s ∈ rest, s := by ext x; simp
+    rw [heq]
+    exact ⟨ha.1.inter hr.1, ha.2.inter_of_isOpen_left hr.2 ha.1⟩
+
+private lemma isOpen_dense_preimage_compl_fix (f : BddHomeo) (u : List Step) (h : ℝ ≃ₜ ℝ)
+    (hu : ∀ J : RatInt, f ∈ openSetU u J) :
+    IsOpen (h ⁻¹' {y : ℝ | evalWord f u y = y}ᶜ) ∧
+      Dense (h ⁻¹' {y : ℝ | evalWord f u y = y}ᶜ) := by
+  have hnd := isNowhereDense_fix_of_forall_ratInt f u hu
+  have hcl : IsClosed {y : ℝ | evalWord f u y = y} :=
+    isClosed_eq (evalWord f u).continuous continuous_id
+  have hdense : Dense {y : ℝ | evalWord f u y = y}ᶜ := by
+    intro y
+    rw [mem_closure_iff]
+    intro U hU hyU
+    by_contra hem
+    rw [Set.not_nonempty_iff_eq_empty] at hem
+    have hsub : U ⊆ {y : ℝ | evalWord f u y = y} := fun z hz => by
+      by_contra hz'
+      exact Set.eq_empty_iff_forall_notMem.mp hem z ⟨hz, hz'⟩
+    have hyint : y ∈ interior (closure {y : ℝ | evalWord f u y = y}) :=
+      mem_interior.mpr ⟨U, hsub.trans subset_closure, hU, hyU⟩
+    rw [hnd] at hyint
+    exact hyint
+  refine ⟨hcl.isOpen_compl.preimage h.continuous, fun x => ?_⟩
+  rw [mem_closure_iff]
+  intro U hU hxU
+  obtain ⟨y, hyU, hyS⟩ := hdense.inter_open_nonempty (h '' U) (h.isOpenMap _ hU) ⟨h x, x, hxU, rfl⟩
+  rcases hyU with ⟨z, hzU, rfl⟩
+  exact ⟨z, hzU, hyS⟩
+
+/-- Helper: given `f` avoiding all shorter alternating words, find `x₀ ∈ I` avoiding all
+intermediate coincidences `C_{k-1}(x) = B_j(x)` and `C_{k-1}(x) = C_j(x)`. -/
+private lemma exists_good_point_RL (f : BddHomeo) (p_top : Qnz × Qnz) (ps_tail : List (Qnz × Qnz))
+    (I : RatInt)
+    (hf : ∀ w' : List Step, IsAltWord w' →
+      w'.length < (pairsToWord (p_top :: ps_tail)).length →
+      ∀ J : RatInt, f ∈ openSetU w' J) :
+    ∃ x₀ ∈ Ioo (I.val.1 : ℝ) (I.val.2 : ℝ),
+      let z := f.toHomeomorph.symm (evalWord f (pairsToWord ps_tail) x₀ + (p_top.2.val : ℝ)) +
+        (p_top.1.val : ℝ)
+      (∀ t ∈ List.tails (p_top :: ps_tail), ∀ p rest, t = p :: rest →
+        f.toHomeomorph.symm (evalWord f (pairsToWord rest) x₀ + (p.2.val : ℝ)) ≠ z) ∧
+      (∀ t ∈ List.tails ps_tail, ∀ p rest, t = p :: rest →
+        f.toHomeomorph.symm (evalWord f (pairsToWord rest) x₀ + (p.2.val : ℝ)) +
+          (p.1.val : ℝ) ≠ z) := by
+  let zFn : ℝ → ℝ := fun x =>
+    f.toHomeomorph.symm (evalWord f (pairsToWord ps_tail) x + (p_top.2.val : ℝ)) +
+      (p_top.1.val : ℝ)
+  have hfz : ∀ x, f.toHomeomorph (zFn x) = evalWord f (pairsToWord (p_top :: ps_tail)) x := by
+    intro x; simp [zFn, pairsToWord, evalWord_cons, evalStep]
+  have hopen_dense_B : ∀ t ∈ List.tails (p_top :: ps_tail),
+      IsOpen {x : ℝ | ∀ p rest, t = p :: rest →
+        f.toHomeomorph.symm (evalWord f (pairsToWord rest) x + (p.2.val : ℝ)) ≠ zFn x} ∧
+      Dense {x : ℝ | ∀ p rest, t = p :: rest →
+        f.toHomeomorph.symm (evalWord f (pairsToWord rest) x + (p.2.val : ℝ)) ≠ zFn x} := by
+    intro t ht
+    cases t with
+    | nil =>
+      have : {x : ℝ | ∀ p rest, ([] : List (Qnz × Qnz)) = p :: rest →
+          f.toHomeomorph.symm (evalWord f (pairsToWord rest) x + (p.2.val : ℝ)) ≠ zFn x} =
+          univ := by
+        ext x; simp
+      rw [this]; exact ⟨isOpen_univ, dense_univ⟩
+    | cons p rest =>
+      have hset : {x : ℝ | ∀ p' rest', (p :: rest) = p' :: rest' →
+            f.toHomeomorph.symm (evalWord f (pairsToWord rest') x + (p'.2.val : ℝ)) ≠ zFn x} =
+          {x : ℝ | f.toHomeomorph.symm
+            (evalWord f (pairsToWord rest) x + (p.2.val : ℝ)) = zFn x}ᶜ := by
+        ext x; simp
+      rw [hset]
+      obtain ⟨pref, hpref⟩ := mem_tails_iff.mp ht
+      cases pref with
+      | nil =>
+        simp only [List.nil_append, List.cons.injEq] at hpref
+        rcases hpref with ⟨rfl, rfl⟩
+        have hempty : {x : ℝ | f.toHomeomorph.symm
+            (evalWord f (pairsToWord rest) x + (p.2.val : ℝ)) = zFn x} = ∅ := by
+          ext x
+          simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, zFn]
+          intro heq
+          have hr0 : (p.1.val : ℝ) = 0 := by linarith
+          exact p.1.property (Rat.cast_eq_zero.mp hr0)
+        rw [hempty, compl_empty]
+        exact ⟨isOpen_univ, dense_univ⟩
+      | cons p0 pref' =>
+        simp only [List.cons_append, List.cons.injEq] at hpref
+        rcases hpref with ⟨hp0, htail⟩
+        subst p0
+        let u : List Step := pairsToWord (p_top :: pref') ++ [(.R, p.1)]
+        have hu_alt : IsAltWord u := isAltWord_pairsToWord_append_R (p_top :: pref')
+          (List.cons_ne_nil _ _) p.1
+        have hu_len : u.length < (pairsToWord (p_top :: ps_tail)).length := by
+          have hlen_tail : pref'.length + (rest.length + 1) = ps_tail.length := by
+            have := congrArg List.length htail
+            simp at this; omega
+          simp only [u, List.length_append, length_pairsToWord, List.length_cons, List.length_nil]
+          omega
+        let hY : ℝ ≃ₜ ℝ := (evalWord f (pairsToWord rest)).trans (Homeomorph.addRight (p.2.val : ℝ))
+        have hpre_eq : {x : ℝ | f.toHomeomorph.symm
+            (evalWord f (pairsToWord rest) x + (p.2.val : ℝ)) = zFn x} =
+            hY ⁻¹' {y : ℝ | evalWord f u y = y} := by
+          ext x
+          simp only [mem_ofPred_eq, mem_preimage]
+          have h2 : evalWord f (pairsToWord (p_top :: ps_tail)) x = evalWord f u (hY x) := by
+            rw [← htail]
+            have happ : pairsToWord (p_top :: (pref' ++ p :: rest)) =
+                pairsToWord (p_top :: pref') ++ pairsToWord (p :: rest) :=
+              pairsToWord_append (p_top :: pref') (p :: rest)
+            rw [happ, evalWord_append]
+            simp only [u, evalWord_append, pairsToWord, evalWord_cons, evalStep, hY,
+              Homeomorph.trans_apply, Homeomorph.coe_addRight, evalWord_nil]
+          constructor
+          · intro heq
+            have h1 := congrArg f.toHomeomorph heq
+            rw [f.toHomeomorph.apply_symm_apply, hfz x, h2] at h1
+            exact h1.symm
+          · intro heq
+            apply f.toHomeomorph.injective
+            rw [f.toHomeomorph.apply_symm_apply, hfz x, h2, heq]
+            rfl
+        rw [hpre_eq, ← preimage_compl]
+        exact isOpen_dense_preimage_compl_fix f u hY (hf u hu_alt hu_len)
+  have hopen_dense_C : ∀ t ∈ List.tails ps_tail,
+      IsOpen {x : ℝ | ∀ p rest, t = p :: rest →
+        f.toHomeomorph.symm (evalWord f (pairsToWord rest) x + (p.2.val : ℝ)) +
+          (p.1.val : ℝ) ≠ zFn x} ∧
+      Dense {x : ℝ | ∀ p rest, t = p :: rest →
+        f.toHomeomorph.symm (evalWord f (pairsToWord rest) x + (p.2.val : ℝ)) +
+          (p.1.val : ℝ) ≠ zFn x} := by
+    intro t ht
+    cases t with
+    | nil =>
+      have : {x : ℝ | ∀ p rest, ([] : List (Qnz × Qnz)) = p :: rest →
+          f.toHomeomorph.symm (evalWord f (pairsToWord rest) x + (p.2.val : ℝ)) +
+            (p.1.val : ℝ) ≠ zFn x} = univ := by ext x; simp
+      rw [this]; exact ⟨isOpen_univ, dense_univ⟩
+    | cons p rest =>
+      have hset : {x : ℝ | ∀ p' rest', (p :: rest) = p' :: rest' →
+            f.toHomeomorph.symm (evalWord f (pairsToWord rest') x + (p'.2.val : ℝ)) +
+              (p'.1.val : ℝ) ≠ zFn x} =
+          {x : ℝ | f.toHomeomorph.symm (evalWord f (pairsToWord rest) x + (p.2.val : ℝ)) +
+            (p.1.val : ℝ) = zFn x}ᶜ := by ext x; simp
+      rw [hset]
+      obtain ⟨pref', htail⟩ := mem_tails_iff.mp ht
+      let v : List Step := pairsToWord (p_top :: pref')
+      have hv_alt : IsAltWord v := isAltWord_pairsToWord (List.cons_ne_nil _ _)
+      have hv_len : v.length < (pairsToWord (p_top :: ps_tail)).length := by
+        have hlen_tail : pref'.length + (rest.length + 1) = ps_tail.length := by
+          have := congrArg List.length htail; simp at this; omega
+        simp only [v, length_pairsToWord, List.length_cons]
+        omega
+      let hA : ℝ ≃ₜ ℝ := evalWord f (pairsToWord (p :: rest))
+      have hpre_eq : {x : ℝ | f.toHomeomorph.symm (evalWord f (pairsToWord rest) x +
+          (p.2.val : ℝ)) + (p.1.val : ℝ) = zFn x} = hA ⁻¹' {y : ℝ | evalWord f v y = y} := by
+        ext x
+        simp only [mem_ofPred_eq, mem_preimage]
+        have h2 : evalWord f (pairsToWord (p_top :: ps_tail)) x = evalWord f v (hA x) := by
+          rw [← htail]
+          have happ : pairsToWord (p_top :: (pref' ++ p :: rest)) =
+              pairsToWord (p_top :: pref') ++ pairsToWord (p :: rest) :=
+            pairsToWord_append (p_top :: pref') (p :: rest)
+          rw [happ, evalWord_append]
+        constructor
+        · intro heq
+          have h1 := congrArg f.toHomeomorph heq
+          rw [hfz x, h2] at h1
+          exact h1.symm
+        · intro heq
+          apply f.toHomeomorph.injective
+          rw [hfz x, h2, heq]
+          rfl
+      rw [hpre_eq, ← preimage_compl]
+      exact isOpen_dense_preimage_compl_fix f v hA (hf v hv_alt hv_len)
+  let lB : List (Set ℝ) := (List.tails (p_top :: ps_tail)).map fun t =>
+    {x : ℝ | ∀ p rest, t = p :: rest →
+      f.toHomeomorph.symm (evalWord f (pairsToWord rest) x + (p.2.val : ℝ)) ≠ zFn x}
+  let lC : List (Set ℝ) := (List.tails ps_tail).map fun t =>
+    {x : ℝ | ∀ p rest, t = p :: rest →
+      f.toHomeomorph.symm (evalWord f (pairsToWord rest) x + (p.2.val : ℝ)) +
+        (p.1.val : ℝ) ≠ zFn x}
+  have hgood := isOpen_dense_iInter_list (lB ++ lC) (fun s hs => by
+    rcases List.mem_append.mp hs with hsB | hsC
+    · rcases List.mem_map.mp hsB with ⟨t, ht, rfl⟩
+      exact hopen_dense_B t ht
+    · rcases List.mem_map.mp hsC with ⟨t, ht, rfl⟩
+      exact hopen_dense_C t ht)
+  have hI_ne : (Ioo (I.val.1 : ℝ) (I.val.2 : ℝ)).Nonempty :=
+    nonempty_Ioo.mpr (Rat.cast_lt.mpr I.property)
+  obtain ⟨x₀, hx₀I, hx₀good⟩ := hgood.2.inter_open_nonempty _ isOpen_Ioo hI_ne
+  refine ⟨x₀, hx₀I, fun t ht p rest hteq => ?_, fun t ht p rest hteq => ?_⟩
+  · have hmem := mem_iInter₂.mp hx₀good _ (List.mem_append_left lC (List.mem_map_of_mem ht))
+    exact hmem p rest hteq
+  · have hmem := mem_iInter₂.mp hx₀good _ (List.mem_append_right lB (List.mem_map_of_mem ht))
+    exact hmem p rest hteq
+
+/-- Density of `openSetU w I` for the even `R..L` case, assuming density for all shorter words. -/
+private lemma dense_openSetU_RL {ps : List (Qnz × Qnz)} (hps : ps ≠ []) (I : RatInt)
+    (hIH : ∀ w' : List Step, IsAltWord w' → w'.length < (pairsToWord ps).length →
+      ∀ J : RatInt, Dense (openSetU w' J)) :
+    Dense (openSetU (pairsToWord ps) I) := by
+  cases ps with
+  | nil => exact (hps rfl).elim
+  | cons p_top ps_tail =>
+    have : Countable Step := countable_step
+    let Idx := Σ w' : {w' : List Step // IsAltWord w' ∧
+      w'.length < (pairsToWord (p_top :: ps_tail)).length}, RatInt
+    have hD_dense : Dense (⋂ p : Idx, openSetU p.1.val p.2) :=
+      dense_iInter_of_isOpen (fun p => isOpen_openSetU p.1.val p.2)
+        (fun p => hIH p.1.val p.1.property.1 p.1.property.2 p.2)
+    rw [Metric.dense_iff]
+    intro f₀ ε hε
+    obtain ⟨f, hff₀, hfD⟩ := Metric.dense_iff.mp hD_dense f₀ (ε / 2) (half_pos hε)
+    have hf_short : ∀ w' : List Step, IsAltWord w' →
+        w'.length < (pairsToWord (p_top :: ps_tail)).length →
+        ∀ J : RatInt, f ∈ openSetU w' J := fun w' hw' hlen J =>
+      mem_iInter.mp hfD ⟨⟨w', hw', hlen⟩, J⟩
+    obtain ⟨x₀, hx₀I, hBne, hCne⟩ := exists_good_point_RL f p_top ps_tail I hf_short
+    by_cases hfix : evalWord f (pairsToWord (p_top :: ps_tail)) x₀ = x₀
+    · let z : ℝ := f.toHomeomorph.symm
+        (evalWord f (pairsToWord ps_tail) x₀ + (p_top.2.val : ℝ)) + (p_top.1.val : ℝ)
+      let avoidB : List ℝ := (List.tails (p_top :: ps_tail)).filterMap fun t =>
+        match t with
+        | [] => none
+        | p :: rest => some (f.toHomeomorph.symm
+            (evalWord f (pairsToWord rest) x₀ + (p.2.val : ℝ)))
+      let avoidC : List ℝ := (List.tails ps_tail).filterMap fun t =>
+        match t with
+        | [] => none
+        | p :: rest => some (f.toHomeomorph.symm
+            (evalWord f (pairsToWord rest) x₀ + (p.2.val : ℝ)) + (p.1.val : ℝ))
+      have havoid : ∀ y ∈ avoidB ++ avoidC, y ≠ z := by
+        intro y hy
+        rcases List.mem_append.mp hy with hyB | hyC
+        · rcases List.mem_filterMap.mp hyB with ⟨t, ht, hsome⟩
+          cases t with
+          | nil => simp at hsome
+          | cons p rest =>
+            simp only [Option.some.injEq] at hsome
+            rw [← hsome]
+            exact hBne (p :: rest) ht p rest rfl
+        · rcases List.mem_filterMap.mp hyC with ⟨t, ht, hsome⟩
+          cases t with
+          | nil => simp at hsome
+          | cons p rest =>
+            simp only [Option.some.injEq] at hsome
+            rw [← hsome]
+            exact hCne (p :: rest) ht p rest rfl
+      obtain ⟨δ₁, hδ₁, hδ₁_le⟩ := exists_pos_lt_list_dist z (avoidB ++ avoidC) havoid
+      obtain ⟨δ₂, hδ₂, hfc⟩ := Metric.continuous_iff.mp f.toHomeomorph.continuous z
+        ((ε / 2) / 4) (by positivity)
+      let δ : ℝ := min δ₁ (δ₂ / 2)
+      have hδ : 0 < δ := lt_min hδ₁ (half_pos hδ₂)
+      let η : ℝ := min (δ / 2) ((ε / 2) / 8)
+      have hη0 : 0 < η := lt_min (half_pos hδ) (by positivity)
+      have hηδ : η < δ := lt_of_le_of_lt (min_le_left _ _) (half_lt_self hδ)
+      let g : BddHomeo := perturbBdd f z hδ hη0 hηδ
+      have hdgf : dist g f < ε / 2 := dist_perturbBdd_lt f z hδ hη0 hηδ (half_pos hε)
+        (fun s hs => by
+          have hs' : dist s z < δ₂ := by
+            rw [Real.dist_eq]
+            exact lt_of_le_of_lt hs (lt_of_le_of_lt (min_le_right _ _) (half_lt_self hδ₂))
+          simpa [Real.dist_eq] using hfc s hs')
+        (lt_of_le_of_lt (min_le_right _ _) (by linarith))
+      have htail_eq : evalWord g (pairsToWord ps_tail) x₀ =
+          evalWord f (pairsToWord ps_tail) x₀ := by
+        apply evalWord_pairsToWord_eq
+        · intro t ht p rest hteq
+          have hmem : f.toHomeomorph.symm (evalWord f (pairsToWord rest) x₀ + (p.2.val : ℝ)) ∈
+              avoidB ++ avoidC := by
+            apply List.mem_append_left
+            obtain ⟨pref, hpref⟩ := mem_tails_iff.mp ht
+            exact List.mem_filterMap.mpr ⟨p :: rest, hteq ▸ mem_tails_iff.mpr
+              ⟨p_top :: pref, by simp [hpref]⟩, rfl⟩
+          have hge : |f.toHomeomorph.symm (evalWord f (pairsToWord rest) x₀ + (p.2.val : ℝ)) - z| ≥
+              δ := le_trans (min_le_left _ _) (hδ₁_le _ hmem)
+          change tentBwd z δ η (f.toHomeomorph.symm _) = f.toHomeomorph.symm _
+          exact tentBwd_eq_self hδ hη0 hηδ hge
+        · intro t ht p rest hteq
+          have hmem : f.toHomeomorph.symm (evalWord f (pairsToWord rest) x₀ + (p.2.val : ℝ)) +
+              (p.1.val : ℝ) ∈ avoidB ++ avoidC := by
+            apply List.mem_append_right
+            exact List.mem_filterMap.mpr ⟨p :: rest, hteq ▸ ht, rfl⟩
+          have hge : |f.toHomeomorph.symm (evalWord f (pairsToWord rest) x₀ + (p.2.val : ℝ)) +
+              (p.1.val : ℝ) - z| ≥ δ := le_trans (min_le_left _ _) (hδ₁_le _ hmem)
+          change f.toHomeomorph (tentFwd z δ η _) = f.toHomeomorph _
+          rw [tentFwd_eq_self hge]
+      have htop_B : g.toHomeomorph.symm (evalWord f (pairsToWord ps_tail) x₀ + (p_top.2.val : ℝ)) =
+          f.toHomeomorph.symm (evalWord f (pairsToWord ps_tail) x₀ + (p_top.2.val : ℝ)) := by
+        have hmem : f.toHomeomorph.symm (evalWord f (pairsToWord ps_tail) x₀ +
+            (p_top.2.val : ℝ)) ∈ avoidB ++ avoidC := by
+          apply List.mem_append_left
+          exact List.mem_filterMap.mpr ⟨p_top :: ps_tail, mem_tails_iff.mpr ⟨[], rfl⟩, rfl⟩
+        have hge : |f.toHomeomorph.symm (evalWord f (pairsToWord ps_tail) x₀ +
+            (p_top.2.val : ℝ)) - z| ≥ δ := le_trans (min_le_left _ _) (hδ₁_le _ hmem)
+        change tentBwd z δ η (f.toHomeomorph.symm _) = f.toHomeomorph.symm _
+        exact tentBwd_eq_self hδ hη0 hηδ hge
+      have hgeval : evalWord g (pairsToWord (p_top :: ps_tail)) x₀ =
+          f.toHomeomorph (z + η) := by
+        simp only [pairsToWord, evalWord_cons, evalStep, Homeomorph.trans_apply,
+          Homeomorph.coe_addRight, htail_eq, htop_B]
+        change f.toHomeomorph (tentFwd z δ η z) = f.toHomeomorph (z + η)
+        rw [tentFwd_at_center hδ]
+      have hdgf₀ : dist g f₀ < ε :=
+        lt_of_le_of_lt (dist_triangle g f f₀) (by linarith [Metric.mem_ball.mp hff₀])
+      refine ⟨g, hdgf₀, x₀, hx₀I, ?_⟩
+      rw [hgeval, ← hfix]
+      have hfz : evalWord f (pairsToWord (p_top :: ps_tail)) x₀ = f.toHomeomorph z := by
+        simp [z, pairsToWord, evalWord_cons, evalStep]
+      rw [hfz]
+      intro heq
+      have := f.toHomeomorph.injective heq
+      linarith
+    · exact ⟨f, lt_trans (Metric.mem_ball.mp hff₀) (half_lt_self hε), x₀, hx₀I, hfix⟩
+
+/-- Odd-length step `m ≥ 3` of the strong induction: conjugate by the last step to reduce length. -/
+private lemma dense_openSetU_odd {s₁ s₂ : Step} {rest : List Step}
+    (hw : IsAltWord (s₁ :: s₂ :: rest)) (hodd : Odd (s₁ :: s₂ :: rest).length) (I : RatInt)
+    (hIH : ∀ w' : List Step, IsAltWord w' → w'.length < (s₁ :: s₂ :: rest).length →
+      ∀ J : RatInt, Dense (openSetU w' J)) :
+    Dense (openSetU (s₁ :: s₂ :: rest) I) := by
+  have hrest_ne : rest ≠ [] := by
+    rintro rfl
+    rcases hodd with ⟨k, hk⟩
+    simp at hk
+  let s_last : Step := (s₂ :: rest).getLast (List.cons_ne_nil _ _)
+  let mid : List Step := (s₂ :: rest).dropLast
+  have hdecomp : s₂ :: rest = mid ++ [s_last] := (List.dropLast_append_getLast _).symm
+  have hmid_ne : mid ≠ [] := by
+    intro h
+    have hlen0 : rest.length = 0 := by
+      have := congrArg List.length hdecomp
+      rw [h] at this
+      simp only [List.length_cons, List.nil_append, List.length_nil] at this
+      omega
+    exact hrest_ne (List.eq_nil_of_length_eq_zero hlen0)
+  have hsame_side : s₁.1 = s_last.1 :=
+    (isAltChain_parity (s₁ :: s₂ :: rest) hw.2 s₁ s_last rfl
+      (by rw [List.getLast?_cons_cons, List.getLast?_eq_some_getLast])).2 hodd
+  have hstep_comb : ∀ (f : BddHomeo) (q₁ q₂ : Qnz) (side : Side) (y : ℝ),
+      evalStep f (side, q₂) (evalStep f (side, q₁) y) =
+        if h0 : q₁.val + q₂.val = 0 then y
+        else evalStep f (side, ⟨q₁.val + q₂.val, h0⟩) y := by
+    intro f q₁ q₂ side y
+    cases side with
+    | L =>
+      split_ifs with h0
+      · simp only [evalStep, Homeomorph.coe_addRight]
+        have : (q₁.val : ℝ) + (q₂.val : ℝ) = 0 := by exact_mod_cast h0
+        linarith
+      · simp only [evalStep, Homeomorph.coe_addRight, Rat.cast_add]; ring
+    | R =>
+      split_ifs with h0
+      · simp only [evalStep, Homeomorph.trans_apply, Homeomorph.coe_addRight,
+          f.toHomeomorph.symm_apply_apply]
+        have : (q₁.val : ℝ) + (q₂.val : ℝ) = 0 := by exact_mod_cast h0
+        have heq : f.toHomeomorph.symm y + (q₁.val : ℝ) + (q₂.val : ℝ) =
+            f.toHomeomorph.symm y := by linarith
+        rw [heq, f.toHomeomorph.apply_symm_apply]
+      · simp only [evalStep, Homeomorph.trans_apply, Homeomorph.coe_addRight,
+          f.toHomeomorph.symm_apply_apply, Rat.cast_add]
+        congr 1; ring
+  have hconj : ∀ f x,
+      evalStep f s_last (evalWord f (s₁ :: s₂ :: rest) x) =
+        evalStep f s_last (evalStep f s₁ (evalWord f mid (evalStep f s_last x))) := fun f x => by
+    rw [hdecomp]
+    simp only [evalWord_cons, evalWord_append, evalWord_nil]
+  have hmid_ch : IsAltChain mid := by
+    have hch : IsAltChain (s₂ :: rest) := hw.2.2
+    rw [hdecomp] at hch
+    exact (isAltChain_append_iff.mp hch).1
+  have hmid_head : ∀ s, mid.head? = some s → s.1 ≠ s₁.1 := by
+    intro s hs
+    have hch := hw.2
+    rw [hdecomp] at hch
+    have hcons : (s₁ :: mid) ++ [s_last] = s₁ :: (mid ++ [s_last]) := rfl
+    rw [← hcons] at hch
+    have hch1 := (isAltChain_append_iff.mp hch).1
+    cases hmid : mid with
+    | nil => exact (hmid_ne hmid).elim
+    | cons m ms =>
+      rw [hmid] at hs hch1
+      simp only [List.head?_cons, Option.some.injEq] at hs; subst hs
+      exact hch1.1.symm
+  have hmid_len : mid.length < (s₁ :: s₂ :: rest).length := by
+    have := congrArg List.length hdecomp
+    simp only [List.length_cons, List.length_append] at this ⊢
+    omega
+  by_cases hsum0 : s₁.2.val + s_last.2.val = 0
+  · have hmid_alt : IsAltWord mid := ⟨hmid_ne, hmid_ch⟩
+    have hD : Dense (⋂ J : RatInt, openSetU mid J) :=
+      dense_iInter_of_isOpen (fun J => isOpen_openSetU mid J)
+        (fun J => hIH mid hmid_alt hmid_len J)
+    refine hD.mono fun f hf => ?_
+    have hUopen : IsOpen ((evalStep f s_last) '' Ioo (I.val.1 : ℝ) (I.val.2 : ℝ)) :=
+      (evalStep f s_last).isOpenMap _ isOpen_Ioo
+    have hUne : ((evalStep f s_last) '' Ioo (I.val.1 : ℝ) (I.val.2 : ℝ)).Nonempty :=
+      (nonempty_Ioo.mpr (Rat.cast_lt.mpr I.property)).image _
+    obtain ⟨J, hJsub⟩ := exists_ratInt_subset_open hUopen hUne
+    obtain ⟨y, hyJ, hyne⟩ := mem_iInter.mp hf J
+    obtain ⟨x, hxI, rfl⟩ := hJsub hyJ
+    refine ⟨x, hxI, fun hfix => hyne ?_⟩
+    have h1 := congrArg (evalStep f s_last) hfix
+    rw [hconj f x] at h1
+    rcases s₁ with ⟨side₁, q₁⟩
+    rcases s_last with ⟨side₂, q₂⟩
+    dsimp only at hsame_side hsum0
+    subst hsame_side
+    rw [hstep_comb f q₁ q₂ side₁, dite_eq_left_of_eq_true (eq_true hsum0)] at h1
+    exact h1
+  · let s_comb : Step := (s₁.1, ⟨s₁.2.val + s_last.2.val, hsum0⟩)
+    let w' : List Step := s_comb :: mid
+    have hw'_alt : IsAltWord w' := by
+      refine ⟨List.cons_ne_nil _ _, ?_⟩
+      change IsAltChain (s_comb :: mid)
+      cases hmid : mid with
+      | nil => exact (hmid_ne hmid).elim
+      | cons m₀ ms =>
+        exact ⟨(hmid_head m₀ (by simp [hmid])).symm, hmid ▸ hmid_ch⟩
+    have hw'_len : w'.length < (s₁ :: s₂ :: rest).length := by
+      have := congrArg List.length hdecomp
+      simp only [w', List.length_cons, List.length_append] at this ⊢
+      omega
+    have hD : Dense (⋂ J : RatInt, openSetU w' J) :=
+      dense_iInter_of_isOpen (fun J => isOpen_openSetU w' J)
+        (fun J => hIH w' hw'_alt hw'_len J)
+    refine hD.mono fun f hf => ?_
+    have hUopen : IsOpen ((evalStep f s_last) '' Ioo (I.val.1 : ℝ) (I.val.2 : ℝ)) :=
+      (evalStep f s_last).isOpenMap _ isOpen_Ioo
+    have hUne : ((evalStep f s_last) '' Ioo (I.val.1 : ℝ) (I.val.2 : ℝ)).Nonempty :=
+      (nonempty_Ioo.mpr (Rat.cast_lt.mpr I.property)).image _
+    obtain ⟨J, hJsub⟩ := exists_ratInt_subset_open hUopen hUne
+    obtain ⟨y, hyJ, hyne⟩ := mem_iInter.mp hf J
+    obtain ⟨x, hxI, rfl⟩ := hJsub hyJ
+    refine ⟨x, hxI, fun hfix => hyne ?_⟩
+    have h1 := congrArg (evalStep f s_last) hfix
+    rw [hconj f x] at h1
+    rcases s₁ with ⟨side₁, q₁⟩
+    rcases s_last with ⟨side₂, q₂⟩
+    dsimp only at hsame_side hsum0
+    subst hsame_side
+    rw [hstep_comb f q₁ q₂ side₁, dite_eq_right_of_eq_false (eq_false hsum0)] at h1
+    exact h1
+
+/-- Strong induction on `|w|`: `openSetU w I` is dense in `BddHomeo` for every nonempty alternating
+word `w` and rational open interval `I`. -/
+private lemma dense_openSetU : ∀ (m : ℕ) (w : List Step),
+    IsAltWord w → w.length = m → ∀ I : RatInt, Dense (openSetU w I) := by
+  intro m
+  induction m using Nat.strong_induction_on with
+  | ind m ih =>
+    intro w hw hlen I
+    match w with
+    | [] => exact (hw.1 rfl).elim
+    | [s] =>
+      rw [Metric.dense_iff]
+      intro f₀ ε hε
+      obtain ⟨x, hxI⟩ := nonempty_Ioo.mpr (Rat.cast_lt (K := ℝ).mpr I.property)
+      refine ⟨f₀, by simpa using hε, x, hxI, ?_⟩
+      rcases s with ⟨side, q⟩
+      cases side with
+      | L =>
+        simp only [evalWord_cons, evalWord_nil, evalStep, Homeomorph.coe_addRight]
+        intro heq
+        exact q.property (Rat.cast_eq_zero (α := ℝ).mp (by linarith))
+      | R =>
+        simp only [evalWord_cons, evalWord_nil, evalStep, Homeomorph.trans_apply,
+          Homeomorph.coe_addRight]
+        intro heq
+        have h1 := congrArg f₀.toHomeomorph.symm heq
+        rw [f₀.toHomeomorph.symm_apply_apply] at h1
+        exact q.property (Rat.cast_eq_zero (α := ℝ).mp (by linarith))
+    | s₁ :: s₂ :: rest =>
+      by_cases heven : Even (s₁ :: s₂ :: rest).length
+      · cases hs1 : s₁.1 with
+        | R =>
+          obtain ⟨ps, hpsne, hps⟩ := exists_pairs_of_RL_word (s₁ :: s₂ :: rest) hw heven
+            (fun s hs => by
+              simp only [List.head?_cons, Option.some.injEq] at hs; subst hs; exact hs1)
+          rw [hps]
+          exact dense_openSetU_RL hpsne I fun w' hw' hlen' J =>
+            ih w'.length (by rw [← hlen, hps]; exact hlen') w' hw' rfl J
+        | L =>
+          have hs2 : s₂.1 = .R := by
+            have hne : s₁.1 ≠ s₂.1 := hw.2.1
+            cases h2 : s₂.1 <;> simp_all
+          let w' : List Step := (s₂ :: rest) ++ [s₁]
+          have hw'_len : w'.length = (s₁ :: s₂ :: rest).length := by simp [w']
+          have hw'_even : Even w'.length := hw'_len ▸ heven
+          have hw'_alt : IsAltWord w' := by
+            refine ⟨by simp [w'], isAltChain_append_iff.mpr ⟨hw.2.2, trivial, fun x y hx hy => ?_⟩⟩
+            simp only [List.head?_cons, Option.some.injEq] at hy; subst hy
+            exact ((isAltChain_parity (s₁ :: s₂ :: rest) hw.2 s₁ x rfl
+              (by simpa [List.getLast?_cons_cons] using hx)).1 heven).symm
+          obtain ⟨ps, hpsne, hps⟩ := exists_pairs_of_RL_word w' hw'_alt hw'_even
+            (fun s hs => by simp only [w', List.cons_append, List.head?_cons,
+              Option.some.injEq] at hs; subst hs; exact hs2)
+          let I' : RatInt := ⟨(I.val.1 - s₁.2.val, I.val.2 - s₁.2.val),
+            sub_lt_sub_right I.property _⟩
+          have hdense' : Dense (openSetU w' I') := by
+            rw [hps]
+            exact dense_openSetU_RL hpsne I' fun u hu hlu J =>
+              ih u.length (by rw [← hlen, ← hw'_len, hps]; exact hlu) u hu rfl J
+          refine hdense'.mono fun f hf => ?_
+          rcases hf with ⟨y, hyI', hyne⟩
+          rcases s₁ with ⟨a, q⟩
+          dsimp only at hs1
+          subst hs1
+          refine ⟨y + (q.val : ℝ), ⟨?_, ?_⟩, ?_⟩
+          · have h1 := hyI'.1; simp only [I', Rat.cast_sub] at h1; linarith
+          · have h2 := hyI'.2; simp only [I', Rat.cast_sub] at h2; linarith
+          · intro hfix
+            apply hyne
+            have hstep : evalWord f w' y = evalWord f (s₂ :: rest) (y + (q.val : ℝ)) := by
+              simp only [w', evalWord_append, evalWord_cons, evalWord_nil, evalStep,
+                Homeomorph.coe_addRight]
+            rw [hstep]
+            have h1 : evalWord f ((.L, q) :: s₂ :: rest) (y + (q.val : ℝ)) =
+                evalWord f (s₂ :: rest) (y + (q.val : ℝ)) + (q.val : ℝ) := by
+              simp only [evalWord_cons, evalStep, Homeomorph.coe_addRight]
+            linarith
+      · exact dense_openSetU_odd hw (Nat.not_even_iff_odd.mp heven) I fun w' hw' hlen' J =>
+          ih w'.length (hlen ▸ hlen') w' hw' rfl J
+
+/-- Existence of a generic `f : BddHomeo` such that `⋃_{w ≠ ε} Fix(w_f)` is meagre. -/
+private lemma exists_generic_homeo :
+    ∃ f : BddHomeo, ∀ (w : List Step), IsAltWord w → ∀ I : RatInt, f ∈ openSetU w I := by
+  have : Countable Step := countable_step
+  let Idx := Σ w : {w : List Step // IsAltWord w}, RatInt
+  have hdense : Dense (⋂ p : Idx, openSetU p.1.val p.2) :=
+    dense_iInter_of_isOpen (fun p => isOpen_openSetU p.1.val p.2)
+      (fun p => dense_openSetU p.1.val.length p.1.val p.1.property rfl p.2)
+  obtain ⟨f, hf⟩ := hdense.nonempty
+  exact ⟨f, fun w hw I => mem_iInter.mp hf ⟨⟨w, hw⟩, I⟩⟩
+
+/-! ### 5. Bipartite forest orientation and Vitali selector decomposition -/
+
+private def ratSet : Set ℝ := range ((↑) : ℚ → ℝ)
+
+private def ratSetoid : Setoid ℝ where
+  r x y := x - y ∈ ratSet
+  iseqv :=
+    { refl := fun x => ⟨0, by simp⟩
+      symm := fun {x y} ⟨q, hq⟩ => ⟨-q, by push_cast; linarith⟩
+      trans := fun {x y z} ⟨q₁, h₁⟩ ⟨q₂, h₂⟩ => ⟨q₁ + q₂, by push_cast; linarith⟩ }
+
+private abbrev Coset := Quotient ratSetoid
+
+private def mkQ (x : ℝ) : Coset := Quotient.mk ratSetoid x
+
+private abbrev Vert := Coset ⊕ Coset
+
+/-- A partial `ℚ`-selector (meeting each `ℚ`-coset in at most one point) extends to a Vitali
+`ℚ`-selector. -/
+private lemma exists_vitaliSelector_of_partial (A : Set ℝ)
+    (hpart : ∀ x ∈ A, ∀ y ∈ A, x - y ∈ ratSet → x = y) :
+    ∃ V : Set ℝ, IsVitaliSelector ratSet V ∧ A ⊆ V := by
+  classical
+  let pick : Coset → ℝ := fun c =>
+    if h : ∃ a ∈ A, mkQ a = c then h.choose else Quotient.out c
+  have hpick_mk : ∀ c : Coset, mkQ (pick c) = c := fun c => by
+    dsimp only [pick]
+    split_ifs with h
+    · exact h.choose_spec.2
+    · exact Quotient.out_eq c
+  refine ⟨range pick, fun x => ?_, fun a ha => ?_⟩
+  · refine ⟨pick (mkQ x), ⟨⟨mkQ x, rfl⟩, ?_⟩, ?_⟩
+    · exact Quotient.exact (hpick_mk (mkQ x)).symm
+    · rintro y ⟨⟨c, rfl⟩, hxy⟩
+      have hmk : mkQ (pick c) = mkQ x := (Quotient.sound hxy).symm
+      rw [hpick_mk] at hmk
+      rw [hmk]
+  · refine ⟨mkQ a, ?_⟩
+    have hex : ∃ a' ∈ A, mkQ a' = mkQ a := ⟨a, ha, rfl⟩
+    dsimp only [pick]
+    rw [dite_eq_left_of_eq_true (eq_true hex)]
+    exact hpart hex.choose hex.choose_spec.1 a ha (Quotient.exact hex.choose_spec.2)
+
+/-- Adjacency in the bipartite graph on `Coset ⊕ Coset` with edge set `E`. -/
+private def Adj (f : BddHomeo) (E : Set ℝ) : Vert → Vert → Prop
+  | .inl c₁, .inr c₂ => ∃ x ∈ E, mkQ x = c₁ ∧ mkQ (f.toHomeomorph.symm x) = c₂
+  | .inr c₂, .inl c₁ => ∃ x ∈ E, mkQ x = c₁ ∧ mkQ (f.toHomeomorph.symm x) = c₂
+  | .inl _, .inl _ => False
+  | .inr _, .inr _ => False
+
+private lemma adj_symm {f : BddHomeo} {E : Set ℝ} {u v : Vert} (h : Adj f E u v) :
+    Adj f E v u := by
+  cases u <;> cases v <;> exact h
+
+private lemma adj_bipartite {f : BddHomeo} {E : Set ℝ} {u v : Vert} (h : Adj f E u v) :
+    (u.isLeft ∧ v.isRight) ∨ (u.isRight ∧ v.isLeft) := by
+  cases u <;> cases v <;> simp_all [Adj]
+
+/-- A walk in `(Vert, Adj f E)` represented as a nonempty list of vertices. -/
+private inductive IsWalk (f : BddHomeo) (E : Set ℝ) : List Vert → Prop
+  | single (u : Vert) : IsWalk f E [u]
+  | cons {u v : Vert} {vs : List Vert} :
+      Adj f E u v → IsWalk f E (v :: vs) → IsWalk f E (u :: v :: vs)
+
+private lemma isWalk_ne_nil {f : BddHomeo} {E : Set ℝ} {l : List Vert} (h : IsWalk f E l) :
+    l ≠ [] := by
+  cases h <;> simp
+
+private lemma isWalk_append {f : BddHomeo} {E : Set ℝ} {l₁ l₂ : List Vert} {w : Vert}
+    (h₁ : IsWalk f E (l₁ ++ [w])) (h₂ : IsWalk f E (w :: l₂)) :
+    IsWalk f E (l₁ ++ w :: l₂) := by
+  induction l₁ with
+  | nil => exact h₂
+  | cons a rest ih =>
+    cases rest with
+    | nil =>
+      cases h₁ with
+      | cons hadj _ => exact IsWalk.cons hadj h₂
+    | cons b bs =>
+      cases h₁ with
+      | cons hadj hrest => exact IsWalk.cons hadj (ih hrest)
+
+private lemma isWalk_reverse {f : BddHomeo} {E : Set ℝ} {l : List Vert} (h : IsWalk f E l) :
+    IsWalk f E l.reverse := by
+  induction h with
+  | single u => exact IsWalk.single u
+  | @cons u v vs hadj hrest ih =>
+    rw [List.reverse_cons]
+    rw [List.reverse_cons] at ih ⊢
+    rw [List.append_assoc]
+    exact isWalk_append ih (IsWalk.cons (adj_symm hadj) (IsWalk.single u))
+
+private lemma isWalk_take {f : BddHomeo} {E : Set ℝ} {l : List Vert} (h : IsWalk f E l)
+    {k : ℕ} (hk : 1 ≤ k) : IsWalk f E (l.take k) := by
+  induction h generalizing k with
+  | single u =>
+    cases k with
+    | zero => omega
+    | succ k' => simp [IsWalk.single]
+  | @cons u v vs hadj hrest ih =>
+    cases k with
+    | zero => omega
+    | succ k' =>
+      cases k' with
+      | zero => exact IsWalk.single u
+      | succ k'' =>
+        have h1 : (u :: v :: vs).take (k'' + 2) = u :: (v :: vs).take (k'' + 1) := rfl
+        rw [h1]
+        have hsub := ih (Nat.succ_le_succ (Nat.zero_le k''))
+        cases hv : (v :: vs).take (k'' + 1) with
+        | nil => exact (isWalk_ne_nil hsub hv).elim
+        | cons w ws =>
+          have hwv : w = v := by
+            have := congrArg List.head? hv; simp at this; exact this.symm
+          subst hwv
+          rw [hv] at hsub
+          exact IsWalk.cons hadj hsub
+
+private lemma isWalk_drop {f : BddHomeo} {E : Set ℝ} {l : List Vert} (h : IsWalk f E l)
+    {k : ℕ} (hk : k < l.length) : IsWalk f E (l.drop k) := by
+  induction h generalizing k with
+  | single u =>
+    cases k with
+    | zero => exact IsWalk.single u
+    | succ _ => simp at hk
+  | @cons u v vs hadj hrest ih =>
+    cases k with
+    | zero => exact IsWalk.cons hadj hrest
+    | succ k' =>
+      simp only [List.drop_succ_cons]
+      exact ih (by simp only [List.length_cons] at hk ⊢; omega)
+
+private lemma isWalk_parity {f : BddHomeo} {E : Set ℝ} {l : List Vert} (h : IsWalk f E l) :
+    ∀ u v, l.head? = some u → l.getLast? = some v →
+      (Even (l.length - 1) ↔ u.isLeft = v.isLeft) := by
+  induction h with
+  | single w =>
+    intro u v hu hv
+    simp only [List.head?_cons, List.getLast?_singleton, Option.some.injEq] at hu hv
+    subst hu; subst hv
+    simp
+  | @cons a b bs hadj hrest ih =>
+    intro u v hu hv
+    simp only [List.head?_cons, Option.some.injEq] at hu; subst hu
+    have hv' : (b :: bs).getLast? = some v := by simpa [List.getLast?_cons_cons] using hv
+    have ih' := ih b v rfl hv'
+    have hflip : a.isLeft ≠ b.isLeft := by
+      cases a <;> cases b <;> simp_all [Adj]
+    have hlen : (a :: b :: bs).length - 1 = ((b :: bs).length - 1) + 1 := by simp
+    rw [hlen, Nat.even_add_one, ih']
+    cases ha : a.isLeft <;> cases hb : b.isLeft <;> cases hv0 : v.isLeft <;> simp_all
+
+private lemma no_parallel_edges {f : BddHomeo} {E : Set ℝ}
+    (hE : ∀ x ∈ E, ∀ w : List Step, IsAltWord w → evalWord f w x ≠ x)
+    {x y : ℝ} (hx : x ∈ E) (hxyQ : mkQ x = mkQ y)
+    (hxyF : mkQ (f.toHomeomorph.symm x) = mkQ (f.toHomeomorph.symm y)) : x = y := by
+  by_contra hne
+  obtain ⟨q, hq⟩ := Quotient.exact hxyQ.symm
+  have hq0 : q ≠ 0 := by
+    intro h0; apply hne; subst h0; simp at hq; linarith
+  obtain ⟨r, hr⟩ := Quotient.exact hxyF
+  have hr0 : r ≠ 0 := by
+    intro h0; apply hne; subst h0; simp at hr
+    exact f.toHomeomorph.symm.injective (by linarith)
+  let w : List Step := [(.R, ⟨r, hr0⟩), (.L, ⟨q, hq0⟩)]
+  have hw : IsAltWord w := ⟨by simp [w], ⟨by simp, trivial⟩⟩
+  apply hE x hx w hw
+  simp only [w, evalWord_cons, evalWord_nil, evalStep, Homeomorph.trans_apply,
+    Homeomorph.coe_addRight]
+  have hy : x + (q : ℝ) = y := by linarith
+  rw [hy]
+  have hfx : f.toHomeomorph.symm y + (r : ℝ) = f.toHomeomorph.symm x := by linarith
+  rw [hfx, f.toHomeomorph.apply_symm_apply]
+
+/-- An open `Nodup` walk starting and ending at `Sum.inl` of length `≥ 3` yields an alternating
+word starting and ending with `R` mapping the first edge to the last edge's right endpoint. -/
+private lemma open_walk_inl_to_word {f : BddHomeo} {E : Set ℝ} :
+    ∀ (n : ℕ) (l : List Vert), l.length = n →
+      IsWalk f E l → l.Nodup → 3 ≤ l.length →
+      ∀ (x₀ : ℝ) (v₀ u_end : Coset) (rest : List Vert),
+        l = .inl (mkQ x₀) :: .inr v₀ :: rest →
+        l.getLast? = some (.inl u_end) →
+        x₀ ∈ E → mkQ (f.toHomeomorph.symm x₀) = v₀ →
+        ∃ (w : List Step) (y_end : ℝ) (v_prev : Coset),
+          IsAltWord w ∧ (∀ s, w.head? = some s → s.1 = .R) ∧
+          (∀ s, w.getLast? = some s → s.1 = .R) ∧
+          y_end ∈ E ∧ mkQ y_end = u_end ∧ mkQ (f.toHomeomorph.symm y_end) = v_prev ∧
+          l.dropLast.getLast? = some (.inr v_prev) ∧
+          evalWord f w x₀ = y_end := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    intro l hlen hwalk hnodup hge3 x₀ v₀ u_end rest hl hlast hx₀ hv₀
+    subst hl
+    cases rest with
+    | nil => simp at hge3
+    | cons u₁ rest₁ =>
+      cases hwalk with
+      | cons hadj0 hwalk1 =>
+        cases hwalk1 with
+        | cons hadj1 hwalk2 =>
+          cases u₁ with
+          | inr _ => exact hadj1.elim
+          | inl c₁ =>
+            rcases hadj1 with ⟨y₀, hy₀E, hy₀c₁, hy₀v₀⟩
+            have hc0_ne_c1 : mkQ x₀ ≠ c₁ := by
+              intro heq
+              have hnot := (List.nodup_cons.mp hnodup).1
+              apply hnot
+              rw [heq]; simp
+            have hx₀y₀ : x₀ ≠ y₀ := fun h => hc0_ne_c1 (by rw [h, hy₀c₁])
+            obtain ⟨r₀, hr₀⟩ := Quotient.exact (hv₀.trans hy₀v₀.symm).symm
+            have hr₀0 : r₀ ≠ 0 := by
+              intro h0; apply hx₀y₀; subst h0; simp at hr₀
+              exact f.toHomeomorph.symm.injective (by linarith)
+            have hstep0 : evalStep f (.R, ⟨r₀, hr₀0⟩) x₀ = y₀ := by
+              simp only [evalStep, Homeomorph.trans_apply, Homeomorph.coe_addRight]
+              have : f.toHomeomorph.symm x₀ + (r₀ : ℝ) = f.toHomeomorph.symm y₀ := by linarith
+              rw [this, f.toHomeomorph.apply_symm_apply]
+            cases rest₁ with
+            | nil =>
+              simp only [List.getLast?_cons_cons, List.getLast?_singleton, Option.some.injEq,
+                Sum.inl.injEq] at hlast
+              subst hlast
+              refine ⟨[(.R, ⟨r₀, hr₀0⟩)], y₀, v₀,
+                ⟨by simp, trivial⟩,
+                fun s hs => by simp only [List.head?_cons, Option.some.injEq] at hs; subst hs; rfl,
+                fun s hs => by
+                  simp only [List.getLast?_singleton, Option.some.injEq] at hs; subst hs; rfl,
+                hy₀E, hy₀c₁, hy₀v₀, by simp, by simp [hstep0]⟩
+            | cons v₁ rest₂ =>
+              cases hwalk2 with
+              | cons hadj2 hwalk3 =>
+                cases v₁ with
+                | inl _ => exact hadj2.elim
+                | inr d₁ =>
+                  rcases hadj2 with ⟨x₁, hx₁E, hx₁c₁, hx₁d₁⟩
+                  have hv0_ne_d1 : v₀ ≠ d₁ := by
+                    intro heq
+                    have hnd1 := (List.nodup_cons.mp hnodup).2
+                    have hnot := (List.nodup_cons.mp hnd1).1
+                    apply hnot; rw [heq]; simp
+                  have hy₀x₁ : y₀ ≠ x₁ := fun h => hv0_ne_d1 (by rw [← hy₀v₀, h, hx₁d₁])
+                  obtain ⟨q₀, hq₀⟩ := Quotient.exact (hy₀c₁.trans hx₁c₁.symm).symm
+                  have hq₀0 : q₀ ≠ 0 := by
+                    intro h0; apply hy₀x₁; subst h0; simp at hq₀; linarith
+                  have hstep1 : evalStep f (.L, ⟨q₀, hq₀0⟩) y₀ = x₁ := by
+                    simp only [evalStep, Homeomorph.coe_addRight]; linarith
+                  have hsub_walk : IsWalk f E (.inl c₁ :: .inr d₁ :: rest₂) :=
+                    IsWalk.cons ⟨x₁, hx₁E, hx₁c₁, hx₁d₁⟩ hwalk3
+                  have hsub_nd : (.inl c₁ :: .inr d₁ :: rest₂ : List Vert).Nodup :=
+                    (List.nodup_cons.mp (List.nodup_cons.mp hnodup).2).2
+                  have hsub_last : (.inl c₁ :: .inr d₁ :: rest₂ : List Vert).getLast? =
+                      some (.inl u_end) := by
+                    simpa [List.getLast?_cons_cons] using hlast
+                  have hsub_ge3 : 3 ≤ (.inl c₁ :: .inr d₁ :: rest₂ : List Vert).length := by
+                    cases rest₂ with
+                    | nil =>
+                      simp only [List.getLast?_cons_cons, List.getLast?_singleton,
+                        Option.some.injEq] at hsub_last
+                      exact absurd hsub_last (by simp)
+                    | cons _ _ => simp
+                  have hsub_lt : (.inl c₁ :: .inr d₁ :: rest₂ : List Vert).length < n := by
+                    simp only [List.length_cons] at hlen ⊢; omega
+                  have hsub_eq : (.inl c₁ :: .inr d₁ :: rest₂ : List Vert) =
+                      .inl (mkQ x₁) :: .inr d₁ :: rest₂ := by rw [hx₁c₁]
+                  obtain ⟨w_tail, y_end, v_prev, hwt_alt, hwt_head, hwt_last, hy_end, hy_end_c,
+                    hy_end_v, hdrop_last, hwt_eval⟩ :=
+                    ih _ hsub_lt (.inl c₁ :: .inr d₁ :: rest₂) rfl hsub_walk hsub_nd hsub_ge3
+                      x₁ d₁ u_end rest₂ hsub_eq hsub_last hx₁E hx₁d₁
+                  let w : List Step := w_tail ++ [(.L, ⟨q₀, hq₀0⟩), (.R, ⟨r₀, hr₀0⟩)]
+                  have hw_alt : IsAltWord w := by
+                    refine ⟨by simp [w], ?_⟩
+                    rw [isAltChain_append_iff]
+                    refine ⟨hwt_alt.2, ⟨by simp, trivial⟩, fun a b ha hb => ?_⟩
+                    have haR : a.1 = .R := hwt_last a ha
+                    simp only [List.head?_cons, Option.some.injEq] at hb
+                    rw [← hb, haR]; simp
+                  have hw_head : ∀ s, w.head? = some s → s.1 = .R := by
+                    intro s hs
+                    cases hw0 : w_tail with
+                    | nil => exact (hwt_alt.1 hw0).elim
+                    | cons t ts =>
+                      simp only [w, hw0, List.cons_append, List.head?_cons,
+                        Option.some.injEq] at hs
+                      exact hwt_head s (by simp [hw0, hs])
+                  have hw_last : ∀ s, w.getLast? = some s → s.1 = .R := by
+                    intro s hs
+                    have : w.getLast? = some (.R, ⟨r₀, hr₀0⟩) := by simp [w]
+                    rw [this, Option.some.injEq] at hs
+                    rw [← hs]
+                  have hdrop_eq : (.inl (mkQ x₀) :: .inr v₀ :: .inl c₁ :: .inr d₁ :: rest₂ :
+                      List Vert).dropLast.getLast? = some (.inr v_prev) := by
+                    cases rest₂ with
+                    | nil =>
+                      simp only [List.getLast?_cons_cons, List.getLast?_singleton,
+                        Option.some.injEq] at hsub_last
+                      exact absurd hsub_last (by simp)
+                    | cons a as =>
+                      simpa [List.dropLast_cons_of_ne_nil, List.getLast?_cons_cons] using hdrop_last
+                  refine ⟨w, y_end, v_prev, hw_alt, hw_head, hw_last, hy_end, hy_end_c, hy_end_v,
+                    hdrop_eq, ?_⟩
+                  simp only [w, evalWord_append, evalWord_cons, evalWord_nil, hstep0, hstep1]
+                  exact hwt_eval
+
+/-- A simple closed walk of length `≥ 5` starting at `Sum.inl` cannot exist when `E` avoids all
+fixed points of nonempty alternating words. -/
+private lemma no_simple_cycle_inl {f : BddHomeo} {E : Set ℝ}
+    (hE : ∀ x ∈ E, ∀ w : List Step, IsAltWord w → evalWord f w x ≠ x)
+    (c' : List Vert) (hwalk' : IsWalk f E c') (hnd' : c'.dropLast.Nodup) (hge5' : 5 ≤ c'.length)
+    (hcl' : c'.head? = c'.getLast?) (hhead' : ∀ u, c'.head? = some u → u.isLeft = true) :
+    False := by
+  cases c' with
+  | nil => simp at hge5'
+  | cons u₀ rest =>
+    cases u₀ with
+    | inr _ =>
+      have := hhead' (.inr _) rfl
+      simp at this
+    | inl c₀ =>
+      cases rest with
+      | nil => simp at hge5'
+      | cons v₀ rest₁ =>
+        cases hwalk' with
+        | cons hadj0 hwalk1 =>
+          cases v₀ with
+          | inl _ => exact hadj0.elim
+          | inr d₀ =>
+            rcases hadj0 with ⟨x₀, hx₀E, rfl, hx₀d₀⟩
+            have hadj0' : Adj f E (.inl (mkQ x₀)) (.inr d₀) := ⟨x₀, hx₀E, rfl, hx₀d₀⟩
+            let c_full : List Vert := .inl (mkQ x₀) :: .inr d₀ :: rest₁
+            let c_dl : List Vert := c_full.dropLast
+            let l : List Vert := c_dl.dropLast
+            have hc_len : 5 ≤ c_full.length := hge5'
+            have hnd_dl : c_dl.Nodup := hnd'
+            have hwalk_full : IsWalk f E c_full := IsWalk.cons hadj0' hwalk1
+            have hne_c : c_full ≠ [] := List.cons_ne_nil _ _
+            have hdl_len : 4 ≤ c_dl.length := by
+              simp only [c_dl, List.length_dropLast]; omega
+            have hdrop_ne : c_dl ≠ [] := fun h => by rw [h] at hdl_len; simp at hdl_len
+            have hl_len : 3 ≤ l.length := by
+              simp only [l, List.length_dropLast]; omega
+            have hc_last : c_full.getLast? = some (.inl (mkQ x₀)) := hcl'.symm
+            have hc_decomp : c_full = c_dl ++ [.inl (mkQ x₀)] := by
+              have h1 := List.dropLast_append_getLast hne_c
+              have h2 : c_full.getLast hne_c = .inl (mkQ x₀) := by
+                have := List.getLast?_eq_some_getLast hne_c
+                rw [hc_last] at this; exact Option.some.inj this.symm
+              rw [← h2]; exact h1.symm
+            have hwalk_dl : IsWalk f E c_dl := by
+              have h1 : c_dl = c_full.take c_dl.length := by
+                have := List.take_left' (l₁ := c_dl) (l₂ := [.inl (mkQ x₀)]) rfl
+                rw [← hc_decomp] at this; exact this.symm
+              rw [h1]
+              exact isWalk_take hwalk_full (by omega)
+            have hwalk_l : IsWalk f E l := by
+              have h1 : l = c_dl.take l.length := by
+                have h2 := List.dropLast_append_getLast hdrop_ne
+                have h3 := List.take_left' (l₁ := l) (l₂ := [c_dl.getLast hdrop_ne]) rfl
+                rw [h2] at h3; exact h3.symm
+              rw [h1]; exact isWalk_take hwalk_dl (by omega)
+            have hl_nd : l.Nodup := by
+              have hpre : l <+: c_dl := List.dropLast_prefix c_dl
+              rcases hpre with ⟨t, ht⟩
+              rw [← ht] at hnd_dl
+              exact (List.nodup_append.mp hnd_dl).1
+            let v_last : Vert := c_dl.getLast hdrop_ne
+            have hdl_decomp : c_dl = l ++ [v_last] := (List.dropLast_append_getLast hdrop_ne).symm
+            have hadj_last : Adj f E v_last (.inl (mkQ x₀)) := by
+              have h2 : c_full = l ++ [v_last, .inl (mkQ x₀)] := by
+                rw [hc_decomp, hdl_decomp, List.append_assoc]; rfl
+              have hdrop_w := isWalk_drop hwalk_full (k := l.length) (by rw [h2]; simp)
+              rw [h2, List.drop_left] at hdrop_w
+              cases hdrop_w with
+              | cons hadj _ => exact hadj
+            cases hv_last : v_last with
+            | inl _ => rw [hv_last] at hadj_last; exact hadj_last.elim
+            | inr d_last =>
+              rw [hv_last] at hadj_last hdl_decomp
+              rcases hadj_last with ⟨y_fin, hy_finE, hy_fin_c0, hy_fin_dlast⟩
+              have hl_ne : l ≠ [] := fun h => by rw [h] at hl_len; simp at hl_len
+              let u_prev : Vert := l.getLast hl_ne
+              have hl_decomp : l = l.dropLast ++ [u_prev] :=
+                (List.dropLast_append_getLast hl_ne).symm
+              have hadj_prev : Adj f E u_prev (.inr d_last) := by
+                have h2 : c_dl = l.dropLast ++ [u_prev, .inr d_last] := by
+                  conv_lhs => rw [hdl_decomp, hl_decomp, List.append_assoc]
+                  rfl
+                have hdrop_w := isWalk_drop hwalk_dl (k := l.dropLast.length) (by rw [h2]; simp)
+                rw [h2, List.drop_left] at hdrop_w
+                cases hdrop_w with
+                | cons hadj _ => exact hadj
+              cases hu_prev : u_prev with
+              | inr _ => rw [hu_prev] at hadj_prev; exact hadj_prev.elim
+              | inl c_prev =>
+                rw [hu_prev] at hadj_prev
+                rcases hadj_prev with ⟨x_last, hx_lastE, hx_last_cprev, hx_last_dlast⟩
+                have hl_start : ∃ rest_l, l = .inl (mkQ x₀) :: .inr d₀ :: rest_l := by
+                  have hpre : l <+: c_full :=
+                    (List.dropLast_prefix c_dl).trans (List.dropLast_prefix c_full)
+                  rcases hpre with ⟨t, ht⟩
+                  cases hl_def : l with
+                  | nil => rw [hl_def] at hl_len; simp at hl_len
+                  | cons a as =>
+                    cases as with
+                    | nil => rw [hl_def] at hl_len; simp at hl_len
+                    | cons b bs =>
+                      rw [hl_def] at ht
+                      simp only [c_full, List.cons_append, List.cons.injEq] at ht
+                      exact ⟨bs, by rw [ht.1, ht.2.1]⟩
+                obtain ⟨rest_l, hl_eq⟩ := hl_start
+                have hl_last : l.getLast? = some (.inl c_prev) := by
+                  rw [List.getLast?_eq_some_getLast hl_ne]; exact congrArg some hu_prev
+                obtain ⟨w_open, y_prev, v_prev, hwo_alt, hwo_head, _, hy_prevE, hy_prev_c,
+                  hy_prev_v, hldrop_last, hwo_eval⟩ :=
+                  open_walk_inl_to_word l.length l rfl hwalk_l hl_nd hl_len x₀ d₀ c_prev rest_l
+                    hl_eq hl_last hx₀E hx₀d₀
+                have hvprev_ne_dlast : v_prev ≠ d_last := by
+                  intro heq
+                  rw [hdl_decomp] at hnd_dl
+                  have hmem_l : (Sum.inr v_prev : Vert) ∈ l :=
+                    List.dropLast_subset l (List.mem_of_getLast? hldrop_last)
+                  have hdisj := (List.nodup_append.mp hnd_dl).2.2 (.inr v_prev) hmem_l
+                    (.inr d_last) List.mem_cons_self
+                  exact hdisj (by rw [heq])
+                have hcprev_ne_c0 : c_prev ≠ mkQ x₀ := by
+                  intro heq
+                  have hmem_tail : (Sum.inl c_prev : Vert) ∈ (.inr d₀ :: rest_l : List Vert) := by
+                    have hlast' : (.inr d₀ :: rest_l : List Vert).getLast? =
+                        some (.inl c_prev) := by
+                      rw [hl_eq] at hl_last
+                      simpa [List.getLast?_cons_cons] using hl_last
+                    exact List.mem_of_getLast? hlast'
+                  rw [hl_eq] at hl_nd
+                  exact (List.nodup_cons.mp hl_nd).1 (heq ▸ hmem_tail)
+                have hyprev_ne_xlast : y_prev ≠ x_last :=
+                  fun h => hvprev_ne_dlast (by rw [← hy_prev_v, h, hx_last_dlast])
+                obtain ⟨q_last, hq_last⟩ := Quotient.exact (hy_prev_c.trans hx_last_cprev.symm).symm
+                have hq_last0 : q_last ≠ 0 := by
+                  intro h0; apply hyprev_ne_xlast; subst h0; simp at hq_last; linarith
+                have hstepL : evalStep f (.L, ⟨q_last, hq_last0⟩) y_prev = x_last := by
+                  simp only [evalStep, Homeomorph.coe_addRight]; linarith
+                have hxlast_ne_yfin : x_last ≠ y_fin :=
+                  fun h => hcprev_ne_c0 (by rw [← hx_last_cprev, h, hy_fin_c0])
+                obtain ⟨r_last, hr_last⟩ :=
+                  Quotient.exact (hx_last_dlast.trans hy_fin_dlast.symm).symm
+                have hr_last0 : r_last ≠ 0 := by
+                  intro h0; apply hxlast_ne_yfin; subst h0; simp at hr_last
+                  exact f.toHomeomorph.symm.injective (by linarith)
+                have hstepR : evalStep f (.R, ⟨r_last, hr_last0⟩) x_last = y_fin := by
+                  simp only [evalStep, Homeomorph.trans_apply, Homeomorph.coe_addRight]
+                  have : f.toHomeomorph.symm x_last + (r_last : ℝ) = f.toHomeomorph.symm y_fin := by
+                    linarith
+                  rw [this, f.toHomeomorph.apply_symm_apply]
+                have hch_w1 : IsAltChain
+                    ((.R, ⟨r_last, hr_last0⟩) :: (.L, ⟨q_last, hq_last0⟩) :: w_open) := by
+                  cases hw0 : w_open with
+                  | nil => exact (hwo_alt.1 hw0).elim
+                  | cons t ts =>
+                    have htR : t.1 = .R := hwo_head t (by simp [hw0])
+                    exact ⟨by simp, by simp [htR], hw0 ▸ hwo_alt.2⟩
+                by_cases hfin_eq : y_fin = x₀
+                · let w_cyc : List Step :=
+                    (.R, ⟨r_last, hr_last0⟩) :: (.L, ⟨q_last, hq_last0⟩) :: w_open
+                  apply hE x₀ hx₀E w_cyc ⟨List.cons_ne_nil _ _, hch_w1⟩
+                  simp only [w_cyc, evalWord_cons, hwo_eval, hstepL, hstepR, hfin_eq]
+                · obtain ⟨q_fin, hq_fin⟩ := Quotient.exact hy_fin_c0.symm
+                  have hq_fin0 : q_fin ≠ 0 := by
+                    intro h0; apply hfin_eq; subst h0; simp at hq_fin; linarith
+                  let w_cyc : List Step := (.L, ⟨q_fin, hq_fin0⟩) ::
+                    (.R, ⟨r_last, hr_last0⟩) :: (.L, ⟨q_last, hq_last0⟩) :: w_open
+                  have hw_cyc_alt : IsAltWord w_cyc := ⟨List.cons_ne_nil _ _, ⟨by simp, hch_w1⟩⟩
+                  apply hE x₀ hx₀E w_cyc hw_cyc_alt
+                  simp only [w_cyc, evalWord_cons, hwo_eval, hstepL, hstepR]
+                  simp only [evalStep, Homeomorph.coe_addRight]
+                  linarith
+
+/-- A simple closed walk of length `≥ 5` cannot exist in `(Vert, Adj f E)` when `E` avoids all
+fixed points of nonempty alternating words. -/
+private lemma no_simple_cycle {f : BddHomeo} {E : Set ℝ}
+    (hE : ∀ x ∈ E, ∀ w : List Step, IsAltWord w → evalWord f w x ≠ x)
+    (c : List Vert) (hwalk : IsWalk f E c) (hnd : c.dropLast.Nodup) (hge5 : 5 ≤ c.length)
+    (hclosed : c.head? = c.getLast?) : False := by
+  cases c with
+  | nil => simp at hge5
+  | cons u rest =>
+    cases u with
+    | inl c₀ =>
+      exact no_simple_cycle_inl hE (.inl c₀ :: rest) hwalk hnd hge5 hclosed
+        (fun w hw => by simp only [List.head?_cons, Option.some.injEq] at hw; subst hw; rfl)
+    | inr d₀ =>
+      cases rest with
+      | nil => simp at hge5
+      | cons v rest' =>
+        cases hwalk with
+        | cons hadj0 hwalk1 =>
+          cases v with
+          | inr _ => exact hadj0.elim
+          | inl c₁ =>
+            let c' : List Vert := (.inl c₁ :: rest') ++ [.inl c₁]
+            have hrest_last : (.inl c₁ :: rest').getLast? = some (.inr d₀) := by
+              simpa [List.getLast?_cons_cons] using hclosed.symm
+            have hdecomp : (.inl c₁ :: rest') = (.inl c₁ :: rest').dropLast ++ [.inr d₀] := by
+              have hne : (.inl c₁ :: rest') ≠ [] := List.cons_ne_nil _ _
+              have h1 := List.dropLast_append_getLast hne
+              have h2 : (.inl c₁ :: rest').getLast hne = .inr d₀ := by
+                have := List.getLast?_eq_some_getLast (l := .inl c₁ :: rest') hne
+                rw [hrest_last] at this
+                exact Option.some.inj this.symm
+              rw [← h2]; exact h1.symm
+            have hwalk' : IsWalk f E c' := by
+              have hwalk_p : IsWalk f E ((.inl c₁ :: rest').dropLast ++ [.inr d₀]) :=
+                hdecomp ▸ hwalk1
+              have hc'_eq : c' = (.inl c₁ :: rest').dropLast ++ (.inr d₀ :: [.inl c₁]) := by
+                dsimp only [c']
+                conv_lhs => rw [hdecomp]
+                rw [List.append_assoc]; rfl
+              rw [hc'_eq]
+              exact isWalk_append hwalk_p (IsWalk.cons hadj0 (IsWalk.single (.inl c₁)))
+            have hnd' : c'.dropLast.Nodup := by
+              have h1 : c'.dropLast = .inl c₁ :: rest' := by
+                dsimp only [c']
+                rw [List.dropLast_append_of_ne_nil (by simp)]
+                simp
+              rw [h1]
+              have hperm : (.inl c₁ :: rest').Perm (.inr d₀ :: .inl c₁ :: rest').dropLast := by
+                have hdrop : (.inr d₀ :: .inl c₁ :: rest').dropLast =
+                    .inr d₀ :: (.inl c₁ :: rest').dropLast := by
+                  simp [List.dropLast_cons_of_ne_nil]
+                rw [hdrop]
+                conv_lhs => rw [hdecomp]
+                exact List.perm_append_singleton _ _
+              exact hperm.nodup_iff.mpr hnd
+            have hlen' : 5 ≤ c'.length := by simp [c'] at hge5 ⊢; omega
+            have hcl' : c'.head? = c'.getLast? := by
+              dsimp only [c']
+              rw [List.getLast?_append_of_ne_nil _ (by simp)]
+              rfl
+            exact no_simple_cycle_inl hE c' hwalk' hnd' hlen' hcl'
+              (fun w hw => by
+                simp only [c', List.cons_append, List.head?_cons, Option.some.injEq] at hw
+                subst hw; rfl)
+
+/-- Reachability equivalence relation on `(Vert, Adj f E)`. -/
+private def Reachable (f : BddHomeo) (E : Set ℝ) (u v : Vert) : Prop :=
+  ∃ l : List Vert, IsWalk f E l ∧ l.head? = some u ∧ l.getLast? = some v
+
+private def compSetoid (f : BddHomeo) (E : Set ℝ) : Setoid Vert where
+  r := Reachable f E
+  iseqv :=
+    { refl := fun u => ⟨[u], IsWalk.single u, rfl, rfl⟩
+      symm := fun {u v} ⟨l, hw, hh, hl⟩ =>
+        ⟨l.reverse, isWalk_reverse hw, by rwa [List.head?_reverse], by rwa [List.getLast?_reverse]⟩
+      trans := fun {u v w} ⟨l₁, hw₁, hh₁, hl₁⟩ ⟨l₂, hw₂, hh₂, hl₂⟩ => by
+        cases l₂ with
+        | nil => simp at hh₂
+        | cons b bs =>
+          simp only [List.head?_cons, Option.some.injEq] at hh₂
+          rcases hh₂ with rfl
+          have hne₁ : l₁ ≠ [] := isWalk_ne_nil hw₁
+          have hdecomp : l₁ = l₁.dropLast ++ [b] := by
+            have h1 := List.dropLast_append_getLast hne₁
+            have h2 : l₁.getLast hne₁ = b := by
+              have := List.getLast?_eq_some_getLast hne₁
+              rw [hl₁] at this; exact Option.some.inj this.symm
+            rw [← h2]; exact h1.symm
+          refine ⟨l₁.dropLast ++ b :: bs, isWalk_append (hdecomp ▸ hw₁) hw₂, ?_, ?_⟩
+          · cases hd : l₁.dropLast with
+            | nil =>
+              rw [hd, List.nil_append] at hdecomp
+              rw [hdecomp] at hh₁; simpa using hh₁
+            | cons a as =>
+              rw [hd] at hdecomp
+              rw [hdecomp] at hh₁; simpa using hh₁
+          · rw [List.getLast?_append_of_ne_nil _ (List.cons_ne_nil _ _)]
+            exact hl₂ }
+
+/-- A shortest walk between two vertices is `Nodup`. -/
+private lemma shortest_walk_nodup {f : BddHomeo} {E : Set ℝ} {u r : Vert} {l : List Vert}
+    (hw : IsWalk f E l) (hh : l.head? = some u) (hl : l.getLast? = some r)
+    (hmin : ∀ l' : List Vert, IsWalk f E l' → l'.head? = some u → l'.getLast? = some r →
+      l.length ≤ l'.length) : l.Nodup := by
+  by_contra hdup
+  rw [List.nodup_iff_injective_getElem, Function.Injective] at hdup
+  push Not at hdup
+  obtain ⟨i, j, hget, hne⟩ := hdup
+  have hij : i.val < j.val ∨ j.val < i.val := lt_or_gt_of_ne (fun h => hne (Fin.ext h))
+  wlog hlt : i.val < j.val generalizing i j
+  · exact this j i hget.symm hne.symm hij.symm (hij.resolve_left hlt)
+  let p₁ : List Vert := l.take (i.val + 1)
+  let p₂ : List Vert := l.drop j.val
+  have hw₁ : IsWalk f E p₁ := isWalk_take hw (Nat.succ_le_succ (Nat.zero_le _))
+  have hw₂ : IsWalk f E p₂ := isWalk_drop hw j.isLt
+  have hp₁_decomp : p₁ = l.take i.val ++ [l[i.val]] := List.take_succ_eq_append_getElem i.isLt
+  have hp₂_decomp : p₂ = l[j.val] :: l.drop (j.val + 1) := List.drop_eq_getElem_cons j.isLt
+  let l' : List Vert := l.take i.val ++ l[j.val] :: l.drop (j.val + 1)
+  have hw' : IsWalk f E l' := by
+    apply isWalk_append (w := l[j.val])
+    · rwa [← hget, ← hp₁_decomp]
+    · rwa [← hp₂_decomp]
+  have hh' : l'.head? = some u := by
+    cases hi : i.val with
+    | zero =>
+      simp only [l', hi, List.take_zero, List.nil_append, List.head?_cons]
+      have h0 : l[0]'(by omega) = u := by
+        cases l with
+        | nil => simp at hh
+        | cons a as =>
+          simp only [List.getElem_cons_zero]
+          simp only [List.head?_cons, Option.some.injEq] at hh
+          exact hh
+      rw [← hget]; simpa [hi] using congrArg some h0
+    | succ i' =>
+      simp only [l', hi]
+      cases l with
+      | nil => simp at hh
+      | cons a as =>
+        simp only [List.take_succ_cons, List.cons_append, List.head?_cons]
+        exact hh
+  have hl' : l'.getLast? = some r := by
+    simp only [l', List.getLast?_append_of_ne_nil _ (List.cons_ne_nil _ _)]
+    rw [← hp₂_decomp]
+    have := List.getLast?_drop (l := l) (i := j.val)
+    simp only [show ¬ l.length ≤ j.val by omega, ↓reduceIte] at this
+    rw [this]; exact hl
+  have hlen' : l'.length < l.length := by
+    simp only [l', List.length_append, List.length_take, List.length_cons, List.length_drop]
+    have hi_le : i.val ≤ l.length := le_of_lt i.isLt
+    have hj_le : j.val + 1 ≤ l.length := j.isLt
+    omega
+  have := hmin l' hw' hh' hl'
+  omega
+
+/-- First intersection of two lists `p₁, p₂` sharing a common element. -/
+private lemma exists_first_mem {α : Type*} (p₁ p₂ : List α) (h : ∃ x ∈ p₁, x ∈ p₂) :
+    ∃ (pref₁ : List α) (w : α) (suf₁ : List α),
+      p₁ = pref₁ ++ w :: suf₁ ∧ w ∈ p₂ ∧ ∀ y ∈ pref₁, y ∉ p₂ := by
+  classical
+  induction p₁ with
+  | nil => rcases h with ⟨_, h1, _⟩; simp at h1
+  | cons a rest ih =>
+    by_cases ha : a ∈ p₂
+    · exact ⟨[], a, rest, rfl, ha, fun _ hy => (List.not_mem_nil hy).elim⟩
+    · have h' : ∃ x ∈ rest, x ∈ p₂ := by
+        rcases h with ⟨x, hx1, hx2⟩
+        rcases List.mem_cons.mp hx1 with rfl | hx1'
+        · exact (ha hx2).elim
+        · exact ⟨x, hx1', hx2⟩
+      obtain ⟨pref₁, w, suf₁, hrest, hw2, hdisj⟩ := ih h'
+      refine ⟨a :: pref₁, w, suf₁, by rw [hrest]; rfl, hw2, fun y hy => ?_⟩
+      rcases List.mem_cons.mp hy with rfl | hy'
+      · exact ha
+      · exact hdisj y hy'
+
+/-- Two distinct neighbors `v₁ ≠ v₂` of `u` in a forest cannot both have distance `< dist(u)` to
+the component root. -/
+private lemma forest_unique_parent {f : BddHomeo} {E : Set ℝ}
+    (hE : ∀ x ∈ E, ∀ w : List Step, IsAltWord w → evalWord f w x ≠ x)
+    {u v₁ v₂ r : Vert} (hadj₁ : Adj f E u v₁) (hadj₂ : Adj f E u v₂) (hvne : v₁ ≠ v₂)
+    {p₁ p₂ : List Vert}
+    (hw₁ : IsWalk f E p₁) (hh₁ : p₁.head? = some v₁) (hl₁ : p₁.getLast? = some r)
+    (hnd₁ : p₁.Nodup) (hu₁ : u ∉ p₁)
+    (hw₂ : IsWalk f E p₂) (hh₂ : p₂.head? = some v₂) (hl₂ : p₂.getLast? = some r)
+    (hnd₂ : p₂.Nodup) (hu₂ : u ∉ p₂) : False := by
+  have hr₁ : r ∈ p₁ := List.mem_of_getLast? hl₁
+  have hr₂ : r ∈ p₂ := List.mem_of_getLast? hl₂
+  obtain ⟨pref₁, w, suf₁, hp₁, hw₂_mem, hdisj₁⟩ := exists_first_mem p₁ p₂ ⟨r, hr₁, hr₂⟩
+  obtain ⟨pref₂, suf₂, hp₂⟩ := List.append_of_mem hw₂_mem
+  let c : List Vert := u :: pref₁ ++ [w] ++ pref₂.reverse ++ [u]
+  have hwalk_p1w : IsWalk f E (pref₁ ++ [w]) := by
+    have h1 : pref₁ ++ [w] = p₁.take (pref₁.length + 1) := by
+      rw [hp₁, List.take_append]; simp
+    rw [h1]; exact isWalk_take hw₁ (Nat.succ_le_succ (Nat.zero_le _))
+  have hwalk_p2w : IsWalk f E (pref₂ ++ [w]) := by
+    have h1 : pref₂ ++ [w] = p₂.take (pref₂.length + 1) := by
+      rw [hp₂, List.take_append]; simp
+    rw [h1]; exact isWalk_take hw₂ (Nat.succ_le_succ (Nat.zero_le _))
+  have hwalk_rev : IsWalk f E (w :: pref₂.reverse) := by
+    have hrev := isWalk_reverse hwalk_p2w
+    simpa using hrev
+  have hwalk_u1 : IsWalk f E (u :: (pref₁ ++ [w])) := by
+    cases hpref₁ : pref₁ with
+    | nil =>
+      rw [hpref₁, List.nil_append] at hp₁
+      rw [hp₁] at hh₁
+      simp only [List.head?_cons, Option.some.injEq] at hh₁
+      subst hh₁; exact IsWalk.cons hadj₁ (IsWalk.single w)
+    | cons a as =>
+      rw [hpref₁, List.cons_append] at hp₁
+      rw [hp₁] at hh₁
+      simp only [List.head?_cons, Option.some.injEq] at hh₁
+      subst hh₁
+      rw [hpref₁] at hwalk_p1w
+      exact IsWalk.cons hadj₁ hwalk_p1w
+  have hwalk_2u : IsWalk f E ((w :: pref₂.reverse) ++ [u]) := by
+    cases hpref₂ : pref₂ with
+    | nil =>
+      rw [hpref₂, List.nil_append] at hp₂
+      rw [hp₂] at hh₂
+      simp only [List.head?_cons, Option.some.injEq] at hh₂
+      subst hh₂
+      exact IsWalk.cons (adj_symm hadj₂) (IsWalk.single u)
+    | cons b bs =>
+      rw [hpref₂, List.cons_append] at hp₂
+      rw [hp₂] at hh₂
+      simp only [List.head?_cons, Option.some.injEq] at hh₂
+      subst hh₂
+      rw [hpref₂] at hwalk_rev
+      have heq : (w :: (b :: bs).reverse) ++ [u] = (w :: bs.reverse) ++ [b, u] := by
+        simp [List.append_assoc]
+      have hwalk_rev' : IsWalk f E ((w :: bs.reverse) ++ [b]) := by
+        simpa [List.append_assoc] using hwalk_rev
+      rw [heq]
+      exact isWalk_append hwalk_rev' (IsWalk.cons (adj_symm hadj₂) (IsWalk.single u))
+  have hwalk_c : IsWalk f E c := by
+    have hc_eq : c = (u :: pref₁) ++ w :: (pref₂.reverse ++ [u]) := by
+      simp [c, List.append_assoc]
+    rw [hc_eq]
+    have h1 : IsWalk f E ((u :: pref₁) ++ [w]) := by simpa [List.cons_append] using hwalk_u1
+    have h2 : IsWalk f E (w :: (pref₂.reverse ++ [u])) := by simpa [List.cons_append] using hwalk_2u
+    exact isWalk_append h1 h2
+  have hdl_eq : c.dropLast = u :: (pref₁ ++ (w :: pref₂.reverse)) := by
+    have hc_eq : c = (u :: (pref₁ ++ (w :: pref₂.reverse))) ++ [u] := by
+      simp [c, List.append_assoc]
+    rw [hc_eq, List.dropLast_append_of_ne_nil (by simp)]
+    simp
+  have hnd_c : c.dropLast.Nodup := by
+    rw [hdl_eq, List.nodup_cons]
+    refine ⟨?_, ?_⟩
+    · intro hmem
+      rcases List.mem_append.mp hmem with h1 | h2
+      · exact hu₁ (hp₁ ▸ List.mem_append_left _ h1)
+      · rcases List.mem_cons.mp h2 with rfl | h2'
+        · exact hu₁ (hp₁ ▸ List.mem_append_right _ List.mem_cons_self)
+        · exact hu₂ (hp₂ ▸ List.mem_append_left _ (List.mem_reverse.mp h2'))
+    · rw [List.nodup_append]
+      have hnd_p1 : pref₁.Nodup := (List.nodup_append.mp (hp₁ ▸ hnd₁)).1
+      have hnd_p2 : pref₂.Nodup := (List.nodup_append.mp (hp₂ ▸ hnd₂)).1
+      have hw_not_p2 : w ∉ pref₂ := fun hw =>
+        (List.nodup_append.mp (hp₂ ▸ hnd₂)).2.2 w hw w List.mem_cons_self rfl
+      refine ⟨hnd_p1, List.nodup_cons.mpr ⟨by simpa using hw_not_p2,
+        List.nodup_reverse.mpr hnd_p2⟩, ?_⟩
+      intro a ha b hb hab
+      subst hab
+      rcases List.mem_cons.mp hb with rfl | hb'
+      · exact hdisj₁ a ha hw₂_mem
+      · exact hdisj₁ a ha (hp₂ ▸ List.mem_append_left _ (List.mem_reverse.mp hb'))
+  have hcl_c : c.head? = c.getLast? := by
+    have hc_eq : c = (u :: (pref₁ ++ (w :: pref₂.reverse))) ++ [u] := by
+      simp [c, List.append_assoc]
+    rw [hc_eq, List.getLast?_append_of_ne_nil _ (by simp)]
+    rfl
+  have hge5_c : 5 ≤ c.length := by
+    have heven : Even (c.length - 1) := (isWalk_parity hwalk_c u u (by simp [c])
+      (by rw [← hcl_c]; simp [c])).mpr rfl
+    have hgt3 : 3 < c.length := by
+      have hne_both : ¬ (pref₁ = [] ∧ pref₂ = []) := by
+        rintro ⟨h1, h2⟩
+        rw [h1, List.nil_append] at hp₁; rw [hp₁] at hh₁
+        rw [h2, List.nil_append] at hp₂; rw [hp₂] at hh₂
+        simp only [List.head?_cons, Option.some.injEq] at hh₁ hh₂
+        exact hvne (hh₁.symm.trans hh₂)
+      have hpos : 0 < pref₁.length + pref₂.length := by
+        by_contra h0
+        have h1 : pref₁ = [] := List.eq_nil_of_length_eq_zero (by omega)
+        have h2 : pref₂ = [] := List.eq_nil_of_length_eq_zero (by omega)
+        exact hne_both ⟨h1, h2⟩
+      simp only [c, List.length_cons, List.length_append, List.length_reverse]
+      omega
+    rcases heven with ⟨k, hk⟩
+    omega
+  exact no_simple_cycle hE c hwalk_c hnd_c hge5_c hcl_c
+
+/-- Given `f` avoiding all fixed points of nonempty alternating words on `E`, partition `E = A ∪ B`
+so `A` and `f⁻¹(B)` are partial `ℚ`-selectors. -/
+private lemma exists_vitali_partition (f : BddHomeo) (E : Set ℝ)
+    (hE : ∀ x ∈ E, ∀ w : List Step, IsAltWord w → evalWord f w x ≠ x) :
+    ∃ (V₀ V₁ : Set ℝ), IsVitaliSelector ratSet V₀ ∧ IsVitaliSelector ratSet V₁ ∧
+      E ⊆ V₀ ∪ f.toHomeomorph '' V₁ := by
+  classical
+  let cs := compSetoid f E
+  let rootOf : Vert → Vert := fun u => @Quotient.out Vert cs (Quotient.mk cs u)
+  have hreach_root : ∀ u : Vert, ∃ n : ℕ, ∃ l : List Vert,
+      IsWalk f E l ∧ l.head? = some u ∧ l.getLast? = some (rootOf u) ∧ l.length = n := fun u => by
+    have hq : Quotient.mk cs u = Quotient.mk cs (rootOf u) := (Quotient.out_eq _).symm
+    obtain ⟨l, hw, hh, hl⟩ := Quotient.exact hq
+    exact ⟨l.length, l, hw, hh, hl, rfl⟩
+  let d : Vert → ℕ := fun u => Nat.find (hreach_root u)
+  have hd_spec : ∀ u : Vert, ∃ l : List Vert,
+      IsWalk f E l ∧ l.head? = some u ∧ l.getLast? = some (rootOf u) ∧ l.length = d u :=
+    fun u => Nat.find_spec (hreach_root u)
+  have hd_min : ∀ u l, IsWalk f E l → l.head? = some u → l.getLast? = some (rootOf u) →
+      d u ≤ l.length := fun u l hw hh hl => Nat.find_min' (hreach_root u) ⟨l, hw, hh, hl, rfl⟩
+  have hroot_eq : ∀ {u v : Vert}, Adj f E u v → rootOf u = rootOf v := fun {u v} hadj => by
+    have hr : Reachable f E u v := ⟨[u, v], IsWalk.cons hadj (IsWalk.single v), rfl, rfl⟩
+    have hmk : Quotient.mk cs u = Quotient.mk cs v := Quotient.sound hr
+    dsimp only [rootOf]
+    rw [hmk]
+  have hd_ne : ∀ {u v : Vert}, Adj f E u v → d u ≠ d v := fun {u v} hadj heq => by
+    obtain ⟨l₁, hw₁, hh₁, hl₁, hlen₁⟩ := hd_spec u
+    obtain ⟨l₂, hw₂, hh₂, hl₂, hlen₂⟩ := hd_spec v
+    have hreq : rootOf u = rootOf v := hroot_eq hadj
+    rw [← hreq] at hl₂
+    have hp₁ := isWalk_parity hw₁ u (rootOf u) hh₁ hl₁
+    have hp₂ := isWalk_parity hw₂ v (rootOf u) hh₂ hl₂
+    have hlen_eq : l₁.length = l₂.length := by rw [hlen₁, hlen₂, heq]
+    rw [hlen_eq] at hp₁
+    have hiff := hp₁.symm.trans hp₂
+    have hlr : u.isLeft = v.isLeft := by
+      cases hu : u.isLeft <;> cases hv : v.isLeft <;> cases hr : (rootOf u).isLeft <;>
+        simp [hu, hv, hr] at hiff ⊢
+    cases u <;> cases v <;> simp_all [Adj]
+  let A : Set ℝ := {x ∈ E | d (.inr (mkQ (f.toHomeomorph.symm x))) < d (.inl (mkQ x))}
+  let B : Set ℝ := {x ∈ E | d (.inl (mkQ x)) < d (.inr (mkQ (f.toHomeomorph.symm x)))}
+  have hEsub : E ⊆ A ∪ B := by
+    intro x hx
+    have hadj : Adj f E (.inl (mkQ x)) (.inr (mkQ (f.toHomeomorph.symm x))) :=
+      ⟨x, hx, rfl, rfl⟩
+    rcases lt_or_gt_of_ne (hd_ne hadj) with hlt | hgt
+    · exact Or.inr ⟨hx, hlt⟩
+    · exact Or.inl ⟨hx, hgt⟩
+  have hA_part : ∀ x ∈ A, ∀ y ∈ A, x - y ∈ ratSet → x = y := by
+    intro x hx y hy hxy
+    have hmk : mkQ x = mkQ y := Quotient.sound hxy
+    by_cases hmkF : mkQ (f.toHomeomorph.symm x) = mkQ (f.toHomeomorph.symm y)
+    · exact no_parallel_edges hE hx.1 hmk hmkF
+    · exfalso
+      let u : Vert := .inl (mkQ x)
+      let v₁ : Vert := .inr (mkQ (f.toHomeomorph.symm x))
+      let v₂ : Vert := .inr (mkQ (f.toHomeomorph.symm y))
+      have hadj₁ : Adj f E u v₁ := ⟨x, hx.1, rfl, rfl⟩
+      have hadj₂ : Adj f E u v₂ := ⟨y, hy.1, hmk.symm, rfl⟩
+      have hvne : v₁ ≠ v₂ := fun h => hmkF (Sum.inr.inj h)
+      obtain ⟨p₁, hw₁, hh₁, hl₁, hlen₁⟩ := hd_spec v₁
+      obtain ⟨p₂, hw₂, hh₂, hl₂, hlen₂⟩ := hd_spec v₂
+      have hr₁ : rootOf v₁ = rootOf u := (hroot_eq hadj₁).symm
+      have hr₂ : rootOf v₂ = rootOf u := (hroot_eq hadj₂).symm
+      rw [hr₁] at hl₁; rw [hr₂] at hl₂
+      have hnd₁ : p₁.Nodup := shortest_walk_nodup hw₁ hh₁ hl₁ fun l' hw' hh' hl' =>
+        hlen₁ ▸ hd_min v₁ l' hw' hh' (hr₁.symm ▸ hl')
+      have hnd₂ : p₂.Nodup := shortest_walk_nodup hw₂ hh₂ hl₂ fun l' hw' hh' hl' =>
+        hlen₂ ▸ hd_min v₂ l' hw' hh' (hr₂.symm ▸ hl')
+      have hu₁ : u ∉ p₁ := fun hum => by
+        obtain ⟨pref, suf, hp₁⟩ := List.append_of_mem hum
+        have hdrop := isWalk_drop hw₁ (k := pref.length) (by rw [hp₁]; simp)
+        rw [hp₁, List.drop_left] at hdrop
+        have hl_suf : (u :: suf).getLast? = some (rootOf u) := by
+          rw [hp₁, List.getLast?_append_of_ne_nil _ (List.cons_ne_nil _ _)] at hl₁
+          exact hl₁
+        have hle := hd_min u (u :: suf) hdrop rfl hl_suf
+        have hlt : (u :: suf).length ≤ p₁.length := by rw [hp₁]; simp
+        have hlt_d : d v₁ < d u := hx.2
+        omega
+      have hu₂ : u ∉ p₂ := fun hum => by
+        obtain ⟨pref, suf, hp₂⟩ := List.append_of_mem hum
+        have hdrop := isWalk_drop hw₂ (k := pref.length) (by rw [hp₂]; simp)
+        rw [hp₂, List.drop_left] at hdrop
+        have hl_suf : (u :: suf).getLast? = some (rootOf u) := by
+          rw [hp₂, List.getLast?_append_of_ne_nil _ (List.cons_ne_nil _ _)] at hl₂
+          exact hl₂
+        have hle := hd_min u (u :: suf) hdrop rfl hl_suf
+        have hlt : (u :: suf).length ≤ p₂.length := by rw [hp₂]; simp
+        have hlt_d : d v₂ < d u := by simpa [u, v₂, hmk] using hy.2
+        omega
+      exact forest_unique_parent hE hadj₁ hadj₂ hvne hw₁ hh₁ hl₁ hnd₁ hu₁ hw₂ hh₂ hl₂ hnd₂ hu₂
+  have hB_part : ∀ x' ∈ f.toHomeomorph.symm '' B, ∀ y' ∈ f.toHomeomorph.symm '' B,
+      x' - y' ∈ ratSet → x' = y' := by
+    rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ hxy
+    have hmkF : mkQ (f.toHomeomorph.symm x) = mkQ (f.toHomeomorph.symm y) := Quotient.sound hxy
+    by_cases hmk : mkQ x = mkQ y
+    · exact congrArg f.toHomeomorph.symm (no_parallel_edges hE hx.1 hmk hmkF)
+    · exfalso
+      let u : Vert := .inr (mkQ (f.toHomeomorph.symm x))
+      let v₁ : Vert := .inl (mkQ x)
+      let v₂ : Vert := .inl (mkQ y)
+      have hadj₁ : Adj f E u v₁ := ⟨x, hx.1, rfl, rfl⟩
+      have hadj₂ : Adj f E u v₂ := ⟨y, hy.1, rfl, hmkF.symm⟩
+      have hvne : v₁ ≠ v₂ := fun h => hmk (Sum.inl.inj h)
+      obtain ⟨p₁, hw₁, hh₁, hl₁, hlen₁⟩ := hd_spec v₁
+      obtain ⟨p₂, hw₂, hh₂, hl₂, hlen₂⟩ := hd_spec v₂
+      have hr₁ : rootOf v₁ = rootOf u := (hroot_eq hadj₁).symm
+      have hr₂ : rootOf v₂ = rootOf u := (hroot_eq hadj₂).symm
+      rw [hr₁] at hl₁; rw [hr₂] at hl₂
+      have hnd₁ : p₁.Nodup := shortest_walk_nodup hw₁ hh₁ hl₁ fun l' hw' hh' hl' =>
+        hlen₁ ▸ hd_min v₁ l' hw' hh' (hr₁.symm ▸ hl')
+      have hnd₂ : p₂.Nodup := shortest_walk_nodup hw₂ hh₂ hl₂ fun l' hw' hh' hl' =>
+        hlen₂ ▸ hd_min v₂ l' hw' hh' (hr₂.symm ▸ hl')
+      have hu₁ : u ∉ p₁ := fun hum => by
+        obtain ⟨pref, suf, hp₁⟩ := List.append_of_mem hum
+        have hdrop := isWalk_drop hw₁ (k := pref.length) (by rw [hp₁]; simp)
+        rw [hp₁, List.drop_left] at hdrop
+        have hl_suf : (u :: suf).getLast? = some (rootOf u) := by
+          rw [hp₁, List.getLast?_append_of_ne_nil _ (List.cons_ne_nil _ _)] at hl₁
+          exact hl₁
+        have hle := hd_min u (u :: suf) hdrop rfl hl_suf
+        have hlt : (u :: suf).length ≤ p₁.length := by rw [hp₁]; simp
+        have hlt_d : d v₁ < d u := hx.2
+        omega
+      have hu₂ : u ∉ p₂ := fun hum => by
+        obtain ⟨pref, suf, hp₂⟩ := List.append_of_mem hum
+        have hdrop := isWalk_drop hw₂ (k := pref.length) (by rw [hp₂]; simp)
+        rw [hp₂, List.drop_left] at hdrop
+        have hl_suf : (u :: suf).getLast? = some (rootOf u) := by
+          rw [hp₂, List.getLast?_append_of_ne_nil _ (List.cons_ne_nil _ _)] at hl₂
+          exact hl₂
+        have hle := hd_min u (u :: suf) hdrop rfl hl_suf
+        have hlt : (u :: suf).length ≤ p₂.length := by rw [hp₂]; simp
+        have hlt_d : d v₂ < d u := by simpa [u, v₂, hmkF] using hy.2
+        omega
+      exact forest_unique_parent hE hadj₁ hadj₂ hvne hw₁ hh₁ hl₁ hnd₁ hu₁ hw₂ hh₂ hl₂ hnd₂ hu₂
+  obtain ⟨V₀, hV₀, hAV₀⟩ := exists_vitaliSelector_of_partial A hA_part
+  obtain ⟨V₁, hV₁, hBV₁⟩ := exists_vitaliSelector_of_partial (f.toHomeomorph.symm '' B) hB_part
+  refine ⟨V₀, V₁, hV₀, hV₁, fun x hx => ?_⟩
+  rcases hEsub hx with hxA | hxB
+  · exact Or.inl (hAV₀ hxA)
+  · exact Or.inr ⟨f.toHomeomorph.symm x, hBV₁ ⟨x, hxB, rfl⟩, f.toHomeomorph.apply_symm_apply x⟩
+
+/-- Disproof of `QagtPartQ2.ChatyrkoNyagahakwaHomeoImagesVitaliUnionNoBaireProperty`
+(TBE-OP-4668). -/
+theorem disproved : ¬ ChatyrkoNyagahakwaHomeoImagesVitaliUnionNoBaireProperty := by
+  intro h
+  have hnotMeagre : ¬ IsMeagre (univ : Set ℝ) := by
+    intro hm
+    have hres : (univ : Set ℝ)ᶜ ∈ residual ℝ := hm
+    simp only [compl_univ] at hres
+    exact (dense_of_mem_residual hres).nonempty.ne_empty rfl
+  have hnotCount : ¬ Countable ℝ := not_countable_iff.mpr inferInstance
+  have h0Q : (0 : ℝ) ∈ ratSet := ⟨0, by simp⟩
+  have hsubQ : ∀ x ∈ ratSet, ∀ y ∈ ratSet, x - y ∈ ratSet := by
+    rintro _ ⟨p, rfl⟩ _ ⟨q, rfl⟩
+    exact ⟨p - q, by push_cast; ring⟩
+  obtain ⟨f, hf⟩ := exists_generic_homeo
+  let M : Set ℝ := ⋃ w : {w : List Step // IsAltWord w}, {x : ℝ | evalWord f w.val x = x}
+  have : Countable Step := countable_step
+  have hM_meagre : IsMeagre M := by
+    change Mᶜ ∈ residual ℝ
+    simp only [M, compl_iUnion]
+    exact countable_iInter_mem.mpr fun w =>
+      (isNowhereDense_fix_of_forall_ratInt f w.val (hf w.val w.property)).isMeagre
+  have hE : ∀ x ∈ Mᶜ, ∀ w : List Step, IsAltWord w → evalWord f w x ≠ x := by
+    intro x hx w hw hfix
+    exact hx (mem_iUnion.mpr ⟨⟨w, hw⟩, hfix⟩)
+  obtain ⟨V₀, V₁, hV₀, hV₁, hEsub⟩ := exists_vitali_partition f Mᶜ hE
+  let U : Fin 2 → Set ℝ := ![V₀, V₁]
+  let φ : Fin 2 → ℝ ≃ₜ ℝ := ![Homeomorph.refl ℝ, f.toHomeomorph]
+  have hU_sv : ∀ i : Fin 2, InFiniteUnionVitali ratSet (U i) := by
+    intro i
+    fin_cases i
+    · exact ⟨0, fun _ => V₀, fun _ => hV₀, (iUnion_const V₀).symm⟩
+    · exact ⟨0, fun _ => V₁, fun _ => hV₁, (iUnion_const V₁).symm⟩
+  have hnoBaire := h ℝ inferInstance (continuous_fst.sub continuous_snd) hnotCount hnotMeagre
+    ratSet h0Q hsubQ (countable_range _) Rat.denseRange_cast 0 U φ hU_sv
+  apply hnoBaire
+  refine ⟨univ, isOpen_univ, ?_⟩
+  have hunion : (⋃ i : Fin 2, φ i '' U i) = V₀ ∪ f.toHomeomorph '' V₁ := by
+    ext x
+    simp [Fin.exists_fin_two, U, φ]
+  rw [hunion]
+  have hdiff : ((V₀ ∪ f.toHomeomorph '' V₁) \ univ) ∪ (univ \ (V₀ ∪ f.toHomeomorph '' V₁)) ⊆ M := by
+    intro x hx
+    rcases hx with ⟨_, hnu⟩ | ⟨_, hnv⟩
+    · exact (hnu trivial).elim
+    · by_contra hxM
+      exact hnv (hEsub hxM)
+  exact hM_meagre.mono hdiff
+
+end TopologyByExample.OpenProblems.Solutions.TbeOp4668

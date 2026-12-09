@@ -1661,6 +1661,27 @@ private theorem nFold_last (N k j : ℕ) (hjk : j < k) (hkN : k ≤ N) :
   dsimp only
   split_ifs <;> dsimp only <;> omega
 
+/-- The first leg is clipped at its upper endpoint. -/
+private theorem nFold_leg1 {N k j : ℕ} (hjk : j < k) (hkN : k ≤ N)
+    (x : ℕ) {s : Fin (N + 2 * (k - j) + 1)} (hs : s.val = min x k) :
+    (nFold N k j hjk hkN s).val = min x k := by
+  unfold nFold
+  split_ifs <;> dsimp only <;> omega
+
+/-- The middle leg reflects the clipped coordinate. -/
+private theorem nFold_leg2 {N k j : ℕ} (hjk : j < k) (hkN : k ≤ N)
+    (x : ℕ) {s : Fin (N + 2 * (k - j) + 1)} (hs : s.val = 2 * k - max j (min x k)) :
+    (nFold N k j hjk hkN s).val = max j (min x k) := by
+  unfold nFold
+  split_ifs <;> dsimp only <;> omega
+
+/-- The final leg translates the coordinate clipped at its lower endpoint. -/
+private theorem nFold_leg3 {N k j : ℕ} (hjk : j < k) (hkN : k ≤ N)
+    (x : ℕ) {s : Fin (N + 2 * (k - j) + 1)} (hs : s.val = 2 * (k - j) + max j x) :
+    (nFold N k j hjk hkN s).val = max j x := by
+  unfold nFold
+  split_ifs <;> dsimp only <;> omega
+
 /-- A 1-Lipschitz walk hitting `0` and `M - 1` is surjective onto `Fin M`. -/
 private theorem IsWalk.surjective_of_endpoints {L M : ℕ} (hL : 1 ≤ L) (hM : 1 ≤ M)
     {f : Fin L → Fin M} (hf : IsWalk f)
@@ -1820,13 +1841,13 @@ private theorem nFold_lift_step_false {N K J L : ℕ} (hJ : 2 ≤ J) (hJK : J < 
     by_cases htu : t ≤ u
     · simp only [htu, ↓reduceIte]
       have hval : (nFold N K J hJK (by omega) (leg1 t)).val = min (w t).val K := by
-        unfold nFold; dsimp [leg1]; split_ifs <;> dsimp only <;> omega
+        exact nFold_leg1 hJK ((Nat.le_add_right K 2).trans hKN) (w t).val rfl
       rw [hval]; have := hlt_B t ht₀t (lt_of_le_of_lt htu hu_lt_t₁); omega
     · simp only [htu, ↓reduceIte]
       by_cases htv : t ≤ v
       · simp only [htv, ↓reduceIte]
         have hval : (nFold N K J hJK (by omega) (leg2 t)).val = max J (min (w t).val K) := by
-          unfold nFold; dsimp [leg2]; split_ifs <;> dsimp only <;> omega
+          exact nFold_leg2 hJK ((Nat.le_add_right K 2).trans hKN) (w t).val rfl
         rw [hval]
         have hlt := hlt_B t ht₀t (lt_of_le_of_lt htv hv_lt_t₁)
         have hgt := hgt_A t (lt_of_le_of_lt hau (not_le.mp htu)) (le_trans htv hvt₁)
@@ -1835,7 +1856,7 @@ private theorem nFold_lift_step_false {N K J L : ℕ} (hJ : 2 ≤ J) (hJK : J < 
         by_cases htt₁ : t ≤ t₁
         · simp only [htt₁, ↓reduceIte]
           have hval : (nFold N K J hJK (by omega) (leg3 t)).val = max J (w t).val := by
-            unfold nFold; dsimp [leg3]; split_ifs <;> dsimp only <;> omega
+            exact nFold_leg3 hJK ((Nat.le_add_right K 2).trans hKN) (w t).val rfl
           rw [hval]
           have hgt := hgt_A t (lt_of_le_of_lt (le_trans hau huv) (not_le.mp htv)) htt₁
           omega
@@ -1952,13 +1973,13 @@ private theorem nFold_lift_step_true {N K J L : ℕ} (hJ : 2 ≤ J) (hJK : J < K
       by_cases htu : t ≤ u
       · simp only [htu, ↓reduceIte]
         have hval : (nFold N K J hJK (by omega) (leg3 t)).val = max J (w t).val := by
-          unfold nFold; dsimp [leg3]; split_ifs <;> dsimp only <;> omega
+          exact nFold_leg3 hJK ((Nat.le_add_right K 2).trans hKN) (w t).val rfl
         rw [hval]; have := hgt_A t ht₀t (lt_of_le_of_lt htu hu_lt_t₁); omega
       · simp only [htu, ↓reduceIte]
         by_cases htv : t ≤ v
         · simp only [htv, ↓reduceIte]
           have hval : (nFold N K J hJK (by omega) (leg2 t)).val = max J (min (w t).val K) := by
-            unfold nFold; dsimp [leg2]; split_ifs <;> dsimp only <;> omega
+            exact nFold_leg2 hJK ((Nat.le_add_right K 2).trans hKN) (w t).val rfl
           rw [hval]
           have hgt := hgt_A t ht₀t (lt_of_le_of_lt htv hv_lt_t₁)
           have hlt := hlt_B t (lt_of_le_of_lt hbu (not_le.mp htu)) (le_trans htv hvt₁)
@@ -1967,7 +1988,7 @@ private theorem nFold_lift_step_true {N K J L : ℕ} (hJ : 2 ≤ J) (hJK : J < K
           by_cases htt₁ : t ≤ t₁
           · simp only [htt₁, ↓reduceIte]
             have hval : (nFold N K J hJK (by omega) (leg1 t)).val = min (w t).val K := by
-              unfold nFold; dsimp [leg1]; split_ifs <;> dsimp only <;> omega
+              exact nFold_leg1 hJK ((Nat.le_add_right K 2).trans hKN) (w t).val rfl
             rw [hval]
             have hlt := hlt_B t (lt_of_le_of_lt (le_trans hbu huv) (not_le.mp htv)) htt₁
             omega
@@ -1980,7 +2001,7 @@ private theorem nFold_lift_step_true {N K J L : ℕ} (hJ : 2 ≤ J) (hJK : J < K
     · dsimp [leg3]; omega
     · dsimp [leg3]; rw [hw1]; omega
     · have hval : (nFold N K J hJK (by omega) (leg3 t)).val = max J (w t).val := by
-        unfold nFold; dsimp [leg3]; split_ifs <;> dsimp only <;> omega
+        exact nFold_leg3 hJK ((Nat.le_add_right K 2).trans hKN) (w t).val rfl
       rw [hval]; have := hgt_A t ht; omega
 
 /-- Helper for lifting a 2-crooked walk through `nFold N K J` on a suffix `[t₀, L - 1]`. -/

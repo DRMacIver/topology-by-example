@@ -45,6 +45,26 @@ def test_duplicate_patterns_rejected():
         module.render(load_content(), data)
 
 
+def test_witness_selection_counts_new_proof_nodes():
+    # Both recipes prove T0, but the product needs additional derived facts.
+    content = load_content()
+    data = inventory()
+    data["rows"][0]["verified_witnesses"] = [
+        "product(one-point-space, one-point-space)", "one-point-space",
+    ]
+    _, witnesses = module.render(content, data)
+    assert witnesses[0]["recipe"] == "one-point-space"
+    data["rows"][0]["verified_witnesses"].reverse()
+    assert module.render(content, data)[1] == witnesses
+
+
+def test_invalid_alternative_is_not_hidden_by_a_cheaper_valid_witness():
+    data = inventory()
+    data["rows"][0]["verified_witnesses"].append("indiscrete-pair")
+    with pytest.raises(ValueError, match="not verified"):
+        module.render(load_content(), data)
+
+
 def test_compound_intermediate_fact_is_shared_across_shards():
     data = {
         "properties": ["t0", "connected"],
@@ -59,7 +79,9 @@ def test_compound_intermediate_fact_is_shared_across_shards():
     shards = [p.body for n, p in parts.items() if n.startswith("WitnessShard")]
     assert "¬(PreconnectedSpace ((Unit) ⊕ (Unit)))" in shared
     assert len(shards) == 2
-    assert all("Shared00.fact0" in body for body in shards)
+    import re
+    fact = re.search(r"theorem (fact\d+) : ¬\(PreconnectedSpace \(\(Unit\) ⊕ \(Unit\)\)\)", shared)[1]
+    assert all(f"Shared00.{fact}" in body for body in shards)
 
 
 def test_contradictory_recipe_rejected(monkeypatch):
@@ -158,7 +180,8 @@ def test_witness_explicit_imports_preserve_order_and_cannot_bypass_validation(mo
     imports = [ImportSpec("public meta import", "Synthetic.Provider"),
                ImportSpec("public import", "TopologyByExample.Prelude"),
                ImportSpec("import", "TopologyByExample.Crosswalk.AssertDecl"),
-               ImportSpec("import all", "TopologyByExample.Slices.SparseBounds")]
+               ImportSpec("import all", "TopologyByExample.Slices.SparseBounds"),
+               ImportSpec("import", "TopologyByExample.Slices.NatTable")]
     source, _ = module.render(load_content(), inventory(), imports=imports)
     assert "public meta import Synthetic.Provider\npublic import TopologyByExample.Prelude\n" in source
     assert "import all TopologyByExample.Slices.SparseBounds\n" in source

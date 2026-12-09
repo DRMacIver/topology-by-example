@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.Probability.Distributions.Gaussian.Real
 public import TopologyByExample.OpenProblems.DefinitionsExt
 
 /-!
@@ -74,8 +76,10 @@ universe u v
 
 /-! ### Helper Abbreviations -/
 
-/-- A complete lattice that is distributive and complemented (a complete Boolean algebra). -/
+/-- A nontrivial complete lattice that is distributive and complemented (a complete Boolean
+algebra, with `⊥ ≠ ⊤`). -/
 abbrev IsCompleteBoolAlg (B : Type u) [CompleteLattice B] : Prop :=
+  (⊥ : B) ≠ ⊤ ∧
   (∀ a b c : B, a ⊓ (b ⊔ c) = (a ⊓ b) ⊔ (a ⊓ c)) ∧
   (∀ a : B, ∃ b : B, a ⊓ b = ⊥ ∧ a ⊔ b = ⊤)
 
@@ -255,11 +259,13 @@ abbrev BorelLevelNat {X : Type} [TopologicalSpace X] : ℕ → Set (Set X)
   | 0 => {U : Set X | IsOpen U}
   | n + 1 => {A : Set X | ∃ f : ℕ → Set X, (∀ k, (f k)ᶜ ∈ BorelLevelNat n) ∧ A = ⋃ k, f k}
 
-/-- Exact finite Borel order `n` of a topological space `X`: every Borel set belongs to
-`BorelLevelNat n`, and for `m < n` some Borel set omits `BorelLevelNat m`. -/
+/-- Exact finite Borel order `n ≥ 1` of a topological space `X` (Miller's `ord(X)`, the least
+`n` with every Borel set in `Σ⁰_n`): since `BorelLevelNat k` is `Σ⁰_(k+1)`, every Borel set
+belongs to `BorelLevelNat (n - 1)`, and for `m < n - 1` some Borel set omits
+`BorelLevelNat m`. -/
 abbrev HasExactFiniteBorelOrder (X : Type) [TopologicalSpace X] (n : ℕ) : Prop :=
-  (∀ B : Set X, IsBorelSet B → B ∈ BorelLevelNat n) ∧
-  (∀ m < n, ∃ B : Set X, IsBorelSet B ∧ B ∉ BorelLevelNat m)
+  1 ≤ n ∧ (∀ B : Set X, IsBorelSet B → B ∈ BorelLevelNat (n - 1)) ∧
+  (∀ m < n - 1, ∃ B : Set X, IsBorelSet B ∧ B ∉ BorelLevelNat m)
 
 /-! ### 1. Porter–Woods (1988): Extensions and Absolutes of Hausdorff Spaces -/
 
@@ -486,12 +492,14 @@ def RandomModelInvariantsImplyUnitIntervalBorelLifting : Prop :=
 /-- Bounded Borel-class lifting of `[0, 1]` (A. H. Stone / Fremlin)
 [monk-1989-handbook-boolean-algebras-vol1, Ch. 22 (Fremlin), §4.8(c)(iv), pp. 935–936;
 Type C (Consistency)]. Is it consistent with ZFC that `([0, 1], Borel, μ)` admits a Borel
-lifting whose range is contained in a single countable Borel level `Σ⁰_α` (`α < ω₁`)? -/
+lifting whose range is contained in a single countable Borel level `Σ⁰_α` (`α < ω₁`)? The levels
+are indexed by a countable well-order `ι`: `L i` consists of the open sets and the countable
+unions of complements of members of earlier levels. -/
 def BoundedBorelClassLiftingUnitIntervalConsistent : Prop :=
   ∃ (ι : Type) (_ : LinearOrder ι) (_ : WellFoundedLT ι), #ι ≤ ℵ₀ ∧
     ∃ (L : ι → Set (Set ℝ)),
-      (∀ i, ∀ U : Set ℝ, IsOpen U → U ∈ L i) ∧
-      (∀ i, ∀ A ∈ L i, ∃ f : ℕ → Set ℝ, (∀ k, ∃ j < i, (f k)ᶜ ∈ L j) ∧ A = ⋃ k, f k) ∧
+      (∀ i, ∀ A : Set ℝ, A ∈ L i ↔
+        IsOpen A ∨ ∃ f : ℕ → Set ℝ, (∀ k, ∃ j < i, (f k)ᶜ ∈ L j) ∧ A = ⋃ k, f k) ∧
       ∃ i₀ : ι, ∃ θ : Set ℝ → Set ℝ,
         (∀ A : Set ℝ, IsBorelSet A → θ A ∈ L i₀ ∧
           IsLebesgueNullReal (symmDiff (θ A ∩ Icc 0 1) (A ∩ Icc 0 1))) ∧
@@ -728,24 +736,28 @@ def CountableSpreadRosenthalCompactumIsHereditarilySeparable : Prop :=
 
 /-! ### 5. Todorčević (2007): Walks on Ordinals and Their Characteristics -/
 
-/-- Existence of a coherent C-sequence on `ω₁` whose walk tree `T(ρ₁)` is special (Todorčević)
+/-- Existence of a ladder/C-sequence on `ω₁` whose walk tree `T(ρ₁)` is special (Todorčević)
 [todorcevic-2007-walks-on-ordinals, Question 2.2.18, p. 47; Type A (ZFC)].
-Does there exist in ZFC a coherent ladder/C-sequence `⟨C_α : α < ω₁⟩` whose associated walk
-characteristic tree `T(ρ₁)` (defined by maximal-weight step walks) is special (a countable
-union of antichains)? -/
+Does there exist in ZFC a ladder/C-sequence `⟨C_α : α < ω₁⟩` (with `C_{α+1} = {α}` and `C_β` a
+cofinal `ω`-sequence in `β` for limit `β`) whose associated walk characteristic tree `T(ρ₁)` is
+special (a countable union of antichains)? -/
 def CoherentCSequenceWithSpecialWalkTree : Prop :=
   ∃ (I : Type) (_ : LinearOrder I) (_ : WellFoundedLT I),
     #I = ℵ₁ ∧ (∀ α : I, #(Iio α) ≤ ℵ₀) ∧
     ∃ (C : I → Set I) (ρ₁ : I → I → ℕ),
       (∀ α : I, C α ⊆ Iio α) ∧
-      (∀ α β : I, α < β → (∃ γ ∈ C β, α ≤ γ) →
+      (∀ α β : I, α ⋖ β → C β = {α}) ∧
+      (∀ β : I, (Iio β).Nonempty → (∀ α < β, ∃ γ, α < γ ∧ γ < β) →
+        ∃ e : ℕ → I, StrictMono e ∧ range e = C β ∧ ∀ α < β, ∃ n : ℕ, α < e n) ∧
+      (∀ α : I, ρ₁ α α = 0) ∧
+      (∀ α β : I, α < β →
         ∀ γ : I, γ ∈ C β → α ≤ γ → (∀ δ ∈ C β, α ≤ δ → γ ≤ δ) →
           ∃ k : ℕ, #{δ : I // δ ∈ C β ∧ δ ≤ α} = (k : Cardinal.{0}) ∧
             ρ₁ α β = max k (ρ₁ α γ)) ∧
-      (∀ α β : I, α < β → (C β ∩ Iio α).Nonempty →
-        (∀ γ ∈ C β, γ < α → (C β ∩ Iio γ) = (C α ∩ Iio γ))) ∧
-      ∃ f : I → ℕ, ∀ α β : I, α < β → f α = f β →
-        ∃ γ : I, γ < α ∧ ρ₁ γ α ≠ ρ₁ γ β
+      ∃ col : (Σ γ : I, Iio γ → ℕ) → ℕ,
+        ∀ γ₁ γ₂ δ₁ δ₂ : I, γ₁ < γ₂ → γ₁ ≤ δ₁ → γ₂ ≤ δ₂ →
+          (∀ α < γ₁, ρ₁ α δ₁ = ρ₁ α δ₂) →
+          col ⟨γ₁, fun α => ρ₁ α.val δ₁⟩ ≠ col ⟨γ₂, fun α => ρ₁ α.val δ₂⟩
 
 /-- Unconditional basic subsequence threshold `θ_u ≤ ℵ₂` for weakly null sequences in Banach
 spaces [todorcevic-2007-walks-on-ordinals, Question 3.5.40, p. 96; Type A (ZFC)].
@@ -778,31 +790,31 @@ def BanachWeaklyNullUnconditionalSubsequenceThresholdLeSuccContinuum : Prop :=
           ‖(Finset.univ : Finset (Fin n)).sum (fun i => (ε i * a i) • x (s i.val))‖ ≤
             C * ‖(Finset.univ : Finset (Fin n)).sum (fun i => a i • x (s i.val))‖
 
-/-- Continuous homogeneous polynomial on `ℓ₁(𝔠)` with no non-separable closed linear subspace
-in its zero set [todorcevic-2007-walks-on-ordinals, Question 5.3.8, p. 155; Type A (ZFC)].
-For a set `Γ` of cardinality `𝔠`, does there exist a continuous homogeneous polynomial of some
-positive degree `d ≥ 1` on `ℓ₁(Γ)` whose zero set contains no non-separable closed linear
-subspace? -/
+/-- Continuous homogeneous polynomial on complex `ℓ₁(𝔠)` with no non-separable closed linear
+subspace in its zero set [todorcevic-2007-walks-on-ordinals, Question 5.3.8, p. 155;
+Type A (ZFC)]. For a set `Γ` of cardinality `𝔠`, does there exist a continuous homogeneous
+polynomial of some positive degree `d ≥ 1` on complex `ℓ₁(Γ)` whose zero set contains no
+non-separable closed linear subspace? -/
 def HomogeneousPolynomialOnEllOneContinuumZeroSetSeparable : Prop :=
   ∀ Γ : Type, #Γ = 𝔠 →
-    let L1 := {f : Γ → ℝ // ∃ M : ℝ, ∀ F : Finset Γ, F.sum (fun i => |f i|) ≤ M}
-    ∃ (d : ℕ) (A : (Fin d → L1) → ℝ), 1 ≤ d ∧
+    let L1 := {f : Γ → ℂ // ∃ M : ℝ, ∀ F : Finset Γ, F.sum (fun i => ‖f i‖) ≤ M}
+    ∃ (d : ℕ) (A : (Fin d → L1) → ℂ), 1 ≤ d ∧
       (∀ (σ : Equiv.Perm (Fin d)) (v : Fin d → L1), A (v ∘ σ) = A v) ∧
-      (∀ (k : Fin d) (v : Fin d → L1) (a b : ℝ) (f g h : L1),
+      (∀ (k : Fin d) (v : Fin d → L1) (a b : ℂ) (f g h : L1),
         (∀ i, h.val i = a * f.val i + b * g.val i) →
         A (Function.update v k h) =
           a * A (Function.update v k f) + b * A (Function.update v k g)) ∧
-      let P : L1 → ℝ := fun f => A (fun _ => f)
+      let P : L1 → ℂ := fun f => A (fun _ => f)
       (∀ f : L1, ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
-        ∀ g : L1, (∀ F : Finset Γ, F.sum (fun i => |f.val i - g.val i|) < δ) →
-          |P f - P g| < ε) ∧
+        ∀ g : L1, (∀ F : Finset Γ, F.sum (fun i => ‖f.val i - g.val i‖) < δ) →
+          ‖P f - P g‖ < ε) ∧
       ∀ S : Set L1,
         (∀ f ∈ S, P f = 0) →
         (∀ f ∈ S, ∀ g ∈ S, ∀ h : L1, (∀ i, h.val i = f.val i + g.val i) → h ∈ S) →
-        (∀ (c : ℝ), ∀ f ∈ S, ∀ cf : L1, (∀ i, cf.val i = c * f.val i) → cf ∈ S) →
+        (∀ (c : ℂ), ∀ f ∈ S, ∀ cf : L1, (∀ i, cf.val i = c * f.val i) → cf ∈ S) →
         ∃ D ⊆ S, D.Countable ∧
           ∀ f ∈ S, ∀ ε : ℝ, 0 < ε → ∃ g ∈ D, ∃ r : ℝ, r < ε ∧
-            ∀ F : Finset Γ, F.sum (fun i => |f.val i - g.val i|) ≤ r
+            ∀ F : Finset Γ, F.sum (fun i => ‖f.val i - g.val i‖) ≤ r
 
 /-- Tightness of the square of the `ℵ₂`-sequential fan below `ℵ₂` (Todorčević)
 [todorcevic-2007-walks-on-ordinals, Question 7.1.21, p. 198; Type C (Consistency)].
@@ -859,6 +871,7 @@ def GCHWithEveryOmegaTwoAronszajnTreeSpecial : Prop :=
   ∀ (T : Type) [PartialOrder T] (ht : T → Ordinal.{0}),
     (∀ x : T, ∀ y z : T, y < x → z < x → y ≤ z ∨ z ≤ y) →
     (∀ x y : T, x < y → ht x < ht y) →
+    (∀ x : T, ∀ β : Ordinal.{0}, β < ht x → ∃ y : T, y < x ∧ ht y = β) →
     (∀ α : Ordinal.{0}, α < (Cardinal.aleph 2 : Cardinal.{0}).ord →
       ∃ x : T, ht x = α) →
     (∀ α : Ordinal.{0}, #{x : T // ht x = α} < (Cardinal.aleph 2 : Cardinal.{0})) →
@@ -1314,7 +1327,7 @@ separable metrizable space has Borel order `α`? -/
 def BorelOrderSpectrumOmitsIntermediateCountableOrdinal : Prop :=
   ∃ (ι : Type) (_ : LinearOrder ι) (_ : WellFoundedLT ι) (α β : ι),
     #ι ≤ ℵ₀ ∧ α < β ∧
-    (∃ a₀ a₁ a₂ : ι, a₀ < a₁ ∧ a₁ < a₂ ∧ a₂ < α) ∧
+    (∃ a₀ a₁ : ι, a₀ < a₁ ∧ a₁ < α) ∧
     (∃ (X : Type) (_ : TopologicalSpace X) (L : ι → Set (Set X)),
       SecondCountableTopology X ∧ MetrizableSpace X ∧
       (∀ U : Set X, IsOpen U → ∀ i, U ∈ L i) ∧
@@ -1357,7 +1370,7 @@ def HereditaryBorelOrderThreeImpliesLuzinSet : Prop :=
   (∃ (X : Type) (_ : TopologicalSpace X),
     SecondCountableTopology X ∧ MetrizableSpace X ∧ #X = 𝔠 ∧
     HasExactFiniteBorelOrder X 3 ∧
-    ∀ Y : Set X, ∀ B : Set Y, IsBorelSet B → B ∈ BorelLevelNat 3) →
+    ∀ Y : Set X, ∀ B : Set Y, IsBorelSet B → B ∈ BorelLevelNat 2) →
   SetTheory.ExistsLuzinSet
 
 /-- Existence of a separable metrizable space of Borel order `3` in the random-real constellation
@@ -1486,7 +1499,7 @@ def HindmanNumberEqualsMinBoundingSplitting : Prop :=
   let hindNumber : Cardinal.{0} :=
     sInf {κ : Cardinal.{0} | ∃ 𝒞 : Set (ℕ → Bool), #𝒞 = κ ∧
       ¬ ∃ A : Set ℕ, A.Infinite ∧ ∀ c ∈ 𝒞, ∃ (b : Bool) (N : ℕ),
-        ∀ m ∈ finiteSums A, N ≤ m → c m = b}
+        ∀ m ∈ finiteSums (A \ Iio N), c m = b}
   hindNumber = min boundingNumber splittingNumber
 
 /-- Consistency of `𝔭 < 𝔥𝔦𝔫𝔡` (Blass)
@@ -1499,7 +1512,7 @@ def HindmanNumberStrictlyGtPseudoIntersectionConsistent : Prop :=
   let hindNumber : Cardinal.{0} :=
     sInf {κ : Cardinal.{0} | ∃ 𝒞 : Set (ℕ → Bool), #𝒞 = κ ∧
       ¬ ∃ A : Set ℕ, A.Infinite ∧ ∀ c ∈ 𝒞, ∃ (b : Bool) (N : ℕ),
-        ∀ m ∈ finiteSums A, N ≤ m → c m = b}
+        ∀ m ∈ finiteSums (A \ Iio N), c m = b}
   CardinalCharacteristics.pseudoIntersectionNumber < hindNumber
 
 /-- Galvin–Prikry / Silver partition number equals `min(𝔟, 𝔰)` (Blass)
@@ -1594,7 +1607,7 @@ def AxiomOfDeterminacyEquivADPlus : Prop :=
       (∃ τ : List I → I, ∀ x : ℕ → I,
         (∀ n, x (2 * n + 1) = τ ((List.range (2 * n + 1)).map x)) → π x ∉ A)
 
-/-- Product of two proper universally Baire idealized forcings is proper (Zapletal)
+/-- Product of two proper Borel-generated idealized forcings is proper (Zapletal)
 [zapletal-2008-forcing-idealized, Question 5.2.1, p. 246; Type A (ZFC)].
 If `I` and `J` are Borel-generated `σ`-ideals on Polish spaces `X, Y` whose quotient forcings
 `P_I` and `P_J` are proper, must the product forcing `P_I × P_J` be proper? -/
@@ -1646,12 +1659,12 @@ def ProperIdealForcingSetIsProjective : Prop :=
       {S | ∃ y : ℕ → C, S ⊆ ⋃ n, {z : C | (x, y n, z) ∈ A}}
     IsProjectiveSet {x : C | IsSigmaIdealOn (Ix x) ∧ IsProperIdealForcing C (Ix x)}
 
-/-- Strictly decreasing intersection of proper universally Baire `σ`-ideals collapses `ω₁`
+/-- Strictly decreasing nonstabilizing intersection of Borel-generated `σ`-ideals
 [zapletal-2008-forcing-idealized, Question 7.1.2, p. 309; Type A (ZFC)].
-If `I_0 ⊇ I_1 ⊇ ⋯` is a strictly decreasing sequence of Borel-generated `σ`-ideals on a Polish
-space `X` with `I = ⋂_n I_n` nontrivial and never stabilizing (for every `B ∉ I` there exist `n`
-and `C ⊆ B` with `C ∈ I_n \ I`), must `P_I` fail to preserve `ℵ₁` (in particular fail to be
-proper and fail to satisfy the ccc)? -/
+If `I_0 ⊇ I_1 ⊇ ⋯` is a decreasing sequence of Borel-generated `σ`-ideals on a Polish space `X`
+with `I = ⋂_n I_n` never stabilizing (for every `I`-positive Borel `B` and every `n : ℕ` there
+exists an `I`-positive Borel `C ⊆ B` with `C ∈ I_n`), must `P_I` fail to be proper (in particular
+collapse `𝔠` to `ℵ₀`)? -/
 def DecreasingNonstabilizingIntersectionProperIdealsCollapsesOmegaOne : Prop :=
   ∀ (X : Type) [TopologicalSpace X] (Is : ℕ → Set (Set X)),
     IsPolishSpace X →
@@ -1659,7 +1672,7 @@ def DecreasingNonstabilizingIntersectionProperIdealsCollapsesOmegaOne : Prop :=
     (∀ n, Is (n + 1) ⊆ Is n) →
     let I : Set (Set X) := ⋂ n, Is n
     (∀ B : Set X, IsBorelSet B → B ∉ I →
-      ∃ n : ℕ, ∃ C : Set X, IsBorelSet C ∧ C ⊆ B ∧ C ∈ Is n ∧ C ∉ I) →
+      ∀ n : ℕ, ∃ C : Set X, IsBorelSet C ∧ C ⊆ B ∧ C ∈ Is n ∧ C ∉ I) →
     ¬ IsProperIdealForcing X I
 
 /-- Inhomogeneity of 2-dimensional Hausdorff measure idealized forcing in `ℝ³` (Zapletal)
@@ -1750,17 +1763,31 @@ def BoundingLebesguePreservingProperIdealIsPolar : Prop :=
 
 /-- Product of Solovay random forcing with itself has a `Π¹₁`-on-`Σ¹₁` `σ`-ideal (Zapletal)
 [zapletal-2008-forcing-idealized, Question 7.2.4, p. 310; Type A (ZFC)].
-Let `I` be the `σ`-ideal on `[0, 1] × [0, 1]` corresponding to the product of random forcing with
-itself (subsets covered by countably many sets of the form `N × [0, 1]` or `[0, 1] × N` with `N`
-Lebesgue null, plus Borel sets containing no positive rectangle). For every analytic set
-`A ⊆ (ℕ → ℕ) × (ℝ × ℝ)`, is `{x : ℕ → ℕ | {p | (x, p) ∈ A} ∈ I}` coanalytic (`Π¹₁`)? -/
+Let `I` be the Borel-generated `σ`-ideal on `[0, 1] × [0, 1]` associated with the side-by-side
+product of Solovay random forcing with itself (characterized via the unique `σ`-homomorphism from
+the Borel algebra of `ℝ × ℝ` into the regular-open complete Boolean algebra of `P_Random × P_Random`
+sending open rectangles `U₁ × U₂` to the regular-open cut of conditions contained mod null in
+`U₁ × U₂`). For every analytic set `A ⊆ (ℕ → ℕ) × (ℝ × ℝ)`, is
+`{x : ℕ → ℕ | {p | (x, p) ∈ A} ∈ I}` coanalytic (`Π¹₁`)? -/
 def ProductSolovayForcingIdealIsPiOneOneOnSigmaOneOne : Prop :=
+  let PosBorel := {B : Set ℝ // IsBorelSet B ∧ B ⊆ Icc 0 1 ∧ ¬ IsLebesgueNullReal B}
+  let Q := PosBorel × PosBorel
+  let leQ (p q : Q) : Prop :=
+    IsLebesgueNullReal (p.1.val \ q.1.val) ∧ IsLebesgueNullReal (p.2.val \ q.2.val)
+  let regClos (S : Set Q) : Set Q :=
+    {p : Q | ∀ q : Q, leQ q p → ∃ r : Q, leQ r q ∧ r ∈ S}
+  let regCompl (U : Set Q) : Set Q :=
+    {p : Q | ∀ q : Q, leQ q p → q ∉ U}
+  let isBorelHom (h : Set (ℝ × ℝ) → Set Q) : Prop :=
+    (∀ B, IsBorelSet B → h B = regClos (h B)) ∧
+    (∀ U₁ U₂ : Set ℝ, IsOpen U₁ → IsOpen U₂ →
+      h (U₁ ×ˢ U₂) = regClos {p : Q |
+        IsLebesgueNullReal (p.1.val \ U₁) ∧ IsLebesgueNullReal (p.2.val \ U₂)}) ∧
+    (∀ B, IsBorelSet B → h Bᶜ = regCompl (h B)) ∧
+    (∀ f : ℕ → Set (ℝ × ℝ), (∀ n, IsBorelSet (f n)) →
+      h (⋃ n, f n) = regClos (⋃ n, h (f n)))
   let I : Set (Set (ℝ × ℝ)) :=
-    {S | ¬ ∃ (B₁ B₂ : Set ℝ), IsBorelSet B₁ ∧ IsBorelSet B₂ ∧
-      B₁ ⊆ Icc 0 1 ∧ B₂ ⊆ Icc 0 1 ∧
-      ¬ IsLebesgueNullReal B₁ ∧ ¬ IsLebesgueNullReal B₂ ∧
-      ∀ (N₁ N₂ : Set ℝ), IsLebesgueNullReal N₁ → IsLebesgueNullReal N₂ →
-        ¬ ((B₁ \ N₁) ×ˢ (B₂ \ N₂) ⊆ Sᶜ)}
+    {S | ∃ B : Set (ℝ × ℝ), IsBorelSet B ∧ S ⊆ B ∧ ∀ h, isBorelHom h → h B = ∅}
   ∀ A : Set ((ℕ → ℕ) × (ℝ × ℝ)), IsAnalyticSet A →
     IsCoanalyticSet {x : ℕ → ℕ | {p : ℝ × ℝ | (x, p) ∈ A} ∈ I}
 
@@ -1855,38 +1882,44 @@ def ADPlusSubadditiveOuterRegularCapacityContinuousWellorderedUnions : Prop :=
       (∀ i j : I, i ≤ j → g i ⊆ g j) →
       ∀ r : ℝ, r < c (⋃ i, g i) → ∃ i : I, r < c (g i)
 
+/-- The *Newtonian capacity* of a compact subset `K ⊆ ℝ³` (in `ℝ≥0∞`): the supremum of total mass
+`μ(ℝ³)` over all Borel measures `μ` supported on `K` (`μ Kᶜ = 0`) whose Newtonian energy
+`∬ |x - y|⁻¹ dμ(y) dμ(x)` is at most `1`. Note that `(edist x x)⁻¹ = ⊤` in `ENNReal`, so any
+measure with an atom has infinite energy. -/
+noncomputable def newtonianCompactCapacity (K : Set (Fin 3 → ℝ)) : ENNReal :=
+  ⨆ (μ : MeasureTheory.Measure (Fin 3 → ℝ)) (_ : μ Kᶜ = 0)
+    (_ : ∫⁻ x, ∫⁻ y, (edist x y)⁻¹ ∂μ ∂μ ≤ 1), μ univ
+
+/-- The *inner Newtonian capacity* of a subset `A ⊆ ℝ³`: the supremum of `newtonianCompactCapacity`
+over compact subsets `K ⊆ A`. -/
+noncomputable def newtonianInnerCapacity (A : Set (Fin 3 → ℝ)) : ENNReal :=
+  ⨆ (K : Set (Fin 3 → ℝ)) (_ : IsCompact K) (_ : K ⊆ A), newtonianCompactCapacity K
+
+/-- The *outer (Choquet) Newtonian capacity* of a subset `A ⊆ ℝ³`: the infimum of
+`newtonianInnerCapacity` over open supersets `U ⊇ A`. -/
+noncomputable def newtonianOuterCapacity (A : Set (Fin 3 → ℝ)) : ENNReal :=
+  ⨅ (U : Set (Fin 3 → ℝ)) (_ : IsOpen U) (_ : A ⊆ U), newtonianInnerCapacity U
+
 /-- Newtonian capacity on the closed unit ball of `ℝ³` is Ramsey (Zapletal)
 [zapletal-2008-forcing-idealized, Question 7.3.5, p. 311; §4.3, p. 153; Type A (ZFC)].
 Is the Newtonian capacity `c` restricted to the closed unit ball of `ℝ³` a Ramsey capacity: for
 all `ε, δ > 0` and every sequence `A : ℕ → Set B` of subsets of the unit ball with `c(A n) < ε`,
 do there exist `m ≠ n` such that `c(A m ∪ A n) < ε + δ`? -/
 def NewtonianCapacityOnUnitBallIsRamsey : Prop :=
-  let R3 := Fin 3 → ℝ
-  let cap (A : Set R3) : ℝ :=
-    sSup {r : ℝ | r = 0 ∨ ∃ (m : ℕ) (x : Fin m → R3) (w : Fin m → ℝ),
-      1 ≤ m ∧ (∀ i, x i ∈ A) ∧ (∀ i, 0 ≤ w i) ∧
-      (Finset.univ : Finset (Fin m)).sum w = r ∧
-      (Finset.univ : Finset (Fin m)).sum (fun i =>
-        (Finset.univ : Finset (Fin m)).sum (fun j =>
-          if i = j then 0 else w i * w j / dist (x i) (x j))) ≤ 1}
   ∀ (ε δ : ℝ), 0 < ε → 0 < δ →
-    ∀ A : ℕ → Set R3, (∀ n, A n ⊆ {p : R3 | dist p 0 ≤ 1}) → (∀ n, cap (A n) < ε) →
-      ∃ m n : ℕ, m ≠ n ∧ cap (A m ∪ A n) < ε + δ
+    ∀ A : ℕ → Set (Fin 3 → ℝ),
+      (∀ n, A n ⊆ {p : Fin 3 → ℝ | dist p 0 ≤ 1}) →
+      (∀ n, newtonianOuterCapacity (A n) < ENNReal.ofReal ε) →
+      ∃ m n : ℕ, m ≠ n ∧ newtonianOuterCapacity (A m ∪ A n) < ENNReal.ofReal (ε + δ)
 
 /-- Borel inner regularity of Newtonian capacity on `ℝ³` (Zapletal)
 [zapletal-2008-forcing-idealized, Question 7.3.6, p. 311; Type C (Consistency)].
 Is it consistent (without large cardinals, in `ZF + DC`) that every subset `A ⊆ ℝ³` contains a
 Borel subset `B ⊆ A` of the same Newtonian capacity? -/
 def NewtonianCapacityBorelInnerRegularityEquiconsistentWithZFC : Prop :=
-  let R3 := Fin 3 → ℝ
-  let cap (A : Set R3) : ℝ :=
-    sSup {r : ℝ | r = 0 ∨ ∃ (m : ℕ) (x : Fin m → R3) (w : Fin m → ℝ),
-      1 ≤ m ∧ (∀ i, x i ∈ A) ∧ (∀ i, 0 ≤ w i) ∧
-      (Finset.univ : Finset (Fin m)).sum w = r ∧
-      (Finset.univ : Finset (Fin m)).sum (fun i =>
-        (Finset.univ : Finset (Fin m)).sum (fun j =>
-          if i = j then 0 else w i * w j / dist (x i) (x j))) ≤ 1}
-  ∀ A : Set R3, ∃ B : Set R3, IsBorelSet B ∧ B ⊆ A ∧ cap B = cap A
+  ∀ A : Set (Fin 3 → ℝ),
+    ∃ B : Set (Fin 3 → ℝ),
+      IsBorelSet B ∧ B ⊆ A ∧ newtonianOuterCapacity B = newtonianOuterCapacity A
 
 /-- Pavement submeasure forcing adds no Cohen real (Zapletal)
 [zapletal-2008-forcing-idealized, Question 7.3.7, p. 311; Type A (ZFC)].
@@ -1918,12 +1951,11 @@ For every separable real Banach space `E` and the `σ`-ideal `I` of Gauss null B
 def GaussNullIdealForcingOnSeparableBanachSpaceProper : Prop :=
   ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E],
     SeparableSpace E →
-    let isGaussMeasure (μ : Set E → ℝ) : Prop :=
-      (∀ A, IsBorelSet A → 0 ≤ μ A) ∧ μ ∅ = 0 ∧ μ univ = 1 ∧
-      (∀ f : ℕ → Set E, (∀ n, IsBorelSet (f n)) → (∀ i j, i ≠ j → Disjoint (f i) (f j)) →
-        Tendsto (fun k => (Finset.range k).sum (fun n => μ (f n))) atTop (𝓝 (μ (⋃ n, f n)))) ∧
-      (∀ U : Set E, IsOpen U → U.Nonempty → 0 < μ U) ∧
-      (∀ A : Set E, IsBorelSet A → μ A = μ ((fun x : E => -x) ⁻¹' A))
+    letI : MeasurableSpace E := borel E
+    let isGaussMeasure (μ : MeasureTheory.Measure E) : Prop :=
+      MeasureTheory.IsProbabilityMeasure μ ∧
+      ∀ φ : E →L[ℝ] ℝ, φ ≠ 0 →
+        ∃ v : NNReal, 0 < v ∧ μ.map φ = ProbabilityTheory.gaussianReal 0 v
     let IGauss : Set (Set E) :=
       {S | ∃ B : Set E, IsBorelSet B ∧ S ⊆ B ∧ ∀ μ, isGaussMeasure μ → μ B = 0}
     IsProperIdealForcing E IGauss
@@ -2029,20 +2061,53 @@ def UnionOfTwoNonSplittingBoundingIdealsAddsNoSplittingReal : Prop :=
     let K : Set (Set X) := {S | ∃ A ∈ I, ∃ B ∈ J, S ⊆ A ∪ B}
     univ ∉ K → addsNoSplitting X K
 
+/-- A countable well-order on a subset of `ℕ`, representing a countable ordinal `< ω₁` for
+transfinite Fubini iterations and the CPA game. -/
+structure CountableWellOrder where
+  /-- The underlying subset of `ℕ`. -/
+  carrier : Set ℕ
+  /-- The linear order on `carrier`. -/
+  lo : LinearOrder carrier
+  /-- Well-foundedness of the strict order on `carrier`. -/
+  wf : @WellFoundedLT carrier lo.toLT
+
+/-- Membership in the transfinite Fubini iteration `I_β` of the countable `σ`-ideal on Cantor space
+`2^ℕ` along a countable well-order `w` (Zapletal, *Forcing Idealized*, Def. 5.1.1): Player I has a
+winning strategy playing countable sets `B_γ ⊆ 2^ℕ` to keep Player II's sequence outside `A`. -/
+def InCountableFubiniIter (w : CountableWellOrder) (A : Set (w.carrier → ℕ → Bool)) : Prop :=
+  letI := w.lo
+  ∃ σ : ∀ γ : w.carrier, (Iio γ → ℕ → Bool) → Set (ℕ → Bool),
+    (∀ γ h, (σ γ h).Countable) ∧
+    ∀ x : w.carrier → ℕ → Bool,
+      (∀ γ : w.carrier, x γ ∉ σ γ (fun δ => x δ.val)) → x ∉ A
+
 /-- Winning strategy for Player I in the CPA game for the countable ideal is equivalent to `CH`
-[zapletal-2008-forcing-idealized, Question 7.5.1, p. 312; Type A (ZFC)].
-Consider the CPA game of length `ω₁` on Cantor space `2^ℕ` for the `σ`-ideal `I` of countable
-sets, where at each step `α < ω₁` Player I plays a perfect (uncountable Borel) set `B_α` and
-Player II plays a point `x_α ∈ B_α` (or a countable set `C_α`), and Player I wins iff
-`⋃_{α < ω₁} {x_α} = 2^ℕ` (equivalently Player II does not leave a point uncovered). Is the
-existence of a winning strategy for Player I equivalent to `CH`? -/
+[zapletal-2008-forcing-idealized, Def. 6.1.1, p. 270 & Question 7.5.1, p. 312; Type A (ZFC)].
+In the `CPA(ctble)` game of length `ω₁`, at each round `α < ω₁` Player I plays a countable ordinal
+`β_α`, a Borel `I_{β_α}`-positive set `p_α ⊆ (2^ℕ)^{β_α}`, and a Borel function
+`f_α : (2^ℕ)^{β_α} → 2^ℕ`; Player II responds with a Borel `I_{β_α}`-positive subset `q_α ⊆ p_α`;
+and Player I wins iff `⋃_{α < ω₁} f_α '' q_α = 2^ℕ`. Is the existence of a winning strategy for
+Player I equivalent to `CH`? -/
 def CPAGameForCountableIdealPlayerIWinEquivCH : Prop :=
   let C := ℕ → Bool
+  let Move := Σ w : CountableWellOrder, Set (w.carrier → C) × ((w.carrier → C) → C)
+  let Resp := Σ w : CountableWellOrder, Set (w.carrier → C)
   (∃ (I : Type) (_ : LinearOrder I) (_ : WellFoundedLT I),
     #I = ℵ₁ ∧ (∀ α : I, #(Iio α) ≤ ℵ₀) ∧
-    ∃ σ : (∀ α : I, (Iio α → C) → Set C),
-      (∀ α h, IsBorelSet (σ α h) ∧ ¬ (σ α h).Countable) ∧
-      ∀ play : I → C, (∀ α : I, play α ∈ σ α (fun β => play β.val)) →
-        range play = univ) ↔ CHProp
+    ∃ σ : (∀ α : I, (Iio α → Resp) → Move),
+      (∀ α h,
+        let m := σ α h
+        IsBorelSet m.2.1 ∧ ¬ InCountableFubiniIter m.1 m.2.1 ∧
+        ∀ U : Set C, IsOpen U → IsBorelSet (m.2.2 ⁻¹' U)) ∧
+      ∀ play : I → Resp,
+        (∀ α : I,
+          let m := σ α (fun β => play β.val)
+          ∃ hEq : (play α).1 = m.1,
+            let q : Set (m.1.carrier → C) := hEq ▸ (play α).2
+            IsBorelSet q ∧ ¬ InCountableFubiniIter m.1 q ∧ q ⊆ m.2.1) →
+        ∀ c : C, ∃ α : I,
+          let m := σ α (fun β => play β.val)
+          ∃ (hEq : (play α).1 = m.1) (x : m.1.carrier → C),
+            x ∈ (hEq ▸ (play α).2 : Set (m.1.carrier → C)) ∧ m.2.2 x = c) ↔ CHProp
 
 end TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory

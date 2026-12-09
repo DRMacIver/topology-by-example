@@ -14,6 +14,8 @@
     <h3 id="monograph-{{ mono.id }}-h">{% if mono.page_href %}<a href="{{ root }}{{ mono.page_href }}">{{ mono.full_title }}</a>{% elif mono.pdf_href %}<a href="{{ root }}{{ mono.pdf_href }}">{{ mono.full_title }}</a>{% else %}{{ mono.full_title }}{% endif %}</h3>
     <p class="study-props">Version {{ mono.version }} · {{ mono.date }}{% if mono.subtitle %} · {{ mono.subtitle }}{% endif %}{% if mono.pdf_href %} · <a href="{{ root }}{{ mono.pdf_href }}">Download PDF</a>{% endif %}</p>
     {% if mono.summary %}<p>{{ mono.summary }}</p>{% endif %}
+    {% set mhl = site.monograph_highlights_for(mono.id, root) %}
+    {% if mhl %}<p class="study-highlights"><strong>Highlights:</strong> {% for c in mhl[:4] %}{% if c.href %}<a href="{{ c.href }}">{{ c.title }}</a>{% else %}{{ c.title }}{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
     {% if mono.slice and mono.slice in site.c.slices %}{% set sid = mono.slice %}{% set s = site.c.slices[sid] %}
     <p class="study-props">{% for p in s.properties %}{{ site.link("property", p, root) }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
     <p class="study-count">{{ m.study_line(sid) }}</p>
@@ -34,6 +36,8 @@
     <h3 id="monograph-{{ mono.id }}-h">{% if mono.page_href %}<a href="{{ root }}{{ mono.page_href }}">{{ mono.full_title }}</a>{% elif mono.pdf_href %}<a href="{{ root }}{{ mono.pdf_href }}">{{ mono.full_title }}</a>{% else %}{{ mono.full_title }}{% endif %}</h3>
     <p class="study-props">Version {{ mono.version }} · {{ mono.date }}{% if mono.subtitle %} · {{ mono.subtitle }}{% endif %}{% if mono.pdf_href %} · <a href="{{ root }}{{ mono.pdf_href }}">Download PDF</a>{% endif %}</p>
     {% if mono.summary %}<p>{{ mono.summary }}</p>{% endif %}
+    {% set mhl = site.monograph_highlights_for(mono.id, root) %}
+    {% if mhl %}<p class="study-highlights"><strong>Highlights:</strong> {% for c in mhl[:4] %}{% if c.href %}<a href="{{ c.href }}">{{ c.title }}</a>{% else %}{{ c.title }}{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
     {% if mono.slice and mono.slice in site.c.slices %}{% set sid = mono.slice %}{% set s = site.c.slices[sid] %}
     <p class="study-props">{% for p in s.properties %}{{ site.link("property", p, root) }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
     <p class="study-count">{{ m.study_line(sid) }}</p>
@@ -54,6 +58,8 @@
     <h3 id="monograph-{{ mono.id }}-h">{% if mono.page_href %}<a href="{{ root }}{{ mono.page_href }}">{{ mono.full_title }}</a>{% elif mono.pdf_href %}<a href="{{ root }}{{ mono.pdf_href }}">{{ mono.full_title }}</a>{% else %}{{ mono.full_title }}{% endif %} <span class="draft-label">work in progress</span></h3>
     <p class="study-props">Version {{ mono.version }} · {{ mono.date }}{% if mono.subtitle %} · {{ mono.subtitle }}{% endif %}{% if mono.pdf_href %} · <a href="{{ root }}{{ mono.pdf_href }}">Download PDF</a>{% endif %}</p>
     {% if mono.summary %}<p>{{ mono.summary }}</p>{% endif %}
+    {% set mhl = site.monograph_highlights_for(mono.id, root) %}
+    {% if mhl %}<p class="study-highlights"><strong>Highlights:</strong> {% for c in mhl[:4] %}{% if c.href %}<a href="{{ c.href }}">{{ c.title }}</a>{% else %}{{ c.title }}{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
     {% if mono.slice and mono.slice in site.c.slices %}{% set sid = mono.slice %}{% set s = site.c.slices[sid] %}
     <p class="study-props">{% for p in s.properties %}{{ site.link("property", p, root) }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
     <p class="study-count">{{ m.study_line(sid) }}</p>

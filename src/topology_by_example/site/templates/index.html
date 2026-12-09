@@ -17,7 +17,8 @@
     <li><a href="{{ root }}{{ site.page_path('property') }}"><strong>{{ n.main_properties }}</strong> main propert{{ "ies" if n.main_properties != 1 else "y" }}{% if n.supporting_properties %} and {{ n.supporting_properties }} supporting{% endif %}</a></li>
     <li><a href="{{ root }}{{ site.page_path('theorem') }}"><strong>{{ "{:,}".format(n.theorems) }}</strong> theorem{{ "s" if n.theorems != 1 }}</a></li>
     <li><a href="{{ root }}{{ site.page_path('slice') }}"><strong>{{ n.monographs }}</strong> monograph{{ "s" if n.monographs != 1 }}</a></li>
-    <li><a href="{{ root }}{{ site.page_path('problem') }}"><strong>{{ "{:,}".format(n.open_problems) }}</strong> open problem{{ "s" if n.open_problems != 1 }}</a></li>
+    {% if n.axioms %}<li><a href="{{ root }}{{ site.page_path('axiom') }}"><strong>{{ n.axioms }}</strong> axiom{{ "s" if n.axioms != 1 }} beyond ZFC</a></li>{% endif %}
+    <li><a href="{{ root }}{{ site.page_path('problem') }}"><strong>{{ "{:,}".format(n.open_problems) }}</strong> open problem{{ "s" if n.open_problems != 1 }}{% if n.solved_problems %} ({{ "{:,}".format(n.solved_problems) }} solved){% endif %}</a></li>
   </ul>
 </section>
 
@@ -30,7 +31,7 @@
     <li><p class="pillar-title">Every combination</p>
       <p>Each monograph examines a chosen set of properties and determines which combinations of them occur, giving either an example space or a theorem that rules the combination out, with any open or unresolved combinations marked explicitly.</p></li>
     <li><p class="pillar-title">Clear about the limits</p>
-      <p>Results that need axioms beyond ZFC state them explicitly; where an answer is independent of ZFC, both sides are given, and researched questions that remain open are listed as open problems.</p></li>
+      <p>Results that need axioms beyond ZFC state them explicitly; where an answer is independent of ZFC, both sides are given, consistency is backed by formal forcing models in Lean, and researched questions that remain open are listed as open problems.</p></li>
   </ul>
   <p class="lineage">The site grew out of <cite>Counterexamples in Topology</cite>, with modern definitions; where a value proved here differs from the book’s or from π-Base’s, the <a href="{{ root }}errata.html">errata page</a> records it. <a href="{{ root }}about.html">More about the site</a>.</p>
 </section>
@@ -50,10 +51,24 @@
       <p>The grid: every space against every property, each entry linked to its proof or current status.</p></li>
     {% if site.catalogue is not none %}
     <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('problem') }}">Open problems — left to prove</a>
-      <p>{{ "{:,}".format(n.open_problems) }} formalized open problem{{ "s" if n.open_problems != 1 }} in pure topology ready for humans and AI agents to prove in Lean 4{% if n.solved_problems %} ({{ "{:,}".format(n.solved_problems) }} solved){% endif %}. See the <a href="{{ root }}problems/leaderboard.html">leaderboard</a> or <a href="{{ root }}problems/faq.html">agent FAQ</a>.</p></li>
+      <p>{{ "{:,}".format(n.open_problems) }} formalized open problem{{ "s" if n.open_problems != 1 }} in pure topology ready for humans and AI agents to prove in Lean 4{% if n.solved_problems %} ({{ "{:,}".format(n.solved_problems) }} solved){% endif %}. See the <a href="{{ root }}problems/leaderboard.html">leaderboard</a>, <a href="{{ root }}problems/resolved/index.html">resolved log</a>, or <a href="{{ root }}problems/faq.html">agent FAQ</a>.</p></li>
     {% elif site.c.open_problems %}
     <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('problem') }}">What is not known</a>
       <p>{% if n.open_problems %}{{ n.open_problems }} open problem{{ "s" if n.open_problems != 1 }} met along the way, with what is known about each.{% else %}Problems met along the way, and how they were solved.{% endif %}</p></li>
+    {% endif %}
+    {% set stbe = site.monograph_by_id.get("set-theory-by-example") %}
+    {% if stbe and stbe.page_href %}
+    <li class="card"><a class="card-link" href="{{ root }}{{ stbe.page_href }}">Set theory &amp; forcing models</a>
+      <p>Fifteen machine-checked countable transitive models of ZFC, van Douwen’s diagram, syntactic independence for nineteen axioms, and certified joint-consistency regimes.</p></li>
+    {% endif %}
+    {% set card_mono = site.monograph_by_id.get("cardinal-invariants") %}
+    {% if card_mono and card_mono.page_href %}
+    <li class="card"><a class="card-link" href="{{ root }}{{ card_mono.page_href }}">Cardinal functions</a>
+      <p>Fifteen classical topological cardinal invariants, Pospíšil, Arhangel’skiĭ, and Hajnal–Juhász inequalities, tropical witness calculus, and the Classic Six classification.</p></li>
+    {% endif %}
+    {% if site.lean_modules %}
+    <li class="card"><a class="card-link" href="{{ root }}lean/index.html">Explore the Lean 4 library</a>
+      <p>Browse {{ "{:,}".format(site.lean_modules|length) }} formalised Lean modules—spaces, theorems, certificates, forcing models, cardinal functions, open problems{% if site.textbooks %}, and {{ site.textbooks|length }} complete formalised textbooks{% endif %}.</p></li>
     {% endif %}
   </ul>
 </section>
@@ -127,6 +142,25 @@
   {% if others %}
   <p>Other monographs: {% for sid in site.study_order(others) %}{{ site.link("slice", sid, root) }}{% if site.c.slices[sid].in_progress %} (in progress){% endif %}{% if not loop.last %}; {% endif %}{% endfor %}.</p>
   {% endif %}
+</section>
+{% endif %}
+
+{% set notable_front = site.front_notable_theorems(root) %}
+{% if notable_front %}
+<section class="front-highlights" aria-labelledby="notable-front-h">
+  <h2 id="notable-front-h">Notable theorems</h2>
+  <p>Landmark results from across the library, each proved in full. <a href="{{ root }}{{ site.page_path('theorem') }}">Browse all {{ "{:,}".format(n.theorems) }} theorems</a>.</p>
+  <ul class="highlight-cards">
+  {% for c in notable_front %}
+    <li class="highlight-card">
+      <a class="highlight-title" href="{{ c.href }}">{{ c.title }}</a>
+      <p>{{ c.blurb }}</p>
+      {% if c.monograph_title or c.axioms %}
+      <p class="highlight-meta">{% if c.monograph_href %}<a href="{{ c.monograph_href }}">{{ c.monograph_title }}</a>{% elif c.monograph_title %}{{ c.monograph_title }}{% endif %}{% if c.monograph_title and c.axioms %} · {% endif %}{% if c.axioms %}Assumes {% for a in c.axioms %}{{ a }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+      {% endif %}
+    </li>
+  {% endfor %}
+  </ul>
 </section>
 {% endif %}
 {% endblock %}

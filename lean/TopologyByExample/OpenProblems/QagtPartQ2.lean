@@ -284,21 +284,25 @@ abbrev uniformBoxPowerTopology (X : Type u) [UniformSpace X] : TopologicalSpace 
     {S : Set (ℕ → X) | ∀ x ∈ S, ∃ D ∈ uniformity X,
       ∀ y : ℕ → X, (∀ n : ℕ, (x n, y n) ∈ D) → y ∈ S}
 
-/-- Player A has a winning strategy in Bell's proximal game on a uniform space `X`. -/
+/-- Player A has a winning strategy in Bell's proximal game on a uniform space `X`. In round `n`
+A plays an entourage `D n` (seeing `x 0, ..., x (n - 1)`) and then B plays a point `x n`, subject
+to `x (n + 1) ∈ D n [x n]`; A wins if `⋂ n, D n [x n]` is empty or `x n` converges. -/
 abbrev ProximalPlayerAWins (X : Type u) [UniformSpace X] : Prop :=
   ∃ σ : (n : ℕ) → (Fin n → X) → Set (X × X),
     (∀ n f, σ n f ∈ uniformity X) ∧
     ∀ x : ℕ → X,
-      (∀ n, (x n, x (n + 1)) ∈ σ (n + 1) (fun i => x i.val)) →
+      (∀ n, (x n, x (n + 1)) ∈ σ n (fun i => x i.val)) →
       (⋂ n : ℕ, {y : X | (x n, y) ∈ σ n (fun i => x i.val)}) = ∅ ∨
       ∃ p : X, Tendsto x atTop (𝓝 p)
 
-/-- Player B has a winning strategy in Bell's proximal game on a uniform space `X`. -/
+/-- Player B has a winning strategy in Bell's proximal game on a uniform space `X` (the game of
+`ProximalPlayerAWins`: B's point `x n` may depend on `D 0, ..., D n`, and must satisfy
+`x (n + 1) ∈ D n [x n]`). -/
 abbrev ProximalPlayerBWins (X : Type u) [UniformSpace X] : Prop :=
   ∃ τ : (n : ℕ) → (Fin (n + 1) → Set (X × X)) → X,
     ∀ D : ℕ → Set (X × X), (∀ n, D n ∈ uniformity X) →
       let x : ℕ → X := fun n => τ n (fun i => D i.val)
-      (∀ n, (x n, x (n + 1)) ∈ D (n + 1)) ∧
+      (∀ n, (x n, x (n + 1)) ∈ D n) ∧
       (⋂ n : ℕ, {y : X | (x n, y) ∈ D n}).Nonempty ∧
       ∀ p : X, ¬ Tendsto x atTop (𝓝 p)
 
@@ -445,7 +449,7 @@ abbrev GruenhageCompactPointKTacticWins (X : Type u) [TopologicalSpace X] (k : �
   ∃ σ : List X → Set X,
     (∀ l : List X, IsCompact (σ l)) ∧
     ∀ p : ℕ → X,
-      (∀ n : ℕ, p n ∉ σ (((List.range n).map p).drop (n - k))) →
+      (∀ n : ℕ, ∀ i ≤ n, p n ∉ σ (((List.range i).map p).drop (i - k))) →
       ∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ {n : ℕ | p n ∈ U}.Finite
 
 /-- Player `K` has a winning `k`-Markov strategy in Gruenhage's compact-point game. -/
@@ -453,7 +457,7 @@ abbrev GruenhageCompactPointKMarkovWins (X : Type u) [TopologicalSpace X] (k : �
   ∃ σ : ℕ → List X → Set X,
     (∀ n l, IsCompact (σ n l)) ∧
     ∀ p : ℕ → X,
-      (∀ n : ℕ, p n ∉ σ n (((List.range n).map p).drop (n - k))) →
+      (∀ n : ℕ, ∀ i ≤ n, p n ∉ σ i (((List.range i).map p).drop (i - k))) →
       ∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ {n : ℕ | p n ∈ U}.Finite
 
 /-- A space `X` is `σ`-metacompact if every open cover has a `σ`-point-finite open refinement. -/
@@ -533,11 +537,13 @@ abbrev IsCollinsRoscoeSpace (X : Type u) [TopologicalSpace X] : Prop :=
     ∀ (x : X) (U : Set X), IsOpen U → x ∈ U →
       ∃ V : Set X, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ ∀ y ∈ V, ∃ P ∈ G y, x ∈ P ∧ P ⊆ U
 
-/-- A Tychonoff space `X` is a Sokolov space. -/
+/-- A Tychonoff space `X` is a *Sokolov space* (Tkachuk) if for every sequence of closed sets
+`F n ⊆ X^(n+1)` there is a continuous map `f : X → X` whose image has a countable network and
+whose coordinatewise powers map each `F n` into itself. -/
 abbrev IsSokolovSpace (X : Type u) [TopologicalSpace X] : Prop :=
-  T35Space X ∧ ∀ F : ℕ → Set X, (∀ n, IsClosed (F n)) →
-    ∃ r : X → X, Continuous r ∧ (∀ x, r (r x) = r x) ∧
-      HasCountableNetwork (range r) ∧ ∀ n, r '' F n ⊆ F n
+  T35Space X ∧ ∀ F : (n : ℕ) → Set (Fin (n + 1) → X), (∀ n, IsClosed (F n)) →
+    ∃ f : X → X, Continuous f ∧ HasCountableNetwork (range f) ∧
+      ∀ n, ∀ p ∈ F n, f ∘ p ∈ F n
 
 /-- A Tychonoff space `X` is monotonically Sokolov (Rojas-Hernández–Tkachuk). -/
 abbrev IsMonotonicallySokolovSpace (X : Type u) [TopologicalSpace X] : Prop :=
@@ -550,12 +556,14 @@ abbrev IsMonotonicallySokolovSpace (X : Type u) [TopologicalSpace X] : Prop :=
     (∀ ℱ : ℕ → Set (Set X), Monotone ℱ →
       (∀ n, (ℱ n).Countable ∧ ∀ F ∈ ℱ n, IsClosed F) → N (⋃ n, ℱ n) = ⋃ n, N (ℱ n))
 
-/-- A Tychonoff space `X` is monotonically retractable (Rojas-Hernández–Tkachuk). -/
+/-- A Tychonoff space `X` is monotonically retractable (Rojas-Hernández–Tkachuk) if there are
+assignments `A ↦ r A` (continuous retraction with `A ⊆ range (r A)`) and `A ↦ N A` (countable
+network of the map `r A`) for countable `A ⊆ X`, monotone and continuous on increasing chains. -/
 abbrev IsMonotonicallyRetractable (X : Type u) [TopologicalSpace X] : Prop :=
   T35Space X ∧ ∃ (r : Set X → X → X) (N : Set X → Set (Set X)),
     (∀ A : Set X, A.Countable →
-      Continuous (r A) ∧ (∀ x, r A (r A x) = r A x) ∧ A ⊆ range (r A) ∧
-      (N A).Countable ∧ IsExternalNetwork (range (r A)) (N A)) ∧
+      Continuous (r A) ∧ (∀ x, r A (r A x) = r A x) ∧ A ⊆ range (r A) ∧ (N A).Countable ∧
+      ∀ x : X, ∀ W : Set X, IsOpen W → r A x ∈ W → ∃ M ∈ N A, x ∈ M ∧ r A '' M ⊆ W) ∧
     (∀ A B : Set X, A.Countable → B.Countable → A ⊆ B → N A ⊆ N B) ∧
     (∀ A : ℕ → Set X, Monotone A → (∀ n, (A n).Countable) → N (⋃ n, A n) = ⋃ n, N (A n))
 
@@ -646,13 +654,16 @@ noncomputable abbrev wijsmanTopology (X : Type u) [MetricSpace X] :
     inferInstance
 
 /-- A space `X` is strongly Choquet if Player `α` has a winning strategy in the strong Choquet
-game. -/
+game: the opponent plays `x n ∈ U n` with `U n` open and `U (n + 1) ⊆ V n`, and `α` answers with
+an open `V n` such that `x n ∈ V n ⊆ U n`. The strategy must answer legally at every stage of every
+legal play, and wins when `⋂ n, V n` is nonempty. -/
 abbrev IsStronglyChoquet (X : Type u) [TopologicalSpace X] : Prop :=
   ∃ σ : (n : ℕ) → (Fin (n + 1) → X × Set X) → Set X,
     ∀ (x : ℕ → X) (U : ℕ → Set X),
       let V : ℕ → Set X := fun n => σ n (fun i => (x i.val, U i.val))
-      (∀ n, IsOpen (U n) ∧ x n ∈ U n) → (∀ n, U (n + 1) ⊆ V n) →
-      (∀ n, IsOpen (V n) ∧ x n ∈ V n ∧ V n ⊆ U n) ∧ (⋂ n, V n).Nonempty
+      (∀ n, (∀ i ≤ n, IsOpen (U i) ∧ x i ∈ U i) → (∀ i < n, U (i + 1) ⊆ V i) →
+        IsOpen (V n) ∧ x n ∈ V n ∧ V n ⊆ U n) ∧
+      ((∀ n, IsOpen (U n) ∧ x n ∈ U n) → (∀ n, U (n + 1) ⊆ V n) → (⋂ n, V n).Nonempty)
 
 /-- A space `X` is strongly `α`-favorable if Player `α` has a winning tactic (stationary strategy)
 in the strong Choquet game. -/
@@ -1426,7 +1437,7 @@ def ChatyrkoNyagahakwaVitaliTopologyInclusionImpliesSemigroup : Prop :=
 & 1.7, pp. 2–3; Type A (ZFC)]. For every locally compact Hausdorff space `X` and `k : ℕ`, does a
 winning `k`-tactic for `K` in `Gru_{K, P}(X)` imply `X` is metacompact? -/
 def ClontzGruenhageKTacticImpliesMetacompact : Prop :=
-  ∀ (X : Type) [TopologicalSpace X] (k : ℕ),
+  ∀ (X : Type) [TopologicalSpace X] (k : ℕ), 1 ≤ k →
     LocallyCompactSpace X → T2Space X →
     GruenhageCompactPointKTacticWins X k → MetacompactSpace X
 
@@ -1434,7 +1445,7 @@ def ClontzGruenhageKTacticImpliesMetacompact : Prop :=
 Questions 1.6 & 1.7, pp. 2–3; Type A (ZFC)]. For every locally compact Hausdorff space `X` and `k
 : ℕ`, does a winning `k`-Markov strategy for `K` in `Gru_{K, P}(X)` imply `X` is `σ`-metacompact? -/
 def ClontzGruenhageKMarkovImpliesSigmaMetacompact : Prop :=
-  ∀ (X : Type) [TopologicalSpace X] (k : ℕ),
+  ∀ (X : Type) [TopologicalSpace X] (k : ℕ), 1 ≤ k →
     LocallyCompactSpace X → T2Space X →
     GruenhageCompactPointKMarkovWins X k → IsSigmaMetacompact X
 
@@ -2994,5 +3005,29 @@ def KashimotoConvexContinuousApproxLocallyDeltaConvex : Prop :=
       ∀ f : C → ℝ, Continuous f →
         ∀ ε : ℝ, 0 < ε →
           ∃ g : C → ℝ, IsLocallyDeltaConvex C g ∧ ∀ x : C, |f x - g x| < ε
+
+/-! ### Follow-up formulations for faithful-as-printed statements -/
+
+/-- ZFC countable product of compact Hausdorff Fréchet spaces failing Fréchet–Urysohn
+(compact follow-up to `TBE-OP-0750`) [qagt-v32n2-p79-nyikos, Problem 18, p. 90;
+Type C (Consistency)]. Does there exist in ZFC a countable family `(X_n)` of compact Hausdorff
+spaces whose finite subproducts are all Fréchet–Urysohn, while `∀ n, X n` is not
+Fréchet–Urysohn? -/
+def NyikosZfcCountableProductCompactFrechetNotFrechet : Prop :=
+  ∃ (X : ℕ → Type) (_ : ∀ n, TopologicalSpace (X n)),
+    (∀ n, CompactSpace (X n) ∧ T2Space (X n)) ∧
+    (∀ F : Finset ℕ, FrechetUrysohnSpace (∀ i : F, X i.val)) ∧
+    ¬ FrechetUrysohnSpace (∀ n : ℕ, X n)
+
+/-- ZFC compact Hausdorff space whose finite powers are Fréchet–Urysohn while its countable
+power is not (single-space compact follow-up to `TBE-OP-0750`) [qagt-v32n2-p79-nyikos,
+Problem 18, p. 90; Type C (Consistency)]. Does there exist in ZFC a compact Hausdorff space `X`
+such that every finite power `Fin k → X` is Fréchet–Urysohn, while `ℕ → X` is not
+Fréchet–Urysohn? -/
+def NyikosZfcCompactSpaceFinitePowersFrechetCountablePowerNotFrechet : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X ∧ T2Space X ∧
+    (∀ k : ℕ, FrechetUrysohnSpace (Fin k → X)) ∧
+    ¬ FrechetUrysohnSpace (ℕ → X)
 
 end TopologyByExample.OpenProblems.QagtPartQ2

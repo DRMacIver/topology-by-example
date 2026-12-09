@@ -78,13 +78,14 @@ def NontrivialAutohomeoImpliesAutSimple : Prop :=
 
 /-- Nontrivial autohomeomorphisms with finitely many points of nontriviality [hart-van-mill-2025,
 Problem 4, p. 3; van-mill-reed-1990-open-problems, Ch. 2 (Steprāns) Question 3.2, p. 18;
-Type B (Consistency)]. Can `ℕ*` admit a nontrivial autohomeomorphism while for every
+Type C (Consistency)]. Can `ℕ*` admit a nontrivial autohomeomorphism while for every
 `h ∈ Aut(ℕ*)`, the triviality ideal `I(h)` is an intersection of finitely many prime ideals? -/
 def NontrivialAutohomeoWithFinitePrimeIdeals : Prop :=
   (∃ h : BetaNatRemainder ≃ₜ BetaNatRemainder, ¬ IsTrivialBetaNatAutohomeo h) ∧
     ∀ h : BetaNatRemainder ≃ₜ BetaNatRemainder,
       ∃ F : Finset BetaNatRemainder, ∀ A : Set ℕ,
-        (∃ φ : ℕ → ℕ, InjOn φ A ∧ ∀ U : BetaNatRemainder, A ∈ U.val → (h U).val = U.val.map φ) ↔
+        (∃ K : Set ℕ, K.Finite ∧ ∃ φ : ℕ → ℕ, InjOn φ (A \ K) ∧
+          ∀ U : BetaNatRemainder, A ∈ U.val → (h U).val = U.val.map φ) ↔
           ∀ p ∈ F, A ∉ p.val
 
 /-- Triviality ideals as P-ideals when all autohomeomorphisms are somewhere trivial
@@ -138,12 +139,12 @@ def ZfcNonseparableExtremallyDisconnectedImageBetaNatRemainder : Prop :=
     ∃ f : BetaNatRemainder → Y, Continuous f ∧ Surjective f
 
 /-- Two-to-one continuous images of `ℕ*` [pearl-2007-open-problems-ii, Ch. 14 (Farah) §4, p. 138;
-Type A (ZFC)]. Is every compact Hausdorff space that is a at-most-two-to-one continuous image of
-`ℕ*` homeomorphic to `ℕ*`? (True under CH.) -/
+Type A (ZFC)]. Is every compact Hausdorff space that is an exactly two-to-one continuous image of
+`ℕ*` homeomorphic to `ℕ*`? (True under CH and under PFA.) -/
 def TwoToOneImageBetaNatRemainderHomeomorphic : Prop :=
   ∀ (Y : Type) (_ : TopologicalSpace Y), CompactSpace Y → T2Space Y →
     ∀ f : BetaNatRemainder → Y, Continuous f → Surjective f →
-      (∀ y : Y, (f ⁻¹' {y}).Finite ∧ (f ⁻¹' {y}).ncard ≤ 2) →
+      (∀ y : Y, (f ⁻¹' {y}).Finite ∧ (f ⁻¹' {y}).ncard = 2) →
       Nonempty (Y ≃ₜ BetaNatRemainder)
 
 /-- Nontrivial finite-to-one continuous surjection on `ℕ*` [pearl-2007-open-problems-ii, Ch. 14
@@ -303,7 +304,7 @@ def CompactWeightAleph1OneSoftRemainder : Prop :=
       CompactSpace Y ∧ T2Space Y ∧ IsEmbedding e ∧ Dense (range e) ∧
       Nonempty ({y : Y // y ∉ range e} ≃ₜ K) ∧
       ∀ A : Set ℕ, A.Infinite → Aᶜ.Infinite →
-        Disjoint (closure (e '' A)) (closure (e '' Aᶜ)) →
+        (closure (e '' A) ∩ closure (e '' Aᶜ)).Nonempty →
         ∃ h : Y ≃ₜ Y, (∀ y : Y, y ∉ range e → h y = y) ∧
           {n : ℕ | n ∈ A ∧ h (e n) ∉ e '' A}.Infinite
 
@@ -452,16 +453,16 @@ def DecreasingOmega1ChainBetaNatOnePointIntersection : Prop :=
       ∃ p : BetaNatRemainder, ⋂ α, K α = {p}
 
 /-- Unbounded Rudin–Frolík chain of cardinality `𝔠` without CH [hart-van-mill-2025, Question 60,
-p. 19; Type A (ZFC)]. Under `¬CH`, does there exist an unbounded chain of cardinality `𝔠` in the
-Rudin–Frolík order on `ℕ*`? -/
+p. 19; Type A (ZFC)]. Under `¬CH`, does there exist an unbounded chain of cardinality `𝔠` of
+pairwise non-RF-equivalent points in the Rudin–Frolík order on `ℕ*`? -/
 def UnboundedRfChainOfLengthContinuumWithoutCh : Prop :=
+  let rfLe (p q : BetaNatRemainder) : Prop :=
+    ∃ f : Ultrafilter ℕ → Ultrafilter ℕ, IsEmbedding f ∧ f p.val = q.val
   Cardinal.continuum.{0} ≠ (ℵ₁ : Cardinal.{0}) →
     ∃ C : Set BetaNatRemainder, #C = (𝔠 : Cardinal.{0}) ∧
-      (∀ p ∈ C, ∀ q ∈ C,
-        (∃ f : Ultrafilter ℕ → Ultrafilter ℕ, IsEmbedding f ∧ f p.val = q.val) ∨
-        (∃ f : Ultrafilter ℕ → Ultrafilter ℕ, IsEmbedding f ∧ f q.val = p.val)) ∧
-      ¬ ∃ u : BetaNatRemainder, ∀ p ∈ C,
-        ∃ f : Ultrafilter ℕ → Ultrafilter ℕ, IsEmbedding f ∧ f p.val = u.val
+      (∀ p ∈ C, ∀ q ∈ C, p ≠ q →
+        (rfLe p q ∧ ¬ rfLe q p) ∨ (rfLe q p ∧ ¬ rfLe p q)) ∧
+      ¬ ∃ u : BetaNatRemainder, ∀ p ∈ C, rfLe p u
 
 /-- Every finite partial order embeds in the Rudin–Keisler order [hart-van-mill-2025, Question 61,
 p. 19; Type A (ZFC)]. Does every finite partially ordered set embed order-isomorphically into the

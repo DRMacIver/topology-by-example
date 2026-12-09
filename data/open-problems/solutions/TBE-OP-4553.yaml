@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4553
+resolution: proved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4553.proved"
+notes: >
+  Proves QagtPartQ3.BeshimovUniversalNormalSpaceBoundedWeakDensity (Beshimov et al., QAGT 44(1),
+  Problem 2.29, p. 10). For any infinite cardinal τ, let K = τ.out, J = K → Bool, and T =
+  J → unitInterval (as in TbeOp4552). From TbeOp4552's dense subset D ⊆ T of size ≤ τ, the open
+  neighborhood families of points in D witness HasWeakDensityLe T τ. For any normal T₁-space X
+  with HasWeakDensityLe X τ witnessed by centered families (ℬ_i)_{i ∈ ι} (#ι ≤ τ), the map
+  Φ(R) = {i ∈ ι | ∃ U ∈ ℬ_i, U ⊆ R} injects the regular-open basis RegOpen X into Set ι (via the
+  π-base property and centeredness), yielding #(RegOpen X) ≤ 2^τ = #J and an embedding X → T via
+  TbeOp4552. Not claimed as new; may be folklore.

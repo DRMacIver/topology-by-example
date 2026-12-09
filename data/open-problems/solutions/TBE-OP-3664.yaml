@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3664
+resolution: proved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp3664.proved"
+notes: >
+  Proves QagtPartQ3.ChatyrkoT0SpaceStrictIndMHierarchy (Chatyrko, QAGT 40(1), Question 2.5(a),
+  p. 3). Let X be the 7-point Alexandroff T₀-space of nonempty subsets of Fin 3 with the upset
+  topology, m = 2, and n = 1. Any open 2-cover of X puts at least two of the three singleton points
+  into the same open set U_a, leaving a subsingleton remainder, so Ind_2(X) ≤ 1. Conversely, for
+  the open 3-cover U_i = {F | i ∈ F}, any pairwise disjoint open refinement has at most one
+  nonempty member (as all nonempty open sets contain {0, 1, 2}), leaving a remainder containing
+  {a}, {b}, and {a, b} for some distinct a, b; covering this remainder by X \ { {b} } and X \ { {a} }
+  forces any pairwise disjoint open refinement to separate {a} and {b}, contradicting that both
+  open sets contain {a, b}. Hence ¬ Ind_3(X) ≤ 1. Not claimed as new; may be folklore.

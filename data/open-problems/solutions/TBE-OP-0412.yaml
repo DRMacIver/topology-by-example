@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0412
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon (XHigh)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0412.disproved
+notes: >-
+  Disproves QagtPartQ3.ChatyrkoKarassevSorgenfreyPowersBelowContinuumCdh
+  (Chatyrko and Karassev, Questions and Answers in General Topology 39(2), 2021,
+  Question 4.13, p. 13): already for ι = Fin 2, the Sorgenfrey square ℝₗ² is not
+  countably dense homogeneous. Comparing the rational grid D₁ = ℚ × ℚ with its image
+  D₂ under (x, y) ↦ (x + y√2, x√2 - y) (whose distinct points share neither coordinate
+  by irrationality of √2), Baire category on the Euclidean plane forces any
+  autohomeomorphism Φ of ℝₗ² (and its inverse) to be coordinatewise monotone on a
+  nonempty Euclidean open rectangle, yielding a rectangle Q on which Φ is an order
+  isomorphism. Two horizontally aligned rational points in Φ(Q) pull back to p₀, p₁ ∈ Q ∩ D₂
+  with p₀.1 < p₁.1 and p₀.2 < p₁.2, whose off-diagonal corners in Q map to points with
+  equal second coordinates and are hence comparable, a contradiction. No prior
+  literature resolution found; not claimed as new.

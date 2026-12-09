@@ -1,0 +1,26 @@
+problem_id: TBE-OP-0793
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0793.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/208
+notes: 'Yes, in ZFC: there are a nonempty Baire space B, a nonempty compact Hausdorff space K and a separately
+  continuous f : B × K → ℝ with no point of joint continuity, a negative answer to Talagrand''s question
+  (1985, Problème 3; Godefroy, Problem 3.4 in Recent Progress in General Topology II). This formalizes
+  V. Mykhaylyuk and R. Pol, "On a problem of Talagrand concerning separately continuous functions", arXiv:1809.05799
+  (read in version 2; published in J. Inst. Math. Jussieu 20 (2021) 1719-1728), Theorem 1.2 and Theorem
+  2.1: the evaluation map on C(K, {0, 1}), with the topology of agreement on closed nowhere dense P-sets,
+  where K is the Gleason cover of the Kunen-van Mill-Mills space of nondecreasing maps ω₂ → ω₁ + 1. The
+  facts the paper cites from Kunen, van Mill and Mills (Proc. Amer. Math. Soc. 78 (1980)) and from Gleason
+  (1958), neither of which was read, are proved by the agents'' own arguments: the P-set cover of the
+  monotone-map space directly, and the Gleason cover as a minimal closed subset of a Stone-Čech compactification
+  (via Mathlib''s projectivity and minimal-subset lemmas), shown extremally disconnected by a retraction
+  argument. The Baire property is proved by the agents'' own gluing lemma using only a clopen separation
+  consequence of extremal disconnectedness, and the absence of points of joint continuity is proved directly;
+  the paper''s stronger statement (no restriction of the evaluation map to a non-meagre Borel set is continuous,
+  and E is Choquet) is not formalized. The Baire space constructed is also Hausdorff and zero-dimensional,
+  hence completely regular, as the paper''s spaces are assumed to be. Not checked by a human. Not claimed
+  as new.'

@@ -365,131 +365,707 @@
     apply();
   }
 
-  /* ----- the grid page: a filter on the spaces, properties a space must have or lack, folding a
-     group of columns. The table itself is the data: a row's text (name and other names) is its
-     data-filter, a cell's value the first letter of its class (t, f, i: independent, u: open). */
+  /* ----- the dynamic grid page: property selector, true/false pinning (hidden from columns),
+     coolest representative per realized combination, expandable "+N more" alternatives, and
+     an "All matching spaces" mode. Pure computation (computeGridView) is tested with Node. */
 
-  /* Is a row shown? ``codes`` is the row's values (one letter per column), ``conds`` the chosen
-     [column, wanted] pairs: a space "has" a property when its cell is true and "lacks" it when it is
-     false (an open or independent cell matches neither). Pure: the test suite runs it with Node. */
+  /* Is a row shown? Kept as a pure helper for condition matching: ``codes`` is the row's values
+     (one letter per column, case-insensitive), ``conds`` is [column, wanted] pairs. */
   function gridRowMatches(text, codes, query, conds) {
     if (query && !matches(text, query)) return false;
     for (var i = 0; i < conds.length; i++) {
-      if (codes.charAt(conds[i][0]) !== (conds[i][1] ? "t" : "f")) return false;
+      if (codes.charAt(conds[i][0]).toLowerCase() !== (conds[i][1] ? "t" : "f")) return false;
     }
     return true;
   }
 
-  function initGrid(tools) {
-    var table = document.getElementById(tools.getAttribute("data-grid"));
-    if (!table || !table.tBodies.length) return;
-    var all = [];
-    Array.prototype.forEach.call(table.tBodies, function (b) { all = all.concat(Array.prototype.slice.call(b.rows)); });
-    /* a family's heading row (class family-row) is no space: it is shown when one of its members
-       (the rows after it, up to the next row that is not a member) is; a group's heading row (class
-       space-group-row, first in its tbody) is shown when one of the group's spaces is */
-    var families = all.filter(function (r) { return r.classList.contains("family-row"); });
-    var groupRows = all.filter(function (r) { return r.classList.contains("space-group-row"); });
-    var rows = all.filter(function (r) {
-      return !r.classList.contains("family-row") && !r.classList.contains("space-group-row");
-    });
-    var texts = rows.map(function (r) { return r.getAttribute("data-filter") || r.cells[0].textContent; });
-    var codes = rows.map(function (r) {
-      var s = "";
-      for (var j = 1; j < r.cells.length; j++) s += r.cells[j].className.charAt(0) || "-";
-      return s;
-    });
-    var input = tools.querySelector("#grid-filter");
-    var senses = Array.prototype.slice.call(tools.querySelectorAll(".cond-sense"));
-    var props = Array.prototype.slice.call(tools.querySelectorAll(".cond-prop"));
-    var count = tools.querySelector(".filter-count");
-    var head = table.tHead.rows[1];
+  var GRID_VAL_RANK = { t: 0, i: 1, f: 2, u: 3 };
+  var GRID_WORDS = { t: "true", f: "false", i: "independent of ZFC", u: "currently unknown" };
 
-    function apply() {
-      var q = input ? input.value.trim() : "";
-      var conds = [];
-      props.forEach(function (p, i) { if (p.value !== "") conds.push([+p.value, senses[i].value === "1"]); });
-      var shown = 0;
-      rows.forEach(function (r, k) {
-        var ok = gridRowMatches(texts[k], codes[k], q, conds);
-        r.hidden = !ok;
-        if (ok) shown++;
-      });
-      families.forEach(function (f) {
-        var any = false;
-        for (var r = f.nextElementSibling; r && r.classList.contains("member-row"); r = r.nextElementSibling) {
-          if (!r.hidden) { any = true; break; }
-        }
-        f.hidden = !any;
-      });
-      groupRows.forEach(function (g) {
-        g.hidden = !Array.prototype.some.call(g.parentNode.rows, function (r) {
-          return r !== g && !r.classList.contains("family-row") && !r.hidden;
-        });
-      });
-      count.textContent = (q || conds.length)
-        ? (shown ? shown + " of " + rows.length + " spaces shown." : "No space matches.") : "";
+  function gridEsc(t) {
+    return String(t).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function gridCompareKeys(a, b) {
+    for (var i = 0; i < a.length; i++) {
+      var ra = GRID_VAL_RANK[a.charAt(i)];
+      var rb = GRID_VAL_RANK[b.charAt(i)];
+      if (ra !== rb) return ra - rb;
     }
-    if (input) input.addEventListener("input", apply);
-    senses.concat(props).forEach(function (s) { s.addEventListener("change", apply); });
+    return 0;
+  }
 
-    /* Folding a group: its first column stays as a narrow stub (so the other columns keep their
-       places), the others are hidden, and the heading shrinks to the button. */
-    Array.prototype.forEach.call(table.querySelectorAll("th.group"), function (th) {
-      var button = th.querySelector(".group-toggle");
-      if (!button) return;
-      var start = +th.getAttribute("data-start");
-      var span = +th.getAttribute("data-span");
-      var label = button.querySelector(".sr-only");
-      var mark = button.querySelector("[aria-hidden]");
-      var name = label ? label.textContent.replace(/^Hide the columns of /, "") : "";
-      button.addEventListener("click", function () {
-        var fold = button.getAttribute("aria-expanded") === "true";
-        button.setAttribute("aria-expanded", fold ? "false" : "true");
-        if (label) label.textContent = (fold ? "Show" : "Hide") + " the columns of " + name;
-        if (mark) mark.textContent = fold ? "+" : "−";
-        th.classList.toggle("folded", fold);
-        th.colSpan = fold ? 1 : span;
-        families.concat(groupRows).forEach(function (f) { f.cells[0].colSpan += fold ? 1 - span : span - 1; });
-        [head].concat(rows).forEach(function (r) {
-          var off = r === head ? 0 : 1;
-          for (var j = 0; j < span; j++) {
-            var cell = r.cells[off + start + j];
-            if (!cell) continue;
-            if (j === 0) cell.classList.toggle("stub", fold);
-            else cell.hidden = fold;
+  function gridCountTrue(key) {
+    var n = 0;
+    for (var i = 0; i < key.length; i++) if (key.charAt(i) === "t") n++;
+    return n;
+  }
+
+  /* Compute the grid's rows from ``data`` (window.TBX_GRID) and ``state``:
+     { cols: [propIdx, ...], pins: [[propIdx, bool], ...] | {propIdx: bool},
+       query: string, mode: "best" | "all", sort: "most-true" | "lex" | "coolest" | "name",
+       includeUnknown: bool }.
+     Pinned properties are never shown as columns. Pure: tested in Node. */
+  function computeGridView(data, state) {
+    state = state || {};
+    var pinList = [];
+    var pinSet = {};
+    if (Array.isArray(state.pins)) {
+      state.pins.forEach(function (pair) {
+        var idx = +pair[0];
+        if (!pinSet[idx] && idx >= 0 && idx < data.props.length) {
+          pinSet[idx] = true;
+          pinList.push([idx, !!pair[1]]);
+        }
+      });
+    } else if (state.pins && typeof state.pins === "object") {
+      Object.keys(state.pins).forEach(function (k) {
+        var idx = +k;
+        if (!pinSet[idx] && idx >= 0 && idx < data.props.length) {
+          pinSet[idx] = true;
+          pinList.push([idx, !!state.pins[k]]);
+        }
+      });
+    }
+    var cols = [];
+    var seenCol = {};
+    (state.cols || []).forEach(function (c) {
+      var idx = +c;
+      if (!pinSet[idx] && !seenCol[idx] && idx >= 0 && idx < data.props.length) {
+        seenCol[idx] = true;
+        cols.push(idx);
+      }
+    });
+    var q = (state.query || "").trim();
+    var includeUnknown = !!state.includeUnknown;
+    var mode = cols.length === 0 ? "all" : (state.mode === "all" ? "all" : "best");
+    var sort = state.sort || "most-true";
+
+    var matched = [];
+    var omittedUnknown = 0;
+    for (var si = 0; si < data.spaces.length; si++) {
+      var sp = data.spaces[si];
+      if (!gridRowMatches(sp.f || sp.n, sp.c, q, pinList)) continue;
+      var key = "";
+      var hasUnknown = false;
+      for (var ci = 0; ci < cols.length; ci++) {
+        var ch = sp.c.charAt(cols[ci]).toLowerCase() || "u";
+        if (ch === "u") hasUnknown = true;
+        key += ch;
+      }
+      if (hasUnknown && !includeUnknown && cols.length > 0) {
+        omittedUnknown++;
+        continue;
+      }
+      matched.push({ sp: sp, idx: si, key: key });
+    }
+
+    var rows;
+    if (mode === "best") {
+      var buckets = {};
+      var keys = [];
+      matched.forEach(function (item) {
+        if (!buckets[item.key]) { buckets[item.key] = []; keys.push(item.key); }
+        buckets[item.key].push(item);
+      });
+      rows = keys.map(function (k) {
+        var list = buckets[k];
+        list.sort(function (a, b) { return (b.sp.s - a.sp.s) || (a.idx - b.idx); });
+        return {
+          key: k,
+          space: list[0].sp,
+          idx: list[0].idx,
+          others: list.slice(1).map(function (x) { return x.sp; })
+        };
+      });
+    } else {
+      rows = matched.map(function (item) {
+        return { key: item.key, space: item.sp, idx: item.idx, others: [] };
+      });
+    }
+
+    rows.sort(function (a, b) {
+      if (sort === "coolest" || (cols.length === 0 && sort !== "name")) {
+        return (b.space.s - a.space.s) || (a.idx - b.idx);
+      }
+      if (sort === "name") {
+        var an = fold(a.space.n), bn = fold(b.space.n);
+        if (an < bn) return -1;
+        if (an > bn) return 1;
+        return a.idx - b.idx;
+      }
+      if (sort === "lex") {
+        return gridCompareKeys(a.key, b.key) || (b.space.s - a.space.s) || (a.idx - b.idx);
+      }
+      /* default: "most-true" */
+      return (gridCountTrue(b.key) - gridCountTrue(a.key)) ||
+        gridCompareKeys(a.key, b.key) ||
+        (b.space.s - a.space.s) ||
+        (a.idx - b.idx);
+    });
+
+    return {
+      cols: cols,
+      pins: pinList,
+      mode: mode,
+      rows: rows,
+      matchedSpaces: matched.length,
+      omittedUnknown: omittedUnknown,
+      totalSpaces: data.spaces.length
+    };
+  }
+
+  function cellHrefPrefix(spaceHref) {
+    return spaceHref.indexOf("#") >= 0 ? spaceHref + "-p-" : spaceHref + "#p-";
+  }
+
+  function initDynamicGrid(panel) {
+    var table = document.getElementById(panel.getAttribute("data-grid"));
+    if (!table) return;
+    var root = panel.getAttribute("data-root") || "";
+
+    function start() {
+      var data = window.TBX_GRID;
+      if (!data || !data.props || !data.spaces) return;
+
+      var propListEl = panel.querySelector("#grid-prop-list");
+      var addInput = panel.querySelector("#grid-add-input");
+      var addResults = panel.querySelector("#grid-add-results");
+      var pinsBar = panel.querySelector("#grid-pins-bar");
+      var presetSelect = panel.querySelector("#grid-preset");
+      var resetBtn = panel.querySelector("#grid-reset");
+      var filterInput = panel.querySelector("#grid-filter");
+      var modeBtns = Array.prototype.slice.call(panel.querySelectorAll(".grid-seg"));
+      var sortSelect = panel.querySelector("#grid-sort");
+      var unknownBox = panel.querySelector("#grid-include-unknown");
+      var statusEl = panel.querySelector("#grid-status");
+
+      var propById = {};
+      data.props.forEach(function (p, i) { propById[p.i] = i; });
+
+      var items = [];
+      var states = {}; /* propIdx -> "col" | "off" | "t" | "f" */
+      var mode = "best";
+      var sort = "most-true";
+      var query = "";
+      var includeUnknown = false;
+      var expanded = {}; /* key -> true */
+      var currentView = null;
+      var initialized = false;
+
+      function applyPreset(presetId, syncUrl) {
+        var pr = null;
+        for (var i = 0; i < data.presets.length; i++) {
+          if (data.presets[i].id === presetId) { pr = data.presets[i]; break; }
+        }
+        if (!pr) pr = data.presets[0];
+        items = pr.starter.slice();
+        states = {};
+        items.forEach(function (idx) { states[idx] = "off"; });
+        pr.cols.forEach(function (idx) {
+          if (items.indexOf(idx) < 0) items.push(idx);
+          states[idx] = "col";
+        });
+        (pr.pins || []).forEach(function (pair) {
+          var idx = pair[0];
+          if (items.indexOf(idx) < 0) items.unshift(idx);
+          states[idx] = pair[1] ? "t" : "f";
+        });
+        expanded = {};
+        if (presetSelect) presetSelect.value = pr.id;
+        renderAll(syncUrl);
+      }
+
+      function readHash() {
+        var h = (window.location.hash || "").replace(/^#/, "");
+        if (!h || h.indexOf("=") < 0) return false;
+        var params = {};
+        h.split("&").forEach(function (part) {
+          var eq = part.indexOf("=");
+          if (eq > 0) params[decodeURIComponent(part.slice(0, eq))] = decodeURIComponent(part.slice(eq + 1));
+        });
+        if (!("cols" in params) && !("t" in params) && !("f" in params) &&
+            !("mode" in params) && !("sort" in params) && !("u" in params) && !("q" in params)) {
+          return false;
+        }
+        items = data.defaults.starter.slice();
+        states = {};
+        items.forEach(function (idx) { states[idx] = "off"; });
+        function addList(raw, st) {
+          if (!raw) return;
+          raw.split(",").forEach(function (id) {
+            if (id in propById) {
+              var idx = propById[id];
+              if (items.indexOf(idx) < 0) items.push(idx);
+              states[idx] = st;
+            }
+          });
+        }
+        if ("cols" in params) addList(params.cols, "col");
+        else data.defaults.cols.forEach(function (idx) { states[idx] = "col"; });
+        addList(params.t, "t");
+        addList(params.f, "f");
+        if (params.mode === "all" || params.mode === "best") mode = params.mode;
+        if (params.sort && /^(most-true|lex|coolest|name)$/.test(params.sort)) sort = params.sort;
+        if (params.u === "1") includeUnknown = true;
+        if (params.q) query = params.q;
+        if (filterInput) filterInput.value = query;
+        if (sortSelect) sortSelect.value = sort;
+        if (unknownBox) unknownBox.checked = includeUnknown;
+        return true;
+      }
+
+      function writeHash() {
+        if (!initialized) return;
+        var cols = [], pinT = [], pinF = [];
+        items.forEach(function (idx) {
+          var st = states[idx];
+          if (st === "col") cols.push(data.props[idx].i);
+          else if (st === "t") pinT.push(data.props[idx].i);
+          else if (st === "f") pinF.push(data.props[idx].i);
+        });
+        var defCols = data.defaults.cols.map(function (i) { return data.props[i].i; }).join(",");
+        var isDefault = cols.join(",") === defCols && !pinT.length && !pinF.length &&
+          mode === "best" && sort === "most-true" && !includeUnknown && !query.trim();
+        var parts = [];
+        if (!isDefault) {
+          parts.push("cols=" + encodeURIComponent(cols.join(",")));
+          if (pinT.length) parts.push("t=" + encodeURIComponent(pinT.join(",")));
+          if (pinF.length) parts.push("f=" + encodeURIComponent(pinF.join(",")));
+          if (mode !== "best") parts.push("mode=" + mode);
+          if (sort !== "most-true") parts.push("sort=" + sort);
+          if (includeUnknown) parts.push("u=1");
+          if (query.trim()) parts.push("q=" + encodeURIComponent(query.trim()));
+        }
+        var target = parts.length ? "#" + parts.join("&") : "";
+        try {
+          if (window.location.hash !== target) {
+            window.history.replaceState(null, "", window.location.pathname + window.location.search + target);
+          }
+        } catch (e) {}
+      }
+
+      function renderPropList() {
+        var html = items.map(function (idx) {
+          var p = data.props[idx];
+          var st = states[idx] || "off";
+          var cls = "grid-chip is-" + st + (p.m ? "" : " is-sec");
+          var checked = st === "col" ? " checked" : "";
+          var pinT = st === "t";
+          var pinF = st === "f";
+          return (
+            '<div class="' + cls + '" data-prop="' + idx + '">' +
+            '<label class="gp-toggle"><input type="checkbox"' + checked + '>' +
+            '<span class="gp-name">' + p.h + "</span></label>" +
+            '<span class="gp-pins">' +
+            '<button type="button" class="gp-pin gp-pin-t' + (pinT ? " active" : "") +
+            '" data-pin="t" aria-pressed="' + (pinT ? "true" : "false") +
+            '" title="Pin ' + gridEsc(p.n) + ' to true (✓)">✓</button>' +
+            '<button type="button" class="gp-pin gp-pin-f' + (pinF ? " active" : "") +
+            '" data-pin="f" aria-pressed="' + (pinF ? "true" : "false") +
+            '" title="Pin ' + gridEsc(p.n) + ' to false (✗)">✗</button>' +
+            '<button type="button" class="gp-remove" data-remove="1" aria-label="Remove ' +
+            gridEsc(p.n) + ' from list" title="Remove from list">×</button>' +
+            "</span></div>"
+          );
+        }).join("");
+        if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([propListEl]);
+        propListEl.innerHTML = html;
+        typeset(propListEl);
+      }
+
+      function renderPinsBar(pins) {
+        if (!pinsBar) return;
+        if (!pins.length) {
+          pinsBar.hidden = true;
+          pinsBar.innerHTML = "";
+          return;
+        }
+        var pills = pins.map(function (pair) {
+          var idx = pair[0], want = pair[1];
+          var p = data.props[idx];
+          return (
+            '<span class="grid-pin-pill ' + (want ? "pin-t" : "pin-f") + '">' +
+            p.h + " = <strong>" + (want ? "✓" : "✗") + "</strong> " +
+            '<button type="button" class="pin-clear" data-unpin="' + idx +
+            '" aria-label="Unpin ' + gridEsc(p.n) + '">×</button></span>'
+          );
+        }).join("");
+        if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([pinsBar]);
+        pinsBar.innerHTML = '<span class="pins-label">Pinned:</span>' + pills +
+          '<button type="button" class="grid-link-btn" data-clear-pins="1">Clear pins</button>';
+        pinsBar.hidden = false;
+        typeset(pinsBar);
+      }
+
+      function spaceLinkHtml(sp) {
+        var req = sp.r && sp.r.length
+          ? ' <span class="grid-req" title="Requires ' + gridEsc(sp.r.join(", ")) + '">(' + gridEsc(sp.r.join(", ")) + ")</span>"
+          : "";
+        return '<a href="' + gridEsc(root + sp.u) + '">' + sp.h + "</a>" + req;
+      }
+
+      function altRowHtml(others, colCount) {
+        var list = others.map(function (sp) { return spaceLinkHtml(sp); }).join(", ");
+        return '<tr class="grid-alt-row"><td colspan="' + (colCount + 1) + '">' +
+          '<span class="alt-label">Other matching spaces (' + others.length + "):</span> " +
+          list + "</td></tr>";
+      }
+
+      function renderTable(view) {
+        currentView = view;
+        var cols = view.cols;
+        var headClass = cols.length <= 8 ? "dh" : "vh";
+        var ths = cols.map(function (ci) {
+          var p = data.props[ci];
+          return '<th scope="col" class="' + headClass + '"><span><a href="' + gridEsc(root + p.u) + '">' +
+            p.h + "</a></span></th>";
+        }).join("");
+        var theadHtml = '<tr><th scope="col" class="corner">Space</th>' + ths + "</tr>";
+
+        var bodyParts = [];
+        if (!view.rows.length) {
+          var msg = view.omittedUnknown
+            ? "No space has all selected properties settled (" + view.omittedUnknown +
+              " matching space" + (view.omittedUnknown === 1 ? "" : "s") +
+              " omitted with unknown values — check “Include unknown (?)” to show them)."
+            : "No space matches the current pins and filter.";
+          bodyParts.push('<tr class="grid-empty-row"><td colspan="' + (cols.length + 1) + '">' +
+            gridEsc(msg) + "</td></tr>");
+        } else {
+          for (var ri = 0; ri < view.rows.length; ri++) {
+            var row = view.rows[ri];
+            var sp = row.space;
+            var prefix = root + cellHrefPrefix(sp.u);
+            var expMap = null;
+            if (data.drafts && sp.e && sp.e.length) {
+              expMap = {};
+              for (var ei = 0; ei < sp.e.length; ei++) expMap[sp.e[ei]] = true;
+            }
+            var moreBtn = "";
+            var isExp = false;
+            if (row.others.length) {
+              isExp = !!expanded[row.key];
+              moreBtn = ' <button type="button" class="grid-more-btn" data-key="' + gridEsc(row.key) +
+                '" aria-expanded="' + (isExp ? "true" : "false") + '">' +
+                (isExp ? "hide +" + row.others.length : "+" + row.others.length + " more") + "</button>";
+            }
+            var cells = [];
+            for (var cj = 0; cj < cols.length; cj++) {
+              var ci2 = cols[cj];
+              var p2 = data.props[ci2];
+              var raw = sp.c.charAt(ci2) || "u";
+              var v = raw.toLowerCase();
+              var anchored = (raw === v);
+              var href = anchored ? (prefix + p2.i) : (root + sp.u);
+              var extra = "";
+              if (expMap && expMap[ci2] && v !== "u") {
+                extra = '<span class="nv-mark" aria-hidden="true">' + gridEsc(data.expectedMark || "◇") +
+                  "</span><i> (expected, not yet formalised)</i>";
+              }
+              cells.push('<td class="' + v + '"><a href="' + gridEsc(href) + '"><i>' +
+                GRID_WORDS[v] + "</i>" + extra + "</a></td>");
+            }
+            bodyParts.push(
+              '<tr data-space="' + gridEsc(sp.i) + '"><th scope="row">' +
+              spaceLinkHtml(sp) + moreBtn + "</th>" + cells.join("") + "</tr>"
+            );
+            if (isExp && row.others.length) {
+              bodyParts.push(altRowHtml(row.others, cols.length));
+            }
+          }
+        }
+
+        if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([table]);
+        if (table.tHead) table.tHead.innerHTML = theadHtml;
+        if (table.tBodies.length) table.tBodies[0].innerHTML = bodyParts.join("");
+        typeset(table);
+
+        /* Status line */
+        var bits = [];
+        if (view.cols.length === 0) {
+          bits.push("No columns selected — listing all " + view.matchedSpaces + " matching space" +
+            (view.matchedSpaces === 1 ? "" : "s"));
+        } else if (view.mode === "best") {
+          var extraNote = view.omittedUnknown
+            ? "; " + view.omittedUnknown + " omitted with unknown values"
+            : "";
+          bits.push("Showing " + view.rows.length + " combination" + (view.rows.length === 1 ? "" : "s") +
+            " (representing " + view.matchedSpaces + " of " + view.totalSpaces + " spaces" + extraNote + ")");
+        } else {
+          var extraNote2 = view.omittedUnknown
+            ? " (" + view.omittedUnknown + " omitted with unknown values)"
+            : "";
+          bits.push("Showing all " + view.rows.length + " matching space" + (view.rows.length === 1 ? "" : "s") +
+            " of " + view.totalSpaces + extraNote2);
+        }
+        bits.push(view.cols.length + " column" + (view.cols.length === 1 ? "" : "s"));
+        if (view.pins.length) bits.push(view.pins.length + " pinned");
+        if (statusEl) statusEl.textContent = bits.join(" · ") + ".";
+      }
+
+      function syncModeButtons() {
+        modeBtns.forEach(function (b) {
+          var active = b.getAttribute("data-mode") === mode;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+
+      function renderAll(syncUrl) {
+        var cols = [];
+        var pins = [];
+        items.forEach(function (idx) {
+          var st = states[idx];
+          if (st === "col") cols.push(idx);
+          else if (st === "t") pins.push([idx, true]);
+          else if (st === "f") pins.push([idx, false]);
+        });
+        renderPropList();
+        renderPinsBar(pins);
+        syncModeButtons();
+        var view = computeGridView(data, {
+          cols: cols,
+          pins: pins,
+          query: query,
+          mode: mode,
+          sort: sort,
+          includeUnknown: includeUnknown
+        });
+        renderTable(view);
+        if (syncUrl !== false) writeHash();
+      }
+
+      /* Property chip events */
+      propListEl.addEventListener("change", function (e) {
+        var cb = e.target.closest ? e.target.closest('input[type="checkbox"]') : null;
+        if (!cb) return;
+        var chip = cb.closest(".grid-chip");
+        if (!chip) return;
+        var idx = +chip.getAttribute("data-prop");
+        states[idx] = cb.checked ? "col" : "off";
+        expanded = {};
+        renderAll(true);
+      });
+
+      propListEl.addEventListener("click", function (e) {
+        var pinBtn = e.target.closest ? e.target.closest(".gp-pin") : null;
+        if (pinBtn) {
+          var chip = pinBtn.closest(".grid-chip");
+          var idx = +chip.getAttribute("data-prop");
+          var want = pinBtn.getAttribute("data-pin");
+          states[idx] = (states[idx] === want) ? "off" : want;
+          expanded = {};
+          renderAll(true);
+          return;
+        }
+        var remBtn = e.target.closest ? e.target.closest(".gp-remove") : null;
+        if (remBtn) {
+          var chip2 = remBtn.closest(".grid-chip");
+          var idx2 = +chip2.getAttribute("data-prop");
+          items = items.filter(function (x) { return x !== idx2; });
+          delete states[idx2];
+          expanded = {};
+          renderAll(true);
+        }
+      });
+
+      /* Pinned summary bar events */
+      if (pinsBar) {
+        pinsBar.addEventListener("click", function (e) {
+          var btn = e.target.closest ? e.target.closest("[data-unpin]") : null;
+          if (btn) {
+            var idx = +btn.getAttribute("data-unpin");
+            states[idx] = "off";
+            expanded = {};
+            renderAll(true);
+            return;
+          }
+          var clr = e.target.closest ? e.target.closest("[data-clear-pins]") : null;
+          if (clr) {
+            items.forEach(function (idx2) {
+              if (states[idx2] === "t" || states[idx2] === "f") states[idx2] = "off";
+            });
+            expanded = {};
+            renderAll(true);
           }
         });
-      });
-    });
+      }
 
-    /* Folding a group of rows: the group's heading stays, its spaces are hidden (by the class
-       "folded" on its tbody, so that the filters' choices are kept). */
-    groupRows.forEach(function (g) {
-      var button = g.querySelector(".row-group-toggle");
-      if (!button) return;
-      var label = button.querySelector(".sr-only");
-      var mark = button.querySelector("[aria-hidden]");
-      var name = label ? label.textContent.replace(/^Hide the spaces of /, "") : "";
-      button.addEventListener("click", function () {
-        var fold = button.getAttribute("aria-expanded") === "true";
-        button.setAttribute("aria-expanded", fold ? "false" : "true");
-        if (label) label.textContent = (fold ? "Show" : "Hide") + " the spaces of " + name;
-        if (mark) mark.textContent = fold ? "+" : "−";
-        g.parentNode.classList.toggle("folded", fold);
-      });
-    });
+      /* Add-property searchable picker */
+      function showAddDropdown() {
+        if (!addInput || !addResults) return;
+        var q = addInput.value.trim();
+        var fq = fold(q);
+        var hits = [];
+        for (var i = 0; i < data.props.length; i++) {
+          var p = data.props[i];
+          if (!q || matches(p.f || p.n, q)) hits.push({ idx: i, p: p, inList: items.indexOf(i) >= 0 });
+        }
+        hits.sort(function (a, b) {
+          if (a.inList !== b.inList) return a.inList ? 1 : -1;
+          if (fq) {
+            var ap = fold(a.p.n).indexOf(fq) === 0 ? 0 : 1;
+            var bp = fold(b.p.n).indexOf(fq) === 0 ? 0 : 1;
+            if (ap !== bp) return ap - bp;
+          }
+          if (a.p.m !== b.p.m) return b.p.m - a.p.m;
+          return a.idx - b.idx;
+        });
+        var slice = hits.slice(0, 14);
+        if (!slice.length) {
+          addResults.innerHTML = '<li class="ga-none">No matching property.</li>';
+        } else {
+          addResults.innerHTML = slice.map(function (h) {
+            var tag = h.inList ? '<span class="ga-tag">in list</span>'
+              : '<span class="ga-group">' + gridEsc(h.p.g) + "</span>";
+            return (
+              '<li class="ga-item" data-idx="' + h.idx + '">' +
+              '<button type="button" class="ga-pick" data-action="col">' +
+              '<span class="ga-name">' + gridEsc(h.p.n) + "</span>" + tag + "</button>" +
+              '<span class="ga-quick">' +
+              '<button type="button" class="gp-pin gp-pin-t" data-action="t" title="Pin to true (✓)">✓</button>' +
+              '<button type="button" class="gp-pin gp-pin-f" data-action="f" title="Pin to false (✗)">✗</button>' +
+              "</span></li>"
+            );
+          }).join("");
+        }
+        addResults.hidden = false;
+      }
 
-    /* Hovering a cell names it (kept out of the markup: 10,000 titles would double the page). */
-    table.addEventListener("mouseover", function (e) {
-      var a = e.target.closest ? e.target.closest("td a") : null;
-      if (!a || a.title) return;
-      var td = a.parentNode;
-      var th = head.cells[td.cellIndex - 1];
-      a.title = td.parentNode.cells[0].textContent.trim() + " — " + (th ? th.textContent.trim() : "") +
-        ": " + a.textContent.trim();
-    });
-    apply();
+      function pickAddedProp(idx, action) {
+        if (items.indexOf(idx) < 0) items.push(idx);
+        states[idx] = action || "col";
+        expanded = {};
+        if (addInput) addInput.value = "";
+        if (addResults) { addResults.hidden = true; addResults.innerHTML = ""; }
+        renderAll(true);
+      }
+
+      if (addInput && addResults) {
+        addInput.addEventListener("focus", showAddDropdown);
+        addInput.addEventListener("input", showAddDropdown);
+        addInput.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            addResults.hidden = true;
+          } else if (e.key === "Enter") {
+            var first = addResults.querySelector(".ga-item");
+            if (first) {
+              e.preventDefault();
+              pickAddedProp(+first.getAttribute("data-idx"), "col");
+            }
+          } else if (e.key === "ArrowDown") {
+            var btn = addResults.querySelector(".ga-pick");
+            if (btn) { e.preventDefault(); btn.focus(); }
+          }
+        });
+        addResults.addEventListener("click", function (e) {
+          var btn = e.target.closest ? e.target.closest("[data-action]") : null;
+          if (!btn) return;
+          var li = btn.closest(".ga-item");
+          if (!li) return;
+          pickAddedProp(+li.getAttribute("data-idx"), btn.getAttribute("data-action"));
+        });
+        addResults.addEventListener("keydown", function (e) {
+          var picks = Array.prototype.slice.call(addResults.querySelectorAll(".ga-pick"));
+          var i = picks.indexOf(document.activeElement);
+          if (e.key === "Escape") { addResults.hidden = true; addInput.focus(); return; }
+          if (i < 0) return;
+          if (e.key === "ArrowDown" && i + 1 < picks.length) { e.preventDefault(); picks[i + 1].focus(); }
+          if (e.key === "ArrowUp") { e.preventDefault(); (i > 0 ? picks[i - 1] : addInput).focus(); }
+        });
+        document.addEventListener("click", function (e) {
+          if (!addResults.hidden && !panel.querySelector(".grid-add-wrap").contains(e.target)) {
+            addResults.hidden = true;
+          }
+        });
+      }
+
+      /* Presets, reset, space filter, mode, sort, unknown toggle */
+      if (presetSelect) {
+        presetSelect.addEventListener("change", function () {
+          applyPreset(presetSelect.value, true);
+        });
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          mode = "best";
+          sort = "most-true";
+          query = "";
+          includeUnknown = false;
+          if (filterInput) filterInput.value = "";
+          if (sortSelect) sortSelect.value = "most-true";
+          if (unknownBox) unknownBox.checked = false;
+          applyPreset("core", true);
+        });
+      }
+      if (filterInput) {
+        filterInput.addEventListener("input", function () {
+          query = filterInput.value;
+          expanded = {};
+          renderAll(true);
+        });
+      }
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var next = btn.getAttribute("data-mode");
+          if (next === mode) return;
+          mode = next;
+          expanded = {};
+          renderAll(true);
+        });
+      });
+      if (sortSelect) {
+        sortSelect.addEventListener("change", function () {
+          sort = sortSelect.value;
+          renderAll(true);
+        });
+      }
+      if (unknownBox) {
+        unknownBox.addEventListener("change", function () {
+          includeUnknown = unknownBox.checked;
+          expanded = {};
+          renderAll(true);
+        });
+      }
+
+      /* Expand / collapse "+N more" alternative spaces per combination */
+      table.addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest(".grid-more-btn") : null;
+        if (!btn || !currentView) return;
+        var key = btn.getAttribute("data-key");
+        if (expanded[key]) delete expanded[key];
+        else expanded[key] = true;
+        renderTable(currentView);
+      });
+
+      /* Hovering a cell names it */
+      table.addEventListener("mouseover", function (e) {
+        var a = e.target.closest ? e.target.closest("td a") : null;
+        if (!a || a.title) return;
+        var td = a.parentNode;
+        var tr = td.parentNode;
+        if (tr.classList.contains("grid-alt-row") || tr.classList.contains("grid-empty-row")) return;
+        var head = table.tHead && table.tHead.rows[0];
+        var th = head && head.cells[td.cellIndex];
+        var spLink = tr.cells[0] && tr.cells[0].querySelector("a");
+        var spName = spLink ? spLink.textContent.trim() : tr.cells[0].textContent.trim();
+        a.title = spName + " — " + (th ? th.textContent.trim() : "") + ": " + a.textContent.trim();
+      });
+
+      /* Initialize from URL hash or default preset */
+      if (!readHash()) {
+        applyPreset("core", false);
+      } else {
+        renderAll(false);
+      }
+      initialized = true;
+    }
+
+    if (window.TBX_GRID) start();
+    else window.addEventListener("load", start);
   }
 
   /* The sidebar's "find a page" box: loads the site's index (a script, so that it works from
@@ -618,19 +1194,96 @@
     return list[list.length - 1];
   }
 
+  /* ----- shared numbered pagination bar (problems/index.html & problems/resolved/) */
+
+  function paginationItems(page, totalPages) {
+    var out = [];
+    if (totalPages <= 9) {
+      for (var i = 1; i <= totalPages; i++) out.push(i);
+      return out;
+    }
+    var wanted = {};
+    wanted[1] = true;
+    wanted[totalPages] = true;
+    var lo = Math.max(1, page - 2);
+    var hi = Math.min(totalPages, page + 2);
+    for (var p = lo; p <= hi; p++) wanted[p] = true;
+    var ordered = Object.keys(wanted).map(function (k) { return parseInt(k, 10); }).sort(function (a, b) { return a - b; });
+    for (var j = 0; j < ordered.length; j++) {
+      var cur = ordered[j];
+      if (out.length) {
+        var prev = out[out.length - 1];
+        if (typeof prev === "number") {
+          var gap = cur - prev;
+          if (gap === 2) out.push(prev + 1);
+          else if (gap > 2) out.push(null);
+        }
+      }
+      out.push(cur);
+    }
+    return out;
+  }
+
+  function renderPaginationBar(container, pageZero, totalPages, onPage) {
+    if (!container) return;
+    container.innerHTML = "";
+    if (totalPages <= 1) {
+      container.hidden = true;
+      return;
+    }
+    container.hidden = false;
+    var current = pageZero + 1;
+
+    function makeBtn(label, targetZero, disabled, active, ariaLabel) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "op-btn op-btn-sm" + (active ? " op-btn-primary" : "");
+      btn.textContent = label;
+      if (ariaLabel) btn.setAttribute("aria-label", ariaLabel);
+      if (active) btn.setAttribute("aria-current", "page");
+      btn.disabled = disabled;
+      if (!disabled && !active) {
+        btn.addEventListener("click", function () { onPage(targetZero); });
+      }
+      return btn;
+    }
+
+    container.appendChild(makeBtn("Previous", pageZero - 1, current <= 1, false, "Previous page"));
+    paginationItems(current, totalPages).forEach(function (item) {
+      if (item === null) {
+        var ell = document.createElement("span");
+        ell.className = "op-page-ellipsis";
+        ell.setAttribute("aria-hidden", "true");
+        ell.textContent = "…";
+        container.appendChild(ell);
+      } else {
+        container.appendChild(makeBtn(String(item), item - 1, false, item === current, "Page " + item));
+      }
+    });
+    container.appendChild(makeBtn("Next", pageZero + 1, current >= totalPages, false, "Next page"));
+  }
+
+  function scrollIntoViewIfAbove(el) {
+    if (!el || !el.getBoundingClientRect) return;
+    if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function initProblemBrowser(sec) {
     var root = sec.getAttribute("data-root") || "";
+    var form = document.getElementById("op-filters");
     var qEl = document.getElementById("op-q");
     var tierEl = document.getElementById("op-tier");
     var domEl = document.getElementById("op-domain");
     var typeEl = document.getElementById("op-type");
     var provEl = document.getElementById("op-prov");
     var statusEl = document.getElementById("op-status");
+    var topToolbar = document.getElementById("op-toolbar-top");
+    var bottomToolbar = document.getElementById("op-toolbar-bottom");
     var countEl = document.getElementById("op-count");
+    var countBottomEl = document.getElementById("op-count-bottom");
     var tbody = document.getElementById("op-tbody");
-    var prevBtn = document.getElementById("op-prev");
-    var nextBtn = document.getElementById("op-next");
-    var pageInfo = document.getElementById("op-page-info");
+    var pagerTop = document.getElementById("op-pager");
+    var pagerBottom = document.getElementById("op-pager-bottom");
     var randBtn = document.getElementById("op-random-btn");
     var randBias = document.getElementById("op-random-bias");
     var PAGE_SIZE = 50;
@@ -639,6 +1292,12 @@
 
     function esc(t) {
       return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+    }
+
+    function goToPage(targetZero, scrollUp) {
+      page = targetZero;
+      renderPage();
+      if (scrollUp) scrollIntoViewIfAbove(topToolbar);
     }
 
     function renderPage() {
@@ -652,7 +1311,8 @@
         countEl.textContent = "No matching problems.";
         tbody.innerHTML = '<tr><td colspan="7" class="muted">No problems match the current filters.</td></tr>';
       } else {
-        countEl.textContent = "Showing " + (start + 1) + "–" + (start + slice.length) + " of " + total.toLocaleString() + " matching problems.";
+        var pageSuffix = pages > 1 ? " (page " + (page + 1) + " of " + pages + ")" : "";
+        countEl.textContent = "Showing " + (start + 1) + "–" + (start + slice.length) + " of " + total.toLocaleString() + " matching problem" + (total === 1 ? "" : "s") + pageSuffix + ".";
         tbody.innerHTML = slice.map(function (x) {
           var href = esc(root + "problems/" + x.s + ".html");
           var domHref = esc(root + "problems/domain/" + x.d + ".html");
@@ -671,9 +1331,12 @@
           );
         }).join("");
       }
-      pageInfo.textContent = "Page " + (page + 1) + " of " + pages;
-      prevBtn.disabled = page <= 0;
-      nextBtn.disabled = page + 1 >= pages;
+      renderPaginationBar(pagerTop, page, pages, function (p) { goToPage(p, false); });
+      if (bottomToolbar) {
+        bottomToolbar.hidden = pages <= 1;
+        if (countBottomEl) countBottomEl.textContent = "Page " + (page + 1) + " of " + pages;
+        renderPaginationBar(pagerBottom, page, pages, function (p) { goToPage(p, true); });
+      }
     }
 
     function apply() {
@@ -690,12 +1353,11 @@
       renderPage();
     }
 
+    if (form) form.addEventListener("submit", function (e) { e.preventDefault(); });
     [qEl, tierEl, domEl, typeEl, provEl, statusEl].forEach(function (el) {
       if (!el) return;
       el.addEventListener(el.tagName === "INPUT" ? "input" : "change", apply);
     });
-    if (prevBtn) prevBtn.addEventListener("click", function () { if (page > 0) { page--; renderPage(); } });
-    if (nextBtn) nextBtn.addEventListener("click", function () { page++; renderPage(); });
     if (randBtn) {
       randBtn.addEventListener("click", function () {
         var pool = filtered.length ? filtered : (window.TBX_PROBLEMS || []).filter(function (x) { return x.st === "open"; });
@@ -704,10 +1366,191 @@
         if (picked) window.location.href = root + "problems/" + picked.s + ".html";
       });
     }
-    if (window.TBX_PROBLEMS) {
+    var initialized = false;
+    function boot() {
+      if (initialized) return;
+      initialized = true;
       apply();
+    }
+    if (window.TBX_PROBLEMS) {
+      boot();
     } else {
-      window.addEventListener("load", apply);
+      document.addEventListener("DOMContentLoaded", function () { if (window.TBX_PROBLEMS) boot(); });
+      window.addEventListener("load", boot);
+    }
+  }
+
+  /* ----- verified resolutions log browser (problems/resolved/) */
+
+  function filterResolvedLog(list, opts) {
+    var q = (opts.q || "").trim();
+    var res = opts.resolution || "";
+    var contrib = opts.contributor || "";
+    var agent = opts.agent || "";
+    return list.filter(function (x) {
+      if (res && x.res !== res) return false;
+      if (contrib && x.c !== contrib) return false;
+      if (agent && x.a !== agent) return false;
+      if (q && !matches(
+        x.i + " | " + x.t + " | " + x.dt + " | " + x.rl + " | " + x.c + " | " + x.gh + " | " + x.a + " | " + x.ld,
+        q
+      )) return false;
+      return true;
+    });
+  }
+
+  function initResolvedBrowser(sec) {
+    var root = sec.getAttribute("data-root") || "";
+    var pageSize = parseInt(sec.getAttribute("data-page-size") || "50", 10) || 50;
+    var form = document.getElementById("op-res-filters");
+    var qEl = document.getElementById("op-res-q");
+    var typeEl = document.getElementById("op-res-type");
+    var contribEl = document.getElementById("op-res-contrib");
+    var agentEl = document.getElementById("op-res-agent");
+    var clearBtn = document.getElementById("op-res-clear");
+    var staticToolbar = document.getElementById("op-res-static-toolbar");
+    var staticBottom = document.getElementById("op-res-static-bottom");
+    var staticTbody = document.getElementById("op-res-static-tbody");
+    var filteredToolbar = document.getElementById("op-res-filtered-toolbar");
+    var filteredBottom = document.getElementById("op-res-filtered-bottom");
+    var filteredTbody = document.getElementById("op-res-filtered-tbody");
+    var countEl = document.getElementById("op-res-count");
+    var countBottomEl = document.getElementById("op-res-count-bottom");
+    var pagerTop = document.getElementById("op-res-pager");
+    var pagerBottom = document.getElementById("op-res-pager-bottom");
+    var page = 0;
+    var filtered = [];
+
+    function esc(t) {
+      return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+    }
+
+    function hasActiveFilter() {
+      return Boolean(
+        (qEl && qEl.value.trim()) ||
+        (typeEl && typeEl.value) ||
+        (contribEl && contribEl.value) ||
+        (agentEl && agentEl.value)
+      );
+    }
+
+    function setSelectValue(el, val) {
+      if (!el || !val) return;
+      for (var i = 0; i < el.options.length; i++) {
+        if (el.options[i].value === val) { el.value = val; return; }
+      }
+    }
+
+    function goToFilteredPage(targetZero, scrollUp) {
+      page = targetZero;
+      renderFilteredPage();
+      if (scrollUp) scrollIntoViewIfAbove(filteredToolbar);
+    }
+
+    function renderFilteredPage() {
+      var total = filtered.length;
+      var pages = Math.max(1, Math.ceil(total / pageSize));
+      if (page >= pages) page = pages - 1;
+      if (page < 0) page = 0;
+      var start = page * pageSize;
+      var slice = filtered.slice(start, start + pageSize);
+      if (!total) {
+        countEl.textContent = "No matching resolutions.";
+        filteredTbody.innerHTML = '<tr><td colspan="6" class="muted">No verified resolutions match the current filters.</td></tr>';
+      } else {
+        var pageSuffix = pages > 1 ? " (page " + (page + 1) + " of " + pages + ")" : "";
+        countEl.textContent = "Showing " + (start + 1) + "–" + (start + slice.length) + " of " + total.toLocaleString() + " matching resolution" + (total === 1 ? "" : "s") + pageSuffix + ".";
+        filteredTbody.innerHTML = slice.map(function (x) {
+          var href = esc(root + "problems/" + x.s + ".html");
+          var leanHtml = x.lh
+            ? '<a href="' + esc(root + x.lh) + '"><code>' + esc(x.ld) + "</code></a>"
+            : "<code>" + esc(x.ld) + "</code>";
+          var prHtml = x.pr ? ' · <a href="' + esc(x.pr) + '">PR</a>' : "";
+          return (
+            "<tr>" +
+            '<td class="op-cell-id">' + esc(x.dt || "—") + "</td>" +
+            '<td><a href="' + href + '"><code>' + esc(x.i) + "</code> " + (x.th || esc(x.t)) + "</a></td>" +
+            '<td><span class="op-pill op-pill-status op-status-solved">' + esc(x.rl) + "</span></td>" +
+            "<td>" + esc(x.c) + "</td>" +
+            "<td>" + esc(x.a) + "</td>" +
+            "<td>" + leanHtml + prHtml + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+      renderPaginationBar(pagerTop, page, pages, function (p) { goToFilteredPage(p, false); });
+      if (filteredBottom) {
+        filteredBottom.hidden = pages <= 1;
+        if (countBottomEl) countBottomEl.textContent = "Page " + (page + 1) + " of " + pages;
+        renderPaginationBar(pagerBottom, page, pages, function (p) { goToFilteredPage(p, true); });
+      }
+    }
+
+    function apply() {
+      var active = hasActiveFilter();
+      if (!active) {
+        if (staticToolbar) staticToolbar.hidden = false;
+        if (staticBottom) staticBottom.hidden = false;
+        if (staticTbody) staticTbody.hidden = false;
+        if (filteredToolbar) filteredToolbar.hidden = true;
+        if (filteredBottom) filteredBottom.hidden = true;
+        if (filteredTbody) filteredTbody.hidden = true;
+        return;
+      }
+      var data = window.TBX_RESOLVED || [];
+      filtered = filterResolvedLog(data, {
+        q: qEl ? qEl.value : "",
+        resolution: typeEl ? typeEl.value : "",
+        contributor: contribEl ? contribEl.value : "",
+        agent: agentEl ? agentEl.value : ""
+      });
+      page = 0;
+      if (staticToolbar) staticToolbar.hidden = true;
+      if (staticBottom) staticBottom.hidden = true;
+      if (staticTbody) staticTbody.hidden = true;
+      if (filteredToolbar) filteredToolbar.hidden = false;
+      if (filteredTbody) filteredTbody.hidden = false;
+      renderFilteredPage();
+    }
+
+    if (form) form.addEventListener("submit", function (e) { e.preventDefault(); });
+    [qEl, typeEl, contribEl, agentEl].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener(el.tagName === "INPUT" ? "input" : "change", apply);
+    });
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        if (qEl) qEl.value = "";
+        if (typeEl) typeEl.value = "";
+        if (contribEl) contribEl.value = "";
+        if (agentEl) agentEl.value = "";
+        if (window.location.search && window.history && window.history.replaceState) {
+          try { window.history.replaceState(null, "", window.location.pathname + window.location.hash); } catch (e) {}
+        }
+        apply();
+      });
+    }
+
+    if (typeof URLSearchParams !== "undefined" && window.location.search) {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("q") && qEl) qEl.value = params.get("q");
+      setSelectValue(typeEl, params.get("resolution"));
+      setSelectValue(contribEl, params.get("contributor"));
+      setSelectValue(agentEl, params.get("agent"));
+    }
+    if (hasActiveFilter()) {
+      var resInitialized = false;
+      function bootResolved() {
+        if (resInitialized) return;
+        resInitialized = true;
+        apply();
+      }
+      if (window.TBX_RESOLVED) {
+        bootResolved();
+      } else {
+        document.addEventListener("DOMContentLoaded", function () { if (window.TBX_RESOLVED) bootResolved(); });
+        window.addEventListener("load", bootResolved);
+      }
     }
   }
 
@@ -744,8 +1587,9 @@
     initCopyButtons();
     Array.prototype.forEach.call(document.querySelectorAll(".list-filter"), initListFilter);
     Array.prototype.forEach.call(document.querySelectorAll(".quick-find"), initQuickFind);
-    Array.prototype.forEach.call(document.querySelectorAll(".grid-tools"), initGrid);
+    Array.prototype.forEach.call(document.querySelectorAll(".grid-panel"), initDynamicGrid);
     Array.prototype.forEach.call(document.querySelectorAll(".op-browser"), initProblemBrowser);
+    Array.prototype.forEach.call(document.querySelectorAll(".op-resolved-browser"), initResolvedBrowser);
     Array.prototype.forEach.call(document.querySelectorAll(".study"), function (block) {
       initDecide(block, initFilter(block));
     });
@@ -756,7 +1600,10 @@
       decideCombination: decideCombination,
       decisionHtml: decisionHtml,
       gridRowMatches: gridRowMatches,
+      computeGridView: computeGridView,
       filterOpenProblems: filterOpenProblems,
+      filterResolvedLog: filterResolvedLog,
+      paginationItems: paginationItems,
       pickWeightedProblem: pickWeightedProblem
     };
   }

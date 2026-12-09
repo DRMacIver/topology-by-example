@@ -52,9 +52,16 @@ import TopologyByExample.Spaces.CorkscrewDispersionTreeNonUrysohnRudin
 import TopologyByExample.Spaces.CorkscrewDispersionTreeRudin
 import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
 import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
+import TopologyByExample.Spaces.DeletedOrdinalProperties
+import TopologyByExample.Spaces.DeletedOrdinalSquare
+import TopologyByExample.Spaces.DeletedTychonoffPlank
 import TopologyByExample.Spaces.DiscreteSourceCardinalities
+import TopologyByExample.Spaces.DispersionDouble
 import TopologyByExample.Spaces.ErdosClosure
 import TopologyByExample.Spaces.ErdosNormExtension
+import TopologyByExample.Spaces.ErdosProfile
+import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
+import TopologyByExample.Spaces.FranklinRajagopalanSums
 import TopologyByExample.Spaces.HewittBernsteinTPD
 import TopologyByExample.Spaces.HewittCondensedBernsteinCone
 import TopologyByExample.Spaces.HewittCondensedComb
@@ -72,6 +79,9 @@ import TopologyByExample.Spaces.LongCircle
 import TopologyByExample.Spaces.LongLine
 import TopologyByExample.Spaces.LongRay
 import TopologyByExample.Spaces.MADPsiSpace
+import TopologyByExample.Spaces.MisraPart03
+import TopologyByExample.Spaces.MisraPart04
+import TopologyByExample.Spaces.MisraPart05
 import TopologyByExample.Spaces.NaturalsContinuumPower
 import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.OmegaOnePower

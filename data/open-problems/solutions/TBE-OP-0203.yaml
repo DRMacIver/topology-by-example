@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0203
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon (High)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0203.disproved
+notes: >
+  No: formalizes the ZFC proof that cf(cov(M)) > aleph_0 due to A. W. Miller, 'A characterization
+  of the least cardinal for which the Baire category theorem fails', Proc. Amer. Math. Soc. 86
+  (1982), 498-502 (Theorem 1); see also T. Bartoszynski and H. Judah, Proc. Amer. Math. Soc. 123
+  (1995), 1879-1885. Transfers cov(M) on R to the closed nowhere-dense covering number covNdC of
+  the Cantor space 2^N via binary expansions, proves Martin's Axiom for countable preorders below
+  covNdC directly on 2^N, and uses Miller's good-closed-set refinement lemma to contradict any
+  countable cofinality decomposition of a minimal cover. Not claimed as new.

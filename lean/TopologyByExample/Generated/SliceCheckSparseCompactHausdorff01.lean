@@ -32,6 +32,8 @@ import TopologyByExample.Spaces.ConcentricCircles
 import TopologyByExample.Spaces.ConeLexicographicSquare
 import TopologyByExample.Spaces.ContinuumCube
 import TopologyByExample.Spaces.DoubleArrow
+import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
+import TopologyByExample.Spaces.FranklinRajagopalanSums
 import TopologyByExample.Spaces.Helly
 import TopologyByExample.Spaces.LexicographicSquare
 import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
