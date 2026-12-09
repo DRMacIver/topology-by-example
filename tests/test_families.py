@@ -201,11 +201,11 @@ def test_site_family_page(fam, tmp_path):
     sec_a = page[page.index('id="m-mem-a-p-alpha"'):]
     assert "Proved for every space of the family when" in sec_a[:2000] and "#v-alpha" in sec_a[:2000]
     assert "shown for this example only" in page[page.index('id="m-mem-b"'):]
-    # links to a member go to its section; the grid groups the members under the family
+    # links to a member go to its section; grid-data.js includes each member with its section href
     s001 = (out / "spaces" / "s001.html").read_text(encoding="utf-8")
     assert 'href="../families/toy-family.html#m-mem-a"' in s001
-    grid_html = (out / "grid.html").read_text(encoding="utf-8")
-    assert '<tr class="family-row">' in grid_html and 'href="families/toy-family.html#m-mem-a-p-alpha"' in grid_html
+    gdata = json.loads((out / "static" / "grid-data.js").read_text(encoding="utf-8")[len("window.TBX_GRID = "):-2])
+    assert any(s["i"] == "mem-a" and s["u"] == "families/toy-family.html#m-mem-a" for s in gdata["spaces"])
     spaces = (out / "spaces" / "index.html").read_text(encoding="utf-8")
     assert 'href="../families/toy-family.html"' in spaces and 'href="../families/toy-family.html#m-mem-b"' in spaces
     index = json.loads((out / "static" / "search-index.js").read_text(encoding="utf-8")[len("window.TBX_SEARCH = "):-2])
@@ -269,8 +269,9 @@ def test_member_order(fam, tmp_path):
     assert page.index('id="m-mem-b"') < page.index('id="m-mem-a"')
     head = re.search(r'<table class="detail family-members">.*?</thead>', page, re.S).group(0)
     assert head.index("Plain member") < head.index("Huge member")
-    grid_html = (out / "grid.html").read_text(encoding="utf-8")
-    assert grid_html.index("#m-mem-b") < grid_html.index("#m-mem-a")
+    gdata = json.loads((out / "static" / "grid-data.js").read_text(encoding="utf-8")[len("window.TBX_GRID = "):-2])
+    sids = [s["i"] for s in gdata["spaces"]]
+    assert sids.index("mem-b") < sids.index("mem-a")
     # two members may not share a position
     p = fam / "spaces" / "mem-a" / "index.md"
     p.write_text(p.read_text().replace("order: 2", "order: 1"))
@@ -375,9 +376,9 @@ def test_space_groups_list_families(fam, tmp_path):
     assert validate_content(c) == []
     res = build_site(tmp_path / "site", leanify(fam), with_sources=False)
     assert res.site.space_groups[0][1] == ["mem-a", "mem-b", "s001"]
-    grid_html = (res.out / "grid.html").read_text(encoding="utf-8")
-    body = grid_html[grid_html.index('id="sg-toys"'):grid_html.index('id="sg-other"')]
-    assert body.index('<tr class="family-row">') < body.index("#m-mem-a") < body.index("#m-mem-b") < body.index("s001")
+    spaces_html = (res.out / "spaces" / "index.html").read_text(encoding="utf-8")
+    body = spaces_html[spaces_html.index('id="sl-toys"'):spaces_html.index('id="sl-other"')]
+    assert body.index("toy-family.html") < body.index("#m-mem-a") < body.index("#m-mem-b") < body.index("s001")
     (fam / "space-groups.yaml").write_text("- {id: toys, name: Toys, spaces: [mem-a]}\n")
     assert any("'mem-a' is a member of the family 'toy-family': list the family" in x
                for x in validate_content(load_content(fam)))
@@ -422,8 +423,7 @@ def test_one_member_family_page(fam, tmp_path):
     assert "for its space in the grid" in text and "the space above takes its values from here" in text
     assert "the family’s space in the grid inherits" in text and "each space of the family in the grid" not in text
     assert "Unlike" not in text and "other spaces of its family" not in text
-    grid_html = (out / "grid.html").read_text(encoding="utf-8")
-    row = re.search(r'<tr class="([^"]*)"[^>]*><th scope="row"><a href="families/toy-family.html#m-mem-a"', grid_html)
-    assert row and row.group(1) == "member-row family-end"
+    gdata = json.loads((out / "static" / "grid-data.js").read_text(encoding="utf-8")[len("window.TBX_GRID = "):-2])
+    assert any(s["i"] == "mem-a" and s["u"] == "families/toy-family.html#m-mem-a" for s in gdata["spaces"])
     spaces = (out / "spaces" / "index.html").read_text(encoding="utf-8")
     assert '<li class="family-entry"' in spaces

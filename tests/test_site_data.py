@@ -1028,9 +1028,13 @@ def test_grid_columns_are_grouped_by_study(built):
     assert len(groups[2][1]) == 1
     assert len(groups[3][1]) == 4
     assert len(groups[4][1]) == 1
+    gdata = json.loads((built.out / "static" / "grid-data.js").read_text(encoding="utf-8")[len("window.TBX_GRID = "):-2])
+    assert len(gdata["props"]) == len(built.site.grid_all_properties)
+    assert sum(1 for p in gdata["props"] if p["m"] == 1) == len(built.site.property_order)
+    assert len(gdata["spaces"]) == len(built.site.space_order)
+    assert len(gdata["defaults"]["cols"]) == 6
     html = (built.out / "grid.html").read_text(encoding="utf-8")
-    assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == [
-        "30", "6", "1", "4", "1", "3", "1", "6", "1", "2", "3"]
+    assert 'id="grid-panel"' in html and 'src="static/grid-data.js"' in html
 
 
 @pytest.mark.integration

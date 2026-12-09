@@ -14,6 +14,7 @@ import dataclasses
 import functools
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -188,10 +189,29 @@ class RowGroup:
     name: str
 
 
-#: The cell classes of the grid page (one letter each, to keep a 10,000-cell page small) and the
-#: words screen readers get for them.
+#: The cell classes of the grid page (one letter each) and the words screen readers get for them.
 GRID_CLASS = {"true": "t", "false": "f", "independent": "i", "unknown": "u"}
 GRID_WORD = {"true": "true", "false": "false", "independent": "independent of ZFC", "unknown": "currently unknown"}
+#: Default columns checked on the dynamic grid page (when present in the content's main properties),
+#: and additional core properties pre-populated in the starter selector list.
+GRID_DEFAULT_CHECKED = ("t2", "regular", "normal", "compact", "connected", "metrizable")
+GRID_STARTER_EXTRA = ("first-countable", "second-countable", "separable", "lindelof", "path-connected", "paracompact")
+#: Degenerate spaces penalized in the "coolest representative" ranking when a richer space realizes
+#: the exact same combination of properties.
+GRID_TRIVIAL_SPACES = {"empty-space": -45.0, "one-point-space": -38.0}
+#: Space groups that contain iconic/curated examples vs decent standard groups (used by the
+#: coolness ranking when content/space-groups.yaml is present).
+GRID_ICONIC_GROUPS = frozenset({
+    "euclidean", "continua", "real-line-refinements", "plane-topologies", "long-lines",
+    "planks", "ultrafilters", "ordered", "non-regular-hausdorff", "compact-squares",
+    "fans", "hedgehogs", "counterexamples", "franklin-rajagopalan", "dispersion-and-clopens",
+})
+GRID_DECENT_GROUPS = frozenset({
+    "metric", "continuum-products", "point-topologies", "doubled-points",
+    "coarse-real-topologies", "integers", "compactifications", "set-topologies", "finite",
+})
+_GRID_VAL_RANK = {"true": 0, "independent": 1, "false": 2, "unknown": 3}
+_SPACE_LINK_RE = re.compile(r"spaces/([a-z0-9-]+)/")
 
 #: how many "spaces most like this one" a space page lists, and the most properties they may differ in
 SIMILAR_MAX, SIMILAR_MAX_DIFF = 6, 3
@@ -863,48 +883,256 @@ class Site:
         """Are some main properties in no study but in a named group (grouped by subject)?"""
         return any(g.kind == "group" for g, _ in self.property_groups)
 
-    def grid_body(self, root: str) -> Markup:
-        """The grid's rows, written directly (a 230 × 44 grid is 10,000 cells: the template engine
-        would be slow, and each cell is kept small). A row is ``<tr data-filter="name | aliases">``
-        with the space as its header; a cell is ``<td class="t|f|i|u">`` (true, false, independent,
-        open) holding a link to the value on the space's page whose text is the value in words,
-        visually hidden: the mark is drawn by the stylesheet. A value not yet formalised (drafts)
-        carries the expected mark with its words."""
-        props = self.property_order
-        out = []
-        esc = escape
-        groups = self.space_groups or [(None, self.space_order)]
-        for g, ids in groups:
-            if g is None:
-                out.append("<tbody>")
-            else:
-                # a group of rows: a heading row with a button (script only) that folds the group
-                name = self.row_group_label(g)
-                out.append(f'<tbody class="space-group" id="sg-{g.id}"><tr class="space-group-row">'
-                           f'<th scope="rowgroup" colspan="{len(props) + 1}"><span class="space-group-label">'
-                           f'{name} <span class="group-count">{len(ids)}</span>'
-                           '<button type="button" class="row-group-toggle js-only" aria-expanded="true">'
-                           '<span aria-hidden="true">−</span><span class="sr-only">Hide the spaces of '
-                           f'{esc(plain_text(g.name, "space group " + g.id))}</span></button></span></th></tr>')
-            out += self._grid_rows(ids, root)
-            out.append("</tbody>")
-        return Markup("\n".join(out))
+    @functools.cached_property
+    def grid_all_properties(self) -> list[str]:
+        """Every property selectable in the dynamic grid: all main properties in grid order,
+        followed by all secondary properties sorted by plain name."""
+        main = list(self.property_order)
+        main_set = set(main)
+        secondary = sorted(
+            (p for p in self.c.properties if p not in main_set),
+            key=lambda p: (self.plain("property", p).casefold(), p),
+        )
+        return main + secondary
 
-    def _grid_rows(self, ids: list[str], root: str) -> list[str]:
-        props = self.property_order
-        out = []
-        esc = escape
-        rows = self.grouped_rows(ids)
-        for i, (kind, sid) in enumerate(rows):
-            if kind == "family":
-                # a heading row above the family's members (the filter shows it when one of them is shown)
-                out.append(f'<tr class="family-row"><th scope="rowgroup" colspan="{len(props) + 1}">'
-                           f'<span class="family-label">{self.link("family", sid, root)}'
-                           f' <span class="item-note">a family of spaces</span></span></th></tr>')
+    @functools.cached_property
+    def grid_default_checked(self) -> list[str]:
+        """The properties checked as columns by default on the dynamic grid page."""
+        main_set = set(self.property_order)
+        checked = [p for p in GRID_DEFAULT_CHECKED if p in main_set]
+        if not checked:
+            checked = list(self.property_order[:6])
+        return checked
+
+    @functools.cached_property
+    def grid_starter_properties(self) -> list[str]:
+        """The initial list of properties shown in the dynamic grid's selector (default checked
+        columns plus core unchecked properties ready to toggle or pin)."""
+        checked = self.grid_default_checked
+        main_set = set(self.property_order)
+        extra = [p for p in GRID_STARTER_EXTRA if p in main_set and p not in checked]
+        if not extra and not any(p in main_set for p in GRID_DEFAULT_CHECKED):
+            extra = [p for p in self.property_order if p not in checked][:6]
+        return checked + extra
+
+    @functools.cached_property
+    def space_coolness_scores(self) -> dict[str, float]:
+        """Heuristic 'coolness' score for each listed space, used by the dynamic grid to pick the
+        most iconic/interesting representative for each combination of properties."""
+        c = self.c
+        featured: set[str] = set()
+        if c.home is not None:
+            for item in c.home.featured:
+                m = re.match(r"^spaces/([a-z0-9-]+)/", item.link)
+                if m:
+                    featured.add(m.group(1))
+        sg_of: dict[str, str] = {}
+        for g, ids in self.space_groups:
+            for sid in ids:
+                sg_of[sid] = g.id
+        mentions: dict[str, int] = {}
+        for sp in c.spaces.values():
+            for m in _SPACE_LINK_RE.findall(sp.body):
+                if m != sp.id:
+                    mentions[m] = mentions.get(m, 0) + 1
+            for r in sp.results.values():
+                for m in _SPACE_LINK_RE.findall(r.body):
+                    if m != sp.id:
+                        mentions[m] = mentions.get(m, 0) + 1
+        for t in c.theorems.values():
+            for m in _SPACE_LINK_RE.findall(t.body):
+                mentions[m] = mentions.get(m, 0) + 1
+        for p in c.properties.values():
+            for m in _SPACE_LINK_RE.findall(p.body):
+                mentions[m] = mentions.get(m, 0) + 1
+        has_groups = bool(self.space_groups)
+        scores: dict[str, float] = {}
+        for sid in self.space_order:
+            sp = c.spaces[sid]
+            reqs = space_requirements(c, sid)
+            score = 100.0 if not reqs else -15.0 * len(reqs)
+            if sid in featured:
+                score += 28.0
+            if sp.book_numbers:
+                score += 22.0
+            if sp.pibase_ids:
+                score += 12.0
+            if has_groups:
+                grp = sg_of.get(sid, "other")
+                if grp in GRID_ICONIC_GROUPS:
+                    score += 16.0
+                elif grp in GRID_DECENT_GROUPS:
+                    score += 10.0
+                else:
+                    score -= 18.0
+            if sp.operator is None:
+                score += 10.0
+            score += min(len(sp.results), 5) * 5.0
+            score += min(math.log1p(mentions.get(sid, 0)) * 6.0, 20.0)
+            score += min(len(sp.body) / 250.0, 12.0)
+            score += min(len(sp.references), 4) * 3.0
+            score += GRID_TRIVIAL_SPACES.get(sid, 0.0)
+            if sp.family is not None:
+                score -= 12.0
+            scores[sid] = round(score, 1)
+        return scores
+
+    def grid_presets(self) -> list[dict[str, Any]]:
+        """Named presets for the dynamic grid: the default core set plus each published study."""
+        all_props = self.grid_all_properties
+        idx = {p: i for i, p in enumerate(all_props)}
+        presets: list[dict[str, Any]] = [{
+            "id": "core",
+            "name": "Core properties",
+            "cols": [idx[p] for p in self.grid_default_checked],
+            "starter": [idx[p] for p in self.grid_starter_properties],
+            "pins": [],
+        }]
+        for sid in self.front_studies:
+            sl = self.c.slices.get(sid)
+            if sl is None:
                 continue
+            ambient = [p for p in sl.ambient if p in idx]
+            amb_set = set(ambient)
+            non_amb = [p for p in sl.properties if p in idx and p not in amb_set]
+            if not non_amb and not ambient:
+                continue
+            if len(non_amb) <= 12:
+                cols = non_amb
+                starter = list(dict.fromkeys(ambient + non_amb))
+            else:
+                cols = non_amb[:8]
+                starter = list(dict.fromkeys(ambient + non_amb[:14]))
+            presets.append({
+                "id": sid,
+                "name": self.plain("slice", sid),
+                "cols": [idx[p] for p in cols],
+                "starter": [idx[p] for p in starter],
+                "pins": [[idx[p], 1] for p in ambient],
+            })
+        return presets
+
+    def grid_client_data(self) -> dict[str, Any]:
+        """Compact data payload written to ``static/grid-data.js`` for the dynamic grid."""
+        all_props = self.grid_all_properties
+        idx = {p: i for i, p in enumerate(all_props)}
+        group_of: dict[str, str] = {}
+        for g, ps in self.property_groups:
+            gname = self.group_plain(g)
+            for p in ps:
+                group_of[p] = gname
+        props_out = []
+        for pid in all_props:
+            pr = self.c.properties[pid]
+            gname = group_of.get(pid, "Properties used in proofs")
+            props_out.append({
+                "i": pid,
+                "n": self.plain("property", pid),
+                "h": str(self.name("property", pid)),
+                "u": self.href("property", pid),
+                "g": gname,
+                "m": 1 if pr.main else 0,
+                "f": f"{self.filter_text('property', pid)} | {gname}",
+            })
+        scores = self.space_coolness_scores
+        spaces_out = []
+        for sid in self.space_order:
+            chars: list[str] = []
+            exp: list[int] = []
+            for ci, pid in enumerate(all_props):
+                cell = self.cell.get((sid, pid))
+                v = cell.value if cell is not None else "unknown"
+                ch = GRID_CLASS[v]
+                if not self.c.properties[pid].main and not self.has_fact_anchor(sid, pid):
+                    ch = ch.upper()
+                chars.append(ch)
+                if self.drafts and cell is not None and v != "unknown" and cell.status != "lean":
+                    exp.append(ci)
+            reqs = [self.axiom_literal_plain(a) for a in space_requirements(self.c, sid)]
+            entry: dict[str, Any] = {
+                "i": sid,
+                "n": self.plain("space", sid),
+                "h": str(self.name("space", sid)),
+                "u": self.href("space", sid),
+                "f": self.filter_text("space", sid),
+                "s": scores[sid],
+                "c": "".join(chars),
+            }
+            if reqs:
+                entry["r"] = reqs
+            if exp:
+                entry["e"] = exp
+            spaces_out.append(entry)
+        return {
+            "drafts": bool(self.drafts),
+            "expectedMark": EXPECTED_MARK,
+            "defaults": {
+                "cols": [idx[p] for p in self.grid_default_checked],
+                "starter": [idx[p] for p in self.grid_starter_properties],
+            },
+            "presets": self.grid_presets(),
+            "props": props_out,
+            "spaces": spaces_out,
+        }
+
+    @functools.cached_property
+    def grid_has_math(self) -> bool:
+        """Whether any space or property name shown in the dynamic grid carries mathematics."""
+        for p in self.grid_all_properties:
+            if 'class="math"' in str(self.name("property", p)):
+                return True
+        for s in self.space_order:
+            if 'class="math"' in str(self.name("space", s)):
+                return True
+        return False
+
+    def grid_default_view(self) -> tuple[list[tuple[tuple[str, ...], list[str]]], int, int]:
+        """The default 'coolest space per combination' grouping for ``grid_default_checked``,
+        returning ``(groups, matched_spaces, omitted_unknown)`` where each group is
+        ``(values_tuple, [space_ids sorted coolest-first])``."""
+        cols = self.grid_default_checked
+        scores = self.space_coolness_scores
+        order_pos = {sid: i for i, sid in enumerate(self.space_order)}
+        buckets: dict[tuple[str, ...], list[str]] = {}
+        matched = 0
+        omitted = 0
+        for sid in self.space_order:
+            vals = tuple(
+                self.cell[(sid, p)].value if (sid, p) in self.cell else "unknown"
+                for p in cols
+            )
+            if "unknown" in vals:
+                omitted += 1
+                continue
+            matched += 1
+            buckets.setdefault(vals, []).append(sid)
+        groups: list[tuple[tuple[str, ...], list[str]]] = []
+        for vals, sids in buckets.items():
+            sids.sort(key=lambda s: (-scores[s], order_pos[s]))
+            groups.append((vals, sids))
+        groups.sort(key=lambda item: (
+            -sum(v == "true" for v in item[0]),
+            tuple(_GRID_VAL_RANK[v] for v in item[0]),
+        ))
+        return groups, matched, omitted
+
+    def grid_default_body(self, root: str) -> Markup:
+        """Pre-rendered default table body for ``grid.html`` (one coolest space per combination
+        across ``grid_default_checked``), providing instant display and a clean no-JS view."""
+        cols = self.grid_default_checked
+        groups, _, _ = self.grid_default_view()
+        esc = escape
+        out = ["<tbody>"]
+        for _, sids in groups:
+            sid = sids[0]
+            others = len(sids) - 1
             href = f"{root}{self.href('space', sid, 'p-')}"
+            reqs = [self.axiom_literal_plain(a) for a in space_requirements(self.c, sid)]
+            req_html = (f' <span class="grid-req" title="Requires {esc(", ".join(reqs))}">({esc(", ".join(reqs))})</span>'
+                        if reqs else "")
+            more_html = (f' <span class="grid-more-static">+{others} more</span>' if others else "")
             cells = []
-            for p in props:
+            for p in cols:
                 cell = self.cell[(sid, p)]
                 v = cell.value
                 extra = ""
@@ -912,17 +1140,12 @@ class Site:
                     extra = (f'<span class="nv-mark" aria-hidden="true">{EXPECTED_MARK}</span>'
                              '<i> (expected, not yet formalised)</i>')
                 cells.append(f'<td class="{GRID_CLASS[v]}"><a href="{href}{p}"><i>{GRID_WORD[v]}</i>{extra}</a></td>')
-            member = ""
-            if self.is_member(sid):
-                # the family's last row closes its block, so that a space listed next is not read as
-                # one of its members
-                fam = self.c.spaces[sid].family
-                nxt = rows[i + 1] if i + 1 < len(rows) else None
-                last = nxt is None or nxt[0] == "family" or self.c.spaces[nxt[1]].family != fam
-                member = ' class="member-row family-end"' if last else ' class="member-row"'
-            out.append(f'<tr{member} data-filter="{esc(self.filter_text("space", sid))}"><th scope="row">'
-                       f'{self.link("space", sid, root)}</th>{"".join(cells)}</tr>')
-        return out
+            out.append(
+                f'<tr data-space="{esc(sid)}"><th scope="row">'
+                f'{self.link("space", sid, root)}{req_html}{more_html}</th>{"".join(cells)}</tr>'
+            )
+        out.append("</tbody>")
+        return Markup("\n".join(out))
 
     def _property_order(self) -> list[str]:
         """The main properties, group by group (:meth:`_property_groups`)."""
@@ -4319,6 +4542,10 @@ class Site:
             return label
         return a.negation or "¬" + label
 
+    def axiom_literal_plain(self, lit: str) -> str:
+        """An axiom literal as plain text (no TeX delimiters)."""
+        return plain_text(self._axiom_literal_source(lit), f"axiom {lit}")
+
     def axiom_literal_markup(self, lit: str) -> Markup:
         """An axiom literal with its mathematics typeset, unlinked."""
         return self.renderer.inline(self._axiom_literal_source(lit), f"axiom {lit}")
@@ -4341,11 +4568,11 @@ class Site:
             html = self.env.get_template(template).render(root=root, page_path=path, **ctx)
         except TemplateError as exc:
             raise SiteError(f"{path}: template {template}: {exc.__class__.__name__}: {exc}") from exc
-        self.pages[path] = self._mathjax(html, root)
+        self.pages[path] = self._mathjax(html, root, force=(path == "grid.html" and self.grid_has_math))
 
-    def _mathjax(self, html: str, root: str) -> str:
+    def _mathjax(self, html: str, root: str, *, force: bool = False) -> str:
         """Load MathJax on a page that has mathematics (including in data a script inserts)."""
-        has = bool(_HAS_MATH.search(html))
+        has = force or bool(_HAS_MATH.search(html))
         head, note = "", ""
         if has:
             src, integrity = self.config.mathjax
@@ -4432,6 +4659,8 @@ class Site:
         # that it loads from file:// too)
         (out / SEARCH_INDEX).write_text("window.TBX_SEARCH = " + json_script(self.search_index()) + ";\n",
                                         encoding="utf-8")
+        (out / GRID_DATA).write_text("window.TBX_GRID = " + json_script(self.grid_client_data()) + ";\n",
+                                     encoding="utf-8")
         if self.catalogue is not None:
             (out / PROBLEMS_INDEX).write_text(
                 "window.TBX_PROBLEMS = " + json_script(self.catalogue_client_index()) + ";\n",
@@ -4448,6 +4677,7 @@ class Site:
 
 
 SEARCH_INDEX = "static/search-index.js"
+GRID_DATA = "static/grid-data.js"
 PROBLEMS_INDEX = "static/problems-index.js"
 
 #: identifiers (with their dotted parts) in Lean code, generously: those of compact modules'
