@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4896
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4896.disproved
+notes: >-
+  The countable metric hedgehog with unit spines is a closed separable subspace
+  of the Banach space of absolutely summable real sequences. It is locally
+  connected, but the tips have no accumulation point. If a self-map moves the
+  common endpoint into one spine, its restriction to that spine followed by
+  coordinate projection has a positive fixed point, which is also fixed by
+  the original map. This is the hedgehog example of V. L. Klee, Jr., Some
+  topological properties of convex sets, Trans. Amer. Math. Soc. 78 (1955),
+  30–45, §2, expressed using the positive coordinate segments in ℓ¹.
