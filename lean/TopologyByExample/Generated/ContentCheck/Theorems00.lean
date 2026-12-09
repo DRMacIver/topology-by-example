@@ -239,6 +239,7 @@ public import TopologyByExample.Theorems.SumCountablyMetacompact
 public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
 public import TopologyByExample.Theorems.TowerCardinalityCases
+public import TopologyByExample.Theorems.TriageBatch10Theorems
 public import TopologyByExample.Theorems.TriageBatch2Theorems
 public import TopologyByExample.Theorems.TriageBatch4Theorems
 public import TopologyByExample.Theorems.TriageBatch6Theorems
@@ -464,6 +465,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (FirstCountableTopology (TopologyByExample.ClosedExtension X)) ↔ (FirstCountableTopology X) :=
     TopologyByExample.ClosedExtension.firstCountableTopology_iff
+-- closed-extension-frechet-urysohn: A closed extension preserves the Fréchet–Urysohn property
+example (X : Type u) [TopologicalSpace X] :
+    ((FrechetUrysohnSpace X) → (FrechetUrysohnSpace (TopologyByExample.ClosedExtension X))) :=
+    TopologyByExample.closedExtension_frechetUrysohnSpace
 -- closed-extension-hyperconnected: A closed extension is hyperconnected
 example (X : Type u) [TopologicalSpace X] :
     ((PreirreducibleSpace (TopologyByExample.ClosedExtension X))) :=
@@ -500,6 +505,10 @@ example (X : Type u) [TopologicalSpace X] [Nonempty X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.ScatteredSpace X) :=
     TopologyByExample.ClosedExtension.scatteredSpace_iff
+-- closed-extension-sequential: A closed extension preserves sequentiality
+example (X : Type u) [TopologicalSpace X] :
+    ((SequentialSpace X) → (SequentialSpace (TopologyByExample.ClosedExtension X))) :=
+    TopologyByExample.closedExtension_sequentialSpace
 -- closed-extension-t0: The closed extension is T₀ iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (T0Space (TopologyByExample.ClosedExtension X)) ↔ (T0Space X) :=
@@ -727,6 +736,10 @@ example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] :
     TopologyByExample.DyadicSpace (ℕ → X) :=
     TopologyByExample.CompactHausdorff.countablePower_dyadic
+-- countable-power-has-closed-point: Countable power preserves having a closed point
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint (ℕ → X))) :=
+    TopologyByExample.countablePower_hasClosedPoint
 -- countable-power-has-nontrivial-convergent-sequence: Countable powers of nontrivial spaces have a nontrivial convergent sequence
 example (X : Type u) [TopologicalSpace X] [Nontrivial X] :
     ((TopologyByExample.HasNontrivialConvergentSequence (ℕ → X))) :=
@@ -1276,6 +1289,10 @@ assert_standard_axioms TopologyByExample.preconnectedSpace_onePoint_iff
 example (X : Type u) [TopologicalSpace X] :
     ((PreconnectedSpace X) → (CompactSpace X) ∨ (PreconnectedSpace (OnePoint X))) :=
     fun _ ↦ TopologyByExample.compactSpace_or_preconnectedSpace_onePoint
+-- one-point-compactification-contains-beta-nat-reflects: One-point compactification reflects containing a copy of beta N
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.ContainsBetaNat (OnePoint X)) → (TopologyByExample.ContainsBetaNat X)) :=
+    TopologyByExample.onePoint_containsBetaNat_reflects
 -- one-point-compactification-countable-dimensional: One-point compactifications and countable dimensionality
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CountableDimensionalSpace X) → (TopologyByExample.CountableDimensionalSpace (OnePoint X))) ∧ ((TopologyByExample.CountableDimensionalSpace (OnePoint X)) → (TopologyByExample.CountableDimensionalSpace X)) :=
@@ -1300,6 +1317,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((FirstCountableTopology X) → (SeqCompactSpace (OnePoint X))) :=
     fun _ ↦ TopologyByExample.seqCompactSpace_onePoint_of_firstCountableTopology
+-- one-point-compactification-hereditarily-lindelof-reflects: One-point compactification reflects hereditary Lindelöfness
+example (X : Type u) [TopologicalSpace X] :
+    ((HereditarilyLindelofSpace (OnePoint X)) → (HereditarilyLindelofSpace X)) :=
+    TopologyByExample.onePoint_hereditarilyLindelofSpace_reflects
 -- one-point-compactification-hereditarily-paracompact: One-point compactification preserves and reflects hereditary paracompactness on weakly locally compact Hausdorff spaces
 example (X : Type u) [TopologicalSpace X] :
     ((T2Space X) → (WeaklyLocallyCompactSpace X) → (TopologyByExample.HereditarilyParacompactSpace X) → (TopologyByExample.HereditarilyParacompactSpace (OnePoint X))) ∧ ((TopologyByExample.HereditarilyParacompactSpace (OnePoint X)) → (TopologyByExample.HereditarilyParacompactSpace X)) :=
@@ -1308,6 +1329,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.HereditarilySeparableSpace (OnePoint X)) ↔ (TopologyByExample.HereditarilySeparableSpace X) :=
     TopologyByExample.CompactHausdorff.onePoint_hereditarilySeparable_iff
+-- one-point-compactification-noetherian-reflects: One-point compactification reflects Noetherianity
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologicalSpace.NoetherianSpace (OnePoint X)) → (TopologicalSpace.NoetherianSpace X)) :=
+    TopologyByExample.onePoint_noetherianSpace_reflects
 -- one-point-compactification-not-discrete: The one-point compactification of a non-compact space is not discrete
 example (X : Type u) [TopologicalSpace X] :
     ((DiscreteTopology (OnePoint X)) → (CompactSpace X)) :=
@@ -2215,6 +2240,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (PerfectlyNormalSpace (TopologyByExample.UniformCone X)) ↔ (PerfectlyNormalSpace X) :=
     TopologyByExample.UniformCone.perfectlyNormalSpace_iff
+-- uniform-cone-pseudocompact: Uniform-height cone preserves pseudocompactness
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.PseudocompactSpace X) → (TopologyByExample.PseudocompactSpace (TopologyByExample.UniformCone X))) :=
+    TopologyByExample.uniformCone_pseudocompactSpace
 -- uniform-cone-regular-reflection: Regular uniform-height cones have regular bases
 example (X : Type u) [TopologicalSpace X] :
     ((RegularSpace (TopologyByExample.UniformCone X)) → (RegularSpace X)) :=

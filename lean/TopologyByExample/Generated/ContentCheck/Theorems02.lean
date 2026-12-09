@@ -238,6 +238,7 @@ public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
 public import TopologyByExample.Theorems.T1BiconnectedTPD
 public import TopologyByExample.Theorems.Towers
+public import TopologyByExample.Theorems.TriageBatch10Theorems
 public import TopologyByExample.Theorems.TriageBatch2Theorems
 public import TopologyByExample.Theorems.TriageBatch3Theorems
 public import TopologyByExample.Theorems.TriageBatch4Theorems
@@ -439,6 +440,14 @@ assert_standard_axioms TopologyByExample.ClosedExtension.isClosedEmbedding_some
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.CompactOpenHomeoGroup X) :=
     TopologyByExample.HomeoGroups.closedExtension_compactOpenHomeoGroup_iff
+-- closed-extension-countable-extent: A closed extension preserves countable extent
+example (X : Type u) [TopologicalSpace X] :
+    ((∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) → (∀ s : Set (TopologyByExample.ClosedExtension X), ¬ s.Countable → ∃ x, AccPt x (𝓟 s))) :=
+    TopologyByExample.closedExtension_countableExtent
+-- closed-extension-countable-tightness: A closed extension preserves countable tightness
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CountablyTightSpace X) → (TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedExtension X))) :=
+    TopologyByExample.closedExtension_countablyTightSpace
 -- closed-extension-has-closed-point: Closed extensions preserve having a closed point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasClosedPoint X] :
     TopologyByExample.HasClosedPoint (TopologyByExample.ClosedExtension X) :=

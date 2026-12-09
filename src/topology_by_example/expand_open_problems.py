@@ -885,6 +885,8 @@ def _mine_from_frontiers(
     studies: Sequence[str] = (),
     frontier_size: int = 3,
     mature_only: bool = True,
+    use_search: bool = True,
+    assume: Sequence[str] = (),
     seen_queries: set[frozenset[tuple[str, bool]]],
 ) -> list[MinedCandidate]:
     cert_dir = content.root / "certificates"
@@ -922,9 +924,20 @@ def _mine_from_frontiers(
                     seen_queries.add(q_fs)
                     continue
 
+                # Skip if already witnessed by a canonical space in content/ (even with a partial profile)
+                if any(all(prof.get(p) is v for p, v in full_query) for prof in profiles.values()):
+                    seen_queries.add(q_fs)
+                    continue
+
+                # Skip if witnessed by a depth-1 unary/sum construction
+                if use_search and _fast_targeted_refutation(content, profiles, full_query, assume=assume) is not None:
+                    seen_queries.add(q_fs)
+                    continue
+
                 # Skip if witnessed by a π-Base space
                 if pibase_rows:
                     if any(all(row.get(p) is v for p, v in full_query) for row in pibase_rows.values()):
+                        seen_queries.add(q_fs)
                         continue
 
                 seen_queries.add(q_fs)
@@ -1353,6 +1366,8 @@ def mine_candidate_batch(
                 studies=studies,
                 frontier_size=frontier_size,
                 mature_only=mature_only,
+                use_search=use_search,
+                assume=assume,
                 seen_queries=seen_queries,
             )
         if "sharpness" in sources:

@@ -224,6 +224,8 @@ public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.SuslinTreeCompletion
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
 public import TopologyByExample.Theorems.Towers
+public import TopologyByExample.Theorems.TriageBatch10Theorems
+public import TopologyByExample.Theorems.TriageBatch11Theorems
 public import TopologyByExample.Theorems.TriageBatch5Theorems
 public import TopologyByExample.Theorems.TriageBatch6Theorems
 public import TopologyByExample.Theorems.TwinPoints
@@ -374,6 +376,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continu
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
     Cardinal.mk (TopologyByExample.ClosedExtension X) < Cardinal.continuum :=
     TopologyByExample.ExactCardinalityTransfers.closedExtension_less h1
+-- closed-extension-closed-discrete-continuum-reflects: A closed extension reflects having a closed discrete set of size continuum
+example (X : Type u) [TopologicalSpace X] :
+    ((∃ s : Set (TopologyByExample.ClosedExtension X), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s)) :=
+    TopologyByExample.closedExtension_closedDiscreteContinuum_reflects
 -- closed-extension-coherent: A closed extension is coherent iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CoherentSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.CoherentSpace X) :=
@@ -386,6 +392,14 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((DiscreteTopology X) → (TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.ClosedExtension X))) :=
     fun h ↦ let _ := h; TopologyByExample.HomeoGroups.closedExtension_compactOpenHomeoGroup_of_discrete
+-- closed-extension-has-countable-dispersion-set: A closed extension preserves having a countable dispersion set
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HasCountableDispersionSet X) → (TopologyByExample.HasCountableDispersionSet (TopologyByExample.ClosedExtension X))) :=
+    TopologyByExample.closedExtension_hasCountableDispersionSet
+-- closed-extension-has-nontrivial-convergent-sequence: A closed extension preserves having a nontrivial convergent sequence
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HasNontrivialConvergentSequence X) → (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.ClosedExtension X))) :=
+    TopologyByExample.closedExtension_hasNontrivialConvergentSequence
 -- closed-extension-hereditarily-connected: A closed extension is hereditarily connected iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.HereditarilyConnectedSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.HereditarilyConnectedSpace X) :=
@@ -1099,6 +1113,10 @@ assert_standard_axioms TopologyByExample.CompactHausdorff.compact_t2_separable_c
 -- oca-ma-refutes-nsv-tower: $\mathsf{OCA}$ and $\mathsf{MA}(\aleph_1)$ refute the existence of an NSV ccc tower
 noncomputable example := @TopologyByExample.CompactHausdorff.oca_and_maAlephOne_implies_not_existsNSVTower
 assert_standard_axioms TopologyByExample.CompactHausdorff.oca_and_maAlephOne_implies_not_existsNSVTower
+-- one-point-compactification-baire: One-point compactification preserves being a Baire space
+example (X : Type u) [TopologicalSpace X] :
+    ((BaireSpace X) → (BaireSpace (OnePoint X))) :=
+    TopologyByExample.onePoint_baireSpace
 -- one-point-compactification-cardinality-at-most-c: One-point compactification preserves and reflects cardinality at most continuum
 example (X : Type u) [TopologicalSpace X] :
     (Cardinal.mk (OnePoint X) ≤ Cardinal.continuum) ↔ (Cardinal.mk X ≤ Cardinal.continuum) :=
@@ -2057,10 +2075,18 @@ assert_standard_axioms exists_continuous_zero_one_of_isClosed
 -- weakly-locally-compact-product-cofinitely-compact: A weakly locally compact product of nonempty spaces has only finitely many non-compact factors
 noncomputable example := @TopologyByExample.finite_setOf_not_compactSpace_of_weaklyLocallyCompactSpace_pi
 assert_standard_axioms TopologyByExample.finite_setOf_not_compactSpace_of_weaklyLocallyCompactSpace_pi
+-- wedge-baire: Closed-point wedge sum preserves being a Baire space
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((BaireSpace X) → (BaireSpace Y) → (BaireSpace (TopologyByExample.ClosedPointWedge X Y))) :=
+    TopologyByExample.wedge_baireSpace
 -- wedge-corson-compact: Closed-point wedges and Corson compactness
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.CorsonCompactSpace X) → (TopologyByExample.CorsonCompactSpace Y) → (TopologyByExample.CorsonCompactSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.CorsonCompactSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.CorsonCompactSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.CorsonCompactSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.CorsonCompactSpace Y)) :=
     ⟨fun hX hY h1 h2 ↦ by let := hX; let := hY; exact (TopologyByExample.CompactHausdorff.wedge_corsonCompact_iff).mpr ⟨h1, h2⟩, fun hX hY h ↦ by let := hX; let := hY; exact ((TopologyByExample.CompactHausdorff.wedge_corsonCompact_iff).mp h).1, fun hX hY h ↦ by let := hX; let := hY; exact ((TopologyByExample.CompactHausdorff.wedge_corsonCompact_iff).mp h).2⟩
+-- wedge-countable-extent: Closed-point wedge sum preserves countable extent
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) → (∀ s : Set Y, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) → (∀ s : Set (TopologyByExample.ClosedPointWedge X Y), ¬ s.Countable → ∃ x, AccPt x (𝓟 s))) :=
+    TopologyByExample.wedge_countableExtent
 -- wedge-countable-tightness: Closed-point wedges and countable tightness
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.CountablyTightSpace X) → (TopologyByExample.CountablyTightSpace Y) → (TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.CountablyTightSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.CountablyTightSpace Y)) :=

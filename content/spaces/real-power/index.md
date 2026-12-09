@@ -9,6 +9,7 @@ construction:
   args: [real-line]
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: "ℕ → ℝ"
   module: TopologyByExample.Spaces.RealPower

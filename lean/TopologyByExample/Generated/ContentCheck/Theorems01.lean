@@ -248,6 +248,8 @@ public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.TodorcevicPart02
 public import TopologyByExample.Theorems.Towers
+public import TopologyByExample.Theorems.TriageBatch10Theorems
+public import TopologyByExample.Theorems.TriageBatch11Theorems
 public import TopologyByExample.Theorems.TriageBatch2Theorems
 public import TopologyByExample.Theorems.TriageBatch3Theorems
 public import TopologyByExample.Theorems.TriageBatch4Theorems
@@ -429,6 +431,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.CSpace X) :=
     TopologyByExample.ClosedExtension.cSpace_iff
+-- closed-extension-contains-beta-nat-reflects: A closed extension reflects containing a copy of beta N
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.ContainsBetaNat (TopologyByExample.ClosedExtension X)) → (TopologyByExample.ContainsBetaNat X)) :=
+    TopologyByExample.closedExtension_containsBetaNat_reflects
 -- closed-extension-d-space: A closed extension is $d$-space iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.DSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.DSpace X) :=
@@ -441,6 +447,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.ClosedExtension X))) :=
     TopologyByExample.HomeoGroups.closedExtension_hfpp
+-- closed-extension-limit-point-compact: A closed extension preserves limit-point compactness
+example (X : Type u) [TopologicalSpace X] :
+    ((∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) → (∀ s : Set (TopologyByExample.ClosedExtension X), s.Infinite → ∃ x, AccPt x (𝓟 s))) :=
+    TopologyByExample.closedExtension_limitPointCompact
 -- closed-extension-locally-compact: A closed extension is locally compact iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (LocallyCompactSpace (TopologyByExample.ClosedExtension X)) ↔ (LocallyCompactSpace X) :=
@@ -472,6 +482,10 @@ example (X : Type u) [TopologicalSpace X] [Nonempty X] :
 -- closed-extension-point-dense: The new point of a closed extension is dense
 noncomputable example := @TopologyByExample.ClosedExtension.dense_singleton_point
 assert_standard_axioms TopologyByExample.ClosedExtension.dense_singleton_point
+-- closed-extension-radial: A closed extension preserves radiality
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.RadialSpace X) → (TopologyByExample.RadialSpace (TopologyByExample.ClosedExtension X))) :=
+    TopologyByExample.closedExtension_radialSpace
 -- closed-extension-torsion-homeo: A closed extension has a torsion homeomorphism group iff the space does
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.TorsionHomeomorphismGroup X) :=
@@ -1274,6 +1288,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (Finite (OnePoint X)) ↔ (Finite X) :=
     TopologyByExample.OnePoint.finite_iff
+-- one-point-compactification-has-closed-point: One-point compactification preserves having a closed point
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint (OnePoint X))) :=
+    TopologyByExample.onePoint_hasClosedPoint
 -- one-point-compactification-normal: The one-point compactification of a T₁ space is normal iff the space is Hausdorff and weakly locally compact
 example (X : Type u) [TopologicalSpace X] :
     ((T1Space X) → (NormalSpace (OnePoint X)) → (T2Space X)) ∧ ((T1Space X) → (NormalSpace (OnePoint X)) → (WeaklyLocallyCompactSpace X)) ∧ ((T2Space X) → (WeaklyLocallyCompactSpace X) → (NormalSpace (OnePoint X))) :=
@@ -2016,6 +2034,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.NowhereLocallyCompactSpace (X ⊕ Y)) ↔ (TopologyByExample.NowhereLocallyCompactSpace X) ∧ (TopologyByExample.NowhereLocallyCompactSpace Y) :=
     TopologyByExample.PolishSpaces.sum_nowhereLocallyCompact_iff
+-- sum-p-space-reflects: Disjoint sum reflects being a P-space
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.PSpace (X ⊕ Y)) → (TopologyByExample.PSpace X)) ∧ ((TopologyByExample.PSpace (X ⊕ Y)) → (TopologyByExample.PSpace Y)) :=
+    ⟨fun h ↦ TopologyByExample.sum_pSpace_reflects_left (X := X) (Y := Y) h, fun h ↦ TopologyByExample.sum_pSpace_reflects_right (X := X) (Y := Y) h⟩
 -- sum-radial: A disjoint sum is radial iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.RadialSpace (X ⊕ Y)) ↔ (TopologyByExample.RadialSpace X) ∧ (TopologyByExample.RadialSpace Y) :=
@@ -2191,6 +2213,10 @@ example (X : Type u) [TopologicalSpace X] [T25Space X] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.ArcConnectedSpace X) → (TopologyByExample.ArcConnectedSpace Y) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.ArcConnectedSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.ArcConnectedSpace Y)) :=
     ⟨fun hX hY h1 h2 ↦ by let := hX; let := hY; let := h1; let := h2; exact TopologyByExample.ClosedPointWedge.arcConnectedSpace_iff.mpr ⟨inferInstance, inferInstance⟩, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.arcConnectedSpace_iff.mp h).1, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.arcConnectedSpace_iff.mp h).2⟩
+-- wedge-closed-discrete-continuum-reflects: Closed-point wedge sum reflects having a closed discrete set of size continuum
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((∃ s : Set (TopologyByExample.ClosedPointWedge X Y), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) ∨ (∃ s : Set Y, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s)) :=
+    TopologyByExample.wedge_closedDiscreteContinuum_reflects
 -- wedge-compact: Closed-point wedges and compactness
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (CompactSpace X) → (CompactSpace Y) → (CompactSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (CompactSpace (TopologyByExample.ClosedPointWedge X Y)) → (CompactSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (CompactSpace (TopologyByExample.ClosedPointWedge X Y)) → (CompactSpace Y)) :=

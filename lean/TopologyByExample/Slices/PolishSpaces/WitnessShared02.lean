@@ -14,16 +14,21 @@ import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.Product
 import TopologyByExample.Operators.ProductTransfers
 import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.Circle
+public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.HilbertCube
 public import TopologyByExample.Spaces.IntegerBroom
 public import TopologyByExample.Spaces.MetricFan
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
+public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.SineCurves
+public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.UnitInterval
 import TopologyByExample.Theorems.AlexandrovSpaces
@@ -39,6 +44,8 @@ import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CombBroomArcs
 public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
+public import TopologyByExample.Theorems.CompactHausdorffExamples
+public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
@@ -87,6 +94,7 @@ public import TopologyByExample.Theorems.PolishSpacesClassic3
 public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesKeller
 public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.PolishSpacesPseudoArc
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
@@ -228,7 +236,7 @@ theorem fact20 : TopologyByExample.HasCountableDispersionSet ℕ :=
 theorem fact21 : TopologyByExample.ScatteredSpace ℕ :=
   propLogic2 _ _ fact0 (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (ℕ)))
 theorem fact22 : TopologyByExample.HasIsolatedPoint ℕ :=
-  propLogic66 _ _ _ fact21 fact3 (fun _ h2 ↦ «conditional_rule.scattered-no-isolated-implies-not-group» (X := (ℕ)) (h2 := h2))
+  propLogic64 _ _ _ fact21 fact3 (fun _ h2 ↦ «conditional_rule.scattered-no-isolated-implies-not-group» (X := (ℕ)) (h2 := h2))
 theorem fact23 : TopologyByExample.HomogeneousSpace ℕ :=
   propLogic2 _ _ fact4 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (ℕ)))
 theorem fact24 : LindelofSpace ℕ :=
@@ -240,7 +248,7 @@ theorem fact26 : LocallyCompactSpace ℕ :=
 theorem fact27 : TopologicalSpace.MetrizableSpace ℕ :=
   propLogic2 _ _ fact0 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (ℕ)))
 theorem fact28 : ¬(TopologyByExample.NowhereLocallyCompactSpace ℕ) :=
-  propLogic38 _ _ fact22 (fun _ ↦ «conditional_rule.has-isolated-point-implies-not-nowhere-locally-compact» (X := (ℕ)))
+  propLogic70 _ _ fact22 (fun _ ↦ «conditional_rule.has-isolated-point-implies-not-nowhere-locally-compact» (X := (ℕ)))
 theorem fact29 : ZeroDimensionalSpace ℕ :=
   propLogic2 _ _ fact0 (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (ℕ)))
 theorem fact30 : T0Space ℕ :=
@@ -322,7 +330,7 @@ theorem fact64 : ¬(∃ o : LinearOrder TopologyByExample.ExtendedTopologistsSin
 theorem fact65 : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
   propLogic35 _ _ _ _ _ fact56 fact46 fact62 fact58 (fun _ _ _ _ ↦ «conditional_rule.sigma-compact-t2-baire-nowhere-locally-compact-implies-subsingleton» (X := (TopologyByExample.ExtendedTopologistsSineCurve)))
 theorem fact66 : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
-  propLogic52 _ _ _ fact48 fact58 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.ExtendedTopologistsSineCurve)))
+  propLogic57 _ _ _ fact48 fact58 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.ExtendedTopologistsSineCurve)))
 theorem fact67 : ¬(TopologyByExample.PunctiformSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
   propLogic6 _ _ fact66 (fun _ ↦ «conditional_rule.punctiform-implies-totally-path-disconnected» (X := (TopologyByExample.ExtendedTopologistsSineCurve)))
 theorem fact68 : ¬(TopologyByExample.RigidSpace TopologyByExample.ExtendedTopologistsSineCurve) := TopologyByExample.PolishSpaces.extendedSineCurve_not_rigid
@@ -333,7 +341,7 @@ theorem fact70 : TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.Exte
 theorem fact71 : SecondCountableTopology TopologyByExample.ExtendedTopologistsSineCurve :=
   propLogic21 _ _ _ fact51 fact70 (fun _ _ ↦ «conditional_rule.countably-compact-sigma-locally-finite-base-implies-second-countable» (X := (TopologyByExample.ExtendedTopologistsSineCurve)))
 theorem fact72 : TopologicalSpace.SeparableSpace TopologyByExample.ExtendedTopologistsSineCurve :=
-  propLogic40 _ _ _ fact55 fact63 (fun _ _ ↦ «conditional_rule.lindelof-metrizable-implies-separable» (X := (TopologyByExample.ExtendedTopologistsSineCurve)))
+  propLogic85 _ _ _ fact55 fact63 (fun _ _ ↦ «conditional_rule.lindelof-metrizable-implies-separable» (X := (TopologyByExample.ExtendedTopologistsSineCurve)))
 theorem fact73 : ¬(TotallyDisconnectedSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
   propLogic6 _ _ fact66 (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (TopologyByExample.ExtendedTopologistsSineCurve)))
 theorem fact74 : ¬(TotallySeparatedSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
@@ -373,13 +381,13 @@ theorem fact94 : SecondCountableTopology (ℕ → unitInterval) :=
   propLogic1 _ _ fact93 («conditional_rule.countable-power-second-countable» (X := (unitInterval)))
 theorem fact95 : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace (ℕ → unitInterval)) := TopologyByExample.PolishSpaces.not_weaklyInfiniteDimensionalSpace_hilbertCube
 theorem fact96 : ¬(TopologyByExample.CountableDimensionalSpace (ℕ → unitInterval)) :=
-  propLogic42 _ _ _ _ fact94 fact86 fact95 (fun _ _ _ ↦ «conditional_rule.countable-dimensional-second-countable-completely-normal-implies-weakly-infinite-dimensional» (X := (ℕ → unitInterval)))
+  propLogic88 _ _ _ _ fact94 fact86 fact95 (fun _ _ _ ↦ «conditional_rule.countable-dimensional-second-countable-completely-normal-implies-weakly-infinite-dimensional» (X := (ℕ → unitInterval)))
 theorem fact97 : RegularSpace unitInterval :=
   propLogic2 _ _ fact76 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (unitInterval)))
 theorem fact98 : RegularSpace (ℕ → unitInterval) :=
   propLogic1 _ _ fact97 («conditional_rule.countable-power-regular» (X := (unitInterval)))
 theorem fact99 : ¬(TopologyByExample.FiniteDimensionalSpace (ℕ → unitInterval)) :=
-  propLogic44 _ _ _ _ fact94 fact98 fact96 (fun _ _ _ ↦ «conditional_rule.finite-dimensional-second-countable-regular-implies-countable-dimensional» (X := (ℕ → unitInterval)))
+  propLogic89 _ _ _ _ fact94 fact98 fact96 (fun _ _ _ ↦ «conditional_rule.finite-dimensional-second-countable-regular-implies-countable-dimensional» (X := (ℕ → unitInterval)))
 theorem fact100 : ¬(TopologyByExample.DimAtMostOneSpace (ℕ → unitInterval)) :=
   propLogic6 _ _ fact99 (fun _ ↦ «conditional_rule.dim-at-most-one-implies-finite-dimensional» (X := (ℕ → unitInterval)))
 theorem fact101 : ¬(TopologyByExample.AbelianHomeomorphismGroup unitInterval) := TopologyByExample.HomeoGroups.unitInterval_not_abelian
@@ -404,7 +412,7 @@ theorem fact112 : LocallyPathConnectedSpace unitInterval :=
 theorem fact113 : LocallyConnectedSpace unitInterval :=
   propLogic0 _ _ fact112 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (unitInterval)))
 theorem fact114 : LocallyConnectedSpace (ℕ → unitInterval) :=
-  propLogic48 _ _ _ fact113 fact88 («conditional_rule.countable-power-locally-connected» (X := (unitInterval)))
+  propLogic92 _ _ _ fact113 fact88 («conditional_rule.countable-power-locally-connected» (X := (unitInterval)))
 theorem fact115 : T2Space unitInterval :=
   propLogic2 _ _ fact76 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (unitInterval)))
 theorem fact116 : T2Space (ℕ → unitInterval) :=
@@ -412,7 +420,7 @@ theorem fact116 : T2Space (ℕ → unitInterval) :=
 theorem fact117 : SigmaCompactSpace (ℕ → unitInterval) :=
   propLogic12 _ _ fact77 («conditional_rule.countable-power-sigma-compact» (X := (unitInterval)))
 theorem fact118 : ¬(TopologyByExample.NowhereLocallyCompactSpace (ℕ → unitInterval)) :=
-  propLogic49 _ _ _ _ _ fact116 fact81 fact117 fact90 (fun _ _ _ _ ↦ «conditional_rule.sigma-compact-t2-baire-nowhere-locally-compact-implies-not-contractible» (X := (ℕ → unitInterval)))
+  propLogic58 _ _ _ _ _ fact116 fact81 fact117 fact90 (fun _ _ _ _ ↦ «conditional_rule.sigma-compact-t2-baire-nowhere-locally-compact-implies-not-contractible» (X := (ℕ → unitInterval)))
 theorem fact119 : TopologyByExample.ArcConnectedSpace unitInterval := TopologyByExample.arcConnectedSpace_unitInterval
 theorem fact120 : TopologyByExample.PathPreconnectedSpace unitInterval :=
   propLogic2 _ _ fact119 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (unitInterval)))
@@ -431,7 +439,7 @@ theorem fact127 : ¬(TopologyByExample.RigidSpace (ℕ → unitInterval)) := Top
 theorem fact128 : ¬(TopologyByExample.ScatteredSpace (ℕ → unitInterval)) :=
   propLogic7 _ _ fact102 («conditional_rule.countable-power-scattered» (X := (unitInterval)))
 theorem fact129 : TopologicalSpace.SeparableSpace unitInterval :=
-  propLogic51 _ _ fact122 (fun h1 ↦ «conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := (unitInterval)) (h1 := h1))
+  propLogic86 _ _ fact122 (fun h1 ↦ «conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := (unitInterval)) (h1 := h1))
 theorem fact130 : TopologicalSpace.SeparableSpace (ℕ → unitInterval) :=
   propLogic1 _ _ fact129 («conditional_rule.countable-power-separable» (X := (unitInterval)))
 theorem fact131 : ¬(Subsingleton (ℕ → unitInterval)) :=
@@ -452,7 +460,7 @@ theorem fact138 : ¬(TotallySeparatedSpace (ℕ → unitInterval)) :=
 theorem fact139 : T0Space unitInterval :=
   propLogic0 _ _ fact132 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (unitInterval)))
 theorem fact140 : ¬(ZeroDimensionalSpace unitInterval) :=
-  propLogic52 _ _ _ fact139 fact137 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (unitInterval)))
+  propLogic57 _ _ _ fact139 fact137 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (unitInterval)))
 theorem fact141 : ¬(ZeroDimensionalSpace (ℕ → unitInterval)) :=
   propLogic4 _ _ fact140 («conditional_rule.countable-power-zero-dimensional» (X := (unitInterval)))
 theorem fact142 : ¬(LocallyCompactSpace TopologyByExample.MetricFan) := TopologyByExample.PolishSpaces.metricFan_not_locallyCompact
@@ -466,12 +474,12 @@ theorem fact147 : TopologyByExample.ScatteredSpace TopologyByExample.MetricFan :
   propLogic2 _ _ fact144 (fun _ ↦ «conditional_rule.almost-discrete-implies-scattered» (X := (TopologyByExample.MetricFan)))
 theorem fact148 : TopologicalSpace.MetrizableSpace TopologyByExample.MetricFan := inferInstance
 theorem fact149 : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.MetricFan :=
-  propLogic37 _ _ _ fact147 fact148 (fun _ _ ↦ «conditional_rule.scattered-metrizable-implies-completely-metrizable» (X := (TopologyByExample.MetricFan)))
+  propLogic62 _ _ _ fact147 fact148 (fun _ _ ↦ «conditional_rule.scattered-metrizable-implies-completely-metrizable» (X := (TopologyByExample.MetricFan)))
 theorem fact150 : CompletelyNormalSpace TopologyByExample.MetricFan :=
   propLogic2 _ _ fact144 (fun _ ↦ «conditional_rule.almost-discrete-implies-completely-normal» (X := (TopologyByExample.MetricFan)))
 theorem fact151 : Countable TopologyByExample.MetricFan := inferInstance
 theorem fact152 : ZeroDimensionalSpace TopologyByExample.MetricFan :=
-  propLogic40 _ _ _ fact147 fact148 (fun _ _ ↦ «conditional_rule.scattered-metrizable-implies-zero-dimensional» (X := (TopologyByExample.MetricFan)))
+  propLogic85 _ _ _ fact147 fact148 (fun _ _ ↦ «conditional_rule.scattered-metrizable-implies-zero-dimensional» (X := (TopologyByExample.MetricFan)))
 theorem fact153 : TopologyByExample.CountableDimensionalSpace TopologyByExample.MetricFan :=
   propLogic0 _ _ fact152 (fun _ ↦ «conditional_rule.zero-dimensional-implies-countable-dimensional» (X := (TopologyByExample.MetricFan)))
 theorem fact154 : LindelofSpace TopologyByExample.MetricFan :=
@@ -488,7 +496,7 @@ theorem fact159 : TopologyByExample.HasCountableDispersionSet TopologyByExample.
   propLogic2 _ _ fact151 (fun _ ↦ «conditional_rule.countable-implies-countable-dispersion-set» (X := (TopologyByExample.MetricFan)))
 theorem fact160 : TopologyByExample.HasIsolatedPoint TopologyByExample.MetricFan := TopologyByExample.PolishSpaces.metricFan_hasIsolatedPoint
 theorem fact161 : ¬(LocallyConnectedSpace TopologyByExample.MetricFan) :=
-  propLogic69 _ _ _ fact152 fact143 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X := (TopologyByExample.MetricFan)))
+  propLogic48 _ _ _ fact152 fact143 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X := (TopologyByExample.MetricFan)))
 theorem fact162 : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.MetricFan) := TopologyByExample.PolishSpaces.metricFan_not_nowhereLocallyCompact
 theorem fact163 : RegularSpace TopologyByExample.MetricFan :=
   propLogic2 _ _ fact148 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (TopologyByExample.MetricFan)))
@@ -524,7 +532,7 @@ theorem fact176 : CompactSpace (ℕ → Bool) :=
   propLogic1 _ _ fact175 («conditional_rule.countable-power-compact» (X := (Bool)))
 theorem fact177 : CompactSpace TopologyByExample.CombSpace := TopologyByExample.CombSpace.instCompactSpace
 theorem fact178 : CompactSpace ((ℕ → Bool) × (TopologyByExample.CombSpace)) :=
-  propLogic37 _ _ _ fact176 fact177 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic62 _ _ _ fact176 fact177 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact179 : DiscreteTopology Bool :=
   (by
     let X := Bool
@@ -539,7 +547,7 @@ theorem fact183 : WeaklyLocallyCompactSpace TopologyByExample.CombSpace :=
 theorem fact184 : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CombSpace :=
   propLogic13 _ _ _ fact182 fact183 (fun _ _ ↦ «conditional_rule.metrizable-weakly-locally-compact-implies-completely-metrizable» (X := (TopologyByExample.CombSpace)))
 theorem fact185 : TopologicalSpace.IsCompletelyMetrizableSpace ((ℕ → Bool) × (TopologyByExample.CombSpace)) :=
-  propLogic37 _ _ _ fact181 fact184 (fun _ _ ↦ «conditional_rule.product-completely-metrizable.forward» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic62 _ _ _ fact181 fact184 (fun _ _ ↦ «conditional_rule.product-completely-metrizable.forward» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact186 : TopologicalSpace.MetrizableSpace Bool :=
   propLogic2 _ _ fact179 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (Bool)))
 theorem fact187 : T2Space Bool :=
@@ -560,7 +568,7 @@ theorem fact194 : SecondCountableTopology Bool :=
 theorem fact195 : SecondCountableTopology (ℕ → Bool) :=
   propLogic1 _ _ fact194 («conditional_rule.countable-power-second-countable» (X := (Bool)))
 theorem fact196 : PerfectlyNormalSpace ((ℕ → Bool) × (TopologyByExample.CombSpace)) :=
-  propLogic89 _ _ _ _ _ _ _ _ fact176 fact188 fact190 fact177 fact191 fact192 fact195 («conditional_rule.product-compact-perfectly-normal-second-countable-first» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic93 _ _ _ _ _ _ _ _ fact176 fact188 fact190 fact177 fact191 fact192 fact195 («conditional_rule.product-compact-perfectly-normal-second-countable-first» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact197 : CompletelyNormalSpace ((ℕ → Bool) × (TopologyByExample.CombSpace)) :=
   propLogic0 _ _ fact196 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := ((ℕ → Bool) × (TopologyByExample.CombSpace))))
 theorem fact198 : TopologyByExample.CountableDenseHomogeneousSpace Bool :=
@@ -586,7 +594,7 @@ theorem fact208 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CombSp
 theorem fact209 : ¬(TopologyByExample.CountableDenseHomogeneousSpace ((ℕ → Bool) × (TopologyByExample.CombSpace))) :=
   have _h341 : Nonempty (ℕ → Bool) := inferInstance
   have _h342 : Nonempty TopologyByExample.CombSpace := inferInstance
-  propLogic90 _ _ _ _ _ _ _ _ _ _ _ _ fact200 fact202 fact204 fact207 fact208 («conditional_rule.product-td-connected-symmetry» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic94 _ _ _ _ _ _ _ _ _ _ _ _ fact200 fact202 fact204 fact207 fact208 («conditional_rule.product-td-connected-symmetry» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact210 : TopologyByExample.EmbeddableInRealLine (ℕ → Bool) := TopologyByExample.PolishSpaces.cantorSet_embeddableInRealLine
 theorem fact211 : TopologyByExample.CountableDimensionalSpace (ℕ → Bool) :=
   propLogic0 _ _ fact210 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-countable-dimensional» (X := (ℕ → Bool)))
@@ -604,13 +612,13 @@ theorem fact217 : TopologyByExample.FiniteDimensionalSpace TopologyByExample.Com
 theorem fact218 : TopologyByExample.CountableDimensionalSpace TopologyByExample.CombSpace :=
   propLogic22 _ _ _ _ fact217 fact207 fact213 (fun _ _ _ ↦ «conditional_rule.finite-dimensional-second-countable-regular-implies-countable-dimensional» (X := (TopologyByExample.CombSpace)))
 theorem fact219 : TopologyByExample.CountableDimensionalSpace ((ℕ → Bool) × (TopologyByExample.CombSpace)) :=
-  propLogic37 _ _ _ fact211 fact218 (fun _ _ ↦ «conditional_rule.product-countable-dimensional-preserves» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic62 _ _ _ fact211 fact218 (fun _ _ ↦ «conditional_rule.product-countable-dimensional-preserves» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact220 : ZeroDimensionalSpace Bool :=
   propLogic2 _ _ fact179 (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (Bool)))
 theorem fact221 : ZeroDimensionalSpace (ℕ → Bool) :=
   propLogic1 _ _ fact220 («conditional_rule.countable-power-zero-dimensional» (X := (Bool)))
 theorem fact222 : TopologyByExample.DimAtMostOneSpace ((ℕ → Bool) × (TopologyByExample.CombSpace)) :=
-  propLogic91 _ _ _ _ _ _ _ _ fact176 fact221 fact177 fact216 («conditional_rule.product-dimension-discrete-or-compact-zd» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic95 _ _ _ _ _ _ _ _ fact176 fact221 fact177 fact216 («conditional_rule.product-dimension-discrete-or-compact-zd» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact223 : ¬(Subsingleton Bool) :=
   have h369 : Nontrivial Bool := inferInstance
   let : Nontrivial Bool := h369
@@ -622,14 +630,14 @@ theorem fact224 : ¬(DiscreteTopology (ℕ → Bool)) :=
   propLogic7 _ _ fact223 («conditional_rule.countable-power-discrete» (X := (Bool)))
 theorem fact225 : ¬(DiscreteTopology ((ℕ → Bool) × (TopologyByExample.CombSpace))) :=
   have _h371 : Nonempty TopologyByExample.CombSpace := inferInstance
-  propLogic45 _ _ fact224 («conditional_rule.product-discrete-first-factor» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic80 _ _ fact224 («conditional_rule.product-discrete-first-factor» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact226 : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.CombSpace) := TopologyByExample.PolishSpaces.combSpace_not_embeddableInRealLine
 theorem fact227 : ¬(TopologyByExample.EmbeddableInRealLine ((ℕ → Bool) × (TopologyByExample.CombSpace))) :=
   have _h374 : Nonempty (ℕ → Bool) := inferInstance
   have _h375 : Nonempty TopologyByExample.CombSpace := inferInstance
-  propLogic46 _ _ _ fact226 («conditional_rule.product-embeddable-in-real-line-reflects» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic83 _ _ _ fact226 («conditional_rule.product-embeddable-in-real-line-reflects» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact228 : TopologyByExample.FiniteDimensionalSpace ((ℕ → Bool) × (TopologyByExample.CombSpace)) :=
-  propLogic92 _ _ _ _ _ _ _ _ fact176 fact221 fact177 fact217 («conditional_rule.product-dimension-discrete-or-compact-zd» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic96 _ _ _ _ _ _ _ _ fact176 fact221 fact177 fact217 («conditional_rule.product-dimension-discrete-or-compact-zd» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact229 : BaireSpace (ℕ → Bool) :=
   propLogic0 _ _ fact181 (fun _ ↦ «conditional_rule.completely-metrizable-implies-baire» (X := (ℕ → Bool)))
 theorem fact230 : T1Space Bool :=
@@ -653,9 +661,9 @@ theorem fact239 : ¬(TotallyDisconnectedSpace TopologyByExample.CombSpace) :=
 theorem fact240 : ¬(TopologyByExample.HasCountableDispersionSet ((ℕ → Bool) × (TopologyByExample.CombSpace))) :=
   have _h398 : Nonempty (ℕ → Bool) := inferInstance
   have _h399 : Nonempty TopologyByExample.CombSpace := inferInstance
-  propLogic93 _ _ _ _ _ _ _ _ _ _ _ _ _ fact229 fact231 fact236 fact239 («conditional_rule.product-cds-polish-clauses» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic97 _ _ _ _ _ _ _ _ _ _ _ _ _ fact229 fact231 fact236 fact239 («conditional_rule.product-cds-polish-clauses» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact241 : ¬(TopologyByExample.HasIsolatedPoint ((ℕ → Bool) × (TopologyByExample.CombSpace))) :=
-  propLogic47 _ _ _ fact236 («conditional_rule.product-has-isolated-point» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic63 _ _ _ fact236 («conditional_rule.product-has-isolated-point» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact242 : ¬(∃ o : LinearOrder TopologyByExample.CombSpace, @OrderTopology TopologyByExample.CombSpace _ o.toPreorder) := by
@@ -667,12 +675,12 @@ theorem fact242 : ¬(∃ o : LinearOrder TopologyByExample.CombSpace, @OrderTopo
     first
     | exact («conditional_rule.linearly-orderable-connected-implies-locally-connected» (X := X) (h1 := h1) : LocallyConnectedSpace TopologyByExample.CombSpace)
     | exact («conditional_rule.linearly-orderable-connected-implies-locally-connected» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : LocallyConnectedSpace TopologyByExample.CombSpace)
-  have h404 : ¬(∃ o : LinearOrder TopologyByExample.CombSpace, @OrderTopology TopologyByExample.CombSpace _ o.toPreorder) := propLogic77 (PreconnectedSpace TopologyByExample.CombSpace) (∃ o : LinearOrder TopologyByExample.CombSpace, @OrderTopology TopologyByExample.CombSpace _ o.toPreorder) (LocallyConnectedSpace TopologyByExample.CombSpace) fact204 fact237 h405
+  have h404 : ¬(∃ o : LinearOrder TopologyByExample.CombSpace, @OrderTopology TopologyByExample.CombSpace _ o.toPreorder) := propLogic53 (PreconnectedSpace TopologyByExample.CombSpace) (∃ o : LinearOrder TopologyByExample.CombSpace, @OrderTopology TopologyByExample.CombSpace _ o.toPreorder) (LocallyConnectedSpace TopologyByExample.CombSpace) fact204 fact237 h405
   exact h404
 theorem fact243 : ¬(∃ o : LinearOrder ((ℕ → Bool) × (TopologyByExample.CombSpace)), @OrderTopology ((ℕ → Bool) × (TopologyByExample.CombSpace)) _ o.toPreorder) :=
   have _h406 : Nonempty (ℕ → Bool) := inferInstance
   have _h407 : Nonempty TopologyByExample.CombSpace := inferInstance
-  propLogic94 _ _ _ _ _ fact177 fact242 («conditional_rule.product-linearly-orderable-compact-factors» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic98 _ _ _ _ _ fact177 fact242 («conditional_rule.product-linearly-orderable-compact-factors» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact244 : RegularSpace Bool :=
   propLogic2 _ _ fact186 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (Bool)))
 theorem fact245 : RegularSpace (ℕ → Bool) :=
@@ -684,7 +692,7 @@ theorem fact247 : LocallyCompactSpace (ℕ → Bool) :=
 theorem fact248 : LocallyCompactSpace TopologyByExample.CombSpace :=
   propLogic13 _ _ _ fact213 fact183 (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (TopologyByExample.CombSpace)))
 theorem fact249 : LocallyCompactSpace ((ℕ → Bool) × (TopologyByExample.CombSpace)) :=
-  propLogic37 _ _ _ fact247 fact248 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic62 _ _ _ fact247 fact248 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact250 : ¬(PreconnectedSpace Bool) :=
   propLogic3 _ _ _ fact179 fact223 (fun _ _ ↦ «conditional_rule.discrete-connected-implies-subsingleton» (X := (Bool)))
 theorem fact251 : ¬(LocallyConnectedSpace (ℕ → Bool)) :=
@@ -692,50 +700,50 @@ theorem fact251 : ¬(LocallyConnectedSpace (ℕ → Bool)) :=
 theorem fact252 : ¬(LocallyConnectedSpace ((ℕ → Bool) × (TopologyByExample.CombSpace))) :=
   have _h426 : Nonempty (ℕ → Bool) := inferInstance
   have _h427 : Nonempty TopologyByExample.CombSpace := inferInstance
-  propLogic47 _ _ _ fact251 («conditional_rule.product-locally-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic63 _ _ _ fact251 («conditional_rule.product-locally-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact253 : ¬(TopologyByExample.PunctiformSpace TopologyByExample.CombSpace) :=
   propLogic10 _ _ _ fact177 fact239 (fun _ _ ↦ «conditional_rule.compact-punctiform-implies-totally-disconnected» (X := (TopologyByExample.CombSpace)))
 theorem fact254 : ¬(TopologyByExample.PunctiformSpace ((ℕ → Bool) × (TopologyByExample.CombSpace))) :=
   have _h432 : Nonempty (ℕ → Bool) := inferInstance
   have _h433 : Nonempty TopologyByExample.CombSpace := inferInstance
-  propLogic46 _ _ _ fact253 («conditional_rule.product-punctiform-reflects» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic83 _ _ _ fact253 («conditional_rule.product-punctiform-reflects» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact255 : ¬(TopologyByExample.ScatteredSpace (ℕ → Bool)) :=
   propLogic7 _ _ fact223 («conditional_rule.countable-power-scattered» (X := (Bool)))
 theorem fact256 : ¬(TopologyByExample.ScatteredSpace ((ℕ → Bool) × (TopologyByExample.CombSpace))) :=
   have _h438 : Nonempty (ℕ → Bool) := inferInstance
   have _h439 : Nonempty TopologyByExample.CombSpace := inferInstance
-  propLogic47 _ _ _ fact255 («conditional_rule.product-scattered» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic63 _ _ _ fact255 («conditional_rule.product-scattered» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact257 : SecondCountableTopology ((ℕ → Bool) × (TopologyByExample.CombSpace)) :=
-  propLogic37 _ _ _ fact195 fact207 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic62 _ _ _ fact195 fact207 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact258 : TopologicalSpace.SeparableSpace TopologyByExample.CombSpace :=
   propLogic2 _ _ fact207 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.CombSpace)))
 theorem fact259 : TopologicalSpace.SeparableSpace ((ℕ → Bool) × (TopologyByExample.CombSpace)) :=
-  propLogic37 _ _ _ fact202 fact258 (fun _ _ ↦ «conditional_rule.product-separable» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic62 _ _ _ fact202 fact258 (fun _ _ ↦ «conditional_rule.product-separable» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact260 : SigmaCompactSpace (ℕ → Bool) :=
   propLogic12 _ _ fact175 («conditional_rule.countable-power-sigma-compact» (X := (Bool)))
 theorem fact261 : SigmaCompactSpace ((ℕ → Bool) × (TopologyByExample.CombSpace)) :=
-  propLogic37 _ _ _ fact260 fact212 (fun _ _ ↦ «conditional_rule.product-sigma-compact.forward» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic62 _ _ _ fact260 fact212 (fun _ _ ↦ «conditional_rule.product-sigma-compact.forward» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact262 : ¬(TotallyDisconnectedSpace ((ℕ → Bool) × (TopologyByExample.CombSpace))) :=
   have _h452 : Nonempty (ℕ → Bool) := inferInstance
   have _h453 : Nonempty TopologyByExample.CombSpace := inferInstance
-  propLogic41 _ _ _ fact239 («conditional_rule.product-totally-disconnected» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic59 _ _ _ fact239 («conditional_rule.product-totally-disconnected» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact263 : TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace := TopologyByExample.CombSpace.arcConnectedSpace
 theorem fact264 : TopologyByExample.PathPreconnectedSpace TopologyByExample.CombSpace :=
   propLogic2 _ _ fact263 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.CombSpace)))
 theorem fact265 : ¬(Subsingleton TopologyByExample.CombSpace) :=
   propLogic5 _ _ fact238 (fun _ ↦ «conditional_rule.subsingleton-implies-discrete» (X := (TopologyByExample.CombSpace)))
 theorem fact266 : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CombSpace) :=
-  propLogic52 _ _ _ fact264 fact265 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.CombSpace)))
+  propLogic57 _ _ _ fact264 fact265 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.CombSpace)))
 theorem fact267 : ¬(TopologyByExample.TotallyPathDisconnectedSpace ((ℕ → Bool) × (TopologyByExample.CombSpace))) :=
   have _h462 : Nonempty (ℕ → Bool) := inferInstance
   have _h463 : Nonempty TopologyByExample.CombSpace := inferInstance
-  propLogic41 _ _ _ fact266 («conditional_rule.product-totally-path-disconnected» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic59 _ _ _ fact266 («conditional_rule.product-totally-path-disconnected» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact268 : ¬(TotallySeparatedSpace TopologyByExample.CombSpace) :=
   propLogic5 _ _ fact239 (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.CombSpace)))
 theorem fact269 : ¬(TotallySeparatedSpace ((ℕ → Bool) × (TopologyByExample.CombSpace))) :=
   have _h468 : Nonempty (ℕ → Bool) := inferInstance
   have _h469 : Nonempty TopologyByExample.CombSpace := inferInstance
-  propLogic41 _ _ _ fact268 («conditional_rule.product-totally-separated» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic59 _ _ _ fact268 («conditional_rule.product-totally-separated» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact270 : TopologyByExample.WeaklyInfiniteDimensionalSpace ((ℕ → Bool) × (TopologyByExample.CombSpace)) :=
   propLogic19 _ _ _ _ fact257 fact197 fact219 (fun _ _ _ ↦ «conditional_rule.countable-dimensional-second-countable-completely-normal-implies-weakly-infinite-dimensional» (X := ((ℕ → Bool) × (TopologyByExample.CombSpace))))
 theorem fact271 : ¬(LocallyPathConnectedSpace TopologyByExample.CombSpace) :=
@@ -747,7 +755,7 @@ theorem fact273 : ¬(ZeroDimensionalSpace TopologyByExample.CombSpace) :=
 theorem fact274 : ¬(ZeroDimensionalSpace ((ℕ → Bool) × (TopologyByExample.CombSpace))) :=
   have _h480 : Nonempty (ℕ → Bool) := inferInstance
   have _h481 : Nonempty TopologyByExample.CombSpace := inferInstance
-  propLogic41 _ _ _ fact273 («conditional_rule.product-zero-dimensional» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
+  propLogic59 _ _ _ fact273 («conditional_rule.product-zero-dimensional» (X := (ℕ → Bool)) (Y := (TopologyByExample.CombSpace)))
 theorem fact275 : TopologyByExample.AdmitsTopologicalGroupStructure ℝ := TopologyByExample.PolishSpaces.realLine_admitsTopologicalGroupStructure
 theorem fact276 : TopologyByExample.ArcConnectedSpace ℝ := TopologyByExample.arcConnectedSpace_of_real_vector_space
 theorem fact277 : TopologicalSpace.IsCompletelyMetrizableSpace ℝ := TopologyByExample.RealLine.isCompletelyMetrizableSpace
@@ -788,7 +796,7 @@ theorem fact291 : ¬(Subsingleton ℝ) :=
   have _h499 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
   propLogic5 _ _ fact290 (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := (ℝ)))
 theorem fact292 : ¬(DiscreteTopology ℝ) :=
-  propLogic77 _ _ _ fact286 fact291 (fun _ _ ↦ «conditional_rule.discrete-connected-implies-subsingleton» (X := (ℝ)))
+  propLogic53 _ _ _ fact286 fact291 (fun _ _ ↦ «conditional_rule.discrete-connected-implies-subsingleton» (X := (ℝ)))
 theorem fact293 : TopologyByExample.FiniteDimensionalSpace ℝ :=
   propLogic2 _ _ fact289 (fun _ ↦ «conditional_rule.dim-at-most-one-implies-finite-dimensional» (X := (ℝ)))
 theorem fact294 : TopologyByExample.HasCountableDispersionSet ℝ :=
@@ -811,7 +819,7 @@ theorem fact303 : ¬(TopologyByExample.PunctiformSpace ℝ) := TopologyByExample
 theorem fact304 : RegularSpace ℝ :=
   propLogic2 _ _ fact284 (fun _ ↦ «conditional_rule.completely-regular-implies-regular» (X := (ℝ)))
 theorem fact305 : ¬(TopologyByExample.RigidSpace ℝ) :=
-  propLogic82 _ _ _ fact287 fact303 (fun _ h2 ↦ «conditional_rule.embeddable-in-real-line-not-punctiform-implies-not-rigid» (X := (ℝ)) (h2 := h2))
+  propLogic56 _ _ _ fact287 fact303 (fun _ h2 ↦ «conditional_rule.embeddable-in-real-line-not-punctiform-implies-not-rigid» (X := (ℝ)) (h2 := h2))
 theorem fact306 : ¬(TopologyByExample.ScatteredSpace ℝ) :=
   propLogic10 _ _ _ fact276 fact291 (fun _ _ ↦ «conditional_rule.arc-connected-scattered-implies-subsingleton» (X := (ℝ)))
 theorem fact307 : SecondCountableTopology ℝ :=
@@ -841,7 +849,7 @@ theorem fact312 : T1Space ℝ :=
 theorem fact313 : ¬(TotallyDisconnectedSpace ℝ) :=
   propLogic5 _ _ fact303 (fun _ ↦ «conditional_rule.totally-disconnected-implies-punctiform» (X := (ℝ)))
 theorem fact314 : ¬(TopologyByExample.TotallyPathDisconnectedSpace ℝ) :=
-  propLogic52 _ _ _ fact285 fact291 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (ℝ)))
+  propLogic57 _ _ _ fact285 fact291 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (ℝ)))
 theorem fact315 : ¬(TotallySeparatedSpace ℝ) :=
   propLogic5 _ _ fact313 (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (ℝ)))
 theorem fact316 : TopologyByExample.WeaklyInfiniteDimensionalSpace ℝ :=
@@ -874,16 +882,16 @@ theorem fact332 : ¬(Subsingleton TopologyByExample.RigidRealPower) :=
   have _h562 : Nonempty TopologyByExample.RigidRealPower := @Nontrivial.to_nonempty _ TopologyByExample.RigidRealPower.nontrivial
   propLogic5 _ _ fact331 (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := (TopologyByExample.RigidRealPower)))
 theorem fact333 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.RigidRealPower) :=
-  propLogic95 _ _ _ _ fact330 fact328 fact332 (fun _ _ _ ↦ «conditional_rule.cdh-rigid-separable-implies-subsingleton» (X := (TopologyByExample.RigidRealPower)))
+  propLogic99 _ _ _ _ fact330 fact328 fact332 (fun _ _ _ ↦ «conditional_rule.cdh-rigid-separable-implies-subsingleton» (X := (TopologyByExample.RigidRealPower)))
 theorem fact334 : SecondCountableTopology TopologyByExample.RigidRealPower :=
   propLogic21 _ _ _ fact321 fact328 (fun _ _ ↦ «conditional_rule.separable-metrizable-implies-second-countable» (X := (TopologyByExample.RigidRealPower)))
 theorem fact335 : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.RigidRealPower) := TopologyByExample.RigidRealPower.not_weaklyInfiniteDimensionalSpace
 theorem fact336 : ¬(TopologyByExample.CountableDimensionalSpace TopologyByExample.RigidRealPower) :=
-  propLogic42 _ _ _ _ fact334 fact323 fact335 (fun _ _ _ ↦ «conditional_rule.countable-dimensional-second-countable-completely-normal-implies-weakly-infinite-dimensional» (X := (TopologyByExample.RigidRealPower)))
+  propLogic88 _ _ _ _ fact334 fact323 fact335 (fun _ _ _ ↦ «conditional_rule.countable-dimensional-second-countable-completely-normal-implies-weakly-infinite-dimensional» (X := (TopologyByExample.RigidRealPower)))
 theorem fact337 : RegularSpace TopologyByExample.RigidRealPower :=
   propLogic2 _ _ fact321 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (TopologyByExample.RigidRealPower)))
 theorem fact338 : ¬(TopologyByExample.FiniteDimensionalSpace TopologyByExample.RigidRealPower) :=
-  propLogic44 _ _ _ _ fact334 fact337 fact336 (fun _ _ _ ↦ «conditional_rule.finite-dimensional-second-countable-regular-implies-countable-dimensional» (X := (TopologyByExample.RigidRealPower)))
+  propLogic89 _ _ _ _ fact334 fact337 fact336 (fun _ _ _ ↦ «conditional_rule.finite-dimensional-second-countable-regular-implies-countable-dimensional» (X := (TopologyByExample.RigidRealPower)))
 theorem fact339 : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.RigidRealPower) :=
   propLogic6 _ _ fact338 (fun _ ↦ «conditional_rule.dim-at-most-one-implies-finite-dimensional» (X := (TopologyByExample.RigidRealPower)))
 theorem fact340 : ¬(DiscreteTopology TopologyByExample.RigidRealPower) :=
@@ -894,11 +902,11 @@ theorem fact342 : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.Ri
 theorem fact343 : LindelofSpace TopologyByExample.RigidRealPower :=
   propLogic0 _ _ fact334 (fun _ ↦ «conditional_rule.second-countable-implies-lindelof» (X := (TopologyByExample.RigidRealPower)))
 theorem fact344 : ¬(LocallyCompactSpace TopologyByExample.RigidRealPower) :=
-  propLogic96 _ _ _ _ fact326 fact321 fact318 (fun _ _ _ ↦ «conditional_rule.connected-locally-compact-metrizable-implies-sigma-compact» (X := (TopologyByExample.RigidRealPower)))
+  propLogic100 _ _ _ _ fact326 fact321 fact318 (fun _ _ _ ↦ «conditional_rule.connected-locally-compact-metrizable-implies-sigma-compact» (X := (TopologyByExample.RigidRealPower)))
 theorem fact345 : LocallyConnectedSpace TopologyByExample.RigidRealPower := TopologyByExample.RigidRealPower.locallyConnectedSpace
 theorem fact346 : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.RigidRealPower) := TopologyByExample.RigidRealPower.not_nowhereLocallyCompactSpace
 theorem fact347 : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.RigidRealPower) :=
-  propLogic52 _ _ _ fact325 fact332 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.RigidRealPower)))
+  propLogic57 _ _ _ fact325 fact332 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.RigidRealPower)))
 theorem fact348 : ¬(TopologyByExample.PunctiformSpace TopologyByExample.RigidRealPower) :=
   propLogic6 _ _ fact347 (fun _ ↦ «conditional_rule.punctiform-implies-totally-path-disconnected» (X := (TopologyByExample.RigidRealPower)))
 theorem fact349 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.RigidRealPower) :=
@@ -912,185 +920,283 @@ theorem fact352 : ¬(TotallySeparatedSpace TopologyByExample.RigidRealPower) :=
 theorem fact353 : ¬(WeaklyLocallyCompactSpace TopologyByExample.RigidRealPower) :=
   propLogic30 _ _ _ fact343 fact318 (fun _ _ ↦ «conditional_rule.lindelof-weakly-locally-compact-implies-sigma-compact» (X := (TopologyByExample.RigidRealPower)))
 theorem fact354 : ¬(ZeroDimensionalSpace TopologyByExample.RigidRealPower) :=
-  propLogic52 _ _ _ fact350 fact352 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.RigidRealPower)))
-theorem fact355 : ¬(CompactSpace ((ℕ → Bool) ⊕ (ℕ))) :=
-  propLogic41 _ _ _ fact5 («conditional_rule.sum-compact» (X := (ℕ → Bool)) (Y := (ℕ)))
-theorem fact356 : TopologicalSpace.IsCompletelyMetrizableSpace ((ℕ → Bool) ⊕ (ℕ)) :=
-  propLogic53 _ _ _ fact181 fact6 («conditional_rule.sum-completely-metrizable» (X := (ℕ → Bool)) (Y := (ℕ)))
-theorem fact357 : ¬(PreconnectedSpace ((ℕ → Bool) ⊕ (ℕ))) :=
-  have _h604 : Nonempty (ℕ → Bool) := inferInstance
-  have h606 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h606
-  have _h605 : Nonempty ℕ := (by
-    let X := ℕ
-    let h_infinite := h606
-    exact (inferInstance))
-  propLogic97 _ («conditional_rule.sum-not-connected» (X := (ℕ → Bool)) (Y := (ℕ)))
-theorem fact358 : ¬(TopologyByExample.PathPreconnectedSpace ((ℕ → Bool) ⊕ (ℕ))) :=
-  have _h610 : Nonempty (ℕ → Bool) := inferInstance
-  have h612 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h612
-  have _h611 : Nonempty ℕ := (by
-    let X := ℕ
-    let h_infinite := h612
-    exact (inferInstance))
-  propLogic97 _ («conditional_rule.sum-not-path-connected» (X := (ℕ → Bool)) (Y := (ℕ)))
-theorem fact359 : ¬(ContractibleSpace ((ℕ → Bool) ⊕ (ℕ))) :=
-  propLogic6 _ _ fact358 (fun _ ↦ «conditional_rule.contractible-implies-path-connected» (X := ((ℕ → Bool) ⊕ (ℕ))))
-theorem fact360 : TopologyByExample.CountableDenseHomogeneousSpace (ℕ → Bool) :=
-  have _h617 : Nonempty (ℕ → Bool) := inferInstance
+  propLogic57 _ _ _ fact350 fact352 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.RigidRealPower)))
+theorem fact355 : TopologicalSpace.MetrizableSpace TopologyByExample.PseudoArcConstruction.Space := inferInstance
+theorem fact356 : CompactSpace TopologyByExample.PseudoArcConstruction.Space := inferInstance
+theorem fact357 : WeaklyLocallyCompactSpace TopologyByExample.PseudoArcConstruction.Space :=
+  propLogic2 _ _ fact356 (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.PseudoArcConstruction.Space)))
+theorem fact358 : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.PseudoArcConstruction.Space :=
+  propLogic13 _ _ _ fact355 fact357 (fun _ _ ↦ «conditional_rule.metrizable-weakly-locally-compact-implies-completely-metrizable» (X := (TopologyByExample.PseudoArcConstruction.Space)))
+theorem fact359 : TopologicalSpace.IsCompletelyMetrizableSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)) :=
+  propLogic60 _ _ _ fact181 fact358 («conditional_rule.sum-completely-metrizable» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
+theorem fact360 : TopologyByExample.HomogeneousSpace TopologyByExample.PseudoArcConstruction.Space := TopologyByExample.PolishSpaces.pseudoArc_homogeneous
+theorem fact361 : ¬(LocallyConnectedSpace TopologyByExample.PseudoArcConstruction.Space) := TopologyByExample.PseudoArcConstruction.not_locallyConnectedSpace
+theorem fact362 : ¬(DiscreteTopology TopologyByExample.PseudoArcConstruction.Space) :=
+  propLogic6 _ _ fact361 (fun _ ↦ «conditional_rule.discrete-implies-locally-connected» (X := (TopologyByExample.PseudoArcConstruction.Space)))
+theorem fact363 : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.PseudoArcConstruction.Space) :=
+  propLogic8 _ _ _ fact360 fact362 (fun _ _ ↦ «conditional_rule.homogeneous-has-isolated-point-implies-discrete» (X := (TopologyByExample.PseudoArcConstruction.Space)))
+theorem fact364 : ¬(TopologyByExample.HasIsolatedPoint ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) :=
+  propLogic81 _ _ _ fact236 fact363 («conditional_rule.sum-has-isolated-point-clauses» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
+theorem fact365 : RegularSpace TopologyByExample.PseudoArcConstruction.Space :=
+  propLogic2 _ _ fact355 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (TopologyByExample.PseudoArcConstruction.Space)))
+theorem fact366 : LocallyCompactSpace TopologyByExample.PseudoArcConstruction.Space :=
+  propLogic13 _ _ _ fact365 fact357 (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (TopologyByExample.PseudoArcConstruction.Space)))
+theorem fact367 : LocallyCompactSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)) :=
+  propLogic60 _ _ _ fact247 fact366 («conditional_rule.sum-locally-compact» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
+theorem fact368 : TopologyByExample.AdmitsTopologicalGroupStructure (ℕ → Bool) := TopologyByExample.PolishSpaces.cantorSet_admitsTopologicalGroupStructure
+theorem fact369 : ¬(TopologyByExample.NowhereLocallyCompactSpace (ℕ → Bool)) :=
+  propLogic15 _ _ _ _ _ fact188 fact229 fact260 fact368 (fun _ _ _ _ ↦ «conditional_rule.sigma-compact-t2-baire-nowhere-locally-compact-implies-not-groupable» (X := (ℕ → Bool)))
+theorem fact370 : ¬(TopologyByExample.NowhereLocallyCompactSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) :=
+  propLogic63 _ _ _ fact369 («conditional_rule.sum-nowhere-locally-compact» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
+theorem fact371 : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.PseudoArcConstruction.Space) := TopologyByExample.PolishSpaces.pseudoArc_not_hasCountableDispersionSet
+theorem fact372 : ¬(TotallyDisconnectedSpace TopologyByExample.PseudoArcConstruction.Space) :=
+  propLogic5 _ _ fact371 (fun _ ↦ «conditional_rule.totally-disconnected-implies-countable-dispersion-set» (X := (TopologyByExample.PseudoArcConstruction.Space)))
+theorem fact373 : ¬(TopologyByExample.PunctiformSpace TopologyByExample.PseudoArcConstruction.Space) :=
+  propLogic10 _ _ _ fact356 fact372 (fun _ _ ↦ «conditional_rule.compact-punctiform-implies-totally-disconnected» (X := (TopologyByExample.PseudoArcConstruction.Space)))
+theorem fact374 : ¬(TopologyByExample.PunctiformSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space))) :=
+  propLogic59 _ _ _ fact373 («conditional_rule.sum-punctiform» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
+theorem fact375 : SecondCountableTopology TopologyByExample.PseudoArcConstruction.Space := inferInstance
+theorem fact376 : TopologicalSpace.SeparableSpace TopologyByExample.PseudoArcConstruction.Space :=
+  propLogic2 _ _ fact375 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.PseudoArcConstruction.Space)))
+theorem fact377 : TopologicalSpace.SeparableSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)) :=
+  propLogic60 _ _ _ fact202 fact376 («conditional_rule.sum-separable» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
+theorem fact378 : TopologyByExample.TotallyPathDisconnectedSpace Bool :=
+  propLogic2 _ _ fact199 (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (Bool)))
+theorem fact379 : TopologyByExample.TotallyPathDisconnectedSpace (ℕ → Bool) :=
+  propLogic1 _ _ fact378 («conditional_rule.countable-power-totally-path-disconnected» (X := (Bool)))
+theorem fact380 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.PseudoArcConstruction.Space := TopologyByExample.PseudoArcConstruction.totallyPathDisconnectedSpace
+theorem fact381 : TopologyByExample.TotallyPathDisconnectedSpace ((ℕ → Bool) ⊕ (TopologyByExample.PseudoArcConstruction.Space)) :=
+  propLogic60 _ _ _ fact379 fact380 («conditional_rule.sum-totally-path-disconnected» (X := (ℕ → Bool)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
+theorem fact382 : TopologicalSpace.MetrizableSpace Circle := TopologyByExample.Circle.metrizableSpace
+theorem fact383 : CompactSpace Circle := TopologyByExample.Circle.compactSpace
+theorem fact384 : WeaklyLocallyCompactSpace Circle :=
+  propLogic2 _ _ fact383 (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (Circle)))
+theorem fact385 : TopologicalSpace.IsCompletelyMetrizableSpace Circle :=
+  propLogic13 _ _ _ fact382 fact384 (fun _ _ ↦ «conditional_rule.metrizable-weakly-locally-compact-implies-completely-metrizable» (X := (Circle)))
+theorem fact386 : TopologicalSpace.IsCompletelyMetrizableSpace ((Circle) ⊕ (ℕ → Bool)) :=
+  propLogic67 _ _ _ fact385 fact181 («conditional_rule.sum-completely-metrizable» (X := (Circle)) (Y := (ℕ → Bool)))
+theorem fact387 : TopologyByExample.CountableDenseHomogeneousSpace Circle := TopologyByExample.PolishSpaces.circle_countableDenseHomogeneous
+theorem fact388 : TopologyByExample.CountableDenseHomogeneousSpace (ℕ → Bool) :=
+  have _h645 : Nonempty (ℕ → Bool) := inferInstance
   propLogic9 _ _ _ _ _ _ fact176 fact221 fact195 fact231 fact236 (fun _ _ _ _ h5 ↦ «conditional_rule.compact-zero-dim-2nd-t1-no-iso-nonempty-implies-cdh» (X := (ℕ → Bool)) (h5 := h5))
-theorem fact361 : TopologyByExample.CountableDenseHomogeneousSpace ((ℕ → Bool) ⊕ (ℕ)) :=
-  propLogic37 _ _ _ fact360 fact14 (fun _ _ ↦ «conditional_rule.sum-countable-dense-homogeneous» (X := (ℕ → Bool)) (Y := (ℕ)))
-theorem fact362 : ¬(DiscreteTopology ((ℕ → Bool) ⊕ (ℕ))) :=
-  propLogic47 _ _ _ fact224 («conditional_rule.sum-discrete» (X := (ℕ → Bool)) (Y := (ℕ)))
-theorem fact363 : ¬(TopologyByExample.FixedPointProperty ((ℕ → Bool) ⊕ (ℕ))) :=
-  propLogic5 _ _ fact357 (fun _ ↦ «conditional_rule.fixed-point-property-implies-connected» (X := ((ℕ → Bool) ⊕ (ℕ))))
-theorem fact364 : TopologyByExample.HasIsolatedPoint ((ℕ → Bool) ⊕ (ℕ)) :=
-  propLogic87 _ _ _ fact22 («conditional_rule.sum-has-isolated-point-clauses» (X := (ℕ → Bool)) (Y := (ℕ)))
-theorem fact365 : LocallyCompactSpace ((ℕ → Bool) ⊕ (ℕ)) :=
-  propLogic53 _ _ _ fact247 fact26 («conditional_rule.sum-locally-compact» (X := (ℕ → Bool)) (Y := (ℕ)))
-theorem fact366 : ¬(LocallyConnectedSpace ((ℕ → Bool) ⊕ (ℕ))) :=
-  propLogic47 _ _ _ fact251 («conditional_rule.sum-locally-connected» (X := (ℕ → Bool)) (Y := (ℕ)))
-theorem fact367 : TopologyByExample.AdmitsTopologicalGroupStructure (ℕ → Bool) := TopologyByExample.PolishSpaces.cantorSet_admitsTopologicalGroupStructure
-theorem fact368 : ¬(TopologyByExample.NowhereLocallyCompactSpace (ℕ → Bool)) :=
-  propLogic15 _ _ _ _ _ fact188 fact229 fact260 fact367 (fun _ _ _ _ ↦ «conditional_rule.sigma-compact-t2-baire-nowhere-locally-compact-implies-not-groupable» (X := (ℕ → Bool)))
-theorem fact369 : ¬(TopologyByExample.NowhereLocallyCompactSpace ((ℕ → Bool) ⊕ (ℕ))) :=
-  propLogic47 _ _ _ fact368 («conditional_rule.sum-nowhere-locally-compact» (X := (ℕ → Bool)) (Y := (ℕ)))
-theorem fact370 : SecondCountableTopology ((ℕ → Bool) ⊕ (ℕ)) :=
-  propLogic53 _ _ _ fact195 fact36 («conditional_rule.sum-second-countable» (X := (ℕ → Bool)) (Y := (ℕ)))
-theorem fact371 : TopologicalSpace.SeparableSpace ((ℕ → Bool) ⊕ (ℕ)) :=
-  propLogic53 _ _ _ fact202 fact37 («conditional_rule.sum-separable» (X := (ℕ → Bool)) (Y := (ℕ)))
-theorem fact372 : SigmaCompactSpace ((ℕ → Bool) ⊕ (ℕ)) :=
-  propLogic53 _ _ _ fact260 fact38 («conditional_rule.sum-sigma-compact» (X := (ℕ → Bool)) (Y := (ℕ)))
-theorem fact373 : T1Space ((ℕ → Bool) ⊕ (ℕ)) :=
-  propLogic53 _ _ _ fact231 fact40 («conditional_rule.sum-t1» (X := (ℕ → Bool)) (Y := (ℕ)))
-theorem fact374 : TotallyDisconnectedSpace ((ℕ → Bool) ⊕ (ℕ)) :=
-  propLogic53 _ _ _ fact200 fact32 («conditional_rule.sum-totally-disconnected» (X := (ℕ → Bool)) (Y := (ℕ)))
-theorem fact375 : ¬(CompactSpace (ℕ → ℕ)) :=
+theorem fact389 : TopologyByExample.CountableDenseHomogeneousSpace ((Circle) ⊕ (ℕ → Bool)) :=
+  propLogic13 _ _ _ fact387 fact388 (fun _ _ ↦ «conditional_rule.sum-countable-dense-homogeneous» (X := (Circle)) (Y := (ℕ → Bool)))
+theorem fact390 : SigmaCompactSpace Circle :=
+  propLogic2 _ _ fact383 (fun _ ↦ «conditional_rule.compact-implies-sigma-compact» (X := (Circle)))
+theorem fact391 : RegularSpace Circle :=
+  propLogic2 _ _ fact382 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (Circle)))
+theorem fact392 : T2Space Circle :=
+  propLogic2 _ _ fact382 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (Circle)))
+theorem fact393 : T1Space Circle :=
+  propLogic0 _ _ fact392 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Circle)))
+theorem fact394 : TopologyByExample.HasCountableDispersionSet Circle := TopologyByExample.PolishSpaces.circle_hasCountableDispersionSet
+theorem fact395 : TopologyByExample.DimAtMostOneSpace Circle :=
+  propLogic20 _ _ _ _ _ fact390 fact391 fact393 fact394 (fun _ _ _ _ ↦ «conditional_rule.sigma-compact-regular-t1-cds-implies-dim-at-most-one» (X := (Circle)))
+theorem fact396 : TopologyByExample.FiniteDimensionalSpace Circle :=
+  propLogic2 _ _ fact395 (fun _ ↦ «conditional_rule.dim-at-most-one-implies-finite-dimensional» (X := (Circle)))
+theorem fact397 : CountablyCompactSpace Circle :=
+  propLogic2 _ _ fact383 (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (Circle)))
+theorem fact398 : TopologyByExample.SigmaLocallyFiniteBase Circle :=
+  propLogic2 _ _ fact382 (fun _ ↦ «conditional_rule.metrizable-implies-sigma-locally-finite-base» (X := (Circle)))
+theorem fact399 : SecondCountableTopology Circle :=
+  propLogic21 _ _ _ fact397 fact398 (fun _ _ ↦ «conditional_rule.countably-compact-sigma-locally-finite-base-implies-second-countable» (X := (Circle)))
+theorem fact400 : TopologyByExample.CountableDimensionalSpace Circle :=
+  propLogic22 _ _ _ _ fact396 fact399 fact391 (fun _ _ _ ↦ «conditional_rule.finite-dimensional-second-countable-regular-implies-countable-dimensional» (X := (Circle)))
+theorem fact401 : TopologyByExample.CountableDimensionalSpace ((Circle) ⊕ (ℕ → Bool)) :=
+  propLogic67 _ _ _ fact400 fact211 («conditional_rule.sum-countable-dimensional» (X := (Circle)) (Y := (ℕ → Bool)))
+theorem fact402 : TopologyByExample.DimAtMostOneSpace (ℕ → Bool) :=
+  propLogic0 _ _ fact210 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-dim-at-most-one» (X := (ℕ → Bool)))
+theorem fact403 : TopologyByExample.DimAtMostOneSpace ((Circle) ⊕ (ℕ → Bool)) :=
+  propLogic67 _ _ _ fact395 fact402 («conditional_rule.sum-dim-at-most-one» (X := (Circle)) (Y := (ℕ → Bool)))
+theorem fact404 : ¬(TopologyByExample.EmbeddableInRealLine Circle) := TopologyByExample.PolishSpaces.circle_not_embeddableInRealLine
+theorem fact405 : ¬(TopologyByExample.EmbeddableInRealLine ((Circle) ⊕ (ℕ → Bool))) :=
+  propLogic68 _ _ _ fact404 («conditional_rule.sum-embeddable-in-real-line» (X := (Circle)) (Y := (ℕ → Bool)))
+theorem fact406 : TopologyByExample.FiniteDimensionalSpace (ℕ → Bool) :=
+  propLogic2 _ _ fact402 (fun _ ↦ «conditional_rule.dim-at-most-one-implies-finite-dimensional» (X := (ℕ → Bool)))
+theorem fact407 : TopologyByExample.FiniteDimensionalSpace ((Circle) ⊕ (ℕ → Bool)) :=
+  propLogic67 _ _ _ fact396 fact406 («conditional_rule.sum-finite-dimensional» (X := (Circle)) (Y := (ℕ → Bool)))
+theorem fact408 : TopologyByExample.HasCountableDispersionSet (ℕ → Bool) :=
+  propLogic2 _ _ fact210 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-has-countable-dispersion-set» (X := (ℕ → Bool)))
+theorem fact409 : TopologyByExample.HasCountableDispersionSet ((Circle) ⊕ (ℕ → Bool)) :=
+  propLogic67 _ _ _ fact394 fact408 («conditional_rule.sum-has-countable-dispersion-set» (X := (Circle)) (Y := (ℕ → Bool)))
+theorem fact410 : TopologyByExample.AdmitsTopologicalGroupStructure Circle := TopologyByExample.PolishSpaces.circle_admitsTopologicalGroupStructure
+theorem fact411 : TopologyByExample.BihomogeneousSpace Circle :=
+  propLogic2 _ _ fact410 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (Circle)))
+theorem fact412 : TopologyByExample.HomogeneousSpace Circle :=
+  propLogic2 _ _ fact411 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (Circle)))
+theorem fact413 : ¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) := TopologyByExample.CompactHausdorff.circle_not_linearlyOrderable
+theorem fact414 : ¬(DiscreteTopology Circle) :=
+  propLogic6 _ _ fact413 (fun _ ↦ «conditional_rule.discrete-implies-linearly-orderable» (X := (Circle)))
+theorem fact415 : ¬(TopologyByExample.HasIsolatedPoint Circle) :=
+  propLogic8 _ _ _ fact412 fact414 (fun _ _ ↦ «conditional_rule.homogeneous-has-isolated-point-implies-discrete» (X := (Circle)))
+theorem fact416 : ¬(TopologyByExample.HasIsolatedPoint ((Circle) ⊕ (ℕ → Bool))) :=
+  propLogic101 _ _ _ fact415 fact236 («conditional_rule.sum-has-isolated-point-clauses» (X := (Circle)) (Y := (ℕ → Bool)))
+theorem fact417 : LocallyCompactSpace Circle :=
+  propLogic13 _ _ _ fact391 fact384 (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (Circle)))
+theorem fact418 : LocallyCompactSpace ((Circle) ⊕ (ℕ → Bool)) :=
+  propLogic67 _ _ _ fact417 fact247 («conditional_rule.sum-locally-compact» (X := (Circle)) (Y := (ℕ → Bool)))
+theorem fact419 : ¬(LocallyConnectedSpace ((Circle) ⊕ (ℕ → Bool))) :=
+  propLogic66 _ _ _ fact251 («conditional_rule.sum-locally-connected» (X := (Circle)) (Y := (ℕ → Bool)))
+theorem fact420 : SecondCountableTopology ((Circle) ⊕ (ℕ → Bool)) :=
+  propLogic67 _ _ _ fact399 fact195 («conditional_rule.sum-second-countable» (X := (Circle)) (Y := (ℕ → Bool)))
+theorem fact421 : TopologicalSpace.SeparableSpace Circle :=
+  propLogic2 _ _ fact399 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (Circle)))
+theorem fact422 : TopologicalSpace.SeparableSpace ((Circle) ⊕ (ℕ → Bool)) :=
+  propLogic67 _ _ _ fact421 fact202 («conditional_rule.sum-separable» (X := (Circle)) (Y := (ℕ → Bool)))
+theorem fact423 : SigmaCompactSpace ((Circle) ⊕ (ℕ → Bool)) :=
+  propLogic67 _ _ _ fact390 fact260 («conditional_rule.sum-sigma-compact» (X := (Circle)) (Y := (ℕ → Bool)))
+theorem fact424 : T1Space ((Circle) ⊕ (ℕ → Bool)) :=
+  propLogic67 _ _ _ fact393 fact231 («conditional_rule.sum-t1» (X := (Circle)) (Y := (ℕ → Bool)))
+theorem fact425 : PerfectlyNormalSpace Circle :=
+  propLogic2 _ _ fact382 (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (Circle)))
+theorem fact426 : CompletelyNormalSpace Circle :=
+  propLogic0 _ _ fact425 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (Circle)))
+theorem fact427 : TopologyByExample.WeaklyInfiniteDimensionalSpace Circle :=
+  propLogic19 _ _ _ _ fact399 fact426 fact400 (fun _ _ _ ↦ «conditional_rule.countable-dimensional-second-countable-completely-normal-implies-weakly-infinite-dimensional» (X := (Circle)))
+theorem fact428 : ∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder := TopologyByExample.CompactHausdorff.cantorSet_linearlyOrderable
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact429 : CompletelyNormalSpace (ℕ → Bool) := by
+  first
+  | infer_instance
+  |
+    have h719 : (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) → (CompletelyNormalSpace (ℕ → Bool)) := by
+      clear * -
+      let X : Type _ := ℕ → Bool
+      intro h1
+      first
+      | exact («conditional_rule.linearly-orderable-implies-completely-normal» (X := X) (h1 := h1) : CompletelyNormalSpace (ℕ → Bool))
+      | exact («conditional_rule.linearly-orderable-implies-completely-normal» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : CompletelyNormalSpace (ℕ → Bool))
+    have h718 : CompletelyNormalSpace (ℕ → Bool) := propLogic0 (CompletelyNormalSpace (ℕ → Bool)) (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) fact428 h719
+    exact h718
+theorem fact430 : TopologyByExample.WeaklyInfiniteDimensionalSpace (ℕ → Bool) :=
+  propLogic19 _ _ _ _ fact195 fact429 fact211 (fun _ _ _ ↦ «conditional_rule.countable-dimensional-second-countable-completely-normal-implies-weakly-infinite-dimensional» (X := (ℕ → Bool)))
+theorem fact431 : TopologyByExample.WeaklyInfiniteDimensionalSpace ((Circle) ⊕ (ℕ → Bool)) :=
+  propLogic67 _ _ _ fact427 fact430 («conditional_rule.sum-weakly-infinite-dimensional» (X := (Circle)) (Y := (ℕ → Bool)))
+theorem fact432 : ¬(CompactSpace (ℕ → ℕ)) :=
   propLogic4 _ _ fact5 («conditional_rule.countable-power-compact» (X := (ℕ)))
-theorem fact376 : ¬(CompactSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
-  propLogic41 _ _ _ fact375 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact377 : TopologicalSpace.IsCompletelyMetrizableSpace (ℝ × ℝ) :=
-  propLogic79 _ _ fact277 fact277 (fun _ _ ↦ «conditional_rule.product-completely-metrizable.forward» (X := (ℝ)) (Y := (ℝ)))
-theorem fact378 : TopologicalSpace.IsCompletelyMetrizableSpace (ℕ → ℕ) :=
+theorem fact433 : ¬(CompactSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
+  propLogic59 _ _ _ fact432 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact434 : TopologicalSpace.IsCompletelyMetrizableSpace (ℝ × ℝ) :=
+  propLogic52 _ _ fact277 fact277 (fun _ _ ↦ «conditional_rule.product-completely-metrizable.forward» (X := (ℝ)) (Y := (ℝ)))
+theorem fact435 : TopologicalSpace.IsCompletelyMetrizableSpace (ℕ → ℕ) :=
   propLogic1 _ _ fact6 («conditional_rule.countable-power-completely-metrizable» (X := (ℕ)))
-theorem fact379 : TopologicalSpace.IsCompletelyMetrizableSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ)) :=
-  propLogic53 _ _ _ fact377 fact378 («conditional_rule.sum-completely-metrizable» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact380 : TopologyByExample.CountableDenseHomogeneousSpace (ℝ × ℝ) := TopologyByExample.PolishSpaces.plane_countableDenseHomogeneous
-theorem fact381 : TopologicalSpace.SeparableSpace (ℕ → ℕ) :=
+theorem fact436 : TopologicalSpace.IsCompletelyMetrizableSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ)) :=
+  propLogic60 _ _ _ fact434 fact435 («conditional_rule.sum-completely-metrizable» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact437 : TopologyByExample.CountableDenseHomogeneousSpace (ℝ × ℝ) := TopologyByExample.PolishSpaces.plane_countableDenseHomogeneous
+theorem fact438 : TopologicalSpace.SeparableSpace (ℕ → ℕ) :=
   propLogic1 _ _ fact37 («conditional_rule.countable-power-separable» (X := (ℕ)))
-theorem fact382 : ZeroDimensionalSpace (ℕ → ℕ) :=
+theorem fact439 : ZeroDimensionalSpace (ℕ → ℕ) :=
   propLogic1 _ _ fact29 («conditional_rule.countable-power-zero-dimensional» (X := (ℕ)))
-theorem fact383 : TopologyByExample.NowhereLocallyCompactSpace (ℕ → ℕ) :=
+theorem fact440 : TopologyByExample.NowhereLocallyCompactSpace (ℕ → ℕ) :=
   propLogic71 _ _ _ _ fact5 («conditional_rule.countable-power-polish-clauses» (X := (ℕ)))
-theorem fact384 : TopologyByExample.CountableDenseHomogeneousSpace (ℕ → ℕ) :=
-  have _h662 : Nonempty (ℕ → ℕ) := inferInstance
-  propLogic72 _ _ _ _ _ fact378 fact381 fact382 fact383 (fun _ _ _ _ ↦ «conditional_rule.nlc-zero-dim-polish-nonempty-implies-cdh» (X := (ℕ → ℕ)))
-theorem fact385 : TopologyByExample.CountableDenseHomogeneousSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ)) :=
-  propLogic37 _ _ _ fact380 fact384 (fun _ _ ↦ «conditional_rule.sum-countable-dense-homogeneous» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact386 : TopologyByExample.CountableDimensionalSpace (ℝ × ℝ) :=
-  propLogic79 _ _ fact288 fact288 (fun _ _ ↦ «conditional_rule.product-countable-dimensional-preserves» (X := (ℝ)) (Y := (ℝ)))
-theorem fact387 : TopologyByExample.CountableDimensionalSpace (ℕ → ℕ) :=
-  propLogic0 _ _ fact382 (fun _ ↦ «conditional_rule.zero-dimensional-implies-countable-dimensional» (X := (ℕ → ℕ)))
-theorem fact388 : TopologyByExample.CountableDimensionalSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ)) :=
-  propLogic53 _ _ _ fact386 fact387 («conditional_rule.sum-countable-dimensional» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact389 : ¬(TopologyByExample.DimAtMostOneSpace (ℝ × ℝ)) := TopologyByExample.PolishSpaces.not_dimAtMostOneSpace_plane
-theorem fact390 : ¬(TopologyByExample.DimAtMostOneSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
-  propLogic47 _ _ _ fact389 («conditional_rule.sum-dim-at-most-one» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact391 : ¬(DiscreteTopology (ℕ → ℕ)) :=
+theorem fact441 : TopologyByExample.CountableDenseHomogeneousSpace (ℕ → ℕ) :=
+  have _h740 : Nonempty (ℕ → ℕ) := inferInstance
+  propLogic72 _ _ _ _ _ fact435 fact438 fact439 fact440 (fun _ _ _ _ ↦ «conditional_rule.nlc-zero-dim-polish-nonempty-implies-cdh» (X := (ℕ → ℕ)))
+theorem fact442 : TopologyByExample.CountableDenseHomogeneousSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ)) :=
+  propLogic62 _ _ _ fact437 fact441 (fun _ _ ↦ «conditional_rule.sum-countable-dense-homogeneous» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact443 : TopologyByExample.CountableDimensionalSpace (ℝ × ℝ) :=
+  propLogic52 _ _ fact288 fact288 (fun _ _ ↦ «conditional_rule.product-countable-dimensional-preserves» (X := (ℝ)) (Y := (ℝ)))
+theorem fact444 : TopologyByExample.CountableDimensionalSpace (ℕ → ℕ) :=
+  propLogic0 _ _ fact439 (fun _ ↦ «conditional_rule.zero-dimensional-implies-countable-dimensional» (X := (ℕ → ℕ)))
+theorem fact445 : TopologyByExample.CountableDimensionalSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ)) :=
+  propLogic60 _ _ _ fact443 fact444 («conditional_rule.sum-countable-dimensional» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact446 : ¬(TopologyByExample.DimAtMostOneSpace (ℝ × ℝ)) := TopologyByExample.PolishSpaces.not_dimAtMostOneSpace_plane
+theorem fact447 : ¬(TopologyByExample.DimAtMostOneSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
+  propLogic63 _ _ _ fact446 («conditional_rule.sum-dim-at-most-one» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact448 : ¬(DiscreteTopology (ℕ → ℕ)) :=
   propLogic7 _ _ fact9 («conditional_rule.countable-power-discrete» (X := (ℕ)))
-theorem fact392 : ¬(DiscreteTopology ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
-  propLogic41 _ _ _ fact391 («conditional_rule.sum-discrete» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact393 : ¬(TopologyByExample.EmbeddableInRealLine (ℝ × ℝ)) := TopologyByExample.PolishSpaces.plane_not_embeddableInRealLine
-theorem fact394 : ¬(TopologyByExample.EmbeddableInRealLine ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
-  propLogic47 _ _ _ fact393 («conditional_rule.sum-embeddable-in-real-line» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact395 : TopologyByExample.FiniteDimensionalSpace (ℝ × ℝ) := TopologyByExample.PolishSpaces.plane_finiteDimensional
-theorem fact396 : SecondCountableTopology (ℕ → ℕ) :=
+theorem fact449 : ¬(DiscreteTopology ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
+  propLogic59 _ _ _ fact448 («conditional_rule.sum-discrete» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact450 : ¬(TopologyByExample.EmbeddableInRealLine (ℝ × ℝ)) := TopologyByExample.PolishSpaces.plane_not_embeddableInRealLine
+theorem fact451 : ¬(TopologyByExample.EmbeddableInRealLine ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
+  propLogic63 _ _ _ fact450 («conditional_rule.sum-embeddable-in-real-line» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact452 : TopologyByExample.FiniteDimensionalSpace (ℝ × ℝ) := TopologyByExample.PolishSpaces.plane_finiteDimensional
+theorem fact453 : SecondCountableTopology (ℕ → ℕ) :=
   propLogic1 _ _ fact36 («conditional_rule.countable-power-second-countable» (X := (ℕ)))
-theorem fact397 : LindelofSpace (ℕ → ℕ) :=
-  propLogic0 _ _ fact396 (fun _ ↦ «conditional_rule.second-countable-implies-lindelof» (X := (ℕ → ℕ)))
-theorem fact398 : TopologyByExample.DimAtMostOneSpace (ℕ → ℕ) :=
-  propLogic13 _ _ _ fact397 fact382 (fun _ _ ↦ «conditional_rule.zero-dimensional-lindelof-implies-dim-at-most-one» (X := (ℕ → ℕ)))
-theorem fact399 : TopologyByExample.FiniteDimensionalSpace (ℕ → ℕ) :=
-  propLogic2 _ _ fact398 (fun _ ↦ «conditional_rule.dim-at-most-one-implies-finite-dimensional» (X := (ℕ → ℕ)))
-theorem fact400 : TopologyByExample.FiniteDimensionalSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ)) :=
-  propLogic53 _ _ _ fact395 fact399 («conditional_rule.sum-finite-dimensional» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact401 : ¬(TopologyByExample.HasCountableDispersionSet (ℝ × ℝ)) := TopologyByExample.PolishSpaces.plane_not_hasCountableDispersionSet
-theorem fact402 : ¬(TopologyByExample.HasCountableDispersionSet ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
-  propLogic47 _ _ _ fact401 («conditional_rule.sum-has-countable-dispersion-set» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact403 : ¬(WeaklyLocallyCompactSpace (ℕ → ℕ)) :=
+theorem fact454 : LindelofSpace (ℕ → ℕ) :=
+  propLogic0 _ _ fact453 (fun _ ↦ «conditional_rule.second-countable-implies-lindelof» (X := (ℕ → ℕ)))
+theorem fact455 : TopologyByExample.DimAtMostOneSpace (ℕ → ℕ) :=
+  propLogic13 _ _ _ fact454 fact439 (fun _ _ ↦ «conditional_rule.zero-dimensional-lindelof-implies-dim-at-most-one» (X := (ℕ → ℕ)))
+theorem fact456 : TopologyByExample.FiniteDimensionalSpace (ℕ → ℕ) :=
+  propLogic2 _ _ fact455 (fun _ ↦ «conditional_rule.dim-at-most-one-implies-finite-dimensional» (X := (ℕ → ℕ)))
+theorem fact457 : TopologyByExample.FiniteDimensionalSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ)) :=
+  propLogic60 _ _ _ fact452 fact456 («conditional_rule.sum-finite-dimensional» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact458 : ¬(TopologyByExample.HasCountableDispersionSet (ℝ × ℝ)) := TopologyByExample.PolishSpaces.plane_not_hasCountableDispersionSet
+theorem fact459 : ¬(TopologyByExample.HasCountableDispersionSet ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
+  propLogic63 _ _ _ fact458 («conditional_rule.sum-has-countable-dispersion-set» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact460 : ¬(WeaklyLocallyCompactSpace (ℕ → ℕ)) :=
   propLogic75 _ _ fact5 («conditional_rule.countable-power-weakly-locally-compact» (X := (ℕ)))
-theorem fact404 : ¬(LocallyCompactSpace (ℕ → ℕ)) :=
-  propLogic6 _ _ fact403 (fun _ ↦ «conditional_rule.locally-compact-implies-weakly-locally-compact» (X := (ℕ → ℕ)))
-theorem fact405 : ¬(LocallyCompactSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
-  propLogic41 _ _ _ fact404 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact406 : ¬(LocallyConnectedSpace (ℕ → ℕ)) :=
+theorem fact461 : ¬(LocallyCompactSpace (ℕ → ℕ)) :=
+  propLogic6 _ _ fact460 (fun _ ↦ «conditional_rule.locally-compact-implies-weakly-locally-compact» (X := (ℕ → ℕ)))
+theorem fact462 : ¬(LocallyCompactSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
+  propLogic59 _ _ _ fact461 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact463 : ¬(LocallyConnectedSpace (ℕ → ℕ)) :=
   propLogic14 _ _ _ fact10 («conditional_rule.countable-power-locally-connected» (X := (ℕ)))
-theorem fact407 : ¬(LocallyConnectedSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
-  propLogic41 _ _ _ fact406 («conditional_rule.sum-locally-connected» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact408 : ¬(TopologyByExample.PunctiformSpace (ℝ × ℝ)) :=
-  have _h703 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
-  have _h704 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
-  propLogic81 _ _ fact303 («conditional_rule.product-punctiform-reflects» (X := (ℝ)) (Y := (ℝ)))
-theorem fact409 : ¬(TopologyByExample.PunctiformSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
-  propLogic47 _ _ _ fact408 («conditional_rule.sum-punctiform» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact410 : ¬(TopologyByExample.ScatteredSpace (ℕ → ℕ)) :=
+theorem fact464 : ¬(LocallyConnectedSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
+  propLogic59 _ _ _ fact463 («conditional_rule.sum-locally-connected» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact465 : ¬(TopologyByExample.PunctiformSpace (ℝ × ℝ)) :=
+  have _h781 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
+  have _h782 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
+  propLogic55 _ _ fact303 («conditional_rule.product-punctiform-reflects» (X := (ℝ)) (Y := (ℝ)))
+theorem fact466 : ¬(TopologyByExample.PunctiformSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
+  propLogic63 _ _ _ fact465 («conditional_rule.sum-punctiform» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact467 : ¬(TopologyByExample.ScatteredSpace (ℕ → ℕ)) :=
   propLogic7 _ _ fact9 («conditional_rule.countable-power-scattered» (X := (ℕ)))
-theorem fact411 : ¬(TopologyByExample.ScatteredSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
-  propLogic41 _ _ _ fact410 («conditional_rule.sum-scattered» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact412 : SecondCountableTopology (ℝ × ℝ) :=
-  propLogic79 _ _ fact307 fact307 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (ℝ)) (Y := (ℝ)))
-theorem fact413 : SecondCountableTopology ((ℝ × ℝ) ⊕ (ℕ → ℕ)) :=
-  propLogic53 _ _ _ fact412 fact396 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact414 : TopologicalSpace.SeparableSpace (ℝ × ℝ) :=
-  propLogic79 _ _ fact308 fact308 (fun _ _ ↦ «conditional_rule.product-separable» (X := (ℝ)) (Y := (ℝ)))
-theorem fact415 : TopologicalSpace.SeparableSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ)) :=
-  propLogic53 _ _ _ fact414 fact381 («conditional_rule.sum-separable» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact416 : ¬(SigmaCompactSpace (ℕ → ℕ)) :=
+theorem fact468 : ¬(TopologyByExample.ScatteredSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
+  propLogic59 _ _ _ fact467 («conditional_rule.sum-scattered» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact469 : SecondCountableTopology (ℝ × ℝ) :=
+  propLogic52 _ _ fact307 fact307 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (ℝ)) (Y := (ℝ)))
+theorem fact470 : SecondCountableTopology ((ℝ × ℝ) ⊕ (ℕ → ℕ)) :=
+  propLogic60 _ _ _ fact469 fact453 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact471 : TopologicalSpace.SeparableSpace (ℝ × ℝ) :=
+  propLogic52 _ _ fact308 fact308 (fun _ _ ↦ «conditional_rule.product-separable» (X := (ℝ)) (Y := (ℝ)))
+theorem fact472 : TopologicalSpace.SeparableSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ)) :=
+  propLogic60 _ _ _ fact471 fact438 («conditional_rule.sum-separable» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact473 : ¬(SigmaCompactSpace (ℕ → ℕ)) :=
   propLogic75 _ _ fact5 («conditional_rule.countable-power-sigma-compact» (X := (ℕ)))
-theorem fact417 : ¬(SigmaCompactSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
-  propLogic41 _ _ _ fact416 («conditional_rule.sum-sigma-compact» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact418 : ¬(TotallyDisconnectedSpace (ℝ × ℝ)) :=
-  have _h725 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
-  have _h726 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
-  propLogic78 _ _ fact313 («conditional_rule.product-totally-disconnected» (X := (ℝ)) (Y := (ℝ)))
-theorem fact419 : ¬(TotallyDisconnectedSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
-  propLogic47 _ _ _ fact418 («conditional_rule.sum-totally-disconnected» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact420 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (ℝ × ℝ)) :=
-  have _h731 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
-  have _h732 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
-  propLogic78 _ _ fact314 («conditional_rule.product-totally-path-disconnected» (X := (ℝ)) (Y := (ℝ)))
-theorem fact421 : ¬(TopologyByExample.TotallyPathDisconnectedSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
-  propLogic47 _ _ _ fact420 («conditional_rule.sum-totally-path-disconnected» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact422 : ¬(TotallySeparatedSpace (ℝ × ℝ)) :=
-  have _h737 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
-  have _h738 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
-  propLogic78 _ _ fact315 («conditional_rule.product-totally-separated» (X := (ℝ)) (Y := (ℝ)))
-theorem fact423 : ¬(TotallySeparatedSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
-  propLogic47 _ _ _ fact422 («conditional_rule.sum-totally-separated» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact424 : TopologicalSpace.MetrizableSpace (ℝ × ℝ) :=
-  propLogic79 _ _ fact301 fact301 (fun _ _ ↦ «conditional_rule.product-metrizable.forward» (X := (ℝ)) (Y := (ℝ)))
-theorem fact425 : PerfectlyNormalSpace (ℝ × ℝ) :=
-  propLogic2 _ _ fact424 (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (ℝ × ℝ)))
-theorem fact426 : CompletelyNormalSpace (ℝ × ℝ) :=
-  propLogic0 _ _ fact425 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (ℝ × ℝ)))
-theorem fact427 : TopologyByExample.WeaklyInfiniteDimensionalSpace (ℝ × ℝ) :=
-  propLogic19 _ _ _ _ fact412 fact426 fact386 (fun _ _ _ ↦ «conditional_rule.countable-dimensional-second-countable-completely-normal-implies-weakly-infinite-dimensional» (X := (ℝ × ℝ)))
-theorem fact428 : TopologicalSpace.MetrizableSpace (ℕ → ℕ) :=
+theorem fact474 : ¬(SigmaCompactSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
+  propLogic59 _ _ _ fact473 («conditional_rule.sum-sigma-compact» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact475 : ¬(TotallyDisconnectedSpace (ℝ × ℝ)) :=
+  have _h803 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
+  have _h804 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
+  propLogic51 _ _ fact313 («conditional_rule.product-totally-disconnected» (X := (ℝ)) (Y := (ℝ)))
+theorem fact476 : ¬(TotallyDisconnectedSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
+  propLogic63 _ _ _ fact475 («conditional_rule.sum-totally-disconnected» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact477 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (ℝ × ℝ)) :=
+  have _h809 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
+  have _h810 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
+  propLogic51 _ _ fact314 («conditional_rule.product-totally-path-disconnected» (X := (ℝ)) (Y := (ℝ)))
+theorem fact478 : ¬(TopologyByExample.TotallyPathDisconnectedSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
+  propLogic63 _ _ _ fact477 («conditional_rule.sum-totally-path-disconnected» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact479 : ¬(TotallySeparatedSpace (ℝ × ℝ)) :=
+  have _h815 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
+  have _h816 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
+  propLogic51 _ _ fact315 («conditional_rule.product-totally-separated» (X := (ℝ)) (Y := (ℝ)))
+theorem fact480 : ¬(TotallySeparatedSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
+  propLogic63 _ _ _ fact479 («conditional_rule.sum-totally-separated» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact481 : TopologicalSpace.MetrizableSpace (ℝ × ℝ) :=
+  propLogic52 _ _ fact301 fact301 (fun _ _ ↦ «conditional_rule.product-metrizable.forward» (X := (ℝ)) (Y := (ℝ)))
+theorem fact482 : PerfectlyNormalSpace (ℝ × ℝ) :=
+  propLogic2 _ _ fact481 (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (ℝ × ℝ)))
+theorem fact483 : CompletelyNormalSpace (ℝ × ℝ) :=
+  propLogic0 _ _ fact482 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (ℝ × ℝ)))
+theorem fact484 : TopologyByExample.WeaklyInfiniteDimensionalSpace (ℝ × ℝ) :=
+  propLogic19 _ _ _ _ fact469 fact483 fact443 (fun _ _ _ ↦ «conditional_rule.countable-dimensional-second-countable-completely-normal-implies-weakly-infinite-dimensional» (X := (ℝ × ℝ)))
+theorem fact485 : TopologicalSpace.MetrizableSpace (ℕ → ℕ) :=
   propLogic1 _ _ fact27 («conditional_rule.countable-power-metrizable» (X := (ℕ)))
-theorem fact429 : PerfectlyNormalSpace (ℕ → ℕ) :=
-  propLogic2 _ _ fact428 (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (ℕ → ℕ)))
-theorem fact430 : CompletelyNormalSpace (ℕ → ℕ) :=
-  propLogic0 _ _ fact429 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (ℕ → ℕ)))
-theorem fact431 : TopologyByExample.WeaklyInfiniteDimensionalSpace (ℕ → ℕ) :=
-  propLogic19 _ _ _ _ fact396 fact430 fact387 (fun _ _ _ ↦ «conditional_rule.countable-dimensional-second-countable-completely-normal-implies-weakly-infinite-dimensional» (X := (ℕ → ℕ)))
-theorem fact432 : TopologyByExample.WeaklyInfiniteDimensionalSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ)) :=
-  propLogic53 _ _ _ fact427 fact431 («conditional_rule.sum-weakly-infinite-dimensional» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
-theorem fact433 : ¬(ZeroDimensionalSpace (ℝ × ℝ)) :=
-  have _h761 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
-  have _h762 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
-  propLogic78 _ _ fact317 («conditional_rule.product-zero-dimensional» (X := (ℝ)) (Y := (ℝ)))
-theorem fact434 : ¬(ZeroDimensionalSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
-  propLogic47 _ _ _ fact433 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact486 : PerfectlyNormalSpace (ℕ → ℕ) :=
+  propLogic2 _ _ fact485 (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (ℕ → ℕ)))
+theorem fact487 : CompletelyNormalSpace (ℕ → ℕ) :=
+  propLogic0 _ _ fact486 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (ℕ → ℕ)))
+theorem fact488 : TopologyByExample.WeaklyInfiniteDimensionalSpace (ℕ → ℕ) :=
+  propLogic19 _ _ _ _ fact453 fact487 fact444 (fun _ _ _ ↦ «conditional_rule.countable-dimensional-second-countable-completely-normal-implies-weakly-infinite-dimensional» (X := (ℕ → ℕ)))
+theorem fact489 : TopologyByExample.WeaklyInfiniteDimensionalSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ)) :=
+  propLogic60 _ _ _ fact484 fact488 («conditional_rule.sum-weakly-infinite-dimensional» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
+theorem fact490 : ¬(ZeroDimensionalSpace (ℝ × ℝ)) :=
+  have _h839 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
+  have _h840 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
+  propLogic51 _ _ fact317 («conditional_rule.product-zero-dimensional» (X := (ℝ)) (Y := (ℝ)))
+theorem fact491 : ¬(ZeroDimensionalSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
+  propLogic63 _ _ _ fact490 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
 end TopologyByExample.Slices.PolishSpaces.Witnesses.Shared02

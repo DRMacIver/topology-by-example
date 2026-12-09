@@ -1387,4 +1387,167 @@ def ImplicationT0HomogeneousCompactOpenHomeoGroupT1 : Prop :=
       TopologyByExample.HomogeneousSpace X →
       T1Space X
 
+/-- Does the one-point compactification preserve unique sequential limits? [steen-seebach-2e,
+Unary operator transfer miner: one-point-compactification preserves unique-sequential-limits; Type
+A (ZFC)]. If a topological space X has unique sequential limits (is US), must its one-point
+compactification X^+ also have unique sequential limits? -/
+def TransferOnePointUniqueSequentialLimits : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      TopologyByExample.UniqueSequentialLimitsSpace X →
+      TopologyByExample.UniqueSequentialLimitsSpace (OnePoint X)
+
+/-- Does the one-point compactification preserve radiality? [steen-seebach-2e, Unary operator
+transfer miner: one-point-compactification preserves radial; Type A (ZFC)]. If a topological space
+X is radial, must its one-point compactification X^+ also be radial? -/
+def TransferOnePointRadial : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      TopologyByExample.RadialSpace X →
+      TopologyByExample.RadialSpace (OnePoint X)
+
+/-- Does a countable power preserve coherence? [steen-seebach-2e, Unary operator transfer miner:
+countable-power preserves coherent; Type A (ZFC)]. If a topological space X is coherent (the
+intersection of any two compact saturated sets is compact), must its countable power X^ℕ also be
+coherent? -/
+def TransferCountablePowerCoherent : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      TopologyByExample.CoherentSpace X →
+      TopologyByExample.CoherentSpace (ℕ → X)
+
+/-- Is the countable power of every Baire space necessarily a Baire space? [steen-seebach-2e,
+Unary operator transfer miner: countable-power preserves baire; Type A (ZFC)]. If X is a Baire
+space, must its countable product X^ℕ be a Baire space? (Oxtoby–Cohen–Fleissner–Kunen problem on
+productivity of the Baire property.) -/
+def TransferCountablePowerBaire : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      BaireSpace X →
+      BaireSpace (ℕ → X)
+
+/-- Is the countable power of every countably paracompact space countably paracompact?
+[steen-seebach-2e, Unary operator transfer miner: countable-power preserves countably-paracompact;
+Type A (ZFC)]. If X is a countably paracompact space, must its countable product X^ℕ be countably
+paracompact? (Zenor–Nagami productivity theory for countable paracompactness.) -/
+def TransferCountablePowerCountablyParacompact : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      TopologyByExample.CountablyParacompactSpace X →
+      TopologyByExample.CountablyParacompactSpace (ℕ → X)
+
+/-- Does a countable power reflect arc-connectedness? [steen-seebach-2e, Unary operator transfer
+miner: countable-power reflects arc-connected; Type A (ZFC)]. If the countable power X^ℕ of a
+topological space X is arc-connected, must X itself be arc-connected? -/
+def TransferCountablePowerReflectsArcConnected : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      TopologyByExample.ArcConnectedSpace (ℕ → X) →
+      TopologyByExample.ArcConnectedSpace X
+
+/-- Is the binary product of two Baire spaces necessarily a Baire space? [steen-seebach-2e, Binary
+operator transfer miner: product preserves baire; Type A (ZFC)]. If X and Y are Baire spaces, must
+their product X × Y be a Baire space? (Oxtoby–Cohen–Fleissner–Kunen problem on binary products of
+Baire spaces.) -/
+def TransferProductBaire : Prop :=
+  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y],
+      BaireSpace X → BaireSpace Y → BaireSpace (X × Y)
+
+/-- Does the binary product preserve having a compact-open topological homeomorphism group?
+[steen-seebach-2e, Binary operator transfer miner: product preserves compact-open-homeo-group;
+Type A (ZFC)]. If X and Y both have compact-open topological homeomorphism groups, must their
+product X × Y also have a compact-open topological homeomorphism group? -/
+def TransferProductCompactOpenHomeoGroup : Prop :=
+  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y],
+      TopologyByExample.CompactOpenHomeoGroup X →
+      TopologyByExample.CompactOpenHomeoGroup Y →
+      TopologyByExample.CompactOpenHomeoGroup (X × Y)
+
+/-- Is the binary product of two countably metacompact spaces necessarily countably metacompact?
+[steen-seebach-2e, Binary operator transfer miner: product preserves countably-metacompact; Type A
+(ZFC)]. If X and Y are countably metacompact spaces, must their product X × Y be countably
+metacompact? -/
+def TransferProductCountablyMetacompact : Prop :=
+  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y],
+      TopologyByExample.CountablyMetacompactSpace X →
+      TopologyByExample.CountablyMetacompactSpace Y →
+      TopologyByExample.CountablyMetacompactSpace (X × Y)
+
+/-- Does the disjoint sum preserve having a compact-open topological homeomorphism group?
+[steen-seebach-2e, Binary operator transfer miner: sum preserves compact-open-homeo-group; Type A
+(ZFC)]. If X and Y both have compact-open topological homeomorphism groups, must their disjoint
+sum X ⊕ Y also have a compact-open topological homeomorphism group without invariant-summand
+assumptions? -/
+def TransferSumCompactOpenHomeoGroup : Prop :=
+  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y],
+      TopologyByExample.CompactOpenHomeoGroup X →
+      TopologyByExample.CompactOpenHomeoGroup Y →
+      TopologyByExample.CompactOpenHomeoGroup (X ⊕ Y)
+
+/-- Does the disjoint sum reflect having open homeomorphism orbits? [steen-seebach-2e, Binary
+operator transfer miner: sum reflects open-orbits; Type A (ZFC)]. If the disjoint sum X ⊕ Y has
+open homeomorphism orbits, must X necessarily have open homeomorphism orbits? -/
+def TransferSumReflectsOpenOrbits : Prop :=
+  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y],
+      TopologyByExample.OpenOrbitsSpace (X ⊕ Y) →
+      TopologyByExample.OpenOrbitsSpace X
+
+/-- Metacompactness of the countable box product of the real line [steen-seebach-2e,
+content/problems/real-box-covering-properties.md (metacompact); Type A (ZFC)]. Is the countable
+box product of the real line metacompact in ZFC? (Known to hold under CH by M. E. Rudin's
+paracompactness theorem; strictly weaker than paracompactness, unresolved in ZFC.) -/
+def BoxRealPowerMetacompact : Prop :=
+  TopologyByExample.MetacompactSpace TopologyByExample.BoxRealPower.Space
+
+/-- Countable paracompactness of the countable box product of the real line [steen-seebach-2e,
+content/problems/real-box-covering-properties.md (countably-paracompact); Type A (ZFC)]. Is the
+countable box product of the real line countably paracompact in ZFC? (Known to hold under CH by M.
+E. Rudin's paracompactness theorem; strictly weaker than paracompactness, unresolved in ZFC.) -/
+def BoxRealPowerCountablyParacompact : Prop :=
+  TopologyByExample.CountablyParacompactSpace TopologyByExample.BoxRealPower.Space
+
+/-- Compact Hausdorff space of cardinality at most continuum that is not sequentially compact
+[steen-seebach-2e, Compact Hausdorff frontier (size 2): cardinality-at-most-c,
+~sequentially-compact; Type A (ZFC)]. Does there exist in ZFC a compact Hausdorff topological
+space of cardinality at most 𝔠 that is not sequentially compact? -/
+def CompactHausdorffFrontierCardAtMostCNotSeqCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      CompactSpace X ∧ T2Space X ∧
+      Cardinal.mk X ≤ Cardinal.continuum ∧ ¬ SeqCompactSpace X
+
+/-- Non-separable perfectly normal compact Hausdorff space in ZFC [steen-seebach-2e, Compact
+Hausdorff frontier (size 2): perfectly-normal, ~separable; Type C (Consistency)]. Does there exist
+in ZFC a non-separable perfectly normal compact Hausdorff space? (Known to exist under Suslin's
+hypothesis failing, e.g. from a Suslin line under ♢, and to fail under MA + ¬CH / PFA.) -/
+def CompactHausdorffFrontierNotSeparablePerfectlyNormal : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      CompactSpace X ∧ T2Space X ∧
+      PerfectlyNormalSpace X ∧ ¬ TopologicalSpace.SeparableSpace X
+
+/-- Non-separable ccc compact Hausdorff space without a copy of beta N [steen-seebach-2e, Compact
+Hausdorff frontier (size 3): ~separable, countable-chain-condition, ~contains-beta-nat; Type A
+(ZFC)]. Does there exist in ZFC a non-separable compact Hausdorff space satisfying the countable
+chain condition that does not contain a topological copy of βℕ? -/
+def CompactHausdorffFrontierNotSeparableCccNotContainsBetaNat : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      CompactSpace X ∧ T2Space X ∧
+      ¬ TopologicalSpace.SeparableSpace X ∧
+      (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧
+      ¬ TopologyByExample.ContainsBetaNat X
+
+/-- Polish space with a dispersion point failing the fixed-point property [steen-seebach-2e,
+Polish spaces frontier (size 2): has-dispersion-point, ~fixed-point-property; Type A (ZFC)]. Does
+there exist a Polish (completely metrizable, separable) space with a dispersion point that fails
+the fixed-point property? -/
+def PolishSpacesFrontierDispersionPointNotFpp : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologicalSpace.IsCompletelyMetrizableSpace X ∧
+      TopologicalSpace.SeparableSpace X ∧
+      TopologyByExample.HasDispersionPoint X ∧
+      ¬ TopologyByExample.FixedPointProperty X
+
+/-- T₀ strongly 2-homogeneous space that is not strongly locally homogeneous [steen-seebach-2e,
+Homeomorphism groups frontier (size 2): strongly-2-homogeneous, ~strongly-locally-homogeneous;
+Type A (ZFC)]. Does there exist a T₀ strongly 2-homogeneous space that is not strongly locally
+homogeneous? -/
+def HomeomorphismGroupsFrontierStrongly2HomNotSlh : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T0Space X ∧
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      ¬ TopologyByExample.StronglyLocallyHomogeneousSpace X
+
 end TopologyByExample.OpenProblems.FrontierMined

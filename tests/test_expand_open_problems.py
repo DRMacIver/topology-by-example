@@ -306,3 +306,31 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
             frontier_lean_path=lean_path,
             lean_dir=tmp_path,
         )
+
+
+def test_frontier_skips_canonical_partial_profile_witnesses() -> None:
+    """Frontier mining must skip tuples already witnessed by a canonical space with a partial profile."""
+    from topology_by_example.content import load_content
+    from topology_by_example.expand_open_problems import mine_candidate_batch
+
+    content = load_content(Path("content"))
+    batch = mine_candidate_batch(
+        content,
+        sources=("frontier",),
+        studies=("polish-spaces",),
+        frontier_size=2,
+        limit_per_source=50,
+        limit=50,
+        use_search=False,
+    )
+    queries = {
+        frozenset(tuple(x) for x in c["logical_signature"].get("query", ()))
+        for c in batch["candidates"]
+    }
+    # clopen-dispersion-tree is Polish, biconnected, and not compact (partial Polish profile)
+    assert frozenset({
+        ("completely-metrizable", True),
+        ("separable", True),
+        ("biconnected", True),
+        ("compact", False),
+    }) not in queries
