@@ -360,8 +360,9 @@ abbrev IsAbsoluteBorel (X : Type) [TopologicalSpace X] : Prop :=
 abbrev IsRigidSpace (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ h : X ≃ₜ X, ∀ x : X, h x = x
 
-/-- A ring topology on a ring `R`: addition, negation, and multiplication are continuous. -/
-abbrev IsRingTopology (R : Type u) [Ring R] [TopologicalSpace R] : Prop :=
+/-- A ring topology on an associative (not necessarily unital) ring `R`: addition, negation, and
+multiplication are continuous. -/
+abbrev IsRingTopology (R : Type u) [NonUnitalRing R] [TopologicalSpace R] : Prop :=
   Continuous (fun p : R × R => p.fst + p.snd) ∧
     Continuous (fun x : R => -x) ∧
     Continuous (fun p : R × R => p.fst * p.snd)
@@ -966,7 +967,7 @@ def RigidZeroDimAnalyticRealSubspace : Prop :=
 [encyclopedia-general-topology, g-11, p. 350; Type A (ZFC)]: does every infinite associative
 ring admit a nondiscrete Hausdorff ring topology? -/
 def EveryInfiniteAssociativeRingNondiscreteT2 : Prop :=
-  ∀ (R : Type) [Ring R], Infinite R →
+  ∀ (R : Type) [NonUnitalRing R], Infinite R →
     ∃ t : TopologicalSpace R, @IsRingTopology R _ t ∧ @T2Space R t ∧ ¬ @DiscreteTopology R t
 
 /-- Nondiscrete Hausdorff division ring topologies on infinite division rings

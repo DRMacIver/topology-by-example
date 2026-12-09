@@ -257,13 +257,14 @@ abbrev IsCellularEntourage {X : Type} (E : Set (X × X)) : Prop :=
 abbrev IsLocallyFiniteEntourage {X : Type} (E : Set (X × X)) : Prop :=
   ∀ x : X, {y : X | (x, y) ∈ E}.Finite ∧ {y : X | (y, x) ∈ E}.Finite
 
-/-- A family `ℰ` of subsets of `X × X` is a *coarse structure* on `X`. -/
+/-- A family `ℰ` of subsets of `X × X` is a (connected) *coarse structure* on `X`. -/
 abbrev IsCoarseStructureOn (X : Type) (ℰ : Set (Set (X × X))) : Prop :=
   {p : X × X | p.1 = p.2} ∈ ℰ ∧
   (∀ E ∈ ℰ, ∀ F : Set (X × X), F ⊆ E → F ∈ ℰ) ∧
   (∀ E ∈ ℰ, ∀ F ∈ ℰ, E ∪ F ∈ ℰ) ∧
   (∀ E ∈ ℰ, {p : X × X | (p.2, p.1) ∈ E} ∈ ℰ) ∧
-  ∀ E ∈ ℰ, ∀ F ∈ ℰ, {p : X × X | ∃ z : X, (p.1, z) ∈ E ∧ (z, p.2) ∈ F} ∈ ℰ
+  (∀ E ∈ ℰ, ∀ F ∈ ℰ, {p : X × X | ∃ z : X, (p.1, z) ∈ E ∧ (z, p.2) ∈ F} ∈ ℰ) ∧
+  ∀ x y : X, ({(x, y)} : Set (X × X)) ∈ ℰ
 
 /-- A coarse structure `ℰ` on `ℕ` is *finitary* if every entourage in `ℰ` is finitary. -/
 abbrev IsFinitaryCoarseNat (ℰ : Set (Set (ℕ × ℕ))) : Prop :=

@@ -951,10 +951,10 @@ def PearlC19CompactHereditarilyCwnSquareMetrizable : Prop :=
   ∀ (X : Type) [TopologicalSpace X], CompactSpace X → T2Space X →
     (∀ S : Set (X × X), IsCollectionwiseNormal S) → MetrizableSpace X
 
-/-- van Douwen's question on subspaces of infinite compacta with a point of character `≤ ℵ₁`
-[pearl-2003-topology-proceedings-problems, Contributed Problems C20(1), p. 15; Type A (ZFC)].
-Does every infinite compact Hausdorff space contain a subspace `Y` and point `y ∈ Y` with
-`χ(y, Y) ≤ ℵ₁`? -/
+/-- van Douwen's question on subspaces of infinite compacta with a non-isolated point of character
+`≤ ℵ₁` [pearl-2003-topology-proceedings-problems, Contributed Problems C20(1), p. 15;
+Type A (ZFC)]. Does every infinite compact Hausdorff space contain a subspace `Y` and a
+non-isolated point `y ∈ Y` with `χ(y, Y) ≤ ℵ₁`? -/
 def PearlC20InfiniteCompactHasSubspacePointCharLeW1 : Prop :=
   ∀ (X : Type) [TopologicalSpace X], Infinite X → CompactSpace X → T2Space X →
     ∃ (Y : Set X) (y : Y),

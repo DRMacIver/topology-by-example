@@ -868,6 +868,7 @@ def GCHWithEveryOmegaTwoAronszajnTreeSpecial : Prop :=
   ∀ (T : Type) [PartialOrder T] (ht : T → Ordinal.{0}),
     (∀ x : T, ∀ y z : T, y < x → z < x → y ≤ z ∨ z ≤ y) →
     (∀ x y : T, x < y → ht x < ht y) →
+    (∀ x : T, ∀ β : Ordinal.{0}, β < ht x → ∃ y : T, y < x ∧ ht y = β) →
     (∀ α : Ordinal.{0}, α < (Cardinal.aleph 2 : Cardinal.{0}).ord →
       ∃ x : T, ht x = α) →
     (∀ α : Ordinal.{0}, #{x : T // ht x = α} < (Cardinal.aleph 2 : Cardinal.{0})) →
@@ -1323,7 +1324,7 @@ separable metrizable space has Borel order `α`? -/
 def BorelOrderSpectrumOmitsIntermediateCountableOrdinal : Prop :=
   ∃ (ι : Type) (_ : LinearOrder ι) (_ : WellFoundedLT ι) (α β : ι),
     #ι ≤ ℵ₀ ∧ α < β ∧
-    (∃ a₀ a₁ a₂ : ι, a₀ < a₁ ∧ a₁ < a₂ ∧ a₂ < α) ∧
+    (∃ a₀ a₁ : ι, a₀ < a₁ ∧ a₁ < α) ∧
     (∃ (X : Type) (_ : TopologicalSpace X) (L : ι → Set (Set X)),
       SecondCountableTopology X ∧ MetrizableSpace X ∧
       (∀ U : Set X, IsOpen U → ∀ i, U ∈ L i) ∧
@@ -1603,7 +1604,7 @@ def AxiomOfDeterminacyEquivADPlus : Prop :=
       (∃ τ : List I → I, ∀ x : ℕ → I,
         (∀ n, x (2 * n + 1) = τ ((List.range (2 * n + 1)).map x)) → π x ∉ A)
 
-/-- Product of two proper universally Baire idealized forcings is proper (Zapletal)
+/-- Product of two proper Borel-generated idealized forcings is proper (Zapletal)
 [zapletal-2008-forcing-idealized, Question 5.2.1, p. 246; Type A (ZFC)].
 If `I` and `J` are Borel-generated `σ`-ideals on Polish spaces `X, Y` whose quotient forcings
 `P_I` and `P_J` are proper, must the product forcing `P_I × P_J` be proper? -/
