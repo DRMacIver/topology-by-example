@@ -1,5 +1,5 @@
 ---
-name: A closed extension reflects containing a copy of beta N
+name: A closed extension reflects containing a copy of βℕ
 kind: transfer
 operator: closed-extension
 clauses:

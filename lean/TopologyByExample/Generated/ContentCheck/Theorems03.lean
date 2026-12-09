@@ -732,10 +732,6 @@ assert_standard_axioms TopologyByExample.exists_infinite_forall_almostSubset
 -- diamond-implies-binary-souslin-tree: Diamond implies a normal binary Souslin tree exists
 noncomputable example := @TopologyByExample.SetTheory.existsBinarySouslinTree_of_diamond
 assert_standard_axioms TopologyByExample.SetTheory.existsBinarySouslinTree_of_diamond
--- discrete-countable-implies-linearly-orderable: Every countable discrete space is linearly orderable
-example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [Countable X] :
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
-    TopologyByExample.PolishSpaces.discrete_countable_linearlyOrderable
 -- discrete-implies-extremally-disconnected: Discrete spaces are extremally disconnected
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     ExtremallyDisconnected X :=
@@ -1959,10 +1955,6 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.HasDispersionPoint X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
     TopologyByExample.totallyPathDisconnectedSpace_of_t1Space_of_hasDispersionPoint
--- t1-finite-homeo-implies-compact-open-homeo-group: T1 spaces with a finite homeomorphism group have a compact-open topological homeomorphism group
-example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.FiniteHomeomorphismGroup X] :
-    TopologyByExample.CompactOpenHomeoGroup X :=
-    TopologyByExample.HomeoGroups.t1_finiteHomeo_compactOpenHomeoGroup
 -- t1-implies-r0: T₁ spaces are R₀
 example (X : Type u) [TopologicalSpace X] [T1Space X] :
     R0Space X :=

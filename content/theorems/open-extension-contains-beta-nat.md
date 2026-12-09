@@ -1,5 +1,5 @@
 ---
-name: An open extension preserves containing a copy of beta N
+name: An open extension preserves containing a copy of βℕ
 kind: transfer
 operator: open-extension
 clauses:

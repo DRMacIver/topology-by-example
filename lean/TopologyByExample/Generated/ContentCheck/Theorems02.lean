@@ -611,10 +611,6 @@ assert_standard_axioms TopologyByExample.pointFinite_refinement_of_countable_clo
 example (X : Type u) [TopologicalSpace X] [Countable X] [CompletelyRegularSpace X] :
     ZeroDimensionalSpace X :=
     inferInstance
--- countable-dense-homogeneous-rigid-t1-separable-implies-subsingleton: Separable T₁ countable dense homogeneous rigid spaces have at most one point
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.RigidSpace X] [T1Space X] [TopologicalSpace.SeparableSpace X] :
-    Subsingleton X :=
-    TopologyByExample.PolishSpaces.countableDenseHomogeneous_rigid_t1_separable_subsingleton
 -- countable-dense-intervals-path-connected: A conditionally complete linearly ordered space whose closed intervals have countable order-dense subsets is path connected
 noncomputable example := @TopologyByExample.pathPreconnectedSpace_of_countable_dense
 assert_standard_axioms TopologyByExample.pathPreconnectedSpace_of_countable_dense
@@ -735,10 +731,6 @@ assert_standard_axioms TopologyByExample.seqCompactSpace_pi
 example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.SoberSpace X] [LocallyCompactSpace X] [TopologyByExample.CoherentSpace X] :
     SecondCountableTopology X :=
     TopologyByExample.countable_sober_locallyCompact_coherent_secondCountable
--- countable-stably-compact-implies-compact-open-basis: Countable stably compact spaces have a base of compact open sets
-example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.SoberSpace X] [CompactSpace X] [LocallyCompactSpace X] [TopologyByExample.CoherentSpace X] :
-    PrespectralSpace X :=
-    TopologyByExample.prespectralSpace_of_countable_of_stablyCompact
 -- countable-t1-paths-constant: In a countable T₁ space only equal points are joined by a path
 noncomputable example := @Joined.eq_of_countable
 assert_standard_axioms Joined.eq_of_countable
@@ -1278,7 +1270,7 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] :
 example (X : Type u) [TopologicalSpace X] :
     (BaireSpace (TopologyByExample.OpenExtension X)) ↔ (BaireSpace X) :=
     TopologyByExample.OpenExtension.baireSpace_iff
--- open-extension-contains-beta-nat: An open extension preserves containing a copy of beta N
+-- open-extension-contains-beta-nat: An open extension preserves containing a copy of βℕ
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.ContainsBetaNat X) → (TopologyByExample.ContainsBetaNat (TopologyByExample.OpenExtension X))) :=
     TopologyByExample.openExtension_containsBetaNat

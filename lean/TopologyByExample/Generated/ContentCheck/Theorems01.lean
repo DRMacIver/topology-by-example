@@ -393,10 +393,6 @@ assert_standard_axioms TopologyByExample.CardinalCharacteristics.exists_bounding
 -- brown-monotone-union: Brown's monotone union theorem
 noncomputable example := @TopologyByExample.BrownMonotone.nonempty_homeomorph_of_open_exhaustion
 assert_standard_axioms TopologyByExample.BrownMonotone.nonempty_homeomorph_of_open_exhaustion
--- c-space-compact-open-basis-t0-implies-b-space: T₀ C-spaces with a base of compact open sets are B-spaces
-example (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.CSpace X] [PrespectralSpace X] :
-    TopologyByExample.BSpace X :=
-    TopologyByExample.bSpace_of_cSpace_of_prespectral
 -- cardinality-c-implies-cardinality-at-most-c: Every space of cardinality $\mathfrak{c}$ has cardinality at most $\mathfrak{c}$
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) :
     Cardinal.mk X ≤ Cardinal.continuum :=
@@ -431,7 +427,7 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.CSpace X) :=
     TopologyByExample.ClosedExtension.cSpace_iff
--- closed-extension-contains-beta-nat-reflects: A closed extension reflects containing a copy of beta N
+-- closed-extension-contains-beta-nat-reflects: A closed extension reflects containing a copy of βℕ
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.ContainsBetaNat (TopologyByExample.ClosedExtension X)) → (TopologyByExample.ContainsBetaNat X)) :=
     TopologyByExample.closedExtension_containsBetaNat_reflects
@@ -564,10 +560,6 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [Countabl
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] :
     NormalSpace X :=
     inferInstance
--- compact-t2-punctiform-implies-totally-disconnected: Compact Hausdorff punctiform spaces are totally disconnected
-example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.PunctiformSpace X] :
-    TotallyDisconnectedSpace X :=
-    TopologyByExample.PolishSpaces.compact_t2_punctiform_totallyDisconnected
 -- compact-t2-scattered-first-countable-implies-countable: First countable scattered compact Hausdorff spaces are countable
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.ScatteredSpace X] [FirstCountableTopology X] :
     Countable X :=
@@ -705,10 +697,6 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] 
 example (X : Type u) [TopologicalSpace X] :
     (ZeroDimensionalSpace (ℕ → X)) ↔ (ZeroDimensionalSpace X) :=
     TopologyByExample.zeroDimensionalSpace_pi_nat_iff
--- countable-stably-compact-implies-second-countable: Countable stably compact spaces are second countable
-example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.SoberSpace X] [CompactSpace X] [LocallyCompactSpace X] [TopologyByExample.CoherentSpace X] :
-    SecondCountableTopology X :=
-    TopologyByExample.secondCountableTopology_of_countable_of_stablyCompact
 -- countable-t1-noetherian-baire-implies-finite: Countable T₁ Noetherian Baire spaces are finite
 example (X : Type u) [TopologicalSpace X] [Countable X] [T1Space X] [TopologicalSpace.NoetherianSpace X] [BaireSpace X] :
     Finite X :=
@@ -870,14 +858,6 @@ example (X : Type u) [TopologicalSpace X] [Finite X] :
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     TopologyByExample.ScottTopologySpace X :=
     TopologyByExample.finite_scottTopologySpace
--- finite-t0-implies-scott: Finite T₀ spaces have the Scott topology
-example (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
-    TopologyByExample.ScottTopologySpace X :=
-    TopologyByExample.scottTopologySpace_of_finite_of_t0Space
--- finite-t1-implies-f-space: Finite T₁ spaces are F-spaces
-example (X : Type u) [TopologicalSpace X] [Finite X] [T1Space X] :
-    TopologyByExample.FSpace X :=
-    TopologyByExample.CompactHausdorff.finite_t1_fSpace
 -- finite-t2-implies-dyadic: Finite Hausdorff spaces are dyadic
 example (X : Type u) [TopologicalSpace X] [Finite X] [T2Space X] :
     TopologyByExample.DyadicSpace X :=

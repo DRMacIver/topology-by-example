@@ -187,7 +187,6 @@ public import TopologyByExample.Theorems.PlaneClosedCover
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesCompactDim
 public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.PolishSpacesExclusionsV3
 public import TopologyByExample.Theorems.PolishSpacesGlue
@@ -868,10 +867,6 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : Cardinal.mk
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :
     Countable X :=
     TopologyByExample.countable_of_countableExtent h2
--- discrete-countable-nonempty-implies-group: Nonempty countable discrete spaces admit a topological group structure
-example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [Countable X] [Nonempty X] :
-    TopologyByExample.AdmitsTopologicalGroupStructure X :=
-    TopologyByExample.PolishSpaces.discrete_countable_nonempty_admitsTopologicalGroupStructure
 -- discrete-implies-linearly-orderable: Every discrete space is linearly orderable
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
@@ -949,10 +944,6 @@ example (X : Type u) [TopologicalSpace X] [Finite X] :
 -- finite-sorgenfrey-powers-closed-gdelta: Closed G-delta sets in finite Sorgenfrey powers
 noncomputable example := @TopologyByExample.SorgenfreyPower.isGδ_closed_fin
 assert_standard_axioms TopologyByExample.SorgenfreyPower.isGδ_closed_fin
--- finite-t0-implies-compact-open-homeo-group: Finite T0 spaces have a compact-open topological homeomorphism group
-example (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
-    TopologyByExample.CompactOpenHomeoGroup X :=
-    TopologyByExample.HomeoGroups.finite_t0_compactOpenHomeoGroup
 -- finite-t0-implies-scattered: Finite T₀ spaces are scattered
 example (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
     TopologyByExample.ScatteredSpace X :=
@@ -1012,10 +1003,6 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [SigmaCompactSpace X] [T2Space X] [BaireSpace X] :
     LocallyCompactSpace X :=
     TopologyByExample.PolishSpaces.homogeneous_sigmaCompact_t2_baire_locallyCompact
--- homogeneous-t2-not-locally-compact-implies-nowhere-locally-compact: Non-locally-compact homogeneous Hausdorff spaces are nowhere locally compact
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [T2Space X] (h3 : ¬(LocallyCompactSpace X)) :
-    TopologyByExample.NowhereLocallyCompactSpace X :=
-    TopologyByExample.PolishSpaces.homogeneous_t2_not_locallyCompact_nowhereLocallyCompact h3
 -- hyperconnected-implies-countable-chain-condition: Hyperconnected spaces satisfy the countable chain condition
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
@@ -1289,7 +1276,7 @@ assert_standard_axioms TopologyByExample.preconnectedSpace_onePoint_iff
 example (X : Type u) [TopologicalSpace X] :
     ((PreconnectedSpace X) → (CompactSpace X) ∨ (PreconnectedSpace (OnePoint X))) :=
     fun _ ↦ TopologyByExample.compactSpace_or_preconnectedSpace_onePoint
--- one-point-compactification-contains-beta-nat-reflects: One-point compactification reflects containing a copy of beta N
+-- one-point-compactification-contains-beta-nat-reflects: One-point compactification reflects containing a copy of βℕ
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.ContainsBetaNat (OnePoint X)) → (TopologyByExample.ContainsBetaNat X)) :=
     TopologyByExample.onePoint_containsBetaNat_reflects

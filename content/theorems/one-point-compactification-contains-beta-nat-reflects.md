@@ -1,5 +1,5 @@
 ---
-name: One-point compactification reflects containing a copy of beta N
+name: One-point compactification reflects containing a copy of βℕ
 kind: transfer
 operator: one-point-compactification
 clauses:

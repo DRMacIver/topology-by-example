@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-  "input_sha256": "61644ee8358684ad77ada91025a92679d6fd208de467a847cb38120d85889909",
+  "input_sha256": "07d80fa6f33cec463d1e2fd0a1c13c4f027699cba58d3b83e30584a56a0005a4",
   "properties": [
     "connected",
     "path-connected",
@@ -4432,7 +4432,7 @@
     "classify": "TopologyByExample.Slices.PolishSpaces.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "2e455fbb6a8466271dc80b1bf76fde016fe18e4f9e4cbf7007dee848d258b988",
+    "CandidateCoverage.lean": "51cbd12779efbb4690a0d0cb4b3d99dc7e383d4c2ec4bdba27b837648d2eae51",
     "WitnessCore.lean": "c71933c6f6299eea6200c9f1da7549b8fd9d94c04a090df831307220ebf03dab",
     "WitnessShared00.lean": "4bbfa5ba072516492d99fdfd7b7b5a18562a2d4d582a275d5c6b1bdff21419fb",
     "WitnessShared01.lean": "6a78bf94a50916a9b6afda6e1790016bf011477d9bf36783109e66e7d4e5ef82",
@@ -4463,7 +4463,7 @@
   ],
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "920657a050be61adc30b4976c41a93635789271154008dc34fb06180a6e05f59"
+    "source_sha256": "86ee67f8dda6954065c72fc8037cfc31b311c74398243e2087d1a9e77a268a59"
   },
   "import_plan": {
     "format": 1,
@@ -4471,7 +4471,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "dba9069a9ab50b411358c608279e8d2a56b9ee7d19eddcfb25e67bf6fc5db009",
+        "body_sha256": "e9e12a6514abce0fe33ebb95783f2739cde1e79bf9343eea6af6b5ebf22fbd39",
         "imports": [
           {
             "kind": "public import",
