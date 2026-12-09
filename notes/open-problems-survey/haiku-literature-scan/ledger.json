@@ -2898,9 +2898,11 @@
    "confidence": "high",
    "direction": "proves_negation",
    "exploits": "The countably infinite discrete group ℤ condenses onto its one-point compactification. A compact Hausdorff group in bijection with ℤ is countable, so by Baire it has an isolated point; by homogeneity it is discrete, hence finite. Contradiction.",
+   "literature_answer": "Juhász, van Mill and Soukup, arXiv:2511.13850, Section 4.3 (read 2026-12-09): the compact case is answered negatively by the same cardinality argument (a discrete group of size aleph_omega); they also give counterexamples of every cardinality 2^kappa.",
    "literature_source": "Easy observation. The source (Arhangel'skii–Buzyakova, Better subtopologies, arXiv:2510.16254, Question 2.8) states the compact case with no extra hypotheses; I read it via WebFetch. Juhász–van Mill–Soukup, arXiv:2511.13850, give a stronger negative answer: locally compact groups of every cardinality 2^κ (abstract read).",
    "notes": "The Lean statement is faithful to Question 2.8's compact case, and that case has a trivial negative answer that the posers apparently missed. JvMS's 2^κ examples are the non-trivial version. The paracompact and Čech-complete variants of Q2.8 are not formalised here.",
    "proposed_fix": null,
+   "recorded_as": "literature_resolution",
    "siblings_with_same_defect": []
   },
   "claimed_answer": "no",
@@ -20264,9 +20266,11 @@
    "confidence": "medium",
    "direction": "proves_prop",
    "exploits": "Takes ℐ = the Fubini ideal Fin×Fin transported to ℕ by Nat.pair, and proves directly that a free ultrafilter is an ℐ-ultrafilter iff it is a P-point (partition pieces are sent to columns via k ↦ pair(c k, k)).",
+   "literature_answer": "Filipów, Kowitz and Kwela, arXiv:2308.12594, Theorem 2.4(1): P-points are exactly the Fin x Fin-ultrafilters.",
    "literature_source": "Known: Filipów–Kowitz–Kwela, Characterizing existence of certain ultrafilters, arXiv:2308.12594, state that P-points are exactly the Fin²-ultrafilters (ZFC). The Lean IsFamilyUltrafilter matches Flašková's definition as given in SPM Bulletin 22 (arXiv:0709.0420; F ranges over all maps ℕ → X). The question there is stated for families of subsets of ℕ with no further restriction (read via WebFetch).",
    "notes": "The Lean Prop is faithful to the SPM 22 wording, and the answer 'yes' follows from Fin×Fin. Flašková's own paper (Acta Univ. Carolinae 48 (2007)) seems to have studied restricted classes (F_σ ideals, P-ideals), so the interesting version of the question may be the restricted one. Consider re-cataloguing it as such and recording this as a literature resolution. Lean ℐ need not be hereditary or contain singletons, but Fin×Fin satisfies both anyway.",
    "proposed_fix": null,
+   "recorded_as": "literature_resolution",
    "siblings_with_same_defect": []
   },
   "claimed_answer": "yes",
@@ -22512,9 +22516,11 @@
    "confidence": "high",
    "direction": "proves_negation",
    "exploits": "Faithful encoding: a function on the Fortissimo space I ∪ {∞} (co-countable neighbourhoods of ∞) is continuous iff it equals f(∞) off a countable set, so C_p(I | X) is exactly {f : I → ℝ | ∃ c, {f ≠ c} countable} with the product topology. The proof adapts Stone's argument for non-normality of ℕ^{ω₁}: two disjoint closed sets of 'exceptional-fibre' functions whose neighbourhoods always meet in a function with countable co-support at 1.",
+   "literature_answer": "Osipov and Reznichenko, arXiv:2610.08206, Remark 6.9 with Example 6.8 (read 2026-12-09): Teng's question is answered negatively.",
    "literature_source": "arXiv:2610.08206 (2026), Remark 6.9 / Example 6.8, reportedly answers Teng's L41 negatively. That reading is from a summarising fetch only and was not checked by me. The Lean proof is an independent ZFC proof via Stone's argument.",
    "notes": "Genuine and non-trivial (a full Stone-type construction). A good candidate for a solutions.yaml literature_resolution entry after the coordinator checks the scratch proof against repository conventions.",
    "proposed_fix": null,
+   "recorded_as": "literature_resolution",
    "siblings_with_same_defect": []
   },
   "claimed_answer": "no",
@@ -25589,7 +25595,7 @@
   "sources": null,
   "summary": "No published answer to the question as posed was found. Lin-Zhang (arXiv 1512.08686v2, Question 5.2) is open in the text I could read; its wording is disjunctive (cs-network or cs*-network), and the Lean Prop asks only for the cs-network version. Neighbouring results: Liu, Lin and Ludwig (Tsukuba J. Math., 2008, 'Spaces with a s-point-discrete weak base') characterise spaces with a sigma-compact-finite weak base as weakly first countable spaces with a sigma-point-discrete cs-network, which is conditional on weak first countability. I read this only from a search snippet. The 2026 paper arXiv 2609.30317 answers a different problem of Zhou-Liu-Liu-Lin. The Lean Prop does not match the source question because of the dropped disjunct.</summary>\n<parameter name=\"sources\">[{\"reference\":\"Shou Lin, Jing Zhang, Some New Questions on Point-countable Covers and Sequence-covering Mappings (arXiv:1512.08686v2)\",\"url\":\"https://arxiv.org/abs/1512.08686\",\"read_level\":\"full_text\",\"claim\":\"Read the arXiv HTML version: Question 5.2 asks whether every space with a sigma-point-discrete cs-network has a sigma-compact-finite cs-network or a sigma-compact-finite cs*-network. It is cited as Question 4.1.19 of the book, and the text gives no status note saying it is answered. Section 5 is not listed among the answered questions. The abstract says some of the 37 questions have been answered.\"},{\"reference\":\"Chuan Liu, Shou Lin, Lewis D. Ludwig (2008), Spaces with a s-point-discrete weak base, Tsukuba J [truncated]",
   "tier": "C",
-  "title": "From sigma-point-discrete cs-network to sigma-compact-finite cs-network"
+  "title": "From sigma-point-discrete cs-network to sigma-compact-finite cs- or cs*-network"
  },
  {
   "claimed_answer": "yes",

@@ -24,9 +24,11 @@ discrete naturals adapts: the natural-valued functions whose fibres other than t
 construction of a common point of any two of their neighbourhoods produces a function equal to
 `1` off a countable set, which lies in the subspace.
 
-This answers negatively Teng's question L41 in Pearl's list of problems from *Topology
-Proceedings*, catalogued as `TBE-OP-3877`,
-`TopologyByExample.OpenProblems.PearlTopologyProceedings1.PearlL41FortissimoRestrictionCpNormal`.
+Teng's question L41 in Pearl's list of problems from *Topology Proceedings*, catalogued as
+`TBE-OP-3877`,
+`TopologyByExample.OpenProblems.PearlTopologyProceedings1.PearlL41FortissimoRestrictionCpNormal`,
+was answered negatively by Osipov and Reznichenko (Remark 6.9, with Example 6.8, of the paper
+cited below); this file formalises a proof, by the adaptation of Stone's argument above.
 
 ## Main results
 
@@ -34,6 +36,11 @@ Proceedings*, catalogued as `TBE-OP-3877`,
   index set the space of countably constant real functions is not normal.
 * `TopologyByExample.OpenProblems.Solutions.not_pearlL41FortissimoRestrictionCpNormal`: the
   catalogued statement is false.
+
+## References
+
+* A. V. Osipov and E. Reznichenko, *Lindelöf-type properties of spaces of Baire-one functions*,
+  arXiv:2610.08206, Example 6.8 and Remark 6.9.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

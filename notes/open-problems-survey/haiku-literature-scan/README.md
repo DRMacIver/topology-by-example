@@ -74,13 +74,13 @@ Formalisation was also attempted for 30 problems of this sample (those listed wi
 
 Verified: type-checks, no `sorry`, standard axioms only, direction confirmed. "P" means the Lean statement itself is proved; "not P" means its negation is proved.
 
-An independent Opus audit (2026-12-08) classified the 19 proofs: 15 exploit a defect in the Lean statement (`statement_defect`), so they say nothing about the mathematical problem; 3 are genuine resolutions of a faithfully stated question (TBE-OP-0466, TBE-OP-3427, TBE-OP-3877); and 1 (`TBE-OP-4857`) refutes a faithfully formalised conjecture mined by this project, not a question from the literature. The `audit` field of each record gives what the proof exploits and a proposed fix. Where the audit cites literature it read only at abstract or summary level (TBE-OP-1670, TBE-OP-3600, TBE-OP-3693, TBE-OP-3877), the citation is unverified (`citation_verified_by_auditor: false`).
+An independent Opus audit (2026-12-08) classified the 19 proofs: 15 exploit a defect in the Lean statement (`statement_defect`), so they say nothing about the mathematical problem; 3 prove or refute a faithfully stated question from the literature (TBE-OP-0466, TBE-OP-3427, TBE-OP-3877); and 1 (`TBE-OP-4857`) refutes a faithfully formalised conjecture mined by this project, not a question from the literature. A later literature check (2026-12-09) found that all 3 questions classed `genuine_resolution` had already been answered in the literature: `TBE-OP-0466` by Juhász, van Mill and Soukup (arXiv:2511.13850, Section 4.3), `TBE-OP-3427` by Filipów, Kowitz and Kwela (arXiv:2308.12594, Theorem 2.4(1)), and `TBE-OP-3877` by Osipov and Reznichenko (arXiv:2610.08206, Remark 6.9). These proofs formalise known answers, and their `audit` records carry a `literature_answer` field. The `audit` field of each record gives what the proof exploits and a proposed fix. Where the audit cites literature it read only at abstract or summary level (TBE-OP-1670, TBE-OP-3600, TBE-OP-3693, TBE-OP-3877), the citation is unverified by the auditor (`citation_verified_by_auditor: false`); the `TBE-OP-3877` citation was read in full text by the later check.
 
 | id | direction | audit classification | note |
 |---|---|---|---|
 | `TBE-OP-0250` | not P | statement_defect |  |
 | `TBE-OP-0279` | not P | statement_defect |  |
-| `TBE-OP-0466` | not P | genuine_resolution |  |
+| `TBE-OP-0466` | not P | genuine_resolution | formalises an answer already in the literature |
 | `TBE-OP-0768` | P | statement_defect |  |
 | `TBE-OP-1048` | P | statement_defect |  |
 | `TBE-OP-1670` | not P | statement_defect |  |
@@ -90,15 +90,15 @@ An independent Opus audit (2026-12-08) classified the 19 proofs: 15 exploit a de
 | `TBE-OP-3032` | P | statement_defect |  |
 | `TBE-OP-3054` | P | statement_defect |  |
 | `TBE-OP-3391` | not P | statement_defect |  |
-| `TBE-OP-3427` | P | genuine_resolution |  |
+| `TBE-OP-3427` | P | genuine_resolution | formalises an answer already in the literature |
 | `TBE-OP-3600` | P | statement_defect | agent self-report differs: outcome finding_looks_wrong, direction proves_prop |
 | `TBE-OP-3693` | not P | statement_defect | agent self-report differs: outcome finding_looks_wrong, direction proves_negation |
-| `TBE-OP-3877` | not P | genuine_resolution |  |
+| `TBE-OP-3877` | not P | genuine_resolution | formalises an answer already in the literature |
 | `TBE-OP-4130` | P | statement_defect |  |
 | `TBE-OP-4340` | P | statement_defect | agent self-report differs: outcome finding_looks_wrong, direction proves_prop |
 | `TBE-OP-4857` | not P | faithful_but_trivial_problem | earlier sample (extra ledger record) |
 
-Follow-up in the repository (2026-12-08). The four proofs that settle a faithfully stated question (`TBE-OP-0466`, `TBE-OP-3427`, `TBE-OP-3877`, `TBE-OP-4857`) were cleaned up into `lean/TopologyByExample/OpenProblems/Solutions/` and recorded in `data/open-problems/solutions.yaml`. Where the fix was clear, the defective Lean statements were corrected (`TBE-OP-0250`, `1048`, `1670`, `2844`, `3009`, `3032`, `3391`, `3600`, `3693`, `4130`, and `TBE-OP-3757` from the earlier sample); the old proofs no longer apply to them. The others (`TBE-OP-0279`, `0768`, `1761`, `3054`, `4340`, and `TBE-OP-4110` from the earlier sample) carry a dated note in their catalogue `status_notes` and still need correcting against the source.
+Follow-up in the repository (2026-12-08). The four proofs of faithfully stated problems were cleaned up into `lean/TopologyByExample/OpenProblems/Solutions/` and recorded in `data/open-problems/solutions.yaml`: three (`TBE-OP-0466`, `TBE-OP-3427`, `TBE-OP-3877`) formalise answers already in the literature (cited above) and are recorded as `literature_resolution`; the fourth (`TBE-OP-4857`) refutes a conjecture mined by this project, not a question from the literature. Where the fix was clear, the defective Lean statements were corrected (`TBE-OP-0250`, `1048`, `1670`, `2844`, `3009`, `3032`, `3391`, `3600`, `3693`, `4130`, and `TBE-OP-3757` from the earlier sample); the old proofs no longer apply to them. The others (`TBE-OP-0279`, `0768`, `1761`, `3054`, `4340`, and `TBE-OP-4110` from the earlier sample) carry a dated note in their catalogue `status_notes` and still need correcting against the source.
 
 ## For a follow-on agent
 

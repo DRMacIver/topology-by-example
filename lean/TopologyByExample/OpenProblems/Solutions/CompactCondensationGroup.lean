@@ -21,15 +21,23 @@ Hausdorff group: such a group would be countable, so by the Baire category theor
 points, and then by homogeneity every point, would be isolated; a compact discrete group is
 finite, while the integers are infinite.
 
-This answers negatively the compact case of a question of Arhangel'skii and Buzyakova,
-`TBE-OP-0466` of the open-problems catalogue,
-`TopologyByExample.OpenProblems.QagtPartQ3.ArhangelskiiBuzyakovaGroupOntoCompactOntoCompactGroup`.
+The compact case of a question of Arhangel'skii and Buzyakova, `TBE-OP-0466` of the
+open-problems catalogue,
+`TopologyByExample.OpenProblems.QagtPartQ3.ArhangelskiiBuzyakovaGroupOntoCompactOntoCompactGroup`,
+was answered negatively by Juhász, van Mill and Soukup (Section 4.3 of the paper cited below) by
+this cardinality argument, with a discrete group of size `ℵ_ω`. They remark that the intended
+question presumably concerned groups of suitable cardinality, and for those too they give
+counterexamples, of every cardinality `2^κ`. This file formalises the argument with `ℤ`.
 
 ## Main results
 
 * `finite_of_countable_compactGroup`: a countable compact Hausdorff group is finite.
 * `not_arhangelskiiBuzyakovaGroupOntoCompactOntoCompactGroup`: the catalogued statement is
   false.
+
+## References
+
+* I. Juhász, J. van Mill and L. Soukup, arXiv:2511.13850, Section 4.3.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

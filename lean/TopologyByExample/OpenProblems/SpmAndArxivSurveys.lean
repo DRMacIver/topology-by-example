@@ -1076,11 +1076,12 @@ def SpmVanDerWaerdenUltrafiltersProductClosed : Prop :=
     IsUltrafilterTensorProd u v w e →
     IsFamilyUltrafilter {A | IsVanDerWaerdenIdealSet A} w
 
-/-- Existence of a family `ℐ ⊆ P(ℕ)` whose `ℐ`-ultrafilters are precisely the P-points
-[spm-bulletin-22, Section 2]. -/
+/-- Existence of a family `ℐ ⊆ P(ℕ)`, containing all singletons and closed under subsets, whose
+`ℐ`-ultrafilters are precisely the P-points [spm-bulletin-22, Section 2]. -/
 def SpmIdealCharacterizingPPoints : Prop :=
-  ∃ ℐ : Set (Set ℕ), ∀ u : Ultrafilter ℕ,
-    IsFreeUltrafilter u → (IsFamilyUltrafilter ℐ u ↔ IsPPointUltrafilter u)
+  ∃ ℐ : Set (Set ℕ), (∀ n : ℕ, {n} ∈ ℐ) ∧ (∀ A ∈ ℐ, ∀ B ⊆ A, B ∈ ℐ) ∧
+    ∀ u : Ultrafilter ℕ,
+      IsFreeUltrafilter u → (IsFamilyUltrafilter ℐ u ↔ IsPPointUltrafilter u)
 
 /-- Sakai's problem: for `X ⊆ ℝ`, whether the Pytkeev property of `C_p(X)` implies that
 `C_p(X)` is Fréchet–Urysohn [spm-bulletin-23, Section 3]. -/

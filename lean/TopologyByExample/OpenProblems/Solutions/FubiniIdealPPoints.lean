@@ -25,7 +25,8 @@ catalogued as `TBE-OP-3427`,
 
 ## Main results
 
-* `TopologyByExample.OpenProblems.Solutions.fubiniIdeal`: the ideal `Fin × Fin` on `ℕ`.
+* `TopologyByExample.OpenProblems.Solutions.fubiniIdeal`: the ideal `Fin × Fin` on `ℕ`; it
+  contains every singleton and is closed under subsets, as the question requires.
 * `TopologyByExample.OpenProblems.Solutions.isFamilyUltrafilter_fubiniIdeal_iff`: a free
   ultrafilter is a `Fin × Fin`-ultrafilter if and only if it is a P-point.
 * `TopologyByExample.OpenProblems.Solutions.spmIdealCharacterizingPPoints`: the catalogued
@@ -119,9 +120,21 @@ theorem isFamilyUltrafilter_fubiniIdeal_iff {u : Ultrafilter ℕ} :
     IsFamilyUltrafilter fubiniIdeal u ↔ IsPPointUltrafilter u :=
   ⟨isPPointUltrafilter_of_isFamilyUltrafilter, isFamilyUltrafilter_of_isPPointUltrafilter⟩
 
-/-- `TBE-OP-3427` holds: the ideal `Fin × Fin` is a family whose ultrafilters are exactly the
-P-points. -/
+/-- Every singleton belongs to `Fin × Fin`. -/
+theorem singleton_mem_fubiniIdeal (k : ℕ) : {k} ∈ fubiniIdeal :=
+  Eventually.of_forall fun n ↦ (Set.finite_singleton (Nat.unpair k).2).subset fun m hm ↦ by
+    have hm : Nat.pair n m = k := hm
+    simp [← hm]
+
+/-- `Fin × Fin` is closed under subsets. -/
+theorem mem_fubiniIdeal_of_subset {A B : Set ℕ} (hA : A ∈ fubiniIdeal) (hBA : B ⊆ A) :
+    B ∈ fubiniIdeal :=
+  Eventually.mono hA fun _ hn ↦ hn.subset fun _ hm ↦ hBA hm
+
+/-- `TBE-OP-3427` holds: the ideal `Fin × Fin` contains all singletons, is closed under subsets,
+and its ultrafilters are exactly the P-points. -/
 theorem spmIdealCharacterizingPPoints : SpmIdealCharacterizingPPoints :=
-  ⟨fubiniIdeal, fun _ _ ↦ isFamilyUltrafilter_fubiniIdeal_iff⟩
+  ⟨fubiniIdeal, singleton_mem_fubiniIdeal, fun _ hA _ hBA ↦ mem_fubiniIdeal_of_subset hA hBA,
+    fun _ _ ↦ isFamilyUltrafilter_fubiniIdeal_iff⟩
 
 end TopologyByExample.OpenProblems.Solutions

@@ -50,14 +50,14 @@ solutions:
     pr_url: "https://github.com/DRMacIver/topology-by-example/pull/1"
     notes: "Proved in ZFC via Fodor's pressing-down lemma that disjoint closed subsets of the countable power of the Franklin–Rajagopalan space have disjoint closures in the countable power of its one-point compactification."
   - problem_id: TBE-OP-0466
-    resolution: disproved
+    resolution: literature_resolution
     date: "2026-12-08"
     contributor: "David R. MacIver"
     github: "DRMacIver"
     agent: "Claude Code"
     model: "Claude Haiku 5.5 (proof) / Claude Opus 5.5 (library clean-up)"
     lean_declaration: "TopologyByExample.OpenProblems.Solutions.not_arhangelskiiBuzyakovaGroupOntoCompactOntoCompactGroup"
-    notes: "An easy observation: the discrete group of integers condenses onto its one-point compactification, but a countable compact Hausdorff group is finite (Baire category and homogeneity), so it condenses onto no compact Hausdorff group. Juhász, van Mill and Soukup (arXiv:2511.13850) give locally compact groups of every cardinality 2^κ condensing onto a compact space but not onto a compact group, and say they answer questions of Arhangel'skii and Buzyakova; only their abstract was checked."
+    notes: "Juhász, van Mill and Soukup (arXiv:2511.13850, Section 4.3; read 2026-12-09) answer the compact case negatively by a cardinality argument, with a discrete group of size ℵ_ω, and remark that the intended question presumably concerned groups of suitable cardinality, for which they also give counterexamples. This file formalises the argument with ℤ: the discrete group of integers condenses onto its one-point compactification, but a countable compact Hausdorff group is finite (Baire category and homogeneity), so it condenses onto no compact Hausdorff group."
   - problem_id: TBE-OP-3427
     resolution: literature_resolution
     date: "2026-12-08"
@@ -68,14 +68,14 @@ solutions:
     lean_declaration: "TopologyByExample.OpenProblems.Solutions.spmIdealCharacterizingPPoints"
     notes: "The ideal Fin × Fin, transported to ℕ by Nat.pair, works: a free ultrafilter is a Fin × Fin-ultrafilter if and only if it is a P-point. This is known; Filipów, Kowitz and Kwela (arXiv:2308.12594, Theorem 2.4(1)) record it with a reference."
   - problem_id: TBE-OP-3877
-    resolution: disproved
+    resolution: literature_resolution
     date: "2026-12-08"
     contributor: "David R. MacIver"
     github: "DRMacIver"
     agent: "Claude Code"
     model: "Claude Haiku 5.5 (proof) / Claude Opus 5.5 (library clean-up)"
     lean_declaration: "TopologyByExample.OpenProblems.Solutions.not_pearlL41FortissimoRestrictionCpNormal"
-    notes: "C_p(I | X) for the Fortissimo space on an uncountable set I is the space of real functions on I constant off a countable set; Stone's non-normality argument for uncountable powers of the discrete naturals adapts to show it is not normal. A literature answer to Teng's question may exist (an automated search pointed to arXiv:2610.08206) but has not been checked."
+    notes: "Answered negatively by Osipov and Reznichenko (arXiv:2610.08206, Remark 6.9 with Example 6.8, the example attributed there to Uspenskii's dissertation; checked in full text on 2026-12-09). C_p(I | X) for the Fortissimo space on an uncountable set I is the space of real functions on I constant off a countable set; the Lean file formalises a proof that it is not normal by an adaptation of Stone's non-normality argument for uncountable powers of the discrete naturals."
   - problem_id: TBE-OP-4857
     resolution: disproved
     date: "2026-12-08"
