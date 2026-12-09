@@ -90,6 +90,7 @@ public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphInvariance
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
@@ -241,6 +242,9 @@ assert_decl ZeroDimensionalSpace "abbrev" Mathlib.Topology.InductiveDimension.Cl
 
 /-! ## Properties: each `lean` expression is a `Prop` about a space `X` -/
 
+-- abelian-homeomorphism-group
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.AbelianHomeomorphismGroup X
 -- admits-topological-group-structure
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.AdmitsTopologicalGroupStructure X
@@ -292,6 +296,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- compact-open-basis
 example (X : Type u) [TopologicalSpace X] : Prop :=
     PrespectralSpace X
+-- compact-open-homeo-group
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.CompactOpenHomeoGroup X
 -- compact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     CompactSpace X
@@ -334,6 +341,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- countable-extent
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)
+-- countable-homeomorphism-group
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.CountableHomeomorphismGroup X
 -- countable-tightness
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.CountablyTightSpace X
@@ -379,9 +389,15 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- finite-dimensional
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.FiniteDimensionalSpace X
+-- finite-homeomorphism-group
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.FiniteHomeomorphismGroup X
 -- finite
 example (X : Type u) [TopologicalSpace X] : Prop :=
     Finite X
+-- finitely-many-orbits
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.FinitelyManyOrbitsSpace X
 -- first-countable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     FirstCountableTopology X
@@ -427,6 +443,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- hereditarily-separable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.HereditarilySeparableSpace X
+-- homeomorphism-fixed-point-property
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.HomeomorphismFixedPointProperty X
 -- homogeneous
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.HomogeneousSpace X
@@ -481,6 +500,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- omega-bounded
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ∀ s : Set X, s.Countable → IsCompact (closure s)
+-- open-orbits
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.OpenOrbitsSpace X
 -- p-space
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.PSpace X
@@ -553,9 +575,15 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- sober
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.SoberSpace X
+-- strongly-2-homogeneous
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.StronglyTwoHomogeneousSpace X
 -- strongly-connected
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.StronglyConnectedSpace X
+-- strongly-locally-homogeneous
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.StronglyLocallyHomogeneousSpace X
 -- submetrizable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.SubmetrizableSpace X
@@ -574,6 +602,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- t2
 example (X : Type u) [TopologicalSpace X] : Prop :=
     T2Space X
+-- torsion-homeomorphism-group
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.TorsionHomeomorphismGroup X
 -- totally-disconnected
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TotallyDisconnectedSpace X
@@ -589,6 +620,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- unique-sequential-limits
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.UniqueSequentialLimitsSpace X
+-- uniquely-homogeneous
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.UniquelyHomogeneousSpace X
 -- urysohn
 example (X : Type u) [TopologicalSpace X] : Prop :=
     T25Space X
@@ -610,6 +644,10 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 
 /-! ## Properties invariant under homeomorphism: `X ≃ₜ Y → (P X ↔ P Y)` -/
 
+-- abelian-homeomorphism-group
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.AbelianHomeomorphismGroup X) ↔ (TopologyByExample.AbelianHomeomorphismGroup Y) :=
+    TopologyByExample.Homeomorph.abelianHomeomorphismGroup_iff e
 -- admits-topological-group-structure
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.AdmitsTopologicalGroupStructure X) ↔ (TopologyByExample.AdmitsTopologicalGroupStructure Y) :=
@@ -678,6 +716,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (PrespectralSpace X) ↔ (PrespectralSpace Y) :=
     TopologyByExample.Homeomorph.prespectralSpace_iff e
+-- compact-open-homeo-group
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.CompactOpenHomeoGroup X) ↔ (TopologyByExample.CompactOpenHomeoGroup Y) :=
+    TopologyByExample.Homeomorph.compactOpenHomeoGroup_iff e
 -- compact
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (CompactSpace X) ↔ (CompactSpace Y) :=
@@ -734,6 +776,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) ↔ (∀ s : Set Y, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.Homeomorph.countableExtent_iff e
+-- countable-homeomorphism-group
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.CountableHomeomorphismGroup X) ↔ (TopologyByExample.CountableHomeomorphismGroup Y) :=
+    TopologyByExample.Homeomorph.countableHomeomorphismGroup_iff e
 -- countable-tightness
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.CountablyTightSpace X) ↔ (TopologyByExample.CountablyTightSpace Y) :=
@@ -794,10 +840,18 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.FiniteDimensionalSpace X) ↔ (TopologyByExample.FiniteDimensionalSpace Y) :=
     TopologyByExample.Homeomorph.finiteDimensionalSpace_iff e
+-- finite-homeomorphism-group
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.FiniteHomeomorphismGroup X) ↔ (TopologyByExample.FiniteHomeomorphismGroup Y) :=
+    TopologyByExample.Homeomorph.finiteHomeomorphismGroup_iff e
 -- finite
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (Finite X) ↔ (Finite Y) :=
     TopologyByExample.Homeomorph.finite_iff e
+-- finitely-many-orbits
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.FinitelyManyOrbitsSpace X) ↔ (TopologyByExample.FinitelyManyOrbitsSpace Y) :=
+    TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff e
 -- first-countable
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (FirstCountableTopology X) ↔ (FirstCountableTopology Y) :=
@@ -858,6 +912,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.HereditarilySeparableSpace X) ↔ (TopologyByExample.HereditarilySeparableSpace Y) :=
     TopologyByExample.Homeomorph.hereditarilySeparableSpace_iff e
+-- homeomorphism-fixed-point-property
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.HomeomorphismFixedPointProperty X) ↔ (TopologyByExample.HomeomorphismFixedPointProperty Y) :=
+    TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff e
 -- homogeneous
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.HomogeneousSpace X) ↔ (TopologyByExample.HomogeneousSpace Y) :=
@@ -930,6 +988,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (∀ s : Set X, s.Countable → IsCompact (closure s)) ↔ (∀ s : Set Y, s.Countable → IsCompact (closure s)) :=
     TopologyByExample.Homeomorph.omegaBounded_iff e
+-- open-orbits
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.OpenOrbitsSpace X) ↔ (TopologyByExample.OpenOrbitsSpace Y) :=
+    TopologyByExample.Homeomorph.openOrbitsSpace_iff e
 -- p-space
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.PSpace X) ↔ (TopologyByExample.PSpace Y) :=
@@ -1026,10 +1088,18 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.SoberSpace X) ↔ (TopologyByExample.SoberSpace Y) :=
     TopologyByExample.Homeomorph.soberSpace_iff e
+-- strongly-2-homogeneous
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.StronglyTwoHomogeneousSpace X) ↔ (TopologyByExample.StronglyTwoHomogeneousSpace Y) :=
+    TopologyByExample.Homeomorph.stronglyTwoHomogeneousSpace_iff e
 -- strongly-connected
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.StronglyConnectedSpace X) ↔ (TopologyByExample.StronglyConnectedSpace Y) :=
     TopologyByExample.Homeomorph.stronglyConnectedSpace_iff e
+-- strongly-locally-homogeneous
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.StronglyLocallyHomogeneousSpace X) ↔ (TopologyByExample.StronglyLocallyHomogeneousSpace Y) :=
+    TopologyByExample.Homeomorph.stronglyLocallyHomogeneousSpace_iff e
 -- submetrizable
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.SubmetrizableSpace X) ↔ (TopologyByExample.SubmetrizableSpace Y) :=
@@ -1054,6 +1124,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (T2Space X) ↔ (T2Space Y) :=
     TopologyByExample.Homeomorph.t2Space_iff e
+-- torsion-homeomorphism-group
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.TorsionHomeomorphismGroup X) ↔ (TopologyByExample.TorsionHomeomorphismGroup Y) :=
+    TopologyByExample.Homeomorph.torsionHomeomorphismGroup_iff e
 -- totally-disconnected
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TotallyDisconnectedSpace X) ↔ (TotallyDisconnectedSpace Y) :=
@@ -1074,6 +1148,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.UniqueSequentialLimitsSpace X) ↔ (TopologyByExample.UniqueSequentialLimitsSpace Y) :=
     TopologyByExample.Homeomorph.uniqueSequentialLimitsSpace_iff e
+-- uniquely-homogeneous
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.UniquelyHomogeneousSpace X) ↔ (TopologyByExample.UniquelyHomogeneousSpace Y) :=
+    TopologyByExample.Homeomorph.uniquelyHomogeneousSpace_iff e
 -- urysohn
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (T25Space X) ↔ (T25Space Y) :=

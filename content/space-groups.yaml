@@ -6,7 +6,8 @@
 # spaces: [<space or family id>, ...]}. See content/README.md, "Space groups".
 - id: finite
   name: Finite spaces
-  spaces: [empty-space, one-point-space, sierpinski-space, sierpinski-square, point-plus-sierpinski,
+  spaces: [empty-space, one-point-space, three-point-discrete, sierpinski-space, sierpinski-square,
+           sierpinski-cube, four-point-crown, point-plus-sierpinski,
            point-plus-indiscrete-pair, two-indiscrete-pairs, indiscrete-pair-closed-extension,
            indiscrete-pair-open-extension, pseudocircle]
 - id: euclidean
@@ -34,7 +35,7 @@
            lexicographic-square, lexicographic-hilbert-cube, lexicographic-integer-omega-one, double-arrow, strong-parallel-line, omega-one-times-successor,
            omega-one-power, finite-support-ordinal-power, omega-one-closed-extension, omega-one-power-closed-extension,
            cone-lexicographic-square, left-ray-omega-one, cofinite-left-ray-omega-one, cofinite-right-ray-omega-one-plus-one,
-           right-order-topologies, closed-ray-topologies, right-order-reals-times-discrete-reals,
+           right-order-topologies, right-order-integers, closed-ray-topologies, right-order-reals-times-discrete-reals,
            nested-interval, nested-interval-continuum, poset-two-zeros, suslin-line]
 - id: planks
   name: Planks
@@ -90,7 +91,8 @@
   name: Plane continua and related spaces
   spaces: [comb-space, topologists-sine-curve, closed-topologists-sine-curve,
            extended-topologists-sine-curve, warsaw-circle, infinite-broom, closed-infinite-broom,
-           hawaiian-earring, wazewski-universal-dendrite, pseudo-arc, arcless-hereditarily-decomposable-continuum,
+           hawaiian-earring, wazewski-universal-dendrite, two-rigid-dendrites, three-rigid-dendrites,
+           two-open-rigid-dendrites, three-open-rigid-dendrites, pseudo-arc, arcless-hereditarily-decomposable-continuum,
            bucket-handle, dyadic-solenoid, knaster-kuratowski-fan, attached-dispersion-fan, punctured-knaster-kuratowski-fan, nested-rectangles,
            nested-angles, infinite-cage, wheel-detached-spokes, integer-broom, bernstein-connected-set]
 - id: counterexamples

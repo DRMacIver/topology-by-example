@@ -1,0 +1,52 @@
+% Auto-generated implication Hasse diagrams for homeomorphism group properties
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.85cm and 1.10cm,
+  prop/.style={draw=linknavy!65, fill=boxbg, rounded corners=2pt, inner sep=3.2pt, font=\scriptsize\sffamily, align=center},
+  arr/.style={-{Stealth[length=2.1mm]}, thick, linknavy!80}
+]
+  % Row 1: Group size & algebra
+  \node[prop] (rig) {$\mathrm{Rig}$};
+  \node[prop, right=of rig] (finh) {$\mathrm{FinH}$};
+  \node[prop, right=of finh] (cnth) {$\mathrm{CntH}$};
+  \node[prop, above=0.75cm of finh] (abh) {$\mathrm{AbH}$};
+  \node[prop, below=0.75cm of finh] (torh) {$\mathrm{TorH}$};
+  \node[prop, right=of cnth] (cogrp) {$\mathrm{COGrp}$};
+  % Row 2: Transitivity & orbits
+  \node[prop, below=1.65cm of rig] (uhom) {$\mathrm{UHom}$};
+  \node[prop, right=of uhom] (twohom) {$\mathrm{2Hom}$};
+  \node[prop, right=of twohom] (bih) {$\mathrm{BiH}$};
+  \node[prop, right=of bih] (hom) {$\mathrm{Hom}$};
+  \node[prop, right=of hom] (fino) {$\mathrm{FinO}$};
+  \node[prop, above=0.75cm of bih] (grp) {$\mathrm{Grp}$};
+  \node[prop, below=0.75cm of hom] (opo) {$\mathrm{OpO}$};
+  \node[prop, left=of opo] (slh) {$\mathrm{SLH}$};
+  % Row 3: Context
+  \node[prop, below=1.65cm of uhom] (fin) {$\mathrm{Fin}$};
+  \node[prop, right=of fin] (cmp) {$\mathrm{Cmp}$};
+  \node[prop, right=of cmp] (disc) {$\mathrm{Disc}$};
+  \node[prop, right=of disc] (met) {$\mathrm{Met}$};
+  \node[prop, right=of met] (t2) {$T_2$};
+  \node[prop, right=of t2] (t1) {$T_1$};
+  \draw[arr] (rig) -- (finh);
+  \draw[arr] (finh) -- (cnth);
+  \draw[arr] (rig) -- (abh);
+  \draw[arr] (finh) -- (torh);
+  \draw[arr] (fin) -- (cmp);
+  \draw[arr] (disc) -- (met);
+  \draw[arr] (met) -- (t2);
+  \draw[arr] (t2) -- (t1);
+  \draw[arr] (twohom) -- (bih);
+  \draw[arr] (grp) -- (bih);
+  \draw[arr] (bih) -- (hom);
+  \draw[arr] (uhom) to[bend right=18] (hom);
+  \draw[arr] (hom) -- (fino);
+  \draw[arr] (hom) -- (opo);
+  \draw[arr] (slh) -- (opo);
+  \draw[arr] (fin) to[bend left=22] (finh);
+  \draw[arr] (fin) to[bend right=15] (fino);
+\end{tikzpicture}
+\caption{Selected principal implications among the algebraic, transitivity, orbit, and standard topological properties under the ambient $T_0$ hypothesis (conditional implications such as $\mathrm{Cmp} \land T_2 \Rightarrow \mathrm{COGrp}$ and $\mathrm{SLH} \land \mathrm{C} \Rightarrow \mathrm{Hom}$ are discussed in \Cref{chap:exclusions}).}
+\label{fig:homeo-hasse}
+\end{figure}

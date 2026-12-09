@@ -114,6 +114,8 @@ public import TopologyByExample.Theorems.HalfDiscArcs
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
@@ -1673,6 +1675,12 @@ example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : �
 example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top : NoMaxOrder X] [h_nontrivial : Nontrivial X] :
     WeaklyLocallyCompactSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.weaklyLocallyCompactSpace
+-- right-order-naturals: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace (Topology.WithUpper ℕ)) :=
+    TopologyByExample.HomeoGroups.rightOrderNat_not_cdh
+-- right-order-naturals: rigid = true
+example : TopologyByExample.RigidSpace (Topology.WithUpper ℕ) :=
+    TopologyByExample.HomeoGroups.rightOrderNat_rigid
 -- right-order-omega-one
 noncomputable example : TopologicalSpace (Topology.WithUpper TopologyByExample.OmegaOne) := inferInstance
 -- member right-order-omega-one of right-order-topologies: hypothesis has-bot, no-top, countable-bounded, countable-cofinal-below; witness X := TopologyByExample.OmegaOne
@@ -1897,15 +1905,33 @@ example (X : Type u) [LinearOrder X] [h_no_bot : NoMinOrder X] [h_no_top : NoMax
 -- right-order-reals: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace (Topology.WithUpper ℝ) :=
     TopologyByExample.RightRayArcs.arc
+-- right-order-reals: bihomogeneous = false
+example : ¬(TopologyByExample.BihomogeneousSpace (Topology.WithUpper ℝ)) :=
+    TopologyByExample.HomeoGroups.rightOrderReal_not_bihomogeneous
 -- right-order-reals: cardinality-c = true
 example : Cardinal.mk (Topology.WithUpper ℝ) = Cardinal.continuum :=
     Cardinal.mk_real
+-- right-order-reals: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup (Topology.WithUpper ℝ)) :=
+    TopologyByExample.HomeoGroups.rightOrderReal_not_compactOpenHomeoGroup
+-- right-order-reals: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace (Topology.WithUpper ℝ)) :=
+    TopologyByExample.HomeoGroups.rightOrderReal_not_cdh
 -- right-order-reals: countable = false
 example : ¬(Countable (Topology.WithUpper ℝ)) :=
     TopologyByExample.CardinalitySpaceCoverage.rightOrderReals_not_countable
+-- right-order-reals: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Topology.WithUpper ℝ)) :=
+    TopologyByExample.HomeoGroups.rightOrderReal_not_hfpp
 -- right-order-reals: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpper ℝ) :=
     TopologyByExample.RightRayArcs.local_arc
+-- right-order-reals: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace (Topology.WithUpper ℝ) :=
+    TopologyByExample.HomeoGroups.rightOrderReal_slh
+-- right-order-reals: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup (Topology.WithUpper ℝ)) :=
+    TopologyByExample.HomeoGroups.rightOrderReal_not_torsion
 -- right-order-reverse-naturals
 noncomputable example : TopologicalSpace (Topology.WithUpper ℕᵒᵈ) := inferInstance
 -- member right-order-reverse-naturals of right-order-topologies: hypothesis countable, no-bot, reverse-well-ordered, nontrivial; witness X := ℕᵒᵈ
@@ -1964,6 +1990,9 @@ example (X : Type u) [LinearOrder X] [h_countable : Countable X] [h_no_bot : NoM
 example (X : Type u) [LinearOrder X] [h_countable : Countable X] [h_no_bot : NoMinOrder X] [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
     WeaklyLocallyCompactSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.weaklyLocallyCompactSpace
+-- right-order-reverse-naturals: rigid = true
+example : TopologyByExample.RigidSpace (Topology.WithUpper ℕᵒᵈ) :=
+    TopologyByExample.HomeoGroups.rightOrderRevNat_rigid
 -- right-order-reverse-well-ordered
 noncomputable example : TopologicalSpace (Topology.WithUpper (Fin 3)) := inferInstance
 -- member right-order-reverse-well-ordered of right-order-topologies: hypothesis countable, has-bot, reverse-well-ordered, nontrivial; witness X := Fin 3

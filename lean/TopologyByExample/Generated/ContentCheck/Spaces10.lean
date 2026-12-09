@@ -116,6 +116,8 @@ public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HarmonicSequenceIllustrations
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
@@ -1457,6 +1459,15 @@ example : Nonempty TopologyByExample.RadialPlane :=
     inferInstance
 -- rationals
 noncomputable example : TopologicalSpace ℚ := inferInstance
+-- rationals: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure ℚ :=
+    TopologyByExample.HomeoGroups.rat_admitsGroup
+-- rationals: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup ℚ) :=
+    TopologyByExample.HomeoGroups.rat_not_compactOpenHomeoGroup
+-- rationals: countable-homeomorphism-group = false
+example : ¬(TopologyByExample.CountableHomeomorphismGroup ℚ) :=
+    TopologyByExample.HomeoGroups.rat_not_countableHomeo
 -- rationals: countable = true
 example : Countable ℚ :=
     inferInstance
@@ -1466,6 +1477,15 @@ example : ¬(TopologyByExample.HasIsolatedPoint ℚ) :=
 -- rationals: metrizable = true
 example : TopologicalSpace.MetrizableSpace ℚ :=
     inferInstance
+-- rationals: strongly-2-homogeneous = true
+example : TopologyByExample.StronglyTwoHomogeneousSpace ℚ :=
+    TopologyByExample.HomeoGroups.rat_stronglyTwoHomogeneous
+-- rationals: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace ℚ :=
+    TopologyByExample.HomeoGroups.rat_slh
+-- rationals: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup ℚ) :=
+    TopologyByExample.HomeoGroups.rat_not_torsion
 -- rationals: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace ℚ) :=
     TopologyByExample.Rationals.not_weaklyLocallyCompactSpace

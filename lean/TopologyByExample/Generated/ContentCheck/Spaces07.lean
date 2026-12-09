@@ -37,6 +37,7 @@ public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
+public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.HyperbolicRegion
 public import TopologyByExample.Spaces.HyperbolicRegionProperties
 public import TopologyByExample.Spaces.IndiscretePair
@@ -73,6 +74,7 @@ public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.ReverseNatExtensionCantor
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.ScottArensBernsteinSpace
 public import TopologyByExample.Spaces.SimplifiedArensSquare
@@ -125,6 +127,10 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupBoost
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
@@ -236,6 +242,18 @@ example : TopologyByExample.AdmitsTopologicalGroupStructure (ℕ → ℕ) :=
 -- baire-space: cardinality-c = true
 example : Cardinal.mk (ℕ → ℕ) = Cardinal.continuum :=
     TopologyByExample.PowerCardinalities.baire
+-- baire-space: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup (ℕ → ℕ)) :=
+    TopologyByExample.HomeoGroups.baire_not_compactOpenHomeoGroup
+-- baire-space: strongly-2-homogeneous = true
+example : TopologyByExample.StronglyTwoHomogeneousSpace (ℕ → ℕ) :=
+    TopologyByExample.HomeoGroups.baire_stronglyTwoHomogeneous
+-- baire-space: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace (ℕ → ℕ) :=
+    TopologyByExample.HomeoGroups.baire_slh
+-- baire-space: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup (ℕ → ℕ)) :=
+    TopologyByExample.HomeoGroups.baire_not_torsion
 -- Result baire-space/integer-power: $\mathbb{Z}^{\mathbb{Z}}$ is homeomorphic to $\mathbb{N}^{\mathbb{N}}$
 noncomputable example := @TopologyByExample.BaireSpace.nonempty_homeomorph_int_pi_int
 assert_standard_axioms TopologyByExample.BaireSpace.nonempty_homeomorph_int_pi_int
@@ -1159,6 +1177,9 @@ example : TopologyByExample.AdmitsTopologicalGroupStructure ℝ :=
 -- real-line: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace ℝ :=
     TopologyByExample.arcConnectedSpace_of_real_vector_space
+-- real-line: compact-open-homeo-group = true
+example : TopologyByExample.CompactOpenHomeoGroup ℝ :=
+    TopologyByExample.HomeoGroups.real_compactOpenHomeoGroup
 -- real-line: compact = false
 example : ¬(CompactSpace ℝ) :=
     TopologyByExample.RealLine.not_compactSpace
@@ -1201,6 +1222,15 @@ example : TopologyByExample.RealcompactSpace ℝ :=
 -- real-line: sigma-locally-compact = true
 example : SigmaCompactSpace ℝ ∧ WeaklyLocallyCompactSpace ℝ :=
     TopologyByExample.RealLine.sigmaLocallyCompact
+-- real-line: strongly-2-homogeneous = true
+example : TopologyByExample.StronglyTwoHomogeneousSpace ℝ :=
+    TopologyByExample.HomeoGroups.real_stronglyTwoHomogeneous
+-- real-line: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace ℝ :=
+    TopologyByExample.HomeoGroups.real_slh
+-- real-line: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup ℝ) :=
+    TopologyByExample.HomeoGroups.real_not_torsion
 -- Result real-line/connected-subsets: The connected subsets are the intervals
 noncomputable example := @TopologyByExample.RealLine.isPreconnected_iff_ordConnected
 assert_standard_axioms TopologyByExample.RealLine.isPreconnected_iff_ordConnected
@@ -1458,6 +1488,17 @@ example : WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank :=
 -- Condition nonempty of thomas-plank
 example : Nonempty TopologyByExample.ThomasPlank :=
     inferInstance
+-- three-rigid-dendrites
+noncomputable example : TopologicalSpace (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) := inferInstance
+-- three-rigid-dendrites: abelian-homeomorphism-group = false
+example : ¬(TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) :=
+    TopologyByExample.HomeoGroups.threeRigidDendrites_not_abelian
+-- three-rigid-dendrites: finite-homeomorphism-group = true
+example : TopologyByExample.FiniteHomeomorphismGroup (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) :=
+    TopologyByExample.HomeoGroups.threeRigidDendrites_finiteHomeo
+-- three-rigid-dendrites: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.RigidDendrite ⊕ (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) :=
+    TopologyByExample.HomeoGroups.threeRigidDendrites_not_hfpp
 -- todorcevic-strong-s-cone
 noncomputable example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.TodorcevicStrongSCone.Space := inferInstance
 -- todorcevic-strong-s-cone: cardinality-at-most-c = true

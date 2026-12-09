@@ -114,6 +114,8 @@ public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
@@ -436,9 +438,30 @@ example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
     T1Space (CofiniteTopology X) := by
   exact inferInstance
+-- cofinite-naturals: compact-open-homeo-group = true
+example : TopologyByExample.CompactOpenHomeoGroup (CofiniteTopology ℕ) :=
+    TopologyByExample.HomeoGroups.cofiniteNat_compactOpenHomeoGroup
+-- cofinite-naturals: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace (CofiniteTopology ℕ)) :=
+    TopologyByExample.HomeoGroups.cofiniteNat_not_cdh
+-- cofinite-naturals: countable-homeomorphism-group = false
+example : ¬(TopologyByExample.CountableHomeomorphismGroup (CofiniteTopology ℕ)) :=
+    TopologyByExample.HomeoGroups.cofiniteNat_not_countableHomeo
+-- cofinite-naturals: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty (CofiniteTopology ℕ)) :=
+    TopologyByExample.HomeoGroups.cofiniteNat_not_hfpp
 -- cofinite-naturals: noetherian = true
 example : TopologicalSpace.NoetherianSpace (CofiniteTopology ℕ) :=
     TopologyByExample.DomainTheorySeedValues.cofiniteNat_noetherianSpace
+-- cofinite-naturals: strongly-2-homogeneous = true
+example : TopologyByExample.StronglyTwoHomogeneousSpace (CofiniteTopology ℕ) :=
+    TopologyByExample.HomeoGroups.cofiniteNat_stronglyTwoHomogeneous
+-- cofinite-naturals: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace (CofiniteTopology ℕ) :=
+    TopologyByExample.HomeoGroups.cofiniteNat_slh
+-- cofinite-naturals: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup (CofiniteTopology ℕ)) :=
+    TopologyByExample.HomeoGroups.cofiniteNat_not_torsion
 -- cofinite-naturals: well-filtered = false
 example : ¬(TopologyByExample.WellFilteredSpace (CofiniteTopology ℕ)) :=
     TopologyByExample.DomainTheorySeedValues.cofiniteNat_not_wellFilteredSpace

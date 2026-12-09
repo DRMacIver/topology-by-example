@@ -1,0 +1,106 @@
+\chapter{Transitivity, Orbits, Local Homogeneity, and Groupability}
+\label{chap:transitivity}
+
+This chapter introduces the ten properties in Groups~2 and~3, which describe how $\Homeo(X)$ acts
+on points, pairs, open neighbourhoods, and countable dense subsets of $X$.
+
+\section{The Global Transitivity Hierarchy}
+
+\begin{definition}[Homogeneity, bihomogeneity, strong $2$-homogeneity, and unique homogeneity]
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $X$ is \emph{homogeneous} ($\mathrm{Hom}$) if for all $x, y \in X$ there exists
+    $h \in \Homeo(X)$ with $h(x) = y$.
+  \item $X$ is \emph{bihomogeneous} ($\mathrm{BiH}$) if for all $x, y \in X$ there exists
+    $h \in \Homeo(X)$ with $h(x) = y$ and $h(y) = x$.
+  \item $X$ is \emph{strongly $2$-homogeneous} ($\mathrm{2Hom}$) if for all $x_1 \ne x_2$ and
+    $y_1 \ne y_2$ in $X$ there exists $h \in \Homeo(X)$ with $h(x_1) = y_1$ and $h(x_2) = y_2$.
+  \item $X$ is \emph{uniquely homogeneous} ($\mathrm{UHom}$, also called \emph{sharply
+    homogeneous}) if for all $x, y \in X$ there exists a \emph{unique} $h \in \Homeo(X)$ with
+    $h(x) = y$.
+\end{enumerate}
+\end{definition}
+
+The hierarchy satisfies $\mathrm{2Hom} \Rightarrow \mathrm{BiH} \Rightarrow \mathrm{Hom}$ and
+$\mathrm{UHom} \Rightarrow \mathrm{Hom}$. Every space admitting a topological group structure
+($\mathrm{Grp}$) is bihomogeneous via $z \mapsto y z^{-1} x$ (which exchanges $x$ and $y$ in any
+group, abelian or not), yielding $\mathrm{Grp} \Rightarrow \mathrm{BiH} \Rightarrow \mathrm{Hom}$.
+Meanwhile, $\mathrm{2Hom}$ and $\mathrm{UHom}$ are mutually incompatible as soon as $|X| \ge 3$:
+if $x_1, x_2, x_3$ are distinct, $\mathrm{2Hom}$ provides an autohomeomorphism fixing $x_1$ and
+sending $x_2 \mapsto x_3$, contradicting the uniqueness of the identity in the stabiliser of $x_1$.
+
+In our verified library:
+\begin{itemize}
+  \item $\R$, $S^1$, $S^2$, Cantor space $\Cset$, Baire space $\N^{\N}$, $\Q$,
+    $\N_{\mathrm{cof}}$, and $\R_{\mathrm{coc}}$ are all strongly $2$-homogeneous.
+  \item The dyadic solenoid and the disjoint union $S^1 \oplus S^1$ ($\{0, 1\} \times S^1$) are
+    bihomogeneous topological groups that fail $\mathrm{2Hom}$: on $S^1 \oplus S^1$, no
+    autohomeomorphism can send a pair in the same component to a pair in distinct components; on
+    the dyadic solenoid, path components are proper and non-degenerate, obstructing $\mathrm{2Hom}$
+    by our path-component exclusion theorem (\Cref{thm:twohom-path}).
+  \item The right-order reals $\R_{\mathrm{ro}}$ and right-order integers $\Z_{\mathrm{ro}}$ are
+    homogeneous but not bihomogeneous: every autohomeomorphism is strictly order-preserving, so no
+    $h$ can swap $0$ and $1$.
+  \item $\Z_{\mathrm{ro}}$ is an infinite uniquely homogeneous $\Tzero$ space
+    ($\Homeo(\Z_{\mathrm{ro}}) \cong (\Z, +)$ acts freely and transitively), joining the trivial
+    examples $\emptyset$, $\{*\}$, and the two-point discrete space.
+\end{itemize}
+
+\section{Orbits and the Homeomorphism Fixed-Point Property}
+
+\begin{definition}[Finitely many orbits, open orbits, and $\mathrm{HFPP}$]
+\begin{enumerate}
+  \item $X$ has \emph{finitely many orbits} ($\mathrm{FinO}$) if the orbit quotient
+    $X / \Homeo(X)$ is finite.
+  \item $X$ has \emph{open orbits} ($\mathrm{OpO}$) if for every $x \in X$ the orbit
+    $\Homeo(X) \cdot x = \{h(x) : h \in \Homeo(X)\}$ is open in $X$.
+  \item $X$ has the \emph{homeomorphism fixed-point property} ($\mathrm{HFPP}$) if every
+    $h \in \Homeo(X)$ has at least one fixed point $x \in X$ with $h(x) = x$.
+\end{enumerate}
+\end{definition}
+
+Homogeneity implies both $\mathrm{FinO}$ (at most one orbit) and $\mathrm{OpO}$ (the single orbit
+is all of $X$). Both properties strictly relax homogeneity: the closed interval $[0, 1]$ and
+half-open interval $[0, 1)$ each have two orbits ($\{0, 1\}$ and $(0, 1)$ for $[0, 1]$; $\{0\}$
+and $(0, 1)$ for $[0, 1)$), so both satisfy $\mathrm{FinO} \land \neg\mathrm{OpO}$, whereas a
+disjoint sum $S^1 \oplus \{*\}$ has two open orbits ($\mathrm{FinO} \land \mathrm{OpO} \land
+\neg\mathrm{Hom}$), and $S^1 \oplus \N$ has two open orbits as well. In contrast, the sum of two
+rigid dendrites has uncountably many two-point orbits ($\neg\mathrm{FinO} \land \neg\mathrm{OpO}$).
+
+The homeomorphism fixed-point property $\mathrm{HFPP}$ is strictly weaker than the continuous
+fixed-point property ($\mathrm{FPP}$): the half-open interval $[0, 1)$ fails $\mathrm{FPP}$ (via
+$x \mapsto (x + 1)/2$) yet satisfies $\mathrm{HFPP}$ because every autohomeomorphism fixes the
+unique non-cut point $0$; likewise, every closed or open extension $\ClExt{X}$ and $\OpExt{X}$,
+and every disjoint sum $\{*\} \oplus Y$ where $Y$ has no isolated points, satisfies $\mathrm{HFPP}$
+because the distinguished point is fixed by every autohomeomorphism. Conversely, the four-point
+crown (with $\Homeo \cong \Z/2\Z \times \Z/2\Z$ acting without fixed points on the two pairs of
+comparable elements) separates finite connected non-$\Tone$ spaces with $\neg\mathrm{HFPP}$ from
+the Sierpi\'nski square and Sierpi\'nski cube, which satisfy $\mathrm{HFPP}$.
+
+\section{Strong Local Homogeneity, Countable Dense Homogeneity, and Groupability}
+
+\begin{definition}[$\mathrm{SLH}$, $\mathrm{CDH}$, and topological groupability]
+\begin{enumerate}
+  \item $X$ is \emph{strongly locally homogeneous} ($\mathrm{SLH}$, Ford \cite{ford-1954}) if for
+    every $x \in X$ and every open neighbourhood $W$ of $x$ there exists an open neighbourhood
+    $U \subseteq W$ of $x$ such that for all $a, b \in U$ there is $h \in \Homeo(X)$ with
+    $h(a) = b$ and $h(z) = z$ for all $z \notin U$.
+  \item $X$ is \emph{countable dense homogeneous} ($\mathrm{CDH}$, Bennett \cite{bennett-1972}) if
+    for any two countable dense subsets $D_1, D_2 \subseteq X$ there exists $h \in \Homeo(X)$ with
+    $h(D_1) = D_2$.
+  \item $X$ \emph{admits a topological group structure} ($\mathrm{Grp}$) if there exists a group
+    structure on $X$ whose multiplication and inversion are continuous for the given topology.
+\end{enumerate}
+\end{definition}
+
+Strong local homogeneity is the local engine behind homogeneity of manifolds, Cantor space,
+Baire space, and $\Q$: every point has arbitrarily small neighbourhoods on which supported
+autohomeomorphisms act transitively. Immediately $\mathrm{SLH} \Rightarrow \mathrm{OpO}$, and by
+Ford's theorem \cite{ford-1954} (\Cref{thm:ford}), every connected $\mathrm{SLH}$ space is
+homogeneous. Yet $\mathrm{SLH}$ does not imply $\mathrm{CDH}$ (even on $\Q$, $\N_{\mathrm{cof}}$,
+and $\R_{\mathrm{ro}}$; in the compact metric setting, van Mill \cite{vanmill-1982} constructed a
+connected Polish $\mathrm{SLH}$ non-$\mathrm{CDH}$ space), and $\mathrm{SLH}$ does not require
+$\mathrm{Grp}$ (the two-sphere $S^2$ is $\mathrm{SLH}$, $\mathrm{2Hom}$, and $\mathrm{CDH}$, yet
+fails $\mathrm{Grp}$ by the hairy-ball obstruction). Conversely, the dyadic solenoid is a compact
+connected metrizable topological group ($\mathrm{Grp} \land \mathrm{BiH}$) that fails
+$\mathrm{SLH}$, $\mathrm{2Hom}$, and $\mathrm{CDH}$.

@@ -106,6 +106,7 @@ public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
@@ -1296,6 +1297,9 @@ example : LocallyPathConnectedSpace Prop :=
 -- sierpinski-space: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace Prop :=
     TopologyByExample.Sierpinski.pathPreconnectedSpace
+-- sierpinski-space: rigid = true
+example : TopologyByExample.RigidSpace Prop :=
+    TopologyByExample.HomeoGroups.sierpinski_rigid
 -- sierpinski-space: t0 = true
 example : T0Space Prop :=
     inferInstance
