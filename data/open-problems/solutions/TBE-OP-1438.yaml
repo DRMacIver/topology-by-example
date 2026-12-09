@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1438
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1438.proved
+notes: 'Yes: if C_p(X,[0,1]) is cofinally Polish, it is pseudocompact (Problem 87 of V. V. Tkachuk, "C_p-theory
+  in 2022", Questions Answers Gen. Topology 41 (2023), read). This is the implication (5) ⇒ (2) of Theorem
+  4.3 of A. V. Osipov, "On properties close to Polish cofinality in spaces of Baire-one and continuous
+  functions", arXiv:2610.04487v1 (unrefereed arXiv preprint, read in full), which states that the theorem
+  answers Problems 87-90 of the survey. Osipov''s proof cites papers that were not read (V. V. Tkachuk,
+  RACSAM 115 (2021), Theorem 3.3; T. Banakh and O. Hryniv (2018); T. Banakh and S. Gabriyelyan, Topology
+  Appl. 272 (2020); a lemma from another paper of Osipov; V. V. Tkachuk, Topology Appl. 22 (1986), Lemma
+  3.4). The Lean proof does not use those steps; it is the agents'' own argument: for countable A ⊆ X,
+  the map f ↦ (2πf(a))_{a∈A} into the torus (an idea taken from Osipov''s proof) sends open sets of a
+  dense subspace to somewhere dense sets, a back-and-forth construction over two pseudocomplete spaces
+  (Polish spaces being pseudocomplete) shows every point of the torus is a difference of two images, so
+  every [0,1]-valued function on A extends continuously (ω-fullness), and ω-fullness implies pseudocompactness
+  of C_p(X,[0,1]) by a standard cluster-point argument. Not checked by a human. Not claimed as new.'
