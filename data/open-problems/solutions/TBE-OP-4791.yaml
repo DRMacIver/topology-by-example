@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4791
+resolution: disproved
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4791.disproved
+date: 2026-12-09
+notes: >
+  Disproves QagtPartQ3.GansterJafariConstantThetaIrresoluteImpliesThetaCompact (Ganster–Jafari,
+  QAGT 39(2), Question 3.6, p. 4) using Bing's irrational slope space (TopologyByExample.IrrationalSlope).
+  Because the closures of any two nonempty open sets meet, any two nonempty θ-open sets intersect,
+  forcing every θ-irresolute map into a θ-T₂ space to be constant; yet the axis tails
+  C n = {(k, 0) | k ≥ n} are θ-closed with empty intersection, so the θ-open cover {(C n)ᶜ} has
+  no finite subcover and the space is not θ-compact.
