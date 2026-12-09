@@ -1536,13 +1536,24 @@ def HoehnOversteegenTymchatynPlanarCantorProductImpliesSpanZero : Prop :=
     IsTreeLikeContinuum X → ¬ IsChainableContinuum X → IsPlanarSpace (X × (ℕ → Bool)) →
     HasSpanZero X
 
+/-- A self-homeomorphism of the plane `ℝ²` is *orientation-preserving* if it is isotopic to the
+identity homeomorphism of `ℝ²`. -/
+abbrev IsOrientationPreservingPlaneHomeo (h : (ℝ × ℝ) ≃ₜ (ℝ × ℝ)) : Prop :=
+  ∃ H : Set.Icc (0 : ℝ) 1 → (ℝ × ℝ) ≃ₜ (ℝ × ℝ),
+    Continuous (fun x : Set.Icc (0 : ℝ) 1 × (ℝ × ℝ) => H x.1 x.2) ∧
+    Continuous (fun x : Set.Icc (0 : ℝ) 1 × (ℝ × ℝ) => (H x.1).symm x.2) ∧
+    H ⟨0, ⟨le_rfl, zero_le_one⟩⟩ = Homeomorph.refl _ ∧
+    H ⟨1, ⟨zero_le_one, le_rfl⟩⟩ = h
+
 /-- Fixed-point property for negatively oriented degree-2 branched coverings on plane continua
 [hart-van-mill-simon-2014-recent-progress-iii, Hoehn--Oversteegen--Tymchatyn, Problem 2.4,
 p. 587; Type A (ZFC)]. Does every non-separating plane continuum `K ⊆ ℝ²` invariant under a
 negatively oriented degree-2 branched covering of `ℝ²` with a unique branch point (topologically
-modeled by `h₂ ∘ (z ↦ conj(z)²) ∘ h₁`) contain a fixed point? -/
+modeled by `h₂ ∘ (z ↦ conj(z)²) ∘ h₁` with orientation-preserving `h₁, h₂`) contain a fixed point?
+-/
 def BlokhOversteegenNegativelyOrientedDegreeTwoBranchedCoverFpp : Prop :=
   ∀ (h₁ h₂ : (ℝ × ℝ) ≃ₜ (ℝ × ℝ)) (K : Set (ℝ × ℝ)),
+    IsOrientationPreservingPlaneHomeo h₁ → IsOrientationPreservingPlaneHomeo h₂ →
     let f : ℝ × ℝ → ℝ × ℝ := fun p =>
       let q := h₁ p
       h₂ (q.1 ^ 2 - q.2 ^ 2, -(2 * q.1 * q.2))
@@ -2071,10 +2082,10 @@ def PorterParacompactIsBaseParacompact : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     ParacompactSpace X → T2Space X → IsBaseParacompact X
 
-/-- Regular spaces whose countable power is hereditarily Lindelöf are D-spaces
+/-- Consistency of regular spaces whose countable power is hereditarily Lindelöf being D-spaces
 [hart-van-mill-simon-2014-recent-progress-iii, Szeptycki--Yajima, Problem 3.3
-(Soukup--Szeptycki), p. 803; Type A (ZFC)]. If `X` is a regular `T₁` space such that `X^ℕ` is
-hereditarily Lindelöf, must `X` be a D-space? -/
+(Soukup--Szeptycki), p. 803; Type C (Consistency)]. Is it consistent with ZFC that every regular
+`T₁` space whose countable power `X^ℕ` is hereditarily Lindelöf is a D-space? -/
 def SoukupSzeptyckiRegularCountablePowerHLindelofIsDSpace : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     RegularSpace X → T1Space X → (∀ S : Set (ℕ → X), LindelofSpace S) → IsDSpace X
