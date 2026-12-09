@@ -1,0 +1,20 @@
+problem_id: TBE-OP-0221
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0221.disproved
+notes: 'No: the product of two dcpos with sober Scott spaces need not have a sober Scott space, for the
+  Scott topology of the coordinatewise order on the product (D. Zhao, Directed complete posets determined
+  by Scott closed set lattices and related work, Questions Answers Gen. Topology 40 (2022), 91-106, Problem
+  10). This is the theorem of H. Miao, X. Xi, X. Jia, Q. Li and D. Zhao, Products of two sober dcpo''s
+  need not be sober, arXiv:2408.08587 (journal version J. London Math. Soc. 113(6) (2026), e70606, per
+  its Crossref record). The Lean proof follows their construction (a poset B of tops with copies of a
+  forest of numbers and words below them, extended by chains in two ways to dcpos P1 and P2, both with
+  sober Scott spaces; in the Scott space of P1 x P2 the lower set of the diagonal tops is closed and irreducible
+  with no greatest element), with explicit encodings, all pairs of indices allowed for the copies, and
+  the sobriety proofs reorganised around approximation-closed sets of tops. The arXiv version (v4) of
+  the paper and Zhao''s problem article were read directly; the journal version was not. Not claimed as
+  new.'
