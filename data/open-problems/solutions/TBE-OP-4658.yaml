@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4658
+resolution: proved
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4658.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/111
+notes: 'Yes. Question 3.1 of Georgiou, Megaritis and Papadopoulos (arXiv:1710.06878, QAGT 32 (2014), read
+  directly) asks for spaces Y and Z with t_co^Z ≠ t_co on C(Y, Z). Take Z = {0, 1} discrete; Y is the
+  Cantor space 2^ℕ with its topology refined by the cocountable sets (open sets U \ C, U Cantor-open,
+  C countable). Its compact sets are finite (countable sets are closed and discrete), but its clopen sets
+  are clopen in the Cantor space, so for Z = {0, 1} the Z-open sets are Cantor-open and the whole of Y
+  is Z-compact. Hence {f : f(Y) ⊆ {a}}, for an isolated point a of Z, is open for t_co^Z but not for t_co.
+  (The same example gives TBE-OP-4759 and TBE-OP-4796.) No published source recording this answer was
+  found. The space and the argument are the agents'' own (Claude); they may well be known or folklore,
+  and they have not been checked by a human. Not claimed as new.'
