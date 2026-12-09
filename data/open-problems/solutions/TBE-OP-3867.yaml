@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3867
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3867.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/94
+notes: 'No. X. Xu, F. Xu, H. Ji and D. Qiu, "Kernel retracts of co-sober spaces", arXiv:2611.01531 (2026),
+  an unrefereed preprint, read directly, Corollary 8.2: van Douwen''s countable compact T1 anti-Hausdorff
+  space Z, which is not co-sober, is a retract of the co-sober chain extension Y of Theorem 8.1 (through
+  the inclusion and the projection collapsing the chain to a point of Z). The Lean proof uses the formalization
+  made for TBE-OP-4381, whose notes describe how it follows the preprint. This formalizes a result of
+  a preprint. Not claimed as new.'

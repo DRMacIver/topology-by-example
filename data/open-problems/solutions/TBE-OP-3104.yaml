@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3104
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3104.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/94
+notes: 'No. C. Shen, X. Xi and D. Zhao, "The reflectivity of some categories of T0 spaces in domain theory",
+  Rocky Mountain J. Math. 54 (2024) 1149-1166, Corollary 3.3 (arXiv:2110.01138; its definitions of reflectivity
+  and co-sobriety and the statement of Corollary 3.3 were read in the arXiv version), state that the co-sober
+  spaces are not reflective in Top0; their argument applies a general theorem (a reflective full subcategory
+  of Top0 containing a non-T1 space contains every sober space) to Wen and Xu''s sober space that is not
+  co-sober. The Lean proof takes a different route: reflective full subcategories are closed under retracts
+  (if A is a retract of a space in the class, a reflection of A is a homeomorphism), and van Douwen''s
+  space is a T0 space that is a retract of a co-sober space but is not co-sober, by X. Xu, F. Xu, H. Ji
+  and D. Qiu, "Kernel retracts of co-sober spaces", arXiv:2611.01531 (2026), an unrefereed preprint, read
+  directly, Corollary 8.2 (formalized for TBE-OP-3867). The combination of the retract argument with that
+  example is the agents'' own and is not stated in either paper. Not claimed as new.'
