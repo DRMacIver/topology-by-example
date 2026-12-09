@@ -2620,4 +2620,67 @@ def TkachukCpUnitIntervalMetacompactGeneralImpliesCp : Prop :=
     T35Space X → MetacompactSpace {f : X → Set.Icc (0 : ℝ) 1 // Continuous f} →
     MetacompactSpace (CpSpace X)
 
+/-! ### Follow-up formulations for faithful-as-printed statements -/
+
+/-- Megrelishvili Question 2.5 (almost-transitive / dense-orbit follow-up to `TBE-OP-2409`,
+proposed by V. Pestov, *Adv. Math.* 311 (2017), §6.5)
+[pearl-2007-open-problems-ii, Ch. 43, Question 2.5, p. 424; Type A (ZFC)].
+For every separable reflexive real Banach space `V` whose linear isometry group `Is(V)` has a
+norm-dense orbit in the unit sphere `S_V`, does every bounded right-uniformly continuous function
+on `S_V` (for the action of `Is(V)` with the strong operator topology) extend continuously to the
+closed unit ball `B_V` in the weak topology? -/
+def MegrelishviliAlmostTransitiveReflexiveSphereMaximalCompactificationWeakBall : Prop :=
+  ∀ (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V],
+    IsReflexiveBanach V → SeparableSpace V →
+    ∀ (G : Type) [Group G] [TopologicalSpace G] (e : G ≃ₜ LinIsoOp V),
+      IsTopologicalGroup G →
+      (∀ v : V, (e 1).val v = v) →
+      (∀ a b : G, ∀ v : V, (e (a * b)).val v = (e a).val ((e b).val v)) →
+      let S : Set V := {v : V | ‖v‖ = 1}
+      let B : Set V := {v : V | ‖v‖ ≤ 1}
+      let actS : G → S → S := fun g x =>
+        ⟨(e g).val x.val, ((e g).property.right.right.right x.val).trans x.property⟩
+      (∃ x₀ : S, Dense (Set.range fun g : G => actS g x₀)) →
+      ∀ f : S → ℝ, IsRUCGFunc actS f →
+        ∃ F : B → ℝ,
+          @Continuous B ℝ (TopologicalSpace.induced (Subtype.val : B → V)
+            (⨅ φ : V →L[ℝ] ℝ, TopologicalSpace.induced (φ : V → ℝ) inferInstance)) _ F ∧
+          ∀ x : S, F ⟨x.val, le_of_eq x.property⟩ = f x
+
+/-- Megrelishvili Question 2.5 (transitive-sphere follow-up to `TBE-OP-2409`)
+[pearl-2007-open-problems-ii, Ch. 43, Question 2.5, p. 424; Type A (ZFC)].
+For every separable reflexive real Banach space `V` whose linear isometry group `Is(V)` acts
+transitively on the unit sphere `S_V`, does every bounded right-uniformly continuous function on
+`S_V` (for the action of `Is(V)` with the strong operator topology) extend continuously to the
+closed unit ball `B_V` in the weak topology? -/
+def MegrelishviliTransitiveReflexiveSphereMaximalCompactificationWeakBall : Prop :=
+  ∀ (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V],
+    IsReflexiveBanach V → SeparableSpace V →
+    ∀ (G : Type) [Group G] [TopologicalSpace G] (e : G ≃ₜ LinIsoOp V),
+      IsTopologicalGroup G →
+      (∀ v : V, (e 1).val v = v) →
+      (∀ a b : G, ∀ v : V, (e (a * b)).val v = (e a).val ((e b).val v)) →
+      let S : Set V := {v : V | ‖v‖ = 1}
+      let B : Set V := {v : V | ‖v‖ ≤ 1}
+      let actS : G → S → S := fun g x =>
+        ⟨(e g).val x.val, ((e g).property.right.right.right x.val).trans x.property⟩
+      (∀ x y : S, ∃ g : G, actS g x = y) →
+      ∀ f : S → ℝ, IsRUCGFunc actS f →
+        ∃ F : B → ℝ,
+          @Continuous B ℝ (TopologicalSpace.induced (Subtype.val : B → V)
+            (⨅ φ : V →L[ℝ] ℝ, TopologicalSpace.induced (φ : V → ℝ) inferInstance)) _ F ∧
+          ∀ x : S, F ⟨x.val, le_of_eq x.property⟩ = f x
+
+/-- Dikranjan--Shakhmatov Problem 44 (below-continuum family follow-up to `TBE-OP-3574`)
+[pearl-2007-open-problems-ii, Ch. 41, Problem 44, p. 398; Type C (Consistency)].
+For an abelian group `G` with `#G ≤ 2^𝔠` and a family `ℰ` of subsets with `#ℰ < 𝔠`, does
+there exist a precompact Hausdorff group topology realizing the `T_G`-closure of every
+`E ∈ ℰ`? -/
+def DikranjanShakhmatovRealisingAbelianZariskiClosuresLtContinuum : Prop :=
+  ∀ (G : Type) [CommGroup G], #G ≤ (2 : Cardinal.{0}) ^ 𝔠 →
+    ∀ ℰ : Set (Set G), #ℰ < 𝔠 →
+    ∃ t : TopologicalSpace G, @IsPrecompactGroup G _ t ∧ @T2Space G t ∧
+      ∀ A ∈ ℰ, @closure G t A =
+        ⋂₀ {F : Set G | A ⊆ F ∧ IsAlgebraicSet F}
+
 end TopologyByExample.OpenProblems.Opit2Ch38To55

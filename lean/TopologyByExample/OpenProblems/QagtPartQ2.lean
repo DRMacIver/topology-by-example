@@ -3006,4 +3006,28 @@ def KashimotoConvexContinuousApproxLocallyDeltaConvex : Prop :=
         ∀ ε : ℝ, 0 < ε →
           ∃ g : C → ℝ, IsLocallyDeltaConvex C g ∧ ∀ x : C, |f x - g x| < ε
 
+/-! ### Follow-up formulations for faithful-as-printed statements -/
+
+/-- ZFC countable product of compact Hausdorff Fréchet spaces failing Fréchet–Urysohn
+(compact follow-up to `TBE-OP-0750`) [qagt-v32n2-p79-nyikos, Problem 18, p. 90;
+Type C (Consistency)]. Does there exist in ZFC a countable family `(X_n)` of compact Hausdorff
+spaces whose finite subproducts are all Fréchet–Urysohn, while `∀ n, X n` is not
+Fréchet–Urysohn? -/
+def NyikosZfcCountableProductCompactFrechetNotFrechet : Prop :=
+  ∃ (X : ℕ → Type) (_ : ∀ n, TopologicalSpace (X n)),
+    (∀ n, CompactSpace (X n) ∧ T2Space (X n)) ∧
+    (∀ F : Finset ℕ, FrechetUrysohnSpace (∀ i : F, X i.val)) ∧
+    ¬ FrechetUrysohnSpace (∀ n : ℕ, X n)
+
+/-- ZFC compact Hausdorff space whose finite powers are Fréchet–Urysohn while its countable
+power is not (single-space compact follow-up to `TBE-OP-0750`) [qagt-v32n2-p79-nyikos,
+Problem 18, p. 90; Type C (Consistency)]. Does there exist in ZFC a compact Hausdorff space `X`
+such that every finite power `Fin k → X` is Fréchet–Urysohn, while `ℕ → X` is not
+Fréchet–Urysohn? -/
+def NyikosZfcCompactSpaceFinitePowersFrechetCountablePowerNotFrechet : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X ∧ T2Space X ∧
+    (∀ k : ℕ, FrechetUrysohnSpace (Fin k → X)) ∧
+    ¬ FrechetUrysohnSpace (ℕ → X)
+
 end TopologyByExample.OpenProblems.QagtPartQ2

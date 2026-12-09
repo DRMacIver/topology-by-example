@@ -134,6 +134,16 @@ conventions for disclosure and is transparent wherever a convention is unclear.
   `resolution: literature_resolution` when formalizing a known published proof rather than a new discovery.
   For owner-directed work, apply this going forward only; do not retroactively backfill earlier in-house
   monograph work.
+- **Follow-up problems for faithful-as-printed statements missing an intended hypothesis**: distinguish
+  formalization bugs (where our Lean statement departs from the source or introduces a vacuity, which should
+  be fixed rather than credited) from statements that faithfully match the printed source yet turn out to have
+  a trivial/boring answer because an apparently intended hypothesis was never stated in the source. In the
+  latter case, keep the original statement unchanged and let verified resolutions of the printed statement keep
+  full leaderboard points; when we notice that adding the probably-intended hypothesis makes the question
+  genuinely interesting (after checking it is not also trivially refuted or already settled in the literature),
+  add one or more new catalogue entries with `"follow_up_to": "<ORIGINAL-ID>"` and fresh Lean `Prop`
+  declarations rather than overwriting the original problem (when the intended hypothesis is unclear and
+  several distinct variants are clearly interesting, adding a couple of linked follow-up problems is welcome).
 - Git commits made by an agent carry a `Co-Authored-By` trailer naming that agent, as its tool prescribes.
 
 ## Repository map

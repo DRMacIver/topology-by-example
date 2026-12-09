@@ -1655,6 +1655,7 @@ def admit_triaged_batch(
 
     cat_data = json.loads(catalogue_path.read_text(encoding="utf-8"))
     problems: list[dict[str, Any]] = list(cat_data.get("problems") or ())
+    existing_ids = {str(p.get("id") or "") for p in problems}
     existing_full_names = {str(p.get("lean_name") or "") for p in problems}
     existing_short_names = {name for name, _ in _parse_frontier_lean_defs(frontier_lean_path)}
     existing_imports = _read_existing_imports(frontier_lean_path, definitions_lean_path)
@@ -1667,6 +1668,11 @@ def admit_triaged_batch(
         if ln in batch_names:
             all_errors.append(f"duplicate lean_name '{ln}' within batch")
         batch_names.add(ln)
+        follow_up_to = str(item.get("follow_up_to") or "").strip()
+        if follow_up_to and follow_up_to not in existing_ids:
+            all_errors.append(
+                f"{item.get('candidate_id') or ln}: follow_up_to {follow_up_to!r} not found in catalogue"
+            )
     if all_errors:
         raise ValueError("Invalid triage admission batch:\n  - " + "\n  - ".join(all_errors))
 
@@ -1747,6 +1753,9 @@ def admit_triaged_batch(
             "rank": next_rank,
             "id": prob_id,
         }
+        follow_up_to = str(item.get("follow_up_to") or "").strip()
+        if follow_up_to:
+            entry["follow_up_to"] = follow_up_to
         new_cat_entries.append(entry)
         admitted_summary.append(
             {

@@ -307,6 +307,47 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
             lean_dir=tmp_path,
         )
 
+    # Admitting a follow-up problem validates and persists follow_up_to
+    fu_bad = {
+        "decisions": [
+            {
+                **decisions["decisions"][1],
+                "candidate_id": "CAND-fu-bad",
+                "lean_name": "FollowUpBadParent",
+                "follow_up_to": "TBE-OP-9999",
+            }
+        ]
+    }
+    with pytest.raises(ValueError, match="follow_up_to 'TBE-OP-9999' not found"):
+        admit_triaged_batch(
+            fu_bad,
+            catalogue_path=cat_path,
+            frontier_lean_path=lean_path,
+            lean_dir=tmp_path,
+        )
+
+    fu_ok = {
+        "decisions": [
+            {
+                **decisions["decisions"][1],
+                "candidate_id": "CAND-fu-ok",
+                "lean_name": "FollowUpGoodParent",
+                "follow_up_to": "TBE-OP-0010",
+            }
+        ]
+    }
+    fu_res = admit_triaged_batch(
+        fu_ok,
+        catalogue_path=cat_path,
+        frontier_lean_path=lean_path,
+        lean_dir=tmp_path,
+    )
+    assert fu_res["admitted_count"] == 1
+    loaded_fu = load_open_problems_catalogue(cat_path, sol_dir)
+    fu_id = fu_res["admitted"][0]["id"]
+    assert loaded_fu.by_id[fu_id].follow_up_to == "TBE-OP-0010"
+    assert [e.id for e in loaded_fu.follow_ups("TBE-OP-0010")] == [fu_id]
+
 
 def test_frontier_skips_canonical_partial_profile_witnesses() -> None:
     """Frontier mining must skip tuples already witnessed by a canonical space with a partial profile."""
