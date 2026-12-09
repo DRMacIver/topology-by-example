@@ -97,3 +97,31 @@ uv run tools/gen_field_guides.py --out work/field-guides
 
 Generates four compact Markdown cheat-sheets (`operator-matrix.md`, `space-taxonomy.md`,
 `property-atlas.md`, `gaps-and-serendipity.md`) for fast session orientation.
+
+## 7. Open-problem candidate batch mining & triaged admission (`tools/expand_open_problems.py`)
+
+Combines all mining sources into a pre-filtered candidate batch for LLM/mathematician
+triage, then validates and admits hard survivors into `FrontierMined.lean` and
+`notes/open-problems-survey/catalogue.json`:
+
+```sh
+uv run tools/expand_open_problems.py mine --format prompt -o work/triage-prompt.md
+uv run tools/expand_open_problems.py mine --source problems --source frontier --source sharpness --cross-join --format json -o work/candidates.json
+uv run tools/expand_open_problems.py admit work/decisions.json --dry-run
+uv run tools/expand_open_problems.py admit work/decisions.json
+```
+
+- `mine`: pulls from unformalized `content/problems/` cells, mature sparse-study
+  minimal frontiers, `tools/sharpness.py` candidate sharpenings, ambient-aware
+  `tools/mine_conjectures.py implications`, and operator `transfers`; deduplicates
+  against `catalogue.json` / `FrontierMined.lean` (including SAT equivalence), runs
+  bounded `ConstructionSearch` + fast depth-1 unary/`sum` refutations + π-Base checks,
+  flags partial-profile near-miss spaces already in `content/spaces/`, and synthesizes
+  draft Lean 4 `Prop` declarations.
+- Easy candidates knocked out during triage go directly into `content/` + `lean/`
+  (where the canonical theory absorbs them so they never resurface, without needing a
+  separate rejection ledger).
+- `admit`: validates triaged `"admit"` entries (tier/score band, domain, logical type,
+  no duplicate Lean names), inserts missing `public import`s, appends wrapped Lean 4
+  `Prop` definitions to `FrontierMined.lean`, allocates sequential `TBE-OP-XXXX` IDs,
+  and updates `catalogue.json` + summary counters.

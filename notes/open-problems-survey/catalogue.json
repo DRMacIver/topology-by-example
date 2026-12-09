@@ -1,30 +1,30 @@
 {
   "schema_version": "2.0",
-  "generated": "2026-12-08",
+  "generated": "2026-12-09",
   "project": "Topology by Example",
   "description": "Exhaustively mined, audited, deduplicated, and ranked catalogue of 4874 open problems in pure topology and project-frontier conjectures, each paired with a Lean 4 formalization in TopologyByExample.OpenProblems.* and verified bibliographic provenance.",
-  "total_problems": 4830,
+  "total_problems": 4840,
   "total_modules": 33,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 94,
-      "A": 857,
-      "B": 3557,
-      "C": 369
+      "A": 858,
+      "B": 3554,
+      "C": 334
     },
     "by_logical_type": {
-      "Type A (ZFC)": 4341,
-      "Type C (Consistency)": 403,
+      "Type C (Consistency)": 416,
+      "Type A (ZFC)": 4291,
       "Type B (Conditional)": 133
     },
     "by_provenance": {
       "literature": 4762,
-      "literature-and-frontier": 76,
-      "frontier-mined": 36
+      "literature-and-frontier": 36,
+      "frontier-mined": 42
     },
     "by_wave": {
-      "Core": 743,
+      "Core": 709,
       "Wave 4 (Recent Progress/EGT/HSTT)": 626,
       "Wave 3 (Monographs)": 1013,
       "Wave 1 (OPIT I & II)": 1142,
@@ -33,39 +33,39 @@
     "by_domain": {
       "set-theoretic-topology": {
         "label": "Set-Theoretic Topology",
-        "count": 511
-      },
-      "beta-nat-ultrafilters": {
-        "label": "βℕ, ℕ*, Ultrafilters & MAD Families",
-        "count": 170
-      },
-      "selection-principles-reals": {
-        "label": "Selection Principles & Special Sets of Reals",
-        "count": 284
-      },
-      "compacta-homogeneity": {
-        "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
-        "count": 386
-      },
-      "general-ordered-topology": {
-        "label": "General, Ordered & Generalized Metric Spaces",
-        "count": 661
-      },
-      "cp-theory-function-spaces": {
-        "label": "C_p-Theory & Function Spaces",
-        "count": 692
-      },
-      "topological-groups": {
-        "label": "Topological Groups & Topological Algebra",
-        "count": 990
+        "count": 516
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
         "count": 1002
       },
+      "cp-theory-function-spaces": {
+        "label": "C_p-Theory & Function Spaces",
+        "count": 692
+      },
+      "beta-nat-ultrafilters": {
+        "label": "βℕ, ℕ*, Ultrafilters & MAD Families",
+        "count": 170
+      },
+      "topological-groups": {
+        "label": "Topological Groups & Topological Algebra",
+        "count": 990
+      },
       "cardinal-invariants-partitions": {
         "label": "Cardinal Invariants, Scattered Spaces & Partitions",
         "count": 145
+      },
+      "selection-principles-reals": {
+        "label": "Selection Principles & Special Sets of Reals",
+        "count": 284
+      },
+      "general-ordered-topology": {
+        "label": "General, Ordered & Generalized Metric Spaces",
+        "count": 666
+      },
+      "compacta-homogeneity": {
+        "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+        "count": 339
       },
       "frontier-mined": {
         "label": "Project Frontier & Dataset-Mined Conjectures",
@@ -78,120 +78,130 @@
         "lean_module": "TopologyByExample.OpenProblems.SetTheoreticFlagship",
         "count": 74
       },
-      "BetaNatAndUltrafilters": {
+      "ContinuaAndDimension": {
         "wave": "Core",
-        "lean_module": "TopologyByExample.OpenProblems.BetaNatAndUltrafilters",
-        "count": 69
-      },
-      "SelectionAndReals": {
-        "wave": "Core",
-        "lean_module": "TopologyByExample.OpenProblems.SelectionAndReals",
-        "count": 69
-      },
-      "CompactaAndHomogeneity": {
-        "wave": "Core",
-        "lean_module": "TopologyByExample.OpenProblems.CompactaAndHomogeneity",
-        "count": 62
-      },
-      "GeneralAndOrdered": {
-        "wave": "Core",
-        "lean_module": "TopologyByExample.OpenProblems.GeneralAndOrdered",
-        "count": 70
+        "lean_module": "TopologyByExample.OpenProblems.ContinuaAndDimension",
+        "count": 71
       },
       "CpTheoryAndFunctionSpaces": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces",
         "count": 79
       },
+      "FrontierMined": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+        "count": 85
+      },
+      "BetaNatAndUltrafilters": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.BetaNatAndUltrafilters",
+        "count": 69
+      },
       "TopologicalGroups": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.TopologicalGroups",
         "count": 73
-      },
-      "ContinuaAndDimension": {
-        "wave": "Core",
-        "lean_module": "TopologyByExample.OpenProblems.ContinuaAndDimension",
-        "count": 71
       },
       "CardinalInvariantsAndPartitions": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions",
         "count": 57
       },
-      "FrontierMined": {
+      "EncyclopediaAndHandbook": {
+        "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+        "lean_module": "TopologyByExample.OpenProblems.EncyclopediaAndHandbook",
+        "count": 147
+      },
+      "PorterWoodsMonkSetTheory": {
+        "wave": "Wave 3 (Monographs)",
+        "lean_module": "TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory",
+        "count": 129
+      },
+      "GeneralAndOrdered": {
         "wave": "Core",
-        "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
-        "count": 122
-      },
-      "Opit1SetTheoretic": {
-        "wave": "Wave 1 (OPIT I & II)",
-        "lean_module": "TopologyByExample.OpenProblems.Opit1SetTheoretic",
-        "count": 157
-      },
-      "Opit1GeneralContinuaAlgCp": {
-        "wave": "Wave 1 (OPIT I & II)",
-        "lean_module": "TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp",
-        "count": 120
-      },
-      "Opit1MobiOrderedCpMauldin": {
-        "wave": "Wave 1 (OPIT I & II)",
-        "lean_module": "TopologyByExample.OpenProblems.Opit1MobiOrderedCpMauldin",
-        "count": 85
-      },
-      "Opit2Ch01To17": {
-        "wave": "Wave 1 (OPIT I & II)",
-        "lean_module": "TopologyByExample.OpenProblems.Opit2Ch01To17",
-        "count": 179
-      },
-      "Opit2Ch18To37": {
-        "wave": "Wave 1 (OPIT I & II)",
-        "lean_module": "TopologyByExample.OpenProblems.Opit2Ch18To37",
-        "count": 255
+        "lean_module": "TopologyByExample.OpenProblems.GeneralAndOrdered",
+        "count": 70
       },
       "Opit2Ch38To55": {
         "wave": "Wave 1 (OPIT I & II)",
         "lean_module": "TopologyByExample.OpenProblems.Opit2Ch38To55",
         "count": 159
       },
-      "Opit2Ch57To70": {
+      "Opit1SetTheoretic": {
         "wave": "Wave 1 (OPIT I & II)",
-        "lean_module": "TopologyByExample.OpenProblems.Opit2Ch57To70",
-        "count": 187
+        "lean_module": "TopologyByExample.OpenProblems.Opit1SetTheoretic",
+        "count": 157
+      },
+      "RecentProgress2": {
+        "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+        "lean_module": "TopologyByExample.OpenProblems.RecentProgress2",
+        "count": 177
+      },
+      "Opit1MobiOrderedCpMauldin": {
+        "wave": "Wave 1 (OPIT I & II)",
+        "lean_module": "TopologyByExample.OpenProblems.Opit1MobiOrderedCpMauldin",
+        "count": 85
+      },
+      "SelectionAndReals": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.SelectionAndReals",
+        "count": 69
       },
       "PearlTopologyProceedings1": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.PearlTopologyProceedings1",
         "count": 300
       },
-      "PearlTopologyProceedings2": {
-        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
-        "lean_module": "TopologyByExample.OpenProblems.PearlTopologyProceedings2",
-        "count": 253
+      "Opit2Ch18To37": {
+        "wave": "Wave 1 (OPIT I & II)",
+        "lean_module": "TopologyByExample.OpenProblems.Opit2Ch18To37",
+        "count": 255
       },
-      "QagtPartQ1": {
-        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
-        "lean_module": "TopologyByExample.OpenProblems.QagtPartQ1",
-        "count": 181
+      "RecentProgress3Part2": {
+        "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+        "lean_module": "TopologyByExample.OpenProblems.RecentProgress3Part2",
+        "count": 169
       },
-      "QagtPartQ2": {
-        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
-        "lean_module": "TopologyByExample.OpenProblems.QagtPartQ2",
-        "count": 230
+      "CompactaAndHomogeneity": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.CompactaAndHomogeneity",
+        "count": 62
       },
-      "QagtPartQ3": {
-        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
-        "lean_module": "TopologyByExample.OpenProblems.QagtPartQ3",
-        "count": 224
+      "ArhangelskiiTkachenkoGroups2": {
+        "wave": "Wave 3 (Monographs)",
+        "lean_module": "TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2",
+        "count": 210
+      },
+      "Opit1GeneralContinuaAlgCp": {
+        "wave": "Wave 1 (OPIT I & II)",
+        "lean_module": "TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp",
+        "count": 120
+      },
+      "RecentProgress3Part1": {
+        "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+        "lean_module": "TopologyByExample.OpenProblems.RecentProgress3Part1",
+        "count": 133
+      },
+      "HoustonAndNadlerContinua": {
+        "wave": "Wave 3 (Monographs)",
+        "lean_module": "TopologyByExample.OpenProblems.HoustonAndNadlerContinua",
+        "count": 149
       },
       "SpmAndArxivSurveys": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SpmAndArxivSurveys",
         "count": 162
       },
-      "HoustonAndNadlerContinua": {
-        "wave": "Wave 3 (Monographs)",
-        "lean_module": "TopologyByExample.OpenProblems.HoustonAndNadlerContinua",
-        "count": 149
+      "Opit2Ch01To17": {
+        "wave": "Wave 1 (OPIT I & II)",
+        "lean_module": "TopologyByExample.OpenProblems.Opit2Ch01To17",
+        "count": 179
+      },
+      "PearlTopologyProceedings2": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.PearlTopologyProceedings2",
+        "count": 253
       },
       "TkachukCpOpenProblems": {
         "wave": "Wave 3 (Monographs)",
@@ -208,46 +218,26 @@
         "lean_module": "TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1",
         "count": 203
       },
-      "ArhangelskiiTkachenkoGroups2": {
-        "wave": "Wave 3 (Monographs)",
-        "lean_module": "TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2",
-        "count": 210
+      "QagtPartQ3": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.QagtPartQ3",
+        "count": 224
       },
-      "PorterWoodsMonkSetTheory": {
-        "wave": "Wave 3 (Monographs)",
-        "lean_module": "TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory",
-        "count": 129
+      "QagtPartQ1": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.QagtPartQ1",
+        "count": 181
       },
-      "RecentProgress2": {
-        "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
-        "lean_module": "TopologyByExample.OpenProblems.RecentProgress2",
-        "count": 177
+      "QagtPartQ2": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.QagtPartQ2",
+        "count": 230
       },
-      "RecentProgress3Part1": {
-        "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
-        "lean_module": "TopologyByExample.OpenProblems.RecentProgress3Part1",
-        "count": 133
-      },
-      "RecentProgress3Part2": {
-        "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
-        "lean_module": "TopologyByExample.OpenProblems.RecentProgress3Part2",
-        "count": 169
-      },
-      "EncyclopediaAndHandbook": {
-        "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
-        "lean_module": "TopologyByExample.OpenProblems.EncyclopediaAndHandbook",
-        "count": 147
+      "Opit2Ch57To70": {
+        "wave": "Wave 1 (OPIT I & II)",
+        "lean_module": "TopologyByExample.OpenProblems.Opit2Ch57To70",
+        "count": 187
       }
-    },
-    "unique_sources_cited": 121,
-    "registered_sources_total": 187,
-    "coverage_ledger_by_status": {
-      "mined-cited": 121,
-      "classic-no-problem-list": 11,
-      "resolution-paper": 12,
-      "unocrd-scan-or-epub": 7,
-      "mined-out-of-scope": 10,
-      "mined-zero-new-in-scope": 26
     }
   },
   "coverage_ledger": [
@@ -3123,7 +3113,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NyikosProblem1",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 50,
+      "lean_line": 63,
       "wave": "Core",
       "title": "Nyikos's Problem 1: separable first-countable countably compact noncompact Hausdorff space",
       "domain": "set-theoretic-topology",
@@ -4648,7 +4638,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.RealBoxProductNormal",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 73,
+      "lean_line": 86,
       "wave": "Core",
       "title": "Normality of the countable box product of the real line",
       "domain": "set-theoretic-topology",
@@ -5585,7 +5575,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.RealBoxProductParacompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 79,
+      "lean_line": 92,
       "wave": "Core",
       "title": "Paracompactness of the countable box product of the real line",
       "domain": "set-theoretic-topology",
@@ -7679,7 +7669,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.LiphamPolishBiconnectedNoDispersion",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 106,
+      "lean_line": 119,
       "wave": "Core",
       "title": "Lipham's Question: Polish biconnected space with no dispersion point",
       "domain": "continua-dimension",
@@ -22596,7 +22586,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.Vol1ZfcMetrizableBiconnectedNoDispersion",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 114,
+      "lean_line": 127,
       "wave": "Core",
       "title": "Metrizable biconnected space without a dispersion point in ZFC",
       "domain": "continua-dimension",
@@ -23481,7 +23471,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.VaughanSeparableCountablyCompactNonNormal",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 59,
+      "lean_line": 72,
       "wave": "Core",
       "title": "Vaughan's Question: separable first-countable countably compact regular non-normal space",
       "domain": "set-theoretic-topology",
@@ -36164,7 +36154,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.Vol1ZfcCompletelyMetrizableBiconnectedNoDispersion",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 121,
+      "lean_line": 134,
       "wave": "Core",
       "title": "Completely metrizable biconnected space without a dispersion point in ZFC",
       "domain": "continua-dimension",
@@ -40435,7 +40425,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChZfcBoundary01NotSeqCompactAndNotBetaNat",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 165,
+      "lean_line": 178,
       "wave": "Core",
       "title": "Compact Hausdorff ZFC Boundary #1: not sequentially compact, not contains beta nat",
       "domain": "compacta-homogeneity",
@@ -40462,7 +40452,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChZfcBoundary02NotSequentialAndCountTight",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 176,
+      "lean_line": 189,
       "wave": "Core",
       "title": "Compact Hausdorff ZFC Boundary #2: not sequential, countable tightness",
       "domain": "compacta-homogeneity",
@@ -40489,7 +40479,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChZfcBoundary03NotRadialAndT5",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 187,
+      "lean_line": 200,
       "wave": "Core",
       "title": "Compact Hausdorff ZFC Boundary #3: not radial, completely normal",
       "domain": "compacta-homogeneity",
@@ -40516,7 +40506,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChZfcBoundary04CountTightAndNotSeqCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 198,
+      "lean_line": 211,
       "wave": "Core",
       "title": "Compact Hausdorff ZFC Boundary #4: countable tightness, not sequentially compact",
       "domain": "compacta-homogeneity",
@@ -40543,7 +40533,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChZfcBoundary05NotSeqCompactAndT5",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 209,
+      "lean_line": 222,
       "wave": "Core",
       "title": "Compact Hausdorff ZFC Boundary #5: not sequentially compact, completely normal",
       "domain": "compacta-homogeneity",
@@ -41329,7 +41319,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.Vol1ZfcCompletelyNormalScatteredNonZd",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 128,
+      "lean_line": 141,
       "wave": "Core",
       "title": "Completely normal Hausdorff scattered non-zero-dimensional space in ZFC",
       "domain": "general-ordered-topology",
@@ -52826,7 +52816,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.Vol1ZfcCompactT6LocallyConnectedNonMetrizable",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 136,
+      "lean_line": 149,
       "wave": "Core",
       "title": "Compact perfectly normal locally connected non-metrizable Hausdorff space in ZFC",
       "domain": "compacta-homogeneity",
@@ -64888,7 +64878,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.EllentuckCountableMetacompactness",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 67,
+      "lean_line": 80,
       "wave": "Core",
       "title": "Countable metacompactness of the Ellentuck space (van Douwen's Omega)",
       "domain": "general-ordered-topology",
@@ -75747,7 +75737,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.WeakPPointDeletionNormal",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 99,
+      "lean_line": 112,
       "wave": "Core",
       "title": "Normality of N* minus a weak non-P-point in ZFC",
       "domain": "beta-nat-ultrafilters",
@@ -128692,7 +128682,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.Vol1ZfcFrontier01T6AndNotZdAndScattered",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 145,
+      "lean_line": 158,
       "wave": "Core",
       "title": "Vol. 1 ZFC Frontier #1: perfectly normal, not zero dimensional, scattered",
       "domain": "frontier-mined",
@@ -128719,7 +128709,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.Vol1ZfcFrontier02T6AndNotTsAndScattered",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 155,
+      "lean_line": 168,
       "wave": "Core",
       "title": "Vol. 1 ZFC Frontier #2: perfectly normal, not totally separated, scattered",
       "domain": "frontier-mined",
@@ -129165,7 +129155,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChFrontier01CccAndNotCountTightAndT5",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 220,
+      "lean_line": 233,
       "wave": "Core",
       "title": "Compact Hausdorff Frontier Triple #1: countable chain condition, not countable tightness, completely normal",
       "domain": "compacta-homogeneity",
@@ -129192,7 +129182,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChFrontier02CardLeCAndCountTightAndNotSeqCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 233,
+      "lean_line": 246,
       "wave": "Core",
       "title": "Compact Hausdorff Frontier Triple #2: cardinality at most c, countable tightness, not sequentially compact",
       "domain": "compacta-homogeneity",
@@ -129219,7 +129209,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChFrontier03NotCountTightAndNotConvSeqAndNotBetaNat",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 246,
+      "lean_line": 259,
       "wave": "Core",
       "title": "Compact Hausdorff Frontier Triple #3: not countable tightness, not has nontrivial convergent sequence, not contains beta nat",
       "domain": "compacta-homogeneity",
@@ -129246,7 +129236,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChFrontier12CardLeCAndNotSeqCompactAndT5",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 258,
+      "lean_line": 271,
       "wave": "Core",
       "title": "Compact Hausdorff Frontier Triple #12: cardinality at most c, not sequentially compact, completely normal",
       "domain": "compacta-homogeneity",
@@ -131338,7 +131328,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.RealBoxProductCountablyParacompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 86,
+      "lean_line": 99,
       "wave": "Core",
       "title": "Countable paracompactness of the countable box product of the real line",
       "domain": "set-theoretic-topology",
@@ -131763,7 +131753,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.PolytopeChStrictPicharLtTightnessCcc",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 729,
+      "lean_line": 742,
       "wave": "Core",
       "title": "Compact Hausdorff ccc space with pi-character strictly less than tightness",
       "domain": "compacta-homogeneity",
@@ -131790,7 +131780,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.PolytopeChStrictTightnessLtCharacterHereditarilySeparable",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 738,
+      "lean_line": 751,
       "wave": "Core",
       "title": "Compact Hausdorff hereditarily separable space with countable tightness and uncountable character",
       "domain": "compacta-homogeneity",
@@ -134966,7 +134956,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.RealBoxProductMetacompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 93,
+      "lean_line": 106,
       "wave": "Core",
       "title": "Metacompactness of the countable box product of the real line",
       "domain": "set-theoretic-topology",
@@ -136580,7 +136570,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChFrontier24NotHparAndT5AndCorson",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 270,
+      "lean_line": 283,
       "wave": "Core",
       "title": "Compact Hausdorff Frontier Triple #24: not hereditarily paracompact, completely normal, corson compact",
       "domain": "compacta-homogeneity",
@@ -136607,7 +136597,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChFrontier26NotCountTightAndNotConvSeqAndT5",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 283,
+      "lean_line": 296,
       "wave": "Core",
       "title": "Compact Hausdorff Frontier Triple #26: not countable tightness, not has nontrivial convergent sequence, completely normal",
       "domain": "compacta-homogeneity",
@@ -136634,7 +136624,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChFrontier29C1AndNotHparAndT5",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 295,
+      "lean_line": 308,
       "wave": "Core",
       "title": "Compact Hausdorff Frontier Triple #29: first countable, not hereditarily paracompact, completely normal",
       "domain": "compacta-homogeneity",
@@ -136661,7 +136651,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChFrontier31CccAndNotFuAndRadial",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 307,
+      "lean_line": 320,
       "wave": "Core",
       "title": "Compact Hausdorff Frontier Triple #31: countable chain condition, not frechet urysohn, radial",
       "domain": "compacta-homogeneity",
@@ -136688,7 +136678,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChFrontier32CccAndNotSequentialAndRadial",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 320,
+      "lean_line": 333,
       "wave": "Core",
       "title": "Compact Hausdorff Frontier Triple #32: countable chain condition, not sequential, radial",
       "domain": "compacta-homogeneity",
@@ -136715,7 +136705,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChFrontier33CccAndNotCountTightAndRadial",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 333,
+      "lean_line": 346,
       "wave": "Core",
       "title": "Compact Hausdorff Frontier Triple #33: countable chain condition, not countable tightness, radial",
       "domain": "compacta-homogeneity",
@@ -136770,7 +136760,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier04T6AndNotSeparableAndLindelof",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 447,
+      "lean_line": 460,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #4: perfectly normal, not separable, lindelof",
       "domain": "frontier-mined",
@@ -136797,7 +136787,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier06T6AndSeparableAndNotLindelof",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 466,
+      "lean_line": 479,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #6: perfectly normal, separable, not lindelof",
       "domain": "frontier-mined",
@@ -136824,7 +136814,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier14T6AndNotSeparableAndSigmaCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 545,
+      "lean_line": 558,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #14: perfectly normal, not separable, sigma compact",
       "domain": "frontier-mined",
@@ -136851,7 +136841,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier18T6AndNotSeparableAndCountCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 585,
+      "lean_line": 598,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #18: perfectly normal, not separable, countably compact",
       "domain": "frontier-mined",
@@ -136878,7 +136868,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier19T6AndNotSeparableAndSeqCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 595,
+      "lean_line": 608,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #19: perfectly normal, not separable, sequentially compact",
       "domain": "frontier-mined",
@@ -136905,7 +136895,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier23T6AndNotSeparableAndCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 633,
+      "lean_line": 646,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #23: perfectly normal, not separable, compact",
       "domain": "frontier-mined",
@@ -136959,7 +136949,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier01T5AndCountCompactAndNotWlc",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 418,
+      "lean_line": 431,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #1: completely normal, countably compact, not weakly locally compact",
       "domain": "frontier-mined",
@@ -136986,7 +136976,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier02T5AndCountCompactAndNotSeqCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 428,
+      "lean_line": 441,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #2: completely normal, countably compact, not sequentially compact",
       "domain": "frontier-mined",
@@ -137013,7 +137003,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier03T5AndSeqCompactAndNotWlc",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 438,
+      "lean_line": 451,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #3: completely normal, sequentially compact, not weakly locally compact",
       "domain": "frontier-mined",
@@ -137040,7 +137030,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier05RegularAndNotT35AndCountCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 457,
+      "lean_line": 470,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #5: regular, not completely regular, countably compact",
       "domain": "frontier-mined",
@@ -137067,7 +137057,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChFrontier35CardLeCAndNotSeqCompactAndHsep",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 346,
+      "lean_line": 359,
       "wave": "Core",
       "title": "Compact Hausdorff Frontier Triple #35: cardinality at most c, not sequentially compact, hereditarily separable",
       "domain": "compacta-homogeneity",
@@ -137094,7 +137084,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChFrontier39NotHparAndT5AndEberlein",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 358,
+      "lean_line": 371,
       "wave": "Core",
       "title": "Compact Hausdorff Frontier Triple #39: not hereditarily paracompact, completely normal, eberlein compact",
       "domain": "compacta-homogeneity",
@@ -137121,7 +137111,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChFrontier40SeparableAndNotFuAndRadial",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 370,
+      "lean_line": 383,
       "wave": "Core",
       "title": "Compact Hausdorff Frontier Triple #40: separable, not frechet urysohn, radial",
       "domain": "compacta-homogeneity",
@@ -137148,7 +137138,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChFrontier41SeparableAndNotSequentialAndRadial",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 382,
+      "lean_line": 395,
       "wave": "Core",
       "title": "Compact Hausdorff Frontier Triple #41: separable, not sequential, radial",
       "domain": "compacta-homogeneity",
@@ -137175,7 +137165,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChFrontier42SeparableAndNotCountTightAndRadial",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 394,
+      "lean_line": 407,
       "wave": "Core",
       "title": "Compact Hausdorff Frontier Triple #42: separable, not countable tightness, radial",
       "domain": "compacta-homogeneity",
@@ -137202,7 +137192,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChFrontier43NotCardLeCAndSeqCompactAndHsep",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 406,
+      "lean_line": 419,
       "wave": "Core",
       "title": "Compact Hausdorff Frontier Triple #43: not cardinality at most c, sequentially compact, hereditarily separable",
       "domain": "compacta-homogeneity",
@@ -137229,7 +137219,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessCompactFirstCountableNotT2CardLeC",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 722,
+      "lean_line": 735,
       "wave": "Core",
       "title": "Does Arhangel'skii's bound |X| <= c for compact first-countable spaces extend to T1 spaces?",
       "domain": "frontier-mined",
@@ -137256,7 +137246,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessCompactT2RadialCccCardLeCDropCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 679,
+      "lean_line": 692,
       "wave": "Core",
       "title": "Does radial + ccc + Hausdorff imply |X| <= c without compactness?",
       "domain": "frontier-mined",
@@ -137283,7 +137273,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessCompletelyMetrizableBiconnectedCountableDispersionSet",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 672,
+      "lean_line": 685,
       "wave": "Core",
       "title": "Does every completely metrizable biconnected space have a countable dispersion set?",
       "domain": "frontier-mined",
@@ -137310,7 +137300,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessFSpaceCccDropCompletelyRegular",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 706,
+      "lean_line": 719,
       "wave": "Core",
       "title": "Does F-space + ccc + Hausdorff imply extremally disconnected without complete regularity?",
       "domain": "frontier-mined",
@@ -137337,7 +137327,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessLinearlyOrderableHparFirstCountable",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 651,
+      "lean_line": 664,
       "wave": "Core",
       "title": "Does linearly orderable + hereditarily paracompact imply first countable without compactness?",
       "domain": "frontier-mined",
@@ -137364,7 +137354,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessMetrizableZdLinearlyOrderable",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 658,
+      "lean_line": 671,
       "wave": "Core",
       "title": "Is every metrizable zero-dimensional space linearly orderable (without compactness)?",
       "domain": "frontier-mined",
@@ -137391,7 +137381,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessRegularFiniteCbRankZdDropNormal",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 715,
+      "lean_line": 728,
       "wave": "Core",
       "title": "Does regular + T1 + finite Cantor-Bendixson rank imply zero-dimensional without normality?",
       "domain": "frontier-mined",
@@ -137418,7 +137408,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessSeparableBiconnectedCountableDispersionSet",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 665,
+      "lean_line": 678,
       "wave": "Core",
       "title": "Does every separable metrizable biconnected space have a countable dispersion set?",
       "domain": "frontier-mined",
@@ -137445,7 +137435,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessT2CountablyTightCccWeightLeCDropCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 697,
+      "lean_line": 710,
       "wave": "Core",
       "title": "Does countable tightness + ccc + Hausdorff imply weight <= c without compactness?",
       "domain": "frontier-mined",
@@ -137472,7 +137462,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessT2FrechetCccCardLeCDropCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 688,
+      "lean_line": 701,
       "wave": "Core",
       "title": "Does Frechet-Urysohn + ccc + Hausdorff imply |X| <= c without compactness?",
       "domain": "frontier-mined",
@@ -137499,7 +137489,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier07RegularAndNotT35AndSeparable",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 475,
+      "lean_line": 488,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #7: regular, not completely regular, separable",
       "domain": "frontier-mined",
@@ -137526,7 +137516,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier08T6AndNotLindelofAndCountCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 485,
+      "lean_line": 498,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #8: perfectly normal, not lindelof, countably compact",
       "domain": "frontier-mined",
@@ -137553,7 +137543,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier09T6AndNotLindelofAndSeqCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 495,
+      "lean_line": 508,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #9: perfectly normal, not lindelof, sequentially compact",
       "domain": "frontier-mined",
@@ -137580,7 +137570,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier10T6AndNotCompactAndCountCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 505,
+      "lean_line": 518,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #10: perfectly normal, not compact, countably compact",
       "domain": "frontier-mined",
@@ -137607,7 +137597,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier11T6AndNotCompactAndSeqCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 515,
+      "lean_line": 528,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #11: perfectly normal, not compact, sequentially compact",
       "domain": "frontier-mined",
@@ -137634,7 +137624,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier12T6AndNotSigmaCompactAndCountCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 525,
+      "lean_line": 538,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #12: perfectly normal, not sigma compact, countably compact",
       "domain": "frontier-mined",
@@ -137661,7 +137651,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier13T6AndNotSigmaCompactAndSeqCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 535,
+      "lean_line": 548,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #13: perfectly normal, not sigma compact, sequentially compact",
       "domain": "frontier-mined",
@@ -137688,7 +137678,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier15RegularAndNotT35AndC1",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 555,
+      "lean_line": 568,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #15: regular, not completely regular, first countable",
       "domain": "frontier-mined",
@@ -137715,7 +137705,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier16RegularAndNotT35AndSeqCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 565,
+      "lean_line": 578,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #16: regular, not completely regular, sequentially compact",
       "domain": "frontier-mined",
@@ -137742,7 +137732,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier17T5AndCompactAndNotSeqCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 575,
+      "lean_line": 588,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #17: completely normal, compact, not sequentially compact",
       "domain": "frontier-mined",
@@ -137769,7 +137759,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier20T6AndCountCompactAndNotWlc",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 605,
+      "lean_line": 618,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #20: perfectly normal, countably compact, not weakly locally compact",
       "domain": "frontier-mined",
@@ -137796,7 +137786,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier21T6AndSeqCompactAndNotWlc",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 615,
+      "lean_line": 628,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #21: perfectly normal, sequentially compact, not weakly locally compact",
       "domain": "frontier-mined",
@@ -137823,7 +137813,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier22T2AndNotUrysohnAndCountCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 624,
+      "lean_line": 637,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #22: t2, not urysohn, countably compact",
       "domain": "frontier-mined",
@@ -137850,7 +137840,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.OtherPropsFrontier24T2AndNotUrysohnAndSeqCompact",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 642,
+      "lean_line": 655,
       "wave": "Core",
       "title": "Other-Properties Frontier Triple #24: t2, not urysohn, sequentially compact",
       "domain": "frontier-mined",
@@ -137877,7 +137867,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.DuncanSpaceZeroDimensional",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 746,
+      "lean_line": 759,
       "wave": "Core",
       "title": "Is Duncan’s space zero-dimensional?",
       "domain": "general-ordered-topology",
@@ -137905,7 +137895,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NovakSpaceNormal",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 752,
+      "lean_line": 765,
       "wave": "Core",
       "title": "Normality of Novak’s space in ZFC",
       "domain": "beta-nat-ultrafilters",
@@ -137933,7 +137923,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.FranklinRajagopalanPowerNormal",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
-      "lean_line": 759,
+      "lean_line": 772,
       "wave": "Core",
       "title": "Normality of the countable power of the Franklin–Rajagopalan space",
       "domain": "set-theoretic-topology",
@@ -137953,6 +137943,283 @@
       "status_notes": "Proved normal in ZFC in this repository (PR #1, 2026-12-03) via Fodor’s pressing-down lemma on closures in the countable power of the one-point compactification.",
       "rank": 4830,
       "id": "TBE-OP-4877"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.FranklinRajagopalanCompletelyNormal",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 779,
+      "wave": "Core",
+      "title": "Complete normality of the Franklin–Rajagopalan space",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Is the Franklin–Rajagopalan space completely normal in ZFC?",
+      "standing_assumptions": [
+        "Franklin–Rajagopalan space constructed from a minimal tower of length t"
+      ],
+      "origin_authors": [
+        "E. K. van Douwen",
+        "P. J. Nyikos"
+      ],
+      "source_id": "handbook-set-theoretic-topology",
+      "locator": "Ch. 3 (van Douwen), Example 7.1, pp. 133–134; content/problems/franklin-rajagopalan-complete-normality.md",
+      "axioms_or_forcing_note": "Not completely normal under CH, t = c, or OCA (Nyikos–Soukup–Veličković 1995); consistency of complete normality for a minimal-tower space remains open.",
+      "status_notes": "Recorded in content/problems/franklin-rajagopalan-complete-normality.md; Lean proves complete normality implies 2^t <= c.",
+      "rank": 4831,
+      "id": "TBE-OP-4878"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.FranklinRajagopalanInitialCompletelyNormal",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 787,
+      "wave": "Core",
+      "title": "Complete normality of the initial part of the Franklin–Rajagopalan space",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "Is the initial part (first omega_1 levels plus N) of the Franklin–Rajagopalan space completely normal in ZFC?",
+      "standing_assumptions": [
+        "Initial omega_1-subspace (gamma N-space) of the Franklin–Rajagopalan space"
+      ],
+      "origin_authors": [
+        "P. J. Nyikos",
+        "L. Soukup",
+        "B. Veličković"
+      ],
+      "source_id": "nyikos-soukup-velickovic-1995",
+      "locator": "Theorem 0.6 & 1.1; content/problems/franklin-rajagopalan-complete-normality.md",
+      "axioms_or_forcing_note": "Fails under CH or OCA; some gamma N-spaces are completely normal in a model of MA + c >= aleph_2, while the specific tower subspace status in ZFC is open.",
+      "status_notes": "Recorded in content/problems/franklin-rajagopalan-complete-normality.md; coincides with FranklinRajagopalanCompletelyNormal when t = aleph_1.",
+      "rank": 4832,
+      "id": "TBE-OP-4879"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.RealBoxProductFullyNormal",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 794,
+      "wave": "Core",
+      "title": "Full normality of the countable box product of the real line",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "Is the countable box product of copies of the real line fully normal in ZFC?",
+      "standing_assumptions": [
+        "Countable box product of R"
+      ],
+      "origin_authors": [
+        "S. W. Williams",
+        "J. Roitman"
+      ],
+      "source_id": "roitman-williams-2015-box-products",
+      "locator": "Sections 1.1–1.4; content/problems/real-box-covering-properties.md",
+      "axioms_or_forcing_note": "Holds under CH (via paracompactness); open in ZFC. Equivalent to full T_4 here since the space is T_1.",
+      "status_notes": "Recorded in content/problems/real-box-covering-properties.md; lies strictly between paracompactness and normality + countable paracompactness.",
+      "rank": 4833,
+      "id": "TBE-OP-4880"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.RealBoxProductCountablyMetacompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 802,
+      "wave": "Core",
+      "title": "Countable metacompactness of the countable box product of the real line",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 72,
+      "tier": "C",
+      "statement_prose": "Is the countable box product of copies of the real line countably metacompact in ZFC?",
+      "standing_assumptions": [
+        "Countable box product of R"
+      ],
+      "origin_authors": [
+        "S. W. Williams",
+        "J. Roitman"
+      ],
+      "source_id": "roitman-williams-2015-box-products",
+      "locator": "Sections 1.1–1.4; content/problems/real-box-covering-properties.md",
+      "axioms_or_forcing_note": "Holds under CH; strictly weaker than countable paracompactness (TBE-OP-4616) and metacompactness (TBE-OP-4748), yet open in ZFC.",
+      "status_notes": "Recorded in content/problems/real-box-covering-properties.md.",
+      "rank": 4834,
+      "id": "TBE-OP-4881"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierDSpaceCoreCompactNotLocallyCompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 809,
+      "wave": "Core",
+      "title": "Non-Hausdorff Frontier: core-compact d-space that is not locally compact",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 71,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a T_0 monotone convergence space (d-space) that is core-compact but not locally compact?",
+      "standing_assumptions": [
+        "T_0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination",
+      "axioms_or_forcing_note": "Every well-filtered (and every sober) core-compact T_0 space is locally compact (Hofmann–Lawson / Xi–Lawson); weakening well-filtered to d-space covers 160 unresolved study candidates.",
+      "status_notes": "Mined from non-hausdorff-domain-theory sparse study frontier (covers 160 candidate patterns).",
+      "rank": 4835,
+      "id": "TBE-OP-4882"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierFirstCountableScottNotLocallyCompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 819,
+      "wave": "Core",
+      "title": "Non-Hausdorff Frontier: first-countable Scott space that is not locally compact",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 66,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a first-countable T_0 space carrying the Scott topology of its specialization order that is not locally compact?",
+      "standing_assumptions": [
+        "T_0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination",
+      "axioms_or_forcing_note": "Classic non-locally-compact Scott spaces such as Johnstone's dcpo are not first-countable; covers 144 unresolved study candidates.",
+      "status_notes": "Mined from non-hausdorff-domain-theory sparse study frontier (covers 144 candidate patterns).",
+      "rank": 4836,
+      "id": "TBE-OP-4883"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierTDSpaceCoreCompactNotLocallyCompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 828,
+      "wave": "Core",
+      "title": "Non-Hausdorff Frontier: core-compact T_D space that is not locally compact",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 68,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a core-compact T_D space that is not locally compact?",
+      "standing_assumptions": [
+        "T_0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination",
+      "axioms_or_forcing_note": "Covers 120 unresolved study candidates in non-hausdorff-domain-theory.",
+      "status_notes": "Mined from non-hausdorff-domain-theory sparse study frontier (covers 120 candidate patterns).",
+      "rank": 4837,
+      "id": "TBE-OP-4884"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierCountableCoreCompactNotLocallyCompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 837,
+      "wave": "Core",
+      "title": "Non-Hausdorff Frontier: countable core-compact T_0 space that is not locally compact",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 70,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a countable core-compact T_0 space that is not locally compact?",
+      "standing_assumptions": [
+        "Countable T_0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination",
+      "axioms_or_forcing_note": "Hofmann–Lawson's classical core-compact non-locally-compact space is uncountable; covers 112 unresolved study candidates.",
+      "status_notes": "Mined from non-hausdorff-domain-theory sparse study frontier (explicitly flagged in study design note §3).",
+      "rank": 4838,
+      "id": "TBE-OP-4885"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.DiscreteSpacesRealcompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 847,
+      "wave": "Core",
+      "title": "Realcompactness of every discrete space (Mackey–Ulam measurable cardinal problem)",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 88,
+      "tier": "A",
+      "statement_prose": "Is every discrete topological space realcompact? Equivalently (Mackey–Ulam), is there no measurable cardinal?",
+      "standing_assumptions": [
+        "Arbitrary discrete topological space in Type"
+      ],
+      "origin_authors": [
+        "G. W. Mackey",
+        "S. Ulam",
+        "T. Shirota"
+      ],
+      "source_id": "engelking-1989",
+      "locator": "Section 3.11; tools/sharpness.py candidate sharpening of discrete-cardinality-c-implies-realcompact (drop cardinality-c)",
+      "axioms_or_forcing_note": "Equivalent to the nonexistence of a measurable cardinal (holds in V = L; fails if a measurable cardinal exists, which is independent of ZFC by large-cardinal consistency).",
+      "status_notes": "Surfaced by tools/sharpness.py dropping cardinality-c from discrete-cardinality-c-implies-realcompact.",
+      "rank": 4839,
+      "id": "TBE-OP-4886"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessZeroDimCompletelyMetrizableRigidDiscrete",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 856,
+      "wave": "Core",
+      "title": "Is every rigid zero-dimensional completely metrizable space discrete?",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 70,
+      "tier": "C",
+      "statement_prose": "Must every rigid, zero-dimensional (ind = 0), completely metrizable topological space be discrete without assuming second countability?",
+      "standing_assumptions": [
+        "Zero-dimensional completely metrizable rigid space"
+      ],
+      "origin_authors": [
+        "Topology by Example Sharpness Miner"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "tools/sharpness.py candidate sharpening of zero-dim-polish-rigid-implies-discrete (drop second-countable)",
+      "axioms_or_forcing_note": "Known true for separable (Polish) spaces (van Engelen–Miller–Steel; formalized in zero-dim-polish-rigid-implies-discrete) and for strongly zero-dimensional (Ind = 0) spaces via A. H. Stone's theorem; subtle in the non-separable ind = 0 < Ind regime.",
+      "status_notes": "Mined sharpness candidate from zero-dim-polish-rigid-implies-discrete (dropping second-countable).",
+      "rank": 4840,
+      "id": "TBE-OP-4887"
     }
   ]
 }

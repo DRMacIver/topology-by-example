@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-  "input_sha256": "4b346763df23199da96b141958ee8551486f0a4aad82393434306f47a1f4fe51",
+  "input_sha256": "0646904f951aa2007ef8e955284a2334e0437848ce1c019fbdf621ea3f9337eb",
   "properties": [
     "rigid",
     "finite-homeomorphism-group",
@@ -5840,7 +5840,7 @@
     "classify": "TopologyByExample.Slices.HomeomorphismGroups.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "d962dbdb416748af200c2400dc3ec6d195619eb740995fbc92a32ca0402f62fb",
+    "CandidateCoverage.lean": "449c0b91684cc2f3b08ee1e32e6e0cb8826053f206358fa7d5f86cc122fe2247",
     "WitnessCore.lean": "3b11eed74a33a9f8421608e00b3d0b75909c42c39f938aabaa25b944ed5fb960",
     "WitnessShared00.lean": "2551d2d366461fac0c48c274528e89c3fe9b3ae0a6889ef461e3920679cc5fee",
     "WitnessShared01.lean": "529ea56625aa96c669188f54c61c1109b2583627841d23fdb8cc2bbc058d5c54",
@@ -5870,7 +5870,7 @@
   ],
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "004dcb830f58018cb9d39314e8b6866432da3e07b95ffda46c424db6d77051c5"
+    "source_sha256": "c077929c1eb95c47d9d5157cee8980ccfb2de1b59d1350ff3003d111cb21055f"
   },
   "import_plan": {
     "format": 1,
@@ -5878,7 +5878,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "25d527d15710e916b1aebbf088588c03949a5ccda31e593daee6ed48820b0ca0",
+        "body_sha256": "f08f9b20436ca0d7a901e1a9087e7b96c5a4ad45146e0531ef6388016f35e86d",
         "imports": [
           {
             "kind": "public import",

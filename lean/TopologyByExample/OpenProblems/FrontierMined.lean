@@ -16,6 +16,12 @@ public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.NovakSpace
+public import TopologyByExample.Spaces.FranklinRajagopalanInitial
+public import TopologyByExample.Spaces.FranklinRajagopalanSums
+public import TopologyByExample.Theorems.FullNormality
+public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # Dataset-Mined Conjectures and Research Frontier Open Problems
@@ -765,5 +771,91 @@ Is the countable product `ℕ → FranklinRajagopalan` normal? (Proved in ZFC by
 `TopologyByExample.FranklinRajagopalanPower.instNormalSpace`.) -/
 def FranklinRajagopalanPowerNormal : Prop :=
   NormalSpace (ℕ → TopologyByExample.FranklinRajagopalan)
+
+/-- Complete normality of the Franklin–Rajagopalan space
+[handbook-set-theoretic-topology, Ch. 3 (van Douwen), Example 7.1, pp. 133–134;
+content/problems/franklin-rajagopalan-complete-normality.md; Type A (ZFC)]. Is the
+Franklin–Rajagopalan space completely normal in ZFC? -/
+def FranklinRajagopalanCompletelyNormal : Prop :=
+  CompletelyNormalSpace TopologyByExample.FranklinRajagopalan
+
+/-- Complete normality of the initial part of the Franklin–Rajagopalan space
+[nyikos-soukup-velickovic-1995, Theorem 0.6 & 1.1;
+content/problems/franklin-rajagopalan-complete-normality.md; Type A (ZFC)]. Is the initial
+part (first omega_1 levels plus N) of the Franklin–Rajagopalan space completely normal in
+ZFC? -/
+def FranklinRajagopalanInitialCompletelyNormal : Prop :=
+  CompletelyNormalSpace TopologyByExample.FranklinRajagopalanInitial
+
+/-- Full normality of the countable box product of the real line
+[roitman-williams-2015-box-products, Sections 1.1–1.4;
+content/problems/real-box-covering-properties.md; Type A (ZFC)]. Is the countable box
+product of copies of the real line fully normal in ZFC? -/
+def RealBoxProductFullyNormal : Prop :=
+  TopologyByExample.FullyT4Space TopologyByExample.BoxRealPower.Space ∧
+    T1Space TopologyByExample.BoxRealPower.Space
+
+/-- Countable metacompactness of the countable box product of the real line
+[roitman-williams-2015-box-products, Sections 1.1–1.4;
+content/problems/real-box-covering-properties.md; Type A (ZFC)]. Is the countable box
+product of copies of the real line countably metacompact in ZFC? -/
+def RealBoxProductCountablyMetacompact : Prop :=
+  CountablyMetacompactSpace TopologyByExample.BoxRealPower.Space
+
+/-- Non-Hausdorff Frontier: core-compact d-space that is not locally compact
+[gierz-hofmann-keimel-lawson-mislove-scott-2003, Non-Hausdorff topology and domain theory
+minimal ZFC-unresolved size-3 combination; Type A (ZFC)]. Does there exist in ZFC a T_0
+monotone convergence space (d-space) that is core-compact but not locally compact? -/
+def NonHausdorffFrontierDSpaceCoreCompactNotLocallyCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    T0Space X ∧ TopologyByExample.DSpace X ∧
+    TopologyByExample.CoreCompactSpace X ∧ ¬ LocallyCompactSpace X
+
+/-- Non-Hausdorff Frontier: first-countable Scott space that is not locally compact
+[gierz-hofmann-keimel-lawson-mislove-scott-2003, Non-Hausdorff topology and domain theory
+minimal ZFC-unresolved size-3 combination; Type A (ZFC)]. Does there exist in ZFC a
+first-countable T_0 space carrying the Scott topology of its specialization order that is
+not locally compact? -/
+def NonHausdorffFrontierFirstCountableScottNotLocallyCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    T0Space X ∧ TopologyByExample.ScottTopologySpace X ∧
+    FirstCountableTopology X ∧ ¬ LocallyCompactSpace X
+
+/-- Non-Hausdorff Frontier: core-compact T_D space that is not locally compact
+[gierz-hofmann-keimel-lawson-mislove-scott-2003, Non-Hausdorff topology and domain theory
+minimal ZFC-unresolved size-3 combination; Type A (ZFC)]. Does there exist in ZFC a
+core-compact T_D space that is not locally compact? -/
+def NonHausdorffFrontierTDSpaceCoreCompactNotLocallyCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    T0Space X ∧ TopologyByExample.TDSpace X ∧
+    TopologyByExample.CoreCompactSpace X ∧ ¬ LocallyCompactSpace X
+
+/-- Non-Hausdorff Frontier: countable core-compact T_0 space that is not locally compact
+[gierz-hofmann-keimel-lawson-mislove-scott-2003, Non-Hausdorff topology and domain theory
+minimal ZFC-unresolved size-3 combination; Type A (ZFC)]. Does there exist in ZFC a
+countable core-compact T_0 space that is not locally compact? -/
+def NonHausdorffFrontierCountableCoreCompactNotLocallyCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    T0Space X ∧ Countable X ∧
+    TopologyByExample.CoreCompactSpace X ∧ ¬ LocallyCompactSpace X
+
+/-- Realcompactness of every discrete space (Mackey–Ulam measurable cardinal problem)
+[engelking-1989, Section 3.11; tools/sharpness.py candidate sharpening of
+discrete-cardinality-c-implies-realcompact (drop cardinality-c); Type C (Consistency)]. Is
+every discrete topological space realcompact? Equivalently (Mackey–Ulam), is there no
+measurable cardinal? -/
+def DiscreteSpacesRealcompact : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+    DiscreteTopology X → TopologyByExample.RealcompactSpace X
+
+/-- Is every rigid zero-dimensional completely metrizable space discrete?
+[steen-seebach-2e, tools/sharpness.py candidate sharpening of
+zero-dim-polish-rigid-implies-discrete (drop second-countable); Type A (ZFC)]. Must every
+rigid, zero-dimensional (ind = 0), completely metrizable topological space be discrete
+without assuming second countability? -/
+def SharpnessZeroDimCompletelyMetrizableRigidDiscrete : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+    ZeroDimensionalSpace X → IsCompletelyMetrizableSpace X →
+    TopologyByExample.RigidSpace X → DiscreteTopology X
 
 end TopologyByExample.OpenProblems.FrontierMined

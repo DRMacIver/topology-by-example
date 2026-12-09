@@ -59,12 +59,12 @@ private theorem not_countable_Ioo_zero_one : ¬ Countable (Set.Ioo (0 : ℝ) 1) 
   rw [Cardinal.mk_Ioo_real zero_lt_one] at hle
   exact not_lt_of_ge hle Cardinal.aleph0_lt_continuum
 
-/-! ## 1. `c-space ∧ compact-open-basis → b-space` (under `T0Space`) -/
+/-! ## 1. `c-space ∧ compact-open-basis → b-space` (without `T0Space`) -/
 
-/-- In a `T0Space`, every `CSpace` with a basis of compact open sets (`PrespectralSpace`) is a
-`BSpace`. -/
-theorem bSpace_of_cSpace_of_prespectral {X : Type*} [TopologicalSpace X]
-    [T0Space X] [CSpace X] [PrespectralSpace X] : BSpace X := by
+/-- Every `CSpace` with a basis of compact open sets (`PrespectralSpace`) is a `BSpace`, without
+requiring `T0Space`. -/
+theorem bSpace_of_cSpace_of_prespectral_noT0 {X : Type*} [TopologicalSpace X]
+    [CSpace X] [PrespectralSpace X] : BSpace X := by
   refine ⟨fun U hU x hx ↦ ?_⟩
   obtain ⟨K, ⟨hKopen, hKcomp⟩, hxK, hKU⟩ :=
     PrespectralSpace.isTopologicalBasis.exists_subset_of_mem_open hx hU
@@ -86,17 +86,18 @@ theorem bSpace_of_cSpace_of_prespectral {X : Type*} [TopologicalSpace X]
     rw [saturation_singleton_eq] at hmem
     exact hmem
   have hmin_aux : ∀ (n : ℕ) (S : Finset X), S.card = n → S.Nonempty →
-      ∃ y₀ ∈ S, ∀ y ∈ S, SpecLE y y₀ → y = y₀ := by
+      ∃ y₀ ∈ S, ∀ y ∈ S, SpecLE y y₀ → SpecLE y₀ y := by
     intro n
     induction n with
     | zero => intro S hcard hne; exact absurd (Finset.card_eq_zero.mp hcard) hne.ne_empty
     | succ n ih =>
       intro S hcard hne
       obtain ⟨a, ha⟩ := hne
-      by_cases hamin : ∀ y ∈ S, SpecLE y a → y = a
+      by_cases hamin : ∀ y ∈ S, SpecLE y a → SpecLE a y
       · exact ⟨a, ha, hamin⟩
       · push Not at hamin
-        obtain ⟨b, hb, hba, hne'⟩ := hamin
+        obtain ⟨b, hb, hba, hnab⟩ := hamin
+        have hne' : b ≠ a := fun h ↦ hnab (h ▸ specLE_refl a)
         let S' := S.erase a
         have hb' : b ∈ S' := Finset.mem_erase.mpr ⟨hne', hb⟩
         have hcard' : S'.card = n := by
@@ -108,9 +109,8 @@ theorem bSpace_of_cSpace_of_prespectral {X : Type*} [TopologicalSpace X]
         by_cases hya : y = a
         · subst hya
           have hby₀ : SpecLE b y₀ := hba.trans hyy₀
-          have hby : b = y₀ := hy₀min b hb' hby₀
-          subst hby
-          exact (SpecLE.antisymm hba hyy₀).symm
+          have hy₀b : SpecLE y₀ b := hy₀min b hb' hby₀
+          exact absurd (hyy₀.trans hy₀b) hnab
         · exact hy₀min y (Finset.mem_erase.mpr ⟨hya, hy⟩) hyy₀
   obtain ⟨y₀, hy₀Fx, hy₀min⟩ := hmin_aux Fx.card Fx rfl hFx_ne
   have hy₀Fy : y₀ ∈ Fy := (Finset.mem_filter.mp hy₀Fx).1
@@ -126,12 +126,13 @@ theorem bSpace_of_cSpace_of_prespectral {X : Type*} [TopologicalSpace X]
   have hy₁y₀ : SpecLE (f z₁.val z₁.property) (f z₀.val z₀.property) := hy₁w.trans hwy₀
   have hy₁Fx : f z₁.val z₁.property ∈ Fx :=
     Finset.mem_filter.mpr ⟨Finset.mem_image.mpr ⟨z₁, hz₁, rfl⟩, hy₁y₀.trans hy₀x⟩
-  have hy₁eq : f z₁.val z₁.property = f z₀.val z₀.property := hy₀min _ hy₁Fx hy₁y₀
-  have hweq : w = f z₀.val z₀.property := by
-    apply SpecLE.antisymm hwy₀
-    rw [← hy₁eq]
-    exact hy₁w
-  rw [hweq] at hy₀w
+  have hy₀y₁ : SpecLE (f z₀.val z₀.property) (f z₁.val z₁.property) := hy₀min _ hy₁Fx hy₁y₀
+  have hy₀w_le : SpecLE (f z₀.val z₀.property) w := hy₀y₁.trans hy₁w
+  have hsat_eq : saturation {w} = saturation {f z₀.val z₀.property} := by
+    ext v
+    simp only [saturation_singleton_eq]
+    exact ⟨fun hwv ↦ hy₀w_le.trans hwv, fun hy₀v ↦ hwy₀.trans hy₀v⟩
+  rw [hsat_eq] at hy₀w
   have hopen : IsOpen (saturation {f z₀.val z₀.property}) := by
     have heq : saturation {f z₀.val z₀.property} =
         interior (saturation {f z₀.val z₀.property}) := by
@@ -143,6 +144,14 @@ theorem bSpace_of_cSpace_of_prespectral {X : Type*} [TopologicalSpace X]
   refine ⟨f z₀.val z₀.property, hKU hy₀K, hopen, ?_⟩
   rw [saturation_singleton_eq]
   exact hy₀x
+
+/-- In a `T0Space`, every `CSpace` with a basis of compact open sets (`PrespectralSpace`) is a
+`BSpace`. Retained for compatibility; `T0Space` is not needed
+(see `bSpace_of_cSpace_of_prespectral_noT0`). -/
+@[nolint unusedArguments]
+theorem bSpace_of_cSpace_of_prespectral {X : Type*} [TopologicalSpace X]
+    [T0Space X] [CSpace X] [PrespectralSpace X] : BSpace X :=
+  bSpace_of_cSpace_of_prespectral_noT0
 
 /-! ## 2. `countable ∧ c-space ∧ d-space → b-space` -/
 

@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-  "input_sha256": "4b346763df23199da96b141958ee8551486f0a4aad82393434306f47a1f4fe51",
+  "input_sha256": "0646904f951aa2007ef8e955284a2334e0437848ce1c019fbdf621ea3f9337eb",
   "properties": [
     "t0",
     "t1",
@@ -8763,7 +8763,7 @@
     "classify": "TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify"
   },
   "source_sha256": {
-    "CandidateCoverage.lean": "3dd958361e373dd4a56ed3d57fbb4d6d307674a8f567524f05cb2230c0ba67c9",
+    "CandidateCoverage.lean": "1997983325c6b4b995171f93a76012cdc0d1ef2ae0316e39403eb8775bd307c4",
     "WitnessCore.lean": "584896aeef890e37b3dc4e4ce278899f7ff313df7f190199485bbd1babea69af",
     "WitnessShared00.lean": "ce78e383a532c92fc220c69e1e3ee6b88206ae3795156747b87e6b0ab42e8662",
     "WitnessShared01.lean": "d6d9ce7d00a1debdf3e3d35b22406b8f34f3dc76cfeacbdcef4b8f6da5a210c9",
@@ -8790,7 +8790,7 @@
   },
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "004dcb830f58018cb9d39314e8b6866432da3e07b95ffda46c424db6d77051c5"
+    "source_sha256": "c077929c1eb95c47d9d5157cee8980ccfb2de1b59d1350ff3003d111cb21055f"
   },
   "import_plan": {
     "format": 1,
@@ -8798,7 +8798,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "77331843751c1bbc2d0f0faa4a7e5fcb7537e603cfc0c3ddf3cb6371df7c233b",
+        "body_sha256": "50100ee8c43e832813707121fc1b55a05a97fb88b1d6bc1571f4a7cd082bd9eb",
         "imports": [
           {
             "kind": "public import",

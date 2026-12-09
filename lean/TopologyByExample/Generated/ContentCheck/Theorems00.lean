@@ -376,6 +376,10 @@ assert_standard_axioms TopologyByExample.ScaleSets.hurewicz_finite_power
 -- butterfly-extension-obstruction: Butterfly wings obstruct extension from a dense image
 noncomputable example := @TopologyByExample.exists_nonextension_of_butterfly
 assert_standard_axioms TopologyByExample.exists_nonextension_of_butterfly
+-- c-space-compact-open-basis-implies-b-space: C-spaces with a base of compact open sets are B-spaces
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CSpace X] [PrespectralSpace X] :
+    TopologyByExample.BSpace X :=
+    TopologyByExample.bSpace_of_cSpace_of_prespectral_noT0
 -- c-space-d-space-implies-scott: $C$-spaces that are $d$-spaces have the Scott topology
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CSpace X] [TopologyByExample.DSpace X] :
     TopologyByExample.ScottTopologySpace X :=
