@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2503.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/151
 notes: 'Yes, with d = 1: there is a completely normal T1 space X with dim X = 1 (Čech–Lebesgue covering
   dimension) that is not the union of two subspaces of covering dimension 0. The source of the question,
   V. A. Chatyrko''s problem list in Open Problems in Topology II (2007), Ch. 57, Question 12, p. 630,
