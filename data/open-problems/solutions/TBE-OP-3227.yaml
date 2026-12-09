@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3227
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DiscreteGeneratingSubgroups.countablyCompact_disproved
+notes: >-
+  This answers a case of Arhangel'skii and Tkachenko, Topological Groups
+  and Related Structures (2008), p. 161, Open Problem 3.3.6.
+  Take T to be the Cantor cube group on aleph-one coordinates. Then T is
+  compact Hausdorff and nonmetrizable. In the product of T with its discrete
+  copy, the diagonal and the second coordinate axis are discrete subgroups.
+  Their product is the entire group, while the first coordinate axis is
+  homeomorphic to T.
