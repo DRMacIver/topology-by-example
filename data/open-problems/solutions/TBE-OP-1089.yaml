@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1089
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1089.proved
+notes: Yes. Every non-metrizable locally convex space has the discrete shrinking property (V. V. Tkachuk,
+  Acta Math. Hungar. 170 (2023), 709-720; publisher abstract read, full text not read), and by Proposition
+  5.17(a) of Tkachuk's survey in Questions Answers Gen. Topology 41 (2023) (read) the discrete shrinking
+  property implies discrete selectivity, which answers Problem 40 of the survey. The Lean proof derives
+  it from the agents' own reconstruction of the discrete shrinking property (see TBE-OP-0833), choosing
+  one point in each member of the discrete family. Not claimed as new.

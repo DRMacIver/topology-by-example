@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2366
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2366.proved
+notes: 'Yes. Same mathematics as TBE-OP-2007 (Problem 6.9.1 of Arhangel''skii and Tkachenko''s book, repeated
+  as Problem 8.8 of Tkachenko''s chapter of Recent Progress in General Topology III): M. Tkachenko''s
+  report (Questions Answers Gen. Topology 37 (2019), items 40-41, read) records the answer yes, crediting
+  T. Banakh and A. Ravsky (Proc. Amer. Math. Soc. 145 (2017), Corollary 8; arXiv:1410.1504, read). The
+  Lean proof combines their submetrizability theorem (formalized for TBE-OP-2423) with the standard fact,
+  proved here by the agents'' own argument, that Tychonoff submetrizable spaces are Dieudonne complete
+  (stated by F. Lin and C. Liu, arXiv:1302.4190, read). The catalogue statement here asks only for a complete
+  uniformity inducing the topology. Not claimed as new.'

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0833
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0833.proved
+notes: 'Yes. V. V. Tkachuk, Discrete and disjoint shrinking properties of locally convex spaces, Acta
+  Math. Hungar. 170 (2023), 709-720: its publisher abstract (read) states that a locally convex space
+  has the discrete shrinking property if and only if it is not metrizable, and its zbMATH review (read)
+  agrees; the full text of the paper was not read. This answers Problem 38 of Tkachuk''s survey in Questions
+  Answers Gen. Topology 41 (2023) (read). The Lean proof is the agents'' own reconstruction, not taken
+  from the paper: some gauge of an absolutely convex open neighbourhood of zero is unbounded on every
+  member of a sequence of neighbourhoods of zero (otherwise the space would be first countable, hence
+  metrizable), and translates of a fixed neighbourhood placed at rapidly increasing gauge values form
+  a discrete family. Not claimed as new.'

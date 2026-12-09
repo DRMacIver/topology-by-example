@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1125
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1125.proved
+notes: 'Yes. M. Sanchis and M. Tkachenko, Totally Lindelof and totally omega-narrow paratopological groups,
+  Topology Appl. 155 (2008), Theorem 5.4, prove that every Hausdorff paratopological group that is a Lindelof
+  P-space is a topological group, as recorded in M. Tkachenko''s report on solutions to the book''s open
+  problems (Questions Answers Gen. Topology 37 (2019), item 26, read). The paper of Sanchis and Tkachenko
+  was not obtained. I. Sanchez Romero''s doctoral thesis (Grupos paratopologicos, UAM, 2013, Proposition
+  2.1.8, read) credits the Hausdorff case to them and proves the T1 case by a different route. The Lean
+  proof is the agents'' own direct argument from Hausdorffness (inversion is continuous at the identity:
+  countably many translates cover the closed complement of a neighbourhood, and the P-space property makes
+  the corresponding countable intersection open), not taken from either source. Not claimed as new.'

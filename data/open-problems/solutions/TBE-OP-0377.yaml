@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0377
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0377.proved
+notes: 'Yes. Z. Balogh, A small Dowker space in ZFC, Proc. Amer. Math. Soc. 124 (1996), 2555-2560, constructs
+  in ZFC a hereditarily normal Dowker space of cardinality continuum. The Lean proof contains no new mathematics:
+  it is a few lines assembling facts already proved in the library''s existing formalization of Balogh''s
+  construction (TopologyByExample.Spaces.BaloghLayers and TopologyByExample.Spaces.BaloghSpaces), which
+  shows the space is T1, completely normal (equivalently hereditarily normal) and not countably metacompact,
+  hence not countably paracompact. Watson''s problem (Open Problems in Topology, Ch. 4, Problem 45) was
+  read directly; Balogh''s paper was not read (its abstract was seen only through a search summary, and
+  P. Nyikos''s manuscript on Balogh''s Dowker spaces, read, also states that the 1996 space was built
+  to be hereditarily normal). Hereditary normality is proved in the library, not taken from these sources.
+  Not claimed as new.'

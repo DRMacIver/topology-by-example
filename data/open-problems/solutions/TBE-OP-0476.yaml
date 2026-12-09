@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0476
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0476.proved
+notes: 'Yes. T. Banakh and A. Ravsky, Each regular paratopological group is completely regular, Proc.
+  Amer. Math. Soc. 145 (2017), Corollary 8 (arXiv:1410.1504, read directly), prove that every Hausdorff
+  first-countable paratopological group is submetrizable, and say that this answers Arhangel''skii''s
+  Problem 3.11 (repeated as Tkachenko''s Problem 8.7 in Recent Progress in General Topology III). The
+  Lean proof contains no new mathematics: it is a one-line application of TopologyByExample.OpenProblems.Solutions.ParatopologicalSubmetrizable.submetrizableSpace,
+  already formalized for TBE-OP-2423. Not claimed as new.'

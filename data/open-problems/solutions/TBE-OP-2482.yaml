@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2482
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2482.proved
+notes: 'Yes. V. Gutev, Selections and hyperspaces of finite sets, Topology Appl. 157 (2010), 83-89, proves
+  that for every n >= 1 a continuous selection for F_{2n+1}(X) gives one for F_{2n+2}(X), as recorded
+  in his survey Extension of hyperspace selections (arXiv:2310.19085, Theorem 6.4 and Proposition 6.12,
+  read); the 2010 paper itself was not read. The Lean proof follows the survey''s outline: the selection
+  on pairs defines a flow on each (2n+2)-point set, the set of points with positive total flow is nonempty
+  and proper, and selecting from it gives a selection on [X]^{2n+2}; the solution of Gutev-Nogura''s Question
+  5 (TBE-OP-2893, already in the library) then gives a selection on F_{2n+2}(X). The precise choice of
+  selection and the continuity argument are the agents'' own reconstruction. Not claimed as new.'

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2007
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2007.proved
+notes: Yes. M. Tkachenko's report on solutions to the open problems of Arhangel'skii and Tkachenko's book
+  (Questions Answers Gen. Topology 37 (2019), items 40-41, read) records that every first-countable Tychonoff
+  paratopological group is Dieudonne complete, crediting T. Banakh and A. Ravsky (Proc. Amer. Math. Soc.
+  145 (2017); arXiv:1410.1504, read), whose Corollary 8 gives submetrizability. The Lean proof combines
+  that submetrizability (already formalized for TBE-OP-2423) with the standard fact that a Tychonoff submetrizable
+  space is Dieudonne complete (stated without proof by F. Lin and C. Liu, arXiv:1302.4190, read); the
+  proof of that fact formalized here (TopologyByExample.OpenProblems.Solutions.SubmetrizableDieudonne)
+  is the agents' own write-up of a standard argument (embedding into the completion of the metric space
+  times a power of the reals and showing the image is closed). Here Dieudonne completeness includes the
+  Tychonoff property. Not claimed as new.
