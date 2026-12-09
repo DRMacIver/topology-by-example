@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0667.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/166
 notes: 'Yes, in ZFC: there is an abelian group admitting a Hausdorff countably compact group topology
   but no Hausdorff ω-bounded group topology (Comfort, Open Problems in Topology II, 2007, Ch. 40, Question
   2.4, p. 379, which notes that the examples then known rest on CH or MA; read in the preprint version
