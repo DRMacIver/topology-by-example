@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0476.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/96
 notes: 'Yes. T. Banakh and A. Ravsky, Each regular paratopological group is completely regular, Proc.
   Amer. Math. Soc. 145 (2017), Corollary 8 (arXiv:1410.1504, read directly), prove that every Hausdorff
   first-countable paratopological group is submetrizable, and say that this answers Arhangel''skii''s

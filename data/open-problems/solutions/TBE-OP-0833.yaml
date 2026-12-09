@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0833.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/96
 notes: 'Yes. V. V. Tkachuk, Discrete and disjoint shrinking properties of locally convex spaces, Acta
   Math. Hungar. 170 (2023), 709-720: its publisher abstract (read) states that a locally convex space
   has the discrete shrinking property if and only if it is not metrizable, and its zbMATH review (read)

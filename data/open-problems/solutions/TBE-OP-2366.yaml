@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2366.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/96
 notes: 'Yes. Same mathematics as TBE-OP-2007 (Problem 6.9.1 of Arhangel''skii and Tkachenko''s book, repeated
   as Problem 8.8 of Tkachenko''s chapter of Recent Progress in General Topology III): M. Tkachenko''s
   report (Questions Answers Gen. Topology 37 (2019), items 40-41, read) records the answer yes, crediting

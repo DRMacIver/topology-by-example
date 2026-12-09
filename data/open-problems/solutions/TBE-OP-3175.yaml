@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3175.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/96
 notes: 'Yes. V. V. Tkachuk, Discrete and disjoint shrinking properties of locally convex spaces, Acta
   Math. Hungar. 170 (2023), 709-720: its publisher abstract (read; the full text was not read) states
   that a locally convex space has the disjoint shrinking property if and only if its weight is uncountable,

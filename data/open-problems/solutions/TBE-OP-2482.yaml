@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2482.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/96
 notes: 'Yes. V. Gutev, Selections and hyperspaces of finite sets, Topology Appl. 157 (2010), 83-89, proves
   that for every n >= 1 a continuous selection for F_{2n+1}(X) gives one for F_{2n+2}(X), as recorded
   in his survey Extension of hyperspace selections (arXiv:2310.19085, Theorem 6.4 and Proposition 6.12,

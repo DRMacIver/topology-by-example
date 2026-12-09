@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1089.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/96
 notes: Yes. Every non-metrizable locally convex space has the discrete shrinking property (V. V. Tkachuk,
   Acta Math. Hungar. 170 (2023), 709-720; publisher abstract read, full text not read), and by Proposition
   5.17(a) of Tkachuk's survey in Questions Answers Gen. Topology 41 (2023) (read) the discrete shrinking

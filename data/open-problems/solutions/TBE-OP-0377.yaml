@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0377.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/96
 notes: 'Yes. Z. Balogh, A small Dowker space in ZFC, Proc. Amer. Math. Soc. 124 (1996), 2555-2560, constructs
   in ZFC a hereditarily normal Dowker space of cardinality continuum. The Lean proof contains no new mathematics:
   it is a few lines assembling facts already proved in the library''s existing formalization of Balogh''s
