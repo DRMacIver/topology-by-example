@@ -31,11 +31,11 @@ point and does not change the coordinates below `N`, so for any compatible metri
 is uniformly small once `N` is large. Hence Bellamy's question has a negative answer
 (`not_lewis28_of_ladders`).
 
-This is a conditional reduction: no inverse sequence with these ladders is constructed here, and
-Bellamy's question is not settled here. It is answered negatively by P. Minc (Topology Appl. 46
-(1992)), whose tree-like continuum admits fixed-point-free maps of arbitrarily small displacement;
-that paper could not be obtained (only a review of it was read), and its construction is not
-formalized.
+This is a conditional reduction: no inverse sequence with these ladders is constructed here.
+Bellamy's question is answered negatively by P. Minc (Topology Appl. 46 (1992)); the Lean proof of
+that answer (`SmallDisplacement/Product.lean`, used for TBE-OP-3369) follows the product
+construction of his Theorem 4.2 and does not go through this reduction, apart from
+`exists_dist_lt_of_forall_lt_eq`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 Lucas Wiman (lucaswiman).
