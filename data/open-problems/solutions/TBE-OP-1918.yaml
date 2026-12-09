@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1918
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1918.disproved
+notes: 'No. H. Wang and W. He (Bull. Aust. Math. Soc. 87 (2013), 493–502, Theorem 2.3, read) answer Arhangel''skii–Tkachenko''s
+  Open Problem 3.4.6 negatively: the Hartman–Mycielski group of the discrete group ℝ is connected and
+  metrizable of weight at least 𝔠, while a first-countable ω-narrow topological group is second countable
+  (Arhangel''skii–Tkachenko, Proposition 3.4.5). The Lean proof uses a different, simpler witness by the
+  same mechanism: the additive group of ℓ^∞(ℝ), which is connected and metrizable but not separable (the
+  indicators of singletons are pairwise at distance 1), and it transports separability rather than second
+  countability, using that a first-countable left ω-narrow group is separable (TBE-OP-1916). This formalizes
+  a known result. Not claimed as new.'
