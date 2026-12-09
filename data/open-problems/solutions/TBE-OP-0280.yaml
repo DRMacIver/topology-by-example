@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0280.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/176
 notes: 'Yes: Todorčević''s Open Colouring Axiom OCA_T implies that every autohomeomorphism of ℕ* is trivial.
   This formalizes B. De Bondt, I. Farah and A. Vignati, "Trivial isomorphisms between reduced products",
   arXiv:2307.06731 (arXiv preprint, read in version 6), Theorem 1 (proved as Theorem 4.1: OCA_T implies
