@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1811
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon (High)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1811.proved
+notes: >
+  Yes: if X is a core-compact topological space and P is a continuous L-domain equipped with its
+  Scott topology, then the pointwise-ordered space [X -> P] of continuous functions is a continuous
+  DCPO. Formalizes Ying-Ming Liu and Ji-Hua Liang, 'Solutions to two problems of J. D. Lawson and
+  M. Mislove', Topology and its Applications 69 (1996), no. 2, 153-164, Theorem 1 (a) => (b), using
+  local bottoms, continuous local binary joins, and step functions supported on way-below open sets
+  of X. Not claimed as new.
