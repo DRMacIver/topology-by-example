@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0080
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0080.proved
+notes: 'Yes: every compact Hausdorff homogeneous space of countable tightness has at most 𝔠 points, as
+  Arhangel''skii conjectured (recorded in Comfort''s chapter of Open Problems in Topology (1990), p. 320).
+  This is R. de la Vega''s theorem, Topology Appl. 153 (2006) 2118-2123 (arXiv:math/0501076), which proves
+  |X| <= 2^t(X) for homogeneous compacta. De la Vega uses elementary submodels; the Lean proof follows
+  instead the closing-off proof of A. V. Arhangel''skii, J. van Mill and G. J. Ridderbos, Houston J. Math.
+  33 (2007), Section 3, for countable tightness: a nonempty closed G_delta set inside the closure of a
+  countable set (proved here by a free-sequence argument of length omega_1), a closing-off over omega_1
+  giving a dense set of at most 𝔠 points, and van Mill''s counting argument with Sapirovskii''s theorem
+  that points of countably tight compacta have countable pi-character. A direct approximation lemma replaces
+  the paper''s use of weight equals network weight. De la Vega''s arXiv preprint (which proves exactly
+  this countable case) and the Houston paper were read in full; the journal version of de la Vega''s paper
+  was checked only through its abstract and secondary citations, via an OpenAI Codex literature search.
+  Not claimed as new.'
