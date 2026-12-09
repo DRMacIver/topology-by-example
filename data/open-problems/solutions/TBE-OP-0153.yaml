@@ -7,14 +7,15 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0153.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/60
-notes: 'No: Michael''s question (Open Problems in Topology (1990), Michael''s chapter, Question 3.3) has a negative
-  answer, by V. V. Filippov, "On a question of E. A. Michael", Comment. Math. Univ. Carolin. 45 (2004) 735-737,
-  Example: a compact metrizable domain, a convex G_δ subset Y of a Banach space and a lower semicontinuous map with
-  nonempty convex values closed in Y with no continuous selection. The Lean proof uses a measure-free variant of
-  Filippov''s example: the domain is the product of the finite simplices, the Banach space is ℓ^∞(ℕ×ℕ) with block
-  n scaled by 2^(-n), Y is the set of encoded points with sup (n+1)x(n,i) = ∞, and Φ(x) is the set of points of
-  Y supported in the support of x. A selection would be face-preserving; Brouwer''s theorem and compactness then
-  put the uniform point, which is not in Y, in its image. The catalogue statement does not require Y to be convex,
-  but the witness''s Y is proved convex, so it also answers Michael''s question as posed. Filippov''s paper and
-  the question were checked only through an OpenAI Codex literature search, not read directly by the agent that
-  wrote the proof. Not claimed as new.'
+notes: 'No: Michael''s question (Open Problems in Topology (1990), Michael''s chapter, Question 3.3) has
+  a negative answer, by V. V. Filippov, "On a question of E. A. Michael", Comment. Math. Univ. Carolin.
+  45 (2004) 735-737, Example: a compact metrizable domain, a convex G_δ subset Y of a Banach space and
+  a lower semicontinuous map with nonempty convex values closed in Y with no continuous selection. The
+  Lean proof uses a measure-free variant of Filippov''s example: the domain is the product of the finite
+  simplices, the Banach space is ℓ^∞(ℕ×ℕ) with block n scaled by 2^(-n), Y is the set of encoded points
+  with sup (n+1)x(n,i) = ∞, and Φ(x) is the set of points of Y supported in the support of x. A selection
+  would be face-preserving; Brouwer''s theorem and compactness then put the uniform point, which is not
+  in Y, in its image. The catalogue statement does not require Y to be convex, but the witness''s Y is
+  proved convex, so it also answers Michael''s question as posed. Filippov''s paper and the question were
+  checked only through an OpenAI Codex literature search, not read directly by the agent that wrote the
+  proof. Not claimed as new.'
