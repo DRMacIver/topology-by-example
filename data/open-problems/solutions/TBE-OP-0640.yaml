@@ -1,0 +1,22 @@
+problem_id: TBE-OP-0640
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon (XHigh)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0640.disproved
+notes: >-
+  Disproved in ZFC, formalizing the known resolution by A. G. Leiderman,
+  "Adequate families of sets and function spaces", Comment. Math. Univ.
+  Carolin. 29 (1988), no. 1, 31-39 (Theorem 2 and Example 2), building on
+  M. Talagrand, "A new countably determined Banach space", Israel J. Math.
+  47 (1984), 75-80. Let Gamma = N^N and let A be the adequate family of
+  fan-sets (subsets of Gamma where all distinct pairs share the same least
+  differing coordinate). Equip X = Option Gamma with the topology in which
+  every some alpha is isolated and U containing none is open iff its
+  complement in Gamma is covered by finitely many sets in A. Then X is
+  zero-dimensional T1 (hence T3.5) and Lindelof, fails to be sigma-bounded
+  (hence not sigma-compact) by a direct Baire-category recursion on N^N,
+  and C_p(X) is K-analytic as the continuous image of an explicit K_{sigma
+  delta} subset of a compact Hausdorff product space. Not claimed as new.
