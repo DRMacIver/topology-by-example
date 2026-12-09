@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3363.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/201
 notes: 'Yes: if Jones''s set function T is continuous for a metric continuum S (as a self-map of the Vietoris
   hyperspace of nonempty closed subsets), so is K, where K(A) is the intersection of all continuum neighbourhoods
   of A; the Lean proof needs only a compact Hausdorff continuum. The question is Bellamy''s Problem 149
