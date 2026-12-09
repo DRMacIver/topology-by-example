@@ -1,0 +1,25 @@
+problem_id: TBE-OP-3709
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3709.proved
+notes: 'Yes, in ZFC: for every Hausdorff space R there is a nontrivial regular T1 countably compact space
+  on which every continuous map into R is constant (S. Bardyla and A. Osipov, "On regular kappa-bounded
+  spaces admitting only constant continuous mappings into T1 spaces of pseudo-character <= kappa", arXiv:1912.10423,
+  preprint, v2 2020, read in full; the arXiv page shows no journal reference). Their Theorem 3 gives,
+  for every cardinal kappa, an infinite regular kappa-bounded space on which every continuous map into
+  a T1 space of pseudo-character at most kappa is constant, and they state that it resolves Pearl''s Problems
+  C65 and C66. The catalogue statement is C66 without Pearl''s parenthetical "(first countable, separable)",
+  and that is the version proved here. The version with the parenthetical, and TBE-OP-3708 (C65), which
+  keeps it, are not answered: a separable kappa-bounded space is compact, and a nontrivial compact regular
+  T1 space has a nonconstant real function. The Lean proof follows the outline of the paper (a corkscrew
+  of deleted planks, joined by a Herrlich-type extension, followed by the Wallman kappa-bounded extension),
+  with the agents'' own changes: eventual constancy on the plank by a pigeonhole argument instead of the
+  pressing-down lemma; the corkscrew built with the library''s double Jones construction; Herrlich''s
+  iteration replaced by a single space of finite lists; the Wallman extension taken only for kappa = omega,
+  which gives countable compactness, with its regularity and compactness facts reconstructed. Banakh,
+  Bardyla and Ravsky (arXiv:1906.00185), Herrlich (1965) and Engelking''s account of the Wallman extension
+  were not read. Proved for every T1 target. Not checked by a human. Not claimed as new.'
