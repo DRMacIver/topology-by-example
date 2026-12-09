@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0328.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/256
 notes: 'No: there is a totally disconnected Hausdorff topological field that is not zero-dimensional (Shell''s
   question as posed by Comfort, van Mill–Reed, Open Problems in Topology, 1990, Question 3M.3, pp. 337–338).
   The field is ℚ(X_α : α < 𝔠) with the topology induced by an embedding into ℝ × ℂ; the values on the
