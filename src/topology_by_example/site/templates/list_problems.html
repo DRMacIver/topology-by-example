@@ -87,13 +87,9 @@
       </select>
     </label>
   </form>
-  <div class="op-toolbar">
+  <div class="op-toolbar" id="op-toolbar-top">
     <p class="op-count" id="op-count" aria-live="polite">Loading problem index…</p>
-    <div class="op-pager" id="op-pager">
-      <button type="button" class="op-btn op-btn-sm" id="op-prev" disabled>Previous</button>
-      <span id="op-page-info"></span>
-      <button type="button" class="op-btn op-btn-sm" id="op-next" disabled>Next</button>
-    </div>
+    <nav class="op-pagination" id="op-pager" aria-label="Problem pages"></nav>
   </div>
   <div class="op-table-wrap">
     <table class="op-table" id="op-table">
@@ -110,6 +106,10 @@
       </thead>
       <tbody id="op-tbody"></tbody>
     </table>
+  </div>
+  <div class="op-toolbar op-toolbar-bottom" id="op-toolbar-bottom" hidden>
+    <p class="op-count" id="op-count-bottom"></p>
+    <nav class="op-pagination" id="op-pager-bottom" aria-label="Problem pages (bottom)"></nav>
   </div>
 </section>
 

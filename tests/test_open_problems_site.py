@@ -411,6 +411,11 @@ def test_open_problems_site_fixture_build(tmp_path):
     assert "2<sup>ℵ<sub>0</sub></sup>" in dom
     assert "2<sup>ℵ<sub>0</sub></sup>" in json.loads(index_js.split("=", 1)[1].rstrip().rstrip(";"))[0]["th"]
 
+    # Problems index includes both top and bottom numbered pagination containers.
+    prob_idx = (out_dir / "problems" / "index.html").read_text(encoding="utf-8")
+    assert 'id="op-pager"' in prob_idx
+    assert 'id="op-pager-bottom"' in prob_idx
+
     # Leaderboard renders contributor and agent standings, and links out to the resolved log
     # rather than inlining the full chronological table.
     lb = (out_dir / "problems" / "leaderboard.html").read_text(encoding="utf-8")
@@ -526,6 +531,12 @@ def test_site_js_open_problems_helpers():
     if (rf2.length !== 1 || rf2[0].i !== "TBE-OP-0004") throw new Error("resolved type filter failed");
     const rf3 = s.filterResolvedLog(rlist, {{agent:"Codex / GPT-5", q:"Bar.proved"}});
     if (rf3.length !== 1 || rf3[0].i !== "TBE-OP-0004") throw new Error("resolved agent/query filter failed");
+    const p1 = JSON.stringify(s.paginationItems(1, 5));
+    if (p1 !== "[1,2,3,4,5]") throw new Error("paginationItems small failed: " + p1);
+    const p2 = JSON.stringify(s.paginationItems(1, 20));
+    if (p2 !== "[1,2,3,null,20]") throw new Error("paginationItems start failed: " + p2);
+    const p3 = JSON.stringify(s.paginationItems(10, 20));
+    if (p3 !== "[1,null,8,9,10,11,12,null,20]") throw new Error("paginationItems mid failed: " + p3);
     console.log("OK");
     """
     res = subprocess.run([node_bin, "-e", script], check=True, capture_output=True, text=True)

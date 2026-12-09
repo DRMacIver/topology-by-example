@@ -106,11 +106,7 @@
       <p class="op-count" id="op-res-count" aria-live="polite"></p>
       <button type="button" class="op-btn op-btn-sm" id="op-res-clear">Clear filters</button>
     </div>
-    <div class="op-pager" id="op-res-pager">
-      <button type="button" class="op-btn op-btn-sm" id="op-res-prev" disabled>Previous</button>
-      <span id="op-res-page-info"></span>
-      <button type="button" class="op-btn op-btn-sm" id="op-res-next" disabled>Next</button>
-    </div>
+    <nav class="op-pagination" id="op-res-pager" aria-label="Filtered resolutions pages"></nav>
   </div>
 
   <div class="op-table-wrap">
@@ -149,6 +145,10 @@
     {{ render_pagination("Resolutions pages (bottom)") }}
   </div>
   {% endif %}
+  <div class="op-toolbar op-toolbar-bottom" id="op-res-filtered-bottom" hidden>
+    <p class="op-count" id="op-res-count-bottom"></p>
+    <nav class="op-pagination" id="op-res-pager-bottom" aria-label="Filtered resolutions pages (bottom)"></nav>
+  </div>
 </section>
 <script defer src="{{ root }}static/resolved-index.js"></script>
 {% else %}
