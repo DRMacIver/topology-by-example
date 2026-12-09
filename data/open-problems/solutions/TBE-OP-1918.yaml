@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1918.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/100
 notes: 'No. H. Wang and W. He (Bull. Aust. Math. Soc. 87 (2013), 493–502, Theorem 2.3, read) answer Arhangel''skii–Tkachenko''s
   Open Problem 3.4.6 negatively: the Hartman–Mycielski group of the discrete group ℝ is connected and
   metrizable of weight at least 𝔠, while a first-countable ω-narrow topological group is second countable
