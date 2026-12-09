@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0773.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/93
 notes: 'Yes: if X, Y ⊆ ℝ are meagre-additive in ℝ, then X × Y is meagre-additive in ℝ × ℝ (Tsaban''s Problem
   12.5, category part, in his selection-principles survey; the survey''s Update 18 records the answer),
   by T. Weiss, Bull. Pol. Acad. Sci. Math. 57 (2009) 91-99 (Summary; Theorem 1, Corollary 3, Theorem 10
