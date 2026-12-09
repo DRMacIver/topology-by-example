@@ -1,0 +1,22 @@
+problem_id: TBE-OP-3854
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3854.proved
+notes: 'H. Bennett and D. Lutzer, Measurements and G_delta-subsets of domains, Canad. Math. Bull. 54 (2011)
+  193-206, Example 4.2 (read in full), answer the question of Martin, Mislove and Reed with the domain
+  of nonempty compact subsets of a space of D. K. Burke. On the notion of measurement: the Lean statement
+  uses K. Martin''s definition (Scott continuous into [0, infinity) reversed, kernel the maximal elements,
+  and for each maximal d and Scott open U containing d some epsilon > 0 with every a below d of measure
+  less than epsilon in U), whereas Bennett and Lutzer use a second clause about sequences way below x
+  whose measures tend to 0, which they attribute to the source of the question; the two clauses differ.
+  Only the version with Martin''s clause is formalized, and for it the argument is the agents'' own: the
+  space is a variant of Burke''s (a maximal almost disjoint family of infinite sets of reals each converging
+  to a point outside it), the least element of the domain is the whole space, and the absence of a measurement
+  is proved directly, without the paper''s Lemma 4.1 or Burke''s non-developability proof. The same construction
+  also defeats the sequence clause (not formalized). The chapter of Recent Progress in General Topology
+  II where the question was posed, Burke''s paper and Martin''s papers were not consulted. Not claimed
+  as new.'
