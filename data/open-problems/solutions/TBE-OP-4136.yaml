@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4136.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/128
 notes: 'No. The domain is a countable subset of the plane: points a(k,j) = (1/(k+1), h(k,j)) and b(k,j)
   = (-1-1/(k+1), h(k,j)) with h(k,j) = 1/(⟨k,j⟩+1) for the Cantor pairing ⟨k,j⟩, together with c(k) =
   (1/(k+1), 0) and d = (-1, 0). The second coordinate maps it onto the convergent sequence {0} ∪ {1/(n+1)}
