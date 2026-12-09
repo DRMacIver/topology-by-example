@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0626.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/67
 notes: 'Yes: some countable complete lattice has a non-sober Scott topology (Xu and Zhao, "Some open problems
   on well-filtered spaces and sober spaces", Question 3.3, a question of Jung), by H. Miao, X. Xi, Q.
   Li and D. Zhao, "Not every countable complete distributive lattice is sober", Math. Structures Comput.
