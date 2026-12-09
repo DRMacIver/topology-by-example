@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4670
+resolution: disproved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4670.disproved"
+notes: >
+  Disproves RecentProgress3Part2.TkachenkoOpenHomomorphismPreservesHausdorffNumber (Tkachenko, in
+  Recent Progress in General Topology III, Sec. 7.2, p. 862). Let S be the Sorgenfrey line, Σ the
+  countable-support subgroup of ℝ^ℝ, K = ℚ·e + Σ (product subspace topology), and T = ℝ·e + Σ.
+  The surjective homomorphism π : S × S × K → ℝ × T given by π(x, y, a) = (x + y, x·e + a), with
+  the quotient topology on H = ℝ × T, is continuous and open between Hausdorff paratopological
+  groups. Here Hs(G) ≤ ℵ₀, while for U = π([0, 1)² × K) and any countable family 𝒱 of open
+  neighborhoods of 0 in H, approximating √2 by rationals puts z* = (0, √2·e - √2·1_F) in
+  ⋂_{V ∈ 𝒱} (V - V) \ U, showing Hs(H) > ℵ₀. Not claimed as new; may be folklore.

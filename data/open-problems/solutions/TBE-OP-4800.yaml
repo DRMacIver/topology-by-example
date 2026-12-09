@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4800
+resolution: disproved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4800.disproved"
+notes: >
+  Disproves QagtPartQ2.ChatyrkoNyagahakwaVitaliTopologyInclusionImpliesSemigroup (Chatyrko and
+  Nyagahakwa, QAGT 33(2), Question 3.4, p. 101). On G = ℝ with countable dense subgroups Q₁ = ℚ
+  and Q₂ = ℤ[1/2], the inclusion Q₂ ⊆ Q₁ implies every Vitali Q₁-selector extends to a Vitali
+  Q₂-selector, yielding τ(Q₁) ⊆ τ(Q₂). However, because 1/3 ∈ Q₁ \ Q₂, any Vitali Q₂-selector
+  meets both 0 + Q₂ and 1/3 + Q₂, producing two distinct points in the single Q₁-coset Q₁, so no
+  Vitali Q₁-selector belongs to SV(Q₂). Not claimed as new; may be folklore.
