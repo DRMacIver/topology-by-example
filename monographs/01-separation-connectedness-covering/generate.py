@@ -168,7 +168,6 @@ def tex_escape(text: str) -> str:
         "β": r"$\beta$",
         "γ": r"$\gamma$",
         "λ": r"$\lambda$",
-        "Λ": r"$\Lambda$",
         "κ": r"$\kappa$",
         "ℵ": r"$\aleph$",
         "Ψ": r"$\Psi$",
@@ -726,8 +725,7 @@ def generate_appendix_combinations(props: list[str], all_pats: list[str],
 
 
 def generate_appendix_spaces(content, props: list[str],
-                             zfc_bases: list[str], cond_bases: list[str],
-                             known_labels: set[str]) -> str:
+                             zfc_bases: list[str], cond_bases: list[str]) -> str:
     def render_table(title: str, sids: list[str], is_cond: bool) -> list[str]:
         out = [
             f"\\section{{{title} ({len(sids)} spaces)}}",
@@ -767,12 +765,7 @@ def generate_appendix_spaces(content, props: list[str],
             elif isinstance(sp.lean, dict) and sp.lean.get("type"):
                 lean_mod = f"Mathlib ({sp.lean['type']})"
             lean_s = tex_code_breakable(lean_mod) if lean_mod else "---"
-            if sid in known_labels:
-                name = f"\\hyperref[sp:{sid}]{{{name}}}"
-                page = f"p.\\,\\pageref{{sp:{sid}}}"
-            else:
-                page = "---"
-            out.append(f"{name} & {bc} & {page} & {lean_s} \\\\")
+            out.append(f"\\hyperref[sp:{sid}]{{{name}}} & {bc} & p.\\,\\pageref{{sp:{sid}}} & {lean_s} \\\\")
         out.append(r"\end{longtable}")
         out.append(r"\endgroup")
         out.append("")
@@ -935,11 +928,7 @@ def build_all() -> dict[str, str]:
     cond_bases = sorted(set(cond_bases))
 
     pure_thms, aux_thms = compute_irredundant_theorems(c, props, set(all_pats))
-    known_labels = {
-        sid
-        for chapter in (MONOGRAPH_DIR / "chapters").glob("*.tex")
-        for sid in re.findall(r"\\label\{sp:([^}]+)\}", chapter.read_text())
-    }
+    known_labels = set(zfc_bases) | set(cond_bases)
 
     outputs = {
         "meta.tex": generate_meta(),
@@ -948,7 +937,7 @@ def build_all() -> dict[str, str]:
         "metrizable_table.tex": generate_metrizable_table(props, all_pats, zfc, cond_only, cond_axioms, space_names, known_labels),
         "operator_table.tex": generate_operator_table(c, props),
         "appendix_combinations.tex": generate_appendix_combinations(props, all_pats, zfc, cond_only, cond_axioms, space_names, known_labels),
-        "appendix_spaces.tex": generate_appendix_spaces(c, props, zfc_bases, cond_bases, known_labels),
+        "appendix_spaces.tex": generate_appendix_spaces(c, props, zfc_bases, cond_bases),
         "appendix_theorems.tex": generate_appendix_theorems(c, pure_thms, aux_thms),
     }
     outputs["references.bib"] = generate_bibtex(cited_entries(

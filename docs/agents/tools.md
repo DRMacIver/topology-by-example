@@ -189,8 +189,11 @@ does not classify unwitnessed rows. Outputs belong under `work/`. Tests cover st
 contradictory evaluator results, invalid recipes, duplicate patterns and
 multiline recipe normalization.
 
-`tools/gen_study_bundles.py --reselect-witnesses` additionally compares installed
-recipes with fully proved named spaces, preserving the requested rows and axioms.
+`tools/gen_study_bundles.py --reselect-witnesses STUDY [STUDY ...]` additionally
+compares installed recipes with fully proved named spaces in the specified
+studies, preserving the requested rows and axioms. Review affected monograph
+tables and prose before retaining new recipes: a published volume may teach a
+fixed witness basis even when other spaces realise the same profiles.
 Ordinary regeneration retains the recorded selected recipes. `--refresh-imports`
 recomputes explicit import plans after changing import discovery. Both operations
 produce unchecked sources until the Lean build and standard-axiom checks pass.

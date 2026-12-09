@@ -49,12 +49,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--output-root", type=Path, default=ROOT)
-    parser.add_argument("--reselect-witnesses", action="store_true",
-                        help="compare existing recipes with proved named spaces using proof cost")
+    parser.add_argument("--reselect-witnesses", nargs="+", metavar="STUDY", default=[],
+                        help="compare recipes with proved named spaces in the specified studies")
     parser.add_argument("--refresh-imports", action="store_true",
                         help="recompute import plans after changing import discovery")
     args = parser.parse_args()
     content = load_content()
+    unknown = set(args.reselect_witnesses) - set(content.slices)
+    if unknown:
+        parser.error("unknown studies: " + ", ".join(sorted(unknown)))
     shared = render_shared_theory(content, SHARED_THEORY)
     shared_path = args.output_root / "lean" / Path(*SHARED_THEORY.split(".")).with_suffix(".lean")
     if args.check:
@@ -68,7 +71,7 @@ def main():
             continue
         old = study.sparse.manifest
         inventory = selected_inventory(old)
-        if args.reselect_witnesses:
+        if study.id in args.reselect_witnesses:
             inventory = with_named_alternatives(content, inventory, old.get("ambient", ()))
         sources, manifest = generate(
             content, list(study.properties), inventory,

@@ -109,8 +109,8 @@ The retained changes are:
   each generated proof module. Each lemma retains its own explicit axiom context.
 - Select alternative witnesses by additional proof nodes and carrier-expression
   size, accounting for facts already selected. Comparing with fully proved named
-  spaces replaces 72 recipes across the six studies, without adding or removing
-  any row. Regenerate the monograph tables that display these recipes as well.
+  spaces replaces 18 recipes in the four WIP studies, without adding or removing
+  any row. Regenerate their monograph tables and bump their minor versions.
 - Give shorter residual clauses greater weight in certificate branching. This
   reduces the combined trees from 94,312 to 89,012 nodes (5.6%).
 - Check large witness tables with `Slices.NatTable`. A single structural check
@@ -137,6 +137,13 @@ The experiments also rejected several plausible changes:
 | `decide_cbv` on the finite ordering checks | Failed after roughly 66–73 CPU-seconds; retained `decide +kernel` |
 | Elaborate private facts inside a batch command | 24.64 versus 13.60 CPU-seconds |
 | Delay hidden-variable propagation until projection coordinates are assigned | Exceeded 300,000 nodes on a study whose existing certificate had 3,655 |
+
+An unrestricted witness-selection experiment also changed 54 recipes in the
+published separation volume. Those choices were Lean-verified, but expanded its
+214-space basis to 267 spaces, contradicting the volume's fixed presentation.
+They were discarded; the final build retains that volume's original recipes.
+Reselection now requires explicit study identifiers so that this publication
+constraint can be reviewed separately from proof cost.
 
 An exposure audit found that the large pseudo-arc module's implementation
 definitions were already private, while the forcing module's public construction
