@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3868.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/94
 notes: 'No. X. Xu, F. Xu, H. Ji and D. Qiu, "Smyth power space of a co-sober space is not always co-sober",
   arXiv:2608.02047 (2026), an unrefereed preprint (Sections 4 and 5 read directly), Theorem 5.3: from
   van Douwen''s compact anti-Hausdorff Fréchet space with unique sequential limits M they build a co-sober

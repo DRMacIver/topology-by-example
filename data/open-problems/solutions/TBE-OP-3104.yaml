@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3104.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/94
 notes: 'No. C. Shen, X. Xi and D. Zhao, "The reflectivity of some categories of T0 spaces in domain theory",
   Rocky Mountain J. Math. 54 (2024) 1149-1166, Corollary 3.3 (arXiv:2110.01138; its definitions of reflectivity
   and co-sobriety and the statement of Corollary 3.3 were read in the arXiv version), state that the co-sober

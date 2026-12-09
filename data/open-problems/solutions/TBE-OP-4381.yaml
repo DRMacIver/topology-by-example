@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4381.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/94
 notes: 'No. X. Xu, F. Xu, H. Ji and D. Qiu, "Kernel retracts of co-sober spaces", arXiv:2611.01531 (2026),
   an unrefereed preprint, read directly, Theorem 8.1: a co-sober T0 space Y with a continuous kernel operator
   k (k∘k = k, k(y) in the closure of {y}) whose image, with the subspace topology, is not co-sober. Y
