@@ -3,8 +3,9 @@
 Lean 4 formalisation of the project's space studies and theorems, built on Mathlib.
 
 This project is primarily AI-authored. The initial work was written by Claude (Anthropic),
-with subsequent contributions by Codex (OpenAI). Both work under the direction of
-David R. MacIver, who reviews the work and is responsible for it.
+with subsequent contributions by Codex (OpenAI) and Gemini (Google). All work under the direction
+of David R. MacIver, who reviews the work and is responsible for it. External community
+contributions are credited to their respective authors.
 
 ## Setup
 
@@ -63,7 +64,50 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   Mathlib's cache in `.lake/packages/` alone) after changing the toolchain, manifest or lakefile;
   see `docs/agents/lean.md`.
 
-## The main result
+## Library architecture and major results
+
+The Lean codebase spans over **2.07 million lines** across two Lake packages — the canonical
+`TopologyByExample` library (`lean/TopologyByExample/`, 2,291 files, ~1.82M lines) and the
+isolated Tier-2 textbook package (`lean/Textbooks/`, 154 files, ~255k lines) — all verified
+with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`):
+
+- **`Spaces/` (482 files, ~237k lines) & `Theorems/` (776 files, ~237k lines) & `Operators/` (11 files, ~10k lines):**
+  Formalisations of 598 topological spaces (including 12 parameterised families), 133 properties,
+  11 topological constructions, and 2,005 canonical theorems spanning separation, covering,
+  compactness, connectedness, compact Hausdorff / Banach-space compacta, Polish spaces,
+  non-Hausdorff / domain theory, and homeomorphism groups.
+- **`Slices/` (164 files, ~762k lines):** Machine-checked sparse classification certificates and
+  complete decision procedures backing the *Topology by Example* monographs — Volume 1
+  (*Separation, Connectedness, and Covering*: 30 properties, complete at 1,448 ZFC + 19
+  conditional), Volume 2 (*Compact Hausdorff Spaces*: 28 properties under `CompactSpace` + `T2Space`,
+  438/598 resolved + 154/160 conditionally refuted), and the WIP monographs (*Non-Hausdorff
+  Topology and Domain Theory*, *Polish Spaces*, *Homeomorphism Groups*, *Other Properties*),
+  alongside the six foundational studies `S1`–`S6`.
+- **`Forcing/` (49 files, ~171k lines) & `Axioms/` (15 files, ~6.5k lines):** The countable
+  transitive model (CTM) forcing and combinatorial set-theory library backing the companion
+  monograph *Set Theory by Example* (`v0.5.0`). Constructs 15 flagship models of ZFC (including
+  Gödel's $L \models \diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV
+  model, the Laver model, and Baumgartner's full $\mathsf{PFA}$ model from a supercompact
+  cardinal), verifies 257/330 simultaneous-satisfiability matrix cells, proves syntactic ZFC
+  independence for 19 core axioms, and certifies all 15/15 joint-consistency regimes in
+  `content/consistency.yaml`.
+- **`Cardinals/` (8 files, ~12.6k lines):** Fifteen classical topological cardinal functions under
+  the $\aleph_0$-floor convention, their ZFC Hasse web, the exponential inequalities of Pospíšil,
+  Arhangel'skiĭ, and Hajnal–Juhász, tropical operator laws, and the Classic Six classification
+  (174 ZFC witnesses, 677 gap witnesses under $\aleph_\omega \le \mathfrak{c}$, and 677 strict
+  ZFC-independence pairs).
+- **`OpenProblems/` (669 files, ~183k lines):** Formalised Lean 4 statements for 4,830 open
+  problems in pure topology across 10 domains, plus `OpenProblems/Solutions/` holding 208+
+  kernel-verified resolutions (discovered automatically via `lakefile.toml` globs).
+- **`Generated/` (83 files, ~190k lines) & `Crosswalk/` (2 files):** Auto-generated Lean
+  verification files (`ContentCheck`, `SliceCheck`, `MathlibCheck`) keeping `content/` and the
+  Mathlib crosswalk in lockstep with the formal library.
+- **`lean/Textbooks/` (separate Lake package, `docs/textbook-imports.md`):** Consolidated
+  zero-`sorry` formalisations of Engelking's *General Topology* (Chapters 1–8, 87 files, 8,636
+  declarations) and Halbeisen's *Combinatorial Set Theory* (Chapters 1–29, 67 files, 3,318
+  declarations).
+
+### Earlier foundational studies (`S1`–`S6`)
 
 The slice S1 (first countable, second countable, separable, Lindelöf, metrizable, Hausdorff) is
 settled in Lean with no hypotheses, in `TopologyByExample/Slices/S1/Complete.lean`:

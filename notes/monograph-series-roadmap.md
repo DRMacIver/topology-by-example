@@ -1,22 +1,27 @@
 # Monograph Series Roadmap: Focused Categories, Cardinal Invariants, and Set Theory
 
-Recorded 5 December 2026. This note captures the owner's strategic direction for future volumes of the *Topology by Example* monograph series and the supporting infrastructure needed to grow the project into a semi-autonomous combinatorial research programme.
+Recorded 5 December 2026; status updated 9 December 2026. This note captures the owner's strategic direction for the *Topology by Example* monograph series and the supporting infrastructure needed to grow the project into a semi-autonomous combinatorial research programme.
 
 ## 1. Strategic Shift: Focused-Category Monographs
 
 Volume 1 (*Separation, Connectedness, and Covering*) demonstrated that the formalised classification pipeline — Lean 4 obstruction cores, operator transfer calculi, SAT-backed sparse exhaustion certificates, and data-backed LaTeX monographs — works at scale across arbitrary topological spaces. However, classifying arbitrary spaces devotes a large share of combinatorial effort to non-$T_0$, non-Hausdorff, and disconnected constructions.
 
-Future volumes will instead target **focused categories of spaces** where strong ambient hypotheses collapse the elementary separation and disconnectedness noise automatically, directing the combinatorial grid straight toward rich classical and modern research topology:
+Subsequent volumes and drafts therefore target **focused categories of spaces** where strong ambient hypotheses collapse elementary separation and disconnectedness noise automatically, directing the combinatorial grid straight toward rich classical and modern research topology:
 
-1. **Volume 1 (published, v0.1.1):** *Separation, Connectedness, and Covering* — 30 properties over arbitrary topological spaces.
-2. **WIP Monograph (staging ground, v0.1.0):** *Other Properties* — unnumbered 26-property union of the six earlier smaller collections, expected to be split or superseded rather than graduating directly to a numbered volume.
-3. **Volume 2 (next target):** *Compact Hausdorff Spaces* (`ambient: [compact, t2]`), paired with the entry into **cardinal-invariant polytopes**.
-4. **Volume 3 (follow-on):** *Continua* (`ambient: [compact, connected, t2]`), building directly on Volume 2's compact Hausdorff machinery.
-5. **Later / deferred volumes:**
-   - *Polish Spaces* (`ambient: [polish]`) — high interest, but deferred until a dedicated descriptive set theory foundation is built (Borel/analytic/coanalytic hierarchies, dichotomy theorems, Polish group actions).
+1. **Volume 1 (published, `v0.3.1`):** *Separation, Connectedness, and Covering* — complete classification of 30 properties over arbitrary topological spaces (1,448 ZFC + 19 conditional = 1,467 realisable profiles).
+2. **Volume 2 (published, `v0.11.1`):** *Compact Hausdorff Spaces* (`ambient: [compact, t2]`) — 28 properties, 438/598 resolved (179 ZFC + 259 conditional) plus 154/160 remaining conditionally refuted in Lean 4, leaving 6 doubly open Efimov profiles.
+3. **Companion Work (published, `v0.5.0`):** *Set Theory by Example* (`monographs/companions/set-theory-by-example/`) — machine-checked CTM forcing (15 models of ZFC including Gödel's $L$, Laver, NSV, and Baumgartner's $\mathsf{PFA}$ model), 22 axioms, van Douwen's diagram, 19/19 syntactic ZFC independence, and 15/15 joint-consistency certifications backing the topological volumes.
+4. **Active WIP Monographs (`monographs/wip/`):**
+   - *Cardinal Functions of Topological Spaces* (`v0.1.0`) — 15 cardinal functions, Pospíšil/Arhangel'skiĭ/Hajnal–Juhász inequalities, tropical witness calculus, and the Classic Six classification (174 ZFC + 677 gap witnesses, 677 strict ZFC-independence pairs).
+   - *Non-Hausdorff Topology and Domain Theory* (`v0.1.0`, `ambient: [t0]`) — 23 properties (1,117/1,897 witnessed in ZFC, 0 unresolved pairs, 6 complete layers; Hofmann–Mislove, Hofmann–Lawson, Nachbin–Hochster, Kleene).
+   - *Polish Spaces* (`v0.3.0`, `ambient: [completely-metrizable, separable]`) — 31 properties (191/3,420 witnessed across all 6 dimension strata; Herrlich, Brouwer, Alexandroff–Urysohn, Milnor's hairy ball, Keller, Bing, Rubin–Schori–Walsh, Pol).
+   - *Homeomorphism Groups* (`v0.1.0`, `ambient: [t0]`) — 23 properties of $\mathrm{Homeo}(X)$ (57/5,506 witnessed; Arens, Ford, CDH-torsion discreteness).
+   - *Other Properties* (`v0.1.1`) — unnumbered 26-property union of the six earlier smaller collections, expected to be split or superseded rather than graduating directly to a numbered volume.
+5. **Volume 3 (next numbered target):** *Continua* (`ambient: [compact, connected, t2]`), building directly on Volume 2's compact Hausdorff machinery.
+6. **Later / deferred volumes:**
    - *Topological Groups* — lower personal priority for now (pulls in substantial algebraic/group-theoretic machinery), though a natural later or contributed volume.
 
-In parallel, textbook auto-formalisation pipelines (including Engelking's *General Topology* already landing on `main`, and planned work on combinatorial set theory and forcing) will supply the shared mathematical substrate that these monographs consume rather than re-proving classical theorems ad hoc.
+In parallel, two consolidated Tier-2 textbook formalisations are now live under `lean/Textbooks/` — Engelking's *General Topology* (87 files, 8,636 declarations) and Halbeisen's *Combinatorial Set Theory* (67 files, 3,318 declarations), both with zero `sorry`/axioms — supplying a verified mathematical substrate alongside `TopologyByExample/Forcing/`.
 
 ---
 
@@ -59,11 +64,11 @@ We adopt the general-topology convention (Engelking §6.1, Willard §28, *Encycl
 
 ---
 
-## 4. Infrastructure Prerequisites
+## 4. Infrastructure Prerequisites (Completed)
 
-### 4.1 First-class `ambient` hypotheses on slices and monographs
+### 4.1 First-class `ambient` hypotheses on slices and monographs *(implemented)*
 
-Currently, a slice classifies arbitrary `Type` spaces. Before launching Volume 2, we should add first-class **`ambient` hypotheses** to slices/monographs (e.g. `ambient: [compact, t2]` for Compact Hausdorff, `ambient: [compact, connected, t2]` for Continua, `ambient: [polish]` for Polish spaces):
+First-class **`ambient` hypotheses** are now implemented across `content/slices/`, sparse Lean certificates, and the site/monograph pipeline (used in Volume 2 `compact-hausdorff`, `polish-spaces`, `non-hausdorff-domain-theory`, and `homeomorphism-groups`):
 
 - **Content schema:** A slice declares `ambient: [<property-id>, ...]`. All properties in `ambient` are fixed as background assumptions rather than binary coordinates of the classification table.
 - **Lean certificate bundles:** `CandidateCoverage` and `StudyClassification` quantify over spaces satisfying the ambient predicates:
@@ -74,18 +79,12 @@ Currently, a slice classifies arbitrary `Type` spaces. Before launching Volume 2
 - **Partial-profile compatibility:** Category-specific properties (such as `dyadic`, `eberlein`, `indecomposable`, `unicoherent`, `chainable`) need only be defined and evaluated on spaces belonging to the ambient category; existing general spaces outside the category are untouched.
 - **Site & monograph presentation:** The companion page, Decide-a-combination widget, Hasse diagram, and generated LaTeX tables display the ambient category clearly at the top ("Classification of compact Hausdorff spaces") rather than repeating the fixed ambient axioms on every row.
 
-### 4.2 The Axiom Poset and the Forcing Boundary
+### 4.2 The Axiom Poset and the Forcing Boundary *(implemented)*
 
-Compact Hausdorff spaces, cardinal invariants, and non-metric continua rapidly encounter set-theoretic independence. Integrating set theory cleanly works best as a **two-layer architecture** that avoids ever rewriting native-Lean topological spaces inside a forcing model `M[G]`:
+Both layers of the two-layer architecture are now implemented and verified in Lean 4:
 
-1. **Layer 1 — Native-Lean Axiom Poset (do soon):**
-   - Consolidate standard set-theoretic axioms and cardinal-characteristic hypotheses ($\mathsf{CH}$, $\diamondsuit$, $\diamondsuit^+$, $\mathsf{MA}_{\omega_1}$, $\mathsf{MA}(\sigma\text{-centered})$, $\mathsf{PFA}$, $\mathsf{ST}$, $\mathfrak{p} = \mathfrak{c}$, $\mathfrak{t} = \aleph_1$, $\mathfrak{b} = \aleph_1$, $\mathfrak{b} < \mathfrak{d}$, $\mathsf{NCF}$, club guessing, Cichoń-diagram relations) under `TopologyByExample/Axioms/`.
-   - Prove the ZFC implications between them in a central poset module (e.g. $\diamondsuit \Rightarrow \mathsf{CH}$, $\diamondsuit \Rightarrow \mathsf{ST}$, $\mathsf{CH} \Rightarrow \mathfrak{p} = \mathfrak{t} = \mathfrak{b} = \mathfrak{d} = \mathfrak{s} = \mathfrak{a} = \aleph_1$, $\mathfrak{p} \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{d} \le \mathfrak{c}$, $\mathsf{MA}(\sigma\text{-centered}) \Rightarrow \mathfrak{p} = \mathfrak{c}$, $\mathsf{PFA} \Rightarrow \neg\mathsf{ST} \land \mathfrak{c} = \aleph_2$).
-   - Keep all topological spaces, theorems, and slice certificates in native Lean `Type u`, parameterized by explicit axiom hypotheses from the poset. This immediately unlocks automated **relative independence detection** ("realised under $A_1$, refuted under $A_2$").
-2. **Layer 2 — Formalised Combinatorial Set Theory and Forcing (follow-on):**
-   - Plan to run Lorenz Halbeisen's *Combinatorial Set Theory: With a Gentle Introduction to Forcing* through the same auto-formalisation pipeline used for Engelking.
-   - Its first half directly populates the ZFC combinatorial backbone of Layer 1 (cardinal characteristics, ultrafilters, MAD families, Ramsey theory, $\mathsf{MA}$, Suslin trees, $\diamondsuit$).
-   - Its forcing chapters supply the **metatheoretic consistency certificates** (`Con(ZFC) → Con(ZFC + A)`) backing the axioms of Layer 1 inside a formal model of set theory — cleanly decoupled from native-`Type` topology via the Axiom Poset interface. (When beginning the forcing formalisation, evaluate countable transitive models $M[G]$ as in Halbeisen vs Boolean-valued models $V^{\mathbb{B}}$ as in Flypitch for ergonomics in Lean 4.)
+1. **Layer 1 — Native-Lean Axiom Poset (`TopologyByExample/Axioms/`):** Consolidates 21+ set-theoretic axioms and cardinal-characteristic hypotheses ($\mathsf{CH}$, $\diamondsuit$, $\diamondsuit_{\mathrm{stat}}$, $\mathsf{MA}_{\omega_1}$, $\mathsf{MA}(\sigma\text{-centred})$, $\mathsf{PFA}$, $\mathsf{OCA}$, $\mathsf{ST}$, $\mathfrak{p} = \mathfrak{c}$, $\mathfrak{t} = \aleph_1$, $\mathfrak{b} = \aleph_1$, $\mathfrak{s} = \aleph_1$, $\mathsf{NSV}$, $\mathsf{NSV}_\sigma$, etc.) with ZFC implications proved natively in Lean `Type u`.
+2. **Layer 2 — Formalised Combinatorial Set Theory and Forcing (`lean/Textbooks/Halbeisen/` and `TopologyByExample/Forcing/`):** Halbeisen's *Combinatorial Set Theory* (all 29 chapters) has been formalised and consolidated under `lean/Textbooks/Halbeisen/`, and `TopologyByExample/Forcing/` (49 files, 171k LOC) builds a complete countable-transitive-model forcing framework covering 15 flagship models (including Gödel's $L$, Laver, NSV, and Baumgartner's $\mathsf{PFA}$ model from a supercompact cardinal), 19/19 syntactic ZFC independence theorems, and 15/15 joint-consistency certificates — presented in the companion work *Set Theory by Example* (`v0.5.0`).
 
 ---
 

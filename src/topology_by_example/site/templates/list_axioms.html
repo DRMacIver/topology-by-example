@@ -2,6 +2,7 @@
 {% block title %}Axioms beyond ZFC{% endblock %}
 {% block main %}
 <h1>Axioms beyond ZFC</h1>
-<p>A theorem or space that needs more than ZFC names the axioms it assumes. Each axiom’s statement is formalised; its consistency with ZFC, and that of its negation where the negation is used, is cited from the literature, not formalised. Only axioms that some result here needs are listed.</p>
+{% set stbe = site.monograph_by_id.get("set-theory-by-example") %}
+<p>A theorem or space that needs more than ZFC names the axioms it assumes. Each axiom’s statement is formalised in Lean 4; consistency, syntactic ZFC independence, and all fifteen multi-axiom joint-consistency regimes used across the series are machine-checked across fifteen countable transitive forcing models in {% if stbe and stbe.page_href %}<a href="{{ root }}{{ stbe.page_href }}"><cite>Set Theory by Example</cite></a>{% else %}<cite>Set Theory by Example</cite>{% endif %}{% if site.has_lean_role("forcing") %} (<a href="{{ root }}lean/index.html#role-forcing">the Lean 4 forcing library</a>){% endif %}, alongside primary literature citations on each axiom’s page. Only axioms that some result here needs are listed.</p>
 <ul>{% for aid in site.c.axioms|sort %}<li>{{ site.link("axiom", aid, root) }}{% if site.c.axioms[aid].abbreviation %} ({{ site.renderer.inline(site.c.axioms[aid].abbreviation, "axiom " ~ aid) }}){% endif %}</li>{% else %}<li>None yet.</li>{% endfor %}</ul>
 {% endblock %}

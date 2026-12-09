@@ -3,15 +3,22 @@
 {% block main %}
 <p class="kind">Lean</p>
 <h1>The Lean library</h1>
+{% set groups = site.modules_by_role_keyed() %}
 <div class="prose">
-<p>The formal counterpart of this site: definitions of the spaces, proofs of their properties and of the theorems, and
-the decision procedure with its proofs of correctness and completeness, in the Lean proof assistant, building on
-Mathlib. Each module is shown with its documentation, then each declaration: what it states, with its proof one click
-away. Every “See it in Lean” link on the site leads to one of these declarations.</p>
+<p>The formal counterpart of this site: definitions of the spaces, proofs of their properties and of the theorems,
+monograph classification certificates, countable-transitive-model forcing and independence proofs, cardinal functions,
+and formalized open problems, all in the Lean 4 proof assistant building on Mathlib. Each module is shown with its
+documentation, then each declaration: what it states, with its proof one click away. Every “See it in Lean” link on
+the site leads to one of these declarations.</p>
 </div>
-{% for label, mods in site.modules_by_role() %}
-<section aria-labelledby="role-{{ loop.index }}">
-  <h2 id="role-{{ loop.index }}">{{ label }}</h2>
+{% if groups %}
+<nav class="letters" aria-label="Library sections">
+{% for role, label, mods in groups %}<a href="#role-{{ role }}">{{ label }} ({{ mods|length }})</a>{% if not loop.last %} · {% endif %}{% endfor %}{% if site.textbooks %} · <a href="#role-textbooks">Formalised textbooks ({{ site.textbooks|length }})</a>{% endif %}
+</nav>
+{% endif %}
+{% for role, label, mods in groups %}
+<section aria-labelledby="role-{{ role }}">
+  <h2 id="role-{{ role }}">{{ label }}</h2>
   <ul class="lean-modules">
   {% for mod in mods %}
     <li><a href="{{ root }}{{ mod.page }}">{{ site.lean_doc_inline(mod.title, root) }}</a> <span class="muted lean-modname">{{ mod.name }}</span>{% if mod.summary %}<br><span class="lean-summary">{{ site.lean_doc_inline(mod.summary, root) }}</span>{% endif %}</li>
@@ -19,4 +26,15 @@ away. Every “See it in Lean” link on the site leads to one of these declarat
   </ul>
 </section>
 {% endfor %}
+{% if site.textbooks %}
+<section aria-labelledby="role-textbooks">
+  <h2 id="role-textbooks">Formalised textbooks</h2>
+  <p>Complete Tier-2 textbook formalisations compiled with zero <code>sorry</code> and zero extra axioms in an isolated Lake package under <code>lean/Textbooks/</code> against the same pinned Mathlib snapshot.</p>
+  <ul class="lean-modules">
+  {% for tb in site.textbooks %}
+    <li>{% if tb.source_url %}<a href="{{ tb.source_url }}"><strong>{{ tb.name }}</strong></a>{% else %}<strong>{{ tb.name }}</strong>{% endif %} <span class="muted lean-modname">{{ tb.rel_dir }} · {{ tb.files }} modules · {{ "{:,}".format(tb.lines) }} lines</span>{% if tb.origin %}<br><span class="lean-summary">{{ tb.origin }}</span>{% endif %}</li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
 {% endblock %}
