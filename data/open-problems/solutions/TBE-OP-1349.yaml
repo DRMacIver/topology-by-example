@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1349
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1349.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/55
+notes: No. T. Banakh, R. Bonnet and W. Kubiś, "Means on scattered compacta", Topol. Algebra Appl. 2 (2014),
+  Lemma 1 and Corollary 1, show that a separable Hausdorff space containing a cocountable copy of a suitable
+  uncountable ordinal has no separately continuous mean. The Lean proof applies their club argument to
+  the one-point compactification of the library's Franklin–Rajagopalan space (compact, Hausdorff, scattered,
+  with dense naturals and a cocountable copy of a well order whose countable subsets are bounded) instead
+  of the paper's ω₁ example, rearranged so that only one successor index is needed. The paper was not
+  read by the formalizing agent; the proof was built from a detailed reconstruction of Lemma 1 by an OpenAI
+  Codex literature check that read it. This formalizes a published result and is not claimed as new.

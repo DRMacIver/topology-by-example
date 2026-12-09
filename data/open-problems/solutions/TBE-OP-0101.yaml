@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0101
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0101.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/55
+notes: 'No. M. Hrušák and I. Martínez-Ruiz, "Selections and weak orderability", Fund. Math. 203 (2009),
+  Theorem 2.7, answer van Mill and Wattel''s question with the Ψ-space of an almost disjoint family on
+  ℕ indexed by branches of the binary tree: it is Hausdorff (indeed separable and locally compact), has
+  a continuous weak selection, and is not weakly orderable. The Lean proof applies the formalization of
+  that space made for TBE-OP-0906, whose notes describe how it follows the paper (§§1–2 of which were
+  read for that entry); for this entry only the abstract and introduction were re-read. This formalizes
+  a published result and is not claimed as new.'

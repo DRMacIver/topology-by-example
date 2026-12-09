@@ -44,7 +44,8 @@ def main():
         sources, manifest = generate(
             content, list(study.properties), selected_inventory(old),
             module_prefix=old["module_prefix"], import_plan=old.get("import_plan"),
-            ambient=old.get("ambient", ()), shared_theory_module=SHARED_THEORY,
+            ambient=old.get("ambient", ()), small_copies=old.get("small_copies", False),
+            shared_theory_module=SHARED_THEORY,
         )
         destination = args.output_root / "lean" / Path(*manifest["module_prefix"].split("."))
         manifest_path = args.output_root / study.sparse.path.relative_to(ROOT)

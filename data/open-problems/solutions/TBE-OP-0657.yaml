@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0657
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0657.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/55
+notes: No. The symmetric group S(ω₁) with the topology of pointwise convergence is a Hausdorff topological
+  group that is Roelcke precompact (for every neighbourhood U of the identity some finite M has U·M·U
+  = G) but not ω-narrow, since the left cosets of the stabilizer of a point are indexed by the image of
+  that point. Roelcke precompactness of S(X) is Lemma 1 of T. Banakh, I. Guran and A. Ravsky, arXiv:2002.06459v3
+  (read, pp. 1–3; its introduction also notes, citing Uspenskij, that Roelcke narrowness is strictly weaker
+  than narrowness), and is stated by V. Uspenskij (Proc. Ninth Prague Topological Symposium, 2001, §4;
+  not read here). The Lean proof follows Lemma 1, proving the swapping step that the paper leaves implicit.
+  The book's wording of Open Problem 5.1.12 was checked only through an OpenAI Codex literature check.
+  This formalizes a known example and is not claimed as new.

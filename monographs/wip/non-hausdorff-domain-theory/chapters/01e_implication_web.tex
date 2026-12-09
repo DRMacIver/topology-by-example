@@ -1,0 +1,120 @@
+\chapter{The Implication Web}
+\label{ch:implications}
+
+The twenty-three properties of our study do not vary independently: under the
+ambient $\Tzero$ hypothesis, $\DTNumExclusions$ canonical $\ZFC$ exclusion
+theorems (\cref{app:theorems}) cut the $2^{23} = 8{,}388{,}608$ formal boolean
+assignments down to \DTNumCandidates{} candidate profiles. This chapter surveys
+both the unary implication backbone and the multi-premise collapse theorems
+that lock the four blocks together.
+
+\section{The Unary Backbone}
+
+\input{generated/implication_diagram}
+
+As displayed in \cref{fig:implication-web}, the unary implications under
+ambient $\Tzero$ organise the properties into four vertical columns:
+\begin{enumerate}
+  \item \textbf{Classical separation:} $\ZD \implies \Ttwo \implies \KC
+    \implies \Tone \implies \TD$.
+  \item \textbf{Sobriety ladder:} $\Sob \implies \WF \implies \Dsp$, coupled
+    to the separation column by $\Ttwo \implies \Sob$, $\KC \implies \WF$, and
+    $\Tone \implies \Dsp$.
+  \item \textbf{Order and local compactness:} $\Fin \implies \Alex \implies
+    \Bsp \implies \Csp \implies \LCmp \implies \Core$, with $\Fin \implies
+    \Sob \land \Scott \land \Noeth \land \Baire$ and $\Alex \implies \TD$.
+  \item \textbf{Compactness and duality:} $\Noeth \implies \Cmp \land \COB
+    \land \Coh$, with $\Bsp \implies \COB \implies \LCmp$ and $\KC \implies
+    \Coh$.
+\end{enumerate}
+Countability adds the simple vertical chains $\Fin \implies \Cnt$ and
+$\Fin \implies \mathrm{C}_2 \implies \mathrm{C}_1$.
+
+\section{Multi-Premise Collapse Theorems}
+
+The unary chains alone leave tens of thousands of candidate profiles. What
+compresses the space to \DTNumCandidates{} candidates is a web of sharp
+multi-premise $\ZFC$ theorems connecting all four blocks. Every theorem below
+is formalised in \texttt{Domain\allowbreak{}Theory\allowbreak{}Core.\allowbreak{}lean},
+\texttt{Domain\allowbreak{}Theory\allowbreak{}Landmarks.\allowbreak{}lean}, or
+\texttt{Domain\allowbreak{}Theory\allowbreak{}Frontier\allowbreak{}Theorems.\allowbreak{}lean}:
+
+\begin{theorem}[Master multi-premise collapses under ambient $T_0$]
+\label{thm:master-collapses}
+For every $\Tzero$ topological space $X$:
+\begin{enumerate}
+  \item \textbf{Sobriety and local compactness} (Hofmann--Lawson / Xi--Lawson):
+    \[
+      \WF \land \Core \implies \Sob \land \LCmp.
+    \]
+  \item \textbf{Domain collapse} (Ern\'e / Scott):
+    \[
+      \Csp \land \Dsp \implies \Sob \land \Scott.
+    \]
+  \item \textbf{Alexandrov collapse} (Ern\'e):
+    \[
+      \TD \land \Csp \implies \Alex, \qquad \TD \land \Scott \implies \Alex.
+    \]
+  \item \textbf{Non-Hausdorff Baire Category Theorem}:
+    \[
+      \LCmp \land \WF \implies \Baire.
+    \]
+  \item \textbf{Hausdorff and zero-dimensional collapses}:
+    \[
+      \Tone \land \WF \land \Coh \land \LCmp \implies \Ttwo, \qquad
+      \KC \land \COB \implies \ZD, \qquad
+      \ZD \land \LCmp \implies \COB.
+    \]
+  \item \textbf{Algebraicity collapses}:
+    \[
+      \Csp \land \COB \implies \Bsp, \qquad
+      \Cnt \land \Csp \land \Dsp \implies \Bsp.
+    \]
+  \item \textbf{Noetherian finiteness and countability collapses}:
+    \begin{align*}
+      \Noeth \land \KC &\implies \Fin, &
+      \Noeth \land \Sob \land \TD &\implies \Fin, \\
+      \Noeth \land \Alex \land \Dsp &\implies \Fin, &
+      \Cnt \land \Tone \land \Noeth \land \Baire &\implies \Fin, \\
+      \Noeth \land \mathrm{C}_2 &\implies \Cnt, &
+      \Noeth \land \Sob \land \mathrm{C}_1 &\implies \Cnt, \\
+      \Noeth \land \TD \land \Dsp \land \mathrm{C}_1 &\implies \Cnt.
+    \end{align*}
+  \item \textbf{Countable compactness and domain countability collapses}:
+    \begin{align*}
+      \Cnt \land \Csp &\implies \mathrm{C}_2, \\
+      \Cnt \land \LCmp \land \Ttwo &\implies \mathrm{C}_2 \land \ZD, \\
+      \Cnt \land \Sob \land \Cmp \land \LCmp \land \Coh &\implies \COB \land \mathrm{C}_2.
+    \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\section{Pairwise Sharpness: Zero Unresolved Pairs}
+
+A natural measure of how tightly a classification constrains a set of
+properties is the pairwise (size-$\le 2$) frontier: for every unordered pair of
+distinct properties $\{P, Q\}$ and every choice of signs $(\pm P, \pm Q)$, is
+that combination either excluded by our Lean-verified theorems or realised by a
+Lean-verified $\Tzero$ space? Across the $\binom{23}{2} \times 4 = 1{,}012$
+signed pairs, Version~\MonographVersion\ leaves
+\textbf{\DTNumUnresolvedPairs{} unresolved pairs}: every single non-excluded
+pair of properties is witnessed in $\ZFC$.
+
+The final pairs settled during the construction of this study were subtle and
+informative:
+\begin{itemize}
+  \item $\Core \land \neg\LCmp$ (and $\Core \land \neg\Baire$): witnessed by
+    the Hofmann--Lawson space (\cref{sec:sp-hofmann-lawson}), proving that
+    core-compactness is genuinely weaker than local compactness and does not
+    force Baireness without well-filteredness.
+  \item $\Scott \land \neg\Baire$: witnessed by Johnstone's dcpo
+    (\cref{sec:sp-johnstone}), proving that even a coherent Scott-topologised
+    dcpo need not be a Baire space.
+  \item $\WF \land \neg\Sob \land \Cnt$: witnessed by the free ultrafilter
+    topology on $\N$, showing that well-filteredness and sobriety separate even
+    on countable $\KC$ spaces.
+  \item $\Noeth \land \neg\Sob \land \neg\Tone$: witnessed by the Alexandrov
+    space on $\N \oplus \{a, b\}$ with two incomparable top points
+    (\texttt{Nat\allowbreak{}Two\allowbreak{}Tops\allowbreak{}Alex\allowbreak{}Space}), showing that non-sober Noetherian spaces
+    arise abundantly even among countable Alexandrov spaces.
+\end{itemize}

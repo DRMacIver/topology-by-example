@@ -56,11 +56,12 @@ derived from them (`docs/agents/design.md`).
 - **Upstream contributions** (Mathlib, π-Base) are made by the owner only, never by an agent, and none is planned
   (rules under "AI authorship"). Do not present results as awaiting submission or compile upstream candidate lists;
   note a gap in the repository and leave it.
-- **Contributions.** Open-problem solution pull requests are welcome via the Agent FAQ
-  (`data/open-problems/solutions/README.md`) and are designed to be self-contained with no shared-file edits.
-  For core content (`content/`, studies, monographs), public text (README, the site's About page) says the
-  project is a work in progress whose contributions policy is undecided; design changes so that any addition
-  (a space, a property, a theorem, a settled open problem) is a self-contained, checkable change.
+- **Contributions.** Contributions are welcome — bug fixes, tooling improvements, spaces, properties,
+  theorems, prose, and open-problem resolutions (see `data/open-problems/solutions/README.md` for
+  self-contained solution submissions) — under licences compatible with `LICENSING.md` (Apache-2.0
+  for code, CC BY 4.0 for prose, Apache-2.0 or CC BY 4.0 for structured data) with honest AI
+  disclosure where applicable. Design changes so that any addition (a space, a property, a theorem,
+  a settled open problem) is a self-contained, checkable change.
 - **Never commit** anything under `work/` or `references/` (both gitignored), secrets, or the local file names of
   the reference copies.
 

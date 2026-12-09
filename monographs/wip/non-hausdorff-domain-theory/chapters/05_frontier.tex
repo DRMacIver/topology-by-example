@@ -1,0 +1,148 @@
+\chapter{The Classification Frontier and Open Directions}
+\label{ch:frontier}
+
+This final chapter takes stock of what Version~\MonographVersion\ has
+completely settled and maps the mathematical structure of the remaining
+\DTNumUnresolved{} unresolved candidates in our \DTNumCandidates{}-profile
+cover.
+
+\section{What Is Already Complete}
+
+Before examining the unresolved frontier, it is worth emphasising how much of
+the non-Hausdorff landscape is already $100\%$ settled in $\ZFC$ inside our
+Lean~4 certificate:
+\begin{itemize}
+  \item \textbf{Zero unresolved pairs:} Every one of the $1{,}012$ signed
+    pairs across the twenty-three properties is either excluded by a
+    Lean-verified theorem or realised by a Lean-verified $\Tzero$ space
+    (\DTNumUnresolvedPairs{} unresolved pairs).
+  \item \textbf{Seven headline layers at $100\%$:}
+    \begin{enumerate}
+      \item Finite $\Tzero$ spaces: $2/2$;
+      \item Hausdorff spaces: $\DTNumTtwoWit/\DTNumTtwoTot$;
+      \item Alexandrov / Kripke spaces: $\DTNumAlexWit/\DTNumAlexTot$;
+      \item Algebraic domains ($\Bsp \land \Sob$): $\DTNumAlgWit/\DTNumAlgTot$;
+      \item Continuous domains ($\Csp \land \Sob$): $\DTNumContWit/\DTNumContTot$;
+      \item Spectral spaces ($\Sob \land \Cmp \land \COB \land \Coh$):
+        $\DTNumSpecWit/\DTNumSpecTot$;
+      \item Stably compact spaces ($\Sob \land \Cmp \land \LCmp \land \Coh$):
+        $\DTNumStabCmpWit/\DTNumStabCmpTot$.
+    \end{enumerate}
+  \item \textbf{Noetherian spaces at $\DTNumNoethWit/\DTNumNoethTot$:} Every
+    sober Noetherian profile, every Alexandrov Noetherian profile, and every
+    $\Tone$ Noetherian profile is completely settled.
+\end{itemize}
+
+\section{Stratification of the Unresolved Frontier}
+
+\Cref{tab:frontier-strata} partitions the \DTNumUnresolved{} remaining
+unresolved candidates into disjoint mathematical regimes.
+
+\input{generated/frontier_table}
+
+Several concrete mathematical themes dominate this frontier, making clear what
+constructions and theorems will yield the largest gains in future versions
+(\texttt{0.\allowbreak{}2.\allowbreak{}0} and beyond):
+
+\subsection{The Noetherian Non-Sober Frontier}
+
+Remarkably, all $\DTNumNoethMiss$ unresolved profiles in the entire Noetherian
+layer are non-sober ($\Noeth \land \neg\Sob$) and partition into three crisp
+families:
+\begin{enumerate}
+  \item $8$ profiles in the non-sober Noetherian Scott $d$-space regime
+    $\Noeth \land \Dsp \land \Scott \land \neg\Sob$;
+  \item $2$ profiles in $\Noeth \land \neg\Dsp \land \Scott \land \Cnt \land
+    \neg\mathrm{C}_1$ (countable non-first-countable non-$d$-space Noetherian
+    Scott spaces, with $\Baire$ positive or negative);
+  \item $2$ profiles in $\Noeth \land \Dsp \land \neg\Scott \land \neg\Sob
+    \land \neg\TD \land \neg\Cnt \land \mathrm{C}_1$ (uncountable
+    first-countable non-sober non-$T_D$ Noetherian $d$-spaces).
+\end{enumerate}
+Every space in the main $8$-profile family is automatically compact, locally
+compact (in fact $\COB$), coherent, and a Scott-topologised dcpo. By the
+Xi--Lawson theorem (\cref{thm:hofmann-lawson-xi}), any such space must also
+fail well-filteredness ($\neg\WF$, since $\WF \land \LCmp \implies \Sob$).
+Thus these $8$ profiles ask precisely for \emph{Noetherian (hence compact
+and locally compact) non-sober Scott-topologised dcpos}---closely connected to
+the modern research literature on whether every locally compact (or compact
+coherent) Scott-topologised dcpo is well-filtered or sober (see
+Jia, Jung, and Li~\cite{jia-jung-li2016}, Lawson, Wu, and
+Xi~\cite{lawson-wu-xi2020}, and Xu, Shen, Xi, and
+Zhao~\cite{xu-shen-xi-zhao2020}). Settling these three small families will
+close the eighth and final headline layer to $100\%$.
+
+\subsection{Well-Filtered Non-Sober Spaces (\texorpdfstring{$\WF \land \neg\Sob$}{WF and not Sob})}
+
+By the Xi--Lawson theorem (\cref{thm:hofmann-lawson-xi}), every non-sober
+well-filtered space must fail core-compactness ($\neg\Core$, hence
+$\neg\LCmp$). In Version~\MonographVersion, our well-filtered non-sober
+witnesses come primarily from $\KC$ non-sober spaces (such as the free
+ultrafilter topology on $\N$, the cocountable topology on $\R$, and their
+extensions and sums), which are automatically coherent and either $\Tone$ or
+lifted/topped. Formalising a \emph{non-coherent} well-filtered non-sober space
+and a \emph{Scott-topologised} well-filtered non-sober dcpo (Isbell's non-sober
+complete lattice~\cite{isbell1982}, or the modern well-filtered non-sober dcpos
+of Xu--Shen--Xi--Zhao~\cite{xu-shen-xi-zhao2020}) will sweep through a large
+slice of the $\WF \land \neg\Sob$ stratum.
+
+\subsection{Core-Compact Non-Locally-Compact Variations (\texorpdfstring{$\Core \land \neg\LCmp$}{Core and not LCmp})}
+
+Our Hofmann--Lawson space (\cref{sec:sp-hofmann-lawson}) settles the pairwise
+frontier for $\Core \land \neg\LCmp$ and, via $\OpExt{-}$, $\ClExt{-}$, and
+disjoint sums, generates a whole family of core-compact non-locally-compact
+profiles. However, the Hofmann--Lawson space is uncountable, coherent,
+second-countable, and fails $\Dsp$ and $\TD$. Constructing additional
+core-compact non-locally-compact spaces---for example, a \emph{countable}
+core-compact non-locally-compact space (if one exists; note that every
+countable $C$-space is locally compact, while $\Core \land \neg\LCmp$ must
+also fail $\WF$!), a non-coherent variant, a $d$-space variant, or a
+non-first-countable variant (for instance replacing $[0, 1]$ by $\omega_1 + 1$
+in the Hofmann--Lawson construction)---will substantially expand coverage of
+the $\Core \land \neg\LCmp$ stratum.
+
+\subsection{Non-Continuous Scott Spaces and Non-\texorpdfstring{$d$}{d}-Space \texorpdfstring{$C$}{C}-Spaces}
+
+Two further rich strata remain open for future batches:
+\begin{itemize}
+  \item \textbf{Locally compact non-$C$-space Scott spaces:} Examples such as
+    $V_\omega$ and $V_{\omega_1}$ (\cref{sec:sp-double-chains}) are compact,
+    coherent, and Noetherian. Adding a \emph{non-coherent} or
+    \emph{non-compact} locally compact Scott dcpo that is not a $C$-space (for
+    instance, a non-coherent quasicontinuous dcpo or a non-Noetherian
+    quasicontinuous dcpo) will resolve a large fraction of the
+    $\Scott \land \LCmp \land \neg\Csp$ stratum.
+  \item \textbf{Non-core-compact Scott spaces:} Johnstone's dcpo $\mathbb{J}$
+    is countable, coherent, and non-Baire; adding a \emph{sober} non-core-compact
+    Scott dcpo (such as a complete lattice with a non-continuous Scott
+    topology) will unlock the $\Sob \land \Scott \land \neg\Core$ region.
+  \item \textbf{Non-$d$-space $C$-spaces ($\Csp \land \neg\Dsp$):} Our present
+    non-Alexandrov witnesses ($\R_\sigma$ and its extensions and sums) are all
+    coherent and second-countable; adding non-coherent and
+    non-first-countable non-$d$-space $C$-spaces (such as a non-coherent
+    continuous poset without directed suprema, or the right-order topology on
+    $\Q \cap [0, 1]$) will quickly cover this stratum.
+\end{itemize}
+
+\section{Roadmap Toward Version~0.2.0 and a Future Numbered Volume}
+
+This first draft (Version~\MonographVersion) establishes the complete
+foundational infrastructure of the non-Hausdorff and domain-theory study:
+all twenty-three properties as pure topological invariants, all eight landmark
+theorems in Lean~4, all five operator transfer tables, zero unresolved pairs,
+and seven of eight headline layers completely classified.
+
+Natural milestones for subsequent drafts include:
+\begin{enumerate}
+  \item Investigating and settling the $\DTNumNoethMiss$ remaining
+    non-sober Noetherian ($\Noeth \land \neg\Sob$) candidates---especially the
+    $8$ profiles in $\Noeth \land \Dsp \land \Scott \land \neg\Sob$---to bring
+    the Noetherian layer to $100\%$.
+  \item Formalising Isbell's non-sober complete lattice~\cite{isbell1982}, a
+    sober non-core-compact Scott dcpo, and a non-coherent well-filtered
+    non-sober space.
+  \item Mining sharp three- and four-property ZFC implication theorems in the
+    unresolved frontier (especially around $\Core \land \neg\LCmp$,
+    $\WF \land \neg\Sob$, and $\Scott \land \neg\Baire$) to tighten the
+    \DTNumCandidates{}-candidate cover.
+\end{enumerate}
