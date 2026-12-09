@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0710.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/169
 notes: 'Yes: every path connected homogeneous metric continuum is uniformly path connected (J. R. Prajs,
   "Uniformly path connected homogeneous continua", Topology Proc. 48 (2016) 299–308, Theorem 2.7, read
   in full). This answers Prajs''s Question 4 of Open Problems in Topology II, Ch. 37, p. 347 (read); the
