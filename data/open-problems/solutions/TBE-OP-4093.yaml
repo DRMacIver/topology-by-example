@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4093
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4093.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/64
+notes: 'Yes: S_fin(Γ, Ω) is hereditary for F_σ subsets of sets of reals (Tsaban''s Problem 6.2, S_fin
+  part, in Open Problems in Topology II), by Corollary 2.4 of T. Orenshtein and B. Tsaban, "Linear σ-additivity
+  and some applications", Trans. Amer. Math. Soc. 363 (2011). The Lean proof, for arbitrary topological
+  spaces, shows that the property passes to closed subspaces (extend each member V of a γ-cover of a closed
+  set C to V ∪ (X \ C)) and to unions of sequences of subspaces in which every finite set lies in some
+  term (split the covers into infinitely many blocks, one per term, and in block n either select a member
+  containing the n-th term or apply the property to the traces), and writes an F_σ set as the increasing
+  union of finite unions of its closed pieces. Section 2 of the paper was read directly by the agent that
+  wrote the proof; the problem statement was checked only through an OpenAI Codex literature search. Not
+  claimed as new.'
