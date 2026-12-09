@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2133
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2133.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/101
+notes: 'Yes, in ZFC: for every n ≥ 2 there is a colouring of the n-tuples of a set of size ℵ_{n-1} into
+  ω that is constant on no product of n infinite sets, i.e. Θ_n ≥ ℵ_n (the lower-bound part of Todorčević''s
+  Question 9.3.4 in "Walks on Ordinals and Their Characteristics"). This is C. Lambie-Hanson''s Corollary
+  5.3 in "Higher-dimensional Delta-systems", Order 40 (2023) 173-197 (arXiv:2006.01086), proved by induction
+  from his Proposition 5.2 (Θ_n > κ implies Θ_{n+1} > κ⁺): colour a tuple by a coordinate at which it
+  is maximal together with the inductive colour of the other coordinates, pulled back along an injection
+  of the initial segment below that maximum into κ. The Lean proof follows that argument; the only departure
+  is that tuples with repeated coordinates are coloured through an arbitrary choice of maximal coordinate
+  rather than by a separate colour. Proposition 5.2 and Corollary 5.3 were read directly in the arXiv
+  version (v2); the published version and Todorčević''s book were not read, the question''s wording being
+  taken from the catalogue and from Lambie-Hanson''s paper, which states that Corollary 5.3 answers part
+  of Question 9.3.4. Not claimed as new.'
