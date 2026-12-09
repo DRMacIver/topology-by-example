@@ -1,0 +1,20 @@
+problem_id: TBE-OP-0635
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0635.proved
+notes: 'Yes. A. Avilés and M. Krupski, Every Lindelöf scattered subspace of a Σ-product of real lines
+  is σ-compact, Topology Appl. 363 (2025) 109234 (arXiv:2411.10035), Theorem 1.2: every Lindelöf scattered
+  subspace of a Σ-product of first-countable spaces is σ-compact; their Corollary 1.4 gives the case of
+  Corson and hence Eberlein compacta, which they state answers Tkachuk''s question. The Lean proof formalizes
+  only the Eberlein case, following their proof with the compact space itself as ambient space and their
+  sets U_{ξ,n} built from the c₀-embedding. Departures: the induction on Cantor–Bendixson rank is organised
+  as a minimal-counterexample argument over points without a σ-compact closed neighbourhood trace; Lemma
+  2.4 is proved in the special case where the refinement is the family itself, with the paper''s recursive
+  chain replaced by closures of initial segments; Tkachuk''s Lemma 2.3, whose proof the paper does not
+  reproduce, is proved by the agents'' own reconstruction of the standard argument. The arXiv paper (v3)
+  and Tkachuk''s survey (Problem 100) were read directly; Tkachuk''s 2022 Houston J. Math. paper and Alster''s
+  paper were not. Not claimed as new.'
