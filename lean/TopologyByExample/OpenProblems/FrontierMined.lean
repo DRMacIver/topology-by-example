@@ -24,6 +24,7 @@ public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.GridProperties
 
 /-!
 # Dataset-Mined Conjectures and Research Frontier Open Problems
@@ -1133,5 +1134,257 @@ def SharpnessZeroDimensionalDimAtMostOneNoLindelof : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
       ZeroDimensionalSpace X →
       TopologyByExample.DimAtMostOneSpace X
+
+/-- ZFC existence of a compact Hausdorff ccc completely normal space that is not perfectly normal
+[hart-van-mill-2024, Compact Hausdorff spaces minimal ZFC-unresolved size-3 combination (ccc,
+completely-normal, ~perfectly-normal); Type A (ZFC)]. Does there exist in ZFC a compact Hausdorff,
+ccc, completely normal (T5) space that is not perfectly normal? (Conditionally witnessed under CH,
+diamond, b = aleph_1, and MA(aleph_1) + nsv-tower; the ZFC existence question sits at the heart of
+the Gruenhage-Nyikos-Todorcevic theory of compact T5 spaces.) -/
+def CompactHausdorffFrontierCccT5NotPerfectlyNormal : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      CompactSpace X ∧
+      T2Space X ∧
+      (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧
+      CompletelyNormalSpace X ∧
+      ¬(PerfectlyNormalSpace X)
+
+/-- ZFC existence of a compact Hausdorff ccc completely normal space that is not hereditarily
+paracompact [hart-van-mill-2024, Compact Hausdorff spaces minimal ZFC-unresolved size-3
+combination (ccc, completely-normal, ~hereditarily-paracompact); Type A (ZFC)]. Does there exist
+in ZFC a compact Hausdorff, ccc, completely normal (T5) space that is not hereditarily
+paracompact? (Conditionally witnessed under CH, diamond, b = aleph_1, and MA(aleph_1) +
+nsv-tower.) -/
+def CompactHausdorffFrontierCccT5NotHereditarilyParacompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      CompactSpace X ∧
+      T2Space X ∧
+      (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧
+      CompletelyNormalSpace X ∧
+      ¬(TopologyByExample.HereditarilyParacompactSpace X)
+
+/-- ZFC existence of a compact Hausdorff countably tight T5 space that is not hereditarily
+paracompact [hart-van-mill-2024, Compact Hausdorff spaces minimal ZFC-unresolved size-3
+combination (countable-tightness, completely-normal, ~hereditarily-paracompact); Type A (ZFC)].
+Does there exist in ZFC a compact Hausdorff, countably tight, completely normal (T5) space that is
+not hereditarily paracompact? (Conditionally witnessed under CH, diamond, b = aleph_1, and
+MA(sigma-centred) + ~CH.) -/
+def CompactHausdorffFrontierCountablyTightT5NotHereditarilyParacompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      CompactSpace X ∧
+      T2Space X ∧
+      TopologyByExample.CountablyTightSpace X ∧
+      CompletelyNormalSpace X ∧
+      ¬(TopologyByExample.HereditarilyParacompactSpace X)
+
+/-- Is every countable sober locally compact space second countable without coherence?
+[gierz-hofmann-keimel-lawson-mislove-scott-2003, Sharpness of
+countable-sober-locally-compact-coherent-implies-second-countable (drop coherent); Type A (ZFC)].
+Is every countable, sober, locally compact topological space second countable, dropping the
+coherence hypothesis? (By Batch 2, such spaces always have a basis of compact open sets, while the
+second-countability proof via the compact Hausdorff patch topology uses coherence.) -/
+def SharpnessCountableSoberLocallyCompactSecondCountableNoCoherent : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      Countable X →
+      TopologyByExample.SoberSpace X →
+      LocallyCompactSpace X →
+      SecondCountableTopology X
+
+/-- Is every compact scattered space sequentially compact without Hausdorffness?
+[steen-seebach-2e, Sharpness of compact-t2-scattered-implies-sequentially-compact (drop t2); Type
+A (ZFC)]. Is every compact, scattered topological space sequentially compact, dropping the
+Hausdorff hypothesis? (In the Hausdorff setting regularity isolates a cluster point inside a
+closed neighbourhood; without Hausdorffness cluster sets of subsequences may escape to the
+boundary.) -/
+def SharpnessCompactScatteredSeqCompactNoT2 : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      CompactSpace X →
+      TopologyByExample.ScatteredSpace X →
+      SeqCompactSpace X
+
+/-- Is every connected second-countable countable dense homogeneous space homogeneous without
+Baire? [steen-seebach-2e, Sharpness of
+connected-second-countable-baire-countable-dense-homogeneous-implies-homogeneous (drop baire);
+Type A (ZFC)]. Is every connected, second-countable, countable dense homogeneous space
+homogeneous, dropping the Baire category hypothesis? (Relates to Fitzpatrick and Zhou's programme
+on homogeneity of connected CDH spaces.) -/
+def SharpnessConnectedSecondCountableCdhHomogeneousNoBaire : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      PreconnectedSpace X →
+      SecondCountableTopology X →
+      TopologyByExample.CountableDenseHomogeneousSpace X →
+      TopologyByExample.HomogeneousSpace X
+
+/-- Is every connected countable dense homogeneous Polish space bihomogeneous without local
+compactness? [steen-seebach-2e, Sharpness of
+connected-locally-compact-polish-cdh-implies-bihomogeneous (drop locally-compact); Type A (ZFC)].
+Is every connected, countable dense homogeneous Polish (completely metrizable, separable) space
+bihomogeneous, dropping the local compactness hypothesis? -/
+def SharpnessPolishConnectedCdhBihomogeneousNoLc : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      TopologicalSpace.IsCompletelyMetrizableSpace X →
+      TopologicalSpace.SeparableSpace X →
+      PreconnectedSpace X →
+      TopologyByExample.CountableDenseHomogeneousSpace X →
+      TopologyByExample.BihomogeneousSpace X
+
+/-- Is every connected countable dense homogeneous Polish space locally connected without local
+compactness? [steen-seebach-2e, Sharpness of
+connected-locally-compact-polish-cdh-implies-locally-connected (drop locally-compact); Type A
+(ZFC)]. Is every connected, countable dense homogeneous Polish (completely metrizable, separable)
+space locally connected, dropping the local compactness hypothesis? -/
+def SharpnessPolishConnectedCdhLocallyConnectedNoLc : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      TopologicalSpace.IsCompletelyMetrizableSpace X →
+      TopologicalSpace.SeparableSpace X →
+      PreconnectedSpace X →
+      TopologyByExample.CountableDenseHomogeneousSpace X →
+      LocallyConnectedSpace X
+
+/-- Does every noncompact locally compact Polish space fail the fixed-point property without local
+connectedness? [steen-seebach-2e, Sharpness of
+polish-locally-compact-locally-connected-noncompact-implies-not-fpp (drop locally-connected); Type
+A (ZFC)]. Does every noncompact, locally compact Polish (completely metrizable, separable) space
+fail the fixed-point property, dropping the local connectedness hypothesis from Klee's
+ray-retraction theorem? -/
+def SharpnessPolishLocallyCompactNonCompactNotFppNoLc : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      TopologicalSpace.IsCompletelyMetrizableSpace X →
+      TopologicalSpace.SeparableSpace X →
+      LocallyCompactSpace X →
+      ¬(CompactSpace X) →
+      ¬(TopologyByExample.FixedPointProperty X)
+
+/-- Is every rigid nowhere locally compact Polish space discrete without zero-dimensionality?
+[steen-seebach-2e, Sharpness of nlc-zero-dim-polish-rigid-implies-discrete (drop
+zero-dimensional); Type A (ZFC)]. Is every rigid, nowhere locally compact Polish (completely
+metrizable, separable) space discrete (equivalently, empty), dropping the zero-dimensionality
+hypothesis? -/
+def SharpnessPolishNowhereLocallyCompactRigidDiscreteNoZeroDim : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      TopologicalSpace.IsCompletelyMetrizableSpace X →
+      TopologicalSpace.SeparableSpace X →
+      TopologyByExample.NowhereLocallyCompactSpace X →
+      TopologyByExample.RigidSpace X →
+      DiscreteTopology X
+
+/-- Is every sigma-compact second-countable Hausdorff CDH space locally compact without Baire?
+[steen-seebach-2e, Sharpness of
+sigma-compact-second-countable-t2-baire-cdh-implies-locally-compact (drop baire); Type A (ZFC)].
+Is every sigma-compact, second-countable, Hausdorff, countable dense homogeneous space locally
+compact, dropping the Baire category hypothesis? (Relates to Hrusak-Zamora Aviles and
+Fitzpatrick-Zhou's programme on Baireness and local compactness of analytic/sigma-compact CDH
+spaces.) -/
+def SharpnessSigmaCompactSecondCountableT2CdhLocallyCompactNoBaire : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      SigmaCompactSpace X →
+      SecondCountableTopology X →
+      T2Space X →
+      TopologyByExample.CountableDenseHomogeneousSpace X →
+      LocallyCompactSpace X
+
+/-- Does every Polish space with a dispersion point have dimension at most one? [steen-seebach-2e,
+Polish spaces implication miner: completely-metrizable, separable, has-dispersion-point =>
+dim-at-most-one; Type A (ZFC)]. Does every completely metrizable, separable space with a
+dispersion point have covering dimension at most one? -/
+def ImplicationPolishDispersionPointDimAtMostOne : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      TopologicalSpace.IsCompletelyMetrizableSpace X →
+      TopologicalSpace.SeparableSpace X →
+      TopologyByExample.HasDispersionPoint X →
+      TopologyByExample.DimAtMostOneSpace X
+
+/-- Is every totally path disconnected Polish space with a countable dispersion set punctiform?
+[steen-seebach-2e, Polish spaces implication miner: completely-metrizable, separable,
+totally-path-disconnected, has-countable-dispersion-set => punctiform; Type A (ZFC)]. Is every
+completely metrizable, separable, totally path disconnected space with a countable dispersion set
+punctiform? -/
+def ImplicationPolishTotallyPathDiscCountableDispersionPunctiform : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      TopologicalSpace.IsCompletelyMetrizableSpace X →
+      TopologicalSpace.SeparableSpace X →
+      TopologyByExample.TotallyPathDisconnectedSpace X →
+      TopologyByExample.HasCountableDispersionSet X →
+      TopologyByExample.PunctiformSpace X
+
+/-- Is every compact totally path disconnected metrizable space weakly infinite-dimensional?
+[steen-seebach-2e, Polish spaces implication miner: completely-metrizable, separable,
+totally-path-disconnected, compact => weakly-infinite-dimensional; Type A (ZFC)]. Is every
+compact, completely metrizable, separable, totally path disconnected space weakly
+infinite-dimensional? (Equivalently, does there exist a strongly infinite-dimensional totally path
+disconnected compact metrizable space?) -/
+def ImplicationPolishCompactTotallyPathDiscWeaklyInfiniteDim : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      TopologicalSpace.IsCompletelyMetrizableSpace X →
+      TopologicalSpace.SeparableSpace X →
+      TopologyByExample.TotallyPathDisconnectedSpace X →
+      CompactSpace X →
+      TopologyByExample.WeaklyInfiniteDimensionalSpace X
+
+/-- Does every compact T₁ space have a compact-open topological homeomorphism group?
+[steen-seebach-2e, Homeomorphism groups implication miner: t0, t1, compact =>
+compact-open-homeo-group; Type A (ZFC)]. Does every compact T₁ (and T₀) space have a compact-open
+topological homeomorphism group, dropping the Hausdorff hypothesis from Arens's theorem? -/
+def ImplicationCompactT1CompactOpenHomeoGroup : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      T0Space X →
+      T1Space X →
+      CompactSpace X →
+      TopologyByExample.CompactOpenHomeoGroup X
+
+/-- Is every T₀ countable dense homogeneous topological group strongly locally homogeneous?
+[steen-seebach-2e, Homeomorphism groups implication miner: t0, countable-dense-homogeneous,
+admits-topological-group-structure => strongly-locally-homogeneous; Type A (ZFC)]. Is every T₀,
+countable dense homogeneous space that admits a topological group structure necessarily strongly
+locally homogeneous? -/
+def ImplicationT0CdhGroupStronglyLocallyHomogeneous : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      T0Space X →
+      TopologyByExample.CountableDenseHomogeneousSpace X →
+      TopologyByExample.AdmitsTopologicalGroupStructure X →
+      TopologyByExample.StronglyLocallyHomogeneousSpace X
+
+/-- Is every compact T₀ homogeneous space bihomogeneous? [steen-seebach-2e, Homeomorphism groups
+implication miner: t0, homogeneous, compact => bihomogeneous; Type A (ZFC)]. Is every compact, T₀,
+homogeneous topological space bihomogeneous? (Knaster's 1922 problem in compact homogeneity,
+resolved negatively by Kuperberg's 1990 continuum.) -/
+def ImplicationCompactT0HomogeneousBihomogeneous : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      T0Space X →
+      TopologyByExample.HomogeneousSpace X →
+      CompactSpace X →
+      TopologyByExample.BihomogeneousSpace X
+
+/-- Is every T₀ homogeneous space with the homeomorphism fixed-point property bihomogeneous?
+[steen-seebach-2e, Homeomorphism groups implication miner: t0, homogeneous,
+homeomorphism-fixed-point-property => bihomogeneous; Type A (ZFC)]. Is every T₀ homogeneous space
+in which every autohomeomorphism has a fixed point necessarily bihomogeneous? -/
+def ImplicationT0HomogeneousHfppBihomogeneous : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      T0Space X →
+      TopologyByExample.HomogeneousSpace X →
+      TopologyByExample.HomeomorphismFixedPointProperty X →
+      TopologyByExample.BihomogeneousSpace X
+
+/-- Does every T₀ uniquely homogeneous space have an abelian homeomorphism group?
+[steen-seebach-2e, Homeomorphism groups implication miner: t0, uniquely-homogeneous =>
+abelian-homeomorphism-group; Type A (ZFC)]. Does every T₀ space on which the autohomeomorphism
+group acts sharply transitively necessarily have an abelian homeomorphism group? -/
+def ImplicationT0UniquelyHomogeneousAbelianHomeo : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      T0Space X →
+      TopologyByExample.UniquelyHomogeneousSpace X →
+      TopologyByExample.AbelianHomeomorphismGroup X
+
+/-- Is every T₀ homogeneous space with a compact-open topological homeomorphism group necessarily
+T₁? [steen-seebach-2e, Homeomorphism groups implication miner: t0, compact-open-homeo-group,
+homogeneous => t1; Type A (ZFC)]. Is every T₀ homogeneous space whose autohomeomorphism group is a
+topological group in the compact-open topology necessarily T₁? -/
+def ImplicationT0HomogeneousCompactOpenHomeoGroupT1 : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      T0Space X →
+      TopologyByExample.CompactOpenHomeoGroup X →
+      TopologyByExample.HomogeneousSpace X →
+      T1Space X
 
 end TopologyByExample.OpenProblems.FrontierMined

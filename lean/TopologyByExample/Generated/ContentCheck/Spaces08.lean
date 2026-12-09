@@ -149,6 +149,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TriageBatch9Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterCardinalities
@@ -1146,6 +1147,9 @@ example : Nonempty TopologyByExample.RealsCocountablePoint :=
     inferInstance
 -- reals-continuum-power
 noncomputable example : TopologicalSpace TopologyByExample.RealsContinuumPower := inferInstance
+-- reals-continuum-power: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealsContinuumPower :=
+    TopologyByExample.realsContinuumPower_admitsTopologicalGroupStructure
 -- reals-continuum-power: baire = true
 example : BaireSpace TopologyByExample.RealsContinuumPower :=
     TopologyByExample.RealsContinuumPower.baireSpace

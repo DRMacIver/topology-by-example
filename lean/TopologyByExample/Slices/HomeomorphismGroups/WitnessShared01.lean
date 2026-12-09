@@ -53,7 +53,7 @@ import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
 import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.GridProperties
+import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
@@ -187,89 +187,87 @@ theorem fact29 : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSp
 theorem fact30 : TopologyByExample.AbelianHomeomorphismGroup Unit :=
   propLogic2 _ _ fact29 (fun _ ↦ «conditional_rule.rigid-implies-abelian-homeomorphism-group» (X := (Unit)))
 theorem fact31 : TopologyByExample.AdmitsTopologicalGroupStructure Unit := TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_unique
-theorem fact32 : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
-theorem fact33 : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-theorem fact34 : CompactSpace Unit :=
-  propLogic17 _ _ _ fact32 fact33 (fun _ _ ↦ «conditional_rule.fixed-point-property-embeddable-in-real-line-implies-compact» (X := (Unit)))
-theorem fact35 : TopologyByExample.CompactOpenHomeoGroup Unit :=
+theorem fact32 : TopologyByExample.BihomogeneousSpace Unit :=
+  propLogic0 _ _ fact31 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (Unit)))
+theorem fact33 : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+theorem fact34 : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
+theorem fact35 : CompactSpace Unit :=
+  propLogic17 _ _ _ fact33 fact34 (fun _ _ ↦ «conditional_rule.fixed-point-property-embeddable-in-real-line-implies-compact» (X := (Unit)))
+theorem fact36 : TopologyByExample.CompactOpenHomeoGroup Unit :=
   propLogic2 _ _ fact29 (fun _ ↦ «conditional_rule.rigid-implies-compact-open-homeo-group» (X := (Unit)))
-theorem fact36 : Subsingleton Unit := inferInstance
-theorem fact37 : DiscreteTopology Unit :=
-  propLogic2 _ _ fact36 (fun _ ↦ «conditional_rule.subsingleton-implies-discrete» (X := (Unit)))
-theorem fact38 : TopologyByExample.CountableDenseHomogeneousSpace Unit :=
-  propLogic2 _ _ fact37 (fun _ ↦ «conditional_rule.discrete-implies-countable-dense-homogeneous» (X := (Unit)))
-theorem fact39 : TopologyByExample.CountableHomeomorphismGroup Unit :=
-  propLogic2 _ _ fact36 (fun _ ↦ «conditional_rule.subsingleton-implies-countable-homeomorphism-group» (X := (Unit)))
-theorem fact40 : Finite Unit :=
-  propLogic2 _ _ fact36 (fun _ ↦ «conditional_rule.subsingleton-implies-finite» (X := (Unit)))
+theorem fact37 : Subsingleton Unit := inferInstance
+theorem fact38 : DiscreteTopology Unit :=
+  propLogic2 _ _ fact37 (fun _ ↦ «conditional_rule.subsingleton-implies-discrete» (X := (Unit)))
+theorem fact39 : TopologyByExample.CountableDenseHomogeneousSpace Unit :=
+  propLogic2 _ _ fact38 (fun _ ↦ «conditional_rule.discrete-implies-countable-dense-homogeneous» (X := (Unit)))
+theorem fact40 : TopologyByExample.CountableHomeomorphismGroup Unit :=
+  propLogic2 _ _ fact37 (fun _ ↦ «conditional_rule.subsingleton-implies-countable-homeomorphism-group» (X := (Unit)))
 theorem fact41 : TopologyByExample.FiniteHomeomorphismGroup Unit :=
   propLogic2 _ _ fact29 (fun _ ↦ «conditional_rule.rigid-implies-finite-homeomorphism-group» (X := (Unit)))
 theorem fact42 : TopologyByExample.FinitelyManyOrbitsSpace Unit :=
-  propLogic2 _ _ fact36 (fun _ ↦ «conditional_rule.subsingleton-implies-finitely-many-orbits» (X := (Unit)))
+  propLogic2 _ _ fact37 (fun _ ↦ «conditional_rule.subsingleton-implies-finitely-many-orbits» (X := (Unit)))
 theorem fact43 : TopologyByExample.HomeomorphismFixedPointProperty Unit :=
-  propLogic0 _ _ fact32 (fun _ ↦ «conditional_rule.fixed-point-property-implies-hfpp» (X := (Unit)))
+  propLogic0 _ _ fact33 (fun _ ↦ «conditional_rule.fixed-point-property-implies-hfpp» (X := (Unit)))
 theorem fact44 : TopologicalSpace.MetrizableSpace Unit :=
-  propLogic0 _ _ fact37 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (Unit)))
+  propLogic0 _ _ fact38 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (Unit)))
 theorem fact45 : TopologyByExample.OpenOrbitsSpace Unit :=
-  propLogic2 _ _ fact36 (fun _ ↦ «conditional_rule.subsingleton-implies-open-orbits» (X := (Unit)))
+  propLogic2 _ _ fact37 (fun _ ↦ «conditional_rule.subsingleton-implies-open-orbits» (X := (Unit)))
 theorem fact46 : TopologyByExample.PunctiformSpace Unit :=
-  propLogic18 _ _ _ fact33 fact29 (fun _ h2 ↦ «conditional_rule.embeddable-in-real-line-not-punctiform-implies-not-rigid» (X := (Unit)) (h2 := h2))
+  propLogic18 _ _ _ fact34 fact29 (fun _ h2 ↦ «conditional_rule.embeddable-in-real-line-not-punctiform-implies-not-rigid» (X := (Unit)) (h2 := h2))
 theorem fact47 : SecondCountableTopology Unit :=
-  propLogic0 _ _ fact40 (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (Unit)))
+  propLogic0 _ _ fact34 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-second-countable» (X := (Unit)))
 theorem fact48 : TopologicalSpace.SeparableSpace Unit :=
   propLogic0 _ _ fact47 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (Unit)))
 theorem fact49 : TopologyByExample.StronglyLocallyHomogeneousSpace Unit :=
-  propLogic2 _ _ fact36 (fun _ ↦ «conditional_rule.subsingleton-implies-strongly-locally-homogeneous» (X := (Unit)))
+  propLogic2 _ _ fact37 (fun _ ↦ «conditional_rule.subsingleton-implies-strongly-locally-homogeneous» (X := (Unit)))
 theorem fact50 : T0Space Unit :=
   propLogic0 _ _ fact29 (fun _ ↦ «conditional_rule.rigid-implies-t0» (X := (Unit)))
-theorem fact51 : T2Space Unit :=
+theorem fact51 : T1Space Unit :=
+  propLogic19 _ _ _ fact50 fact32 (fun _ _ ↦ «conditional_rule.t0-bihomogeneous-implies-t1» (X := (Unit)))
+theorem fact52 : T2Space Unit :=
   propLogic19 _ _ _ fact50 fact31 (fun _ _ ↦ «conditional_rule.t0-admits-group-implies-t2» (X := (Unit)))
-theorem fact52 : T1Space Unit :=
-  propLogic2 _ _ fact51 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Unit)))
 theorem fact53 : TopologyByExample.TorsionHomeomorphismGroup Unit :=
-  propLogic0 _ _ fact36 (fun _ ↦ «conditional_rule.subsingleton-implies-torsion-homeomorphism-group» (X := (Unit)))
-theorem fact54 : TopologyByExample.TotallyPathDisconnectedSpace Unit :=
-  propLogic0 _ _ fact46 (fun _ ↦ «conditional_rule.punctiform-implies-totally-path-disconnected» (X := (Unit)))
-theorem fact55 : TotallyDisconnectedSpace Unit :=
-  propLogic10 _ _ _ fact33 fact54 (fun _ _ ↦ «conditional_rule.embeddable-in-real-line-tpd-implies-td» (X := (Unit)))
-theorem fact56 : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.RightOrderIntegers := TopologyByExample.RightOrderIntegers.abelian
-theorem fact57 : ¬(CompactSpace TopologyByExample.RightOrderIntegers) := TopologyByExample.RightOrderIntegers.not_compact
-theorem fact58 : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.RightOrderIntegers) := TopologyByExample.RightOrderIntegers.not_compactOpenHomeoGroup
-theorem fact59 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.RightOrderIntegers) := TopologyByExample.RightOrderIntegers.not_cdh
-theorem fact60 : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.RightOrderIntegers := TopologyByExample.RightOrderIntegers.countableHomeo
-theorem fact61 : ¬(Finite TopologyByExample.RightOrderIntegers) :=
-  propLogic3 _ _ fact57 (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (TopologyByExample.RightOrderIntegers)))
-theorem fact62 : ¬(TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.RightOrderIntegers) := TopologyByExample.RightOrderIntegers.not_torsion
-theorem fact63 : ¬(TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.RightOrderIntegers) :=
-  propLogic6 _ _ fact62 (fun _ ↦ «conditional_rule.finite-homeo-implies-torsion-homeo» (X := (TopologyByExample.RightOrderIntegers)))
-theorem fact64 : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.RightOrderIntegers := TopologyByExample.RightOrderIntegers.uniquelyHomogeneous
-theorem fact65 : TopologyByExample.HomogeneousSpace TopologyByExample.RightOrderIntegers :=
-  propLogic2 _ _ fact64 (fun _ ↦ «conditional_rule.uniquely-homogeneous-implies-homogeneous» (X := (TopologyByExample.RightOrderIntegers)))
-theorem fact66 : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RightOrderIntegers :=
-  propLogic2 _ _ fact65 (fun _ ↦ «conditional_rule.homogeneous-implies-finitely-many-orbits» (X := (TopologyByExample.RightOrderIntegers)))
-theorem fact67 : ¬(TopologyByExample.RigidSpace TopologyByExample.RightOrderIntegers) :=
-  propLogic3 _ _ fact58 (fun _ ↦ «conditional_rule.rigid-implies-compact-open-homeo-group» (X := (TopologyByExample.RightOrderIntegers)))
-theorem fact68 : T0Space TopologyByExample.RightOrderIntegers := inferInstance
-theorem fact69 : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.OpenRigidDendrite := TopologyByExample.OpenRigidDendrite.isCompletelyMetrizableSpace
-theorem fact70 : TopologicalSpace.MetrizableSpace TopologyByExample.OpenRigidDendrite :=
-  propLogic0 _ _ fact69 (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.OpenRigidDendrite)))
-theorem fact71 : TopologicalSpace.MetrizableSpace (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite) :=
-  propLogic20 _ _ fact70 fact70 («conditional_rule.sum-metrizable» (X := (TopologyByExample.OpenRigidDendrite)) (Y := (TopologyByExample.OpenRigidDendrite)))
-theorem fact72 : SecondCountableTopology TopologyByExample.OpenRigidDendrite := TopologyByExample.OpenRigidDendrite.secondCountableTopology
-theorem fact73 : TopologicalSpace.SeparableSpace TopologyByExample.OpenRigidDendrite :=
-  propLogic0 _ _ fact72 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.OpenRigidDendrite)))
-theorem fact74 : TopologicalSpace.SeparableSpace (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite) :=
-  propLogic20 _ _ fact73 fact73 («conditional_rule.sum-separable» (X := (TopologyByExample.OpenRigidDendrite)) (Y := (TopologyByExample.OpenRigidDendrite)))
-theorem fact75 : TopologyByExample.RigidSpace TopologyByExample.OpenRigidDendrite := TopologyByExample.OpenRigidDendrite.rigidSpace
-theorem fact76 : T0Space TopologyByExample.OpenRigidDendrite :=
-  propLogic0 _ _ fact75 (fun _ ↦ «conditional_rule.rigid-implies-t0» (X := (TopologyByExample.OpenRigidDendrite)))
-theorem fact77 : T0Space (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite) :=
-  propLogic20 _ _ fact76 fact76 («conditional_rule.sum-t0» (X := (TopologyByExample.OpenRigidDendrite)) (Y := (TopologyByExample.OpenRigidDendrite)))
-theorem fact78 : T2Space TopologyByExample.OpenRigidDendrite := TopologyByExample.OpenRigidDendrite.t2Space
-theorem fact79 : T1Space TopologyByExample.OpenRigidDendrite :=
-  propLogic2 _ _ fact78 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.OpenRigidDendrite)))
-theorem fact80 : T1Space (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite) :=
-  propLogic20 _ _ fact79 fact79 («conditional_rule.sum-t1» (X := (TopologyByExample.OpenRigidDendrite)) (Y := (TopologyByExample.OpenRigidDendrite)))
-theorem fact81 : T2Space (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite) :=
-  propLogic20 _ _ fact78 fact78 («conditional_rule.sum-t2» (X := (TopologyByExample.OpenRigidDendrite)) (Y := (TopologyByExample.OpenRigidDendrite)))
+  propLogic0 _ _ fact37 (fun _ ↦ «conditional_rule.subsingleton-implies-torsion-homeomorphism-group» (X := (Unit)))
+theorem fact54 : TotallyDisconnectedSpace Unit :=
+  propLogic8 _ _ _ fact35 fact46 (fun _ _ ↦ «conditional_rule.compact-punctiform-implies-totally-disconnected» (X := (Unit)))
+theorem fact55 : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.RightOrderIntegers := TopologyByExample.RightOrderIntegers.abelian
+theorem fact56 : ¬(CompactSpace TopologyByExample.RightOrderIntegers) := TopologyByExample.RightOrderIntegers.not_compact
+theorem fact57 : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.RightOrderIntegers) := TopologyByExample.RightOrderIntegers.not_compactOpenHomeoGroup
+theorem fact58 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.RightOrderIntegers) := TopologyByExample.RightOrderIntegers.not_cdh
+theorem fact59 : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.RightOrderIntegers := TopologyByExample.RightOrderIntegers.countableHomeo
+theorem fact60 : ¬(Finite TopologyByExample.RightOrderIntegers) :=
+  propLogic3 _ _ fact56 (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (TopologyByExample.RightOrderIntegers)))
+theorem fact61 : ¬(TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.RightOrderIntegers) := TopologyByExample.RightOrderIntegers.not_torsion
+theorem fact62 : ¬(TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.RightOrderIntegers) :=
+  propLogic6 _ _ fact61 (fun _ ↦ «conditional_rule.finite-homeo-implies-torsion-homeo» (X := (TopologyByExample.RightOrderIntegers)))
+theorem fact63 : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.RightOrderIntegers := TopologyByExample.RightOrderIntegers.uniquelyHomogeneous
+theorem fact64 : TopologyByExample.HomogeneousSpace TopologyByExample.RightOrderIntegers :=
+  propLogic2 _ _ fact63 (fun _ ↦ «conditional_rule.uniquely-homogeneous-implies-homogeneous» (X := (TopologyByExample.RightOrderIntegers)))
+theorem fact65 : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RightOrderIntegers :=
+  propLogic2 _ _ fact64 (fun _ ↦ «conditional_rule.homogeneous-implies-finitely-many-orbits» (X := (TopologyByExample.RightOrderIntegers)))
+theorem fact66 : ¬(TopologyByExample.RigidSpace TopologyByExample.RightOrderIntegers) :=
+  propLogic3 _ _ fact57 (fun _ ↦ «conditional_rule.rigid-implies-compact-open-homeo-group» (X := (TopologyByExample.RightOrderIntegers)))
+theorem fact67 : T0Space TopologyByExample.RightOrderIntegers := inferInstance
+theorem fact68 : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.OpenRigidDendrite := TopologyByExample.OpenRigidDendrite.isCompletelyMetrizableSpace
+theorem fact69 : TopologicalSpace.MetrizableSpace TopologyByExample.OpenRigidDendrite :=
+  propLogic0 _ _ fact68 (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.OpenRigidDendrite)))
+theorem fact70 : TopologicalSpace.MetrizableSpace (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite) :=
+  propLogic20 _ _ fact69 fact69 («conditional_rule.sum-metrizable» (X := (TopologyByExample.OpenRigidDendrite)) (Y := (TopologyByExample.OpenRigidDendrite)))
+theorem fact71 : SecondCountableTopology TopologyByExample.OpenRigidDendrite := TopologyByExample.OpenRigidDendrite.secondCountableTopology
+theorem fact72 : TopologicalSpace.SeparableSpace TopologyByExample.OpenRigidDendrite :=
+  propLogic0 _ _ fact71 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.OpenRigidDendrite)))
+theorem fact73 : TopologicalSpace.SeparableSpace (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite) :=
+  propLogic20 _ _ fact72 fact72 («conditional_rule.sum-separable» (X := (TopologyByExample.OpenRigidDendrite)) (Y := (TopologyByExample.OpenRigidDendrite)))
+theorem fact74 : TopologyByExample.RigidSpace TopologyByExample.OpenRigidDendrite := TopologyByExample.OpenRigidDendrite.rigidSpace
+theorem fact75 : T0Space TopologyByExample.OpenRigidDendrite :=
+  propLogic0 _ _ fact74 (fun _ ↦ «conditional_rule.rigid-implies-t0» (X := (TopologyByExample.OpenRigidDendrite)))
+theorem fact76 : T0Space (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite) :=
+  propLogic20 _ _ fact75 fact75 («conditional_rule.sum-t0» (X := (TopologyByExample.OpenRigidDendrite)) (Y := (TopologyByExample.OpenRigidDendrite)))
+theorem fact77 : T2Space TopologyByExample.OpenRigidDendrite := TopologyByExample.OpenRigidDendrite.t2Space
+theorem fact78 : T1Space TopologyByExample.OpenRigidDendrite :=
+  propLogic2 _ _ fact77 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.OpenRigidDendrite)))
+theorem fact79 : T1Space (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite) :=
+  propLogic20 _ _ fact78 fact78 («conditional_rule.sum-t1» (X := (TopologyByExample.OpenRigidDendrite)) (Y := (TopologyByExample.OpenRigidDendrite)))
+theorem fact80 : T2Space (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite) :=
+  propLogic20 _ _ fact77 fact77 («conditional_rule.sum-t2» (X := (TopologyByExample.OpenRigidDendrite)) (Y := (TopologyByExample.OpenRigidDendrite)))
 end TopologyByExample.Slices.HomeomorphismGroups.Witnesses.Shared01

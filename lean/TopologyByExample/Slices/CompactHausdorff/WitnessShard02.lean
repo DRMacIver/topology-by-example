@@ -493,13 +493,13 @@ private theorem fact134 : RegularSpace TopologyByExample.BetaNatIdentifiedPair.S
 private theorem fact135 : TopologyByExample.WeightAtMostContinuum TopologyByExample.BetaNatIdentifiedPair.Space :=
   propLogic45 _ _ _ Shared00.fact42 fact134 (fun _ _ ↦ «conditional_rule.separable-regular-implies-weight-at-most-c» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)))
 private theorem fact136 : TopologyByExample.WeightAtMostContinuum (sp5) :=
-  propLogic100 _ _ _ fact135 Shared00.fact300 («conditional_rule.sum-weight-at-most-c» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
+  propLogic100 _ _ _ fact135 Shared00.fact301 («conditional_rule.sum-weight-at-most-c» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
 private theorem fact137 : ¬(TopologicalSpace.MetrizableSpace (sp5)) :=
   propLogic98 _ _ _ Shared00.fact55 («conditional_rule.sum-metrizable» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
 private theorem fact138 : ¬(TopologicalSpace.SeparableSpace (sp5)) :=
-  propLogic96 _ _ _ Shared00.fact315 («conditional_rule.sum-separable» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
+  propLogic96 _ _ _ Shared00.fact316 («conditional_rule.sum-separable» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
 private theorem fact139 : ¬(∀ S : Set (Set (sp5)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
-  propLogic96 _ _ _ Shared00.fact302 («conditional_rule.sum-countable-chain-condition» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
+  propLogic96 _ _ _ Shared00.fact303 («conditional_rule.sum-countable-chain-condition» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
 private theorem fact140 : ¬(FirstCountableTopology (sp5)) :=
   propLogic98 _ _ _ Shared00.fact58 («conditional_rule.sum-first-countable» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
 private theorem fact141 : ¬(FrechetUrysohnSpace (sp5)) :=
@@ -513,7 +513,7 @@ private theorem fact144 : ¬(TopologyByExample.RadialSpace (sp5)) :=
 private theorem fact145 : ¬(SeqCompactSpace (sp5)) :=
   propLogic98 _ _ _ Shared00.fact46 («conditional_rule.sum-sequentially-compact» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
 private theorem fact146 : ¬(TopologyByExample.HasNontrivialConvergentSequence (sp5)) :=
-  propLogic103 _ _ _ Shared00.fact52 Shared00.fact313 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
+  propLogic103 _ _ _ Shared00.fact52 Shared00.fact314 («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
 private theorem fact147 : TopologyByExample.ContainsBetaNat (sp5) :=
   propLogic106 _ _ _ Shared00.fact37 («conditional_rule.sum-contains-beta-nat» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
 private theorem fact148 : ¬(PerfectlyNormalSpace (sp5)) :=
@@ -527,13 +527,13 @@ private theorem fact151 : ¬(TopologyByExample.HereditarilySeparableSpace (sp5))
 private theorem fact152 : ¬(TopologyByExample.ScatteredSpace (sp5)) :=
   propLogic98 _ _ _ Shared00.fact63 («conditional_rule.sum-scattered» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
 private theorem fact153 : ZeroDimensionalSpace (sp5) :=
-  propLogic100 _ _ _ Shared00.fact65 Shared00.fact322 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
+  propLogic100 _ _ _ Shared00.fact65 Shared00.fact323 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
 private theorem fact154 : ¬(ExtremallyDisconnected (sp5)) :=
   propLogic98 _ _ _ Shared00.fact57 («conditional_rule.sum-extremally-disconnected» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
 private theorem fact155 : ¬(TopologyByExample.FSpace (sp5)) :=
   propLogic98 _ _ _ Shared00.fact50 («conditional_rule.sum-f-space» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
 private theorem fact156 : ¬(∃ o : LinearOrder (sp5), @OrderTopology (sp5) _ o.toPreorder) :=
-  propLogic117 _ _ _ _ _ Shared00.fact39 Shared00.fact293 Shared00.fact61 («conditional_rule.sum-linearly-orderable-compact» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
+  propLogic117 _ _ _ _ _ Shared00.fact39 Shared00.fact294 Shared00.fact61 («conditional_rule.sum-linearly-orderable-compact» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
 private theorem fact157 : ¬(TopologyByExample.DyadicSpace (sp5)) :=
   propLogic98 _ _ _ Shared00.fact53 («conditional_rule.sum-dyadic» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
 private theorem fact158 : ¬(TopologyByExample.EberleinCompactSpace (sp5)) :=
@@ -545,9 +545,9 @@ private theorem fact160 : ¬(PreconnectedSpace (sp5)) :=
   have _h380 : Nonempty TopologyByExample.StoneCechRemainder := inferInstance
   propLogic105 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
 private theorem fact161 : CompactSpace (sp5) :=
-  propLogic100 _ _ _ Shared00.fact39 Shared00.fact293 («conditional_rule.sum-compact» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
+  propLogic100 _ _ _ Shared00.fact39 Shared00.fact294 («conditional_rule.sum-compact» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
 private theorem fact162 : T2Space (sp5) :=
-  propLogic100 _ _ _ Shared00.fact41 Shared00.fact296 («conditional_rule.sum-t2» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
+  propLogic100 _ _ _ Shared00.fact41 Shared00.fact297 («conditional_rule.sum-t2» (X := (TopologyByExample.BetaNatIdentifiedPair.Space)) (Y := (TopologyByExample.StoneCechRemainder)))
 private theorem fact163 : ¬(Finite (sp0)) :=
   propLogic88 _ _ _ Shared00.fact51 («conditional_rule.sum-finite» (X := (TopologyByExample.MeasureAlgebraStoneSpace.Space)) (Y := (TopologyByExample.BetaNatIdentifiedPair.Space)))
 private theorem fact164 : ¬(Countable (sp0)) :=
@@ -869,7 +869,7 @@ private theorem fact313 : ¬(PreconnectedSpace (sp8)) :=
 private theorem fact314 : CompactSpace (sp8) :=
   propLogic119 _ _ _ Shared02.fact1 Shared02.fact45 («conditional_rule.sum-compact» (X := (TopologyByExample.BetaHalfLineRemainder.Space)) (Y := (Bool)))
 private theorem fact315 : T2Space (sp8) :=
-  propLogic119 _ _ _ Shared02.fact2 Shared02.fact73 («conditional_rule.sum-t2» (X := (TopologyByExample.BetaHalfLineRemainder.Space)) (Y := (Bool)))
+  propLogic119 _ _ _ Shared02.fact2 Shared02.fact74 («conditional_rule.sum-t2» (X := (TopologyByExample.BetaHalfLineRemainder.Space)) (Y := (Bool)))
 private theorem fact316 : TopologyByExample.DyadicSpace TopologyByExample.CantorCubeContinuum.Space := TopologyByExample.CantorCubeContinuum.dyadicSpace
 private theorem fact317 : ¬(PreconnectedSpace TopologyByExample.CantorCubeContinuum.Space) := TopologyByExample.CantorCubeContinuum.not_preconnectedSpace
 private theorem fact318 : ¬(Finite (sp4)) :=

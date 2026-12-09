@@ -162,7 +162,7 @@ private theorem fact12 : T0Space (sp0) :=
 private theorem fact13 : ¬(DiscreteTopology (sp0)) :=
   propLogic3 _ _ fact0 (fun _ ↦ «conditional_rule.discrete-implies-compact-open-homeo-group» (X := (sp0)))
 private theorem fact14 : ¬(TopologyByExample.AbelianHomeomorphismGroup (sp0)) :=
-  propLogic35 _ _ _ _ fact10 fact12 fact13 (fun _ _ _ ↦ «conditional_rule.slh-abelian-t0-implies-discrete» (X := (sp0)))
+  propLogic34 _ _ _ _ fact10 fact12 fact13 (fun _ _ _ ↦ «conditional_rule.slh-abelian-t0-implies-discrete» (X := (sp0)))
 private theorem fact15 : ¬(TopologyByExample.UniquelyHomogeneousSpace (sp0)) :=
   propLogic16 _ _ _ _ fact10 fact12 fact13 (fun _ _ _ ↦ «conditional_rule.slh-uniquely-homogeneous-t0-implies-discrete» (X := (sp0)))
 private theorem fact16 : TopologyByExample.FinitelyManyOrbitsSpace (sp0) :=
@@ -217,7 +217,7 @@ private theorem fact37 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (Co
 private theorem fact38 : ¬(DiscreteTopology (CofiniteTopology ℕ)) :=
   propLogic3 _ _ fact37 (fun _ ↦ «conditional_rule.discrete-implies-countable-dense-homogeneous» (X := (CofiniteTopology ℕ)))
 private theorem fact39 : ¬(TopologyByExample.AbelianHomeomorphismGroup (CofiniteTopology ℕ)) :=
-  propLogic35 _ _ _ _ fact34 fact36 fact38 (fun _ _ _ ↦ «conditional_rule.slh-abelian-t0-implies-discrete» (X := (CofiniteTopology ℕ)))
+  propLogic34 _ _ _ _ fact34 fact36 fact38 (fun _ _ _ ↦ «conditional_rule.slh-abelian-t0-implies-discrete» (X := (CofiniteTopology ℕ)))
 private theorem fact40 : ¬(TopologyByExample.TorsionHomeomorphismGroup (CofiniteTopology ℕ)) := TopologyByExample.HomeoGroups.cofiniteNat_not_torsion
 private theorem fact41 : TopologyByExample.CompactOpenHomeoGroup (CofiniteTopology ℕ) := TopologyByExample.HomeoGroups.cofiniteNat_compactOpenHomeoGroup
 private theorem fact42 : TopologyByExample.StronglyTwoHomogeneousSpace (CofiniteTopology ℕ) := TopologyByExample.HomeoGroups.cofiniteNat_stronglyTwoHomogeneous

@@ -170,6 +170,7 @@ public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.TriageBatch2Theorems
+public import TopologyByExample.Theorems.TriageBatch7Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
@@ -1478,6 +1479,9 @@ example : ¬(PrespectralSpace TopologyByExample.Telophase) :=
 -- telophase: compact = true
 example : CompactSpace TopologyByExample.Telophase :=
     TopologyByExample.Telophase.compactSpace
+-- telophase: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.Telophase :=
+    TopologyByExample.telophase_hereditarilyParacompactSpace
 -- telophase: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Telophase :=
     TopologyByExample.Telophase.locallyArcConnectedSpace

@@ -241,6 +241,7 @@ public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
 public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.TriageBatch2Theorems
 public import TopologyByExample.Theorems.TriageBatch4Theorems
+public import TopologyByExample.Theorems.TriageBatch6Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedArcProduct
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
@@ -404,6 +405,10 @@ assert_standard_axioms TopologyByExample.CauchySequenceCompletion.distance_limit
 -- cauchy-sequence-completion: Cauchy sequences give a complete metric space with dense isometric embedding
 noncomputable example := @TopologyByExample.CauchySequenceCompletion.completion_spec
 assert_standard_axioms TopologyByExample.CauchySequenceCompletion.completion_spec
+-- cdh-rigid-separable-implies-subsingleton: Separable rigid countable dense homogeneous spaces have at most one point
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.RigidSpace X] [TopologicalSpace.SeparableSpace X] :
+    Subsingleton X :=
+    TopologyByExample.cdh_rigid_separable_subsingleton
 -- ch-implies-splitting-number-aleph-one: The continuum hypothesis implies $\mathfrak{s} = \aleph_1$
 noncomputable example := @TopologyByExample.CardinalCharacteristics.splittingNumber_eq_aleph_one_of_ch
 assert_standard_axioms TopologyByExample.CardinalCharacteristics.splittingNumber_eq_aleph_one_of_ch
@@ -559,6 +564,10 @@ assert_standard_axioms TopologyByExample.Peano.exists_uniform_small_path_family
 -- compact-metric-continuum-not-biconnected: Nondegenerate compact metric continua are not biconnected
 noncomputable example := @TopologyByExample.not_biconnected_of_compact_metric
 assert_standard_axioms TopologyByExample.not_biconnected_of_compact_metric
+-- compact-punctiform-implies-totally-disconnected: Compact punctiform spaces are totally disconnected
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.PunctiformSpace X] :
+    TotallyDisconnectedSpace X :=
+    TopologyByExample.compact_punctiform_totallyDisconnected
 -- compact-subsets-concentrated: Compact subsets of concentrated sets are countable
 noncomputable example := @TopologyByExample.ScaleSets.countable_compact_of_concentrated
 assert_standard_axioms TopologyByExample.ScaleSets.countable_compact_of_concentrated
@@ -892,6 +901,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLin
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] :
     TopologyByExample.DimAtMostOneSpace X :=
     TopologyByExample.PolishSpaces.embeddableInRealLine_dimAtMostOne
+-- embeddable-in-real-line-implies-second-countable: Spaces embeddable in the real line are second countable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] :
+    SecondCountableTopology X :=
+    TopologyByExample.embeddableInRealLine_secondCountable
 -- embeddable-in-real-line-tpd-implies-td: Totally path-disconnected subspaces of the real line are totally disconnected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
     TotallyDisconnectedSpace X :=

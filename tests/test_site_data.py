@@ -224,7 +224,7 @@ def test_front_page_lists(built, content):
             assert "Incomplete classification" in block
         elif sid == HOMEO_GROUPS_STUDY:
             assert "57 combinations have examples in ZFC" in block
-            assert "5404 candidates remain unresolved" in block
+            assert "5044 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == DOMAIN_THEORY_STUDY:
             assert "1117 combinations have examples in ZFC" in block
@@ -327,8 +327,8 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
         'n', 'candidates', 'occurring', 'conditional_only', 'without_checked_resolution',
         'coverage_verified', 'incomplete',
     )} == {
-        'n': 26, 'candidates': 5233, 'occurring': 3073, 'conditional_only': 51,
-        'without_checked_resolution': 2109, 'coverage_verified': True, 'incomplete': True,
+        'n': 26, 'candidates': 5230, 'occurring': 3073, 'conditional_only': 51,
+        'without_checked_resolution': 2106, 'coverage_verified': True, 'incomplete': True,
     }
 
 

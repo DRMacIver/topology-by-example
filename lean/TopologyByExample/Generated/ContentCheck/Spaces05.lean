@@ -146,6 +146,7 @@ public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.TangentDiscArcs
 public import TopologyByExample.Theorems.TowerCardinalityCases
+public import TopologyByExample.Theorems.TriageBatch7Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
@@ -1094,6 +1095,9 @@ example : HereditarilyLindelofSpace TopologyByExample.SorgenfreyLine :=
 -- sorgenfrey-line: lindelof = true
 example : LindelofSpace TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.instLindelofSpace
+-- sorgenfrey-line: nowhere-locally-compact = true
+example : TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.SorgenfreyLine :=
+    TopologyByExample.sorgenfreyLine_nowhereLocallyCompact
 -- sorgenfrey-line: second-countable = false
 example : ¬(SecondCountableTopology TopologyByExample.SorgenfreyLine) :=
     TopologyByExample.SorgenfreyLine.not_secondCountableTopology

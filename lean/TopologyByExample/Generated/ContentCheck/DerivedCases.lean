@@ -53,8 +53,8 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
+public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -124,6 +124,7 @@ public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.TowerCardinalityCases
+public import TopologyByExample.Theorems.TriageBatch6Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
@@ -200,11 +201,6 @@ private abbrev «conditional_rule.closed-extension-cardinality-less-than-c» :=
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-private abbrev «conditional_rule.compact-hausdorff-implies-realcompact» :=
-  fun (X : Type _) [TopologicalSpace X] [CompactSpace X] [T2Space X] ↦ (TopologyByExample.RealcompactSpace.of_compactSpace : TopologyByExample.RealcompactSpace X)
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
 private abbrev «conditional_rule.connected-less-than-continuum-implies-strongly-connected» :=
   fun (X : Type _) [TopologicalSpace X] [PreconnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) ↦ (TopologyByExample.stronglyConnectedSpace_of_preconnectedSpace_of_cardinalityLessThanContinuum h2 : TopologyByExample.StronglyConnectedSpace X)
 
@@ -220,13 +216,13 @@ private abbrev «conditional_rule.countably-compact-implies-countably-paracompac
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-private abbrev «conditional_rule.dyadic-completely-normal-implies-metrizable» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] [CompletelyNormalSpace X] ↦ (TopologyByExample.CompactHausdorff.dyadic_completelyNormal_metrizable : TopologicalSpace.MetrizableSpace X)
+private abbrev «conditional_rule.f-space-compact-t2-infinite-implies-contains-beta-nat» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.FSpace X] [CompactSpace X] [T2Space X] (h4 : ¬(Finite X)) ↦ (TopologyByExample.CompactHausdorff.fSpace_compact_t2_infinite_containsBetaNat h4 : TopologyByExample.ContainsBetaNat X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-private abbrev «conditional_rule.indiscrete-perfectly-normal» :=
-  fun (X : Type _) [TopologicalSpace X] [IndiscreteTopology X] ↦ (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace X)
+private abbrev «conditional_rule.finite-implies-not-has-nontrivial-convergent-sequence» :=
+  fun (X : Type _) [TopologicalSpace X] [Finite X] ↦ (TopologyByExample.CompactHausdorff.finite_not_hasNontrivialConvergentSequence : ¬(TopologyByExample.HasNontrivialConvergentSequence X))
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -255,11 +251,6 @@ private abbrev «conditional_rule.pathless-cone-pseudocompact-reflection» :=
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-private abbrev «conditional_rule.perfectly-normal-implies-completely-normal» :=
-  fun (X : Type _) [TopologicalSpace X] [PerfectlyNormalSpace X] ↦ (inferInstance : CompletelyNormalSpace X)
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
 private abbrev «conditional_rule.product-cardinality-c» :=
   fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X = Cardinal.continuum) (h2 : Cardinal.mk Y = Cardinal.continuum) ↦ (TopologyByExample.ExactCardinalityTransfers.prod h1 h2 : Cardinal.mk (X × Y) = Cardinal.continuum)
 
@@ -275,13 +266,8 @@ private abbrev «conditional_rule.product-cardinality-less-than-c» :=
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-private abbrev «conditional_rule.realcompact-implies-completely-regular» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X] ↦ (inferInstance : CompletelyRegularSpace X)
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-private abbrev «conditional_rule.strongly-connected-completely-regular-implies-indiscrete» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] [CompletelyRegularSpace X] ↦ (TopologyByExample.indiscreteTopology_of_stronglyConnectedSpace_of_completelyRegularSpace : IndiscreteTopology X)
+private abbrev «conditional_rule.strongly-connected-implies-f-space» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] ↦ (TopologyByExample.stronglyConnected_fSpace : TopologyByExample.FSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -356,7 +342,7 @@ private theorem propLogic14 (P1 P2 P3 : Prop) : (¬(P3)) → (¬(P2)) → ((P1) 
 private theorem propLogic15 (P1 P2 P3 : Prop) : (P2) → (P1) → ((P2) → (P1) → (P3)) → (P3) := by
   classical
   tauto
-private theorem propLogic16 (P1 P2 P3 : Prop) : (P1) → (¬(P2)) → ((P3) → (P1) → (P2)) → (¬(P3)) := by
+private theorem propLogic16 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P5) → (¬(P4)) → (¬(P2)) → ((P3) → (P1) → (P5) → (¬(P4)) → (P2)) → (¬(P3)) := by
   classical
   tauto
 private theorem propLogic17 (P1 P2 P3 : Prop) : (P1) → (¬(P3)) → ((P1) → (¬(P3)) → (P2)) → (P2) := by
@@ -1129,68 +1115,48 @@ example (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continu
   classical
   have h2 : Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum := (TopologyByExample.TychonoffCubeOmegaOne.cardinalityAtMostContinuum_of_two_pow_aleph_one) branchAxiom1
   have h4 : PreconnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := TopologyByExample.TychonoffCubeOmegaOne.preconnectedSpace
-  have h8 : CompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space := TopologyByExample.TychonoffCubeOmegaOne.compactSpace
-  have h9 : T2Space TopologyByExample.TychonoffCubeOmegaOne.Space := TopologyByExample.TychonoffCubeOmegaOne.t2Space
-  have h10 : (CompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (T2Space TopologyByExample.TychonoffCubeOmegaOne.Space) → (TopologyByExample.RealcompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
-    clear * - 
-    let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
-    intro h1 h2
-    let : CompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h1
-    let : T2Space TopologyByExample.TychonoffCubeOmegaOne.Space := h2
-    exact («conditional_rule.compact-hausdorff-implies-realcompact» (X := X) : TopologyByExample.RealcompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space)
-  have h7 : TopologyByExample.RealcompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space := propLogic6 (CompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.RealcompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (T2Space TopologyByExample.TychonoffCubeOmegaOne.Space) h8 h9 h10
-  have h11 : (TopologyByExample.RealcompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (CompletelyRegularSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
+  have h7 : CompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space := TopologyByExample.TychonoffCubeOmegaOne.compactSpace
+  have h8 : T2Space TopologyByExample.TychonoffCubeOmegaOne.Space := TopologyByExample.TychonoffCubeOmegaOne.t2Space
+  have h10 : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.TychonoffCubeOmegaOne.Space := TopologyByExample.TychonoffCubeOmegaOne.hasNontrivialConvergentSequence
+  have h11 : (Finite TopologyByExample.TychonoffCubeOmegaOne.Space) → (¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.TychonoffCubeOmegaOne.Space)) := by
     clear * - 
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
     intro h1
-    let : TopologyByExample.RealcompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h1
-    exact («conditional_rule.realcompact-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.TychonoffCubeOmegaOne.Space)
-  have h6 : CompletelyRegularSpace TopologyByExample.TychonoffCubeOmegaOne.Space := propLogic0 (CompletelyRegularSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.RealcompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h7 h11
-  have h15 : TopologyByExample.DyadicSpace TopologyByExample.TychonoffCubeOmegaOne.Space := TopologyByExample.TychonoffCubeOmegaOne.dyadicSpace
-  have h16 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := TopologyByExample.TychonoffCubeOmegaOne.not_metrizableSpace
-  have h17 : (TopologyByExample.DyadicSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (CompletelyNormalSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (TopologicalSpace.MetrizableSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
+    let : Finite TopologyByExample.TychonoffCubeOmegaOne.Space := h1
+    exact («conditional_rule.finite-implies-not-has-nontrivial-convergent-sequence» (X := X) : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.TychonoffCubeOmegaOne.Space))
+  have h9 : ¬(Finite TopologyByExample.TychonoffCubeOmegaOne.Space) := propLogic1 (Finite TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.TychonoffCubeOmegaOne.Space) h10 h11
+  have h14 : (2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) → (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) := TopologyByExample.CardinalArithmeticCases.power_aleph_one_implies_not_ch
+  have h13 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := by tauto
+  have h12 : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.TychonoffCubeOmegaOne.Space) := (TopologyByExample.TychonoffCubeOmegaOne.not_containsBetaNat_of_ne_ch) h13
+  have h15 : (TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (CompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (T2Space TopologyByExample.TychonoffCubeOmegaOne.Space) → (¬(Finite TopologyByExample.TychonoffCubeOmegaOne.Space)) → (TopologyByExample.ContainsBetaNat TopologyByExample.TychonoffCubeOmegaOne.Space) := by
     clear * - 
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
-    intro h1 h2
-    let : TopologyByExample.DyadicSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h1
-    let : CompletelyNormalSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h2
-    exact («conditional_rule.dyadic-completely-normal-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.TychonoffCubeOmegaOne.Space)
-  have h14 : ¬(CompletelyNormalSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := propLogic13 (CompletelyNormalSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.DyadicSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologicalSpace.MetrizableSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h15 h16 h17
-  have h18 : (PerfectlyNormalSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (CompletelyNormalSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
-    clear * - 
-    let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
-    intro h1
-    let : PerfectlyNormalSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h1
-    exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace TopologyByExample.TychonoffCubeOmegaOne.Space)
-  have h13 : ¬(PerfectlyNormalSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := propLogic12 (CompletelyNormalSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (PerfectlyNormalSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h14 h18
-  have h19 : (IndiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) → (PerfectlyNormalSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
+    intro h1 h2 h3 h4
+    let : TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h1
+    let : CompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h2
+    let : T2Space TopologyByExample.TychonoffCubeOmegaOne.Space := h3
+    exact («conditional_rule.f-space-compact-t2-infinite-implies-contains-beta-nat» (X := X) (h4 := h4) : TopologyByExample.ContainsBetaNat TopologyByExample.TychonoffCubeOmegaOne.Space)
+  have h6 : ¬(TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := propLogic16 (CompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.ContainsBetaNat TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (Finite TopologyByExample.TychonoffCubeOmegaOne.Space) (T2Space TopologyByExample.TychonoffCubeOmegaOne.Space) h7 h8 h9 h12 h15
+  have h16 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
     clear * - 
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
     intro h1
-    let : IndiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space := h1
-    exact («conditional_rule.indiscrete-perfectly-normal» (X := X) : PerfectlyNormalSpace TopologyByExample.TychonoffCubeOmegaOne.Space)
-  have h12 : ¬(IndiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) := propLogic8 (IndiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) (PerfectlyNormalSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h13 h19
-  have h20 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (CompletelyRegularSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (IndiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) := by
-    clear * - 
-    let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
-    intro h1 h2
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h1
-    let : CompletelyRegularSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h2
-    exact («conditional_rule.strongly-connected-completely-regular-implies-indiscrete» (X := X) : IndiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space)
-  have h5 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := propLogic16 (CompletelyRegularSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (IndiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h6 h12 h20
-  have h21 : (PreconnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
+    exact («conditional_rule.strongly-connected-implies-f-space» (X := X) : TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space)
+  have h5 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := propLogic12 (TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h6 h16
+  have h17 : (PreconnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
     clear * - 
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
     intro h1 h2
     let : PreconnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h1
     exact («conditional_rule.connected-less-than-continuum-implies-strongly-connected» (X := X) (h2 := h2) : TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space)
-  have h3 : ¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) := propLogic13 (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) (PreconnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h4 h5 h21
-  have h22 : (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) := by
+  have h3 : ¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) := propLogic13 (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) (PreconnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h4 h5 h17
+  have h18 : (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) := by
     clear * - 
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
     intro h1 h2
     exact («conditional_rule.cardinality-at-most-c-not-less-implies-cardinality-c» (X := X) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum)
-  have h1 : Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum := propLogic17 (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) h2 h3 h22
+  have h1 : Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum := propLogic17 (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) h2 h3 h18
   exact h1
 
 set_option maxHeartbeats 800000 in

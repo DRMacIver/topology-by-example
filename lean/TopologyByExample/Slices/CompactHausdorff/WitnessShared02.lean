@@ -286,61 +286,62 @@ theorem fact59 : TopologyByExample.CorsonCompactSpace Bool :=
 theorem fact60 : TopologyByExample.CorsonCompactSpace (ℕ → Bool) :=
   propLogic1 _ _ fact59 (fun _ ↦ «conditional_rule.countable-power-corson-compact» (X := (Bool)))
 theorem fact61 : ¬(Countable (ℕ → Bool)) := TopologyByExample.CardinalitySpaceCoverage.cantor_not_countable
-theorem fact62 : SecondCountableTopology Bool :=
-  propLogic1 _ _ fact44 (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (Bool)))
-theorem fact63 : TopologicalSpace.SeparableSpace Bool :=
-  propLogic1 _ _ fact62 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (Bool)))
-theorem fact64 : TopologicalSpace.SeparableSpace (ℕ → Bool) :=
-  propLogic47 _ _ fact63 («conditional_rule.countable-power-separable» (X := (Bool)))
-theorem fact65 : ∀ S : Set (Set (ℕ → Bool)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
-  propLogic0 _ _ fact64 (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (ℕ → Bool)))
-theorem fact66 : SecondCountableTopology (ℕ → Bool) :=
-  propLogic47 _ _ fact62 («conditional_rule.countable-power-second-countable» (X := (Bool)))
-theorem fact67 : TopologyByExample.HereditarilySeparableSpace (ℕ → Bool) :=
-  propLogic0 _ _ fact66 (fun _ ↦ «conditional_rule.second-countable-implies-hereditarily-separable» (X := (ℕ → Bool)))
-theorem fact68 : TopologyByExample.CountablyTightSpace (ℕ → Bool) :=
-  propLogic0 _ _ fact67 (fun _ ↦ «conditional_rule.hereditarily-separable-implies-countable-tightness» (X := (ℕ → Bool)))
-theorem fact69 : ¬(DiscreteTopology (ℕ → Bool)) :=
+theorem fact62 : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+theorem fact63 : SecondCountableTopology Bool :=
+  propLogic1 _ _ fact62 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-second-countable» (X := (Bool)))
+theorem fact64 : TopologicalSpace.SeparableSpace Bool :=
+  propLogic1 _ _ fact63 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (Bool)))
+theorem fact65 : TopologicalSpace.SeparableSpace (ℕ → Bool) :=
+  propLogic47 _ _ fact64 («conditional_rule.countable-power-separable» (X := (Bool)))
+theorem fact66 : ∀ S : Set (Set (ℕ → Bool)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+  propLogic0 _ _ fact65 (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (ℕ → Bool)))
+theorem fact67 : SecondCountableTopology (ℕ → Bool) :=
+  propLogic47 _ _ fact63 («conditional_rule.countable-power-second-countable» (X := (Bool)))
+theorem fact68 : TopologyByExample.HereditarilySeparableSpace (ℕ → Bool) :=
+  propLogic0 _ _ fact67 (fun _ ↦ «conditional_rule.second-countable-implies-hereditarily-separable» (X := (ℕ → Bool)))
+theorem fact69 : TopologyByExample.CountablyTightSpace (ℕ → Bool) :=
+  propLogic0 _ _ fact68 (fun _ ↦ «conditional_rule.hereditarily-separable-implies-countable-tightness» (X := (ℕ → Bool)))
+theorem fact70 : ¬(DiscreteTopology (ℕ → Bool)) :=
   propLogic48 _ _ fact53 («conditional_rule.countable-power-discrete» (X := (Bool)))
-theorem fact70 : TopologyByExample.DyadicSpace Bool :=
+theorem fact71 : TopologyByExample.DyadicSpace Bool :=
   propLogic50 _ _ _ fact45 fact57 (fun _ _ ↦ «conditional_rule.compact-metrizable-implies-dyadic» (X := (Bool)))
-theorem fact71 : TopologyByExample.DyadicSpace (ℕ → Bool) :=
-  propLogic1 _ _ fact70 (fun _ ↦ «conditional_rule.countable-power-dyadic» (X := (Bool)))
-theorem fact72 : TopologyByExample.EberleinCompactSpace (ℕ → Bool) :=
+theorem fact72 : TopologyByExample.DyadicSpace (ℕ → Bool) :=
+  propLogic1 _ _ fact71 (fun _ ↦ «conditional_rule.countable-power-dyadic» (X := (Bool)))
+theorem fact73 : TopologyByExample.EberleinCompactSpace (ℕ → Bool) :=
   propLogic1 _ _ fact58 (fun _ ↦ «conditional_rule.countable-power-eberlein-compact» (X := (Bool)))
-theorem fact73 : T2Space Bool :=
+theorem fact74 : T2Space Bool :=
   propLogic1 _ _ fact57 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (Bool)))
-theorem fact74 : T2Space (ℕ → Bool) :=
-  propLogic47 _ _ fact73 («conditional_rule.countable-power-t2» (X := (Bool)))
-theorem fact75 : Countable Bool :=
+theorem fact75 : T2Space (ℕ → Bool) :=
+  propLogic47 _ _ fact74 («conditional_rule.countable-power-t2» (X := (Bool)))
+theorem fact76 : Countable Bool :=
   propLogic0 _ _ fact44 (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (Bool)))
-theorem fact76 : SeqCompactSpace Bool :=
-  propLogic41 _ _ _ fact45 fact75 (fun _ _ ↦ «conditional_rule.compact-countable-implies-sequentially-compact» (X := (Bool)))
-theorem fact77 : SeqCompactSpace (ℕ → Bool) :=
-  propLogic47 _ _ fact76 («conditional_rule.countable-power-sequentially-compact» (X := (Bool)))
-theorem fact78 : ¬(Finite (ℕ → Bool)) :=
+theorem fact77 : SeqCompactSpace Bool :=
+  propLogic41 _ _ _ fact45 fact76 (fun _ _ ↦ «conditional_rule.compact-countable-implies-sequentially-compact» (X := (Bool)))
+theorem fact78 : SeqCompactSpace (ℕ → Bool) :=
+  propLogic47 _ _ fact77 («conditional_rule.countable-power-sequentially-compact» (X := (Bool)))
+theorem fact79 : ¬(Finite (ℕ → Bool)) :=
   propLogic3 _ _ fact61 (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (ℕ → Bool)))
-theorem fact79 : ¬(TopologyByExample.SequentiallyDiscreteSpace (ℕ → Bool)) :=
-  propLogic30 _ _ _ fact77 fact78 (fun _ _ ↦ «conditional_rule.sequentially-discrete-sequentially-compact-implies-finite» (X := (ℕ → Bool)))
-theorem fact80 : ¬(ExtremallyDisconnected (ℕ → Bool)) :=
-  propLogic36 _ _ _ fact74 fact79 (fun _ _ ↦ «conditional_rule.extremally-disconnected-t2-implies-sequentially-discrete» (X := (ℕ → Bool)))
-theorem fact81 : TopologyByExample.HasNontrivialConvergentSequence (ℕ → Bool) :=
-  propLogic7 _ _ _ fact77 fact78 (fun _ h2 ↦ «conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := (ℕ → Bool)) (h2 := h2))
-theorem fact82 : ¬(TopologyByExample.FSpace (ℕ → Bool)) :=
-  propLogic39 _ _ _ _ fact52 fact74 fact81 (fun _ _ _ ↦ «conditional_rule.f-space-completely-regular-t2-implies-not-has-nontrivial-convergent-sequence» (X := (ℕ → Bool)))
-theorem fact83 : FirstCountableTopology Bool :=
-  propLogic0 _ _ fact62 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (Bool)))
-theorem fact84 : FirstCountableTopology (ℕ → Bool) :=
-  propLogic47 _ _ fact83 («conditional_rule.countable-power-first-countable» (X := (Bool)))
-theorem fact85 : FrechetUrysohnSpace (ℕ → Bool) :=
-  propLogic1 _ _ fact84 (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (ℕ → Bool)))
-theorem fact86 : TopologicalSpace.MetrizableSpace (ℕ → Bool) :=
+theorem fact80 : ¬(TopologyByExample.SequentiallyDiscreteSpace (ℕ → Bool)) :=
+  propLogic30 _ _ _ fact78 fact79 (fun _ _ ↦ «conditional_rule.sequentially-discrete-sequentially-compact-implies-finite» (X := (ℕ → Bool)))
+theorem fact81 : ¬(ExtremallyDisconnected (ℕ → Bool)) :=
+  propLogic36 _ _ _ fact75 fact80 (fun _ _ ↦ «conditional_rule.extremally-disconnected-t2-implies-sequentially-discrete» (X := (ℕ → Bool)))
+theorem fact82 : TopologyByExample.HasNontrivialConvergentSequence (ℕ → Bool) :=
+  propLogic7 _ _ _ fact78 fact79 (fun _ h2 ↦ «conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := (ℕ → Bool)) (h2 := h2))
+theorem fact83 : ¬(TopologyByExample.FSpace (ℕ → Bool)) :=
+  propLogic39 _ _ _ _ fact52 fact75 fact82 (fun _ _ _ ↦ «conditional_rule.f-space-completely-regular-t2-implies-not-has-nontrivial-convergent-sequence» (X := (ℕ → Bool)))
+theorem fact84 : FirstCountableTopology Bool :=
+  propLogic0 _ _ fact63 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (Bool)))
+theorem fact85 : FirstCountableTopology (ℕ → Bool) :=
+  propLogic47 _ _ fact84 («conditional_rule.countable-power-first-countable» (X := (Bool)))
+theorem fact86 : FrechetUrysohnSpace (ℕ → Bool) :=
+  propLogic1 _ _ fact85 (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (ℕ → Bool)))
+theorem fact87 : TopologicalSpace.MetrizableSpace (ℕ → Bool) :=
   propLogic47 _ _ fact57 («conditional_rule.countable-power-metrizable» (X := (Bool)))
-theorem fact87 : TopologyByExample.HereditarilyParacompactSpace (ℕ → Bool) :=
-  propLogic0 _ _ fact86 (fun _ ↦ «conditional_rule.metrizable-implies-hereditarily-paracompact» (X := (ℕ → Bool)))
+theorem fact88 : TopologyByExample.HereditarilyParacompactSpace (ℕ → Bool) :=
+  propLogic0 _ _ fact87 (fun _ ↦ «conditional_rule.metrizable-implies-hereditarily-paracompact» (X := (ℕ → Bool)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact88 : TopologyByExample.RadialSpace (ℕ → Bool) := by
+theorem fact89 : TopologyByExample.RadialSpace (ℕ → Bool) := by
   first
   | infer_instance
   |
@@ -353,23 +354,22 @@ theorem fact88 : TopologyByExample.RadialSpace (ℕ → Bool) := by
       | exact («conditional_rule.linearly-orderable-implies-radial» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.RadialSpace (ℕ → Bool))
     have h158 : TopologyByExample.RadialSpace (ℕ → Bool) := propLogic1 (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) (TopologyByExample.RadialSpace (ℕ → Bool)) fact47 h159
     exact h158
-theorem fact89 : ¬(TopologyByExample.ScatteredSpace (ℕ → Bool)) :=
+theorem fact90 : ¬(TopologyByExample.ScatteredSpace (ℕ → Bool)) :=
   propLogic48 _ _ fact53 («conditional_rule.countable-power-scattered» (X := (Bool)))
-theorem fact90 : SequentialSpace (ℕ → Bool) :=
-  propLogic1 _ _ fact85 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (ℕ → Bool)))
-theorem fact91 : T1Space Bool :=
-  propLogic0 _ _ fact73 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Bool)))
-theorem fact92 : T1Space (ℕ → Bool) :=
-  propLogic47 _ _ fact91 («conditional_rule.countable-power-t1» (X := (Bool)))
-theorem fact93 : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+theorem fact91 : SequentialSpace (ℕ → Bool) :=
+  propLogic1 _ _ fact86 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (ℕ → Bool)))
+theorem fact92 : T1Space Bool :=
+  propLogic0 _ _ fact74 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Bool)))
+theorem fact93 : T1Space (ℕ → Bool) :=
+  propLogic47 _ _ fact92 («conditional_rule.countable-power-t1» (X := (Bool)))
 theorem fact94 : TopologyByExample.CountableDenseHomogeneousSpace Bool :=
   propLogic0 _ _ fact49 (fun _ ↦ «conditional_rule.discrete-implies-countable-dense-homogeneous» (X := (Bool)))
 theorem fact95 : TotallyDisconnectedSpace Bool :=
-  propLogic35 _ _ _ _ fact45 fact93 fact94 (fun _ _ _ ↦ «conditional_rule.compact-embeddable-in-real-line-cdh-implies-td» (X := (Bool)))
+  propLogic35 _ _ _ _ fact45 fact62 fact94 (fun _ _ _ ↦ «conditional_rule.compact-embeddable-in-real-line-cdh-implies-td» (X := (Bool)))
 theorem fact96 : TotallyDisconnectedSpace (ℕ → Bool) :=
   propLogic47 _ _ fact95 («conditional_rule.countable-power-totally-disconnected» (X := (Bool)))
 theorem fact97 : TopologyByExample.WeightAtMostContinuum Bool :=
-  propLogic1 _ _ fact62 (fun _ ↦ «conditional_rule.second-countable-implies-weight-at-most-c» (X := (Bool)))
+  propLogic1 _ _ fact63 (fun _ ↦ «conditional_rule.second-countable-implies-weight-at-most-c» (X := (Bool)))
 theorem fact98 : TopologyByExample.WeightAtMostContinuum (ℕ → Bool) :=
   propLogic1 _ _ fact97 (fun _ ↦ «conditional_rule.countable-power-weight-at-most-c» (X := (Bool)))
 theorem fact99 : ZeroDimensionalSpace (ℕ → Bool) :=
@@ -685,14 +685,14 @@ theorem fact261 : ¬(FirstCountableTopology TopologyByExample.FortTwoToC.Space) 
 theorem fact262 : ¬(PerfectlyNormalSpace TopologyByExample.FortTwoToC.Space) :=
   propLogic11 _ _ _ fact260 fact261 (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.FortTwoToC.Space)))
 theorem fact263 : ¬(CompletelyNormalSpace ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))) :=
-  propLogic49 _ _ _ _ _ _ _ _ _ fact262 fact92 fact84 fact69 («conditional_rule.product-first-countable-not-completely-normal» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
+  propLogic49 _ _ _ _ _ _ _ _ _ fact262 fact93 fact85 fact70 («conditional_rule.product-first-countable-not-completely-normal» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
 theorem fact264 : T2Space ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space)) :=
-  propLogic46 _ _ _ fact74 fact255 (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
+  propLogic46 _ _ _ fact75 fact255 (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
 theorem fact265 : TopologyByExample.ScatteredSpace TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.scatteredSpace
 theorem fact266 : SeqCompactSpace TopologyByExample.FortTwoToC.Space :=
   propLogic25 _ _ _ _ fact254 fact255 fact265 (fun _ _ _ ↦ «conditional_rule.compact-t2-scattered-implies-sequentially-compact» (X := (TopologyByExample.FortTwoToC.Space)))
 theorem fact267 : SeqCompactSpace ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space)) :=
-  propLogic46 _ _ _ fact77 fact266 (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
+  propLogic46 _ _ _ fact78 fact266 (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
 theorem fact268 : ¬(TopologyByExample.ContainsBetaNat ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))) :=
   propLogic2 _ _ _ fact264 fact267 (fun _ _ ↦ «conditional_rule.contains-beta-nat-t2-implies-not-sequentially-compact» (X := ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))))
 theorem fact269 : TopologyByExample.CorsonCompactSpace ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space)) :=
@@ -709,7 +709,7 @@ theorem fact273 : SequentialSpace TopologyByExample.FortTwoToC.Space :=
 theorem fact274 : TopologyByExample.CountablyTightSpace TopologyByExample.FortTwoToC.Space :=
   propLogic0 _ _ fact273 (fun _ ↦ «conditional_rule.sequential-implies-countable-tightness» (X := (TopologyByExample.FortTwoToC.Space)))
 theorem fact275 : TopologyByExample.CountablyTightSpace ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space)) :=
-  propLogic53 _ _ _ _ _ _ _ fact46 fact74 fact68 fact274 («conditional_rule.product-countable-tightness-compact-t2» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
+  propLogic53 _ _ _ _ _ _ _ fact46 fact75 fact69 fact274 («conditional_rule.product-countable-tightness-compact-t2» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
 theorem fact276 : ¬(FirstCountableTopology ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))) :=
   have _h455 : Nonempty (ℕ → Bool) := inferInstance
   propLogic29 _ _ fact261 («conditional_rule.product-first-countable-second-factor» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
@@ -752,12 +752,12 @@ theorem fact286 : TopologyByExample.RadialSpace ((ℕ → Bool) × (TopologyByEx
 theorem fact287 : ¬(TopologyByExample.ScatteredSpace ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))) :=
   have _h483 : Nonempty (ℕ → Bool) := inferInstance
   have _h484 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
-  propLogic57 _ _ _ fact89 («conditional_rule.product-scattered» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
+  propLogic57 _ _ _ fact90 («conditional_rule.product-scattered» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
 theorem fact288 : ¬(TopologicalSpace.SeparableSpace ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))) :=
   have _h487 : Nonempty (ℕ → Bool) := inferInstance
   propLogic29 _ _ fact280 («conditional_rule.product-separable-second-factor» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
 theorem fact289 : SequentialSpace ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space)) :=
-  propLogic58 _ _ _ _ _ _ _ _ _ fact46 fact74 fact84 fact273 («conditional_rule.product-sequential-compact-t2-first-countable» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
+  propLogic58 _ _ _ _ _ _ _ _ _ fact46 fact75 fact85 fact273 («conditional_rule.product-sequential-compact-t2-first-countable» (X := (ℕ → Bool)) (Y := (TopologyByExample.FortTwoToC.Space)))
 theorem fact290 : ¬(TopologyByExample.WeightAtMostContinuum ((ℕ → Bool) × (TopologyByExample.FortTwoToC.Space))) :=
   have _h492 : Nonempty (ℕ → Bool) := inferInstance
   have _h493 : Nonempty TopologyByExample.FortTwoToC.Space := TopologyByExample.FortTwoToC.nonempty
