@@ -1,0 +1,24 @@
+problem_id: TBE-OP-0826
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0826.proved
+notes: 'Yes, in ZFC: if X is a compact Hausdorff space of countable tightness and p ∈ X is not isolated,
+  then X \ {p} is not cellular-compact (the catalogue statement of Problem 52 of V. V. Tkachuk, "C_p-theory
+  in 2022", Questions Answers Gen. Topology 41 (2023), p. 111). H. Barriga-Acosta and A. Dow, "Discrete
+  selectivity and disjoint local π-bases", preprint dated 22 July 2025 (read in full), Corollary 3.3:
+  in a compact space of countable tightness (or Fréchet–Urysohn), every point has a countable disjoint
+  local π-base; the preprint presents this as an affirmative answer to Question 5.9 of G. Gruenhage and
+  V. V. Tkachuk (Quaest. Math. 47 (2024), not read). It does not mention cellular compactness. The link
+  is one half of Theorem 5.53(f) of Tkachuk''s survey (read; credited there to V. V. Tkachuk and R. G.
+  Wilson, Acta Math. Hungar. 159 (2019), not read): for a non-isolated point p, if p has a disjoint local
+  π-base then X \ {p} is not cellular-compact. The Lean proof of that half is the agents'' own. The proof
+  of Corollary 3.3 follows the dichotomy of the preprint''s Theorem 3.2 (a point with no disjoint local
+  π-base yields a free ω₁-sequence, by a transfinite choice of separating functions) with two changes
+  of the agents'' own: the countable elementary submodels are replaced by explicitly defined closed sets,
+  and the preprint''s Proposition 3.1 is replaced by a lemma pulling back disjoint balls from a metrizable
+  cube; free ω₁-sequences are excluded by countable tightness in the standard way. Not checked by a human.
+  Not claimed as new.'
