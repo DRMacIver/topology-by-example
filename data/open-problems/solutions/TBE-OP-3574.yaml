@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3574
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AbelianZariski.not_realising_abelian_zariski_closures_large_family
+notes: >-
+  In the additive group of the reals, every infinite subset is Zariski dense.
+  The family of subsets of the embedded natural numbers has cardinality the
+  continuum, below the cardinality of the power set of the group. If a Hausdorff
+  topology realized all these closures, every nonempty open set would contain
+  all but finitely many natural numbers, contradicting Hausdorff separation.
+  This answers Problem 44 of Dikranjan and Shakhmatov, Open Problems in Topology
+  II, chapter 41, page 398.

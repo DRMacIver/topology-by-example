@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3497
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3497.disproved
+notes: >-
+  Xu and Zhao, Some open problems on well-filtered spaces and sober spaces,
+  Question 9.7 (catalogued version), ask about arbitrary products.
+  Xu and Ji, Products of co-sober spaces need not be co-sober,
+  arXiv:2610.14434, give a two-factor counterexample. Here a different proof
+  of the arbitrary-product statement embeds van Douwen's space diagonally into
+  a power of the existing co-sober block space. The whole embedded copy is a
+  nonsingleton k-irreducible compact saturated set. The formalization does
+  not establish that two factors suffice.

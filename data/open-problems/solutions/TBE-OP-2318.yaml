@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2318
+resolution: proved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1900.proved_linear
+notes: >-
+  An infinite Hausdorff space contains a copy of the natural numbers. Its enumeration
+  gives an unbounded continuous real function, which cannot extend over a pseudocompact
+  space. This proves the catalogue declaration using the full pointwise function space.
+  The bounded-domain version in Tkachuk's Problem 4.10.3 also has an affirmative answer
+  by V. Mykhaylyuk, Continuous extension of functions from countable sets, arXiv:1604.06178,
+  Corollary 2.4(b). That stronger result is not formalized here.
