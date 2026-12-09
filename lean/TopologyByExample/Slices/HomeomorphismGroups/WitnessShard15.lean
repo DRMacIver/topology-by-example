@@ -136,17 +136,17 @@ open TopologyByExample.Slices.HomeomorphismGroups.Witnesses.Core
 private noncomputable abbrev sp0 := (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite) ⊕ (ℕ)
 private noncomputable abbrev sp1 := TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite
 private theorem fact0 : ¬(TopologyByExample.RigidSpace (sp0)) :=
-  propLogic46 _ _ _ Shared02.fact19 («conditional_rule.sum-not-rigid-clauses» (X := (sp1)) (Y := (ℕ)))
+  propLogic45 _ _ _ Shared02.fact19 («conditional_rule.sum-not-rigid-clauses» (X := (sp1)) (Y := (ℕ)))
 private theorem fact1 : ¬(TopologyByExample.FiniteHomeomorphismGroup (sp0)) :=
-  propLogic46 _ _ _ Shared02.fact12 («conditional_rule.sum-finite-homeo-reflects» (X := (sp1)) (Y := (ℕ)))
+  propLogic45 _ _ _ Shared02.fact12 («conditional_rule.sum-finite-homeo-reflects» (X := (sp1)) (Y := (ℕ)))
 private theorem fact2 : ¬(TopologyByExample.CountableHomeomorphismGroup (sp0)) :=
-  propLogic46 _ _ _ Shared02.fact11 («conditional_rule.sum-countable-homeo-reflects» (X := (sp1)) (Y := (ℕ)))
+  propLogic45 _ _ _ Shared02.fact11 («conditional_rule.sum-countable-homeo-reflects» (X := (sp1)) (Y := (ℕ)))
 private theorem fact3 : ¬(TopologyByExample.AbelianHomeomorphismGroup (sp0)) :=
-  propLogic46 _ _ _ Shared02.fact2 («conditional_rule.sum-abelian-homeo-reflects» (X := (sp1)) (Y := (ℕ)))
+  propLogic45 _ _ _ Shared02.fact2 («conditional_rule.sum-abelian-homeo-reflects» (X := (sp1)) (Y := (ℕ)))
 private theorem fact4 : ¬(TopologyByExample.TorsionHomeomorphismGroup (sp0)) :=
-  propLogic46 _ _ _ Shared02.fact25 («conditional_rule.sum-torsion-homeo-reflects» (X := (sp1)) (Y := (ℕ)))
+  propLogic45 _ _ _ Shared02.fact25 («conditional_rule.sum-torsion-homeo-reflects» (X := (sp1)) (Y := (ℕ)))
 private theorem fact5 : ¬(TopologyByExample.HasIsolatedPoint (sp1)) :=
-  propLogic117 _ _ Shared01.fact64 Shared01.fact64 («conditional_rule.sum-has-isolated-point-clauses» (X := (TopologyByExample.RigidDendrite)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic115 _ _ Shared03.fact63 Shared03.fact63 («conditional_rule.sum-has-isolated-point-clauses» (X := (TopologyByExample.RigidDendrite)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact6 : TopologyByExample.CompactOpenHomeoGroup (sp0) :=
   have h15 : Nonempty TopologyByExample.RigidDendrite := (let _ := TopologyByExample.RigidDendrite.nontrivial; inferInstance)
   let : Nonempty TopologyByExample.RigidDendrite := h15
@@ -157,9 +157,9 @@ private theorem fact6 : TopologyByExample.CompactOpenHomeoGroup (sp0) :=
     let X := ℕ
     let h_infinite := h17
     exact (inferInstance))
-  propLogic47 _ _ _ _ _ Shared02.fact0 Shared02.fact55 Shared02.fact6 fact5 («conditional_rule.sum-nd-compact-open» (X := (sp1)) (Y := (ℕ)))
+  propLogic46 _ _ _ _ _ Shared02.fact0 Shared02.fact53 Shared02.fact6 fact5 («conditional_rule.sum-nd-compact-open» (X := (sp1)) (Y := (ℕ)))
 private theorem fact7 : ¬(TotallyDisconnectedSpace (sp1)) :=
-  propLogic26 _ _ Shared01.fact70 («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.RigidDendrite)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic24 _ _ Shared03.fact68 («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.RigidDendrite)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact8 : ¬(TopologyByExample.HomogeneousSpace (sp0)) :=
   have h23 : Nonempty TopologyByExample.RigidDendrite := (let _ := TopologyByExample.RigidDendrite.nontrivial; inferInstance)
   let : Nonempty TopologyByExample.RigidDendrite := h23
@@ -170,7 +170,7 @@ private theorem fact8 : ¬(TopologyByExample.HomogeneousSpace (sp0)) :=
     let X := ℕ
     let h_infinite := h25
     exact (inferInstance))
-  propLogic118 _ _ _ _ _ fact7 Shared02.fact28 («conditional_rule.sum-mismatch-not-homogeneous» (X := (sp1)) (Y := (ℕ)))
+  propLogic116 _ _ _ _ _ fact7 Shared02.fact28 («conditional_rule.sum-mismatch-not-homogeneous» (X := (sp1)) (Y := (ℕ)))
 private theorem fact9 : ¬(TopologyByExample.BihomogeneousSpace (sp0)) :=
   propLogic6 _ _ fact8 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp0)))
 private theorem fact10 : ¬(PreconnectedSpace (sp0)) :=
@@ -183,13 +183,13 @@ private theorem fact10 : ¬(PreconnectedSpace (sp0)) :=
     let X := ℕ
     let h_infinite := h34
     exact (inferInstance))
-  propLogic49 _ («conditional_rule.sum-not-connected» (X := (sp1)) (Y := (ℕ)))
+  propLogic48 _ («conditional_rule.sum-not-connected» (X := (sp1)) (Y := (ℕ)))
 private theorem fact11 : ¬(TotallySeparatedSpace (sp1)) :=
-  propLogic26 _ _ Shared01.fact71 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.RigidDendrite)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic24 _ _ Shared03.fact69 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.RigidDendrite)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact12 : ¬(TotallySeparatedSpace (sp0)) :=
-  propLogic60 _ _ _ fact11 («conditional_rule.sum-totally-separated» (X := (sp1)) (Y := (ℕ)))
+  propLogic59 _ _ _ fact11 («conditional_rule.sum-totally-separated» (X := (sp1)) (Y := (ℕ)))
 private theorem fact13 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (sp0)) :=
-  propLogic51 _ _ _ fact10 fact12 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (sp0)) (h2 := h2))
+  propLogic50 _ _ _ fact10 fact12 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (sp0)) (h2 := h2))
 private theorem fact14 : ¬(TopologyByExample.UniquelyHomogeneousSpace (sp0)) :=
   propLogic2 _ _ fact8 (fun _ ↦ «conditional_rule.uniquely-homogeneous-implies-homogeneous» (X := (sp0)))
 private theorem fact15 : ¬(TopologyByExample.FinitelyManyOrbitsSpace (sp0)) :=
@@ -202,11 +202,11 @@ private theorem fact15 : ¬(TopologyByExample.FinitelyManyOrbitsSpace (sp0)) :=
     let X := ℕ
     let h_infinite := h47
     exact (inferInstance))
-  propLogic71 _ _ _ _ Shared02.fact0 fact5 Shared02.fact59 («conditional_rule.sum-nd-finitely-many-orbits-left» (X := (sp1)) (Y := (ℕ)))
+  propLogic70 _ _ _ _ Shared02.fact0 fact5 Shared02.fact56 («conditional_rule.sum-nd-finitely-many-orbits-left» (X := (sp1)) (Y := (ℕ)))
 private theorem fact16 : ¬(DiscreteTopology (sp1)) :=
-  propLogic26 _ _ Shared01.fact58 («conditional_rule.sum-discrete» (X := (TopologyByExample.RigidDendrite)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic24 _ _ Shared03.fact57 («conditional_rule.sum-discrete» (X := (TopologyByExample.RigidDendrite)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact17 : ¬(TopologyByExample.OpenOrbitsSpace (sp1)) :=
-  propLogic115 _ _ _ _ Shared02.fact56 Shared02.fact64 fact16 (fun _ _ _ ↦ «conditional_rule.finite-homeo-t1-open-orbits-implies-discrete» (X := (sp1)))
+  propLogic29 _ _ _ _ Shared02.fact52 Shared02.fact61 fact16 (fun _ _ _ ↦ «conditional_rule.finite-homeo-t1-open-orbits-implies-discrete» (X := (sp1)))
 private theorem fact18 : ¬(TopologyByExample.OpenOrbitsSpace (sp0)) :=
   have h55 : Nonempty TopologyByExample.RigidDendrite := (let _ := TopologyByExample.RigidDendrite.nontrivial; inferInstance)
   let : Nonempty TopologyByExample.RigidDendrite := h55
@@ -217,125 +217,125 @@ private theorem fact18 : ¬(TopologyByExample.OpenOrbitsSpace (sp0)) :=
     let X := ℕ
     let h_infinite := h57
     exact (inferInstance))
-  propLogic72 _ _ _ _ Shared02.fact0 fact5 fact17 («conditional_rule.sum-nd-open-orbits-left» (X := (sp1)) (Y := (ℕ)))
+  propLogic71 _ _ _ _ Shared02.fact0 fact5 fact17 («conditional_rule.sum-nd-open-orbits-left» (X := (sp1)) (Y := (ℕ)))
 private theorem fact19 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (sp1)) := TopologyByExample.HomeoGroups.twoRigidDendrites_not_hfpp
 private theorem fact20 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (sp0)) :=
-  propLogic52 _ _ _ fact19 Shared02.fact15 («conditional_rule.sum-hfpp-reflects» (X := (sp1)) (Y := (ℕ)))
+  propLogic51 _ _ _ fact19 Shared02.fact15 («conditional_rule.sum-hfpp-reflects» (X := (sp1)) (Y := (ℕ)))
 private theorem fact21 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (sp0)) :=
   propLogic2 _ _ fact18 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (sp0)))
 private theorem fact22 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp1)) :=
-  propLogic17 _ _ _ _ _ Shared02.fact48 Shared02.fact64 Shared02.fact65 fact16 (fun _ _ _ _ ↦ «conditional_rule.separable-t1-cdh-torsion-implies-discrete» (X := (sp1)))
+  propLogic28 _ _ _ _ _ Shared02.fact43 Shared02.fact61 Shared02.fact63 fact16 (fun _ _ _ _ ↦ «conditional_rule.separable-t1-cdh-torsion-implies-discrete» (X := (sp1)))
 private theorem fact23 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp0)) :=
-  propLogic119 _ _ _ _ _ _ _ _ _ _ Shared02.fact48 Shared02.fact21 fact5 Shared02.fact0 fact22 («conditional_rule.sum-crowded-discrete-symmetry» (X := (sp1)) (Y := (ℕ)))
+  propLogic117 _ _ _ _ _ _ _ _ _ _ Shared02.fact43 Shared02.fact21 fact5 Shared02.fact0 fact22 («conditional_rule.sum-crowded-discrete-symmetry» (X := (sp1)) (Y := (ℕ)))
 private theorem fact24 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp0)) :=
   propLogic6 _ _ fact9 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (sp0)))
 private theorem fact25 : T1Space (sp0) :=
-  propLogic53 _ _ _ Shared02.fact64 Shared02.fact24 («conditional_rule.sum-t1» (X := (sp1)) (Y := (ℕ)))
+  propLogic52 _ _ _ Shared02.fact61 Shared02.fact24 («conditional_rule.sum-t1» (X := (sp1)) (Y := (ℕ)))
 private theorem fact26 : T2Space (sp0) :=
-  propLogic53 _ _ _ Shared02.fact34 Shared02.fact23 («conditional_rule.sum-t2» (X := (sp1)) (Y := (ℕ)))
+  propLogic52 _ _ _ Shared02.fact62 Shared02.fact23 («conditional_rule.sum-t2» (X := (sp1)) (Y := (ℕ)))
 private theorem fact27 : ¬(CompactSpace (sp0)) :=
-  propLogic50 _ _ _ Shared02.fact5 («conditional_rule.sum-compact» (X := (sp1)) (Y := (ℕ)))
+  propLogic49 _ _ _ Shared02.fact5 («conditional_rule.sum-compact» (X := (sp1)) (Y := (ℕ)))
 private theorem fact28 : TopologicalSpace.MetrizableSpace (sp0) :=
-  propLogic53 _ _ _ Shared02.fact62 Shared02.fact16 («conditional_rule.sum-metrizable» (X := (sp1)) (Y := (ℕ)))
+  propLogic52 _ _ _ Shared02.fact59 Shared02.fact16 («conditional_rule.sum-metrizable» (X := (sp1)) (Y := (ℕ)))
 private theorem fact29 : ¬(DiscreteTopology (sp0)) :=
-  propLogic60 _ _ _ fact16 («conditional_rule.sum-discrete» (X := (sp1)) (Y := (ℕ)))
+  propLogic59 _ _ _ fact16 («conditional_rule.sum-discrete» (X := (sp1)) (Y := (ℕ)))
 private theorem fact30 : ¬(Finite (sp0)) :=
-  propLogic50 _ _ _ Shared02.fact1 («conditional_rule.sum-finite» (X := (sp1)) (Y := (ℕ)))
+  propLogic49 _ _ _ Shared02.fact1 («conditional_rule.sum-finite» (X := (sp1)) (Y := (ℕ)))
 private theorem fact31 : T0Space (sp0) :=
-  propLogic53 _ _ _ Shared02.fact51 Shared02.fact22 («conditional_rule.sum-t0» (X := (sp1)) (Y := (ℕ)))
+  propLogic52 _ _ _ Shared02.fact46 Shared02.fact22 («conditional_rule.sum-t0» (X := (sp1)) (Y := (ℕ)))
 private theorem fact32 : ¬(TopologyByExample.RigidSpace unitInterval) :=
-  propLogic2 _ _ Shared02.fact66 (fun _ ↦ «conditional_rule.rigid-implies-abelian-homeomorphism-group» (X := (unitInterval)))
+  propLogic2 _ _ Shared02.fact64 (fun _ ↦ «conditional_rule.rigid-implies-abelian-homeomorphism-group» (X := (unitInterval)))
 private theorem fact33 : ¬(TopologyByExample.RigidSpace ((Unit) ⊕ (unitInterval))) :=
-  propLogic46 _ _ _ fact32 («conditional_rule.sum-not-rigid-clauses» (X := (Unit)) (Y := (unitInterval)))
+  propLogic45 _ _ _ fact32 («conditional_rule.sum-not-rigid-clauses» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact34 : ¬(TopologyByExample.CountableHomeomorphismGroup unitInterval) := TopologyByExample.HomeoGroups.unitInterval_not_countableHomeo
 private theorem fact35 : ¬(TopologyByExample.FiniteHomeomorphismGroup unitInterval) :=
   propLogic2 _ _ fact34 (fun _ ↦ «conditional_rule.finite-homeo-implies-countable-homeo» (X := (unitInterval)))
 private theorem fact36 : ¬(TopologyByExample.FiniteHomeomorphismGroup ((Unit) ⊕ (unitInterval))) :=
-  propLogic46 _ _ _ fact35 («conditional_rule.sum-finite-homeo-reflects» (X := (Unit)) (Y := (unitInterval)))
+  propLogic45 _ _ _ fact35 («conditional_rule.sum-finite-homeo-reflects» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact37 : ¬(TopologyByExample.CountableHomeomorphismGroup ((Unit) ⊕ (unitInterval))) :=
-  propLogic46 _ _ _ fact34 («conditional_rule.sum-countable-homeo-reflects» (X := (Unit)) (Y := (unitInterval)))
+  propLogic45 _ _ _ fact34 («conditional_rule.sum-countable-homeo-reflects» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact38 : ¬(TopologyByExample.AbelianHomeomorphismGroup ((Unit) ⊕ (unitInterval))) :=
-  propLogic46 _ _ _ Shared02.fact66 («conditional_rule.sum-abelian-homeo-reflects» (X := (Unit)) (Y := (unitInterval)))
+  propLogic45 _ _ _ Shared02.fact64 («conditional_rule.sum-abelian-homeo-reflects» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact39 : ¬(TopologyByExample.TorsionHomeomorphismGroup unitInterval) := TopologyByExample.HomeoGroups.unitInterval_not_torsion
 private theorem fact40 : ¬(TopologyByExample.TorsionHomeomorphismGroup ((Unit) ⊕ (unitInterval))) :=
-  propLogic46 _ _ _ fact39 («conditional_rule.sum-torsion-homeo-reflects» (X := (Unit)) (Y := (unitInterval)))
+  propLogic45 _ _ _ fact39 («conditional_rule.sum-torsion-homeo-reflects» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact41 : TopologyByExample.CompactOpenHomeoGroup ((Unit) ⊕ (unitInterval)) :=
   have _h98 : Nonempty Unit := inferInstance
   have _h99 : Nonempty unitInterval := inferInstance
-  propLogic47 _ _ _ _ _ Shared03.fact35 Shared03.fact33 Shared02.fact70 Shared02.fact79 («conditional_rule.sum-dn-compact-open» (X := (Unit)) (Y := (unitInterval)))
+  propLogic46 _ _ _ _ _ Shared01.fact36 Shared01.fact34 Shared02.fact68 Shared02.fact77 («conditional_rule.sum-dn-compact-open» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact42 : ¬(TopologyByExample.HomogeneousSpace ((Unit) ⊕ (unitInterval))) :=
   have _h102 : Nonempty Unit := inferInstance
   have _h103 : Nonempty unitInterval := inferInstance
-  propLogic120 _ _ _ _ _ Shared03.fact54 Shared02.fact88 («conditional_rule.sum-mismatch-not-homogeneous» (X := (Unit)) (Y := (unitInterval)))
+  propLogic118 _ _ _ _ _ Shared01.fact55 Shared02.fact86 («conditional_rule.sum-mismatch-not-homogeneous» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact43 : ¬(TopologyByExample.BihomogeneousSpace ((Unit) ⊕ (unitInterval))) :=
   propLogic6 _ _ fact42 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := ((Unit) ⊕ (unitInterval))))
 private theorem fact44 : ¬(PreconnectedSpace ((Unit) ⊕ (unitInterval))) :=
   have _h109 : Nonempty Unit := inferInstance
   have _h110 : Nonempty unitInterval := inferInstance
-  propLogic49 _ («conditional_rule.sum-not-connected» (X := (Unit)) (Y := (unitInterval)))
+  propLogic48 _ («conditional_rule.sum-not-connected» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact45 : ¬(TotallySeparatedSpace ((Unit) ⊕ (unitInterval))) :=
-  propLogic50 _ _ _ Shared02.fact89 («conditional_rule.sum-totally-separated» (X := (Unit)) (Y := (unitInterval)))
+  propLogic49 _ _ _ Shared02.fact87 («conditional_rule.sum-totally-separated» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact46 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace ((Unit) ⊕ (unitInterval))) :=
-  propLogic51 _ _ _ fact44 fact45 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := ((Unit) ⊕ (unitInterval))) (h2 := h2))
+  propLogic50 _ _ _ fact44 fact45 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := ((Unit) ⊕ (unitInterval))) (h2 := h2))
 private theorem fact47 : ¬(TopologyByExample.UniquelyHomogeneousSpace ((Unit) ⊕ (unitInterval))) :=
   propLogic2 _ _ fact42 (fun _ ↦ «conditional_rule.uniquely-homogeneous-implies-homogeneous» (X := ((Unit) ⊕ (unitInterval))))
 private theorem fact48 : TopologyByExample.FinitelyManyOrbitsSpace ((Unit) ⊕ (unitInterval)) :=
-  propLogic14 _ _ _ Shared03.fact40 Shared02.fact76 (fun _ _ ↦ «conditional_rule.sum-finitely-many-orbits» (X := (Unit)) (Y := (unitInterval)))
+  propLogic27 _ _ _ Shared01.fact41 Shared02.fact74 (fun _ _ ↦ «conditional_rule.sum-finitely-many-orbits» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact49 : ¬(TopologyByExample.OpenOrbitsSpace ((Unit) ⊕ (unitInterval))) :=
   have _h120 : Nonempty Unit := inferInstance
   have _h121 : Nonempty unitInterval := inferInstance
-  propLogic72 _ _ _ _ Shared03.fact35 Shared02.fact79 Shared02.fact82 («conditional_rule.sum-dn-open-orbits-right» (X := (Unit)) (Y := (unitInterval)))
+  propLogic71 _ _ _ _ Shared01.fact36 Shared02.fact77 Shared02.fact80 («conditional_rule.sum-dn-open-orbits-right» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact50 : TopologyByExample.HomeomorphismFixedPointProperty ((Unit) ⊕ (unitInterval)) :=
   have _h124 : Nonempty Unit := inferInstance
   have _h125 : Nonempty unitInterval := inferInstance
-  propLogic58 _ _ _ _ Shared03.fact35 Shared03.fact41 Shared02.fact79 («conditional_rule.sum-dn-hfpp-left» (X := (Unit)) (Y := (unitInterval)))
+  propLogic57 _ _ _ _ Shared01.fact36 Shared01.fact42 Shared02.fact77 («conditional_rule.sum-dn-hfpp-left» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact51 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace ((Unit) ⊕ (unitInterval))) :=
   propLogic2 _ _ fact49 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := ((Unit) ⊕ (unitInterval))))
 private theorem fact52 : ¬(TopologyByExample.CountableDenseHomogeneousSpace ((Unit) ⊕ (unitInterval))) :=
-  propLogic121 _ _ _ _ _ _ _ _ _ _ _ _ _ Shared03.fact47 Shared02.fact86 Shared03.fact35 Shared02.fact79 Shared02.fact73 («conditional_rule.sum-discrete-crowded-symmetry» (X := (Unit)) (Y := (unitInterval)))
+  propLogic119 _ _ _ _ _ _ _ _ _ _ _ _ _ Shared01.fact48 Shared02.fact84 Shared01.fact36 Shared02.fact77 Shared02.fact71 («conditional_rule.sum-discrete-crowded-symmetry» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact53 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure ((Unit) ⊕ (unitInterval))) :=
   propLogic6 _ _ fact43 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := ((Unit) ⊕ (unitInterval))))
 private theorem fact54 : T1Space ((Unit) ⊕ (unitInterval)) :=
-  propLogic53 _ _ _ Shared03.fact51 Shared02.fact77 («conditional_rule.sum-t1» (X := (Unit)) (Y := (unitInterval)))
+  propLogic52 _ _ _ Shared01.fact52 Shared02.fact75 («conditional_rule.sum-t1» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact55 : T2Space ((Unit) ⊕ (unitInterval)) :=
-  propLogic53 _ _ _ Shared03.fact52 Shared02.fact69 («conditional_rule.sum-t2» (X := (Unit)) (Y := (unitInterval)))
+  propLogic52 _ _ _ Shared01.fact53 Shared02.fact67 («conditional_rule.sum-t2» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact56 : CompactSpace ((Unit) ⊕ (unitInterval)) :=
-  propLogic53 _ _ _ Shared03.fact32 Shared02.fact67 («conditional_rule.sum-compact» (X := (Unit)) (Y := (unitInterval)))
+  propLogic52 _ _ _ Shared01.fact33 Shared02.fact65 («conditional_rule.sum-compact» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact57 : TopologicalSpace.MetrizableSpace ((Unit) ⊕ (unitInterval)) :=
-  propLogic53 _ _ _ Shared03.fact42 Shared02.fact68 («conditional_rule.sum-metrizable» (X := (Unit)) (Y := (unitInterval)))
+  propLogic52 _ _ _ Shared01.fact43 Shared02.fact66 («conditional_rule.sum-metrizable» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact58 : ¬(DiscreteTopology ((Unit) ⊕ (unitInterval))) :=
-  propLogic50 _ _ _ Shared02.fact75 («conditional_rule.sum-discrete» (X := (Unit)) (Y := (unitInterval)))
+  propLogic49 _ _ _ Shared02.fact73 («conditional_rule.sum-discrete» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact59 : ¬(Finite unitInterval) := @Infinite.not_finite _ TopologyByExample.UnitInterval.infinite
 private theorem fact60 : ¬(Finite ((Unit) ⊕ (unitInterval))) :=
-  propLogic50 _ _ _ fact59 («conditional_rule.sum-finite» (X := (Unit)) (Y := (unitInterval)))
+  propLogic49 _ _ _ fact59 («conditional_rule.sum-finite» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact61 : T0Space ((Unit) ⊕ (unitInterval)) :=
-  propLogic53 _ _ _ Shared03.fact49 Shared02.fact87 («conditional_rule.sum-t0» (X := (Unit)) (Y := (unitInterval)))
+  propLogic52 _ _ _ Shared01.fact50 Shared02.fact85 («conditional_rule.sum-t0» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact62 : ¬(TopologyByExample.BihomogeneousSpace unitInterval) :=
-  propLogic6 _ _ Shared02.fact81 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (unitInterval)))
+  propLogic6 _ _ Shared02.fact79 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (unitInterval)))
 private theorem fact63 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace unitInterval) :=
   propLogic2 _ _ fact62 (fun _ ↦ «conditional_rule.strongly-2-homogeneous-implies-bihomogeneous» (X := (unitInterval)))
 private theorem fact64 : ¬(TopologyByExample.UniquelyHomogeneousSpace unitInterval) :=
-  propLogic2 _ _ Shared02.fact81 (fun _ ↦ «conditional_rule.uniquely-homogeneous-implies-homogeneous» (X := (unitInterval)))
+  propLogic2 _ _ Shared02.fact79 (fun _ ↦ «conditional_rule.uniquely-homogeneous-implies-homogeneous» (X := (unitInterval)))
 private theorem fact65 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace unitInterval) :=
-  propLogic2 _ _ Shared02.fact82 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (unitInterval)))
+  propLogic2 _ _ Shared02.fact80 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (unitInterval)))
 private theorem fact66 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure unitInterval) :=
   propLogic6 _ _ fact62 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (unitInterval)))
 private theorem fact67 : ¬(Countable (sp1)) :=
-  propLogic26 _ _ Shared01.fact52 («conditional_rule.sum-countable» (X := (TopologyByExample.RigidDendrite)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic24 _ _ Shared03.fact52 («conditional_rule.sum-countable» (X := (TopologyByExample.RigidDendrite)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact68 : ¬(TopologyByExample.HomogeneousSpace (sp1)) :=
-  propLogic105 _ _ _ Shared02.fact57 fact67 (fun _ _ ↦ «conditional_rule.homogeneous-countable-homeo-implies-countable» (X := (sp1)))
+  propLogic104 _ _ _ Shared02.fact54 fact67 (fun _ _ ↦ «conditional_rule.homogeneous-countable-homeo-implies-countable» (X := (sp1)))
 private theorem fact69 : ¬(TopologyByExample.BihomogeneousSpace (sp1)) :=
   propLogic6 _ _ fact68 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp1)))
 private theorem fact70 : ¬(PreconnectedSpace (sp1)) :=
   have _h165 : Nonempty TopologyByExample.RigidDendrite := (let _ := TopologyByExample.RigidDendrite.nontrivial; inferInstance)
   have _h166 : Nonempty TopologyByExample.RigidDendrite := (let _ := TopologyByExample.RigidDendrite.nontrivial; inferInstance)
-  propLogic49 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.RigidDendrite)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic48 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.RigidDendrite)) (Y := (TopologyByExample.RigidDendrite)))
 private theorem fact71 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (sp1)) :=
-  propLogic51 _ _ _ fact70 fact11 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (sp1)) (h2 := h2))
+  propLogic50 _ _ _ fact70 fact11 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (sp1)) (h2 := h2))
 private theorem fact72 : ¬(TopologyByExample.UniquelyHomogeneousSpace (sp1)) :=
   propLogic2 _ _ fact68 (fun _ ↦ «conditional_rule.uniquely-homogeneous-implies-homogeneous» (X := (sp1)))
 private theorem fact73 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (sp1)) :=
-  propLogic77 _ _ _ _ Shared02.fact54 Shared02.fact51 fact16 (fun _ _ _ ↦ «conditional_rule.slh-abelian-t0-implies-discrete» (X := (sp1)))
+  propLogic76 _ _ _ _ Shared02.fact49 Shared02.fact46 fact16 (fun _ _ _ ↦ «conditional_rule.slh-abelian-t0-implies-discrete» (X := (sp1)))
 private theorem fact74 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp1)) :=
   propLogic6 _ _ fact69 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (sp1)))
 -- 00000100000000001100100: sum(two-rigid-dendrites, discrete-naturals)
@@ -365,25 +365,25 @@ theorem existsRow15 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X 
 -- 00000100001010001111100: unit-interval
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness16 : (¬(TopologyByExample.RigidSpace unitInterval)) ∧ (¬(TopologyByExample.FiniteHomeomorphismGroup unitInterval)) ∧ (¬(TopologyByExample.CountableHomeomorphismGroup unitInterval)) ∧ (¬(TopologyByExample.AbelianHomeomorphismGroup unitInterval)) ∧ (¬(TopologyByExample.TorsionHomeomorphismGroup unitInterval)) ∧ (TopologyByExample.CompactOpenHomeoGroup unitInterval) ∧ (¬(TopologyByExample.HomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.BihomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.StronglyTwoHomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.UniquelyHomogeneousSpace unitInterval)) ∧ (TopologyByExample.FinitelyManyOrbitsSpace unitInterval) ∧ (¬(TopologyByExample.OpenOrbitsSpace unitInterval)) ∧ (TopologyByExample.HomeomorphismFixedPointProperty unitInterval) ∧ (¬(TopologyByExample.StronglyLocallyHomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure unitInterval)) ∧ (T1Space unitInterval) ∧ (T2Space unitInterval) ∧ (CompactSpace unitInterval) ∧ (PreconnectedSpace unitInterval) ∧ (TopologicalSpace.MetrizableSpace unitInterval) ∧ (¬(DiscreteTopology unitInterval)) ∧ (¬(Finite unitInterval)) := ⟨fact32, fact35, fact34, Shared02.fact66, fact39, Shared02.fact70, Shared02.fact81, fact62, fact63, fact64, Shared02.fact76, Shared02.fact82, Shared02.fact80, fact65, Shared02.fact73, fact66, Shared02.fact77, Shared02.fact69, Shared02.fact67, Shared02.fact72, Shared02.fact68, Shared02.fact75, fact59⟩
+theorem witness16 : (¬(TopologyByExample.RigidSpace unitInterval)) ∧ (¬(TopologyByExample.FiniteHomeomorphismGroup unitInterval)) ∧ (¬(TopologyByExample.CountableHomeomorphismGroup unitInterval)) ∧ (¬(TopologyByExample.AbelianHomeomorphismGroup unitInterval)) ∧ (¬(TopologyByExample.TorsionHomeomorphismGroup unitInterval)) ∧ (TopologyByExample.CompactOpenHomeoGroup unitInterval) ∧ (¬(TopologyByExample.HomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.BihomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.StronglyTwoHomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.UniquelyHomogeneousSpace unitInterval)) ∧ (TopologyByExample.FinitelyManyOrbitsSpace unitInterval) ∧ (¬(TopologyByExample.OpenOrbitsSpace unitInterval)) ∧ (TopologyByExample.HomeomorphismFixedPointProperty unitInterval) ∧ (¬(TopologyByExample.StronglyLocallyHomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure unitInterval)) ∧ (T1Space unitInterval) ∧ (T2Space unitInterval) ∧ (CompactSpace unitInterval) ∧ (PreconnectedSpace unitInterval) ∧ (TopologicalSpace.MetrizableSpace unitInterval) ∧ (¬(DiscreteTopology unitInterval)) ∧ (¬(Finite unitInterval)) := ⟨fact32, fact35, fact34, Shared02.fact64, fact39, Shared02.fact68, Shared02.fact79, fact62, fact63, fact64, Shared02.fact74, Shared02.fact80, Shared02.fact78, fact65, Shared02.fact71, fact66, Shared02.fact75, Shared02.fact67, Shared02.fact65, Shared02.fact70, Shared02.fact66, Shared02.fact73, fact59⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises16 : Core.studyRow (unitInterval) = (fun i ↦ (2036768 : Nat).testBit i.val) :=
-  Core.mk_realises 2036768 (dec_false fact32) (dec_false fact35) (dec_false fact34) (dec_false Shared02.fact66) (dec_false fact39) (dec_true Shared02.fact70) (dec_false Shared02.fact81) (dec_false fact62) (dec_false fact63) (dec_false fact64) (dec_true Shared02.fact76) (dec_false Shared02.fact82) (dec_true Shared02.fact80) (dec_false fact65) (dec_false Shared02.fact73) (dec_false fact66) (dec_true Shared02.fact77) (dec_true Shared02.fact69) (dec_true Shared02.fact67) (dec_true Shared02.fact72) (dec_true Shared02.fact68) (dec_false Shared02.fact75) (dec_false fact59)
+  Core.mk_realises 2036768 (dec_false fact32) (dec_false fact35) (dec_false fact34) (dec_false Shared02.fact64) (dec_false fact39) (dec_true Shared02.fact68) (dec_false Shared02.fact79) (dec_false fact62) (dec_false fact63) (dec_false fact64) (dec_true Shared02.fact74) (dec_false Shared02.fact80) (dec_true Shared02.fact78) (dec_false fact65) (dec_false Shared02.fact71) (dec_false fact66) (dec_true Shared02.fact75) (dec_true Shared02.fact67) (dec_true Shared02.fact65) (dec_true Shared02.fact70) (dec_true Shared02.fact66) (dec_false Shared02.fact73) (dec_false fact59)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow16 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (2036768 : Nat).testBit i.val) :=
-  ⟨(unitInterval), inferInstance, Shared02.fact87, realises16⟩
+  ⟨(unitInterval), inferInstance, Shared02.fact85, realises16⟩
 -- 01111100000000001110100: two-rigid-dendrites
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness41 : (¬(TopologyByExample.RigidSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (TopologyByExample.FiniteHomeomorphismGroup (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) ∧ (TopologyByExample.CountableHomeomorphismGroup (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) ∧ (TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) ∧ (TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) ∧ (TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) ∧ (¬(TopologyByExample.HomogeneousSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(TopologyByExample.BihomogeneousSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(TopologyByExample.StronglyTwoHomogeneousSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(TopologyByExample.UniquelyHomogeneousSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(TopologyByExample.FinitelyManyOrbitsSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(TopologyByExample.OpenOrbitsSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(TopologyByExample.StronglyLocallyHomogeneousSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (T1Space (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) ∧ (T2Space (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) ∧ (CompactSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) ∧ (¬(PreconnectedSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (TopologicalSpace.MetrizableSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) ∧ (¬(DiscreteTopology (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(Finite (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) := ⟨Shared02.fact63, Shared02.fact56, Shared02.fact57, Shared02.fact54, Shared02.fact65, Shared02.fact55, fact68, fact69, fact71, fact72, Shared02.fact59, fact17, fact19, fact73, fact22, fact74, Shared02.fact64, Shared02.fact34, Shared02.fact31, fact70, Shared02.fact62, fact16, Shared02.fact58⟩
+theorem witness41 : (¬(TopologyByExample.RigidSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (TopologyByExample.FiniteHomeomorphismGroup (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) ∧ (TopologyByExample.CountableHomeomorphismGroup (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) ∧ (TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) ∧ (TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) ∧ (TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) ∧ (¬(TopologyByExample.HomogeneousSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(TopologyByExample.BihomogeneousSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(TopologyByExample.StronglyTwoHomogeneousSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(TopologyByExample.UniquelyHomogeneousSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(TopologyByExample.FinitelyManyOrbitsSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(TopologyByExample.OpenOrbitsSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(TopologyByExample.StronglyLocallyHomogeneousSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (T1Space (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) ∧ (T2Space (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) ∧ (CompactSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) ∧ (¬(PreconnectedSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (TopologicalSpace.MetrizableSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) ∧ (¬(DiscreteTopology (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) ∧ (¬(Finite (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite))) := ⟨Shared02.fact60, Shared02.fact52, Shared02.fact54, Shared02.fact49, Shared02.fact63, Shared02.fact53, fact68, fact69, fact71, fact72, Shared02.fact56, fact17, fact19, fact73, fact22, fact74, Shared02.fact61, Shared02.fact62, Shared02.fact51, fact70, Shared02.fact59, fact16, Shared02.fact55⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises41 : Core.studyRow (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite) = (fun i ↦ (1507390 : Nat).testBit i.val) :=
-  Core.mk_realises 1507390 (dec_false Shared02.fact63) (dec_true Shared02.fact56) (dec_true Shared02.fact57) (dec_true Shared02.fact54) (dec_true Shared02.fact65) (dec_true Shared02.fact55) (dec_false fact68) (dec_false fact69) (dec_false fact71) (dec_false fact72) (dec_false Shared02.fact59) (dec_false fact17) (dec_false fact19) (dec_false fact73) (dec_false fact22) (dec_false fact74) (dec_true Shared02.fact64) (dec_true Shared02.fact34) (dec_true Shared02.fact31) (dec_false fact70) (dec_true Shared02.fact62) (dec_false fact16) (dec_false Shared02.fact58)
+  Core.mk_realises 1507390 (dec_false Shared02.fact60) (dec_true Shared02.fact52) (dec_true Shared02.fact54) (dec_true Shared02.fact49) (dec_true Shared02.fact63) (dec_true Shared02.fact53) (dec_false fact68) (dec_false fact69) (dec_false fact71) (dec_false fact72) (dec_false Shared02.fact56) (dec_false fact17) (dec_false fact19) (dec_false fact73) (dec_false fact22) (dec_false fact74) (dec_true Shared02.fact61) (dec_true Shared02.fact62) (dec_true Shared02.fact51) (dec_false fact70) (dec_true Shared02.fact59) (dec_false fact16) (dec_false Shared02.fact55)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow41 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (1507390 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite), inferInstance, Shared02.fact51, realises41⟩
+  ⟨(TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite), inferInstance, Shared02.fact46, realises41⟩
 end TopologyByExample.Slices.HomeomorphismGroups.Witnesses

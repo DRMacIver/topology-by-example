@@ -432,6 +432,13 @@ def render_topology(c, d, *, expose_interface=False, shared_theory=None, facts_o
         for ix in args:
             proof += f" h{ix}"
 
+        if ci is None:
+            contradiction = proof
+        elif d["clauses"][j][ci] > 0:
+            contradiction = f"h{ci} ({proof})"
+        else:
+            contradiction = f"({proof}) h{ci}"
+
         def _clause_term(ix):
             l = d["clauses"][j][ix]
             p = raw_props[ix]
@@ -439,8 +446,8 @@ def render_topology(c, d, *, expose_interface=False, shared_theory=None, facts_o
                 if ci == ix:
                     return proof
                 if l > 0:
-                    return f"(Classical.em ({p})).elim id (fun h{ix} ↦ False.elim ({f'h{ci} ({proof})' if ci is not None else proof}))"
-                return f"(Classical.em ({p})).elim (fun h{ix} ↦ False.elim ({f'h{ci} ({proof})' if ci is not None else proof})) id"
+                    return f"(Classical.em ({p})).elim id (fun h{ix} ↦ False.elim ({contradiction}))"
+                return f"(Classical.em ({p})).elim (fun h{ix} ↦ False.elim ({contradiction})) id"
             rest = _clause_term(ix + 1)
             if l > 0:
                 return f"(Classical.em ({p})).elim Or.inl (fun h{ix} ↦ Or.inr ({rest}))"

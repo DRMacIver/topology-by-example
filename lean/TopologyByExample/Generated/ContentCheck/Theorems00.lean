@@ -239,6 +239,7 @@ public import TopologyByExample.Theorems.SumCountablyMetacompact
 public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
 public import TopologyByExample.Theorems.TowerCardinalityCases
+public import TopologyByExample.Theorems.TriageBatch2Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedArcProduct
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
@@ -844,6 +845,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : ∀ s : Set
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [Countable X] [Nonempty X] :
     TopologyByExample.AdmitsTopologicalGroupStructure X :=
     TopologyByExample.PolishSpaces.discrete_countable_nonempty_admitsTopologicalGroupStructure
+-- discrete-implies-linearly-orderable: Every discrete space is linearly orderable
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
+    TopologyByExample.discrete_linearlyOrderable
 -- discrete-implies-locally-connected: Discrete spaces are locally connected
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     LocallyConnectedSpace X :=
@@ -898,6 +903,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteHomeomorphism
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteHomeomorphismGroup X] [T1Space X] [TopologyByExample.OpenOrbitsSpace X] :
     DiscreteTopology X :=
     TopologyByExample.HomeoGroups.finiteHomeo_t1_openOrbits_discrete
+-- finite-homeomorphism-group-implies-compact-open-homeo-group: Spaces with a finite homeomorphism group have a compact-open topological homeomorphism group
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteHomeomorphismGroup X] :
+    TopologyByExample.CompactOpenHomeoGroup X :=
+    TopologyByExample.finiteHomeomorphismGroup_compactOpenHomeoGroup
 -- finite-implies-countable: Finite spaces are countable
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     Countable X :=
@@ -1011,6 +1020,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasClosedPoint X) → (PerfectlyNormalSpace X) → (PerfectlyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp X))) ∧ ((TopologyByExample.HasClosedPoint X) → (PerfectlyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp X)) → (PerfectlyNormalSpace X)) :=
     ⟨fun hX h1 ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.perfectlyNormalSpace_iff.mpr h1, fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.perfectlyNormalSpace_iff.mp h⟩
+-- indiscrete-nonempty-implies-admits-topological-group-structure: Every nonempty indiscrete space admits a topological group structure
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [Nonempty X] :
+    TopologyByExample.AdmitsTopologicalGroupStructure X :=
+    TopologyByExample.indiscrete_nonempty_admitsTopologicalGroupStructure
 -- indiscrete-not-t0: An indiscrete space with two points is not T₀
 noncomputable example := @TopologyByExample.IndiscreteTopology.not_t0Space
 assert_standard_axioms TopologyByExample.IndiscreteTopology.not_t0Space

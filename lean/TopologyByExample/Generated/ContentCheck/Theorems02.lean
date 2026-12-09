@@ -238,6 +238,7 @@ public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
 public import TopologyByExample.Theorems.T1BiconnectedTPD
 public import TopologyByExample.Theorems.Towers
+public import TopologyByExample.Theorems.TriageBatch2Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedArcProduct
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
@@ -707,6 +708,10 @@ example (X : Type u) [TopologicalSpace X] :
 -- countable-product-sequentially-compact: Countable products of sequentially compact spaces are sequentially compact
 noncomputable example := @TopologyByExample.seqCompactSpace_pi
 assert_standard_axioms TopologyByExample.seqCompactSpace_pi
+-- countable-sober-locally-compact-coherent-implies-second-countable: Countable sober locally compact coherent spaces are second countable
+example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.SoberSpace X] [LocallyCompactSpace X] [TopologyByExample.CoherentSpace X] :
+    SecondCountableTopology X :=
+    TopologyByExample.countable_sober_locallyCompact_coherent_secondCountable
 -- countable-stably-compact-implies-compact-open-basis: Countable stably compact spaces have a base of compact open sets
 example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.SoberSpace X] [CompactSpace X] [LocallyCompactSpace X] [TopologyByExample.CoherentSpace X] :
     PrespectralSpace X :=
@@ -714,6 +719,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.Sober
 -- countable-t1-paths-constant: In a countable T₁ space only equal points are joined by a path
 noncomputable example := @Joined.eq_of_countable
 assert_standard_axioms Joined.eq_of_countable
+-- countable-well-filtered-locally-compact-implies-compact-open-basis: Countable well-filtered locally compact spaces have a base of compact open sets
+example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.WellFilteredSpace X] [LocallyCompactSpace X] :
+    PrespectralSpace X :=
+    TopologyByExample.prespectralSpace_of_countable_of_wellFiltered_of_locallyCompact
 -- countably-compact-fully-t4-implies-compact: Countably compact and fully T₄ implies compact
 example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] [TopologyByExample.FullyT4Space X] :
     CompactSpace X :=
@@ -797,6 +806,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [IndiscreteTopolo
 -- discrete-naturals-power-baire: Every power of the discrete naturals is Baire
 noncomputable example := @TopologyByExample.DiscreteNaturalsPower.baireSpace
 assert_standard_axioms TopologyByExample.DiscreteNaturalsPower.baireSpace
+-- discrete-nonempty-implies-admits-topological-group-structure: Every nonempty discrete space admits a topological group structure
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [Nonempty X] :
+    TopologyByExample.AdmitsTopologicalGroupStructure X :=
+    TopologyByExample.discrete_nonempty_admitsTopologicalGroupStructure
 -- discrete-uniquely-homogeneous-implies-abelian-homeo: Uniquely homogeneous discrete spaces have an abelian homeomorphism group
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [TopologyByExample.UniquelyHomogeneousSpace X] :
     TopologyByExample.AbelianHomeomorphismGroup X :=
@@ -990,6 +1003,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasClosedPoint X) → (WeaklyLocallyCompactSpace X) → (WeaklyLocallyCompactSpace (TopologyByExample.IndiscreteLoopBlowUp X))) ∧ ((TopologyByExample.HasClosedPoint X) → (WeaklyLocallyCompactSpace (TopologyByExample.IndiscreteLoopBlowUp X)) → (WeaklyLocallyCompactSpace X)) :=
     ⟨fun hX h1 ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.weaklyLocallyCompactSpace_iff.mpr h1, fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.weaklyLocallyCompactSpace_iff.mp h⟩
+-- indiscrete-nontrivial-implies-not-has-closed-point: A nontrivial indiscrete space has no closed point
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [Nontrivial X] :
+    ¬(TopologyByExample.HasClosedPoint X) :=
+    TopologyByExample.indiscrete_nontrivial_not_hasClosedPoint
 -- indiscrete-tail-blowup-completely-normal: Indiscrete tail blow-ups and completely normal
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasClosedPoint X) → (CompletelyNormalSpace X) → (CompletelyNormalSpace (TopologyByExample.IndiscreteTailBlowUp X))) ∧ ((TopologyByExample.HasClosedPoint X) → (CompletelyNormalSpace (TopologyByExample.IndiscreteTailBlowUp X)) → (CompletelyNormalSpace X)) :=

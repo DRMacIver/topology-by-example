@@ -22,6 +22,7 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!
 # Dataset-Mined Conjectures and Research Frontier Open Problems
@@ -857,5 +858,121 @@ def SharpnessZeroDimCompletelyMetrizableRigidDiscrete : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     ZeroDimensionalSpace X → IsCompletelyMetrizableSpace X →
     TopologyByExample.RigidSpace X → DiscreteTopology X
+
+/-- Existence of a T1 core-compact space that is not locally compact
+[gierz-hofmann-keimel-lawson-mislove-scott-2003, Non-Hausdorff topology and domain theory minimal
+ZFC-unresolved size-3 combination (t1, core-compact, ~locally-compact); Type A (ZFC)]. Does there
+exist in ZFC a T1, core-compact topological space that is not locally compact? (Hofmann and Lawson
+proved that every sober core-compact space is locally compact, and Jia, Jung, and Li / Erne
+studied core-compact non-locally-compact spaces, leaving the T1 case as a sharp minimal ZFC
+frontier combination in the non-Hausdorff domain theory study.) -/
+def NonHausdorffFrontierT1CoreCompactNotLocallyCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.CoreCompactSpace X ∧
+      ¬(LocallyCompactSpace X) ∧
+      T0Space X ∧
+      T1Space X
+
+/-- Existence of a core-compact Scott space that is not locally compact
+[gierz-hofmann-keimel-lawson-mislove-scott-2003, Non-Hausdorff topology and domain theory minimal
+ZFC-unresolved size-3 combination (scott-topology, core-compact, ~locally-compact); Type A (ZFC)].
+Does there exist in ZFC a T0 Scott topological space that is core-compact but not locally compact?
+(Core-compactness coincides with local compactness for sober spaces, so any witness must be a
+non-sober core-compact Scott space.) -/
+def NonHausdorffFrontierScottCoreCompactNotLocallyCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.CoreCompactSpace X ∧
+      ¬(LocallyCompactSpace X) ∧
+      TopologyByExample.ScottTopologySpace X ∧
+      T0Space X
+
+/-- Existence of a first-countable well-filtered non-sober T0 space
+[gierz-hofmann-keimel-lawson-mislove-scott-2003, Non-Hausdorff topology and domain theory minimal
+ZFC-unresolved size-3 combination (well-filtered, ~sober, first-countable); Type A (ZFC)]. Does
+there exist in ZFC a first-countable, well-filtered T0 topological space that is not sober?
+(Well-filtered non-sober spaces such as Kou's space exist in ZFC, while restricting to
+first-countable spaces remains unresolved in the non-Hausdorff domain theory study.) -/
+def NonHausdorffFrontierWellFilteredNonSoberFirstCountable : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      FirstCountableTopology X ∧
+      ¬(TopologyByExample.SoberSpace X) ∧
+      T0Space X ∧
+      TopologyByExample.WellFilteredSpace X
+
+/-- Existence of a second-countable well-filtered non-sober T0 space
+[gierz-hofmann-keimel-lawson-mislove-scott-2003, Non-Hausdorff topology and domain theory minimal
+ZFC-unresolved size-3 combination (well-filtered, ~sober, second-countable); Type A (ZFC)]. Does
+there exist in ZFC a second-countable, well-filtered T0 topological space that is not sober?
+(Strengthens the first-countable well-filtered non-sober frontier question to second-countable
+spaces.) -/
+def NonHausdorffFrontierWellFilteredNonSoberSecondCountable : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      SecondCountableTopology X ∧
+      ¬(TopologyByExample.SoberSpace X) ∧
+      T0Space X ∧
+      TopologyByExample.WellFilteredSpace X
+
+/-- Existence of a sober Scott space that is not a Baire space
+[gierz-hofmann-keimel-lawson-mislove-scott-2003, Non-Hausdorff topology and domain theory minimal
+ZFC-unresolved size-3 combination (sober, scott-topology, ~baire); Type A (ZFC)]. Does there exist
+in ZFC a sober Scott topological space that is not a Baire space? (Every locally compact sober
+space is a Baire space, so any witness must be a sober non-locally-compact Scott space failing the
+Baire category property.) -/
+def NonHausdorffFrontierSoberScottNotBaire : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      ¬(BaireSpace X) ∧
+      TopologyByExample.ScottTopologySpace X ∧
+      TopologyByExample.SoberSpace X ∧
+      T0Space X
+
+/-- Existence of a compact KC-space that is not sober
+[gierz-hofmann-keimel-lawson-mislove-scott-2003, Non-Hausdorff topology and domain theory minimal
+ZFC-unresolved size-3 combination (kc-space, compact, ~sober); Type A (ZFC)]. Does there exist in
+ZFC a compact KC-space (every compact subset is closed) that is not sober? (Equivalently, does
+there exist a nontrivial compact hyperconnected T1 space in which every compact subset is closed?)
+-/
+def NonHausdorffFrontierCompactKCNotSober : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      CompactSpace X ∧
+      TopologyByExample.KCSpace X ∧
+      ¬(TopologyByExample.SoberSpace X) ∧
+      T0Space X
+
+/-- Existence of a second-countable Scott space that is not core-compact
+[gierz-hofmann-keimel-lawson-mislove-scott-2003, Non-Hausdorff topology and domain theory minimal
+ZFC-unresolved size-3 combination (scott-topology, second-countable, ~core-compact); Type A
+(ZFC)]. Does there exist in ZFC a second-countable T0 Scott topological space that is not
+core-compact? -/
+def NonHausdorffFrontierSecondCountableScottNotCoreCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      ¬(TopologyByExample.CoreCompactSpace X) ∧
+      TopologyByExample.ScottTopologySpace X ∧
+      SecondCountableTopology X ∧
+      T0Space X
+
+/-- Existence of a sober Scott space that is not locally compact
+[gierz-hofmann-keimel-lawson-mislove-scott-2003, Non-Hausdorff topology and domain theory minimal
+ZFC-unresolved size-3 combination (sober, scott-topology, ~locally-compact); Type A (ZFC)]. Does
+there exist in ZFC a sober Scott topological space that is not locally compact? (Equivalently, by
+Hofmann-Lawson, a sober Scott space that is not core-compact.) -/
+def NonHausdorffFrontierSoberScottNotLocallyCompact : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      ¬(LocallyCompactSpace X) ∧
+      TopologyByExample.ScottTopologySpace X ∧
+      TopologyByExample.SoberSpace X ∧
+      T0Space X
+
+/-- Does every noncompact locally connected Polish space fail the fixed-point property?
+[steen-seebach-2e, Sharpness of
+polish-locally-compact-locally-connected-noncompact-implies-not-fpp (drop locally-compact); Type A
+(ZFC)]. Does every completely metrizable, separable, locally connected, noncompact space fail the
+fixed-point property, dropping local compactness from Klee's ray-retraction theorem? -/
+def SharpnessPolishLocallyConnectedNonCompactNotFpp : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+      TopologicalSpace.IsCompletelyMetrizableSpace X →
+      TopologicalSpace.SeparableSpace X →
+      LocallyConnectedSpace X →
+      ¬(CompactSpace X) →
+      ¬(TopologyByExample.FixedPointProperty X)
 
 end TopologyByExample.OpenProblems.FrontierMined

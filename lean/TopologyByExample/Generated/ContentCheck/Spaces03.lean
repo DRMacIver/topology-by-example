@@ -169,6 +169,7 @@ public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.TowerCardinalityCases
+public import TopologyByExample.Theorems.TriageBatch2Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
@@ -963,6 +964,9 @@ example : CompletelyNormalSpace TopologyByExample.LeftRay :=
 -- left-ray-omega-one: first-countable = true
 example : FirstCountableTopology TopologyByExample.LeftRay :=
     TopologyByExample.LeftRay.instFirstCountableTopology
+-- left-ray-omega-one: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.LeftRay) :=
+    TopologyByExample.leftRay_not_hasCountableDispersionSet
 -- left-ray-omega-one: hyperconnected = true
 example : PreirreducibleSpace TopologyByExample.LeftRay :=
     TopologyByExample.LeftRay.preirreducibleSpace
