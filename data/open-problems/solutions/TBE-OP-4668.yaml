@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4668
+resolution: disproved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4668.disproved"
+notes: >
+  Disproves QagtPartQ2.ChatyrkoNyagahakwaHomeoImagesVitaliUnionNoBaireProperty (Chatyrko and
+  Nyagahakwa, QAGT 33(2), Question 3.1, p. 97). On G = ℝ with Q = ℚ and n = 0, consider the
+  complete metric space H of bounded-displacement homeomorphisms of ℝ with metric
+  d(f, g) = sup |f - g| + sup |f⁻¹ - g⁻¹|. By strong induction on word length (conjugation for
+  odd/L-starting words and local piecewise-linear tent perturbations for even R..L words) and the
+  Baire Category Theorem in H, there exists f ∈ H whose fixed-point union M = ⋃_{w ≠ ε} Fix(w_f)
+  over all nonempty alternating words in x ↦ x + q and x ↦ f(f⁻¹(x) + r) is meagre. On E = ℝ \ M,
+  the bipartite graph between ℝ/ℚ and f(ℝ/ℚ) with edge set E is a simple forest; orienting edges
+  toward component roots partitions E = A ∪ B into partial selectors extending to Vitali
+  ℚ-selectors V₀, V₁ with (V₀ ∪ f(V₁))ᶜ ⊆ M meagre, so V₀ ∪ f(V₁) has the Baire property. Not
+  claimed as new; may be folklore.
