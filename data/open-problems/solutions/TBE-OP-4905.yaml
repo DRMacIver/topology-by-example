@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4905
+resolution: proved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4905.proved
+notes: >-
+  Take the compact planar comb crossed with the unit interval. Removing any
+  point leaves the product connected, since horizontal and vertical slices
+  join the remaining points. The rigid attachment construction applied along
+  an injective countable dense sequence gives a rigid compact contractible
+  Polish space. Projection to the comb is a continuous surjection from a
+  compact space to a Hausdorff space, hence a quotient map. Local connectedness
+  would descend to the comb, which fails to be locally connected.
