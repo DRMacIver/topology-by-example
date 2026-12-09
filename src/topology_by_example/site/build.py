@@ -265,7 +265,7 @@ class MonographEntry:
 
     id: str
     series: str
-    status: str  # "series" or "wip"
+    status: str  # "series", "companion", or "wip"
     volume: int | None
     title: str
     subtitle: str
@@ -285,12 +285,16 @@ class MonographEntry:
     def short_title(self) -> str:
         if self.status == "series" and self.volume is not None:
             return f"Volume {self.volume}: {self.title}"
+        if self.status == "companion":
+            return self.title
         return f"WIP: {self.title}"
 
     @property
     def full_title(self) -> str:
         if self.status == "series" and self.volume is not None:
             return f"{self.series} {self.volume}: {self.title}"
+        if self.status == "companion":
+            return self.title
         return f"{self.series} WIP: {self.title}"
 
 
@@ -499,6 +503,7 @@ class Site:
         self.config = config
         self.monographs: list[MonographEntry] = []
         self.series_monographs: list[MonographEntry] = []
+        self.companion_monographs: list[MonographEntry] = []
         self.wip_monographs: list[MonographEntry] = []
         self.monograph_by_slice: dict[str, MonographEntry] = {}
         pdf_dir: Path | None = None
@@ -518,7 +523,11 @@ class Site:
         if pdf_dir is not None and src_dir is None:
             raise SiteError(f"monographs source directory not found: {src_dir_cfg}")
         if src_dir is not None:
-            manifests = sorted(src_dir.glob("*/monograph.yaml")) + sorted((src_dir / "wip").glob("*/monograph.yaml"))
+            manifests = (
+                sorted(src_dir.glob("*/monograph.yaml"))
+                + sorted((src_dir / "companions").glob("*/monograph.yaml"))
+                + sorted((src_dir / "wip").glob("*/monograph.yaml"))
+            )
             entries: list[MonographEntry] = []
             for yml in manifests:
                 meta = safe_load_yaml(yml.read_text(encoding="utf-8"))
@@ -547,10 +556,12 @@ class Site:
                     pdf_href=pdf_href,
                     page_href=page_href,
                 ))
-            entries.sort(key=lambda e: (0 if e.status == "series" else 1, e.volume or 9999, e.id))
+            entries.sort(key=lambda e: (0 if e.status == "series" else 1 if e.status == "companion" else 2,
+                                        e.volume or 9999, e.id))
             self.monographs = entries
             self.series_monographs = [e for e in entries if e.status == "series"]
-            self.wip_monographs = [e for e in entries if e.status != "series"]
+            self.companion_monographs = [e for e in entries if e.status == "companion"]
+            self.wip_monographs = [e for e in entries if e.status not in ("series", "companion")]
             for e in entries:
                 if e.slice and e.slice in self.full.slices:
                     self.monograph_by_slice[e.slice] = e
