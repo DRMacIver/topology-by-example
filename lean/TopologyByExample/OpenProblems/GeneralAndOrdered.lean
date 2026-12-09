@@ -6,6 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Spaces.DoubleArrow
+public import TopologyByExample.Spaces.MichaelLine
+public import TopologyByExample.Spaces.SorgenfreyLine
+public import TopologyByExample.Theorems.Metacompactness
 
 /-!
 # Open Problems in General and Ordered Topology

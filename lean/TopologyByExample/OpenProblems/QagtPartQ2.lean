@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
+public import Mathlib.Analysis.Normed.Lp.lpSpace
+public import TopologyByExample.Theorems.Metacompactness
 
 /-!
 # Open Problems from *Questions and Answers in General Topology* (Part Q, Batch 2)

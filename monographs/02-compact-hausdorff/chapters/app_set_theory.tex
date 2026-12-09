@@ -1,0 +1,235 @@
+% Appendix E: Set-Theoretic Quick Reference and Forcing Certification
+% Pure ASCII LaTeX.
+
+This appendix provides a concise quick reference for the cardinal
+characteristics, combinatorial principles, forcing axioms, $\ZFC$ implication
+web, and machine-checked consistency certificates invoked in
+Part~\ref{part:beyond-zfc} and \cref{app:conditional,app:theorems}. Complete
+developments and full proofs of van Douwen's diagram, the $\Delta$-system
+lemma, combinatorial axiom implications, proper forcing, countable-support
+iterations, and all fifteen countable transitive model ($M[G]$) forcing
+constructions live in the companion work \emph{Set Theory by Example},
+Version~0.5.0.
+
+\begin{summarybox}[Companion Work: \emph{Set Theory by Example} (Version~0.5.0)]
+Both set-theoretic layers backing Volume~2 are machine-checked in Lean~4 and
+proved in full in \emph{Set Theory by Example} (Version~0.5.0): (1)~the
+internal $\ZFC$ combinatorial core (definitions of
+$\mathfrak{p}, \mathfrak{t}, \mathfrak{b}, \mathfrak{d}, \mathfrak{s},
+\mathfrak{r}, \mathfrak{a}$, van Douwen's diagram, the $\Delta$-system lemma,
+Rasiowa--Sikorski, and all implications in \cref{sec:st-implications}); and
+(2)~fifteen countable transitive model forcing constructions (Models~1--12)
+certifying the relative and joint consistency of every axiom regime invoked in
+Volume~2 (\cref{tab:joint-consistency}).
+\end{summarybox}
+
+% ============================================================================
+\section{Set-Theoretic Axioms Invoked in Volume~2}
+\label{sec:st-principles}
+% ============================================================================
+
+\Cref{tab:st-axioms-summary} summarises the axioms and cardinal invariants
+appearing in Part~\ref{part:beyond-zfc}.
+
+\begin{table}[htbp]
+\centering
+\caption{Quick reference for the set-theoretic axioms and cardinal characteristics invoked in Volume~2 (full definitions and proofs in \emph{Set Theory by Example}, Version~0.5.0).}
+\label{tab:st-axioms-summary}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+\textbf{Symbol / axiom} & \textbf{Mathematical statement} & \textbf{Role in Volume~2} \\
+\midrule
+$\CH$, $\neg\CH$ & $\cont = \aleph_1$ (resp.\ $\cont > \aleph_1$). & Kunen Corson, $\CH$ $S$-spaces, Nyikos--Bella; $2^{\aleph_1}>\cont$ exclusions. \\
+$2^{\aleph_1}=\cont$, $2^{\aleph_1}>\cont$ & Cardinal-arithmetic dichotomy at $\aleph_1$. & Weight/size of $\{0,1\}^{\omega_1}$, $\beta D(\omega_1)$, $F_{77}$; Jones and \v{S}apirovski\u{\i} exclusions. \\
+$\mathfrak{p},\mathfrak{t},\mathfrak{b},\mathfrak{s},\mathfrak{d},\mathfrak{r},\mathfrak{a}$ & Pseudo-intersection, tower, bounding, splitting, dominating, reaping, MAD numbers. & $2^{\mathfrak{t}} \le |X|$ for $\neg\mathrm{SeqC}$; $\mathfrak{b}=\aleph_1$ strong $S$-space; $\mathfrak{s}=\aleph_1$ splits $\{0,1\}^{\omega_1}$, $F_{77}$. \\
+$\ST$ & Existence of a normal binary Souslin tree. & Suslin continua $S$, $D_S$, $X_{\mathrm{SC}}$, Parovi\v{c}enko--Suslin, cross-axiom sums. \\
+$\Diam$ & Jensen's diamond guessing subsets of $\omega_1$ stationarily often. & Ostaszewski $O^*$, Fedorchuk $F_{\Diam}$, Ivanov squares, Efimov diversity ($137$ profiles). \\
+$\diamondsuit_{\mathrm{stat}}$ & Fleissner's diamond for stationary systems at every regular uncountable $\kappa$. & Fleissner--Watson paracompactness in $L$; refutes all $26$ remaining $\mathrm{Cor}/\mathrm{Eb}\land\Tfive\land\neg\mathrm{hPar}$ rows. \\
+$\mathsf{MA}(\sigma\text{-centred})$ & Martin's Axiom for $\sigma$-centred posets and $< \cont$ dense sets. & Forces $\mathfrak{p}=\cont$, $2^\kappa=\cont$ ($\aleph_0\le\kappa<\cont$); Gruenhage--Nyikos and Mr\'owka $Q$-set spaces. \\
+$\mathsf{MA}(\aleph_1)$ & Martin's Axiom for $\mathrm{ccc}$ posets and $\le \aleph_1$ dense sets. & Refutes Suslin lines, $\mathrm{Cor}\land\mathrm{ccc}\land\neg\mathrm{Met}$, $\mathrm{ccc}\land t\le\omega\land\neg\mathrm{Sep}$, compact $S$-/$L$-spaces. \\
+$\mathsf{NSV}$, $\mathsf{NSV}_\sigma$ & $\omega_1$-tower on $\N$ yielding a $\Tfive$ $\gamma\N$-space under $\mathsf{MA}(\aleph_1)$ (resp.\ $\mathsf{MA}(\sigma\text{-centred})$). & Nyikos--Soukup--Veli\v{c}kovi\'c $\gamma\N$ compactifications $K_{\mathrm{NSV}}$ and $\Opc{\gamma\N_\sigma}$ (Models~6, 6b). \\
+$\mathsf{OCA}$ & Todor\v{c}evi\'c's Open Coloring Axiom on separable metric spaces. & Refutes all $20$ unresolved $\mathrm{Sep}\land\Tfive\land\neg(t\le\omega)$ rows and $\mathsf{NSV}$ under $\mathsf{MA}(\aleph_1)$. \\
+$\mathsf{PFA}$ & Proper Forcing Axiom (Baumgartner--Shelah game, $\le\aleph_1$ dense sets). & Dow--Juh\'asz~$2023$ bound $t\le\omega\land w\le\cont\Rightarrow|X|\le\cont$; refutes all $15$ remaining large tight non-$\mathrm{Seq}$ rows. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Verified \texorpdfstring{$\ZFC$}{ZFC} Implication Web}
+\label{sec:st-implications}
+% ============================================================================
+
+Every implication below is proved inside $\ZFC$ and verified in Lean~4 (full
+proofs in \emph{Set Theory by Example}, Version~0.5.0):
+\begin{itemize}
+  \item \emph{Van Douwen's diagram:}
+    $\aleph_1 \le \mathfrak{p} \le \mathfrak{t} \le \mathfrak{b} \le
+    \mathfrak{d} \le \cont$, $\mathfrak{t} \le \mathfrak{s} \le \mathfrak{d}$,
+    $\mathfrak{b} \le \mathfrak{r} \le \cont$, and
+    $\mathfrak{b} \le \mathfrak{a} \le \cont$. Thus $\CH$ collapses all seven
+    invariants to $\aleph_1$, while $\mathfrak{p} = \cont$ raises all seven to
+    $\cont$.
+  \item \emph{Constructible and diamond chain:}
+    $(V = L) \implies \diamondsuit_{\mathrm{stat}}$; $\Diam \implies \CH \land
+    \ST$; $\CH \implies 2^{\aleph_1} > \cont \land \mathsf{MA} \land
+    \exists\text{Luzin} \land \exists\text{P-point}$.
+  \item \emph{Forcing-axiom hierarchy:}
+    $\mathsf{PFA} \implies \mathsf{MA}(\aleph_1)$ (internally $\mathsf{PFA}
+    \implies \mathsf{MA}(\aleph_1) \land \mathsf{OCA}(\aleph_1) \land
+    \neg\mathsf{NSV}$); $\mathsf{MA}(\aleph_1) \implies \neg\CH$;
+    $\mathsf{MA}(\sigma\text{-centred}) \land \neg\CH \implies 2^{\aleph_1} =
+    \cont$ (and $\cf(\cont) = \cont$); $\mathsf{OCA} \land
+    \mathsf{MA}(\aleph_1) \implies \neg\mathsf{NSV}$.
+\end{itemize}
+Two Lean-verified $\ZFC$ implications cited in \cref{ch:cardinals-ma-forcing}
+are recorded explicitly:
+
+\begin{theorem}[Bell's Theorem: $\mathsf{MA}(\sigma\text{-centred}) \implies \mathfrak{p} = \cont$~\cite{handbook-set-theoretic-topology}]
+\label{thm:ma-sc-to-p}
+In $\ZFC$, $\mathsf{MA}(\sigma\text{-centred})$ implies $\mathfrak{p} = \cont$
+(hence $\mathfrak{t} = \mathfrak{b} = \mathfrak{s} = \mathfrak{d} =
+\mathfrak{r} = \mathfrak{a} = \cont$).
+\end{theorem}
+
+\begin{theorem}[$\mathsf{MA}(\aleph_1)$ Eliminates Souslin Trees~\cite{solovay-tennenbaum-1971,kunen-1980-independence-proofs}]
+\label{thm:ma-to-no-suslin}
+In $\ZFC$, $\mathsf{MA}(\aleph_1)$ implies $\neg\ST$: no normal binary
+Souslin tree exists.
+\end{theorem}
+
+% ============================================================================
+\section{Joint Consistency and Machine-Checked Forcing Certification}
+\label{sec:st-consistency}
+% ============================================================================
+
+The relative and joint consistency of every single-axiom and multi-axiom regime
+used in Volume~2 is machine-checked inside Lean~4 in \emph{Set Theory by
+Example} (Version~0.5.0): Models~1--11 relative to $\mathrm{Con}(\ZFC)$ and
+Model~12 ($\mathsf{PFA}$) relative to
+$\mathrm{Con}(\ZFC + \exists\text{ supercompact cardinal})$.
+\Cref{tab:joint-consistency} summarises all fifteen certified regimes, and
+\cref{tab:st-lean-short} indexes the primary Lean~4 modules backing this
+appendix and Part~\ref{part:beyond-zfc}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\toprule
+\textbf{Consistent axiom set} & \textbf{Verified $\ZFC$ consequences} & \textbf{Lean~4 CTM forcing model (\emph{STbE} v0.5.0)} & \textbf{References} \\
+\midrule
+$\Diam$, $\diamondsuit_{\mathrm{stat}}$ &
+$\CH$, $\ST$, $\diamondsuit_{\mathrm{stat}}$, $\mathfrak{p}=\dots=\mathfrak{a}=\aleph_1$ &
+\textbf{Model~1:} G\"odel's $L$ (\texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model1\_\allowbreak{}L\_\allowbreak{}profile}, \texttt{exists\_\allowbreak{}ctm\_\allowbreak{}diamond\allowbreak{}Stat}). &
+\cite{jensen-1972-fine-structure,fleissner-1974} \\[2pt]
+
+$\CH$ &
+$\mathsf{MA}$, $\mathfrak{t}=\mathfrak{d}=\cont$, $2^{\aleph_1}>\cont$ &
+\textbf{Models~1, 5a:} $L$ and $L[\mathrm{Add}(\omega_1, \aleph_{\omega+1})]$. &
+\cite{kunen-1980-independence-proofs} \\[2pt]
+
+$\ST$ &
+$\neg\mathsf{MA}(\aleph_1)$ &
+\textbf{Models~1--3, 5a--5b, 6b, 7a--7b:} $L$ and Souslin-preserving extensions. &
+\cite{jensen-1972-fine-structure,kunen-1980-independence-proofs} \\[2pt]
+
+$\mathfrak{b}=\aleph_1 \land \neg\CH$ &
+$\mathfrak{p}=\mathfrak{t}=\mathfrak{b}=\aleph_1<\cont$ &
+\textbf{Models~2, 3, 5b, 9:} Cohen, countably closed, and random-real models. &
+\cite{blass-2003-combinatorial-cardinal} \\[2pt]
+
+$(\ST\land)\;\mathfrak{s}=\aleph_1\land 2^{\aleph_1}=\cont$ &
+$\neg\CH$, $\mathfrak{p}=\mathfrak{t}=\mathfrak{s}=\aleph_1<\cont$ &
+\textbf{Models~2, 3:} $L[\mathrm{Add}(\omega, \omega_2)]$ gives $\ST$, $\mathfrak{s}=\aleph_1$, $2^{\aleph_1}=\cont=\aleph_2$. &
+\cite{kunen-1980-independence-proofs} \\[2pt]
+
+$\mathfrak{s}>\aleph_1\land 2^{\aleph_1}=\cont$ &
+$\neg\CH$ &
+\textbf{Models~4, 6, 6b, 7a, 8, 12:} Solovay--Tennenbaum $\mathsf{MA}(\aleph_1)$ and extensions. &
+\cite{kunen-1980-independence-proofs} \\[2pt]
+
+$(\ST\land)\;\mathfrak{s}=\aleph_1\land 2^{\aleph_1}>\cont$ &
+$\mathfrak{s}=\aleph_1<\cont<2^{\aleph_1}$ &
+\textbf{Model~5b:} $L[\mathrm{Add}(\omega_1,\aleph_3)][\mathrm{Add}(\omega,\omega_2)]$ (\texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model5b\_\allowbreak{}st\_\allowbreak{}s1\_\allowbreak{}large\_\allowbreak{}2aleph1}). &
+\cite{kunen-1980-independence-proofs} \\[2pt]
+
+$(\ST\land)\;\mathfrak{s}>\aleph_1\land 2^{\aleph_1}>\cont$ &
+$\aleph_1<\mathfrak{s}\le\cont<2^{\aleph_1}$ &
+\textbf{Model~7b:} $L[\mathrm{Add}(\omega_1,\aleph_3)][\mathbb{M}^{\omega_2}]$ (\texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model7b\_\allowbreak{}st\_\allowbreak{}not\_\allowbreak{}s1\_\allowbreak{}large\_\allowbreak{}2aleph1}). &
+\cite{blass-2003-combinatorial-cardinal} \\[2pt]
+
+$(\ST\land)\;\mathsf{MA}(\sigma\text{-centred})\land\neg\CH$ &
+$\mathfrak{p}=\dots=\mathfrak{a}=\cont=2^{\aleph_1}>\aleph_1$ &
+\textbf{Models~6b, 7a (4, 6, 8, 12):} $\sigma$-centred FS iteration (\texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model7a\_\allowbreak{}st\_\allowbreak{}ma\_\allowbreak{}sigma\_\allowbreak{}centred}). &
+\cite{handbook-set-theoretic-topology} \\[2pt]
+
+$\mathsf{MA}(\aleph_1)\land\mathsf{NSV}$ &
+$\neg\ST$, $\mathfrak{b},\mathfrak{t},\mathfrak{s}>\aleph_1$, $\neg\mathsf{OCA}(\aleph_1)$ &
+\textbf{Model~6:} $L[\mathrm{Add}(\omega,1)][\mathbb{Q}_{\mathsf{NSV}}][\mathsf{MA}(\aleph_1)]$ (\texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model6\_\allowbreak{}nsv\_\allowbreak{}ma\_\allowbreak{}aleph1}). &
+\cite{nyikos-soukup-velickovic-1995} \\[2pt]
+
+$\ST\land\mathsf{MA}(\sigma\text{-centred})\land\neg\CH\land\mathsf{NSV}_\sigma$ &
+$\cont=2^{\aleph_1}=\aleph_2$, $\mathfrak{p}=\cont$, $\mathsf{NSV}$ &
+\textbf{Model~6b:} Souslin-preserving NSV + $\sigma$-centred FS (\texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model6b\_\allowbreak{}st\_\allowbreak{}ma\_\allowbreak{}sigma\_\allowbreak{}centred\_\allowbreak{}nsv}). &
+\cite{nyikos-soukup-velickovic-1995} \\[2pt]
+
+$\mathsf{OCA}(\aleph_1)\land\mathsf{MA}(\aleph_1)$ &
+$\neg\mathsf{NSV}$ (no $\Tfive$ $\gamma\N$-space) &
+\textbf{Model~8:} FS ccc iteration (\texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model8\_\allowbreak{}oca\_\allowbreak{}aleph1\_\allowbreak{}ma\_\allowbreak{}aleph1}). &
+\cite{todorcevic-1989-partition,nyikos-soukup-velickovic-1995} \\[2pt]
+
+$\mathfrak{d}=\aleph_1\land\cont=\aleph_2$ &
+$\mathfrak{b}=\mathfrak{s}=\mathfrak{d}=\aleph_1<\cont=\aleph_2$ &
+\textbf{Model~9:} random-real $L[\mathrm{Random}(\omega_2)]$ (\texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model9\_\allowbreak{}random\_\allowbreak{}aleph2}). &
+\cite{dow-fremlin-2007} \\[2pt]
+
+$\mathfrak{b}=\cont=\aleph_2\land 2^{\aleph_1}=\cont$ &
+$\neg\CH$, $\mathfrak{b}>\aleph_1$ &
+\textbf{Model~11 (pure $\mathrm{Con}(\ZFC)$):} CS Laver iteration (\texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model11\_\allowbreak{}laver}). &
+\cite{laver-1976,shelah-1998} \\[2pt]
+
+$\mathsf{PFA}$ (supercompact) &
+$\mathsf{MA}(\aleph_1)$, $\mathsf{OCA}(\aleph_1)$, $\neg\mathsf{NSV}$, $\cont=\aleph_2$ &
+\textbf{Model~12 (supercompact $\kappa$):} CS proper iteration (\texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model12\_\allowbreak{}pfa\_\allowbreak{}of\_\allowbreak{}supercompact}). &
+\cite{laver-1978,baumgartner-1984} \\
+\bottomrule
+\end{tabular}
+\caption{Joint consistency reference table: every axiom regime invoked in Volume~2 is machine-checked inside Lean~4 and proved in full in \emph{Set Theory by Example}, Version~0.5.0.}
+\label{tab:joint-consistency}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Primary Lean~4 modules for set-theoretic axioms, conditional exclusions, and forcing models invoked in Volume~2.}
+\label{tab:st-lean-short}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{5.8cm}@{}}
+\toprule
+\textbf{Mathematical topic} & \textbf{Lean~4 module} & \textbf{Key declarations} \\
+\midrule
+Cardinal invariants, $\Diam$, $\ST$, $\mathsf{MA}$ &
+\texttt{Axioms.\allowbreak{}Set\allowbreak{}Theory\allowbreak{}Foundation}, \texttt{Axioms.\allowbreak{}Tower\allowbreak{}Number}, \texttt{Axioms.\allowbreak{}Diamond}, \texttt{Axioms.\allowbreak{}Binary\allowbreak{}Souslin\allowbreak{}Tree} &
+\texttt{tower\allowbreak{}Number}, \texttt{bounding\allowbreak{}Number}, \texttt{splitting\allowbreak{}Number}, \texttt{Diamond}, \texttt{Martins\allowbreak{}Axiom\allowbreak{}Kappa}, \texttt{not\_\allowbreak{}exists\allowbreak{}Binary\allowbreak{}Souslin\allowbreak{}Tree\_\allowbreak{}of\_\allowbreak{}ma\allowbreak{}Aleph\allowbreak{}One} \\[2pt]
+
+$\CH$, $\mathsf{MA}(\aleph_1)$, $2^{\aleph_1}>\cont$ exclusions &
+\texttt{Spaces.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch4\allowbreak{}Independence}, \texttt{Spaces.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch6\allowbreak{}SLSpaces}, \texttt{Theorems.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch9\allowbreak{}Exclusions} &
+\texttt{ch\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}card\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum\_\allowbreak{}sequentially\allowbreak{}Compact}, \texttt{ma\allowbreak{}Aleph\allowbreak{}One\_\allowbreak{}corson\allowbreak{}Compact\_\allowbreak{}ccc\_\allowbreak{}metrizable}, \texttt{ma\allowbreak{}Aleph\allowbreak{}One\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}perfectly\allowbreak{}Normal\_\allowbreak{}hereditarily\allowbreak{}Separable}, \texttt{not\_\allowbreak{}two\_\allowbreak{}pow\_\allowbreak{}aleph\_\allowbreak{}one\_\allowbreak{}eq\_\allowbreak{}c\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}ccc\_\allowbreak{}completely\allowbreak{}Normal\_\allowbreak{}countably\allowbreak{}Tight} \\[2pt]
+
+Fleissner--Watson ($\diamondsuit_{\mathrm{stat}}$) and pure $\mathsf{OCA}$ &
+\texttt{Theorems.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch13\allowbreak{}Watson\allowbreak{}Fleissner}, \texttt{Theorems.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch13\allowbreak{}NSVOCA} &
+\texttt{Diamond\allowbreak{}For\allowbreak{}Stationary\allowbreak{}Systems}, \texttt{diamond\allowbreak{}Stat\_\allowbreak{}corson\allowbreak{}Compact\_\allowbreak{}completely\allowbreak{}Normal\_\allowbreak{}hereditarily\allowbreak{}Paracompact}, \texttt{oca\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}separable\_\allowbreak{}completely\allowbreak{}Normal\_\allowbreak{}countably\allowbreak{}Tight} \\[2pt]
+
+$\mathsf{PFA}$ bridges and Dow--Juh\'asz~(2023) &
+\texttt{Axioms.\allowbreak{}Proper\allowbreak{}Forcing\allowbreak{}Axiom}, \texttt{Theorems.\allowbreak{}Compact\allowbreak{}Hausdorff\allowbreak{}Batch14\allowbreak{}PFA} &
+\texttt{Set\allowbreak{}Theory.\allowbreak{}Is\allowbreak{}Proper}, \texttt{Set\allowbreak{}Theory.\allowbreak{}PFA}, \texttt{Is\allowbreak{}Free\allowbreak{}Seq}, \texttt{exists\_\allowbreak{}free\allowbreak{}Seq\_\allowbreak{}of\_\allowbreak{}g\allowbreak{}Delta}, \texttt{fodor\_\allowbreak{}omega\allowbreak{}One}, \texttt{pfa\_\allowbreak{}regular\_\allowbreak{}card\_\allowbreak{}le\_\allowbreak{}weight\_\allowbreak{}pow\_\allowbreak{}omega}, \texttt{pfa\_\allowbreak{}compact\_\allowbreak{}t2\_\allowbreak{}countably\allowbreak{}Tight\_\allowbreak{}weight\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum\_\allowbreak{}card\allowbreak{}At\allowbreak{}Most\allowbreak{}Continuum} \\[2pt]
+
+Fifteen CTM forcing models (Models~1--12) &
+\texttt{Forcing.\allowbreak{}Constructible.\allowbreak{}Diamond\allowbreak{}Stat}, \texttt{Forcing.\allowbreak{}Examples.\allowbreak{}\{Model\allowbreak{}Profiles, Suslin\allowbreak{}NSV\allowbreak{}Model, OCA\allowbreak{}Model, Laver\allowbreak{}Model, PFA\allowbreak{}Model\}} &
+\texttt{exists\_\allowbreak{}ctm\_\allowbreak{}diamond\allowbreak{}Stat}, \texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model6b\_\allowbreak{}st\_\allowbreak{}ma\_\allowbreak{}sigma\_\allowbreak{}centred\_\allowbreak{}nsv}, \texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model8\_\allowbreak{}oca\_\allowbreak{}aleph1\_\allowbreak{}ma\_\allowbreak{}aleph1}, \texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model11\_\allowbreak{}laver}, \texttt{exists\_\allowbreak{}ctm\_\allowbreak{}model12\_\allowbreak{}pfa\_\allowbreak{}of\_\allowbreak{}supercompact} \\
+\bottomrule
+\end{tabular}
+\end{table}

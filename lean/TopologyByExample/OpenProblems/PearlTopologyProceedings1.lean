@@ -6,6 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import TopologyByExample.Spaces.PseudoArc
+public import TopologyByExample.Spaces.SorgenfreyLine
+public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # Open Problems from Pearl (2003), *Problems from Topology Proceedings* (Part 1)

@@ -9,6 +9,13 @@ series build tooling (`build.py`) for the *Topology by Example* monographs.
   series (`status: series`, `volume: <N>` in `monograph.yaml`).
   - **Volume 1:** `01-separation-connectedness-covering/` —
     *Topology by Example 1: Separation, Connectedness, and Covering*.
+  - **Volume 2:** `02-compact-hausdorff/` —
+    *Topology by Example 2: Compact Hausdorff Spaces*.
+- `monographs/companions/<slug>/` — standalone companion monographs
+  (`status: companion`, no `volume` field) providing shared mathematical
+  foundations for the series.
+  - **Companion Work:** `companions/set-theory-by-example/` —
+    *Set Theory by Example*.
 - `monographs/wip/<slug>/` — unnumbered work-in-progress monographs
   (`status: wip`, no `volume` field). WIP monographs are still versioned and
   dated, but are expected to be split, merged, or deprecated as work evolves

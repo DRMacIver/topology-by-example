@@ -5,7 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.Ellentuck
+
 public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Spaces.BoxRealPower
+public import TopologyByExample.Theorems.CantorBendixsonRank
+public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.NovakSpace

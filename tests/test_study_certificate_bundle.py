@@ -207,6 +207,35 @@ def test_unknown_manifest_fields_cannot_silently_evade_proof_identity(tmp_path):
         module.proof_interface(manifest)
 
 
+def test_shared_theory_is_bound_to_proof_identity(tmp_path):
+    _, manifest, _ = _fake_bundle(tmp_path)
+    shared = {"module": "Synthetic.SharedTheory", "source_sha256": "a" * 64}
+    manifest["shared_theory"] = shared
+    assert module.proof_interface(manifest)["shared_theory"] == shared
+    manifest["shared_theory"] = dict(shared, source_sha256="invalid")
+    with pytest.raises(ValueError, match="shared study theory"):
+        module.proof_interface(manifest)
+
+
+@pytest.mark.integration
+def test_shared_theory_retains_ambient_hypotheses():
+    inventory = {"properties": ["t0"],
+                 "rows": [{"pattern": "1", "verified_witnesses": ["one-point-space"]}]}
+    content = load_content()
+    sources, manifest = module.generate(content, ["t0"], inventory, ambient=["compact"],
+                                       shared_theory_module="Synthetic.SharedTheory")
+    source = sources["CandidateCoverage.lean"]
+    assert "Synthetic.SharedTheory.satisfies0 X" in source
+    assert "theorem rule0" not in source
+    assert "h_amb_0 : CompactSpace X" in source
+    assert "h_amb : CompactSpace X" in source
+    assert module.proof_interface(manifest)["ambient"] == ["compact"]
+    shared = module.render_shared_theory(content, "Synthetic.SharedTheory")
+    assert manifest["shared_theory"]["source_sha256"] == hashlib.sha256(shared.encode()).hexdigest()
+    assert "theorem satisfies0" in shared
+    assert "h_amb" not in shared
+
+
 def test_concurrent_dependency_change_prevents_attestation(tmp_path, monkeypatch):
     from types import SimpleNamespace
     sources, manifest, out = _fake_bundle(tmp_path)

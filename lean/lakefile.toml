@@ -4,6 +4,9 @@ defaultTargets = ["TopologyByExample"]
 # `lake lint` runs Batteries' environment linters (docBlame, simpNF, ...), which Mathlib's CI
 # runs separately from the syntax linters `lake build` applies.
 lintDriver = "batteries/runLinter"
+# Lake parallelizes independent modules. Synchronous proof elaboration avoids
+# nested scheduling overhead during builds; the editor keeps asynchronous proofs.
+moreLeanArgs = ["-DElab.async=false"]
 
 # Options recommended for Mathlib-downstream projects, plus Mathlib's standard
 # linter set (as `weak.` options, so they apply under `lake build` and in the

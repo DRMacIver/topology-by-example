@@ -85,6 +85,19 @@
   {% endfor %}
   </ul>
   {% endif %}
+  {% if site.companion_monographs %}
+  <h3 id="companion-monographs-h">Companion works</h3>
+  <p>Standalone monographs providing shared mathematical foundations—such as set-theoretic forcing and independence—that underpin the numbered volumes.</p>
+  <ul class="study-cards">
+  {% for mono in site.companion_monographs %}
+    <li class="study-card" id="monograph-{{ mono.id }}">
+      {% if mono.page_href %}<a class="card-link" href="{{ root }}{{ mono.page_href }}">{{ mono.full_title }}</a>{% elif mono.pdf_href %}<a class="card-link" href="{{ root }}{{ mono.pdf_href }}">{{ mono.full_title }} (PDF)</a>{% else %}<strong>{{ mono.full_title }}</strong>{% endif %}
+      <p class="study-props">Version {{ mono.version }} · {{ mono.date }}{% if mono.subtitle %} · {{ mono.subtitle }}{% endif %}{% if mono.pdf_href and mono.page_href %} · <a href="{{ root }}{{ mono.pdf_href }}">PDF</a>{% endif %}</p>
+      {% if mono.slice and mono.slice in site.c.slices %}<p class="study-count">{{ m.study_line(mono.slice) }}</p>{% elif mono.summary %}<p class="study-count">{{ mono.summary }}</p>{% endif %}
+    </li>
+  {% endfor %}
+  </ul>
+  {% endif %}
   {% if site.wip_monographs %}
   <h3 id="wip-monographs-h">Work-in-progress monographs</h3>
   <p>Unnumbered drafts under active restructuring; these may be split, merged, or retired rather than graduating directly into numbered volumes.</p>

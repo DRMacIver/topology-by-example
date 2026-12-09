@@ -417,7 +417,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
     """Reconstruct witnesses across parallel, recipe-clustered shard modules.
 
     ``WitnessCore.lean`` holds the shared study definitions, deduplicated propositional
-    schemas, and theorem templates; ``WitnessSharedNN.lean`` holds base-space facts
+    schemas, and theorem templates; ``WitnessSharedNN.lean`` holds intermediate facts
     shared across multiple witness shards; ``WitnessShardNN.lean`` holds each clustered
     bucket's witness proofs with minimal per-shard imports; ``AllWitnessRows.lean``
     proves the cardinality lower bound while keeping shard imports private.
@@ -432,10 +432,8 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
         _, pattern, _, _, _ = item
         buckets.setdefault(pattern_to_shard[pattern], []).append(item)
 
-    # Identify leaf base-space facts needed by >= 2 shards so each is proved once in WitnessSharedNN.
-    leaf_base_sids = {
-        sid for sid, sp in content.spaces.items() if not sp.args
-    }
+    # Share intermediate facts as well as base-space facts. A compound used by
+    # several witnesses should not have its property derivations rebuilt in each shard.
     fact_shard_count: dict[tuple[str, str], int] = {}
     for shard_idx, items in buckets.items():
         seen_in_shard: set[tuple[str, str]] = set()
@@ -455,8 +453,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
                 for subj, p, _ in d.premises:
                     stack.append((subj, p))
         for key in seen_in_shard:
-            if key[0] in leaf_base_sids:
-                fact_shard_count[key] = fact_shard_count.get(key, 0) + 1
+            fact_shard_count[key] = fact_shard_count.get(key, 0) + 1
 
     shared_facts_by_sid: dict[str, list[str]] = {}
     for (sid, pid), cnt in sorted(fact_shard_count.items()):
@@ -498,7 +495,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
                 if line.startswith("theorem ")
             ]
             shared_body = (
-                f"/-!\nGenerated shared base-space witness facts (shard {s_idx:02d}).\n\n"
+                f"/-!\nGenerated shared intermediate witness facts (shard {s_idx:02d}).\n\n"
                 "The generator was written by Codex (OpenAI's AI model), Gemini (Google's AI model) and\n"
                 "Claude (Anthropic's AI model) working under the direction of David R. MacIver, who reviews it\n"
                 "and is responsible for it.\n"
@@ -533,7 +530,8 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
                     ImportSpec("public import" if m in s_public_mods else "import", m)
                     for m in dict.fromkeys(s_mods)
                 ),
-                scoped_heartbeats(shared_body, skip_term_theorems=True),
+                scoped_heartbeats("\n".join(line.rstrip() for line in shared_body.splitlines()) + "\n",
+                                  skip_term_theorems=True),
             )
 
     shard_parts: dict[str, SourceParts] = {}

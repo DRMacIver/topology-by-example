@@ -192,9 +192,10 @@ def test_front_page_lists(built, content):
     html = (built.out / "index.html").read_text(encoding="utf-8")
     assert built.site.front_studies == PUBLISHED_MONOS
     assert re.findall(r'<li class="study-card" id="monograph-([a-z0-9-]+)"', html) == [
-        "01-separation-connectedness-covering", "cardinal-invariants", "compact-hausdorff",
-        "homeomorphism-groups", "non-hausdorff-domain-theory", "other-properties",
-        "polish-spaces", "set-theory-by-example",
+        "01-separation-connectedness-covering", "02-compact-hausdorff",
+        "set-theory-by-example",
+        "cardinal-invariants", "homeomorphism-groups", "non-hausdorff-domain-theory",
+        "other-properties", "polish-spaces",
     ]
     monos_html = (built.out / "monographs/index.html").read_text(encoding="utf-8")
     assert 'id="monograph-cardinal-invariants"' in monos_html
@@ -1093,14 +1094,16 @@ def test_study_page_order(built, content):
 
 @pytest.mark.integration
 def test_monograph_series_and_wip_pages(built):
-    """Monographs index separates numbered series volumes from work-in-progress monographs."""
+    """Monographs index separates numbered series volumes, companion works, and WIP monographs."""
     idx = (built.out / "monographs" / "index.html").read_text(encoding="utf-8")
-    assert "Series volumes" in idx and "Work-in-progress monographs" in idx
+    assert "Series volumes" in idx and "Companion works" in idx and "Work-in-progress monographs" in idx
     assert "Topology by Example 1: Separation, Connectedness, and Covering" in idx
-    assert "Compact Hausdorff" in idx
+    assert "Topology by Example 2: Compact Hausdorff Spaces" in idx
+    assert "Set Theory by Example" in idx
     assert "Topology by Example WIP: Other Properties" in idx
-    ch = (built.out / "monographs" / "compact-hausdorff.html").read_text(encoding="utf-8")
-    assert "work in progress" in ch
+    assert idx.index("Series volumes") < idx.index("Companion works") < idx.index("Work-in-progress monographs")
+    ch = (built.out / "monographs" / "02-compact-hausdorff.html").read_text(encoding="utf-8")
+    assert "work in progress" not in ch
     assert "Incomplete classification" in ch
     wip = (built.out / "monographs" / "other-properties.html").read_text(encoding="utf-8")
     assert "work in progress" in wip
