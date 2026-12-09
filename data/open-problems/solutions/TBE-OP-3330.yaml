@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3330
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3330.disproved
+notes: 'The question as printed in Open Problems in Topology II (2007), Ch. 35, Problem 13 (Charatonik–Illanes,
+  Question 4.7), asks whether every continuous self-map of a tree has as many periodic as non-wandering
+  points. As printed, it is answered negatively by a standard example: for the full tent map on [0, 1]
+  every periodic point is rational, so the periodic points form a countable set, while every point is
+  non-wandering, so the non-wandering set has cardinality of the continuum. The argument is our own; no
+  published source recording this answer to this question was found. The original paper (Charatonik and
+  Illanes, Mappings on dendrites, Topology Appl. 144 (2004)) was not read, so whether the printed question
+  omits a hypothesis of the original question is unknown. The example is classical. Not checked by a human.
+  Not claimed as new.'
