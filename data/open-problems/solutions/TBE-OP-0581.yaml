@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0581.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/160
 notes: 'Yes, in ZFC: there is a countably compact homogeneous Tychonoff space X such that X × X is not
   countably compact (Comfort, Open Problems in Topology, 1990, Question 1B.4(a)). Any Hausdorff countably
   compact topological group whose square is not countably compact is such a space (Tychonoff via its uniformity,

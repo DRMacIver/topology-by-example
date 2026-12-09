@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0051.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/160
 notes: 'Yes, in ZFC: there is a Hausdorff countably compact topological group G such that G × G is not
   countably compact (the case α = 2 of Comfort''s Question 1A.3, Open Problems in Topology, 1990). A.
   H. Tomita, "A van Douwen-like ZFC theorem for small powers of countably compact groups without non-trivial
