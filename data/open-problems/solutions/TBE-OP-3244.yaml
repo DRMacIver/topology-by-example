@@ -1,0 +1,23 @@
+problem_id: TBE-OP-3244
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3244.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/92
+notes: 'No: F. Lin, C. Liu, S. Lin and Ş. Cobzaş, "Free abelian paratopological groups over metric spaces",
+  Topology Appl. 183 (2015) 90-109, Example 6.12, answered Problem 7.4.3 of Arhangel''skii and Tkachenko
+  in the negative: the free Tychonoff paratopological group of a compact Hausdorff space need not be sigma-compact
+  (Tkachenko''s report, item 44). The 2015 paper was not read directly: it is known to us through M. Tkachenko''s
+  report (Questions Answers Gen. Topology 37 (2019) 47-64), which was read, and through a summary of its
+  text prepared by OpenAI Codex, according to which Example 6.12 uses an uncountable compact metrizable
+  space and the inverse copy of the space. The Lean witness and argument are our own and are not taken
+  from that paper: for an uncountable discrete D, the free Tychonoff paratopological group of the one-point
+  compactification aD is constructed (as the free group with the infimum of the completely regular paratopological
+  topologies making the generator map continuous; Tychonoff and with the generator map an embedding because
+  aD is zero-dimensional), and the continuous homomorphism onto the cone paratopological group on Z^(D)
+  (basic neighbourhoods y + {z >= 0, z = 0 on a finite set}) extending d -> e_d, oo -> 0 shows that every
+  bounded subset contains only finitely many inverses of generators. So the group is not sigma-bounded,
+  hence not sigma-compact. Not claimed as new.'
