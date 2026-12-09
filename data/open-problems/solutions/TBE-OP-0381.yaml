@@ -1,0 +1,28 @@
+problem_id: TBE-OP-0381
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0381.proved
+notes: 'Yes: there is, in ZFC, a screenable normal T1 space that is not collectionwise normal (F. D. Tall,
+  Question E1 in Open Problems in Topology, 1990). Z. Balogh, "A normal screenable nonparacompact space
+  in ZFC", Proc. Amer. Math. Soc. 126 (1998) 1835-1844, constructed a normal screenable space that is
+  not countably metacompact, and M. E. Rudin, "Collectionwise normality in screenable spaces", Proc. Amer.
+  Math. Soc. 87 (1983) 347-350, showed that a normal screenable non-paracompact space yields a normal
+  screenable space that is not collectionwise normal. The Lean proof formalizes Balogh''s construction
+  and a form of Rudin''s step. Balogh''s paper was not read: the construction and proof are formalized
+  from P. Nyikos''s exposition in his manuscripts "A screenable, σ-relatively discrete Dowker space" and
+  "Some screenable, σ-relatively discrete Dowker spaces" (2010, on the author''s web page), which keep
+  Balogh''s numbering and include the two corrections to Balogh''s paper noted there; J. Chaber''s zbMATH
+  review was also consulted. Departures from the exposition: countable elementary submodels are replaced
+  by explicit countable closure sets, the transfinite construction of Lemma 5.1 is replaced by Zorn''s
+  lemma, and traces of family requests also restrict the index set so that there are only continuum many
+  control pairs. Rudin''s paper was not obtained (only its zbMATH abstract was read), so the step is not
+  a transcription of her proof: from Nyikos''s one-sentence description of her technique (a discrete family
+  of copies of the space among isolated points), a construction was reconstructed with the help of an
+  OpenAI Codex run, then checked, simplified and formalized. It uses, from Balogh''s space, an increasing
+  open cover W_n such that open sets containing the complements of the W_n always have a common point,
+  rather than non-paracompactness alone. Tall''s question and Nyikos''s manuscripts were read directly.
+  Not claimed as new.'
