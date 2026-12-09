@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1491
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1491.disproved
+notes: 'No: no power S^τ of the Sorgenfrey line with τ > ω is homeomorphic to a topological group (Arhangel''skii-Tkachenko,
+  Open Problem 3.3.10). G. J. Ridderbos, "Group structures and rectifiability in powers of spaces", Bull. Pol. Acad.
+  Sci. Math. 55 (2007) 357-363, Theorem 2.3 and Corollary 2.4, proved that no power of the Sorgenfrey line is even
+  rectifiable. The Lean proof specialises Ridderbos''s coordinate-descent idea to groups: every power of S has the
+  countable chain condition (proved with a product of Gaussian probability measures instead of a Δ-system lemma),
+  so clopen sets and continuous maps into S depend on countably many coordinates; a group structure on S^I therefore
+  descends to S^A for a nonempty countable A, which is a first-countable Hausdorff topological group, hence metrizable
+  (Birkhoff-Kakutani), yet contains a copy of S. The proof excludes every nonempty power. The agent read Ridderbos
+  2007, pp. 357-361, directly; the book''s wording of the question was checked only through an OpenAI Codex literature
+  search. Not claimed as new.'

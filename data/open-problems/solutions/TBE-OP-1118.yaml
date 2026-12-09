@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1118
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1118.proved
+notes: 'Yes: every paratopological group that is Tychonoff and has a pseudocompact neighbourhood of the identity
+  is a topological group (Arhangel''skii-Tkachenko, Open Problem 2.4.5). The answer was published by M. Choban,
+  P. Kenderov and W. Moors, "Pseudo-compact semi-topological groups", Proc. 41st Spring Conf. Union Bulg. Math.
+  (2012), remark after Theorem 2, p. 58; the Lean proof localises E. Reznichenko''s argument for continuity of inversion
+  (arXiv:2106.01803, Theorems 1-2 and Proposition 1). In a completely regular pseudocompact space every sequence
+  of nonempty open sets has an accumulation point; a nested construction inside the pseudocompact neighbourhood
+  then gives, for each closed neighbourhood C of the identity, a nonempty open W with W⁻¹W ⊆ C, so inversion is
+  continuous at the identity and hence everywhere. The papers and the book''s question were checked only through
+  an OpenAI Codex literature search, not read directly by the agent that wrote the proof. Not claimed as new.'

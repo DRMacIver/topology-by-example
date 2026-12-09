@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2572
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2572.proved
+notes: 'Yes: an infinite set can carry two homeomorphic compact Hausdorff topologies that are T₁-complementary,
+  with join discrete and meet the cofinite topology (Watson, Open Problems in Topology (1990), p. 65, Problem 93).
+  This is Corollary 3.8 of D. Shakhmatov and M. Tkachenko, "A compact Hausdorff topology that is a T₁-complement
+  of itself", Fund. Math. 175 (2002) 163-173, whose example is the Alexandroff duplicate of ω* = βℕ minus ℕ. The
+  Lean proof uses the same space and the closed-set argument of the paper''s Lemma 2.3. The second topology is the
+  transport of the duplicate topology by a layer swap of the special form (p,0) ↦ (p,1), (p,1) ↦ (ψp,0); the bijection
+  ψ of ω* comes from two choices of distinct representatives over the 2^𝔠 requirements and a cardinal extension
+  of a partial bijection, in place of the paper''s transfinite matching recursion (Lemma 2.2). The paper and the
+  question were checked only through an OpenAI Codex literature search, not read directly by the agent that wrote
+  the proof. Not claimed as new.'
