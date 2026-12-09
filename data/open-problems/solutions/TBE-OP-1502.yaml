@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1502.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/112
 notes: 'No: there are a Lindelöf Hausdorff topological group G, a continuous surjective homomorphism f
   of G onto a metrizable group K and a subgroup M of K with f^{-1}(M) not Lindelöf (Arhangel''skii–Tkachenko
   2008, Open Problem 5.1.10). The example: G = B^lin(C₁) × K, f the second projection and M the subgroup
