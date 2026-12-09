@@ -218,13 +218,14 @@ def _make_fixture_catalogue(tmp_path: Path) -> tuple[Path, Path]:
 def test_real_catalogue_and_solutions_load():
     cat = load_open_problems_catalogue(DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH)
     assert cat.total == 4830
-    assert cat.solved_count == 3
-    assert cat.open_count == 4827
+    assert cat.solved_count == 7
+    assert cat.open_count == 4823
     assert "TBE-OP-0001" in cat.by_id
     assert len(cat.by_domain) == 10
     board = cat.contributor_leaderboard()
-    assert len(board) == 1
-    assert board[0].contributor == "deklanw" and board[0].solved == 3
+    assert len(board) == 2
+    assert board[0].contributor == "David R. MacIver" and board[0].solved == 4
+    assert board[1].contributor == "deklanw" and board[1].solved == 3
 
 
 def test_history_explains_automated_frontier_methods(tmp_path):

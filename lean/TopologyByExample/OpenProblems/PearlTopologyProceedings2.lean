@@ -1268,13 +1268,14 @@ def ArhangelskiiS23FirstCountableEmbedsCountablyCompactFirstCountable : Prop :=
 /-- Tightness-preserving embeddings into countably compact regular spaces
 [pearl-2003-topology-proceedings-problems, Arhangel'skii Survey, From §2.3, p. 125;
 Type A (ZFC)]. Can every regular `T₁` space `X` be embedded into a countably compact regular `T₁`
-space `Y` with `t(Y) = t(X)`? -/
+space `Y` with `t(Y) = t(X)`? Tightness is taken to be infinite, as usual for cardinal
+functions: the comparison is of `max (t Y) ℵ₀` with `max (t X) ℵ₀`. -/
 def ArhangelskiiS23RegularEmbedsCountablyCompactSameTightness : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     RegularSpace X → T1Space X →
     ∃ (Y : Type) (_ : TopologicalSpace Y) (e : X → Y),
       RegularSpace Y ∧ T1Space Y ∧ CountablyCompactSpace Y ∧
-      topTightness Y = topTightness X ∧ IsEmbedding e
+      max (topTightness Y) ℵ₀ = max (topTightness X) ℵ₀ ∧ IsEmbedding e
 
 /-- Cardinality of compact ccc countably tight spaces under `MA + ¬CH`
 [pearl-2003-topology-proceedings-problems, Arhangel'skii Survey, §3.2 Problem 1, p. 126;

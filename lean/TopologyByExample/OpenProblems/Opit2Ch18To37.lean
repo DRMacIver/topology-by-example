@@ -959,10 +959,13 @@ def VaughanScarboroughStoneUrysohnZfc : Prop :=
 /-- Tree-like continuum self-map hitting an indecomposable subcontinuum
 [pearl-2007-open-problems-ii, Ch. 30 (Bellamy), Conjecture 1, p. 259; Type A (ZFC)]. For every
 tree-like continuum `X` and continuous map `f : X → X`, must there exist an indecomposable
-subcontinuum `W ⊆ X` such that `f '' W ∩ W` is nonempty? -/
+subcontinuum `W ⊆ X` such that `f '' W ∩ W` is nonempty? A one-point continuum counts as
+indecomposable here (otherwise the arc refutes the conjecture), so the degenerate case is the
+fixed-point disjunct. -/
 def BellamyTreeLikeMapHitsIndecomposableSubcontinuum : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsTreeLikeContinuum X →
     ∀ f : X → X, Continuous f →
+      (∃ x : X, f x = x) ∨
       ∃ W : Set X, IsCompact W ∧ IsConnected W ∧ IsIndecomposableContinuum ↥W ∧
         (f '' W ∩ W).Nonempty
 

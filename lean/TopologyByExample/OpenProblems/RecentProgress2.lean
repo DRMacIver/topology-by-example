@@ -1290,17 +1290,17 @@ def HattoriOhtaSeparableMetricUniqueMidsetEmbedsInReal : Prop :=
     SeparableSpace X → MetrizableSpace X → HasUniqueMidsetProperty X →
     ∃ e : X → ℝ, IsEmbedding e
 
-/-- Tamano / Gruenhage (Section 3, p. 206): Is a regular `T₁` space having a cover by closed
-countably compact sets with a `σ`-discrete closed network for the cover necessarily a Nagami
-`Σ`-space (i.e., with a `σ`-locally finite closed network)? -/
+/-- Tamano / Gruenhage (Section 3, p. 206): Does every Nagami `Σ`-space (a regular `T₁` space
+with a cover by closed countably compact sets and a `σ`-locally finite closed network for the
+cover) have a cover by closed countably compact sets with a `σ`-discrete closed network for the
+cover? The converse holds because a discrete family is locally finite. -/
 def TamanoSigmaSpaceSigmaDiscreteClosedNetworkEquivalence : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
-    RegularSpace X → T1Space X →
-    (∃ (𝒞 : Set (Set X)) (ℱ : ℕ → Set (Set X)),
+    IsNagamiSigmaSpace X →
+    ∃ (𝒞 : Set (Set X)) (ℱ : ℕ → Set (Set X)),
       (⋃₀ 𝒞 = univ) ∧ (∀ C ∈ 𝒞, IsClosed C ∧ CountablyCompactSpace C) ∧
       (∀ n, (∀ F ∈ ℱ n, IsClosed F) ∧ IsDiscreteFamily (fun F : ℱ n => F.val)) ∧
-      ∀ C ∈ 𝒞, ∀ U : Set X, IsOpen U → C ⊆ U → ∃ n, ∃ F ∈ ℱ n, C ⊆ F ∧ F ⊆ U) →
-    IsNagamiSigmaSpace X
+      ∀ C ∈ 𝒞, ∀ U : Set X, IsOpen U → C ⊆ U → ∃ n, ∃ F ∈ ℱ n, C ⊆ F ∧ F ⊆ U
 
 /-- Gruenhage (Section 3, p. 206): If `X` is a Tychonoff space such that `C_p(X)` is a
 Lindelöf `Σ`-space and has `ω₁` as a caliber, must `X` be cosmic? -/
@@ -1748,10 +1748,10 @@ def PolTorunczykProductDimLtNIffUnstableIntersection : Prop :=
     (CoveringDimLe (n - 1) (X × Y) ↔ HasUnstableIntersection X Y n)
 
 /-- Dranishnikov / Pol--Toruńczyk (Section 5C, p. 403): For every compact metric space `X` and
-every decomposition `X = A ∪ B`, must `dim X ≤ dim(A × B) + 1`? -/
+every decomposition `X = A ∪ B` into nonempty sets, must `dim X ≤ dim(A × B) + 1`? -/
 def DranishnikovCompactUnionDimLeProductPlusOne : Prop :=
   ∀ (X : Type) [TopologicalSpace X] (A B : Set X) (n : ℕ),
-    CompactSpace X → MetrizableSpace X → A ∪ B = univ →
+    CompactSpace X → MetrizableSpace X → A ∪ B = univ → A.Nonempty → B.Nonempty →
     CoveringDimLe n (A × B) → CoveringDimLe (n + 1) X
 
 /-- Kulesza Conjecture / Pol--Toruńczyk (Section 6A, p. 403): For every nondecreasing

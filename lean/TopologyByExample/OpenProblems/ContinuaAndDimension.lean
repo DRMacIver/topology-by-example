@@ -593,12 +593,14 @@ def NormalUnionTwoZeroDimLargeIndTwo : Prop :=
 
 /-- Separable metric union `X = X₁ ∪ X₂` with `dim(X) > dim(X₁ × X₂) + 1`
 [pearl-2007-open-problems-ii, Ch. 57 (Chatyrko), Question 17, p. 631; Type A (ZFC)]. Does there
-exist a separable metrizable space `X = X₁ ∪ X₂` with `dim(X) > dim(X₁ × X₂) + 1`? -/
+exist a separable metrizable space `X = X₁ ∪ X₂`, with `X₁` and `X₂` nonempty, such that
+`dim(X) > dim(X₁ × X₂) + 1`? -/
 def SeparableMetricUnionDimGtProductPlusOne : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     SeparableSpace X ∧ MetrizableSpace X ∧
     ∃ (X₁ X₂ : Set X) (d : ℕ),
-      X₁ ∪ X₂ = univ ∧ CoveringDimLe d (↥X₁ × ↥X₂) ∧ ¬ CoveringDimLe (d + 1) X
+      X₁ ∪ X₂ = univ ∧ X₁.Nonempty ∧ X₂.Nonempty ∧ CoveringDimLe d (↥X₁ × ↥X₂) ∧
+        ¬ CoveringDimLe (d + 1) X
 
 /-- Oscillating power dimensions of a finite-dimensional metrizable space
 [pearl-2007-open-problems-ii, Ch. 67 (Kulesza–Levy–Matveev), Question 3, p. 728;

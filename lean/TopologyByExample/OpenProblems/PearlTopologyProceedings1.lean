@@ -3421,7 +3421,7 @@ topologies [pearl-2003-topology-proceedings-problems, New Classic Problems (Wats
 1(2), p. 103; Type A (ZFC)]. Do there exist an infinite set `X` and infinitely many pairwise
 `T₁`-complementary Hausdorff topologies on `X`? -/
 def PearlNewClassicWatsonInfT1ComplementaryT2 : Prop :=
-  ∃ (X : Type) (t : ℕ → TopologicalSpace X),
+  ∃ (X : Type) (t : ℕ → TopologicalSpace X), Infinite X ∧
     (∀ n, @T2Space X (t n)) ∧
     ∀ m n : ℕ, m ≠ n → t m ⊓ t n = ⊥ ∧
       ∀ U : Set X, (@IsOpen X (t m ⊔ t n) U ↔ U = ∅ ∨ Uᶜ.Finite)

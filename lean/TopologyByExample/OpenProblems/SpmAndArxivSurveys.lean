@@ -958,12 +958,13 @@ def SpmS1GammaTauImpliesS1TauTau : Prop :=
     SelectionS1 (gammaCovers ↥X) (tauCovers ↥X) →
     SelectionS1 (tauCovers ↥X) (tauCovers ↥X)
 
-/-- Whether `S_fin(T, Ω)` implies `S_fin(Γ, Ω)` for sets of reals
-[spm-bulletin-04, Problem 4.2]. -/
+/-- Whether `S_fin(Γ, Ω)` implies `S_fin(T, Ω)` for sets of reals
+[spm-bulletin-04, Problem 4.2]. (The converse is immediate, since every `γ`-cover is a
+`τ`-cover.) -/
 def SpmSfinTauOmegaImpliesSfinGammaOmega : Prop :=
   ∀ X : Set ℝ,
-    SelectionSfin (tauCovers ↥X) (omegaCovers ↥X) →
-    SelectionSfin (gammaCovers ↥X) (omegaCovers ↥X)
+    SelectionSfin (gammaCovers ↥X) (omegaCovers ↥X) →
+    SelectionSfin (tauCovers ↥X) (omegaCovers ↥X)
 
 /-- Under CH, whether `Split(Λ, Λ)` for subsets of `ℝ` is closed under finite unions
 [spm-bulletin-13, Unsolved Issue 9]. -/
@@ -2160,15 +2161,19 @@ def TsabanFinitePowersSplitOmegaTau : Prop :=
     SplitCovers (omegaCovers ↥X) (tauCovers ↥X) →
     ∀ k : ℕ, SplitCovers (omegaCovers (Fin k → ↥X)) (tauCovers (Fin k → ↥X))
 
-/-- Whether satisfying the ultrafilter selection property `δ_p` for every free ultrafilter
-`p` implies `γ_p` for every free ultrafilter `p` (for `X ⊆ ℝ`)
-[tsaban-2003-selection-milestone, Problem 12.2]. -/
+/-- Whether satisfying the ultrafilter property `δ_p` for every free ultrafilter `p` implies
+`γ_p` for every free ultrafilter `p` (for `X ⊆ ℝ`) [tsaban-2003-selection-milestone, Problem
+12.2]. Here `X` satisfies `δ_p` if for every open `ω`-cover `𝒰` of `X`, `X` belongs to the
+closure of `𝒰` under `p`-limits, the `p`-limit of a sequence `(V n)` being the set of points `x`
+with `{n | x ∈ V n} ∈ p`; and `X` satisfies `γ_p` if every open `ω`-cover of `X` contains a
+sequence `(U n)` with `{n | x ∈ U n} ∈ p` for every `x`. -/
 def TsabanForAllPDeltaPImpliesGammaP : Prop :=
   ∀ X : Set ℝ,
     (∀ p : Ultrafilter ℕ, IsFreeUltrafilter p →
-      ∀ 𝒰 : ℕ → Set (Set ↥X), (∀ n, 𝒰 n ∈ omegaCovers ↥X) →
-        ∃ U : ℕ → Set ↥X, (∀ n, U n ∈ 𝒰 n) ∧
-          ∀ F : Finset ↥X, {n : ℕ | (F : Set ↥X) ⊆ U n} ∈ (p : Filter ℕ)) →
+      ∀ 𝒰 : Set (Set ↥X), 𝒰 ∈ omegaCovers ↥X →
+        ∀ 𝒱 : Set (Set ↥X), 𝒰 ⊆ 𝒱 →
+          (∀ V : ℕ → Set ↥X, (∀ n, V n ∈ 𝒱) → {x | {n : ℕ | x ∈ V n} ∈ (p : Filter ℕ)} ∈ 𝒱) →
+          univ ∈ 𝒱) →
     ∀ p : Ultrafilter ℕ, IsFreeUltrafilter p →
       ∀ 𝒰 : Set (Set ↥X), 𝒰 ∈ omegaCovers ↥X →
         ∃ U : ℕ → Set ↥X, (∀ n, U n ∈ 𝒰) ∧

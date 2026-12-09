@@ -811,7 +811,7 @@ def WatsonLatticeComplementsCardinalitySpectrum : Prop :=
 consistent that every Hausdorff space homeomorphic to a `T₁`-complement of itself has cardinality at
 least `𝔠⁺`? -/
 def WatsonSelfT1ComplementHausdorffCardAboveContinuum : Prop :=
-  ∀ (X : Type) (t t' : TopologicalSpace X),
+  ∀ (X : Type) (t t' : TopologicalSpace X), Infinite X →
     @T2Space X t → @T1Space X t' →
     Nonempty (@Homeomorph X X t t') →
     @DiscreteTopology X (t ⊓ t') →

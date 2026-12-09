@@ -486,12 +486,14 @@ def RandomModelInvariantsImplyUnitIntervalBorelLifting : Prop :=
 /-- Bounded Borel-class lifting of `[0, 1]` (A. H. Stone / Fremlin)
 [monk-1989-handbook-boolean-algebras-vol1, Ch. 22 (Fremlin), §4.8(c)(iv), pp. 935–936;
 Type C (Consistency)]. Is it consistent with ZFC that `([0, 1], Borel, μ)` admits a Borel
-lifting whose range is contained in a single countable Borel level `Σ⁰_α` (`α < ω₁`)? -/
+lifting whose range is contained in a single countable Borel level `Σ⁰_α` (`α < ω₁`)? The levels
+are indexed by a countable well-order `ι`: `L i` consists of the open sets and the countable
+unions of complements of members of earlier levels. -/
 def BoundedBorelClassLiftingUnitIntervalConsistent : Prop :=
   ∃ (ι : Type) (_ : LinearOrder ι) (_ : WellFoundedLT ι), #ι ≤ ℵ₀ ∧
     ∃ (L : ι → Set (Set ℝ)),
-      (∀ i, ∀ U : Set ℝ, IsOpen U → U ∈ L i) ∧
-      (∀ i, ∀ A ∈ L i, ∃ f : ℕ → Set ℝ, (∀ k, ∃ j < i, (f k)ᶜ ∈ L j) ∧ A = ⋃ k, f k) ∧
+      (∀ i, ∀ A : Set ℝ, A ∈ L i ↔
+        IsOpen A ∨ ∃ f : ℕ → Set ℝ, (∀ k, ∃ j < i, (f k)ᶜ ∈ L j) ∧ A = ⋃ k, f k) ∧
       ∃ i₀ : ι, ∃ θ : Set ℝ → Set ℝ,
         (∀ A : Set ℝ, IsBorelSet A → θ A ∈ L i₀ ∧
           IsLebesgueNullReal (symmDiff (θ A ∩ Icc 0 1) (A ∩ Icc 0 1))) ∧

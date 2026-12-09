@@ -388,12 +388,15 @@ abbrev IsCellularTPointUltrafilter (U : Ultrafilter ℕ) : Prop :=
     ∀ E : ℕ → Set (ℕ × ℕ), (∀ n, IsFinitaryEntourage (E n) ∧ IsCellularEntourage (E n)) →
       Monotone E → ∃ A ∈ U, ∀ n, IsEDiscreteNat (E n) A
 
-/-- A free ultrafilter `U` on `ℕ` is an *`OK_𝔠`-point* (Kunen). -/
+/-- A free ultrafilter `U` on `ℕ` is an *`OK_𝔠`-point* (Kunen): for every sequence `(A n)` of
+members of `U` there are `𝔠` members `V i` of `U` such that, for every `n ≥ 1`, the intersection
+of any `n` distinct `V i` is almost contained in `A n`. -/
 abbrev IsOKContinuumPoint (U : Ultrafilter ℕ) : Prop :=
   SetTheory.IsFreeUltrafilter U ∧
     ∀ A : ℕ → Set ℕ, (∀ n, A n ∈ U) →
       ∃ (ι : Type) (V : ι → Set ℕ), #ι = Cardinal.continuum.{0} ∧ (∀ i, V i ∈ U) ∧
-        ∀ (n : ℕ) (f : Fin n → ι), Injective f → ((⋂ j : Fin n, V (f j)) \ A n).Finite
+        ∀ (n : ℕ), 1 ≤ n → ∀ f : Fin n → ι, Injective f →
+          ((⋂ j : Fin n, V (f j)) \ A n).Finite
 
 /-- A free ultrafilter `U` on `ℕ` is *discrete* if every injection `ℕ → ℝ` maps some member of
 `U` onto a discrete subspace of `ℝ`. -/
