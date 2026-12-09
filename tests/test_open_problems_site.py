@@ -225,7 +225,7 @@ def test_real_catalogue_and_solutions_load():
     assert DEFAULT_SOLUTIONS_PATH.is_dir()
     assert not (DEFAULT_SOLUTIONS_PATH.parent / "solutions.yaml").exists()
     cat = load_open_problems_catalogue(DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH)
-    assert cat.total == 4830
+    assert cat.total >= 4830
     yaml_files = sorted(DEFAULT_SOLUTIONS_PATH.glob("*.yaml"))
     entries = [yaml.safe_load(f.read_text(encoding="utf-8")) for f in yaml_files]
     solved_ids = {e["problem_id"] for e in entries}

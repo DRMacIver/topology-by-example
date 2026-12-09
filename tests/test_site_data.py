@@ -224,17 +224,17 @@ def test_front_page_lists(built, content):
             assert "Incomplete classification" in block
         elif sid == HOMEO_GROUPS_STUDY:
             assert "57 combinations have examples in ZFC" in block
-            assert "5449 candidates remain unresolved" in block
+            assert "5044 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == DOMAIN_THEORY_STUDY:
             assert "1117 combinations have examples in ZFC" in block
             assert "0 further combinations have conditional examples" in block
-            assert "780 candidates remain unresolved" in block
+            assert "755 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         else:
             assert "3073 combinations have examples in ZFC" in block
             assert "51 further combinations have conditional examples" in block
-            assert "2109 candidates remain unresolved" in block
+            assert "2106 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         assert sorted(occ) == sorted(w['pattern'] for w in s.sparse.manifest['witnesses'])
         assert 'class="decide' in page and "decide-data" in page
@@ -327,8 +327,8 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
         'n', 'candidates', 'occurring', 'conditional_only', 'without_checked_resolution',
         'coverage_verified', 'incomplete',
     )} == {
-        'n': 26, 'candidates': 5233, 'occurring': 3073, 'conditional_only': 51,
-        'without_checked_resolution': 2109, 'coverage_verified': True, 'incomplete': True,
+        'n': 26, 'candidates': 5230, 'occurring': 3073, 'conditional_only': 51,
+        'without_checked_resolution': 2106, 'coverage_verified': True, 'incomplete': True,
     }
 
 

@@ -3,28 +3,28 @@
   "generated": "2026-12-08",
   "project": "Topology by Example",
   "description": "Exhaustively mined, audited, deduplicated, and ranked catalogue of 4874 open problems in pure topology and project-frontier conjectures, each paired with a Lean 4 formalization in TopologyByExample.OpenProblems.* and verified bibliographic provenance.",
-  "total_problems": 4830,
+  "total_problems": 4901,
   "total_modules": 33,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 94,
-      "A": 857,
-      "B": 3557,
-      "C": 369
+      "A": 860,
+      "B": 3590,
+      "C": 357
     },
     "by_logical_type": {
-      "Type A (ZFC)": 4341,
-      "Type C (Consistency)": 403,
+      "Type C (Consistency)": 417,
+      "Type A (ZFC)": 4351,
       "Type B (Conditional)": 133
     },
     "by_provenance": {
       "literature": 4762,
-      "literature-and-frontier": 76,
-      "frontier-mined": 36
+      "literature-and-frontier": 77,
+      "frontier-mined": 62
     },
     "by_wave": {
-      "Core": 743,
+      "Core": 770,
       "Wave 4 (Recent Progress/EGT/HSTT)": 626,
       "Wave 3 (Monographs)": 1013,
       "Wave 1 (OPIT I & II)": 1142,
@@ -33,39 +33,39 @@
     "by_domain": {
       "set-theoretic-topology": {
         "label": "Set-Theoretic Topology",
-        "count": 511
+        "count": 524
       },
-      "beta-nat-ultrafilters": {
-        "label": "βℕ, ℕ*, Ultrafilters & MAD Families",
-        "count": 170
-      },
-      "selection-principles-reals": {
-        "label": "Selection Principles & Special Sets of Reals",
-        "count": 284
-      },
-      "compacta-homogeneity": {
-        "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
-        "count": 386
-      },
-      "general-ordered-topology": {
-        "label": "General, Ordered & Generalized Metric Spaces",
-        "count": 661
+      "continua-dimension": {
+        "label": "Continua, Hyperspaces & Dimension Theory",
+        "count": 1016
       },
       "cp-theory-function-spaces": {
         "label": "C_p-Theory & Function Spaces",
         "count": 692
       },
+      "beta-nat-ultrafilters": {
+        "label": "βℕ, ℕ*, Ultrafilters & MAD Families",
+        "count": 170
+      },
       "topological-groups": {
         "label": "Topological Groups & Topological Algebra",
-        "count": 990
-      },
-      "continua-dimension": {
-        "label": "Continua, Hyperspaces & Dimension Theory",
-        "count": 1002
+        "count": 1004
       },
       "cardinal-invariants-partitions": {
         "label": "Cardinal Invariants, Scattered Spaces & Partitions",
         "count": 145
+      },
+      "selection-principles-reals": {
+        "label": "Selection Principles & Special Sets of Reals",
+        "count": 284
+      },
+      "general-ordered-topology": {
+        "label": "General, Ordered & Generalized Metric Spaces",
+        "count": 682
+      },
+      "compacta-homogeneity": {
+        "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+        "count": 348
       },
       "frontier-mined": {
         "label": "Project Frontier & Dataset-Mined Conjectures",
@@ -78,120 +78,130 @@
         "lean_module": "TopologyByExample.OpenProblems.SetTheoreticFlagship",
         "count": 74
       },
-      "BetaNatAndUltrafilters": {
+      "ContinuaAndDimension": {
         "wave": "Core",
-        "lean_module": "TopologyByExample.OpenProblems.BetaNatAndUltrafilters",
-        "count": 69
-      },
-      "SelectionAndReals": {
-        "wave": "Core",
-        "lean_module": "TopologyByExample.OpenProblems.SelectionAndReals",
-        "count": 69
-      },
-      "CompactaAndHomogeneity": {
-        "wave": "Core",
-        "lean_module": "TopologyByExample.OpenProblems.CompactaAndHomogeneity",
-        "count": 62
-      },
-      "GeneralAndOrdered": {
-        "wave": "Core",
-        "lean_module": "TopologyByExample.OpenProblems.GeneralAndOrdered",
-        "count": 70
+        "lean_module": "TopologyByExample.OpenProblems.ContinuaAndDimension",
+        "count": 71
       },
       "CpTheoryAndFunctionSpaces": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces",
         "count": 79
       },
+      "FrontierMined": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+        "count": 146
+      },
+      "BetaNatAndUltrafilters": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.BetaNatAndUltrafilters",
+        "count": 69
+      },
       "TopologicalGroups": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.TopologicalGroups",
         "count": 73
-      },
-      "ContinuaAndDimension": {
-        "wave": "Core",
-        "lean_module": "TopologyByExample.OpenProblems.ContinuaAndDimension",
-        "count": 71
       },
       "CardinalInvariantsAndPartitions": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions",
         "count": 57
       },
-      "FrontierMined": {
+      "EncyclopediaAndHandbook": {
+        "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+        "lean_module": "TopologyByExample.OpenProblems.EncyclopediaAndHandbook",
+        "count": 147
+      },
+      "PorterWoodsMonkSetTheory": {
+        "wave": "Wave 3 (Monographs)",
+        "lean_module": "TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory",
+        "count": 129
+      },
+      "GeneralAndOrdered": {
         "wave": "Core",
-        "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
-        "count": 122
-      },
-      "Opit1SetTheoretic": {
-        "wave": "Wave 1 (OPIT I & II)",
-        "lean_module": "TopologyByExample.OpenProblems.Opit1SetTheoretic",
-        "count": 157
-      },
-      "Opit1GeneralContinuaAlgCp": {
-        "wave": "Wave 1 (OPIT I & II)",
-        "lean_module": "TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp",
-        "count": 120
-      },
-      "Opit1MobiOrderedCpMauldin": {
-        "wave": "Wave 1 (OPIT I & II)",
-        "lean_module": "TopologyByExample.OpenProblems.Opit1MobiOrderedCpMauldin",
-        "count": 85
-      },
-      "Opit2Ch01To17": {
-        "wave": "Wave 1 (OPIT I & II)",
-        "lean_module": "TopologyByExample.OpenProblems.Opit2Ch01To17",
-        "count": 179
-      },
-      "Opit2Ch18To37": {
-        "wave": "Wave 1 (OPIT I & II)",
-        "lean_module": "TopologyByExample.OpenProblems.Opit2Ch18To37",
-        "count": 255
+        "lean_module": "TopologyByExample.OpenProblems.GeneralAndOrdered",
+        "count": 70
       },
       "Opit2Ch38To55": {
         "wave": "Wave 1 (OPIT I & II)",
         "lean_module": "TopologyByExample.OpenProblems.Opit2Ch38To55",
         "count": 159
       },
-      "Opit2Ch57To70": {
+      "Opit1SetTheoretic": {
         "wave": "Wave 1 (OPIT I & II)",
-        "lean_module": "TopologyByExample.OpenProblems.Opit2Ch57To70",
-        "count": 187
+        "lean_module": "TopologyByExample.OpenProblems.Opit1SetTheoretic",
+        "count": 157
+      },
+      "RecentProgress2": {
+        "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+        "lean_module": "TopologyByExample.OpenProblems.RecentProgress2",
+        "count": 177
+      },
+      "Opit1MobiOrderedCpMauldin": {
+        "wave": "Wave 1 (OPIT I & II)",
+        "lean_module": "TopologyByExample.OpenProblems.Opit1MobiOrderedCpMauldin",
+        "count": 85
+      },
+      "SelectionAndReals": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.SelectionAndReals",
+        "count": 69
       },
       "PearlTopologyProceedings1": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.PearlTopologyProceedings1",
         "count": 300
       },
-      "PearlTopologyProceedings2": {
-        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
-        "lean_module": "TopologyByExample.OpenProblems.PearlTopologyProceedings2",
-        "count": 253
+      "Opit2Ch18To37": {
+        "wave": "Wave 1 (OPIT I & II)",
+        "lean_module": "TopologyByExample.OpenProblems.Opit2Ch18To37",
+        "count": 255
       },
-      "QagtPartQ1": {
-        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
-        "lean_module": "TopologyByExample.OpenProblems.QagtPartQ1",
-        "count": 181
+      "RecentProgress3Part2": {
+        "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+        "lean_module": "TopologyByExample.OpenProblems.RecentProgress3Part2",
+        "count": 169
       },
-      "QagtPartQ2": {
-        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
-        "lean_module": "TopologyByExample.OpenProblems.QagtPartQ2",
-        "count": 230
+      "CompactaAndHomogeneity": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.CompactaAndHomogeneity",
+        "count": 62
       },
-      "QagtPartQ3": {
-        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
-        "lean_module": "TopologyByExample.OpenProblems.QagtPartQ3",
-        "count": 224
+      "ArhangelskiiTkachenkoGroups2": {
+        "wave": "Wave 3 (Monographs)",
+        "lean_module": "TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2",
+        "count": 210
+      },
+      "Opit1GeneralContinuaAlgCp": {
+        "wave": "Wave 1 (OPIT I & II)",
+        "lean_module": "TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp",
+        "count": 120
+      },
+      "RecentProgress3Part1": {
+        "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+        "lean_module": "TopologyByExample.OpenProblems.RecentProgress3Part1",
+        "count": 133
+      },
+      "HoustonAndNadlerContinua": {
+        "wave": "Wave 3 (Monographs)",
+        "lean_module": "TopologyByExample.OpenProblems.HoustonAndNadlerContinua",
+        "count": 149
       },
       "SpmAndArxivSurveys": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SpmAndArxivSurveys",
         "count": 162
       },
-      "HoustonAndNadlerContinua": {
-        "wave": "Wave 3 (Monographs)",
-        "lean_module": "TopologyByExample.OpenProblems.HoustonAndNadlerContinua",
-        "count": 149
+      "Opit2Ch01To17": {
+        "wave": "Wave 1 (OPIT I & II)",
+        "lean_module": "TopologyByExample.OpenProblems.Opit2Ch01To17",
+        "count": 179
+      },
+      "PearlTopologyProceedings2": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.PearlTopologyProceedings2",
+        "count": 253
       },
       "TkachukCpOpenProblems": {
         "wave": "Wave 3 (Monographs)",
@@ -208,46 +218,26 @@
         "lean_module": "TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1",
         "count": 203
       },
-      "ArhangelskiiTkachenkoGroups2": {
-        "wave": "Wave 3 (Monographs)",
-        "lean_module": "TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2",
-        "count": 210
+      "QagtPartQ3": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.QagtPartQ3",
+        "count": 224
       },
-      "PorterWoodsMonkSetTheory": {
-        "wave": "Wave 3 (Monographs)",
-        "lean_module": "TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory",
-        "count": 129
+      "QagtPartQ1": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.QagtPartQ1",
+        "count": 181
       },
-      "RecentProgress2": {
-        "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
-        "lean_module": "TopologyByExample.OpenProblems.RecentProgress2",
-        "count": 177
+      "QagtPartQ2": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.QagtPartQ2",
+        "count": 230
       },
-      "RecentProgress3Part1": {
-        "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
-        "lean_module": "TopologyByExample.OpenProblems.RecentProgress3Part1",
-        "count": 133
-      },
-      "RecentProgress3Part2": {
-        "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
-        "lean_module": "TopologyByExample.OpenProblems.RecentProgress3Part2",
-        "count": 169
-      },
-      "EncyclopediaAndHandbook": {
-        "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
-        "lean_module": "TopologyByExample.OpenProblems.EncyclopediaAndHandbook",
-        "count": 147
+      "Opit2Ch57To70": {
+        "wave": "Wave 1 (OPIT I & II)",
+        "lean_module": "TopologyByExample.OpenProblems.Opit2Ch57To70",
+        "count": 187
       }
-    },
-    "unique_sources_cited": 121,
-    "registered_sources_total": 187,
-    "coverage_ledger_by_status": {
-      "mined-cited": 121,
-      "classic-no-problem-list": 11,
-      "resolution-paper": 12,
-      "unocrd-scan-or-epub": 7,
-      "mined-out-of-scope": 10,
-      "mined-zero-new-in-scope": 26
     }
   },
   "coverage_ledger": [
@@ -137953,6 +137943,1930 @@
       "status_notes": "Proved normal in ZFC in this repository (PR #1, 2026-12-03) via Fodor’s pressing-down lemma on closures in the countable power of the one-point compactification.",
       "rank": 4830,
       "id": "TBE-OP-4877"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.FranklinRajagopalanCompletelyNormal",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 782,
+      "wave": "Core",
+      "title": "Complete normality of the Franklin–Rajagopalan space",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Is the Franklin–Rajagopalan space completely normal in ZFC?",
+      "standing_assumptions": [
+        "Franklin–Rajagopalan space constructed from a minimal tower of length t"
+      ],
+      "origin_authors": [
+        "E. K. van Douwen",
+        "P. J. Nyikos"
+      ],
+      "source_id": "handbook-set-theoretic-topology",
+      "locator": "Ch. 3 (van Douwen), Example 7.1, pp. 133–134; content/problems/franklin-rajagopalan-complete-normality.md",
+      "axioms_or_forcing_note": "Not completely normal under CH, t = c, or OCA (Nyikos–Soukup–Veličković 1995); consistency of complete normality for a minimal-tower space remains open.",
+      "status_notes": "Recorded in content/problems/franklin-rajagopalan-complete-normality.md; Lean proves complete normality implies 2^t <= c.",
+      "rank": 4831,
+      "id": "TBE-OP-4878"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.FranklinRajagopalanInitialCompletelyNormal",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 790,
+      "wave": "Core",
+      "title": "Complete normality of the initial part of the Franklin–Rajagopalan space",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "Is the initial part (first omega_1 levels plus N) of the Franklin–Rajagopalan space completely normal in ZFC?",
+      "standing_assumptions": [
+        "Initial omega_1-subspace (gamma N-space) of the Franklin–Rajagopalan space"
+      ],
+      "origin_authors": [
+        "P. J. Nyikos",
+        "L. Soukup",
+        "B. Veličković"
+      ],
+      "source_id": "nyikos-soukup-velickovic-1995",
+      "locator": "Theorem 0.6 & 1.1; content/problems/franklin-rajagopalan-complete-normality.md",
+      "axioms_or_forcing_note": "Fails under CH or OCA; some gamma N-spaces are completely normal in a model of MA + c >= aleph_2, while the specific tower subspace status in ZFC is open.",
+      "status_notes": "Recorded in content/problems/franklin-rajagopalan-complete-normality.md; coincides with FranklinRajagopalanCompletelyNormal when t = aleph_1.",
+      "rank": 4832,
+      "id": "TBE-OP-4879"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.RealBoxProductFullyNormal",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 797,
+      "wave": "Core",
+      "title": "Full normality of the countable box product of the real line",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "Is the countable box product of copies of the real line fully normal in ZFC?",
+      "standing_assumptions": [
+        "Countable box product of R"
+      ],
+      "origin_authors": [
+        "S. W. Williams",
+        "J. Roitman"
+      ],
+      "source_id": "roitman-williams-2015-box-products",
+      "locator": "Sections 1.1–1.4; content/problems/real-box-covering-properties.md",
+      "axioms_or_forcing_note": "Holds under CH (via paracompactness); open in ZFC. Equivalent to full T_4 here since the space is T_1.",
+      "status_notes": "Recorded in content/problems/real-box-covering-properties.md; lies strictly between paracompactness and normality + countable paracompactness.",
+      "rank": 4833,
+      "id": "TBE-OP-4880"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.RealBoxProductCountablyMetacompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 805,
+      "wave": "Core",
+      "title": "Countable metacompactness of the countable box product of the real line",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 72,
+      "tier": "C",
+      "statement_prose": "Is the countable box product of copies of the real line countably metacompact in ZFC?",
+      "standing_assumptions": [
+        "Countable box product of R"
+      ],
+      "origin_authors": [
+        "S. W. Williams",
+        "J. Roitman"
+      ],
+      "source_id": "roitman-williams-2015-box-products",
+      "locator": "Sections 1.1–1.4; content/problems/real-box-covering-properties.md",
+      "axioms_or_forcing_note": "Holds under CH; strictly weaker than countable paracompactness (TBE-OP-4616) and metacompactness (TBE-OP-4748), yet open in ZFC.",
+      "status_notes": "Recorded in content/problems/real-box-covering-properties.md.",
+      "rank": 4834,
+      "id": "TBE-OP-4881"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierDSpaceCoreCompactNotLocallyCompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 812,
+      "wave": "Core",
+      "title": "Non-Hausdorff Frontier: core-compact d-space that is not locally compact",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 71,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a T_0 monotone convergence space (d-space) that is core-compact but not locally compact?",
+      "standing_assumptions": [
+        "T_0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination",
+      "axioms_or_forcing_note": "Every well-filtered (and every sober) core-compact T_0 space is locally compact (Hofmann–Lawson / Xi–Lawson); weakening well-filtered to d-space covers 160 unresolved study candidates.",
+      "status_notes": "Mined from non-hausdorff-domain-theory sparse study frontier (covers 160 candidate patterns).",
+      "rank": 4835,
+      "id": "TBE-OP-4882"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierFirstCountableScottNotLocallyCompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 822,
+      "wave": "Core",
+      "title": "Non-Hausdorff Frontier: first-countable Scott space that is not locally compact",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 66,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a first-countable T_0 space carrying the Scott topology of its specialization order that is not locally compact?",
+      "standing_assumptions": [
+        "T_0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination",
+      "axioms_or_forcing_note": "Classic non-locally-compact Scott spaces such as Johnstone's dcpo are not first-countable; covers 144 unresolved study candidates.",
+      "status_notes": "Mined from non-hausdorff-domain-theory sparse study frontier (covers 144 candidate patterns).",
+      "rank": 4836,
+      "id": "TBE-OP-4883"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierTDSpaceCoreCompactNotLocallyCompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 831,
+      "wave": "Core",
+      "title": "Non-Hausdorff Frontier: core-compact T_D space that is not locally compact",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 68,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a core-compact T_D space that is not locally compact?",
+      "standing_assumptions": [
+        "T_0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination",
+      "axioms_or_forcing_note": "Covers 120 unresolved study candidates in non-hausdorff-domain-theory.",
+      "status_notes": "Mined from non-hausdorff-domain-theory sparse study frontier (covers 120 candidate patterns).",
+      "rank": 4837,
+      "id": "TBE-OP-4884"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierCountableCoreCompactNotLocallyCompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 840,
+      "wave": "Core",
+      "title": "Non-Hausdorff Frontier: countable core-compact T_0 space that is not locally compact",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 70,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a countable core-compact T_0 space that is not locally compact?",
+      "standing_assumptions": [
+        "Countable T_0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination",
+      "axioms_or_forcing_note": "Hofmann–Lawson's classical core-compact non-locally-compact space is uncountable; covers 112 unresolved study candidates.",
+      "status_notes": "Mined from non-hausdorff-domain-theory sparse study frontier (explicitly flagged in study design note §3).",
+      "rank": 4838,
+      "id": "TBE-OP-4885"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.DiscreteSpacesRealcompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 850,
+      "wave": "Core",
+      "title": "Realcompactness of every discrete space (Mackey–Ulam measurable cardinal problem)",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 88,
+      "tier": "A",
+      "statement_prose": "Is every discrete topological space realcompact? Equivalently (Mackey–Ulam), is there no measurable cardinal?",
+      "standing_assumptions": [
+        "Arbitrary discrete topological space in Type"
+      ],
+      "origin_authors": [
+        "G. W. Mackey",
+        "S. Ulam",
+        "T. Shirota"
+      ],
+      "source_id": "engelking-1989",
+      "locator": "Section 3.11; tools/sharpness.py candidate sharpening of discrete-cardinality-c-implies-realcompact (drop cardinality-c)",
+      "axioms_or_forcing_note": "Equivalent to the nonexistence of a measurable cardinal (holds in V = L; fails if a measurable cardinal exists, which is independent of ZFC by large-cardinal consistency).",
+      "status_notes": "Surfaced by tools/sharpness.py dropping cardinality-c from discrete-cardinality-c-implies-realcompact.",
+      "rank": 4839,
+      "id": "TBE-OP-4886"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessZeroDimCompletelyMetrizableRigidDiscrete",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 859,
+      "wave": "Core",
+      "title": "Is every rigid zero-dimensional completely metrizable space discrete?",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 70,
+      "tier": "C",
+      "statement_prose": "Must every rigid, zero-dimensional (ind = 0), completely metrizable topological space be discrete without assuming second countability?",
+      "standing_assumptions": [
+        "Zero-dimensional completely metrizable rigid space"
+      ],
+      "origin_authors": [
+        "Topology by Example Sharpness Miner"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "tools/sharpness.py candidate sharpening of zero-dim-polish-rigid-implies-discrete (drop second-countable)",
+      "axioms_or_forcing_note": "Known true for separable (Polish) spaces (van Engelen–Miller–Steel; formalized in zero-dim-polish-rigid-implies-discrete) and for strongly zero-dimensional (Ind = 0) spaces via A. H. Stone's theorem; subtle in the non-separable ind = 0 < Ind regime.",
+      "status_notes": "Mined sharpness candidate from zero-dim-polish-rigid-implies-discrete (dropping second-countable).",
+      "rank": 4840,
+      "id": "TBE-OP-4887"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierT1CoreCompactNotLocallyCompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 871,
+      "wave": "Core",
+      "title": "Existence of a T1 core-compact space that is not locally compact",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 71,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a T1, core-compact topological space that is not locally compact? (Hofmann and Lawson proved that every sober core-compact space is locally compact, and Jia, Jung, and Li / Erne studied core-compact non-locally-compact spaces, leaving the T1 case as a sharp minimal ZFC frontier combination in the non-Hausdorff domain theory study.)",
+      "standing_assumptions": [
+        "T0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination (t1, core-compact, ~locally-compact)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4841,
+      "id": "TBE-OP-4888"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierScottCoreCompactNotLocallyCompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 884,
+      "wave": "Core",
+      "title": "Existence of a core-compact Scott space that is not locally compact",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 72,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a T0 Scott topological space that is core-compact but not locally compact? (Core-compactness coincides with local compactness for sober spaces, so any witness must be a non-sober core-compact Scott space.)",
+      "standing_assumptions": [
+        "T0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination (scott-topology, core-compact, ~locally-compact)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4842,
+      "id": "TBE-OP-4889"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierWellFilteredNonSoberFirstCountable",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 897,
+      "wave": "Core",
+      "title": "Existence of a first-countable well-filtered non-sober T0 space",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 70,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a first-countable, well-filtered T0 topological space that is not sober? (Well-filtered non-sober spaces such as Kou's space exist in ZFC, while restricting to first-countable spaces remains unresolved in the non-Hausdorff domain theory study.)",
+      "standing_assumptions": [
+        "T0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination (well-filtered, ~sober, first-countable)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4843,
+      "id": "TBE-OP-4890"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierWellFilteredNonSoberSecondCountable",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 910,
+      "wave": "Core",
+      "title": "Existence of a second-countable well-filtered non-sober T0 space",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 72,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a second-countable, well-filtered T0 topological space that is not sober? (Strengthens the first-countable well-filtered non-sober frontier question to second-countable spaces.)",
+      "standing_assumptions": [
+        "T0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination (well-filtered, ~sober, second-countable)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4844,
+      "id": "TBE-OP-4891"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierSoberScottNotBaire",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 923,
+      "wave": "Core",
+      "title": "Existence of a sober Scott space that is not a Baire space",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 70,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a sober Scott topological space that is not a Baire space? (Every locally compact sober space is a Baire space, so any witness must be a sober non-locally-compact Scott space failing the Baire category property.)",
+      "standing_assumptions": [
+        "T0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination (sober, scott-topology, ~baire)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4845,
+      "id": "TBE-OP-4892"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierCompactKCNotSober",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 936,
+      "wave": "Core",
+      "title": "Existence of a compact KC-space that is not sober",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 71,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a compact KC-space (every compact subset is closed) that is not sober? (Equivalently, does there exist a nontrivial compact hyperconnected T1 space in which every compact subset is closed?)",
+      "standing_assumptions": [
+        "T0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination (kc-space, compact, ~sober)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4846,
+      "id": "TBE-OP-4893"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierSecondCountableScottNotCoreCompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 948,
+      "wave": "Core",
+      "title": "Existence of a second-countable Scott space that is not core-compact",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 67,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a second-countable T0 Scott topological space that is not core-compact?",
+      "standing_assumptions": [
+        "T0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination (scott-topology, second-countable, ~core-compact)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4847,
+      "id": "TBE-OP-4894"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierSoberScottNotLocallyCompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 960,
+      "wave": "Core",
+      "title": "Existence of a sober Scott space that is not locally compact",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 69,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a sober Scott topological space that is not locally compact? (Equivalently, by Hofmann-Lawson, a sober Scott space that is not core-compact.)",
+      "standing_assumptions": [
+        "T0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination (sober, scott-topology, ~locally-compact)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4848,
+      "id": "TBE-OP-4895"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessPolishLocallyConnectedNonCompactNotFpp",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 972,
+      "wave": "Core",
+      "title": "Does every noncompact locally connected Polish space fail the fixed-point property?",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 79,
+      "tier": "B",
+      "statement_prose": "Does every completely metrizable, separable, locally connected, noncompact space fail the fixed-point property, dropping local compactness from Klee's ray-retraction theorem?",
+      "standing_assumptions": [
+        "Completely metrizable, separable, locally connected, noncompact space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Sharpness of polish-locally-compact-locally-connected-noncompact-implies-not-fpp (drop locally-compact)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4849,
+      "id": "TBE-OP-4896"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierWellFilteredNonSoberScott",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 987,
+      "wave": "Core",
+      "title": "Existence of a well-filtered non-sober Scott space",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 73,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a T0 well-filtered topological space that has the Scott topology of its specialisation preorder yet is not sober? (Well-filtered non-sober dcpo Scott spaces were studied by Kou, Jia-Jung-Li, and Xu-Shen-Xi-Zhao; resolving this closes a central frontier boundary of the non-Hausdorff domain theory study.)",
+      "standing_assumptions": [
+        "T0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination (well-filtered, ~sober, scott)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4850,
+      "id": "TBE-OP-4897"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierWellFilteredScottNotCoreCompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 998,
+      "wave": "Core",
+      "title": "Existence of a well-filtered Scott space that is not core-compact",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 70,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a T0 well-filtered Scott topological space that is not core-compact?",
+      "standing_assumptions": [
+        "T0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination (well-filtered, scott, ~core-compact)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4851,
+      "id": "TBE-OP-4898"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierWellFilteredScottNotLocallyCompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1009,
+      "wave": "Core",
+      "title": "Existence of a well-filtered Scott space that is not locally compact",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 70,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a T0 well-filtered Scott topological space that is not locally compact?",
+      "standing_assumptions": [
+        "T0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination (well-filtered, scott, ~locally-compact)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4852,
+      "id": "TBE-OP-4899"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierWellFilteredScottNotBaire",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1020,
+      "wave": "Core",
+      "title": "Existence of a well-filtered Scott space that is not a Baire space",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 71,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a T0 well-filtered Scott topological space that is not a Baire space?",
+      "standing_assumptions": [
+        "T0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination (well-filtered, scott, ~baire)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4853,
+      "id": "TBE-OP-4900"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierSecondCountableScottNotLocallyCompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1031,
+      "wave": "Core",
+      "title": "Existence of a second-countable Scott space that is not locally compact",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 68,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a second-countable T0 Scott topological space that is not locally compact?",
+      "standing_assumptions": [
+        "T0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination (scott, ~locally-compact, second-countable)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4854,
+      "id": "TBE-OP-4901"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierFirstCountableScottNotCoreCompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1042,
+      "wave": "Core",
+      "title": "Existence of a first-countable Scott space that is not core-compact",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 67,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a first-countable T0 Scott topological space that is not core-compact?",
+      "standing_assumptions": [
+        "T0 topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Non-Hausdorff topology and domain theory minimal ZFC-unresolved size-3 combination (scott, ~core-compact, first-countable)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4855,
+      "id": "TBE-OP-4902"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.PolishFrontierHomogeneousNotBihomogeneous",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1054,
+      "wave": "Core",
+      "title": "Existence of a homogeneous non-bihomogeneous Polish space",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "Does there exist in ZFC a completely metrizable, separable (Polish) topological space that is homogeneous but not bihomogeneous? (K. Kuperberg 1990 constructed a compact metric continuum with this property; formalizing such a witness resolves a central size-2 frontier pair in the Polish spaces study.)",
+      "standing_assumptions": [
+        "Polish space (completely metrizable, separable)"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Polish spaces minimal ZFC-unresolved size-2 combination (homogeneous, ~bihomogeneous)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4856,
+      "id": "TBE-OP-4903"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.PolishFrontierFppNotSigmaCompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1065,
+      "wave": "Core",
+      "title": "Existence of a non-sigma-compact Polish space with the fixed-point property",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 77,
+      "tier": "B",
+      "statement_prose": "Does there exist in ZFC a completely metrizable, separable (Polish) space that is not sigma-compact yet has the fixed-point property?",
+      "standing_assumptions": [
+        "Polish space (completely metrizable, separable)"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Polish spaces minimal ZFC-unresolved size-2 combination (fixed-point-property, ~sigma-compact)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4857,
+      "id": "TBE-OP-4904"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.PolishFrontierNotLocallyConnectedRigid",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1078,
+      "wave": "Core",
+      "title": "Existence of a rigid non-locally-connected Polish space",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist in ZFC a completely metrizable, separable (Polish) space that is rigid and not locally connected? (Cook 1967 constructed a rigid compact metric continuum, which is hereditarily indecomposable and hence not locally connected; formalizing a witness resolves this size-2 Polish frontier pair.)",
+      "standing_assumptions": [
+        "Polish space (completely metrizable, separable)"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Polish spaces minimal ZFC-unresolved size-2 combination (~locally-connected, rigid)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4858,
+      "id": "TBE-OP-4905"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.PolishFrontierFppNowhereLocallyCompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1089,
+      "wave": "Core",
+      "title": "Existence of a nowhere locally compact Polish space with the fixed-point property",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 79,
+      "tier": "B",
+      "statement_prose": "Does there exist in ZFC a completely metrizable, separable (Polish) space that is nowhere locally compact yet has the fixed-point property?",
+      "standing_assumptions": [
+        "Polish space (completely metrizable, separable)"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Polish spaces minimal ZFC-unresolved size-2 combination (fixed-point-property, nowhere-locally-compact)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4859,
+      "id": "TBE-OP-4906"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeoGroupsFrontierUncountableUniquelyHomogeneous",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1103,
+      "wave": "Core",
+      "title": "Existence of a uniquely homogeneous space with an uncountable homeomorphism group",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 77,
+      "tier": "B",
+      "statement_prose": "Does there exist in ZFC a uniquely homogeneous topological space whose autohomeomorphism group is uncountable (equivalently, an uncountable uniquely homogeneous space)? (Arhangel'skii, van Mill, Ungar, and Barit studied uniquely homogeneous spaces and strong obstructions on their cardinality and algebraic structure.)",
+      "standing_assumptions": [
+        "Topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Homeomorphism groups minimal ZFC-unresolved size-2 combination (~countable-homeomorphism-group, uniquely-homogeneous)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4860,
+      "id": "TBE-OP-4907"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessUniquelyHomogeneousAbelianHomeoGroup",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1113,
+      "wave": "Core",
+      "title": "Does every uniquely homogeneous space have an abelian homeomorphism group?",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "Does every uniquely homogeneous topological space have an abelian autohomeomorphism group, dropping discreteness from discrete-uniquely-homogeneous-implies-abelian? (Equivalently, can a non-abelian group act sharply transitively as the full autohomeomorphism group of a topological space?)",
+      "standing_assumptions": [
+        "Uniquely homogeneous topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Sharpness of discrete-uniquely-homogeneous-implies-abelian (drop discrete)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4861,
+      "id": "TBE-OP-4908"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeoGroupsFrontierTorsionNotCompactOpenHomeoGroup",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1123,
+      "wave": "Core",
+      "title": "Existence of a space with a torsion homeomorphism group failing compact-open continuity",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 69,
+      "tier": "C",
+      "statement_prose": "Does there exist in ZFC a topological space whose autohomeomorphism group is torsion (every autohomeomorphism has finite order) yet fails to be a topological group in the compact-open topology?",
+      "standing_assumptions": [
+        "Topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Homeomorphism groups minimal ZFC-unresolved size-2 combination (torsion-homeomorphism-group, ~compact-open-homeo-group)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4862,
+      "id": "TBE-OP-4909"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessZeroDimensionalDimAtMostOneNoLindelof",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1133,
+      "wave": "Core",
+      "title": "Does every zero-dimensional space have covering dimension at most one without Lindelofness?",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does every zero-dimensional (small inductive dimension zero) topological space have covering dimension at most one, dropping the Lindelof hypothesis? (Relates to Dowker, Roy, Mrowka, Pol, and Kulesza's zero-dimensional spaces with positive covering dimension.)",
+      "standing_assumptions": [
+        "Zero-dimensional topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "engelking-1989",
+      "locator": "Sharpness of zero-dimensional-lindelof-implies-dim-at-most-one (drop lindelof)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4863,
+      "id": "TBE-OP-4910"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.CompactHausdorffFrontierCccT5NotPerfectlyNormal",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1144,
+      "wave": "Core",
+      "title": "ZFC existence of a compact Hausdorff ccc completely normal space that is not perfectly normal",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Does there exist in ZFC a compact Hausdorff, ccc, completely normal (T5) space that is not perfectly normal? (Conditionally witnessed under CH, diamond, b = aleph_1, and MA(aleph_1) + nsv-tower; the ZFC existence question sits at the heart of the Gruenhage-Nyikos-Todorcevic theory of compact T5 spaces.)",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "hart-van-mill-2024",
+      "locator": "Compact Hausdorff spaces minimal ZFC-unresolved size-3 combination (ccc, completely-normal, ~perfectly-normal)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4864,
+      "id": "TBE-OP-4911"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.CompactHausdorffFrontierCccT5NotHereditarilyParacompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1158,
+      "wave": "Core",
+      "title": "ZFC existence of a compact Hausdorff ccc completely normal space that is not hereditarily paracompact",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Does there exist in ZFC a compact Hausdorff, ccc, completely normal (T5) space that is not hereditarily paracompact? (Conditionally witnessed under CH, diamond, b = aleph_1, and MA(aleph_1) + nsv-tower.)",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "hart-van-mill-2024",
+      "locator": "Compact Hausdorff spaces minimal ZFC-unresolved size-3 combination (ccc, completely-normal, ~hereditarily-paracompact)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4865,
+      "id": "TBE-OP-4912"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.CompactHausdorffFrontierCountablyTightT5NotHereditarilyParacompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1172,
+      "wave": "Core",
+      "title": "ZFC existence of a compact Hausdorff countably tight T5 space that is not hereditarily paracompact",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist in ZFC a compact Hausdorff, countably tight, completely normal (T5) space that is not hereditarily paracompact? (Conditionally witnessed under CH, diamond, b = aleph_1, and MA(sigma-centred) + ~CH.)",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "hart-van-mill-2024",
+      "locator": "Compact Hausdorff spaces minimal ZFC-unresolved size-3 combination (countable-tightness, completely-normal, ~hereditarily-paracompact)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4866,
+      "id": "TBE-OP-4913"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessCountableSoberLocallyCompactSecondCountableNoCoherent",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1186,
+      "wave": "Core",
+      "title": "Is every countable sober locally compact space second countable without coherence?",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 71,
+      "tier": "C",
+      "statement_prose": "Is every countable, sober, locally compact topological space second countable, dropping the coherence hypothesis? (By Batch 2, such spaces always have a basis of compact open sets, while the second-countability proof via the compact Hausdorff patch topology uses coherence.)",
+      "standing_assumptions": [
+        "Countable, sober, locally compact space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
+      "locator": "Sharpness of countable-sober-locally-compact-coherent-implies-second-countable (drop coherent)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4867,
+      "id": "TBE-OP-4914"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessCompactScatteredSeqCompactNoT2",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1199,
+      "wave": "Core",
+      "title": "Is every compact scattered space sequentially compact without Hausdorffness?",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 68,
+      "tier": "C",
+      "statement_prose": "Is every compact, scattered topological space sequentially compact, dropping the Hausdorff hypothesis? (In the Hausdorff setting regularity isolates a cluster point inside a closed neighbourhood; without Hausdorffness cluster sets of subsequences may escape to the boundary.)",
+      "standing_assumptions": [
+        "Compact, scattered space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Sharpness of compact-t2-scattered-implies-sequentially-compact (drop t2)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4868,
+      "id": "TBE-OP-4915"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessConnectedSecondCountableCdhHomogeneousNoBaire",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1211,
+      "wave": "Core",
+      "title": "Is every connected second-countable countable dense homogeneous space homogeneous without Baire?",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Is every connected, second-countable, countable dense homogeneous space homogeneous, dropping the Baire category hypothesis? (Relates to Fitzpatrick and Zhou's programme on homogeneity of connected CDH spaces.)",
+      "standing_assumptions": [
+        "Connected, second-countable, countable dense homogeneous space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Sharpness of connected-second-countable-baire-countable-dense-homogeneous-implies-homogeneous (drop baire)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4869,
+      "id": "TBE-OP-4916"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessPolishConnectedCdhBihomogeneousNoLc",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1223,
+      "wave": "Core",
+      "title": "Is every connected countable dense homogeneous Polish space bihomogeneous without local compactness?",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 77,
+      "tier": "B",
+      "statement_prose": "Is every connected, countable dense homogeneous Polish (completely metrizable, separable) space bihomogeneous, dropping the local compactness hypothesis?",
+      "standing_assumptions": [
+        "Connected, countable dense homogeneous Polish space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Sharpness of connected-locally-compact-polish-cdh-implies-bihomogeneous (drop locally-compact)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4870,
+      "id": "TBE-OP-4917"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessPolishConnectedCdhLocallyConnectedNoLc",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1236,
+      "wave": "Core",
+      "title": "Is every connected countable dense homogeneous Polish space locally connected without local compactness?",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "Is every connected, countable dense homogeneous Polish (completely metrizable, separable) space locally connected, dropping the local compactness hypothesis?",
+      "standing_assumptions": [
+        "Connected, countable dense homogeneous Polish space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Sharpness of connected-locally-compact-polish-cdh-implies-locally-connected (drop locally-compact)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4871,
+      "id": "TBE-OP-4918"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessPolishLocallyCompactNonCompactNotFppNoLc",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1250,
+      "wave": "Core",
+      "title": "Does every noncompact locally compact Polish space fail the fixed-point property without local connectedness?",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "Does every noncompact, locally compact Polish (completely metrizable, separable) space fail the fixed-point property, dropping the local connectedness hypothesis from Klee's ray-retraction theorem?",
+      "standing_assumptions": [
+        "Locally compact, noncompact Polish space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Sharpness of polish-locally-compact-locally-connected-noncompact-implies-not-fpp (drop locally-connected)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4872,
+      "id": "TBE-OP-4919"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessPolishNowhereLocallyCompactRigidDiscreteNoZeroDim",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1263,
+      "wave": "Core",
+      "title": "Is every rigid nowhere locally compact Polish space discrete without zero-dimensionality?",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Is every rigid, nowhere locally compact Polish (completely metrizable, separable) space discrete (equivalently, empty), dropping the zero-dimensionality hypothesis?",
+      "standing_assumptions": [
+        "Rigid, nowhere locally compact Polish space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Sharpness of nlc-zero-dim-polish-rigid-implies-discrete (drop zero-dimensional)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4873,
+      "id": "TBE-OP-4920"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessSigmaCompactSecondCountableT2CdhLocallyCompactNoBaire",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1278,
+      "wave": "Core",
+      "title": "Is every sigma-compact second-countable Hausdorff CDH space locally compact without Baire?",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 77,
+      "tier": "B",
+      "statement_prose": "Is every sigma-compact, second-countable, Hausdorff, countable dense homogeneous space locally compact, dropping the Baire category hypothesis? (Relates to Hrusak-Zamora Aviles and Fitzpatrick-Zhou's programme on Baireness and local compactness of analytic/sigma-compact CDH spaces.)",
+      "standing_assumptions": [
+        "Sigma-compact, second-countable, Hausdorff, countable dense homogeneous space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Sharpness of sigma-compact-second-countable-t2-baire-cdh-implies-locally-compact (drop baire)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4874,
+      "id": "TBE-OP-4921"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ImplicationPolishDispersionPointDimAtMostOne",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1290,
+      "wave": "Core",
+      "title": "Does every Polish space with a dispersion point have dimension at most one?",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 77,
+      "tier": "B",
+      "statement_prose": "Does every completely metrizable, separable space with a dispersion point have covering dimension at most one?",
+      "standing_assumptions": [
+        "Completely metrizable, separable space with a dispersion point"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Polish spaces implication miner: completely-metrizable, separable, has-dispersion-point => dim-at-most-one",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4875,
+      "id": "TBE-OP-4922"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ImplicationPolishTotallyPathDiscCountableDispersionPunctiform",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1302,
+      "wave": "Core",
+      "title": "Is every totally path disconnected Polish space with a countable dispersion set punctiform?",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Is every completely metrizable, separable, totally path disconnected space with a countable dispersion set punctiform?",
+      "standing_assumptions": [
+        "Completely metrizable, separable, totally path disconnected space with a countable dispersion set"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Polish spaces implication miner: completely-metrizable, separable, totally-path-disconnected, has-countable-dispersion-set => punctiform",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4876,
+      "id": "TBE-OP-4923"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ImplicationPolishCompactTotallyPathDiscWeaklyInfiniteDim",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1316,
+      "wave": "Core",
+      "title": "Is every compact totally path disconnected metrizable space weakly infinite-dimensional?",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 79,
+      "tier": "B",
+      "statement_prose": "Is every compact, completely metrizable, separable, totally path disconnected space weakly infinite-dimensional? (Equivalently, does there exist a strongly infinite-dimensional totally path disconnected compact metrizable space?)",
+      "standing_assumptions": [
+        "Compact, completely metrizable, separable, totally path disconnected space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Polish spaces implication miner: completely-metrizable, separable, totally-path-disconnected, compact => weakly-infinite-dimensional",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4877,
+      "id": "TBE-OP-4924"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ImplicationCompactT1CompactOpenHomeoGroup",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1328,
+      "wave": "Core",
+      "title": "Does every compact T₁ space have a compact-open topological homeomorphism group?",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 72,
+      "tier": "C",
+      "statement_prose": "Does every compact T₁ (and T₀) space have a compact-open topological homeomorphism group, dropping the Hausdorff hypothesis from Arens's theorem?",
+      "standing_assumptions": [
+        "Compact T₁ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Homeomorphism groups implication miner: t0, t1, compact => compact-open-homeo-group",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4878,
+      "id": "TBE-OP-4925"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ImplicationT0CdhGroupStronglyLocallyHomogeneous",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1340,
+      "wave": "Core",
+      "title": "Is every T₀ countable dense homogeneous topological group strongly locally homogeneous?",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Is every T₀, countable dense homogeneous space that admits a topological group structure necessarily strongly locally homogeneous?",
+      "standing_assumptions": [
+        "T₀ countable dense homogeneous space admitting a topological group structure"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Homeomorphism groups implication miner: t0, countable-dense-homogeneous, admits-topological-group-structure => strongly-locally-homogeneous",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4879,
+      "id": "TBE-OP-4926"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ImplicationCompactT0HomogeneousBihomogeneous",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1351,
+      "wave": "Core",
+      "title": "Is every compact T₀ homogeneous space bihomogeneous?",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Is every compact, T₀, homogeneous topological space bihomogeneous? (Knaster's 1922 problem in compact homogeneity, resolved negatively by Kuperberg's 1990 continuum.)",
+      "standing_assumptions": [
+        "Compact T₀ homogeneous space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Homeomorphism groups implication miner: t0, homogeneous, compact => bihomogeneous",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4880,
+      "id": "TBE-OP-4927"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ImplicationT0HomogeneousHfppBihomogeneous",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1362,
+      "wave": "Core",
+      "title": "Is every T₀ homogeneous space with the homeomorphism fixed-point property bihomogeneous?",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Is every T₀ homogeneous space in which every autohomeomorphism has a fixed point necessarily bihomogeneous?",
+      "standing_assumptions": [
+        "T₀ homogeneous space with the homeomorphism fixed-point property"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Homeomorphism groups implication miner: t0, homogeneous, homeomorphism-fixed-point-property => bihomogeneous",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4881,
+      "id": "TBE-OP-4928"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ImplicationT0UniquelyHomogeneousAbelianHomeo",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1373,
+      "wave": "Core",
+      "title": "Does every T₀ uniquely homogeneous space have an abelian homeomorphism group?",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 77,
+      "tier": "B",
+      "statement_prose": "Does every T₀ space on which the autohomeomorphism group acts sharply transitively necessarily have an abelian homeomorphism group?",
+      "standing_assumptions": [
+        "T₀ uniquely homogeneous space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Homeomorphism groups implication miner: t0, uniquely-homogeneous => abelian-homeomorphism-group",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4882,
+      "id": "TBE-OP-4929"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ImplicationT0HomogeneousCompactOpenHomeoGroupT1",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1383,
+      "wave": "Core",
+      "title": "Is every T₀ homogeneous space with a compact-open topological homeomorphism group necessarily T₁?",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 73,
+      "tier": "C",
+      "statement_prose": "Is every T₀ homogeneous space whose autohomeomorphism group is a topological group in the compact-open topology necessarily T₁?",
+      "standing_assumptions": [
+        "T₀ homogeneous space with a compact-open topological homeomorphism group"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Homeomorphism groups implication miner: t0, compact-open-homeo-group, homogeneous => t1",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4883,
+      "id": "TBE-OP-4930"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TransferOnePointUniqueSequentialLimits",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1394,
+      "wave": "Core",
+      "title": "Does the one-point compactification preserve unique sequential limits?",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 72,
+      "tier": "C",
+      "statement_prose": "If a topological space X has unique sequential limits (is US), must its one-point compactification X^+ also have unique sequential limits?",
+      "standing_assumptions": [
+        "Space with unique sequential limits"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Unary operator transfer miner: one-point-compactification preserves unique-sequential-limits",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4884,
+      "id": "TBE-OP-4931"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TransferOnePointRadial",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1402,
+      "wave": "Core",
+      "title": "Does the one-point compactification preserve radiality?",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 71,
+      "tier": "C",
+      "statement_prose": "If a topological space X is radial, must its one-point compactification X^+ also be radial?",
+      "standing_assumptions": [
+        "Radial topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Unary operator transfer miner: one-point-compactification preserves radial",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4885,
+      "id": "TBE-OP-4932"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TransferCountablePowerCoherent",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1411,
+      "wave": "Core",
+      "title": "Does a countable power preserve coherence?",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "If a topological space X is coherent (the intersection of any two compact saturated sets is compact), must its countable power X^ℕ also be coherent?",
+      "standing_assumptions": [
+        "Coherent topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Unary operator transfer miner: countable-power preserves coherent",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4886,
+      "id": "TBE-OP-4933"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TransferCountablePowerBaire",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1420,
+      "wave": "Core",
+      "title": "Is the countable power of every Baire space necessarily a Baire space?",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 84,
+      "tier": "B",
+      "statement_prose": "If X is a Baire space, must its countable product X^ℕ be a Baire space? (Oxtoby–Cohen–Fleissner–Kunen problem on productivity of the Baire property.)",
+      "standing_assumptions": [
+        "Baire topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Unary operator transfer miner: countable-power preserves baire",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4887,
+      "id": "TBE-OP-4934"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TransferCountablePowerCountablyParacompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1429,
+      "wave": "Core",
+      "title": "Is the countable power of every countably paracompact space countably paracompact?",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 79,
+      "tier": "B",
+      "statement_prose": "If X is a countably paracompact space, must its countable product X^ℕ be countably paracompact? (Zenor–Nagami productivity theory for countable paracompactness.)",
+      "standing_assumptions": [
+        "Countably paracompact space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Unary operator transfer miner: countable-power preserves countably-paracompact",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4888,
+      "id": "TBE-OP-4935"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TransferCountablePowerReflectsArcConnected",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1437,
+      "wave": "Core",
+      "title": "Does a countable power reflect arc-connectedness?",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 71,
+      "tier": "C",
+      "statement_prose": "If the countable power X^ℕ of a topological space X is arc-connected, must X itself be arc-connected?",
+      "standing_assumptions": [
+        "Arbitrary topological space X whose countable power X^ℕ is arc-connected"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Unary operator transfer miner: countable-power reflects arc-connected",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4889,
+      "id": "TBE-OP-4936"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TransferProductBaire",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1446,
+      "wave": "Core",
+      "title": "Is the binary product of two Baire spaces necessarily a Baire space?",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "If X and Y are Baire spaces, must their product X × Y be a Baire space? (Oxtoby–Cohen–Fleissner–Kunen problem on binary products of Baire spaces.)",
+      "standing_assumptions": [
+        "Two Baire topological spaces X and Y"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Binary operator transfer miner: product preserves baire",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4890,
+      "id": "TBE-OP-4937"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TransferProductCompactOpenHomeoGroup",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1454,
+      "wave": "Core",
+      "title": "Does the binary product preserve having a compact-open topological homeomorphism group?",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 77,
+      "tier": "B",
+      "statement_prose": "If X and Y both have compact-open topological homeomorphism groups, must their product X × Y also have a compact-open topological homeomorphism group?",
+      "standing_assumptions": [
+        "Two spaces X and Y with compact-open topological homeomorphism groups"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Binary operator transfer miner: product preserves compact-open-homeo-group",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4891,
+      "id": "TBE-OP-4938"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TransferProductCountablyMetacompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1464,
+      "wave": "Core",
+      "title": "Is the binary product of two countably metacompact spaces necessarily countably metacompact?",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "If X and Y are countably metacompact spaces, must their product X × Y be countably metacompact?",
+      "standing_assumptions": [
+        "Two countably metacompact topological spaces X and Y"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Binary operator transfer miner: product preserves countably-metacompact",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4892,
+      "id": "TBE-OP-4939"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TransferSumCompactOpenHomeoGroup",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1475,
+      "wave": "Core",
+      "title": "Does the disjoint sum preserve having a compact-open topological homeomorphism group?",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "If X and Y both have compact-open topological homeomorphism groups, must their disjoint sum X ⊕ Y also have a compact-open topological homeomorphism group without invariant-summand assumptions?",
+      "standing_assumptions": [
+        "Two spaces X and Y with compact-open topological homeomorphism groups"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Binary operator transfer miner: sum preserves compact-open-homeo-group",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4893,
+      "id": "TBE-OP-4940"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TransferSumReflectsOpenOrbits",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1484,
+      "wave": "Core",
+      "title": "Does the disjoint sum reflect having open homeomorphism orbits?",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 72,
+      "tier": "C",
+      "statement_prose": "If the disjoint sum X ⊕ Y has open homeomorphism orbits, must X necessarily have open homeomorphism orbits?",
+      "standing_assumptions": [
+        "Arbitrary topological spaces X and Y whose disjoint sum X ⊕ Y has open homeomorphism orbits"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Binary operator transfer miner: sum reflects open-orbits",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4894,
+      "id": "TBE-OP-4941"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.BoxRealPowerMetacompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1493,
+      "wave": "Core",
+      "title": "Metacompactness of the countable box product of the real line",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 87,
+      "tier": "A",
+      "statement_prose": "Is the countable box product of the real line metacompact in ZFC? (Known to hold under CH by M. E. Rudin's paracompactness theorem; strictly weaker than paracompactness, unresolved in ZFC.)",
+      "standing_assumptions": [
+        "Countable box product of the real line"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "content/problems/real-box-covering-properties.md (metacompact)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4895,
+      "id": "TBE-OP-4942"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.BoxRealPowerCountablyParacompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1500,
+      "wave": "Core",
+      "title": "Countable paracompactness of the countable box product of the real line",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 87,
+      "tier": "A",
+      "statement_prose": "Is the countable box product of the real line countably paracompact in ZFC? (Known to hold under CH by M. E. Rudin's paracompactness theorem; strictly weaker than paracompactness, unresolved in ZFC.)",
+      "standing_assumptions": [
+        "Countable box product of the real line"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "content/problems/real-box-covering-properties.md (countably-paracompact)",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4896,
+      "id": "TBE-OP-4943"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.CompactHausdorffFrontierCardAtMostCNotSeqCompact",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1507,
+      "wave": "Core",
+      "title": "Compact Hausdorff space of cardinality at most continuum that is not sequentially compact",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 84,
+      "tier": "B",
+      "statement_prose": "Does there exist in ZFC a compact Hausdorff topological space of cardinality at most 𝔠 that is not sequentially compact?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Compact Hausdorff frontier (size 2): cardinality-at-most-c, ~sequentially-compact",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4897,
+      "id": "TBE-OP-4944"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.CompactHausdorffFrontierNotSeparablePerfectlyNormal",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1516,
+      "wave": "Core",
+      "title": "Non-separable perfectly normal compact Hausdorff space in ZFC",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Does there exist in ZFC a non-separable perfectly normal compact Hausdorff space? (Known to exist under Suslin's hypothesis failing, e.g. from a Suslin line under ♢, and to fail under MA + ¬CH / PFA.)",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Compact Hausdorff frontier (size 2): perfectly-normal, ~separable",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4898,
+      "id": "TBE-OP-4945"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.CompactHausdorffFrontierNotSeparableCccNotContainsBetaNat",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1525,
+      "wave": "Core",
+      "title": "Non-separable ccc compact Hausdorff space without a copy of beta N",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Does there exist in ZFC a non-separable compact Hausdorff space satisfying the countable chain condition that does not contain a topological copy of βℕ?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Compact Hausdorff frontier (size 3): ~separable, countable-chain-condition, ~contains-beta-nat",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4899,
+      "id": "TBE-OP-4946"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.PolishSpacesFrontierDispersionPointNotFpp",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1536,
+      "wave": "Core",
+      "title": "Polish space with a dispersion point failing the fixed-point property",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 79,
+      "tier": "B",
+      "statement_prose": "Does there exist a Polish (completely metrizable, separable) space with a dispersion point that fails the fixed-point property?",
+      "standing_assumptions": [
+        "Completely metrizable, separable space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Polish spaces frontier (size 2): has-dispersion-point, ~fixed-point-property",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4900,
+      "id": "TBE-OP-4947"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.HomeomorphismGroupsFrontierStrongly2HomNotSlh",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "lean_line": 1547,
+      "wave": "Core",
+      "title": "T₀ strongly 2-homogeneous space that is not strongly locally homogeneous",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 77,
+      "tier": "B",
+      "statement_prose": "Does there exist a T₀ strongly 2-homogeneous space that is not strongly locally homogeneous?",
+      "standing_assumptions": [
+        "T₀ topological space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Homeomorphism groups frontier (size 2): strongly-2-homogeneous, ~strongly-locally-homogeneous",
+      "axioms_or_forcing_note": "",
+      "status_notes": "",
+      "rank": 4901,
+      "id": "TBE-OP-4948"
     }
   ]
 }

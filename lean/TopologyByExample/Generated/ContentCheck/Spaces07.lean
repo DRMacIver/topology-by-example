@@ -191,6 +191,7 @@ public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.ThomasMetacompact
+public import TopologyByExample.Theorems.TriageBatch4Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
@@ -354,6 +355,9 @@ example : TopologyByExample.HasDispersionPoint TopologyByExample.ClopenDispersio
 -- clopen-dispersion-tree: second-countable = true
 example : SecondCountableTopology TopologyByExample.ClopenDispersionTree.Space :=
     inferInstance
+-- clopen-dispersion-tree: subsingleton = false
+example : ¬(Subsingleton TopologyByExample.ClopenDispersionTree.Space) :=
+    TopologyByExample.clopenDispersionTree_not_subsingleton
 -- Result clopen-dispersion-tree/polish-binary-function-group: A Polish binary function group on the puncture
 noncomputable example := @TopologyByExample.ClopenDispersionTree.polish_binary_function_group_puncture
 assert_standard_axioms TopologyByExample.ClopenDispersionTree.polish_binary_function_group_puncture

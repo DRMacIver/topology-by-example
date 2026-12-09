@@ -29,5 +29,6 @@ as a closed subspace, which shows that $\mathbb{R}^I$ is
 [not normal](normal.md), [not countably metacompact](countably-metacompact.md),
 [not first countable](first-countable.md) and
 [not weakly locally compact](weakly-locally-compact.md). It is also
-[not pseudocompact](pseudocompact.md), and its cardinality is $2^{\mathfrak{c}}$,
+[not pseudocompact](pseudocompact.md), [admits a topological group structure](admits-topological-group-structure.md)
+under coordinatewise addition, and has cardinality $2^{\mathfrak{c}}$,
 so it does [not have cardinality $\mathfrak{c}$](cardinality-c.md).
