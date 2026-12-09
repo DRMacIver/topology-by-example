@@ -112,6 +112,40 @@ their text is not reproduced.
   of `transfiniteIterate` to `supTransfiniteIterate` followed in one statement. The upstream files
   carry no per-file headers. The port was made by Claude (Anthropic's AI model) working under the
   direction of Lucas Wiman; the upstream authors have not reviewed it.
+- **The Lean formalization of Lucas Alves de Almeida, *The Double Midset Conjecture for Metric
+  Continua*** (unrefereed preprint, Zenodo doi:10.5281/zenodo.24447758, concept DOI
+  10.5281/zenodo.24447757, Palomar `PALOMAR-2026-11-22-000025` v1; Copyright Lucas Alves de Almeida,
+  Apache-2.0; <https://github.com/LucasAlves8Sp/Double-midset-conjecture-for-metric-continua>,
+  directory `lean/`, commit `b675cf4ad3986e7ae48e7bebefa9d78e93b98d39`; the paper and Markdown
+  documents there are CC BY 4.0 and are not copied). Per its `AI_DISCLOSURE.md`, the upstream Lean
+  code was written by Claude Opus 5.5 at the author's request, and the mathematical proof and paper
+  were developed with extensive assistance from Claude Opus 5.5, ChatGPT Astra 6.2, and ChatGPT
+  Sol 6.1. Adapted: 30 of the 31 files of `lean/DoubleMidset/` (every file reachable from
+  `DoubleMidset.Main`, i.e., all except `Special`: `Arc`, `ArcCase`, `Branch`, `Centers`, `Circle`,
+  `Classical/ArcMinimal`, `Classical/ArcParam`, `Classical/Bump`, `Classical/PeanoChain`,
+  `Classical/PeanoLPC`, `Classical/PeanoPath`, `Count`, `Crossing`, `Defs`, `Dendrite`,
+  `EdgeTools`, `Edges`, `Extrema`, `Main`, `NoBranch`, `OddBox`, `Order`, `ParamParity`, `Parity`,
+  `Reduction`, `Spherical`, `Tips`, `TreeStructure`, `Triod`, `Types`), as the files of the same
+  names in `lean/TopologyByExample/OpenProblems/Solutions/DoubleMidset/`. Their headers keep the
+  original copyright holder and author and add the porter; each module docstring has a Provenance
+  section naming the upstream file and listing that file's changes. Changes, in summary: ported from
+  Lean `v4.35.0-rc2` and Mathlib `v4.35.0-rc2` to this repository's Lean and Mathlib pin; namespace
+  `DoubleMidset` moved to `TopologyByExample.DoubleMidset`; deprecated Mathlib identifiers and
+  `push_neg` updated (`push Not`, `continuous_subtypeVal`, `ite_eq_left`/`ite_eq_right`,
+  `dite_eq_left`/`dite_eq_right`, `ite_false`, `Set.mem_ofPred_eq`, `Set.sdiff_*`,
+  `Set.ne_empty_iff_nonempty`, `ENat.natCast_toNat`, `IsLocal*.isLocal*On`,
+  `Is*Filter.isExtrFilter`); numeric subtype projections replaced by `.val`/`.property`;
+  goal-changing `show` replaced by `change` and `haveI`/`letI` replaced by `have`/`let`; unused
+  bound variable names prefixed with `_`; explicit set/type annotations added for Lean 4.37
+  elaboration in five files (`ArcParam`, `TreeStructure`, `Edges`, `Centers`, `Tips`); unused
+  section variables omitted via `omit ... in` (updating internal call sites where an unused explicit
+  section hypothesis was omitted on helper lemmas); unused `[DecidableEq α]` dropped from helper
+  lemma `sum_mod_two` in `Edges`; two field docstrings added to `ULCData` in `Classical/PeanoPath`;
+  six proofs over 200 lines marked `set_option linter.longDeclaration false in`; and long lines
+  wrapped to 100 columns. No statement of the paper was changed. The upstream files carry no
+  per-file headers. The port was made by Antigravity (Google's AI model) working under the direction
+  of David R. MacIver, following Lucas Wiman's (`lucaswiman`) identification of the formalization;
+  the upstream author has not reviewed it.
 
 Any code adapted from other Apache-2.0 projects will be listed here, with its
 source and a statement of the changes made.
