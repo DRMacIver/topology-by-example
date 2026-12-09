@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4165.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/110
 notes: 'No, for the implication from the word condition to boundedness: for the one-point compactification
   aD of an uncountable discrete space D, Y = aD is bounded (compact) and the inverses of the generators
   are words of length one over Y, but they do not form a bounded subset of the free Tychonoff paratopological
