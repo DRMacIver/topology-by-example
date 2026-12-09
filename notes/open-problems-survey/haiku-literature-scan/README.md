@@ -8,7 +8,7 @@ On 2026-12-08 Claude Haiku scanned the 4527 problems of `notes/open-problems-sur
 
 Scanned: 4527. Ledger records: 639 (335 claimed finds, 325 defect flags, 22 with both, from the full scan; plus 1 verified proof from the earlier sample, `TBE-OP-4857`). Not found: 2074. Partial only (no defect flag): 1814. Not properly scanned: 1.
 
-Since the scan, verified resolutions have been recorded in the repository (`data/open-problems/solutions/`), mostly by other work, for 82 of the 639 ledger records (field `solved_in_repo: true`), for 57 of the 2074 problems listed as not found, and for 60 of the 1814 listed as partial only (`not-found.json` lists all such ids under `solved_in_repo`). Counts as of 2026-12-09, after merging the main branch.
+Since the scan, verified resolutions have been recorded in the repository (`data/open-problems/solutions/`), mostly by other work, for 129 of the 639 ledger records (field `solved_in_repo: true`), for 79 of the 2074 problems listed as not found, and for 87 of the 1814 listed as partial only (`not-found.json` lists all 166 such ids under `solved_in_repo`). Counts updated 2026-12-09.
 
 | class | count |
 |---|---|
@@ -100,7 +100,7 @@ An independent Opus audit (2026-12-08) classified the 19 proofs: 15 exploit a de
 | `TBE-OP-4340` | P | statement_defect | agent self-report differs: outcome finding_looks_wrong, direction proves_prop |
 | `TBE-OP-4857` | not P | faithful_but_trivial_problem | earlier sample (extra ledger record) |
 
-Follow-up in the repository (2026-12-08). The four proofs of faithfully stated problems were cleaned up for `lean/TopologyByExample/OpenProblems/Solutions/`. Two of them (`TBE-OP-3427`, `TBE-OP-3877`) formalise answers already in the literature (cited above) and are recorded as solutions with resolution `literature_resolution`. The other two, `TBE-OP-0466` (whose answer is also in the literature) and `TBE-OP-4857` (a conjecture mined by this project, not a question from the literature), had meanwhile been formalised independently and recorded on the main branch first, so the proofs from this scan were dropped in favour of those records. Where the fix was clear, the defective Lean statements were corrected (`TBE-OP-0250`, `1048`, `1670`, `2844`, `3009`, `3032`, `3391`, `3600`, `3693`, `4130`, and `TBE-OP-3757` from the earlier sample); the old proofs no longer apply to them. The others (`TBE-OP-0279`, `0768`, `1761`, `3054`, `4340`, and `TBE-OP-4110` from the earlier sample) carry a dated note in their catalogue `status_notes` and still need correcting against the source.
+Follow-up in the repository (2026-12-08). The four proofs of faithfully stated problems were cleaned up for `lean/TopologyByExample/OpenProblems/Solutions/`. Two of them (`TBE-OP-3427`, `TBE-OP-3877`) formalise answers already in the literature (cited above) and are recorded as solutions with resolution `literature_resolution`. The other two, `TBE-OP-0466` (whose answer is also in the literature) and `TBE-OP-4857` (a conjecture mined by this project, not a question from the literature), had meanwhile been formalised independently and recorded on the main branch first, so the proofs from this scan were dropped in favour of those records. Where the fix was clear, the defective Lean statements were corrected (`TBE-OP-0250`, `1048`, `1670`, `2844`, `3009`, `3032`, `3391`, `3600`, `3693`, `4130`, and `TBE-OP-3757` from the earlier sample); the old proofs no longer apply to them. The others (`TBE-OP-0279`, `0768`, `1761`, `3054`, `4340`, and `TBE-OP-4110` from the earlier sample, plus their siblings `TBE-OP-1741`, `4341`, and `4643`) were corrected against their original sources on 2026-12-09 and their catalogue notes updated accordingly.
 
 ## For a follow-on agent
 
@@ -138,10 +138,17 @@ An independent Opus review of each (`lean_attempt.review`) classed 24 as settlin
 as posed (23 formalising a published answer, and TBE-OP-0634 by a direct argument for which
 the reviewer found no published answer) and 3 as exploiting a defective definition
 (TBE-OP-1811 `IsContinuousLDomain`, TBE-OP-3290 `IsAlphaThreeHalvesSpace`, TBE-OP-4128
-`HasContinuousSeparatingFamily`). TBE-OP-1185 and TBE-OP-4204 were not completed. None of
-these proofs has been added to the library or to the solutions list yet; that integration,
-and the corrections for the three defective definitions and the six statement defects, are
-follow-up work.
+`HasContinuousSeparatingFamily`). TBE-OP-1185 and TBE-OP-4204 were not completed. On 2026-12-09, PR #155 integrated the 24 Opus-verified proofs (plus 1 additional verified proof) and corrected the three defective definitions (`IsContinuousLDomain`, `IsAlphaThreeHalvesSpace`, `HasContinuousSeparatingFamily`) and the other confirmed statement defects from the audit; PR #168 then synced 201 literature-check `status_notes` into `catalogue.json` and formalized 11 further literature resolutions (including the corrected `TBE-OP-1811`, `3290`, and `4128`).
 
 The audit, the briefs and the proofs were produced by Claude (Anthropic's AI model) working
 under the direction of David R. MacIver.
+
+## Audit of Tier S and Tier A `defect_suspected` flags (2026-12-09)
+
+All 46 remaining unaudited Tier S and Tier A records in `ledger.json` with `defect_suspected: true` (out of 49 total; `TBE-OP-0250` was fixed earlier and `TBE-OP-0279`, `TBE-OP-0768` were fixed alongside the other PR #148 defects) were audited against their Lean definitions and source statements:
+
+- **5 genuine Lean defects fixed:** `TBE-OP-0129` (added downward-surjectivity of the height function `ht` in `GCHWithEveryOmegaTwoAronszajnTreeSpecial`), `TBE-OP-0566` and `TBE-OP-0567` (added connectedness `∀ x y, {(x, y)} ∈ ℰ` to `IsCoarseStructureOn`, also fixing sibling `TBE-OP-2106`), `TBE-OP-0767` (lowered the 0-based predecessor count below `α` from three to two in `BorelOrderSpectrumOmitsIntermediateCountableOrdinal`), and `TBE-OP-0870` (generalized `IsRingTopology` and `EveryInfiniteAssociativeRingNondiscreteT2` from `[Ring R]` to `[NonUnitalRing R]`).
+- **24 Type C consistency-convention flags:** Lean statements encoding consistency/independence questions as plain ZFC propositions per the repository's Type C convention (no defect in the mathematical translation).
+- **17 false alarms:** Lean statements faithfully matching their source problems (with minor docstring/prose polishes applied to `TBE-OP-0202`, `TwoWinsBMKTactic`, and `TBE-OP-0592`).
+
+The 2026-12-09 PR #148 source fixes, Tier S/A defect audit, and metadata refresh were performed by Antigravity (Google DeepMind's AI agent) working under the direction of David R. MacIver, who reviews it and is responsible for it.

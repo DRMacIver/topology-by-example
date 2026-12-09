@@ -1,0 +1,23 @@
+problem_id: TBE-OP-3284
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3284.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/170
+notes: 'No, in ZFC: two pseudocompact Tychonoff quasitopological groups can have a non-pseudocompact product.
+  This is Example 8 of C. Hernández and M. Tkachenko, "Three examples of pseudocompact quasitopological
+  groups", Topology Appl. 153 (2006) 3615–3620 (read in full), which answers in the negative Question
+  8 of A. V. Arhangel''skii and M. Hušek, Comment. Math. Univ. Carolin. 42 (2001) 173–186 (only the wording
+  of that question was checked: it asks whether products of pseudocompact semitopological groups are pseudocompact,
+  all spaces Tychonoff). The overall plan and the last step follow Example 8: two subspaces of βℕ containing
+  ℕ, meeting only in ℕ, with countably compact countable powers; Korovin mappings of a Boolean group onto
+  them; the product of the two Korovin groups maps continuously onto a non-pseudocompact product of subspaces
+  of βℕ. The rest is the agents'' own: existence of Korovin mappings (Korovin''s theorem, Comment. Math.
+  Univ. Carolin. 33 (1992), not read) is reconstructed by transfinite recursion for a group of size 2^𝔠
+  rather than 𝔠; pseudocompactness of the Korovin groups is proved directly through feeble compactness
+  instead of the paper''s factorization theorem (Tkachenko, Comment. Math. Univ. Carolin. 22 (1981), not
+  read); and the pair of subspaces of βℕ comes from an ultrafilter-limit variant of the paper''s Lemma
+  4 and one recursion of length 2^𝔠 in place of its Lemma 5. Not checked by a human. Not claimed as new.'

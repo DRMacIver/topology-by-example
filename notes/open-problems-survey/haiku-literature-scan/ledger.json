@@ -379,7 +379,7 @@
   "id": "TBE-OP-0122",
   "lean_name": "TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp.CookIngramLelekTreeLikePeriodicPoint",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Title and one-sentence abstract (via search result text) state a periodic-point-free homeomorphism of a tree-like continuum is constructed; full text not read (AMS page returned HTTP 403).",
@@ -1037,7 +1037,7 @@
   "id": "TBE-OP-0203",
   "lean_name": "TopologyByExample.OpenProblems.SelectionAndReals.CofCovMeagreCanBeCountable",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Search snippet attributes to Miller the ZFC result that the cofinality of the covering of category is uncountable; the same snippet says the Fremlin countable-cofinality question is open for the null ideal, with Shelah showing consistency there.",
@@ -2655,7 +2655,7 @@
   "id": "TBE-OP-0421",
   "lean_name": "TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp.MichaelSelectionConvexGDelta",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Search snippet states a convex G_delta subset of a Hilbert space with an l.s.c. closed-convex-valued self-map having no continuous selection, answering Michael's question negatively. The PDF itself could not be parsed.",
@@ -3641,7 +3641,7 @@
   "id": "TBE-OP-0573",
   "lean_name": "TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory.CccSigmaIdealPositiveBorelContainsPositiveClosedModIdeal",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Gives a negative answer to Zapletal's question (numbered 7.2.7 in the note) via the ideal M ∩ N and a null non-meager Borel set; read via the ar5iv HTML rendering, summarised, not verbatim.",
@@ -3681,7 +3681,7 @@
   "id": "TBE-OP-0581",
   "lean_name": "TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp.ComfortCountablyCompactHomogeneousNonCCSquareZfc",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "ZFC construction of a topological group G with G^γ countably compact for γ < κ and G^κ not, for κ in ω ∪ {ω, ω1}; κ = 2 gives a ZFC countably compact group with non-countably-compact square, hence a homogeneous Tychonoff witness to the Prop.",
@@ -4118,7 +4118,7 @@
   "id": "TBE-OP-0634",
   "lean_name": "TopologyByExample.OpenProblems.QagtPartQ3.TkachukCpIntervalIntervalHasBanakhProp",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Abstract defines property (B) as a countable family of closed nowhere dense sets absorbing all compact subsets; introduction states C_p(K) has (B) iff K non-scattered for compact K, citing [4, Thm 5.9]; Corollary 3.5 gives (B) for first-countable pseudocompact non-scattered X, answering Tkachuk's question. Read via arXiv HTML (v1) summaries and the abstract page.",
@@ -4547,7 +4547,7 @@
   "id": "TBE-OP-0722",
   "lean_name": "TopologyByExample.OpenProblems.PearlTopologyProceedings2.PrajsPropertyOfKelleyProductInterval",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Search snippet states that a Kelley continuum X with X x [0,1] not Kelley is constructed, answering Kato's question (cited as Problem 3.4 / Question 50.2) negatively. Full page returned 403.",
@@ -4712,7 +4712,7 @@
   "id": "TBE-OP-0747",
   "lean_name": "TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory.HClosedCountableClosedPseudocharacterCardLeContinuum",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Source of the H-closed cardinality bound in terms of closed pseudocharacter (|X| ≤ 2^{ψ_c(X)} per secondary citations); the PDF was not parsed in this session.",
@@ -6240,7 +6240,7 @@
   "id": "TBE-OP-0941",
   "lean_name": "TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory.CofUltrafilterNumberCountableConsistent",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Cited as the source of the ZFC result cf(u(kappa)) > omega with u(kappa) >= kappa^+; applied with kappa = omega it gives cf(u) > omega. Read only through the citation in the 2501.14988 paper, not the original.",
@@ -6474,7 +6474,7 @@
   "id": "TBE-OP-0980",
   "lean_name": "TopologyByExample.OpenProblems.BetaNatAndUltrafilters.AxiomOmegaImpliesNontrivialAutohomeoBetaNatRemainder",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "A homeomorphism between ω0* (N*) and ω1* implies N* has a non-trivial autohomeomorphism, which answers the question in the affirmative as posed in the Lean Prop.",
@@ -8900,7 +8900,7 @@
   "id": "TBE-OP-1348",
   "lean_name": "TopologyByExample.OpenProblems.Opit2Ch38To55.KoszmiderSubsequentialCompleteNoIndependentC",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Any Boolean algebra with the subsequential completeness property contains an independent family of size continuum, improving Argyros's uncountable-family result; the same holds under weaker separation hypotheses. Read via the arXiv abstract page (fetched) and a search snippet.",
@@ -8937,7 +8937,7 @@
   "id": "TBE-OP-1375",
   "lean_name": "TopologyByExample.OpenProblems.GeneralAndOrdered.EisworthCountablyCompactCountableUnionDSpaces",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Read the abstract. Proves that a countably compact finite union of D-spaces is compact, answering Arhangel'skii's recent questions. Does not claim a countable-union result.",
@@ -9341,7 +9341,7 @@
   "id": "TBE-OP-1450",
   "lean_name": "TopologyByExample.OpenProblems.TkachukCpOpenProblems.CountablyTightEmbedsInCpOfLindelof",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Answers Arhangel'skii's question negatively: the two arrows space is a countably tight (first countable) compact space that does not embed in C_p(X) for Lindelof X, since separable compact LOTS embedded in such C_p(X) are second countable.",
@@ -10091,7 +10091,7 @@
   "id": "TBE-OP-1651",
   "lean_name": "TopologyByExample.OpenProblems.PearlTopologyProceedings2.CharatonikBaconRayCompactificationWithMeanIsArc",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Reports that Bacon's half-line question (2) was recently answered in the positive by Illanes; the Illanes paper itself was not located or read",
@@ -10405,7 +10405,7 @@
   "id": "TBE-OP-1685",
   "lean_name": "TopologyByExample.OpenProblems.QagtPartQ3.BanakhProtasovStrictInequalitiesDeltaSigma",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Abstract states density number dd equals non(M) and that the argument covers Banakh's large-scale topology invariant, answering a question of Banakh.",
@@ -10838,7 +10838,7 @@
   "id": "TBE-OP-1724",
   "lean_name": "TopologyByExample.OpenProblems.RecentProgress3Part2.KoszmiderZfcEqualCardAdNonisomorphicCf",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Under MA, C(K_A) is determined by |A| below the continuum; for |A| = continuum there are 2^c pairwise nonisomorphic C(K_A), giving ZFC equal-cardinality non-isomorphic examples. Solves Koszmider's problems; the matching to Problem 9.6(3) is inferred.",
@@ -11195,7 +11195,7 @@
   "id": "TBE-OP-1785",
   "lean_name": "TopologyByExample.OpenProblems.PearlTopologyProceedings2.ArhangelskiiS13ProductCompactRadialIsPseudoradial",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Abstract read: proves the product of two compact pseudoradial spaces is pseudoradial if one is monolithic. Full text (PDF) not readable. The statement that Gerlits observed (1987 talk) the radial case comes only from search-snippet summaries of the full text.",
@@ -11359,7 +11359,7 @@
   "id": "TBE-OP-1811",
   "lean_name": "TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp.LawsonMisloveFunctionSpaceCoreCompactIntoLDomain",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Theorem: for a DCPO L, L is a continuous L-domain iff [X->L] is a continuous L-domain for every core-compact X (also iff [X->L] is a continuous DCPO for every compact X). Stated to solve two van Mill-Reed problems; the wording of those problems is not given on the page.",
@@ -11396,7 +11396,7 @@
   "id": "TBE-OP-1815",
   "lean_name": "TopologyByExample.OpenProblems.Opit2Ch01To17.AlasCompactFirstCountableExtraresolvableZfc",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Search summary says the paper answers Question 27 of the problem list affirmatively with a ZFC compact first-countable strongly extraresolvable space. PDF body not parseable, so the claim is unverified against the text.",
@@ -11562,7 +11562,7 @@
   "id": "TBE-OP-1859",
   "lean_name": "TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces.IsbellTopologyTychonoff",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Theorem 2.10: if Z is completely regular then the Isbell topology C_κ(X,Z) is completely regular, for arbitrary X; stated as the answer to Problem 61 of Pearl (ed.), Open Problems in Topology II (2007), cited as [28]. Read from the ar5iv HTML rendering.",
@@ -12384,7 +12384,7 @@
   "id": "TBE-OP-2075",
   "lean_name": "TopologyByExample.OpenProblems.PearlTopologyProceedings2.Lewis35EdwardsTreeLikeSelfMapHasPeriodicPoint",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Title and journal citation; search-result summary says the paper builds a homeomorphism of a tree-like continuum with no periodic points. The AMS page itself returned HTTP 403 on fetch.",
@@ -12750,7 +12750,7 @@
   "id": "TBE-OP-2122",
   "lean_name": "TopologyByExample.OpenProblems.Opit1SetTheoretic.WatsonConnectedCdhTwoHomogeneous",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Abstract: every connected CDH space is n-homogeneous for every n (set version), and strongly 2-homogeneous if locally connected; the paper also refutes strong 2-homogeneity in general, answering Watson's Problem 136 (a different question).",
@@ -14140,7 +14140,7 @@
   "id": "TBE-OP-2295",
   "lean_name": "TopologyByExample.OpenProblems.QagtPartQ2.TkachukSokolovRealcompactIsLindelof",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Constructs a monotonically retractable realcompact non-Lindelof space (from Y x omega_1); search snippet says it answers Tkachuk's Sokolov question in the negative via monotonically retractable implies Sokolov. Full text fetch failed (certificate error).",
@@ -14217,7 +14217,7 @@
   "id": "TBE-OP-2318",
   "lean_name": "TopologyByExample.OpenProblems.TkachukCpOpenProblems.PseudocompactCountableLinearExtenderImpliesFinite",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Abstract confirms it answers two questions of Arhangel'skii on linear continuous maps C_p*(A) -> C_p(X) for countable A. Corollary 2.4(b) (read via summarising fetch of the HTML version at https://arxiv.org/html/1604.06178v1) gives the answer yes for pseudocompact X: X must be finite.",
@@ -15095,7 +15095,7 @@
   "id": "TBE-OP-2518",
   "lean_name": "TopologyByExample.OpenProblems.PearlTopologyProceedings2.Lewis35EdwardsTreeLikeHomeoHasPeriodicPoint",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Title states a periodic-point-free homeomorphism of a tree-like continuum exists; a single counterexample answers the question as posed in the negative. Full text not read (HTTP 403).",
@@ -16605,7 +16605,7 @@
   "id": "TBE-OP-2659",
   "lean_name": "TopologyByExample.OpenProblems.GeneralAndOrdered.EisworthEqualLindelofExtentHereditaryIsDSpace",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "ZFC non-D-space tree T(E) for a stationary co-stationary E in omega_1; every subspace has e = L; answers Buzyakova's question negatively. PDF itself not readable via WebFetch; claim from search snippets.",
@@ -16877,7 +16877,7 @@
   "id": "TBE-OP-2721",
   "lean_name": "TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces.GreatestSplittingTopologyTychonoff",
   "scan_verdict": "not_found",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Origin of the problem; the chapter itself was not read, so the exact problem wording was not confirmed.",
@@ -16920,7 +16920,7 @@
   "id": "TBE-OP-2722",
   "lean_name": "TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces.TychonoffRHarmonicNotLocallyCompact",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Defines R-consonant, R-concordant and R-harmonic spaces via coincidence of compact-open, Isbell and continuous-convergence topologies on C(X,R); states that the countable sequential fan is R-harmonic and not locally compact, partly answering Pearl's Problem 13.",
@@ -17376,7 +17376,7 @@
   "id": "TBE-OP-2870",
   "lean_name": "TopologyByExample.OpenProblems.RecentProgress3Part1.SolvableSequentiallyCompleteTotallyMinimalIsCompact",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Constructs a totally minimal solvable (even metabelian) non-compact Lie group, answering a question of Dikranjan and Megrelishvili negatively; does not state sequential completeness of the example.",
@@ -18526,7 +18526,7 @@
   "id": "TBE-OP-3110",
   "lean_name": "TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces.GreatestSplittingTopologyRegular",
   "scan_verdict": "not_found",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Existence of the greatest A-splitting topology on C(Y,Z); identification with compact-open and Isbell topologies in special cases",
@@ -18707,7 +18707,7 @@
   "id": "TBE-OP-3132",
   "lean_name": "TopologyByExample.OpenProblems.QagtPartQ2.TkachukSokolovHasPointCountablePiBase",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Reports that Tkachuk's question (Problem 3.15 in its numbering) on point-countable π-bases in Sokolov spaces is answered negatively, via a countable non-metrizable topological group that is monotonically retractable (hence Sokolov) and has no point-countable π-base.",
@@ -18907,7 +18907,7 @@
   "id": "TBE-OP-3159",
   "lean_name": "TopologyByExample.OpenProblems.QagtPartQ3.TkachukFirstCountableLindelofExpOmegaCofinalCountableIWeight",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Abstract states: exponentially kappa-cofinal spaces with l(X) <= kappa and t(X) <= kappa have i-weight at most kappa; exponential kappa-cofinality of X is equivalent to exponential kappa-domination of C_p(X). Read via a summarising fetch of the DML page; the PDF itself was not parseable.",
@@ -19027,7 +19027,7 @@
   "id": "TBE-OP-3191",
   "lean_name": "TopologyByExample.OpenProblems.RecentProgress2.ShakhmatovCpRamseyEquivAlpha2",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Cited as a known result: the Ramsey property is equivalent to alpha_2 and alpha_4 for C_p(X). Read via the ar5iv HTML version of this paper, which quotes Sakai's theorem; Sakai's paper itself was not read.",
@@ -19148,7 +19148,7 @@
   "id": "TBE-OP-3223",
   "lean_name": "TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups1.At321LocallyStronglyParacompactGroupStronglyParacompact",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Quotes Arhangel'skii-Tkachenko Open Problem 3.2.1 (asks whether every locally strongly paracompact group is strongly paracompact) and states that R x B(aleph_1) gives a negative answer. Read via fetch tool summary of the HTML, not the raw text.",
@@ -19618,7 +19618,7 @@
   "id": "TBE-OP-3290",
   "lean_name": "TopologyByExample.OpenProblems.RecentProgress2.ShakhmatovAlphaThreeHalvesEquivAlphaOneForAllGroups",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Main result: α1.5 equals α1 for arbitrary topological groups; abstract says it solves a problem of Shakhmatov (2002). This is the claimed resolution of TBE-OP-3290.",
@@ -21079,7 +21079,7 @@
   "id": "TBE-OP-3497",
   "lean_name": "TopologyByExample.OpenProblems.SpmAndArxivSurveys.XuZhaoProductOfCoSoberIsCoSober",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Shows the product of two co-sober spaces need not be co-sober, via compact T1 co-sober spaces built from a Kovář–van Douwen space; this refutes the universal product claim in the Lean Prop.",
@@ -22037,7 +22037,7 @@
   "id": "TBE-OP-3702",
   "lean_name": "TopologyByExample.OpenProblems.PearlTopologyProceedings1.PearlC50ProductOfCfcSpacesIsCfc",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Abstract states that the Porter–Dickman problem on CFC spaces is solved and that the class of compactly functionally compact spaces is multiplicative, which gives the product of CFC spaces is CFC.",
@@ -22461,7 +22461,7 @@
   "id": "TBE-OP-3738",
   "lean_name": "TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory.LatticeCompactificationsImpliesCompactNonLocallyCompactResidue",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Bibliographic record only; the book itself was not read. Theorem 4.3(e) is cited as the source of the lattice criterion by the secondary source below.",
@@ -23124,7 +23124,7 @@
   "id": "TBE-OP-3878",
   "lean_name": "TopologyByExample.OpenProblems.PearlTopologyProceedings1.PearlL42FortissimoRestrictionCpHomeoSigmaProd",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Remark 6.9 gives the fortissimo case (X of cardinality ω1, Y = X minus p) and states that the answer to Teng's L41 and L42 is negative, via non-normality of C_p(ω1|L(ω1)) from Example 6.8 and normality of Σ-products of real lines. Read via WebFetch extraction (HTML and PDF), not a direct full-text read.",
@@ -23460,7 +23460,7 @@
   "id": "TBE-OP-3956",
   "lean_name": "TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory.SigmaCompactGroupEmbedsInCompactlyGenerated",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Original result: every sigma-compact Hausdorff topological group is a closed subgroup of a compactly generated Hausdorff group. Known only via citation; original not read.",
@@ -23898,7 +23898,7 @@
   "id": "TBE-OP-4036",
   "lean_name": "TopologyByExample.OpenProblems.PearlTopologyProceedings2.Lewis157BellamyDendroidStrictPointTAsymmetryImpliesSmooth",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "States Bellamy's question (Question 6.1) and that Leobardo Fernández gave a negative answer via a nonsmooth strictly point T-asymmetric dendroid (Remark 5.2); also records the smooth-implies-SPTA converse and the fan equivalence. Read via a fetched summary, not full text.",
@@ -24348,7 +24348,7 @@
   "id": "TBE-OP-4128",
   "lean_name": "TopologyByExample.OpenProblems.RecentProgress2.BennettLutzerSorgenfreyLotsExtensionContinuousSeparatingFamily",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Bibliographic record and a one-line abstract (via a Bohrium listing) saying the paper studies continuous separating families on linearly ordered extensions of the Sorgenfrey line. The negative result is attributed to it by secondary snippets only.",
@@ -25246,7 +25246,7 @@
   "id": "TBE-OP-4345",
   "lean_name": "TopologyByExample.OpenProblems.PearlTopologyProceedings1.PearlP23PseudocompactKappaMetricNonKappaBeta",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Abstract read; the paper's text (per search snippet, not read in full) attributes to Chigogidze that the Čech-Stone compactification of every pseudocompact κ-metrizable space is κ-metrizable, which would answer the problem negatively. The abstract itself does not mention this.",
@@ -25527,7 +25527,7 @@
   "id": "TBE-OP-4382",
   "lean_name": "TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces.CountableTightnessClosedInCpOfLindelof",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Gives a compact first countable space that is not homeomorphic to a subspace of C_p(X) for Lindelöf X, refuting the subspace version. Since compact sets are closed in Hausdorff superspaces, this refutes the closed-embedding form. PDF unreadable via WebFetch, so claim is from the search snippet.",
@@ -25864,7 +25864,7 @@
   "id": "TBE-OP-4475",
   "lean_name": "TopologyByExample.OpenProblems.PearlTopologyProceedings1.PearlP48KelleyContinuumTimesIntervalSemiKelley",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Constructs a Kelley continuum X with X×[0,1] not semi-Kelley, answering the Charatonik question negatively; also C(X) and small Whitney levels not semi-Kelley.",
@@ -26325,7 +26325,7 @@
   "id": "TBE-OP-4612",
   "lean_name": "TopologyByExample.OpenProblems.QagtPartQ1.GeorgiouMegaritisRelDimEqualsMinIntermediateDim",
   "scan_verdict": "partial_only",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Context only: the 2010 Extracta paper by the same authors says they gave partial answers to Valuyeva's questions in the 2011 paper. The PDF did not parse, so the specific remark was not read.",
@@ -26368,7 +26368,7 @@
   "id": "TBE-OP-4633",
   "lean_name": "TopologyByExample.OpenProblems.FrontierMined.PolytopeChStrictPicharLtTightnessCcc",
   "scan_verdict": "found_resolution",
-  "solved_in_repo": false,
+  "solved_in_repo": true,
   "sources": [
    {
     "claim": "Example 1: compactification X of omega with remainder omega1+1 satisfies pπχ(X) ≤ ω < t(X). Gives a separable (hence ccc) compact Hausdorff space with πχ(X) < t(X), answering the question positively in ZFC. Read via ar5iv HTML summary; abstract confirms p(X) ≤ t(X) for compact X.",

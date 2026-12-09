@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3556
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RealPowerWords.noMetrizableGenerators
+notes: >-
+  No. Arhangel'skii and Tkachenko, Topological Groups and Related Structures,
+  Problem 4.6.5, p. 272. A signed word of any fixed length in a metrizable subspace is a continuous
+  image of a first-countable parameter space of weight at most aleph-one.
+  A single coordinate diagonal avoids the images for all word lengths.

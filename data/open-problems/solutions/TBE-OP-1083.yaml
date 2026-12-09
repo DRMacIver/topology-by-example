@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1083
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1083.disproved
+notes: >-
+  No. The double-arrow space K is compact Hausdorff, separable and nonmetrizable.
+  On any functionally countable subspace of C_p(K), evaluations on a dense sequence
+  separate points and have countable ranges. Countably many real cuts outside those
+  ranges give a continuous injection into the real Cantor set, forcing the subspace
+  to be countable. If it were dense, its members would separate points of K and
+  embed K in a countable power of the line. This answers Problem 21 in
+  V. V. Tkachuk, C_p-theory in 2022, p. 87,
+  https://www.jstage.jst.go.jp/article/qagt/41/2/41_75/_pdf/-char/en#page=13.
+  The counterexample also follows from Tkachuk's subsequent characterization for
+  zero-dimensional countably compact spaces in Journal of Mathematical Analysis and
+  Applications 533 (2024), Theorem 3.21, https://doi.org/10.1016/j.jmaa.2023.127992.

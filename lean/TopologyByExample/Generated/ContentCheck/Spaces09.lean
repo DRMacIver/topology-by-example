@@ -1459,6 +1459,9 @@ assert_standard_axioms TopologyByExample.RealPower.exists_isEmbedding
 -- Condition nonempty of real-power
 example : Nonempty (ℕ → ℝ) :=
     inferInstance
+-- Condition nontrivial of real-power
+example : Nontrivial (ℕ → ℝ) :=
+    inferInstance
 -- right-order-integers
 noncomputable example : TopologicalSpace TopologyByExample.RightOrderIntegers := inferInstance
 -- right-order-integers: abelian-homeomorphism-group = true

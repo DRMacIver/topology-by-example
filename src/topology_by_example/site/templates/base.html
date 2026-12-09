@@ -41,7 +41,7 @@
     {% set here = section == x.section %}
     <li{% if here %} class="here"{% endif %}><a href="{{ root }}{{ x.path }}"{% if here %} aria-current="{{ 'page' if page_path == x.path else 'true' }}"{% endif %}>{{ x.label }}{% if x.count is not none %} <span class="nav-count">{{ x.count }}</span>{% endif %}</a>
     {% if x.children %}
-      <ul class="nav-sub">{% for href, name in x.children %}<li><a href="{{ root }}{{ href }}"{% if page_path == href %} aria-current="page"{% endif %}>{{ name }}</a></li>{% endfor %}</ul>
+      <ul class="nav-sub">{% for href, name in x.children %}<li><a href="{{ root }}{{ href }}"{% if page_path == href %} aria-current="page"{% elif href.endswith('/index.html') and page_path.startswith(href[:-10]) %} aria-current="true"{% endif %}>{{ name }}</a></li>{% endfor %}</ul>
     {% endif %}
     </li>
   {% endfor %}

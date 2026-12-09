@@ -1384,11 +1384,14 @@ def test_explained_open_cell_is_published(tmp_path):
     assert "Nothing is known yet" in sec
     row = re.search(rf'<tr><th scope="row"><a href="#p-{pid}">.*?</tr>', page, re.S).group(0)
     assert "val-unknown" in row and "Open question" in row and f'href="#p-{pid}"' in row
-    # the grid: the cell is open, with a legend and the count, linked to the list of problems
+    # the grid: the open cell is recorded in grid-data.js, with the legend and count linked to problems
     grid_html = (res.out / "grid.html").read_text(encoding="utf-8")
     assert "1 currently unknown (each on the list of" in grid_html and 'href="problems/index.html"' in grid_html
-    assert f'<td class="u"><a href="spaces/{sid}.html#p-{pid}"><i>currently unknown</i></a></td>' in grid_html
     assert "Researched questions link to" in grid_html
+    gdata = json.loads((res.out / "static" / "grid-data.js").read_text(encoding="utf-8")[len("window.TBX_GRID = "):-2])
+    p_idx = [p["i"] for p in gdata["props"]].index(pid)
+    sp_rec = next(s for s in gdata["spaces"] if s["i"] == sid)
+    assert sp_rec["c"][p_idx] == "u"
     # the problem: a question of our own, saying honestly what we know of the literature
     ppage = (res.out / "problems" / f"{prob}.html").read_text(encoding="utf-8")
     assert "A question of our own" in ppage and "we have not searched thoroughly" in ppage
@@ -1511,13 +1514,15 @@ def test_tex_in_names_is_typeset_everywhere(tmp_path):
     # the theorems index has mathematics only through the name, and still loads MathJax
     index = page("theorems/index.html")
     assert gd in index and "tex-chtml.js" in index
-    # the property: its page, the grid's column heading and hover text
+    # the property: its page, the grid's column heading and client data
     assert "<title>Γ₁-gamma · " in page("properties/gamma.html")
     grid = page("grid.html")
     assert '<span class="math">\\(\\Gamma_1\\)</span>-gamma' in grid
-    # plain text where markup cannot carry mathematics: the row's filter text, the property chooser
-    assert '<tr data-filter="The space X^ℕ' in grid
-    assert re.search(r'<option value="\d+">Γ₁-gamma</option>', grid)
+    assert "tex-chtml.js" in grid
+    # plain text in the client grid data: space filter text and property chooser name
+    gdata = json.loads((out / "static" / "grid-data.js").read_text(encoding="utf-8")[len("window.TBX_GRID = "):-2])
+    assert any(s["f"].startswith("The space X^ℕ") for s in gdata["spaces"])
+    assert any(p["n"] == "Γ₁-gamma" for p in gdata["props"])
     # the space: its heading and title; a result's heading on the space page
     s011 = page("spaces/s011.html")
     assert '<h1>The space <span class="math">\\(X^{\\mathbb{N}}\\)</span></h1>' in s011
@@ -1701,10 +1706,9 @@ def test_property_groups_for_properties_outside_studies(tmp_path):
     assert [g.id for g in c.property_groups] == ["further"] and not c.problems
     res = build_site(tmp_path / "site", content, SiteConfig(strict=True), with_sources=False)
     assert [(g.kind, g.id) for g, _ in res.site.property_groups] == [("study", "toy"), ("group", "further")]
-    grid_html = (res.out / "grid.html").read_text(encoding="utf-8")
-    assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', grid_html) == ["3", "1"]
-    assert '<span class="group-name">Further toy properties</span>' in grid_html
-    assert "grouped by the monograph that covers them, then by subject" in grid_html
+    gdata = json.loads((res.out / "static" / "grid-data.js").read_text(encoding="utf-8")[len("window.TBX_GRID = "):-2])
+    delta_prop = next(p for p in gdata["props"] if p["i"] == "delta")
+    assert delta_prop["g"] == "Further toy properties" and delta_prop["m"] == 1
     props = (res.out / "properties" / "index.html").read_text(encoding="utf-8")
     assert '<h2 id="pg-group-further">Further toy properties' in props
     assert "those that no monograph covers yet are grouped by subject" in props
@@ -1743,16 +1747,20 @@ def test_property_group_joins_a_study_diagram(tmp_path):
 
 def test_grid_page_controls(built):
     html = (built.out / "grid.html").read_text(encoding="utf-8")
-    # script-only controls, and a full table without a script
-    assert '<div class="grid-tools js-only" data-grid="grid-table">' in html
-    assert html.count('class="cond-prop"') == 3 and '<option value="0">' in html
-    assert re.search(r'<th scope="colgroup" colspan="3" class="group" data-start="0" data-span="3">', html)
-    assert '<button type="button" class="group-toggle js-only" aria-expanded="true">' in html
-    # rows: a filter text and a header cell; cells: a class per value and the value in words
-    assert re.search(r'<tr data-filter="[^"]+"><th scope="row"><a href="spaces/', html)
+    # script-only dynamic controls, pre-rendered default table without a script, and grid-data.js
+    assert '<section class="grid-panel js-only" id="grid-panel"' in html
+    assert 'id="grid-prop-list"' in html and 'id="grid-add-input"' in html and 'id="grid-preset"' in html
+    assert 'data-mode="best"' in html and 'data-mode="all"' in html and 'id="grid-include-unknown"' in html
+    assert 'src="static/grid-data.js"' in html
+    assert re.search(r'<tr data-space="[a-z0-9-]+"><th scope="row"><a href="spaces/', html)
     assert re.search(r'<td class="[tfiu]"><a href="spaces/[a-z0-9-]+\.html#p-[a-z]+"><i>(true|false)</i></a></td>',
                      html)
     assert "title=" not in html.split("<tbody>")[1]  # hover text comes from the script
+    gdata = json.loads((built.out / "static" / "grid-data.js").read_text(encoding="utf-8")[len("window.TBX_GRID = "):-2])
+    assert len(gdata["spaces"]) == len(built.site.space_order)
+    assert len(gdata["props"]) == len(built.site.grid_all_properties)
+    assert gdata["defaults"]["cols"] == list(range(len(built.site.grid_default_checked)))
+    assert gdata["presets"][0]["id"] == "core"
 
 
 @needs_node
@@ -1771,17 +1779,84 @@ def test_grid_row_filter_in_node():
     assert grid_rows_in_node(cases) == [True, True, False, True, False, False, False]
 
 
+@needs_node
+def test_dynamic_grid_view_in_node(built):
+    from topology_by_example.site.jscheck import grid_views_in_node
+
+    # Synthetic dataset exercising coolness selection, pinning (hidden from cols), unknown handling,
+    # independent cells, query filtering, sort orders, and all-spaces mode.
+    data = {
+        "props": [
+            {"i": "p0", "n": "P0", "m": 1},
+            {"i": "p1", "n": "P1", "m": 1},
+            {"i": "p2", "n": "P2", "m": 0},
+        ],
+        "spaces": [
+            {"i": "boring", "n": "Boring space", "f": "Boring space", "s": 10.0, "c": "ttt"},
+            {"i": "cool", "n": "Cool space", "f": "Cool space", "s": 90.0, "c": "ttT"},
+            {"i": "mid", "n": "Mid space", "f": "Mid space", "s": 50.0, "c": "ttf"},
+            {"i": "lindelof", "n": "Lindelöf counterexample", "f": "Lindelöf counterexample", "s": 80.0, "c": "tfu"},
+            {"i": "indep", "n": "Independent space", "f": "Independent space", "s": 70.0, "c": "tit"},
+        ],
+    }
+    views = grid_views_in_node(data, [
+        # 1. Best per combination on [p0, p1]: cool beats mid & boring on "tt"; indep is "ti"; lindelof is "tf"
+        {"cols": [0, 1], "pins": [], "mode": "best", "sort": "most-true"},
+        # 2. Pinning p2=true excludes mid (f) and lindelof (u), and strips p2 even if passed in cols
+        {"cols": [0, 1, 2], "pins": [[2, True]], "mode": "best"},
+        # 3. Unknown handling on p2: lindelof omitted by default, included when includeUnknown=True
+        {"cols": [0, 2], "pins": [], "mode": "best", "includeUnknown": False},
+        {"cols": [0, 2], "pins": [], "mode": "best", "includeUnknown": True},
+        # 4. All-spaces mode and name sort
+        {"cols": [0, 1], "pins": [], "mode": "all", "sort": "name"},
+        # 5. Zero columns falls back to listing all matching spaces coolest-first
+        {"cols": [], "pins": [[0, True]], "mode": "best"},
+        # 6. Accent-insensitive query filtering
+        {"cols": [0, 1], "pins": [], "query": "lindelof", "mode": "best"},
+    ])
+    # 1. Best per combination
+    assert views[0]["cols"] == [0, 1]
+    assert views[0]["rows"] == [
+        {"key": "tt", "space": "cool", "others": ["mid", "boring"]},
+        {"key": "ti", "space": "indep", "others": []},
+        {"key": "tf", "space": "lindelof", "others": []},
+    ]
+    # 2. Pinned property removed from columns and filters strictly (u/f excluded)
+    assert views[1]["cols"] == [0, 1]
+    assert views[1]["pins"] == [[2, True]]
+    assert views[1]["rows"] == [
+        {"key": "tt", "space": "cool", "others": ["boring"]},
+        {"key": "ti", "space": "indep", "others": []},
+    ]
+    # 3. Unknown omitted vs included
+    assert views[2]["omittedUnknown"] == 1 and [r["space"] for r in views[2]["rows"]] == ["cool", "mid"]
+    assert views[3]["omittedUnknown"] == 0 and any(r["space"] == "lindelof" for r in views[3]["rows"])
+    # 4. All spaces alphabetical
+    assert views[4]["mode"] == "all"
+    assert [r["space"] for r in views[4]["rows"]] == ["boring", "cool", "indep", "lindelof", "mid"]
+    # 5. Zero columns -> all matching coolest-first
+    assert views[5]["mode"] == "all"
+    assert [r["space"] for r in views[5]["rows"]] == ["cool", "lindelof", "indep", "mid", "boring"]
+    # 6. Accent-insensitive query
+    assert [r["space"] for r in views[6]["rows"]] == ["lindelof"]
+
+    # Parity check: Node computeGridView matches Site.grid_default_view() on the built fixture
+    gdata = json.loads((built.out / "static" / "grid-data.js").read_text(encoding="utf-8")[len("window.TBX_GRID = "):-2])
+    py_groups, py_matched, py_omitted = built.site.grid_default_view()
+    js_default = grid_views_in_node(gdata, [{"cols": gdata["defaults"]["cols"], "pins": [], "mode": "best"}])[0]
+    assert js_default["matchedSpaces"] == py_matched and js_default["omittedUnknown"] == py_omitted
+    assert [(r["space"], r["others"]) for r in js_default["rows"]] == [(sids[0], sids[1:]) for _, sids in py_groups]
+
+
 def test_space_groups(tmp_path):
-    """``content/space-groups.yaml`` orders the grid's rows and the spaces index by named groups (the
-    spaces in none under "Other spaces"), each a tbody with a foldable heading row; without the file
-    the rows are not grouped."""
+    """``content/space-groups.yaml`` orders the spaces index by named groups (the spaces in none
+    under "Other spaces") and gives named-group spaces higher priority in the grid's coolness
+    ranking; without the file the spaces are not grouped."""
     from topology_by_example.content import load_content, validate_content
 
     content = leanify(_copy_fixture(tmp_path))
     res = build_site(tmp_path / "plain", content, with_sources=False)
     assert res.site.space_groups == []
-    grid_html = (res.out / "grid.html").read_text(encoding="utf-8")
-    assert grid_html.count("<tbody") == 1 and "<tbody>" in grid_html and "space-group-row" not in grid_html
     assert 'id="sl-direct"' in (res.out / "spaces" / "index.html").read_text(encoding="utf-8")
 
     (content / "space-groups.yaml").write_text(
@@ -1790,15 +1865,8 @@ def test_space_groups(tmp_path):
     groups = [(g.id, ids) for g, ids in res.site.space_groups]
     assert groups == [("basics", ["top", "s001"]), ("sums", ["pair"]), ("other", ["s011", "s110"])]
     assert res.site.space_order == ["top", "s001", "pair", "s011", "s110"]
-    grid_html = (res.out / "grid.html").read_text(encoding="utf-8")
-    bodies = re.findall(r'<tbody class="space-group" id="sg-([a-z-]+)"><tr class="space-group-row">'
-                        r'<th scope="rowgroup" colspan="(\d+)">', grid_html)
-    ncols = len(res.site.property_order) + 1
-    assert bodies == [("basics", str(ncols)), ("sums", str(ncols)), ("other", str(ncols))]
-    assert '<button type="button" class="row-group-toggle js-only" aria-expanded="true">' in grid_html
-    assert "Hide the spaces of Sums of X" in grid_html and "Other spaces" in grid_html
-    rows = re.findall(r'<tr data-filter="[^"]*"><th scope="row"><a href="spaces/([a-z0-9-]+)\.html', grid_html)
-    assert rows == ["top", "s001", "pair", "s011", "s110"]
+    gdata = json.loads((res.out / "static" / "grid-data.js").read_text(encoding="utf-8")[len("window.TBX_GRID = "):-2])
+    assert [s["i"] for s in gdata["spaces"]] == ["top", "s001", "pair", "s011", "s110"]
     spaces = (res.out / "spaces" / "index.html").read_text(encoding="utf-8")
     heads = re.findall(r'<section data-filter-group aria-labelledby="sl-([a-z-]+)">', spaces)
     assert heads == ["basics", "sums", "other"] and 'id="sl-direct"' not in spaces

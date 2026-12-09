@@ -10,7 +10,7 @@ binary dichotomies (countable versus uncountable, separable versus non-separable
 first countable versus non-first-countable) by quantitative cardinal-valued
 invariants of a topological space $X$ \cite{juhasz-1980-cardinal,hodel-1984-cardinal}.
 
-In this version~0.1.0 work-in-progress draft, we bridge both viewpoints cleanly:
+In this version~0.3.0 work-in-progress draft, we bridge both viewpoints cleanly:
 \begin{enumerate}
   \item \textbf{A full cardinal-functions theory in Lean~4.}  Under
   \texttt{TopologyByExample.Cardinals}, we define fifteen classical cardinal
@@ -20,10 +20,11 @@ In this version~0.1.0 work-in-progress draft, we bridge both viewpoints cleanly:
   pseudocharacter $\psi(X)$, tightness $t(X)$, spread $s(X)$, extent $e(X)$,
   hereditary density $\hd(X)$, and hereditary Lindel\"of degree $\hL(X)$---under
   the standard $\aleph_0$-floor convention, prove their elementary Hasse web,
-  the join law $w(X) \le \max(\card{X}, \chi(X))$, and the flagship exponential
-  inequalities of Posp\'{\i}\v{s}il~\cite{pospisil-1937},
-  Arhangel'ski\u{\i}~\cite{arhangelskii-1969}, and
-  Hajnal--Juh\'asz~\cite{hajnal-juhasz-1967}.
+  the join law $w(X) \le \max(\card{X}, \chi(X))$, and nine exponential
+  inequalities---including Posp\'{\i}\v{s}il~\cite{pospisil-1937},
+  Arhangel'ski\u{\i}~\cite{arhangelskii-1969},
+  Hajnal--Juh\'asz~\cite{hajnal-juhasz-1967}, and the non-regular Hausdorff
+  bounds $w(X) \le 2^{2^{d(X) L(X)}}$ and $d(X) \le \chi(X)^{c(X) L(X)}$.
 
   \item \textbf{The Classic Six binary order classification.}  To align with the
   combinatorial classification methodology of \emph{Topology by Example}, we
@@ -34,22 +35,31 @@ In this version~0.1.0 work-in-progress draft, we bridge both viewpoints cleanly:
   resolved in $\ZFC$ by the Hasse poset, exactly $40$ binary order properties
   $a \le b$ remain.
 
-  \item \textbf{Exact stratification, tropical witnesses, and independence.}
+  \item \textbf{Exact stratification, near-complete $\GCH$-core resolution, and independence.}
   We prove in Lean~4 that the $2^{40}$ formal bit-vectors collapse to at most
-  $2{,}862$ $\ZFC$-valid weak orders, $703$ under $\CH$, and $306$ under $\GCH$.
-  Using a tropical (max-additive) disjoint-sum calculus over nineteen
-  parameterized infinite Hausdorff families---spanning the Beth chain,
-  sequential star-fan and non-regular filter/Kat\v{e}tov refinements, and the
-  singular-cofinality $\beth_\omega$ Baire family exploiting K\"onig's
-  inequality $\beth_\omega < \beth_\omega^{\aleph_0}$---we machine-verify
-  $174$ distinct $\ZFC$ witnesses ($158$ Beth-chain and $16$ singular-$\omega$,
-  covering $56.9\%$ of the $306$-element $\GCH$ core) and $677$ additional
-  gap-profile witnesses ($672$ Beth-chain and $5$ singular-$\omega$) under the
-  continuum axiom $\aleph_\omega \le \cont$ (which holds in the Cohen model
-  $L[\mathrm{Add}(\omega, \aleph_\omega)]$ formalised in our companion
-  monograph \emph{Set Theory by Example}), for a total of $851$ realised
-  profiles.  Since every gap profile is refuted under $\CH$, this yields $677$
-  machine-checked strict $\ZFC$-independence pairs.
+  $2{,}854$ $\ZFC$-valid weak orders, $699$ under $\CH$, and $304$ under $\GCH$.
+  Using a tropical (max-additive) disjoint-sum calculus over thirty
+  parameterized infinite Hausdorff families---including punctured-sequence
+  spaces, the general independent-tail apex operator, dense one-point and
+  Kat\v{e}tov-subspace refinements, final-segment Cantor and Baire topologies,
+  split lexicographic cubes, singular strong-limit $\sigma$-compact dense
+  extensions, Bernstein-partitioned refinements of $\beta\N$ and
+  $\Sigma_0(\kappa) \times \Cant^{2^\kappa}$, and a $\GCH$ dominating-family
+  first-countable space---we machine-verify $277$ distinct pure-$\ZFC$ witnesses
+  ($91.1\%$ of the $304$-element $\GCH$ core), $279$ under $\CH$ ($91.8\%$),
+  and $286$ under $\GCH$ ($94.1\%$).  In addition, version~0.3.0 formalises
+  both the topological constructions and complete countable-transitive-model
+  forcing consistency proofs (\texttt{ConsistentWithZFC}) for two frontier
+  buckets: all $4$ Bucket~B profiles via higher $\kappa^+$-Souslin continua
+  ($\kappa \in \{\aleph_1, \aleph_2, \aleph_3\}$, lifting coverage to
+  $290/304 = 95.4\%$) and both Bucket~D profiles via countably closed
+  $\aleph_2$-cc forcing of first-countable $\aleph_1$-cc spaces of size
+  $\aleph_2$ ($288/304 = 94.7\%$, and $292/304 = 96.1\%$ combined), leaving
+  $12$ residual $\GCH$-core frontier profiles.  Adjoining $677$ additional
+  gap-profile witnesses under $\aleph_\omega \le \cont$ (consistent via the
+  Cohen model $L[\mathrm{Add}(\omega, \aleph_\omega)]$ formalised in our
+  companion monograph \emph{Set Theory by Example}) yields $954$ realised
+  profiles and $677$ machine-checked strict $\ZFC$-independence pairs.
 \end{enumerate}
 
 \section*{Conventions}
@@ -74,5 +84,4 @@ witness count, and independence claim stated as verified has been checked by the
 Lean~4 kernel against the pinned Mathlib snapshot with zero \texttt{sorry}s and
 only the three standard Lean axioms (\texttt{propext}, \texttt{Classical.choice},
 \texttt{Quot.sound}).  Unresolved cells in the classification frontier reflect
-work not yet formalised in this version~0.1.0 draft rather than claims of
-mathematical novelty.
+mathematical novelty in this version~0.3.0 draft.

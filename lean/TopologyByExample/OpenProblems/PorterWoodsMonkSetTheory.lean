@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import TopologyByExample.OpenProblems.DefinitionsExt
 
 /-!
@@ -867,6 +868,7 @@ def GCHWithEveryOmegaTwoAronszajnTreeSpecial : Prop :=
   ∀ (T : Type) [PartialOrder T] (ht : T → Ordinal.{0}),
     (∀ x : T, ∀ y z : T, y < x → z < x → y ≤ z ∨ z ≤ y) →
     (∀ x y : T, x < y → ht x < ht y) →
+    (∀ x : T, ∀ β : Ordinal.{0}, β < ht x → ∃ y : T, y < x ∧ ht y = β) →
     (∀ α : Ordinal.{0}, α < (Cardinal.aleph 2 : Cardinal.{0}).ord →
       ∃ x : T, ht x = α) →
     (∀ α : Ordinal.{0}, #{x : T // ht x = α} < (Cardinal.aleph 2 : Cardinal.{0})) →
@@ -1322,7 +1324,7 @@ separable metrizable space has Borel order `α`? -/
 def BorelOrderSpectrumOmitsIntermediateCountableOrdinal : Prop :=
   ∃ (ι : Type) (_ : LinearOrder ι) (_ : WellFoundedLT ι) (α β : ι),
     #ι ≤ ℵ₀ ∧ α < β ∧
-    (∃ a₀ a₁ a₂ : ι, a₀ < a₁ ∧ a₁ < a₂ ∧ a₂ < α) ∧
+    (∃ a₀ a₁ : ι, a₀ < a₁ ∧ a₁ < α) ∧
     (∃ (X : Type) (_ : TopologicalSpace X) (L : ι → Set (Set X)),
       SecondCountableTopology X ∧ MetrizableSpace X ∧
       (∀ U : Set X, IsOpen U → ∀ i, U ∈ L i) ∧
@@ -1602,7 +1604,7 @@ def AxiomOfDeterminacyEquivADPlus : Prop :=
       (∃ τ : List I → I, ∀ x : ℕ → I,
         (∀ n, x (2 * n + 1) = τ ((List.range (2 * n + 1)).map x)) → π x ∉ A)
 
-/-- Product of two proper universally Baire idealized forcings is proper (Zapletal)
+/-- Product of two proper Borel-generated idealized forcings is proper (Zapletal)
 [zapletal-2008-forcing-idealized, Question 5.2.1, p. 246; Type A (ZFC)].
 If `I` and `J` are Borel-generated `σ`-ideals on Polish spaces `X, Y` whose quotient forcings
 `P_I` and `P_J` are proper, must the product forcing `P_I × P_J` be proper? -/
@@ -1863,38 +1865,44 @@ def ADPlusSubadditiveOuterRegularCapacityContinuousWellorderedUnions : Prop :=
       (∀ i j : I, i ≤ j → g i ⊆ g j) →
       ∀ r : ℝ, r < c (⋃ i, g i) → ∃ i : I, r < c (g i)
 
+/-- The *Newtonian capacity* of a compact subset `K ⊆ ℝ³` (in `ℝ≥0∞`): the supremum of total mass
+`μ(ℝ³)` over all Borel measures `μ` supported on `K` (`μ Kᶜ = 0`) whose Newtonian energy
+`∬ |x - y|⁻¹ dμ(y) dμ(x)` is at most `1`. Note that `(edist x x)⁻¹ = ⊤` in `ENNReal`, so any
+measure with an atom has infinite energy. -/
+noncomputable def newtonianCompactCapacity (K : Set (Fin 3 → ℝ)) : ENNReal :=
+  ⨆ (μ : MeasureTheory.Measure (Fin 3 → ℝ)) (_ : μ Kᶜ = 0)
+    (_ : ∫⁻ x, ∫⁻ y, (edist x y)⁻¹ ∂μ ∂μ ≤ 1), μ univ
+
+/-- The *inner Newtonian capacity* of a subset `A ⊆ ℝ³`: the supremum of `newtonianCompactCapacity`
+over compact subsets `K ⊆ A`. -/
+noncomputable def newtonianInnerCapacity (A : Set (Fin 3 → ℝ)) : ENNReal :=
+  ⨆ (K : Set (Fin 3 → ℝ)) (_ : IsCompact K) (_ : K ⊆ A), newtonianCompactCapacity K
+
+/-- The *outer (Choquet) Newtonian capacity* of a subset `A ⊆ ℝ³`: the infimum of
+`newtonianInnerCapacity` over open supersets `U ⊇ A`. -/
+noncomputable def newtonianOuterCapacity (A : Set (Fin 3 → ℝ)) : ENNReal :=
+  ⨅ (U : Set (Fin 3 → ℝ)) (_ : IsOpen U) (_ : A ⊆ U), newtonianInnerCapacity U
+
 /-- Newtonian capacity on the closed unit ball of `ℝ³` is Ramsey (Zapletal)
 [zapletal-2008-forcing-idealized, Question 7.3.5, p. 311; §4.3, p. 153; Type A (ZFC)].
 Is the Newtonian capacity `c` restricted to the closed unit ball of `ℝ³` a Ramsey capacity: for
 all `ε, δ > 0` and every sequence `A : ℕ → Set B` of subsets of the unit ball with `c(A n) < ε`,
 do there exist `m ≠ n` such that `c(A m ∪ A n) < ε + δ`? -/
 def NewtonianCapacityOnUnitBallIsRamsey : Prop :=
-  let R3 := Fin 3 → ℝ
-  let cap (A : Set R3) : ℝ :=
-    sSup {r : ℝ | r = 0 ∨ ∃ (m : ℕ) (x : Fin m → R3) (w : Fin m → ℝ),
-      1 ≤ m ∧ (∀ i, x i ∈ A) ∧ (∀ i, 0 ≤ w i) ∧
-      (Finset.univ : Finset (Fin m)).sum w = r ∧
-      (Finset.univ : Finset (Fin m)).sum (fun i =>
-        (Finset.univ : Finset (Fin m)).sum (fun j =>
-          if i = j then 0 else w i * w j / dist (x i) (x j))) ≤ 1}
   ∀ (ε δ : ℝ), 0 < ε → 0 < δ →
-    ∀ A : ℕ → Set R3, (∀ n, A n ⊆ {p : R3 | dist p 0 ≤ 1}) → (∀ n, cap (A n) < ε) →
-      ∃ m n : ℕ, m ≠ n ∧ cap (A m ∪ A n) < ε + δ
+    ∀ A : ℕ → Set (Fin 3 → ℝ),
+      (∀ n, A n ⊆ {p : Fin 3 → ℝ | dist p 0 ≤ 1}) →
+      (∀ n, newtonianOuterCapacity (A n) < ENNReal.ofReal ε) →
+      ∃ m n : ℕ, m ≠ n ∧ newtonianOuterCapacity (A m ∪ A n) < ENNReal.ofReal (ε + δ)
 
 /-- Borel inner regularity of Newtonian capacity on `ℝ³` (Zapletal)
 [zapletal-2008-forcing-idealized, Question 7.3.6, p. 311; Type C (Consistency)].
 Is it consistent (without large cardinals, in `ZF + DC`) that every subset `A ⊆ ℝ³` contains a
 Borel subset `B ⊆ A` of the same Newtonian capacity? -/
 def NewtonianCapacityBorelInnerRegularityEquiconsistentWithZFC : Prop :=
-  let R3 := Fin 3 → ℝ
-  let cap (A : Set R3) : ℝ :=
-    sSup {r : ℝ | r = 0 ∨ ∃ (m : ℕ) (x : Fin m → R3) (w : Fin m → ℝ),
-      1 ≤ m ∧ (∀ i, x i ∈ A) ∧ (∀ i, 0 ≤ w i) ∧
-      (Finset.univ : Finset (Fin m)).sum w = r ∧
-      (Finset.univ : Finset (Fin m)).sum (fun i =>
-        (Finset.univ : Finset (Fin m)).sum (fun j =>
-          if i = j then 0 else w i * w j / dist (x i) (x j))) ≤ 1}
-  ∀ A : Set R3, ∃ B : Set R3, IsBorelSet B ∧ B ⊆ A ∧ cap B = cap A
+  ∀ A : Set (Fin 3 → ℝ),
+    ∃ B : Set (Fin 3 → ℝ),
+      IsBorelSet B ∧ B ⊆ A ∧ newtonianOuterCapacity B = newtonianOuterCapacity A
 
 /-- Pavement submeasure forcing adds no Cohen real (Zapletal)
 [zapletal-2008-forcing-idealized, Question 7.3.7, p. 311; Type A (ZFC)].

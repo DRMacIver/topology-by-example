@@ -224,17 +224,17 @@ def test_front_page_lists(built, content):
             assert "Incomplete classification" in block
         elif sid == HOMEO_GROUPS_STUDY:
             assert "57 combinations have examples in ZFC" in block
-            assert "5449 candidates remain unresolved" in block
+            assert "5044 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == DOMAIN_THEORY_STUDY:
             assert "1117 combinations have examples in ZFC" in block
             assert "0 further combinations have conditional examples" in block
-            assert "780 candidates remain unresolved" in block
+            assert "755 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         else:
             assert "3073 combinations have examples in ZFC" in block
             assert "51 further combinations have conditional examples" in block
-            assert "2109 candidates remain unresolved" in block
+            assert "2106 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         assert sorted(occ) == sorted(w['pattern'] for w in s.sparse.manifest['witnesses'])
         assert 'class="decide' in page and "decide-data" in page
@@ -327,8 +327,8 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
         'n', 'candidates', 'occurring', 'conditional_only', 'without_checked_resolution',
         'coverage_verified', 'incomplete',
     )} == {
-        'n': 26, 'candidates': 5233, 'occurring': 3073, 'conditional_only': 51,
-        'without_checked_resolution': 2109, 'coverage_verified': True, 'incomplete': True,
+        'n': 26, 'candidates': 5230, 'occurring': 3073, 'conditional_only': 51,
+        'without_checked_resolution': 2106, 'coverage_verified': True, 'incomplete': True,
     }
 
 
@@ -626,11 +626,11 @@ _EXEMPT = ("about.html", "errata.html")
 
 
 def _is_open_problems_desk_page(rel: Path) -> bool:
-    """True for the formalized open-problems desk pages (index, leaderboard, FAQ, domains,
-    and TBE-OP-* problem pages), while leaving curated ``content/problems/*.md`` pages checked."""
+    """True for the formalized open-problems desk pages (index, leaderboard, resolved log, FAQ,
+    domains, and TBE-OP-* problem pages), while leaving curated ``content/problems/*.md`` pages checked."""
     if rel.parts[0] != "problems":
         return False
-    if len(rel.parts) >= 3 and rel.parts[1] == "domain":
+    if len(rel.parts) >= 3 and rel.parts[1] in ("domain", "resolved"):
         return True
     name = rel.name
     return name in ("index.html", "leaderboard.html", "faq.html") or name.startswith("tbe-op-")
@@ -1028,9 +1028,13 @@ def test_grid_columns_are_grouped_by_study(built):
     assert len(groups[2][1]) == 1
     assert len(groups[3][1]) == 4
     assert len(groups[4][1]) == 1
+    gdata = json.loads((built.out / "static" / "grid-data.js").read_text(encoding="utf-8")[len("window.TBX_GRID = "):-2])
+    assert len(gdata["props"]) == len(built.site.grid_all_properties)
+    assert sum(1 for p in gdata["props"] if p["m"] == 1) == len(built.site.property_order)
+    assert len(gdata["spaces"]) == len(built.site.space_order)
+    assert len(gdata["defaults"]["cols"]) == 6
     html = (built.out / "grid.html").read_text(encoding="utf-8")
-    assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == [
-        "30", "6", "1", "4", "1", "3", "1", "6", "1", "2", "3"]
+    assert 'id="grid-panel"' in html and 'src="static/grid-data.js"' in html
 
 
 @pytest.mark.integration

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3924
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RealPowerCech.noCechCompleteSum
+notes: >-
+  This answers the Čech-complete case of Arhangel'skii and Tkachenko,
+  Topological Groups and Related Structures (2008), p. 272, Problem 4.6.6.
+  At each point of a Čech-complete space there are countably many neighborhoods
+  such that each continuous real function is bounded above on one of them.
+  Apply this to both summands. At every pair of points some basic neighborhood
+  bounds uncountably many coordinates of their sum. There are at most aleph-one
+  basic neighborhoods, so they can be assigned distinct bounded coordinates.
+  A real-valued function exceeding all assigned bounds lies outside the sum.
