@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0808
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon (XHigh)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0808.disproved
+notes: >-
+  Disproved in ZFC: the 5-element modular non-distributive diamond lattice M₃ is not
+  order-isomorphic to any interval [t₁, t₂] in the lattice TopologicalSpace X of topologies on
+  any set X. Previously resolved in the negative by J. Reinhold, "Finite intervals in the lattice
+  of topologies", Applied Categorical Structures 8 (2000), 367–376; the Lean proof is a
+  self-contained direct argument via simple extensions and canonical boundary sets B(τ) =
+  U \ int_{τ₀}(U) of immediate extensions, forcing Bₐ = B_b = B_c and U_c ∈ τ₀. Not claimed as
+  new.
