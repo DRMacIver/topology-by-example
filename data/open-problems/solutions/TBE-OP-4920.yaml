@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4920
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4920.disproved
+notes: >-
+  Delete one point above each member of a countable dense subset of Baire space
+  times a rigid continuum, using distinct second coordinates. Every homeomorphism
+  fixes the second coordinate on a dense set, hence everywhere. The missing
+  second coordinates then fix a dense set in the base. The open projection
+  onto Baire space rules out compact neighbourhoods. A distinct earlier example
+  is J. J. Dijkstra, A rigid space whose square is the Hilbert space, Proc.
+  Amer. Math. Soc. 93 (1985), 118–120, doi:10.1090/S0002-9939-1985-0766540-2.
