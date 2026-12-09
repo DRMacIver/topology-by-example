@@ -107,3 +107,41 @@ Follow-up in the repository (2026-12-08). The four proofs of faithfully stated p
 The 19 formalised records have been audited (above). Records of class `found_failed_to_formalise` carry the source, the obstacle, the missing ingredients and a proof outline, so each is a lead for a formalisation attempt. Suggested order: take obstacle kinds other than `deep_theorem` and `independent_of_zfc` first (`statement_shape_mismatch`, `missing_library_theory`, `other`), since they are the likeliest to be cheap; then `deep_theorem` records whose summary gives a short published proof and high confidence; leave `independent_of_zfc` for last, since it needs a forcing argument. Treat `found_disputed_by_formaliser` as a lower-priority review queue rather than a rejection, and re-read the source before accepting either side. A suspected statement defect is a prompt to re-check the Lean statement against the problem as stated in the literature. Any resolution actually established must be recorded in `data/open-problems/solutions/` (one YAML file per problem) with the usual credit rules.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.
+
+## Opus audit of the claimed literature finds (2026-12-09)
+
+`opus-audit.json` records a second pass over the 252 claimed literature resolutions in the
+ledger that were still unaudited and not yet solved in the repository. One Claude Opus agent
+per claim fetched the cited source and judged whether it settles the question as catalogued.
+Each record gives the verdict, the citation, how much of the source was read (`source_read`:
+full text, abstract only, or secondary sources only), the evidence in the agent's words, a
+proof sketch where it has one, and a rating of how hard a formalisation would be.
+
+| Verdict | Count |
+|---|---|
+| resolved in the literature | 203 |
+| independence or consistency result | 19 |
+| resolved directly by an argument | 2 |
+| statement defect | 6 |
+| partial result only | 2 |
+| claim not supported by the source | 19 |
+| source unreachable | 1 |
+
+Of the 252 verdicts, 184 rest on the full text of the source, 23 on an abstract and 45 on
+secondary sources; the last two groups are not confirmed. These are still agents' reports:
+no catalogue status is changed by them, and a problem counts as solved only with a Lean proof
+in `data/open-problems/solutions/`.
+
+For the 29 results rated easy or moderate to formalise (three statement defects aside), an
+Opus agent attempted a Lean proof. 27 compile with no `sorry` and only the standard axioms.
+An independent Opus review of each (`lean_attempt.review`) classed 24 as settling the question
+as posed (23 formalising a published answer, and TBE-OP-0634 by a direct argument for which
+the reviewer found no published answer) and 3 as exploiting a defective definition
+(TBE-OP-1811 `IsContinuousLDomain`, TBE-OP-3290 `IsAlphaThreeHalvesSpace`, TBE-OP-4128
+`HasContinuousSeparatingFamily`). TBE-OP-1185 and TBE-OP-4204 were not completed. None of
+these proofs has been added to the library or to the solutions list yet; that integration,
+and the corrections for the three defective definitions and the six statement defects, are
+follow-up work.
+
+The audit, the briefs and the proofs were produced by Claude (Anthropic's AI model) working
+under the direction of David R. MacIver.
