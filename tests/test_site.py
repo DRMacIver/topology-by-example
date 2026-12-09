@@ -1962,6 +1962,40 @@ def test_site_monographs(tmp_path):
     assert lp.module_role("TopologyByExample.Axioms.PFA") == "axioms"
     assert check_site(res_m.out) == []
 
+    # Curated highlights (content/highlights.yaml): render on theorems/index.html, index.html,
+    # monograph cards, and individual slice/standalone monograph pages; unformalised theorems are
+    # hidden in publishing builds.
+    (content / "highlights.yaml").write_text(
+        "themes:\n"
+        "  - {id: core, name: Core results}\n"
+        "theorems:\n"
+        "  - theorem: alpha-implies-beta\n"
+        "    title: Alpha implies Beta\n"
+        "    blurb: Every alpha space is beta.\n"
+        "    theme: core\n"
+        "    monograph: 01-toy-volume\n"
+        "    front: true\n"
+        "monograph_highlights:\n"
+        "  other-properties:\n"
+        "    - title: Standalone highlight\n"
+        "      blurb: A highlight for a non-slice monograph.\n",
+        encoding="utf-8",
+    )
+    res_hl = build_site(
+        tmp_path / "site_hl",
+        content,
+        SiteConfig(monographs_dir=pdfs, monographs_source_dir=mono_src),
+        with_sources=False,
+    )
+    assert "Notable theorems" in (res_hl.out / "theorems" / "index.html").read_text(encoding="utf-8")
+    assert "Alpha implies Beta" in (res_hl.out / "theorems" / "index.html").read_text(encoding="utf-8")
+    assert "Notable theorems" in (res_hl.out / "index.html").read_text(encoding="utf-8")
+    assert "Notable theorems in this monograph" in (res_hl.out / "monographs" / "01-toy-volume.html").read_text(encoding="utf-8")
+    assert "Standalone highlight" in (res_hl.out / "monographs" / "other-properties.html").read_text(encoding="utf-8")
+    mono_idx = (res_hl.out / "monographs" / "index.html").read_text(encoding="utf-8")
+    assert "Highlights:" in mono_idx and "Alpha implies Beta" in mono_idx and "Standalone highlight" in mono_idx
+    assert check_site(res_hl.out) == []
+
     # Missing compiled PDF fails fast with SiteError
     (pdfs / "other-properties.pdf").unlink()
     with pytest.raises(SiteError, match="compiled monograph PDF not found"):
