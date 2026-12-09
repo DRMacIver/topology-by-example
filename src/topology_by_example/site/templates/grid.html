@@ -5,39 +5,79 @@
 {% block main %}
 <h1>The grid</h1>
 {% set totals = site.grid_totals %}
-{% set groups = site.property_groups %}
-<p>Every space × every property: {{ "{:,}".format(totals.cells) }} cells, {{ "{:,}".format(totals.asserted) }} proved directly on their space’s page{% if totals.by_value.independent %}, {{ "{:,}".format(totals.derived) }} following from theorems and {{ totals.by_value.independent }} independent of ZFC{% else %} and {{ "{:,}".format(totals.derived) }} following from theorems{% endif %}{% if not site.drafts %}; these known values are proved in Lean{% if totals.by_value.independent %} (for an independent cell, each case){% endif %}{% endif %}{% if totals.by_value.unknown %}; {{ totals.by_value.unknown }} currently unknown{% if totals.open_explained %} ({% if totals.open_explained == totals.by_value.unknown %}each{% else %}{{ totals.open_explained }} of them{% endif %} on the list of <a href="{{ root }}{{ site.page_path('problem') }}">open problems</a>){% endif %}{% endif %}.
-Each cell links to its proof, derivation or current status on the space’s page. Corrections to the sources are tracked on the <a href="{{ root }}errata.html">errata page</a>.</p>
+{% set default_cols = site.grid_default_checked %}
+{% set default_view = site.grid_default_view() %}
+<p>Every space × every property: {{ "{:,}".format(totals.cells) }} main cells across {{ "{:,}".format(site.space_order|length) }} spaces and {{ site.property_order|length }} main properties{% if site.grid_all_properties|length > site.property_order|length %} (plus {{ site.grid_all_properties|length - site.property_order|length }} supporting properties){% endif %}, {{ "{:,}".format(totals.asserted) }} proved directly on their space’s page{% if totals.by_value.independent %}, {{ "{:,}".format(totals.derived) }} following from theorems and {{ totals.by_value.independent }} independent of ZFC{% else %} and {{ "{:,}".format(totals.derived) }} following from theorems{% endif %}{% if not site.drafts %}; these known values are proved in Lean{% if totals.by_value.independent %} (for an independent cell, each case){% endif %}{% endif %}{% if totals.by_value.unknown %}; {{ totals.by_value.unknown }} currently unknown{% if totals.open_explained %} ({% if totals.open_explained == totals.by_value.unknown %}each{% else %}{{ totals.open_explained }} of them{% endif %} on the list of <a href="{{ root }}{{ site.page_path('problem') }}">open problems</a>){% endif %}{% endif %}.
+Each combination shows a representative space; click any cell for its proof or derivation, or browse the <a href="{{ root }}{{ site.page_path('space') }}">full list of spaces</a>. Corrections to the sources are tracked on the <a href="{{ root }}errata.html">errata page</a>.</p>
 {{ m.legend() }}
 {% set marks = site.grid_marks %}
 {% if marks.open %}<p class="legend nv-legend" role="note">{{ site.value_html("unknown") }}: no verified value is recorded. Researched questions link to the <a href="{{ root }}{{ site.page_path('problem') }}">open problems</a>.</p>{% endif %}
 {{ m.nv_legend(false, marks.expected) }}
-{# Script-only controls: a filter on the spaces' names, up to three properties a space must have or
-   lack, and (in each group heading) a button that folds the group's columns. Without a script the
-   whole table is shown. #}
-<div class="grid-tools js-only" data-grid="grid-table">
-  <div class="grid-filter">
-    <label for="grid-filter">Filter the spaces</label>
-    <input id="grid-filter" type="search" autocomplete="off" spellcheck="false" placeholder="Type part of a name">
+
+<section class="grid-panel js-only" id="grid-panel" aria-label="Grid property and filter controls" data-grid="grid-table" data-root="{{ root }}">
+  <div class="grid-panel-head">
+    <div class="grid-panel-title">
+      <h2>Properties</h2>
+      <p class="grid-hint">Check properties to display as columns, or pin to <strong>✓</strong> / <strong>✗</strong> to filter (pinned properties are hidden from columns).</p>
+    </div>
+    <div class="grid-presets">
+      <label for="grid-preset">Preset</label>
+      <select id="grid-preset">
+        {% for pr in site.grid_presets() %}
+        <option value="{{ pr.id }}">{{ pr.name }}</option>
+        {% endfor %}
+      </select>
+      <button type="button" class="grid-btn" id="grid-reset">Reset</button>
+    </div>
   </div>
-  <fieldset class="grid-conds">
-    <legend>Only the spaces that</legend>
-    {% for i in range(3) %}
-    <span class="grid-cond">
-      <select class="cond-sense" aria-label="Condition {{ i + 1 }}: have or lack the property"><option value="1">have</option><option value="0">lack</option></select>
-      <select class="cond-prop" aria-label="Condition {{ i + 1 }}: the property"><option value="">any property</option>{% for p in site.property_order %}<option value="{{ loop.index0 }}">{{ site.plain("property", p) }}</option>{% endfor %}</select>
-    </span>
-    {% endfor %}
-  </fieldset>
-  <p class="filter-count" aria-live="polite"></p>
-</div>
+
+  <div class="grid-prop-list" id="grid-prop-list" role="group" aria-label="Selected and starter properties"></div>
+
+  <div class="grid-add-row">
+    <div class="grid-add-wrap">
+      <label class="sr-only" for="grid-add-input">Add a property to the list</label>
+      <input id="grid-add-input" type="search" autocomplete="off" spellcheck="false" placeholder="Add any property (e.g. Lindelöf, sober, first countable)…">
+      <ul class="grid-add-results" id="grid-add-results" hidden></ul>
+    </div>
+    <div class="grid-pins-bar" id="grid-pins-bar" hidden></div>
+  </div>
+
+  <div class="grid-toolbar">
+    <div class="grid-space-search">
+      <label class="sr-only" for="grid-filter">Filter spaces by name</label>
+      <input id="grid-filter" type="search" autocomplete="off" spellcheck="false" placeholder="Filter spaces by name…">
+    </div>
+    <div class="grid-mode" role="group" aria-label="Row display mode">
+      <button type="button" class="grid-seg active" data-mode="best" aria-pressed="true">Best per combination</button>
+      <button type="button" class="grid-seg" data-mode="all" aria-pressed="false">All matching spaces</button>
+    </div>
+    <label class="grid-sort-label">
+      <span>Order</span>
+      <select id="grid-sort">
+        <option value="most-true" selected>Most ✓ first</option>
+        <option value="lex">Column order</option>
+        <option value="coolest">Most interesting first</option>
+        <option value="name">Alphabetical</option>
+      </select>
+    </label>
+    <label class="grid-check">
+      <input type="checkbox" id="grid-include-unknown">
+      <span>Include unknown (?)</span>
+    </label>
+  </div>
+  <p class="filter-count" id="grid-status" aria-live="polite">Showing {{ default_view[0]|length }} combination{{ "s" if default_view[0]|length != 1 }} (representing {{ default_view[1] }} of {{ site.space_order|length }} spaces{% if default_view[2] %}; {{ default_view[2] }} omitted with unknown values{% endif %}) · {{ default_cols|length }} column{{ "s" if default_cols|length != 1 }}.</p>
+</section>
+
+<p class="no-js-only muted">Showing a representative space for each realized combination of {{ default_cols|length }} core properties. Enable JavaScript to pick, add, or pin any of the {{ site.grid_all_properties|length }} properties, or browse the <a href="{{ root }}{{ site.page_path('space') }}">full list of spaces</a>.</p>
+
 <div class="table-scroll matrix-scroll" role="region" aria-labelledby="grid-cap" tabindex="0">
-<table class="matrix grid" id="grid-table">
-  <caption id="grid-cap">Every space × every property{% if site.space_groups %}, the spaces grouped by kind{% endif %}, the properties grouped by the monograph that covers them{% if site.groups_beyond_studies %}, then by subject{% endif %}{% if groups and not groups[-1][0] %}, then the others{% endif %}</caption>
-  <colgroup><col></colgroup>{% for g, ps in groups %}<colgroup span="{{ ps|length }}" class="col-group"></colgroup>{% endfor %}
-  <thead><tr class="groups"><th scope="col" class="corner" rowspan="2">Space</th>{% set ns = namespace(start=0) %}{% for g, ps in groups %}<th scope="colgroup" colspan="{{ ps|length }}" class="group" data-start="{{ ns.start }}" data-span="{{ ps|length }}"><span class="group-name">{{ site.group_label(g, root) }}</span><button type="button" class="group-toggle js-only" aria-expanded="true"><span aria-hidden="true">−</span><span class="sr-only">Hide the columns of {{ site.group_plain(g) }}</span></button></th>{% set ns.start = ns.start + ps|length %}{% endfor %}</tr>
-    <tr>{% for p in site.property_order %}{{ m.vhead("property", p) }}{% endfor %}</tr></thead>
-{{ site.grid_body(root) }}
+<table class="matrix grid dynamic-grid" id="grid-table">
+  <caption id="grid-cap">Representative space for each realized combination of the selected properties</caption>
+  <thead>
+    <tr><th scope="col" class="corner">Space</th>{% for p in default_cols %}<th scope="col" class="{{ 'dh' if default_cols|length <= 8 else 'vh' }}"><span><a href="{{ root }}{{ site.href('property', p) }}">{{ site.name('property', p) }}</a></span></th>{% endfor %}</tr>
+  </thead>
+{{ site.grid_default_body(root) }}
 </table>
 </div>
+<script defer src="{{ root }}static/grid-data.js"></script>
 {% endblock %}
