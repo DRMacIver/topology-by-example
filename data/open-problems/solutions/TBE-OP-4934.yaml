@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4934.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/187
 notes: 'A Baire space whose countable power is not Baire, in ZFC. J. van Mill and R. Pol, The Baire category
   theorem in products of linear spaces and topological groups, Topology Appl. 22 (1986), 267–282 (read),
   record in their introduction that the product question was answered in the negative by P. E. Cohen using
