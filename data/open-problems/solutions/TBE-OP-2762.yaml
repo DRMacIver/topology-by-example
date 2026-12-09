@@ -1,0 +1,23 @@
+problem_id: TBE-OP-2762
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2762.disproved
+notes: >-
+  No. Let X be the one-point compactification of the discrete reals. Finite
+  perturbations of constants uniformly approximate each continuous function.
+  There are continuum many pairs consisting of such an approximation and a
+  precision. Choose a distinct nearby constant for each pair. Evaluation at
+  infinity then condenses the resulting uniformly dense set onto a subspace
+  of the line. The full C_p(X) contains a compact copy of X consisting of zero
+  and the singleton indicators, so cannot condense onto a second-countable
+  Hausdorff space. The catalogue cites V. V. Tkachuk, A C_p-Theory Problem Book,
+  Special Features of Function Spaces, Problem 4.3.5, p. 543,
+  https://doi.org/10.1007/978-3-319-04747-8_4.
+  The author's published abstract for J. Aguilar-Velázquez, Topology Appl. 221
+  (2017), 59–68, https://doi.org/10.1016/j.topol.2017.02.065, states the more
+  general characterization by cardinality of C_p(X). The Lean proof gives
+  the counterexample directly and does not use this characterization.
