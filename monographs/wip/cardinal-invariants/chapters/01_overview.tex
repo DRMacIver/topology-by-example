@@ -10,33 +10,42 @@ $\aleph_0$ and $\cont = 2^{\aleph_0}$, the answer sits at a rich intersection of
 general topology, infinitary combinatorics, and set-theoretic independence
 \cite{juhasz-1980-cardinal,hodel-1984-cardinal,engelking,handbook-set-theoretic-topology}.
 
-\begin{summarybox}[Headline Results of Version 0.1.0 (Machine-Checked in Lean~4)]
+\begin{summarybox}[Headline Results of Version 0.3.0 (Machine-Checked in Lean~4)]
 \begin{itemize}
   \item \textbf{Full cardinal-function library:} $15$ classical cardinal functions
   formalised under the $\aleph_0$-floor convention, with exact equivalences to
   classical countability properties and homeomorphism invariance
   (\texttt{Basic.lean}).
   \item \textbf{Complete $\ZFC$ inequality web:} all elementary Hasse edges, the
-  join law $w(X) \le \max(\card{X}, \chi(X))$, and the flagship exponential
-  bounds $\card{X} \le 2^{w(X)}$, $w(X) \le 2^{\card{X}}$, $w(X) \le 2^{d(X)}$
+  join law $w(X) \le \max(\card{X}, \chi(X))$, and nine exponential bounds:
+  $\card{X} \le 2^{w(X)}$, $w(X) \le 2^{\card{X}}$, $w(X) \le 2^{d(X)}$
   ($T_3$), $\card{X} \le d(X)^{\chi(X)}$, $\card{X} \le 2^{2^{d(X)}}$,
-  $\card{X} \le 2^{\chi(X) L(X)}$ (Arhangel'ski\u{\i}), and
-  $\card{X} \le 2^{c(X) \chi(X)}$ (Hajnal--Juh\'asz) (\texttt{Inequalities.lean}).
+  $\card{X} \le 2^{\chi(X) L(X)}$ (Arhangel'ski\u{\i}),
+  $\card{X} \le 2^{c(X) \chi(X)}$ (Hajnal--Juh\'asz),
+  $w(X) \le 2^{2^{d(X) L(X)}}$, and $d(X) \le \chi(X)^{c(X) L(X)}$
+  (\texttt{Inequalities.lean}).
   \item \textbf{Exact binary classification bounds:} across the $40$ unresolved
   $a \le b$ binary properties on infinite $\Ttwo$ spaces, at most
-  $\mathbf{2{,}862}$ profiles are $\ZFC$-consistent, $\mathbf{703}$ survive
-  under $\CH$ (refuting all $\mathbf{2{,}159}$ gap profiles), and $\mathbf{306}$
-  survive under $\GCH$ (refuting $\mathbf{2{,}556}$ non-$\GCH$ profiles)
+  $\mathbf{2{,}854}$ profiles are $\ZFC$-consistent, $\mathbf{699}$ survive
+  under $\CH$ (refuting all $\mathbf{2{,}155}$ gap profiles), and $\mathbf{304}$
+  survive under $\GCH$ (refuting $\mathbf{2{,}550}$ non-$\GCH$ profiles)
   (\texttt{ClassicSix.lean}).
-  \item \textbf{Tropical witness lower bounds and independence:} using $19$
-  parameterized infinite $\Ttwo$ families across both the Beth chain and the
-  singular-cofinality $\beth_\omega$ chain (\texttt{SpacesCore.lean},
-  \texttt{SpacesAdvanced.lean}, \texttt{SpacesFrontier.lean}), we verify
-  $\mathbf{174}$ distinct $\ZFC$ witnesses ($158$ Beth-chain plus $16$
-  singular-$\omega$, covering $56.9\%$ of the $306$-element $\GCH$ core) and
-  $\mathbf{677}$ distinct gap-profile witnesses under $\aleph_\omega \le \cont$
-  ($672$ Beth-chain plus $5$ singular-$\omega$), yielding $\mathbf{851}$
-  realised profiles under $\aleph_\omega \le \cont$ and $\mathbf{677}$ strict
+  \item \textbf{Near-complete $\GCH$-core resolution, forcing consistency, and independence:}
+  using $33$ parameterized infinite $\Ttwo$ families across eight Lean space
+  modules (\texttt{SpacesCore.lean} through \texttt{SpacesBucketD.lean}), we
+  verify $\mathbf{277}$ distinct pure-$\ZFC$ witnesses ($\mathbf{91.1\%}$ of
+  the $304$-element $\GCH$ core), $\mathbf{279}$ under $\CH$ ($\mathbf{91.8\%}$),
+  and $\mathbf{286}$ under $\GCH$ ($\mathbf{94.1\%}$).  Formalising both
+  higher $\kappa^+$-Souslin continua (\texttt{SpacesHigherSuslin.lean},
+  \texttt{HigherSouslinGCH.lean}) and countably closed $\aleph_2$-cc forcing
+  for first-countable $\aleph_1$-cc spaces of size $\aleph_2$
+  (\texttt{SpacesBucketD.lean}, \texttt{BucketDGCH.lean}), bridged to
+  \texttt{ConsistentWithZFC} in \texttt{GchConsistency.lean}, resolves all
+  $4$ Bucket~B profiles ($\mathbf{290/304 = 95.4\%}$) and both Bucket~D
+  profiles ($\mathbf{288/304 = 94.7\%}$; $\mathbf{292/304 = 96.1\%}$ combined),
+  leaving $12$ residual $\GCH$-core frontier profiles.  Under
+  $\aleph_\omega \le \cont$, adjoining $\mathbf{677}$ gap-profile witnesses
+  yields $\mathbf{954}$ realised profiles and $\mathbf{677}$ strict
   $\ZFC$-independence pairs (\texttt{ClassicSixWitnesses.lean}).
 \end{itemize}
 \end{summarybox}
@@ -90,7 +99,7 @@ weak order (\cref{thm:row-injective}).
 \label{sec:stratification}
 
 A striking structural feature of the Classic Six classification is how sharply
-set-theoretic axioms carve the $2{,}862$ $\ZFC$-consistent weak orders into
+set-theoretic axioms carve the $2{,}854$ $\ZFC$-consistent weak orders into
 three concentric tiers (\cref{tab:stratification}).
 
 \begin{table}[ht]
@@ -103,13 +112,16 @@ three concentric tiers (\cref{tab:stratification}).
 \toprule
 Stratum / Axiom regime & Upper & Realised & Open & Lean~4 theorem \\
 \midrule
-$\ZFC$ (all valid profiles) & $2{,}862$ & $174$ & $2{,}688$ & \texttt{realisedRows\_ncard\_le\_zfc} \\
-$\ZFC + (\aleph_\omega \le \cont)$ & $2{,}862$ & $851$ & $2{,}011$ & \texttt{realisedRows\_ncard\_ge\_of\_alephOmega\_le\_continuum} \\
-$\ZFC + \CH$ ($0$-gap profiles) & $703$ & $174$ & $529$ & \texttt{realisedRows\_ncard\_le\_ch} \\
-$\ZFC + \GCH$ (GCH core) & $306$ & $174$ & $132$ & \texttt{realisedRows\_ncard\_le\_gch} \\
+$\ZFC$ (all valid profiles) & $2{,}854$ & $277$ & $2{,}577$ & \texttt{realisedRows\_ncard\_le\_zfc} \\
+$\ZFC + (\aleph_\omega \le \cont)$ & $2{,}854$ & $954$ & $1{,}900$ & \texttt{realisedRows\_ncard\_ge\_of\_alephOmega\_le\_continuum} \\
+$\ZFC + \CH$ ($0$-gap profiles) & $699$ & $279$ & $420$ & \texttt{realisedRows\_ncard\_ge\_of\_ch} \\
+$\ZFC + \GCH$ (GCH core) & $304$ & $286$ & $18$ & \texttt{realisedRows\_ncard\_ge\_of\_gch} \\
+$\ZFC + \GCH + \text{Higher Souslin}$ & $304$ & $290$ & $14$ & \texttt{realisedRows\_ncard\_ge\_of\_gch\_higherSouslin} \\
+$\ZFC + \GCH + \text{Bucket D}$ & $304$ & $288$ & $16$ & \texttt{realisedRows\_ncard\_ge\_of\_gch\_bucketD} \\
+$\ZFC + \GCH + \text{Buckets B \& D}$ & $304$ & $292$ & $12$ & \texttt{realisedRows\_ncard\_ge\_of\_gch\_bucketsBD} \\
 \midrule
-Gap profiles (refuted by $\CH$) & $2{,}159$ & $677^*$ & $1{,}482$ & \texttt{strict\_independence\_677\_profiles} \\
-Non-$\GCH$ profiles (refuted by $\GCH$) & $2{,}556$ & $677^*$ & $1{,}879$ & \texttt{nonGchProfile\_not\_realised\_of\_gch} \\
+Gap profiles (refuted by $\CH$) & $2{,}155$ & $677^*$ & $1{,}478$ & \texttt{strict\_independence\_677\_profiles} \\
+Non-$\GCH$ profiles (refuted by $\GCH$) & $2{,}550$ & $677^*$ & $1{,}873$ & \texttt{nonGchProfile\_not\_realised\_of\_gch} \\
 \bottomrule
 \end{tabular}
 \smallskip
@@ -118,36 +130,40 @@ Non-$\GCH$ profiles (refuted by $\GCH$) & $2{,}556$ & $677^*$ & $1{,}879$ & \tex
 \end{table}
 
 \begin{enumerate}
-  \item \textbf{Tier 1: The $2{,}159$ gap profiles.}  A profile has \emph{gap
+  \item \textbf{Tier 1: The $2{,}155$ gap profiles.}  A profile has \emph{gap
   count} $g \in \{0, 1, \dots, 6\}$ if exactly $g$ distinct values among the
   six invariants lie strictly in the interval $(\aleph_0, \cont)$.  Exactly
-  $2{,}159$ of the $2{,}862$ $\ZFC$ profiles have $g \ge 1$.  Under $\CH$
+  $2{,}155$ of the $2{,}854$ $\ZFC$ profiles have $g \ge 1$.  Under $\CH$
   ($\cont = \aleph_1$), the open interval $(\aleph_0, \cont)$ is empty, so all
-  $2{,}159$ gap profiles are refuted simultaneously.  Conversely, under
+  $2{,}155$ gap profiles are refuted simultaneously.  Conversely, under
   $\aleph_\omega \le \cont$, at least six strict cardinals
   $\aleph_1 < \dots < \aleph_6$ fit inside $(\aleph_0, \cont)$, allowing us to
   realise $677$ gap profiles across every gap count $g = 1, \dots, 6$ ($672$ on
   the conditional Beth chain plus $5$ on the singular-$\omega$ Baire chain).
 
-  \item \textbf{Tier 2: The $397$ $\CH$-only (non-$\GCH$) zero-gap profiles.}
-  Among the $703$ zero-gap profiles surviving $\CH$, exactly $397$ place a
+  \item \textbf{Tier 2: The $395$ $\CH$-only (non-$\GCH$) zero-gap profiles.}
+  Among the $699$ zero-gap profiles surviving $\CH$, exactly $395$ place a
   strict intermediate cardinal inside one of the exponential bounds
   $\card{X} \le 2^{w(X)}$, $w(X) \le 2^{\card{X}}$,
   $\card{X} \le 2^{c(X)\chi(X)}$, $\card{X} \le 2^{L(X)\chi(X)}$, or a pair of
   strict intermediates inside Posp\'{\i}\v{s}il's double-exponential bound
-  $\card{X} \le 2^{2^{d(X)}}$.  Under $\GCH$ ($2^\kappa = \kappa^+$ for all
-  infinite $\kappa$), all $397$ are impossible; realising them requires models
+  $\card{X} \le 2^{2^{d(X)}}$ or the Hausdorff weight bound
+  $w(X) \le 2^{2^{d(X)L(X)}}$.  Under $\GCH$ ($2^\kappa = \kappa^+$ for all
+  infinite $\kappa$), all $395$ are impossible; realising them requires models
   where $2^\kappa > \kappa^+$ for uncountable $\kappa$ (Easton forcing).
 
-  \item \textbf{Tier 3: The $306$-element $\GCH$ core.}  The remaining $306$
-  profiles are consistent with $\GCH$.  Every one of our $174$ $\ZFC$
-  witnesses---$158$ constructed on the Beth chain
-  $\beth_0 = \aleph_0, \beth_1 = \cont, \beth_2 = 2^\cont, \dots$, plus $16$
-  constructed on the singular-cofinality chain
-  $\aleph_0 < \cont < \beth_2 < \beth_\omega < \beth_\omega^{\aleph_0}$ via
-  K\"onig's inequality---lands inside this $306$-element core, establishing
-  $174 \le \card{\mathrm{realisedRows}} \le 306$ ($56.9\%$ verified coverage)
-  under $\GCH$.
+  \item \textbf{Tier 3: The $304$-element $\GCH$ core.}  The remaining $304$
+  profiles are consistent with $\GCH$.  In version~0.3.0, $277$ of them
+  ($91.1\%$) are realised in pure $\ZFC$ across five chains (Beth,
+  singular-$\omega$ Baire, singular strong-limit apex, successor, and
+  singular-successor), $2$ more under $\CH$ ($279/304 = 91.8\%$), and $7$ more
+  under $\GCH$ ($286/304 = 94.1\%$).  Furthermore, we resolve all $4$ Bucket~B
+  profiles under $\GCH + \mathtt{ExistsHigherSouslinTrees123}$ ($290/304 =
+  95.4\%$) and both Bucket~D profiles under $\GCH + \mathtt{ExistsBucketD1Witness}
+  \land \mathtt{ExistsBucketD2Witness}$ ($288/304 = 94.7\%$; $292/304 = 96.1\%$
+  combined), with both forcing hypotheses certified consistent with $\ZFC$ via
+  countable transitive models, leaving $12$ residual $\GCH$-core frontier
+  profiles (Buckets~A and~C).
 \end{enumerate}
 
 \section{Guide to the Monograph}
@@ -156,23 +172,26 @@ Non-$\GCH$ profiles (refuted by $\GCH$) & $2{,}556$ & $677^*$ & $1{,}879$ & \tex
 \cref{ch:cardinal-functions} defines all fifteen classical cardinal functions,
 proves their exact bridges to classical countability properties, and records
 homeomorphism invariance; \cref{ch:zfc-inequalities} presents the complete
-Hasse web, the join law, and complete proofs of the flagship exponential
-theorems (Posp\'{\i}\v{s}il, Arhangel'ski\u{\i}, and Hajnal--Juh\'asz).
+Hasse web, the join law, and proofs of all nine exponential Hausdorff
+theorems (Posp\'{\i}\v{s}il, Arhangel'ski\u{\i}, Hajnal--Juh\'asz,
+$w(X) \le 2^{2^{d(X)L(X)}}$, and $d(X) \le \chi(X)^{c(X)L(X)}$).
 
 \Cref{part:constructions} (\cref{ch:tropical-spaces}) develops the
 max-additive (tropical) disjoint-sum calculus, product and subspace transfer
-laws, and our nineteen parameterized infinite Hausdorff space families,
-including Hausdorff--Fichtenholz--Kantorovich independent families, the
-finite $\Delta$-system lemma, Marczewski's ccc theorem for Cantor cubes, the
-Hewitt--Marczewski--Pondiczery density theorem, sequential star-fan and
-non-regular Kat\v{e}tov/filter refinements, and the singular-cofinality
-$\beth_\omega$ Baire, tree, and Sorgenfrey--Baire spaces.
+laws, and our $33$ parameterized infinite Hausdorff space families,
+spanning \texttt{SpacesCore.lean}, \texttt{SpacesAdvanced.lean},
+\texttt{SpacesFrontier.lean}, \texttt{SpacesGchCore.lean},
+\texttt{SpacesGchSuccessors.lean}, \texttt{SpacesGchFrontier.lean},
+\texttt{SpacesHigherSuslin.lean}, and \texttt{SpacesBucketD.lean}, together
+with the forcing relative-consistency proofs in \texttt{HigherSouslinGCH.lean},
+\texttt{BucketDGCH.lean}, and \texttt{GchConsistency.lean}.
 
 \Cref{part:classification} (\cref{ch:classification}) synthesizes the Classic
-Six classification: the $384$-to-$2{,}862$ dense-rank bijection, the exact
-$\ZFC/\CH/\GCH$ upper-bound covers, the $174$ $\ZFC$ witnesses, the $677$
-strict $\ZFC$-independence pairs, an anatomical breakdown of the remaining
-$132$-profile $\GCH$ frontier, and the roadmap toward version~0.2.0.
+Six classification: the $384$-to-$2{,}854$ dense-rank bijection, the exact
+$\ZFC/\CH/\GCH$ upper-bound covers, the $277$ pure-$\ZFC$, $279$ $\CH$, $286$
+$\GCH$, $290$ Bucket~B, $288$ Bucket~D, and $292$ combined witnesses, the $677$
+strict $\ZFC$-independence pairs, and a complete mathematical analysis of the
+$18$-profile frontier (with $6$ profiles now resolved and $12$ remaining).
 \Cref{app:properties,app:witnesses,app:lean-index} tabulate the $40$ binary
-properties, the $16$ singular-$\omega$ witnesses and complete gap-6 stratum,
-and the eight-module Lean~4 theorem index.
+properties, the singular-$\omega$ witnesses and complete gap-6 stratum,
+and the sixteen-module Lean~4 theorem index.

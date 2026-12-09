@@ -735,7 +735,7 @@ table.family-members thead .member-condition { display: block; margin-top: 0.2re
   text-decoration: none; cursor: pointer; }
 .op-btn:visited { color: var(--fg); }
 .op-btn:hover { background: var(--surface-2); text-decoration: none; }
-.op-btn:disabled { opacity: 0.45; cursor: default; }
+.op-btn:disabled, .op-btn-disabled { opacity: 0.45; cursor: default; pointer-events: none; }
 .op-btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff !important; }
 .op-btn-primary:hover { opacity: 0.9; background: var(--accent); }
 .op-btn-sm { font-size: 0.84rem; padding: 0.28rem 0.65rem; }
@@ -755,8 +755,11 @@ table.family-members thead .member-condition { display: block; margin-top: 0.2re
 
 .op-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
   margin: 0.7rem 0; font-family: var(--sans); font-size: 0.88rem; }
+.op-toolbar-bottom { margin-top: 1rem; }
 .op-count { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
 .op-pager { display: flex; align-items: center; gap: 0.5rem; }
+.op-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; font-family: var(--sans); }
+.op-page-ellipsis { padding: 0 0.25rem; color: var(--muted); }
 
 .op-table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); }
 table.op-table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.9rem; margin: 0; }
@@ -821,7 +824,7 @@ table.op-table tbody tr:hover { background: var(--surface); }
 }
 
 @media print {
-  .site-header, .site-nav, .filters, .decide, .skip, .list-filter, .grid-tools, .grid-panel, .grid-more-btn, .group-toggle, .row-group-toggle, .prev-next, .op-filters, .op-pager, .op-actions { display: none !important; }
+  .site-header, .site-nav, .filters, .decide, .skip, .list-filter, .grid-tools, .grid-panel, .grid-more-btn, .group-toggle, .row-group-toggle, .prev-next, .op-filters, .op-pager, .op-pagination, .op-actions { display: none !important; }
   .layout { display: block; }
   .table-scroll, .op-table-wrap { overflow: visible; border: none; }
 }

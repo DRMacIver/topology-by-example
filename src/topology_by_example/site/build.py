@@ -223,6 +223,8 @@ SQUARE_OPERATORS = {"product": "the square of {arg1}"}
 LIST_SECTIONS_MIN = 40
 #: how many example spaces a property page names for each value before "and N more"
 EXAMPLES_MAX = 6
+#: how many entries each page of the verified resolutions log displays
+RESOLVED_LOG_PAGE_SIZE = 50
 
 
 @dataclass
@@ -277,6 +279,8 @@ class SiteConfig:
     #: path to the verified open-problems credit ledger YAML (``"auto"`` loads
     #: ``data/open-problems/solutions`` when the catalogue is enabled)
     open_problems_solutions: Path | str | None = "auto"
+    #: entries per page on the paginated verified resolutions log
+    resolved_log_page_size: int = RESOLVED_LOG_PAGE_SIZE
 
 
 @dataclass(frozen=True)
@@ -3506,7 +3510,11 @@ class Site:
                         children = [(self.href("slice", s), self.name("slice", s))
                                     for s in self.study_order(self.c.slices)]
                 elif kind == "problem" and self.catalogue is not None:
-                    children = [("problems/leaderboard.html", "Leaderboard"), ("problems/faq.html", "Agent FAQ")]
+                    children = [
+                        ("problems/leaderboard.html", "Leaderboard"),
+                        ("problems/resolved/index.html", "Resolved log"),
+                        ("problems/faq.html", "Agent FAQ"),
+                    ]
                 else:
                     children = []
                 count = ((len(self.monographs) if self.monographs else len(self.c.slices))
@@ -3662,7 +3670,10 @@ class Site:
                             "a": [mono.title, mono.short_title, mono.id]})
         if self.catalogue is not None:
             out.append({"k": "Open problems", "n": "Open problems leaderboard",
-                        "h": "problems/leaderboard.html", "a": ["leaderboard", "credits", "solved"]})
+                        "h": "problems/leaderboard.html", "a": ["leaderboard", "credits", "standings"]})
+            out.append({"k": "Open problems", "n": "Verified resolutions log",
+                        "h": "problems/resolved/index.html",
+                        "a": ["resolved", "resolutions", "solved", "log", "proofs"]})
             out.append({"k": "Open problems", "n": "Agent FAQ: proving open problems",
                         "h": "problems/faq.html", "a": ["faq", "agent", "how to prove", "pick problem"]})
             for dom, label, _, _, _, _ in self.catalogue_domains():
@@ -3867,6 +3878,73 @@ class Site:
             }
             for p in self.catalogue.problems
         ]
+
+    @staticmethod
+    def resolved_log_page_path(page: int) -> str:
+        """Site-root-relative path of page ``page`` (1-indexed) of the verified resolutions log."""
+        return "problems/resolved/index.html" if page <= 1 else f"problems/resolved/page-{page}.html"
+
+    @staticmethod
+    def resolved_log_pagination(page: int, total_pages: int) -> list[int | None]:
+        """Compact 1-indexed page numbers for a pagination bar, with ``None`` for ellipsis gaps."""
+        if total_pages <= 9:
+            return list(range(1, total_pages + 1))
+        wanted = {1, total_pages}
+        for p in range(max(1, page - 2), min(total_pages, page + 2) + 1):
+            wanted.add(p)
+        ordered = sorted(wanted)
+        out: list[int | None] = []
+        for p in ordered:
+            if out and isinstance(out[-1], int):
+                gap = p - out[-1]
+                if gap == 2:
+                    out.append(out[-1] + 1)
+                elif gap > 2:
+                    out.append(None)
+            out.append(p)
+        return out
+
+    def resolved_log_pages(self) -> list[tuple[int, str, list[OpenProblemEntry], int]]:
+        """Pages of the chronological verified resolutions log:
+        ``(page_num, path, entries, start_index)``. Always returns at least one page."""
+        if self.catalogue is None:
+            return []
+        solved = self.catalogue.solved_entries_chronological()
+        page_size = max(1, self.config.resolved_log_page_size)
+        if not solved:
+            return [(1, self.resolved_log_page_path(1), [], 0)]
+        pages = []
+        for idx in range(0, len(solved), page_size):
+            page_num = idx // page_size + 1
+            pages.append((page_num, self.resolved_log_page_path(page_num), solved[idx:idx + page_size], idx))
+        return pages
+
+    def catalogue_resolved_index(self) -> list[dict[str, Any]]:
+        """Compact index written to ``static/resolved-index.js`` for client-side filtering of the
+        verified resolutions log across all pages (works offline and from ``file://``)."""
+        if self.catalogue is None:
+            return []
+        out = []
+        for p in self.catalogue.solved_entries_chronological():
+            sol = p.solution
+            if sol is None:
+                continue
+            out.append({
+                "i": p.id,
+                "s": p.slug,
+                "t": p.title,
+                "th": str(notation_html(p.title, p.id)),
+                "dt": sol.date,
+                "res": sol.resolution,
+                "rl": sol.resolution_label,
+                "c": sol.contributor,
+                "gh": sol.github,
+                "a": sol.agent_label,
+                "ld": sol.lean_declaration,
+                "lh": self.catalogue_solution_lean_href(sol, "") or "",
+                "pr": sol.pr_url,
+            })
+        return out
 
     def slices_with_property(self, pid: str) -> list:
         return [s for s in sorted(self.c.slices.values(), key=lambda s: s.id) if pid in s.properties]
@@ -4621,6 +4699,24 @@ class Site:
         if self.catalogue is not None:
             specs.append(("problems/leaderboard.html", "problems_leaderboard.html", dict))
             specs.append(("problems/faq.html", "problems_faq.html", dict))
+            res_pages = self.resolved_log_pages()
+            total_res_pages = len(res_pages)
+            total_solved = self.catalogue.solved_count
+            page_size = max(1, self.config.resolved_log_page_size)
+            for page_num, page_path, entries, start_idx in res_pages:
+                specs.append((
+                    page_path,
+                    "problems_resolved.html",
+                    functools.partial(
+                        dict,
+                        page_num=page_num,
+                        total_pages=total_res_pages,
+                        page_entries=entries,
+                        start_index=start_idx,
+                        total_solved=total_solved,
+                        page_size=page_size,
+                    ),
+                ))
             for dom in self.catalogue.by_domain:
                 specs.append((f"problems/domain/{dom}.html", "problems_domain.html",
                               functools.partial(dict, domain_slug=dom)))
@@ -4666,6 +4762,10 @@ class Site:
                 "window.TBX_PROBLEMS = " + json_script(self.catalogue_client_index()) + ";\n",
                 encoding="utf-8",
             )
+            (out / RESOLVED_INDEX).write_text(
+                "window.TBX_RESOLVED = " + json_script(self.catalogue_resolved_index()) + ";\n",
+                encoding="utf-8",
+            )
         write_certificate_sources(self.lean_modules, out)
         if any(m.pdf_src is not None for m in self.monographs):
             mono_out = out / "monographs"
@@ -4679,6 +4779,7 @@ class Site:
 SEARCH_INDEX = "static/search-index.js"
 GRID_DATA = "static/grid-data.js"
 PROBLEMS_INDEX = "static/problems-index.js"
+RESOLVED_INDEX = "static/resolved-index.js"
 
 #: identifiers (with their dotted parts) in Lean code, generously: those of compact modules'
 #: declarations that shown code may name (:meth:`Site._compact_lean_modules`)

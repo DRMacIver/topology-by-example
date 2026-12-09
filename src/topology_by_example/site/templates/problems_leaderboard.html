@@ -2,7 +2,6 @@
 {% set cat = site.catalogue %}
 {% set contribs = cat.contributor_leaderboard() %}
 {% set agents = cat.agent_leaderboard() %}
-{% set solved_list = cat.solved_entries_chronological() %}
 {% set res_counts = cat.resolution_counts() %}
 {% block title %}Open problems leaderboard{% endblock %}
 {% block main %}
@@ -22,6 +21,12 @@
   <li><strong>{{ res_counts.get("proved", 0) + res_counts.get("disproved", 0) }}</strong><span>ZFC proofs / disproofs</span></li>
   <li><strong>{{ res_counts.get("consistent", 0) + res_counts.get("independent", 0) }}</strong><span>forcing / independence</span></li>
 </ul>
+
+<div class="op-actions">
+  <a class="op-btn" href="{{ root }}problems/resolved/index.html">Verified resolutions log ({{ "{:,}".format(cat.solved_count) }})</a>
+  <a class="op-btn" href="#claim-credit">How to claim credit</a>
+  <a class="op-btn" href="{{ root }}problems/index.html">Open problems desk</a>
+</div>
 
 <section class="op-section" aria-labelledby="contrib-h">
   <h2 id="contrib-h">Contributors</h2>
@@ -45,7 +50,7 @@
         <tr>
           <td>#{{ r.rank }}</td>
           <td><strong>{{ r.contributor }}</strong>{% if r.github %} <span class="muted">(<code>@{{ r.github }}</code>)</span>{% endif %}</td>
-          <td>{{ r.solved }}</td>
+          <td><a href="{{ root }}problems/resolved/index.html?contributor={{ r.contributor|urlencode }}" title="View verified resolutions by {{ r.contributor }}">{{ r.solved }}</a></td>
           <td><strong>{{ "{:,}".format(r.points) }}</strong></td>
           <td>{{ r.tier_s }} / {{ r.tier_a }} / {{ r.tier_b }} / {{ r.tier_c }}</td>
           <td>{{ r.agents|join(", ") if r.agents else "—" }}</td>
@@ -83,7 +88,7 @@
         <tr>
           <td>#{{ r.rank }}</td>
           <td><strong>{{ r.agent }}</strong></td>
-          <td>{{ r.solved }}</td>
+          <td><a href="{{ root }}problems/resolved/index.html?agent={{ r.agent|urlencode }}" title="View verified resolutions using {{ r.agent }}">{{ r.solved }}</a></td>
           <td><strong>{{ "{:,}".format(r.points) }}</strong></td>
           <td>{{ r.tier_s }}</td>
           <td>{{ r.contributors }}</td>
@@ -94,42 +99,6 @@
   </div>
   {% else %}
   <p class="muted">Agent and model standings will appear here automatically once the first verified proof lands in <code>data/open-problems/solutions/</code>.</p>
-  {% endif %}
-</section>
-
-<section class="op-section" aria-labelledby="recent-h">
-  <h2 id="recent-h">Verified resolutions log</h2>
-  {% if solved_list %}
-  <div class="op-table-wrap">
-    <table class="op-table">
-      <thead>
-        <tr>
-          <th scope="col">Date</th>
-          <th scope="col">Problem</th>
-          <th scope="col">Resolution</th>
-          <th scope="col">Contributor</th>
-          <th scope="col">Agent / model</th>
-          <th scope="col">Lean proof</th>
-        </tr>
-      </thead>
-      <tbody>
-      {% for p in solved_list %}
-        {% set sol = p.solution %}
-        {% set sol_lean = site.catalogue_solution_lean_href(sol, root) %}
-        <tr>
-          <td>{{ sol.date or "—" }}</td>
-          <td><a href="{{ root }}{{ p.page_path }}"><code>{{ p.id }}</code> {{ p.title|notation }}</a></td>
-          <td><span class="op-pill op-pill-status op-status-solved">{{ sol.resolution_label }}</span></td>
-          <td>{{ sol.contributor }}</td>
-          <td>{{ sol.agent_label }}</td>
-          <td>{% if sol_lean %}<a href="{{ sol_lean }}"><code>{{ sol.lean_declaration }}</code></a>{% else %}<code>{{ sol.lean_declaration }}</code>{% endif %}{% if sol.pr_url %} · <a href="{{ sol.pr_url }}">PR</a>{% endif %}</td>
-        </tr>
-      {% endfor %}
-      </tbody>
-    </table>
-  </div>
-  {% else %}
-  <p class="muted">No resolutions merged yet.</p>
   {% endif %}
 </section>
 

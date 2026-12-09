@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% set cat = site.catalogue %}
+{% set res_counts = cat.resolution_counts() %}
+{% set contribs = cat.contributor_leaderboard() %}
+{% set agents = cat.agent_leaderboard() %}
+{% set page_links = site.resolved_log_pagination(page_num, total_pages) %}
+{% block title %}Verified resolutions log{% if page_num > 1 %} (page {{ page_num }} of {{ total_pages }}){% endif %}{% endblock %}
+
+{% macro render_pagination(aria_label) %}
+{% if total_pages > 1 %}
+<nav class="op-pagination" aria-label="{{ aria_label }}">
+  {% if page_num > 1 %}
+  <a class="op-btn op-btn-sm" href="{{ root }}{{ site.resolved_log_page_path(page_num - 1) }}" rel="prev">Previous</a>
+  {% else %}
+  <span class="op-btn op-btn-sm op-btn-disabled" aria-disabled="true">Previous</span>
+  {% endif %}
+  {% for pnum in page_links %}
+    {% if pnum is none %}
+    <span class="op-page-ellipsis" aria-hidden="true">…</span>
+    {% elif pnum == page_num %}
+    <a class="op-btn op-btn-sm op-btn-primary" href="{{ root }}{{ site.resolved_log_page_path(pnum) }}" aria-current="page">{{ pnum }}</a>
+    {% else %}
+    <a class="op-btn op-btn-sm" href="{{ root }}{{ site.resolved_log_page_path(pnum) }}">{{ pnum }}</a>
+    {% endif %}
+  {% endfor %}
+  {% if page_num < total_pages %}
+  <a class="op-btn op-btn-sm" href="{{ root }}{{ site.resolved_log_page_path(page_num + 1) }}" rel="next">Next</a>
+  {% else %}
+  <span class="op-btn op-btn-sm op-btn-disabled" aria-disabled="true">Next</span>
+  {% endif %}
+</nav>
+{% endif %}
+{% endmacro %}
+
+{% block main %}
+<nav class="crumb" aria-label="Breadcrumb">
+  <a href="{{ root }}problems/index.html">Open problems</a>
+  <span aria-hidden="true"> / </span>
+  {% if page_num > 1 %}
+  <a href="{{ root }}problems/resolved/index.html">Verified resolutions</a>
+  <span aria-hidden="true"> / </span>
+  <span>Page {{ page_num }}</span>
+  {% else %}
+  <span>Verified resolutions</span>
+  {% endif %}
+</nav>
+
+<h1>Verified resolutions log{% if page_num > 1 %} <span class="muted">(page {{ page_num }} of {{ total_pages }})</span>{% endif %}</h1>
+<p class="lede">Chronological log of open problems with proofs or disproofs mechanically verified by the Lean 4 kernel (newest first). See the <a href="{{ root }}problems/leaderboard.html">leaderboard</a> for contributor and agent standings, or <a href="{{ root }}problems/leaderboard.html#claim-credit">how to claim credit</a>.</p>
+
+<ul class="op-metrics" aria-label="Resolution summary">
+  <li><strong>{{ "{:,}".format(total_solved) }}</strong><span>verified solved</span></li>
+  <li><strong>{{ "{:,}".format(res_counts.get("proved", 0)) }}</strong><span>ZFC proofs</span></li>
+  <li><strong>{{ "{:,}".format(res_counts.get("disproved", 0)) }}</strong><span>ZFC disproofs</span></li>
+  <li><strong>{{ "{:,}".format(res_counts.get("literature_resolution", 0)) }}</strong><span>literature formalizations</span></li>
+  <li><strong>{{ "{:,}".format(res_counts.get("consistent", 0) + res_counts.get("independent", 0)) }}</strong><span>forcing / independence</span></li>
+</ul>
+
+{% if total_solved %}
+<section class="op-section op-resolved-browser" id="resolved-browser" aria-labelledby="resolved-log-h" data-root="{{ root }}" data-page-size="{{ page_size }}">
+  <h2 id="resolved-log-h" class="sr-only">Verified resolutions</h2>
+
+  <form class="op-filters js-only" id="op-res-filters" aria-label="Filter verified resolutions">
+    <label class="op-search-label">
+      <span>Search</span>
+      <input type="search" id="op-res-q" autocomplete="off" spellcheck="false" placeholder="Problem ID, title, contributor, agent, Lean proof…">
+    </label>
+    <label>
+      <span>Resolution</span>
+      <select id="op-res-type">
+        <option value="">All resolutions</option>
+        <option value="proved">Proved ({{ res_counts.get("proved", 0) }})</option>
+        <option value="disproved">Disproved ({{ res_counts.get("disproved", 0) }})</option>
+        <option value="literature_resolution">Literature formalization ({{ res_counts.get("literature_resolution", 0) }})</option>
+        <option value="consistent">Consistency proved ({{ res_counts.get("consistent", 0) }})</option>
+        <option value="independent">Independence proved ({{ res_counts.get("independent", 0) }})</option>
+      </select>
+    </label>
+    <label>
+      <span>Contributor</span>
+      <select id="op-res-contrib">
+        <option value="">All contributors</option>
+        {% for r in contribs %}
+        <option value="{{ r.contributor }}">{{ r.contributor }} ({{ r.solved }})</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      <span>Agent / model</span>
+      <select id="op-res-agent">
+        <option value="">All agents &amp; models</option>
+        {% for r in agents %}
+        <option value="{{ r.agent }}">{{ r.agent }} ({{ r.solved }})</option>
+        {% endfor %}
+      </select>
+    </label>
+  </form>
+
+  <div class="op-toolbar" id="op-res-static-toolbar">
+    <p class="op-count">Showing {{ "{:,}".format(start_index + 1) }}–{{ "{:,}".format(start_index + page_entries|length) }} of {{ "{:,}".format(total_solved) }} verified resolution{{ "s" if total_solved != 1 }}{% if total_pages > 1 %} (page {{ page_num }} of {{ total_pages }}){% endif %}.</p>
+    {{ render_pagination("Resolutions pages") }}
+  </div>
+
+  <div class="op-toolbar" id="op-res-filtered-toolbar" hidden>
+    <div class="op-pager">
+      <p class="op-count" id="op-res-count" aria-live="polite"></p>
+      <button type="button" class="op-btn op-btn-sm" id="op-res-clear">Clear filters</button>
+    </div>
+    <nav class="op-pagination" id="op-res-pager" aria-label="Filtered resolutions pages"></nav>
+  </div>
+
+  <div class="op-table-wrap">
+    <table class="op-table" id="op-res-table">
+      <thead>
+        <tr>
+          <th scope="col">Date</th>
+          <th scope="col">Problem</th>
+          <th scope="col">Resolution</th>
+          <th scope="col">Contributor</th>
+          <th scope="col">Agent / model</th>
+          <th scope="col">Lean proof</th>
+        </tr>
+      </thead>
+      <tbody id="op-res-static-tbody">
+      {% for p in page_entries %}
+        {% set sol = p.solution %}
+        {% set sol_lean = site.catalogue_solution_lean_href(sol, root) %}
+        <tr>
+          <td class="op-cell-id">{{ sol.date or "—" }}</td>
+          <td><a href="{{ root }}{{ p.page_path }}"><code>{{ p.id }}</code> {{ p.title|notation }}</a></td>
+          <td><span class="op-pill op-pill-status op-status-solved">{{ sol.resolution_label }}</span></td>
+          <td>{{ sol.contributor }}</td>
+          <td>{{ sol.agent_label }}</td>
+          <td>{% if sol_lean %}<a href="{{ sol_lean }}"><code>{{ sol.lean_declaration }}</code></a>{% else %}<code>{{ sol.lean_declaration }}</code>{% endif %}{% if sol.pr_url %} · <a href="{{ sol.pr_url }}">PR</a>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+      <tbody id="op-res-filtered-tbody" hidden></tbody>
+    </table>
+  </div>
+
+  {% if total_pages > 1 %}
+  <div class="op-toolbar op-toolbar-bottom" id="op-res-static-bottom">
+    <p class="op-count">Page {{ page_num }} of {{ total_pages }}</p>
+    {{ render_pagination("Resolutions pages (bottom)") }}
+  </div>
+  {% endif %}
+  <div class="op-toolbar op-toolbar-bottom" id="op-res-filtered-bottom" hidden>
+    <p class="op-count" id="op-res-count-bottom"></p>
+    <nav class="op-pagination" id="op-res-pager-bottom" aria-label="Filtered resolutions pages (bottom)"></nav>
+  </div>
+</section>
+<script defer src="{{ root }}static/resolved-index.js"></script>
+{% else %}
+<div class="op-empty-state">
+  <p><strong>No verified resolutions merged yet — {{ "{:,}".format(cat.open_count) }} problem{{ "s" if cat.open_count != 1 }} {{ "are" if cat.open_count != 1 else "is" }} open and ready to claim.</strong></p>
+  <p>Pick an open problem from the <a href="{{ root }}problems/index.html">problem desk</a> or see <a href="{{ root }}problems/leaderboard.html#claim-credit">how to claim credit</a>.</p>
+</div>
+{% endif %}
+{% endblock %}

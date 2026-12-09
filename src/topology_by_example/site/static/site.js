@@ -1194,19 +1194,96 @@
     return list[list.length - 1];
   }
 
+  /* ----- shared numbered pagination bar (problems/index.html & problems/resolved/) */
+
+  function paginationItems(page, totalPages) {
+    var out = [];
+    if (totalPages <= 9) {
+      for (var i = 1; i <= totalPages; i++) out.push(i);
+      return out;
+    }
+    var wanted = {};
+    wanted[1] = true;
+    wanted[totalPages] = true;
+    var lo = Math.max(1, page - 2);
+    var hi = Math.min(totalPages, page + 2);
+    for (var p = lo; p <= hi; p++) wanted[p] = true;
+    var ordered = Object.keys(wanted).map(function (k) { return parseInt(k, 10); }).sort(function (a, b) { return a - b; });
+    for (var j = 0; j < ordered.length; j++) {
+      var cur = ordered[j];
+      if (out.length) {
+        var prev = out[out.length - 1];
+        if (typeof prev === "number") {
+          var gap = cur - prev;
+          if (gap === 2) out.push(prev + 1);
+          else if (gap > 2) out.push(null);
+        }
+      }
+      out.push(cur);
+    }
+    return out;
+  }
+
+  function renderPaginationBar(container, pageZero, totalPages, onPage) {
+    if (!container) return;
+    container.innerHTML = "";
+    if (totalPages <= 1) {
+      container.hidden = true;
+      return;
+    }
+    container.hidden = false;
+    var current = pageZero + 1;
+
+    function makeBtn(label, targetZero, disabled, active, ariaLabel) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "op-btn op-btn-sm" + (active ? " op-btn-primary" : "");
+      btn.textContent = label;
+      if (ariaLabel) btn.setAttribute("aria-label", ariaLabel);
+      if (active) btn.setAttribute("aria-current", "page");
+      btn.disabled = disabled;
+      if (!disabled && !active) {
+        btn.addEventListener("click", function () { onPage(targetZero); });
+      }
+      return btn;
+    }
+
+    container.appendChild(makeBtn("Previous", pageZero - 1, current <= 1, false, "Previous page"));
+    paginationItems(current, totalPages).forEach(function (item) {
+      if (item === null) {
+        var ell = document.createElement("span");
+        ell.className = "op-page-ellipsis";
+        ell.setAttribute("aria-hidden", "true");
+        ell.textContent = "…";
+        container.appendChild(ell);
+      } else {
+        container.appendChild(makeBtn(String(item), item - 1, false, item === current, "Page " + item));
+      }
+    });
+    container.appendChild(makeBtn("Next", pageZero + 1, current >= totalPages, false, "Next page"));
+  }
+
+  function scrollIntoViewIfAbove(el) {
+    if (!el || !el.getBoundingClientRect) return;
+    if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function initProblemBrowser(sec) {
     var root = sec.getAttribute("data-root") || "";
+    var form = document.getElementById("op-filters");
     var qEl = document.getElementById("op-q");
     var tierEl = document.getElementById("op-tier");
     var domEl = document.getElementById("op-domain");
     var typeEl = document.getElementById("op-type");
     var provEl = document.getElementById("op-prov");
     var statusEl = document.getElementById("op-status");
+    var topToolbar = document.getElementById("op-toolbar-top");
+    var bottomToolbar = document.getElementById("op-toolbar-bottom");
     var countEl = document.getElementById("op-count");
+    var countBottomEl = document.getElementById("op-count-bottom");
     var tbody = document.getElementById("op-tbody");
-    var prevBtn = document.getElementById("op-prev");
-    var nextBtn = document.getElementById("op-next");
-    var pageInfo = document.getElementById("op-page-info");
+    var pagerTop = document.getElementById("op-pager");
+    var pagerBottom = document.getElementById("op-pager-bottom");
     var randBtn = document.getElementById("op-random-btn");
     var randBias = document.getElementById("op-random-bias");
     var PAGE_SIZE = 50;
@@ -1215,6 +1292,12 @@
 
     function esc(t) {
       return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+    }
+
+    function goToPage(targetZero, scrollUp) {
+      page = targetZero;
+      renderPage();
+      if (scrollUp) scrollIntoViewIfAbove(topToolbar);
     }
 
     function renderPage() {
@@ -1228,7 +1311,8 @@
         countEl.textContent = "No matching problems.";
         tbody.innerHTML = '<tr><td colspan="7" class="muted">No problems match the current filters.</td></tr>';
       } else {
-        countEl.textContent = "Showing " + (start + 1) + "–" + (start + slice.length) + " of " + total.toLocaleString() + " matching problems.";
+        var pageSuffix = pages > 1 ? " (page " + (page + 1) + " of " + pages + ")" : "";
+        countEl.textContent = "Showing " + (start + 1) + "–" + (start + slice.length) + " of " + total.toLocaleString() + " matching problem" + (total === 1 ? "" : "s") + pageSuffix + ".";
         tbody.innerHTML = slice.map(function (x) {
           var href = esc(root + "problems/" + x.s + ".html");
           var domHref = esc(root + "problems/domain/" + x.d + ".html");
@@ -1247,9 +1331,12 @@
           );
         }).join("");
       }
-      pageInfo.textContent = "Page " + (page + 1) + " of " + pages;
-      prevBtn.disabled = page <= 0;
-      nextBtn.disabled = page + 1 >= pages;
+      renderPaginationBar(pagerTop, page, pages, function (p) { goToPage(p, false); });
+      if (bottomToolbar) {
+        bottomToolbar.hidden = pages <= 1;
+        if (countBottomEl) countBottomEl.textContent = "Page " + (page + 1) + " of " + pages;
+        renderPaginationBar(pagerBottom, page, pages, function (p) { goToPage(p, true); });
+      }
     }
 
     function apply() {
@@ -1266,12 +1353,11 @@
       renderPage();
     }
 
+    if (form) form.addEventListener("submit", function (e) { e.preventDefault(); });
     [qEl, tierEl, domEl, typeEl, provEl, statusEl].forEach(function (el) {
       if (!el) return;
       el.addEventListener(el.tagName === "INPUT" ? "input" : "change", apply);
     });
-    if (prevBtn) prevBtn.addEventListener("click", function () { if (page > 0) { page--; renderPage(); } });
-    if (nextBtn) nextBtn.addEventListener("click", function () { page++; renderPage(); });
     if (randBtn) {
       randBtn.addEventListener("click", function () {
         var pool = filtered.length ? filtered : (window.TBX_PROBLEMS || []).filter(function (x) { return x.st === "open"; });
@@ -1280,10 +1366,191 @@
         if (picked) window.location.href = root + "problems/" + picked.s + ".html";
       });
     }
-    if (window.TBX_PROBLEMS) {
+    var initialized = false;
+    function boot() {
+      if (initialized) return;
+      initialized = true;
       apply();
+    }
+    if (window.TBX_PROBLEMS) {
+      boot();
     } else {
-      window.addEventListener("load", apply);
+      document.addEventListener("DOMContentLoaded", function () { if (window.TBX_PROBLEMS) boot(); });
+      window.addEventListener("load", boot);
+    }
+  }
+
+  /* ----- verified resolutions log browser (problems/resolved/) */
+
+  function filterResolvedLog(list, opts) {
+    var q = (opts.q || "").trim();
+    var res = opts.resolution || "";
+    var contrib = opts.contributor || "";
+    var agent = opts.agent || "";
+    return list.filter(function (x) {
+      if (res && x.res !== res) return false;
+      if (contrib && x.c !== contrib) return false;
+      if (agent && x.a !== agent) return false;
+      if (q && !matches(
+        x.i + " | " + x.t + " | " + x.dt + " | " + x.rl + " | " + x.c + " | " + x.gh + " | " + x.a + " | " + x.ld,
+        q
+      )) return false;
+      return true;
+    });
+  }
+
+  function initResolvedBrowser(sec) {
+    var root = sec.getAttribute("data-root") || "";
+    var pageSize = parseInt(sec.getAttribute("data-page-size") || "50", 10) || 50;
+    var form = document.getElementById("op-res-filters");
+    var qEl = document.getElementById("op-res-q");
+    var typeEl = document.getElementById("op-res-type");
+    var contribEl = document.getElementById("op-res-contrib");
+    var agentEl = document.getElementById("op-res-agent");
+    var clearBtn = document.getElementById("op-res-clear");
+    var staticToolbar = document.getElementById("op-res-static-toolbar");
+    var staticBottom = document.getElementById("op-res-static-bottom");
+    var staticTbody = document.getElementById("op-res-static-tbody");
+    var filteredToolbar = document.getElementById("op-res-filtered-toolbar");
+    var filteredBottom = document.getElementById("op-res-filtered-bottom");
+    var filteredTbody = document.getElementById("op-res-filtered-tbody");
+    var countEl = document.getElementById("op-res-count");
+    var countBottomEl = document.getElementById("op-res-count-bottom");
+    var pagerTop = document.getElementById("op-res-pager");
+    var pagerBottom = document.getElementById("op-res-pager-bottom");
+    var page = 0;
+    var filtered = [];
+
+    function esc(t) {
+      return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+    }
+
+    function hasActiveFilter() {
+      return Boolean(
+        (qEl && qEl.value.trim()) ||
+        (typeEl && typeEl.value) ||
+        (contribEl && contribEl.value) ||
+        (agentEl && agentEl.value)
+      );
+    }
+
+    function setSelectValue(el, val) {
+      if (!el || !val) return;
+      for (var i = 0; i < el.options.length; i++) {
+        if (el.options[i].value === val) { el.value = val; return; }
+      }
+    }
+
+    function goToFilteredPage(targetZero, scrollUp) {
+      page = targetZero;
+      renderFilteredPage();
+      if (scrollUp) scrollIntoViewIfAbove(filteredToolbar);
+    }
+
+    function renderFilteredPage() {
+      var total = filtered.length;
+      var pages = Math.max(1, Math.ceil(total / pageSize));
+      if (page >= pages) page = pages - 1;
+      if (page < 0) page = 0;
+      var start = page * pageSize;
+      var slice = filtered.slice(start, start + pageSize);
+      if (!total) {
+        countEl.textContent = "No matching resolutions.";
+        filteredTbody.innerHTML = '<tr><td colspan="6" class="muted">No verified resolutions match the current filters.</td></tr>';
+      } else {
+        var pageSuffix = pages > 1 ? " (page " + (page + 1) + " of " + pages + ")" : "";
+        countEl.textContent = "Showing " + (start + 1) + "–" + (start + slice.length) + " of " + total.toLocaleString() + " matching resolution" + (total === 1 ? "" : "s") + pageSuffix + ".";
+        filteredTbody.innerHTML = slice.map(function (x) {
+          var href = esc(root + "problems/" + x.s + ".html");
+          var leanHtml = x.lh
+            ? '<a href="' + esc(root + x.lh) + '"><code>' + esc(x.ld) + "</code></a>"
+            : "<code>" + esc(x.ld) + "</code>";
+          var prHtml = x.pr ? ' · <a href="' + esc(x.pr) + '">PR</a>' : "";
+          return (
+            "<tr>" +
+            '<td class="op-cell-id">' + esc(x.dt || "—") + "</td>" +
+            '<td><a href="' + href + '"><code>' + esc(x.i) + "</code> " + (x.th || esc(x.t)) + "</a></td>" +
+            '<td><span class="op-pill op-pill-status op-status-solved">' + esc(x.rl) + "</span></td>" +
+            "<td>" + esc(x.c) + "</td>" +
+            "<td>" + esc(x.a) + "</td>" +
+            "<td>" + leanHtml + prHtml + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+      renderPaginationBar(pagerTop, page, pages, function (p) { goToFilteredPage(p, false); });
+      if (filteredBottom) {
+        filteredBottom.hidden = pages <= 1;
+        if (countBottomEl) countBottomEl.textContent = "Page " + (page + 1) + " of " + pages;
+        renderPaginationBar(pagerBottom, page, pages, function (p) { goToFilteredPage(p, true); });
+      }
+    }
+
+    function apply() {
+      var active = hasActiveFilter();
+      if (!active) {
+        if (staticToolbar) staticToolbar.hidden = false;
+        if (staticBottom) staticBottom.hidden = false;
+        if (staticTbody) staticTbody.hidden = false;
+        if (filteredToolbar) filteredToolbar.hidden = true;
+        if (filteredBottom) filteredBottom.hidden = true;
+        if (filteredTbody) filteredTbody.hidden = true;
+        return;
+      }
+      var data = window.TBX_RESOLVED || [];
+      filtered = filterResolvedLog(data, {
+        q: qEl ? qEl.value : "",
+        resolution: typeEl ? typeEl.value : "",
+        contributor: contribEl ? contribEl.value : "",
+        agent: agentEl ? agentEl.value : ""
+      });
+      page = 0;
+      if (staticToolbar) staticToolbar.hidden = true;
+      if (staticBottom) staticBottom.hidden = true;
+      if (staticTbody) staticTbody.hidden = true;
+      if (filteredToolbar) filteredToolbar.hidden = false;
+      if (filteredTbody) filteredTbody.hidden = false;
+      renderFilteredPage();
+    }
+
+    if (form) form.addEventListener("submit", function (e) { e.preventDefault(); });
+    [qEl, typeEl, contribEl, agentEl].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener(el.tagName === "INPUT" ? "input" : "change", apply);
+    });
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        if (qEl) qEl.value = "";
+        if (typeEl) typeEl.value = "";
+        if (contribEl) contribEl.value = "";
+        if (agentEl) agentEl.value = "";
+        if (window.location.search && window.history && window.history.replaceState) {
+          try { window.history.replaceState(null, "", window.location.pathname + window.location.hash); } catch (e) {}
+        }
+        apply();
+      });
+    }
+
+    if (typeof URLSearchParams !== "undefined" && window.location.search) {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("q") && qEl) qEl.value = params.get("q");
+      setSelectValue(typeEl, params.get("resolution"));
+      setSelectValue(contribEl, params.get("contributor"));
+      setSelectValue(agentEl, params.get("agent"));
+    }
+    if (hasActiveFilter()) {
+      var resInitialized = false;
+      function bootResolved() {
+        if (resInitialized) return;
+        resInitialized = true;
+        apply();
+      }
+      if (window.TBX_RESOLVED) {
+        bootResolved();
+      } else {
+        document.addEventListener("DOMContentLoaded", function () { if (window.TBX_RESOLVED) bootResolved(); });
+        window.addEventListener("load", bootResolved);
+      }
     }
   }
 
@@ -1322,6 +1589,7 @@
     Array.prototype.forEach.call(document.querySelectorAll(".quick-find"), initQuickFind);
     Array.prototype.forEach.call(document.querySelectorAll(".grid-panel"), initDynamicGrid);
     Array.prototype.forEach.call(document.querySelectorAll(".op-browser"), initProblemBrowser);
+    Array.prototype.forEach.call(document.querySelectorAll(".op-resolved-browser"), initResolvedBrowser);
     Array.prototype.forEach.call(document.querySelectorAll(".study"), function (block) {
       initDecide(block, initFilter(block));
     });
@@ -1334,6 +1602,8 @@
       gridRowMatches: gridRowMatches,
       computeGridView: computeGridView,
       filterOpenProblems: filterOpenProblems,
+      filterResolvedLog: filterResolvedLog,
+      paginationItems: paginationItems,
       pickWeightedProblem: pickWeightedProblem
     };
   }

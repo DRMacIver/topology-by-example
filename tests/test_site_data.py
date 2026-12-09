@@ -626,11 +626,11 @@ _EXEMPT = ("about.html", "errata.html")
 
 
 def _is_open_problems_desk_page(rel: Path) -> bool:
-    """True for the formalized open-problems desk pages (index, leaderboard, FAQ, domains,
-    and TBE-OP-* problem pages), while leaving curated ``content/problems/*.md`` pages checked."""
+    """True for the formalized open-problems desk pages (index, leaderboard, resolved log, FAQ,
+    domains, and TBE-OP-* problem pages), while leaving curated ``content/problems/*.md`` pages checked."""
     if rel.parts[0] != "problems":
         return False
-    if len(rel.parts) >= 3 and rel.parts[1] == "domain":
+    if len(rel.parts) >= 3 and rel.parts[1] in ("domain", "resolved"):
         return True
     name = rel.name
     return name in ("index.html", "leaderboard.html", "faq.html") or name.startswith("tbe-op-")

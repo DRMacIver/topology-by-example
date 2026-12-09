@@ -51,7 +51,7 @@
       <p>The grid: every space against every property, each entry linked to its proof or current status.</p></li>
     {% if site.catalogue is not none %}
     <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('problem') }}">Open problems — left to prove</a>
-      <p>{{ "{:,}".format(n.open_problems) }} formalized open problem{{ "s" if n.open_problems != 1 }} in pure topology ready for humans and AI agents to prove in Lean 4{% if n.solved_problems %} ({{ "{:,}".format(n.solved_problems) }} solved){% endif %}. See the <a href="{{ root }}problems/leaderboard.html">leaderboard</a> or <a href="{{ root }}problems/faq.html">agent FAQ</a>.</p></li>
+      <p>{{ "{:,}".format(n.open_problems) }} formalized open problem{{ "s" if n.open_problems != 1 }} in pure topology ready for humans and AI agents to prove in Lean 4{% if n.solved_problems %} ({{ "{:,}".format(n.solved_problems) }} solved){% endif %}. See the <a href="{{ root }}problems/leaderboard.html">leaderboard</a>, <a href="{{ root }}problems/resolved/index.html">resolved log</a>, or <a href="{{ root }}problems/faq.html">agent FAQ</a>.</p></li>
     {% elif site.c.open_problems %}
     <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('problem') }}">What is not known</a>
       <p>{% if n.open_problems %}{{ n.open_problems }} open problem{{ "s" if n.open_problems != 1 }} met along the way, with what is known about each.{% else %}Problems met along the way, and how they were solved.{% endif %}</p></li>
