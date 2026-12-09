@@ -1,0 +1,22 @@
+problem_id: TBE-OP-1185
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1185.proved
+notes: 'Yes, in ZFC: every nondegenerate metric continuum in which every pair of distinct points has
+  a two-point midset is homeomorphic to the circle S¹ (Loveland''s Double Midset Conjecture, posed by
+  L. D. Loveland and S. G. Wayment in 1974; Encyclopedia of General Topology, Section e-5, p. 239).
+  This is Theorem A of Lucas Alves de Almeida, "The Double Midset Conjecture for Metric Continua",
+  unrefereed preprint, Zenodo doi:10.5281/zenodo.24447758 (concept DOI 10.5281/zenodo.24447757,
+  22 November 2026), registered in Palomar as PALOMAR-2026-11-22-000025 v1. The Lean proof is a port
+  of 30 of the 31 library files from the author''s Apache-2.0 Lean 4 formalization
+  (github.com/LucasAlves8Sp/Double-midset-conjecture-for-metric-continua, commit b675cf4a; see
+  LICENSING.md), which the author states was written by Claude Opus 5.5 at his request (with the
+  mathematical proof and paper developed with extensive assistance from Claude Opus 5.5, ChatGPT
+  Astra 6.2, and ChatGPT Sol 6.1). Lucas Wiman (lucaswiman) identified the upstream formalization;
+  the port to this repository''s pinned Lean and Mathlib and the bridge from DoubleMidset.theorem_A
+  to LovelandDoubleMidsetConjecture (matching midset cardinalities and constructing Circle ≃ₜ
+  UnitSphere 1) were completed under David R. MacIver''s direction. Not claimed as new.'
