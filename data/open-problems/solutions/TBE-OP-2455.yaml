@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2455
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2455.proved
+notes: 'Yes: for a set X of cardinality ℵ₁, every unconditionally closed subset of the symmetric group
+  of X (closed in every Hausdorff group topology) is closed in the Zariski topology (Dikranjan and Shakhmatov,
+  Question 38, in Open Problems in Topology II), by Theorem 2.1 and Corollary 3.1 of T. Banakh, I. Guran
+  and I. Protasov, "Algebraically determined topologies on permutation groups", Topology Appl. 159 (2012)
+  2258-2268. For every infinite X the Zariski topology of the symmetric group equals the topology of pointwise
+  convergence, which is a Hausdorff group topology, so the Zariski and Markov topologies coincide. The
+  Lean proof shows that stabilisers of three-point sets are Zariski closed, that of two such stabilisers
+  for disjoint sets one has nonempty interior, and hence that every set of permutations sending a given
+  point to a given point is Zariski open; it treats only the full symmetric group and works with the Zariski
+  topology directly. Sections 1-4 of the arXiv version of the paper were read directly by the agent that
+  wrote the proof; the question of Dikranjan and Shakhmatov was checked only through its citation in that
+  paper. Not claimed as new.'
