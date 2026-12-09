@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0465.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/126
 notes: 'Smirnov''s question is answered by V. G. Pestov, "A topological transformation group without non-trivial
   equivariant compactifications", Adv. Math. 311 (2017), arXiv:1601.03084 (full text read), who constructs
   a separable metrizable group acting continuously on the space of rationals so that the only equivariant
