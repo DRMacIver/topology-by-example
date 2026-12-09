@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4658.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/111
 notes: 'Yes. Question 3.1 of Georgiou, Megaritis and Papadopoulos (arXiv:1710.06878, QAGT 32 (2014), read
   directly) asks for spaces Y and Z with t_co^Z ≠ t_co on C(Y, Z). Take Z = {0, 1} discrete; Y is the
   Cantor space 2^ℕ with its topology refined by the cocountable sets (open sets U \ C, U Cantor-open,
