@@ -1,0 +1,22 @@
+problem_id: TBE-OP-4907
+resolution: proved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RealLayeredSpace.proved
+notes: >-
+  Put an ordered real line at each integer level and give the resulting
+  partial order the upper-set topology. A point on a higher level lies
+  above a given point precisely when the difference of their real
+  coordinates exceeds or equals a prescribed offset for their level gap.
+  Strict subadditivity makes each threshold point an order cover. An
+  interval between distinct comparable points contains a cover exactly when
+  they are on different levels. Any automorphism fixing the origin thus
+  preserves levels. The offset for a gap of one is zero, so the induced
+  increasing bijections of the real lines coincide. The offsets for gaps
+  of two and three force this single map to commute with translations by
+  one and by the square root of two. Continuity and density force it to
+  fix every point. Integer level shifts and real translations act
+  transitively and supply uncountably many distinct homeomorphisms.
