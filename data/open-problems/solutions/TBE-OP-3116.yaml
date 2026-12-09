@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3116
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3116.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/130
+notes: 'Yes: for every infinite compact metrizable X there is a continuous (not necessarily linear) surjection
+  of C_p(X) onto C_p(X) × C_p(X). This is Proposition 5.4 of M. Krupski and W. Marciszewski, "A metrizable
+  X with C_p(X) not homeomorphic to C_p(X) × C_p(X)", arXiv:1503.04229 (the arXiv version was read directly),
+  who attribute it to W. Marciszewski''s 1987 doctoral thesis (not read). The Lean proof follows their
+  argument (restriction to a convergent sequence, a closed copy of the Baire space, a continuous surjection
+  of it onto the Banach space C(X) × C(X), Dugundji extension), with two departures: the function space
+  of the convergent sequence is replaced by c₀(ℕ × ℕ) with the pointwise topology, and Hurewicz''s theorem
+  is replaced by an explicit closed embedding of the Baire space, which is the agents'' own argument.
+  Dugundji''s extension theorem (closed subset of a metrizable space, values in a real normed space),
+  which the pinned Mathlib lacks, is proved in the accompanying file by the standard partition-of-unity
+  argument. Not claimed as new.'
