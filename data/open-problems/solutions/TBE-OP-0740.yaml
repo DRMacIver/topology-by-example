@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0740.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/86
 notes: 'No. R. R. Carvalho and V. de O. Rodrigues, "A Dowker P-space of cardinality ℵ₂ in ZFC", arXiv:2612.09821v1
   (6 Dec 2026), an unrefereed preprint, Theorem D, construct in ZFC a Dowker space of cardinality ℵ₂ from
   the number-of-steps function ρ₂ of minimal walks on ω₂ (the preprint''s declaration states that first
