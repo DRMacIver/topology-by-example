@@ -89,9 +89,6 @@ def main():
         if not re.fullmatch(r"TopologyByExample(?:\.[A-Za-z][A-Za-z0-9_]*)+", args.profile):
             parser.error("profile expects a TopologyByExample module")
         path = Path(*args.profile.split("."))
-        setup = lean / ".lake/build/ir" / path.with_suffix(".setup.json")
-        if not setup.is_file():
-            parser.error("module setup is missing; build the module with Lake first")
         # Lake supplies both leanOptions and build-only moreLeanArgs. --no-build
         # prevents profiling from silently compiling any missing dependencies.
         command = ["lake", "--no-build", "lean", str(path.with_suffix(".lean")),
