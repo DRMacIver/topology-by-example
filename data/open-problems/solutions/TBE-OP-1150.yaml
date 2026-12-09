@@ -1,0 +1,27 @@
+problem_id: TBE-OP-1150
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1150.disproved
+notes: 'No: a Hausdorff quotient of a reflexively representable group need not be reflexively representable
+  (Megrelishvili, Open Problems in Topology II, ch. 43, Question 6.12). This is Remark 2.5 of S. Ferri
+  and J. Galindo, "Embedding a topological group into its WAP-compactification", Studia Math. 193 (2009)
+  99-108: c₀ is a quotient of ℓ₁, which is reflexively (indeed unitarily) representable, and c₀ is not
+  (Theorem 2.4). The Lean proof uses the same phenomenon with a dense subgroup of ℓ₁(S) in place of ℓ₁:
+  the finitely supported real functions on the unit sphere S of c₀ with the ℓ₁ topology, mapped onto c₀
+  by x ↦ ∑ x(s) s, which is continuous, open and surjective. This group is shown reflexively representable
+  through the GNS representation of the positive definite function exp(-‖x‖₁), proved positive definite
+  directly (a case of Schoenberg''s theorem) via exp(-|a-b|) = 2∫ gₐ g_b and the Schur product theorem;
+  the GNS map is an isometry for the metric √(2(1 - exp(-‖x - y‖₁))), which gives the ℓ₁ topology. The
+  group is not complete, which the question does not require. For Theorem 2.4 the Lean proof follows the
+  paper''s double-limit argument but works with ultrafilter limits in the weak operator topology of the
+  isometry group, together with a direct proof that countable bounded sets in a reflexive space have small
+  relatively weakly open pieces, in place of the WAP compactification and Megrelishvili''s characterization
+  of reflexive representability. The Ferri-Galindo paper was read in full by the agent that wrote the
+  proof, and §§1-2 of Megrelishvili, "Operator topologies and reflexive representability" (2001), were
+  read for the background. The wording of the question in Open Problems in Topology II, ch. 43, was found
+  by an OpenAI Codex literature search and checked against the author''s copy of the chapter by the agent
+  that verified the formalization. Not claimed as new.'
