@@ -821,7 +821,7 @@ that is the intersection of a well-ordered strictly decreasing chain of length `
 def RudinD10PPointImpliesChainOfLengthContinuumPoint : Prop :=
   (∃ u : Ultrafilter ℕ, IsPPointUltrafilter u) →
     ∃ (p : BetaNatRemainder) (I : Type) (_ : LinearOrder I) (_ : WellFoundedLT I),
-      #I = (𝔠 : Cardinal.{0}) ∧
+      #I = (𝔠 : Cardinal.{0}) ∧ (∀ i : I, #(Set.Iio i) < (𝔠 : Cardinal.{0})) ∧
       ∃ U : I → Set BetaNatRemainder,
         (∀ i, IsOpen (U i)) ∧ (∀ i j, i < j → U j ⊂ U i) ∧ (⋂ i, U i) = {p}
 

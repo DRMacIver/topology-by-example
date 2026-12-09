@@ -610,11 +610,12 @@ def NyikosAxiomOmegaImpliesIndependenceAlephOne : Prop :=
 
 /-- Does Axiom `Ω` negate Stick (`•|`)? [pearl-2007-open-problems-ii, Ch. 24 (Nyikos), Problem 8,
 p. 214; Type B (Conditional)]. Does Axiom `Ω` (`ℕ* ≃ₜ ω₁*`) negate the stick principle (a family
-of `ℵ₁` countable subsets of `ω₁` guessing every uncountable subset of `ω₁` by inclusion)? -/
+of `ℵ₁` countably infinite subsets of `ω₁` guessing every uncountable subset of `ω₁` by
+inclusion)? -/
 def NyikosAxiomOmegaNegatesStick : Prop :=
   AxiomOmegaProp →
     ¬ ∃ 𝒜 : Set (Set OrdinalCombinatorics.OmegaOne),
-      #𝒜 ≤ Cardinal.aleph 1 ∧ (∀ A ∈ 𝒜, A.Countable) ∧
+      #𝒜 ≤ Cardinal.aleph 1 ∧ (∀ A ∈ 𝒜, A.Countable ∧ A.Infinite) ∧
       ∀ X : Set OrdinalCombinatorics.OmegaOne, ¬ X.Countable → ∃ A ∈ 𝒜, A ⊆ X
 
 /-- Does Axiom `Ω` negate Club (`♣`)? [pearl-2007-open-problems-ii, Ch. 24 (Nyikos), Problem 8,

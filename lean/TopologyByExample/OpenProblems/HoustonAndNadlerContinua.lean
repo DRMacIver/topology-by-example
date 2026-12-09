@@ -533,12 +533,12 @@ abbrev HasSurjSemiSpanZero (X : Type) [MetricSpace X] : Prop :=
   ∀ ε : ℝ, 0 < ε → ¬ HasSurjSemiSpanGe X ε
 
 /-- Witness form of Lelek's width `w(X) ≥ a` for a compact metric space `X`: for every `ε > 0`,
-there is a finite open cover `𝒰` of mesh `< ε` such that for every chain subcollection `𝒞 ⊆ 𝒰`,
-some `A ∈ 𝒰` stays at distance `≥ a` from `⋃₀ 𝒞`. -/
+there is a finite cover `𝒰` by nonempty open sets of mesh `< ε` such that for every chain
+subcollection `𝒞 ⊆ 𝒰`, some `A ∈ 𝒰` stays at distance `≥ a` from `⋃₀ 𝒞`. -/
 abbrev HasWidthGe (X : Type) [MetricSpace X] (a : ℝ) : Prop :=
   ∀ ε : ℝ, 0 < ε →
     ∃ (k : ℕ) (U : Fin k → Set X),
-      (∀ i, IsOpen (U i) ∧ Metric.diam (U i) < ε) ∧ (⋃ i, U i = univ) ∧
+      (∀ i, IsOpen (U i) ∧ (U i).Nonempty ∧ Metric.diam (U i) < ε) ∧ (⋃ i, U i = univ) ∧
       ∀ (m : ℕ) (c : Fin m → Fin k),
         (∀ r s : Fin m, (U (c r) ∩ U (c s)).Nonempty ↔
           (r.val ≤ s.val + 1 ∧ s.val ≤ r.val + 1)) →

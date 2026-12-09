@@ -255,11 +255,13 @@ abbrev BorelLevelNat {X : Type} [TopologicalSpace X] : ℕ → Set (Set X)
   | 0 => {U : Set X | IsOpen U}
   | n + 1 => {A : Set X | ∃ f : ℕ → Set X, (∀ k, (f k)ᶜ ∈ BorelLevelNat n) ∧ A = ⋃ k, f k}
 
-/-- Exact finite Borel order `n` of a topological space `X`: every Borel set belongs to
-`BorelLevelNat n`, and for `m < n` some Borel set omits `BorelLevelNat m`. -/
+/-- Exact finite Borel order `n ≥ 1` of a topological space `X` (Miller's `ord(X)`, the least
+`n` with every Borel set in `Σ⁰_n`): since `BorelLevelNat k` is `Σ⁰_(k+1)`, every Borel set
+belongs to `BorelLevelNat (n - 1)`, and for `m < n - 1` some Borel set omits
+`BorelLevelNat m`. -/
 abbrev HasExactFiniteBorelOrder (X : Type) [TopologicalSpace X] (n : ℕ) : Prop :=
-  (∀ B : Set X, IsBorelSet B → B ∈ BorelLevelNat n) ∧
-  (∀ m < n, ∃ B : Set X, IsBorelSet B ∧ B ∉ BorelLevelNat m)
+  1 ≤ n ∧ (∀ B : Set X, IsBorelSet B → B ∈ BorelLevelNat (n - 1)) ∧
+  (∀ m < n - 1, ∃ B : Set X, IsBorelSet B ∧ B ∉ BorelLevelNat m)
 
 /-! ### 1. Porter–Woods (1988): Extensions and Absolutes of Hausdorff Spaces -/
 
@@ -1359,7 +1361,7 @@ def HereditaryBorelOrderThreeImpliesLuzinSet : Prop :=
   (∃ (X : Type) (_ : TopologicalSpace X),
     SecondCountableTopology X ∧ MetrizableSpace X ∧ #X = 𝔠 ∧
     HasExactFiniteBorelOrder X 3 ∧
-    ∀ Y : Set X, ∀ B : Set Y, IsBorelSet B → B ∈ BorelLevelNat 3) →
+    ∀ Y : Set X, ∀ B : Set Y, IsBorelSet B → B ∈ BorelLevelNat 2) →
   SetTheory.ExistsLuzinSet
 
 /-- Existence of a separable metrizable space of Borel order `3` in the random-real constellation

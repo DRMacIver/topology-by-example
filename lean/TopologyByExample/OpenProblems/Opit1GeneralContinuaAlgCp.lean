@@ -906,10 +906,10 @@ def CookIngramLelekNestedSimpleClosedCurvesSpan : Prop :=
 
 /-- Cook–Ingram–Lelek Problem 7: equality of span and symmetric span for plane continua
 [van-mill-reed-1990-open-problems, Ch. 19 (Cook–Ingram–Lelek), Problem 7 (?434), p. 299;
-Type A (ZFC)]. For every planar metric continuum `M ⊆ ℝ × ℝ`, does its span `σ(M)` equal its
+Type A (ZFC)]. For every continuum `M` in the Euclidean plane, does its span `σ(M)` equal its
 symmetric span `s(M)`? -/
 def CookIngramLelekPlaneContinuumSpanEqualsSymmetricSpan : Prop :=
-  ∀ K : Set (ℝ × ℝ), IsMetricContinuum ↥K →
+  ∀ K : Set (EuclideanSpace ℝ (Fin 2)), IsMetricContinuum ↥K →
     ∀ ε : ℝ, 0 < ε → HasContinuumSpanGe (X := ↥K) ε →
       ∀ δ : ℝ, 0 < δ → δ < ε → HasContinuumSymmetricSpanGe (X := ↥K) δ
 

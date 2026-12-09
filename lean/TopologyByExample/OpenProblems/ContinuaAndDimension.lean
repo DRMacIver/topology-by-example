@@ -368,8 +368,8 @@ def DendroidMonotoneMeanIsDendrite : Prop :=
 /-- Weak orderability of locally compact spaces with a continuous weak selection
 [pearl-2007-open-problems-ii, Ch. 17 (Gutev–Nogura), Question 3, p. 163; Type A (ZFC)]. Must
 every locally compact Hausdorff space admitting a continuous weak selection be weakly
-orderable? (The general non-locally-compact question was answered negatively by
-Hrušák–Martínez-Ruiz 2009; the locally compact case remains open.) -/
+orderable? (Hrušák and Martínez-Ruiz, Fund. Math. 203 (2009), are reported to give a separable
+locally compact counterexample.) -/
 def LocallyCompactWeakSelectionWeaklyOrderable : Prop :=
   ∀ (X : Type) [TopologicalSpace X], LocallyCompactSpace X → T2Space X →
     HasWeakSelection X → IsWeaklyOrderable X

@@ -303,7 +303,7 @@ def CompactWeightAleph1OneSoftRemainder : Prop :=
       CompactSpace Y ∧ T2Space Y ∧ IsEmbedding e ∧ Dense (range e) ∧
       Nonempty ({y : Y // y ∉ range e} ≃ₜ K) ∧
       ∀ A : Set ℕ, A.Infinite → Aᶜ.Infinite →
-        Disjoint (closure (e '' A)) (closure (e '' Aᶜ)) →
+        (closure (e '' A) ∩ closure (e '' Aᶜ)).Nonempty →
         ∃ h : Y ≃ₜ Y, (∀ y : Y, y ∉ range e → h y = y) ∧
           {n : ℕ | n ∈ A ∧ h (e n) ∉ e '' A}.Infinite
 

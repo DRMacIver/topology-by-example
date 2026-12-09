@@ -444,14 +444,15 @@ abbrev IsCSpace (X : Type) [TopologicalSpace X] : Prop :=
       ⋃ n, ⋃₀ 𝒱 n = univ
 
 /-- Fedorchuk's `(m, n)-C`-space: normal `T₁` space in which every sequence of open covers of size
-at most `m` admits open refinements of order at most `n` whose union covers `X`. -/
+at most `m` admits open refinements of order at most `n` (each point lies in at most `n` of their
+members) whose union covers `X`. -/
 abbrev IsMNCSpace (m n : ℕ) (X : Type) [TopologicalSpace X] : Prop :=
   NormalSpace X ∧ T1Space X ∧
     ∀ 𝒰 : ℕ → Set (Set X),
       (∀ k, (∀ U ∈ 𝒰 k, IsOpen U) ∧ ⋃₀ 𝒰 k = univ ∧ (𝒰 k).Finite ∧ (𝒰 k).ncard ≤ m) →
       ∃ 𝒱 : ℕ → Set (Set X),
         (∀ k, (∀ V ∈ 𝒱 k, IsOpen V ∧ ∃ U ∈ 𝒰 k, V ⊆ U) ∧
-          ∀ x : X, {V ∈ 𝒱 k | x ∈ V}.ncard ≤ n) ∧
+          ∀ x : X, {V ∈ 𝒱 k | x ∈ V}.encard ≤ n) ∧
         ⋃ k, ⋃₀ 𝒱 k = univ
 
 /-- Fedorchuk's `m-C`-space (`m ≥ 2`): `IsMNCSpace m 1 X`. -/
