@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1125
+resolution: literature_resolution
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1125.proved
+date: 2026-12-09
+notes: >
+  Proves ArhangelskiiTkachenkoGroups1.At444RegularLindelofPParaIsGroup (Arhangel'skii–Tkachenko,
+  Topological Groups and Related Structures, 2008, Open Problem 4.4.4, p. 254, paratopological
+  case; known to hold even for T₁ Lindelöf P-space paratopological groups). Given an open
+  neighborhood U of 1, continuity of multiplication at (x, 1) for each x ∈ Uᶜ produces open
+  neighborhoods Wₓ ∋ x and Vₓ ∋ 1 with 1 ∉ Wₓ · Vₓ; Lindelöfness of Uᶜ yields a countable
+  subcover {Wₓₙ}, and the P-space property makes V = ⋂ₙ Vₓₙ an open neighborhood of 1 with
+  V⁻¹ ⊆ U, proving continuity of inversion.
