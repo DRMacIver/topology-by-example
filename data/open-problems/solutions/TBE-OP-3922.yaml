@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3922
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3922.disproved
+notes: No. The sum map (x, y) ↦ x + y of the Sorgenfrey plane onto the Sorgenfrey line (regular and Lindelöf,
+  hence paracompact) is an open continuous surjective homomorphism of Hausdorff paratopological groups
+  whose fibres, antidiagonals, are discrete. The closure of any open neighbourhood of the identity contains
+  a clopen square [0, δ) × [0, δ), which is separable and contains a closed discrete set of cardinality
+  𝔠, so it is not normal by Jones' lemma; hence that closure is not paracompact. M. Tkachenko's report
+  on the problems of Arhangel'skii–Tkachenko's book (Questions Answers Gen. Topology 37 (2019), item 12,
+  read) records the answer to Open Problem 3.2.7 as negative by Example 3.3 of P. Y. Li, L. Mou and S.
+  Wang, Notes on questions about spaces with algebraic structures, Topology Appl. 159 (2012) 3619–3623;
+  that paper was not obtained or read, so the witness and the proof here are the agents' own and may differ
+  from theirs. The proof has not been checked by a human. Not claimed as new.

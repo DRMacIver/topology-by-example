@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3225
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3225.disproved
+notes: 'No. The sum map (x, y) ↦ x + y of the Sorgenfrey plane onto the Sorgenfrey line is an open continuous
+  surjective homomorphism of Hausdorff (indeed Tychonoff) paratopological groups whose kernel, an antidiagonal,
+  is discrete, hence locally compact. It is not locally perfect: the closure of any open neighbourhood
+  U of the identity contains a square [0, δ) × [0, δ), so for 0 < c < δ the fibre of the restriction to
+  the closure of U over c contains the infinite segment {(t, c − t) : 0 ≤ t ≤ c} of a closed discrete
+  set and is not compact. M. Tkachenko''s report on the problems of Arhangel''skii–Tkachenko''s book (Questions
+  Answers Gen. Topology 37 (2019), item 11, read) records the answer to Open Problem 3.2.6 as negative
+  by Example 3.3 of P. Y. Li, L. Mou and S. Wang, Notes on questions about spaces with algebraic structures,
+  Topology Appl. 159 (2012) 3619–3623; that paper was not obtained or read, so the witness and the proof
+  here are the agents'' own and may differ from theirs. The proof has not been checked by a human. Not
+  claimed as new.'
