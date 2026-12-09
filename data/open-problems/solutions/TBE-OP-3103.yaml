@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3103
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3103.proved
+notes: 'Yes: it is provable in ZFC that the class of hypotopologies is not simple; no hypotopology is
+  initially dense in the class of all hypotopologies (F. Mynard and J. Wojciechowski, "When is a category
+  of adherence-determined convergences simple?", arXiv:2112.11954v1 (2021, preprint), Corollary 15, read
+  in full). This answers Problem 3 of J. Wojciechowski, "Three problems in convergence theory", arXiv:2110.03538
+  (only the problem statement and definitions were read). The Lean proof follows the direct route of the
+  paper''s Remark 14, using the prime convergence from the proof of its Theorem 8, and, as in that remark,
+  uses no property of the candidate convergence. The agents'' own simplification: in place of the closed
+  unbounded filter on a regular cardinal and the paper''s Lemma 12, the filter of sets with complement
+  of cardinality at most c on a set of cardinality 2^c, for which the filter required by Lemma 12 can
+  be taken principal. Not checked by a human. Not claimed as new.'
