@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1915.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/113
 notes: No. Let ℚₗ be the rationals with the Sorgenfrey topology. The map (x, q) ↦ x − q from ℝₗ × ℚₗ onto
   the real line with its usual topology is an open continuous surjective homomorphism; its kernel {(q,
   q)} is countable, first countable and regular, hence metrizable, but ℝₗ × ℚₗ contains a copy of the

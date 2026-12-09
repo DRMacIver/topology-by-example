@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3922.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/113
 notes: No. The sum map (x, y) ↦ x + y of the Sorgenfrey plane onto the Sorgenfrey line (regular and Lindelöf,
   hence paracompact) is an open continuous surjective homomorphism of Hausdorff paratopological groups
   whose fibres, antidiagonals, are discrete. The closure of any open neighbourhood of the identity contains
