@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1292
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1292.proved
+notes: 'Yes, in ZFC: there is a countable regular T₁ Fréchet–Urysohn space of uncountable π-weight. This
+  is Theorem 3.5 of A. Dow, "π-weight and the Fréchet–Urysohn property", Topology Appl. 174 (2014) 56–61,
+  which builds such a topology on the finite sequences of naturals with π-weight at least 𝔟; a preprint
+  version was read in full, the published version was not read. The Lean proof formalizes Dow''s construction
+  over the library''s bounding scale and proves only that the π-weight is uncountable. Departures, all
+  the agents'' own: the open sets of Dow''s Lemma 3.1 are given by an explicit formula instead of a recursion,
+  the proof of Lemma 3.4 is reorganised, and regularity (stated in Dow''s abstract, not spelled out in
+  the preprint) is proved from a subbase of clopen sets. Not claimed as new.'
