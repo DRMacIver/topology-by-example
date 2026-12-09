@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0066
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0066.proved
+notes: Derived from M(b) (TBE-OP-0042, proved following Chiba–Przymusiński–Rudin, Topology Appl. 22 (1986),
+  and Balogh, Topology Appl. 115 (2001)) through Morita's implication M(b) ⇒ M(c), which is reported by
+  M. E. Rudin (Open Problems in Topology, 1990, Ch. 10) and was formalized earlier in this library by
+  our own reconstruction (Morita's proof was not read). Balogh (2001), which was read, states that his
+  Theorem 1 with the earlier work of Chiba, Przymusiński and Rudin proves all three of Morita's duality
+  conjectures. Balogh's earlier paper on Morita's third conjecture (Topology Appl. 84 (1998)) was not
+  read. Not checked by a human. Not claimed as new.

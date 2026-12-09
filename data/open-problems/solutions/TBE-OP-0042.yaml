@@ -1,0 +1,23 @@
+problem_id: TBE-OP-0042
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0042.proved
+notes: 'Proved in ZFC following K. Chiba, T. C. Przymusiński and M. E. Rudin, Normality of product spaces
+  and Morita''s conjectures, Topology Appl. 22 (1986) 19–32, and Z. Balogh, Nonshrinking open covers and
+  K. Morita''s duality conjectures, Topology Appl. 115 (2001) 333–341; both papers were read. By the proof
+  of Chiba–Przymusiński–Rudin''s Proposition 1 (with their modified Bing space), a non-metrizable space
+  X of the hypothesis class has an increasing ω₁-sequence of sets and a point in the closure of their
+  union but in the closure of none of them; by their Lemma 3 such an X has non-normal product with any
+  space carrying an increasing open ω₁-cover with no refinement by at most #X closed sets. Balogh''s Theorem
+  1 gives, for every uncountable κ, a normal T₁ Morita P-space with such a cover, which is a test space;
+  Balogh notes that his theorem with the earlier work proves Morita''s conjectures. Our own arguments:
+  Morita''s theorem that a normal P-space times a metrizable space is normal (Morita, Math. Ann. 154 (1964),
+  not read); paracompactness (one direction of Tamano''s theorem) and perfect normality of members of
+  the hypothesis class; perfect normality of the modified Bing space; the Δ-system and ω₁ facts; and,
+  in Balogh''s construction, explicit κ-closure sets in place of elementary submodels. The files on Bing''s
+  Example H and the Δ-system lemma adapt files of the library. Not checked by a human. Not claimed as
+  new.'

@@ -34,9 +34,10 @@ by the Hurewicz-type theorem of `TopologyByExample.OpenProblems.Solutions.Morita
 
 ## Status and sources
 
-This is infrastructure only. It does not resolve either conjecture: neither M(b) (catalogue
-problem TBE-OP-0042) nor M(c) (TBE-OP-0066) is proved here, and no proof of M(b) has been
-formalized in this library, so M(c) remains unformalised as well.
+This file does not prove M(b) itself. M(b) (catalogue problem TBE-OP-0042) is proved in
+`TopologyByExample.OpenProblems.Solutions.Morita.ConjecturesBC`, following Chiba, Przymusiński
+and Rudin (1986) and Balogh (2001), and combined there with this implication to give M(c)
+(TBE-OP-0066).
 
 M. E. Rudin (*Some conjectures*, in Open Problems in Topology, 1990, Ch. 10, p. 189; read)
 reports that Morita proved that M(c) follows from M(b). Morita's paper was not read, and the
@@ -44,7 +45,7 @@ argument formalized here is our own reconstruction, through a generalised Michae
 Hurewicz-type closed embedding of the Baire space; it may well differ from Morita's. Kurosaki's
 exposition of Balogh's technique for constructing spaces was also read; it does not treat this
 implication. The papers of Chiba, Przymusiński and Rudin (1986) and of Balogh (2001), on M(b)
-itself, were not read. Not claimed as new.
+itself, were read later for the proof of M(b); this file does not use them. Not claimed as new.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 Lucas Wiman (lucaswiman).
