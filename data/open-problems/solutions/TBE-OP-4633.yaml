@@ -1,0 +1,9 @@
+problem_id: TBE-OP-4633
+resolution: literature_resolution
+date: "2026-12-09"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Antigravity"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4633.proved"
+notes: "Formalized in ZFC via βℕ = Ultrafilter ℕ: range pure is a countable dense set of isolated points giving c(βℕ) ≤ ℵ₀ and πχ(βℕ) ≤ ℵ₀, while βℕ is not countably tight (ℵ₀ < t(βℕ))."

@@ -691,7 +691,7 @@ class LeanCertificateHit:
 
 _DECL_RE = re.compile(
     r"^(?:def|theorem)\s+([A-Za-z0-9_']+)\s*(?:\{[^}]*\}\s*|\([^)]*\)\s*|\[[^\]]*\]\s*)*:\s*\n?\s*"
-    r"(IndependentOfZFC|ConsistentWithZFC|SplitByConsistentHypotheses)\b",
+    r"(IndependentOfZFC|ConsistentWithZFC|ConsistentRelativeToSupercompact|SplitByConsistentHypotheses)\b",
     re.MULTILINE,
 )
 
@@ -708,7 +708,7 @@ def scan_axiom_bridges(repo_root: Path = REPO_ROOT) -> dict[str, BridgeInfo]:
         for lean_file in sorted(indep_dir.glob("*.lean")):
             text = lean_file.read_text(encoding="utf-8")
             rel = str(lean_file.relative_to(repo_root))
-            # Match def <name> : IndependentOfZFC / ConsistentWithZFC ... := ... sentence := <sent>
+            # Match def <name> : IndependentOfZFC / ConsistentWithZFC / ConsistentRelativeToSupercompact
             for m in _DECL_RE.finditer(text):
                 decl_name, bundle_kind = m.group(1), m.group(2)
                 if bundle_kind == "SplitByConsistentHypotheses":
@@ -718,11 +718,17 @@ def scan_axiom_bridges(repo_root: Path = REPO_ROOT) -> dict[str, BridgeInfo]:
                 sent_m = re.search(r"sentence\s*:=\s*([A-Za-z0-9_.']+)", snippet)
                 if not sent_m:
                     continue
-                sent = sent_m.group(1).split(".")[-1]
+                raw_sent = re.sub(r"\.\{[^}]*\}", "", sent_m.group(1)).rstrip(".")
+                sent = raw_sent.split(".")[-1]
                 axiom_id = sentence_to_axiom.get(sent)
                 if not axiom_id:
                     continue
-                kind = "independent" if bundle_kind == "IndependentOfZFC" else "consistent"
+                if bundle_kind == "IndependentOfZFC":
+                    kind = "independent"
+                elif bundle_kind == "ConsistentRelativeToSupercompact":
+                    kind = "relative-supercompact"
+                else:
+                    kind = "consistent"
                 prev = found.get(axiom_id)
                 if prev is None or (prev.kind != "independent" and kind == "independent"):
                     found[axiom_id] = BridgeInfo(
@@ -764,6 +770,7 @@ def scan_existing_lean_certificates(
                     "SplitByConsistentHypotheses": "split",
                     "IndependentOfZFC": "independent",
                     "ConsistentWithZFC": "consistent",
+                    "ConsistentRelativeToSupercompact": "relative-supercompact",
                 }[bundle_kind]
                 hits[pid].append(
                     LeanCertificateHit(
@@ -792,6 +799,7 @@ def scan_existing_lean_certificates(
                     "SplitByConsistentHypotheses": "split",
                     "IndependentOfZFC": "independent",
                     "ConsistentWithZFC": "consistent",
+                    "ConsistentRelativeToSupercompact": "relative-supercompact",
                 }[bundle_kind]
                 hits[pid].append(
                     LeanCertificateHit(

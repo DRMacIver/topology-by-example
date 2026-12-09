@@ -960,4 +960,20 @@ def souslinPseudoIntersectionConsistentWithZFC :
         satisfies_towerNumberEqContinuumSentence_iff.mpr hTC,
         fun hs => hNotB1 (satisfies_boundingNumberEqAleph1Sentence_iff.mp hs)⟩)
 
+/-- **Model 7b (`L[Add(ω₁, ℵ₃)][FS_{ω₂}(M(U_α) × 𝔻_α)]`)**: `𝔰 ≠ ℵ₁` and `2^{ℵ₁} ≠ 𝔠` hold
+together in a countable transitive model of ZFC. Combined with the ZFC theorem
+`ℵ₁ < 𝔱 → 2^{ℵ₁} = 𝔠`, this separates `𝔱 = ℵ₁ < 𝔰`. -/
+def model7bNotSplittingAleph1AndNotPowerAleph1ConsistentWithZFC :
+    ConsistentWithZFC
+      (¬ splittingNumber = Cardinal.aleph 1 ∧
+        ¬ (2 : Cardinal.{0}) ^ Cardinal.aleph 1 = Cardinal.continuum.{0}) :=
+  splittingNumberEqAleph1IndependentOfZFC.consistentNot.and
+    powerAleph1EqContinuumIndependentOfZFC.consistentNot
+    (by
+      obtain ⟨M, -, hNotS1, -, -, -, hNotPow1, -⟩ :=
+        exists_ctm_model7b_st_not_s1_large_2aleph1.{0}
+      exact ⟨M,
+        fun hs => hNotS1 (satisfies_splittingNumberEqAleph1Sentence_iff.mp hs),
+        fun hs => hNotPow1 (satisfies_powerAleph1EqContinuumSentence_iff.mp hs)⟩)
+
 end TopologyByExample.Forcing

@@ -29,25 +29,15 @@ def test_matrix_dimensions_and_verified_cells():
     assert verified == 257
 
 
-def test_scan_axiom_bridges_finds_existing_bridges():
+def test_scan_axiom_bridges_finds_all_22_bridges():
     bridges = scan_axiom_bridges()
-    for expected in (
-        "ch",
-        "continuum-aleph-two",
-        "diamond",
-        "martins-axiom-aleph-one",
-        "binary-souslin-tree",
-        "club-guessing-star",
-        "bounding-number-aleph-one",
-        "dominating-number-aleph-one",
-        "splitting-number-aleph-one",
-        "tower-number-aleph-one",
-        "tower-number-continuum",
-        "pseudo-intersection-number-continuum",
-        "nsv-tower",
-    ):
-        assert bridges[expected].bridged, f"Expected {expected} to be bridged"
-        assert bridges[expected].kind == "independent"
+    assert len(bridges) == 22
+    for aid, b in bridges.items():
+        assert b.bridged, f"Expected {aid} to be bridged"
+        if aid == "pfa":
+            assert b.kind == "relative-supercompact"
+        else:
+            assert b.kind == "independent"
 
 
 def test_query_joint_consistency_van_douwen_and_oca():
@@ -99,6 +89,8 @@ def test_run_discovery_and_cli(capsys):
     assert report.total_problems >= 4800
     assert report.matrix_verified_cells == 257
     assert len(report.bridge_bottlenecks) == len(FORCING_AXIOMS)
+    assert all(b.bridge.bridged for b in report.bridge_bottlenecks)
+    assert sum(1 for p in report.profiles if p.category == "bridge-blocked") == 0
     assert len(report.missing_model_demands) > 0
 
     rc = main(["bridges", "--format", "json"])
@@ -121,6 +113,7 @@ def test_build_problem_dossier():
 
 def test_frontier_crossjoin_and_new_certificates():
     certs = scan_existing_lean_certificates()
+    assert any(c.kind == "split" for c in certs.get("TBE-OP-2175", ()))
     assert any(c.kind == "split" for c in certs.get("TBE-OP-3393", ()))
     assert any(c.kind == "split" for c in certs.get("TBE-OP-4521", ()))
 
