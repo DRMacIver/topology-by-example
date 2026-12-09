@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4419.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/80
 notes: 'No: the product of two separable regular T₁ ℝ₃-factorizable paratopological groups need not be
   ℝ₃-factorizable (Arhangel''skii–Tkachenko 2008, Open Problem 8.5.9 with i = 3, which Reznichenko''s
   paper lists as answered). G₂ and H₂ are separable Hausdorff topological groups, hence regular T₁ paratopological

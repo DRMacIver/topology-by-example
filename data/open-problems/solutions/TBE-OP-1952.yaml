@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1952.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/80
 notes: 'No: the product of two ℝ-factorizable Hausdorff topological groups of countable cellularity need
   not be ℝ-factorizable (Arhangel''skii–Tkachenko 2008, Open Problem 8.5.3, which Reznichenko''s paper
   lists as answered). Separable groups have countable cellularity. The Lean witness is E. Reznichenko''s

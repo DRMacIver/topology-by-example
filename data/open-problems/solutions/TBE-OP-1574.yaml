@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1574.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/80
 notes: 'No: the product of two ℝ-factorizable Hausdorff topological groups need not be ℝ-factorizable
   (Recent Progress in General Topology II, Tkachenko''s Problem 4.23(b)). The Lean witness is E. Reznichenko''s
   pair G₂ = B(L(A]), H₂ = B(R[B)) (arXiv:2303.06369, v4, 2023, Theorem 5(2), read in full): free Boolean
