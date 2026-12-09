@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4284.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/255
 notes: No. The space is a point p, the finite binary strings and a copy K of the Cantor set, with the
   selection topology of an explicit weak selection, so it is wDS by definition; its clopen sets form a
   base and it is a countable set together with the compact set K, so it is regular and Lindelöf, hence
