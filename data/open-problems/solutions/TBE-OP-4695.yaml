@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4695
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SemiKelley.open_map
+notes: >-
+  The answer is affirmative. Each component of the inverse image maps onto the
+  target continuum. Openness gives lifts converging to prescribed endpoints in one
+  component. The endpoint characterization of semi-Kelley continua then transfers
+  through the map. Both parts of G38 were resolved by L. Fernández and I. Puga, On
+  semi-Kelley continua, Houston J. Math. 45 (2019), 307–315,
+  https://math.uh.edu/~hjm/Vol45-1.html. See also A. Illanes, Semi-Kelley
+  continua, https://doi.org/10.4064/cm8053-11-2019.
