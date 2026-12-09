@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0939
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0939.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/175
+notes: 'Yes: every path connected homogeneous metric continuum is weakly chainable. J. R. Prajs, "Uniformly
+  path connected homogeneous continua", Topology Proc. 48 (2016) 299–308 (read in full), states in its
+  introduction that this was shown in J. R. Prajs, "Pseudo-path connected homogeneous continua", Adv.
+  Math. 273 (2015) 271–286, in the form "continuous images of the pseudo-arc" (the 2015 paper was not
+  read). This answers Prajs''s Question 5 of Open Problems in Topology II, Ch. 37, p. 347 (read), where
+  weak chainability is taken as being a continuous image of a chainable continuum, equivalent to Lelek''s
+  definition by results of Fearnley and Lelek recorded in Ch. 34 of the same book. The chapter remarks,
+  without proof, that uniformly path connected continua are weakly chainable. The Lean proof does not
+  follow the 2015 paper: it takes the compact family of pairs of paths built in the formalization of Prajs''s
+  2016 Theorem 2.7 (TBE-OP-0710) and maps the bucket handle, the inverse limit of the unit interval under
+  the tent map (shown chainable here), onto the space, using the Hausdorff–Alexandroff theorem; this step
+  is the agents'' own argument. Not checked by a human. Not claimed as new.'
