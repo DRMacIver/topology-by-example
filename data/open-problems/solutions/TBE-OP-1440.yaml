@@ -1,0 +1,24 @@
+problem_id: TBE-OP-1440
+resolution: proved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1440.proved
+notes: >-
+  Yes. The original is Problem 50 on p. 110 of V. V. Tkachuk, C_p-theory in
+  2022, Questions and Answers in General Topology 41 (2023), 75–133,
+  https://www.jstage.jst.go.jp/article/qagt/41/2/41_75/_pdf/-char/en#page=36.
+  Repeatedly splitting a nonempty perfect subset gives a dyadic system and a
+  continuous map onto the unit square. Restrict to a minimal closed subspace
+  still mapping onto the square. For each basic open rectangle choose two
+  closed vertical pieces on distinct lines, using fresh lines for each pair.
+  The picker shrinks the inverse images of these pieces off the finite support
+  of each move and prescribes opposite values on the first finitely many pairs.
+  Compactness leaves a point in each nested sequence of pieces. Minimality
+  places both pieces of some pair in a patch of small oscillation for any
+  given function. Its neighbourhood at the two surviving points then excludes
+  all sufficiently late responses. The finite interpolation and final
+  neighbourhood argument build on TBE-OP-3187 and the proof of Theorem 5.49
+  in Tkachuk's survey. No priority claim is made.

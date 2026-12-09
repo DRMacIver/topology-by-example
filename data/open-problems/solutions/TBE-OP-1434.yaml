@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1434
+resolution: proved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1434.proved
+notes: >-
+  Yes. The original is Problem 51 on p. 110 of V. V. Tkachuk, C_p-theory in
+  2022, Questions and Answers in General Topology 41 (2023), 75–133,
+  https://www.jstage.jst.go.jp/article/qagt/41/2/41_75/_pdf/-char/en#page=36.
+  This is the Stone–Čech remainder case of TBE-OP-1440. A free ultrafilter
+  on the naturals is precisely a nonprincipal ultrafilter, identifying the
+  catalogue space with the project's compact Hausdorff non-scattered
+  remainder. The strategy for all non-scattered compact Hausdorff spaces
+  therefore applies. No priority claim is made.
