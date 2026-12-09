@@ -1,0 +1,589 @@
+\chapter{Hereditary Separation, Metrization, and Locally Compact Paracompactness}
+\label{ch:hereditary-paracompactness}
+
+\begin{summarybox}[Chapter Roadmap]
+Because every compact Hausdorff space is already normal and paracompact, the
+meaningful separation and covering strengthenings act \emph{hereditarily} on
+all subspaces---equivalently, on all open (hence locally compact Hausdorff)
+subspaces. This chapter establishes three interlocking bodies of $\ZFC$ theory:
+\begin{enumerate}
+  \item \textbf{\Cref{sec:hereditary-paracompact}:} how hereditary
+    paracompactness forces Fr\'echet--Urysohn convergence, collapses to
+    $\Tsix$ under $\mathrm{ccc}$, and collapses to Eberlein compactness for
+    scattered compacta, while complete normality upgrades sequentiality to
+    Fr\'echet--Urysohn.
+  \item \textbf{\Cref{sec:katetov-sneider}:} the classical product and diagonal
+    rigidity theorems of Kat\v{e}tov~(1948) and \v{S}neider~(1945), proving
+    that complete normality of $X \times Y$ forces $X$ to be perfectly normal
+    for any infinite compact $\Tone$ partner $Y$ (with no convergent sequence
+    required) and that every compact Hausdorff space with a $G_\delta$-diagonal
+    is metrizable.
+  \item \textbf{\Cref{subsec:locally-compact-paracompact}:} the structure
+    theory of locally compact paracompactness---spanning Michael~(1955),
+    Nagami~(1955), Tall~(1974), Daniels~(1983), and the full arbitrary-cardinality
+    \textbf{Balogh--Fleissner--Shelah $\ZFC$ paracompactness theorem}---which
+    reduces the Arkhangel'ski\u{\i}--Tall and Gruenhage--Koszmider boundary for
+    completely normal Corson and Eberlein compacta to collectionwise
+    Hausdorffness of open subspaces.
+\end{enumerate}
+\end{summarybox}
+
+% ============================================================================
+\section{Hereditary Paracompactness and Convergence Collapse}
+\label{sec:hereditary-paracompact}
+% ============================================================================
+
+
+Under $\mathrm{Cmp} \land \Ttwo$, global paracompactness and normality hold
+automatically (\cref{prop:ambient-ch}), so the hereditary strengthening of
+these properties carries striking structural force: hereditary paracompactness
+forces Fr\'echet--Urysohn convergence, collapses to perfect normality under
+$\mathrm{ccc}$, and collapses to Eberlein compactness for scattered spaces,
+while complete normality lifts sequentiality all the way to
+Fr\'echet--Urysohn.
+
+\begin{proposition}[Hereditary paracompactness with $\mathrm{ccc}$ implies $\Tsix$]
+\label{prop:hpar-ccc-t6}
+Every hereditarily paracompact compact Hausdorff space $X$ satisfying the
+countable chain condition is perfectly normal.
+\end{proposition}
+
+\begin{proof}
+We first recall that every paracompact $\mathrm{ccc}$ space $Y$ is Lindel\"of:
+given an open cover $\mathcal{U}$ of $Y$, take a locally finite open
+refinement $\mathcal{V}$. By Zorn's lemma, pick a maximal pairwise disjoint
+family $\mathcal{W}$ of nonempty open subsets of $Y$ each meeting only
+finitely many members of $\mathcal{V}$. By $\mathrm{ccc}$, $\mathcal{W}$ is
+countable; by local finiteness of $\mathcal{V}$, every nonempty open set
+contains a nonempty open set meeting only finitely many members of
+$\mathcal{V}$, so $\bigcup \mathcal{W}$ is dense in $Y$. Hence every nonempty
+$V \in \mathcal{V}$ meets some $W \in \mathcal{W}$, and since each $W$ meets
+only finitely many $V \in \mathcal{V}$, the nonempty sets in $\mathcal{V}$
+form a countable family, giving a countable subcover of $\mathcal{U}$.
+
+Now let $U \subseteq X$ be any open subset. Then $U$ inherits $\mathrm{ccc}$
+(pairwise disjoint nonempty open subsets of $U$ are open in $X$) and is
+paracompact by hereditary paracompactness, hence Lindel\"of. By regularity of
+$X$, each $x \in U$ has a closed neighbourhood $K_x \subseteq U$; extracting a
+countable subcover of $U$ from $\{\Int(K_x) : x \in U\}$ writes $U$ as a
+countable union of closed sets ($F_\sigma$). Taking complements, every closed
+subset of $X$ is $G_\delta$. Since $X$ is normal (\cref{prop:ambient-ch}), $X$
+is perfectly normal.
+\end{proof}
+
+The next two theorems rely on a classical structural decomposition of locally
+compact paracompact spaces~\cite[Theorem~5.1.27]{engelking}, which we record
+briefly as a lemma.
+
+\begin{lemma}[Clopen $\sigma$-compact decomposition]
+\label{lem:lc-par-decomp}
+Every locally compact, paracompact Hausdorff space $Y$ decomposes as a
+pairwise disjoint union $Y = \bigsqcup_{\alpha} Y_\alpha$ of clopen
+$\sigma$-compact subspaces.
+\end{lemma}
+
+\begin{proof}
+Cover $Y$ by open sets with compact closures and let $\mathcal{V}$ be a
+locally finite open refinement consisting of nonempty relatively compact sets.
+Define an equivalence relation on $Y$ by declaring $y \sim z$ if there exists
+a finite chain $V_0, V_1, \dots, V_k \in \mathcal{V}$ with $y \in V_0$,
+$z \in V_k$, and $V_i \cap V_{i+1} \ne \emptyset$ for $0 \le i < k$. Each
+equivalence class $Y_\alpha$ is a union of sets from $\mathcal{V}$, hence
+open, and therefore also closed (as the complement of the union of the other
+classes). Moreover, each compact set $\cl{V}$ ($V \in \mathcal{V}$) meets
+only finitely many members of the locally finite family $\mathcal{V}$, so by
+induction on chain length $k$, the sets of $\mathcal{V}$ reachable from a
+fixed $V_0 \subseteq Y_\alpha$ form a countable subfamily. Their closures are
+compact sets inside $Y_\alpha$ covering $Y_\alpha$, so each $Y_\alpha$ is
+$\sigma$-compact.
+\end{proof}
+
+\begin{theorem}[Hereditary paracompactness implies Fr\'echet--Urysohn]
+\label{thm:hpar-fu}
+Every hereditarily paracompact compact Hausdorff space $X$ is
+Fr\'echet--Urysohn.
+\end{theorem}
+
+\begin{proof}
+Let $S \subseteq X$ and $x \in \cl{S}$. If $x \in S$, the constant sequence
+$(x)$ suffices; assume $x \in \cl{S} \setminus S$. By
+\cref{prop:ambient-ch}(5) and hereditary paracompactness, $Y = X \setminus
+\{x\}$ is locally compact, Hausdorff, and paracompact, so
+\cref{lem:lc-par-decomp} yields a decomposition $Y = \bigsqcup_\alpha
+Y_\alpha$ into pairwise disjoint clopen $\sigma$-compact subspaces.
+
+\emph{Case 1:} $S$ meets infinitely many distinct summands
+$Y_{\alpha_0}, Y_{\alpha_1}, \dots$. Pick $s_n \in S \cap Y_{\alpha_n}$ for
+each $n \in \N$. Given any open neighbourhood $U$ of $x$ in $X$, the
+complement $K = X \setminus U$ is a compact subset of $Y$, so the open cover
+$\{Y_\alpha\}$ of $K$ has a finite subcover. Thus $K$ meets only finitely many
+$Y_{\alpha_n}$, whence $s_n \in U$ for all sufficiently large $n$, so
+$s_n \to x$.
+
+\emph{Case 2:} $S$ meets only finitely many summands. Their union $Z$ is
+clopen in $Y$ and $\sigma$-compact, and satisfies $S \subseteq Z$ (since
+$x \notin S$ and $S$ meets no other summands). Using local compactness of $Z$, we can
+write $Z = \bigcup_{n=0}^\infty K_n$ as a countable union of compact subsets
+of $Z$ with $K_n \subseteq \Int_Z(K_{n+1})$ for all $n$ (start from any
+compact exhaustion $Z = \bigcup_n C_n$, set $K_0 = C_0$, and inductively cover
+the compact set $K_n \cup C_{n+1}$ by finitely many relatively compact open
+subsets of $Z$, letting $K_{n+1}$ be the union of their closures). For each
+$n$, $K_n$ is closed in $X$ and $x \notin K_n$, so $x \in \cl{S}$ implies
+$S \setminus K_n \ne \emptyset$; pick $s_n \in S \setminus K_n$. For any open
+neighbourhood $U$ of $x$ in $X$, the set $Z \setminus U = Z \cap (X \setminus
+U)$ is closed in the compact set $X \setminus U$ (because $Z$ is closed in
+$Y$) and is therefore compact. The open sets $\Int_Z(K_n)$ cover $Z \setminus
+U$, so $Z \setminus U \subseteq K_N$ for some $N$. Then for all $n \ge N$,
+$s_n \in Z \setminus K_n \subseteq Z \setminus K_N \subseteq U$, proving
+$s_n \to x$.
+\end{proof}
+
+\begin{theorem}[Hereditarily paracompact scattered compacta are Eberlein]
+\label{thm:hpar-scattered-eberlein}
+Every hereditarily paracompact, scattered, compact Hausdorff space $X$ is
+Eberlein compact.
+\end{theorem}
+
+\begin{proof}
+Since $X$ is compact Hausdorff and scattered, every connected component of $X$
+is compact Hausdorff, connected, and scattered, hence a singleton; by
+\cref{prop:ambient-ch}(4), $X$ is zero-dimensional. Let $E \subseteq X$ be the
+open set of all points admitting a clopen neighbourhood that is Eberlein
+compact, and put $F = X \setminus E$.
+
+Suppose for contradiction that $F \ne \emptyset$. By scatteredness, $F$ has an
+isolated point $x \in F$, and by zero-dimensionality there is a clopen
+neighbourhood $K$ of $x$ with $K \cap F = \{x\}$. Thus $Y = K \setminus \{x\}$
+is a locally compact, paracompact, zero-dimensional subspace contained in $E$.
+Applying \cref{lem:lc-par-decomp}, write $Y = \bigsqcup_\alpha Y_\alpha$ as a
+disjoint union of clopen $\sigma$-compact subspaces. Each $Y_\alpha$ is a
+countable union of compact subsets of $E$, and every point of $E$ has a clopen
+Eberlein compact neighbourhood inside $Y_\alpha$; covering each compact piece
+by finitely many such clopen sets expresses $Y_\alpha$ as a countable union
+$\bigcup_{n=0}^\infty C_{\alpha,n}$ of clopen Eberlein compact subsets.
+Replacing $C_{\alpha,n}$ by the disjoint differences $L_{\alpha,n} =
+C_{\alpha,n} \setminus \bigcup_{k < n} C_{\alpha,k}$ (each still clopen and
+Eberlein compact) writes $Y = \bigsqcup_{\beta \in B} L_\beta$ as a pairwise
+disjoint union of clopen Eberlein compact subsets of $K$.
+
+For each $\beta \in B$, choose an embedding $e_\beta : L_\beta \hookrightarrow
+c_0(\Gamma_\beta)$ and compose coordinatewise with $t \mapsto t / (1 +
+\card{t})$ so that all coordinates lie in $(-1, 1)$ while remaining in
+$c_0(\Gamma_\beta)$. Set $\Gamma = B \sqcup \bigsqcup_{\beta \in B}
+\Gamma_\beta$, and define $\Phi : K \to c_0(\Gamma)$ by $\Phi(x) = 0$, while
+for $y \in L_\beta$ we put $\Phi(y)(\beta) = 1$, $\Phi(y)(\gamma) =
+e_\beta(y)(\gamma)$ for $\gamma \in \Gamma_\beta$, and $\Phi(y)(\delta) = 0$
+for all other coordinates $\delta \in \Gamma$. Then $\Phi(K) \subseteq
+c_0(\Gamma)$ and $\Phi$ is injective (the indicator coordinate $\beta$
+separates $L_\beta$ from $x$ and from all $L_{\beta'}$ with $\beta' \ne
+\beta$, while $e_\beta$ separates points inside $L_\beta$). Moreover, $\Phi$
+is continuous at every $y \in L_\beta$ (as $L_\beta$ is clopen) and at $x$
+(every coordinate $\delta \in \Gamma$ is supported on a single compact set
+$L_\beta$ not containing $x$, so it vanishes identically on the open
+neighbourhood $K \setminus L_\beta$ of $x$). By \cref{prop:ambient-ch}(2),
+$\Phi$ embeds $K$ into $c_0(\Gamma)$, so $K$ is Eberlein compact and hence
+$x \in E$, a contradiction.
+
+Therefore $E = X$. By compactness, $X$ is covered by finitely many clopen
+Eberlein compact sets; passing to their finite disjoint clopen differences
+and taking the coordinatewise disjoint sum of their $c_0$-embeddings embeds
+$X$ into a $c_0$-space.
+\end{proof}
+
+Complete normality is strictly weaker than hereditary paracompactness
+($\omega_1 + 1$ is completely normal and not even countably tight), yet in the
+presence of sequentiality it already forces the Fr\'echet--Urysohn property.
+
+\begin{theorem}[Completely normal sequential compacta are Fr\'echet--Urysohn~\cite{engelking}]
+\label{thm:t5-seq-fu}
+Every completely normal, sequential, compact Hausdorff space $X$ is
+Fr\'echet--Urysohn.
+\end{theorem}
+
+\begin{proof}
+Let $A \subseteq X$, and let $A_1$ be the set of all limits of convergent
+sequences in $A$. Suppose for contradiction that $A_1 \ne \cl{A}$; then $A_1$
+is not closed. Because $X$ is sequential, $A_1$ is not sequentially closed, so
+there exist $y \in X \setminus A_1$ and a sequence $(y_n)_{n \in \N}$ in $A_1$
+converging to $y$. Only finitely many $y_n$ can lie in $A$ (otherwise a
+subsequence in $A$ would converge to $y$, contradicting $y \notin A_1$), and
+no value can repeat infinitely often (as $y_n \to y \notin A_1$). Passing to a
+subsequence, we may assume the points $y_n \in A_1 \setminus A$ are pairwise
+distinct and all different from $y$.
+
+Since the compact subset $\{y_n : n \in \N\} \cup \{y\}$ has each $y_n$ as an
+isolated point, regularity and Hausdorffness permit us to construct
+inductively pairwise disjoint open neighbourhoods $U_n \ni y_n$ with
+$y \notin \cl{U_n}$ for every $n$. Because $y_n \in A_1$, choose for each $n$
+a sequence $(a_{n,k})_{k \in \N}$ in $A \cap U_n$ converging to $y_n$. Put
+\[
+  P = \{y_n : n \in \N\}, \qquad
+  B = \{a_{n,k} : n, k \in \N\}, \qquad
+  F = \cl{B} \setminus (B \cup P \cup \{y\}).
+\]
+We claim that $P$ and $F$ are separated sets. First, $\cl{P} = P \cup \{y\}$
+because $y_n \to y$, so $\cl{P} \cap F = \emptyset$ by definition of $F$.
+Second, for each $n$, the open set $U_n$ misses all $U_m$ ($m \ne n$), so
+$B \cap U_n = \{a_{n,k} : k \in \N\}$; because $a_{n,k} \to y_n$, we have
+$\cl{B} \cap U_n = \cl{B \cap U_n} \cap U_n = (\{a_{n,k} : k \in \N\} \cup
+\{y_n\}) \cap U_n \subseteq B \cup P$, whence $U_n \cap F = \emptyset$. Thus
+$y_n \notin \cl{F}$ for every $n$, proving $P \cap \cl{F} = \emptyset$.
+
+By complete normality ($\Tfive$), there exist disjoint open sets $G \supseteq
+P$ and $H \supseteq F$. For each $n$, since $y_n \in G$ and $a_{n,k} \to y_n$,
+pick an index $f(n)$ such that $x_n := a_{n, f(n)} \in G \cap U_n \subseteq
+A \cap G$. The sequence $(x_n)_{n \in \N}$ lies in $A$ and therefore cannot
+converge to $y \notin A_1$, so there is an open neighbourhood $W$ of $y$ such
+that $x_n \notin W$ for infinitely many $n$. By compactness of $X \setminus W$,
+the infinite set of indices $\{n : x_n \notin W\}$ yields a cluster point
+$z \in X \setminus W$ of the sequence $(x_n)$ (in particular, $z \ne y$). For
+every $m \in \N$, the open set $U_m$ contains only the single term $x_m$ of
+the sequence $(x_n)$, so Hausdorffness implies $z \notin U_m$; since
+$B \cup P \subseteq \bigcup_{m \in \N} U_m$, we deduce $z \notin B \cup P \cup
+\{y\}$. On the other hand, $z \in \cl{\{x_n : n \in \N\}} \subseteq \cl{B}
+\cap \cl{G}$, so $z \in F \cap \cl{G} \subseteq H \cap \cl{G}$. Since $H$ is
+open, this contradicts $G \cap H = \emptyset$.
+\end{proof}
+
+
+
+% ============================================================================
+\section{Products, Diagonals, and Metrization: Kat\v{e}tov and \v{S}neider}
+\label{sec:katetov-sneider}
+% ============================================================================
+
+In~1945, V.~E.\ \v{S}neider~\cite{sneider-1945} proved that a compact Hausdorff
+space is metrizable if and only if its diagonal $\Delta_X \subseteq X \times X$
+is a $G_\delta$ set. Three years later, Miroslav Kat\v{e}tov~\cite{katetov-1948}
+discovered that complete normality is extraordinarily fragile under Cartesian
+products: if $X^3$ is completely normal for a compact Hausdorff space $X$, then
+$X$ must already be metrizable. The engine behind Kat\v{e}tov's cube theorem is
+a sharp asymmetric product law which, as we prove below, does not even require
+the second factor to carry a convergent sequence.
+
+Complete normality is notoriously fragile under Cartesian products. Kat\v{e}tov's
+classical theorem~\cite[Theorem~2.7.16]{engelking} is often stated under the
+assumption that the second factor contains a nontrivial convergent sequence; in
+fact, compactness and $\Tone$ separation of any infinite second factor already
+suffice, using only a countable non-closed cluster-point subset.
+
+\begin{theorem}[General cluster-point Kat\v{e}tov product theorem~\cite{engelking}]
+\label{thm:katetov-cluster-point}
+Let $X$ be a topological space and let $Y$ be an infinite compact $\Tone$
+space. If the product $X \times Y$ is completely normal ($\Tfive$), then $X$ is
+perfectly normal ($\Tsix$).
+\end{theorem}
+
+\begin{proof}
+Because $Y$ is infinite, fix an injection $e : \N \hookrightarrow Y$. By
+compactness of $Y$, the sequence $(e(n))_{n \in \N}$ (formally, the pushforward
+of the cofinite filter along $e$) admits a cluster point $y_0 \in Y$. We claim
+that $y_0 \in \cl{S}$, where $S = e(\N) \setminus \{y_0\}$. Indeed, given any
+open neighbourhood $W$ of $y_0$ in $Y$, the cluster-point property ensures that
+$e(n) \in W$ for infinitely many $n \in \N$; because $e$ is injective, at most
+one index satisfies $e(n) = y_0$, so there exists $n \in \N$ with
+$e(n) \in W \cap S$. In particular, $S$ is nonempty and countable, so we may
+enumerate $S = \{y_n : n \in \N\}$ with $y_n \ne y_0$ for all $n \in \N$ and
+$y_0 \in \cl{\{y_n : n \in \N\}}$.
+
+Because $Y$ is nonempty, $X$ embeds homeomorphically into $X \times Y$ as the
+slice $X \times \{y_0\}$, so $X$ inherits complete normality (and in particular
+normality) from $X \times Y$. It remains to show that every closed subset
+$F \subseteq X$ is a $G_\delta$ set. Consider the two subsets
+\[
+  A = (X \setminus F) \times \{y_0\}, \qquad
+  B = F \times S
+\]
+of $X \times Y$. Since $Y$ is $\Tone$, the singleton $\{y_0\}$ is closed in
+$Y$, so $\cl{A} = \cl{X \setminus F} \times \{y_0\}$ is disjoint from $B$
+(as $y_0 \notin S$). Since $F$ is closed in $X$, we have
+$\cl{B} = F \times \cl{S}$, which is disjoint from $A$ (as
+$(X \setminus F) \cap F = \emptyset$). Thus $A$ and $B$ are separated sets in
+$X \times Y$.
+
+By complete normality of $X \times Y$, choose disjoint open subsets
+$U, V \subseteq X \times Y$ with $A \subseteq U$ and $B \subseteq V$. For each
+$n \in \N$, the horizontal slice
+\[
+  G_n = \{x \in X : (x, y_n) \in V\}
+\]
+is open in $X$ (being the preimage of $V$ under the continuous map
+$x \mapsto (x, y_n)$). We claim that
+\[
+  F = \bigcap_{n \in \N} G_n.
+\]
+If $x \in F$, then $(x, y_n) \in F \times S = B \subseteq V$ for every
+$n \in \N$, so $x \in \bigcap_{n \in \N} G_n$. Conversely, suppose for
+contradiction that $x \in \bigcap_{n \in \N} G_n$ while $x \notin F$. Then
+$(x, y_0) \in A \subseteq U$, so the vertical slice
+$U_x = \{z \in Y : (x, z) \in U\}$ is an open neighbourhood of $y_0$ in $Y$.
+Since $y_0 \in \cl{S}$, there exists $n \in \N$ with $y_n \in U_x$, i.e.\
+$(x, y_n) \in U$. Yet $x \in G_n$ gives $(x, y_n) \in V$, contradicting
+$U \cap V = \emptyset$. Hence $F = \bigcap_{n \in \N} G_n$ is a $G_\delta$ set
+in $X$, proving that $X$ is perfectly normal.
+\end{proof}
+
+\begin{remark}[Strength of the cluster-point formulation]
+\label{rem:katetov-cluster-strength}
+Eliminating the convergent-sequence hypothesis is essential in the compact
+Hausdorff classification: \cref{thm:katetov-cluster-point} rules out complete
+normality ($\Tfive$) for products $X \times Y$ even when \emph{neither} factor
+has a nontrivial convergent sequence---for example, products involving
+Fedorchuk's compactum $F_{\Diam}$ and its Alexandroff duplicates in
+\cref{ch:diamond-efimov} (since $F_{\Diam}$ is not perfectly normal, no product
+$F_{\Diam} \times Y$ with an infinite compact $\Tone$ factor $Y$ can be
+completely normal).
+\end{remark}
+
+A closely related classical obstruction governs squares $X \times X$ of
+non-metrizable compacta: by \v{S}neider's theorem~(1945), a compact Hausdorff
+space with a $G_\delta$ diagonal must be metrizable, so the square of any
+non-metrizable compactum is never perfectly normal (and its cube $X^3$ is never
+completely normal, by combining \v{S}neider's theorem with
+\cref{thm:katetov-cluster-point}).
+
+\begin{theorem}[\v{S}neider's $G_\delta$-diagonal metrization theorem~\cite{sneider-1945,engelking}]
+\label{thm:sneider-gdelta-diag}
+Let $X$ be a compact Hausdorff space whose diagonal
+$\Delta_X = \{(x, x) : x \in X\}$ is a $G_\delta$ subset of $X \times X$. Then
+$X$ is metrizable. In particular, if $X$ is compact, Hausdorff, and
+non-metrizable, then $X \times X$ is not perfectly normal ($\neg\Tsix$) and
+$X^3$ is not completely normal ($\neg\Tfive$).
+\end{theorem}
+
+\begin{proof}
+Write $\Delta_X = \bigcap_{n \in \N} W_n$ with each $W_n \subseteq X \times X$
+open. By compactness of $X$ and regularity of $X \times X$, construct by
+induction on $n \in \N$ a finite open cover $\mathcal{U}_n$ of $X$ such that
+$\cl{U} \times \cl{U} \subseteq W_n$ for every $U \in \mathcal{U}_n$: for each
+$x \in X$, pick open $V_x \ni x$ with $\cl{V_x} \times \cl{V_x} \subseteq W_n$,
+and extract a finite subcover. Let $\mathcal{B}$ be the countable family of all
+finite intersections of sets from $\bigcup_{n \in \N} \mathcal{U}_n$ (in
+particular, $\mathcal{B}$ is a countable family of open sets). We claim that
+$\mathcal{B}$ is a basis for $X$, or more directly that the countable collection
+of finite unions of members of $\mathcal{B}$ separates every point from every
+closed set. Given $x \in X$ and an open neighbourhood $O \ni x$, for each
+$n \in \N$ let $K_n = \bigcap \{\cl{U} : U \in \mathcal{U}_n,\; x \in U\}$.
+Each $K_n$ is closed and contains $x$; moreover, if $y \in \bigcap_{n \in \N} K_n$,
+then for every $n$ picking $U \in \mathcal{U}_n$ with $x \in U$ gives
+$(x, y) \in \cl{U} \times \cl{U} \subseteq W_n$, whence $(x, y) \in \Delta_X$
+and $y = x$. By compactness of $X \setminus O$, there exist finitely many sets
+$U_1, \dots, U_k \in \bigcup_{n \in \N} \mathcal{U}_n$ containing $x$ such that
+$\bigcap_{i=1}^k \cl{U_i} \subseteq O$, and hence
+$x \in \bigcap_{i=1}^k U_i \subseteq O$ with $\bigcap_{i=1}^k U_i \in \mathcal{B}$.
+Thus $X$ is second countable and compact Hausdorff, hence metrizable
+(\cref{prop:ambient-ch}(3)). If $X$ is non-metrizable, the closed diagonal
+$\Delta_X \subseteq X \times X$ cannot be $G_\delta$, so $X \times X$ fails
+$\Tsix$; applying \cref{thm:katetov-cluster-point} to $(X \times X) \times X$
+then forces $X^3$ to fail $\Tfive$.
+\end{proof}
+
+
+
+% ============================================================================
+\section{Locally Compact Paracompactness and the Balogh--Fleissner--Shelah Theorem}
+\label{subsec:locally-compact-paracompact}
+% ============================================================================
+
+A compact Hausdorff space $X$ is hereditarily paracompact if and only if every
+\emph{open} subspace $U \subseteq X$ is paracompact; likewise, $X$ is completely
+normal if and only if every open subspace $U \subseteq X$ is normal. Since every
+open subspace of a compact Hausdorff space is locally compact and Hausdorff
+(\cref{prop:ambient-ch}(5)), the gap between $\Tfive$ and $\mathrm{hPar}$
+inside a structural class of compacta translates directly into a classical
+question of covering theory: \emph{when must a normal, locally compact
+Hausdorff space be paracompact?}
+
+By Yakovlev's covering theorems (\cref{thm:yakovlev-open,thm:yakovlev-corson}),
+every open subspace of an Eberlein compactum is $\sigma$-metacompact and every
+open subspace of a Corson compactum is meta-Lindel\"of. The question of whether
+normal, locally compact, metacompact (or meta-Lindel\"of) Hausdorff spaces must
+be paracompact---known as the \emph{Arkhangel'ski\u{\i}--Tall problem}---drove
+three decades of work by Michael~\cite{michael-1955}, Nagami~\cite{nagami-1955},
+Tall~\cite{tall-1974}, Daniels~\cite{daniels-1983}, Watson, Balogh, Fleissner,
+Shelah, and Gruenhage and Koszmider~\cite{gruenhage-koszmider-1996,
+gruenhage-koszmider-1996b}.
+
+In our Lean~4 library, $41$ machine-checked structure theorems establish the
+entire $\ZFC$ architecture of this programme, culminating in the full
+arbitrary-cardinality Balogh--Fleissner--Shelah theorem. We present them in
+logical progression, from elementary clopen decompositions through covering
+refinements of size $\aleph_1$ to arbitrary cardinal reflection.
+
+\begin{proposition}[Clopen Lindel\"of, star-countable, and locally $\mathrm{ccc}$ criteria~\cite{tall-1974,engelking}]
+\label{prop:lc-paracompact-elem}
+Let $X$ be a locally compact Hausdorff space.
+\begin{enumerate}
+  \item \emph{(Clopen Lindel\"of partitions and star-countable covers, $\ZFC$.)}
+    If $X$ admits a partition into clopen Lindel\"of subspaces, or admits a
+    star-countable (in particular, $\sigma$-locally-finite or $\sigma$-discrete)
+    open cover by sets with compact closures, then $X$ is paracompact.
+  \item \emph{(Tall's theorem, $\ZFC$~\cite{tall-1974}.)} In any $\mathrm{ccc}$
+    Baire space, every point-finite family of nonempty open sets is countable.
+    Consequently, every locally compact, Hausdorff, locally $\mathrm{ccc}$,
+    metacompact space is paracompact.
+  \item \emph{(Tall's metalindel\"of theorem under $\mathsf{MA}(\aleph_1)$~\cite{tall-1974}.)}
+    Under $\mathsf{MA}(\aleph_1)$, every point-countable family of nonempty open
+    sets in a locally compact $\mathrm{ccc}$ space is countable; consequently,
+    every locally compact, Hausdorff, locally $\mathrm{ccc}$, meta-Lindel\"of
+    space is paracompact.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+For~(1), paracompactness is closed under arbitrary disjoint topological sums of
+paracompact (in particular Lindel\"of regular) spaces, and the connectedness
+components of the intersection graph of a star-countable cover by sets with
+compact closures partition $X$ into clopen $\sigma$-compact (hence Lindel\"of)
+subspaces. For~(2), if $\{U_i : i \in I\}$ is an uncountable point-finite
+family of nonempty open sets in a $\mathrm{ccc}$ Baire space, the sets
+$F_n = \{x : \card{\{i \in I : x \in U_i\}} \le n\}$ cover the space, so by the
+Baire category theorem some $F_n$ has nonempty interior $V$; picking a minimal
+$n$ whose $F_n$ meets a nonempty open $W \subseteq V$ yields an uncountable
+pairwise disjoint family of nonempty open subsets, contradicting $\mathrm{ccc}$.
+Local $\mathrm{ccc}$ therefore upgrades a point-finite compact-closure cover to
+a star-countable cover, yielding paracompactness by~(1). Item~(3) replaces
+point-finiteness with point-countability using $\mathsf{MA}(\aleph_1)$ calibre
+$\aleph_1$ (\cref{thm:ma-corson-ccc}).
+\end{proof}
+
+When local $\mathrm{ccc}$ fails, paracompactness requires normality together
+with a separation hypothesis on discrete collections of points or compact sets.
+Recall that a space $X$ is \emph{collectionwise Hausdorff} ($\mathrm{cwH}$) if
+every closed discrete subset $D \subseteq X$ can be separated by pairwise
+disjoint open neighbourhoods $\{U_d : d \in D\}$ ($d \in U_d$), and
+\emph{$\aleph_1$-collectionwise Hausdorff} ($\aleph_1\text{-}\mathrm{cwH}$) if
+this holds for every closed discrete subset of cardinality at most $\aleph_1$.
+Similarly, $X$ is \emph{collectionwise normal with respect to compact sets} if
+every discrete family of compact subsets admits a pairwise disjoint open
+expansion.
+
+\begin{theorem}[Michael--Nagami, Daniels, and $\aleph_1$-level paracompactness criteria~\cite{michael-1955,nagami-1955,daniels-1983}]
+\label{thm:lc-paracompact-aleph1}
+The following hold unconditionally in $\ZFC$:
+\begin{enumerate}
+  \item \emph{(Michael--Nagami reduction~\cite{michael-1955,nagami-1955}.)}
+    Every normal, locally compact, Hausdorff, metacompact space that is
+    collectionwise normal with respect to discrete families of compact sets is
+    paracompact.
+  \item \emph{(Type~I metalindel\"of spaces and dense $\sigma$-compact
+    Lindel\"ofness.)} Every normal $\Tone$, metalindel\"of, Type~I space
+    (admitting a continuous increasing $\omega_1$-chain of open sets whose
+    closures lie in the next stage and which cover the space, with each stage
+    Lindel\"of) that is $\aleph_1$-$\mathrm{cwH}$ is paracompact. Likewise,
+    every normal $\Tone$, metalindel\"of, $\aleph_1$-$\mathrm{cwH}$ space
+    containing a dense $\sigma$-compact subset is Lindel\"of.
+  \item \emph{(Peg Daniels' boundedly metacompact theorem~\cite{daniels-1983}
+    and $\sigma$-closed paracompactness.)} Every normal, locally compact,
+    Hausdorff space admitting an open cover of finite bounded order $\le n$ by
+    at most $\aleph_1$ sets with compact closures is paracompact. More
+    generally, every normal, locally compact, Hausdorff space admitting a
+    point-finite compact-closure open cover of size at most $\aleph_1$ is a
+    countable increasing union of closed paracompact subspaces.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Item~(1) inductively converts a point-finite open refinement into a
+$\sigma$-discrete closed refinement using normality and collectionwise
+normality for compact sets (shrinking points of exact order $n$ into discrete
+compact families at stage $n$), then invokes Michael's characterisation of
+paracompactness. Item~(2) uses Fodor's pressing-down lemma on $\omega_1$: if a
+Type~I filtration fails to decompose into clopen Lindel\"of pieces, the
+boundary points at a stationary set of limit stages form a closed discrete
+subset of size $\aleph_1$ whose separation by $\aleph_1$-$\mathrm{cwH}$
+presses down to a fixed earlier stage, yielding a contradiction; for dense
+$\sigma$-compact spaces, building a point-countable cover closure produces a
+Type~I exhaustion that must terminate at a countable stage. Item~(3) argues by
+induction on the order bound $n$: the points of exact maximal order $n$ form a
+closed discrete family of compact intersections separated via normality and
+Fodor-type thinning along $\omega_1$, while removing maximal-order strata
+decomposes a general point-finite cover of size $\le \aleph_1$ into countably
+many closed paracompact pieces.
+\end{proof}
+
+Finally, lifting $\aleph_1$-level Fodor reflection to spaces of \emph{arbitrary
+cardinality} requires both generalized Fodor pressing-down at uncountable
+regular cardinals and Shelah's singular compactness technique at singular
+cardinals. Our Lean~4 library formalises this theorem in full generality in
+$\ZFC$, together with its direct corollaries for Corson and Eberlein compacta.
+
+\begin{theorem}[Balogh--Fleissner--Shelah $\ZFC$ paracompactness theorem and Corson/Eberlein consequences~\cite{gruenhage-koszmider-1996b,pearl-2007-open-problems-ii}]
+\label{thm:bfs-zfc-paracompact}
+\label{thm:batch11-lc-paracompact}
+The following hold unconditionally in $\ZFC$:
+\begin{enumerate}
+  \item \emph{(Arbitrary-cardinality Balogh--Fleissner--Shelah theorem.)} Every
+    normal, locally compact, Hausdorff, metalindel\"of, collectionwise Hausdorff
+    space $X$ (of arbitrary cardinality) is paracompact.
+  \item \emph{(Corson and Eberlein hereditary paracompactness via open
+    $\mathrm{cwH}$.)} Every completely normal ($\Tfive$) Corson compactum---and
+    in particular every completely normal Eberlein compactum---whose open
+    subspaces are collectionwise Hausdorff is hereditarily paracompact
+    ($\mathrm{hPar}$).
+  \item \emph{(Weight-$\aleph_1$ refinement.)} If $X$ is a completely normal
+    Corson compactum embedded in $\Sigma(\R^\Gamma)$ with
+    $\card{\Gamma} \le \aleph_1$ and every open subspace of $X$ is
+    $\aleph_1$-collectionwise Hausdorff, then $X$ is hereditarily paracompact.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(1) Every locally compact metalindel\"of space admits a point-countable open
+cover $\mathcal{U}$ by open sets with compact closures. Because a point-countable
+family of compact-closure sets decomposes into connected components of size at
+most $\kappa$ when each member meets at most $\kappa$ others, we argue by
+transfinite induction on the minimum cardinality $\kappa$ of a point-countable
+compact-closure cover $\mathcal{U}$ of $X$.
+\begin{itemize}
+  \item \emph{Countable base case ($\kappa \le \aleph_0$):} $X$ is
+    $\sigma$-compact and hence Lindel\"of and paracompact.
+  \item \emph{Regular uncountable $\kappa$:} Write $\mathcal{U} =
+    \{U_\alpha : \alpha < \kappa\}$ and form a continuous increasing
+    $\kappa$-filtration $W_\beta$ ($\beta < \kappa$) of open sets generated by
+    initial subcovers of size $< \kappa$, each paracompact by the inductive
+    hypothesis. If the set $S = \{\beta < \kappa : \cl{W_\beta} \ne W_\beta\}$
+    is non-stationary, a club $C \subseteq \kappa \setminus S$ partitions $X$
+    into clopen paracompact differences $W_{\beta'} \setminus W_\beta$, making
+    $X$ paracompact. If $S$ were stationary, choosing $x_\beta \in \cl{W_\beta}
+    \setminus W_\beta$ for $\beta \in S$ produces a closed discrete subset of
+    size $\kappa$; applying $\mathrm{cwH}$ separates $\{x_\beta : \beta \in S\}$
+    by pairwise disjoint open sets $V_\beta$, and because each $x_\beta \in
+    \cl{W_\beta}$, a pressing-down step via the generalized Fodor lemma assigns
+    a single member $U_{\alpha_0}$ of the point-countable cover to $\kappa$-many
+    disjoint neighbourhoods inside a compact set $\cl{U_{\alpha_0}}$,
+    contradicting compactness (and local paracompactness).
+  \item \emph{Singular $\kappa$:} Let $\theta = \cf(\kappa) < \kappa$ and fix
+    a strictly increasing cofinal sequence $(\kappa_\xi)_{\xi < \theta}$ of
+    regular cardinals below $\kappa$. Following Shelah's singular compactness
+    architecture, construct a $\theta$-length sequence of continuous elementary
+    filtrations of $\mathcal{U}$ into closed-under-closure blocks of sizes
+    $\kappa_\xi$ whose paracompact refinements cohere across the $\theta$
+    stages; normality and $\mathrm{cwH}$ prevent stationary obstructions on
+    each regular slice, allowing the coherent $\theta$-union of locally finite
+    refinements to yield a clopen paracompact decomposition of $X$.
+\end{itemize}
+(2) Immediate from~(1) together with Yakovlev's covering theorem
+(\cref{thm:yakovlev-corson}) and the fact that a compact Hausdorff space is
+$\Tfive$ (respectively $\mathrm{hPar}$) if and only if every open subspace is
+normal (respectively paracompact). Item~(3) follows from the $\kappa = \aleph_1$
+case of~(1), since a Corson compactum in $\Sigma(\R^\Gamma)$ with
+$\card{\Gamma} \le \aleph_1$ has weight at most $\aleph_1$, so every open
+subspace admits a point-countable compact-closure cover of size at most
+$\aleph_1$.
+\end{proof}
+
+\Cref{thm:bfs-zfc-paracompact} completely eliminates the arbitrary-cardinality
+reflection gap above $\aleph_1$ inside pure $\ZFC$, isolating collectionwise
+Hausdorffness of open subspaces as the exact set-theoretic input governing
+hereditary paracompactness of completely normal Corson and Eberlein compacta.
+In \cref{ch:exclusions-frontier}, we supply that set-theoretic input in full
+inside Lean~4 via Fleissner's diamond for stationary systems
+$\diamondsuit_{\mathrm{stat}}$ (proved to hold in G\"odel's constructible
+universe $L$ in \cref{app:set-theory}): our Lean-verified Fleissner--Watson
+theorem (\cref{thm:watson-fleissner-corson}) proves that under
+$\diamondsuit_{\mathrm{stat}}$, every normal, locally compact, Hausdorff,
+countably tight, metalindel\"of space is paracompact, formally refuting all
+$26$ remaining $\mathrm{Cor}/\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$
+candidates (both the $6$ $\mathrm{ccc}$ rows and all $20$ non-$\mathrm{ccc}$
+rows)~\cite{fleissner-1974,watson-1982,balogh-1991}.

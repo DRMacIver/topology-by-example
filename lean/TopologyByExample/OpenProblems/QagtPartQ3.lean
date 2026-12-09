@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
+public import TopologyByExample.Spaces.DoubleArrow
+public import TopologyByExample.Spaces.SorgenfreyLine
 
 /-!
 # Open Problems from Questions and Answers in General Topology (Part Q, Batch 3)

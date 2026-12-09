@@ -1,0 +1,22 @@
+problem_id: TBE-OP-3592
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3592.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/91
+notes: 'Yes: every regular T₁ feebly compact separable semitopological group is a topological group. E.
+  Reznichenko, "Separately continuous maps into regular spaces and continuity of operations in separable
+  semitopological groups", arXiv:2611.04891v2 (2026), Theorem 1.2, an unrefereed preprint (read directly).
+  The Lean proof follows its scheme (feebly compact ⇒ Baire and Δ-nonmeager; Theorem 3.1: separately continuous
+  maps from a separable Baire space times a feebly q-space into a regular space are strongly quasicontinuous;
+  then Theorem 1.3) with these departures, all written for this development: in Theorem 3.1, Oxtoby''s
+  theorem on the Banach–Mazur game is replaced by a direct Baire category argument; that regular feebly
+  compact spaces are Δ-nonmeager is proved by adapting Theorem 2 of Reznichenko''s "Continuity of the
+  inverse" (2022) to the density form of the definition; and Theorem 1.3, which the preprint cites from
+  W. B. Moors (Topology Appl. 230 (2017), not read) and Reznichenko (Topology Appl. 351 (2024)), is proved
+  by a reconstruction of the argument of Theorem 10 of arXiv:2205.06316v5 (the arXiv version of the latter,
+  read in part) in the two-sided case, with the conclusion of Theorem 3.1 used in place of quasicontinuity
+  of multiplication. The T₁ hypothesis is not used. Not claimed as new.'

@@ -1,0 +1,22 @@
+problem_id: TBE-OP-1498
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1498.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/84
+notes: 'Yes. Every compact subset of an extremally disconnected regular T₁ paratopological group is finite.
+  Reznichenko (Topology Appl. 284 (2020), arXiv:1807.01549, Corollary 4; read) proved that every compact
+  subset of a homogeneous extremally disconnected space is finite, and his introduction states that this
+  answers Questions 4.5.2 and 4.5.3 of Arhangel''skii and Tkachenko. Left translations of such a group
+  are homeomorphisms, so the group is homogeneous. Reznichenko assumes Tychonoff spaces; the Lean proof
+  works with regular Hausdorff spaces directly (a regular extremally disconnected space has a base of
+  clopen sets, so it is Tychonoff anyway). The Lean proof departs from Reznichenko''s: it proves Frolík''s
+  comparability lemma (types at a point of an extremally disconnected space are linearly ordered; Z. Frolík,
+  Comment. Math. Univ. Carolin. 8 (1967), read in a scan) in a Rudin–Keisler formulation by our own reconstruction
+  rather than from Frolík''s text, applies it directly in the space rather than through copies of βℕ,
+  and uses only two Rudin–Keisler incomparable ultrafilters on ℕ, obtained by our own independent-family
+  recursion in the style of Kunen (Trans. Amer. Math. Soc. 172 (1972); not read), where Reznichenko uses
+  Simon''s theorem on 2^𝔠 pairwise incomparable weak P-points (not read). Not claimed as new.'

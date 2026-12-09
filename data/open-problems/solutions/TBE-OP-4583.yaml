@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4583
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4583.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/132
+notes: 'No. X. Chang and P. Gartside, "Minimum topological group topologies", J. Pure Appl. Algebra 221
+  (2017) (arXiv:1510.07161, read directly), Corollary 6: the compact-open topology on the homeomorphism
+  group of a compact manifold with nonempty boundary is not minimal, in particular for the Möbius band,
+  answering Dikranjan and Megrelishvili''s Question 4.28; the coarser Hausdorff group topology shrinks
+  the compact-open topology around the boundary (their Theorem 5). The Lean proof follows this idea in
+  its own arrangement: an explicit polynomial model of the band in ℝ⁵, the coarser topology induced by
+  restricting a homeomorphism and its inverse to the complement of the edge, the edge characterised intrinsically
+  by a local punctured-loop invariant (adapted from the library''s Polish spaces study, via Brouwer''s
+  fixed point theorem in dimension two) so that it is invariant under all homeomorphisms, and explicit
+  edge-sliding homeomorphisms showing that the coarser topology is strictly coarser, a step the paper
+  calls straightforward and does not write out. Not claimed as new.'

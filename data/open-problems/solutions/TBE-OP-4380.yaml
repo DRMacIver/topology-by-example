@@ -1,0 +1,21 @@
+problem_id: TBE-OP-4380
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4380.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/99
+notes: 'No: the category of k-bounded sober spaces is not reflective in the category Top_k of T0 spaces
+  and continuous maps preserving existing irreducible suprema (X. Xu and D. Zhao, Some open problems on
+  well-filtered spaces and sober spaces, Topology Appl. (2021), 107540, Question 7.21). This is Proposition
+  3.8 of J. Lu, K. Wang, G. Wu and B. Zhao, Nonexistence of k-bounded sobrification, arXiv:2011.11606
+  (preprint; no journal version was found). The Lean proof follows their argument: Johnstone''s dcpo with
+  a top adjoined, with the Alexandroff topology, has no such reflection, as shown by maps into Johnstone''s
+  dcpo with extra top points and the Scott topology. Departures, all our own: one target space serves
+  both cases of the paper''s proof, one competing map replaces the two of its Case 2, the k-bounded sobriety
+  of the target space (stated there as easy to check) is proved directly, and the paper''s appeal to results
+  of Zhao and Ho on the irreducibly derived topology is replaced by a short proof that continuous maps
+  out of k-bounded sober spaces preserve existing irreducible suprema. The arXiv version (v1) of the paper
+  (Sections 2 and 3) and Xu and Zhao''s question were read directly. Not claimed as new.'

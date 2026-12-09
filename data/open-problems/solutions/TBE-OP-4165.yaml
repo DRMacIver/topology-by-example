@@ -1,0 +1,25 @@
+problem_id: TBE-OP-4165
+resolution: disproved
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4165.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/110
+notes: 'No, for the implication from the word condition to boundedness: for the one-point compactification
+  aD of an uncountable discrete space D, Y = aD is bounded (compact) and the inverses of the generators
+  are words of length one over Y, but they do not form a bounded subset of the free Tychonoff paratopological
+  group. The proof constructs that group for aD (the free group with the infimum of the completely regular
+  paratopological topologies making the generator map continuous; Tychonoff, with the generator map an
+  embedding, because aD is zero-dimensional) and uses the continuous homomorphism onto the cone paratopological
+  group on Z^(D) (basic neighbourhoods y + {z >= 0, z = 0 on a finite set}) extending d -> e_d, oo ->
+  0, under which a bounded set contains only finitely many images -e_d of inverses of generators. Source
+  situation: M. Tkachenko''s report (Questions Answers Gen. Topology 37 (2019) 47-64, item 45), which
+  was read, records a negative answer to Problem 7.5.1 of Arhangel''skii and Tkachenko given in Example
+  6.12 of F. Lin, C. Liu, S. Lin and Ş. Cobzaş, "Free abelian paratopological groups over metric spaces",
+  Topology Appl. 183 (2015) 90-109. That paper was not obtained or read; it is known to us only through
+  the report and through a summary of its text prepared by OpenAI Codex, so it has not been confirmed
+  from a source we read that the published example settles the equivalence exactly as formalized here.
+  The witness and the Lean argument are the agents'' own and are not taken from that paper. Not checked
+  by a human. Not claimed as new.'

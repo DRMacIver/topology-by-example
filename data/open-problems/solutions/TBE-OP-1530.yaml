@@ -1,0 +1,25 @@
+problem_id: TBE-OP-1530
+resolution: disproved
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1530.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/109
+notes: 'No: a zero-dimensional (ind G = 0) Hausdorff topological group of countable cellularity need not
+  be strongly zero-dimensional (A. V. Arhangel''skii and M. G. Tkachenko, Topological Groups and Related
+  Structures, 2008, Open Problem 8.8.4). The witness is the library''s version of O. Sipacheva''s group
+  G₁ × H (arXiv:2303.08878, v2, read directly), with G₁ the free Boolean group with the linear topology
+  over M. Wage''s refined Cantor space (Proc. Natl. Acad. Sci. USA 75 (1978), Example 1) instead of the
+  space Sipacheva uses. It is separable, hence of countable cellularity; nonarchimedean, hence of small
+  inductive dimension 0; and it retracts onto a product of two spaces that is not strongly zero-dimensional,
+  as in Sipacheva''s argument. No published source recording this answer was found: the separability of
+  this Wage-based variant and its application to Problem 8.8.4 are the agents'' own argument, assembled
+  from these known ingredients and standard facts (separable spaces have countable cellularity; nonarchimedean
+  groups have a clopen base; strong zero-dimensionality passes to retracts). Sipacheva''s published group
+  itself has cellularity 2^ω according to Lipin, Reznichenko and Sipacheva (arXiv:2509.05105, preprint,
+  Section 6, read directly). The search covered recent preprints of Sipacheva and of Reznichenko on these
+  groups and Tkachenko, Comment. Math. Univ. Carolin. 64 (2023); the answer may well be known or folklore.
+  The resolution field says ''disproved'' only because no published source states the answer; the argument
+  has not been checked by a human. Not claimed as new.'

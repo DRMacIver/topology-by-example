@@ -33,6 +33,7 @@ public import TopologyByExample.Spaces.CompactUltrafilterSpaces
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
@@ -92,6 +93,9 @@ public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.EventualBounds
@@ -103,6 +107,9 @@ public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupBoost
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
@@ -379,6 +386,15 @@ example : TopologyByExample.EmbeddableInRealLine (ℕ → Bool) :=
 -- cantor-set: linearly-orderable = true
 example : ∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder :=
     TopologyByExample.CompactHausdorff.cantorSet_linearlyOrderable
+-- cantor-set: strongly-2-homogeneous = true
+example : TopologyByExample.StronglyTwoHomogeneousSpace (ℕ → Bool) :=
+    TopologyByExample.HomeoGroups.cantor_stronglyTwoHomogeneous
+-- cantor-set: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace (ℕ → Bool) :=
+    TopologyByExample.HomeoGroups.cantor_slh
+-- cantor-set: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup (ℕ → Bool)) :=
+    TopologyByExample.HomeoGroups.cantor_not_torsion
 -- Result cantor-set/middle-thirds: Homeomorphic to the middle-thirds set
 noncomputable example := @TopologyByExample.CantorSet.nonempty_homeomorph_cantorSet
 assert_standard_axioms TopologyByExample.CantorSet.nonempty_homeomorph_cantorSet
@@ -435,6 +451,15 @@ example : ¬(TopologyByExample.NowhereLocallyCompactSpace Circle) :=
 -- circle: punctiform = false
 example : ¬(TopologyByExample.PunctiformSpace Circle) :=
     TopologyByExample.PolishSpaces.circle_not_punctiform
+-- circle: strongly-2-homogeneous = true
+example : TopologyByExample.StronglyTwoHomogeneousSpace Circle :=
+    TopologyByExample.HomeoGroups.circle_stronglyTwoHomogeneous
+-- circle: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace Circle :=
+    TopologyByExample.HomeoGroups.circle_slh
+-- circle: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup Circle) :=
+    TopologyByExample.HomeoGroups.circle_not_torsion
 -- Result circle/fundamental-group: The fundamental group is $\mathbb{Z}$
 noncomputable example := @TopologyByExample.Circle.nonempty_fundamentalGroup_mulEquiv_int
 assert_standard_axioms TopologyByExample.Circle.nonempty_fundamentalGroup_mulEquiv_int
@@ -502,6 +527,18 @@ example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) [h_countable : Countable X] :
     T0Space (Topology.WithUpperSet X) := by
   exact inferInstance
+-- closed-ray-bounded-rationals: coherent = true
+example : TopologyByExample.CoherentSpace (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) :=
+    TopologyByExample.DomainTheorySeedValues.closedRayBoundedRationals_coherentSpace
+-- closed-ray-bounded-rationals: d-space = false
+example : ¬(TopologyByExample.DSpace (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) :=
+    TopologyByExample.DomainTheorySeedValues.closedRayBoundedRationals_not_dSpace
+-- closed-ray-bounded-rationals: noetherian = false
+example : ¬(TopologicalSpace.NoetherianSpace (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) :=
+    TopologyByExample.DomainTheorySeedValues.closedRayBoundedRationals_not_noetherianSpace
+-- closed-ray-bounded-rationals: scott = false
+example : ¬(TopologyByExample.ScottTopologySpace (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) :=
+    TopologyByExample.DomainTheorySeedValues.closedRayBoundedRationals_not_scottTopologySpace
 -- closed-ray-omega-one
 noncomputable example : TopologicalSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) := inferInstance
 -- member closed-ray-omega-one of closed-ray-topologies: hypothesis has-bot, no-top, countable-bounded; witness X := TopologyByExample.OmegaOne
@@ -559,9 +596,18 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk (Topol
 -- Case 2 of closed-ray-omega-one/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk (Topology.WithUpperSet TopologyByExample.OmegaOne) < Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.closedRay
+-- closed-ray-omega-one: d-space = false
+example : ¬(TopologyByExample.DSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
+    TopologyByExample.DomainTheorySeedValues.closedRayOmegaOne_not_dSpace
 -- closed-ray-omega-one: locally-arc-connected = false
 example : ¬(TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
     TopologyByExample.OrdinalRayArcs.closedRay.2
+-- closed-ray-omega-one: noetherian = true
+example : TopologicalSpace.NoetherianSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
+    TopologyByExample.DomainTheorySeedValues.closedRayOmegaOne_noetherianSpace
+-- closed-ray-omega-one: scott = false
+example : ¬(TopologyByExample.ScottTopologySpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
+    TopologyByExample.DomainTheorySeedValues.closedRayOmegaOne_not_scottTopologySpace
 -- Result closed-ray-omega-one/cardinality: Cardinality
 noncomputable example := @TopologyByExample.OrdinalCardinalities.closedRay
 assert_standard_axioms TopologyByExample.OrdinalCardinalities.closedRay
@@ -900,6 +946,38 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of metric-port-bouquet-balogh
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CHBouquet.BaloghOnly required_pos_ch) :=
     TopologyByExample.CHBouquet.BaloghOnly.nontrivial required_pos_ch
+-- nat-two-tops-alexandrov
+noncomputable example : TopologicalSpace TopologyByExample.NatTwoTopsAlexSpace := inferInstance
+-- nat-two-tops-alexandrov: alexandrov = true
+example : AlexandrovDiscrete TopologyByExample.NatTwoTopsAlexSpace :=
+    TopologyByExample.NatTwoTopsAlexSpace.instAlexandrovDiscrete
+-- nat-two-tops-alexandrov: baire = true
+example : BaireSpace TopologyByExample.NatTwoTopsAlexSpace :=
+    TopologyByExample.NatTwoTopsAlexSpace.instBaireSpace
+-- nat-two-tops-alexandrov: countable = true
+example : Countable TopologyByExample.NatTwoTopsAlexSpace :=
+    TopologyByExample.NatTwoTopsAlexSpace.instCountable
+-- nat-two-tops-alexandrov: d-space = false
+example : ¬(TopologyByExample.DSpace TopologyByExample.NatTwoTopsAlexSpace) :=
+    TopologyByExample.NatTwoTopsAlexSpace.not_dSpace
+-- nat-two-tops-alexandrov: finite = false
+example : ¬(Finite TopologyByExample.NatTwoTopsAlexSpace) :=
+    TopologyByExample.NatTwoTopsAlexSpace.not_finite
+-- nat-two-tops-alexandrov: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.NatTwoTopsAlexSpace :=
+    TopologyByExample.NatTwoTopsAlexSpace.instNoetherianSpace
+-- nat-two-tops-alexandrov: scott = true
+example : TopologyByExample.ScottTopologySpace TopologyByExample.NatTwoTopsAlexSpace :=
+    TopologyByExample.NatTwoTopsAlexSpace.instScottTopologySpace
+-- nat-two-tops-alexandrov: t0 = true
+example : T0Space TopologyByExample.NatTwoTopsAlexSpace :=
+    TopologyByExample.NatTwoTopsAlexSpace.instT0Space
+-- nat-two-tops-alexandrov: t1 = false
+example : ¬(T1Space TopologyByExample.NatTwoTopsAlexSpace) :=
+    TopologyByExample.NatTwoTopsAlexSpace.not_t1Space
+-- Condition nonempty of nat-two-tops-alexandrov
+example : Nonempty TopologyByExample.NatTwoTopsAlexSpace :=
+    inferInstance
 -- omega-one
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOne := inferInstance
 -- omega-one: cardinality-at-most-2-to-c = true
@@ -1041,6 +1119,9 @@ example : TopologyByExample.FiniteDimensionalSpace (ℝ × ℝ) :=
 -- plane: has-countable-dispersion-set = false
 example : ¬(TopologyByExample.HasCountableDispersionSet (ℝ × ℝ)) :=
     TopologyByExample.PolishSpaces.plane_not_hasCountableDispersionSet
+-- plane: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace (ℝ × ℝ) :=
+    TopologyByExample.HomeoGroups.plane_slh
 -- Result plane/punctured-plane-path-connected: The plane minus a point is path connected
 noncomputable example := @TopologyByExample.Plane.isPathConnected_compl_singleton
 assert_standard_axioms TopologyByExample.Plane.isPathConnected_compl_singleton

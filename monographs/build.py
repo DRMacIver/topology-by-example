@@ -1,7 +1,8 @@
 """Series-aware build script for the Topology by Example monographs.
 
-Discovers numbered volumes under monographs/*/monograph.yaml and WIP monographs
-under monographs/wip/*/monograph.yaml, runs each monograph's generate.py, compiles
+Discovers numbered volumes under monographs/*/monograph.yaml, companion works
+under monographs/companions/*/monograph.yaml, and WIP monographs under
+monographs/wip/*/monograph.yaml, runs each monograph's generate.py, compiles
 LaTeX/BibTeX cleanly in work/monograph-build/<id>/, and verifies clean logs.
 """
 from __future__ import annotations
@@ -40,8 +41,10 @@ def check_monograph_versions(base_ref: str, *, root: Path = ROOT) -> list[str]:
         return []
 
     monographs_root = root / "monographs"
-    candidates = sorted(monographs_root.glob("*/monograph.yaml")) + sorted(
-        (monographs_root / "wip").glob("*/monograph.yaml")
+    candidates = (
+        sorted(monographs_root.glob("*/monograph.yaml"))
+        + sorted((monographs_root / "companions").glob("*/monograph.yaml"))
+        + sorted((monographs_root / "wip").glob("*/monograph.yaml"))
     )
     errors: list[str] = []
     for yml in candidates:
@@ -83,16 +86,26 @@ def check_monograph_versions(base_ref: str, *, root: Path = ROOT) -> list[str]:
     return errors
 
 
+def _status_rank(status: str | None) -> int:
+    if status == "series":
+        return 0
+    if status == "companion":
+        return 1
+    return 2
+
+
 def discover_monographs() -> list[tuple[dict, Path]]:
     """Return all (metadata, directory) pairs ordered by (status, volume, id)."""
     found: list[tuple[dict, Path]] = []
-    candidates = sorted(MONOGRAPHS_DIR.glob("*/monograph.yaml")) + sorted(
-        (MONOGRAPHS_DIR / "wip").glob("*/monograph.yaml")
+    candidates = (
+        sorted(MONOGRAPHS_DIR.glob("*/monograph.yaml"))
+        + sorted((MONOGRAPHS_DIR / "companions").glob("*/monograph.yaml"))
+        + sorted((MONOGRAPHS_DIR / "wip").glob("*/monograph.yaml"))
     )
     for yml in candidates:
         meta = safe_load_yaml(yml.read_text(encoding="utf-8"))
         found.append((meta, yml.parent))
-    found.sort(key=lambda item: (0 if item[0].get("status") == "series" else 1,
+    found.sort(key=lambda item: (_status_rank(item[0].get("status")),
                                  item[0].get("volume") or 9999,
                                  item[0].get("id", item[1].name)))
     return found

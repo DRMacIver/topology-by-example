@@ -6,6 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import TopologyByExample.Spaces.DoubleArrow
 
 /-!
 # Open Problems from *Recent Progress in General Topology III*, Part 1

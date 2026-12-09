@@ -1,0 +1,114 @@
+\documentclass[10pt,oneside,openany]{memoir}
+
+\input{generated/meta}
+\input{../../preamble}
+
+% Local notation shorthands for Set Theory by Example
+\newcommand{\GCH}{\mathsf{GCH}}
+\newcommand{\MA}{\mathsf{MA}}
+\newcommand{\SH}{\mathsf{SH}}
+\newcommand{\PFA}{\mathsf{PFA}}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\Lim}{\mathrm{Lim}}
+\newcommand{\Add}{\mathrm{Add}}
+\newcommand{\Col}{\mathrm{Col}}
+\newcommand{\Random}{\mathrm{Random}}
+\newcommand{\Laver}{\mathbb{L}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\crit}{\operatorname{crit}}
+\newcommand{\tc}{\operatorname{tc}}
+\newcommand{\forces}{\Vdash}
+\newcommand{\clubstar}{\clubsuit^*}
+\newcommand{\DiamStat}{\diamondsuit_{\mathrm{stat}}}
+\newcommand{\NSV}{\mathsf{NSV}}
+\newcommand{\NSVs}{\mathsf{NSV}_{\sigma}}
+\newcommand{\OCA}{\mathsf{OCA}}
+\newcommand{\OCAa}{\mathsf{OCA}(\aleph_1)}
+\newcommand{\Pkl}[2]{\mathcal{P}_{#1}(#2)}
+
+% Allow clean line breaks after underscores in Lean declaration names (Appendix A)
+\let\origtextunderscore\_
+\renewcommand{\_}{\origtextunderscore\allowbreak}
+
+\begin{document}
+
+% ============================================================================
+% FRONT MATTER
+% ============================================================================
+\frontmatter
+
+\begin{titlingpage}
+\thispagestyle{empty}
+\vspace*{2.4cm}
+\begin{center}
+  {\sffamily\large\color{accentteal} \MonographSeriesHeader}\\[0.6cm]
+  {\Huge\bfseries \MonographTitle}\\[0.8cm]
+  {\Large\itshape \MonographSubtitle}\\[2.2cm]
+  \rule{0.45\textwidth}{0.6pt}\\[1.0cm]
+  {\large An AI-Generated Companion Mathematical Monograph\\
+   Produced under the Direction and Planning of David R.\ MacIver}\\[0.5cm]
+  {\normalsize Backed by Machine-Checked Forcing and Combinatorial Proofs in Lean~4}\\[3.4cm]
+  {\small\sffamily Version \MonographVersion\ \textbullet\ \MonographDate}
+\end{center}
+\vfill
+\end{titlingpage}
+
+% Colophon, Versioning & AI Authorship Disclosure
+\clearpage
+\thispagestyle{empty}
+\vspace*{\fill}
+\noindent\textbf{Colophon, Versioning, Copyright, and Authorship Disclosure}\\[0.6em]
+\noindent\textbf{Companion Work.} \emph{\MonographFullTitle}, Version~\MonographVersion\ (\MonographDate), is a standalone companion work in the \emph{Topology by Example} series. It provides the shared set-theoretic, combinatorial, and machine-checked forcing foundations used across the numbered topological volumes of the series, including Volume~1 (\emph{Separation, Connectedness, and Covering}) and Volume~2 (\emph{Compact Hausdorff Spaces}).\\[0.8em]
+\noindent\textbf{Edition and Versioning.} Monographs and companion works in the \emph{Topology by Example} series use Semantic Versioning (\texttt{MAJOR.MINOR.PATCH}): \texttt{0.x.y} designates pre-1.0 editions under review; \texttt{MAJOR} increments denote changes to the axiom menu, core conventions, or chapter restructuring; \texttt{MINOR} increments denote mathematical content additions within the same scope (such as new forcing models, cardinal-characteristic proofs, or resolved simultaneous-satisfiability cells); and \texttt{PATCH} increments denote editorial, typographical, citation, or layout fixes. Suggested citation: \emph{\MonographFullTitle}, Version~\MonographVersion, \MonographYear.\\[0.8em]
+\noindent\textbf{Formal Verification.} Every combinatorial $\ZFC$ theorem, cardinal-characteristic inequality, countable transitive model construction, forcing theorem, preservation theorem, proper-forcing iteration theorem, internal ultrapower theorem, simultaneous-satisfiability profile cell marked \textbf{T} or \textbf{F}, syntactic independence theorem ($\ZFC \nvdash \varphi$ and $\ZFC \nvdash \neg\varphi$), and syntactic relative consistency theorem reported as verified in this monograph is backed by a machine-checked proof in Lean~4 against a pinned snapshot of Mathlib, depending only on the standard Lean logical axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Cells marked \textbf{?} record evaluations not yet formalised in Lean~4 rather than open problems in set theory. Where a construction assumes a large-cardinal hypothesis beyond $\ZFC$ (specifically, the existence of a supercompact cardinal for Baumgartner's $\PFA$ model), that assumption is stated explicitly both in the text and in the formal Lean signature. Broader contextual theorems cited for historical and conceptual orientation (such as Malliaris and Shelah's equality $\mathfrak{p} = \mathfrak{t}$ or the converse direction of Bell's theorem) are explicitly noted as classical literature results rather than formalised inside the Lean~4 library.\\[0.8em]
+\noindent\textbf{Copyright and Licence.} Copyright \copyright\ \MonographYear\ David R.\ MacIver. The text of this monograph is released under the Creative Commons Attribution 4.0 International Licence (CC~BY~4.0). All accompanying Lean~4 formalisations and data generators in the \emph{Topology by Example} repository are released under the Apache~2.0 licence.\\[0.8em]
+\noindent\textbf{AI Authorship.} This monograph has no human author. Its exposition, organisation, prose, and the underlying Lean~4 combinatorial set-theory and countable-transitive-model forcing library were generated by Gemini (Google's AI model), with foundational combinatorial modules and forcing bridges contributed by Claude (Anthropic's AI model) and Codex (OpenAI's AI model), working under the direction, review, and planning of David R.\ MacIver.\\[0.8em]
+\noindent\textbf{Repository.} Source files, Lean~4 proofs, and the interactive web companion live at \url{https://github.com/DRMacIver/topology-by-example}.
+\clearpage
+
+\input{chapters/00_preface}
+
+\tableofcontents*
+
+% ============================================================================
+% MAIN MATTER
+% ============================================================================
+\mainmatter
+
+\input{chapters/01_overview_and_forcing}
+
+\part{Axioms, Cardinal Characteristics, and Combinatorial Foundations}
+\label{part:axioms}
+\input{chapters/02_axioms_and_zfc_web}
+\input{chapters/02b_combinatorics_and_zfc_proofs}
+
+\part{Proper Forcing, Countable-Support Iterations, and Supercompact Cardinals}
+\label{part:proper}
+\input{chapters/03_proper_forcing_and_large_cardinals}
+
+\part{Fifteen Flagship Models and Simultaneous Satisfiability}
+\label{part:models}
+\input{chapters/03_models_and_profiles}
+
+\part{Syntactic Independence, Joint Consistency, and Open Frontiers}
+\label{part:independence}
+\input{chapters/04_independence_and_roadmap}
+
+% ============================================================================
+% APPENDICES
+% ============================================================================
+\appendix
+
+\chapter{Lean~4 Module and Theorem Index}
+\label{app:lean-index}
+\input{chapters/app_lean_index}
+
+% ============================================================================
+% BACK MATTER
+% ============================================================================
+\backmatter
+\bibliographystyle{plain}
+\bibliography{generated/references,extra_refs}
+
+\end{document}

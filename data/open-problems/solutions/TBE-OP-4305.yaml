@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4305
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4305.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/60
+notes: 'No: not every nonempty separable compact Hausdorff space is a continuous image of a countably
+  dense homogeneous compactum (problem H35, contributed by A. V. Arhangel''skii to Nyikos''s Problem Section,
+  Topology Proc. 20 (1995), p. 300; bracketed version). This follows at once from Theorem 2.1 of A. V.
+  Arhangel''skii and J. van Mill, "On the cardinality of countable dense homogeneous spaces", Proc. Amer.
+  Math. Soc. 141 (2013) 4031-4038: a Hausdorff CDH space has at most continuum many points, while the
+  space of ultrafilters on the natural numbers is separable, compact and Hausdorff with 2^𝔠 points. No
+  source we found states this application to H35; the deduction is immediate. The Lean proof follows the
+  proof of Theorem 2.1, specialised to CDH spaces: it codes each point x outside a fixed countable dense
+  set D by the inverse, restricted to D, of a homeomorphism carrying D ∪ {x} onto D. Theorem 2.1 (p. 4032)
+  with its proof and problem H35 were read directly. Not claimed as new.'

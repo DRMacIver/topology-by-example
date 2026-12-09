@@ -56,6 +56,18 @@ def test_canonical_sparse_bundle_is_current(sparse_content, regenerated):
     assert (directory / 'manifest.json').read_bytes() == expected_manifest
 
 
+def test_shared_study_theory_is_current(sparse_content):
+    from study_certificate import render_shared_theory
+    shared_records = [s.sparse.manifest['shared_theory'] for s in sparse_content.slices.values() if s.sparse]
+    assert shared_records
+    assert all(record == shared_records[0] for record in shared_records)
+    record = shared_records[0]
+    expected = render_shared_theory(sparse_content, record['module']).encode()
+    path = LEAN_DIR.joinpath(*record['module'].split('.')).with_suffix('.lean')
+    assert path.read_bytes() == expected
+    assert record['source_sha256'] == hashlib.sha256(expected).hexdigest()
+
+
 def test_canonical_sparse_selected_inventory_and_property_order(sparse_content):
     study = sparse_content.slices[STUDY]
     manifest = study.sparse.manifest

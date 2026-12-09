@@ -40,10 +40,6 @@ public import TopologyByExample.OpenProblems.RecentProgress2
 public import TopologyByExample.OpenProblems.RecentProgress3Part1
 public import TopologyByExample.OpenProblems.RecentProgress3Part2
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
-public import TopologyByExample.OpenProblems.Solutions.CompactCondensationGroup
-public import TopologyByExample.OpenProblems.Solutions.FortissimoRestrictionNotNormal
-public import TopologyByExample.OpenProblems.Solutions.FubiniIdealPPoints
-public import TopologyByExample.OpenProblems.Solutions.MysiorCantorBendixson
 
 /-!
 # Open Problems in Topology
@@ -75,10 +71,6 @@ sweep of the project's reference collection:
 * **Wave 4 — *Recent Progress* II & III, *Encyclopedia*, *Handbook* & Descriptive Topology (4):**
   `RecentProgress2`, `RecentProgress3Part1`, `RecentProgress3Part2`, and
   `EncyclopediaAndHandbook`.
-
-Some proofs settling catalogue entries are in `TopologyByExample.OpenProblems.Solutions.*`
-(others are in the files of the spaces concerned); every settled entry is recorded in
-`data/open-problems/solutions.yaml`.
 
 This file was written by Antigravity (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

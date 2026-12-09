@@ -93,6 +93,21 @@ where possible, or exclude them when committing generated sources.
 
 ### Regenerating from a selected manifest
 
+The installed studies share `TopologyByExample.Generated.StudyTheory`, generated
+by `tools/gen_study_bundles.py`. This contains the canonical property mapping and
+the proofs of the unconditional Boolean clauses. Each candidate certificate keeps
+its own projection, finite cover and explicit ambient hypotheses. The manifest's
+`shared_theory` records the common module and its source digest; it is included in
+proof identity and checked for source freshness alongside the local source hashes.
+
+Run `PYTHONPATH=src:tools uv run python tools/gen_study_bundles.py` to regenerate
+all installed bundles from their selected recipes and write the common theory once.
+`--check` compares the expected sources and both manifests; `--output-root work/NAME`
+prepares a generated delta without changing a running build's inputs. Generate
+content/slice assertions afterwards with `tools/gen_content_check.py`. Standalone
+bundles can still contain their complete theory, or opt into a generated common
+module with `--shared-theory-module`.
+
 The canonical manifest already contains the selected recipes. Do not maintain a
 second recipe inventory for publication. `sparse_studies.selected_inventory`
 validates its table schema and returns the ordinary generator inventory shape:
@@ -101,7 +116,8 @@ validates its table schema and returns the ordinary generator inventory shape:
 this preserves declaration numbering and exact proof-source bytes.
 
 `sparse_studies.regenerate_bundle(content, manifest, generate=generate)` passes
-that inventory, the recorded module prefix and any explicit import plan to the
+that inventory, the recorded module prefix, any explicit import plan and the
+recorded `small_copies` setting (absent means false) to the
 existing `study_certificate_bundle.generate` function. The generator reconstructs
 all facts from current content. The adapter neither writes files nor compiles
 proofs. Compare the returned sources with all three canonical source files and

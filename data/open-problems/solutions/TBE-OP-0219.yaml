@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0219
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0219.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/104
+notes: 'Yes. M. Patrakeev, "Reverse induction proof of D property of the countable power of the Sorgenfrey
+  line", Acta Math. Hungar. 165 (2021), 112–133 (arXiv:2004.10775), Theorem 3.4, proves that the countable
+  power of the Sorgenfrey line is a D-space, answering the question of van Douwen and Pfeffer. The paper
+  (arXiv version) was read in full and the Lean proof follows it: the reverse induction principle (Theorem
+  2.5), Proposition 3.5 and Lemmas 4.9, 4.10, 5.4, 5.5, 6.4 and 6.5. Departures, described in the module
+  docstrings: the proof works in the power of the Sorgenfrey line directly rather than in the power of
+  [0, 1), with a partition into grid cubes replacing the finite cover by cubes; "rank = m" is weakened
+  to "rank ≤ m"; the subsequence extractions are replaced by an argument with finitely many pieces near
+  a point; and the recursions in Lemmas 4.9 and 4.10 are rearranged. This formalizes a published result.
+  Not claimed as new.'

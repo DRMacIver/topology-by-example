@@ -1,0 +1,175 @@
+\chapter{Overview and the \texorpdfstring{$M[G]$}{M[G]} Forcing Engine}
+\label{ch:overview}
+
+\section{From Spaces to Models of \texorpdfstring{$\ZFC$}{ZFC}}
+\label{sec:dictionary}
+
+In \emph{Topology by Example}, a classification study starts with a curated
+list of binary topological properties and asks two complementary questions for
+every truth-value assignment: does a topological space realise it, or does a
+general theorem rule it out? \emph{Set Theory by Example} applies the same
+blueprint one conceptual layer deeper, replacing topological spaces by models
+of Zermelo--Fraenkel set theory with the Axiom of Choice ($\ZFC$) and
+topological properties by independent set-theoretic axioms.
+
+\begin{table}[htbp]
+\centering
+\caption{The structural parallel between \emph{Topology by Example} and \emph{Set Theory by Example}.}
+\label{tab:dictionary}
+\begin{tabular}{@{}p{6.2cm}p{7.6cm}@{}}
+\toprule
+\textbf{\emph{Topology by Example}} & \textbf{\emph{Set Theory by Example}} \\
+\midrule
+Topological space $X$ & Countable transitive model $M$ of $\ZFC$ \\
+Topological property (e.g.\ metrizable, Lindel\"of) & Set-theoretic axiom (e.g.\ $\CH$, $\Diam$, $\PFA$) \\
+General theorem ($\forall X,\; P(X) \Rightarrow Q(X)$) & $\ZFC$ implication ($\forall M \models \ZFC,\; P^M \Rightarrow Q^M$) \\
+Counterexample space (e.g.\ Sorgenfrey plane) & Inner model or forcing extension ($L$, $M[G]$, iterated forcing) \\
+Separating two properties & Syntactic independence ($\ZFC \nvdash \varphi$ and $\ZFC \nvdash \neg\varphi$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This parallel is more than an analogy: the two subjects feed directly into one
+another. Every conditional topological construction in Volume~1
+(\emph{Separation, Connectedness, and Covering}) and Volume~2 (\emph{Compact
+Hausdorff Spaces})---a Souslin continuum, a $\Diam$-built scattered or Efimov
+compactum, a Good Dowker manifold from $\clubstar$, a Franklin--Rajagopalan
+space from $\mathfrak{t} = \aleph_1$, a Fedorchuk~$1977$ compactum from
+$\mathfrak{s} = \aleph_1 \land 2^{\aleph_1} = \cont$, a completely normal
+$\gamma\N$ compactification from $\MA(\aleph_1) + \NSV$, a Fleissner normal
+Moore space obstruction from $\DiamStat$, or a Baumgartner--Todor\v{c}evi\'c
+exclusion theorem under $\PFA$---lives inside any model of $\ZFC$ satisfying
+its set-theoretic hypothesis. Conversely, proving that two or more axioms hold
+\emph{simultaneously} in a single machine-checked forcing extension certifies
+that the corresponding topological constructions and exclusion theorems
+genuinely coexist in the same mathematical universe.
+
+\section{Countable Transitive Models and Generic Extensions}
+\label{sec:ctm-forcing}
+
+To prove that a statement $\varphi$ is consistent with $\ZFC$, one exhibits a
+model $M$ satisfying every axiom of $\ZFC$ together with $\varphi$. Following
+Cohen~\cite{cohen-1963}, Kunen~\cite{kunen-1980-independence-proofs}, and
+Halbeisen~\cite{halbeisen-2025-combinatorial-set-theory}, our formalisation
+implements \emph{classic countable transitive model ($M[G]$) forcing} rather
+than Boolean-valued models ($V^{\mathbb{B}}$). Although $M[G]$ forcing carries
+a higher upfront cost to establish the Truth Lemma and verify $\ZFC$ in
+$M[G]$, it pays back handsomely on finite- and countable-support iterated
+forcing, intermediate models $M \subseteq M[G_\alpha] \subseteq M[G]$,
+elementary submodels $N[G] \prec H(\theta)^{M[G]}$, internal ultrapowers, and
+inner models such as G\"odel's $L$.
+
+The foundation consists of six layers (exact formal declaration names are
+indexed in \cref{app:lean-index}):
+
+\begin{enumerate}
+  \item \textbf{Transitive models inside a cumulative set universe.}
+    Rather than carrying an abstract carrier type with a custom membership
+    relation $\in_M$, a transitive model is simply a transitive collection $M$
+    of sets inside an ambient cumulative universe $V$ satisfying all axioms of
+    first-order $\ZFC$. Every set in $M$, in $L^M$, in $M[G]$, in intermediate
+    extensions $M[G_\alpha]$, and in collapsed ultrapowers $N_U$ shares the
+    same ambient membership relation $\in$ with no coercion overhead.
+    Extensionality and Foundation hold automatically; transitive submodels are
+    ordinary set inclusions $M \subseteq N$; and $\Delta_0$ operations (empty
+    set, ordered pairs, union, $\omega$) agree literally across models.
+
+  \item \textbf{Existence of a starting countable transitive model.}
+    In first-order $\ZFC$, G\"odel's Second Incompleteness Theorem prevents
+    $\ZFC$ from proving the existence of a set model of all of $\ZFC$, so
+    textbooks work with arbitrary finite fragments via the Reflection
+    Theorem~\cite{kunen-1980-independence-proofs}. Inside our ambient
+    higher-order type theory, the cumulative set universe already forms a
+    set-sized model of full $\ZFC$. Applying the Downward L\"owenheim--Skolem
+    theorem yields a countable elementary submodel $N \prec V$, and the
+    Mostowski Collapse Theorem~\cite{mostowski-1949} collapses $N$ to a
+    concrete countable transitive model $M$ of full $\ZFC$. Crucially, every
+    forcing theorem in our library is proved \emph{parametrically} over an
+    arbitrary countable transitive model $M$, making no use of how $M$ was
+    obtained.
+
+  \item \textbf{Internal syntax and automated absoluteness.}
+    First-order formulas in the language $\{\in, =\}$ are encoded with
+    de~Bruijn indices and Tarski satisfaction $M \models \varphi[\vec{a}]$. A
+    compositional $\Delta_0$, $\Sigma_1$, and $\Delta_1$ definability calculus
+    automates both upward and downward absoluteness between transitive models
+    and generates Separation and Replacement instances inside any transitive
+    model $M$.
+
+  \item \textbf{Forcing posets, generic filters, and $M[G]$.}
+    A \emph{forcing poset} in $M$ is a triple $\mathbb{P} = (P, \le, \mathbf{1})
+    \in M$ where $\le$ is a preorder on $P$ with largest element $\mathbf{1}$
+    (following the standard set-theoretic convention that $q \le p$ means $q$
+    is \emph{stronger}, carrying more information than $p$). A subset
+    $D \subseteq P$ is \emph{dense} if every $p \in P$ has an extension
+    $q \le p$ in $D$. A filter $G \subseteq P$ is \emph{$M$-generic} if $G$
+    meets every dense set $D \in M$. Because $M$ is countable, the
+    Rasiowa--Sikorski Lemma~\cite{rasiowa-sikorski-1950} guarantees that for
+    every $p \in P$ there exists an $M$-generic filter $G \ni p$.
+
+    Elements of the extension $M[G]$ are built from \emph{$\mathbb{P}$-names}:
+    sets $\tau \in M$ of pairs $(\sigma, p)$ where $\sigma$ is a
+    $\mathbb{P}$-name and $p \in P$. Given $G$, the \emph{valuation} is defined
+    by $\in$-recursion:
+    \[
+      \tau^G \;=\; \{\sigma^G : \exists p \in G,\; (\sigma, p) \in \tau\},
+      \qquad
+      M[G] \;=\; \{\tau^G : \tau \in M^{\mathbb{P}}\}.
+    \]
+    Every $x \in M$ has a canonical \emph{check name} $\check{x} \in M$ with
+    $\check{x}^G = x$, and the generic filter itself is named by
+    $\dot{G} = \{(\check{p}, p) : p \in P\}$ with $\dot{G}^G = G$. Thus
+    $M \subseteq M[G]$ and $G \in M[G]$.
+
+  \item \textbf{Kunen's weak forcing relation, the Truth Lemma, and $\ZFC$ in $M[G]$.}
+    Following Kunen~\cite{kunen-1980-independence-proofs}, we define atomic
+    weak forcing $p \forces^* \sigma = \tau$ and $p \forces^* \sigma \in \tau$
+    by well-founded recursion inside $M$, and extend it syntactically to every
+    first-order formula $\varphi$. We then establish the two pillars of
+    forcing:
+    \begin{itemize}
+      \item \textbf{Definability Lemma:} for each formula $\varphi$, the
+        relation $p \forces^* \varphi(\vec{\tau})$ is first-order definable
+        inside $M$.
+      \item \textbf{Truth Lemma:} for every $M$-generic filter $G$ and all
+        $\mathbb{P}$-names $\vec{\tau} \in M$,
+        \[
+          M[G] \models \varphi(\vec{\tau}^G)
+          \iff
+          \exists p \in G,\; p \forces^* \varphi(\vec{\tau}).
+        \]
+    \end{itemize}
+    From these two lemmas (together with \emph{nice names} for Powerset and the
+    Axiom of Choice), $M[G]$ is verified to be a new countable transitive model
+    of full $\ZFC$.
+
+  \item \textbf{Syntactic deduction and Soundness.}
+    On top of the semantic engine sits a Hilbert-style first-order proof system
+    for the language $\{\in, =\}$, together with the formal first-order theory
+    $\ZFC$ and the \textbf{Soundness Theorem}: if $\ZFC \vdash \varphi$, then
+    every countable transitive model $M$ satisfies $\varphi$. Consequently,
+    exhibiting a single countable transitive model where $\varphi$ fails yields
+    a formal proof of $\ZFC \nvdash \varphi$, and exhibiting one where
+    $\varphi$ holds yields $\ZFC \nvdash \neg\varphi$, with no completeness
+    theorem required. Likewise, transforming any countable transitive model of
+    $\ZFC + \psi$ into a countable transitive model of $\ZFC + \varphi$ yields
+    the syntactic relative consistency implication
+    $\mathrm{Con}(\ZFC + \psi) \implies \mathrm{Con}(\ZFC + \varphi)$
+    (more precisely, the existence of a countable transitive model of
+    $\ZFC + \psi$ implies $\ZFC \nvdash \neg\varphi$).
+\end{enumerate}
+
+\begin{remark}[Reading the metamathematical guarantee honestly]
+Because our ambient higher-order type theory contains a set-sized cumulative
+universe modelling full $\ZFC$, the ambient logic already proves the
+consistency of $\ZFC$ (which $\ZFC$ itself cannot prove by G\"odel's Second
+Incompleteness Theorem). Within that logic, our unconditional unprovability
+theorems $\ZFC \nvdash \varphi$ rely strictly on the standard logical kernel
+and its universe hierarchy. Moreover, because every forcing construction is
+proved parametrically over an \emph{arbitrary} countable transitive model $M$,
+the relative consistency proofs themselves are entirely agnostic to how the
+starting model was obtained. For Baumgartner's $\PFA$ model (Model~12), the
+ambient logic does \emph{not} assume a supercompact cardinal; instead, the
+theorem explicitly takes a countable transitive model $M$ containing a
+supercompact cardinal $\kappa \in M$ as an input hypothesis.
+\end{remark}

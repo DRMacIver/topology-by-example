@@ -30,6 +30,7 @@ public import TopologyByExample.Spaces.DeletedIntegerContinuum
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.GoodManifoldPart05
 public import TopologyByExample.Spaces.HalfOpenInterval
@@ -90,6 +91,9 @@ public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -99,6 +103,10 @@ public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupBoost
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteCardinality
@@ -753,6 +761,9 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     ¬(Countable X) := by
   exact not_countable
+-- discrete-reals: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure (WithDiscreteTopology ℝ) :=
+    TopologyByExample.HomeoGroups.discreteReals_admitsGroup
 -- discrete-reals: cardinality-c = true
 example : Cardinal.mk (WithDiscreteTopology ℝ) = Cardinal.continuum :=
     TopologyByExample.discreteReals_cardinalityContinuum
@@ -892,6 +903,9 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finit
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
     ¬(Subsingleton X) := by
   exact not_subsingleton X
+-- finite-discrete: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup Bool :=
+    TopologyByExample.HomeoGroups.bool_abelian
 -- finite-discrete: admits-topological-group-structure = true
 example : TopologyByExample.AdmitsTopologicalGroupStructure Bool :=
     TopologyByExample.PolishSpaces.bool_admitsTopologicalGroupStructure
@@ -926,18 +940,33 @@ example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombin
     inferInstance
 -- half-open-interval
 noncomputable example : TopologicalSpace (Set.Ico (0 : ℝ) 1) := inferInstance
+-- half-open-interval: abelian-homeomorphism-group = false
+example : ¬(TopologyByExample.AbelianHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.HomeoGroups.halfOpenInterval_not_abelian
 -- half-open-interval: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.arcConnectedSpace_halfOpenInterval
+-- half-open-interval: compact-open-homeo-group = true
+example : TopologyByExample.CompactOpenHomeoGroup (Set.Ico (0 : ℝ) 1) :=
+    TopologyByExample.HomeoGroups.halfOpenInterval_compactOpenHomeoGroup
 -- half-open-interval: compact = false
 example : ¬(CompactSpace (Set.Ico (0 : ℝ) 1)) :=
     TopologyByExample.HalfOpenInterval.not_compactSpace
+-- half-open-interval: countable-homeomorphism-group = false
+example : ¬(TopologyByExample.CountableHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.HomeoGroups.halfOpenInterval_not_countableHomeo
 -- half-open-interval: embeddable-in-real-line = true
 example : TopologyByExample.EmbeddableInRealLine (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.PolishSpaces.halfOpenInterval_embeddableInRealLine
+-- half-open-interval: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace (Set.Ico (0 : ℝ) 1) :=
+    TopologyByExample.HomeoGroups.halfOpenInterval_finitelyManyOrbits
 -- half-open-interval: fixed-point-property = false
 example : ¬(TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1)) :=
     TopologyByExample.PolishSpaces.halfOpenInterval_not_fixedPointProperty
+-- half-open-interval: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty (Set.Ico (0 : ℝ) 1) :=
+    TopologyByExample.HomeoGroups.halfOpenInterval_hfpp
 -- half-open-interval: homogeneous = false
 example : ¬(TopologyByExample.HomogeneousSpace (Set.Ico (0 : ℝ) 1)) :=
     TopologyByExample.PolishSpaces.halfOpenInterval_not_homogeneous
@@ -953,6 +982,9 @@ example : TopologicalSpace.MetrizableSpace (Set.Ico (0 : ℝ) 1) :=
 -- half-open-interval: sigma-locally-compact = true
 example : SigmaCompactSpace (Set.Ico (0 : ℝ) 1) ∧ WeaklyLocallyCompactSpace (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.HalfOpenInterval.sigmaLocallyCompact
+-- half-open-interval: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.HomeoGroups.halfOpenInterval_not_torsion
 -- Result half-open-interval/homeomorphic-to-half-line: Homeomorphic to the half-line $[0, \infty)$
 noncomputable example := @TopologyByExample.HalfOpenInterval.nonempty_homeomorph_Ici
 assert_standard_axioms TopologyByExample.HalfOpenInterval.nonempty_homeomorph_Ici
@@ -1409,6 +1441,15 @@ example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     T1Space (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.t1Space
+-- line-two-origins: coherent = false
+example : ¬(TopologyByExample.CoherentSpace (TopologyByExample.LineWithOrigins Bool)) :=
+    TopologyByExample.DomainTheorySeedValues.lineTwoOrigins_not_coherentSpace
+-- line-two-origins: compact-open-basis = false
+example : ¬(PrespectralSpace (TopologyByExample.LineWithOrigins Bool)) :=
+    TopologyByExample.DomainTheorySeedValues.lineTwoOrigins_not_prespectralSpace
+-- line-two-origins: sober = true
+example : TopologyByExample.SoberSpace (TopologyByExample.LineWithOrigins Bool) :=
+    TopologyByExample.DomainTheorySeedValues.lineTwoOrigins_soberSpace
 -- line-uncountably-many-origins
 noncomputable example : TopologicalSpace (TopologyByExample.LineWithOrigins ℝ) := inferInstance
 -- member line-uncountably-many-origins of lines-with-origins: hypothesis uncountable; witness I := ℝ
@@ -1916,6 +1957,12 @@ example : Nontrivial TopologyByExample.SwingleArensGlobal :=
     TopologyByExample.SwingleArensGlobal.nontrivial
 -- two-limit-sequence
 noncomputable example : TopologicalSpace TopologyByExample.TwoLimitSequence := inferInstance
+-- two-limit-sequence: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.TwoLimitSequence) :=
+    TopologyByExample.DomainTheorySeedValues.twoLimitSequence_not_coherentSpace
+-- two-limit-sequence: compact-open-basis = true
+example : PrespectralSpace TopologyByExample.TwoLimitSequence :=
+    TopologyByExample.DomainTheorySeedValues.twoLimitSequence_prespectralSpace
 -- two-limit-sequence: compact = true
 example : CompactSpace TopologyByExample.TwoLimitSequence :=
     TopologyByExample.TwoLimitSequence.instCompactSpace
@@ -1931,6 +1978,9 @@ example : SecondCountableTopology TopologyByExample.TwoLimitSequence :=
 -- two-limit-sequence: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.TwoLimitSequence) :=
     TopologyByExample.TwoLimitSequence.not_semiregularSpace
+-- two-limit-sequence: sober = true
+example : TopologyByExample.SoberSpace TopologyByExample.TwoLimitSequence :=
+    TopologyByExample.DomainTheorySeedValues.twoLimitSequence_soberSpace
 -- two-limit-sequence: t1 = true
 example : T1Space TopologyByExample.TwoLimitSequence :=
     TopologyByExample.TwoLimitSequence.instT1Space
@@ -1952,6 +2002,41 @@ assert_standard_axioms TopologyByExample.TwoLimitSequence.eq_of_continuous
 -- Condition nonempty of two-limit-sequence
 example : Nonempty TopologyByExample.TwoLimitSequence :=
     ⟨TopologyByExample.TwoLimitSequence.nat 0⟩
+-- two-omega-one-top-scott
+noncomputable example : TopologicalSpace TopologyByExample.TwoOmegaOneTopScottSpace := inferInstance
+-- two-omega-one-top-scott: baire = true
+example : BaireSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.instBaireSpace
+-- two-omega-one-top-scott: c-space = false
+example : ¬(TopologyByExample.CSpace TopologyByExample.TwoOmegaOneTopScottSpace) :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.not_cSpace
+-- two-omega-one-top-scott: countable = false
+example : ¬(Countable TopologyByExample.TwoOmegaOneTopScottSpace) :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.not_countable
+-- two-omega-one-top-scott: d-space = true
+example : TopologyByExample.DSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.instDSpace
+-- two-omega-one-top-scott: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.TwoOmegaOneTopScottSpace) :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.not_firstCountableTopology
+-- two-omega-one-top-scott: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.instNoetherianSpace
+-- two-omega-one-top-scott: scott = true
+example : TopologyByExample.ScottTopologySpace TopologyByExample.TwoOmegaOneTopScottSpace :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.instScottTopologySpace
+-- two-omega-one-top-scott: sober = true
+example : TopologyByExample.SoberSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.instSoberSpace
+-- two-omega-one-top-scott: t-d = false
+example : ¬(TopologyByExample.TDSpace TopologyByExample.TwoOmegaOneTopScottSpace) :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.not_tdSpace
+-- two-omega-one-top-scott: t0 = true
+example : T0Space TopologyByExample.TwoOmegaOneTopScottSpace :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.instT0Space
+-- Condition nonempty of two-omega-one-top-scott
+example : Nonempty TopologyByExample.TwoOmegaOneTopScottSpace :=
+    inferInstance
 -- tychonoff-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.TychonoffCorkscrew.Space := inferInstance
 -- tychonoff-corkscrew: cardinality-at-most-2-to-c = true

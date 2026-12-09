@@ -210,6 +210,14 @@ def validate_manifest(m: dict, properties, ambient=()) -> None:
     from .content import LEAN_NAME_RE
     if not isinstance(m, dict) or m.get("format") != FORMAT:
         raise ValueError("unrecognised sparse certificate format")
+    shared = m.get("shared_theory")
+    if shared is not None and (
+        not isinstance(shared, dict) or set(shared) != {"module", "source_sha256"}
+        or not isinstance(shared["module"], str) or not LEAN_NAME_RE.fullmatch(shared["module"])
+        or not isinstance(shared["source_sha256"], str)
+        or not re.fullmatch(r"[0-9a-f]{64}", shared["source_sha256"])
+    ):
+        raise ValueError("invalid shared study theory")
     if m.get("properties") != list(properties) or not properties or len(set(properties)) != len(properties):
         raise ValueError("sparse certificate property order differs from the study")
     m_ambient = m.get("ambient", [])
@@ -218,6 +226,8 @@ def validate_manifest(m: dict, properties, ambient=()) -> None:
         raise ValueError("sparse certificate ambient properties are malformed")
     if m_ambient != list(ambient):
         raise ValueError("sparse certificate ambient properties differ from the study")
+    if m.get("small_copies", True) is not True:
+        raise ValueError("sparse certificate small_copies must be true when present")
     n = len(properties)
     def pattern(p):
         return isinstance(p, str) and len(p) == n and not set(p) - {"0", "1"}
@@ -298,7 +308,11 @@ def regenerate_bundle(content, manifest: dict, *, generate):
     inventory = selected_inventory(manifest)
     if "import_plan" in manifest and not isinstance(manifest["import_plan"], dict):
         raise ValueError("sparse certificate import_plan must be a bundle import plan")
-    kwargs = {"module_prefix": manifest["module_prefix"], "import_plan": manifest.get("import_plan")}
+    # Bundles recorded before the small-copy fallback existed regenerate without it.
+    kwargs = {"module_prefix": manifest["module_prefix"], "import_plan": manifest.get("import_plan"),
+              "small_copies": manifest.get("small_copies", False)}
+    if manifest.get("shared_theory"):
+        kwargs["shared_theory_module"] = manifest["shared_theory"]["module"]
     if manifest.get("ambient"):
         kwargs["ambient"] = manifest["ambient"]
     return generate(content, inventory["properties"], inventory, **kwargs)
@@ -320,6 +334,10 @@ def proof_problems(c, s, lean_dir: Path | None = None) -> list[str]:
             path = root / name
             if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
                 problems.append(f"sparse generated source missing or stale: {data['module_prefix']}.{Path(name).stem}")
+        if shared := data.get("shared_theory"):
+            path = (lean_dir or LEAN_DIR).joinpath(*shared["module"].split(".")).with_suffix(".lean")
+            if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != shared["source_sha256"]:
+                problems.append(f"shared study theory missing or stale: {shared['module']}")
     return problems
 
 

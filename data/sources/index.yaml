@@ -602,6 +602,22 @@
     and dyadic closed coordinate-alphabet models with complete Erdős space.
     Both alphabets are zero-dimensional and have zero as an accumulation point.
 
+- id: dow-juhasz-2023
+  kind: reference
+  authors: [Alan Dow, István Juhász]
+  title: Spaces of countable free set number and PFA
+  year: 2023
+  journal: Proceedings of the American Mathematical Society
+  volume: 151
+  number: 5
+  pages: 2253–2260
+  url: https://arxiv.org/abs/2202.00356
+  notes: >-
+    Theorem 3.1 (side-condition proper forcing yielding an uncountable free set)
+    and Theorem 3.2 (under PFA, every regular Hausdorff space with countable free
+    set number satisfies |X| <= w(X)^omega; in particular w(X) <= c implies
+    |X| <= c). Checked directly against the arXiv:2202.00356 LaTeX source.
+
 - id: blass-rupprecht-ultrafilters
   kind: reference
   authors: [Andreas Blass, Nicholas Rupprecht]

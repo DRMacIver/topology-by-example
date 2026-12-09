@@ -1,0 +1,25 @@
+problem_id: TBE-OP-2409
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2409.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/119
+notes: 'No: Megrelishvili''s Question 2.5 (Open Problems in Topology II, Ch. 43) asks whether, for every
+  separable reflexive real Banach space V, the maximal equivariant compactification of the unit sphere
+  under the isometry group Is(V) with the strong operator topology is the closed unit ball with the weak
+  topology; the formal statement asks the substantive direction, that every bounded right-uniformly continuous
+  function on the sphere extends to a weakly continuous function on the ball. V. Pestov, A topological
+  transformation group without non-trivial equivariant compactifications, Adv. Math. 311 (2017) (arXiv:1601.03084),
+  Section 6.5, remarks that the answer to the question as stated is negative, by Jarosz''s theorem that
+  every Banach space has an equivalent norm whose only isometries are scalar multiples of the identity;
+  he suggests restricting the question to spaces whose isometry group has a dense orbit in the sphere,
+  a variant not addressed here. The Lean proof does not formalize Pestov''s argument: its witness is the
+  agents'' own elementary example, neither Pestov''s nor Jarosz''s. In V = ℝ × ℓ² with the maximum norm,
+  the distance to the extreme points of the unit ball is invariant under every linear isometry, hence
+  right-uniformly continuous; it vanishes at the points (1, e_n) of the sphere, which converge weakly
+  to (1, 0), where it is at least 1. The isometry group with the strong operator topology is shown to
+  be a topological group. Pestov''s Section 6.5 was read directly; Jarosz''s paper was not read. Not claimed
+  as new.'

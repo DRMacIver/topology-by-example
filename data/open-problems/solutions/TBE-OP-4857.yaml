@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4857
+resolution: disproved
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4857.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/41
+notes: The counterexample is Mysior's space, which is regular and T₁ but not completely regular, hence
+  not zero-dimensional; its points off the base line are isolated and each base-line point has a clopen
+  wedge neighbourhood meeting the base line only in that point and missing the extra point, so its third
+  Cantor–Bendixson derived set is empty. A standard construction; not claimed as new.

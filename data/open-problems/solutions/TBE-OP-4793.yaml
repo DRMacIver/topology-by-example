@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4793
+resolution: proved
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4793.proved
+date: 2026-12-09
+notes: >
+  Proves QagtPartQ3.GansterJafariThetaCompactViaUpperThetaContMultifunction (Ganster–Jafari,
+  QAGT 39(2), Question 6.4, p. 7). Because θ-open sets form a topology coinciding with thetaTop X,
+  θ-compactness yields maximal values of upper θ-continuous multifunctions into T₁ spaces via
+  Zorn's lemma and the finite intersection property for the θ-closed sets {x | A ⊆ F x}. Conversely,
+  if X is not θ-compact, a minimal-cardinality θ-open cover without a finite subcover produces a
+  strictly increasing chain of proper θ-open sets covering X, yielding a counterexample multifunction
+  into a cofinite T₁ space with no maximal value.

@@ -35,6 +35,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.GillmanJerisonLambda
 public import TopologyByExample.Spaces.HalfOpenInterval
 public import TopologyByExample.Spaces.HewittCondensedComb
+public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.InterlockingInterval
 public import TopologyByExample.Spaces.KnasterTychonoffCorkscrewBouquet
 public import TopologyByExample.Spaces.LambdaCompactification
@@ -63,6 +64,7 @@ public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidAttachments
+public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.ScatteredDoubleInterval
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SineCurves
@@ -95,6 +97,9 @@ public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.EverywhereDoubledArcs
@@ -106,6 +111,10 @@ public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupBoost
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.InterlockingMetacompact
@@ -159,6 +168,7 @@ public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -677,6 +687,35 @@ assert_standard_axioms TopologyByExample.OrdinalCardinalityRemainder.fortissimoS
 -- Condition nonempty of fortissimo-sierpinski
 example : Nonempty TopologyByExample.FortissimoSierpinski :=
     inferInstance
+-- four-point-crown
+noncomputable example : TopologicalSpace TopologyByExample.FourPointCrown := inferInstance
+-- four-point-crown: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.FourPointCrown :=
+    TopologyByExample.FourPointCrown.abelian
+-- four-point-crown: connected = true
+example : PreconnectedSpace TopologyByExample.FourPointCrown :=
+    TopologyByExample.FourPointCrown.preconnectedSpace
+-- four-point-crown: finite = true
+example : Finite TopologyByExample.FourPointCrown :=
+    inferInstance
+-- four-point-crown: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.FourPointCrown) :=
+    TopologyByExample.FourPointCrown.not_hfpp
+-- four-point-crown: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.FourPointCrown) :=
+    TopologyByExample.FourPointCrown.not_rigid
+-- four-point-crown: t0 = true
+example : T0Space TopologyByExample.FourPointCrown :=
+    TopologyByExample.FourPointCrown.t0Space
+-- four-point-crown: t1 = false
+example : ¬(T1Space TopologyByExample.FourPointCrown) :=
+    TopologyByExample.FourPointCrown.not_t1Space
+-- Condition nonempty of four-point-crown
+example : Nonempty TopologyByExample.FourPointCrown :=
+    inferInstance
+-- Condition nontrivial of four-point-crown
+example : Nontrivial TopologyByExample.FourPointCrown :=
+    inferInstance
 -- gillman-jerison-lambda
 noncomputable example : TopologicalSpace TopologyByExample.GillmanJerisonLambda := inferInstance
 -- gillman-jerison-lambda: cardinality-c = false
@@ -1077,6 +1116,9 @@ example : Nontrivial TopologyByExample.OmegaOneTailOpenNatHewittStar :=
     TopologyByExample.OmegaOneTailOpenNatHewittStar.nontrivial
 -- opc-arens-fort
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.ArensFort) := inferInstance
+-- opc-arens-fort: kc-space = false
+example : ¬(TopologyByExample.KCSpace (OnePoint TopologyByExample.ArensFort)) :=
+    TopologyByExample.DomainTheorySeedValues.opcArensFort_not_kcSpace
 -- opc-arens-fort: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace (OnePoint TopologyByExample.ArensFort)) :=
     TopologyByExample.OpcArensFort.not_semiregularSpace
@@ -1143,6 +1185,9 @@ example : AlexandrovDiscrete TopologyByExample.PosetTwoZeros :=
 -- poset-two-zeros: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.PosetTwoZeros) :=
     TopologyByExample.PosetTwoZeros.not_biconnected
+-- poset-two-zeros: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.PosetTwoZeros) :=
+    TopologyByExample.DomainTheorySeedValues.posetTwoZeros_not_coherentSpace
 -- poset-two-zeros: compact = true
 example : CompactSpace TopologyByExample.PosetTwoZeros :=
     TopologyByExample.PosetTwoZeros.compactSpace
@@ -1152,6 +1197,12 @@ example : ¬(CompletelyNormalSpace TopologyByExample.PosetTwoZeros) :=
 -- poset-two-zeros: countable = true
 example : Countable TopologyByExample.PosetTwoZeros :=
     inferInstance
+-- poset-two-zeros: d-space = true
+example : TopologyByExample.DSpace TopologyByExample.PosetTwoZeros :=
+    TopologyByExample.DomainTheorySeedValues.posetTwoZeros_dSpace
+-- poset-two-zeros: finite = false
+example : ¬(Finite TopologyByExample.PosetTwoZeros) :=
+    TopologyByExample.DomainTheorySeedValues.posetTwoZeros_not_finite
 -- poset-two-zeros: hyperconnected = true
 example : PreirreducibleSpace TopologyByExample.PosetTwoZeros :=
     TopologyByExample.PosetTwoZeros.preirreducibleSpace
@@ -1205,6 +1256,9 @@ example : TopologicalSpace.MetrizableSpace TopologyByExample.RealProjectivePlane
 -- real-projective-plane: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.RealProjectivePlane :=
     TopologyByExample.RealProjectivePlane.pathPreconnectedSpace
+-- real-projective-plane: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.RealProjectivePlane) :=
+    TopologyByExample.HomeoGroups.realProjectivePlane_not_torsion
 -- Result real-projective-plane/sphere-quotient: The quotient of the sphere by antipodal points
 noncomputable example := @TopologyByExample.RealProjectivePlane.exists_isQuotientMap_sphere
 assert_standard_axioms TopologyByExample.RealProjectivePlane.exists_isQuotientMap_sphere
@@ -1300,9 +1354,18 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivi
     inferInstance
 -- sierpinski-square
 noncomputable example : TopologicalSpace (Prop × Prop) := inferInstance
+-- sierpinski-square: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup (Prop × Prop) :=
+    TopologyByExample.HomeoGroups.sierpinskiSquare_abelian
 -- sierpinski-square: completely-normal = false
 example : ¬(CompletelyNormalSpace (Prop × Prop)) :=
     TopologyByExample.SierpinskiSquare.not_completelyNormalSpace
+-- sierpinski-square: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty (Prop × Prop) :=
+    TopologyByExample.HomeoGroups.sierpinskiSquare_hfpp
+-- sierpinski-square: rigid = false
+example : ¬(TopologyByExample.RigidSpace (Prop × Prop)) :=
+    TopologyByExample.HomeoGroups.sierpinskiSquare_not_rigid
 -- Result sierpinski-square/diamond-poset: The Alexandrov topology of the diamond
 noncomputable example := @TopologyByExample.SierpinskiSquare.isUpperSet
 assert_standard_axioms TopologyByExample.SierpinskiSquare.isUpperSet
@@ -1370,6 +1433,37 @@ example : Nonempty TopologyByExample.SwingleScottLocal :=
 -- Condition nontrivial of swingle-scott-local
 example : Nontrivial TopologyByExample.SwingleScottLocal :=
     TopologyByExample.SwingleScottLocal.nontrivial
+-- three-point-discrete
+noncomputable example : TopologicalSpace TopologyByExample.ThreePointDiscrete := inferInstance
+-- three-point-discrete: abelian-homeomorphism-group = false
+example : ¬(TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.ThreePointDiscrete) :=
+    TopologyByExample.ThreePointDiscrete.not_abelian
+-- three-point-discrete: discrete = true
+example : DiscreteTopology TopologyByExample.ThreePointDiscrete :=
+    inferInstance
+-- three-point-discrete: finite = true
+example : Finite TopologyByExample.ThreePointDiscrete :=
+    inferInstance
+-- Condition nonempty of three-point-discrete
+example : Nonempty TopologyByExample.ThreePointDiscrete :=
+    inferInstance
+-- Condition nontrivial of three-point-discrete
+example : Nontrivial TopologyByExample.ThreePointDiscrete :=
+    inferInstance
+-- two-rigid-dendrites
+noncomputable example : TopologicalSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite) := inferInstance
+-- two-rigid-dendrites: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite) :=
+    TopologyByExample.HomeoGroups.twoRigidDendrites_abelian
+-- two-rigid-dendrites: finite-homeomorphism-group = true
+example : TopologyByExample.FiniteHomeomorphismGroup (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite) :=
+    TopologyByExample.HomeoGroups.twoRigidDendrites_finiteHomeo
+-- two-rigid-dendrites: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) :=
+    TopologyByExample.HomeoGroups.twoRigidDendrites_not_hfpp
+-- two-rigid-dendrites: rigid = false
+example : ¬(TopologyByExample.RigidSpace (TopologyByExample.RigidDendrite ⊕ TopologyByExample.RigidDendrite)) :=
+    TopologyByExample.HomeoGroups.twoRigidDendrites_not_rigid
 -- ultrafilter-corkscrew-tree-irregular-lattice
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice := inferInstance
 -- ultrafilter-corkscrew-tree-irregular-lattice: biconnected = true

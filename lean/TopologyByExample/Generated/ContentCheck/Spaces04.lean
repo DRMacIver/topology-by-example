@@ -28,6 +28,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
+public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IrregularLattice
 public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
@@ -48,6 +49,7 @@ public import TopologyByExample.Spaces.OpenNatHewittStar
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.StationaryGraphQuotients
 public import TopologyByExample.Spaces.SwingleProfiles
@@ -83,6 +85,9 @@ public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -93,6 +98,9 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupBoost
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
@@ -466,6 +474,9 @@ example : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.Ultrafilter
 -- free-ultrafilter-topology: hyperconnected = true
 example : PreirreducibleSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
     TopologyByExample.UltrafilterTopology.preirreducibleSpace_hyperfilter
+-- free-ultrafilter-topology: sober = false
+example : ¬(TopologyByExample.SoberSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
+    TopologyByExample.DomainTheorySeedValues.freeUltrafilterTopology_not_soberSpace
 -- free-ultrafilter-topology: t1 = true
 example : T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
     TopologyByExample.UltrafilterTopology.t1Space_hyperfilter
@@ -546,15 +557,27 @@ example : Nonempty (TopologyByExample.KatetovSubspace (Filter.hyperfilter ℕ)) 
     inferInstance
 -- khalimsky-omega-one
 noncomputable example : TopologicalSpace TopologyByExample.KhalimskyOmegaOne := inferInstance
+-- khalimsky-omega-one: alexandrov = false
+example : ¬(AlexandrovDiscrete TopologyByExample.KhalimskyOmegaOne) :=
+    TopologyByExample.DomainTheorySeedValues.khalimskyOmegaOne_not_alexandrovDiscrete
 -- khalimsky-omega-one: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.KhalimskyOmegaOne) :=
     TopologyByExample.KhalimskyOmegaOne.not_biconnectedSpace
+-- khalimsky-omega-one: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.KhalimskyOmegaOne :=
+    TopologyByExample.DomainTheorySeedValues.khalimskyOmegaOne_coherentSpace
+-- khalimsky-omega-one: compact-open-basis = true
+example : PrespectralSpace TopologyByExample.KhalimskyOmegaOne :=
+    TopologyByExample.DomainTheorySeedValues.khalimskyOmegaOne_prespectralSpace
 -- khalimsky-omega-one: compact = true
 example : CompactSpace TopologyByExample.KhalimskyOmegaOne :=
     TopologyByExample.CompactParacompactProfiles.khalimskyOmegaOne_compactSpace
 -- khalimsky-omega-one: connected = true
 example : PreconnectedSpace TopologyByExample.KhalimskyOmegaOne :=
     TopologyByExample.KhalimskyOmegaOne.preconnectedSpace
+-- khalimsky-omega-one: countable = false
+example : ¬(Countable TopologyByExample.KhalimskyOmegaOne) :=
+    TopologyByExample.DomainTheorySeedValues.khalimskyOmegaOne_not_countable
 -- khalimsky-omega-one: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.KhalimskyOmegaOne :=
     TopologyByExample.KhalimskyOmegaOne.countablyCompactSpace
@@ -564,6 +587,9 @@ example : TopologyByExample.HasClosedPoint TopologyByExample.KhalimskyOmegaOne :
 -- khalimsky-omega-one: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.KhalimskyOmegaOne :=
     TopologyByExample.KhalimskyOmegaOne.locallyConnectedSpace
+-- khalimsky-omega-one: noetherian = false
+example : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.KhalimskyOmegaOne) :=
+    TopologyByExample.DomainTheorySeedValues.khalimskyOmegaOne_not_noetherianSpace
 -- khalimsky-omega-one: normal = false
 example : ¬(NormalSpace TopologyByExample.KhalimskyOmegaOne) :=
     TopologyByExample.KhalimskyOmegaOne.not_normalSpace
@@ -573,6 +599,15 @@ example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.Khalimsky
 -- khalimsky-omega-one: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.KhalimskyOmegaOne :=
     TopologyByExample.KhalimskyOmegaOne.scatteredSpace
+-- khalimsky-omega-one: scott = false
+example : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.KhalimskyOmegaOne) :=
+    TopologyByExample.DomainTheorySeedValues.khalimskyOmegaOne_not_scottTopologySpace
+-- khalimsky-omega-one: sober = true
+example : TopologyByExample.SoberSpace TopologyByExample.KhalimskyOmegaOne :=
+    TopologyByExample.DomainTheorySeedValues.khalimskyOmegaOne_soberSpace
+-- khalimsky-omega-one: t-d = true
+example : TopologyByExample.TDSpace TopologyByExample.KhalimskyOmegaOne :=
+    TopologyByExample.DomainTheorySeedValues.khalimskyOmegaOne_tdSpace
 -- khalimsky-omega-one: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.KhalimskyOmegaOne) :=
     TopologyByExample.KhalimskyOmegaOne.not_totallyPathDisconnectedSpace
@@ -983,6 +1018,9 @@ example : ¬(Finite (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
 -- sphere: fixed-point-property = false
 example : ¬(TopologyByExample.FixedPointProperty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
     TopologyByExample.PolishSpaces.sphere_not_fixedPointProperty
+-- sphere: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
+    TopologyByExample.HomeoGroups.sphere_not_hfpp
 -- sphere: linearly-orderable = false
 example : ¬(∃ o : LinearOrder (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), @OrderTopology (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) _ o.toPreorder) :=
     TopologyByExample.CompactHausdorff.sphere_not_linearlyOrderable
@@ -998,6 +1036,15 @@ example : TopologyByExample.PathPreconnectedSpace (Metric.sphere (0 : EuclideanS
 -- sphere: rigid = false
 example : ¬(TopologyByExample.RigidSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
     TopologyByExample.PolishSpaces.sphere_not_rigid
+-- sphere: strongly-2-homogeneous = true
+example : TopologyByExample.StronglyTwoHomogeneousSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    TopologyByExample.HomeoGroups.sphere_stronglyTwoHomogeneous
+-- sphere: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    TopologyByExample.HomeoGroups.sphere_slh
+-- sphere: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
+    TopologyByExample.HomeoGroups.sphere_not_torsion
 -- Result sphere/one-point-compactification: The one-point compactification of the plane
 noncomputable example := @TopologyByExample.Sphere.nonempty_onePoint_plane_homeomorph
 assert_standard_axioms TopologyByExample.Sphere.nonempty_onePoint_plane_homeomorph
@@ -1059,6 +1106,17 @@ example : Nonempty TopologyByExample.SwinglePowerGlobal :=
 -- Condition nontrivial of swingle-power-global
 example : Nontrivial TopologyByExample.SwinglePowerGlobal :=
     TopologyByExample.SwinglePowerGlobal.nontrivial
+-- three-open-rigid-dendrites
+noncomputable example : TopologicalSpace (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := inferInstance
+-- three-open-rigid-dendrites: abelian-homeomorphism-group = false
+example : ¬(TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite))) :=
+    TopologyByExample.HomeoGroups.threeOpenRigidDendrites_not_abelian
+-- three-open-rigid-dendrites: finite-homeomorphism-group = true
+example : TopologyByExample.FiniteHomeomorphismGroup (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) :=
+    TopologyByExample.HomeoGroups.threeOpenRigidDendrites_finiteHomeo
+-- three-open-rigid-dendrites: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite))) :=
+    TopologyByExample.HomeoGroups.threeOpenRigidDendrites_not_hfpp
 -- two-closed-rays-interval-and-point
 noncomputable example : TopologicalSpace (TopologyByExample.ClosedRealRaySums.Space ⊕ Unit) := inferInstance
 -- two-closed-rays-interval-and-point: countable-dense-homogeneous = false

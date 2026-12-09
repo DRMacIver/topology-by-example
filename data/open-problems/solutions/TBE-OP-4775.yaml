@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4775
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4775.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/121
+notes: 'The question is Question 3.9 of the survey ''Dimension theory and Alexandroff topological spaces''
+  by D. N. Georgiou, Y. Hattori, A. C. Megaritis and F. Sereti (Questions and Answers in General Topology
+  42 (2024)), which was read; it is posed there for arbitrary Alexandroff T0-spaces, finite ones included.
+  Answered yes by a finite example: m + 1 minimal points p_0, ..., p_m below a chain q_0 < ... < q_(n-1),
+  with p_0 and p_1 below every q_j and p_i below q_j exactly when j >= i - 1, with the upper-set topology,
+  has Ind = m and ind = n. No published source recording this answer was found. The construction and proof
+  are the agents'' own, not checked by a human. It may well be known or folklore. Not claimed as new.'

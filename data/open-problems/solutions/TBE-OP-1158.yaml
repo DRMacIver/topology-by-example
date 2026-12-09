@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1158
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1158.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/88
+notes: 'Yes: in ZFC there are two star-Lindelöf Hausdorff topological groups whose product is not star-Lindelöf
+  (M. Bonanzinga, Problems from Topology Proceedings, 2003, Contributed Problems P41; star-Lindelöf in
+  the sense of countable sets of points). The witnesses are E. Reznichenko''s Lindelöf free Boolean topological
+  groups G₁ = B(L[A]) and H₁ = B(R[B]) (arXiv:2303.06369, v4, preprint, Proposition 2(1) and Theorem 5(1),
+  read in full), whose product has a discrete family of 2^ω nonempty open sets. Reznichenko does not discuss
+  star-Lindelöf spaces or this problem, and no published reference was found that records the answer.
+  The remaining step is elementary: Lindelöf spaces are star-Lindelöf, and a space with an uncountable
+  locally finite family of pairwise disjoint nonempty clopen sets is not. In the Lean proof the retractions
+  of the groups onto L[A] and R[B] are the tree retraction of Gartside, Reznichenko and Sipacheva (Topology
+  Appl. 80 (1997), Theorem 7, version 2) for a coding of points by cuts at a countable dense set, proved
+  continuous for the coarser linear topology, and the sets A and B come from the library''s formalization
+  of the Okunev–Tamano construction. Not claimed as new.'

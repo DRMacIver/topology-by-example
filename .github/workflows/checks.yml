@@ -207,7 +207,23 @@ jobs:
         id: build
         if: steps.scope.outputs.run == 'true'
         working-directory: lean
-        run: lake build --wfail
+        run: |
+          if [ "$CLEAN" = true ]; then
+            # No project artifacts or Lake build-cache downloads in this measurement.
+            # Mathlib remains prebuilt, as required above. Use only this runner's CPUs.
+            python3 ../tools/lean_build_profile.py --cold --threads "$(nproc)" \
+              --output ../work/lean-build-profile
+          else
+            lake build --wfail
+          fi
+
+      - name: Cold build measurements
+        if: ${{ !cancelled() && env.CLEAN == 'true' && steps.build.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: lean-cold-build-profile
+          path: work/lean-build-profile/
+          if-no-files-found: warn
 
       # Saved even when the build failed: a module that failed has no outputs, so it is rebuilt
       # (and fails again) next time, and a module with warnings replays them. The per-module
@@ -229,17 +245,70 @@ jobs:
           key: ${{ steps.keys.outputs.key }}
 
       # The environment linters (docBlame, simpNF, ...), which `lake build` does not run.
-      # `TopologyByExample.Core` covers every hand-written module (~15x less CPU than walking
-      # generated witness shards, whose public docstrings are tested by pytest); scheduled/manual
-      # clean runs still lint the full library including generated modules.
+      # `TopologyByExample.Core` covers every hand-written core module (~15x less CPU than walking
+      # generated witness shards, whose public docstrings are tested by pytest). On PRs and pushes
+      # to main we also lint every added or modified non-generated, non-Wip module under
+      # `lean/TopologyByExample/` (catching OpenProblems/Solutions, Forcing, Axioms, etc.
+      # immediately); on scheduled/manual clean runs we lint every OpenProblems/Solutions module as
+      # well. Each extra module runs in its own `lake lint` process so Batteries' `runLinter` never
+      # accumulates multiple full Mathlib environments in memory and OOMs the runner.
       - name: lake lint
         if: steps.scope.outputs.run == 'true'
         working-directory: lean
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
         run: |
           if [ "$CLEAN" = true ]; then
             lake lint -- --no-build TopologyByExample
           else
             lake lint -- --no-build TopologyByExample.Core
+          fi
+
+          extra_mods=()
+          if [ "$CLEAN" = true ]; then
+            while IFS= read -r path; do
+              [ -n "$path" ] || continue
+              mod="${path#./}"
+              mod="${mod%.lean}"
+              mod="${mod//\//.}"
+              extra_mods+=("$mod")
+            done < <(
+              find TopologyByExample/OpenProblems/Solutions -name '*.lean' 2>/dev/null | sort || true
+            )
+          else
+            diff_base=""
+            if [ "$EVENT" = "pull_request" ] && [ -n "$BASE_SHA" ]; then
+              diff_base="$BASE_SHA"
+            elif [ "$EVENT" = "push" ] && [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
+              if git -C .. fetch --no-tags --depth=1 origin "$BEFORE_SHA" 2>/dev/null; then
+                diff_base="$BEFORE_SHA"
+              fi
+            fi
+            if [ -n "$diff_base" ]; then
+              while IFS= read -r path; do
+                [ -n "$path" ] || continue
+                [ -f "../$path" ] || continue
+                mod="${path#lean/}"
+                mod="${mod%.lean}"
+                mod="${mod//\//.}"
+                extra_mods+=("$mod")
+              done < <(
+                git -C .. diff --name-only --diff-filter=ACMR "$diff_base" HEAD -- 'lean/TopologyByExample/' \
+                  | grep -E '^lean/TopologyByExample/.*\.lean$' \
+                  | grep -Ev '^lean/TopologyByExample/(Generated|Wip)/|^lean/TopologyByExample/Core\.lean$' \
+                  | sort -u || true
+              )
+            fi
+          fi
+
+          if [ "${#extra_mods[@]}" -gt 0 ]; then
+            echo "Linting ${#extra_mods[@]} additional module(s) one per process:"
+            for mod in "${extra_mods[@]}"; do
+              echo "  -> $mod"
+              lake lint -- --no-build "$mod"
+            done
           fi
 
       # With the Mathlib sources now in lean/.lake, run the one test the Python job skips: the

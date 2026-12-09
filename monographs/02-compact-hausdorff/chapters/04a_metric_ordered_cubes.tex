@@ -1,0 +1,589 @@
+\chapter{Metrizable, Ordered, Dyadic, and Eberlein Compacta}
+\label{ch:atlas-ordered-cubes}
+
+\begin{summarybox}[Scope of Part~\ref{part:zfc-atlas} and \Cref{ch:atlas-ordered-cubes}]
+Part~\ref{part:zfc-atlas} surveys the $50$ unconditional $\ZFC$ base spaces
+that anchor all $179$ verified $\ZFC$ profiles of \cref{app:zfc} under the
+six-operator calculus of \cref{ch:operators} (with the full $110$-space
+inventory and Lean~4 cross-references indexed in \cref{app:spaces}). We group
+the $\ZFC$ atlas into two thematic chapters:
+\begin{itemize}
+  \item \textbf{\Cref{ch:atlas-ordered-cubes}} covers finite, countable, and
+    metrizable compacta ($8/8$ in $\ZFC$, \cref{sec:atlas-metric}); ordered and
+    long compacta (all $22$ $\ZFC$ linearly orderable profiles,
+    \cref{sec:atlas-ordered}); and Cantor/Tychonoff cubes, Fort spaces, compact
+    stars, and the connected Eberlein comb (all $14$ $\ZFC$ dyadic profiles
+    and all $30$ resolved Eberlein profiles, \cref{sec:atlas-cubes-stars}).
+  \item \textbf{\Cref{ch:atlas-convergence-corson}} covers convergence,
+    sequential, and scattered compacta; Stone--\v{C}ech compactifications,
+    measure-algebra Stone spaces, and $F$-space quotients; and
+    Todor\v{c}evi\'c's $\ZFC$ Corson non-Eberlein compacta.
+\end{itemize}
+\end{summarybox}
+
+% ============================================================================
+\section{Finite, Countable, and Metrizable Compacta}
+\label{sec:atlas-metric}
+% ============================================================================
+
+The classical structure theory of compact metric spaces took shape in the first
+three decades of the twentieth century through Cantor's ternary
+set~\cite{cantor-1883}, the Mazurkiewicz--Sierpi\'nski classification of
+countable compacta~\cite{mazurkiewicz-sierpinski-1920}, Urysohn's metrization
+theorem~\cite{urysohn-1925-metrization}, and Alexandroff's proof that every
+nonempty compact metrizable space is a continuous image of the Cantor
+set~\cite{alexandroff-1927}. Under our twenty-eight study properties, every
+compact metrizable space automatically satisfies $\mathrm{Met}$,
+$|X|\le\cont$, $w\le\cont$, $\mathrm{Sep}$, $\mathrm{ccc}$, $\mathrm{C}_1$,
+$\mathrm{FU}$, $\mathrm{Seq}$, $t\le\omega$, $\mathrm{Rad}$, $\mathrm{SeqC}$,
+$\Tsix$, $\mathrm{hPar}$, $\Tfive$, $\mathrm{hSep}$, $\mathrm{Dy}$,
+$\mathrm{Eb}$, and $\mathrm{Cor}$, and fails $\beta\N$
+(\cref{ch:cardinal-convergence,ch:structural-classes}). The remaining
+properties---finiteness, countability, $\mathrm{Conv}$, $\mathrm{Sc}$,
+$\mathrm{ZD}$, $\mathrm{ED}$, $F$, $\mathrm{LO}$, and $\mathrm{C}$---partition
+all compact metrizable spaces into exactly eight realised profiles, every one
+of them achieved unconditionally in $\ZFC$.
+
+\begin{example}[Finite and Countable Compacta]
+\label{ex:finite-countable}
+Three spaces exhaust all countable compact Hausdorff profiles:
+\begin{enumerate}
+  \item \emph{One-point space} $\{0\}$: the unique nonempty finite connected
+    compactum (sharing its twenty-eight-property profile with the empty space
+    under the conventions of \cref{sec:conventions}), satisfying every property
+    except $\mathrm{Conv}$ and $\beta\N$.
+  \item \emph{Finite discrete space} $D_n$ ($n \ge 2$): finite and disconnected,
+    satisfying every property except $\mathrm{Conv}$, $\beta\N$, and
+    $\mathrm{C}$.
+  \item \emph{Convergent sequence} $\Opc{\N} \cong \omega + 1$: the Alexandroff
+    one-point compactification of discrete $\N$. By the Baire category theorem
+    and the Mazurkiewicz--Sierpi\'nski theorem
+    (\cref{thm:mazurkiewicz-sierpinski}), every countably infinite compact
+    Hausdorff space is metrizable, scattered, zero-dimensional, and linearly
+    orderable, has a nontrivial convergent sequence, and is neither connected
+    nor an $F$-space (nor extremally disconnected). Hence $\Opc{\N}$---and
+    equally every countable successor ordinal above $\omega$---witnesses the
+    unique countably infinite profile.
+\end{enumerate}
+\end{example}
+
+\begin{example}[Uncountable Metrizable Compacta]
+\label{ex:uncountable-metric}
+Five further profiles complete the metrizable layer:
+\begin{enumerate}
+  \item \emph{Cantor set} $\Cset = \{0, 1\}^\N$: uncountable, zero-dimensional,
+    linearly orderable, non-scattered, and
+    disconnected~\cite{steen-seebach-2e,willard}.
+  \item \emph{Unit interval} $\I$: connected, linearly orderable,
+    non-zero-dimensional.
+  \item \emph{Two closed intervals} $\I \oplus \I$: disconnected, linearly
+    orderable, non-zero-dimensional.
+  \item \emph{Disjoint sum of two tori} $T^2 \oplus T^2$: disconnected,
+    non-orderable, non-zero-dimensional.
+  \item \emph{Non-orderable metrizable continua}: the circle $S^1$, the
+    $2$-sphere $S^2$, the torus $T^2$, and the Hilbert cube $\I^\N$ all share
+    the connected, non-orderable, non-zero-dimensional metrizable profile.
+\end{enumerate}
+\end{example}
+
+\begin{remark}[Geometric Diversity Inside the Metrizable Continuum Profile]
+\label{rem:metric-continua}
+Our formal library also includes four classical continua that share the exact
+twenty-eight-property signature of $S^1$ and $\I^\N$ while illustrating
+radically different continuum-theoretic structures~\cite{nadler-continuum-theory}:
+\begin{itemize}
+  \item the \emph{bucket-handle continuum}, realised as the inverse limit
+    $\varprojlim (\I, T)$ of the tent map $T(t) = \min\{2t, 2 - 2t\}$ (an
+    indecomposable planar continuum, also used as a metrizable connected factor
+    in \cref{app:zfc});
+  \item \emph{Wa\.zewski's universal dendrite} $D_\omega$, a locally connected
+    acyclic continuum whose branch points of order $\omega$ are dense and which
+    embeds every dendrite;
+  \item the \emph{Hawaiian earring} $\bigcup_{n \ge 0} C_n \subseteq \R^2$, the
+    union of circles $C_n$ of radius $1/(n+1)$ tangent at the origin (locally
+    path connected except at the origin, not semilocally simply connected);
+  \item an \emph{arcless hereditarily decomposable continuum} constructed via
+    iterated radial sine-curve insertion (every nondegenerate subcontinuum is
+    decomposable, yet every path is constant; it also serves as a partner in
+    $\mathrm{Arcless\ continuum} \vee \I^2_{\mathrm{lex}}$ in \cref{app:zfc}).
+\end{itemize}
+\end{remark}
+
+% ============================================================================
+\section{Ordered and Long Compacta}
+\label{sec:atlas-ordered}
+% ============================================================================
+
+The systematic study of non-metrizable ordered compacta dates back to
+Alexandroff and Urysohn's foundational $1929$ memoir~\cite{alexandroff-urysohn-1929},
+which introduced both the \emph{double arrow} (split interval) and the
+\emph{long line} to show that first countability and compactness do not imply
+metrizability, and that locally Euclidean connected spaces need not be
+metrizable or paracompact. Every compact linearly orderable space is Hausdorff,
+completely normal ($\Tfive$), radial ($\mathrm{Rad}$), and sequentially compact
+($\mathrm{SeqC}$), and never contains a copy of $\beta\N$
+(\cref{ch:structural-classes}). Yet within this class (and its close companion
+the long circle), cardinal bounds, separability, countable tightness, first
+countability, hereditary paracompactness, zero-dimensionality, and
+connectedness vary independently across eleven landmark $\ZFC$ compacta (ten
+linearly orderable spaces plus the long circle $M^*$).
+
+\begin{construction}[{Closed Ordinal Spaces $[0, \omega_1]$ and $[0, \cont^+]$}]
+\label{con:closed-ordinals}
+Equip the initial ordinal segment $[0, \omega_1]$ with its order topology.
+Because $\omega_1$ is the least uncountable ordinal, $[0, \omega_1]$ has
+cardinality $\aleph_1 \le \cont$ and weight $\aleph_1 \le \cont$ in $\ZFC$.
+
+To climb strictly above $\cont$ without leaving the class of compact ordinals,
+fix a well-ordering of $\pow{\R}$, let $C^+$ be the initial segment of elements
+having at most $\cont$ predecessors (order-isomorphic to the cardinal successor
+$\cont^+$), and adjoin a top element $\top$ to obtain
+$[0, \cont^+] = C^+ \cup \{\top\}$ with its order topology.
+\end{construction}
+
+Both $[0, \omega_1]$ and $[0, \cont^+]$ are compact, $\Ttwo$, linearly
+orderable, scattered, zero-dimensional, radial, sequentially compact, and
+completely normal, while failing $\mathrm{ccc}$, countable tightness (the top
+ordinal lies in the closure of the open ordinal segment without lying in the
+closure of any countable subset), hereditary paracompactness (the open
+subspaces $[0, \omega_1)$ and $[0, \cont^+)$ are not paracompact), perfect
+normality, Corson compactness, and connectedness~\cite{steen-seebach-2e,engelking}.
+The space $[0, \cont^+]$ contains $\cont^+$ isolated successor ordinals, so it
+cleanly separates $w > \cont$ and $|X| > \cont$ inside the radial, linearly
+orderable, scattered, $\Tfive$ regime.
+
+\begin{construction}[Alexandroff--Urysohn Double Arrow Space and Its Uniform-Height Cone]
+\label{con:double-arrow}
+Let
+\[
+  D = \bigl((0, 1] \times \{0\}\bigr) \cup \bigl([0, 1) \times \{1\}\bigr)
+\]
+be ordered lexicographically: $(x, i) < (y, j)$ if and only if $x < y$, or
+$x = y$ and $i < j$, equipped with the order
+topology~\cite{alexandroff-urysohn-1929,engelking,steen-seebach-2e}. Its least
+point is $(0, 1)$ and its greatest is $(1, 0)$; every pair
+$(x, 0) < (x, 1)$ ($0 < x < 1$) forms a jump with no intervening point.
+\end{construction}
+
+\begin{proposition}[Properties of the Double Arrow Space $D$ and $\UCone{D}$]
+\label{prop:double-arrow}
+\begin{enumerate}
+  \item The Double Arrow space $D$ is compact, Hausdorff, linearly orderable,
+    zero-dimensional, first countable, perfectly normal ($\Tsix$), hereditarily
+    paracompact ($\mathrm{hPar}$), and hereditarily separable ($\mathrm{hSep}$),
+    with $|D| = w(D) = \cont$, yet it is not metrizable, not scattered, not
+    connected, not dyadic, and not Corson compact.
+  \item Its uniform-height cone $\UCone{D}$ is a \emph{connected}, compact,
+    Hausdorff, first-countable, perfectly normal, hereditarily paracompact,
+    hereditarily separable, non-metrizable space in $\ZFC$, failing
+    $\mathrm{LO}$, $\mathrm{ZD}$, $\mathrm{Dy}$, and $\mathrm{Cor}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The lexicographic order on $D$ is complete with endpoints, so $D$ is
+compact Hausdorff and linearly orderable. The sets $[(x, 1), (y, 0)]$ for
+$0 \le x < y \le 1$ are clopen and separate points, so $D$ is zero-dimensional.
+The projection $\pi(x, i) = x$ is $2$-to-$1$ onto $\I$; every subspace of $D$
+splits into its lower-arrow part (homeomorphic to a subspace of the Sorgenfrey
+line, hence hereditarily separable and hereditarily Lindel\"of) and its
+upper-arrow part (homeomorphic to a subspace of the reversed Sorgenfrey line),
+yielding $\mathrm{hSep}$, $\Tsix$, and $\mathrm{hPar}$. Yet $D$ is not second
+countable (any base must distinguish the continuum of right-open basic sets
+$[(x, 1), (1, 0)]$), so being separable it is not metrizable. Because separable
+dyadic or Corson compacta are metrizable (\cref{ch:structural-classes}), $D$ is
+neither dyadic nor Corson compact.
+
+(2) Immediate from~(1) and \cref{thm:cone-transfers}.
+\end{proof}
+
+As noted in \cref{ex:cone-double-arrow}, $\UCone{D}$ provides a pure $\ZFC$
+realisation of the connected, perfectly normal, hereditarily separable,
+non-metrizable compactum profile historically associated with Filippov's $\CH$
+blown-up disk (\cref{rem:filippov-disk}). Likewise, taking the binary product
+$D \times (\omega + 1)$ preserves compactness, Hausdorffness,
+zero-dimensionality, separability, hereditary separability, first countability,
+perfect normality ($\Tsix$, by \cref{prop:prod-seq-hsep}(3)), and hereditary
+paracompactness ($\mathrm{hPar}$), while breaking linear orderability
+($\neg\mathrm{LO}$) via the product non-orderability theorem of
+\cref{subsec:katetov-prod}. This $\ZFC$ product resolves the profile
+$\mathrm{Sep} \land \Tsix \land \mathrm{hSep} \land \mathrm{ZD} \land
+\neg\mathrm{LO}$, completing both the $\Tsix$ layer ($25/25$) and the
+$\mathrm{hPar}$ layer ($57/57$) together with the Suslin compactifications of
+\cref{ch:suslin-b-ch}.
+
+\begin{construction}[Lexicographic Square, Hilbert Cube, and Interval--Cantor Product]
+\label{con:lexicographic}
+\begin{enumerate}
+  \item The \emph{lexicographically ordered unit square} $\I^2_{\mathrm{lex}}$
+    is $\I \times \I$ with $(a, b) < (c, d)$ iff $a < c$, or $a = c$ and
+    $b < d$, equipped with the order topology~\cite{steen-seebach-2e}.
+  \item The \emph{lexicographically ordered Hilbert cube} $\I^\N_{\mathrm{lex}}$
+    is $\I^\N$ ordered by first differing coordinate, with the order topology.
+  \item The \emph{lexicographic product of the unit interval and the Cantor set}
+    $\I \times_{\mathrm{lex}} \Cset$ is $\I \times \Cset$ (with
+    $\Cset \subseteq \I$ the middle-thirds Cantor set in its inherited real
+    order) equipped with the lexicographic linear order and its order topology.
+\end{enumerate}
+\end{construction}
+
+Both $\I^2_{\mathrm{lex}}$ and $\I^\N_{\mathrm{lex}}$ are compact, $\Ttwo$,
+connected, linearly orderable, first countable, hereditarily paracompact, and
+completely normal, with $|X| = w(X) = \cont$, while failing $\mathrm{ccc}$ (the
+vertical open segments $\{x\} \times (0, 1)$ in $\I^2_{\mathrm{lex}}$---and the
+analogous open intervals at coordinate~$0$ in $\I^\N_{\mathrm{lex}}$---form
+$\cont$ pairwise disjoint nonempty open sets), perfect normality (every compact
+Hausdorff $\Tsix$ space is hereditarily Lindel\"of and therefore satisfies
+$\mathrm{ccc}$), dyadic compactness, and Corson compactness. Geometrically,
+$\I^2_{\mathrm{lex}}$ is locally connected with vertical arcs, whereas
+$\I^\N_{\mathrm{lex}}$ is totally path disconnected.
+
+The companion space $\I \times_{\mathrm{lex}} \Cset$ supplies the exact
+\emph{zero-dimensional} counterpart of $\I^2_{\mathrm{lex}}$. Because both $\I$
+and $\Cset$ are complete linear orders in which every strict left ray has a
+countable cofinal subset and every strict right ray has a countable coinitial
+subset, $\I \times_{\mathrm{lex}} \Cset$ is a complete linear order (hence
+compact, $\Ttwo$, $\mathrm{LO}$, $\mathrm{Rad}$, $\mathrm{SeqC}$,
+$\mathrm{Conv}$, and $\Tfive$) and first countable (hence $\mathrm{FU}$,
+$\mathrm{Seq}$, $t\le\omega$, and $\mathrm{hPar}$ by
+\cref{thm:compact-lots-c1-hpar}), with cardinality and weight $\cont$. Between
+any two points $p < q$ in $\I \times_{\mathrm{lex}} \Cset$ lies an adjacent
+jump with empty open interval: if their first coordinates satisfy $x_1 < x_2$,
+choosing $z \in (x_1, x_2)$ gives the adjacent pair
+$(z, \tfrac{1}{3}) < (z, \tfrac{2}{3})$ (since
+$(\tfrac{1}{3}, \tfrac{2}{3}) \cap \Cset = \emptyset$); if $x_1 = x_2$, an
+adjacent jump inside $\Cset$ separates them. Clopen rays cut at these jumps
+form a clopen basis, proving that $\I \times_{\mathrm{lex}} \Cset$ is
+zero-dimensional ($\mathrm{ZD}$) and disconnected ($\neg\mathrm{C}$).
+Meanwhile, the fibre $\{0\} \times \Cset$ has no isolated points
+($\neg\mathrm{Sc}$), and the $\cont$ pairwise disjoint nonempty open intervals
+$((x, 0), (x, 1))$ ($x \in \I$, each containing $(x, \tfrac{1}{3})$) refute
+$\mathrm{ccc}$ (and hence $\mathrm{Sep}$, $\Tsix$, $\mathrm{hSep}$,
+$\mathrm{Met}$, $\mathrm{Dy}$, and $\mathrm{Cor}$).
+
+Taking the uniform-height cone over $\I^2_{\mathrm{lex}}$ produces
+$\UCone{\I^2_{\mathrm{lex}}}$: by \cref{thm:cone-transfers}(3)--(4), because
+$\I^2_{\mathrm{lex}}$ fails $\Tsix$, Kat\v{e}tov's obstruction destroys
+complete normality, yielding a connected, first-countable compactum of weight
+$\cont$ that fails both $\Tfive$ and $\mathrm{ccc}$.
+
+\begin{construction}[Closed Long Ray, Closed $\cont^+$-Long Ray, and Long Circle]
+\label{con:long-spaces}
+Let $L = \omega_1 \times [0, 1)$ be the open-ended \emph{long ray} with the
+lexicographic order and order topology, and let $M = L \setminus \{(0, 0)\}$.
+Similarly, letting $C^+$ be the well-ordered initial segment of order type
+$\cont^+$ from \cref{con:closed-ordinals}, let
+$L_{\cont^+} = C^+ \times_{\mathrm{lex}} [0, 1)$ be the open-ended
+$\cont^+$-long ray with its order topology.
+\begin{enumerate}
+  \item The \emph{closed long ray} $L^* = \Opc{L} = L \cup \{\infty\}$ is the
+    one-point compactification of $L$, equivalently $L$ with a top point
+    $\infty$ adjoined in the order
+    topology~\cite{alexandroff-urysohn-1929,steen-seebach-2e}.
+  \item The \emph{closed $\cont^+$-long ray}
+    $L^*_{\cont^+} = L_{\cont^+} \cup \{\top\}$ adjoins a top element $\top$ to
+    $L_{\cont^+}$ in the order topology.
+  \item The \emph{long circle} $M^* = \Opc{M} = M \cup \{\infty\}$ is the
+    one-point compactification of $M$, equivalently the quotient of $L^*$
+    identifying $(0, 0)$ with $\infty$.
+\end{enumerate}
+\end{construction}
+
+All three spaces $L^*$, $L^*_{\cont^+}$, and $M^*$ are connected, radial,
+sequentially compact, and completely normal ($\Tfive$), with a nontrivial
+convergent sequence, while failing countable tightness (at $\infty$ or $\top$,
+since every countable subset of $L$ or $L_{\cont^+}$ is bounded above),
+$\mathrm{ccc}$, hereditary paracompactness, perfect normality,
+zero-dimensionality, scatteredness, dyadic compactness, and Corson compactness.
+The closed long ray $L^*$ and long circle $M^*$ have $|X| = \cont$ and
+$w(X) = \aleph_1 \le \cont$, with $L^*$ linearly orderable and $M^*$ breaking
+linear orderability (removing any single point leaves $M^*$ connected) while
+preserving $\Tfive$ and radiality. By contrast, $L^*_{\cont^+}$ lifts the
+connected linearly orderable profile strictly above weight $\cont$:
+$L_{\cont^+}$ is densely and conditionally completely ordered with a least
+point, so adjoining $\top$ produces a densely ordered complete linear order
+(compact, $\Ttwo$, connected, and $\mathrm{LO}$), while the $\cont^+$ pairwise
+disjoint nonempty open intervals $((\alpha, 0), (\alpha, \tfrac{1}{2}))$
+($\alpha \in C^+$) witness both $|L^*_{\cont^+}| > \cont$ and
+$w(L^*_{\cont^+}) > \cont$ (as well as $\neg\mathrm{ccc}$).
+
+To complete the $\ZFC$ linearly orderable landscape, two further ordered
+compacta are needed: spaces of \emph{weight $\le \cont$} whose
+\emph{cardinality exceeds $\cont$}---decoupling $w \le \cont$ from
+$|X| \le \cont$ inside both zero-dimensional and connected linearly orderable
+compacta unconditionally in $\ZFC$.
+
+\begin{construction}[Lexicographic Binary Cube $\{0, 1\}^{\kappa}_{\mathrm{lex}}$ and Its Connected Jump-Quotient]
+\label{con:lex-cube-kappa}
+Define in $\ZFC$ the cardinal
+\[
+  \kappa = \min\bigl\{\lambda : \cont < 2^\lambda\bigr\}.
+\]
+Since $2^{\aleph_0} = \cont < 2^{\cont}$, we have $\aleph_0 < \kappa \le \cont$,
+and every cardinal $\mu < \kappa$ satisfies $2^\mu \le \cont$. Fix a
+well-ordering of $\R$ and let
+$I_\kappa = \{x \in \R : |\{y \in \R : y \prec x\}| < \kappa\}$ be its initial
+segment of order type $\kappa$, so $|I_\kappa| = \kappa$ and every strict
+initial segment $I_{<\alpha} = \{\beta \in I_\kappa : \beta < \alpha\}$
+satisfies $|I_{<\alpha}| < \kappa$.
+\begin{enumerate}
+  \item The \emph{lexicographic binary cube}
+    $K_\kappa = \{0, 1\}^{I_\kappa}_{\mathrm{lex}}$ is the set of functions
+    $I_\kappa \to \{0, 1\}$ ordered lexicographically by first differing
+    coordinate and equipped with the order topology.
+  \item Define the \emph{adjacent-jump equivalence relation}
+    $f \sim_{\mathrm{jump}} g$ on $K_\kappa$ if $f = g$, or $f < g$ with
+    $(f, g) = \emptyset$, or $g < f$ with $(g, f) = \emptyset$. The
+    \emph{connected jump-quotient}
+    $\widetilde{K}_\kappa = K_\kappa / {\sim}_{\mathrm{jump}}$ carries the
+    induced quotient linear order and its order topology.
+\end{enumerate}
+\end{construction}
+
+\begin{proposition}[Properties of $K_\kappa$ and $\widetilde{K}_\kappa$ in $\ZFC$]
+\label{prop:lex-cube-kappa}
+In $\ZFC$, both $K_\kappa$ and $\widetilde{K}_\kappa$ are compact, Hausdorff,
+linearly orderable ($\mathrm{LO}$), radial ($\mathrm{Rad}$), sequentially
+compact ($\mathrm{SeqC}$), and completely normal ($\Tfive$), with a nontrivial
+convergent sequence ($\mathrm{Conv}$), weight at most $\cont$ ($w \le \cont$),
+and cardinality strictly greater than $\cont$ ($\neg(|X|\le\cont)$). Both fail
+$\mathrm{C}_1$, $t\le\omega$, $\mathrm{hPar}$, $\mathrm{ccc}$, $\mathrm{Sc}$,
+$\mathrm{Dy}$, $\mathrm{Cor}$, and $\beta\N$. Moreover, $K_\kappa$ is
+zero-dimensional and disconnected ($\mathrm{ZD} \land \neg\mathrm{C}$), whereas
+$\widetilde{K}_\kappa$ is connected and non-zero-dimensional
+($\mathrm{C} \land \neg\mathrm{ZD}$).
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+Coordinatewise transfinite recursion along $I_\kappa$ constructs the
+lexicographic supremum and infimum of every nonempty subset of $K_\kappa$,
+making $K_\kappa$ a complete linear order (hence compact, $\Ttwo$,
+$\mathrm{LO}$, $\mathrm{Rad}$, $\mathrm{SeqC}$, $\mathrm{Conv}$, and $\Tfive$).
+Its cardinality is $|K_\kappa| = 2^\kappa > \cont$, which by Arhangel'ski\u{\i}'s
+theorem (\cref{thm:arhangelskii}) immediately forces $\neg\mathrm{C}_1$, and
+hence $\neg(t\le\omega)$ and $\neg\mathrm{hPar}$ (by
+\cref{thm:compact-lots-c1-hpar}), as well as $\neg\mathrm{ccc}$.
+
+To prove $w(K_\kappa) \le \cont$ and $\mathrm{ZD}$, let $E \subseteq K_\kappa$
+be the set of \emph{eventually constant} functions: those $f$ for which there
+exist $\alpha \in I_\kappa$ and $b \in \{0, 1\}$ with $f(\beta) = b$ for all
+$\beta \ge \alpha$. Each $f \in E$ is determined by $\alpha$, $b$, and
+$f \upharpoonright I_{<\alpha}$; since $|I_{<\alpha}| < \kappa$, minimality
+of $\kappa$ gives $2^{|I_{<\alpha}|} \le \cont$, whence
+$|E| \le \sum_{\alpha \in I_\kappa} 2 \cdot 2^{|I_{<\alpha}|} \le \kappa \cdot
+\cont = \cont$. Between any two points $f < g$ with least differing coordinate
+$\alpha$, the eventually constant pair $u, v \in E$ agreeing with $f$ below
+$\alpha$ and having $u(\alpha) = 0$ followed by all $1$'s and $v(\alpha) = 1$
+followed by all $0$'s satisfies $f \le u < v \le g$ and $(u, v) = \emptyset$.
+Therefore the clopen rays and intervals with endpoints in $E$ form a clopen
+basis of cardinality at most $\cont$, establishing both $\mathrm{ZD}$ and
+$w(K_\kappa) \le \cont$. Flipping a coordinate strictly above the first
+differing coordinates of any bounding endpoints (possible because $I_\kappa$
+has no maximum) shows $K_\kappa$ has no isolated points ($\neg\mathrm{Sc}$).
+
+For $\widetilde{K}_\kappa$, every adjacent jump $u < v$ in $K_\kappa$ has $u$
+eventually $1$ and $v$ eventually $0$, so no point can be simultaneously the
+right endpoint of one jump and the left endpoint of another. Hence
+${\sim}_{\mathrm{jump}}$ is an equivalence relation whose classes have size $1$
+or $2$. Pulling back the linear order via class minima turns
+$\widetilde{K}_\kappa$ into a \emph{densely ordered} complete linear order
+(every pair of distinct classes has an intervening point, otherwise their
+maximal and minimal representatives would form a jump and be identified), so
+$\widetilde{K}_\kappa$ is compact, $\Ttwo$, connected ($\mathrm{C}$), and
+linearly orderable ($\mathrm{LO}$). The quotient map
+$q : K_\kappa \to \widetilde{K}_\kappa$ is monotone and surjective, hence
+continuous, and at most $2$-to-$1$; thus $|\widetilde{K}_\kappa| > \cont$
+(retaining $\neg\mathrm{C}_1$, $\neg(t\le\omega)$, $\neg\mathrm{hPar}$, and
+$\neg\mathrm{ccc}$), while open intervals and rays with endpoints in $q(E)$
+yield a basis of $\widetilde{K}_\kappa$ of cardinality at most $\cont$
+($w \le \cont$).
+\end{proof}
+
+\begin{remark}[Completion of the Linearly Orderable Layer ($25/25$)]
+\label{rem:lo-complete}
+Combined via disjoint sums (such as $(\I \times_{\mathrm{lex}} \Cset) \oplus
+\widetilde{K}_\kappa$), the ten linearly orderable $\ZFC$ compacta above
+realise all $22$ $\ZFC$ linearly orderable profiles in \cref{app:zfc}. Together
+with the $3$ conditional $\ST$ profiles of \cref{sec:suslin} (the compact
+Suslin interval $S$, $S \oplus \Cset$, and the Suslin double arrow), every one
+of the $25$ candidate profiles in the $\mathrm{LO}$ layer is $100\%$ resolved.
+\end{remark}
+
+% ============================================================================
+\section{Cubes, Stars, and High-Weight Eberlein Compacta}
+\label{sec:atlas-cubes-stars}
+% ============================================================================
+
+Cubes and stars explore two opposite corners of the non-metrizable compact
+Hausdorff universe: \emph{dyadic compacta} (continuous images of Cantor cubes
+$\{0, 1\}^\kappa$, introduced by Alexandroff~\cite{alexandroff-1936} after
+Tychonoff's product theorem~\cite{tychonoff-1930} and Marczewski's chain
+condition theorems~\cite{marczewski-1947}) and \emph{Eberlein compacta} (weakly
+compact subsets of Banach spaces, characterised by Amir and
+Lindenstrauss~\cite{amir-lindenstrauss-1968} as compact subspaces of
+$c_0(\Gamma)$).
+
+\begin{construction}[Continuum Cubes and Supercontinuum Cubes]
+\label{con:cubes}
+\begin{enumerate}
+  \item The \emph{Cantor cube of weight $\cont$} is the Tychonoff product
+    $\{0, 1\}^{\R} \cong \{0, 1\}^{\cont}$, and the \emph{continuum cube} is
+    the Tychonoff product $\I^\I = \I^{\cont}$~\cite{steen-seebach-2e}.
+  \item Letting $I = \pow{\R}$ (so $|I| = 2^{\cont}$), the \emph{Cantor cube of
+    weight $2^{\cont}$} is $\{0, 1\}^I$ and the \emph{Tychonoff cube of weight
+    $2^{\cont}$} is $\I^I$, each with the Tychonoff product topology.
+\end{enumerate}
+\end{construction}
+
+Every product cube above has cardinality $\ge 2^{\cont} > \cont$, satisfies
+$\mathrm{ccc}$ (Marczewski's theorem on products of separable
+spaces~\cite{marczewski-1947,engelking}), is dyadic, has nontrivial convergent
+sequences (for instance, the pointwise indicators of singletons
+$\{n\} \subseteq \R$ converge to the constant-$0$ function in $\{0, 1\}^{\R}$),
+and contains a closed copy of $\beta\N$ (a bijection $e : \pow{\N} \simeq \R$
+embeds $\beta\N$ into $\{0, 1\}^{\R}$ via
+$u \mapsto (r \mapsto \mathbf{1}_{e^{-1}(r) \in u})$, and $\{0, 1\}^{\R}$ embeds
+into $\I^{\cont}$, $\{0, 1\}^I$, and $\I^I$), hence is not sequentially
+compact, not countably tight, not radial, not $\Tfive$, not an $F$-space, not
+scattered, not linearly orderable, and not Corson compact.
+\begin{itemize}
+  \item Both $\{0, 1\}^{\cont}$ and $\I^{\cont}$ are separable by the
+    Hewitt--Marczewski--Pondiczery theorem~\cite{marczewski-1947,engelking} (in
+    $\{0, 1\}^{\R}$, the indicators of finite unions of open rational intervals
+    $(q_1, q_2)$ with $q_1, q_2 \in \Q$ form an explicit countable dense subset)
+    and therefore have weight $\cont$ (as separable regular spaces). They
+    separate connectedness and zero-dimensionality cleanly at weight $\cont$:
+    $\{0, 1\}^{\cont}$ is zero-dimensional and disconnected, whereas
+    $\I^{\cont}$ is connected. Together with $\Cset \times \I^{\cont}$ and the
+    metrizable and supercontinuum cubes, they complete all $14$ $\ZFC$ dyadic
+    profiles (brought to $26/26$ in \cref{sec:omega1-cubes}).
+  \item $\{0, 1\}^{\pow{\R}}$ and $\I^{\pow{\R}}$ have weight
+    $2^{\cont} > \cont$ and are therefore non-separable (every separable
+    regular space has weight $\le 2^{\aleph_0} = \cont$), while retaining
+    $\mathrm{ccc}$ and dyadic compactness; $\{0, 1\}^{\pow{\R}}$ is
+    zero-dimensional and disconnected, whereas $\I^{\pow{\R}}$ witnesses
+    connected dyadic compacta of weight $> \cont$.
+\end{itemize}
+
+\begin{construction}[Fort Spaces, Petal Bouquets, and Compact Stars]
+\label{con:fort-stars}
+\begin{enumerate}
+  \item The \emph{uncountable Fort space} $\mathrm{Fort}(\cont) =
+    \Opc{\R_{\mathrm{disc}}}$ and the \emph{Fort space of cardinality
+    $2^{\cont}$} $\mathrm{Fort}(2^{\cont}) = \Opc{\pow{\R}_{\mathrm{disc}}}$
+    are the Alexandroff one-point compactifications of discrete spaces of
+    cardinality $\cont$ and $2^{\cont}$, respectively~\cite{fort-1955,
+    steen-seebach-2e}.
+  \item The \emph{compact uncountable star}
+    $\Opc{\R_{\mathrm{disc}} \times [0, 1)}$ and the \emph{compact
+    supercontinuum star} $\Opc{\pow{\R}_{\mathrm{disc}} \times [0, 1)}$ are the
+    Alexandroff one-point compactifications of discrete unions of $\cont$
+    (respectively $2^{\cont}$) half-open spikes $[0, 1)$. (Replacing
+    $\R_{\mathrm{disc}} \times [0, 1)$ by $\bigsqcup_{\alpha < \omega_1} (0, 1]$
+    gives the \emph{uncountable petal bouquet}, which shares the
+    twenty-eight-property profile of the compact uncountable star.)
+\end{enumerate}
+\end{construction}
+
+All five spaces in \cref{con:fort-stars} are \emph{Eberlein compact} (and hence
+Corson compact, Fr\'echet--Urysohn, radial, and sequentially compact),
+\emph{hereditarily paracompact}, and completely normal, while failing
+$\mathrm{ccc}$ (uncountably many pairwise disjoint open points or spikes),
+first countability (by \cref{thm:opc-transfers}(4)), perfect normality, linear
+orderability, and dyadic compactness.
+\begin{itemize}
+  \item $\mathrm{Fort}(\cont)$ and $\mathrm{Fort}(2^{\cont})$ are scattered and
+    zero-dimensional; $\mathrm{Fort}(2^{\cont})$ embeds into $c_0(\pow{\R})$ by
+    sending $d \in \pow{\R}$ to the standard basis vector $e_d$ and $\infty$ to
+    $0$, proving that Eberlein compactness, scatteredness, and hereditary
+    paracompactness impose no upper bound on weight or cardinality.
+  \item The compact uncountable star and compact supercontinuum star are
+    \emph{connected} (indeed arc connected and locally arc connected); sending
+    $(d, u) \in D \times [0, 1)$ to $(1 - u) e_d \in c_0(D)$ and $\infty$ to $0$
+    embeds each star into $c_0(D)$ in the pointwise topology. Thus the compact
+    supercontinuum star witnesses \emph{connected, hereditarily paracompact,
+    Eberlein compacta of weight $> \cont$}.
+\end{itemize}
+
+Whereas every compact star fails first countability at its hub (by
+\cref{thm:opc-transfers}(4)), attaching vertical unit-interval hairs along a
+base interval $\I$ inside $\I \times c_0(\I)$ restores first countability while
+preserving connectedness, hereditary paracompactness, and Eberlein compactness.
+
+\begin{construction}[Connected Eberlein Comb]
+\label{con:connected-eberlein-comb}
+Let $K_{\mathrm{comb}} = \I \times \I$ (points $(t, s)$ with base $t \in \I$
+and hair height $s \in \I$). Embed $K_{\mathrm{comb}}$ into
+$\I \times c_0(\I) \subseteq \R^{\{\mathrm{none}\} \sqcup \I}$ via
+\[
+  e(t, s) = \bigl(t,\; s \cdot \mathbf{1}_{\{t\}}\bigr)
+  \qquad \bigl(e(t, s)(\mathrm{none}) = t,\quad e(t, s)(\mathrm{some}\; u) = s \text{ if } u = t \text{ else } 0\bigr),
+\]
+and equip $K_{\mathrm{comb}}$ with the subspace topology inherited from the
+pointwise product topology.
+\end{construction}
+
+\begin{proposition}[Properties of the Connected Eberlein Comb in $\ZFC$]
+\label{prop:connected-eberlein-comb}
+In $\ZFC$, the connected Eberlein comb $K_{\mathrm{comb}}$ is compact,
+Hausdorff, Eberlein compact ($\mathrm{Eb}$, hence $\mathrm{Cor}$,
+$\mathrm{FU}$, $\mathrm{Seq}$, $t\le\omega$, $\mathrm{Rad}$, $\mathrm{SeqC}$,
+and $\mathrm{Conv}$), first countable ($\mathrm{C}_1$), hereditarily
+paracompact ($\mathrm{hPar}$, hence $\Tfive$), and connected ($\mathrm{C}$),
+with $|K_{\mathrm{comb}}| = w(K_{\mathrm{comb}}) = \cont$, yet it fails
+$\mathrm{ccc}$ (hence $\neg\mathrm{Sep}$, $\neg\mathrm{hSep}$, $\neg\Tsix$,
+$\neg\mathrm{Met}$, and $\neg\mathrm{Dy}$), $\mathrm{LO}$, $\mathrm{ZD}$, and
+$\mathrm{Sc}$.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+Inside the compact cube $\I \times \I^{\I}$, the image $e(K_{\mathrm{comb}})$
+is cut out by the pointwise closed equations
+$(f(\mathrm{none}) - u) \cdot f(\mathrm{some}\; u) = 0$ ($u \in \I$), so
+$K_{\mathrm{comb}}$ is compact and Hausdorff. Every $e(t, s)$ vanishes outside
+$\{\mathrm{none}, \mathrm{some}\; t\}$, verifying $\mathrm{Eb}$ directly. The
+base $t \mapsto (t, 0)$ and each vertical hair $s \mapsto (t, s)$ are continuous
+copies of $\I$ meeting at $(t, 0)$, so $K_{\mathrm{comb}}$ is arc connected
+($\mathrm{C}$, hence $\neg\mathrm{ZD}$ and $\neg\mathrm{Sc}$).
+
+For first countability ($\mathrm{C}_1$), each open hair
+$H_t = \{t\} \times (0, 1] = e(\cdot, \mathrm{some}\; t)^{-1}((0, \infty))$ is
+open and homeomorphic to $(0, 1]$ via height, giving countable neighbourhood
+bases $\{(t, s') : s' > 0,\; |s' - s| < 1/(n+1)\}$ at hair points $(t, s)$
+($s > 0$); at a base point $(t, 0)$, the sets
+\[
+  B\bigl(t, \tfrac{1}{n+1}\bigr) = \bigl\{(u, s) \in K_{\mathrm{comb}} : |u - t| < \tfrac{1}{n+1} \text{ and } \bigl(u = t \implies s < \tfrac{1}{n+1}\bigr)\bigr\}
+\]
+form a countable open neighbourhood base. For hereditary paracompactness
+($\mathrm{hPar}$), given any open cover $\mathcal{U}$ of a subspace
+$S \subseteq K_{\mathrm{comb}}$, refining the induced open cover of the base
+$B_S = \{x \in S : s(x) = 0\}$ inside the hereditarily paracompact space $\I$
+yields a locally finite family $\mathcal{V}$ of open subsets of $S$ refining
+$\mathcal{U}$ and covering $B_S$ together with full hairs over non-centre base
+points; the remaining uncovered open hair tails $D_t \subseteq S \cap H_t$ are
+avoided by open neighbourhoods of every base point and are refined locally
+finitely inside each metrizable open hair $S \cap H_t$. Finally,
+$|K_{\mathrm{comb}}| = |\I \times \I| = \cont$ (hence $w \le \cont$); the
+$\cont$ pairwise disjoint nonempty open hairs $H_t$ ($t \in \I$) refute
+$\mathrm{ccc}$ (hence $\neg\mathrm{Met}$, $\neg\mathrm{Sep}$, $\neg\Tsix$,
+$\neg\mathrm{Dy}$); and the left base $[0, \tfrac{1}{2}) \times \{0\}$, right
+base $(\tfrac{1}{2}, 1] \times \{0\}$, and vertical hair
+$\{\tfrac{1}{2}\} \times (0, 1]$ form a triod centred at $(\tfrac{1}{2}, 0)$,
+refuting $\mathrm{LO}$.
+\end{proof}
+
+\begin{remark}[The Eberlein Layer ($30/41$) and Yakovlev's Covering Theorem]
+\label{rem:eb-yakovlev}
+The connected Eberlein comb resolves the final unconditional connected
+first-countable hereditarily paracompact Eberlein profile, bringing the
+Eberlein layer to $30/41$ (all $30$ realised in $\ZFC$). Every one of the $11$
+remaining unresolved Eberlein candidates satisfies
+$\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$. By Yakovlev's covering
+theorem (\cref{thm:yakovlev-open,cor:yakovlev-sigma-metacompact}) and the
+Balogh--Fleissner--Shelah $\ZFC$ paracompactness theorem
+(\cref{thm:bfs-zfc-paracompact}), every open subspace of an Eberlein compactum
+is locally compact and $\sigma$-metacompact, so $\mathrm{Eb} \land \Tfive \land
+\neg\mathrm{hPar}$ is consistently empty under $\mathsf{MA}(\aleph_1)$
+(Gruenhage--Koszmider~\cite{gruenhage-koszmider-1996b}) and admits no $\ZFC$
+counterexample.
+\end{remark}

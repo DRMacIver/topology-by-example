@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3870
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3870.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/95
+notes: 'No. M. Jin, H. Miao and Q. Li, "On some open problems concerning strong d-spaces and super H-sober
+  spaces", arXiv:2109.11299 (2021), a preprint (Section 3 read directly; no journal version of Section
+  3 was found), Theorems 3.7 and 3.8: the T0 space Q of their Example 3.5 has no strong d-reflection,
+  so the strong d-spaces are not reflective in Top0. The answer is also stated, with a different argument,
+  by C. Shen, X. Xi and D. Zhao, "The reflectivity of some categories of T0 spaces in domain theory",
+  Rocky Mountain J. Math. 54 (2024) 1149-1166, Corollary 3.5 (statement read in the arXiv version, arXiv:2110.01138).
+  The Lean proof follows Jin, Miao and Li with two simplifications: the strong d property of the reflection
+  is applied with the empty open set instead of the complement of the closure of the image, and the reflection
+  is not shown homeomorphic to their space P (their Claim 3), since the contradiction needs only the two
+  continuous extensions to M that differ at one point; the maps from P to M are instances of one relabelling
+  map whose continuity is proved once. Not claimed as new.'

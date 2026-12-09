@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2423
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2423.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/55
+notes: 'Yes. T. Banakh and A. Ravsky prove that every first-countable Hausdorff paratopological group
+  is submetrizable (Topology Proc. 47 (2016), Theorem 6.4; Proc. Amer. Math. Soc. 145 (2017), Corollary
+  8), and a regular T₁ space is Hausdorff. The Lean proof uses their quasi-Roelcke relations Q_U = {(x,
+  y) : Ux ∩ yU ≠ ∅ and Uy ∩ xU ≠ ∅}, which for U running over the neighbourhoods of 1 form a separated,
+  countably generated uniformity coarser than the topology, and replaces their explicit chain metric by
+  Mathlib''s metrization theorem for such uniformities. The papers were read only by an OpenAI Codex literature
+  check, which also reported that the source question is usually quoted for Hausdorff groups; the formalizing
+  agent worked from its summary and checked every step. This formalizes a published result and is not
+  claimed as new.'

@@ -1,0 +1,52 @@
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+Every topological space $X$ carries a canonical symmetry group, its group $\Homeo(X)$ of
+autohomeomorphisms under composition. Properties of $\Homeo(X)$---its cardinality and algebraic
+structure, its topological-group behaviour in the compact-open topology, the transitivity and
+topological geometry of its orbits on $X$, and its ability to move points locally or permute
+countable dense subsets---lie at the intersection of general topology, geometric topology,
+topological dynamics, and transformation-group theory
+\cite{arens-1946,ford-1954,degroot-1959,engelking}.
+
+This work-in-progress monograph initiates a systematic, Lean~4-verified classification of
+twenty-three properties centred on $\Homeo(X)$ under the ambient Kolmogorov separation hypothesis
+($\Tzero$). Unlike studies restricted to compact Hausdorff or Polish spaces, keeping $\Tzero$ as
+the sole ambient hypothesis allows the classification to encompass both classical geometric spaces
+(manifolds, continua, zero-dimensional metric spaces, solenoids, and topological groups) and
+non-Hausdorff or finite $T_0$ spaces (posets, Alexandroff topologies, right-order topologies,
+cofinite and cocountable spaces, and closed or open point extensions), where the algebraic and
+dynamical behaviour of $\Homeo(X)$ diverges sharply from the Hausdorff regime.
+
+\begin{summarybox}[Scope of Version \MonographVersion]
+Version~\MonographVersion\ establishes the Lean~4-verified baseline for the twenty-three-property
+homeomorphism groups study under the ambient hypothesis $\Tzero$:
+\begin{itemize}
+  \item \textbf{Exclusion theory ($2^{23} \to \HomeoCandCount$ candidates):} the canonical
+    Lean~4 implication library eliminates $8{,}383{,}102$ of the $8{,}388{,}608$ truth assignments
+    ($99.934\%$ reduction), restricting every $\Tzero$ space to a cover of \HomeoCandCount\
+    $\ZFC$-consistent candidate profiles. Key formalised theorems include Arens's compact Hausdorff
+    and locally compact locally connected compact-open group theorems \cite{arens-1946}, Ford's
+    strong local homogeneity theorem \cite{ford-1954}, the separable $\Tone$ $\mathrm{CDH}$-torsion
+    discreteness theorem, finite-group orbit obstructions, compact Hausdorff countable-group
+    collapse, and subsingleton collapses.
+  \item \textbf{Witness library (\HomeoZfcCount\ verified $\ZFC$ profiles):} operator transfer
+    calculi for disjoint sums (including invariant-summand product decompositions), products,
+    countable powers, and closed and open extensions---together with thirty-seven base $\Tzero$
+    spaces spanning finite posets, right-order topologies, cofinite and cocountable spaces,
+    Euclidean manifolds, the two-sphere, the dyadic solenoid, Cantor and Baire spaces, the
+    rationals, and rigid dendrite sums---realise \HomeoZfcCount\ distinct verified $\ZFC$ profiles,
+    witnessing every one of the twenty-three properties both positively and negatively.
+  \item \textbf{Structured research frontier:} stratum tables across group-size, transitivity, and
+    separation axes, together with an exact disjoint triage of all \HomeoUnresCount\ unresolved
+    candidates, map the connections to de Groot's group-representation theorem \cite{degroot-1959},
+    Thornton's finite $\Tzero$ realization theorem \cite{thornton-1972}, Kuperberg's
+    non-bihomogeneous homogeneous continuum \cite{kuperberg-1990}, and Dijkstra's compact-open
+    obstructions \cite{dijkstra-2005}.
+\end{itemize}
+\end{summarybox}
+
+Every implication theorem, base-space evaluation, witness construction, and candidate cover bound
+presented as verified in this monograph is machine-checked in Lean~4 against a pinned snapshot of
+Mathlib. External literature results and open problems discussed in \Cref{chap:frontier} are
+marked explicitly as unformalised background rather than Lean-verified claims.

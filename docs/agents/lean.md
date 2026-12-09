@@ -69,6 +69,52 @@ sets the cadence. After a targeted build, endpoint environment lint is
 `lake lint -- --no-build TopologyByExample.Wip.<Endpoint>`; only arguments after `--`
 reach Batteries' configured lint driver. Never clear a shared cache during worker builds.
 
+**Measuring cold builds and local parallelism.** From the repository root, use
+`python3 tools/lean_build_profile.py --cold --threads 4 --output work/build-baseline`
+for a fixed-concurrency measurement, or `--threads auto` to use the local logical
+CPU count. An explicit `LEAN_NUM_THREADS` is respected when `--threads` is omitted.
+The tool first refuses to proceed unless Mathlib is prebuilt, moves this checkout's
+own build directory aside, and runs `lake build --wfail --no-cache`. It records
+wall and process CPU time, input hashes, compiler exit status and overlapping per-module elapsed
+times. It never deletes the previous build or the dependency cache. Run it with
+no other build using this checkout; choose a fresh output directory for each run.
+Other CPU-intensive work on the machine must be recorded when comparing timings.
+Restored project artifacts and incremental runs are not cold-build measurements.
+
+`--profile TopologyByExample.Theorems.Example` instead recompiles one already-built
+module into the measurement directory using Lake's module setup and compiler
+options, with declaration/tactic profiling enabled. Its imports are prebuilt;
+this is a focused profile, not a cold whole-project build. The GitHub runner size
+is unchanged; local thread selection does not change CI resource allocation.
+Scheduled and manually requested cold CI runs use the same measurement tool and
+upload its log and JSON results as the `lean-cold-build-profile` artifact.
+
+Batch compilation uses `-DElab.async=false` through Lake's `moreLeanArgs`:
+Lake runs independent modules in parallel, while each module elaborates its
+proofs synchronously. This reduces nested scheduling overhead. The editor's
+options remain asynchronous. The standalone study verifier uses the same build
+options, checked by `test_verifier_options_match_the_pinned_package_options`.
+
+On a large checkout, Batteries can exhaust memory when a single `lake lint`
+process loads the root and every solution module. The equivalent complete check
+used by clean CI runs the root and each solution in separate processes:
+
+```sh
+cd lean
+lake lint -- --no-build TopologyByExample || exit
+while IFS= read -r source; do
+  module=${source%.lean}
+  lake lint -- --no-build "${module//\//.}" || exit
+done < <(find TopologyByExample/OpenProblems/Solutions -name '*.lean' | sort)
+```
+
+**Open-problem solutions.** `lean/lakefile.toml` configures
+`globs = ["TopologyByExample", "TopologyByExample.OpenProblems.Solutions.+"]`, so every module placed under
+`lean/TopologyByExample/OpenProblems/Solutions/` is built automatically by `lake build --wfail` without editing
+`TopologyByExample.lean` or `OpenProblems/Solutions.lean`. CI's `lake lint` step also lints every added or
+modified non-generated, non-`Wip` module on pull requests (and all `OpenProblems/Solutions/` modules on `main`
+and clean runs), batched to bound memory.
+
 **Slice algorithm in Lean.** `Slices/Basic.lean` and `Slices/Horn.lean` are the generic framework:
 properties `P : Fin n → SpaceProperty`, rows `Fin n → Bool`, Horn clauses, `SliceData` (clauses in
 priority order, base rows, top space), witness expressions `Expr` (binary trees over the base spaces,

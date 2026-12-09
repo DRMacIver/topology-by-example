@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4794
+resolution: disproved
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4794.disproved
+date: 2026-12-09
+notes: >
+  Disproves QagtPartQ3.GansterJafariThetaTopologyT0NotT1 (Ganster–Jafari, QAGT 39(2), Question 2.2,
+  p. 2). For every topological space (X, τ), the relation x ∈ thetaClosure {y} is symmetric and
+  forces x and y to belong to the exact same θ-open sets (hence the same open sets of thetaTop X).
+  Thus if (X, thetaTop X) is T₀, then thetaClosure {y} = {y} for every y ∈ X, so every singleton
+  is θ-closed and (X, thetaTop X) is T₁.

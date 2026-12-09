@@ -1,0 +1,26 @@
+problem_id: TBE-OP-2698
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2698.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/107
+notes: 'No: a metric space all of whose finite powers X^n are Baire need not have a Baire Wijsman hyperspace
+  (Cao, Questions Answers Gen. Topology 35 (2017), Question 4.4). The negative answer is Theorem 4.1 and
+  Corollary 4.2 of B. Beyer de Ryke, "On Baireness of the Wijsman topology", arXiv:2610.35921v1 (2026),
+  an unrefereed preprint: de Ryke attaches to the metric space X of J. Cao and A. H. Tomita, "Baire spaces,
+  Tychonoff powers and the Vietoris topology", Proc. Amer. Math. Soc. 135 (2007) 1565-1573, Example 3.3
+  (all finite powers Baire, Vietoris hyperspace of nonempty closed sets not Baire) one isolated point
+  for each nonempty closed set and one more point, with an explicit metric. The Lean proof formalizes
+  both the Cao-Tomita space and de Ryke''s metric; the preprint, the Cao-Tomita paper and the proof of
+  Lemma 1 of W. G. Fleissner and K. Kunen, "Barely Baire spaces", Fund. Math. 101 (1978) were read directly;
+  Zsilinszky''s ball-topology theorem (Boll. Unione Mat. Ital. 2007) was not read and is not used. Departures,
+  which are the agents'' own: the Baire property is transferred directly between the Vietoris hyperspace
+  and an open subset of the Wijsman hyperspace of the auxiliary space instead of through the ball topology
+  and Zsilinszky''s theorem; Cao and Tomita''s Lemma 3.2, stated there without proof as similar to Fleissner-Kunen''s
+  Lemma 1, is proved by a reconstruction of the Fleissner-Kunen argument for tuples; non-Baireness of
+  the Vietoris hyperspace is shown with explicit dense open sets instead of a Choquet game strategy; and
+  the c disjoint stationary subsets of c+ are obtained by an Ulam-matrix argument (they may contain successor
+  ordinals). Not claimed as new.'

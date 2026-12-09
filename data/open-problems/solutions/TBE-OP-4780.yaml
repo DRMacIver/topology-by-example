@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4780
+resolution: disproved
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4780.disproved
+date: 2026-12-09
+notes: >
+  Disproves QagtPartQ3.GeorgiouAlexandroffT0LargeIndExactKernelCard
+  (Georgiou–Hattori–Megaritis–Sereti, QAGT 42(1), Question 3.38, p. 20) at m = 1, n = 1. In any
+  topological space X with Ind(X) = 1, if a closed set F and open set U ⊇ F admit no clopen
+  separator, then F is nonempty and its complementary closed set F' = Uᶜ is disjoint from F
+  (hence distinct from F) and likewise admits no clopen separator inside Fᶜ (since taking
+  complements preserves clopenness and reverses inclusions). Thus the set of closed subsets F
+  with Ind_F(X) = 1 always has cardinality at least 2, never 1.

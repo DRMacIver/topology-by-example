@@ -1,0 +1,22 @@
+problem_id: TBE-OP-0201
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0201.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/71
+notes: 'Hrušák''s question (Open Problems in Topology II, Ch. 8 (Scheepers), Problem 7) asks for a MAD
+  family whose ideal is +-Ramsey: every tree on ℕ all of whose successor sets are positive has a branch
+  with positive range. Yes: there is, in ZFC, a +-Ramsey MAD family, by O. Guzmán-González, "There is
+  a +-Ramsey MAD family", Israel J. Math. 229 (2019) 393-414 (arXiv:1810.08763, Theorem 23). The Lean
+  proof follows Guzmán''s strategy (Shelah''s codes and a recursion of length 𝔠 over all trees) with changes:
+  the cases are split at 𝔡 rather than at 𝔰, with codes indexed below 𝔡 and an ω-splitting family of size
+  𝔡 built from a dominating family in place of the paper''s splitting families of size 𝔰; the case 𝔞 <
+  𝔡 (Hrušák''s result that MAD families of size less than 𝔡 are +-Ramsey, Guzmán''s Corollary 13) is proved
+  directly rather than through Miller-indestructibility; the open-game dichotomy is replaced by ordinal
+  ranks of a least fixed point; and maximality comes from the tree stages alone, with no separate set
+  stages. Guzmán''s arXiv paper was read in full directly; the question sources (Hrušák 2000, Scheepers''
+  chapter in Open Problems in Topology II, and Hrušák''s chapter in Recent Progress in General Topology
+  III) were checked only through an OpenAI Codex literature search. Not claimed as new.'

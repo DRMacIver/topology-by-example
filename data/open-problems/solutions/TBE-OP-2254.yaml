@@ -1,0 +1,23 @@
+problem_id: TBE-OP-2254
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2254.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/98
+notes: 'No: a product of two C_sigma-determined dcpos need not be C_sigma-determined (D. Zhao, Directed
+  complete posets determined by Scott closed set lattices and related work, Questions Answers Gen. Topology
+  40 (2022), 91-106, Problem 8). This is Theorem 5.12 of Y. Chen and X. He, C_sigma-unique dcpos: intrinsic
+  characterizations and counterexamples, arXiv:2609.40191 (preprint; C_sigma-unique there means C_sigma-determined).
+  The Lean proof follows their counterexample: the dcpo K of finite-support profiles N -> N u {infinity}
+  and the chain (0,1] are C_sigma-determined, while K x (0,1] has a top and has the same lattice of Scott-closed
+  sets as a sub-dcpo built from marker points and private rows, which has no top. That K and (0,1] are
+  C_sigma-determined is proved by a short direct argument that is not in the paper: if lower closures
+  of sets closed under directed suprema are Scott-closed, an isomorphism of Scott-closed-set lattices
+  is induced by an order isomorphism; Chen and He instead cite results of He, Lyu, Chen and Kou on the
+  two-element reflection (for K) and of Zhao and Xu (for (0,1]), which were not read. Other departures:
+  cofinal classes of directed sets in place of increasing sequences, and the sub-dcpo defined inductively
+  rather than in stages. The arXiv version (v1) of Chen and He and Zhao''s problem article were read directly.
+  Not claimed as new.'

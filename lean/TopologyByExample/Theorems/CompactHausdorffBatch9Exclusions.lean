@@ -36,6 +36,9 @@ and `◇`), and `MA(ℵ₁)`:
    * `compact_t2_completelyNormal_ccc_discrete_countable_of_not_two_pow_aleph_one_eq_c`: under
      `2^{ℵ₁} ≠ 𝔠`, every compact Hausdorff completely normal ccc space has countable spread (every
      discrete subspace is countable).
+   * `not_two_pow_aleph_one_eq_c_compact_t2_ccc_completelyNormal_countablyTight` (and its `CH`
+     corollary): under `2^{ℵ₁} ≠ 𝔠`, every compact Hausdorff completely normal ccc space has
+     countable tightness (combining countable spread with Arhangel'skiĭ's free-sequence theorem).
    * `exists_uncountable_discrete_of_hereditarilyMetaLindelof_not_hereditarilyLindelof` and
      `corsonCompact_hereditarilyLindelof_of_discrete_countable` (ZFC): via Yakovlev's theorem,
      every Corson compactum of countable spread is hereditarily Lindelöf.
@@ -299,6 +302,80 @@ theorem compact_t2_completelyNormal_ccc_discrete_countable_of_not_two_pow_aleph_
     rw [← Cardinal.two_power_aleph0]
     exact Cardinal.power_le_power_left two_ne_zero Cardinal.aleph0_lt_aleph_one.le
   exact h (le_antisymm hle hge)
+
+/-- Under `2^{ℵ₁} ≠ 𝔠`, every compact Hausdorff completely normal space satisfying the countable
+chain condition is countably tight (combining Šapirovskiĭ's regular-open bound, countable spread,
+and Arhangel'skiĭ's free-sequence theorem). -/
+theorem not_two_pow_aleph_one_eq_c_compact_t2_ccc_completelyNormal_countablyTight
+    {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2Space X] [CompletelyNormalSpace X]
+    (hccc : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable)
+    (h : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) :
+    CountablyTightSpace X := by
+  by_contra hnt
+  obtain ⟨x, hx⟩ := compact_t2_not_countablyTight_exists_free_sequence hnt
+  have hx_not_cl : ∀ α : OmegaOne, x α ∉ closure (x '' {β : OmegaOne | β ≠ α}) := by
+    intro α hmem
+    have hsplit : x '' {β : OmegaOne | β ≠ α} = (x '' Iio α) ∪ (x '' Ioi α) := by
+      ext z
+      simp only [mem_image, mem_ofPred_eq, mem_union, mem_Iio, mem_Ioi]
+      constructor
+      · rintro ⟨β, hβα, rfl⟩
+        rcases lt_or_gt_of_ne hβα with hlt | hgt
+        · exact Or.inl ⟨β, hlt, rfl⟩
+        · exact Or.inr ⟨β, hgt, rfl⟩
+      · rintro (⟨β, hlt, rfl⟩ | ⟨β, hgt, rfl⟩)
+        · exact ⟨β, ne_of_lt hlt, rfl⟩
+        · exact ⟨β, ne_of_gt hgt, rfl⟩
+    rw [hsplit, closure_union] at hmem
+    rcases hmem with hleft | hright
+    · exact disjoint_left.1 (hx α) hleft (subset_closure ⟨α, mem_Ici.2 le_rfl, rfl⟩)
+    · have hIoi : Ioi α = Ici (Order.succ α) := by
+        ext β; simp only [mem_Ioi, mem_Ici]; exact Order.succ_le_iff.symm
+      rw [hIoi] at hright
+      exact disjoint_left.1 (hx (Order.succ α))
+        (subset_closure ⟨α, mem_Iio.2 (Order.lt_succ α), rfl⟩) hright
+  have hx_inj : Injective x := by
+    intro α β hEq
+    by_contra hne
+    exact hx_not_cl β (subset_closure ⟨α, hne, hEq⟩)
+  have : DiscreteTopology (range x) := by
+    rw [discreteTopology_iff_isOpen_singleton]
+    rintro ⟨_, α, rfl⟩
+    have hnot : x α ∉ closure (x '' {β : OmegaOne | β ≠ α}) := hx_not_cl α
+    rw [isOpen_induced_iff]
+    refine ⟨(closure (x '' {β : OmegaOne | β ≠ α}))ᶜ, isClosed_closure.isOpen_compl, ?_⟩
+    ext ⟨y, β, rfl⟩
+    simp only [mem_preimage, mem_compl_iff, mem_singleton_iff]
+    constructor
+    · intro hmem
+      by_contra hne
+      exact hmem (subset_closure ⟨β, fun heq ↦ hne (Subtype.ext (congrArg x heq)), rfl⟩)
+    · intro hEq
+      have hβα : β = α := hx_inj (congrArg Subtype.val hEq)
+      subst hβα
+      exact hnot
+  have hcnt : (range x).Countable :=
+    compact_t2_completelyNormal_ccc_discrete_countable_of_not_two_pow_aleph_one_eq_c hccc h
+  have hle : #(range x) ≤ (ℵ₀ : Cardinal.{u}) := Cardinal.le_aleph0_iff_set_countable.2 hcnt
+  have hmk : #(range x) = Cardinal.lift.{u, 0} (Cardinal.aleph 1) := by
+    have h1 := (Equiv.ofInjective x hx_inj).symm.lift_cardinal_eq
+    have hΩ : #OmegaOne = Cardinal.aleph 1 := TodorcevicStrongSSpace.cardinality
+    simpa only [Cardinal.lift_id', hΩ] using h1
+  rw [hmk] at hle
+  have hle0 : Cardinal.aleph 1 ≤ (ℵ₀ : Cardinal.{0}) :=
+    Cardinal.lift_le.1 (by simpa only [Cardinal.lift_aleph0] using hle)
+  exact not_le_of_gt Cardinal.aleph0_lt_aleph_one hle0
+
+/-- Under `CH`, every compact Hausdorff completely normal ccc space is countably tight. -/
+theorem ch_compact_t2_ccc_completelyNormal_countablyTight
+    {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2Space X] [CompletelyNormalSpace X]
+    (hccc : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable)
+    (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) :
+    CountablyTightSpace X :=
+  not_two_pow_aleph_one_eq_c_compact_t2_ccc_completelyNormal_countablyTight hccc
+    (fun h ↦ (Cardinal.cantor (Cardinal.aleph 1)).ne' (hCH ▸ h))
 
 /-- Every hereditarily meta-Lindelöf space that is not hereditarily Lindelöf contains an
 uncountable discrete subspace (of cardinality `ℵ₁`) (ZFC). -/

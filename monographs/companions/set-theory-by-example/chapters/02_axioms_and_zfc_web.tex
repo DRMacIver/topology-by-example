@@ -1,0 +1,595 @@
+\chapter{Twenty-Two Set-Theoretic Axioms and the \texorpdfstring{$\ZFC$}{ZFC} Implication Web}
+\label{ch:axioms}
+
+Our study tracks twenty-two set-theoretic axioms across cardinal arithmetic,
+cardinal characteristics of the continuum, forcing axioms, and combinatorial
+principles, supplemented by the large-cardinal hypothesis asserting the
+existence of a supercompact cardinal. Each axiom is formulated in two
+equivalent ways: as a semantic predicate on any transitive model $M$ of $\ZFC$
+(used when proving $\ZFC$ implications and forcing theorems), and as a closed
+first-order sentence $\varphi$ in the language $\{\in, =\}$ proved equivalent
+to that predicate in every transitive model of $\ZFC$ (used for syntactic
+independence and relative consistency; exact formal encodings are listed in
+\cref{app:lean-index}).
+
+The twenty-two axioms divide naturally into four families: \emph{cardinal
+arithmetic} (six axioms), \emph{cardinal characteristics of the continuum}
+(six axioms), \emph{forcing axioms} (four axioms), and \emph{combinatorial
+principles on $\omega_1$ and regular cardinals} (six axioms).
+
+% ============================================================================
+\section{Group A: Cardinal Arithmetic (Six Axioms)}
+\label{sec:group-cardinal}
+% ============================================================================
+
+Cantor's discovery that $\cont = 2^{\aleph_0} = \card{\pow{\omega}} =
+\card{\R}$ is strictly larger than $\aleph_0$ immediately raised the
+\emph{Continuum Problem}: which aleph is $\cont$, and more generally what
+values can the continuum function $\kappa \mapsto 2^\kappa$ take on infinite
+cardinals? In $\ZFC$, the only general constraints on $\kappa \mapsto 2^\kappa$
+at regular cardinals are monotonicity ($\kappa \le \lambda \Rightarrow
+2^\kappa \le 2^\lambda$), Cantor's theorem ($\kappa < 2^\kappa$), and
+K\"onig's cofinality bound ($\cf(2^\kappa) > \kappa$)~\cite{konig-1905,
+easton-1970,jech-2003-set-theory}.
+
+In general topology, cardinal arithmetic controls the size of bases, dense
+subsets, and continuous-function spaces: for example, Jones's
+lemma~\cite{jones-1958-moore-uniform} shows that under the weak continuum
+hypothesis $2^{\aleph_0} < 2^{\aleph_1}$, no separable normal space can contain
+an uncountable closed discrete subspace (ruling out separable normal
+non-metrizable Moore spaces under $2^{\aleph_0} < 2^{\aleph_1}$, whereas
+$2^{\aleph_1} = \cont$ removes that obstruction). Likewise, comparing $\cont$
+and $2^{\cont}$ against the first singular cardinal $\aleph_\omega =
+\sup_{n < \omega} \aleph_n$ governs cardinal bounds in box-product and
+power-space constructions.
+
+\begin{definition}[The six cardinal-arithmetic axioms]
+\label{def:cardinal-axioms}
+In any transitive model $M$ of $\ZFC$, let $\cont = \card{\pow{\omega}^M}$,
+$\omega_1 = \aleph_1^M$, $\omega_2 = \aleph_2^M$, and $\aleph_\omega =
+\sup_{n < \omega} \aleph_n^M$.
+\begin{enumerate}
+  \item \textbf{Axiom~1: Continuum Hypothesis ($\CH$).}
+    $\pow{\omega}$ injects into $\omega_1$; equivalently $\cont = \aleph_1$.
+  \item \textbf{Axiom~2: Continuum equals $\aleph_2$ ($\cont = \aleph_2$).}
+    $\omega_2$ injects into $\pow{\omega}$ and $\pow{\omega}$ injects into
+    $\omega_2$.
+  \item \textbf{Axiom~3: Continuum exceeds $\aleph_2$ ($\aleph_2 < \cont$).}
+    $\pow{\omega}$ does not inject into $\omega_2$; equivalently $\aleph_3 \le
+    \cont$.
+  \item \textbf{Axiom~4: Continuum is at least $\aleph_\omega$ ($\aleph_\omega \le \cont$).}
+    $\aleph_\omega$ injects into $\pow{\omega}$. (By K\"onig's theorem,
+    \cref{thm:konig}, this automatically forces $\aleph_{\omega+1} \le \cont$.)
+  \item \textbf{Axiom~5: Power set of the continuum is at least $\aleph_\omega$
+    ($\aleph_\omega \le 2^{\cont}$).}
+    $\aleph_\omega$ injects into $\pow{\pow{\omega}}$.
+  \item \textbf{Axiom~6: Power of $\aleph_1$ equals the continuum ($2^{\aleph_1} = \cont$).}
+    $\pow{\omega_1}$ injects into $\pow{\omega}$ (the reverse inequality
+    $\cont \le 2^{\aleph_1}$ holds unconditionally in $\ZFC$).
+\end{enumerate}
+\end{definition}
+
+% ============================================================================
+\section{Group B: Cardinal Characteristics of the Continuum (Six Axioms)}
+\label{sec:group-characteristics}
+% ============================================================================
+
+When $\CH$ fails, the interval $[\aleph_1, \cont]$ opens up, and a rich
+spectrum of \emph{cardinal characteristics of the continuum}---measuring the
+least cardinality of a combinatorial family on $\omega$ defeating countable
+diagonalization---can take distinct values~\cite{handbook-set-theoretic-topology,
+blass-2003-combinatorial-cardinal}. In general topology, these invariants
+control sequential compactness of products, Franklin--Rajagopalan spaces,
+$\Psi$-spaces, Fedorchuk's $1977$ small-cardinality Efimov compacta, and
+$\beta\omega \setminus \omega$.
+
+\begin{definition}[Bounding, tower, splitting, pseudo-intersection, and dominating axioms]
+\label{def:characteristic-axioms}
+In any transitive model $M$ of $\ZFC$:
+\begin{enumerate}
+  \item For $f, g \in \omega^\omega$, write $f \le^* g$ if
+    $\{n \in \omega : f(n) > g(n)\}$ is finite. A family $\mathcal{F} \subseteq
+    \omega^\omega$ is \emph{unbounded} if no $g \in \omega^\omega$ satisfies
+    $f \le^* g$ for all $f \in \mathcal{F}$. The \emph{bounding number}
+    $\mathfrak{b}$ is the least cardinality of an unbounded family.
+    \textbf{Axiom~7 ($\mathfrak{b} = \aleph_1$):} there exists an unbounded
+    family $\mathcal{F} \subseteq \omega^\omega$ with $\card{\mathcal{F}} \le
+    \aleph_1$.
+  \item For infinite sets $A, B \subseteq \omega$, write $A \subseteq^* B$ if
+    $A \setminus B$ is finite, and $A \subsetneq^* B$ if $A \subseteq^* B$ and
+    $B \setminus A$ is infinite. A \emph{tower} of ordinal length $\kappa$ is a
+    sequence $(T_\alpha)_{\alpha < \kappa}$ of infinite subsets of $\omega$
+    such that $T_\beta \subsetneq^* T_\alpha$ whenever $\alpha < \beta < \kappa$
+    and there is no infinite \emph{pseudo-intersection} $S \subseteq \omega$
+    satisfying $S \subseteq^* T_\alpha$ for all $\alpha < \kappa$. The
+    \emph{tower number} $\mathfrak{t}$ is the least ordinal length of a tower.
+    \begin{itemize}
+      \item \textbf{Axiom~8 ($\mathfrak{t} = \aleph_1$):} there exists a tower
+        of length $\omega_1$.
+      \item \textbf{Axiom~9 ($\mathfrak{t} = \cont$):} every tower of ordinal
+        length $\kappa$ satisfies $\cont \le \card{\kappa}$ (i.e.\
+        $\pow{\omega}$ injects into $\kappa$).
+    \end{itemize}
+  \item A subset $X \subseteq \omega$ \emph{splits} $Y \subseteq \omega$ if
+    both $Y \cap X$ and $Y \setminus X$ are infinite. A family $\mathcal{S}
+    \subseteq \pow{\omega}$ is \emph{splitting} if every infinite $Y \subseteq
+    \omega$ is split by some $X \in \mathcal{S}$; the \emph{splitting number}
+    $\mathfrak{s}$ is the least cardinality of a splitting family.
+    \textbf{Axiom~10 ($\mathfrak{s} = \aleph_1$):} there exists a splitting
+    family $\mathcal{S} \subseteq \pow{\omega}$ with $\card{\mathcal{S}} \le
+    \aleph_1$.
+  \item A family $\mathcal{F} \subseteq \pow{\omega}$ has the \emph{strong
+    finite intersection property} (\emph{SFIP}) if $\bigcap \mathcal{G}$ is
+    infinite for every finite $\mathcal{G} \subseteq \mathcal{F}$. The
+    \emph{pseudo-intersection number} $\mathfrak{p}$ is the least cardinality
+    of an SFIP family admitting no infinite pseudo-intersection.
+    \textbf{Axiom~11 ($\mathfrak{p} = \cont$):} every SFIP family
+    $\mathcal{F} \subseteq \pow{\omega}$ with $\card{\mathcal{F}} < \cont$
+    admits an infinite pseudo-intersection.
+  \item A family $\mathcal{D} \subseteq \omega^\omega$ is \emph{dominating} if
+    for every $g \in \omega^\omega$ there exists $f \in \mathcal{D}$ with
+    $g \le^* f$; the \emph{dominating number} $\mathfrak{d}$ is the least
+    cardinality of a dominating family.
+    \textbf{Axiom~12 ($\mathfrak{d} = \aleph_1$):} there exists a dominating
+    family $\mathcal{D} \subseteq \omega^\omega$ with $\card{\mathcal{D}} \le
+    \aleph_1$.
+\end{enumerate}
+\end{definition}
+
+In $\ZFC$, one always has $\aleph_1 \le \mathfrak{p} \le \mathfrak{t} \le
+\min(\mathfrak{b}, \mathfrak{s}) \le \max(\mathfrak{b}, \mathfrak{s}) \le
+\mathfrak{d} \le \cont$~\cite{handbook-set-theoretic-topology,
+blass-2003-combinatorial-cardinal} (and by Malliaris and
+Shelah~\cite{malliaris-shelah-2015-cofinality}, $\mathfrak{p} = \mathfrak{t}$).
+Under $\CH$, all of these collapse to $\aleph_1 = \cont$. Full definitions
+extending this quintuple to the reaping and almost disjointness numbers
+$\mathfrak{r}$ and $\mathfrak{a}$, together with self-contained $\ZFC$ proofs
+of every inequality in van~Douwen's diagram, are given in
+\cref{sec:st-cardinals} (\cref{thm:van-douwen,cor:cardinal-collapse}).
+
+% ============================================================================
+\section{Group C: Forcing Axioms (Four Axioms)}
+\label{sec:group-forcing}
+% ============================================================================
+
+Forcing axioms abstract the Rasiowa--Sikorski lemma and open-partition
+dichotomies from countable objects to uncountable ones inside the universe
+itself, ascending in strength from $\sigma$-centred posets to arbitrary ccc
+posets and finally to arbitrary \emph{proper} forcing
+posets~\cite{martin-solovay-1970,solovay-tennenbaum-1971,baumgartner-1984-pfa,
+todorcevic-1989-partition,shelah-1998-proper,kunen-1980-independence-proofs}.
+
+\begin{definition}[Martin's Axiom, Open Coloring Axiom, and Proper Forcing Axiom]
+\label{def:forcing-axioms}
+In any transitive model $M$ of $\ZFC$, a forcing poset $\mathbb{P} = (P, \le,
+\mathbf{1}) \in M$ is \emph{$\sigma$-centred} if there is a function $f : P \to
+\omega$ in $M$ such that every finite subset of each fibre $f^{-1}(n)$ has a
+common lower bound in $\mathbb{P}$ (in particular, every $\sigma$-centred poset
+satisfies the ccc). Properness of a forcing poset is defined in
+\cref{def:proper}.
+\begin{enumerate}
+  \item \textbf{Axiom~13 ($\MA(\sigma\text{-centred})$):} for every
+    $\sigma$-centred forcing poset $\mathbb{P} \in M$ and every family
+    $\mathcal{D} \in M$ of dense subsets of $\mathbb{P}$ with
+    $\card{\mathcal{D}} < \cont$, there exists a filter $H \in M$ on
+    $\mathbb{P}$ meeting every $D \in \mathcal{D}$.
+  \item \textbf{Axiom~14 ($\MA(\aleph_1)$):} for every ccc forcing poset
+    $\mathbb{P} \in M$ with $\card{P} \le \aleph_1$ and every family
+    $\mathcal{D} \in M$ of at most $\aleph_1$ dense subsets of $\mathbb{P}$,
+    there exists a filter $H \in M$ on $\mathbb{P}$ meeting every $D \in
+    \mathcal{D}$.
+  \item \textbf{Axiom~15 (Open Coloring Axiom at $\aleph_1$, $\OCAa$):} for
+    every subspace $X \subseteq \omega^\omega$ in $M$ of cardinality
+    $\card{X} \le \aleph_1$ and every symmetric open subset $K_0 \subseteq
+    X \times X$ (coded by a symmetric set $B \subseteq \omega^{<\omega} \times
+    \omega^{<\omega}$ of basic open rectangles), either there exists an
+    uncountable $H \subseteq X$ in $M$ whose distinct pairs all lie in $K_0$
+    ($K_0$-homogeneous), or $X$ is a countable union of subsets $C_n \in M$
+    ($n < \omega$) containing no pairs from $K_0$
+    ($\sigma$-$K_1$-homogeneous)~\cite{todorcevic-1989-partition}.
+  \item \textbf{Axiom~16 (Proper Forcing Axiom, $\PFA$):} for every proper
+    forcing poset $\mathbb{P} \in M$ and every family $\mathcal{D} \in M$ of at
+    most $\aleph_1$ dense subsets of $\mathbb{P}$, there exists a filter
+    $H \in M$ on $\mathbb{P}$ meeting every $D \in
+    \mathcal{D}$~\cite{baumgartner-1984-pfa,shelah-1998-proper}.
+\end{enumerate}
+\end{definition}
+
+Notice that $\OCAa$ is precisely the fragment of Todor\v{c}evi\'c's $\OCA$
+needed by Nyikos--Soukup--Veli\v{c}kovi\'c's Theorem~1.1 (which applies $\OCA$
+to the $\aleph_1$-sized code space of an increasing $\omega_1$-tower). While
+$\CH$ implies $\MA(\sigma\text{-centred})$ vacuously via Rasiowa--Sikorski,
+$\MA(\aleph_1)$ refutes $\CH$. At the top of Group~C sits $\PFA$, which
+simultaneously implies $\MA(\aleph_1)$, $\OCAa$, and $\neg\NSV$
+(\cref{thm:pfa-consequences}).
+
+% ============================================================================
+\section{Group D: Combinatorial Principles on \texorpdfstring{$\omega_1$}{omega1} and Regular Cardinals (Six Axioms)}
+\label{sec:group-combinatorics}
+% ============================================================================
+
+For any regular uncountable cardinal $\kappa$, a subset $C \subseteq \kappa$ is
+\emph{closed unbounded} (\emph{club}) if it is unbounded in $\kappa$ and
+contains the supremum of every nonempty bounded subset; a subset
+$S \subseteq \kappa$ is \emph{stationary} if it meets every club in $\kappa$.
+Guessing principles, Souslin trees, and ccc or $\sigma$-centred tower posets
+underlie Ostaszewski spaces, Fedorchuk compacta, Souslin continua, small Dowker
+spaces, normal Moore space obstructions, and completely normal $\gamma\N$
+compactifications~\cite{jensen-1972-fine-structure,fleissner-1974-normal-moore,
+watson-1982-locally-compact,todorcevic-1989-partition,
+good-1996-dowker-manifolds,nyikos-soukup-velickovic-1995}.
+
+\begin{definition}[The six combinatorial axioms]
+\label{def:combinatorial-axioms}
+In any transitive model $M$ of $\ZFC$:
+\begin{enumerate}
+  \item \textbf{Axiom~17: Jensen's Diamond ($\Diam$).}
+    There exists a sequence $(D_\alpha)_{\alpha < \omega_1}$ with
+    $D_\alpha \subseteq \alpha$ for each $\alpha < \omega_1$ such that for
+    every $A \subseteq \omega_1$, the set
+    $\{\alpha < \omega_1 : A \cap \alpha = D_\alpha\}$ is stationary in
+    $\omega_1$. (We also use the stronger principle $\Diam^*$, which assigns a
+    countable family $\mathcal{D}_\alpha \subseteq \pow{\alpha}$ to each
+    $\alpha < \omega_1$ so that every $A \subseteq \omega_1$ satisfies
+    $A \cap \alpha \in \mathcal{D}_\alpha$ on a \emph{club} of
+    $\alpha < \omega_1$.)
+  \item \textbf{Axiom~18: Fleissner's Diamond for Stationary Systems ($\DiamStat$).}
+    For a regular uncountable cardinal $\kappa$, a \emph{stationary system} on
+    $\kappa$ is a map $S : \kappa^\kappa \to \pow{\kappa}$ such that $S(f)$ is
+    stationary in $\kappa$ for every $f : \kappa \to \kappa$, and membership
+    $\alpha \in S(f)$ depends only on $f \upharpoonright \alpha$ (if
+    $f \upharpoonright \alpha = g \upharpoonright \alpha$, then
+    $\alpha \in S(f) \iff \alpha \in S(g)$). The principle $\DiamStat$ asserts
+    that for every regular uncountable cardinal $\kappa \in M$ and every
+    stationary system $S$ on $\kappa$, there exists a sequence
+    $(g_\alpha)_{\alpha < \kappa}$ with $g_\alpha : \alpha \to \kappa$ such
+    that for every $f : \kappa \to \kappa$, the set
+    $\{\alpha \in S(f) : f \upharpoonright \alpha = g_\alpha\}$ is stationary
+    in $\kappa$~\cite{fleissner-1974-normal-moore,watson-1982-locally-compact}.
+  \item \textbf{Axiom~19: Existence of a normal binary Souslin tree ($\ST$).}
+    There exists a nonempty tree $T \subseteq 2^{<\omega_1}$ (ordered by
+    inclusion) such that: (i)~every initial segment of a node in $T$ lies in
+    $T$; (ii)~every node $t \in T$ has both one-step extensions
+    $t^\frown 0, t^\frown 1 \in T$; (iii)~for every $t \in T$ and every
+    $\beta < \omega_1$ above $\dom(t)$, $t$ has an extension in $T$ of domain
+    $\beta$ (normality); and (iv)~$T$ has \emph{no uncountable antichain}
+    (equivalently, Souslin's Hypothesis $\SH$ fails~\cite{suslin-1920,
+    handbook-set-theoretic-topology}).
+  \item \textbf{Axiom~20: Good's club-guessing principle ($\clubstar$).}
+    A \emph{ladder} at a nonzero countable limit ordinal $\alpha \in
+    \Lim(\omega_1)$ is a strictly increasing function $L_\alpha : \omega \to
+    \alpha$ whose range is cofinal in $\alpha$. The principle $\clubstar$
+    asserts that there is a ladder system
+    $(L_\alpha)_{\alpha \in \Lim(\omega_1)}$ such that for every uncountable
+    $A \subseteq \omega_1$, there exists a club $C \subseteq \Lim(\omega_1)$
+    with $\ran(L_\alpha) \cap A$ cofinal in $\alpha$ for every $\alpha \in
+    C$~\cite{good-1996-dowker-manifolds}.
+  \item \textbf{Axiom~21: Existence of an NSV ccc tower ($\NSV$).}
+    An \emph{increasing $\omega_1$-tower} is a family
+    $(A_\alpha)_{\alpha < \omega_1}$ of infinite subsets of $\omega$ such that
+    $A_\alpha \subseteq^* A_\beta$ and $A_\beta \setminus A_\alpha$ is infinite
+    whenever $\alpha < \beta < \omega_1$. For each club $C \subseteq \omega_1$,
+    let $P(A, C)$ be the partial order of pairs $(F_0, F_1)$ of finite sets of
+    triples $(\xi, \alpha, k)$ with $\xi < \alpha < \omega_1$,
+    $(\xi, \alpha] \cap C = \emptyset$, and $k < \omega$ whose basic sets
+    $B_A(\xi, \alpha, k) = (A_\alpha \setminus A_\xi) \setminus k$ are pairwise
+    disjoint between $F_0$ and $F_1$, ordered by reverse coordinatewise
+    inclusion (so enlarging the club $C$ restricts the allowed triples and
+    yields a subposet of $P(A, C_0)$ whenever $C_0 \subseteq C$). The principle
+    $\NSV$ asserts that there exists an increasing $\omega_1$-tower $A$ such
+    that $P(A, C)$ satisfies the ccc for \emph{every} club
+    $C \subseteq \omega_1$~\cite{nyikos-soukup-velickovic-1995}.
+  \item \textbf{Axiom~22: Existence of a $\sigma$-centred NSV tower ($\NSVs$).}
+    There exists an increasing $\omega_1$-tower $A$ such that $P(A, C)$ is
+    \emph{$\sigma$-centred} for \emph{every} club $C \subseteq \omega_1$.
+    Clearly $\NSVs \Rightarrow \NSV$, and in models of $\MA(\sigma\text{-centred})$
+    (even alongside a Souslin tree) $\NSVs$ supplies the generic separating
+    sets needed for completely normal $\gamma\N$-compactifications without
+    invoking $\MA(\aleph_1)$.
+\end{enumerate}
+\end{definition}
+
+% ============================================================================
+\section{Large-Cardinal Hypothesis: Supercompact Cardinals}
+\label{sec:group-large-cardinals}
+% ============================================================================
+
+While nineteen of our axioms and $\DiamStat, \NSVs$ are consistent relative to
+$\ZFC$ alone, strong forcing axioms such as $\PFA$ carry substantial
+large-cardinal consistency strength~\cite{baumgartner-1984-pfa,
+shelah-1998-proper,jech-2003-set-theory}. To obtain Baumgartner's model of
+full $\PFA$, we formalise \emph{supercompact cardinals} directly inside an
+arbitrary transitive model $M$ of $\ZFC$ via Solovay--Reinhardt--Kanamori's
+ultrafilter characterization~\cite{solovay-reinhardt-kanamori-1978}.
+
+\begin{definition}[Supercompact cardinal]
+\label{def:supercompact}
+Let $M$ be a transitive model of $\ZFC$ and let $\kappa \in M$ be an
+uncountable cardinal. For any ordinal $\lambda \ge \kappa$ in $M$, let
+\[
+  \Pkl{\kappa}{\lambda} \;=\; \{x \subseteq \lambda : x \in M,\; \card{x}^M < \kappa\}.
+\]
+A nonprincipal ultrafilter $U \in M$ on $\Pkl{\kappa}{\lambda}$ is:
+\begin{itemize}
+  \item \emph{$\kappa$-complete} if for every $\delta < \kappa$ and every
+    sequence $(X_\alpha)_{\alpha < \delta} \in M$ of elements of $U$,
+    $\bigcap_{\alpha < \delta} X_\alpha \in U$;
+  \item \emph{fine} if for every $\alpha < \lambda$, the cone
+    $\{x \in \Pkl{\kappa}{\lambda} : \alpha \in x\}$ belongs to $U$;
+  \item \emph{normal} if every regressive function $f : X \to \lambda$ on a
+    set $X \in U$ (meaning $f(x) \in x$ for all nonempty $x \in X$) is constant
+    on some $Y \in U$.
+\end{itemize}
+The cardinal $\kappa$ is \emph{supercompact} in $M$ if for every ordinal
+$\lambda \ge \kappa$ in $M$, there exists a normal fine $\kappa$-complete
+ultrafilter $U \in M$ on $\Pkl{\kappa}{\lambda}$.
+\end{definition}
+
+The assertion ``there exists a supercompact cardinal'' is also captured by a
+closed first-order sentence in $\{\in, =\}$, proved equivalent in every
+transitive model $M$ to the existence of a supercompact cardinal $\kappa \in M$.
+Every supercompact cardinal is strongly inaccessible (\cref{thm:sc-inaccessible}),
+and every supercompact cardinal carries a Laver diamond function
+(\cref{thm:laver-diamond}).
+
+% ============================================================================
+\section{The Verified \texorpdfstring{$\ZFC$}{ZFC} Implication Web}
+\label{sec:zfc-web}
+% ============================================================================
+
+Before constructing any models, $\ZFC$ itself eliminates the vast majority of
+the $2^{22}$ formal truth assignments. Every arrow in
+\cref{fig:zfc-implications} is proved over an arbitrary transitive model of
+$\ZFC$ (with no forcing needed, except that $\PFA \Rightarrow \OCAa$ uses
+two-step properness inside any countable transitive model).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  ax/.style={
+    draw=linknavy,
+    fill=boxbg,
+    rounded corners=2pt,
+    font=\small,
+    inner sep=4pt,
+    align=center
+  },
+  src/.style={
+    draw=accentteal,
+    fill=boxbg,
+    rounded corners=2pt,
+    font=\small\bfseries,
+    inner sep=4pt,
+    align=center
+  },
+  arr/.style={->, thick, linknavy}
+]
+  % Top source principles
+  \node[src] (GCH)  at (-0.2, 5.4) {$\GCH$ ($L$)};
+  \node[src] (DS)   at (4.6, 5.4)  {$\Diam^*$ ($L$)};
+  \node[src] (PFA)  at (10.4, 5.4) {$\PFA$ (Model~12)};
+
+  % Second tier
+  \node[ax] (CH)    at (1.6, 3.8)  {$\CH$};
+  \node[ax] (D)     at (3.9, 3.8)  {$\Diam$};
+  \node[ax] (Club)  at (6.0, 3.8)  {$\clubstar$};
+  \node[ax] (nPowG) at (-1.5, 3.8) {$\neg(\aleph_\omega \le 2^{\cont})$};
+  \node[ax] (MA)    at (9.0, 3.8)  {$\MA(\aleph_1)$};
+  \node[ax] (OCA)   at (11.7, 3.8) {$\OCAa$};
+
+  % Third tier
+  \node[ax] (B1)    at (-1.3, 2.0) {$\mathfrak{b}=\aleph_1$};
+  \node[ax] (T1)    at (0.7, 2.0)  {$\mathfrak{t}=\aleph_1$};
+  \node[ax] (TC)    at (2.6, 2.0)  {$\mathfrak{t}=\cont$};
+  \node[ax] (ST)    at (4.5, 2.0)  {$\ST$};
+  \node[ax] (nB1)   at (7.6, 2.0)  {$\neg(\mathfrak{b}=\aleph_1)$};
+  \node[ax] (nT1)   at (10.1, 2.0) {$\neg(\mathfrak{t}=\aleph_1)$};
+  \node[ax] (nNSV)  at (12.2, 2.0) {$\neg\NSV$};
+
+  % Bottom tier
+  \node[ax] (nC2)   at (-1.4, 0.3) {$\neg(\cont=\aleph_2)$};
+  \node[ax] (nGt2)  at (1.3, 0.3)  {$\neg(\aleph_2<\cont)$};
+  \node[ax] (nP1)   at (3.9, 0.3)  {$\neg(2^{\aleph_1}=\cont)$};
+  \node[ax] (nST)   at (7.2, 0.3)  {$\neg\ST$};
+  \node[ax] (nClub) at (9.4, 0.3)  {$\neg\clubstar$};
+  \node[ax] (nNSVs) at (12.0, 0.3) {$\neg\NSVs$};
+
+  % Large continuum chain
+  \node[ax] (GeA)   at (7.5, -1.1) {$\aleph_\omega \le \cont$};
+  \node[ax] (Gt2)   at (10.2, -1.1){$\aleph_2 < \cont$};
+  \node[ax] (PowG)  at (10.2, -2.2){$\aleph_\omega \le 2^{\cont}$};
+
+  % Arrows
+  \draw[arr] (GCH) -- (CH);
+  \draw[arr] (GCH) -- (nPowG);
+  \draw[arr] (DS) -- (D);
+  \draw[arr] (DS) -- (Club);
+  \draw[arr] (D) -- (CH);
+  \draw[arr] (D) -- (ST);
+  \draw[arr] (CH) -- (B1);
+  \draw[arr] (CH) -- (T1);
+  \draw[arr] (CH) -- (TC);
+  \draw[arr] (CH.south west) to[out=215,in=115] (nC2.north);
+  \draw[arr] (CH.south) to[out=255,in=105] (nGt2.north);
+  \draw[arr] (CH.south east) to[out=295,in=115] (nP1.north);
+  \draw[arr] (PFA) -- (MA);
+  \draw[arr] (PFA) -- (OCA);
+  \draw[arr] (PFA.east) to[out=350,in=65] (nNSV.north east);
+  \draw[arr] (MA) -- (nB1);
+  \draw[arr] (MA) -- (nT1);
+  \draw[arr] (MA.south west) to[out=230,in=100] (nST.north);
+  \draw[arr] (MA.south) to[out=280,in=100] (nClub.north);
+  \draw[arr] (nNSV) -- (nNSVs);
+  \draw[arr] (GeA) -- (Gt2);
+  \draw[arr] (GeA) -- (PowG);
+\end{tikzpicture}
+\caption{Principal verified $\ZFC$ implications connecting the tracked axioms
+and the model-level principles $\GCH$, $\Diam^*$, and $\PFA$. In addition, we
+verify in every transitive model of $\ZFC$: $\CH \Rightarrow \mathfrak{s} =
+\aleph_1$, $\CH \Rightarrow \mathfrak{d} = \aleph_1$, $\CH \Rightarrow
+\MA(\sigma\text{-centred}) \Rightarrow \mathfrak{p} = \cont \Rightarrow
+\mathfrak{t} = \cont$, $\CH \Rightarrow \neg\MA(\aleph_1)$, $\MA(\aleph_1)
+\land \cont = \aleph_2 \Rightarrow \MA(\sigma\text{-centred})$,
+$\mathfrak{d} = \aleph_1 \Rightarrow \mathfrak{b} = \aleph_1 \land \mathfrak{s}
+= \aleph_1$, $\mathfrak{s} = \aleph_1 \Rightarrow \mathfrak{t} = \aleph_1$,
+$\mathfrak{p} = \cont \land \neg\CH \Rightarrow 2^{\aleph_1} = \cont$,
+$\OCAa \land \MA(\aleph_1) \Rightarrow \neg\NSV$, $\NSVs \Rightarrow \NSV$,
+and $\neg(\mathfrak{t} = \aleph_1) \land \cont \le \aleph_2 \Rightarrow
+\mathfrak{t} = \cont$.}
+\label{fig:zfc-implications}
+\end{figure}
+
+We present four key model-level $\ZFC$ theorems that drive our
+simultaneous-satisfiability profiles; complete combinatorial $\ZFC$ proofs of
+van~Douwen's diagram, the $\Delta$-system lemma, Jensen's theorem, Bell's
+implication, almost-disjoint coding, $\MA(\aleph_1) \Rightarrow \neg\CH \land
+\neg\ST$, $\OCAa \land \MA(\aleph_1) \Rightarrow \neg\NSV$, Ketonen's $P$-point
+theorem, and Luzin sets appear in \cref{ch:combinatorics}.
+
+\begin{theorem}[K\"onig's Theorem for the Continuum~\cite{konig-1905}]
+\label{thm:konig}
+In every transitive model $M$ of $\ZFC$, $\cont \ne \aleph_\omega$: if
+$\aleph_\omega$ injects into $\pow{\omega}$, then $\pow{\omega}$ does not
+inject into $\aleph_\omega$, and consequently $\aleph_{\omega+1} \le \cont$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $\aleph_\omega \hookrightarrow \pow{\omega}$
+and $e : \pow{\omega} \hookrightarrow \aleph_\omega$ both exist in $M$. Fix a
+bijection $\omega \cong \omega \times \omega$, identifying $\pow{\omega}$ with
+$\pow{\omega \times \omega}$, and set
+$A_n = \{X \in \pow{\omega \times \omega} : e(X) \in \aleph_n\}$ for each
+$n < \omega$. Since $\aleph_\omega = \bigcup_{n < \omega} \aleph_n$, we have
+$\pow{\omega \times \omega} = \bigcup_{n < \omega} A_n$. For each $n < \omega$,
+let $\pi_n : \pow{\omega \times \omega} \to \pow{\omega}$ be the $n$-th slice
+map $\pi_n(X) = \{m \in \omega : (n, m) \in X\}$. The image $\pi_n[A_n]$ cannot
+equal all of $\pow{\omega}$: otherwise, using Choice in $M$, $\pow{\omega}$
+would inject into $A_n$ and hence via $e$ into $\aleph_n$, composing with
+$\aleph_{n+1} \subseteq \aleph_\omega \hookrightarrow \pow{\omega}$ to yield an
+injection $\aleph_{n+1} \hookrightarrow \aleph_n$, contradiction. Using Choice
+again, select $B_n \in \pow{\omega} \setminus \pi_n[A_n]$ for every $n < \omega$
+and form $B = \{(n, m) : m \in B_n\} \in \pow{\omega \times \omega}$. By
+construction $\pi_n(B) = B_n \notin \pi_n[A_n]$, so $B \notin A_n$ for every
+$n < \omega$, contradicting $\pow{\omega \times \omega} = \bigcup_{n < \omega}
+A_n$. By cardinal comparability,
+$\neg(\pow{\omega} \hookrightarrow \aleph_\omega)$ yields an injection
+$\aleph_{\omega+1} = (\aleph_\omega)^+ \hookrightarrow \pow{\omega}$.
+\end{proof}
+
+\begin{theorem}[Tower Cofinality and Extraction]
+\label{thm:tower-cofinality}
+In every transitive model $M$ of $\ZFC$:
+\begin{enumerate}
+  \item No tower $(T_\alpha)_{\alpha < \kappa}$ has countable cofinality: there
+    is no cofinal function $c : \omega \to \kappa$ in $M$.
+  \item Every tower of ordinal length $\kappa$ with $\card{\kappa} \le \aleph_1$
+    yields an $\omega_1$-tower.
+  \item Consequently, $\neg(\mathfrak{t} = \aleph_1) \land \cont \le \aleph_2
+    \implies \mathfrak{t} = \cont$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), if $c : \omega \to \kappa$ were cofinal, we recursively pick natural
+numbers $x_0 < x_1 < x_2 < \cdots$ with $x_n \in \bigcap_{j \le n} T_{c(j)}$
+(possible since the finite intersection is almost equal to $T_{\max_{j \le n}
+c(j)}$, which is infinite). Then $S = \{x_n : n < \omega\}$ is an infinite
+pseudo-intersection of $\{T_{c(n)} : n < \omega\}$, and by cofinality of $c$ it
+is a pseudo-intersection of the entire tower, contradiction.
+
+For (2), let $e : \kappa \hookrightarrow \omega_1$ be an injection in $M$.
+Define a strictly increasing sequence $g : \omega_1 \to \kappa$ by transfinite
+recursion inside $M$: at stage $\alpha < \omega_1$, the set
+$R_\alpha = \{g(\beta) : \beta < \alpha\} \cup \{e^{-1}(\eta) : \eta < \alpha\}$
+is a countable subset of $\kappa$; by (1) it cannot be cofinal in $\kappa$, so
+we set $g(\alpha)$ to be the least ordinal in $\kappa$ strictly above every
+element of $R_\alpha$. Then $g$ is strictly increasing and cofinal in $\kappa$,
+so $(T_{g(\alpha)})_{\alpha < \omega_1}$ is an $\omega_1$-tower.
+
+For (3), if $\neg(\mathfrak{t} = \aleph_1)$ and $T$ is any tower of ordinal
+length $\kappa$, then (2) prevents $\card{\kappa} \le \aleph_1$, so
+$\aleph_2 \le \card{\kappa}$; combining with $\cont \le \aleph_2$ gives
+$\cont \le \card{\kappa}$, i.e.\ $\mathfrak{t} = \cont$.
+\end{proof}
+
+\begin{theorem}[Internal Bell--Mathias--Splitting Chain in $\ZFC$]
+\label{thm:bell-splitting}
+In every transitive model $M$ of $\ZFC$:
+\begin{enumerate}
+  \item $\MA(\sigma\text{-centred}) \implies \mathfrak{p} = \cont \implies
+    \mathfrak{t} = \cont$.
+  \item $\MA(\aleph_1) \land \cont = \aleph_2 \implies
+    \MA(\sigma\text{-centred})$.
+  \item $\mathfrak{s} = \aleph_1 \implies \mathfrak{t} = \aleph_1$, and
+    consequently $\MA(\aleph_1) \implies \neg(\mathfrak{s} = \aleph_1)$.
+  \item $\mathfrak{d} = \aleph_1 \implies \mathfrak{b} = \aleph_1 \land
+    \mathfrak{s} = \aleph_1$ (van~Douwen's $\mathfrak{b}, \mathfrak{s} \le
+    \mathfrak{d}$, proved via interval-parity splitting sets),
+    $\mathfrak{p} = \cont \land \neg\CH \implies 2^{\aleph_1} = \cont$ (via
+    Fichtenholz--Kantorovich independent families),
+    $\OCAa \land \MA(\aleph_1) \implies \neg\NSV$ (internal NSV Theorem~1.1),
+    and $\NSVs \implies \NSV$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Part~(1) is proved in full via the Mathias--Bell poset in \cref{thm:ma-sc-to-p}
+and \cref{thm:van-douwen}(1).
+
+For (2), if $\mathbb{P}$ is $\sigma$-centred and $\mathcal{D}$ is a family of
+$< \cont = \aleph_2$ dense sets (so $\card{\mathcal{D}} \le \aleph_1$), a
+downward Skolem closure of size $\le \aleph_1$ inside $\mathbb{P}$ extracts a
+$\sigma$-centred (hence ccc) subposet $\mathbb{P}_0 \subseteq \mathbb{P}$ of
+cardinality $\le \aleph_1$ on which every $D \in \mathcal{D}$ remains dense,
+where $\MA(\aleph_1)$ directly supplies a generic filter.
+
+For (3), the inequality $\mathfrak{t} \le \mathfrak{s}$ is proved in full in
+\cref{thm:van-douwen}(3); combining $\mathfrak{s} = \aleph_1 \Rightarrow
+\mathfrak{t} = \aleph_1$ with $\MA(\aleph_1) \Rightarrow \neg(\mathfrak{t} =
+\aleph_1)$ yields $\MA(\aleph_1) \Rightarrow \neg(\mathfrak{s} = \aleph_1)$.
+
+For (4), $\mathfrak{b}, \mathfrak{s} \le \mathfrak{d}$ is proved in
+\cref{thm:van-douwen}(4)--(5), $\MA(\sigma\text{-centred}) \land \neg\CH
+\Rightarrow 2^{\aleph_1} = \cont$ (and its refinement from $\mathfrak{p} =
+\cont \land \neg\CH$ via Fichtenholz--Kantorovich independent families) in
+\cref{thm:ma-sc-cardinal-arith}, $\OCAa \land \MA(\aleph_1) \Rightarrow
+\neg\NSV$ in \cref{thm:oca-ma-no-nsv}, and $\NSVs \Rightarrow \NSV$ directly
+from \cref{prop:rasiowa-sikorski}(4).
+\end{proof}
+
+\begin{theorem}[Internal Consequences of $\PFA$]
+\label{thm:pfa-consequences}
+In every countable transitive model $M$ of $\ZFC$:
+\begin{enumerate}
+  \item $\PFA \implies \MA(\aleph_1)$ (since every ccc forcing poset is
+    proper, \cref{thm:proper-basic}).
+  \item $\PFA \implies \OCAa$ (via the two-step proper forcing
+    $\Col(\omega_1, \pow{\omega}) * \dot{\mathbb{Q}}_{\OCA}$).
+  \item $\PFA \implies \neg\NSV$ and hence $\PFA \implies \neg\NSVs$ (by
+    combining (1), (2), and internal NSV Theorem~1.1).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Part~(1) is immediate from the fact that every ccc forcing poset is proper
+(\cref{thm:proper-basic}). For Part~(2), let $X \subseteq \omega^\omega$ have
+cardinality at most $\aleph_1$ and let $K_0 \subseteq X \times X$ be symmetric
+and open such that $X$ is not $\sigma$-$K_1$-homogeneous in $M$. First force
+with the $\sigma$-closed L\'evy collapse $\mathbb{P}_0 = \Col(\omega_1,
+\pow{\omega})^M$, which adds no new reals, preserves $\omega_1$, forces $\CH$,
+and preserves the failure of $\sigma$-$K_1$-homogeneity (because closures of
+$K_1$-homogeneous sets remain $K_1$-homogeneous and are coded by subsets of
+$\omega^{<\omega}$, which already belong to $M$). In the intermediate
+extension $M[G_0] \models \CH$, Todor\v{c}evi\'c's ccc forcing
+$\dot{\mathbb{Q}}_{\OCA}$ adds an uncountable $K_0$-homogeneous subset of $X$
+(constructed via an $\in$-chain of countable elementary submodels of
+$H(\theta)$). Because $\mathbb{P}_0$ is $\sigma$-closed (hence proper) and
+$\dot{\mathbb{Q}}_{\OCA}$ is forced to be ccc (hence proper), the two-step
+iteration $\mathbb{P}_0 * \dot{\mathbb{Q}}_{\OCA}$ is proper in $M$
+(\cref{thm:two-step-proper}). Applying $\PFA$ in $M$ to the $\aleph_1$ dense
+sets deciding an uncountable sequence of distinct elements of the generic
+homogeneous set pulls back an uncountable $K_0$-homogeneous subset of $X$
+inside $M$. Part~(3) then follows from $\OCAa \land \MA(\aleph_1) \Rightarrow
+\neg\NSV$ and $\NSVs \Rightarrow \NSV$.
+\end{proof}

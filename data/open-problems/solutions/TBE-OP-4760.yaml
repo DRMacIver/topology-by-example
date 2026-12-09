@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4760
+resolution: proved
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4760.proved
+notes: 'Yes. On the same locally compact Tychonoff space Y ⊆ OnePoint(ω₁_disc) × L as in
+  TBE-OP-4759, {Set.univ} is Scott-open in 𝒪_{Bool}(Y), so {const true} is open in the Bool-Isbell
+  topology on C(Y, Bool). Because Y is the increasing union of open slabs disjoint from clopen
+  fibers, every basic standard-Isbell neighborhood of const true contains a map flipping a clopen
+  fiber to false, so {const true} is not open in the standard Isbell topology. Not claimed as new.'

@@ -25,7 +25,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from study_certificate import canonical_certificate, render_complete_parts
+from study_certificate import canonical_certificate, canonical_theory, render_complete_parts, render_shared_theory
 from study_witness_certificate import (
     render_parts as render_witness_parts,
     render_sharded_parts as render_sharded_witness_parts,
@@ -47,7 +47,7 @@ VERIFICATION_FORMAT = "topology-by-example.study-proof-evidence.v2"
 INTERFACE_NAME = "CurrentInterface.lean"
 COMPILER_OPTIONS = ["--error=warning", "-Dpp.unicode.fun=true", "-DautoImplicit=false",
                     "-DrelaxedAutoImplicit=false", "-DmaxSynthPendingDepth=3",
-                    "-Dweak.linter.mathlibStandardSet=true"]
+                    "-Dweak.linter.mathlibStandardSet=true", "-DElab.async=false"]
 
 
 def render_classification_parts(n, m, k, *, ambient=(), content=None):
@@ -130,26 +130,46 @@ def render_classification(n, m, k, *, ambient=(), content=None):
 
 
 def generate(content, properties, inventory, *, module_prefix="TopologyByExample.Slices.SparseStudy",
-             stable_imports=False, import_plan=None, ambient=()):
+             stable_imports=False, import_plan=None, ambient=(), small_copies=True, shared_theory_module=None):
+    """Render the bundle sources and their manifest.
+
+    ``small_copies`` lets each row existential fall back to a small homeomorphic copy
+    of a carrier outside ``Type``; the manifest records it. Bundles generated before
+    this option existed omit the key and regenerate with ``small_copies=False``.
+    """
     ambient = list(ambient)
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*", module_prefix):
         raise ValueError("module_prefix must be a dotted Lean module name")
     if inventory["properties"] != properties:
         raise ValueError("inventory property order differs from the study")
     data = canonical_certificate(content, properties, ambient=ambient)
+    shared_source = None
+    if shared_theory_module is not None:
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*", shared_theory_module):
+            raise ValueError("shared_theory_module must be a dotted Lean module name")
+        common = canonical_theory(content)
+        count = len(common["clauses"])
+        if (data["variables"] != common["variables"] or
+                data["clauses"][:count] != common["clauses"] or
+                data["origins"][:count] != common["origins"] or
+                any(not o.startswith("ambient:") for o in data["origins"][count:])):
+            raise ValueError("study differs from the shared canonical theory")
+        shared_source = render_shared_theory(content, shared_theory_module)
     nonempty_rows = sum(1 for row in inventory["rows"] if row.get("verified_witnesses"))
     sharded = nonempty_rows >= WITNESS_SHARD_THRESHOLD
     candidate_parts = render_complete_parts(
         content, data, topology=True, minimal_imports=sharded,
         module_visibility=sharded, expose_interface=True,
+        shared_theory=shared_theory_module,
     )
     # The witness renderer adds recipe nodes only after canonical theory extraction.
     if sharded:
         witness_parts_map, witnesses = render_sharded_witness_parts(
-            content, inventory, shard_count=WITNESS_SHARD_COUNT, ambient=ambient
+            content, inventory, shard_count=WITNESS_SHARD_COUNT, ambient=ambient, small_copies=small_copies
         )
     else:
-        witness_parts, witnesses = render_witness_parts(content, inventory, include_rows=True, ambient=ambient)
+        witness_parts, witnesses = render_witness_parts(content, inventory, include_rows=True, ambient=ambient,
+                                                        small_copies=small_copies)
         witness_parts_map = {"AllWitnessRows.lean": witness_parts}
     if not witnesses:
         raise ValueError("classification bundle requires at least one witnessed row")
@@ -199,6 +219,8 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
             imports = imports_from_plan(plan)
         if filename == "CandidateCoverage.lean":
             req = ["TopologyByExample.Prelude", "TopologyByExample.Crosswalk.AssertDecl", "TopologyByExample.Slices.Sparse"]
+            if shared_theory_module:
+                req.append(shared_theory_module)
         elif filename == "WitnessCore.lean":
             req = ["TopologyByExample.Prelude"]
         elif filename.startswith("WitnessShared"):
@@ -248,6 +270,13 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
     }
     if ambient:
         manifest["ambient"] = ambient
+    if shared_source is not None:
+        manifest["shared_theory"] = {
+            "module": shared_theory_module,
+            "source_sha256": hashlib.sha256(shared_source.encode()).hexdigest(),
+        }
+    if small_copies:
+        manifest["small_copies"] = True
     if stable_imports:
         manifest["import_plan"] = {"format": 1, "modules": plans}
     return sources, manifest
@@ -302,12 +331,14 @@ def proof_interface(manifest):
     required = {"format", "status", "module_prefix", "input_sha256", "properties",
                 "candidate_patterns", "witnesses", "candidate_count", "witness_count",
                 "unresolved_candidate_count", "lean", "declarations", "source_sha256"}
-    if set(manifest) not in (required, required | {"import_plan"}):
+    optional = {"import_plan", "ambient", "shared_theory", "small_copies"}
+    if not required <= set(manifest) <= required | optional:
         raise ValueError("unrecognized certificate manifest fields")
-    validate_manifest(manifest, manifest["properties"])
+    validate_manifest(manifest, manifest["properties"], manifest.get("ambient", ()))
     if manifest["status"] != "generated-unchecked":
         raise ValueError("a generated manifest cannot grant verification authority")
-    return {key: manifest[key] for key in sorted(required - {"input_sha256", "status"})}
+    identity = (required | ({"ambient", "shared_theory"} & set(manifest))) - {"input_sha256", "status"}
+    return {key: manifest[key] for key in sorted(identity)}
 
 
 def _sha(path):
@@ -356,6 +387,10 @@ def _lean_path(lean_dir, runner):
 
 def _snapshots(sources, manifest, interface_source, lean_dir, lean_path, runner):
     from study_lean_environment import resolved_snapshot, project_snapshot
+    if shared := manifest.get("shared_theory"):
+        path = lean_dir.joinpath(*shared["module"].split(".")).with_suffix(".lean")
+        if not path.is_file() or _sha(path) != shared["source_sha256"]:
+            raise ValueError("shared study theory source is missing or stale")
     names = bundle_source_names(sources)
     roots = _generated_imports(sources.values(), manifest["module_prefix"], source_names=names)
     current = _generated_imports([interface_source], manifest["module_prefix"], source_names=names)
@@ -660,6 +695,7 @@ def main():
     parser.add_argument("--manifest-output", type=Path, help="Also write/check the generated content-layer manifest at this path")
     parser.add_argument("--module-prefix", default="TopologyByExample.Slices.SparseStudy")
     parser.add_argument("--stable-imports", action="store_true", help="Record an explicit reusable import context")
+    parser.add_argument("--shared-theory-module", help="Reuse an independently generated canonical Boolean theory")
     parser.add_argument("--import-plan", type=Path, help="Reuse an explicit import plan (or the manifest containing it)")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="Check generated source/manifest freshness without compiling")
@@ -670,12 +706,18 @@ def main():
     ambient = list(spec.get("ambient") or ())
     content = load_content(args.content) if args.content else load_content()
     plan = json.loads(args.import_plan.read_text()) if args.import_plan else None
+    small_copies = True
     if plan is not None and "import_plan" in plan:
+        # A recorded manifest also fixes the existence-proof rendering.
+        if plan.get("small_copies", True) is not True:
+            raise ValueError("sparse certificate small_copies must be true when present")
+        small_copies = plan.get("small_copies", False)
         plan = plan["import_plan"]
     sources, manifest = generate(
         content, properties, json.loads(args.inventory.read_text()),
         module_prefix=args.module_prefix, stable_imports=args.stable_imports, import_plan=plan,
-        ambient=ambient,
+        ambient=ambient, small_copies=small_copies,
+        shared_theory_module=args.shared_theory_module,
     )
     if args.manifest_output is not None:
         if args.check or args.verify:

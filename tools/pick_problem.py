@@ -54,7 +54,12 @@ def build_parser() -> argparse.ArgumentParser:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     p.add_argument("--catalogue", type=Path, default=DEFAULT_CATALOGUE_PATH, help="Path to catalogue.json")
-    p.add_argument("--solutions", type=Path, default=DEFAULT_SOLUTIONS_PATH, help="Path to solutions.yaml")
+    p.add_argument(
+        "--solutions",
+        type=Path,
+        default=DEFAULT_SOLUTIONS_PATH,
+        help="Path to solutions directory (data/open-problems/solutions) or legacy solutions.yaml",
+    )
     p.add_argument("--id", dest="problem_id", help="Inspect a specific problem ID (e.g. TBE-OP-0001)")
     p.add_argument("--tier", action="append", help="Filter by tier(s): S, A, B, C (comma-separated or repeatable)")
     p.add_argument("--domain", action="append", help="Filter by domain slug(s) (see --list-domains)")

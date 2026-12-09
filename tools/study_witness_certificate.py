@@ -31,7 +31,9 @@ from topology_by_example.content_lean import (
     _lit, _expr, generated_linter_options, hand_written_modules, needed_hand_written_modules,
 )
 from topology_by_example.conditional_lean import render_logic_pool, render_rules
-from topology_by_example.construction_lean import SharedProof, term_mode_declaration
+from topology_by_example.construction_lean import (
+    TRANSFER_INSTANCE_IMPORT, SharedProof, small_copy_existence, small_copy_fact, term_mode_declaration,
+)
 from topology_by_example.recipe_validation import validate_unconditional_recipe
 
 
@@ -298,12 +300,46 @@ def _realises_args(pattern, names):
     )
 
 
-def render_parts(content, inventory, *, include_rows=False, ambient=()):
+def _exists_row(scratch, properties, ambient, index, pattern, typ, names, amb_names, *,
+                core="", small_copies=False):
+    """Prove that the realised row of carrier ``typ`` is realised by a carrier in ``Type``.
+
+    With ``small_copies`` and checked invariance theorems for every coordinate, the
+    proof falls back to a small homeomorphic copy when ``typ`` lies above ``Type``.
+    Returns the declaration lines and whether that fallback was rendered.
+    """
+    word = sum((bit == "1") << i for i, bit in enumerate(pattern))
+    encoded = f"fun i ↦ ({word} : Nat).testBit i.val"
+    statement = f"theorem existsRow{index} : ∃ X : Type, ∃ t : TopologicalSpace X, "
+    amb_proof = amb_names[0] if len(amb_names) == 1 else "⟨" + ", ".join(amb_names) + "⟩"
+    if ambient:
+        statement += f"@{core}ambient X t ∧ @{core}studyRow X t = ({encoded}) :="
+        direct = f"⟨({typ}), inferInstance, {amb_proof}, realises{index}⟩"
+    else:
+        statement += f"@{core}studyRow X t = ({encoded}) :="
+        direct = f"⟨({typ}), inferInstance, realises{index}⟩"
+    signed = [(pid, bit == "1", name) for pid, bit, name in zip(properties, pattern, names)]
+    signed_amb = [(pid, True, name) for pid, name in zip(ambient, amb_names)]
+    invariants = [scratch.properties[pid].lean_invariant for pid, _, _ in signed + signed_amb]
+    if not (small_copies and all(invariants)):
+        return [statement, "  " + direct], False
+    small = ["(" + small_copy_fact(inv, bit, name) + ")"
+             for inv, (_, bit, name) in zip(invariants, signed + signed_amb)]
+    row_proof = f"{core}mk_realises {word} {_realises_args(pattern, small[:len(properties)])}"
+    if ambient:
+        amb_small = small[len(properties):]
+        amb_term = amb_small[0] if len(amb_small) == 1 else "⟨" + ", ".join(amb_small) + "⟩"
+        row_proof = f"⟨{amb_term}, {row_proof}⟩"
+    return [statement[:-len(" :=")] + " := by", *small_copy_existence(typ, direct, row_proof)], True
+
+
+def render_parts(content, inventory, *, include_rows=False, ambient=(), small_copies=False):
     """Reconstruct witnesses and return source with an explicit structural import block."""
     ambient = tuple(ambient)
     scratch, properties, selected = _select_witnesses(content, inventory, ambient=ambient)
     prover = SharedProof(scratch)
     bodies, witnesses = [], []
+    uses_small_copy = False
     for index, pattern, recipe, _, sid in selected:
         names = [prover.prove(sid, pid) for pid in properties]
         amb_names = [prover.prove(sid, pid) for pid in ambient]
@@ -327,19 +363,12 @@ def render_parts(content, inventory, *, include_rows=False, ambient=()):
                 f"theorem realises{index} : studyRow ({typ}) = ({encoded}) :=",
                 f"  mk_realises {word} {_realises_args(pattern, names)}",
             ]
-            if ambient:
-                amb_proof = amb_names[0] if len(amb_names) == 1 else "⟨" + ", ".join(amb_names) + "⟩"
-                bodies += [
-                    f"theorem existsRow{index} : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = ({encoded}) :=",
-                    f"  ⟨({typ}), inferInstance, {amb_proof}, realises{index}⟩",
-                ]
-            else:
-                bodies += [
-                    f"theorem existsRow{index} : ∃ X : Type, ∃ t : TopologicalSpace X, @studyRow X t = ({encoded}) :=",
-                    f"  ⟨({typ}), inferInstance, realises{index}⟩",
-                ]
+            lines, transported = _exists_row(scratch, properties, ambient, index, pattern, typ, names,
+                                             amb_names, small_copies=small_copies)
+            bodies += lines
+            uses_small_copy |= transported
         witnesses.append(dict(pattern=pattern, recipe=recipe))
-    modules = [*_REQUIRED_IMPORTS, *hand_written_modules()]
+    modules = [*_REQUIRED_IMPORTS, *([TRANSFER_INSTANCE_IMPORT] if uses_small_copy else []), *hand_written_modules()]
     header = """/-!
 Generated proofs of the signed study properties for explicit witness spaces.
 
@@ -384,11 +413,11 @@ def _shard_for_pattern(pattern: str, shard_count: int) -> int:
 SHARED_SHARD_COUNT = 4
 
 
-def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=()):
+def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(), small_copies=False):
     """Reconstruct witnesses across parallel, recipe-clustered shard modules.
 
     ``WitnessCore.lean`` holds the shared study definitions, deduplicated propositional
-    schemas, and theorem templates; ``WitnessSharedNN.lean`` holds base-space facts
+    schemas, and theorem templates; ``WitnessSharedNN.lean`` holds intermediate facts
     shared across multiple witness shards; ``WitnessShardNN.lean`` holds each clustered
     bucket's witness proofs with minimal per-shard imports; ``AllWitnessRows.lean``
     proves the cardinality lower bound while keeping shard imports private.
@@ -403,10 +432,8 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
         _, pattern, _, _, _ = item
         buckets.setdefault(pattern_to_shard[pattern], []).append(item)
 
-    # Identify leaf base-space facts needed by >= 2 shards so each is proved once in WitnessSharedNN.
-    leaf_base_sids = {
-        sid for sid, sp in content.spaces.items() if not sp.args
-    }
+    # Share intermediate facts as well as base-space facts. A compound used by
+    # several witnesses should not have its property derivations rebuilt in each shard.
     fact_shard_count: dict[tuple[str, str], int] = {}
     for shard_idx, items in buckets.items():
         seen_in_shard: set[tuple[str, str]] = set()
@@ -426,8 +453,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
                 for subj, p, _ in d.premises:
                     stack.append((subj, p))
         for key in seen_in_shard:
-            if key[0] in leaf_base_sids:
-                fact_shard_count[key] = fact_shard_count.get(key, 0) + 1
+            fact_shard_count[key] = fact_shard_count.get(key, 0) + 1
 
     shared_facts_by_sid: dict[str, list[str]] = {}
     for (sid, pid), cnt in sorted(fact_shard_count.items()):
@@ -469,7 +495,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
                 if line.startswith("theorem ")
             ]
             shared_body = (
-                f"/-!\nGenerated shared base-space witness facts (shard {s_idx:02d}).\n\n"
+                f"/-!\nGenerated shared intermediate witness facts (shard {s_idx:02d}).\n\n"
                 "The generator was written by Codex (OpenAI's AI model), Gemini (Google's AI model) and\n"
                 "Claude (Anthropic's AI model) working under the direction of David R. MacIver, who reviews it\n"
                 "and is responsible for it.\n"
@@ -504,7 +530,8 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
                     ImportSpec("public import" if m in s_public_mods else "import", m)
                     for m in dict.fromkeys(s_mods)
                 ),
-                scoped_heartbeats(shared_body, skip_term_theorems=True),
+                scoped_heartbeats("\n".join(line.rstrip() for line in shared_body.splitlines()) + "\n",
+                                  skip_term_theorems=True),
             )
 
     shard_parts: dict[str, SourceParts] = {}
@@ -515,6 +542,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
         for key, (_, qual_name) in shared_fact_refs.items():
             prover.done[key] = qual_name
         shard_bodies = []
+        uses_small_copy = False
         extra_space_mods: set[str] = set()
         for index, pattern, recipe, expression, sid in buckets[shard_idx]:
             witness_shard[index] = shard_idx
@@ -536,17 +564,10 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
                 f"theorem realises{index} : Core.studyRow ({typ}) = ({encoded}) :=",
                 f"  Core.mk_realises {word} {_realises_args(pattern, names)}",
             ]
-            if ambient:
-                amb_proof = amb_names[0] if len(amb_names) == 1 else "⟨" + ", ".join(amb_names) + "⟩"
-                shard_bodies += [
-                    f"theorem existsRow{index} : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = ({encoded}) :=",
-                    f"  ⟨({typ}), inferInstance, {amb_proof}, realises{index}⟩",
-                ]
-            else:
-                shard_bodies += [
-                    f"theorem existsRow{index} : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = ({encoded}) :=",
-                    f"  ⟨({typ}), inferInstance, realises{index}⟩",
-                ]
+            lines, transported = _exists_row(scratch, properties, ambient, index, pattern, typ, names,
+                                             amb_names, core="Core.", small_copies=small_copies)
+            shard_bodies += lines
+            uses_small_copy |= transported
         shared_rules.update(prover.rules)
         shard_ns = f"Shard{shard_idx:02d}"
         # Factor repeated compound carrier types inside private intermediate facts so Lean
@@ -610,15 +631,17 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
         ]
         shard_mods = [
             "TopologyByExample.Prelude",
+            *([TRANSFER_INSTANCE_IMPORT] if uses_small_copy else []),
             "WitnessCore",
             *used_shared_mods,
             *needed_hand_written_modules(shard_body, extra_modules=extra_space_mods),
         ]
+        shard_sig_lines = [line for line in shard_bodies if line.startswith("theorem ")]
         shard_public_mods = {
             "TopologyByExample.Prelude",
             "WitnessCore",
             *needed_hand_written_modules(
-                "\n".join(shard_bodies), extra_modules=extra_space_mods, include_core_instances=False,
+                "\n".join(shard_sig_lines), extra_modules=extra_space_mods, include_core_instances=False,
             ),
         }
         shard_parts[f"Witness{shard_ns}.lean"] = SourceParts(
@@ -718,12 +741,12 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
     return parts_by_name, witnesses
 
 
-def render(content, inventory, *, include_rows=False, imports=None):
+def render(content, inventory, *, include_rows=False, imports=None, small_copies=False):
     """Render validated witnesses, optionally using an explicit import context.
 
     The imports select elaboration context only; they carry no proof authority.
     """
-    parts, witnesses = render_parts(content, inventory, include_rows=include_rows)
+    parts, witnesses = render_parts(content, inventory, include_rows=include_rows, small_copies=small_copies)
     selected = parts.imports if imports is None else require_modules(imports, _REQUIRED_IMPORTS)
     return parts.render(selected), witnesses
 

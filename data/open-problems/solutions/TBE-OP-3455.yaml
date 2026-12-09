@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3455
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3455.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/60
+notes: 'Yes: every first-countable monotonically compact LOTS is metrizable (Bennett-Lutzer, Open Problems
+  in Topology II, Ch. 1, Question 10(c)). G. Gruenhage proved this for all monotonically compact LOTS
+  (Questions Answers Gen. Topology 26 (2008) 121-130, Theorem 4.1) and then for all monotonically compact
+  Hausdorff spaces (Questions Answers Gen. Topology 27 (2009) 57-59, Theorem 0.1). The Lean proof establishes
+  the Hausdorff version and uses neither the order nor first countability. Starting from Gruenhage''s
+  2009 finite-refinement observation, it uses the infinite Ramsey theorem for pairs (proved in the file)
+  and Urysohn functions to find countably many continuous real functions separating points, so the space
+  embeds in a countable power of ℝ; this replaces the published route through property K and partition
+  relations on ω₁. Question 10(c) (p. 5), Gruenhage''s 2008 Theorem 4.1 and his 2009 Theorem 0.1 with
+  its proof (whose Claim 2 is the finite-refinement observation) were read directly, the papers in the
+  author''s manuscript versions. Not claimed as new.'

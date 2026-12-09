@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4413
+resolution: disproved
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4413.disproved
+date: 2026-12-09
+notes: >
+  Disproves ArhangelskiiTkachenkoGroups2.InverseOfBoundedSetParatopologicalGroupBounded
+  (Arhangel'skii–Tkachenko, Topological Groups and Related Structures, 2008, Open Problem 6.10.2,
+  p. 406) using the Sorgenfrey line ℝₗ under addition. The set B = {0} ∪ {1 / (n + 1) | n : ℕ}
+  is compact (hence functionally bounded) in ℝₗ, whereas -B = {0} ∪ {-1 / (n + 1) | n : ℕ} is
+  unbounded, witnessed by the locally constant continuous function f : ℝₗ → ℝ taking value n on
+  [-1 / (n + 1), -1 / (n + 2)) and 0 outside [-1, 0).

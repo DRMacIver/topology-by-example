@@ -1,0 +1,22 @@
+problem_id: TBE-OP-0810
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0810.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/98
+notes: 'No: not every complete lattice is C_sigma-determined (D. Zhao, Directed complete posets determined
+  by Scott closed set lattices and related work, Questions Answers Gen. Topology 40 (2022), 91-106, Problem
+  5). This is Theorem 6.11 of Y. Chen and X. He, C_sigma-unique dcpos: intrinsic characterizations and
+  counterexamples, arXiv:2609.40191 (preprint; C_sigma-unique there means C_sigma-determined). The Lean
+  proof follows their counterexample: over the lattice of lower sets of the Rado order, the complete lattice
+  F of finite-support profiles with a new bottom has the same lattice of Scott-closed sets as a sub-dcpo
+  built from marker profiles and private rows, which has no top, so the two are not order-isomorphic.
+  Departures: rows keyed by pairs instead of triples, cofinal classes of directed sets in place of increasing
+  sequences, the sub-dcpo defined inductively rather than in stages, and countability of the coordinate
+  lattice proved directly rather than from the well-quasi-order property. Only the complete-lattice structure
+  of F is used; that F is a frame with sober Scott space (needed for Zhao''s Problem 6) is not formalized.
+  The arXiv version (v1) of Chen and He and Zhao''s problem article were read directly. Not claimed as
+  new.'

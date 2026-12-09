@@ -1,0 +1,22 @@
+problem_id: TBE-OP-0780
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0780.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/75
+notes: 'Yes: every compact Hausdorff homogeneous space of countable tightness is p-sequential for some
+  free ultrafilter p on the natural numbers (Comfort''s Question 1A.13(b), Open Problems in Topology (1990),
+  p. 320; Question 3.13 of S. Garcia-Ferreira, Comment. Math. Univ. Carolin. 32 (1991) 161-171). This
+  combines two published results: Garcia-Ferreira''s Theorem 3.12 (a space of countable tightness with
+  at most 𝔠 points is FU(p), hence p-sequential, for some free p) and R. de la Vega''s theorem, Topology
+  Appl. 153 (2006), that such spaces have at most 𝔠 points (TBE-OP-0080). The implication is recorded
+  in both sources of the question: Comfort''s remark after 1A.13 on p. 320 and Garcia-Ferreira''s remark
+  before Question 3.13 (pp. 170-171) say that Arhangel''skii''s conjectured bound would give an affirmative
+  answer. No source we found states that the question is thereby settled. The Lean proof of Theorem 3.12
+  at the countable case proves the needed common Rudin-Keisler upper bound for at most 𝔠 ultrafilters
+  on the natural numbers (Comfort-Negrepontis) with its own finite-pattern argument. Open Problems in
+  Topology p. 320, Garcia-Ferreira pp. 161-162 and 169-171, and de la Vega''s arXiv preprint were read
+  directly; Comfort-Negrepontis was not read. Not claimed as new.'

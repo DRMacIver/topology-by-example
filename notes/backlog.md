@@ -147,15 +147,15 @@ none is planned.
   revisit.
 - **Tooling at scale**: `notes/grid-completion/plan.md` §4(e) lists what may not scale as the grid grows (the
   `frontier` enumeration, the single generated `ContentCheck.lean`, which could be split per space or batch).
-- **Contributions by others**: the eventual aim is an open resource to which others add spaces, properties and
-  theorems or settle open problems; contributions are not invited yet. Design every change so that such an addition
-  is self-contained and checkable; the open problems and any open cells are the natural entry points.
+- **Contributions by others**: the project welcomes external contributions — spaces, properties,
+  theorems, tooling improvements and settled open problems — under licences compatible with `LICENSING.md`.
+  Keep additions self-contained and checkable; the open problems and any open cells are natural entry points.
 
 ## 7. Decisions only the owner makes
 
 - Contested definitions (routine ones are made by the agent and reported).
 - Any upstream contribution (Mathlib, π-Base), and when to talk to those communities.
-- When to invite contributions, and the contributions policy.
+- Changes to the contributions or licensing policy.
 - Rows whose independence has no clean consistency result in the literature, when one arises.
 - Any change to the Mathlib pin, and any change to how `main` is protected (pull requests are required since 2026-12-04).
 

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4779
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4779.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/121
+notes: 'The question is Question 6.12 of the survey ''Dimension theory and Alexandroff topological spaces''
+  by D. N. Georgiou, Y. Hattori, A. C. Megaritis and F. Sereti (Questions and Answers in General Topology
+  42 (2024)), which was read; it is posed there for arbitrary Alexandroff T0-spaces, finite ones included.
+  Answered yes by a finite example: the same broom has ind = m and dim_q = n. The answer follows quickly
+  from facts recorded in the survey (ind is the height of the specialization order; dim_q is the supremum
+  of the covering dimensions of the open dense subspaces). No published source recording this answer was
+  found. The construction and proof are the agents'' own, not checked by a human. It may well be known
+  or folklore. Not claimed as new.'

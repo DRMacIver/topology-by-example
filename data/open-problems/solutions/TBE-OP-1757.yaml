@@ -1,0 +1,23 @@
+problem_id: TBE-OP-1757
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1757.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/118
+notes: 'Yes: if X ⊆ [0, 1] is null-additive in ℝ, then the set of all binary expansions of points of X
+  (both expansions of each dyadic rational) is null-additive in the Cantor group ({0, 1}^ℕ, xor) (Tsaban''s
+  Problem 12.6, null-additive part, in Open Problems in Topology II). This is Corollary 5.2 of O. Zindulka,
+  Null-additive sets and packing measures (preprint, arXiv:2610.05283), deduced there from his Theorem
+  5.1 (null-additive subsets of 2^ω and of ℝ are exactly the sets of strict measure zero) and the fact
+  that the preimage of a set of diameter δ under the binary-expansion map is covered by three sets of
+  diameter at most δ. The Lean proof does not formalize Zindulka''s argument: it reuses the box-counting
+  property (IsBoxNull) of the TBE-OP-1003 formalization, by which every null-additive set of reals is
+  box-null; transfers box-nullness to the set of binary expansions by the counting step of Zindulka''s
+  Corollary 5.2 (a ball of radius 2^-L meets at most three classes of expansions modulo their first L
+  digits), with details of the agents'' own; and shows that box-null subsets of the Cantor space are null-additive
+  by a direct Borel-Cantelli argument of the agents'' own, in place of Zindulka''s route through packing
+  and Hausdorff measures. Theorem 5.1 and Corollary 5.2 of Zindulka''s preprint, with their proofs, and
+  Tsaban''s survey (arXiv version, Problem 12.6) were read directly. Not claimed as new.'

@@ -1,0 +1,23 @@
+problem_id: TBE-OP-0235
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0235.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/122
+notes: 'Yes, in ZFC: the free abelian group on continuum many generators admits a Hausdorff countably
+  compact group topology (Tkachenko''s question; Comfort, Open Problems in Topology, Question 3C.1). This
+  is the main theorem of J. T. Fraga and V. de O. Rodrigues, "The Wallace problem and countably compact
+  torsion-free Abelian groups in ZFC", arXiv:2608.17317 (2026), an unrefereed preprint: every torsion-free
+  abelian group of cardinality continuum admits a Hausdorff countably compact group topology in which
+  every convergent sequence is eventually constant; the preprint states that taking the free abelian group
+  of rank continuum resolves Tkachenko''s problem. The Lean construction is a port of the authors'' Apache-2.0
+  Lean companion (github.com/vo-rodrigues/wallace-problem-zfc-paper, commit 23756864; see LICENSING.md),
+  which the authors state was generated with assistance from OpenAI Codex under their direction; the port
+  to this repository''s Lean and Mathlib was made by Claude and changes no statement beyond the form changes
+  listed in each file. The preprint was read directly (its LaTeX sources). The catalogue statement quantifies
+  over every group free (by the universal property) on a family indexed by the reals; the topology is
+  pulled back along an isomorphism with the free abelian group on the initial ordinal of the continuum,
+  a step written by the agents. Not claimed as new.'

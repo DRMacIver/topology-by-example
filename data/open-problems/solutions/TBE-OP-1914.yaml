@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1914
+resolution: proved
+date: '2026-12-09'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1914.proved
+notes: 'Yes. Let U be an open neighborhood of 1 in G whose closure is Dieudonné complete with
+  compatible complete uniformity u₀, and choose a symmetric open neighborhood V of 1 with V⁴ ⊆ U.
+  Every fine-uniformity Cauchy filter ℱ on G is right-uniformity Cauchy, so some right translate 𝒢
+  of ℱ contains closure V. Using a uniformly continuous bump function χ equal to 1 on closure V
+  and 0 outside V³, every bounded u₀-uniformly continuous pseudometric ρ on closure U is dominated
+  on closure V by the continuous pseudometric ρ̃(x, y) = sup_{z ∈ closure V} |χ(x)ρ(x, z) -
+  χ(y)ρ(y, z)| on G; hence 𝒢|_{closure U} is u₀-Cauchy and converges in closure U, so ℱ converges
+  in G. Not claimed as new.'

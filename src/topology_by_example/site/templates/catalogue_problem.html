@@ -57,7 +57,7 @@
   <p>{{ hist.origin_summary|notation }}</p>
   <p>{{ hist.significance|notation }}</p>
   {% if hist.status_notes %}
-  <p class="op-status-notes"><strong>Status notes:</strong> {{ hist.status_notes|notation }}</p>
+  <p class="op-status-notes"><strong>{{ "Pre-resolution catalogue note:" if p.is_solved else "Status notes:" }}</strong> {{ hist.status_notes|notation }}</p>
   {% endif %}
   {% if p.type_slug == "consistency" %}
   <p class="op-forcing-note"><strong>Forcing policy:</strong> Because this is a consistency or independence problem, a non-ZFC resolution should be accompanied by a formalized forcing notion establishing consistency (extending <code>lean/Textbooks/Halbeisen</code>).</p>

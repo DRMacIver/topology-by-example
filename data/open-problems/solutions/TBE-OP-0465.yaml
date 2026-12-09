@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0465
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0465.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/126
+notes: 'Smirnov''s question is answered by V. G. Pestov, "A topological transformation group without non-trivial
+  equivariant compactifications", Adv. Math. 311 (2017), arXiv:1601.03084 (full text read), who constructs
+  a separable metrizable group acting continuously on the space of rationals so that the only equivariant
+  compactification is a singleton. The Lean proof formalizes a variant of Pestov''s construction rather
+  than the construction itself: all stages are built at once as one inductive type of iterated double
+  fans (on all ordered pairs of points), the rational intervals are replaced by integer-indexed chains,
+  the acting group consists of lifted integer shifts of these chains with the topology of pointwise convergence,
+  and the metric is a tree ultrametric instead of a path metric. The collapse argument follows Megrelishvili''s
+  fan argument as presented by Pestov; the continuity proofs for this variant are the agents'' own, not
+  taken from the paper. Not claimed as new.'

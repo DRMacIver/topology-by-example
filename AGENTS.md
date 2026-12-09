@@ -56,9 +56,12 @@ derived from them (`docs/agents/design.md`).
 - **Upstream contributions** (Mathlib, π-Base) are made by the owner only, never by an agent, and none is planned
   (rules under "AI authorship"). Do not present results as awaiting submission or compile upstream candidate lists;
   note a gap in the repository and leave it.
-- **Contributions are not invited yet.** Public text (README, the site's About page) says the project is a work in
-  progress whose contributions policy is undecided, and does not invite pull requests or promise responses; design changes so that a later contributor's addition (a space, a
-  property, a theorem, a settled open problem) is a self-contained, checkable change.
+- **Contributions.** Contributions are welcome — bug fixes, tooling improvements, spaces, properties,
+  theorems, prose, and open-problem resolutions (see `data/open-problems/solutions/README.md` for
+  self-contained solution submissions) — under licences compatible with `LICENSING.md` (Apache-2.0
+  for code, CC BY 4.0 for prose, Apache-2.0 or CC BY 4.0 for structured data) with honest AI
+  disclosure where applicable. Design changes so that any addition (a space, a property, a theorem,
+  a settled open problem) is a self-contained, checkable change.
 - **Never commit** anything under `work/` or `references/` (both gitignored), secrets, or the local file names of
   the reference copies.
 
@@ -85,18 +88,28 @@ responsible for it. The initial work through grid-completion batch 3 was written
 Codex (OpenAI's AI model) began contributing on 2026-11-30. The project does not hide that it is AI-authored: it follows Mathlib's
 conventions for disclosure and is transparent wherever a convention is unclear.
 
-- **Lean file headers** follow Mathlib's observed practice. `Authors:` names the responsible human only
-  (`Authors: David R. MacIver`). Do not add any AI system or its vendor to `Authors:` or `Copyright`, and do not
-  "fix" existing headers to include one. The AI disclosure goes in the module docstring, as a final paragraph
-  naming **the AI system that actually wrote the file**: "This file was written by <system> (<vendor>'s AI model)
-  working under the direction of David R. MacIver, who reviews it and is responsible for it." Existing files keep
-  their disclosure; a file substantially rewritten by another system names both. Library-root import files
-  (`lean/TopologyByExample.lean`), like `Mathlib.lean`, have no header. The generators write the same header into
-  the generated Lean files, whose docstrings say instead that the generator was written by Claude under his
-  direction. A file adapted from someone else's code keeps the original copyright and authors in its header as
-  well (the Sorgenfrey files, adapted from Mathlib; see `LICENSING.md`). Notes and briefs under `notes/` end with
-  the same kind of disclosure paragraph. The Lean stub that `tools/new_space.py` writes names Claude: an agent of
-  another system corrects that paragraph in the files it writes.
+- **Lean file headers** follow Mathlib's observed practice. `Authors:` and `Copyright` name the responsible
+  human contributor only — **not** any AI system or its vendor — and must accurately credit whoever actually
+  directed the work:
+  - For sessions directed by the repository owner: `Copyright (c) 2026 David R. MacIver. All rights reserved.`
+    and `Authors: David R. MacIver`, with the module docstring ending: `"This file was written by <system>
+    (<vendor>'s AI model) working under the direction of David R. MacIver, who reviews it and is responsible
+    for it."`
+  - For external contributors (including open-problem solution PRs): use **the contributor's own name** in
+    `Copyright (c) 2026 <Contributor Name>. All rights reserved.` and `Authors: <Contributor Name>` (never
+    attribute external work to `David R. MacIver`), and end the module docstring with an honest AI disclosure
+    naming the AI system and the human who directed it (e.g., `"This file was written by <system> (<vendor>'s
+    AI model) working under the direction of <Contributor Name>."` — do not claim review that has not
+    happened).
+  Do not add any AI system or its vendor to `Authors:` or `Copyright`, and do not "fix" existing headers to
+  include one. Existing files keep their disclosure; a file substantially rewritten by another system names
+  both. Library-root import files (`lean/TopologyByExample.lean`), like `Mathlib.lean`, have no header. The
+  generators write the owner's header into the generated Lean files, whose docstrings say instead that the
+  generator was written by Claude under his direction. A file adapted from someone else's code keeps the
+  original copyright and authors in its header as well (the Sorgenfrey files, adapted from Mathlib; see
+  `LICENSING.md`). Notes and briefs under `notes/` end with the same kind of disclosure paragraph. The Lean
+  stub that `tools/new_space.py` writes names Claude and David R. MacIver: agents working under another model
+  or contributor must correct that header and disclosure in the files they write.
 - **Upstream contributions** are submitted by the owner, never by an agent. None is planned at
   present (the owner wants to talk to the Lean community first); the rules below say how one
   would be made.
@@ -108,14 +121,19 @@ conventions for disclosure and is transparent wherever a convention is unclear.
     first.
   - **pi-Base:** unedited AI output is closed without review. A human who understands the
     change must vouch for it (see `data/sources/pi-base/README.md`).
-- **Open-problems leaderboard credit (`data/open-problems/solutions.yaml`)**: whenever normal work in this
-  repository (e.g. completing monographs, constructing spaces, or proving theorems) resolves an open problem listed
-  in `notes/open-problems-survey/catalogue.json`, record a verified resolution entry in
-  `data/open-problems/solutions.yaml` just like any external contributor: credit `David R. MacIver`
-  (`github: DRMacIver`), disclose the `agent` and `model` that produced the proof, point `lean_declaration` at the
-  Lean theorem proving `P` or `¬ P` (plus `forcing_declaration` for non-ZFC consistency/independence proofs), and
-  use `resolution: literature_resolution` when formalizing a known published proof rather than a new discovery.
-  Apply this going forward only; do not retroactively backfill earlier in-house monograph work.
+- **Open-problems leaderboard credit (`data/open-problems/solutions/<PROBLEM-ID>.yaml`)**: whenever work in
+  this repository (external contributor PRs, or in-house monographs/constructions/theorems) resolves an open
+  problem listed in `notes/open-problems-survey/catalogue.json`, add a per-problem YAML file
+  `data/open-problems/solutions/<PROBLEM-ID>.yaml` (see `data/open-problems/solutions/README.md`). Put the Lean
+  proof under `lean/TopologyByExample/OpenProblems/Solutions/` — do **not** edit `lean/TopologyByExample.lean`
+  or `lean/TopologyByExample/OpenProblems/Solutions.lean`, as `lean/lakefile.toml` builds all modules under
+  `OpenProblems/Solutions/` automatically via `globs`, keeping concurrent PRs conflict-free. Credit the human
+  operator (`David R. MacIver` / `github: DRMacIver` for owner-directed sessions, or the external contributor's
+  own name/handle), disclose `agent` and `model`, point `lean_declaration` at the Lean theorem proving `P` or
+  `¬ P` (plus `forcing_declaration` for non-ZFC consistency/independence proofs), and use
+  `resolution: literature_resolution` when formalizing a known published proof rather than a new discovery.
+  For owner-directed work, apply this going forward only; do not retroactively backfill earlier in-house
+  monograph work.
 - Git commits made by an agent carry a `Co-Authored-By` trailer naming that agent, as its tool prescribes.
 
 ## Repository map
@@ -230,8 +248,9 @@ worker's conditions and the hand-back format: [`docs/agents/working-method.md`](
 ## Git
 
 - `main` is protected by a repository ruleset: no one pushes to it directly, admins included. Work lands by
-  pushing a branch, opening a pull request (`gh pr create`) and merging it with `gh pr merge --squash --auto`,
-  which squash-merges once the two Checks jobs ("Python (tests, content, generated Lean up to date)" and
+  pushing a branch, opening a pull request (`gh pr create`) and merging it with `gh pr merge --auto`
+  (using `--merge` to preserve commit ancestry for stacked PRs, or `--squash` / `--rebase`),
+  which merges once the two Checks jobs ("Python (tests, content, generated Lean up to date)" and
   "Lean (lake build --wfail, lake lint)") pass.
 - Commit each coherent unit of work to the working branch as it lands (a checkpoint), without asking, unless the
   session's instructions say otherwise. Commit with explicit paths, or check `git diff --cached --stat` first,
@@ -256,9 +275,11 @@ worker's conditions and the hand-back format: [`docs/agents/working-method.md`](
 See `LICENSING.md`. Code (`lean/`, `src/`, `tests/`, `tools/`) is Apache-2.0; prose (including the bodies of `content/`) is
 CC BY 4.0; our own data (including `content/` front matter) is Apache-2.0 or CC BY 4.0 at the user's option.
 
-- New Lean files get Mathlib's header: `Copyright (c) 2026 David R. MacIver. All rights reserved.` / `Released under
-  Apache 2.0 license as described in the file LICENSE.` / `Authors: David R. MacIver` (human only; the AI
-  disclosure goes in the module docstring, see "AI authorship"). New Python files need no header.
+- New Lean files get Mathlib's Apache-2.0 header: `Copyright (c) 2026 <Contributor Name>. All rights reserved.` /
+  `Released under Apache 2.0 license as described in the file LICENSE.` / `Authors: <Contributor Name>` (human
+  only, crediting the actual contributor — `David R. MacIver` for owner-directed sessions, or the external
+  contributor's own name; the AI disclosure goes in the module docstring, see "AI authorship"). New Python files
+  need no header.
 - Anything derived from pi-Base content (values, names, proof references) stays CC BY 4.0 with attribution per
   `data/sources/pi-base/NOTICE.md`.
 - Code copied or adapted from other projects must be listed in `LICENSING.md` (source, licence, changes made).

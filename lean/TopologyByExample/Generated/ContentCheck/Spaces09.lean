@@ -39,6 +39,7 @@ public import TopologyByExample.Spaces.DiamondScatteredInterval
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DivisorMetacompactness
 public import TopologyByExample.Spaces.DivisorTopology
+public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.ErdosBoundary
 public import TopologyByExample.Spaces.ErdosClosure
@@ -51,6 +52,7 @@ public import TopologyByExample.Spaces.FiniteSupportSequences
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPlank
 public import TopologyByExample.Spaces.Gao
+public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
 public import TopologyByExample.Spaces.KModifiedMiller
 public import TopologyByExample.Spaces.KnasterTychonoffPlankBouquet
@@ -100,6 +102,9 @@ public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -110,6 +115,8 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
@@ -207,6 +214,41 @@ namespace TopologyByExample.Generated.ContentCheck.Spaces09
 
 /-! ## Spaces, families, asserted values, results, and side conditions -/
 
+-- almost-disjoint-noetherian-nat
+noncomputable example : TopologicalSpace TopologyByExample.AlmostDisjointNoetherianNat := inferInstance
+-- almost-disjoint-noetherian-nat: baire = false
+example : ¬(BaireSpace TopologyByExample.AlmostDisjointNoetherianNat) :=
+    TopologyByExample.AlmostDisjointNoetherianNat.not_baireSpace
+-- almost-disjoint-noetherian-nat: c-space = false
+example : ¬(TopologyByExample.CSpace TopologyByExample.AlmostDisjointNoetherianNat) :=
+    TopologyByExample.AlmostDisjointNoetherianNat.not_cSpace
+-- almost-disjoint-noetherian-nat: compact-open-basis = true
+example : PrespectralSpace TopologyByExample.AlmostDisjointNoetherianNat :=
+    inferInstance
+-- almost-disjoint-noetherian-nat: countable = true
+example : Countable TopologyByExample.AlmostDisjointNoetherianNat :=
+    inferInstance
+-- almost-disjoint-noetherian-nat: finite = false
+example : ¬(Finite TopologyByExample.AlmostDisjointNoetherianNat) :=
+    TopologyByExample.AlmostDisjointNoetherianNat.not_finite
+-- almost-disjoint-noetherian-nat: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.AlmostDisjointNoetherianNat) :=
+    TopologyByExample.AlmostDisjointNoetherianNat.not_firstCountableTopology
+-- almost-disjoint-noetherian-nat: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.AlmostDisjointNoetherianNat :=
+    inferInstance
+-- almost-disjoint-noetherian-nat: scott = false
+example : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.AlmostDisjointNoetherianNat) :=
+    TopologyByExample.AlmostDisjointNoetherianNat.not_scottTopologySpace
+-- almost-disjoint-noetherian-nat: t1 = true
+example : T1Space TopologyByExample.AlmostDisjointNoetherianNat :=
+    inferInstance
+-- almost-disjoint-noetherian-nat: well-filtered = false
+example : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.AlmostDisjointNoetherianNat) :=
+    TopologyByExample.AlmostDisjointNoetherianNat.not_wellFilteredSpace
+-- Condition nonempty of almost-disjoint-noetherian-nat
+example : Nonempty TopologyByExample.AlmostDisjointNoetherianNat :=
+    inferInstance
 -- beta-half-line-remainder
 noncomputable example : TopologicalSpace TopologyByExample.BetaHalfLineRemainder.Space := inferInstance
 -- beta-half-line-remainder: compact = true
@@ -520,6 +562,9 @@ example : TopologyByExample.AnticompactSpace TopologyByExample.DivisorTopology :
 -- divisor-topology: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.DivisorTopology) :=
     TopologyByExample.DivisorTopology.not_biconnected
+-- divisor-topology: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.DivisorTopology :=
+    TopologyByExample.DomainTheorySeedValues.divisorTopology_coherentSpace
 -- divisor-topology: completely-normal = false
 example : ¬(CompletelyNormalSpace TopologyByExample.DivisorTopology) :=
     TopologyByExample.DivisorTopology.not_completelyNormalSpace
@@ -529,6 +574,9 @@ example : Countable TopologyByExample.DivisorTopology :=
 -- divisor-topology: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.DivisorTopology) :=
     TopologyByExample.DivisorTopology.not_countablyMetacompactSpace
+-- divisor-topology: d-space = true
+example : TopologyByExample.DSpace TopologyByExample.DivisorTopology :=
+    TopologyByExample.DomainTheorySeedValues.divisorTopology_dSpace
 -- divisor-topology: fully-t4 = false
 example : ¬(TopologyByExample.FullyT4Space TopologyByExample.DivisorTopology) :=
     TopologyByExample.DivisorTopology.not_fullyT4Space
@@ -1195,6 +1243,32 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivi
     TopologyByExample.NyikosBellaChRadial.nontrivial required_pos_ch
 -- omega-one-closed-extension
 noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) := inferInstance
+-- omega-one-succ-scott
+noncomputable example : TopologicalSpace TopologyByExample.OmegaOneSuccScottSpace := inferInstance
+-- omega-one-succ-scott: b-space = true
+example : TopologyByExample.BSpace TopologyByExample.OmegaOneSuccScottSpace :=
+    inferInstance
+-- omega-one-succ-scott: countable = false
+example : ¬(Countable TopologyByExample.OmegaOneSuccScottSpace) :=
+    TopologyByExample.OmegaOneSuccScottSpace.not_countable
+-- omega-one-succ-scott: d-space = true
+example : TopologyByExample.DSpace TopologyByExample.OmegaOneSuccScottSpace :=
+    inferInstance
+-- omega-one-succ-scott: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.OmegaOneSuccScottSpace) :=
+    TopologyByExample.OmegaOneSuccScottSpace.not_firstCountableTopology
+-- omega-one-succ-scott: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.OmegaOneSuccScottSpace :=
+    inferInstance
+-- omega-one-succ-scott: t-d = false
+example : ¬(TopologyByExample.TDSpace TopologyByExample.OmegaOneSuccScottSpace) :=
+    TopologyByExample.OmegaOneSuccScottSpace.not_tdSpace
+-- omega-one-succ-scott: t0 = true
+example : T0Space TopologyByExample.OmegaOneSuccScottSpace :=
+    inferInstance
+-- Condition nonempty of omega-one-succ-scott
+example : Nonempty TopologyByExample.OmegaOneSuccScottSpace :=
+    inferInstance
 -- omega-one-tail-circle-plus-point
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailCirclePlusPoint := inferInstance
 -- omega-one-tail-circle-plus-point: arc-connected = false
@@ -1343,6 +1417,9 @@ noncomputable example : TopologicalSpace (ℕ → ℝ) := inferInstance
 -- real-power: admits-topological-group-structure = true
 example : TopologyByExample.AdmitsTopologicalGroupStructure (ℕ → ℝ) :=
     TopologyByExample.PolishSpaces.realPower_admitsTopologicalGroupStructure
+-- real-power: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup (ℕ → ℝ)) :=
+    TopologyByExample.HomeoGroups.realPower_not_compactOpenHomeoGroup
 -- real-power: contractible = true
 example : ContractibleSpace (ℕ → ℝ) :=
     TopologyByExample.PolishSpaces.realPower_contractible
@@ -1366,6 +1443,44 @@ noncomputable example := @TopologyByExample.RealPower.exists_isEmbedding
 assert_standard_axioms TopologyByExample.RealPower.exists_isEmbedding
 -- Condition nonempty of real-power
 example : Nonempty (ℕ → ℝ) :=
+    inferInstance
+-- right-order-integers
+noncomputable example : TopologicalSpace TopologyByExample.RightOrderIntegers := inferInstance
+-- right-order-integers: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.RightOrderIntegers :=
+    TopologyByExample.RightOrderIntegers.abelian
+-- right-order-integers: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.RightOrderIntegers) :=
+    TopologyByExample.RightOrderIntegers.not_compactOpenHomeoGroup
+-- right-order-integers: compact = false
+example : ¬(CompactSpace TopologyByExample.RightOrderIntegers) :=
+    TopologyByExample.RightOrderIntegers.not_compact
+-- right-order-integers: connected = true
+example : PreconnectedSpace TopologyByExample.RightOrderIntegers :=
+    inferInstance
+-- right-order-integers: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.RightOrderIntegers) :=
+    TopologyByExample.RightOrderIntegers.not_cdh
+-- right-order-integers: countable-homeomorphism-group = true
+example : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.RightOrderIntegers :=
+    TopologyByExample.RightOrderIntegers.countableHomeo
+-- right-order-integers: t0 = true
+example : T0Space TopologyByExample.RightOrderIntegers :=
+    inferInstance
+-- right-order-integers: t1 = false
+example : ¬(T1Space TopologyByExample.RightOrderIntegers) :=
+    TopologyByExample.RightOrderIntegers.not_t1
+-- right-order-integers: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.RightOrderIntegers) :=
+    TopologyByExample.RightOrderIntegers.not_torsion
+-- right-order-integers: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.RightOrderIntegers :=
+    TopologyByExample.RightOrderIntegers.uniquelyHomogeneous
+-- Condition nonempty of right-order-integers
+example : Nonempty TopologyByExample.RightOrderIntegers :=
+    inferInstance
+-- Condition nontrivial of right-order-integers
+example : Nontrivial TopologyByExample.RightOrderIntegers :=
     inferInstance
 -- three-closed-intervals
 noncomputable example : TopologicalSpace ((unitInterval ⊕ unitInterval) ⊕ unitInterval) := inferInstance

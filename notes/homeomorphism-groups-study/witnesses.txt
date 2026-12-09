@@ -1,0 +1,57 @@
+baire-space
+cantor-set
+circle
+closed-extension(rationals)
+closed-extension(real-line)
+closed-extension(right-order-integers)
+closed-extension(sum(open-rigid-dendrite, discrete-naturals))
+closed-extension(three-open-rigid-dendrites)
+closed-extension(two-open-rigid-dendrites)
+closed-half-plane
+cocountable-reals
+cofinite-naturals
+discrete-naturals
+dyadic-solenoid
+empty-space
+finite-discrete
+four-point-crown
+half-open-interval
+one-point-space
+open-extension(real-line)
+open-extension(right-order-integers)
+open-extension(sum(open-rigid-dendrite, discrete-naturals))
+open-extension(three-rigid-dendrites)
+open-extension(two-rigid-dendrites)
+product(finite-discrete, circle)
+punctured-open-interval
+rationals
+rationals-open-extension
+real-line
+real-line-plus-point
+reciprocal-sequence-and-interval
+right-order-integers
+right-order-naturals
+right-order-reals
+right-order-reverse-naturals
+rigid-real-power
+rigid-square
+sierpinski-cube
+sierpinski-space
+sierpinski-square
+sphere
+sum(finite-discrete, circle)
+sum(finite-discrete, rigid-dendrite)
+sum(one-point-space, circle)
+sum(one-point-space, open-rigid-dendrite)
+sum(one-point-space, rigid-dendrite)
+sum(one-point-space, unit-interval)
+sum(real-line, discrete-naturals)
+sum(rigid-dendrite, discrete-naturals)
+sum(three-point-discrete, rigid-dendrite)
+sum(two-rigid-dendrites, discrete-naturals)
+three-open-rigid-dendrites
+three-point-discrete
+three-rigid-dendrites
+two-open-rigid-dendrites
+two-rigid-dendrites
+unit-interval

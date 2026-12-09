@@ -1,0 +1,74 @@
+\chapter{Overview of the Classification}
+\label{chap:overview}
+
+\section{The Twenty-Three-Property Menu under \texorpdfstring{$\Tzero$}{T0}}
+
+Requiring only the Kolmogorov axiom $\Tzero$ rules out trivial indiscrete degeneracies (in which
+every bijection of an indiscrete block is an autohomeomorphism) while retaining finite posets,
+Alexandroff spaces, spectral and order topologies, cofinite and cocountable spaces, and the full
+spectrum of Hausdorff and metrizable spaces \cite{steen-seebach-2e,engelking}. Within this ambient
+universe, our twenty-three properties fall into four thematic groups:
+
+\begin{enumerate}
+  \item \textbf{Size, algebra, and compact-open topology of $\Homeo(X)$ (6 properties):}
+    rigid ($\mathrm{Rig}$), finite homeomorphism group ($\mathrm{FinH}$), countable homeomorphism
+    group ($\mathrm{CntH}$), abelian homeomorphism group ($\mathrm{AbH}$), torsion homeomorphism
+    group ($\mathrm{TorH}$), and compact-open topological homeomorphism group ($\mathrm{COGrp}$).
+  \item \textbf{Transitivity, orbits, and fixed points (7 properties):}
+    homogeneous ($\mathrm{Hom}$), bihomogeneous ($\mathrm{BiH}$), strongly $2$-homogeneous
+    ($\mathrm{2Hom}$), uniquely homogeneous ($\mathrm{UHom}$), finitely many orbits
+    ($\mathrm{FinO}$), open orbits ($\mathrm{OpO}$), and the homeomorphism fixed-point property
+    ($\mathrm{HFPP}$).
+  \item \textbf{Local homogeneity, dense subsets, and groupability (3 properties):}
+    strongly locally homogeneous ($\mathrm{SLH}$), countable dense homogeneous ($\mathrm{CDH}$),
+    and admits a topological group structure ($\mathrm{Grp}$).
+  \item \textbf{Standard topological context properties (7 properties):}
+    $\Tone$, Hausdorff ($\Ttwo$), compact ($\mathrm{Cmp}$), connected ($\mathrm{C}$), metrizable
+    ($\mathrm{Met}$), discrete ($\mathrm{Disc}$), and finite ($\mathrm{Fin}$).
+\end{enumerate}
+
+The first sixteen properties capture how large, structured, and transitive $\Homeo(X)$ is and
+whether its canonical compact-open topology makes it a topological group. The seven context
+properties anchor these symmetry invariants against the core separation, compactness,
+connectedness, and finiteness landmarks of general topology: they separate finite posets from
+infinite continua, non-Hausdorff order topologies from manifolds, and compact Hausdorff spaces
+(where Arens's theorem forces $\mathrm{COGrp}$) from non-locally-compact Polish spaces such as
+Baire space $\N^{\N}$ and the rationals $\Q$ (where $\mathrm{COGrp}$ fails).
+
+\section{Current Status and Implication Structure}
+
+\input{generated/summary_tables}
+
+Table~\ref{tab:homeo-status} summarises the Version~\MonographVersion\ classification bounds, and
+Table~\ref{tab:homeo-property-coverage} breaks down candidate and verified-witness coverage across
+all twenty-three properties. Every single property is realised both positively (between $4$ and
+$48$ times) and negatively (between $9$ and $53$ times) among the \HomeoZfcCount\ Lean-verified
+$\ZFC$ witnesses. Figure~\ref{fig:homeo-hasse} displays the backbone of unconditional
+one-step implications among the four groups under $\Tzero$.
+
+\input{generated/hasse_diagram}
+
+\section{Structural Strata}
+
+To see where the \HomeoCandCount\ candidate profiles and \HomeoZfcCount\ verified $\ZFC$
+witnesses concentrate, Tables~\ref{tab:homeo-size-strata}, \ref{tab:homeo-trans-strata}, and
+\ref{tab:homeo-sep-strata} partition the classification along three orthogonal axes: group size
+and algebra, transitivity and orbit structure, and ambient separation.
+
+\input{generated/bucket_tables}
+
+Two structural features stand out immediately from these strata:
+\begin{itemize}
+  \item \textbf{The finite-$\Tzero$ and rigid strata are already tightly constrained.} Under
+    $\mathrm{Fin}$, $\Homeo(X)$ is automatically finite, countable, torsion, and a discrete
+    compact-open topological group with finitely many orbits, collapsing the $2^{23}$ ambient space
+    to just $20$ finite $\Tzero$ candidate profiles (of which $8$, or $40.0\%$, are already realised
+    in $\ZFC$). Similarly, $\mathrm{Rig}$ forces $\mathrm{FinH}$, $\mathrm{CntH}$, $\mathrm{AbH}$,
+    $\mathrm{TorH}$, and $\mathrm{COGrp}$, leaving only $34$ rigid candidates across all $\Tzero$
+    spaces ($9$ realised, $26.5\%$).
+  \item \textbf{Most unresolved volume lies in infinite spaces with countably infinite,
+    uncountable abelian/torsion, or non-homogeneous homeomorphism groups.} Specifically, $2{,}078$
+    candidates lie in the countably infinite stratum ($\mathrm{CntH} \land \neg\mathrm{FinH}$) and
+    $1{,}979$ lie in the uncountable abelian-or-torsion stratum, while $1{,}336$ non-metrizable
+    Hausdorff candidates await witnesses beyond the metrizable and non-Hausdorff base atlas.
+\end{itemize}

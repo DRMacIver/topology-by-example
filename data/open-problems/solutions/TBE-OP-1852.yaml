@@ -1,0 +1,24 @@
+problem_id: TBE-OP-1852
+resolution: literature_resolution
+date: '2026-12-08'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1852.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/89
+notes: 'Yes: if P and Q are dcpos whose Scott spaces are well-filtered, the Scott space of P x Q with
+  the coordinatewise order is well-filtered (X. Xu and D. Zhao, Some open problems on well-filtered spaces
+  and sober spaces, Topology Appl. 301 (2021), 107540, Question 4.7). Xu and Zhao state the question for
+  well-filtered dcpos, a poset being well-filtered in their Definition 4.1 when it admits some compatible
+  well-filtered topology; the catalogue statement, like the neighbouring Questions 4.6 and 4.9 and like
+  the resolving preprint, assumes the Scott spaces of P and Q well-filtered. This is the binary case of
+  Theorem 3.5 of Zhengmao He, A study for well-filtered spaces, arXiv:2611.01518 (preprint), which treats
+  arbitrary products. The Lean proof follows his Lemma 3.4: the projections of a closed Rudin set are
+  closed Rudin sets (minimality is taken with respect to the projected sets rather than their upper closures,
+  and the first coordinate is handled through the swap map), and the set contains the product of its projections.
+  The Rudin-set criterion for well-filteredness of X. Xu, C. Shen, X. Xi and D. Zhao (Topology Appl. 282
+  (2020)), quoted by He, was re-proved in both directions by the standard argument; that paper was not
+  consulted. The proof does not use that P and Q are dcpos. Section 3 of the arXiv version (v2) of He''s
+  preprint and Section 4 of the arXiv version of Xu and Zhao''s paper were read directly. Not claimed
+  as new.'
