@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4093.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/64
 notes: 'Yes: S_fin(Γ, Ω) is hereditary for F_σ subsets of sets of reals (Tsaban''s Problem 6.2, S_fin
   part, in Open Problems in Topology II), by Corollary 2.4 of T. Orenshtein and B. Tsaban, "Linear σ-additivity
   and some applications", Trans. Amer. Math. Soc. 363 (2011). The Lean proof, for arbitrary topological
