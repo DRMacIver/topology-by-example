@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3185.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/205
 notes: 'No, as printed: V. V. Tkachuk, "C_p-theory in 2022", Questions and Answers in General Topology
   41 (2023), Problem 42, p. 105, asks whether, for a Tychonoff space X with a unique non-isolated point,
   C_p(X, [0, 1]) is discretely selective if and only if X is not a P-space; the printed statement has
