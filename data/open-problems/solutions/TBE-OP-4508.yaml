@@ -1,0 +1,22 @@
+problem_id: TBE-OP-4508
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4508.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/280
+notes: 'Yes: the set X = (ℚ × ℚ) ⊔ P(P(ℚ × ℚ)) carries an infinite family F of mutually complementary
+  topologies with |F| < |X| admitting no further topology complementary to every member. For each rational
+  s the topology is the Alexandrov topology of a preorder whose classes off the origin lie on the lines
+  of slope s, with the extra points over the origin; distinct members are complementary. Zorn''s lemma
+  extends this family to a maximal one, and a fixed point of the plane gives an injection of the maximal
+  family into the subsets of ℚ × ℚ, so |F| ≤ 2^ℵ₀ < |X|. The source, S. Watson, Problems I wish I could
+  solve, in Open Problems in Topology (1990), Ch. 4, Problem 98, p. 64, read directly, asks the question
+  for arbitrary topologies, with no separation axiom. The topologies used here are Alexandrov topologies,
+  which are not T₁; the T₁ analogue is not addressed. The answer is elementary for the question as printed.
+  The construction was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents
+  and by Lean. No published source recording this answer was found; it may well be known. It has not been
+  checked by a human. Not claimed as new.'
