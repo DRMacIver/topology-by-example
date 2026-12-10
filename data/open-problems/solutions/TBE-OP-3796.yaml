@@ -1,0 +1,27 @@
+problem_id: TBE-OP-3796
+resolution: disproved
+date: '2026-12-10'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3796.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/309
+notes: 'The question is from Arhangel''skii''s survey as collected in Pearl''s ''Problems from Topology
+  Proceedings'' (2003), From §3.3, p. 127, which was read: is the cellularity of every reduced extremally
+  disconnected compact space countable? Here the algebraic weight n(X) is the least size of a family of
+  clopen sets generating all clopen sets under complements and unions, and X is reduced if n(U) = n(X)
+  for every nonempty clopen U. The catalogue statement takes the union of a family of clopen sets to be
+  the closure of its union (the join in the algebra of clopen sets), the reading under which a family
+  of clopen sets can generate exactly the clopen sets of an infinite space. Answered no: the Stone space
+  X of the regular open algebra of D x 2^N, with D discrete of size continuum, is compact, Hausdorff and
+  extremally disconnected; the basic clopen sets of the sets {d} x 2^N are continuum many pairwise disjoint
+  nonempty open sets; and every nonempty clopen subspace has algebraic weight aleph_0, since countably
+  many coordinate sets generate (each cell {d} x [s] is the interior of a countable intersection of generators
+  and their complements, and every clopen set is the closure of the union of the cells inside it) while
+  no finite family does (the algebra is atomless). In algebraic terms X is the Stone space of a complete
+  atomless Boolean algebra that is countably completely generated but not ccc. An earlier AI sweep (OpenAI''s
+  Codex, GPT-6.2 Astra) suggested the Levy collapse algebra as a counterexample; the construction used
+  here is a different one. No published reference recording this answer was found by one bibliographic
+  search. The argument is the agents'' own, built from standard facts about complete Boolean algebras,
+  and has not been checked by a human. It may well be known or folklore. Not claimed as new.'
