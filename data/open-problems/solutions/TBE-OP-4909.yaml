@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4909
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4909.proved
+notes: 'Yes: there is a space whose homeomorphism group is torsion (every homeomorphism has order dividing
+  6) but is not a topological group in the compact-open topology. The space has a rigid chain of non-isolated
+  marker points and above each index a triple of isolated points, plus a further point to which the first
+  points of the triples converge along all indices and the second points along the first coordinate of
+  an index pairing. Homeomorphisms fix the markers and permute each triple. Two families of transpositions
+  within triples converge to the identity along an iterated limit, but their composites do not, so composition
+  is not continuous. The construction and the Lean proof were written by an AI model (OpenAI''s Codex,
+  GPT-6.2 Astra) and checked by Claude agents and by Lean. No published source recording this answer was
+  checked; the argument may well be known or folklore. Not checked by a human. Not claimed as new.'

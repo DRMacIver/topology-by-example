@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4948
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4948.proved
+notes: 'Yes: there is a T₀ (indeed T₁) strongly 2-homogeneous space that is not strongly locally homogeneous.
+  On ℚ × ℚ take the complements of affine lines and of points as a subbasis. Affine automorphisms are
+  homeomorphisms and act transitively on ordered pairs of distinct points. Each line carries the cofinite
+  topology, so every homeomorphism maps lines into lines; a homeomorphism that is the identity outside
+  a neighbourhood of the origin avoiding (1,0) and (2,0) therefore preserves the horizontal axis and cannot
+  move the origin to nearby points of the vertical axis. The example is elementary. The construction and
+  the Lean proof were written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents
+  and by Lean. No published source recording this answer was checked; the argument may well be known or
+  folklore. Not checked by a human. Not claimed as new.'

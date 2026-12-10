@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4941
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4941.proved
+notes: 'Yes: if every orbit of Homeo(X ⊕ Y) is open, then every orbit of Homeo(X) is open. More generally
+  a clopen subspace of a space with open homeomorphism orbits has open orbits: two points of the subspace
+  in one ambient orbit are joined by a homeomorphism of the subspace, built from an ambient homeomorphism
+  by exchanging two disjoint clopen pieces, or, when no clopen set separates the points of that orbit
+  in the subspace, by restricting it to the (then invariant) part of the orbit in the subspace. The argument
+  is elementary; it removes the invariance hypothesis of the library''s sum_openOrbits_reflects_of_inv.
+  The construction and the Lean proof were written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and
+  checked by Claude agents and by Lean. No published source recording this answer was checked; the argument
+  may well be known or folklore. Not checked by a human. Not claimed as new.'
