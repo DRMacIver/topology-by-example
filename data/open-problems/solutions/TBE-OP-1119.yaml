@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1119
+resolution: proved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SorgenfreyQuotient.proved
+notes: >-
+  Arhangel'skii and Tkachenko, Topological Groups and Related Structures,
+  Open Problems 3.3.2 and 3.3.3, p. 161. On the group of finitely supported
+  real sequences, record the ordinary coordinate sum, the individual
+  coordinates with the discrete topology, and the entire set of negative
+  indices as a single discrete label. The induced topology is metrizable.
+  Fixing the finite supports of two summands and their labels locally makes
+  addition continuous. Near a point the sum can only increase, and every
+  sufficiently small positive increase can be made in a fresh coordinate.
+  Hence the sum is an open continuous homomorphism onto the nonmetrizable
+  Hausdorff Sorgenfrey line.
