@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4933
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4933.disproved
+notes: 'No: a countable power of a coherent space need not be coherent. ℕ with the cofinite topology is
+  coherent, since every subset is compact. In its countable power, which is T1, so every set is saturated,
+  the sequence s_n (n at coordinate 0, 1 at coordinate n+1, 0 elsewhere) converges both to the zero sequence
+  p and to the sequence q that is 1 at coordinate 0 and 0 elsewhere; the compact sets {p} ∪ {s_n} and
+  {q} ∪ {s_n} meet in {s_n}, which is not compact. The counterexample was proposed by an AI model (OpenAI''s
+  Codex, GPT-6.2 Astra) asked for help on this problem, and checked by the agents and by Lean. The question
+  comes from the project''s own transfer search; no published source recording this answer was found;
+  not checked by a human. Not claimed as new.'

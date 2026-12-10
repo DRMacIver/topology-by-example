@@ -1,0 +1,21 @@
+problem_id: TBE-OP-4340
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4340.disproved
+notes: 'No, for the question as printed. Borges (Topology Proc. 12 (1987), question on p. 52; Pearl, Problems
+  from Topology Proceedings, 2003, Contributed Problems H15) asks whether a map f : X → X that is (θ,
+  ξ)-expansive for a subgage θ of a uniform space, i.e. p(f x, f y) ≥ p(x, y) whenever p(x, y) < ξ for
+  every p ∈ θ, is also (θ**, ξ)-expansive, with the same ξ, for the gage θ**. Counterexample: the two-point
+  discrete uniform space, θ consisting of the 0-1 metric, ξ = 1/2 and a constant map. The hypothesis concerns
+  only pairs at distance 0, while the uniformly continuous pseudometric equal to 1/4 at distinct points
+  is not preserved. The space is separated and θ is separating, as in Borges''s standing assumptions.
+  The answer is elementary for the question as printed, since θ** is closed under multiplication by positive
+  constants while ξ is fixed. Borges''s paper (Proposition 7, Definition 8 and p. 52) and Pearl''s problem
+  list were read. The example is a smaller variant of one proposed by an AI model (OpenAI''s Codex, GPT-6.2
+  Astra) asked for help on this problem, and was checked by the agents and by Lean. No published source
+  recording this answer was found; not checked by a human. Not claimed as new.'
