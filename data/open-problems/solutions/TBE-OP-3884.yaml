@@ -1,0 +1,22 @@
+problem_id: TBE-OP-3884
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3884.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/267
+notes: 'Answers Problem 50 of V. V. Tkachuk, Sixteen years of C_p-theory, Questions and Answers in General
+  Topology 35 (2017), p. 28 (read), in the affirmative: a Tychonoff space all of whose subspaces are monotonically
+  Sokolov has a countable network. Positive answers to Problems 49 and 50 are reported to appear in F.
+  Casarrubias-Segura and R. Rojas-Hernández, Hereditarily monotonically Sokolov spaces have countable
+  network weight, Topology Appl. 260 (2019), 178–188; that paper was not obtained or read, so the proof
+  here is the agents'' own and may differ from the published one. A space indexed by countable ordinals
+  so that initial segments are closed, tails are countable unions of closed sets and every countable set
+  is exceeded in index is not monotonically Sokolov; a regular space no subspace of which carries such
+  an index is separable; and for a countable dense set D the retraction assigned to the singletons of
+  D is the identity, so its countable external network is a network of the space. The argument was proposed
+  by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean. Not checked by
+  a human. Not claimed as new.'

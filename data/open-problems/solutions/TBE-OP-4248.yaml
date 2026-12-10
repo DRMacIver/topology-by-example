@@ -1,0 +1,21 @@
+problem_id: TBE-OP-4248
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example and proof route proposed by OpenAI
+  Codex (GPT-6.2 Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4248.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/267
+notes: 'Answers in the negative the question ''From §1.4'' on p. 124 of E. Pearl (ed.), Problems from
+  A. V. Arhangel''skii''s Structure and classification of topological spaces and cardinal invariants,
+  Problems from Topology Proceedings, Topology Atlas, 2003 (read): whether every T₁ space Y is the image
+  of a continuous bijection from a regular space X with the same spread. The answer is elementary for
+  the question as printed. A set of cardinality 2^2^2^ℵ₀ with the cofinite topology has spread ℵ₀, while
+  a Hausdorff space all of whose discrete subspaces are countable has at most 2^2^ℵ₀ points. The latter
+  is the countable case of the bound |X| ≤ 2^2^s(X) for Hausdorff spaces due to A. Hajnal and I. Juhász
+  (1967; not read here), proved in Lean by a self-contained closing-off argument. No published source
+  recording this answer was found. The example and the outline of the bound were proposed by an AI model
+  (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean. Not checked by a human; it may
+  well be known. Not claimed as new.'
