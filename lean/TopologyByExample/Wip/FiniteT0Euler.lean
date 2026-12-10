@@ -377,7 +377,7 @@ theorem eulerNumber_subtype {X : Type u} [TopologicalSpace X] [Fintype X] (S : S
 
 /-- One-point removal for the Euler number: for a minimal point `b` of a finite T₀ space,
 `χ(X) = χ(X ∖ {b}) + 1 - χ(U_b ∖ {b})`. -/
-theorem eulerNumber_removal {X : Type u} [TopologicalSpace X] [Finite X] [T0Space X]
+theorem eulerNumber_removal {X : Type u} [TopologicalSpace X] [Finite X]
     [PartialOrder X] [Topology.IsUpperSet X] {b : X} (hb : ∀ x, x ≤ b → x = b) :
     eulerNumber X = eulerNumber ({b}ᶜ : Set X) + 1 - eulerNumber (Ici b ∩ {b}ᶜ : Set X) := by
   classical
