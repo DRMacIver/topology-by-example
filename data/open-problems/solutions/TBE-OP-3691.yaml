@@ -1,0 +1,23 @@
+problem_id: TBE-OP-3691
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3691.proved
+notes: 'Yes. G. Gruenhage and P. Koszmider, "The Arkhangel''skiĭ–Tall problem under Martin''s Axiom",
+  Fund. Math. 149 (1996), 275–285, Main Result: MA(ω₁) implies that every normal, locally compact, metalindelöf
+  space is paracompact, answering Watson''s question. The paper was read in full; the mathematics is theirs.
+  The formalization follows the structure of their proof (an induction on the cardinality of a point-countable
+  open cover by sets with compact closures, with a stationary-set separation property playing the role
+  of collectionwise Hausdorffness), with these departures, all recorded in the Lean docstrings: the point-countable
+  refinement by open σ-compact sets with compact closures, for which the paper cites Gruenhage and Michael
+  (not read), is proved directly by a shrinking argument; the MA(ω₁) colouring lemma uses a poset of finite
+  coloured conditions whose countable chain condition is proved directly, instead of a finite-support
+  product; the ZFC colouring lemma above ω₁ is replaced by a rank argument with ℵ₁ colours; in the stationary
+  case the boundary points are first arranged into a closed discrete set (a construction taken from the
+  library''s proof of Balogh''s theorem), from which disjoint compact neighbourhoods and convergent countable
+  sets are built; and the cardinal induction (filtrations, the singular-cardinal step, clopen partitions)
+  is adapted from the library''s proof of Balogh''s theorem, with collectionwise Hausdorffness replaced
+  by a closure-cover bound derived inside the induction. Not checked by a human. Not claimed as new.'
