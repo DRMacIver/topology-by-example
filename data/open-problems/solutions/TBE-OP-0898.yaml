@@ -1,0 +1,24 @@
+problem_id: TBE-OP-0898
+resolution: proved
+date: '2026-12-10'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code / Codex
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator) / GPT-6.2 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0898.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/332
+notes: 'The question (Dikranjan, He and Peng, Questions and Answers in General Topology 42 (2024)) asks
+  whether the square G x G of every countably compact minimal Hausdorff topological group G is minimal;
+  commutativity is not assumed. Answered yes. The abelian case is a published theorem of Dikranjan and
+  Shakhmatov (Trans. Amer. Math. Soc. 335 (1993)), which was not read; it is quoted in Dikranjan and Uspenskij
+  (arXiv:2112.08488), which was read. No source recording the answer for nonabelian groups was found.
+  Proof: a countably compact group has small invariant neighbourhoods and is totally bounded, so it is
+  a dense topological subgroup of a compact Hausdorff group K (its completion); a dense subgroup of K
+  is minimal exactly when it meets every nontrivial closed normal subgroup of K (the standard criterion
+  going back to Prodanov and Stephenson); a closed normal subgroup of K x K missing both coordinate axes
+  is central, hence compact abelian, and contains a nontrivial closed metrizable subgroup (shown from
+  the separation of points by characters already in the library); on that subgroup countable compactness
+  of G gives sequential closedness, and G x G meets the subgroup. The minimality criterion and the square
+  argument were written by OpenAI''s Codex (GPT-6.2 Astra) as a conditional Lean development; the completion,
+  the metrizable subgroups and the remaining steps were written by Claude. The argument is the agents''
+  own, not checked by a human; it may well be known. Not claimed as new.'
