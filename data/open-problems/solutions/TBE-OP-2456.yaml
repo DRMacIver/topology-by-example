@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2456.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/304
 notes: 'No: the figure eight (the union W of the two coordinate circles in the torus) admits a separately
   continuous Mal''tsev operation, r(x - y + z) with r a retraction of the torus onto W that is continuous
   on every horizontal and every vertical circle, but no jointly continuous one, since that would give

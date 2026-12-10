@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2872.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/304
 notes: 'No, already for Hausdorff groups (Guran''s Problem 10 in Banakh, Choban, Guran and Protasov, Some
   open problems in topological algebra, arXiv:1202.1619, which was read; it states no separation axiom):
   the free group on pairs (e, n), with e an order automorphism of the lexicographic sum of omega_1 copies

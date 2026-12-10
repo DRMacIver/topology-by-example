@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); general proof (TBE-OP-3236) written by
   OpenAI Codex (GPT-6.2 Astra), corollary reduction written by Claude
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1123.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/304
 notes: 'Yes: every compact G_delta subset of a Tychonoff paratopological group is dyadic (Arhangel''skii
   and Tkachenko, Topological Groups and Related Structures, Open Problem 4.1.5, the parenthetical Tychonoff
   case; the printed problem was read). Tychonoff spaces are Hausdorff; the empty set is dyadic by definition.

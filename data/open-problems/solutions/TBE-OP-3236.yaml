@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3236.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/304
 notes: 'Yes: every compact G_delta subset of a Hausdorff paratopological group is a dyadic compactum (the
   dyadic part of Arhangel''skii and Tkachenko, Topological Groups and Related Structures, Open Problem
   10.3.4, Hausdorff case; the printed problem was read). For a nonempty compact G_delta set K, the elements
