@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3037
+resolution: literature_resolution
+date: '2026-12-10'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); main argument (TBE-OP-1778) written by
+  OpenAI Codex (GPT-6.2 Astra), corollary reduction written by Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3037.proved
+notes: 'Yes, in ZFC: R. Hernández-Gutiérrez, M. Hrušák and J. van Mill, Countable dense homogeneity and
+  λ-sets, Fund. Math. 226 (2014), 157-172 (arXiv:1809.06819, read: Theorem 4.1 and Corollaries 4.2-4.3),
+  Corollary 4.3: for every cardinal κ with ω₁ ≤ κ ≤ 𝔟 there is a meagre-in-itself countable dense homogeneous
+  metric space of size κ; the case κ = ω₁ answers the question. This is a corollary of the development
+  for TBE-OP-1778 (TopologyByExample.OpenProblems.Solutions.TbeOp1778.proved): its space, the union of
+  the eventual-equality classes of an ω₁-sequence in Baire space strictly increasing modulo finite, is
+  metrizable and countable dense homogeneous; it is uncountable and a union of ℵ₁ countable classes, so
+  it has cardinality exactly ℵ₁. The Lean proof of the TBE-OP-1778 development was written by an AI model
+  (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean; the cardinality computation
+  and the reduction to this statement were written by Claude. Not checked by a human. Not claimed as new.'
