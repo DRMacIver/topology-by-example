@@ -1,0 +1,22 @@
+problem_id: TBE-OP-3468
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3468.proved
+notes: 'Yes, for every family A of size ℵ₁: the square of the one-point compactification X of Ψ(A) is
+  LΣ(≤ 3) and not LΣ(≤ 2) (`psi_square_degree_three`). For the question as printed the answer is elementary
+  given facts stated in the same chapter: the family points with the point at infinity form a closed copy
+  of the one-point compactification A(ω₁) of a discrete space of size ℵ₁, whose square is stated there
+  to be LΣ(3) (Kubiś, Okunev and Szeptycki); the rest of the square is a countable union of closed copies
+  of X, stated there to be LΣ(2); and the classes LΣ(≤ n) are stated there to be closed under closed subspaces
+  and countable unions. The Lean proof does not use these results: the upper bound is an explicit three-point
+  cover parametrized over the graphs and transposed graphs of countably many functions ω₁ → ω₁, and the
+  lower bound a countable-basis argument. The second part of the printed problem (degree four) is a separate
+  catalogue entry. Source read (Open Problems in Topology II, Ch. 6, Problem 3, p. 48). An almost disjoint
+  family of size ℵ₁ is taken from the construction for TBE-OP-4756. The argument and the Lean proof were
+  written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. Not
+  checked by a human. Not claimed as new.'

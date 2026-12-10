@@ -1,0 +1,24 @@
+problem_id: TBE-OP-4624
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4624.disproved
+notes: 'No: the topological sum X of the cubes [0, 1]ⁿ is metrizable, TWO wins the game of length ω for
+  covers of size at most 2, and X is not an S-2-C-space. TWO handles the cube [0, 1]ⁿ at infinitely many
+  innings, answering each cover by open grid boxes finer than a Lebesgue number, cut at the points k√2
+  + jε at the k-th of these innings; every point avoids the cuts at some inning. For the sequence of covers
+  by the sets where the k-th coordinate is below 2/3 or above 1/3, disjoint refinements of the first r
+  covers yield r partitions between opposite faces of [0, 1]ʳ, which meet by the theorem on essential
+  families of the cube, so they miss a point. For the question as printed the answer is elementary: X
+  is a locally separable countable-dimensional metrizable space, so the source''s Theorem 5.8 (attributed
+  there to Fedorchuk and Osipov) already gives tp_2(X) ≤ ω, and that X is not S-2-C is the classical cube
+  argument. For compact spaces the implication holds, since a winning play of countable length covers
+  the space by finitely many answers. Source read (V. V. Fedorchuk, Questions on dimensions modulo simplicial
+  complexes. II. Infinite-dimensional spaces, Questions Answers Gen. Topology 28 (2010) 27–53, Question
+  5.4, p. 49; all spaces there are normal T₁). The argument and the Lean proof were written by an AI model
+  (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. Not checked by a human. Not
+  claimed as new.'

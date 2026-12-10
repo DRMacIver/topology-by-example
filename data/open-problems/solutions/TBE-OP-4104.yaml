@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4104
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4104.proved
+notes: 'Yes: the square of the double arrow is LΣ(≤ 4) but not LΣ(≤ 3). The upper bound uses the fibres
+  of the closed map of the square onto [0, 1]², which have at most four points. For the lower bound, every
+  nonempty open subset of the square contains a whole fibre of that map. Given an upper semicontinuous
+  compact-valued cover Φ from a second-countable space with a countable base, the projections of the closures
+  of the unions of Φ over basic sets are closed with nowhere dense frontiers; by the Baire category theorem
+  some point p of the open square lies on none of these frontiers, and then any value of Φ containing
+  one point over p contains all four. Source read (Open Problems in Topology II, Ch. 6, Problem 1, p.
+  48). The argument and the Lean proof were written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and
+  checked by Claude agents and by Lean. No published source recording this answer was found (only a brief
+  web search was made); the argument may well be known. Not checked by a human. Not claimed as new.'
