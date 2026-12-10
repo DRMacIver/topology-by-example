@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2945
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2945.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/303
+notes: 'Yes: the survey-presentation duplicate of TBE-OP-1835 (Question 4.7, posed by Zsilinszky, of J.
+  Cao, Three open problems on the Wijsman topology, Questions and Answers in General Topology 35 (2017)
+  49-58 (arXiv:1609.03119, read)). The two presentations of the Wijsman hyperspace are homeomorphic by
+  the identity on closed sets (TbeOp2536.same_hyperspace), so the answer of TBE-OP-1835 (TbeOp1835.proved)
+  transfers. The argument of TBE-OP-1835 was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra)
+  and checked by the agents and by Lean. No published source recording the general answer was found; it
+  may well be known. Not checked by a human. Not claimed as new.'

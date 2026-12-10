@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2701
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2701.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/303
+notes: 'Yes: a metrizable space X is completely metrizable if its Wijsman hyperspace of nonempty closed
+  sets is strongly alpha-favorable for every compatible metric (Question 3.10, strongly alpha-favorable
+  form, of J. Cao, Three open problems on the Wijsman topology, Questions and Answers in General Topology
+  35 (2017) 49-58 (arXiv:1609.03119, read); the survey records the answer for locally separable X, by
+  Piatkiewicz and Zsilinszky, whose paper was not read). This is a corollary of the strongly Choquet form,
+  TBE-OP-2248: a winning tactic, applied to the last move of each finite history, is a winning strategy,
+  so the hypothesis implies that of TBE-OP-2248 (TbeOp2248.proved). The argument of TBE-OP-2248 was written
+  by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean; the reduction
+  from it was written by Claude. No published source recording this answer was found; it may well be known.
+  Not checked by a human. Not claimed as new.'
