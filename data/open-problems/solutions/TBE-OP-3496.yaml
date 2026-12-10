@@ -1,0 +1,22 @@
+problem_id: TBE-OP-3496
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3496.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/305
+notes: 'Yes, in ZFC: in a separable space every σ-compact-finite weak base is countable (regularity is
+  not used). This is Question 2.5 of S. Lin and J. Zhang, Some new questions on point-countable covers
+  and sequence-covering mappings, arXiv:1512.08686 (read). Each local family is countable, and some member
+  of the local family at a point meets only finitely many members of a given compact-finite family (otherwise
+  a sequence converging to the point meets infinitely many). Closing the local families at a countable
+  dense set under adding, for a chosen member B and each n, the members of the n-th compact-finite family
+  meeting B when there are finitely many, gives a countable family A; the set of points whose whole local
+  family lies in A contains the dense set and is closed by the weak-base test, so it is the whole space.
+  The answer is elementary for the question as printed. The argument and the Lean proof were written by
+  an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. No published
+  source recording this answer was found; the argument may well be known or folklore. Not checked by a
+  human. Not claimed as new.'

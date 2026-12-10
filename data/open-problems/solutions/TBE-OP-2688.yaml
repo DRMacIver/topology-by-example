@@ -1,0 +1,24 @@
+problem_id: TBE-OP-2688
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2688.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/305
+notes: 'No: a regular image of an ℵ₀-space under an open, compact (indeed finite-to-one) map need not
+  be an ℵ₀-space. This is Question 11 of S. Lin''s chapter in Open Problems in Topology II (2007), p.
+  734 (read; the chapter assumes Hausdorff spaces and continuous surjections, and defines ℵ₀-spaces by
+  a countable pseudo-base, equivalently a countable k-network). The target Y is countable with one non-isolated
+  point, to which the nodes along each branch of the binary tree converge; its neighbourhoods may omit
+  the siblings of the nodes of any one branch, so a countable k-network would need a separate finite subfamily
+  for each of uncountably many branches. The domain X replaces each node of level n by n + 1 isolated
+  points, with neighbourhoods of the apex allowed to omit finitely many selector graphs; every compact
+  subset of X is finite, so its singletons form a countable k-network, and the projection is open because
+  over a branch the fibres eventually outnumber the omitted selectors. Both spaces are regular T₁. The
+  answer is elementary for the question as printed. The construction and the Lean proof were written by
+  an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. No published
+  source recording this answer was found; the argument may well be known or folklore. Not checked by a
+  human. Not claimed as new.'
