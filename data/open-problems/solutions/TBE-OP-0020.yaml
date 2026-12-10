@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0020.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/311
 notes: 'Yes: in ZFC, 𝔡 = ℵ₁ implies 𝔞 = ℵ₁. This is Theorem 1.1 of J. de J. Pelayo Gómez, ''𝔡 = ω₁ implies
   𝔞 = ω₁'', arXiv:2610.00639v1 (2026), an unrefereed preprint. The arXiv text was read (the introduction
   and Sections 2–3 directly; Section 4 through an agent''s reading of the arXiv HTML version). From a
