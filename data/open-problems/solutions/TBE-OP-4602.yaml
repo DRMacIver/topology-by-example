@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4602.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/273
 notes: 'Yes: if L is a disconnected ANR-compactum, then L-Ind X = Ind X for every normal T₁ space X (V.
   V. Fedorchuk, "Questions on dimensions modulo simplicial complexes. I. Finite-dimensional spaces", Questions
   Answers Gen. Topology 28 (2010) 1–25, Question 8.4, read; Theorem 8.7 there gives L-Ind X ≤ Ind X for
