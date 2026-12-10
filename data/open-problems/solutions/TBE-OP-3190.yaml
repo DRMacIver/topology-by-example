@@ -1,0 +1,25 @@
+problem_id: TBE-OP-3190
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3190.proved
+notes: 'Yes, in ZFC: there is X ⊆ ℝ such that C_p(X) admits no continuous bijection onto a Hausdorff σ-compact
+  space. This is Theorem 3.1 of M. Krupski, ''A note on condensations of function spaces onto σ-compact
+  and analytic spaces'', Proc. Amer. Math. Soc. 143 (2015); arXiv:1312.6081, which modifies W. Marciszewski''s
+  construction (Proc. Amer. Math. Soc. 131 (2003), under 𝔡 = 𝔠) by starting from a Bernstein-type set
+  containing the rationals. The arXiv version was read in full; Marciszewski''s paper was not read. The
+  Lean proof follows Krupski''s transfinite diagonal construction with these departures: the candidates
+  diagonalized against are codes (a sequence of reals, countably many open subsets of ℝ^ℕ, and a Borel
+  subset of the Cantor space) rather than Borel maps on analytic subsets of ℝ^D; the reduction from a
+  condensation to a code encodes the target into the Cantor space by a countable separating family of
+  open sets and uses the Lusin–Souslin theorem on its compact subsets (shown second countable via an embedding
+  into a countable power of the Sierpiński space), in place of the paper''s passage to a second-countable
+  target, its Borel injection onto a σ-compact metrizable space (Proposition 2.1) and Kuratowski''s Borel
+  extension theorem; the factorization through countably many coordinates (Proposition 2.2) uses an explicit
+  countable network of C_p(X); the non-extendable trace cited from Marciszewski comes from the function
+  t ↦ 1/(t − x); and the Bernstein-type set is taken to meet every compact set of size continuum, with
+  complement of size continuum. The part of Theorem 3.1 about analytic Tychonoff targets is not formalized.
+  Not checked by a human. Not claimed as new.'
