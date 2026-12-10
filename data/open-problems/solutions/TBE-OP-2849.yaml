@@ -1,0 +1,23 @@
+problem_id: TBE-OP-2849
+resolution: disproved
+date: '2026-12-10'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2849.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/314
+notes: 'No, for the integer-valued submeasure in Question 2.3 of M. Hrušák and D. Meza-Alcántara, Universal
+  submeasures and ideals, Questions and Answers in General Topology 31 (2013) (read): the automorphism
+  group of the Fraïssé limit of the finite integer-valued submeasures, with the topology of pointwise
+  convergence, is not extremely amenable. By universality there are two points a, b with all values on
+  subsets of {a, b} equal to 0, and by ultrahomogeneity some automorphism exchanges them; so the continuous
+  action of the group on the compact space of tournaments on the natural numbers has no fixed point. This
+  is the standard obstruction behind the Kechris-Pestov-Todorčević correspondence (an extremely amenable
+  group of permutations preserves a linear order), and the structure in the question carries no order,
+  so the answer for the question as printed is elementary. Because the catalogue statement quantifies
+  over all such submeasures, the Lean development also constructs one: a chain of finite submeasures on
+  initial segments, each new point attached by the amalgamation min{μ(Y) + ψ(Z) : X ⊆ Y ∪ Z}, has the
+  one-point extension property, and universality and ultrahomogeneity follow by back and forth. The rational-valued
+  version of the question is not addressed. No published source recording this answer was found; the argument
+  is the agents'' own and may well be known. Not checked by a human. Not claimed as new.'
