@@ -162,8 +162,26 @@ def add_finite_rules(theory: Theory) -> list[dict]:
             ("rationally-acyclic", "torsion-free-homology"), "acyclic")
     implies("A simply connected acyclic CW complex is weakly contractible, via the order complex",
             ("acyclic", "simply-connected"), "aspherical")
-    implies("An aspherical finite complex with finite fundamental group has contractible finite cover of Euler characteristic one",
-            ("aspherical", "finite-fundamental-group"), "torsion-free-fundamental-group")
+    # McCord gives a finite simplicial model. Hatcher, Algebraic Topology,
+    # Proposition 2.45, applies to each of its aspherical components.
+    implies("An aspherical finite-dimensional complex has torsion-free fundamental group",
+            ("aspherical",), "torsion-free-fundamental-group")
+    implies("Finite torsion-free fundamental groups are trivial",
+            ("finite-fundamental-group", "torsion-free-fundamental-group"),
+            "abelian-fundamental-group", "trivial-first-homology")
+    implies("An abelian fundamental group equals first homology on each component",
+            ("abelian-fundamental-group", "trivial-first-homology"), "finite-fundamental-group")
+    # An aspherical component with finitely generated free abelian fundamental
+    # group has the homotopy type of a torus, including rank-zero tori.
+    implies("Aspherical finite complexes with abelian fundamental groups have the homology of tori",
+            ("aspherical", "abelian-fundamental-group"), "torsion-free-homology")
+    implies("A positive-rank torus has Euler characteristic zero",
+            ("aspherical", "abelian-fundamental-group", "connected", "~finite-fundamental-group"),
+            "euler-characteristic-zero")
+    implies("An aspherical finite complex with finite fundamental groups has weakly contractible components",
+            ("aspherical", "finite-fundamental-group", "?nonempty"), "~euler-characteristic-zero")
+    implies("An aspherical connected finite complex with finite fundamental group is acyclic",
+            ("aspherical", "finite-fundamental-group", "connected", "?nonempty"), "acyclic")
     return rules
 
 

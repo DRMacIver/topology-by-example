@@ -48,9 +48,12 @@ cardinal functions, an open-problems desk, and two formalised foundational textb
 
 The new [finite $T_0$ study](finite-spaces-study/initial-search.md) has 32 coordinates.
 A first mechanical search through nine points found 219 complete profiles across
-202,681 posets. The current SAT theory leaves 7,560 candidate profiles without a
-witness at that depth. Lean foundations are in place for the order-theoretic
-criteria and the profile propositions. The computed profiles await Lean certificates.
+202,681 posets. The current SAT theory leaves 3,992 candidate profiles without a
+witness at that depth. Nine targeted constructions raise the witnessed total to
+228 and cover the singleton gaps and every minimal gap through width four
+involving only point-set, symmetry, and fixed-point conditions. Lean foundations are in place for the
+order-theoretic criteria and the profile propositions. The computed profiles
+await Lean certificates.
 
 ### Open problems desk & literature infrastructure
 
