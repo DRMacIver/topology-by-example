@@ -1,0 +1,28 @@
+problem_id: TBE-OP-2156
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2156.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/302
+notes: 'Yes: for the root r in (0, 1) of r^3 + r^2 - 1 = 0, the parameters s in [0, 1] for which mu(r)
+  and mu(s) are continuous images of each other are exactly r, 1 - r, r^2 and 1 - r^2. Complementing bits
+  and coding pairs of bits give the four values. Conversely, continuous images give s = P(r) and r = Q(s)
+  with integer polynomials taking the values 0 or 1 at 0 and 1, so s and 1 - s are units of Z[r], in which
+  r and 1 - r = r^5 are units; with the two nonreal conjugates of r both have norm 1, and a trace bound
+  and a reduction modulo 5 leave the four listed values. Because a homeomorphism of the measures makes
+  each a continuous image of the other, the same classification gives the upper bound for TBE-OP-1750;
+  the Lean development is shared (Solutions/TbeOp2156/). R. Dougherty and R. D. Mauldin, "On homeomorphic
+  product measures on the Cantor set" (arXiv:math/0411301), was read: it records that the binomial-equivalence
+  class of this r has at least four elements and that Navarro-Bermudez and Oxtoby proved mu(r) and mu(r^2)
+  homeomorphic, but does not state that the class has exactly four elements. The problem was read only
+  through the catalogue (R. D. Mauldin, "Problems in topology arising from analysis", Open Problems in
+  Topology (1990), Ch. 32, Problem 1.7, p. 621); the catalogue''s split into an E(r) part and an F(r)
+  part could not be checked against the printed text. The argument uses only standard algebraic number
+  theory and may well be known, for instance from later work on binomial equivalence; no published source
+  recording this answer was found. The construction and proof were written by an AI model (OpenAI''s Codex,
+  GPT-6.2 Astra) and checked by Claude agents and by Lean; they have not been checked by a human. Not
+  claimed as new.'

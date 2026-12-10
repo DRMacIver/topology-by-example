@@ -1,0 +1,23 @@
+problem_id: TBE-OP-2900
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2900.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/302
+notes: 'Yes: for every n >= 2 the n-sphere has a compatible metric for which the diameter map from the
+  hyperspace of nonempty closed sets (Vietoris topology) onto [0, diam] is open. The metrics come from
+  repeated suspension inside a sup-metric cube, the suspension of a model X being embedded by the coordinates
+  t + w min(t, 1-t) x_j and t - w min(t, 1-t) x_j with a small weight w chosen at each stage. By induction
+  on the dimension, every finite configuration of diameter D can be moved, each point by at most Ch, to
+  one of diameter at most D - h, and every submaximal configuration can be enlarged by small moves; approximating
+  closed sets by finite nets then gives openness. This settles the question for spheres as stated in the
+  catalogue (A. Illanes, "Hyperspaces of continua", Open Problems in Topology II (2007), Ch. 32, Problem
+  3, p. 280, attributed to W. J. Charatonik and A. Samulewicz, who settled the circle); the printed problem
+  may also ask about more general suspensions, which is not addressed. The chapter was not obtained, and
+  no published source recording this answer was found. The construction and proof were written by an AI
+  model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean; they have not been
+  checked by a human. Not claimed as new.'

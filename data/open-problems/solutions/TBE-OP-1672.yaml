@@ -1,0 +1,26 @@
+problem_id: TBE-OP-1672
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1672.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/302
+notes: 'No, for the question as printed: an open mapping of a Peano continuum onto [0, 1] need not have
+  a continuous section. The space is a compact subset of the cylinder [0, 1] x R/Z made of the bottom
+  circle and, in the n-th strip between heights 1/(n+2) and 1/(n+1), n+1 narrow closed panels each turning
+  through the angle 2/(n+1) across the strip; the panel ends cover each seam circle and the panels shrink
+  towards the bottom circle, so the space is a Peano continuum and the height projection is an open surjection.
+  A section would follow one panel through each strip, and a real lift of its angle would increase by
+  at least 1/(n+1) across the n-th strip, contradicting divergence of the harmonic series. The printed
+  wording was read in D. Repovs and P. V. Semenov, "Continuous selections of multivalued mappings", Recent
+  Progress in General Topology II (2002), Ch. 16, Problem 5.12 ("Does every open mapping of a locally
+  connected continuum onto arc have a continuous section?"), one of several problems of Shchepin listed
+  in connection with the bundle problem; the printed question has no condition on the fibres, and here
+  the fibres are finite unions of arcs and circles. For the question as printed the answer is elementary;
+  a version with conditions on the fibres is not addressed. No published source recording this answer
+  was found and later literature was not searched systematically; it may well be known. The construction
+  and proof were written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents
+  and by Lean; they have not been checked by a human. Not claimed as new.'

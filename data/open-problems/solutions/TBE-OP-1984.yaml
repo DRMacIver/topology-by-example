@@ -1,0 +1,24 @@
+problem_id: TBE-OP-1984
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1984.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/302
+notes: 'No: there is a nondegenerate metric continuum X homeomorphic to its hyperspace exp X of nonempty
+  closed sets that is not the Hilbert cube. Starting from the comb space E, iterate the hyperspace, P_0
+  = exp E and P_(n+1) = exp P_n, with the union map exp(exp E) -> exp E as the first bonding map and its
+  iterated hyperspace maps as the later ones. The hyperspace functor commutes with these inverse limits,
+  so the limit X satisfies exp X = lim P_(n+1), which is homeomorphic to X; X maps onto exp E, and since
+  exp E is locally connected only if E is, X is not locally connected and so is not a Hilbert cube. The
+  question was read only through the catalogue (S. Todorcevic, Topics in Topology, Ch. IV, Sec. 27, Ex.
+  9(2), p. 134); the book was not obtained. M. M. Marjanovic, "Some questions related to hyperspaces"
+  (Toposym 4, 1976) was read for context: it records the Curtis-Schori theorem that exp X is the Hilbert
+  cube for every nondegenerate Peano continuum, so for locally connected X the answer is positive. The
+  iterated-hyperspace inverse limit is a natural construction and may well be known; no published source
+  recording this answer was found. The construction and proof were written by an AI model (OpenAI''s Codex,
+  GPT-6.2 Astra) and checked by Claude agents and by Lean; they have not been checked by a human. Not
+  claimed as new.'
