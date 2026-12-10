@@ -1,0 +1,23 @@
+problem_id: TBE-OP-0163
+resolution: literature_resolution
+date: '2026-12-10'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0163.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/317
+notes: 'The question is Question 5 of the chapter of Galindo, Hernández and Wu in Open Problems in Topology
+  II, going back to H. Chu (1966): does the discrete free group F_2 satisfy Chu duality, equivalently
+  is the evaluation map from F_2 to its Chu quasi-dual surjective? A. Thom answered no (Convergent sequences
+  in discrete groups, Canad. Math. Bull. 56 (2013), 424-433; arXiv:1003.4093), Corollary 4.1 and Remark
+  4.4; the paper was read. The Lean proof uses Thom''s Proposition 3.1 as formalized for TBE-OP-0461 (a
+  sequence of nontrivial elements z_j with |1 - pi(z_j)| <= C(n) 2^-j for all n-dimensional unitary representations
+  pi). Thom''s Remark 4.4 derives non-surjectivity from the Baire category theorem via a result of Heyer;
+  the Lean proof argues directly instead: along a sparse subsequence w of Thom''s sequence, the infinite
+  products of the w_j over j in S, for subsets S of N, converge uniformly on each space of n-dimensional
+  representations, satisfy the direct-sum, tensor-product and intertwining conditions, and are pairwise
+  distinct, so there are continuum many elements of the quasi-dual but only countably many evaluations.
+  Distinctness uses that F_2 is maximally almost periodic, proved by the classical permutation-representation
+  argument for reduced words. This direct argument is the agents'' own write-up of standard ideas. Not
+  checked by a human. Not claimed as new.'
