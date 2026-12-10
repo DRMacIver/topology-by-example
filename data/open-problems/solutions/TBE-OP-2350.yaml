@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2350
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2350.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/294
+notes: 'No: the group of TBE-OP-1931, the subgroup of 2^R (the two-element discrete group, product topology)
+  of the functions that are constant off a finite set, is sigma-compact and hence a Lindelof Sigma-group
+  (in Lean, a continuous image of the closed subset {(x, n) : x differs from a constant in at most n coordinates}
+  of the compact space 2^R times N), and it does not have countable delta-tightness (see TBE-OP-1931 for
+  the argument). The delta-tightness is the book''s (Arhangel''skii and Tkachenko, Topological Groups
+  and Related Structures (2008), p. 48), and the printed wording of Open Problem 5.3.2 (p. 315) and of
+  this definition was checked against the book. For the question as printed the answer is elementary.
+  The example was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and
+  by Lean. No published source recording this answer was found; the argument is the agents'' own write-up,
+  may well be known, and was not checked by a human. Not claimed as new.'
