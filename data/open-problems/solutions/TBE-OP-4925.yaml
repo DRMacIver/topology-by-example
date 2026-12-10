@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4925.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/286
 notes: 'No: there is a compact T₁ space whose homeomorphism group, with the compact-open topology, has
   discontinuous inversion, so Hausdorffness cannot be weakened to T₁ in Arens''s theorem. The space is
   the grid ℕ × ℤ of isolated points with a point whose neighbourhoods are cofinite and a point whose neighbourhoods

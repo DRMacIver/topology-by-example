@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4941.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/286
 notes: 'Yes: if every orbit of Homeo(X ⊕ Y) is open, then every orbit of Homeo(X) is open. More generally
   a clopen subspace of a space with open homeomorphism orbits has open orbits: two points of the subspace
   in one ambient orbit are joined by a homeomorphism of the subspace, built from an ambient homeomorphism

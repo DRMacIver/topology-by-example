@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4938.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/286
 notes: 'No: ℕ (discrete) and its one-point compactification both have compact-open topological homeomorphism
   groups, but their product, a countable disjoint union of convergent sequences, does not: homeomorphisms
   that shift the tail of one sequence and fill the gap from another sequence converge to the identity
