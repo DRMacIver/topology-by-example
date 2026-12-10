@@ -53,7 +53,9 @@ witness at that depth. Nine targeted constructions raise the witnessed total to
 228 and cover the singleton gaps and every minimal gap through width four
 involving only point-set, symmetry, and fixed-point conditions. Lean foundations are in place for the
 order-theoretic criteria and the profile propositions. The computed profiles
-await Lean certificates.
+await Lean certificates. The [exclusion audit](finite-spaces-study/exclusion-audit.md)
+reduces the 3,983 unwitnessed candidates to 3,215 with unconditional checked
+rules, or to 2,093 when the three stated literature comparisons are supplied.
 
 ### Open problems desk & literature infrastructure
 

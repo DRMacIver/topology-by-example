@@ -1,0 +1,162 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Slices.FiniteT0.AsphericalFree
+public import TopologyByExample.Slices.FiniteT0.Exclusion
+public import TopologyByExample.Slices.FiniteT0.Components
+public import TopologyByExample.Slices.FiniteT0.DimensionRules
+public import TopologyByExample.Slices.FiniteT0.Homology
+
+/-!
+# Finite T₀ exclusion audit
+
+Typed rules connect the topological proofs to the 32 study coordinates.
+The JSON export is a projection of these proof-carrying definitions.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public section
+
+universe u
+
+open Topology TopologicalSpace
+
+namespace TopologyByExample.FinitePoset
+
+/-- The finite aspherical Euler formula used with Stong's theorem. -/
+def AsphericalAbelianEulerComparison : Prop :=
+  ∀ (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X],
+    FiniteT0.AsphericalAbelianEulerFormula X
+
+private theorem locallyPathConnected (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
+    LocallyPathConnectedSpace X := by
+  let : PartialOrder X := specializationOrder X
+  let : Topology.IsUpperSet X := FiniteT0.isUpperSet_specializationOrder X
+  infer_instance
+
+private theorem pathConnected (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X]
+    (hc : PreconnectedSpace X) (hne : Nonempty X) : PathConnectedSpace X := by
+  let : PartialOrder X := specializationOrder X
+  let : Topology.IsUpperSet X := FiniteT0.isUpperSet_specializationOrder X
+  let : PathPreconnectedSpace X := FiniteT0.pathPreconnectedSpace_iff_preconnectedSpace.mpr hc
+  let : Nonempty X := hne
+  exact PathPreconnectedSpace.pathConnectedSpace
+
+/-- The first-homology and connected H-space rules with complete formal proofs. -/
+def unconditionalRules : List (ExclusionRule.{u} True) :=
+  [⟨"Abelian fundamental groups inherit torsion-freeness from integral homology",
+      [(.abelianFundamentalGroup, true), (.torsionFreeHomology, true)],
+      (.torsionFreeFundamentalGroup, true), fun X _ _ _ _ h ↦ by
+        let := locallyPathConnected X
+        let : AbelianFundamentalGroupSpace X := h (.abelianFundamentalGroup, true) (by simp)
+        let : TorsionFreeHomologySpace X := h (.torsionFreeHomology, true) (by simp)
+        exact FiniteT0.torsionFreeFundamentalGroup_of_abelian_of_torsionFreeHomology⟩,
+    ⟨"Finite fundamental groups and torsion-free homology give trivial first homology",
+      [(.finiteFundamentalGroup, true), (.torsionFreeHomology, true)],
+      (.trivialFirstHomology, true), fun X _ _ _ _ h ↦ by
+        let : FiniteFundamentalGroupSpace X := h (.finiteFundamentalGroup, true) (by simp)
+        let : TorsionFreeHomologySpace X := h (.torsionFreeHomology, true) (by simp)
+        exact FiniteT0.trivialFirstHomology_of_finiteFundamentalGroup_of_torsionFreeHomology⟩,
+    ⟨"Abelian fundamental groups with trivial first homology are finite",
+      [(.abelianFundamentalGroup, true), (.trivialFirstHomology, true)],
+      (.finiteFundamentalGroup, true), fun X _ _ _ _ h ↦ by
+        let := locallyPathConnected X
+        let : AbelianFundamentalGroupSpace X := h (.abelianFundamentalGroup, true) (by simp)
+        let : TrivialFirstHomologySpace X := h (.trivialFirstHomology, true) (by simp)
+        exact FiniteT0.finiteFundamentalGroup_of_abelian_of_trivialFirstHomology⟩,
+    ⟨"Abelian fundamental groups with trivial first homology are torsion-free",
+      [(.abelianFundamentalGroup, true), (.trivialFirstHomology, true)],
+      (.torsionFreeFundamentalGroup, true), fun X _ _ _ _ h ↦ by
+        let := locallyPathConnected X
+        let : AbelianFundamentalGroupSpace X := h (.abelianFundamentalGroup, true) (by simp)
+        let : TrivialFirstHomologySpace X := h (.trivialFirstHomology, true) (by simp)
+        exact FiniteT0.torsionFreeFundamentalGroup_of_abelian_of_trivialFirstHomology⟩,
+    ⟨"Trivial H1 makes a connected space with abelian fundamental group simply connected",
+      [(.empty, false), (.connected, true), (.abelianFundamentalGroup, true),
+        (.trivialFirstHomology, true)],
+      (.simplyConnected, true), fun X _ _ _ _ h ↦ by
+        have hne : ¬ IsEmpty X := h (.empty, false) (by simp)
+        let := pathConnected X (h (.connected, true) (by simp)) (not_isEmpty_iff.mp hne)
+        let : AbelianFundamentalGroupSpace X := h (.abelianFundamentalGroup, true) (by simp)
+        let : TrivialFirstHomologySpace X := h (.trivialFirstHomology, true) (by simp)
+        exact pathConnected_abelianFundamentalGroup_trivialFirstHomology_simplyConnected⟩,
+    ⟨"Rational acyclicity makes abelian fundamental groups finite",
+      [(.rationallyAcyclic, true), (.abelianFundamentalGroup, true)],
+      (.finiteFundamentalGroup, true), fun X _ _ _ _ h ↦ by
+        let : RationallyAcyclicSpace X := h (.rationallyAcyclic, true) (by simp)
+        let : AbelianFundamentalGroupSpace X := h (.abelianFundamentalGroup, true) (by simp)
+        exact FiniteT0.finiteFundamentalGroup_of_rationallyAcyclic_of_abelian⟩,
+    ⟨"Stong: connected finite H-spaces are acyclic",
+      [(.connected, true), (.hSpace, true)], (.acyclic, true), fun X _ _ _ _ h ↦ by
+        let : PreconnectedSpace X := h (.connected, true) (by simp)
+        let : ContractibleSpace X := FiniteT0.contractibleSpace_of_admitsHSpaceStructure
+          (h (.hSpace, true) (by simp))
+        exact CWComplexes.contractible_acyclic⟩]
+
+/-- The homology deductions needing both the open-cover theorem and the graph comparison. -/
+def graphRules :
+    List (ExclusionRule.{u} (DoubleOverlapCoverFreeFundamentalGroup.{u} ∧
+      AsphericalFreeComparison.{u})) :=
+  [⟨"An aspherical space with a double-overlap contractible cover has torsion-free homology",
+      [(.dimAtMostOne, true), (.aspherical, true)],
+      (.torsionFreeHomology, true), fun X _ _ _ input h ↦ by
+        let : DimAtMostOneSpace X := h (.dimAtMostOne, true) (by simp)
+        exact torsionFreeHomology_of_aspherical_free input.2 (h (.aspherical, true) (by simp))
+          (dimAtMostOneSpace_freeFundamentalGroup input.1)⟩,
+    ⟨"Aspherical connected spaces with free nonabelian pi1 have nonzero Euler characteristic",
+      [(.dimAtMostOne, true), (.aspherical, true), (.connected, true),
+        (.abelianFundamentalGroup, false)], (.eulerCharacteristicZero, false),
+      fun X _ _ _ input h ↦ by
+        let : DimAtMostOneSpace X := h (.dimAtMostOne, true) (by simp)
+        exact not_eulerZero_of_aspherical_free_nonabelian input.2 (h (.aspherical, true) (by simp))
+          (dimAtMostOneSpace_freeFundamentalGroup input.1)
+          (h (.connected, true) (by simp)) (h (.abelianFundamentalGroup, false) (by simp))⟩]
+
+/-- The Whitehead consequence of the graph comparison, with trivial free group. -/
+def whiteheadRules : List (ExclusionRule.{u} AsphericalFreeComparison.{u}) :=
+  [⟨"Simply connected aspherical spaces are acyclic",
+      [(.simplyConnected, true), (.aspherical, true)], (.acyclic, true),
+      fun X _ _ _ input h ↦ by
+        let : SimplyConnectedSpace X := h (.simplyConnected, true) (by simp)
+        exact acyclic_of_simplyConnected_aspherical input (h (.aspherical, true) (by simp))⟩]
+
+/-- The Euler exclusion needing the component Euler formula. -/
+def eulerRules : List (ExclusionRule.{u} AsphericalAbelianEulerComparison.{u}) :=
+  [⟨"Aspherical H-spaces with abelian fundamental groups have nonzero Euler characteristic",
+      [(.aspherical, true), (.abelianFundamentalGroup, true), (.hSpace, true)],
+      (.eulerCharacteristicZero, false), fun X _ _ _ input h ↦
+        FiniteT0.not_eulerCharacteristicZeroSpace_of_hSpace (input X)
+          (h (.aspherical, true) (by simp)) (h (.abelianFundamentalGroup, true) (by simp))
+          (h (.hSpace, true) (by simp))⟩]
+
+assert_standard_axioms unconditionalRules
+assert_standard_axioms dimensionRules
+assert_standard_axioms graphRules
+assert_standard_axioms whiteheadRules
+assert_standard_axioms eulerRules
+
+/-- Serialize rules that share the stated theorem dependencies. -/
+def exportGroup {input : Prop} (names : List String)
+    (rules : List (ExclusionRule input)) : Lean.Json :=
+  Lean.Json.mkObj [("inputs", Lean.toJson names),
+    ("rules", Lean.toJson (rules.map ExclusionRule.toJson))]
+
+/-- The proof-bearing rule groups, serialized for SAT enumeration. Each group has one input for
+each named deferred mathematical theorem on which its validity depends. -/
+def auditExport : Lean.Json :=
+  Lean.Json.mkObj [("format", Lean.toJson ("finite-t0-lean-clauses-v1" : String)),
+    ("groups", Lean.toJson [
+      exportGroup.{0} [] unconditionalRules,
+      exportGroup.{0} ["double-overlap-van-kampen"] dimensionRules,
+      exportGroup.{0} ["aspherical-free-homology"] whiteheadRules,
+      exportGroup.{0} ["double-overlap-van-kampen", "aspherical-free-homology"] graphRules,
+      exportGroup.{0} ["aspherical-abelian-euler"] eulerRules])]
+
+end TopologyByExample.FinitePoset

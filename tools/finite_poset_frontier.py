@@ -3,7 +3,8 @@
 Run after finite_poset_search.py. The SAT theory combines the canonical
 unconditional Lean-verified implications with explicitly listed finite-space
 rules. Its satisfying assignments are candidate profiles. Computed witnesses
-and the added rules are research evidence, pending Lean certification.
+and the built-in finite-space rules are research evidence. An optional Lean
+export supplies checked exclusions and their theorem dependencies.
 """
 from __future__ import annotations
 
@@ -271,13 +272,35 @@ def candidate_rows(known: Search, compatible: Search, theory: Theory,
     return result, not theory.solver.solve()
 
 
-def analyse(document: dict, width: int, max_candidates: int) -> dict:
+def read_lean_rules(document: dict, assumed: set[str], properties: list[str]) -> list[dict]:
+    """Read the Lean export and only enable groups with all inputs selected."""
+    if document["format"] != "finite-t0-lean-clauses-v1":
+        raise ValueError("unrecognized Lean exclusion export")
+    known_inputs = {name for group in document["groups"] for name in group["inputs"]}
+    if unknown := assumed - known_inputs:
+        raise ValueError(f"unrecognized Lean inputs: {', '.join(sorted(unknown))}")
+    rules = []
+    for group in document["groups"]:
+        required = set(group["inputs"])
+        if required <= assumed:
+            for rule in group["rules"]:
+                if not rule["clause"] or any(l.removeprefix("~") not in properties for l in rule["clause"]):
+                    raise ValueError(f"invalid Lean exclusion clause in {rule['reason']}")
+                rules.append({**rule, "inputs": sorted(required)})
+    return rules
+
+
+def analyse(document: dict, width: int, max_candidates: int, *, lean_rules: tuple[dict, ...] = ()) -> dict:
     props, rows = read_profiles(document)
     known = Search.build(props, rows)
     compatible = compatible_index(known)
     theory = Theory(load_content())
     try:
         finite_rules = add_finite_rules(theory)
+        for rule in lean_rules:
+            theory.solver.add_clause([
+                theory._lit(l.removeprefix("~"), not l.startswith("~")) for l in rule["clause"]
+            ])
         for row in rows:
             if not theory.consistent(row.literals(props)):
                 core = set(theory.solver.get_core() or ())
@@ -294,6 +317,7 @@ def analyse(document: dict, width: int, max_candidates: int) -> dict:
         "search_metadata": {k: v for k, v in document.items() if k not in ("properties", "witnesses")},
         "canonical_implications": len(theory.theorems),
         "finite_rules": finite_rules,
+        "lean_rules": list(lean_rules),
         "computed_signatures": len(rows),
         "candidate_enumeration_complete": complete,
         "candidate_profiles": {k: sorted(v) for k, v in profiles.items()},
@@ -305,6 +329,9 @@ def analyse(document: dict, width: int, max_candidates: int) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("search_result", type=Path, help="JSON output from finite_poset_search.py")
+    parser.add_argument("--lean-rules", type=Path, help="read checked clauses exported by Lean")
+    parser.add_argument("--assume-lean-input", action="append", default=[],
+                        metavar="NAME", help="enable an explicitly deferred theorem in the Lean export")
     parser.add_argument("--frontier-width", type=int, default=3)
     parser.add_argument("--max-candidates", type=int, default=250_000)
     parser.add_argument("--output", "-o", type=Path, required=True, help="write the detailed JSON report")
@@ -312,10 +339,21 @@ def main() -> int:
     if args.frontier_width < 1 or args.max_candidates < 1:
         parser.error("frontier width and candidate cap must be positive")
     try:
-        report = analyse(json.loads(args.search_result.read_text()), args.frontier_width, args.max_candidates)
+        document = json.loads(args.search_result.read_text())
+        if args.assume_lean_input and not args.lean_rules:
+            parser.error("--assume-lean-input requires --lean-rules")
+        lean_rules = ()
+        if args.lean_rules:
+            lean_rules = tuple(read_lean_rules(
+                json.loads(args.lean_rules.read_text()), set(args.assume_lean_input), document["properties"]
+            ))
+        report = analyse(document, args.frontier_width, args.max_candidates, lean_rules=lean_rules)
     except (KeyError, TypeError, ValueError) as error:
         parser.error(str(error))
     args.output.write_text(json.dumps(report, indent=2) + "\n")
+    if report["lean_rules"]:
+        conditional = sum(bool(rule["inputs"]) for rule in report["lean_rules"])
+        print(f"Lean clauses: {len(report['lean_rules']) - conditional} unconditional, {conditional} conditional")
     print(f"Computed poset signatures: {report['computed_signatures']:,}")
     qualifier = "" if report["candidate_enumeration_complete"] else " (truncated)"
     print(f"Projected candidates{qualifier}:")
