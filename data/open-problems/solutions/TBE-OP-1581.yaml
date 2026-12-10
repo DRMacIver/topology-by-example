@@ -1,0 +1,22 @@
+problem_id: TBE-OP-1581
+resolution: literature_resolution
+date: '2026-12-10'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code / Codex
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator) / GPT-6.2 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1581.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/318
+notes: 'No: there is a compact set A ⊆ ℝ such that A − A is a neighbourhood of 0 while A + A + A + A is
+  Lebesgue-null, so has empty interior (Banakh''s Problem 12 in Banakh, Choban, Guran and Protasov, arXiv:1202.1619,
+  read). The answer is recorded in the literature: the introduction of M. Filipczak and T. Filipczak,
+  Tatra Mt. Math. Publ. 65 (2016), 93–104 (read), reports that the Ger–Banakh problem was resolved, attributing
+  to D. Connolly and J. H. Williamson, building on difference covers of J. A. Haight, compact sets A ⊆
+  ℝ with A − A containing an interval and k-fold sumset of measure zero, for every k. The papers of Connolly–Williamson
+  and Haight were not read, and the Lean proof is the agents'' own reconstruction: the Haight–Ruzsa lemma
+  in the form described by M. B. Nathanson (arXiv:1604.03015, read) gives q and D ⊆ ℤ/q with D − D = ℤ/q
+  and fewer than q/4 fourfold sums; the set C of base-q expansions with digits in D is compact, its difference
+  set has integer translates covering ℝ and so, by the Baire category theorem, contains a ball about some
+  t, and C + C + C + C is null because the integer fourfold digit sums number fewer than q; then A = C
+  ∪ (C + t). The proof route was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked
+  by the agents and by Lean. Not checked by a human. Not claimed as new.'
