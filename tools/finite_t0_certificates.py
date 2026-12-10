@@ -3,7 +3,7 @@
 A finite T₀ space is a finite poset (open sets are upper sets); continuous self-maps are the
 order-preserving maps and homeomorphisms are the order automorphisms. This tool produces the
 certificates replayed by the Lean checker in
-`lean/TopologyByExample/Wip/FiniteT0MapSearch.lean`, using exactly the same propagation, and
+`lean/TopologyByExample/Slices/FiniteT0/MapSearch.lean`, using exactly the same propagation, and
 reports their sizes.
 
 A poset on points 0..n-1 is given by `downs`: bit i of `downs[j]` is set iff i <= j. A search
@@ -40,8 +40,8 @@ Uses:
   no point up or down without fixing it).
 
 `--lean` prints the problem, the tokens and a checking `example`; `--theorems` prints a poset
-code (`lean/TopologyByExample/Wip/FiniteT0Code.lean`), relabelled along a linear extension if
-needed, with the theorems of `Wip/FiniteT0MapSearchCode.lean` about it.
+code (`lean/TopologyByExample/Slices/FiniteT0/Code.lean`), relabelled along a linear extension if
+needed, with the theorems of `Slices/FiniteT0/MapSearchCode.lean` about it.
 
 `measure` writes the measurements for the study's hard posets to
 `work/finite-poset-study/lean-maps-measurements.md`.

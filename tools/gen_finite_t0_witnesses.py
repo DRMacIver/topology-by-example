@@ -4,12 +4,12 @@ The finite-space study projects its 32 coordinates onto the 23 that are not abou
 fundamental group or homology. The sixteen proved exclusion rules, with the finite-space rules
 of the search, allow 230 complete projections; each is realised by one finite poset of the
 witness list below (`WITNESS_DATA`, the smallest computed witness of each row). This script
-writes, under `lean/TopologyByExample/Wip/FiniteT0Witnesses/`, Lean modules that prove for each
+writes, under `lean/TopologyByExample/Slices/FiniteT0/Witnesses/`, Lean modules that prove for each
 witness all 23 values by kernel computation, and an aggregate module proving that the 230 rows
 are realised by finite T₀ spaces, so that at least 230 rows are realised.
 
 For each witness the modules give its poset code, its up masks and a dismantling onto its core
-(`Wip/FiniteT0DismantleCode.lean`). The seventeen cheap coordinates and the Euler characteristic
+(`Slices/FiniteT0/DismantleCode.lean`). The seventeen cheap coordinates and the Euler characteristic
 are computed by `decide +kernel`. The H-space property is read off the core (Stong). The
 fixed-point property holds by a map-search certificate on the core (one module for each core
 up to isomorphism) or fails by an explicit monotone map without fixed points (a fixed-point-free
@@ -37,9 +37,9 @@ import finite_t0_certificates as cert  # noqa: E402
 sys.set_int_max_str_digits(0)
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_DIR = ROOT / "lean" / "TopologyByExample" / "Wip" / "FiniteT0Witnesses"
-AGGREGATE = ROOT / "lean" / "TopologyByExample" / "Wip" / "FiniteT0Witnesses.lean"
-MODULE = "TopologyByExample.Wip.FiniteT0Witnesses"
+OUT_DIR = ROOT / "lean" / "TopologyByExample" / "Slices" / "FiniteT0" / "Witnesses"
+AGGREGATE = ROOT / "lean" / "TopologyByExample" / "Slices" / "FiniteT0" / "Witnesses.lean"
+MODULE = "TopologyByExample.Slices.FiniteT0.Witnesses"
 WIDTH = 100
 LIMB_BITS = 200
 BATCH_COST = 100000  # rough kernel cost per batch module (see `Emitted.cost`)
@@ -723,8 +723,8 @@ theorem {n}_fpp : OrderFixedPointProperty {n}.Space :=
 
 {DISCLOSURE}
 -/"""
-    return (HEADER + "\npublic import TopologyByExample.Wip.FiniteT0MapSearchCode\n"
-            "public import TopologyByExample.Wip.FiniteT0WitnessCode\n\n" + doc
+    return (HEADER + "\npublic import TopologyByExample.Slices.FiniteT0.MapSearchCode\n"
+            "public import TopologyByExample.Slices.FiniteT0.WitnessCode\n\n" + doc
             + "\n\n@[expose] public section\n\nnamespace TopologyByExample.FinitePoset."
             "Witnesses\n\nopen MapSearch\n\n" + wrap(body)
             + "\nend TopologyByExample.FinitePoset.Witnesses\n")
@@ -941,10 +941,10 @@ class Generator:
 
 def batch_module(index: int, items: list[Emitted]) -> str:
     cores = sorted(set().union(*(e.cores for e in items)))
-    imports = ["public import TopologyByExample.Wip.FiniteT0WitnessCode"]
+    imports = ["public import TopologyByExample.Slices.FiniteT0.WitnessCode"]
     map_search = any(e.map_search for e in items)
     if map_search:
-        imports.append("public import TopologyByExample.Wip.FiniteT0MapSearchCode")
+        imports.append("public import TopologyByExample.Slices.FiniteT0.MapSearchCode")
     imports += [f"public import {MODULE}.{c}" for c in cores]
     names = ", ".join(f"`{e.name}`" for e in items)
     doc = f"""/-!

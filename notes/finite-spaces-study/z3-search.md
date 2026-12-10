@@ -233,7 +233,8 @@ projections. Recomputing minimality leaves 22 gaps and 34 unwitnessed
 complete projections out of 231 allowed by the current theory. All
 six positive fixed-point targets remain unresolved in these runs.
 There were no hard process timeouts or worker errors. The new witnesses
-were re-evaluated from their cover relations and await Lean certificates.
+were re-evaluated from their cover relations. (All rows were later certified in Lean; see the
+last section.)
 The consolidated report is
 `work/finite-poset-study/projected-z3-coverage-after-fixed-point.json`.
 
@@ -374,7 +375,7 @@ unconditional rule of the exclusion audit (`exclusion-audit.md`). Gaps 7,
 14 and 16 are therefore excluded rather than open.
 
 The minimal gaps are recomputed from the unwitnessed complete projections
-that remain. The current figures, with the rule, are 207 witnessed
+that remain. With the rule, the figures at that stage were 207 witnessed
 projections out of 230 allowed and 17 minimal gaps. Before the rule was
 added the theory allowed 231 projections, and there were 20 minimal gaps:
 gaps 7, 14 and 16, and 17 longer assignments replacing the gaps that the
@@ -389,7 +390,7 @@ fixed-point property and Euler characteristic zero, but it is not rigid.
 Twelve of the 17 new gaps extend the six fixed-point targets. The other
 five extend the disconnected targets 10–13.
 
-| Current minimal gaps |
+| Minimal gaps at that stage |
 |---|
 | covering dimension at most one, fixed-point property, Euler characteristic zero |
 | rigid, fixed-point property, Euler characteristic zero |
@@ -409,8 +410,27 @@ five extend the disconnected targets 10–13.
 | rigid, semiregular, covering dimension above one, disconnected, not an H-space, nonzero Euler characteristic |
 | rigid, not semiregular, covering dimension at most one, disconnected, not an H-space, nonzero Euler characteristic |
 
-The constructions are computed witnesses, checked twice in Python. None has
-a Lean certificate yet; only the exclusion rule is proved in Lean.
+The constructions were computed witnesses, checked twice in Python.
+
+## Current state
+
+The [gap diagnosis](gap-diagnosis.md) closed all 17 gaps above with
+decorations of existing witnesses. All 230 allowed projections are now
+witnessed, and every witness has a Lean certificate. The generator
+`tools/gen_finite_t0_witnesses.py` writes
+`lean/TopologyByExample/Slices/FiniteT0/Witnesses/`, which proves all 23
+values of each witness by kernel computation. The fixed-point and
+automorphism coordinates use search-tree certificates from
+`tools/finite_t0_certificates.py`.
+
+Fifty-two clauses are proved valid for all finite T₀ spaces in
+`Slices/FiniteT0/UpperBound*.lean`. A decision-tree certificate checks
+that only the 230 witnessed rows satisfy them. So exactly 230 projections
+are realised (`TopologyByExample.FinitePoset.UpperBound.ncard_realisedProjections`).
+
+The Lefschetz fixed-point theorem for finite posets, used as cited for the
+54-point decorated suspension above, is now proved in Lean
+(`TopologyByExample.Lefschetz.exists_fixedPoint_of_orderComplexAcyclic`).
 
 ---
 

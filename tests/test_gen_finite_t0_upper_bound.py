@@ -41,7 +41,7 @@ def test_certificate_rejects_only_falsified_clauses_and_accepts_allowed_rows():
 
 
 def test_every_clause_has_a_lean_proof():
-    sources = "".join((gen.WIP / f"FiniteT0UpperBound{m}.lean").read_text(encoding="utf-8")
+    sources = "".join((gen.LEAN_DIR / f"UpperBound{m}.lean").read_text(encoding="utf-8")
                       for m in gen.CLAUSE_MODULES)
     for name, clause in gen.CLAUSES:
         lits = ", ".join(f"({i}, {'true' if b else 'false'})" for i, b in clause)

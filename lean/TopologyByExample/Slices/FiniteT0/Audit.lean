@@ -11,8 +11,10 @@ public import TopologyByExample.Slices.FiniteT0.AsphericalFree
 public import TopologyByExample.Slices.FiniteT0.Exclusion
 public import TopologyByExample.Slices.FiniteT0.Components
 public import TopologyByExample.Slices.FiniteT0.DimensionRules
+public import TopologyByExample.Slices.FiniteT0.HomologyBridge
 public import TopologyByExample.Slices.FiniteT0.Homology
 public import TopologyByExample.Slices.FiniteT0.Symmetry
+public import TopologyByExample.Slices.FiniteT0.UpperBoundFinal
 public import TopologyByExample.Slices.FiniteT0.VanKampenCover
 public import TopologyByExample.Slices.FiniteT0.Aspherical.BouquetHomology
 public import TopologyByExample.Slices.FiniteT0.Aspherical.TorusComparison
@@ -161,7 +163,16 @@ def eulerRules : List (ExclusionRule.{u} AsphericalAbelianEulerComparison.{u}) :
           (input X (h (.aspherical, true) (by simp)) (h (.abelianFundamentalGroup, true) (by simp)))
           (h (.hSpace, true) (by simp))⟩]
 
+/-- The Lefschetz fixed-point theorem for finite posets, read through the comparison of the
+singular rational homology of a finite T₀ space with that of its order complex. -/
+def lefschetzRules : List (ExclusionRule.{u} True) :=
+  [⟨"Lefschetz: rationally acyclic finite spaces have the fixed-point property",
+      [(.rationallyAcyclic, true)], (.fixedPointProperty, true), fun X _ _ _ _ h ↦ by
+        let : RationallyAcyclicSpace X := h (.rationallyAcyclic, true) (by simp)
+        exact FiniteT0.fixedPointProperty_of_rationallyAcyclicSpace X⟩]
+
 assert_standard_axioms unconditionalRules
+assert_standard_axioms lefschetzRules
 assert_standard_axioms provedDimensionRules
 assert_standard_axioms graphRules
 assert_standard_axioms whiteheadRules
@@ -169,11 +180,36 @@ assert_standard_axioms eulerRules
 
 /-- Every additional exclusion in the finite T₀ audit holds unconditionally. -/
 def provedRules : List (ExclusionRule.{u} True) :=
-  unconditionalRules ++ provedDimensionRules ++ whiteheadRules ++
+  unconditionalRules ++ provedDimensionRules ++ whiteheadRules ++ lefschetzRules ++
     graphRules.map (fun rule ↦ rule.discharge asphericalFreeComparison) ++
     eulerRules.map (fun rule ↦ rule.discharge asphericalAbelianEulerComparison)
 
 assert_standard_axioms provedRules
+
+/-- A valid clause over the 23 projected coordinates, read as an exclusion rule: when every
+literal after the first fails, the first holds. -/
+def ofValidClause : (cl : List (Slices.Sparse.Literal 23)) → ClauseValid cl → ExclusionRule.{0} True
+  | [], h => absurd (h Empty) (by simp)
+  | l :: rest, h =>
+    ⟨"Projected finite-space clause of the upper bound",
+      rest.map fun m ↦ (projected m.1, !m.2), (projected l.1, l.2), fun X _ _ _ _ hp ↦ by
+        obtain ⟨m, hm, hmX⟩ := h X
+        rcases List.mem_cons.mp hm with rfl | hm
+        · unfold LitHolds at hmX
+          unfold Literal.holds
+          cases hb : m.2 <;> simp_all
+        · have := hp _ (List.mem_map_of_mem hm)
+          unfold LitHolds at hmX
+          unfold Literal.holds at this
+          cases hb : m.2 <;> simp_all⟩
+
+/-- The 52 clauses of the projected upper bound (`UpperBound.upperClauses_valid`), as exclusion
+rules over all 32 coordinates. -/
+def projectedClauseRules : List (ExclusionRule.{0} True) :=
+  UpperBound.upperClauses.attach.map fun cl ↦
+    ofValidClause cl.val (UpperBound.upperClauses_valid cl.val cl.property)
+
+assert_standard_axioms projectedClauseRules
 
 /-- Serialize rules that share the stated theorem dependencies. -/
 def exportGroup {input : Prop} (names : List String)
@@ -185,6 +221,6 @@ def exportGroup {input : Prop} (names : List String)
 def auditExport : Lean.Json :=
   Lean.Json.mkObj [("format", Lean.toJson ("finite-t0-lean-clauses-v1" : String)),
     ("groups", Lean.toJson [
-      exportGroup.{0} [] provedRules])]
+      exportGroup [] (provedRules.{0} ++ projectedClauseRules)])]
 
 end TopologyByExample.FinitePoset

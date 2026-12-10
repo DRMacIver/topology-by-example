@@ -16,12 +16,39 @@ consistency with the resulting SAT theory.
 | Plus the aspherical abelian Euler comparison | 1,890 | 2,093 |
 | Plus the fixed-point-free symmetry rule | 1,891 | 2,092 |
 
-The default run uses all sixteen unconditional rules and leaves 2,092
-unwitnessed candidates, still consistent with all 228 witnesses. For the
+The run with all sixteen unconditional rules left 2,092 unwitnessed
+candidates, so 2,320 allowed profiles in all, consistent with all 228
+witnesses of that time. For the
 fifteen earlier rules, evaluating the rule predicates directly in Lean agreed
 with SAT enumeration, kept all 228 witnesses, and reproduced the exact set of
 rows from the earlier mathematical audit. That Lean replay has not been
 repeated with the symmetry rule.
+
+### Additions after the finite T₀ certification
+
+The export now has 69 unconditional clauses. There are seventeen proved
+rules (`provedRules`) and 52 projected clauses (`projectedClauseRules`).
+
+- The seventeenth rule says that a rationally acyclic finite T₀ space has
+  the fixed-point property (`lefschetzRules`). It combines two results. The
+  first is the Lefschetz fixed-point theorem for finite posets
+  (`Lefschetz.exists_fixedPoint_of_orderComplexAcyclic`). The second is the
+  identification of rational singular homology with the homology of the
+  order complex
+  (`FiniteT0.rationallyAcyclicSpace_iff_specializationOrderComplexAcyclic`).
+- The 52 projected clauses are the clauses over the 23 projected
+  coordinates that bound the projected count to 230
+  (`UpperBound.upperClauses_valid`), each read as an exclusion rule over
+  all 32 coordinates (`ofValidClause`).
+
+Both additions certify finite-space rules that the frontier tool already
+applies in Python. Rerunning the frontier on
+`work/finite-poset-study/full32-witnesses-final.json` gives identical
+results with the 16-rule export and the 69-clause export: 2,320 allowed
+profiles, 939 witnessed, 1,381 unwitnessed and 11 minimal unresolved
+combinations of width 3. No witness violates a new clause. The witness
+search over all 32 coordinates is recorded in
+[full-property-extension.md](full-property-extension.md).
 
 ## Lean modules
 
@@ -75,7 +102,8 @@ repeated with the symmetry rule.
   map to the finite space. The proof contracts the inverse images of
   principal upper sets and uses the natural Mayer–Vietoris sequence in
   `McCordGluing` to obtain isomorphisms on singular homology in every
-  degree. It also identifies path components. `McCordLift` proves exact
+  degree. Its product of chain maps (`McCord.prodChainMap`) is reused by
+  `HomologyGluing`. It also identifies path components. `McCordLift` proves exact
   relative lifting for metrizable sources and closed subspaces. Applying
   this to cubes and boundary-prescribed homotopies gives the isomorphisms
   on homotopy groups.
@@ -86,6 +114,16 @@ repeated with the symmetry rule.
   follows from a componentwise homology comparison with tori. `Homology`
   identifies an abelian, torsion-free fundamental group of a finite space
   with a finite-rank integer lattice.
+- `LefschetzHopf`, `Lefschetz` and `LefschetzSpace` prove the Hopf trace
+  formula for exact complexes and the Lefschetz fixed-point theorem for
+  finite posets. `HomologyChains`, `HomologyCone`, `HomologyGluing` and
+  `HomologyBridge` prove that the comparison from the order complex to
+  singular chains is a rational quasi-isomorphism. They follow McCord's
+  local-to-global argument. Together these give the seventeenth rule.
+- `UpperBound*` proves the 52 projected clauses. `Witnesses` certifies the
+  230 projected witnesses. Together they prove that exactly 230 rows of
+  values of the 23 projected coordinates are realised
+  (`UpperBound.ncard_realisedProjections`).
 
 ## Aspherical comparisons
 

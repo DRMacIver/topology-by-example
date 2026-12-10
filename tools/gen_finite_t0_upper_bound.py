@@ -1,11 +1,11 @@
 """Generate the Lean upper bound for the projected finite T0 rows.
 
 The finite-space study projects its 32 coordinates onto 23 (`projected` in
-`lean/TopologyByExample/Wip/FiniteT0WitnessCode.lean`).  The witness modules
-`Wip/FiniteT0Witnesses/Batch*.lean` realise 230 rows.  This tool holds a list of
+`lean/TopologyByExample/Slices/FiniteT0/WitnessCode.lean`).  The witness modules
+`Slices/FiniteT0/Witnesses/Batch*.lean` realise 230 rows.  This tool holds a list of
 clauses over the 23 coordinates, each proved valid for all finite T0 spaces in the
-`Wip/FiniteT0UpperBound*` modules, checks that the rows satisfying every clause are
-exactly the 230 witness rows, and writes `Wip/FiniteT0UpperBound.lean`: the clause
+`Slices/FiniteT0/UpperBound*` modules, checks that the rows satisfying every clause are
+exactly the 230 witness rows, and writes `Slices/FiniteT0/UpperBound.lean`: the clause
 list, the witness words and a decision-tree certificate (`Slices.Sparse.Certificate`)
 checked by `decide +kernel`, from which at most 230 rows are realised.
 
@@ -20,9 +20,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WIP = ROOT / "lean" / "TopologyByExample" / "Wip"
-OUTPUT = WIP / "FiniteT0UpperBound.lean"
-FINAL = WIP / "FiniteT0UpperBoundFinal.lean"
+LEAN_DIR = ROOT / "lean" / "TopologyByExample" / "Slices" / "FiniteT0"
+OUTPUT = LEAN_DIR / "UpperBound.lean"
+FINAL = LEAN_DIR / "UpperBoundFinal.lean"
 CLAUSE_MODULES = ("Basic", "Basic2", "Maps", "Aut", "Homotopy")
 N = 23
 
@@ -38,7 +38,7 @@ NAMES = (
 T, F = True, False
 
 # (Lean name, clause as (coordinate, value) literals).  Each clause is proved valid in
-# the hand-written modules `Wip/FiniteT0UpperBound{Basic,Maps,Homotopy}.lean`.
+# the hand-written modules `Slices/FiniteT0/UpperBound{Basic,Basic2,Maps,Aut,Homotopy}.lean`.
 CLAUSES: tuple[tuple[str, tuple[tuple[int, bool], ...]], ...] = (
     ("clause_discrete_almostDiscrete", ((0, F), (4, F))),
     ("clause_discrete_completelyNormal", ((0, F), (9, T))),
@@ -100,7 +100,7 @@ CLAUSES: tuple[tuple[str, tuple[tuple[int, bool], ...]], ...] = (
 def witness_words() -> list[int]:
     """The 230 words of the witness modules, in order."""
     words: list[int] = []
-    for path in sorted((WIP / "FiniteT0Witnesses").glob("Batch*.lean")):
+    for path in sorted((LEAN_DIR / "Witnesses").glob("Batch*.lean")):
         match = re.search(r"Words : List ℕ :=\s*\[([^\]]*)\]", path.read_text(encoding="utf-8"))
         if match is None:
             raise ValueError(f"no word list in {path}")
@@ -210,7 +210,7 @@ def render(words: list[int], tree: Node) -> str:
         "-/",
         "module",
         "",
-        "public import TopologyByExample.Wip.FiniteT0UpperBoundDefs",
+        "public import TopologyByExample.Slices.FiniteT0.UpperBoundDefs",
         "",
         "/-!",
         "# At most 230 projected finite T₀ rows",
@@ -311,19 +311,19 @@ def render_final() -> str:
         "-/",
         "module",
         "",
-        "public import TopologyByExample.Wip.FiniteT0UpperBound",
+        "public import TopologyByExample.Slices.FiniteT0.UpperBound",
     ]
-    out += [f"public import TopologyByExample.Wip.FiniteT0UpperBound{m}" for m in CLAUSE_MODULES]
+    out += [f"public import TopologyByExample.Slices.FiniteT0.UpperBound{m}" for m in CLAUSE_MODULES]
     out += [
-        "public import TopologyByExample.Wip.FiniteT0Witnesses",
+        "public import TopologyByExample.Slices.FiniteT0.Witnesses",
         "",
         "/-!",
         "# Exactly 230 projected finite T₀ rows",
         "",
         f"Every one of the {len(CLAUSES)} clauses of `UpperBound.upperClauses` is valid for finite T₀",
         "spaces (`upperClauses_valid`, from the theorems `clause_…` of the modules",
-        "`Wip/FiniteT0UpperBound{Basic,Basic2,Maps,Aut,Homotopy}`), so at most 230 rows of projected",
-        "values are realised by finite T₀ spaces; with the witnesses of `Wip/FiniteT0Witnesses`,",
+        "`Slices/FiniteT0/UpperBound{Basic,Basic2,Maps,Aut,Homotopy}`), so at most 230 rows of projected",
+        "values are realised by finite T₀ spaces; with the witnesses of `Slices/FiniteT0/Witnesses`,",
         "exactly 230 are.",
         "",
         "## Main results",

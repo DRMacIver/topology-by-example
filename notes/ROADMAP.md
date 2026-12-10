@@ -51,17 +51,36 @@ A first mechanical search through nine points found 219 complete profiles across
 202,681 posets. The current SAT theory leaves 3,992 candidate profiles without a
 witness at that depth. Nine targeted constructions raise the witnessed total to
 228 and cover the singleton gaps and every minimal gap through width four
-involving only point-set, symmetry, and fixed-point conditions. Lean foundations are in place for the
-order-theoretic criteria and the profile propositions. The computed profiles
-await Lean certificates. The [exclusion audit](finite-spaces-study/exclusion-audit.md)
-reduces the 3,983 unwitnessed candidates to 2,092 with sixteen unconditional Lean
-rules, including the double-overlap cover theorem, the bouquet and torus
-homology comparisons, and the fixed-point-free symmetry rule. On the projected
-23-property frontier, eight explicit constructions
-(`tools/finite_poset_constructions.py`, see
-[z3-search](finite-spaces-study/z3-search.md)) bring the witnessed projections to
-207 of the 230 allowed, leaving 17 minimal gaps; these computed witnesses also
-await Lean certificates.
+involving only point-set, symmetry, and fixed-point conditions. The [exclusion
+audit](finite-spaces-study/exclusion-audit.md) reduced the 3,983 unwitnessed
+candidates to 2,092 with sixteen unconditional Lean rules, including the
+double-overlap cover theorem, the bouquet and torus homology comparisons, and the
+fixed-point-free symmetry rule.
+
+The 23 projected properties (those not about the fundamental group or homology)
+are settled in Lean. The theory allows 230 complete projections, all 230 are
+witnessed (see [z3-search](finite-spaces-study/z3-search.md) and the
+[gap diagnosis](finite-spaces-study/gap-diagnosis.md)), and every witness has a
+Lean certificate (`lean/TopologyByExample/Slices/FiniteT0/Witnesses.lean`).
+Fifty-two clauses proved valid for all finite T₀ spaces bound the count, so
+exactly 230 projections are realised
+(`TopologyByExample.FinitePoset.UpperBound.ncard_realisedProjections`). The
+supporting Lean, all in `Slices/FiniteT0/`, includes the following:
+
+- beat points and Stong's theorem;
+- the Euler characteristic as an alternating chain count;
+- deciders for seventeen coordinates on poset codes;
+- search-tree certificates for fixed points and automorphisms;
+- the Lefschetz fixed-point theorem for finite posets;
+- the identification of rational singular homology with order-complex homology.
+
+The last two prove that rationally acyclic finite T₀ spaces have the fixed-point
+property. That rule and the 52 clauses are now in the exclusion export.
+
+Over all 32 properties the same theory allows 2,320 profiles, of which 939 were
+witnessed at the last count. That work continues in the
+[full-property extension](finite-spaces-study/full-property-extension.md); those
+witnesses are computed and have no Lean certificates.
 
 ### Open problems desk & literature infrastructure
 
