@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3467
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3467.disproved
+notes: 'No: for every family A of size ℵ₁, the square of the one-point compactification X of Ψ(A) is an
+  LΣ(≤ 3)-space, so it is never an LΣ(4)-space. This is a corollary of the lemma `TbeOp3468.psi_square_degree_three`
+  proved for TBE-OP-3468 (exact degree three). That lemma was written by an AI model (OpenAI''s Codex,
+  GPT-6.2 Astra) and checked by Claude agents and by Lean; the one-line reduction to it was written by
+  Claude. For the question as printed the answer is elementary given facts stated in the same chapter:
+  the family points with the point at infinity form a closed copy of the one-point compactification A(ω₁)
+  of a discrete space of size ℵ₁, whose square is stated there to be LΣ(3) (Kubiś, Okunev and Szeptycki);
+  the rest of the square is a countable union of closed copies of X, stated there to be LΣ(2); and the
+  classes LΣ(≤ n) are stated there to be closed under closed subspaces and countable unions. The catalogue
+  statement asks only for a square outside LΣ(≤ 3), which is weaker than exact degree four, so its negation
+  also answers the printed question. Source read (Open Problems in Topology II, Ch. 6, Problem 3, second
+  part, p. 48). Not checked by a human. Not claimed as new.'
