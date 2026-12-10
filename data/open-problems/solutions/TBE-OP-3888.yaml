@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); reference proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3888.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/269
 notes: 'No: a realcompact monotonically retractable space need not be Lindelöf. M. Sakai, A monotonically
   retractable realcompact space which is not Lindelöf, Topology Proc. 52 (2018), 95–99, Proposition 2.2
   (read), answers in the negative Rojas-Hernández''s question, which is Problem 45 of V. V. Tkachuk, Sixteen

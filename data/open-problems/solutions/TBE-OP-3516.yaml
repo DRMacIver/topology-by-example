@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3516.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/269
 notes: 'Yes: if X is a Tychonoff space and (X × X) \ Δ is a Sokolov space, then X has a countable network.
   Question: V. V. Tkachuk, Sixteen years of C_p-theory, Questions and Answers in General Topology 35 (2017),
   Problem 28, p. 20 (statement and Definition 5.1 read). No published source recording this answer was
