@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3946.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/278
 notes: 'No: the action of the unitary group U(ℓ²), with the strong operator topology, on ℓ² is not G-normal
   (Megrelishvili, Open Problems in Topology II, Ch. 43, Question 3.5, first case; the source was read).
   In complex ℓ²(ℕ), the closed sets A = {e_n} and B = {(1 + 1/(n+1)) e_n} are π-disjoint (unitaries preserve
