@@ -13,8 +13,8 @@ public import TopologyByExample.OpenProblems.Solutions.TbeOp3576.Construction
 
 Pestov asked whether the isometry group of the Urysohn sphere `U₁` (the Urysohn universal metric
 space of diameter `1`) with the uniform topology has a neighbourhood of the identity containing no
-nontrivial subgroup (Pestov's Question 11 in Ch. 44 of *Open Problems in Topology II*, as
-recorded in the catalogue statement). The answer is no.
+nontrivial subgroup (Pestov's Question 11 in Ch. 44 of *Open Problems in Topology II*; the
+question was read in the arXiv version of the chapter, arXiv:math/0512564). The answer is no.
 
 For a complete separable metric space of diameter at most `1` with the extension property for
 finite Katětov functions, a back-and-forth argument along a dense sequence gives finite

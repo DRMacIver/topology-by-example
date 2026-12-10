@@ -14,7 +14,8 @@ notes: 'No: the isometry group of the Urysohn sphere U₁ with the uniform topol
   ultrahomogeneity and finite universality by back and forth along a dense sequence. A symmetric variant
   of the forth step, sending a new point x to a point y with d(x, y) = max over matched points a of |d(x,
   σa) − d(x, a)|, extends a swapped pair at distance r to an involution moving every point by at most
-  r. Pestov''s chapter was not consulted beyond the catalogue statement. A brief literature search (arXiv)
+  r. The question was read in the arXiv version of Pestov''s chapter (arXiv:math/0512564, Question 11)
+  and matches the Lean statement; the printed chapter itself was not seen. A brief literature search (arXiv)
   found no published answer to this question; a related 2026 arXiv preprint on no-small-subgroup properties
   of generic free subgroups of Iso(U₁) was seen at abstract level only. Not checked by a human. Not claimed
   as new.'
