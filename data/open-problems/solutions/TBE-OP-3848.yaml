@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3848.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/264
 notes: 'No: every monotonically dually countable GO-space has character at most ℵ₁, so none has character
   at least ℵ₂ (J. E. Porter, Questions and Answers in General Topology 28 (2010), 161–166, Question 7,
   read; Porter''s Theorem 6 shows that ω₂ + 1 is not monotonically dually countable). No published source

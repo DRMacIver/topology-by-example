@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2708.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/264
 notes: 'No, for the first clause of V. V. Tkachuk''s Problem 58 ("Sixteen years of C_p-theory", Questions
   and Answers in General Topology 35 (2017), p. 32, read) as printed: a first countable Tychonoff space
   is itself a Σ-product of first countable spaces with one factor, and I. Juhász, L. Soukup and Z. Szentmiklóssy
