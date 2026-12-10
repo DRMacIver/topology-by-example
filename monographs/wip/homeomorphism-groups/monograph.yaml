@@ -3,8 +3,8 @@ series: Topology by Example
 status: wip
 title: Homeomorphism Groups
 subtitle: A Work-in-Progress Partial Classification of Twenty-Three Properties of Homeomorphism Groups of T0 Spaces
-version: "0.2.1"
-date: "2026-12-09"
+version: "0.2.2"
+date: "2026-12-10"
 slice: homeomorphism-groups
 summary: >-
   An unnumbered work-in-progress monograph classifying twenty-three properties
