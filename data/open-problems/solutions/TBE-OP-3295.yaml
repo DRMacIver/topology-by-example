@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3295
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3295.proved
+notes: 'Yes. L. Zdomskyy, "o-Boundedness of free objects over a Tychonoff space", Mat. Stud. 25 (2006)
+  10–28 (read: Lemma 22 and Corollaries 23–24), Corollary 24: the product of finitely many strictly o-bounded
+  topological groups is strictly o-bounded. The Lean proof follows Lemma 22 and Corollary 23 in the language
+  of groups: a winning strategy is strengthened to one that, against any legal play, covers a given point
+  at all but finitely many moves, and the product strategy plays the products of the strengthened strategies
+  on the two coordinate plays, through a chosen box of identity neighbourhoods inside each move. This
+  adaptation to the game as formalized was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and
+  checked by the agents and by Lean; the strengthened strategy uses all index lists of bounded length
+  rather than increasing subsequences, a coarser choice that is the agents'' own. Not checked by a human.
+  Not claimed as new.'
