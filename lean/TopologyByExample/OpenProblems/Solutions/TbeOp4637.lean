@@ -25,11 +25,13 @@ the subspace they cover an `LΣ(≤ n)`-space containing `A ∩ interior H` with
 The induction hypothesis then finishes the proof.
 
 The argument was proposed by an AI model (OpenAI's Codex, GPT-6.2 Astra) asked for help on this
-problem, and checked by the agents and by Lean. A paper of O. Okunev and A. Hernández Rendón,
-*On `LΣ(n)`-spaces: `G_δ`-points and tightness*, Topology Appl. 157 (2010), is reported to show
-that `LΣ(n)`-spaces have countable tightness; neither the paper nor its abstract was read, and the
-proof here is the agents' own reconstruction of the proposed argument. Not checked by a human.
-Not claimed as new.
+problem, and checked by the agents and by Lean. O. Okunev and A. Hernández Rendón, *On
+`LΣ(n)`-spaces: `G_δ`-points and tightness*, Topology Appl. 157 (2010) 1491–1494, read directly,
+prove the answer as their Theorem 9 (p. 1493), stated there as the negative answer to this problem.
+Their proof is also by induction on `n`, and its first case likewise restricts to a closed
+neighbourhood on which the fibres have fewer points; in the remaining case it builds an uncountable
+left-separated sequence in `M`, which the single countable choice of `D₀` above avoids. Not checked
+by a human. Not claimed as new.
 
 ## Main results
 

@@ -22,15 +22,18 @@ image of an irreducible closed set of `ΣL` is sent back to a generic point of t
 (`closure_singleton_sSup_eq`). Applied to the countable complete lattice of TBE-OP-0626, whose
 Scott topology is not sober, this answers the question.
 
-The retraction argument follows the proof of Theorem 4.7 in H. Miao, X. Xi, Q. Li and D. Zhao,
-*Not every countable complete lattice is sober*, arXiv:2205.00250v1 (2022), where the same pair of
-maps is used for a lattice of finitely generated lower sets; that paper and Question 3.5 in the
-arXiv version of Xu and Zhao's paper were read directly. The use of the lattice of closed sets of
-`ΣL` was proposed by an AI model (OpenAI's Codex, GPT-6.2 Astra) asked for help on this problem,
-and checked by the agents and by Lean. A paper of H. Miao, Q. Li and D. Zhao, *On two problems
-about sobriety of topological spaces*, Topology Appl. 295 (2021), is reported to answer this
-question; neither the paper nor its abstract was read, and the argument here is the agents' own.
-Not checked by a human. Not claimed as new.
+H. Miao, Q. Li and D. Zhao, *On two problems about sobriety of topological spaces*, Topology Appl.
+295 (2021) 107667, answer the question (their Problem 1.2, p. 2): by their Lemma 5.1 (p. 6) every
+complete lattice is a Scott retract of its lattice of Scott closed sets, through the same pair of
+maps, and their Corollary 5.2 (p. 6) applies this to Isbell's complete lattice. The proof here
+follows the same route with the lattice of TBE-OP-0626 in place of Isbell's, and transfers generic
+points directly instead of citing the fact that a retract of a sober space is sober. The same pair
+of maps is used in the proof of Theorem 4.7 in H. Miao, X. Xi, Q. Li and D. Zhao, *Not every
+countable complete lattice is sober*, arXiv:2205.00250v1 (2022), for a lattice of finitely
+generated lower sets. Both papers and Question 3.5 in the arXiv version of Xu and Zhao's paper were
+read directly. The use of the lattice of closed sets of `ΣL` was proposed by an AI model (OpenAI's
+Codex, GPT-6.2 Astra) asked for help on this problem, and checked by the agents and by Lean. Not
+checked by a human. Not claimed as new.
 
 ## Main results
 

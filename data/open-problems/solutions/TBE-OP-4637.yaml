@@ -1,5 +1,5 @@
 problem_id: TBE-OP-4637
-resolution: disproved
+resolution: literature_resolution
 date: '2026-12-09'
 contributor: lucaswiman
 github: lucaswiman
@@ -10,12 +10,15 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4637.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/277
 notes: 'No: an LΣ(n)-space (n finite; all spaces Tychonoff) cannot have uncountable tightness (O. Okunev,
   "LΣ(κ)-spaces", Open Problems in Topology II, E. Pearl, ed., 2007, Ch. 6, Problem 11, p. 49, read in
-  a text copy of the volume). Every regular LΣ(≤ n)-space has countable tightness, by induction on n:
-  given x in the closure of A, a countable D₀ ⊆ A is chosen along a countable base of the second countable
-  index space; if x is not in the closure of D₀, a closed neighbourhood H of x missing it meets each relevant
-  fibre in at most n - 1 points, and the traces of the fibres on H, with {x}, make an LΣ(≤ n - 1)-subspace
-  to which the induction hypothesis applies. The argument was proposed by an AI model (OpenAI''s Codex,
-  GPT-6.2 Astra) and checked by the agents and by Lean. O. Okunev and A. Hernández Rendón, "On LΣ(n)-spaces:
-  G_δ-points and tightness", Topology Appl. 157 (2010) 1491-1494, is reported to prove that LΣ(n)-spaces
-  have countable tightness; neither the paper nor its abstract was read, so no source recording this answer
-  was read, and the proof here is the agents'' own. Not checked by a human. Not claimed as new.'
+  a text copy of the volume). O. Okunev and A. Hernández Rendón, "On LΣ(n)-spaces: G_δ-points and tightness",
+  Topology Appl. 157 (2010) 1491-1494, read directly, prove that every LΣ(n)-space with n finite has countable
+  tightness (Theorem 9, p. 1493), stated there as the negative answer to this problem. Their proof (pp.
+  1493-1494) is by induction on n: either restricting to a closed neighbourhood of the point lowers the
+  number of points in the relevant fibres, or an uncountable left-separated sequence is built in the second
+  countable index space. The Lean proof, for regular LΣ(≤ n)-spaces, is also by induction on n and shares
+  the first step, but avoids the transfinite construction: given x in the closure of A, a countable D₀
+  ⊆ A is chosen along a countable base of the second countable index space; if x is not in the closure
+  of D₀, a closed neighbourhood H of x missing it meets each relevant fibre in at most n - 1 points, and
+  the traces of the fibres on H, with {x}, make an LΣ(≤ n - 1)-subspace to which the induction hypothesis
+  applies. The argument was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the
+  agents and by Lean. Not checked by a human. Not claimed as new.'
