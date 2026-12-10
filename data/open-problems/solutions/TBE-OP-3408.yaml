@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3408.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/281
 notes: 'Yes, even for induced copies: every countable simple graph is an induced subgraph of the graph
   on the topologies on a countably infinite set in which complementary topologies are adjacent (Watson,
   Problem 101, in J. van Mill and G. M. Reed (eds.), Open Problems in Topology, 1990, Chapter 4, printed

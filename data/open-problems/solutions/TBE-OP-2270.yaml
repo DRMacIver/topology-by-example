@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2270.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/281
 notes: 'Yes: a product of d-reflections of T0 spaces is a d-reflection of the product, so the d-reflection
   functor preserves arbitrary products, answering Question 7.16 of X. Xu and D. Zhao, "Some open problems
   on well-filtered spaces and sober spaces", arXiv:2005.00539 (read directly). X. Xu, "K-reflections of

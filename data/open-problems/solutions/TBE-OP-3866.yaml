@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3866.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/281
 notes: 'Yes: the product of an arbitrary family of well-filtered determined (WD) spaces is WD, answering
   Question 5.24 of X. Xu and D. Zhao, "Some open problems on well-filtered spaces and sober spaces", arXiv:2005.00539
   (read directly). For finitely many factors this is Theorem 6.30 of X. Xu, C. Shen, X. Xi and D. Zhao,
