@@ -1,0 +1,27 @@
+problem_id: TBE-OP-2150
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2150.proved
+notes: 'The question is Question 12 of Chapter 11 (p. 549) of the Handbook of Set-Theoretic Topology:
+  is there in ZFC a nonempty separable closed subspace of beta N \ N that is not a retract of beta N?
+  It is answered yes by P. Simon, A closed separable subspace of beta N which is not a retract, Trans.
+  Amer. Math. Soc. 299 (1987), no. 2, 641-655, which was read in full: the closure of a countable subset
+  X of N* built by a recursion of length continuum over an independent linked family (Section 1, Theorem
+  1.3) is not a retract of beta N (Section 2, Theorem 2.8). The formalization follows that proof and reuses
+  this library''s Kunen independent linked matrix and OK-refinement machinery (Theorems/IndependentLinkedMatrix,
+  LinkedFilterRecursion, LinkedOKRefinement, LinkedSequenceRequirements, OKUltrafilters). Departures from
+  the paper, all made by the agents: Simon''s inductive assumption (IA) is replaced by the equivalent
+  conjunction of his limit condition with the independence of every point filter and every index filter,
+  which makes limit stages immediate; his Lemma 1.5 is proved through a least fixed point rather than
+  a recursion of countable length; Lemma 1.7 is not needed (the index ultrafilters are arbitrary ultrafilters
+  extending the final index filters) and Lemma 1.8 is applied separately to each index filter in the library''s
+  ''handled sequence'' form; in Lemma 1.9 the set T is taken directly in the filter where the failure
+  occurs, without descending to a deeper node; property 1.3(4) is used with the hypothesis that U_0 lies
+  in no point of the levels below n_0, instead of U_0* meeting X_{n_0} in a finite set; each stage first
+  decides all sets of its scheduled sequence (a recursion of length omega) before Lemma 1.6, so the schedule
+  needs no cofinal repetitions; and Section 2 is carried out directly with ultrafilters and sets rather
+  than with closures in beta N. Not checked by a human. Not claimed as new.'
