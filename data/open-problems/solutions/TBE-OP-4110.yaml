@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4110
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4110.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/271
+notes: 'Every semispectral space is S-ifiable in the sense of Problem BST 1 (Echi–Marzougui–Salhi, Open
+  Problems in Topology II, 2007, Ch. 61, read): there is a spectral map to a spectral space through which
+  every spectral map to a spectral space factors uniquely by a spectral map, where spectral maps are continuous
+  maps pulling back ICO sets to ICO sets. The reflection is the spectrum of the bounded lattice of ICO
+  sets. Semispectrality is not used, so for the question as printed the answer is "always". The construction
+  was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean.
+  O. Echi and M. Oueld Abdallahi, On the spectralification of a hemispectral space, J. Algebra Appl. 10
+  (2011) 687–699, is reported to answer BST 1 by showing that spectral spaces form a reflective subcategory
+  of the hemispectral spaces; the paper was not read and only a summary of its abstract was seen, so the
+  argument here is not taken from it. Not checked by a human. Not claimed as new.'
