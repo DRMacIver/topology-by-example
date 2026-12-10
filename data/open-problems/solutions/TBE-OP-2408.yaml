@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2408.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/346
 notes: 'Megrelishvili''s question (Problem 995, Open Problems in Topology II, Ch. 43, Question 2.10: dimension-preserving
   Polish G-completions) is answered negatively by J. van Mill, "On the G-compactifications of the rational
   numbers", Monatsh. Math. 157 (2009) 257-266, doi:10.1007/s00605-008-0024-8 (full text read). Van Mill
