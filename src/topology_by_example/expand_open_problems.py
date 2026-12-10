@@ -59,6 +59,7 @@ from .open_problems import (
     PROVENANCE_LABELS,
     TIER_ORDER,
     TYPE_SLUGS,
+    load_open_problems_catalogue,
 )
 from .sharpness import _load_pibase_space_rows, analyze_sharpness
 
@@ -84,15 +85,17 @@ DOMAIN_LABELS: dict[str, str] = {
 
 STUDY_TO_DOMAIN: dict[str, str] = {
     "compact-hausdorff": "compacta-homogeneity",
+    "compact-connected-cw-complexes": "continua-dimension",
     "non-hausdorff-domain-theory": "general-ordered-topology",
     "polish-spaces": "continua-dimension",
     "homeomorphism-groups": "topological-groups",
-    "connectedness-separation-covering": "frontier-mined",
+    "connectedness-separation-covering": "set-theoretic-topology",
     "other-properties": "frontier-mined",
 }
 
 STUDY_TO_SOURCE_ID: dict[str, str] = {
     "compact-hausdorff": "pearl-2007-open-problems-ii",
+    "compact-connected-cw-complexes": "steen-seebach-2e",
     "non-hausdorff-domain-theory": "gierz-hofmann-keimel-lawson-mislove-scott-2003",
     "polish-spaces": "kechris-1995-classical-dst",
     "homeomorphism-groups": "van-mill-2001-infinite-dimensional",
@@ -219,7 +222,13 @@ def synthesize_existence_prop(
     """Synthesize ``∃ (X : Type) (_ : TopologicalSpace X), ...`` from canonical properties."""
     conjuncts: list[str] = [_lean_condition_expr(c, "X") for c in conditions]
     for pid, val in lits:
-        conjuncts.append(_lit(content, pid, val, "X"))
+        expr = _lit(content, pid, val, "X")
+        # Parenthesize quantified or implicational expressions so `∧` never binds inside them.
+        if any(tok in expr for tok in ("∀", "∃", "→")) and not (
+            expr.startswith("(") and expr.endswith(")")
+        ):
+            expr = f"({expr})"
+        conjuncts.append(expr)
     body = " ∧\n    ".join(conjuncts) if conjuncts else "True"
     return f"∃ (X : Type) (_ : TopologicalSpace X),\n    {body}"
 
@@ -386,18 +395,22 @@ def _extract_query_from_lean_body(
     def _match_atom(atom: str) -> tuple[str, bool] | None:
         s = atom.strip()
         neg = False
-        while s.startswith("¬"):
-            neg = not neg
-            s = s[1:].strip()
+        while True:
             if s.startswith("(") and s.endswith(")"):
                 s = s[1:-1].strip()
-        if s.startswith("(") and s.endswith(")"):
-            s = s[1:-1].strip()
-        # Special-case expanded ccc in FrontierMined.lean
+                continue
+            if s.startswith("¬"):
+                neg = not neg
+                s = s[1:].strip()
+                continue
+            break
+        # Special-case expanded expressions in FrontierMined.lean
         if "PairwiseDisjoint" in s and "IsOpen" in s and "Countable" in s:
             return ("countable-chain-condition", not neg)
         if "OrderTopology" in s and "LinearOrder" in s:
             return ("linearly-orderable", not neg)
+        if "Cardinal.mk" in s and "Cardinal.continuum" in s:
+            return ("cardinality-at-most-c", not neg)
         # Match property head identifier (possibly qualified)
         for head, pid in prop_head_to_id.items():
             if re.search(rf"(?:^|[\s.(]){re.escape(head)}(?:\s|$|\))", s):
@@ -405,7 +418,24 @@ def _extract_query_from_lean_body(
         return None
 
     if is_exists:
-        parts = [p.strip() for p in inner.split("∧")]
+        # Split on top-level `∧` (ignoring `∧` inside parentheses, e.g. expanded ccc).
+        parts = []
+        depth = 0
+        buf: list[str] = []
+        for ch in inner:
+            if ch in "([{":
+                depth += 1
+                buf.append(ch)
+            elif ch in ")]}":
+                depth = max(0, depth - 1)
+                buf.append(ch)
+            elif ch == "∧" and depth == 0:
+                parts.append("".join(buf).strip())
+                buf = []
+            else:
+                buf.append(ch)
+        if buf:
+            parts.append("".join(buf).strip())
         lits: list[tuple[str, bool]] = []
         for part in parts:
             m = _match_atom(part)
@@ -1622,7 +1652,27 @@ def _format_lean_def_block(item: Mapping[str, Any]) -> str:
         break_on_hyphens=False,
     )
     doc_block = "\n".join(wrapped)
-    indented_prop = "\n".join(f"  {ln}" if ln.strip() else "" for ln in lean_prop.splitlines())
+    wrapped_prop_lines: list[str] = []
+    for ln in lean_prop.splitlines():
+        if not ln.strip():
+            wrapped_prop_lines.append("")
+            continue
+        indented = f"  {ln}"
+        if len(indented) <= 98:
+            wrapped_prop_lines.append(indented)
+        else:
+            lead = len(indented) - len(indented.lstrip(" "))
+            wrapped_prop_lines.extend(
+                textwrap.wrap(
+                    indented.strip(),
+                    width=98,
+                    initial_indent=" " * lead,
+                    subsequent_indent=" " * (lead + 2),
+                    break_long_words=False,
+                    break_on_hyphens=False,
+                )
+            )
+    indented_prop = "\n".join(wrapped_prop_lines)
     return f"{doc_block}\ndef {lean_name} : Prop :=\n{indented_prop}\n"
 
 
@@ -1804,6 +1854,566 @@ def admit_triaged_batch(
 
 
 # ---------------------------------------------------------------------------
+# Monograph open-row coverage miner (minimal unrealised assignments + partial matches)
+# ---------------------------------------------------------------------------
+
+def _find_row_min_muas_exact(
+    row: str,
+    wit_bits: Mapping[tuple[int, int], int],
+    n_props: int,
+    n_wits: int,
+    *,
+    cap: int = 30,
+) -> tuple[int, list[tuple[tuple[int, int], ...]]]:
+    """Return ``(min_size, muas)`` for all minimal-size unrealised assignments of ``row`` (up to ``cap``)."""
+    row_lits = [(i, 1 if row[i] == "1" else 0) for i in range(n_props)]
+    masks = [wit_bits[lit] for lit in row_lits]
+    full = (1 << n_wits) - 1
+    for limit in range(1, n_props + 1):
+        found: list[tuple[tuple[int, int], ...]] = []
+        seen: set[tuple[tuple[int, int], ...]] = set()
+
+        def _hs(cur_mask: int, allowed: list[int], chosen: list[int]) -> bool:
+            if cur_mask == 0:
+                t = tuple(sorted(row_lits[i] for i in chosen))
+                if t not in seen:
+                    seen.add(t)
+                    found.append(t)
+                return True
+            if len(chosen) >= limit:
+                return False
+            lsb = cur_mask & -cur_mask
+            cands = [i for i in allowed if (masks[i] & lsb) == 0]
+            if not cands:
+                return False
+            new_allowed = list(allowed)
+            any_found = False
+            for c in cands:
+                new_allowed.remove(c)
+                if _hs(cur_mask & masks[c], new_allowed, chosen + [c]):
+                    any_found = True
+                    if len(found) >= cap:
+                        return True
+            return any_found
+
+        if _hs(full, list(range(n_props)), []):
+            return limit, found
+    return -1, []
+
+
+def _lower_prose_preserving_math(text: str) -> str:
+    """Lowercase prose while preserving LaTeX math spans (``$...$``) verbatim."""
+    parts = re.split(r"(\$[^$]+\$)", text)
+    return "".join(p if p.startswith("$") and p.endswith("$") else p.lower() for p in parts)
+
+
+def _modules_transitively_importing(lean_dir: Path, target_module: str) -> set[str]:
+    """Return all ``TopologyByExample.*`` modules that transitively import ``target_module``."""
+    imp_re = re.compile(r"^(?:public\s+)?import\s+(TopologyByExample\.[A-Za-z0-9_.]+)", re.M)
+    rev_graph: dict[str, set[str]] = {}
+    root = lean_dir / "TopologyByExample"
+    if not root.is_dir():
+        return set()
+    for lean_file in root.rglob("*.lean"):
+        rel = lean_file.relative_to(lean_dir).with_suffix("")
+        mod = ".".join(rel.parts)
+        try:
+            text = lean_file.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        for dep in imp_re.findall(text):
+            rev_graph.setdefault(dep, set()).add(mod)
+    visited: set[str] = {target_module}
+    stack = [target_module]
+    while stack:
+        cur = stack.pop()
+        for parent in rev_graph.get(cur, ()):
+            if parent not in visited:
+                visited.add(parent)
+                stack.append(parent)
+    return visited
+
+
+def _unique_lean_name(base: str, used_names: set[str], payload: str, max_len: int = 80) -> str:
+    """Return a valid unique UpperCamelCase Lean identifier (no underscores) not in ``used_names``."""
+    clean = re.sub(r"[^A-Za-z0-9]", "", base)
+    if not clean or not clean[0].isupper():
+        clean = "Mined" + clean
+    if len(clean) <= max_len and clean not in used_names:
+        used_names.add(clean)
+        return clean
+    h = hashlib.sha256(payload.encode("utf-8")).hexdigest()[:6].upper()
+    prefix = clean[: max_len - 7]
+    cand = f"{prefix}H{h}"
+    idx = 2
+    while cand in used_names:
+        cand = f"{prefix}H{h}{idx}"
+        idx += 1
+    used_names.add(cand)
+    return cand
+
+
+def _classify_monograph_mua(
+    study_id: str,
+    mua_size: int,
+    cond_axioms: Sequence[str],
+    covered_rows: int,
+) -> tuple[str, int]:
+    """Assign ``(tier, importance_score)`` for a monograph-row minimal unrealised assignment."""
+    if study_id == "connectedness-separation-covering":
+        score = 80 if mua_size <= 4 else 78
+        return "B", score
+    if study_id == "compact-hausdorff":
+        score = 82 if mua_size <= 2 else (79 if mua_size == 3 else 77)
+        return "B", score
+    if study_id in ("non-hausdorff-domain-theory", "polish-spaces"):
+        base = 70 if mua_size <= 2 else (67 if mua_size == 3 else (64 if mua_size == 4 else 62))
+        if cond_axioms:
+            base = min(74, base + 4)
+        return "C", base
+    if study_id == "other-properties":
+        if cond_axioms:
+            return "C", 70
+        if mua_size <= 5:
+            return "C", 65
+        if mua_size <= 8:
+            return "C", 61
+        return "C", 58
+    # Early WIP monographs (compact-connected-cw-complexes, homeomorphism-groups)
+    base = 64 if mua_size <= 2 else (61 if mua_size == 3 else 58)
+    if covered_rows >= 200:
+        base = min(68, base + 2)
+    return "C", base
+
+
+def mine_monograph_rows(
+    content: Content,
+    *,
+    studies: Sequence[str] = (),
+    cover_k: int = 2,
+    include_partial_matches: bool = True,
+    partial_max_missing: int = 1,
+    partial_per_mua: int = 2,
+    catalogue_path: Path = DEFAULT_CATALOGUE_PATH,
+    solutions_path: Path = DEFAULT_SOLUTIONS_PATH,
+    frontier_lean_path: Path = DEFAULT_FRONTIER_LEAN,
+    definitions_lean_path: Path = DEFAULT_DEFINITIONS_LEAN,
+    lean_dir: Path = LEAN_DIR,
+) -> dict[str, Any]:
+    """Build an admit-ready batch covering every uncovered open row across open monographs.
+
+    For each target monograph slice:
+    1. Identifies every ZFC-open row (including partial rows with one-direction non-ZFC
+       resolutions) not yet represented by an unsolved problem in ``FrontierMined.lean``.
+    2. Computes minimal-size unrealised assignments (MUAs) for each uncovered row.
+    3. Greedily covers every uncovered row with up to ``cover_k`` (default 2) minimally
+       overlapping minimal-size MUAs (always including the study's ambient properties).
+    4. Optionally emits concrete ``(space, property)`` problems for existing canonical
+       spaces that are genuine partial matches (satisfying all ambient properties,
+       matching at least one non-ambient MUA literal, and missing ``1..partial_max_missing``
+       properties).
+    """
+    existing = ExistingOpenProblemsIndex(content, catalogue_path, frontier_lean_path)
+    existing_imports = _read_existing_imports(frontier_lean_path, definitions_lean_path)
+    cycle_modules = _modules_transitively_importing(lean_dir, FRONTIER_MODULE)
+    profiles = all_space_profiles(content, min_status="lean")
+    refutations = Refutations(content, assume=())
+
+    # Identify already-solved FrontierMined short names so solved problems do NOT count
+    # as representing an open row (while still preventing re-emission of the same query).
+    solved_short_names: set[str] = set()
+    if catalogue_path.is_file():
+        try:
+            cat = load_open_problems_catalogue(
+                catalogue_path=catalogue_path, solutions_path=solutions_path
+            )
+            for p in cat.problems:
+                if p.lean_module == FRONTIER_MODULE and p.is_solved:
+                    solved_short_names.add(p.lean_name.rsplit(".", 1)[-1])
+        except Exception:
+            pass
+
+    unsolved_existing_queries = [
+        (name, q) for name, q in existing.existing_queries if name not in solved_short_names
+    ]
+
+    cert_dir = content.root / "certificates"
+    target_studies = (
+        list(studies)
+        if studies
+        else sorted(p.parent.name for p in cert_dir.glob("*/manifest.json"))
+    )
+
+    used_lean_names: set[str] = set(existing.existing_short_names)
+    used_lean_names.update(fn.rsplit(".", 1)[-1] for fn in existing.existing_full_names)
+
+    emitted_queries: list[tuple[str, tuple[tuple[str, bool], ...]]] = []
+    emitted_query_sets: set[frozenset[tuple[str, bool]]] = set()
+    emitted_space_props: set[tuple[str, str]] = set(existing.existing_space_props)
+    space_prop_reasons: dict[tuple[str, str], list[str]] = {}
+    space_prop_study: dict[tuple[str, str], str] = {}
+
+    decisions: list[dict[str, Any]] = []
+    study_summaries: dict[str, dict[str, Any]] = {}
+
+    try:
+        for sid in target_studies:
+            manifest = cert_dir / sid / "manifest.json"
+            if not manifest.is_file():
+                continue
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            props: list[str] = list(data["properties"])
+            ambient: list[str] = list(data.get("ambient") or ())
+            cands: list[str] = list(data["candidate_patterns"])
+            raw_wits = data["witnesses"]
+            wits: list[str] = [w["pattern"] if isinstance(w, dict) else w for w in raw_wits]
+            wit_set = set(wits)
+            open_rows = [c for c in cands if c not in wit_set]
+
+            # Build witness bitmasks over BOTH manifest witnesses AND all canonical spaces
+            # in content/spaces/ that satisfy all ambient properties (even partial profiles),
+            # so every MUA is genuinely unrealised across the entire Lean library.
+            ambient_profiles = [
+                prof for prof in profiles.values()
+                if all(prof.get(a) is True for a in ambient)
+            ]
+            total_wits = len(wits) + len(ambient_profiles)
+            n = len(props)
+            wit_bits: dict[tuple[int, int], int] = {}
+            for i in range(n):
+                wb0 = wb1 = 0
+                for idx, w in enumerate(wits):
+                    if w[i] == "1":
+                        wb1 |= 1 << idx
+                    else:
+                        wb0 |= 1 << idx
+                pr = props[i]
+                base_idx = len(wits)
+                for j, prof in enumerate(ambient_profiles):
+                    val = prof.get(pr)
+                    if val is True:
+                        wb1 |= 1 << (base_idx + j)
+                    elif val is False:
+                        wb0 |= 1 << (base_idx + j)
+                wit_bits[(i, 0)] = wb0
+                wit_bits[(i, 1)] = wb1
+
+            prop_idx = {pr: i for i, pr in enumerate(props)}
+            ambient_set = set(ambient)
+            ambient_lits = [(a, True) for a in ambient]
+
+            # Existing unsolved problems in this study's signature
+            unsolved_in_study: list[tuple[str, tuple[tuple[int, int], ...]]] = []
+            for qname, qlits in unsolved_existing_queries:
+                ok = True
+                mapped: list[tuple[int, int]] = []
+                for pr, val in qlits:
+                    if pr in ambient_set:
+                        if not val:
+                            ok = False
+                            break
+                    elif pr in prop_idx:
+                        mapped.append((prop_idx[pr], 1 if val else 0))
+                    else:
+                        ok = False
+                        break
+                if ok and mapped:
+                    unsolved_in_study.append((qname, tuple(sorted(mapped))))
+
+            already_covered: set[str] = set()
+            for r in open_rows:
+                for _, mapped in unsolved_in_study:
+                    if all((1 if r[i] == "1" else 0) == v for i, v in mapped):
+                        already_covered.add(r)
+                        break
+
+            uncovered_rows = [r for r in open_rows if r not in already_covered]
+
+            # Compute valid minimal-size MUAs for each uncovered row
+            row_muas: dict[str, list[tuple[tuple[int, int], ...]]] = {}
+            mua_to_rows: dict[tuple[tuple[int, int], ...], set[str]] = {}
+            mua_valid_cache: dict[tuple[tuple[int, int], ...], bool] = {}
+
+            def _is_mua_valid(m: tuple[tuple[int, int], ...]) -> bool:
+                if m in mua_valid_cache:
+                    return mua_valid_cache[m]
+                full_q = tuple(sorted(set(ambient_lits + [(props[i], bool(v)) for i, v in m])))
+                # Skip if already witnessed by a canonical space in content/spaces/
+                if any(all(prof.get(p) is v for p, v in full_q) for prof in profiles.values()):
+                    mua_valid_cache[m] = False
+                    return False
+                # Skip if already covered by any existing query (including solved ones)
+                if existing.query_already_covered(full_q, refutations) is not None:
+                    mua_valid_cache[m] = False
+                    return False
+                mua_valid_cache[m] = True
+                return True
+
+            for r in uncovered_rows:
+                _, muas = _find_row_min_muas_exact(r, wit_bits, n, total_wits, cap=30)
+                valid_muas = [m for m in muas if _is_mua_valid(m)]
+                if not valid_muas:
+                    # Fallback: if every minimal-size MUA was solved/witnessed, skip row
+                    row_muas[r] = []
+                    continue
+                row_muas[r] = valid_muas
+                for m in valid_muas:
+                    mua_to_rows.setdefault(m, set()).add(r)
+
+            coverable_rows = [r for r in uncovered_rows if row_muas[r]]
+            row_cov: dict[str, list[tuple[tuple[int, int], ...]]] = {r: [] for r in coverable_rows}
+            row_target: dict[str, int] = {
+                r: min(cover_k, len(row_muas[r])) for r in coverable_rows
+            }
+            active_rows = set(coverable_rows)
+            chosen_muas: list[tuple[tuple[int, int], ...]] = []
+            chosen_set: set[tuple[tuple[int, int], ...]] = set()
+
+            while active_rows:
+                best_m: tuple[tuple[int, int], ...] | None = None
+                best_key: tuple[int, float, int] | None = None
+                for m, rs in mua_to_rows.items():
+                    if m in chosen_set:
+                        continue
+                    helped = rs & active_rows
+                    if not helped:
+                        continue
+                    m_set = set(m)
+                    pen = (
+                        sum(
+                            len(m_set & set(prev)) / max(1, len(m_set))
+                            for r in helped
+                            for prev in row_cov[r]
+                        )
+                        / len(helped)
+                    )
+                    key = (len(helped), -pen, -len(m))
+                    if best_key is None or key > best_key:
+                        best_key = key
+                        best_m = m
+                if best_m is None:
+                    break
+                chosen_muas.append(best_m)
+                chosen_set.add(best_m)
+                for r in mua_to_rows[best_m] & active_rows:
+                    row_cov[r].append(best_m)
+                    if len(row_cov[r]) >= row_target[r]:
+                        active_rows.discard(r)
+
+            cond_wits = _conditional_witness_axioms_for_study(content, sid)
+            study_name = content.slices[sid].name if sid in content.slices else sid
+            ambient_phrase = (
+                " ".join(_lower_prose_preserving_math(content.properties[a].name) for a in ambient) + " "
+                if ambient
+                else ""
+            )
+
+            study_emitted_muas = 0
+            study_dedup_muas = 0
+            for idx, m in enumerate(chosen_muas, 1):
+                m_lits = [(props[i], bool(v)) for i, v in m]
+                full_q = tuple(sorted(set(ambient_lits + m_lits)))
+                q_fs = frozenset(full_q)
+
+                # Collect partial-match spaces even if the MUA itself was deduped across studies
+                if include_partial_matches:
+                    cands_pm: list[tuple[int, int, int, str, list[str]]] = []
+                    for sp_id, prof in profiles.items():
+                        sp = content.spaces[sp_id]
+                        if not _space_lean_type(sp):
+                            continue
+                        sp_mod = _space_lean_module(sp)
+                        if sp_mod and sp_mod in cycle_modules:
+                            continue
+                        if any(prof.get(a) is not True for a in ambient):
+                            continue
+                        missing: list[str] = []
+                        matched = 0
+                        conflict = False
+                        for pr, val in m_lits:
+                            act = prof.get(pr)
+                            if act is (not val):
+                                conflict = True
+                                break
+                            if act is val:
+                                matched += 1
+                            else:
+                                missing.append(pr)
+                        if conflict or matched == 0 or not (1 <= len(missing) <= partial_max_missing):
+                            continue
+                        cands_pm.append((len(missing), -matched, len(sp_id), sp_id, missing))
+                    cands_pm.sort()
+                    lits_short = ", ".join(_fmt_lit(p, v) for p, v in m_lits)
+                    for _, _, _, sp_id, missing in cands_pm[:partial_per_mua]:
+                        for pr in missing:
+                            key_sp = (sp_id, pr)
+                            if key_sp in existing.existing_space_props:
+                                continue
+                            space_prop_reasons.setdefault(key_sp, []).append(
+                                f"{sid} ({lits_short})"
+                            )
+                            space_prop_study.setdefault(key_sp, sid)
+
+                # Cross-study deduplication (exact or SAT-equivalent)
+                if q_fs in emitted_query_sets or any(
+                    _queries_sat_equivalent(refutations, full_q, eq)
+                    for _, eq in emitted_queries
+                ):
+                    study_dedup_muas += 1
+                    continue
+
+                emitted_query_sets.add(q_fs)
+                emitted_queries.append((sid, full_q))
+
+                cond_axioms: list[str] = []
+                for ax_tuple, rmap in cond_wits:
+                    if all(rmap.get(p) is v for p, v in full_q):
+                        label = " ∧ ".join(ax_tuple)
+                        if label not in cond_axioms:
+                            cond_axioms.append(label)
+
+                lits_phrase = ", ".join(
+                    (
+                        _lower_prose_preserving_math(content.properties[p].name)
+                        if v
+                        else f"not {_lower_prose_preserving_math(content.properties[p].name)}"
+                    )
+                    for p, v in m_lits
+                )
+                lean_prop = synthesize_existence_prop(content, full_q)
+                name_bits = "And".join(
+                    (_camel_case(p) if v else "Not" + _camel_case(p)) for p, v in m_lits
+                )
+                raw_name = f"{_camel_case(sid)}RowMUA{len(m)}x{idx:03d}{name_bits}"
+                payload = f"{sid}:" + ",".join(_fmt_lit(p, v) for p, v in full_q)
+                lean_name = _unique_lean_name(raw_name, used_lean_names, payload)
+                rows_covered = len(mua_to_rows[m])
+                tier, score = _classify_monograph_mua(sid, len(m), cond_axioms, rows_covered)
+
+                standing = (
+                    [f"{ambient_phrase.strip().capitalize()} topological space"]
+                    if ambient
+                    else ["Arbitrary topological space"]
+                )
+                axioms_note = (
+                    f"Witnessed conditionally under: {', '.join(cond_axioms)}; ZFC status open."
+                    if cond_axioms
+                    else ""
+                )
+                status_note = (
+                    f"Minimal unrealised assignment (size {len(m)}) covering {rows_covered} "
+                    f"uncovered open row(s) of the {study_name} monograph."
+                )
+                decisions.append(
+                    {
+                        "candidate_id": _make_candidate_id("monograph-row", payload),
+                        "decision": "admit",
+                        "kind": "existence",
+                        "study": sid,
+                        "tier": tier,
+                        "importance_score": score,
+                        "logical_type": "Type A (ZFC)",
+                        "domain": STUDY_TO_DOMAIN.get(sid, "frontier-mined"),
+                        "provenance": "frontier-mined",
+                        "title": f"{study_name} Open Row Frontier (size {len(m)}): {lits_phrase}",
+                        "statement_prose": (
+                            f"Does there exist in ZFC a {ambient_phrase}topological space that is "
+                            f"{lits_phrase}?"
+                        ),
+                        "standing_assumptions": standing,
+                        "origin_authors": ["Topology by Example Frontier"],
+                        "source_id": STUDY_TO_SOURCE_ID.get(sid, "steen-seebach-2e"),
+                        "locator": f"{study_name} minimal unrealised assignment (size {len(m)}, {rows_covered} open rows)",
+                        "axioms_or_forcing_note": axioms_note,
+                        "status_notes": status_note,
+                        "lean_name": lean_name,
+                        "lean_prop": lean_prop,
+                        "extra_imports": _compute_needed_imports(lean_prop, lean_dir, existing_imports),
+                    }
+                )
+                study_emitted_muas += 1
+
+            study_summaries[sid] = {
+                "open_rows": len(open_rows),
+                "already_covered_unsolved": len(already_covered),
+                "uncovered_rows": len(uncovered_rows),
+                "coverable_rows": len(coverable_rows),
+                "muas_selected": len(chosen_muas),
+                "muas_emitted": study_emitted_muas,
+                "muas_deduped_cross_study": study_dedup_muas,
+            }
+
+        # Emit partial-match (space, property) problems
+        partial_emitted = 0
+        for (sp_id, prop_id), reasons in sorted(space_prop_reasons.items()):
+            if (sp_id, prop_id) in emitted_space_props:
+                continue
+            sp = content.spaces.get(sp_id)
+            prop = content.properties.get(prop_id)
+            if sp is None or prop is None:
+                continue
+            lean_prop = synthesize_space_property_prop(content, sp_id, prop_id)
+            if not lean_prop:
+                continue
+            emitted_space_props.add((sp_id, prop_id))
+            sid = space_prop_study[(sp_id, prop_id)]
+            raw_name = f"PartialMatch{_camel_case(sp_id)}Has{_camel_case(prop_id)}"
+            payload = f"partial:{sp_id}:{prop_id}"
+            lean_name = _unique_lean_name(raw_name, used_lean_names, payload)
+            extra_imps = _compute_needed_imports(lean_prop, lean_dir, existing_imports)
+            sp_mod = _space_lean_module(sp)
+            if sp_mod and sp_mod not in existing_imports and sp_mod not in extra_imps:
+                extra_imps.append(sp_mod)
+            reasons_preview = "; ".join(reasons[:3])
+            if len(reasons) > 3:
+                reasons_preview += f" (+{len(reasons) - 3} more)"
+            prop_lower = _lower_prose_preserving_math(prop.name)
+            decisions.append(
+                {
+                    "candidate_id": _make_candidate_id("partial-match", payload),
+                    "decision": "admit",
+                    "kind": "space_property",
+                    "study": sid,
+                    "tier": "C",
+                    "importance_score": 57 if len(reasons) == 1 else 60,
+                    "logical_type": "Type A (ZFC)",
+                    "domain": STUDY_TO_DOMAIN.get(sid, "frontier-mined"),
+                    "provenance": "frontier-mined",
+                    "title": f"Is {sp.name} {prop_lower}?",
+                    "statement_prose": (
+                        f"Does the {sp.name} have the property '{prop_lower}' in ZFC? "
+                        f"Resolving this undetermined cell tests whether {sp.name} witnesses "
+                        f"an open monograph row."
+                    ),
+                    "standing_assumptions": [sp.name],
+                    "origin_authors": ["Topology by Example Frontier"],
+                    "source_id": STUDY_TO_SOURCE_ID.get(sid, "steen-seebach-2e"),
+                    "locator": f"Partial-match space cell ({sp_id} / {prop_id})",
+                    "axioms_or_forcing_note": "",
+                    "status_notes": f"Partial-match space for open monograph MUA(s): {reasons_preview}.",
+                    "lean_name": lean_name,
+                    "lean_prop": lean_prop,
+                    "extra_imports": extra_imps,
+                }
+            )
+            partial_emitted += 1
+    finally:
+        refutations.close()
+
+    return {
+        "format": "topology-by-example.monograph-row-open-problems.v1",
+        "generated": date.today().isoformat(),
+        "cover_k": cover_k,
+        "include_partial_matches": include_partial_matches,
+        "total_decisions": len(decisions),
+        "mua_decisions": sum(1 for d in decisions if d["kind"] == "existence"),
+        "partial_match_decisions": partial_emitted,
+        "by_study": study_summaries,
+        "decisions": decisions,
+    }
+
+
+# ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
 
@@ -1843,6 +2453,20 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_admit.add_argument("decisions_file", type=Path, help="Path to JSON file containing triage decisions")
     p_admit.add_argument("--dry-run", action="store_true", help="Validate and preview without writing files")
     p_admit.add_argument("--format", choices=("text", "json"), default="text")
+
+    p_mono = sub.add_parser(
+        "monograph-rows",
+        help="Cover every uncovered open row across open monographs with minimal unrealised assignments and partial-match space cells",
+    )
+    p_mono.add_argument("--study", action="append", default=[], help="Specific monograph slice ID(s) (default: all)")
+    p_mono.add_argument("--cover-k", type=int, default=2, help="Target number of minimally overlapping minimal-size MUAs per uncovered row (default: 2)")
+    p_mono.add_argument("--no-partial-matches", action="store_true", help="Omit partial-match (space, property) questions")
+    p_mono.add_argument("--partial-max-missing", type=int, default=1, help="Max missing properties for partial-match spaces (default: 1)")
+    p_mono.add_argument("--partial-per-mua", type=int, default=2, help="Max partial-match spaces per MUA (default: 2)")
+    p_mono.add_argument("--admit", action="store_true", help="Immediately admit the generated batch into FrontierMined.lean and catalogue.json")
+    p_mono.add_argument("--dry-run", action="store_true", help="When used with --admit, validate without writing files")
+    p_mono.add_argument("--format", choices=("text", "json"), default="text")
+    p_mono.add_argument("-o", "--output", type=Path, help="Write JSON decisions batch to FILE")
 
     args = parser.parse_args(argv)
 
@@ -1892,6 +2516,57 @@ def main(argv: Sequence[str] | None = None) -> int:
             args.output.write_text(out_s + "\n", encoding="utf-8")
         else:
             print(out_s)
+        return 0
+
+    if args.cmd == "monograph-rows":
+        content = load_content(args.content_dir)
+        batch = mine_monograph_rows(
+            content,
+            studies=args.study,
+            cover_k=args.cover_k,
+            include_partial_matches=not args.no_partial_matches,
+            partial_max_missing=args.partial_max_missing,
+            partial_per_mua=args.partial_per_mua,
+            catalogue_path=args.catalogue,
+            frontier_lean_path=args.frontier_lean,
+        )
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(batch, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        if args.admit:
+            res = admit_triaged_batch(
+                batch,
+                catalogue_path=args.catalogue,
+                frontier_lean_path=args.frontier_lean,
+                dry_run=args.dry_run,
+            )
+            if args.format == "json":
+                print(json.dumps({"mined": batch["by_study"], "admitted": res}, indent=2, ensure_ascii=False))
+            else:
+                prefix = "[DRY RUN] " if res["dry_run"] else ""
+                print(
+                    f"{prefix}Admitted {res['admitted_count']} open problem(s) "
+                    f"({batch['mua_decisions']} MUAs + {batch['partial_match_decisions']} partial-match cells; "
+                    f"new total: {res.get('new_total_problems', 'unchanged')})"
+                )
+                for sid, st in batch["by_study"].items():
+                    print(
+                        f"  {sid}: uncovered={st['uncovered_rows']}/{st['open_rows']}, "
+                        f"muas_emitted={st['muas_emitted']} (deduped={st['muas_deduped_cross_study']})"
+                    )
+            return 0
+        if args.format == "json":
+            print(json.dumps(batch, indent=2, ensure_ascii=False))
+        else:
+            print(
+                f"Mined {batch['total_decisions']} monograph-row open problem(s) "
+                f"({batch['mua_decisions']} MUAs + {batch['partial_match_decisions']} partial-match cells):"
+            )
+            for sid, st in batch["by_study"].items():
+                print(
+                    f"  {sid}: uncovered={st['uncovered_rows']}/{st['open_rows']}, "
+                    f"muas_emitted={st['muas_emitted']} (deduped={st['muas_deduped_cross_study']})"
+                )
         return 0
 
     payload = json.loads(args.decisions_file.read_text(encoding="utf-8"))

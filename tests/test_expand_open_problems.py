@@ -375,3 +375,34 @@ def test_frontier_skips_canonical_partial_profile_witnesses() -> None:
         ("biconnected", True),
         ("compact", False),
     }) not in queries
+
+
+def test_monograph_rows_helpers_and_ambient_inclusion() -> None:
+    """Verify math-preserving lowercasing, quantified conjunct parenthesization, and idempotent coverage."""
+    from topology_by_example.content import load_content
+    from topology_by_example.expand_open_problems import (
+        _lower_prose_preserving_math,
+        mine_monograph_rows,
+        synthesize_existence_prop,
+    )
+
+    assert _lower_prose_preserving_math(r"Contains a copy of $\beta\mathbb{N}$") == (
+        r"contains a copy of $\beta\mathbb{N}$"
+    )
+
+    content = load_content(Path("content"))
+    # countable-chain-condition expands to a ∀-expression and must be parenthesized in ∃ conjuncts
+    prop_str = synthesize_existence_prop(
+        content,
+        [("compact", True), ("countable-chain-condition", True), ("t2", True)],
+    )
+    assert "(∀ S : Set (Set X)," in prop_str
+
+    # All open rows in compact-hausdorff are now covered by unsolved problems in FrontierMined.lean
+    res = mine_monograph_rows(
+        content,
+        studies=("compact-hausdorff",),
+        include_partial_matches=False,
+    )
+    assert res["by_study"]["compact-hausdorff"]["uncovered_rows"] == 0
+    assert res["mua_decisions"] == 0
