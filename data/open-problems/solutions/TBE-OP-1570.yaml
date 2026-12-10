@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1570.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/310
 notes: 'No: a Hausdorff topological field of countable cellularity need not be separable. The field ℚ(t_j
   : j < ω₁) is topologized by ω₁ + 1 field embeddings into ℝ, built from reals r(inl j), r(inr j) algebraically
   independent over ℚ: one embedding sends every t_j to r(inl j), and for each γ < ω₁ another sends t_j
