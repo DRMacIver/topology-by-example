@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3279
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3279.proved
+notes: 'Yes: every involutive autohomeomorphism of an additive subgroup G of R with exactly one fixed
+  point is topologically conjugate to x -> -x on G. After moving the fixed point to 0, one of the open
+  transversals {x < f(x)}, {f(x) < x} is mapped homeomorphically onto the positive part of G, compatibly
+  with neighbourhoods of 0. The cases G = R and G cyclic are elementary; for G dense and proper, traces
+  on G of real open sets of equal Lebesgue measure are homeomorphic (cuts are taken in a coset disjoint
+  from G), and windows about 0 with measures outside G assemble the homeomorphism. The question was read
+  in Buzyakova and West, Three questions on special homeomorphisms on subgroups of R and R^infinity (arXiv:1703.01716,
+  Question 1.3 and its re-formulation). The argument and its Lean formalization were written by an AI
+  model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. No published source
+  recording this answer was found; the argument may well be known. Not checked by a human. Not claimed
+  as new.'
