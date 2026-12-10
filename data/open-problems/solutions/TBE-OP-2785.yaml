@@ -1,0 +1,22 @@
+problem_id: TBE-OP-2785
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2785.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/282
+notes: 'No (regular T₁ case), already for τ = ω: in the same topology on ℤ^I (cylinders and the sets {x
+  : x(i) ≠ f(i) for all i}) with I of cardinality 𝔠, the subgroup of bounded functions is a Tychonoff
+  quasitopological group that is ω-narrow and has countable pseudocharacter ({x} is the intersection of
+  the open sets {y : y(i) ≠ x(i) + k for all i}, k ≠ 0), yet it has cardinality 2^𝔠 > 2^ω. The source
+  is Arhangel''skii and Tkachenko, Topological Groups and Related Structures (2008), Open Problem 5.2.4,
+  p. 302; the book was not read, and the statement is the catalogue''s. Narrowness in the catalogue statement
+  uses left translates only, while the book''s notion (as defined in M. Tkachenko''s 2019 report on solutions
+  to its problems, Questions Answers Gen. Topology 37) uses left and right translates; the group here
+  is abelian, so it also answers the two-sided reading. The example was proposed by an AI model (OpenAI''s
+  Codex, GPT-6.2 Astra) and checked by the agents and by Lean. No published source recording this answer
+  was found; the argument is the agents'' own and elementary for the question as stated, and it may well
+  be known or folklore. Not checked by a human. Not claimed as new.'
