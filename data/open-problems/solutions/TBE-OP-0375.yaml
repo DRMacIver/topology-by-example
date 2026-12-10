@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0375.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/353
 notes: 'No, in ZFC: K. Kunen, Locally compact linearly Lindelöf spaces, Comment. Math. Univ. Carolinae
   43 (2002), no. 1, 155-158, Theorem 1 and the remark after it, which give a compact Hausdorff space X
   and a point p such that X \ {p} is locally compact, linearly Lindelöf and not Lindelöf. Sources read:
