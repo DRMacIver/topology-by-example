@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2421
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2421.disproved
+notes: 'Answers Problem 5.2 of A. V. Arhangel''skii, Coset spaces, algebraically structured mappings,
+  and problems on homogeneity, 1, Questions and Answers in General Topology 35 (2017), p. 96 (read), in
+  the negative; the answer is elementary for the question as printed. Let G be the Cantor cube {0,1}^J
+  with J = (ℝ ⊔ ℝ) ⊔ {*} and H its subgroup of order two of points supported on {*}, so that G/H is the
+  cube {0,1}^(ℝ ⊔ ℝ). The set F of points that vanish on the right copy of ℝ when the *-coordinate is
+  0 and on the left copy when it is 1 is a retract of G, hence a Dugundji compactum. Its image, the union
+  of the two coordinate subcubes, is not: a retraction of the cube onto it would, by continuity at the
+  points with a single nonzero coordinate and the uncountability of ℝ, send some point with one nonzero
+  coordinate in each copy outside it. No published source recording this answer was found. The construction
+  was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean;
+  the presentation is the agents'' own. Not checked by a human; it may well be known. Not claimed as new.'
