@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4518
+resolution: proved
+date: '2026-12-10'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code / Codex
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator) / GPT-6.2 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4518.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/312
+notes: 'Yes: there is a strongly zero-dimensional, non-separable metric space (X, d) whose hyperspace
+  of nonempty closed sets has a selection continuous for the Ball topology. This is a direct corollary
+  of the solution of TBE-OP-4517 (the Ball-proximal case of the same problem): the space of labelled levels
+  and the selector built there are also continuous for the Ball topology (TopologyByExample.OpenProblems.Solutions.TbeOp4517.continuous_ball),
+  since the only miss-sets the selector needs are complements of a single closed ball of positive radius.
+  The problem was taken from the catalogue entry for V. Gutev, ''Selections and hyperspaces'' (Recent
+  Progress in General Topology III), Problem 5.31; that survey and the paper in which the question was
+  first asked were not read. No published source recording this answer was found. The space, the selector
+  and the proof of continuous_ball were written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked
+  by Claude agents and by Lean; the corollary was written by Claude. Not checked by a human. Not claimed
+  as new.'
