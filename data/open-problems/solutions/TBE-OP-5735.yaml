@@ -1,0 +1,10 @@
+problem_id: TBE-OP-5735
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5735.disproved
+notes: Reparametrizations of the attached arc fixing its endpoints, extended by the identity, give uncountably
+  many homeomorphisms. Not checked by a human. Not claimed as new.

@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5689
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5689.proved
+notes: Each point has arbitrarily small open intervals order-isomorphic to a real interval, and power
+  maps on a closed subinterval fixing its endpoints, extended by the identity, move any interior point
+  to any other. Not checked by a human. Not claimed as new.

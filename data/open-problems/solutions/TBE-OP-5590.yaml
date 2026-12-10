@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5590
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5590.disproved
+notes: Every open set containing (0, False) contains (0, True), whose singleton is open, while that of
+  (0, False) is not; so no homeomorphism sends (0, False) to (0, True) and its orbit is not open. Not
+  checked by a human. Not claimed as new.

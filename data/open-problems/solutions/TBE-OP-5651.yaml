@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5651
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5651.disproved
+notes: For s > 0 applying t -> t^s in the second coordinate of every point is an order automorphism of
+  the long ray, hence a homeomorphism; distinct s give distinct maps. Not checked by a human. Not claimed
+  as new.

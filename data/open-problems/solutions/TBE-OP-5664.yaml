@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5664
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5664.disproved
+notes: Cells are isolated and row points are not, so the orbit of a row point contains no cell; every
+  open set containing a row point contains cells, so the orbit is not open. Not checked by a human. Not
+  claimed as new.

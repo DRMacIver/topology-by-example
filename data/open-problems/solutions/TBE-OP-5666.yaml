@@ -1,0 +1,10 @@
+problem_id: TBE-OP-5666
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5666.disproved
+notes: The homeomorphisms of the modified Fort space induced by x -> x + 1 and x -> -x do not commute.
+  Not checked by a human. Not claimed as new.

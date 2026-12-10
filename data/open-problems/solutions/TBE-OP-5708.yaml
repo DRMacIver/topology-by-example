@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5708
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5708.disproved
+notes: 'The space is not first countable at 0: given neighbourhoods U_n of 0, choose t_n > 0 with t_n
+  e_n in U_n; the open box of half-widths t_n around 0 contains no U_n. Not checked by a human. Not claimed
+  as new.'

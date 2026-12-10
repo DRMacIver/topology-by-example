@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5522
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5522.disproved
+notes: A zigzag permutation fixing the special point, with one infinite orbit on the other points and
+  displacement at most 2, preserves density and so is a homeomorphism of infinite order. Not checked by
+  a human. Not claimed as new.

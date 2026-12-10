@@ -1,0 +1,10 @@
+problem_id: TBE-OP-5765
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5765.disproved
+notes: A reparametrization of the tail fixing its endpoints and halving [0, 1/2], extended by the identity,
+  has infinite order. Not checked by a human. Not claimed as new.

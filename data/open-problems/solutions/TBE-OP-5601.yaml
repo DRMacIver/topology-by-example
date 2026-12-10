@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5601
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5601.proved
+notes: 'Permutations of the reals and of the two isolated points induce homeomorphisms, so every point
+  lies in the orbit of the added point, of a fixed real, or of one isolated point: at most three orbits.
+  Not checked by a human. Not claimed as new.'

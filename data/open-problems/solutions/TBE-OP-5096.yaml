@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5096
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5096.proved
+notes: 'Witness: the K-topology: Hausdorff, not regular (so not metrizable), non-abelian homeomorphism
+  group (TBE-OP-5644), and without open orbits since it is connected but not homogeneous (library theorems).
+  Not checked by a human. Not claimed as new.'

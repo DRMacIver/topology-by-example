@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5048
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5048.proved
+notes: 'Witness: the K-topology: T1, not metrizable, uncountable homeomorphism group (TBE-OP-5646), and
+  not strongly locally homogeneous by a library theorem (it is connected, not totally path disconnected
+  and not path connected). Not checked by a human. Not claimed as new.'
