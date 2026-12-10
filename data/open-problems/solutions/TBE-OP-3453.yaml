@@ -1,0 +1,27 @@
+problem_id: TBE-OP-3453
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3453.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/354
+notes: 'Yes, in ZFC: A. Medini, Countable dense homogeneity in powers of zero-dimensional definable spaces,
+  Canad. Math. Bull. (2016), arXiv:1408.2137 (the arXiv version was read: Sections 2 and 5-8), Theorem
+  8.4: if Y is a λ′-set of size ω₁ that is h-homogeneously embedded in 2^ω, then X = 2^ω \ Y is not Polish
+  (so not a G_δ in 2^ω) and X^ω is countable dense homogeneous; this answers a question of Hrušák and
+  Zamora Avilés. The Lean proof builds on the files of TBE-OP-0149 (pull request #338), whose uncountable
+  λ′-set saturated under tail equivalence (exists_good_set) is taken as Y. It follows Medini''s outline
+  with these departures, all the agents'' own: tail saturation replaces his Proposition 8.3, since replacing
+  a finite prefix maps Y onto its trace on a cylinder; the argument is carried out directly in (2^ω)^ω,
+  modelled as ℕ → ℕ → Bool, rather than after transporting it to 2^ω, with countable control and the h-homogeneous
+  embedding of X^ω checked row by row (his Propositions 8.1 and 8.2 in this case); the homeomorphism of
+  his Theorem 7.3 is obtained as the coordinatewise limit of a sequence of homeomorphisms instead of from
+  Knaster-Reichbach covers and systems (his Lemma 5.1, Theorem 6.1 and Corollary 6.2): closed sets of
+  the control family are frozen after the current homeomorphism is refitted, off the frozen set, into
+  one that is locally a prefix replacement in finitely many rows, and points of the two dense sets are
+  matched by flipping finitely many entries; and that X is not a G_δ is proved with the Baire category
+  theorem on a perfect compact subset of Y rather than by quoting that an uncountable Borel set contains
+  a Cantor set. The Lean proof was written by Claude agents and checked by Lean. Not checked by a human.
+  Not claimed as new.'
