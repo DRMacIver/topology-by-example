@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4644
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4644.proved
+notes: 'Yes. P. C. von Rosenberg, Countable migrant covers, Topology Proc. 28 (2004) 283–295, Theorem
+  2.13 (read): if a finite group of autohomeomorphisms acts freely on a Hausdorff subparacompact space
+  X, then X has a countable closed migrant cover. Regular T1 spaces are Hausdorff, so this answers Problem
+  J5 (Balogh, Mashburn, Nyikos) as stated. The Lean proof does not follow the paper, which passes to the
+  orbit space and uses Nagata''s characterization of subparacompactness by sigma-locally finite closed
+  refinements: the agents'' own route stays in X, extending discrete closed families step by step until
+  every orbit lies in the union of one of countably many families, and then picking one point of each
+  orbit by a well-order on the family. Not checked by a human. Not claimed as new.'

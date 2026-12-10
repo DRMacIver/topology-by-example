@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1835
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1835.proved
+notes: 'Yes: a metrizable space X whose Wijsman hyperspace of nonempty closed sets is Baire for every
+  compatible metric is Baire (Question 4.7, posed by Zsilinszky, of J. Cao, Three open problems on the
+  Wijsman topology, Questions and Answers in General Topology 35 (2017) 49–58, read). The survey records
+  the answer for almost locally separable X (Zsilinszky; its Theorem 4.10; Zsilinszky''s paper was not
+  read). Contrapositively, if a nonempty open set of X is meagre, the argument modifies a compatible metric
+  near a closed discrete sequence of points so that, for each of countably many closed nowhere dense sets
+  F_n covering a ball, some points stay at distance at most 1 from F_n while every finite set missing
+  F_n lies at distance more than 1 from one of them; this yields countably many dense open sets of the
+  Wijsman hyperspace whose intersection misses a nonempty open set. The argument was proposed by an AI
+  model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean. No published source recording
+  the general answer was found; it may well be known. Not checked by a human. Not claimed as new.'
