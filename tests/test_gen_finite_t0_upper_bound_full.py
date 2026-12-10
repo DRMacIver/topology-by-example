@@ -71,3 +71,19 @@ def test_render_is_well_formed():
     assert all(len(line) <= 100 for line in text.splitlines())
     assert text.count("(") == text.count(")")
     assert f"Certificate 32 {len(target)} {len(chosen)}" in text
+
+
+def test_rule_groups_and_final_module(tmp_path):
+    doc = {"format": "finite-t0-lean-clauses-v1", "groups": [
+        {"inputs": [], "rules": [{"reason": "a", "clause": ["~acyclic", "rationally-acyclic"]}]},
+        {"inputs": ["FiniteHurewiczAcyclic"],
+         "rules": [{"reason": "b", "clause": ["~acyclic", "~simply-connected", "aspherical"]}]},
+    ]}
+    path = tmp_path / "rules.json"
+    path.write_text(__import__("json").dumps(doc))
+    plain, conditional = gen.load_rule_groups(path)
+    assert plain == [((27, False), (28, True))]
+    assert conditional == [((22, False), (23, True), (27, False))]
+    text = gen.render_final(2320, 2344)
+    assert all(len(line) <= 100 for line in text.splitlines())
+    assert "realisedRows.ncard ≤ 2320" in text and "realisedRows.ncard ≤ 2344" in text
