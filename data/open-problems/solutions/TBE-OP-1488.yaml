@@ -1,0 +1,24 @@
+problem_id: TBE-OP-1488
+resolution: disproved
+date: '2026-12-10'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code / Codex
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator) / GPT-6.2 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1488.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/313
+notes: 'No: there are two Hausdorff group topologies of countable tightness on one group whose join (the
+  coarsest topology finer than both) does not have countable tightness. Take the groups of TBE-OP-3220:
+  O. Okunev''s countably tight group K = C_p(X_B, 2) and countable group H with K x H not countably tight
+  (A remark on the tightness of products, Comment. Math. Univ. Carolin. 37 (1996), 397-399, Theorem 1;
+  read), with K replaced by the countably tight group G of pairs (k, s) in K x K_d^N with s eventually
+  equal to k, which maps openly onto K, so that G x H is not countably tight. G has a coarser metrizable
+  group topology m (induced by the second coordinate) and H has one, d (evaluation at countably many points
+  of B separating its elements). On the group G x H, the topologies t1 = (original on G) x d and t2 =
+  m x (original on H) are Hausdorff group topologies of countable tightness (a countably tight space times
+  a first-countable space is countably tight), and their join is the original product topology. The printed
+  wording of Open Problem 1.6.1 (Arhangel''skii and Tkachenko, Topological Groups and Related Structures
+  (2008), p. 61) was checked against the book. This reduction and the construction of G were proposed
+  by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean. No published
+  source recording this answer to the question was found; the argument is the agents'' own write-up around
+  Okunev''s example, may well be known, and was not checked by a human. Not claimed as new.'

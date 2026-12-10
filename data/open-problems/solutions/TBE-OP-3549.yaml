@@ -1,0 +1,30 @@
+problem_id: TBE-OP-3549
+resolution: disproved
+date: '2026-12-10'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code / Codex
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator) / GPT-6.2 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3549.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/313
+notes: 'No: there are two Hausdorff topological groups G and H of countable delta-tightness whose product
+  does not have countable delta-tightness. Take O. Okunev''s example (A remark on the tightness of products,
+  Comment. Math. Univ. Carolin. 37 (1996), 397-399, Theorem 1; read): an uncountable set B in the Cantor
+  set such that every finite power of the space X_B (the Cantor set with the points of B made isolated)
+  is Lindelof, the group K = C_p(X_B, 2), which has countable tightness, and a countable group H (restrictions
+  to B of the maps depending on finitely many coordinates, with pointwise convergence), such that K x
+  H is not countably tight. Replace K by the subgroup G of K x K_d^N (K_d is K with the discrete topology)
+  of the pairs (k, s) with s eventually equal to k: every point of G is a G_delta-set, G has countable
+  tightness (a countably tight space times a first-countable space is countably tight), and the projection
+  G -> K is an open continuous homomorphism, so G x H is not countably tight. As the points of G x H are
+  G_delta-sets, the singletons of a witness set show that G x H has neither countable G_delta-tightness
+  nor countable delta-tightness, while G and H, being countably tight, have both. The set B is built by
+  a direct transfinite recursion of length continuum (Okunev obtains such a set from results of L. B.
+  Lawrence, which were not read), and the countable tightness of C_p(X_B, 2) is derived directly from
+  the Lindelof property of the finite powers of X_B. The lift G, the use of Okunev''s example for this
+  question and the outline of the recursion were proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra)
+  and checked by the agents and by Lean. The definition of delta-tightness (Arhangel''skii and Tkachenko,
+  Topological Groups and Related Structures (2008), p. 48) and the printed wording of Open Problem 1.6.2
+  (p. 61) were checked against the book. No published source recording this answer to the question was
+  found; the argument is the agents'' own write-up around Okunev''s example, may well be known, and was
+  not checked by a human. Not claimed as new.'
