@@ -116,6 +116,37 @@ The nine distinct profiles cover 87 previously listed minimal gaps,
 including 12 pairs. The new report has 240 computed witnesses and 2,081
 unwitnessed profiles.
 
+## Batch trials over the projected frontier
+
+The batch runner accepts a projected report with a
+`minimal_unwitnessed_assignments` list, a frontier report with a
+`minimal_frontier` list, or a plain JSON list of lists of signed
+property names.
+
+```sh
+uv run tools/finite_poset_z3_batch.py \
+  work/finite-poset-study/projected-z3-coverage.json \
+  --sizes 10 12 14 --timeout-seconds 2 --jobs 6 --model-limit 150 \
+  --known work/finite-poset-study/search-with-z3-expanded.json \
+  -o work/finite-poset-study/projected-z3-batch.json
+```
+
+Each assignment and size runs in its own process. The wall-clock limit
+covers encoding, solving, and evaluation. An attempt stops being needed
+at larger sizes once the evaluator confirms every requested literal.
+Use `--all-sizes` to try every selected size for every assignment.
+The runner saves a JSON checkpoint after each attempt. Rerun the same
+command with `--resume` to finish unrecorded attempts. The report includes
+the witnesses, elapsed times, and search status. Exhaustion applies only
+to the specified size and search constraints. Attempts that hit a budget
+leave the assignment undecided.
+
+The two-second sweep tried all 40 minimal gaps across the specified
+sizes. It returned 16 witnesses in 95 attempts, with 48 hard timeouts
+and no worker errors. The witnesses realize 11 previously missing
+complete projections of the 23 properties and cover 20 of the 40
+minimal gaps. These are computational results pending Lean certificates.
+
 ---
 
 This note was written by Codex (OpenAI's AI model) working under the direction
