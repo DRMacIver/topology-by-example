@@ -1,0 +1,22 @@
+problem_id: TBE-OP-3408
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3408.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/281
+notes: 'Yes, even for induced copies: every countable simple graph is an induced subgraph of the graph
+  on the topologies on a countably infinite set in which complementary topologies are adjacent (Watson,
+  Problem 101, in J. van Mill and G. M. Reed (eds.), Open Problems in Topology, 1990, Chapter 4, printed
+  p. 67, read directly). Construction: for subgroups H, K of a countable abelian group W, the topologies
+  whose open sets are unions of cosets are complementary when H and K meet only in 0 and span W, and not
+  complementary when they share a nonzero element; vertices are sent to subgroups of finitely supported
+  functions into Q x Q that are lines through the origin in every coordinate, with slopes chosen so that
+  adjacent vertices have different slopes everywhere and non-adjacent vertices share a line in one coordinate.
+  Mathlib''s reversed order on topologies does not change the meaning of complementarity. The construction
+  was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean.
+  No published source recording this answer was found; the argument is elementary for the question as
+  printed and may well be known. Not checked by a human. Not claimed as new.'
