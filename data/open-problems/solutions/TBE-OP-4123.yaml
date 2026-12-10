@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4123.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/303
 notes: 'Yes: the Wijsman hyperspace of nonempty closed sets of a pseudocomplete metric space is pseudocomplete
   (Question 3.11, pseudocomplete clause, of J. Cao, Three open problems on the Wijsman topology, Questions
   and Answers in General Topology 35 (2017) 49-58 (arXiv:1609.03119, read), from Cao and Junnila). From

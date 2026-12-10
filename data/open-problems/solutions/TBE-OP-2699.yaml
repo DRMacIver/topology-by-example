@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2699.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/303
 notes: 'Yes: for every completely metrizable X and every compatible metric d, the Wijsman hyperspace of
   nonempty closed sets is strongly alpha-favorable (Question 3.9, stationary-tactic form, of J. Cao, Three
   open problems on the Wijsman topology, Questions and Answers in General Topology 35 (2017) 49-58 (arXiv:1609.03119,

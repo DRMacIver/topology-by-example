@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2536.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/303
 notes: 'Yes: the survey-presentation duplicate of TBE-OP-2248 (Question 3.10, strongly Choquet form, of
   J. Cao, Three open problems on the Wijsman topology, Questions and Answers in General Topology 35 (2017)
   49-58 (arXiv:1609.03119, read)). The two presentations of the Wijsman hyperspace are homeomorphic by
