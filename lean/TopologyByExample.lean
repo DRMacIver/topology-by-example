@@ -117,6 +117,7 @@ public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Prelude
 public import TopologyByExample.Sanity
 public import TopologyByExample.Slices.Basic
+public import TopologyByExample.Slices.FiniteT0.Profile
 public import TopologyByExample.Slices.Horn
 public import TopologyByExample.Slices.Open
 public import TopologyByExample.Slices.S1
@@ -920,7 +921,10 @@ public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
 public import TopologyByExample.Theorems.FanCardinality
 public import TopologyByExample.Theorems.FinalTopologyArcs
 public import TopologyByExample.Theorems.FiniteArcCovers
+public import TopologyByExample.Theorems.FinitePosetDimension
+public import TopologyByExample.Theorems.FinitePosetMaps
 public import TopologyByExample.Theorems.FiniteSupportKernel
+public import TopologyByExample.Theorems.FiniteT0
 public import TopologyByExample.Theorems.FirstCountableWellFilteredSober
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces

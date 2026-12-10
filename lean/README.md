@@ -283,6 +283,11 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   with the recorded axioms' statements as hypotheses). It imports every module under
   `Slices/<Id>/`, and also checks that the Lean declarations each open problem's page names
   (`lean` in `content/problems/`) exist and use only the standard axioms. Do not edit it by hand.
+- `TopologyByExample/Slices/FiniteT0/Profile.lean` defines the 32-coordinate profile
+  for finite $T_0$ spaces. `Theorems/FiniteT0.lean` relates the specialization order
+  to the topological properties. `Theorems/FinitePosetDimension.lean` gives the
+  minimal-element formula for covering dimension, and `Theorems/FinitePosetMaps.lean`
+  gives decidable order tests for fixed points and symmetry.
 - `TopologyByExample/Slices/Sparse.lean`: checked decision-tree certificates covering projected
   candidate rows under arbitrary signed clauses, without enumerating every full assignment.
   `Certificate.checkMask` (sound by `Certificate.coversMask`) keeps the partial assignment as two

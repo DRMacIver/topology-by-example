@@ -44,6 +44,14 @@ cardinal functions, an open-problems desk, and two formalised foundational textb
    - ***Homeomorphism Groups*** (`homeomorphism-groups`, `v0.1.0`, `ambient: [t0]`): 23 properties of $\mathrm{Homeo}(X)$, **5,506** candidates, **57** ZFC witnesses, formalising Arens's compact-open group theorems, Ford's strong local homogeneity, and the separable $T_1$ CDH-torsion discreteness theorem.
    - ***Other Properties*** (`other-properties`, `v0.1.1`): 26-property merge of the six earlier smaller studies (**3,073** ZFC + **51** conditional out of **5,233** candidates).
 
+### Finite spaces study
+
+The new [finite $T_0$ study](finite-spaces-study/initial-search.md) has 32 coordinates.
+A first mechanical search through nine points found 219 complete profiles across
+202,681 posets. The current SAT theory leaves 7,560 candidate profiles without a
+witness at that depth. Lean foundations are in place for the order-theoretic
+criteria and the profile propositions. The computed profiles await Lean certificates.
+
 ### Open problems desk & literature infrastructure
 
 - **Open Problems desk (`notes/open-problems-survey/`, `lean/TopologyByExample/OpenProblems/`, `data/open-problems/solutions/`):** 4,830 formalized open problems across 10 domains, with 208 Lean-verified resolutions (164 literature formalisations, 25 proved, 19 disproved), public leaderboard, Agent FAQ, and `tools/pick_problem.py` sampler.
