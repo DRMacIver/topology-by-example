@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); reference and proof route proposed by OpenAI
   Codex (GPT-6.2 Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4890.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/270
 notes: 'There is no first-countable, well-filtered T0 space that is not sober: every first-countable well-filtered
   space is quasi-sober. This is Theorem 4.2 ((2) ⇒ (1)) of X. Xu, C. Shen, X. Xi and D. Zhao, First countability,
   ω-well-filtered spaces and reflections, Topology Appl. 279 (2020) 107255 (arXiv:1911.13201); the arXiv

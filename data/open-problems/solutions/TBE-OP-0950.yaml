@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0950.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/270
 notes: 'As printed, the question (F. D. Tall, Questions Answers Gen. Topology 29 (2011), Problem 8.1:
   can the Lindelöf number of the G_δ topology of a Lindelöf space exceed 2^ℵ0, and is there a ZFC example?)
   has an elementary ZFC answer from a compact Hausdorff example; nothing is claimed about stronger variants,

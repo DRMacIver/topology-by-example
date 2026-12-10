@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); reference and proof route proposed by OpenAI
   Codex (GPT-6.2 Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4891.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/270
 notes: 'There is no second-countable, well-filtered T0 space that is not sober: a second-countable space
   is first-countable, and every first-countable well-filtered T0 space is sober (TBE-OP-4890). This is
   a special case of Theorem 4.2 of X. Xu, C. Shen, X. Xi and D. Zhao, First countability, ω-well-filtered
