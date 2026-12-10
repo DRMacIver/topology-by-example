@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5689.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
 notes: Each point has arbitrarily small open intervals order-isomorphic to a real interval, and power
   maps on a closed subinterval fixing its endpoints, extended by the identity, move any interior point
   to any other. Not checked by a human. Not claimed as new.

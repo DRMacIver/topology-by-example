@@ -6,5 +6,6 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5750.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
 notes: The space is countable and uniquely homogeneous, so a homeomorphism is determined by the image
   of one point and the homeomorphism group is countable. Not checked by a human. Not claimed as new.

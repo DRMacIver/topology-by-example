@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5534.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
 notes: The countable power of the discrete reals is zero-dimensional, Hausdorff and homogeneous, so the
   clopen exchange argument (swap a small clopen set around a with its image under a homeomorphism sending
   a to b) gives strong local homogeneity. Not checked by a human. Not claimed as new.

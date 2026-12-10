@@ -6,5 +6,6 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5653.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
 notes: Removing the least point leaves the long ray connected while removing any other point disconnects
   it, so every homeomorphism fixes the least point. Not checked by a human. Not claimed as new.

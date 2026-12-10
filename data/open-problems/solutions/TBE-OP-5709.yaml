@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5709.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
 notes: Addition and scalar multiplication are continuous for the inductive-limit topology and the coordinate
   functionals separate points, so continuous linear shears and translations send any pair of distinct
   points to any other pair. Not checked by a human. Not claimed as new.

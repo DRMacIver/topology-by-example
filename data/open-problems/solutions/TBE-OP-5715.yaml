@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5715.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
 notes: For a finite set F of coordinates and r > 0, the map z -> z + psi(z|F) v (psi a tent function of
   radius r, |v| < r) is a homeomorphism fixing the complement of the cylinder of radius r; composing two
   of them moves any point of the cylinder to any other. Not checked by a human. Not claimed as new.
