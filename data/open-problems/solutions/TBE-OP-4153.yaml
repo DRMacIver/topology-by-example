@@ -1,0 +1,24 @@
+problem_id: TBE-OP-4153
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4153.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/261
+notes: 'Tkachuk (A C_p-Theory Problem Book. Special Features of Function Spaces, 2014, Open Problem 4.5.20)
+  asks whether C_p(ω₁ + 1) is hereditarily σ-metacompact. Yes: every subspace is σ-metacompact. This is
+  a special case of A. Dow, H. Junnila and J. Pelant, "Weak covering properties of weak topologies", Proc.
+  London Math. Soc. (3) 75 (1997) 349-368, Corollary 1.7: for every tree whose bounded chains have suprema,
+  the pointwise function space of its one-point compactification is hereditarily σ-metacompact; the chain
+  [0, ω₁) is such a tree, and its one-point compactification is ω₁ + 1. The Lean proof does not follow
+  the paper''s sheltering-base argument: it is a direct argument, proposed by an AI model (OpenAI''s Codex,
+  GPT-6.2 Astra) and checked by the agents and by Lean. A continuous function on [0, ω₁] has only finitely
+  many jumps |f(i + 1) - f(i)| above any positive threshold and is uniformly approximated by rational
+  step functions cut at finitely many of its jumps (both by compactness of [0, ω₁]²); a relative open
+  cover of any subspace is refined by layers indexed by precision, jump threshold and rational values,
+  each layer point-finite. Corollary 1.7 and the definitions were read in the authors'' manuscript of
+  the paper; Tkachuk''s book was not consulted, and the question is taken from the catalogue''s statement.
+  Not claimed as new.'
