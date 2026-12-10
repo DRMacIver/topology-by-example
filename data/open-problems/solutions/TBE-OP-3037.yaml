@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); main argument (TBE-OP-1778) written by
   OpenAI Codex (GPT-6.2 Astra), corollary reduction written by Claude
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3037.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/340
 notes: 'Yes, in ZFC: R. Hernández-Gutiérrez, M. Hrušák and J. van Mill, Countable dense homogeneity and
   λ-sets, Fund. Math. 226 (2014), 157-172 (arXiv:1809.06819, read: Theorem 4.1 and Corollaries 4.2-4.3),
   Corollary 4.3: for every cardinal κ with ω₁ ≤ κ ≤ 𝔟 there is a meagre-in-itself countable dense homogeneous
