@@ -1,0 +1,23 @@
+problem_id: TBE-OP-1231
+resolution: proved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1231.proved
+notes: >-
+  Yes. This is I. Ntantu's problem 26, Topology Proceedings 11 (1986),
+  https://topology.nipissingu.ca/tp/reprints/v11/tp11211.pdf#page=5,
+  reprinted as P26 in Problems from Topology Proceedings (2003).
+  The codes of singleton compact sets yield a countable family of continuous
+  functions separating the points of X. This gives a continuous injection
+  into the Hilbert cube. Encode a compact set and a Cantor parameter in
+  one Baire sequence. The codes for points of the chosen compact set form
+  a closed incidence space, which admits a retraction from Baire space.
+  The point map is continuous since restricting the incidence condition
+  to any closed subset of X gives a closed set of codes. Fixing one code
+  for a compact set leaves a compact lift in the Cantor coordinate.
+  E. Michael, Quotients of the space of irrationals, section 3.7,
+  https://msp.org/pjm/1969/28-3/pjm-v28-n3-p17-s.pdf#page=6,
+  records the metrizable case. No metrizability of X is assumed here.
