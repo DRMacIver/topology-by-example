@@ -1,0 +1,22 @@
+problem_id: TBE-OP-0461
+resolution: literature_resolution
+date: '2026-12-10'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0461.proved
+notes: 'The question is Question 10 of the chapter of Galindo, Hernández and Wu in Open Problems in Topology
+  II: does the discrete free group F_2 on two generators contain a nontrivial sequence converging in its
+  Bohr topology? A. Thom answered yes (Convergent sequences in discrete groups, Canad. Math. Bull. 56
+  (2013), 424-433; arXiv:1003.4093), Propositions 3.1 and 3.7; the paper was read. The catalogue statement
+  asks for an injective sequence converging in every finite-dimensional unitary representation, and the
+  Lean proof takes Thom''s sequence with limit 1. It follows Thom''s proof of Proposition 3.1: words defined
+  by a recursion of conjugated double commutators, indexed by Z x N, get small in every n-dimensional
+  unitary representation, uniformly in the representation, because smallness at one index spreads to its
+  neighbours and then decays geometrically. Differences of detail: the conjugating elements are a b, a^-1
+  b and b according to the index modulo 3 (Thom uses a free family a^l b a^-l), so that the words are
+  reduced as written, which proves that they are nontrivial and pairwise distinct; a single two-step estimate
+  replaces Thom''s separate spreading and decay estimates; and Thom''s Lemma 3.2 is proved with a finite
+  cover of the unit ball and the pigeonhole principle instead of the Haar measure. Not checked by a human.
+  Not claimed as new.'
