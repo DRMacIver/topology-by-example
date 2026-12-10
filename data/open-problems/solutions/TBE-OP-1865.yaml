@@ -1,0 +1,22 @@
+problem_id: TBE-OP-1865
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1865.disproved
+notes: >-
+  The unqualified selection assertion extracted from E. Michael, Some
+  Problems, Remark 3.9 (1990), p. 276, fails for the Banach space of
+  continuous real functions on the double arrow. Pearl's status report
+  (2004), p. 51, item 395, doi:10.1016/S0166-8641(03)00183-4, corrects
+  the last sentence of the remark by requiring a separable Banach space.
+  The companion Lean theorem TbeOp1865.separable_version proves that in
+  this case a selector always exists, by locally finite sums of paired
+  evaluations along a dense linearly independent sequence. More generally,
+  TbeOp1865.selector_iff_separable shows that a selector exists exactly when
+  the infinite-dimensional real normed space is separable. The weak-star
+  dual has the countable chain condition, so the range of a selector is
+  separable, and its linear span must be dense. This characterization does not
+  settle Question 3.2 for general lower semicontinuous hyperplane fields.
