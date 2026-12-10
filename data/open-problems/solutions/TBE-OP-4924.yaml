@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4924.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/289
 notes: 'No: the countable power of the pseudo-arc is compact, metrizable and totally path disconnected
   but not weakly infinite-dimensional. Maps of the pseudo-arc onto the unit interval with arbitrarily
   small fibres, sending two fixed points to 0 and 1, transfer the essentiality of the opposite faces of

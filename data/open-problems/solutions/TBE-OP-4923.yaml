@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4923.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/289
 notes: 'No: the library''s arcless sine-insertion continuum (Spaces/ArclessDecomposableContinuum.lean)
   is a nondegenerate compact metrizable connected space with no nonconstant paths, so it is not punctiform,
   and it has a countable dispersion set. At each stage of its inverse system a countable set of unselected

@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4910.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/289
 notes: 'No, for the question as stated over all topological spaces: let K be the one-point compactification
   of an uncountable discrete space and X the cube K³ with the point (∞, ∞, ∞) removed. X has a base of
   clopen sets, but the cover of X by the three sets {p : p_i ≠ ∞} has no open shrinking of order at most

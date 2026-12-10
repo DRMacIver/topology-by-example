@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4940.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/289
 notes: 'No: let L be a convergent sequence with its limit and R a countably infinite discrete space. Both
   have compact-open topological homeomorphism groups, but on L ⊕ R there are homeomorphisms h_n, shifting
   the tail of L forward and the tail of R backward and sending the n-th point of R to the n-th point of

@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4928.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/289
 notes: 'No: the open long ray is a T0 (indeed Hausdorff) homogeneous space in which every autohomeomorphism
   has a fixed point, but it is not bihomogeneous. Below any point the ray is order-isomorphic to the real
   line, which gives homogeneity; every homeomorphism is strictly increasing, since countable sets are
