@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4935
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4935.disproved
+notes: 'No: the Sorgenfrey line is paracompact, its countable power contains the Sorgenfrey plane as a
+  closed retract, and the Sorgenfrey plane (separable, with a closed discrete antidiagonal of size c)
+  is not countably paracompact; countable paracompactness passes to closed subspaces. The argument is
+  elementary and standard in spirit; no published source stating this particular consequence was checked.
+  The proof was written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and
+  by Lean. Not checked by a human. Not claimed as new.'

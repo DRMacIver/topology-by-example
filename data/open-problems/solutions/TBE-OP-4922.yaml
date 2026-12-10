@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4922
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4922.disproved
+notes: 'No: a Polish space with a dispersion point can have covering dimension greater than one. In Y
+  x Z, where Y is a totally disconnected Polish space with a compact proper subset T meeting every nonempty
+  clopen set and Z is the Rubin-Schori-Walsh-Pol space (totally disconnected, Polish, not of dimension
+  at most one), collapse T x Z metrically to a point; that point is a dispersion point, and a parallel
+  slice {b} x Z with b outside T is a closed copy of Z. No published source recording this answer was
+  found; it may well be known or folklore. The proof was written by an AI model (OpenAI''s Codex, GPT-6.2
+  Astra) and checked by Claude agents and by Lean. Not checked by a human. Not claimed as new.'
