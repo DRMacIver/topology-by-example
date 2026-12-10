@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2456
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2456.disproved
+notes: 'No: the figure eight (the union W of the two coordinate circles in the torus) admits a separately
+  continuous Mal''tsev operation, r(x - y + z) with r a retraction of the torus onto W that is continuous
+  on every horizontal and every vertical circle, but no jointly continuous one, since that would give
+  a continuous retraction of the torus onto W, excluded by lifting to the square and Brouwer''s fixed
+  point theorem. The witness is compact and metrizable, so the metrizable case is also answered; it is
+  not a manifold. The printed wording of Question 2.12 in Open Problems in Topology II was not read; the
+  formalization follows the catalogue''s description. Under either reading (whether some, or the given,
+  Mal''tsev operation is jointly continuous) the answer is negative. No published source recording this
+  answer was found. The construction and proof were written by an AI model (OpenAI''s Codex, GPT-6.2 Astra)
+  and checked by Claude agents and by Lean; they have not been checked by a human. Not claimed as new.'
