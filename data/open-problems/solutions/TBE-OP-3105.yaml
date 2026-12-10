@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3105
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3105.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/300
+notes: 'No: there is a first-countable Hausdorff (hence sober and well-filtered) space X for which the
+  upper Vietoris topology on K(X) is strictly coarser than the Scott topology of K(X) under reverse inclusion.
+  X is the product of the Alexandroff duplicate of the Cantor space with the convergent sequence ℕ ∪ {∞},
+  minus the outer points at height ∞. The compact sets which, at every height n, miss more than n outer
+  columns form a Scott-open family containing the roof (inner copy × {∞}), but every open set around the
+  roof contains a slice at a large finite height missing only finitely many columns. Question 6.13 of
+  X. Xu and D. Zhao, Some open problems on well-filtered spaces and sober spaces, Topology Appl. (2021),
+  was read (accepted manuscript). The argument and its Lean formalization were written by an AI model
+  (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. No published source recording
+  this answer was found; the argument may well be known or folklore. Not checked by a human. Not claimed
+  as new.'
