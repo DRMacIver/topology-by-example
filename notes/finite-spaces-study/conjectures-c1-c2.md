@@ -13,7 +13,7 @@ points (`dimAtMostOneSpace_iff`). It is not height at most one.
 |---|---|---|
 | C2: a wedge of FPP spaces has the FPP | **true, at any wedge point** (maximal, minimal or neither), with the converse | complete |
 | Observation: S(X) with X empty or disconnected lacks the FPP | **true** | complete |
-| C1: dim ≤ 1 ∧ FPP ⇒ simply connected | **true** (paper proof below) | combinatorial half complete; the van Kampen half is not formalized |
+| C1: dim ≤ 1 ∧ FPP ⇒ simply connected | **true** | complete, with exclusion rule |
 
 All new Lean is in `lean/TopologyByExample/Wip/FiniteT0FullFixedPoint*.lean`. It builds with
 `lake build --wfail` and passes `lake lint`, with no `sorry` and no `native_decide`. Every listed
@@ -145,19 +145,42 @@ and random graphs with up to 16 vertices, and was always a monotone retraction. 
 brute-force search (`I-retract.py`) found a retraction onto a shortest crown in all 2,533 random
 multigraphs tried.
 
-### What is and is not formalized
+### From a tree to simple connectivity
 
-The Lean proves the combinatorial half in full. If `X` is finite of dimension at most one with the
-FPP, then the minimal-point graph is acyclic, and the points above two distinct minimal points
-admit no split into two nonempty pieces with no comparisons between them. So the minimal-point
-multigraph is a forest, and a tree since `X` is connected.
+The Lean proves the step from the tree condition to simple connectivity algebraically. It uses
+the edge-path presentation of the fundamental group: generators are the strictly comparable
+pairs, relators are the chains `a < b < c` and the edges of a spanning tree
+(`EdgePath.fundamentalGroupMulEquiv`).
 
-The remaining step is that a finite T₀ space of dimension at most one whose multigraph is a tree
-is simply connected. It is the van Kampen comparison `π₁(X) ≅ π₁(H)` specialized to trees, and it
-is not formalized. The repository's `DoubleOverlapCover.chartGroupoidIsFree` shows that the chart
-groupoid is free on the edge components of `H`. What remains is to show that a free groupoid on a
-tree has trivial vertex groups, and to identify `H`'s edges with that quiver. No exclusion rule is
-stated yet, because the rule `dimAtMostOne ∧ fixedPointProperty ⇒ simplyConnected` needs this step.
+1. Suppose every edge labelling `L` in a group satisfying `L(a,b) L(b,c) = L(a,c)` is a
+   coboundary, `L(a,b) = φ(a)⁻¹ φ(b)`. Apply this to the labelling by the generators of the
+   edge-path group. The tree relators make `φ` constant, so every generator is trivial, so the
+   fundamental group is trivial (`simplyConnectedSpace_of_cocyclesAreCoboundaries`).
+2. On an acyclic graph, a labelling of the oriented edges with `t(n,m) = t(m,n)⁻¹` is a
+   coboundary: take products along the unique paths from a root of each component
+   (`SimpleGraph.IsAcyclic.exists_potential`).
+3. Suppose the minimal-point graph is acyclic and the sets `U_m ∩ U_n` cannot be split. Then
+   every labelling is a coboundary (`cocyclesAreCoboundaries_of_isAcyclic`). On `U_m` the
+   labelling is the coboundary of `x ↦ L(m, x)`. The transition `L(m,x) L(n,x)⁻¹` is constant on
+   `U_m ∩ U_n`, because it is preserved by comparisons and the overlap cannot be split. These
+   constants label a forest, so step 2 makes them a coboundary, and the chart potentials glue.
+
+Step 3 does not use the dimension hypothesis. A finite T₀ space whose minimal-point graph is
+acyclic and whose overlaps cannot be split is simply connected once it is nonempty and connected
+(`simplyConnectedSpace_of_isAcyclic`). Dimension at most one is used only to obtain these
+conditions from the FPP.
+
+Lean statements:
+
+- `simplyConnectedSpace_of_dimAtMostOne_of_fixedPoint [Finite P] [DimAtMostOneSpace P]
+  [FixedPointProperty P] : SimplyConnectedSpace P`, for the upper set topology of a finite
+  partial order.
+- `dimAtMostOneFixedPointSimplyConnected : ExclusionRule True`, with premises
+  `(.dimAtMostOne, true)` and `(.fixedPointProperty, true)` and conclusion
+  `(.simplyConnected, true)`.
+
+These are in `Wip/FiniteT0FullFixedPointCoboundary.lean`, `Wip/FiniteT0FullFixedPointPotential.lean`
+and `Wip/FiniteT0FullFixedPointSimplyConnected.lean`.
 
 ### Checks of C1
 
@@ -199,10 +222,10 @@ How our results relate to the literature:
 
 ## Rules usable as exclusions
 
-- C1 would give `dimAtMostOne ∧ fixedPointProperty ⇒ simplyConnected` (with its variants:
-  nonabelian or infinite π₁ and nontrivial H₁ are all excluded, since a simply connected space
-  has trivial H₁). It accounts for 4 of the 11 width-3 gaps. It is not yet an
-  `ExclusionRule True`, because the topological comparison above is missing.
+- C1 gives `dimAtMostOne ∧ fixedPointProperty ⇒ simplyConnected`, proved as the
+  `ExclusionRule True` `dimAtMostOneFixedPointSimplyConnected`. Its consequences are excluded
+  too: nonabelian π₁, infinite π₁ and nontrivial H₁, since a simply connected space has trivial
+  H₁. It accounts for 4 of the 11 width-3 gaps.
 - C2 and the suspension observation concern constructions, not coordinates, so they give no
   exclusion clause. They certify witness values: the FPP of wedges in the witness generator, and
   the failure of the FPP for suspensions of disconnected spaces.
