@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4644.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/276
 notes: 'Yes. P. C. von Rosenberg, Countable migrant covers, Topology Proc. 28 (2004) 283–295, Theorem
   2.13 (read): if a finite group of autohomeomorphisms acts freely on a Hausdorff subparacompact space
   X, then X has a countable closed migrant cover. Regular T1 spaces are Hausdorff, so this answers Problem
