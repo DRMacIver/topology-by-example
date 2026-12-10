@@ -1,0 +1,23 @@
+problem_id: TBE-OP-1979
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1979.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/299
+notes: 'No: for the two-element group acting freely on a suitable Tychonoff space X there is a compactification
+  B of the orbit space X/G that is not the orbit space, over X/G, of any G-compactification of X (a compact
+  Hausdorff G-space containing X as a dense subspace). The question is Zambakhidze''s, Question 2.9 of
+  M. Megrelishvili, Topological transformation groups: selected topics, in Open Problems in Topology II
+  (2007) (read), where proper compactifications are embeddings, as in the catalogue statement; the papers
+  of S. A. Antonyan (1986) and S. M. Ageev (1995) cited there for partial results were not read. B is
+  a product of three one-point compactifications of discrete sets (a countable set of rows, an uncountable
+  set of columns, and the naturals times the group), and X/G is the dense subspace made of the finite
+  grid with the row ends and column ends; above each grid point the two sheets carry row and column labels
+  twisted by the group component of the level, and any lift would have a fibre of at least four points
+  over a point (r, c, infinity). The orbit space is not locally compact. No published source recording
+  this answer was found. The proof was written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked
+  by Claude agents and by Lean; it has not been checked by a human. Not claimed as new.'

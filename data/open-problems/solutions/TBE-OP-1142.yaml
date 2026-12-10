@@ -1,0 +1,23 @@
+problem_id: TBE-OP-1142
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1142.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/299
+notes: 'No: the isometry group of L^1(R^2), with the topology of pointwise convergence, is a second-countable
+  Hausdorff topological group with no finer second-countable zero-dimensional Hausdorff group topology.
+  The question is Open Problem 7.6.1 of A. V. Arhangel''skii and M. Tkachenko, Topological Groups and
+  Related Structures (2008) (read). In any second-countable group topology on this group, measure-preserving
+  changes of variables and a Baire argument make the curve of half-plane reflections continuous, and it
+  takes two distinct values, so the topology is not zero-dimensional. The same answer also follows from
+  the theorem of C. Rosendal and S. Solecki (Automatic continuity of homomorphisms and fixed points on
+  metric compacta, Israel J. Math. 162 (2007)), as recorded in M. Megrelishvili''s chapter of Open Problems
+  in Topology II (2007) (read; the paper itself was not read), that every homomorphism from the group
+  of orientation-preserving homeomorphisms of [0, 1] into a separable group is continuous: a finer separable
+  group topology on that path-connected Polish group coincides with its own topology. The argument formalized
+  here is different. The proof was written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked
+  by Claude agents and by Lean; it has not been checked by a human. Not claimed as new.'
