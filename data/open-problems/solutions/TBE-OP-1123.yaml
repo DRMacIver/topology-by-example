@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1123
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); general proof (TBE-OP-3236) written by
+  OpenAI Codex (GPT-6.2 Astra), corollary reduction written by Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1123.proved
+notes: 'Yes: every compact G_delta subset of a Tychonoff paratopological group is dyadic (Arhangel''skii
+  and Tkachenko, Topological Groups and Related Structures, Open Problem 4.1.5, the parenthetical Tychonoff
+  case; the printed problem was read). Tychonoff spaces are Hausdorff; the empty set is dyadic by definition.
+  This is a corollary of the argument for TBE-OP-3236 (TopologyByExample.OpenProblems.Solutions.TbeOp3236.proved):
+  every nonempty compact G_delta subset of a Hausdorff paratopological group is dyadic, via the compact
+  right stabilizer, a metrizable orbit space and a Cantor-cube parametrization. That argument was written
+  by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean; the reduction
+  to this statement was written by Claude. No published source recording this answer was found. Not checked
+  by a human. Not claimed as new.'
