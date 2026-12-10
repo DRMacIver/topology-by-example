@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3307
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3307.proved
+notes: 'Yes: a distal group H of homeomorphisms of a compact Hausdorff space X is left bounded in the
+  topology of pointwise convergence; transitivity is not needed (Protasov''s Problem 5 in T. Banakh, M.
+  Choban, I. Guran and I. Protasov, "Some open problems in topological algebra", arXiv:1202.1619, read;
+  distality is formalized as defined there, uniformly over H). The proof is the classical enveloping-semigroup
+  method of R. Ellis: in the closure E of H in X^X every element is injective by distality, and the Ellis–Numakura
+  idempotent lemma gives every element a left inverse in E; approximating these inverses by elements of
+  H and using compactness of E gives the finite set of left translates. The deduction and the Lean proof
+  were written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean.
+  No published source recording this answer was found; it is a short consequence of Ellis''s theory and
+  may well be known. Not checked by a human. Not claimed as new.'

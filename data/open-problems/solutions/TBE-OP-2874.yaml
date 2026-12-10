@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2874
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2874.disproved
+notes: 'No: a Hausdorff topological group of countable tightness need not be p-sequential for any free
+  ultrafilter p on ℕ (Comfort''s Question 1A.12 in Open Problems in Topology (1990), p. 320, read; the
+  definition of p-sequential formalized is Kombarov''s, as recalled there). For each free ultrafilter
+  q, give ℕ →₀ ℤ the group topology making each restriction to ℕ \ A (A ∈ q) into the discrete group continuous;
+  the witness is the subgroup of countably supported elements of the product of these 2^𝔠 countable groups.
+  It has countable tightness because every factor is countable. Given p, a q that is not a Rudin–Keisler
+  image of p exists by counting, and the basis vectors on the q-axis form a non-closed set containing
+  the p-limits of all its sequences. The witness has cardinality greater than 𝔠, as García-Ferreira''s
+  theorem recorded beside the question requires. The construction and the Lean proof were written by an
+  AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. No published source
+  recording this answer was found (one bibliographic web search); the argument may well be known or folklore.
+  Not checked by a human. Not claimed as new.'

@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3974
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3974.disproved
+notes: 'No: the derived subgroup of a countably compact totally minimal Hausdorff group need not be totally
+  minimal (the commutator half of Question 8.17(i) of D. Dikranjan and M. Megrelishvili, "Minimality conditions
+  in topological groups", read in a 2013 manuscript version of the survey; the published page was not
+  checked). The witness is the group of functions ℝ → S₃ (discrete) taking values outside {1, t}, for
+  a fixed reflection t, at only countably many points, with the product topology. It is countably compact
+  (every sequence lies in a compact box) and totally minimal (the image of each basic open subgroup is
+  the preimage of a compact set under a continuous commutator word, hence closed of finite index). Its
+  derived subgroup, the countably supported rotation-valued functions, is closed in it and is not even
+  minimal, since it meets the diagonal rotations trivially. The construction and the Lean proof were written
+  by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. No published
+  source recording this answer was found (one bibliographic web search); the argument may well be known
+  or folklore. Not checked by a human. Not claimed as new.'
