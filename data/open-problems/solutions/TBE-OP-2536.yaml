@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2536
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2536.proved
+notes: 'Yes: the survey-presentation duplicate of TBE-OP-2248 (Question 3.10, strongly Choquet form, of
+  J. Cao, Three open problems on the Wijsman topology, Questions and Answers in General Topology 35 (2017)
+  49-58 (arXiv:1609.03119, read)). The two presentations of the Wijsman hyperspace are homeomorphic by
+  the identity on closed sets and a winning strategy for list histories gives one for tuple histories,
+  so the answer of TBE-OP-2248 (TbeOp2248.proved) transfers. The proof was written by an AI model (OpenAI''s
+  Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. No published source recording this answer
+  was found; it may well be known. Not checked by a human. Not claimed as new.'

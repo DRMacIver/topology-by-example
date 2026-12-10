@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2699
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2699.proved
+notes: 'Yes: for every completely metrizable X and every compatible metric d, the Wijsman hyperspace of
+  nonempty closed sets is strongly alpha-favorable (Question 3.9, stationary-tactic form, of J. Cao, Three
+  open problems on the Wijsman topology, Questions and Answers in General Topology 35 (2017) 49-58 (arXiv:1609.03119,
+  read); the survey records the answer for locally separable X). The winning tactic is the one constructed
+  for TBE-OP-2247 (TbeOp2247.all_metrics). The proof was written by an AI model (OpenAI''s Codex, GPT-6.2
+  Astra) and checked by Claude agents and by Lean. No published source recording this answer was found;
+  it may well be known. Not checked by a human. Not claimed as new.'
