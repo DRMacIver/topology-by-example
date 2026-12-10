@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2421.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/267
 notes: 'Answers Problem 5.2 of A. V. Arhangel''skii, Coset spaces, algebraically structured mappings,
   and problems on homogeneity, 1, Questions and Answers in General Topology 35 (2017), p. 96 (read), in
   the negative; the answer is elementary for the question as printed. Let G be the Cantor cube {0,1}^J
