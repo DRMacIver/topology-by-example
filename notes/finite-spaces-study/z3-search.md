@@ -355,7 +355,8 @@ positive fixed-point claims there are further checks.
 
 Adding the eight constructions gives 207 witnessed complete projections.
 They cover 17 previously listed minimal gaps and add eight complete
-projections. Gaps 7, 14 and 16 remain open.
+projections. Gaps 7, 14 and 16 are not witnessed; they are excluded by the
+symmetry rule below.
 
 | Gap | Assignment |
 |---:|---|
@@ -363,20 +364,22 @@ projections. Gaps 7, 14 and 16 remain open.
 | 14 | not discrete, abelian homeomorphism group, completely normal, semiregular, fails the homeomorphism fixed-point property |
 | 16 | not uniquely homogeneous, abelian homeomorphism group, completely normal, semiregular, fails the homeomorphism fixed-point property |
 
-All three have one unwitnessed complete projection in common. A proposed
-finite-space rule would exclude it. The rule says that a completely normal,
-semiregular space with an abelian homeomorphism group and a fixed-point-free
-homeomorphism is discrete. It does not yet have a Lean proof, so the three
-gaps remain pending.
+All three have one unwitnessed complete projection in common, and it is
+excluded by a finite-space rule: a completely normal, semiregular finite T₀
+space with an abelian homeomorphism group and a fixed-point-free
+homeomorphism is discrete. The rule is proved in Lean as
+`TopologyByExample.FinitePoset.discreteTopology_of_not_homeomorphismFixedPointProperty`
+in `TopologyByExample.Slices.FiniteT0.Symmetry`, and is the sixteenth
+unconditional rule of the exclusion audit (`exclusion-audit.md`). Gaps 7,
+14 and 16 are therefore excluded rather than open.
 
 The minimal gaps are recomputed from the unwitnessed complete projections
-that remain.
-
-* Without the proposed rule, 207 of 231 allowed projections are witnessed
-  and there are 20 minimal gaps. Gaps 7, 14 and 16 are unchanged, and 17
-  longer assignments replace the gaps that were settled.
-* With the rule, 207 of 230 are witnessed and those 17 longer assignments
-  are the only minimal gaps.
+that remain. The current figures, with the rule, are 207 witnessed
+projections out of 230 allowed and 17 minimal gaps. Before the rule was
+added the theory allowed 231 projections, and there were 20 minimal gaps:
+gaps 7, 14 and 16, and 17 longer assignments replacing the gaps that the
+constructions settled. With the rule, those 17 longer assignments are the
+only minimal gaps.
 
 The two counts of 17 are a coincidence. Settling a gap means that some
 witness satisfies its assignment. Other complete projections extending the
@@ -386,7 +389,7 @@ fixed-point property and Euler characteristic zero, but it is not rigid.
 Twelve of the 17 new gaps extend the six fixed-point targets. The other
 five extend the disconnected targets 10–13.
 
-| New minimal gaps (with the proposed rule) |
+| Current minimal gaps |
 |---|
 | covering dimension at most one, fixed-point property, Euler characteristic zero |
 | rigid, fixed-point property, Euler characteristic zero |
@@ -406,8 +409,8 @@ five extend the disconnected targets 10–13.
 | rigid, semiregular, covering dimension above one, disconnected, not an H-space, nonzero Euler characteristic |
 | rigid, not semiregular, covering dimension at most one, disconnected, not an H-space, nonzero Euler characteristic |
 
-These are computed witnesses, checked twice in Python. None has a Lean
-certificate yet.
+The constructions are computed witnesses, checked twice in Python. None has
+a Lean certificate yet; only the exclusion rule is proved in Lean.
 
 ---
 

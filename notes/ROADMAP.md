@@ -54,9 +54,14 @@ witness at that depth. Nine targeted constructions raise the witnessed total to
 involving only point-set, symmetry, and fixed-point conditions. Lean foundations are in place for the
 order-theoretic criteria and the profile propositions. The computed profiles
 await Lean certificates. The [exclusion audit](finite-spaces-study/exclusion-audit.md)
-reduces the 3,983 unwitnessed candidates to 2,093 with fifteen unconditional Lean
-rules, including the double-overlap cover theorem and the bouquet and torus
-homology comparisons.
+reduces the 3,983 unwitnessed candidates to 2,092 with sixteen unconditional Lean
+rules, including the double-overlap cover theorem, the bouquet and torus
+homology comparisons, and the fixed-point-free symmetry rule. On the projected
+23-property frontier, eight explicit constructions
+(`tools/finite_poset_constructions.py`, see
+[z3-search](finite-spaces-study/z3-search.md)) bring the witnessed projections to
+207 of the 230 allowed, leaving 17 minimal gaps; these computed witnesses also
+await Lean certificates.
 
 ### Open problems desk & literature infrastructure
 
