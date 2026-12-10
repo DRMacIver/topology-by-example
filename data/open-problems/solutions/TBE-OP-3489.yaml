@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3489.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/305
 notes: 'No: a countably compact Hausdorff space that is nearly metacompact on a fixed dense set need not
   be compact. This is a corollary of the construction for TBE-OP-2252: the refinement of K = 2^J × J (J
   = 2^ℝ) in which the set A of points with constant first coordinate 1 and countably supported second

@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2688.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/305
 notes: 'No: a regular image of an ℵ₀-space under an open, compact (indeed finite-to-one) map need not
   be an ℵ₀-space. This is Question 11 of S. Lin''s chapter in Open Problems in Topology II (2007), p.
   734 (read; the chapter assumes Hausdorff spaces and continuous surjections, and defines ℵ₀-spaces by

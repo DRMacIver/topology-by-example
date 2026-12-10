@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2252.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/305
 notes: 'No: there is a nearly metacompact, countably compact Hausdorff space that is not compact. Let
   J = 2^ℝ, K = 2^J × J, and A the set of points of K whose first coordinate is constantly 1 and whose
   second coordinate has countable support; refine the topology of K by declaring A closed. The refinement

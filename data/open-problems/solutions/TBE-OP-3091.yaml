@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3091.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/305
 notes: 'Yes: every metrizable space admits a compatible metric for which it has a σ-discrete base of open
   balls. Nagata''s question, recorded as unsettled in G. Gruenhage''s chapter Metrizable spaces and generalizations
   in Recent Progress in General Topology II (2002), Section 2 (read, in an author''s version of the chapter;

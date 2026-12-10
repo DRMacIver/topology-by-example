@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3496.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/305
 notes: 'Yes, in ZFC: in a separable space every σ-compact-finite weak base is countable (regularity is
   not used). This is Question 2.5 of S. Lin and J. Zhang, Some new questions on point-countable covers
   and sequence-covering mappings, arXiv:1512.08686 (read). Each local family is countable, and some member
