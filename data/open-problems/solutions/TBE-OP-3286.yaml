@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3286.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/298
 notes: 'Yes: the affine group K x| K* over the hyperreals K = R^N/U (free ultrafilter) with the order
   topology is a non-discrete minimal Hausdorff topological group that is a P-space. Every sequence of
   positive hyperreals has a positive lower bound, so K and K x K* are P-spaces; an ordered field is strictly

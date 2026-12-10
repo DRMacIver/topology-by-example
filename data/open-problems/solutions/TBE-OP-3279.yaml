@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3279.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/298
 notes: 'Yes: every involutive autohomeomorphism of an additive subgroup G of R with exactly one fixed
   point is topologically conjugate to x -> -x on G. After moving the fixed point to 0, one of the open
   transversals {x < f(x)}, {f(x) < x} is mapped homeomorphically onto the positive part of G, compatibly

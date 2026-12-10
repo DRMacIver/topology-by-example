@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3296.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/298
 notes: 'No, not for every real Banach space: for the nonseparable Hilbert space l2(R), the affine group
   V x| GL(V) (operator norm topology on GL(V)) is not minimal. With K the subgroup of linear isometries
   and K(F) its centralizer of a finite set F, the sets U K(F) form a coarser Hausdorff group topology

@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2848.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/298
 notes: 'Yes: every strictly increasing fixed-point-free autohomeomorphism f of an additive subgroup G
   of R is topologically conjugate to a shift of G. If f has a single orbital (convex hull of an orbit),
   the intervals between consecutive iterates give translation coordinates. Otherwise some orbit is bounded
