@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2840.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/272
 notes: 'No: not every Hausdorff topological group of countable tightness is an AM-space (Open Problems
   in Topology II, ch. 60, Question 3.6, first part). The countable Boolean group of TBE-OP-2411 works:
   every metrizable subspace of the space X of TBE-OP-2238 is discrete, and metrizability pulls back along

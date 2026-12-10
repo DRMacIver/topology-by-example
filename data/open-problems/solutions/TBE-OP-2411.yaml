@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2411.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/272
 notes: 'No: not every Hausdorff topological group of countable tightness is an AD-space (Open Problems
   in Topology II, ch. 60, Question 3.6, second part). The countable regular space X of TBE-OP-2238, which
   has a clopen basis and a point p outside the closure of every discrete subset of X \ {p}, embeds in

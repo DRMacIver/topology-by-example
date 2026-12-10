@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3101.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/272
 notes: 'Yes, in ZFC: a productively Lindelöf regular T₁ space of weight and cardinality at most ℵ₁ whose
   compact subsets are G_δ is Menger (Recent Progress in General Topology III, Sakai–Scheepers chapter,
   Problem 5.9, due to F. D. Tall; the chapter itself was not read, only the catalogue''s statement of
