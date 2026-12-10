@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1205.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/335
 notes: 'Disproved in ZFC by an explicit example. The double sin(1/x) continuum X in the plane (the graph
   of u(t) = (1 + cos(2*pi/t))/2 over (0, 1], its point reflection through the origin, and the segment
   {0} x [-1, 1]) is a chainable metric continuum: for every epsilon > 0 it has a continuous surjection
