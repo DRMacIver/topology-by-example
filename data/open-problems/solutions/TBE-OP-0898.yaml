@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); partial proof written by OpenAI Codex (GPT-6.2
   Astra), completed by Claude
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0898.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/332
 notes: 'The question (Dikranjan, He and Peng, Questions and Answers in General Topology 42 (2024)) asks
   whether the square G x G of every countably compact minimal Hausdorff topological group G is minimal;
   commutativity is not assumed. Answered yes. The abelian case is a published theorem of Dikranjan and
