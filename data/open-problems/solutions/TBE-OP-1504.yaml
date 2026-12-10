@@ -1,0 +1,24 @@
+problem_id: TBE-OP-1504
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1504.disproved
+notes: 'No (regular T₁ case), already for τ = ω: give ℤ^I, with I of cardinality 𝔠, the cone topology
+  of T. Banakh and A. Ravsky (Topology Proc. 47 (2016), 221–259, arXiv:1503.04278, Section 7.1, read),
+  in which the neighbourhoods of x are the sets of y that agree with x on a finite set and satisfy y(i)
+  = x(i) or y(i) ≥ x(i) + m at every coordinate. The subgroup of bounded functions is a zero-dimensional
+  (so regular T₁ and Hausdorff) paratopological group that is ω-narrow and has countable pseudocharacter,
+  yet it has cardinality 2^𝔠 > 2^ω. Banakh and Ravsky study the whole group, which is not ω-narrow, and
+  do not discuss this problem; the restriction to bounded functions is part of the proposed example. The
+  source is Arhangel''skii and Tkachenko, Topological Groups and Related Structures (2008), Open Problem
+  5.2.3, p. 302; the book was not read, and the statement is the catalogue''s. Narrowness in the catalogue
+  statement uses left translates only, while the book''s notion (as defined in M. Tkachenko''s 2019 report
+  on solutions to its problems, Questions Answers Gen. Topology 37) uses left and right translates; the
+  group here is abelian, so it also answers the two-sided reading. The example was proposed by an AI model
+  (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean. No published source recording
+  this answer was found; the argument is the agents'' own and elementary for the question as stated, and
+  it may well be known or folklore. Not checked by a human. Not claimed as new.'
