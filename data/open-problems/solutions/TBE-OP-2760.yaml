@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2760.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/261
 notes: 'Tkachuk (A C_p-Theory Problem Book. Special Features of Function Spaces, 2014, Open Problem 4.5.12)
   asks whether σ-metacompactness of C_p(X), for Tychonoff X, implies that C_p(X) is Lindelöf. No: X =
   ω₁ + 1, a compact Hausdorff space, is a counterexample. Every subspace of C_p(ω₁ + 1) is σ-metacompact,
