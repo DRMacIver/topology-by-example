@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4145
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4145.proved
+notes: 'Yes: if X is a Tychonoff space and (X × X) \ Δ is monotonically retractable, then X has a countable
+  network. Question: V. V. Tkachuk, Sixteen years of C_p-theory, Questions and Answers in General Topology
+  35 (2017), Problem 48, p. 28, attributed there to R. Rojas-Hernández (statement and Definition 5.22
+  read). No published source recording this answer was found. The argument was proposed by an AI model
+  (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean; it is elementary for the question
+  as printed. A countable set A is built in ω steps so that the relation {(u, v) : u.1 = v.2} on Y = (X
+  × X) \ Δ is invariant under the retraction r_A; then r_A acts coordinatewise by an injective idempotent
+  map, hence is the identity, and the countable network of r_A is a network of Y. The answer also follows
+  from TBE-OP-3516, since monotonically retractable spaces are Sokolov (Tkachuk 2017, Theorem 5.26(a));
+  the Lean proof is direct. Not checked by a human. Not claimed as new (it may well be known).'
