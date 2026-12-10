@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4940
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4940.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/289
+notes: 'No: let L be a convergent sequence with its limit and R a countably infinite discrete space. Both
+  have compact-open topological homeomorphism groups, but on L ⊕ R there are homeomorphisms h_n, shifting
+  the tail of L forward and the tail of R backward and sending the n-th point of R to the n-th point of
+  L, that converge to the identity in the compact-open topology while every inverse moves a point of the
+  compact open set L out of L; so inversion is not continuous. The answer is elementary for the question
+  as stated. The construction and the Lean proof were written by an AI model (OpenAI''s Codex, GPT-6.2
+  Astra) and checked by Claude agents and by Lean. No published source recording this answer was found
+  (no literature search beyond the catalogue''s references was made); the argument may well be known or
+  folklore. Not checked by a human. Not claimed as new.'

@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4924
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4924.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/289
+notes: 'No: the countable power of the pseudo-arc is compact, metrizable and totally path disconnected
+  but not weakly infinite-dimensional. Maps of the pseudo-arc onto the unit interval with arbitrarily
+  small fibres, sending two fixed points to 0 and 1, transfer the essentiality of the opposite faces of
+  the n-cube to the corresponding face pairs of the n-th power; compactness then makes the infinite sequence
+  of face pairs essential. The pseudo-arc and its interval maps come from the library (Spaces/PseudoArc.lean).
+  That infinite products of nondegenerate continua are strongly infinite-dimensional may be a known result;
+  no source was checked. The argument and the Lean proof were written by an AI model (OpenAI''s Codex,
+  GPT-6.2 Astra) and checked by Claude agents and by Lean. No published source recording this answer was
+  found (no literature search beyond the catalogue''s references was made); the argument may well be known
+  or folklore. Not checked by a human. Not claimed as new.'

@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4923
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4923.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/289
+notes: 'No: the library''s arcless sine-insertion continuum (Spaces/ArclessDecomposableContinuum.lean)
+  is a nondegenerate compact metrizable connected space with no nonconstant paths, so it is not punctiform,
+  and it has a countable dispersion set. At each stage of its inverse system a countable set of unselected
+  points separates every connected set (a countable dense set of values in the interval, then a countable
+  dense set of heights in each inserted interval), and unselected points have unique threads in the inverse
+  limit, so these sets pull back to a countable set whose complement is totally disconnected. The argument
+  and the Lean proof were written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude
+  agents and by Lean. No published source recording this answer was found (no literature search beyond
+  the catalogue''s references was made); the argument may well be known or folklore. Not checked by a
+  human. Not claimed as new.'
