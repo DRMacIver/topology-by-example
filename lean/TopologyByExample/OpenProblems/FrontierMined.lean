@@ -1550,4 +1550,26 @@ def HomeomorphismGroupsFrontierStrongly2HomNotSlh : Prop :=
       TopologyByExample.StronglyTwoHomogeneousSpace X ∧
       ¬ TopologyByExample.StronglyLocallyHomogeneousSpace X
 
+/-- Is the binary product of two Hausdorff countably metacompact spaces necessarily countably
+metacompact? (Hausdorff follow-up to `TBE-OP-4939`) [steen-seebach-2e, Binary operator transfer
+miner: product preserves countably-metacompact (Hausdorff); Type A (ZFC)]. If X and Y are
+Hausdorff countably metacompact spaces, must their product X × Y be countably metacompact? -/
+def TransferProductHausdorffCountablyMetacompact : Prop :=
+  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y],
+      T2Space X → T2Space Y →
+      TopologyByExample.CountablyMetacompactSpace X →
+      TopologyByExample.CountablyMetacompactSpace Y →
+      TopologyByExample.CountablyMetacompactSpace (X × Y)
+
+/-- Is the binary product of two Tychonoff countably metacompact spaces necessarily countably
+metacompact? (Tychonoff follow-up to `TBE-OP-4939`) [steen-seebach-2e, Binary operator transfer
+miner: product preserves countably-metacompact (Tychonoff); Type A (ZFC)]. If X and Y are
+Tychonoff countably metacompact spaces, must their product X × Y be countably metacompact? -/
+def TransferProductTychonoffCountablyMetacompact : Prop :=
+  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y],
+      T35Space X → T35Space Y →
+      TopologyByExample.CountablyMetacompactSpace X →
+      TopologyByExample.CountablyMetacompactSpace Y →
+      TopologyByExample.CountablyMetacompactSpace (X × Y)
+
 end TopologyByExample.OpenProblems.FrontierMined

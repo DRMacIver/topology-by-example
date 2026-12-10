@@ -2511,4 +2511,28 @@ def GutevNoguraSecondCountableTotallyDisconnectedCompactSelection : Prop :=
     Infinite X → T2Space X → SecondCountableTopology X → TotallyDisconnectedSpace X →
     ∃ s : CompactSubsetHyperspace X → X, Continuous s ∧ ∀ K, s K ∈ K.val.val
 
+/-- Regular non-zero-dimensional space with dense selection values `{s(X) | s ∈ Sel[2^X]}`
+(regular follow-up to `TBE-OP-2481`) [pearl-2007-open-problems-ii, Ch. 17, Question 11, p. 157;
+Type A (ZFC)]. Does there exist an infinite regular Hausdorff space `X` that is not
+zero-dimensional, yet the set of values `s(X)` as `s` ranges over all continuous Vietoris
+selections on `2^X` is dense in `X`? -/
+def GutevNoguraRegularNonZeroDimDenseSelectionValues : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    Infinite X ∧ T2Space X ∧ RegularSpace X ∧ ¬ SmallInductiveDimLe 0 X ∧
+    Dense {x : X | ∃ s : VietorisHyperspace X → X,
+      Continuous s ∧ (∀ F, s F ∈ F.val) ∧
+      ∃ h : (univ : Set X).Nonempty, s ⟨univ, isClosed_univ, h⟩ = x}
+
+/-- Tychonoff non-zero-dimensional space with dense selection values `{s(X) | s ∈ Sel[2^X]}`
+(Tychonoff follow-up to `TBE-OP-2481`) [pearl-2007-open-problems-ii, Ch. 17, Question 11, p. 157;
+Type A (ZFC)]. Does there exist an infinite Tychonoff space `X` that is not zero-dimensional, yet
+the set of values `s(X)` as `s` ranges over all continuous Vietoris selections on `2^X` is dense
+in `X`? -/
+def GutevNoguraTychonoffNonZeroDimDenseSelectionValues : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    Infinite X ∧ T35Space X ∧ ¬ SmallInductiveDimLe 0 X ∧
+    Dense {x : X | ∃ s : VietorisHyperspace X → X,
+      Continuous s ∧ (∀ F, s F ∈ F.val) ∧
+      ∃ h : (univ : Set X).Nonempty, s ⟨univ, isClosed_univ, h⟩ = x}
+
 end TopologyByExample.OpenProblems.Opit2Ch01To17
