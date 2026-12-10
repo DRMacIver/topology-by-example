@@ -31,19 +31,19 @@ variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 private theorem ev (x : X) : Continuous (fun f : CpSpace X ↦ f.val x) :=
   (continuous_apply x).comp continuous_subtypeVal
 
-/-- Realize the paired label theorem for compatible coordinate families. -/
-theorem from_frames {A : Set (CpSpace X)} {B : Set (CpSpace Y)}
+/-- The restricted homeomorphism and its rescaled inverse give paired labels on
+realized sites. The inverse reading is evaluated at the original input point. -/
+theorem actual_matching_frames {A : Set (CpSpace X)} {B : Set (CpSpace Y)}
     {C : Set (CpSpace (StoneCech X))} {D : Set (CpSpace (StoneCech Y))}
-    (ca : A.Countable) (cb : B.Countable) (ac : Compatible A C) (bd : Compatible B D)
+    (ac : Compatible A C) (bd : Compatible B D)
     (e : CpSpace X ≃ₜ CpSpace Y) (he : e '' A = B)
     {J M : Type}
     (P : Frame A (realized C) (Image C) J) (Q : Frame B (realized D) (Image D) M)
-    (pv : P.p = fun f ↦ reading C f.val) (qv : Q.p = fun f ↦ reading D f.val)
-    (qi : Q.ι = Subtype.val) :
-    ∃ R : ℕ → Set (Image D × Image C), (∀ j, IsClosed (R j)) ∧
-      (∀ j l x y, (l, x) ∈ R j → (l, y) ∈ R j → x = y) ∧
-      (∀ j x s t, (s, x) ∈ R j → (t, x) ∈ R j → s = t) ∧
-      (∀ y : Y, ∃ j x, (project D (stoneCechUnit y), x) ∈ R j) := by
+    (pv : P.p = fun f ↦ reading C f.val) (qv : Q.p = fun f ↦ reading D f.val) :
+    ∃ (H : A → B) (F : ℕ → B → A),
+      (∀ (k : ℕ) (b : B) (x : X), P.p (F k b) (point C x) =
+        ((k : ℝ) + 2) * ((e.symm b.val).val x - (e.symm (cpConst 0)).val x)) ∧
+      ∀ y : realized D, ∃ c x, (Q.ι y, P.ι x) ∈ paired P Q H F c := by
   classical
   let H (a : A) : B := ⟨_, he ▸ mem_image_of_mem e a.prop⟩
   have inv (b : B) : e.symm b.val ∈ A := by
@@ -84,11 +84,30 @@ theorem from_frames {A : Set (CpSpace X)} {B : Set (CpSpace Y)}
     refine ⟨b, ?_, fun t ht ↦ (hT t ht (fun h ↦ miss (h ▸ ht))).trans (zero t)⟩
     obtain ⟨y, rfl⟩ := point_rep D x
     rw [hx, qAt]; rfl
-  obtain ⟨R, cl, one, rev, cov⟩ := matching P Q H G sec z zero F scale th tf bump
+  refine ⟨H, F, ?_, matching_point P Q H G sec z zero F scale th tf bump⟩
+  intro k b x
+  rw [scale, pAt, pAt]
+
+/-- Realize the paired label theorem for compatible coordinate families. -/
+theorem from_frames {A : Set (CpSpace X)} {B : Set (CpSpace Y)}
+    {C : Set (CpSpace (StoneCech X))} {D : Set (CpSpace (StoneCech Y))}
+    (ca : A.Countable) (cb : B.Countable) (ac : Compatible A C) (bd : Compatible B D)
+    (e : CpSpace X ≃ₜ CpSpace Y) (he : e '' A = B)
+    {J M : Type}
+    (P : Frame A (realized C) (Image C) J) (Q : Frame B (realized D) (Image D) M)
+    (pv : P.p = fun f ↦ reading C f.val) (qv : Q.p = fun f ↦ reading D f.val)
+    (qi : Q.ι = Subtype.val) :
+    ∃ R : ℕ → Set (Image D × Image C), (∀ j, IsClosed (R j)) ∧
+      (∀ j l x y, (l, x) ∈ R j → (l, y) ∈ R j → x = y) ∧
+      (∀ j x s t, (s, x) ∈ R j → (t, x) ∈ R j → s = t) ∧
+      (∀ y : Y, ∃ j x, (project D (stoneCechUnit y), x) ∈ R j) := by
+  classical
+  obtain ⟨H, F, _, hits⟩ := actual_matching_frames ac bd e he P Q pv qv
+  obtain ⟨R, cl, one, rev, cov⟩ := matching_of_points P Q H F hits
   have : Countable A := ca.to_subtype
   have : Countable B := cb.to_subtype
-  have : Nonempty A := ⟨G z⟩
-  have : Nonempty B := ⟨z⟩
+  have : Nonempty B := ⟨⟨cpConst 0, by simpa using bd.base.const 0⟩⟩
+  have : Nonempty A := ⟨⟨cpConst 0, by simpa using ac.base.const 0⟩⟩
   obtain ⟨f, sur⟩ := exists_surjective_nat (LCode A × ℕ × LCode B)
   refine ⟨R ∘ f, fun j ↦ cl (f j), fun j ↦ one (f j), fun j ↦ rev (f j), fun y ↦ ?_⟩
   obtain ⟨j, x, hx⟩ := cov (point D y)

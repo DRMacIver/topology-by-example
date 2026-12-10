@@ -87,6 +87,23 @@ private theorem compatible (s : Side (CpSpace X) (CpSpace (StoneCech X)))
    h.lift _ (Or.inl (mem_singleton _)), fun f hf a b ↦
      h.lift _ (Or.inr (mem_range_self (a, b))) f hf⟩
 
+/-- Build compatible original and compactified coordinates on both sides. At each
+stage one may prescribe additional compactified coordinates on the input side. -/
+theorem compatible_extra {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : CpSpace X ≃ₜ CpSpace Y) (seed : Family (CpSpace (StoneCech Y)))
+    (extra : Family (CpSpace (StoneCech X)) → Family (CpSpace (StoneCech X)))
+    (P : Set (CpSpace (StoneCech X)) → Prop)
+    (enforce : ∀ K : ℕ → Family (CpSpace (StoneCech X)), Monotone (fun i ↦ (K i).val) →
+      (∀ i, (extra (K i)).val ⊆ (K (i + 1)).val) → P (⋃ i, (K i).val)) :
+    ∃ (A : Set (CpSpace X)) (B : Set (CpSpace Y))
+      (C : Set (CpSpace (StoneCech X))) (D : Set (CpSpace (StoneCech Y))),
+      A.Countable ∧ B.Countable ∧ C.Countable ∧ D.Countable ∧ Compatible A C ∧ Compatible B D ∧
+      seed.val ⊆ D ∧ e '' A = B ∧ P C := by
+  obtain ⟨s, u, ls, lu, hin, he, hp⟩ :=
+    four_families (rules X) (rules Y) e.toEquiv seed extra P enforce
+  exact ⟨_, _, _, _, s.base.prop, u.base.prop, s.comp.prop, u.comp.prop, compatible _ ls,
+    compatible _ lu, hin, he, hp⟩
+
 /-- For every finite output seed, a homeomorphism of pointwise function spaces
 gives compatible countable original and compactified coordinate families on both
 sides. The input compactified image inherits the prescribed dimension bound. -/
@@ -99,10 +116,7 @@ theorem coordinate_families {X Y : Type} [TopologicalSpace X] [TopologicalSpace 
       S ⊆ D ∧ e '' A = B ∧ CoveringDimLe n (Image C) := by
   let extra (K : Family (CpSpace (StoneCech X))) : Family (CpSpace (StoneCech X)) :=
     ⟨enlarge hd K.val K.prop, enlarge_countable hd K.val K.prop⟩
-  obtain ⟨s, u, ls, lu, hin, he, hdim⟩ := four_families (rules X) (rules Y) e.toEquiv ⟨S, hs⟩
-    extra (fun C ↦ CoveringDimLe n (Image C)) (fun K hK inc ↦
-    dim_limit hd (fun i ↦ (K i).val) (fun i ↦ (K i).prop) hK inc)
-  exact ⟨_, _, _, _, s.base.prop, u.base.prop, s.comp.prop, u.comp.prop, compatible _ ls,
-    compatible _ lu, hin, he, hdim⟩
+  exact compatible_extra e ⟨S, hs⟩ extra (fun C ↦ CoveringDimLe n (Image C))
+    (fun K hK inc ↦ dim_limit hd (fun i ↦ (K i).val) (fun i ↦ (K i).prop) hK inc)
 end
 end TopologyByExample.OpenProblems.Solutions.OriginalCoord0015
