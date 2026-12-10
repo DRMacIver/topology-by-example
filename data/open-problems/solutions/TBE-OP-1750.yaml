@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1750.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/302
 notes: 'Yes: for the root r in (0, 1) of r^3 + r^2 - 1 = 0, the parameters s in [0, 1] for which some
   homeomorphism of the Cantor space carries mu(s) to mu(r) are exactly r, 1 - r, r^2 and 1 - r^2. That
   these four occur is due to F. J. Navarro-Bermudez and J. C. Oxtoby, "Four topologically equivalent measures

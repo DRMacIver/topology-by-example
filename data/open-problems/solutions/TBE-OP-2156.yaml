@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2156.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/302
 notes: 'Yes: for the root r in (0, 1) of r^3 + r^2 - 1 = 0, the parameters s in [0, 1] for which mu(r)
   and mu(s) are continuous images of each other are exactly r, 1 - r, r^2 and 1 - r^2. Complementing bits
   and coding pairs of bits give the four values. Conversely, continuous images give s = P(r) and r = Q(s)
