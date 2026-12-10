@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2816
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2816.proved
+notes: 'Every Hausdorff quotient group (image under a continuous open surjective homomorphism) of an M-factorizable
+  Hausdorff topological group is M-factorizable. L.-X. Peng and Y. Wang, On some properties of PR (Pm)-factorizable
+  semitopological groups, Filomat 39 (2025), 4079–4093 (read), record on p. 4084 that every quotient group
+  of an M-factorizable topological group is M-factorizable, attributing it to H. Zhang, D. Peng and W.
+  He, On M-factorizable topological groups, Topology Appl. 274 (2020) 107126, Corollary 3.8; that paper
+  was not read. The Lean proof is the agents'' own write-up of an argument proposed by an AI model (OpenAI''s
+  Codex, GPT-6.2 Astra) and checked by the agents and by Lean: given f ∘ q = v ∘ π with π onto a metrizable
+  group K, v is constant on the cosets of the closure C of π(ker q), and f factors through K/C, which
+  is first countable and Hausdorff, hence metrizable (Birkhoff–Kakutani). Not checked by a human. Not
+  claimed as new.'

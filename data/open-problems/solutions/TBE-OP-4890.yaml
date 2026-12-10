@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4890
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); reference and proof route proposed by OpenAI
+  Codex (GPT-6.2 Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4890.disproved
+notes: 'There is no first-countable, well-filtered T0 space that is not sober: every first-countable well-filtered
+  space is quasi-sober. This is Theorem 4.2 ((2) ⇒ (1)) of X. Xu, C. Shen, X. Xi and D. Zhao, First countability,
+  ω-well-filtered spaces and reflections, Topology Appl. 279 (2020) 107255 (arXiv:1911.13201); the arXiv
+  version was read, the published version was not. The Lean proof follows the proof of its Theorem 4.1
+  (irreducible closed sets in first-countable ω-well-filtered T0 spaces are directed) and then, in place
+  of the paper''s argument through d-spaces, applies well-filteredness a second time to the principal
+  upper sets of the points of an irreducible closed set; that second step is the agents'' own variant.
+  The reference and argument outline were proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and
+  checked by the agents and by Lean. Not checked by a human. Not claimed as new.'

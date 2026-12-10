@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0950
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0950.proved
+notes: 'As printed, the question (F. D. Tall, Questions Answers Gen. Topology 29 (2011), Problem 8.1:
+  can the Lindelöf number of the G_δ topology of a Lindelöf space exceed 2^ℵ0, and is there a ZFC example?)
+  has an elementary ZFC answer from a compact Hausdorff example; nothing is claimed about stronger variants,
+  such as spaces with points G_δ. S. Spadaro and P. Szeptycki, G_δ covers of compact spaces, Acta Math.
+  Hungar. 154 (2018), 252–263 (arXiv:1605.05630; the arXiv version was read), Theorem 1, state that the
+  G_δ topology on (2^ω)^(𝔠⁺) has Lindelöf degree 𝔠⁺, describing this as a known result. The Lean proof
+  uses the power of the Cantor set indexed by its own power set, and the cover of the G_δ topology by
+  the sets where two distinct coordinates agree (a cover by Cantor''s theorem, with no subcover of size
+  𝔠); this simplification of the Spadaro–Szeptycki cover was proposed by an AI model (OpenAI''s Codex,
+  GPT-6.2 Astra) and checked by the agents and by Lean. Not checked by a human. Not claimed as new.'
