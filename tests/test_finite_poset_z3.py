@@ -30,6 +30,37 @@ def test_all_encodings_agree_on_small_posets(search):
             encoding.solver.pop()
 
 
+def test_map_obstructions_and_beat_point_certificates_agree_with_evaluator(search):
+    from finite_poset_search import evaluate, posets_by_size, upper_sets
+
+    for n, layer in enumerate(posets_by_size(4)):
+        for prop in sorted(search.MAP_PROPERTIES | {"h-space"}):
+            encoding = search.PosetEncoding(n)
+            if prop in search.MAP_PROPERTIES:
+                encoding.solver.add(encoding.map_obstruction(prop))
+            else:
+                encoding.solver.add(encoding.h_space_certificate(True))
+                negative = search.PosetEncoding(n)
+                negative.solver.add(negative.h_space_certificate(False))
+            for order in layer:
+                expected = evaluate(order)[prop]
+                pins = [var == bool(order[j] & (1 << i)) for (i, j), var in encoding.less.items()]
+                actual = encoding.solver.check(*pins)
+                if prop in search.MAP_PROPERTIES:
+                    maps = search.find_obstruction(prop, order, upper_sets(order), lambda: None)
+                    assert (maps is None) == expected
+                    assert actual == (search.z3.unsat if expected else search.z3.sat)
+                    if maps is not None:
+                        refinement = search.PosetEncoding(n)
+                        refinement.exclude_obstruction(prop, maps)
+                        pins = [var == bool(order[j] & (1 << i))
+                                for (i, j), var in refinement.less.items()]
+                        assert refinement.solver.check(*pins) == search.z3.unsat
+                else:
+                    assert actual == (search.z3.sat if expected else search.z3.unsat)
+                    assert negative.solver.check(*pins) == (search.z3.unsat if expected else search.z3.sat)
+
+
 def test_search_postchecks_novelty_and_bounded_exhaustion(search):
     from finite_poset_search import evaluate
 
@@ -58,6 +89,30 @@ def test_seed_filter_and_order_loader(search):
     assert search.order_from_witness(witness) == (1, 3, 7, 15)
     with pytest.raises(ValueError, match="contradictory"):
         search.parse_assignment(["connected", "~connected"])
+
+
+def test_beat_filter_preserves_core_and_can_refine_rigidity(search):
+    from finite_poset_search import beat_core, upper_sets
+
+    # Lower beat points can mark petals of the four-element circle model.
+    seed = (1, 2, 7, 11)
+    report = search.search(required={"rigid": True}, sizes=range(5, 7), known=set(),
+                           seed=seed, placement="beat-filter")
+    witness, = report["witnesses"]
+    order = search.order_from_witness(witness)
+    core = beat_core((1 << len(order)) - 1, order, upper_sets(order))
+    assert core.bit_count() == len(seed)
+    assert witness["values"]["rigid"]
+    assert sum(r["learned_map_exclusions"] for r in report["runs"]) > 0
+
+
+def test_h_space_certificate_can_select_an_isolated_component(search):
+    circle = (1, 2, 7, 11)
+    report = search.search(required={"h-space": True}, sizes=range(4, 6), known=set(),
+                           seed=circle, placement="disjoint")
+    assert [r["status"] for r in report["runs"]] == ["exhausted", "solution-limit"]
+    witness, = report["witnesses"]
+    assert search.order_from_witness(witness) == (*circle, 16)
 
 
 def test_reports_verified_partial_target_without_claiming_a_complete_row(search, monkeypatch):

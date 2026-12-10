@@ -227,47 +227,54 @@ def automorphisms(down: Order, up: Order, *, fixed_point_free: bool = False,
     yield from extend(domains, whole)
 
 
-def automorphism_properties(down: Order, up: Order, *,
-                            check_budget: Callable[[], None] | None = None) -> tuple[bool, bool, bool]:
+def automorphism_group(down: Order, up: Order, *,
+                       check_budget: Callable[[], None] | None = None) -> tuple[bool, tuple[Order, Order] | None]:
+    """Return rigidity and a noncommuting pair, if the automorphism group is nonabelian."""
     identity = tuple(range(len(down)))
-    derangements = automorphisms(down, up, fixed_point_free=True, check_budget=check_budget)
     generators = []
     subgroup = {identity}
     for permutation in automorphisms(down, up, check_budget=check_budget):
         if permutation in subgroup:
             continue
-        if any(
-            any(permutation[g[i]] != g[permutation[i]] for i in range(len(down)))
-            for g in generators
-        ):
-            return False, False, next(derangements, None) is None
+        for g in generators:
+            if any(permutation[g[i]] != g[permutation[i]] for i in range(len(down))):
+                return False, (g, permutation)
         generators.append(permutation)
         layers = set(subgroup)
         while layers:
+            if check_budget is not None:
+                check_budget()
             layers = {
                 tuple(permutation[j] for j in member) for member in layers
             } - subgroup
             subgroup.update(layers)
-    return not generators, True, next(derangements, None) is None
+    return not generators, None
 
 
-def fixed_point_free_map(down: Order, up: Order, *,
-                        check_budget: Callable[[], None] | None = None) -> bool:
-    """Decide whether the poset admits a monotone map with no fixed point."""
+def automorphism_properties(down: Order, up: Order, *,
+                            check_budget: Callable[[], None] | None = None) -> tuple[bool, bool, bool]:
+    rigid, pair = automorphism_group(down, up, check_budget=check_budget)
+    derangements = automorphisms(down, up, fixed_point_free=True, check_budget=check_budget)
+    return rigid, pair is None, next(derangements, None) is None
+
+
+def find_fixed_point_free_map(down: Order, up: Order, *,
+                             check_budget: Callable[[], None] | None = None) -> Order | None:
+    """Find a monotone map with no fixed point, if one exists."""
     whole = (1 << len(down)) - 1
     domains = tuple(whole ^ (1 << point) for point in range(len(down)))
 
-    def search(choices: tuple[int, ...]) -> bool:
+    def search(choices: tuple[int, ...]) -> Order | None:
         if check_budget is not None:
             check_budget()
         if 0 in choices:
-            return False
+            return None
         pending = [i for i, domain in enumerate(choices) if domain & (domain - 1)]
         if not pending:
-            return all(
-                all(up[next(bits(choices[i]))] & choices[j] for j in bits(upper))
-                for i, upper in enumerate(up)
-            )
+            image = tuple(next(bits(choice)) for choice in choices)
+            if all(up[image[i]] & choices[j] for i, upper in enumerate(up) for j in bits(upper)):
+                return image
+            return None
         point = min(pending, key=lambda i: (choices[i].bit_count(), -(up[i] | down[i]).bit_count()))
         for image in bits(choices[point]):
             restricted = list(choices)
@@ -276,11 +283,18 @@ def fixed_point_free_map(down: Order, up: Order, *,
                 restricted[lower] &= down[image]
             for upper in bits(up[point]):
                 restricted[upper] &= up[image]
-            if search(tuple(restricted)):
-                return True
-        return False
+            result = search(tuple(restricted))
+            if result is not None:
+                return result
+        return None
 
     return search(domains)
+
+
+def fixed_point_free_map(down: Order, up: Order, *,
+                        check_budget: Callable[[], None] | None = None) -> bool:
+    """Decide whether the poset admits a monotone map with no fixed point."""
+    return find_fixed_point_free_map(down, up, check_budget=check_budget) is not None
 
 
 def order_complex(points: int, down: Order) -> set[int]:

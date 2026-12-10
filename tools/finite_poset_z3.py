@@ -16,7 +16,15 @@ from time import monotonic
 
 import z3
 
-from finite_poset_search import Order, PROPERTIES, Profile, covers, evaluate
+from finite_poset_search import (
+    Order, PROPERTIES, Profile, automorphism_group, automorphisms, covers, evaluate,
+    find_fixed_point_free_map, upper_sets,
+)
+
+MAP_PROPERTIES = frozenset({
+    "rigid", "abelian-homeomorphism-group", "homeomorphism-fixed-point-property",
+    "fixed-point-property",
+})
 
 
 class PosetEncoding:
@@ -89,6 +97,100 @@ class PosetEncoding:
                                        for (a, b), (c, d) in combinations(self.pairs, 2)
                                        if len({a, b, c, d}) == 4))
 
+    def has_dispersion_point(self) -> z3.BoolRef:
+        discrete_after_deletion = [
+            z3.And(*(z3.Not(edge) for (i, j), edge in self.less.items() if x not in (i, j)))
+            for x in self.points
+        ]
+        return z3.And(self.connected, z3.Or(*discrete_after_deletion))
+
+    def is_beat(self, i: int, present: list[z3.BoolRef]) -> z3.BoolRef:
+        lower, upper = self.points[:i], self.points[i + 1:]
+        greatest_lower = [
+            z3.And(present[j], self.le(j, i), *(
+                z3.Implies(z3.And(present[k], self.le(k, i)), self.le(k, j))
+                for k in lower if k != j))
+            for j in lower
+        ]
+        least_upper = [
+            z3.And(present[j], self.le(i, j), *(
+                z3.Implies(z3.And(present[k], self.le(i, k)), self.le(j, k))
+                for k in upper if k != j))
+            for j in upper
+        ]
+        return z3.Or(*greatest_lower, *least_upper)
+
+    def h_space_certificate(self, expected: bool) -> z3.BoolRef:
+        step = [z3.Int(f"core_step_{i}") for i in self.points]
+        if step:
+            self.solver.add(z3.Distinct(*step))
+        self.solver.add(*(z3.And(0 <= t, t < len(self.points)) for t in step))
+        if not expected:
+            # Reduce the whole space to a beat-free core. Every component of
+            # the core must have more than one point.
+            kept = [z3.Bool(f"core_kept_{i}") for i in self.points]
+            return z3.And(*(z3.If(
+                kept[i],
+                z3.And(z3.Not(self.is_beat(i, kept)), z3.Or(*(
+                    z3.And(kept[j], self.comparable(i, j)) for j in self.points if j != i))),
+                self.is_beat(i, [z3.Or(kept[j], step[j] > step[i]) for j in self.points]),
+            ) for i in self.points))
+
+        # Reduce one component to a singleton. Closure under comparability
+        # keeps every point of the selected component in the certificate.
+        active = [z3.Bool(f"core_active_{i}") for i in self.points]
+        self.solver.add(*(z3.Implies(self.less[i, j], active[i] == active[j])
+                          for i, j in self.pairs))
+        return z3.And(
+            z3.Or(*(z3.And(active[i], step[i] == len(self.points) - 1) for i in self.points)),
+            *(z3.Implies(z3.And(active[i], step[i] != len(self.points) - 1),
+                         self.is_beat(i, [z3.And(active[j], step[j] > step[i]) for j in self.points]))
+              for i in self.points),
+        )
+
+    @cached_property
+    def indexed_order(self) -> z3.FuncDeclRef:
+        indexed = z3.Function("indexed_le", z3.IntSort(), z3.IntSort(), z3.BoolSort())
+        self.solver.add(*(indexed(i, j) == self.le(i, j) for i in self.points for j in self.points))
+        return indexed
+
+    def map_obstruction(self, prop: str) -> z3.BoolRef:
+        """An existential obstruction to the requested property."""
+        le = self.indexed_order
+
+        def make_map(index: int, bijective: bool) -> z3.FuncDeclRef:
+            image = z3.Function(f"map_{prop}_{index}", z3.IntSort(), z3.IntSort())
+            self.solver.add(*(z3.And(0 <= image(i), image(i) < len(self.points))
+                              for i in self.points))
+            if bijective:
+                if self.points:
+                    self.solver.add(z3.Distinct(*(image(i) for i in self.points)))
+                self.solver.add(*(le(image(i), image(j)) == self.le(i, j)
+                                  for i in self.points for j in self.points if i != j))
+            else:
+                self.solver.add(*(z3.Implies(self.less[i, j], le(image(i), image(j)))
+                                  for i, j in self.pairs))
+            return image
+
+        f = make_map(0, prop != "fixed-point-property")
+        if prop == "rigid":
+            return z3.Or(*(f(i) != i for i in self.points))
+        if prop == "abelian-homeomorphism-group":
+            g = make_map(1, True)
+            return z3.Or(*(f(g(i)) != g(f(i)) for i in self.points))
+        return z3.And(*(f(i) != i for i in self.points))
+
+    def exclude_obstruction(self, prop: str, maps: tuple[Order, ...]) -> None:
+        """Rule out every order on which these concrete maps obstruct the property."""
+        if prop == "fixed-point-property":
+            image, = maps
+            allowed = [z3.Implies(self.less[i, j], self.le(image[i], image[j]))
+                       for i, j in self.pairs]
+        else:
+            allowed = [self.le(i, j) == self.le(image[i], image[j])
+                       for image in maps for i in self.points for j in self.points if i != j]
+        self.solver.add(z3.Not(z3.And(*allowed)))
+
     def bound_height(self, height: int) -> None:
         levels = [z3.Int(f"level_{i}") for i in self.points]
         self.solver.add(*(z3.And(0 <= i, i < height) for i in levels))
@@ -97,12 +199,19 @@ class PosetEncoding:
     def extend(self, seed: Order, placement: str) -> None:
         # Every order with the seed as an ideal or filter has a linear extension
         # in which that block comes first or last, respectively.
-        offset = len(self.points) - len(seed) if placement == "filter" else 0
+        offset = len(self.points) - len(seed) if placement in ("filter", "beat-filter") else 0
         self.solver.add(*(self.less[i + offset, j + offset] == bool(seed[j] & (1 << i))
                           for i, j in combinations(range(len(seed)), 2)))
         if placement == "disjoint":
             self.solver.add(*(z3.Not(self.less[i, j]) for i in range(len(seed))
                               for j in self.points[len(seed):]))
+        if placement == "beat-filter":
+            # Remove the new points in ascending label order. At removal,
+            # require the strict upper set to have a least point.
+            self.solver.add(*(z3.Or(*(z3.And(self.less[i, j], *(
+                z3.Implies(self.less[i, k], self.le(j, k))
+                for k in self.points[i + 1:] if k != j))
+                for j in self.points[i + 1:])) for i in range(offset)))
 
     def decode(self, model: z3.ModelRef) -> Order:
         return tuple((1 << j) | sum(1 << i for i in range(j)
@@ -139,8 +248,21 @@ ENCODINGS: dict[str, Callable[[PosetEncoding], z3.BoolRef]] = {
     "hyperconnected": lambda e: at_most(e.maximal, 1),
     "ultraconnected": lambda e: at_most(e.minimal, 1),
     "biconnected": PosetEncoding.biconnected,
+    "has-dispersion-point": PosetEncoding.has_dispersion_point,
     "euler-characteristic-zero": PosetEncoding.euler_zero,
 }
+
+def find_obstruction(prop: str, order: Order, up: Order,
+                     check_budget: Callable[[], None]) -> tuple[Order, ...] | None:
+    if prop == "fixed-point-property":
+        image = find_fixed_point_free_map(order, up, check_budget=check_budget)
+    elif prop == "abelian-homeomorphism-group":
+        return automorphism_group(order, up, check_budget=check_budget)[1]
+    else:
+        images = automorphisms(order, up, fixed_point_free=prop != "rigid", check_budget=check_budget)
+        identity = tuple(range(len(order)))
+        image = next((f for f in images if prop != "rigid" or f != identity), None)
+    return None if image is None else (image,)
 
 
 def parse_assignment(literals: list[str]) -> dict[str, bool]:
@@ -181,8 +303,10 @@ def search(*, required: dict[str, bool], sizes: range, known: set[tuple],
            min_relations: int = 0,
            model_limit: int = 100, timeout_ms: int = 10_000, solutions: int = 1,
            random_seed: int = 0) -> dict:
-    encoded = {p: v for p, v in required.items() if p in ENCODINGS}
-    filtered = {p: v for p, v in required.items() if p not in ENCODINGS}
+    encoded = {p: v for p, v in required.items()
+               if p in ENCODINGS or p == "h-space" or (p in MAP_PROPERTIES and not v)}
+    refined = {p: v for p, v in required.items() if p in MAP_PROPERTIES and v}
+    filtered = {p: v for p, v in required.items() if p not in encoded and p not in refined}
     witnesses, partial_witnesses, runs = [], [], []
     seen_profiles = set(known)
     for n in sizes:
@@ -194,14 +318,21 @@ def search(*, required: dict[str, bool], sizes: range, known: set[tuple],
             encoding.solver.add(z3.PbGe([(edge, 1) for edge in encoding.less.values()], min_relations)
                                 if min_relations <= len(encoding.pairs) else z3.BoolVal(False))
         for prop, expected in encoded.items():
-            encoding.solver.add(ENCODINGS[prop](encoding) == expected)
+            if prop in MAP_PROPERTIES:
+                encoding.solver.add(encoding.map_obstruction(prop))
+            elif prop == "h-space":
+                encoding.solver.add(encoding.h_space_certificate(expected))
+            else:
+                encoding.solver.add(ENCODINGS[prop](encoding) == expected)
+        if "fixed-point-property" in refined:
+            encoding.solver.add(z3.And(z3.BoolVal(n > 0), encoding.connected))
         deadline = monotonic() + timeout_ms / 1000
 
         def check_budget() -> None:
             if monotonic() >= deadline:
                 raise TimeoutError
 
-        models = unknown = failed = 0
+        models = unknown = failed = learned = 0
         status = "model-limit"
         for _ in range(model_limit):
             remaining = int((deadline - monotonic()) * 1000)
@@ -220,12 +351,24 @@ def search(*, required: dict[str, bool], sizes: range, known: set[tuple],
             order = encoding.decode(encoding.solver.model())
             encoding.block(order)
             try:
+                if refined:
+                    up = upper_sets(order)
+                    obstructed = False
+                    for prop in refined:
+                        maps = find_obstruction(prop, order, up, check_budget)
+                        if maps is not None:
+                            encoding.exclude_obstruction(prop, maps)
+                            learned += 1
+                            obstructed = True
+                            break
+                    if obstructed:
+                        continue
                 values = evaluate(order, check_budget=check_budget)
                 check_budget()
             except TimeoutError:
                 status = "evaluation-timeout"
                 break
-            if any(values[p] is not v for p, v in encoded.items()):
+            if any(values[p] is not v for p, v in (encoded | refined).items()):
                 raise RuntimeError(f"Z3 encoding disagrees with evaluator on {covers(order)}")
             if any(values[p] is not None and values[p] is not v for p, v in filtered.items()):
                 failed += 1
@@ -248,12 +391,13 @@ def search(*, required: dict[str, bool], sizes: range, known: set[tuple],
                 break
         runs.append({"n": n, "status": status, "models": models,
                      "order_variables": len(encoding.pairs),
+                     "learned_map_exclusions": learned,
                      "rejected_by_evaluator": failed, "incomplete_profiles": unknown})
         if len(witnesses) == solutions:
             break
     return {
         "properties": list(PROPERTIES), "z3_version": z3.get_version_string(),
-        "encoded": encoded, "checked_after_solving": filtered,
+        "encoded": encoded, "refined_in_z3": refined, "checked_after_solving": filtered,
         "options": {"min_points": sizes.start, "max_points": sizes.stop - 1, "height": height,
                     "min_relations": min_relations,
                     "seed_points": len(seed), "seed_placement": placement,
@@ -278,7 +422,9 @@ def main() -> None:
     parser.add_argument("--known", type=Path, help="existing search report whose profiles are excluded")
     parser.add_argument("--seed-order", type=Path, help="JSON witness with n and covers")
     parser.add_argument("--seed-name", help="use a named witness in --known as the seed")
-    parser.add_argument("--seed-placement", choices=("ideal", "filter", "disjoint"), default="ideal")
+    parser.add_argument("--seed-placement", choices=("ideal", "filter", "disjoint", "beat-filter"),
+                        default="ideal")
+    parser.add_argument("--seed-copies", type=int, default=1, help="disjoint copies in the fixed seed")
     parser.add_argument("--timeout-ms", type=int, default=10_000, help="search budget per point count")
     parser.add_argument("--model-limit", type=int, default=100, help="Z3 model limit per point count")
     parser.add_argument("--solutions", type=int, default=1, help="maximum distinct complete profiles")
@@ -288,7 +434,9 @@ def main() -> None:
     args = parser.parse_args()
     if args.list_properties:
         for p in PROPERTIES:
-            print(f"{p:36} {'Z3' if p in ENCODINGS else 'evaluator'}")
+            method = ("Z3 with map refinement" if p in MAP_PROPERTIES else
+                      "Z3" if p in ENCODINGS or p == "h-space" else "evaluator")
+            print(f"{p:36} {method}")
         return
 
     try:
@@ -309,6 +457,11 @@ def main() -> None:
             if len(matched) != 1:
                 raise ValueError("--seed-name must identify one witness in --known")
             seed = order_from_witness(matched[0])
+        if args.seed_copies < 1 or (args.seed_copies != 1 and not seed):
+            raise ValueError("--seed-copies requires a positive count and a nonempty seed")
+        if args.seed_placement == "beat-filter" and not seed:
+            raise ValueError("beat-filter requires a nonempty seed")
+        seed = tuple(row << (copy * len(seed)) for copy in range(args.seed_copies) for row in seed)
         low = args.points if args.points is not None else args.min_points
         high = args.points if args.points is not None else args.max_points
         low = max(1, len(seed)) if low is None else low
@@ -332,6 +485,8 @@ def main() -> None:
             result["options"]["seed_name"] = args.seed_name
         if args.seed_order:
             result["options"]["seed_order"] = str(args.seed_order)
+        if seed:
+            result["options"]["seed_copies"] = args.seed_copies
     except (ValueError, OSError, KeyError, IndexError, TypeError) as error:
         parser.error(str(error))
     output = json.dumps(result, indent=2) + "\n"
