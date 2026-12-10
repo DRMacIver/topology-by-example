@@ -105,9 +105,9 @@ private theorem dense_D : Dense D := by
   let y : X := ⟨(b, x.val.2)⟩
   exact ⟨y, hVU y (hsub ⟨hb, hx₂⟩) (.inr fun ha => hne ha.1), hbf⟩
 
-private theorem nearly : IsNearlyMetacompact X := by
+private theorem nearlyOn : IsNearlyMetacompactOn X D := by
   classical
-  intro U hU hcover
+  refine ⟨dense_D, fun U hU hcover => ?_⟩
   have hfull : ∀ x : X, ∃ u : U, x ∈ u.val := by
     intro x
     obtain ⟨u, hu, hxu⟩ := sUnion_eq_univ_iff.mp hcover x
@@ -123,7 +123,7 @@ private theorem nearly : IsNearlyMetacompact X := by
     change IsOpen ((fun x : X => x.val.1 j) ⁻¹' {1})
     exact hbit.preimage ((continuous_apply j).comp (continuous_fst.comp Adjoined.continuous_val))
   let T := Subtype.val '' (s : Set U)
-  refine ⟨D, T ∪ range V, dense_D, ?_, ?_, ?_⟩
+  refine ⟨T ∪ range V, ?_, ?_, ?_⟩
   · rintro Z (⟨u, _, rfl⟩ | ⟨j, rfl⟩)
     · exact ⟨hU _ u.property, u, u.property, Subset.rfl⟩
     · exact ⟨ho j, c (p j), (c (p j)).property, inter_subset_left⟩
@@ -141,6 +141,18 @@ private theorem nearly : IsNearlyMetacompact X := by
     · exact .inl h
     · have hj : x.val.1 j = 1 := hxZ.2
       exact .inr ⟨j, by change x.val.1 j ≠ 0; rw [hj]; decide, rfl⟩
+
+private theorem nearly : IsNearlyMetacompact X := fun U hU hcover => by
+  obtain ⟨V, hV, hcov, hfin⟩ := nearlyOn.2 U hU hcover
+  exact ⟨D, V, nearlyOn.1, hV, hcov, hfin⟩
+
+/-- There is a countably compact Hausdorff space, nearly metacompact on a fixed dense set, that is
+not compact. -/
+theorem exists_nearlyMetacompactOn_not_compactSpace :
+    ∃ (Y : Type) (_ : TopologicalSpace Y), T2Space Y ∧ CountablyCompactSpace Y ∧
+      (∃ E : Set Y, IsNearlyMetacompactOn Y E) ∧ ¬ CompactSpace Y :=
+  ⟨X, inferInstance, inferInstance, Adjoined.countablyCompactSpace countablyCompact_A,
+    ⟨D, nearlyOn⟩, Adjoined.not_compactSpace not_closed_A⟩
 
 /-- Tartir's compactness implication fails for a Hausdorff refinement of a product of cubes. -/
 theorem disproved : ¬ TartirNearlyMetacompactCountablyCompactIsCompact := by
