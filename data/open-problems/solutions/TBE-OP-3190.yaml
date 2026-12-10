@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3190.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/350
 notes: 'Yes, in ZFC: there is X ⊆ ℝ such that C_p(X) admits no continuous bijection onto a Hausdorff σ-compact
   space. This is Theorem 3.1 of M. Krupski, ''A note on condensations of function spaces onto σ-compact
   and analytic spaces'', Proc. Amer. Math. Soc. 143 (2015); arXiv:1312.6081, which modifies W. Marciszewski''s
