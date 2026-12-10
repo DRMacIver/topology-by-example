@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3938
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3938.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/293
+notes: 'Yes, for Open Problem 7.10.4 of A. V. Arhangel''skii and M. Tkachenko, Topological Groups and
+  Related Structures (2008), p. 511, as printed (the printed wording was checked against the book; the
+  problem carries no further hypothesis or comment there): the free abelian topological group A(X) of
+  the Cantor set X = 2^ℕ is a continuous image of the Sorgenfrey line. The answer is elementary for the
+  question as printed. The map is the composite of x ↦ (⌊x⌋, ternary digits of x − ⌊x⌋ read as bits),
+  which is continuous for the Sorgenfrey topology and onto ℕ × 2^ℕ; a reindexing of coordinates onto ℕ
+  × (X × 2)^ℕ; and the map sending (k, s) to the signed word of length k in the generators, which is onto
+  A(X). The construction was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the
+  agents and by Lean (the agents replaced binary digits by ternary ones). No published source recording
+  this answer was found. Not checked by a human. Not claimed as new.'

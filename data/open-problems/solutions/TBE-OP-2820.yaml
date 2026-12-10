@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2820
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2820.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/293
+notes: 'Yes, for Open Problem 8.4.2 of A. V. Arhangel''skii and M. Tkachenko, Topological Groups and Related
+  Structures (2008), p. 538, as printed (the printed wording was checked against the book). The problem
+  asks for a continuous mapping of a subgroup of a Lindelöf Σ-group onto the space ℤ^𝔠 and refers to Exercise
+  8.4.c, which states that ℤ^𝔠 is not a continuous homomorphic image of any subgroup of a Lindelöf Σ-group;
+  the printed question does not ask for a homomorphism. The answer is elementary for the question as printed.
+  In the compact group G = ({±1}^ℕ)^ℝ, the subgroup H of points all of whose coordinates are eventually
+  1 maps continuously onto ℤ^ℝ (ℤ discrete): in each coordinate take the position of the first 1, a locally
+  constant map onto ℕ, and compose with a bijection ℕ ≃ ℤ. The construction was proposed by an AI model
+  (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean. No published source recording
+  this answer was found. Not checked by a human. Not claimed as new.'
