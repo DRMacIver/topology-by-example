@@ -1,0 +1,23 @@
+problem_id: TBE-OP-3101
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3101.proved
+notes: 'Yes, in ZFC: a productively Lindelöf regular T₁ space of weight and cardinality at most ℵ₁ whose
+  compact subsets are G_δ is Menger (Recent Progress in General Topology III, Sakai–Scheepers chapter,
+  Problem 5.9, due to F. D. Tall; the chapter itself was not read, only the catalogue''s statement of
+  the problem). F. D. Tall, Productively Lindelöf spaces may all be D, Canad. Math. Bull. 56 (2013), 203–212,
+  Corollary 8 (statement and numbering read in the arXiv version, arXiv:1104.2794v1), states that every
+  productively Lindelöf space that is a union of at most ℵ₁ compact sets is Menger, all spaces there being
+  T₃; a space of cardinality at most ℵ₁ is such a union of singletons. Tall''s proof uses a theorem of
+  Alas, Aurichi, Junqueira and Tall on spaces of countable type, which was not read. The Lean proof does
+  not follow it: it proves directly that every productively Lindelöf space of cardinality at most ℵ₁ is
+  Menger, using no separation axiom and neither the weight bound nor the hypothesis on compact sets, by
+  testing productive Lindelöfness against a Michael-type space built from a family of functions ℕ → ℕ.
+  This direct argument was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the
+  agents and by Lean; it has not been checked by a human. Productive Lindelöfness is formalized by quantifying
+  over all Lindelöf spaces, which only strengthens the hypothesis. Not claimed as new.'
