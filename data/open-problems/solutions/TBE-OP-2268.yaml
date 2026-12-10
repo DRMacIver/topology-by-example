@@ -1,0 +1,24 @@
+problem_id: TBE-OP-2268
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2268.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/277
+notes: 'Yes: the lattice of closed sets of some topological space has a non-sober Scott topology (Xu and
+  Zhao, "Some open problems on well-filtered spaces and sober spaces", Question 3.5, read in the arXiv
+  version). H. Miao, Q. Li and D. Zhao, "On two problems about sobriety of topological spaces", Topology
+  Appl. 295 (2021) 107667, read directly, answer it (their Problem 1.2, p. 2): by their Lemma 5.1 (p.
+  6) every complete lattice L is a Scott retract of the lattice of Scott closed subsets of L, via a ↦
+  ↓a and F ↦ sup F, and by their Corollary 5.2 (p. 6) the lattice of closed sets of the Scott space of
+  Isbell''s complete lattice has a non-sober Scott topology. The Lean proof follows the same route with
+  a different lattice: the countable complete lattice with non-sober Scott topology used for TBE-OP-0626
+  (after H. Miao, X. Xi, Q. Li and D. Zhao, arXiv:2205.00250, whose proof of Theorem 4.7, read directly,
+  uses the same pair of maps for a lattice of finitely generated lower sets). Instead of citing the fact
+  that a retract of a sober space is sober, it transfers generic points directly: a generic point of the
+  closure of the image of an irreducible closed subset of L without a generic point would give one for
+  that subset. The use of the lattice of closed sets was proposed by an AI model (OpenAI''s Codex, GPT-6.2
+  Astra) and checked by the agents and by Lean. Not checked by a human. Not claimed as new.'
