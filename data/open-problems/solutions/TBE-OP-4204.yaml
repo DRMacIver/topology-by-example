@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4204.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/345
 notes: 'No: an arcwise connected metric continuum with a free arc and the fixed set property for monotone
   surjections need not be a simple closed curve. Source: M. Doležal, P. Ludvík, P. Pošta, P. Pyrih, M.
   Rmoutil and B. Vejnar, "Arcwise connected continuum with a free arc and with the fixed set property
