@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1888
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1888.disproved
+notes: >-
+  No. This is the same ordinary-tightness question as TBE-OP-0226. A shared
+  witness for the adjacent Problems 4.3.4 and 4.3.5 in Tkachuk's 2011 book
+  is the countable-support subspace of the Cantor cube of weight ω₁. The
+  function space on this domain has no dense subspace of countable functional
+  tightness in ZFC, as shown in TBE-OP-3529. A countably tight subspace
+  would have countable functional tightness. See also Problem 1 of Tkachuk's
+  2023 survey, https://www.jstage.jst.go.jp/article/qagt/41/2/41_75/_pdf/-char/en#page=4.
+  No priority claim is made.

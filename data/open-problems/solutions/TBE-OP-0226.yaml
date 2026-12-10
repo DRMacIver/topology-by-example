@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0226
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0226.disproved
+notes: >-
+  No. This is Problem 1 on p. 78 of V. V. Tkachuk, C_p-theory in 2022,
+  https://www.jstage.jst.go.jp/article/qagt/41/2/41_75/_pdf/-char/en#page=4.
+  The Σ-product of the Cantor cube of weight ω₁ gives a ZFC counterexample,
+  also answering TBE-OP-1888. The stronger TBE-OP-3529 excludes every dense
+  subspace of countable functional tightness; countable tightness implies
+  countable functional tightness. Aguilar-Velázquez and Rojas-Hernández
+  previously gave the ordinary-tightness conclusion under CH and proved a ZFC
+  conclusion for dense algebras of bounded functions,
+  https://doi.org/10.1016/j.topol.2025.109220. The proof here applies to every
+  dense subspace in ZFC. No priority claim is made.
