@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); main argument (TBE-OP-0688) written by
   OpenAI Codex (GPT-6.2 Astra), corollary reduction written by Claude
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1071.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/301
 notes: 'No: this is a corollary of the argument recorded for TBE-OP-0688. The Sorgenfrey line is a Lindelof
   Tychonoff space that is not a closed subspace of any Lindelof Hausdorff real topological vector space
   (TBE-OP-0433), since the additive group of such a space is a topological group. The Sorgenfrey line
