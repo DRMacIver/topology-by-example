@@ -1,0 +1,23 @@
+problem_id: TBE-OP-2446
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2446.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/283
+notes: 'Yes: if u is a sequence of integers that is not eventually zero and the characterized subgroup
+  t_u(T) = {z : z^(u_n) → 1} of the circle is F_σ, then t_u(T) is countable, answering Question 4.4 of
+  D. Dikranjan and D. Impieri, "Questions on the Borel complexity of characterized subgroups", arXiv:1309.6228
+  (read directly). If (|u_n|) is bounded, some nonzero value c is taken infinitely often and t_u(T) lies
+  in the finite c-torsion of the circle. Otherwise, if t_u(T) were uncountable, the Baire category theorem
+  in the complete metric N(x) = max(‖x‖, sup_n ‖u_n x‖) on t_u(T) gives a ball of t_u(T) lying in one
+  closed set of the decomposition, and a sum of elements of t_u(T) with disjoint blocks of large coordinates
+  lies in that closed set but not in t_u(T). The answer also follows from P. Leonetti, "Complexity and
+  Polishability of characterized subgroups on the unit circle", arXiv:2608.23801 (2026), an unrefereed
+  preprint: its Theorem 2.19 and the remark after it (statements read; its proofs were not used) state
+  that there are no proper uncountable F_σ characterized subgroups of the circle. The argument formalized
+  here is not Leonetti''s; it was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked
+  by the agents and by Lean. Not checked by a human. Not claimed as new.'
