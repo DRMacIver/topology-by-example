@@ -31,3 +31,19 @@ def test_partial_witness_needs_a_compatible_complete_profile():
     assert set(candidates["compatible-with-unknown"]) == {"10", "11"}
     assert candidates["witnessed"] == ["00"]
     assert candidates["no-compatible-bounded-poset"] == ["01"]
+
+
+def test_lean_export_requires_all_named_inputs():
+    document = {
+        "format": "finite-t0-lean-clauses-v1",
+        "groups": [
+            {"inputs": [], "rules": [{"reason": "proved", "clause": ["a"]}]},
+            {"inputs": ["cover", "graph"], "rules": [{"reason": "comparison", "clause": ["~b"]}]},
+        ],
+    }
+    assert [r["reason"] for r in frontier.read_lean_rules(document, set(), ["a", "b"])] == ["proved"]
+    assert [r["reason"] for r in frontier.read_lean_rules(document, {"cover"}, ["a", "b"])] == ["proved"]
+    assert frontier.read_lean_rules(document, {"cover", "graph"}, ["a", "b"]) == [
+        {"reason": "proved", "clause": ["a"], "inputs": []},
+        {"reason": "comparison", "clause": ["~b"], "inputs": ["cover", "graph"]},
+    ]
