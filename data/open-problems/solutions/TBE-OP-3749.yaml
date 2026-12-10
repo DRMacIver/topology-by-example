@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3749.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/274
 notes: 'Yes. D. Buhagiar and V. Gutev, "Selections and deleted symmetric products", Tsukuba J. Math. 41
   (2017) 1–20 (read: pp. 1–2 and Example 2.5), answer Question 1 (Hrušák and Martínez-Ruiz''s Question
   4.4) with X the topologist''s sine curve {(t, sin(1/t)) : 0 < t ≤ 1} together with (0, 1) and (0, -1),

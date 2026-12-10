@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3295.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/274
 notes: 'Yes. L. Zdomskyy, "o-Boundedness of free objects over a Tychonoff space", Mat. Stud. 25 (2006)
   10–28 (read: Lemma 22 and Corollaries 23–24), Corollary 24: the product of finitely many strictly o-bounded
   topological groups is strictly o-bounded. The Lean proof follows Lemma 22 and Corollary 23 in the language

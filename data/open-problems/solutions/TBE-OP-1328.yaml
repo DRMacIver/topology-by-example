@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1328.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/274
 notes: 'No: there are closed convex sets A, B in R^3 whose Minkowski sum C admits no continuous a : C
   → A, b : C → B with c = a(c) + b(c). M. V. Balashov and D. Repovš, "On the splitting problem for selections",
   J. Math. Anal. Appl. 355 (2009) 277–287 (arXiv:0807.3104; read), Example 1.1, state that the answer

@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1767.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/274
 notes: 'No: the counterexample for TBE-OP-1328 lives in R^3 with the sup norm, a Banach space, so closed
   convex subsets of a Banach space need not admit continuous splitting maps a : C → A, b : C → B with
   c = a(c) + b(c). M. V. Balashov and D. Repovš, "On the splitting problem for selections", J. Math. Anal.
