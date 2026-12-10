@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4517.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/291
 notes: 'Yes: there is a strongly zero-dimensional, non-separable metric space (X, d) whose hyperspace
   of nonempty closed sets has a selection continuous for the Ball-proximal topology. X consists of a tip
   and isolated points node(n, a) at height 2^(-n), for n a natural number and a an element of a well-ordered

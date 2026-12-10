@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2481.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/291
 notes: 'Yes, for the question as printed (Hausdorff spaces): the irregular lattice (Steen and Seebach,
   Counterexamples in Topology, Example 79) is an infinite Hausdorff space that is not zero-dimensional
   although the values s(X) of the Vietoris continuous selections s are dense. Ordering it column by column,

@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4513.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/291
 notes: 'Yes: the strongly zero-dimensional metrizable space of TBE-OP-4517 has two compatible metrics
   d and rho such that the hyperspace of nonempty closed sets has a selection continuous for the Ball topology
   of d but none for that of rho. For d the selector of TBE-OP-4517 works. For rho, distinct points have
