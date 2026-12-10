@@ -1,0 +1,21 @@
+problem_id: TBE-OP-4735
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4735.proved
+notes: 'Yes, for the question as printed: if every member of a nonempty class ℒ of ANR-compacta is ordinary,
+  then ℒ-wid = S-wid (V. V. Fedorchuk, "Questions on dimensions modulo simplicial complexes. II. Infinite-dimensional
+  spaces", Questions Answers Gen. Topology 28 (2010) 27–53, Question 3.4, read). The answer follows at
+  once from Theorem 2.15 (S-wid ⊂ ℒ-wid for every class) and Proposition 2.25 (ℒ₁ ⊂ ℒ₂ implies ℒ₂-wid
+  ⊂ ℒ₁-wid) of the same paper, which does not draw this conclusion. Fedorchuk defines ℒ-wid through maps
+  into cones over the members of ℒ; the catalogue uses partial maps on closed sets extended over open
+  neighbourhoods, for both ℒ-wid and ordinariness, and the Lean proof works with that formulation without
+  using those results: ordinariness of each member gives neighbourhood extensions, and the Smirnov condition
+  applied to the pairs (Fₙ, complement of the extension domain), with pasting on the two disjoint open
+  sets, gives a finite inessential subsequence. That argument was proposed by an AI model (OpenAI''s Codex,
+  GPT-6.2 Astra) and checked by the agents and by Lean; obtaining the extensions from ordinariness is
+  the agents'' own change. Not checked by a human. Not claimed as new.'

@@ -1,0 +1,24 @@
+problem_id: TBE-OP-4704
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4704.proved
+notes: 'Yes: if ANR-compacta satisfy L₁ ≤_h L₂, then L₁-Ind X ≤ L₂-Ind X for every normal T₁ space X (V.
+  V. Fedorchuk, "Questions on dimensions modulo simplicial complexes. I. Finite-dimensional spaces", Questions
+  Answers Gen. Topology 28 (2010) 1–25, Question 8.5, read; Proposition 8.4 there gives the hereditarily
+  normal case, with the proof in an earlier paper of Fedorchuk, which was not read). The catalogue statement
+  is for single compacta; the source asks it for classes (every member of ℒ₁ dominated by a member of
+  ℒ₂), and the class version is also proved (FedorchukDim.classLIndLe_of_dominated). The witness for L₂
+  restricted to closed sets is a witness for L₁. The key step corrects an L₂-extension of u∘f on its given
+  domain S ∩ U into an L₁-extension of f on the same set: f is extended over an open neighbourhood through
+  the cube ℕ → ℝ (Tietze extension followed by the neighbourhood retraction of the ANR-compactum, which
+  works over any normal space), v∘g is joined to that extension by a straight-segment homotopy in the
+  cube followed by the domination homotopy, and the homotopy is cut off by an Urysohn function of the
+  whole space, so no normality of S ∩ U is needed and the same partition is kept. This correction argument
+  was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean.
+  No published source recording this answer for all normal spaces was found. Not checked by a human. Not
+  claimed as new.'

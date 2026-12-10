@@ -1,0 +1,25 @@
+problem_id: TBE-OP-4602
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4602.proved
+notes: 'Yes: if L is a disconnected ANR-compactum, then L-Ind X = Ind X for every normal T₁ space X (V.
+  V. Fedorchuk, "Questions on dimensions modulo simplicial complexes. I. Finite-dimensional spaces", Questions
+  Answers Gen. Topology 28 (2010) 1–25, Question 8.4, read; Theorem 8.7 there gives L-Ind X ≤ Ind X for
+  every normal X, and Theorem 8.10 the equality for hereditarily normal X). The source asks it for a class
+  containing a disconnected compactum; that reduces to the single case by Proposition 8.3 and Theorem
+  8.7 of the source. The answer to the question as printed also follows from results stated in the source
+  (Theorem 8.7, and Proposition 7.2, {0, 1}-Ind = Ind, where S⁰-partitions of a map are the same as {0,
+  1}-partitions of the two preimages) together with the elementary remark that a retract L₁ of L₂ satisfies
+  L₁-Ind ≤ L₂-Ind, since S⁰ is a retract of every disconnected compactum; the source does not draw this
+  conclusion. The Lean proof is direct: for Ind ⇒ L-Ind, a map is extended over an open neighbourhood
+  and a constant is used off the closure of the separating open set; for L-Ind ⇒ Ind, the two closed sets
+  are coloured by points inside and outside a proper clopen subset of L, the coloured map is extended,
+  and the preimage of the clopen subset separates; the finite and transfinite forms are related by a general
+  lemma. The two-colour argument was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked
+  by the agents and by Lean; building heredity into the witnessing relation and the finite–transfinite
+  reduction are the agents'' own arrangement. Not checked by a human. Not claimed as new.'
