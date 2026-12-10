@@ -3,9 +3,8 @@ resolution: proved
 date: '2026-12-10'
 contributor: lucaswiman
 github: lucaswiman
-agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); partial proof written by OpenAI Codex (GPT-6.2
-  Astra), completed by Claude
+agent: Claude Code / Codex
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator) / GPT-6.2 Astra
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0898.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/332
 notes: 'The question (Dikranjan, He and Peng, Questions and Answers in General Topology 42 (2024)) asks
