@@ -1,0 +1,105 @@
+"""Fast checks of the group-certificate generator (Knuth--Bendix with proofs, coset tables,
+permutation representations), against the Python mirror of the Lean checkers."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+
+import finite_t0_group_certificates as gc  # noqa: E402
+
+
+def pres(gens: int, rels: list[str], names: str) -> gc.Pres:
+    return gc.Pres(gens, [gc.parse_word(r, names) for r in rels], names)
+
+
+S3 = pres(2, ["aa", "bbb", "abab"], "ab")
+BINARY_ICOSAHEDRAL = pres(2, ["ststSSS", "sssTTTTT"], "st")
+
+
+def table_and_derivation(p: gc.Pres) -> tuple[gc.Derivation, gc.CosetTable]:
+    kb = gc.complete(p)
+    t = gc.coset_table(kb)
+    d, flat = kb.deriv.pruned([fs for row in t.edges for _, fs in row])
+    it = iter(flat)
+    return d, gc.CosetTable(t.reps, [[(j, next(it)) for j, _ in row] for row in t.edges])
+
+
+def test_free_reduce_and_inverse():
+    w = gc.parse_word("abBAab", "ab")
+    assert gc.free_reduce(w) == gc.parse_word("ab", "ab")
+    assert gc.free_reduce(w + gc.inv_word(w)) == ()
+
+
+@pytest.mark.parametrize(
+    ("p", "order"),
+    [(pres(1, ["aa"], "a"), 2), (pres(1, ["aaa"], "a"), 3), (S3, 6), (BINARY_ICOSAHEDRAL, 120)],
+)
+def test_coset_tables_have_the_right_order_and_check(p, order):
+    d, t = table_and_derivation(p)
+    assert len(t.reps) == order
+    assert gc.check_derivation(d)
+    assert gc.check_coset_table(d, t)
+    r = gc.relabel_bfs(gc.regular_rep(t, p.gens))
+    assert gc.check_perm_rep(p, r)
+    assert gc.transitivity_tree(r) is not None
+
+
+def test_corrupted_certificates_are_rejected():
+    d, t = table_and_derivation(S3)
+    # change one edge target
+    i, s = 1, 0
+    j, fs = t.edges[i][s]
+    bad = gc.CosetTable(t.reps, [list(row) for row in t.edges])
+    bad.edges[i][s] = ((j + 1) % len(t.reps), fs)
+    assert not gc.check_coset_table(d, bad)
+    # corrupt a lemma target
+    if d.lemma_targets:
+        d.lemma_targets[0] = d.lemma_targets[0] + (0,)
+        assert not gc.check_derivation(d)
+
+
+def test_membership_and_abelian_claims():
+    z2 = gc.Bundle("z2", pres(2, ["abAB"], "ab"))
+    idx = z2.claim(gc.parse_word("abaBAAbB", "ab"))
+    z2.finalize()
+    w = gc.parse_word("abaBAAbB", "ab")
+    assert gc.proves(z2.deriv, w, z2.final[idx])
+    with pytest.raises(ValueError):
+        z2.claim(gc.parse_word("a", "ab"))
+
+
+def test_trivial_group():
+    kb = gc.complete(pres(2, ["AbaBB", "BabAA"], "ab"))
+    assert kb.normal_forms() == [()]
+    for w, fs in gc.trivial_claims(kb):
+        assert gc.proves(kb.deriv, w, fs)
+
+
+def test_binary_icosahedral_is_perfect_and_the_235_triangle_presentation_is_not():
+    kb = gc.complete(BINARY_ICOSAHEDRAL.with_commutators())
+    assert kb.normal_forms() == [()]
+    # <s, t | s^2 = t^3 = (ts)^5> has abelianisation Z/19, so it is not perfect
+    tri = pres(2, ["ssTTT", "tttSTSTSTSTST"], "st")
+    assert len(gc.complete(tri.with_commutators()).normal_forms()) == 19
+
+
+def test_matrix_and_integer_representations():
+    p = pres(2, ["aa", "bbb"], "ab")
+    fwd = [(-1, 0, 0, 1), (0, -1, 1, -1)]
+    w = gc.positive_word(fwd, 2)
+    dets = [a * d - b * c for (a, b, c, d) in fwd]
+    bwd = [(d * e, -b * e, -c * e, a * e) for (a, b, c, d), e in zip(fwd, dets)]
+    assert all(gc.mat_mul(m, n) == gc.ID2 for m, n in zip(fwd, bwd))
+    assert all(gc.word_mat(fwd, bwd, r) == gc.ID2 for r in p.rels)
+    assert all(x > 0 for x in gc.word_mat(fwd, bwd, w))
+    klein = pres(2, ["baBa"], "ab")
+    assert all(gc.word_weight([0, 1], r) == 0 for r in klein.rels)
+
+
+def test_examples_file_is_up_to_date():
+    assert gc.main(["--check"]) == 0
