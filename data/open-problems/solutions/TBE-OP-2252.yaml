@@ -1,0 +1,24 @@
+problem_id: TBE-OP-2252
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2252.disproved
+notes: 'No: there is a nearly metacompact, countably compact Hausdorff space that is not compact. Let
+  J = 2^ℝ, K = 2^J × J, and A the set of points of K whose first coordinate is constantly 1 and whose
+  second coordinate has countable support; refine the topology of K by declaring A closed. The refinement
+  is Hausdorff and countably compact (A is countably compact, and any open cover covers K \ A by finitely
+  many members) but not compact (A is not closed in K). The points whose first coordinate has finite support
+  are dense, and intersecting with the cylinder {x : x₁(j) = 1} a member containing (1, j), for each j
+  in J, together with finitely many members covering K \ A, gives an open refinement point-finite on that
+  dense set; the same dense set works for every cover. The space is Hausdorff but not regular, which the
+  question as catalogued (J. K. Tartir, Questions Answers Gen. Topology 32 (2014), Question 2, p. 93)
+  allows; for regular spaces the answer is yes by an elementary argument (in a countably compact space,
+  an open refinement point-finite on a dense set has a finite subfamily covering that set), so the Hausdorff
+  case is the substance of the question. The source article was not obtained; the wording used is the
+  catalogue''s. The construction and the Lean proof were written by an AI model (OpenAI''s Codex, GPT-6.2
+  Astra) and checked by Claude agents and by Lean. No published source recording this answer was found;
+  the argument may well be known or folklore. Not checked by a human. Not claimed as new.'

@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3091
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3091.proved
+notes: 'Yes: every metrizable space admits a compatible metric for which it has a σ-discrete base of open
+  balls. Nagata''s question, recorded as unsettled in G. Gruenhage''s chapter Metrizable spaces and generalizations
+  in Recent Progress in General Topology II (2002), Section 2 (read, in an author''s version of the chapter;
+  Hattori had settled the σ-locally finite version). At stage n choose a locally finite open cover, small
+  for the current distance D_n, whose members split into countably many discrete classes and each contain
+  a centre lying in no other member; peak functions a_i/(a_i + d(·, c_i)) give a bounded pseudometric
+  g_n whose open unit ball at each centre is exactly the member. Put D_{n+1} = max(D_n, g_n/(n+1)) and
+  let the metric be the supremum of the D_n; later corrections are below 1/(n+1), so the stage-n members
+  stay open balls of radius 1/(n+1), the metric induces the original topology, and the members of all
+  stages form a σ-discrete base. The construction and the Lean proof were written by an AI model (OpenAI''s
+  Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. No published source recording this answer
+  was found; the argument may well be known or folklore. Not checked by a human. Not claimed as new.'
