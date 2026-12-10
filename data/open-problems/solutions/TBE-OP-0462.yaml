@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0462
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon (XHigh)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0462.disproved
+notes: >-
+  Literature resolution (disproved in ZFC) formalizing Theorem 3.6 of N. J. Kalton,
+  "Coarse and uniform embeddings into reflexive spaces", Quart. J. Math. 58 (2007),
+  393-414: the separable real Banach space c_0 does not uniformly embed into any reflexive
+  real Banach space U, answering Megrelishvili's Question 6.5 (Open Problems in Topology II,
+  2007, Ch. 43, p. 430) in the negative. Realizing c_0 as the closed separable subspace of
+  bounded sequences vanishing at infinity, the proof evaluates a putative uniform embedding
+  on averaged summing-basis vectors indexed by strictly increasing k-tuples [N]^k, takes
+  backward weak limits along a free ultrafilter on N via reflexivity and Hahn-Banach
+  separation, and runs a k-step convex interlacing induction to obtain separated tuples
+  contradicting the lower uniform-embedding modulus.
