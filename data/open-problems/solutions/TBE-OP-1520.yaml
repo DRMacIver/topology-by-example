@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1520.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/301
 notes: 'No: Mathlib''s free group on S satisfies the universal property of the abstract free group, and
   a Lindelof Hausdorff group topology on it with S closed is excluded by the argument recorded for TBE-OP-0688,
   which this proof reuses; the abelian case A_a(S) has the same answer. The Sorgenfrey line S is not a

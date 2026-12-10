@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0432.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/301
 notes: 'No: C_p(X) under pointwise addition is a Hausdorff topological group, so a closed copy of S in
   a Lindelof C_p(X) is excluded by the argument recorded for TBE-OP-0688, which this proof reuses. The
   Sorgenfrey line S is not a closed subspace of any topological group G whose underlying space is Lindelof

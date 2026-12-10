@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2720.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/301
 notes: 'No: the Sorgenfrey line is a Lindelof Tychonoff space which is not a closed subspace of any Lindelof
   C_p(X) (TBE-OP-0432), since C_p(X) is a topological group under pointwise addition. The Sorgenfrey line
   S is not a closed subspace of any topological group G whose underlying space is Lindelof (TbeOp0688.disproved;
