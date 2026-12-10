@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2915.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/288
 notes: 'No: Michael''s subspace of Bing''s Example G is normal, T1 and metacompact, has covering dimension
   zero, and is not a C-space. Finite open covers have disjoint open refinements, obtained by sorting the
   principal points by an assigned cover index through the clopen coordinate tests; the open cover by sets

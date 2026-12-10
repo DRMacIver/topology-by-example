@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4343.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/288
 notes: 'No: no nondegenerate connected normal T1 space is weakly sigma-discrete in the sense printed with
   Problem K3 of Pearl''s Problems from Topology Proceedings (the union of discrete subspaces D_n with
   each finite union of D_i, i < n, closed), which was read. Two points are separated by disjoint closed

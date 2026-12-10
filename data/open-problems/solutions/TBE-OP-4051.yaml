@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4051.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/288
 notes: 'No: Michael''s subspace of Bing''s Example G is metacompact, Hausdorff and of covering dimension
   zero, hence countable-dimensional with the whole space as its single piece, and it is not a C-space
   (see TBE-OP-2915, whose proof this reuses). Question 4.6 of Fedorchuk''s Questions on dimensions modulo
