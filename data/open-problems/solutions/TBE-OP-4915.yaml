@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4915
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4915.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/285
+notes: 'Yes: every compact scattered space is sequentially compact, with no separation axiom. For a sequence
+  u, Zorn''s lemma and compactness give a minimal closed set K meeting the set of cluster points of every
+  subsequence of u. If x is isolated in K, with V an open set meeting K only in x, minimality gives a
+  subsequence with no cluster point in K minus V; every further subsequence then clusters only at x within
+  K, so that subsequence converges to x. The argument and the Lean proof were written by an AI model (OpenAI''s
+  Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. No published source recording this result
+  is known to the agents (no literature search beyond the catalogue''s references was made); the argument
+  may well be known or folklore. Not checked by a human. Not claimed as new.'

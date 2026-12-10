@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4884
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4884.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/285
+notes: 'Yes: there is, in ZFC, a core-compact T_D space that is not locally compact. The witness is the
+  T1 space of TBE-OP-4888 (TopologyByExample.OpenProblems.Solutions.TbeOp4888.proved); every T1 space
+  is T_D, since singletons are closed and hence locally closed. The construction and the Lean proof were
+  written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. No
+  published source recording this answer is known to the agents (no literature search beyond the catalogue''s
+  references was made); the argument may well be known or folklore. Not checked by a human. Not claimed
+  as new.'
