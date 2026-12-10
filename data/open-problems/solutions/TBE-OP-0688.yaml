@@ -1,0 +1,23 @@
+problem_id: TBE-OP-0688
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0688.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/301
+notes: 'No: the Sorgenfrey line S is not a closed subspace of any topological group G whose underlying
+  space is Lindelof (TbeOp0688.disproved; neither the Hausdorff property nor commutativity of G is used).
+  Given a closed embedding e, the cocountable filter on [0,1] is closed under countable intersections,
+  so its image under t -> e(t)e(-t) has a cluster point y in G; an ultrafilter refining it along which
+  e(t)e(-t) -> y contains no singleton and converges in the usual topology to some a. One of t, -t then
+  converges in S (from the right) and the other, approaching from the left, cannot; but group operations
+  make the second factor converge in G, and closedness of the image of e and the embedding property would
+  make the corresponding parameter converge in S. The Lean statement matches the question as printed (closed
+  embedding, Lindelof Hausdorff topological group). The argument and the Lean proof were written by an
+  AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. No published source
+  recording this answer was found (the 2008 Arhangel''skii-Tkachenko monograph still lists the question
+  as open); the argument is short and may well be known or folklore. Not checked by a human. Not claimed
+  as new.'
