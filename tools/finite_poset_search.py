@@ -262,33 +262,46 @@ def find_fixed_point_free_map(down: Order, up: Order, *,
                              check_budget: Callable[[], None] | None = None) -> Order | None:
     """Find a monotone map with no fixed point, if one exists."""
     whole = (1 << len(down)) - 1
-    domains = tuple(whole ^ (1 << point) for point in range(len(down)))
+    comparable = [lower | upper for lower, upper in zip(down, up, strict=True)]
+    # A point comparable to its image starts a monotone sequence of
+    # iterates. On a finite poset that sequence stabilizes at a fixed point.
+    domains = [whole ^ related for related in comparable]
+    degree = [related.bit_count() for related in comparable]
 
-    def search(choices: tuple[int, ...]) -> Order | None:
+    def search(choices: list[int], forced: list[int]) -> Order | None:
         if check_budget is not None:
             check_budget()
-        if 0 in choices:
-            return None
+        # Propagate singleton domains until every forced image has been
+        # checked against the domains of all comparable source points.
+        while forced:
+            point = forced.pop()
+            image = choices[point].bit_length() - 1
+            for source, target in ((down[point], down[image]), (up[point], up[image])):
+                for other in bits(source ^ (1 << point)):
+                    current = choices[other]
+                    narrowed = current & target
+                    if not narrowed:
+                        return None
+                    if narrowed != current:
+                        choices[other] = narrowed
+                        if not narrowed & (narrowed - 1):
+                            forced.append(other)
+
         pending = [i for i, domain in enumerate(choices) if domain & (domain - 1)]
         if not pending:
-            image = tuple(next(bits(choice)) for choice in choices)
-            if all(up[image[i]] & choices[j] for i, upper in enumerate(up) for j in bits(upper)):
-                return image
-            return None
-        point = min(pending, key=lambda i: (choices[i].bit_count(), -(up[i] | down[i]).bit_count()))
+            return tuple(choice.bit_length() - 1 for choice in choices)
+        point = min(pending, key=lambda i: (choices[i].bit_count(), -degree[i]))
         for image in bits(choices[point]):
-            restricted = list(choices)
+            restricted = choices.copy()
             restricted[point] = 1 << image
-            for lower in bits(down[point]):
-                restricted[lower] &= down[image]
-            for upper in bits(up[point]):
-                restricted[upper] &= up[image]
-            result = search(tuple(restricted))
+            result = search(restricted, [point])
             if result is not None:
                 return result
         return None
 
-    return search(domains)
+    if 0 in domains:
+        return None
+    return search(domains, [i for i, domain in enumerate(domains) if not domain & (domain - 1)])
 
 
 def fixed_point_free_map(down: Order, up: Order, *,

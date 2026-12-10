@@ -196,6 +196,47 @@ allowed by the current theory, with 30 minimal unresolved assignments.
 The consolidated report is
 `work/finite-poset-study/projected-z3-coverage-after-tactics.json`.
 
+## Fixed-point checks
+
+If a point is comparable with its image under a monotone self-map,
+iterating the map from that point gives a monotone sequence. Finiteness
+forces the sequence to stabilize at a fixed point. The evaluator uses
+this to restrict each image to incomparable points when searching for
+a fixed-point-free map. It also propagates forced images before branching.
+
+The median CPU time over three passes through the same 265 posets fell
+from 5.660 seconds to 0.023 seconds. Those posets came from six positive
+fixed-point targets at 12 and 14 points. The original checker had found
+a fixed-point-free map on each, and the optimized checker returned a
+valid map in every case. A separate regression test compares the
+existence of such maps with exhaustive enumeration on all posets
+through five points.
+
+In a profiled SMT run for the 14-point fixed-point and zero Euler
+characteristic target, the first 15 map searches took 0.003 seconds
+in total. Creating learned exclusions and exact-model blocks took
+0.70 seconds, and checking satisfiability took 0.77 seconds.
+
+The optimized checker was used in two sweeps over the 30 previous
+minimal gaps. Each strategy tried 10, 12, 14, and 16 points, stopping
+on a witness for the individual assignment. The budget was 12 seconds
+and 1,000 models per attempt.
+
+| Strategy | Trials | Targets witnessed directly | New complete projections |
+|---|---:|---:|---:|
+| General SMT | 104 | 11 | 9 |
+| Explicit bit-blasting | 105 | 11 | 11 |
+
+Each strategy found four direct targets unique to its sweep. The
+collected witnesses cover 16 of the 30 input gaps and add 13 complete
+projections. Recomputing minimality leaves 22 gaps and 34 unwitnessed
+complete projections out of 231 allowed by the current theory. All
+six positive fixed-point targets remain unresolved in these runs.
+There were no hard process timeouts or worker errors. The new witnesses
+were re-evaluated from their cover relations and await Lean certificates.
+The consolidated report is
+`work/finite-poset-study/projected-z3-coverage-after-fixed-point.json`.
+
 ---
 
 This note was written by Codex (OpenAI's AI model) working under the direction
