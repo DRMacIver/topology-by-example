@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); main argument (TBE-OP-4517) written by
   OpenAI Codex (GPT-6.2 Astra), corollary reduction written by Claude
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4518.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/312
 notes: 'Yes: there is a strongly zero-dimensional, non-separable metric space (X, d) whose hyperspace
   of nonempty closed sets has a selection continuous for the Ball topology. This is a direct corollary
   of the solution of TBE-OP-4517 (the Ball-proximal case of the same problem): the space of labelled levels

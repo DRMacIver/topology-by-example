@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3062.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/312
 notes: 'No: there is a Tychonoff star-Lindelof space with property (a) whose extent exceeds the continuum.
   Y.-K. Song, ''Spaces with large relative extent'', Czechoslovak Math. J. 57 (2007), 387-394, which was
   read, records that Matveev asked whether the extent of a star-Lindelof space with property (a) can be
