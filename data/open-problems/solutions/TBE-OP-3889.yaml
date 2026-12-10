@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3889
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3889.proved
+notes: 'Yes, in ZFC: every monotonically retractable space with a small diagonal has a countable network.
+  If X had none, closing off under the monotone networks shows that countably many of the retractions
+  identify some pair of distinct points; recursion along ω₁ gives uncountably many off-diagonal pairs,
+  each identified by the retractions of the sets of earlier coordinates, and a reflection argument at
+  a closed-off countable stage puts a diagonal point in the closure of every uncountable set of these
+  pairs, against the small diagonal. Problem 47 of V. V. Tkachuk, Sixteen years of C_p-theory, Questions
+  Answers Gen. Topology 35 (2017), p. 28 (attributed there to Rojas-Hernández), was read. The argument
+  and its Lean formalization were written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked
+  by Claude agents and by Lean. No published source recording this answer was found; the argument may
+  well be known or folklore. Not checked by a human. Not claimed as new.'

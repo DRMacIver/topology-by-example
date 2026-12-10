@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1049
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1049.proved
+notes: 'Yes, with ε = 1/20: for n ≥ 10 there are ⌊n/10⌋ pairwise complementary T₀ topologies (join discrete,
+  meet indiscrete) on an n-element set. They are the Alexandrov topologies of two-strand partial orders
+  on 10k points plus fillers, each strand with a least and a greatest point and three middle levels whose
+  comparabilities are governed by the keys i + 2j and j + 2i; every strict comparison occurs in only one
+  order, and short paths through the middle levels connect any two of the orders. Watson''s Problem 2
+  (New Classic Problems, Pearl''s Topology Proceedings problem list, p. 103) and its note, which records
+  the bound n/log n = O(ω(n)) of Brown and Watson, were read; the papers of Brown and Watson were not.
+  The answer is elementary for the question as printed. The argument and its Lean formalization were written
+  by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. No published
+  source recording this answer was found; the argument may well be known or folklore. Not checked by a
+  human. Not claimed as new.'

@@ -1,0 +1,24 @@
+problem_id: TBE-OP-3157
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3157.disproved
+notes: 'No: there is a nonempty crowded countably compact Tychonoff space X such that C_p(X) does not
+  have the Banakh property (B). A. V. Osipov, The κ-Fréchet-Urysohn property for C_p(X) is equivalent
+  to Baireness of B_1(X), arXiv:2501.06898v2 (preprint, read), Corollary 3.2 and Proposition 3.6, records
+  this: by I. Juhász and J. van Mill (Comment. Math. Univ. Carolin. 22 (1981), not read) there are dense-in-itself
+  countably compact spaces all of whose countable subsets are scattered; such spaces have property (κ);
+  and by M. Krupski, K. Kucharski and W. Marciszewski, Characterizing function spaces which have the property
+  (B) of Banakh, arXiv:2407.18618 (RACSAM 119 (2025), Art. 75), Theorem 1.1 (read in the arXiv version),
+  C_p(X) fails (B) exactly when X has (κ). Problem 85 of V. V. Tkachuk, C_p-theory in 2022, Questions
+  Answers Gen. Topology 41 (2023), was read. The Lean proof takes X to be the free ultrafilters on ℕ outside
+  the closure of every countable dense-in-itself subset of βℕ (countably compact by the library''s weak
+  P-points), builds point-finite clopen expansions of countable subsets from Cantor-Bendixson ranks, and
+  proves the failure of (B) directly by the finite-coordinate argument of Krupski, Kucharski and Marciszewski.
+  The construction and proof were written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) as a reconstruction
+  of the published route and checked by Claude agents and by Lean. Not checked by a human. Not claimed
+  as new.'
