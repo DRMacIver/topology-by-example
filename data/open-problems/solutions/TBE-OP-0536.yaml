@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0536
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon (XHigh)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0536.disproved
+notes: >-
+  No (already resolved in the literature by Kenneth Kunen, "Box products of
+  ordered spaces", Topology and its Applications 20(3) (1985), 245–250; not
+  claimed as new). This formalization refutes Scott Williams's question
+  (Pearl 2003, Contributed Problems D15, p. 22) in ZFC using the compact LOTS
+  L = (2^{ω₁} × 2)_{lex} with its order topology: the countable box product
+  P = □_{n < ω} L is Hausdorff, contains an XOR-twisted closed discrete copy
+  Φ(2^{ω₁}) of 2^{ω₁} built from an injection χ : ω₁ ↪ 2^{ℕ} with χ(α)(0) = 0
+  and χ(α)(1) = 1, and fails to separate the disjoint closed images of club-1
+  and club-0 subsets outside the countable bad set via an ω₁-Baire club lemma,
+  hence P is neither normal nor paracompact.
