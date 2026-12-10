@@ -1,0 +1,21 @@
+problem_id: TBE-OP-4921
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4921.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/263
+notes: 'Yes: every σ-compact, second-countable Hausdorff countable dense homogeneous space is locally
+  compact, without the Baire hypothesis of TopologyByExample.PolishSpaces.sigmaCompact_secondCountable_t2_baire_cdh_locallyCompact.
+  Every orbit of the homeomorphism group is open (hence clopen); an orbit meeting the interior of no compact
+  set would contain a countable dense set D with O \ D an F_σ set, and a perfect compact set P obtained
+  from the Cantor-Bendixson theorem; a homeomorphism carrying D onto D together with a countable dense
+  subset of P would make O \ E an F_σ set, contradicting the Baire category theorem in P. The two-dense-sets
+  technique is that of M. Hrušák and B. Zamora Avilés, Countable dense homogeneity of definable spaces,
+  arXiv:math/0402442, Lemmas 2.1-2.2 and Theorem 2.3 (read; stated there for separable metric spaces).
+  No published source stating the result for Hausdorff spaces not assumed metrizable was found; the adaptation
+  was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean.
+  It has not been checked by a human. Not claimed as new.'

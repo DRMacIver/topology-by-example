@@ -1,0 +1,27 @@
+problem_id: TBE-OP-3799
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3799.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/263
+notes: 'No: (A ⊕ C)^ℕ, the countable power of the sum of the Alexandroff double arrow and the Cantor space,
+  is not countably dense homogeneous, so the statement fails at ι = ℕ, which the question allows. V. A.
+  Chatyrko and A. Karassev, Countable dense homogeneity and Hattori spaces, Questions Answers Gen. Topology
+  39 (2021), 73-87, Question 4.22, asks whether (A ⊕ C)^α is CDH for ℵ₀ ≤ α < 𝔠 (read). Only the countable
+  power is settled; the uncountable powers are not addressed. The proof is a general lemma (TopologyByExample.SumPowerCdh.not_isCountablyDenseHomogeneous):
+  if L is a nonempty T1 space with a countable family of infinite sets such that every nonempty open set
+  of L contains one, (L ⊕ M)^ℕ is separable, and every continuous map from the Cantor space to L has countable
+  range, then (L ⊕ M)^ℕ is not CDH. One countable dense set is a union of countably many Cantor-coded
+  copies of a countable dense subset of the Cantor space, one inside every nonempty open set; the other
+  meets the clopen set of points with first coordinate in L in a set on which the first coordinate is
+  injective; the Baire category theorem shows that no homeomorphism carries the first onto the second.
+  For A: the sets of points over rational open intervals; a continuous map from the Cantor space to A
+  has countable range because each point z of A determines a clopen ray (Iic z on the lower arrow, Ici
+  z on the upper one) and the Cantor space has countably many clopen sets. No published source recording
+  this answer was found; the argument was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and
+  checked by the agents and by Lean. It is elementary for the question as printed, may well be known,
+  and has not been checked by a human. Not claimed as new.'
