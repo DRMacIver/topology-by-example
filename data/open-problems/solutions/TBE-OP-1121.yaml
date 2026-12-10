@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1121
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1121.disproved
+notes: 'No: no Hausdorff precompact topological group is homeomorphic to a power R^I of the reals, for
+  any nonempty index set I. The question is Open Problem 3.7.1(a) of A. V. Arhangel''skii and M. Tkachenko,
+  Topological Groups and Related Structures (2008) (read), for uncountable I. Continuous real functions
+  on powers of R depend on countably many coordinates; for a precompact group a Baire category argument
+  in a countable power shows that each coordinate has a finite limit along every ultrafilter on the group,
+  which fails along the points whose coordinates all equal n. (Alternatively, closing a countable set
+  of coordinates under the dependencies of the group operations makes the projection to a countable power
+  a continuous homomorphism onto a precompact Polish group, which would have to be compact.) For the question
+  as printed the answer follows from standard facts; no published source recording it was found, and it
+  may well be known. The proof was written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked
+  by Claude agents and by Lean; it has not been checked by a human. Not claimed as new.'
