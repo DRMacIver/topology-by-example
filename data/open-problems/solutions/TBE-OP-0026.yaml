@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0026
+resolution: disproved
+date: "2026-12-10"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0026.disproved
+notes: >-
+  Cantor space and the interval are not t-equivalent. A homeomorphism between their
+  pointwise function spaces would cover the interval by countably many compact sets
+  that embed in Cantor space. These sets are totally disconnected. By the Baire theorem
+  one would have to contain a nondegenerate interval.
