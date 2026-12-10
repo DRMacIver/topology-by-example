@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4304
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4304.disproved
+notes: 'No: the fixed point need not lie in the least finite Cantor-Bendixson derivative. Take A to be
+  the sum of a convergent sequence (limit p) and the one-point compactification (point q) of countably
+  many convergent sequences; its first derivative is infinite and its second is {q}. The map fixing p
+  and q, shifting each sequence one step towards its start, and sending the first points to q and p respectively,
+  is a continuous surjection, and concatenated countdowns through both summands form an asymptotic pseudo-orbit
+  clustering at every point, which yields a generating sequence; p is a fixed point outside {q}. Wilson''s
+  question as printed in the Topology Proceedings problem list (H18) was read; Wilson''s paper was not.
+  The answer is elementary for the question as printed; the second question of H18 is not addressed. The
+  argument and its Lean formalization were written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and
+  checked by Claude agents and by Lean. No published source recording this answer was found; the argument
+  may well be known or folklore. Not checked by a human. Not claimed as new.'
