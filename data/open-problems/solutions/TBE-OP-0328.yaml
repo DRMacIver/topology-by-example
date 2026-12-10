@@ -1,0 +1,24 @@
+problem_id: TBE-OP-0328
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0328.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/256
+notes: 'No: there is a totally disconnected Hausdorff topological field that is not zero-dimensional (Shell''s
+  question as posed by Comfort, van Mill–Reed, Open Problems in Topology, 1990, Question 3M.3, pp. 337–338).
+  The field is ℚ(X_α : α < 𝔠) with the topology induced by an embedding into ℝ × ℂ; the values on the
+  generators are chosen by transfinite recursion on boundaries of the open sets V ∋ 0 inside the unit
+  ball, with real coordinates algebraically independent over a fixed transcendental c and complex coordinates
+  algebraically independent. The first coordinate misses the dense set c + ℚ (total disconnectedness),
+  and complete normality of ℝ × ℂ rules out a clopen neighbourhood of 0 inside the unit ball. The construction
+  was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) asked for help on this problem, and re-derived,
+  simplified (a transcendental c instead of √2, a connected segment for the boundary point, complete normality
+  for the separation), refereed and formalized by the agents; it is not taken from a published source
+  that was read. M. I. Ursul (Izv. Akad. Nauk Mold. SSR, Ser. Fiz.-Tekh. Mat. Nauk 1987, no. 3, 47–48)
+  announced totally disconnected separable metrizable topological fields of positive inductive dimension;
+  only the zbMATH review (Zbl 0659.12020) was read, not the note itself. Not claimed as new; not checked
+  by a human.'
