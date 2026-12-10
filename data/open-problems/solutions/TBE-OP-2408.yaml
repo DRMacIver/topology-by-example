@@ -1,0 +1,28 @@
+problem_id: TBE-OP-2408
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2408.disproved
+notes: 'Megrelishvili''s question (Problem 995, Open Problems in Topology II, Ch. 43, Question 2.10: dimension-preserving
+  Polish G-completions) is answered negatively by J. van Mill, "On the G-compactifications of the rational
+  numbers", Monatsh. Math. 157 (2009) 257-266, doi:10.1007/s00605-008-0024-8 (full text read). Van Mill
+  shows that for a homogeneous metrizable compactum X whose point-complements are countable dense homogeneous
+  and a countable dense D in X there is a Polish group acting transitively on D for which X is the unique
+  Cech-complete G-extension of D in which D is dense, and takes X to be the Hilbert cube. The Lean proof
+  formalizes the case n = 0 in a variant of this argument: D is the set of rationals of (0, 1) inside
+  the unit interval, which takes the place of a homogeneous compactum and the group is the group of order
+  automorphisms of D with the topology of pointwise convergence, shown to be Polish directly (as a closed
+  subspace of a countable product of discrete spaces) instead of through van Mill''s Polishability criterion
+  for the homeomorphism group H(X|D). Transitivity on the irrational points of (0, 1) (the analogue of
+  van Mill''s Lemma 3.1) is proved by Cantor''s back-and-forth theorem on the two sides of a point. In
+  place of van Mill''s argument through the Cech-Stone compactification of D (Proposition 3.2), the Lean
+  proof uses the G-delta set of points of the interval where the embedding has a limit along D, the Baire
+  category theorem and transitivity to obtain a continuous extension over (0, 1); it concludes only that
+  every Polish dense equivariant extension of D is connected, hence not of covering dimension 0, rather
+  than van Mill''s uniqueness statement. These departures and their proofs are the agents'' own. The printed
+  wording of the question in Open Problems in Topology II was not seen; the formalization follows the
+  question as described in van Mill''s paper and in the catalogue. Not checked by a human. Not claimed
+  as new.'
