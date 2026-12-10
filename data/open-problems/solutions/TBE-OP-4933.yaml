@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4933.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/266
 notes: 'No: a countable power of a coherent space need not be coherent. ℕ with the cofinite topology is
   coherent, since every subset is compact. In its countable power, which is T1, so every set is saturated,
   the sequence s_n (n at coordinate 0, 1 at coordinate n+1, 0 elsewhere) converges both to the zero sequence

@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4340.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/266
 notes: 'No, for the question as printed. Borges (Topology Proc. 12 (1987), question on p. 52; Pearl, Problems
   from Topology Proceedings, 2003, Contributed Problems H15) asks whether a map f : X → X that is (θ,
   ξ)-expansive for a subgage θ of a uniform space, i.e. p(f x, f y) ≥ p(x, y) whenever p(x, y) < ξ for

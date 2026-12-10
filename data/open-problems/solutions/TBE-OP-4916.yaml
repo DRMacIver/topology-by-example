@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4916.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/266
 notes: 'Yes: every preconnected, second-countable, countable dense homogeneous space is homogeneous, with
   no Baire hypothesis and no separation axiom. If the homeomorphism orbit of x had empty interior, its
   complement would contain a countable dense set D, and a homeomorphism carrying D ∪ {x} onto D would

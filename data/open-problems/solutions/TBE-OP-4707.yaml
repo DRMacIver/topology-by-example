@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4707.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/266
 notes: Yes, with the notions as defined in the library. Fedorchuk (Questions on dimensions modulo simplicial
   complexes. II, Questions Answers Gen. Topology 28 (2010), Question 3.5) asks whether {L1, L2}-wid =
   S-wid when L1 and L2 are ordinary ANR-compacta (L-wid = S-wid). A {L1, L2}-wid space is L1-wid, hence
