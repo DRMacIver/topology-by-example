@@ -1,0 +1,28 @@
+problem_id: TBE-OP-2212
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2212.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/307
+notes: 'Yes, in ZFC: a compact Hausdorff space cleavable over a Hausdorff space of covering dimension
+  at most n has covering dimension at most n. Given a finite open cover, Urysohn functions give a map
+  p of X into a finite power of the real line through which the cover factors. A Bernstein-type set S
+  meeting every nondegenerate subcontinuum of that power and its complement is chosen by transfinite recursion.
+  Cleaving p⁻¹(S) by a map f, every fibre of f has a compact image under p containing no nondegenerate
+  continuum, hence totally disconnected, so the cover has a finite disjoint closed refinement on each
+  fibre. Since f is closed and its image is a compact subspace of dimension at most n, these local partitions
+  combine with a refinement of order at most n + 1 on the image. The Lean proof (`coveringDimLe_of_cleavable_over_class`)
+  also allows the target to depend on the subset being cleaved, which is cleavability over the class of
+  compacta of dimension at most n as in the source. Only the covering-dimension question is settled; the
+  source''s companion questions for ind and Ind are not addressed. The Encyclopedia of General Topology
+  (article b-7, p. 53) was not read directly here; its content was known only through the project''s machine-extracted
+  reference index, which records the question as open there, with the consistency of a positive answer
+  and the case n = 0 known. Uses the project''s covering-dimension tools (Solutions/TbeOp1242/DimTools)
+  and Bernstein recursion (Theorems/BernsteinRecursion). The argument and the Lean proof were written
+  by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. No published
+  source recording this answer was found (only a brief web search was made); the argument may well be
+  known. Not checked by a human. Not claimed as new.'

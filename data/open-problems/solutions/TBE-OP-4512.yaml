@@ -1,0 +1,24 @@
+problem_id: TBE-OP-4512
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4512.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/307
+notes: 'Yes: on every metrizable space, for every family of open covers, TWO has a winning strategy in
+  the game of length ω₁ in which TWO answers each cover by a pairwise disjoint open refinement and wins
+  if the answers together cover the space. For each n fix a locally finite family of bump functions subordinate
+  to the balls of radius 1/(n + 1). At a threshold t, label each point at scale n by the bumps exceeding
+  t there; the atoms of the first n + 1 labellings have diameter at most 2/(n + 1). TWO answers a cover
+  by the interiors of the atoms at the first scale refining it, which are pairwise disjoint. Each point
+  lies in the interior of its atoms for all but countably many thresholds, so playing distinct thresholds
+  at the ω₁ innings covers every point. Neither the refinement-closure hypothesis nor the existence of
+  a winning strategy of some length is used. Source read (V. V. Fedorchuk, Questions on dimensions modulo
+  simplicial complexes. II. Infinite-dimensional spaces, Questions Answers Gen. Topology 28 (2010) 27–53,
+  Question 5.1, p. 49, where Proposition 5.6 gives the bound for locally separable metrizable spaces and
+  hereditary classes). The argument and the Lean proof were written by an AI model (OpenAI''s Codex, GPT-6.2
+  Astra) and checked by Claude agents and by Lean. No published source recording this answer was found;
+  the argument may well be known. Not checked by a human. Not claimed as new.'
