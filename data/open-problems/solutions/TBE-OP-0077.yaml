@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0077
+resolution: proved
+date: "2026-12-10"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0077.proved
+notes: >-
+  Homeomorphic pointwise function spaces have Lindelöf underlying spaces
+  simultaneously. Given a compact subset of the Stone–Čech remainder of the
+  output, Lindelöfness of the input provides countably many switches excluding
+  each reverse label there. A countable coordinate model separates the output
+  from that compact set, yielding a countable subcover of each open cover.

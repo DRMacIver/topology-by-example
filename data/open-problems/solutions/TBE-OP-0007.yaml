@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0007
+resolution: disproved
+date: "2026-12-10"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0007.disproved
+notes: >-
+  There is no continuous map from the pointwise function space of the interval to that of
+  the square with a continuous right inverse. Individual coordinates in finite control sets
+  admit countably many labels with closed graphs. Matching a forward and a reverse label
+  covers the square by closed sets that embed in the interval, contradicting the Baire theorem.
