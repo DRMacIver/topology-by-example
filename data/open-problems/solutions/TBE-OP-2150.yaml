@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2150.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/349
 notes: 'The question is Question 12 of Chapter 11 (p. 549) of the Handbook of Set-Theoretic Topology:
   is there in ZFC a nonempty separable closed subspace of beta N \ N that is not a retract of beta N?
   It is answered yes by P. Simon, A closed separable subspace of beta N which is not a retract, Trans.
