@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4908
+resolution: disproved
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SharpLayeredSpace.disproved
+notes: >-
+  Take eight points indexed modulo eight at each integer level, with an
+  upper cover from index i to index j when i+j is 0, 1, 2, or 4 modulo eight.
+  The upper-set topology on this poset is T0. The level shift and the
+  alternating rotations of the levels act transitively and do not commute.
+  A homeomorphism fixing the origin preserves every level because points
+  on the same level share an upper cover. On each level, pairs with exactly
+  one common upper cover form an eight-cycle. Fixing the origin leaves
+  only identity or cycle reversal on its level, and the latter does not
+  preserve the incidence with the next level. The incidence determines the
+  map on both adjacent levels, so the point stabilizer is trivial.
