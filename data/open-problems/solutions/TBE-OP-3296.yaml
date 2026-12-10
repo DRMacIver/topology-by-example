@@ -1,0 +1,22 @@
+problem_id: TBE-OP-3296
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3296.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/298
+notes: 'No, not for every real Banach space: for the nonseparable Hilbert space l2(R), the affine group
+  V x| GL(V) (operator norm topology on GL(V)) is not minimal. With K the subgroup of linear isometries
+  and K(F) its centralizer of a finite set F, the sets U K(F) form a coarser Hausdorff group topology
+  (K normalizes the invariant basic balls; the centre is trivial), and it is strictly coarser because
+  each K(F) contains a reflection in a separable reducing subspace, at operator norm distance 2 from the
+  identity. The question was read in a text of Dikranjan and Megrelishvili, Minimality conditions in topological
+  groups (Recent Progress in General Topology III, Question 6.6), which asks for which infinite-dimensional
+  normed spaces the affine group is minimal and says this is unclear even for separable Hilbert space;
+  this record settles only the universal statement as formalized, and the separable case is not addressed.
+  The argument and its Lean formalization were written by an AI model (OpenAI''s Codex, GPT-6.2 Astra)
+  and checked by Claude agents and by Lean. No published source recording this answer was found; the argument
+  may well be known. Not checked by a human. Not claimed as new.'
