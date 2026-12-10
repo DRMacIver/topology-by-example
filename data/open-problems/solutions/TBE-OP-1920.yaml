@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1920
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1920.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/304
+notes: 'No, for the question as printed (Arhangel''skii and Tkachenko, Topological Groups and Related
+  Structures, Open Problem 4.1.6; the printed problem was read, and the book assumes all spaces T1): the
+  free abelian group on the Alexandroff duplicate of the circle, with the finest topology making every
+  map x -> a + x continuous, is a Hausdorff semitopological group in which the generators form a compact
+  G_delta copy of the duplicate, which is not dyadic since it fails the countable chain condition. Hausdorffness
+  comes from the continuous homomorphisms given by integrating continuous real functions; the G_delta
+  property uses first countability of the duplicate. Multiplication is only separately continuous, so
+  the paratopological questions (Open Problem 4.1.5) are not affected. For the question as printed the
+  answer is elementary. No published source recording this answer was found. The construction and proof
+  were written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean;
+  they have not been checked by a human. Not claimed as new.'

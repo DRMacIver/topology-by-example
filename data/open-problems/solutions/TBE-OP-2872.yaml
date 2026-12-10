@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2872
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2872.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/304
+notes: 'No, already for Hausdorff groups (Guran''s Problem 10 in Banakh, Choban, Guran and Protasov, Some
+  open problems in topological algebra, arXiv:1202.1619, which was read; it states no separation axiom):
+  the free group on pairs (e, n), with e an order automorphism of the lexicographic sum of omega_1 copies
+  of the rationals, acting through e, with basic neighbourhoods given by a finite-alphabet projection
+  and finitely many upper bounds on the action, is a Hausdorff paratopological group that is right omega-bounded
+  (by countable coinitiality of the order) but not left omega-bounded (a countable left cover would give
+  a countable cofinal set). The group is not regular; the question for regular paratopological groups
+  is not addressed. For the question as printed the answer is elementary. No published source recording
+  this answer was found. The construction and proof were written by an AI model (OpenAI''s Codex, GPT-6.2
+  Astra) and checked by Claude agents and by Lean; they have not been checked by a human. Not claimed
+  as new.'

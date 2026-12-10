@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2440
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2440.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/304
+notes: 'Yes: every compact G_delta subset of a Tychonoff paratopological group is dyadic. This is the
+  Tychonoff case of the Hausdorff result TBE-OP-3236 (TopologyByExample.OpenProblems.Solutions.TbeOp3236.proved),
+  derived from it in one step since Tychonoff spaces are Hausdorff; the empty set is dyadic by definition.
+  Tkachenko''s survey in Recent Progress in General Topology III (Problem 3.17) was not read. No published
+  source recording this answer was found. The argument and proof were written by an AI model (OpenAI''s
+  Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean; they have not been checked by a human.
+  Not claimed as new.'
