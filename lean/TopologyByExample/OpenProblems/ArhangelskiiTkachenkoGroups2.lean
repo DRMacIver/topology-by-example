@@ -2505,4 +2505,22 @@ def CompactGroupActionCompactDugundjiOrbitSpace : Prop :=
     Topology.IsQuotientMap q → (∀ x y : X, q x = q y ↔ ∃ g : G, act g x = y) →
     IsDugundjiCompact Q → IsDugundjiCompact X
 
+/-- Arhangel'skii--Tkachenko (2008), Ch. 8, §8.1, Open Problem 8.1.5 (separable general-case
+follow-up to `TBE-OP-1141`), p. 526: Separable R-factorizable group of countable extent that is
+not Lindelöf in ZFC. Does there exist in ZFC a separable R-factorizable Hausdorff topological group
+of countable extent that fails to be Lindelöf? -/
+def SeparableRFactorizableCountableExtentNonLindelofZFC : Prop :=
+  ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G),
+    IsTopologicalGroup G ∧ T2Space G ∧ TopologicalSpace.SeparableSpace G ∧
+    IsRFactorizableGroup G ∧ topExtent G ≤ ℵ₀ ∧ ¬ LindelofSpace G
+
+/-- Arhangel'skii--Tkachenko (2008), Ch. 8, §8.1, Open Problem 8.1.5 (normal separable follow-up to
+`TBE-OP-1522`), p. 526: Normal separable R-factorizable group of countable extent that is not
+Lindelöf in ZFC. Does there exist in ZFC a normal separable R-factorizable Hausdorff topological
+group of countable extent that fails to be Lindelöf? -/
+def NormalSeparableRFactorizableCountableExtentNonLindelofZFC : Prop :=
+  ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G),
+    IsTopologicalGroup G ∧ T2Space G ∧ NormalSpace G ∧ TopologicalSpace.SeparableSpace G ∧
+    IsRFactorizableGroup G ∧ topExtent G ≤ ℵ₀ ∧ ¬ LindelofSpace G
+
 end TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2

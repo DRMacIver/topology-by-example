@@ -3,41 +3,41 @@
   "generated": "2026-12-09",
   "project": "Topology by Example",
   "description": "Exhaustively mined, audited, deduplicated, and ranked catalogue of 4874 open problems in pure topology and project-frontier conjectures, each paired with a Lean 4 formalization in TopologyByExample.OpenProblems.* and verified bibliographic provenance.",
-  "total_problems": 4908,
+  "total_problems": 4914,
   "total_modules": 33,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 94,
       "A": 863,
-      "B": 3592,
+      "B": 3598,
       "C": 359
     },
     "by_logical_type": {
       "Type C (Consistency)": 428,
-      "Type A (ZFC)": 4347,
+      "Type A (ZFC)": 4353,
       "Type B (Conditional)": 133
     },
     "by_provenance": {
-      "literature": 4769,
-      "literature-and-frontier": 77,
+      "literature": 4773,
+      "literature-and-frontier": 79,
       "frontier-mined": 62
     },
     "by_wave": {
-      "Core": 770,
+      "Core": 772,
       "Wave 4 (Recent Progress/EGT/HSTT)": 626,
-      "Wave 3 (Monographs)": 1013,
-      "Wave 1 (OPIT I & II)": 1145,
+      "Wave 3 (Monographs)": 1015,
+      "Wave 1 (OPIT I & II)": 1147,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1354
     },
     "by_domain": {
       "set-theoretic-topology": {
         "label": "Set-Theoretic Topology",
-        "count": 526
+        "count": 528
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
-        "count": 1018
+        "count": 1020
       },
       "cp-theory-function-spaces": {
         "label": "C_p-Theory & Function Spaces",
@@ -49,7 +49,7 @@
       },
       "topological-groups": {
         "label": "Topological Groups & Topological Algebra",
-        "count": 1007
+        "count": 1009
       },
       "cardinal-invariants-partitions": {
         "label": "Cardinal Invariants, Scattered Spaces & Partitions",
@@ -91,7 +91,7 @@
       "FrontierMined": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
-        "count": 146
+        "count": 148
       },
       "BetaNatAndUltrafilters": {
         "wave": "Core",
@@ -171,7 +171,7 @@
       "ArhangelskiiTkachenkoGroups2": {
         "wave": "Wave 3 (Monographs)",
         "lean_module": "TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2",
-        "count": 210
+        "count": 212
       },
       "Opit1GeneralContinuaAlgCp": {
         "wave": "Wave 1 (OPIT I & II)",
@@ -196,7 +196,7 @@
       "Opit2Ch01To17": {
         "wave": "Wave 1 (OPIT I & II)",
         "lean_module": "TopologyByExample.OpenProblems.Opit2Ch01To17",
-        "count": 179
+        "count": 181
       },
       "PearlTopologyProceedings2": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
@@ -244,9 +244,9 @@
     {
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "title": "Topological Groups and Related Structures",
-      "problems_cited": 417,
+      "problems_cited": 419,
       "status": "mined-cited",
-      "note": "417 open problem(s) directly formalized and cited from this source."
+      "note": "419 open problem(s) directly formalized and cited from this source."
     },
     {
       "source_id": "banakh-choban-2012-topological-algebra-problems",
@@ -412,9 +412,9 @@
     {
       "source_id": "handbook-set-theoretic-topology",
       "title": "Handbook of Set-Theoretic Topology",
-      "problems_cited": 77,
+      "problems_cited": 79,
       "status": "mined-cited",
-      "note": "77 open problem(s) directly formalized and cited from this source."
+      "note": "79 open problem(s) directly formalized and cited from this source."
     },
     {
       "source_id": "hart-van-mill-2025",
@@ -461,9 +461,9 @@
     {
       "source_id": "juhasz-1980-cardinal",
       "title": "Cardinal Functions in Topology - Ten Years Later",
-      "problems_cited": 10,
+      "problems_cited": 8,
       "status": "mined-cited",
-      "note": "10 open problem(s) directly formalized and cited from this source."
+      "note": "8 open problem(s) directly formalized and cited from this source."
     },
     {
       "source_id": "koszmider-2015-compact-td-reflection",
@@ -615,9 +615,9 @@
     {
       "source_id": "pearl-2007-open-problems-ii",
       "title": "Open Problems in Topology II",
-      "problems_cited": 1145,
+      "problems_cited": 1105,
       "status": "mined-cited",
-      "note": "1145 open problem(s) directly formalized and cited from this source."
+      "note": "1105 open problem(s) directly formalized and cited from this source."
     },
     {
       "source_id": "peng-wu-2018-lindelof-group",
@@ -832,9 +832,9 @@
     {
       "source_id": "qagt-v32n2-p79-nyikos",
       "title": "Proximal and semi-proximal spaces",
-      "problems_cited": 13,
+      "problems_cited": 15,
       "status": "mined-cited",
-      "note": "13 open problem(s) directly formalized and cited from this source."
+      "note": "15 open problem(s) directly formalized and cited from this source."
     },
     {
       "source_id": "qagt-v32n2-p93-tartir",
@@ -1021,9 +1021,9 @@
     {
       "source_id": "qagt-v42n1-p1-georgiou",
       "title": "Dimension theory and Alexandroff topological spaces",
-      "problems_cited": 15,
+      "problems_cited": 17,
       "status": "mined-cited",
-      "note": "15 open problem(s) directly formalized and cited from this source."
+      "note": "17 open problem(s) directly formalized and cited from this source."
     },
     {
       "source_id": "qagt-v42n2-p65-bella",
@@ -1392,9 +1392,9 @@
     {
       "source_id": "steen-seebach-2e",
       "title": "Counterexamples in Topology",
-      "problems_cited": 34,
+      "problems_cited": 80,
       "status": "mined-cited",
-      "note": "34 open problem(s) directly formalized and cited from this source."
+      "note": "80 open problem(s) directly formalized and cited from this source."
     },
     {
       "source_id": "stone-1948-products",
@@ -140077,6 +140077,180 @@
       "lean_name": "TopologyByExample.OpenProblems.Opit2Ch38To55.DikranjanShakhmatovRealisingAbelianZariskiClosuresLtContinuum",
       "lean_line": 2679,
       "rank": 4908
+    },
+    {
+      "id": "TBE-OP-4956",
+      "follow_up_to": "TBE-OP-1141",
+      "lean_module": "TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2",
+      "lean_file": "lean/TopologyByExample/OpenProblems/ArhangelskiiTkachenkoGroups2.lean",
+      "wave": "Wave 3 (Monographs)",
+      "title": "Separable R-factorizable group of countable extent that is not Lindelöf in ZFC",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Does there exist in ZFC a separable R-factorizable Hausdorff topological group of countable extent that fails to be Lindelöf?",
+      "standing_assumptions": [
+        "Separable Hausdorff topological group",
+        "R-factorizable group of countable extent"
+      ],
+      "origin_authors": [
+        "M. G. Tkachenko"
+      ],
+      "source_id": "arhangelskii-tkachenko-2008-topological-groups",
+      "locator": "Ch. 8, §8.1, Open Problem 8.1.5 (separable general-case follow-up), p. 526",
+      "axioms_or_forcing_note": "ZFC vs. independence. Separability rules out the non-separable Σ-product of 2^ℝ witnessing TBE-OP-1141 as printed; under CH Hajnal–Juhász gave a hereditarily separable normal countably compact non-compact group.",
+      "status_notes": "Separable follow-up to TBE-OP-1141 after TBE-OP-1141 as printed was witnessed by the non-separable Σ-product of {0, 1}^ℝ.",
+      "lean_name": "TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2.SeparableRFactorizableCountableExtentNonLindelofZFC",
+      "lean_line": 2512,
+      "rank": 4909
+    },
+    {
+      "id": "TBE-OP-4957",
+      "follow_up_to": "TBE-OP-1522",
+      "lean_module": "TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2",
+      "lean_file": "lean/TopologyByExample/OpenProblems/ArhangelskiiTkachenkoGroups2.lean",
+      "wave": "Wave 3 (Monographs)",
+      "title": "Normal separable R-factorizable group of countable extent that is not Lindelöf in ZFC",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 84,
+      "tier": "B",
+      "statement_prose": "Does there exist in ZFC a normal separable R-factorizable Hausdorff topological group of countable extent that fails to be Lindelöf?",
+      "standing_assumptions": [
+        "Normal separable Hausdorff topological group",
+        "R-factorizable group of countable extent"
+      ],
+      "origin_authors": [
+        "M. G. Tkachenko"
+      ],
+      "source_id": "arhangelskii-tkachenko-2008-topological-groups",
+      "locator": "Ch. 8, §8.1, Open Problem 8.1.5 (normal separable follow-up), p. 526",
+      "axioms_or_forcing_note": "ZFC vs. independence. Separability rules out the non-separable Σ-product of 2^ℝ witnessing TBE-OP-1522 as printed; under CH Hajnal–Juhász gave a hereditarily separable normal countably compact non-compact group.",
+      "status_notes": "Normal separable follow-up to TBE-OP-1522 after TBE-OP-1522 as printed was witnessed by the non-separable Σ-product of {0, 1}^ℝ.",
+      "lean_name": "TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2.NormalSeparableRFactorizableCountableExtentNonLindelofZFC",
+      "lean_line": 2521,
+      "rank": 4910
+    },
+    {
+      "id": "TBE-OP-4958",
+      "follow_up_to": "TBE-OP-2481",
+      "lean_module": "TopologyByExample.OpenProblems.Opit2Ch01To17",
+      "lean_file": "lean/TopologyByExample/OpenProblems/Opit2Ch01To17.lean",
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Regular non-zero-dimensional space with dense selection values {s(X) | s ∈ Sel[2^X]}",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Does there exist an infinite regular Hausdorff space X that is not zero-dimensional, yet the set of values s(X) as s ranges over all continuous Vietoris selections on 2^X is dense in X?",
+      "standing_assumptions": [
+        "Infinite regular Hausdorff space",
+        "Continuous Vietoris selections on 2^X"
+      ],
+      "origin_authors": [
+        "V. Gutev",
+        "T. Nogura"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 17 (Gutev-Nogura), Question 11, p. 157 (regular follow-up)",
+      "axioms_or_forcing_note": "ZFC open. Both the irregular lattice (witnessing TBE-OP-2481 as printed) and Gutev’s non-regular space in arXiv:2310.19085 fail regularity.",
+      "status_notes": "Regular follow-up to TBE-OP-2481 after TBE-OP-2481 as printed (Hausdorff only) was witnessed by the non-regular irregular lattice (Steen & Seebach Ex. 79).",
+      "lean_name": "TopologyByExample.OpenProblems.Opit2Ch01To17.GutevNoguraRegularNonZeroDimDenseSelectionValues",
+      "lean_line": 2519,
+      "rank": 4911
+    },
+    {
+      "id": "TBE-OP-4959",
+      "follow_up_to": "TBE-OP-2481",
+      "lean_module": "TopologyByExample.OpenProblems.Opit2Ch01To17",
+      "lean_file": "lean/TopologyByExample/OpenProblems/Opit2Ch01To17.lean",
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Tychonoff non-zero-dimensional space with dense selection values {s(X) | s ∈ Sel[2^X]}",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Does there exist an infinite Tychonoff space X that is not zero-dimensional, yet the set of values s(X) as s ranges over all continuous Vietoris selections on 2^X is dense in X?",
+      "standing_assumptions": [
+        "Infinite Tychonoff space",
+        "Continuous Vietoris selections on 2^X"
+      ],
+      "origin_authors": [
+        "V. Gutev",
+        "T. Nogura"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 17 (Gutev-Nogura), Question 11, p. 157 (Tychonoff follow-up)",
+      "axioms_or_forcing_note": "ZFC open. Stronger separation variant of TBE-OP-4958.",
+      "status_notes": "Tychonoff follow-up to TBE-OP-2481 after TBE-OP-2481 as printed (Hausdorff only) was witnessed by the non-regular irregular lattice (Steen & Seebach Ex. 79).",
+      "lean_name": "TopologyByExample.OpenProblems.Opit2Ch01To17.GutevNoguraTychonoffNonZeroDimDenseSelectionValues",
+      "lean_line": 2531,
+      "rank": 4912
+    },
+    {
+      "id": "TBE-OP-4960",
+      "follow_up_to": "TBE-OP-4939",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "wave": "Core",
+      "title": "Is the binary product of two Hausdorff countably metacompact spaces necessarily countably metacompact?",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "If X and Y are Hausdorff countably metacompact spaces, must their product X × Y be countably metacompact?",
+      "standing_assumptions": [
+        "Hausdorff countably metacompact spaces X and Y"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Binary operator transfer miner: product preserves countably-metacompact (Hausdorff follow-up)",
+      "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
+      "status_notes": "Hausdorff follow-up to TBE-OP-4939 after TBE-OP-4939 as formalized (no separation axioms) was refuted by a non-Hausdorff T₁ cofinite extension of Novák’s space.",
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TransferProductHausdorffCountablyMetacompact",
+      "lean_line": 1557,
+      "rank": 4913
+    },
+    {
+      "id": "TBE-OP-4961",
+      "follow_up_to": "TBE-OP-4939",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+      "wave": "Core",
+      "title": "Is the binary product of two Tychonoff countably metacompact spaces necessarily countably metacompact?",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature-and-frontier",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "If X and Y are Tychonoff countably metacompact spaces, must their product X × Y be countably metacompact?",
+      "standing_assumptions": [
+        "Tychonoff countably metacompact spaces X and Y"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "steen-seebach-2e",
+      "locator": "Binary operator transfer miner: product preserves countably-metacompact (Tychonoff follow-up)",
+      "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
+      "status_notes": "Tychonoff follow-up to TBE-OP-4939 after TBE-OP-4939 as formalized (no separation axioms) was refuted by a non-Hausdorff T₁ cofinite extension of Novák’s space.",
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TransferProductTychonoffCountablyMetacompact",
+      "lean_line": 1568,
+      "rank": 4914
     }
   ]
 }
