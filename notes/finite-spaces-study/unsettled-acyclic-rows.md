@@ -42,7 +42,7 @@ Let Y = K ∨ S², with ι: S² → Y the inclusion, and let
 
   **X = Y ∪_φ e³, where [φ] = 2ι − g·ι ∈ π₂(Y),**
 
-with g ∈ G of infinite order. (In the model, g is a conjugate of a^{±1}; the class is fixed only up to
+with g ∈ G, g ≠ 1. (In the model, g is a conjugate of a^{±1}; the class is fixed only up to
 a unit ±h of ℤG. Every argument below allows for that.)
 
 **X is acyclic.** [proved] The Hurewicz image of g·ι in H₂(Y) = H₂(K) ⊕ ℤ = ℤ is that of ι, because
@@ -59,7 +59,8 @@ because H₁(K̃) = 0. The lifts h·φ̃ of the 3-cell's attaching map are sent 
 cokernels, H₂(X̃) = H₂(Ỹ)/⟨h·φ̃⟩ maps onto ℤG/ℤG·(2 − g). The last group is nonzero: if b(2 − g) = 1
 with b ∈ ℤG, then in the Banach algebra ℓ¹(G) ⊃ ℤG, where 2 − g has the two-sided inverse
 u = Σ_{n≥0} 2^{−n−1} gⁿ (a Neumann series, since ‖g/2‖₁ = 1/2), we get b = b(2 − g)u = u. But the
-coefficient of u at 1 is 1/2, because gⁿ ≠ 1 for n ≥ 1, so u ∉ ℤG. The same holds for ±h(2 − g^{±1}).
+coefficient of u at 1 is not an integer: it is 1/2 when g has infinite order (gⁿ ≠ 1 for n ≥ 1),
+and Σ_{m|n} 2^{−n−1} = 2^{m−1}/(2^m − 1) when g has finite order m ≥ 2. So u ∉ ℤG. The same holds for ±h(2 − g^{±1}).
 So H₂(X̃) ≠ 0. X̃ is simply connected, so π₂(X) = π₂(X̃) ≅ H₂(X̃) ≠ 0 by the Hurewicz theorem
 [standard; Hatcher Thm 4.32]. Equivalently: if X were aspherical, then X̃ would be simply connected and
 aspherical, hence acyclic (the rule "simply connected ∧ aspherical ⇒ acyclic", applied to an infinite
@@ -67,8 +68,8 @@ complex).
 
 Three remarks:
 
-* The asphericity of K was never used. Any finite acyclic complex whose π₁ contains an element of
-  infinite order works in place of K. The π₁ coordinates then come from the group.
+* The asphericity of K was never used. Any finite acyclic complex with nontrivial π₁ works in place
+  of K (g ≠ 1 suffices). The π₁ coordinates then come from the group.
 * (π₂(X) is in fact the nonzero quotient ℤG/ℤG·(2 − g) when K is aspherical. Not needed.)
 * The idea in one line: 2 − g has augmentation 1, so killing it kills homology; but it is not a unit in
   ℤG, so it does not kill π₂.

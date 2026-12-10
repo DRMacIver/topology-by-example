@@ -8,12 +8,14 @@ integral homology; the research note is
 
 The space (as a CW complex) is X = (K ∨ S²) ∪_φ e³, where K is the presentation
 complex of Higman's group G = ⟨a, b, c, d | bab⁻¹ = a², cbc⁻¹ = b², dcd⁻¹ = c²,
-ada⁻¹ = d²⟩ and φ represents 2ι − a·ι in π₂(K ∨ S²) = π₂ of the universal
-cover, ι being the inclusion of the sphere. The Hurewicz image of φ in
-H₂(K ∨ S²) = ℤ is 2 − 1 = 1, so X is acyclic; π₁(X) = G; and H₂ of the
-universal cover of X maps onto ℤG / ℤG·(2 − a), which is nonzero because 2 − a
-is invertible in ℓ¹(G) with an inverse whose coefficient at 1 is 1/2. So
-π₂(X) ≠ 0. (The argument is in the note; it does not use the asphericity of K.)
+ada⁻¹ = d²⟩ and φ represents ±h(2ι − g·ι) in π₂(K ∨ S²) = π₂ of the universal
+cover, ι being the inclusion of the sphere, h ∈ G, and g a conjugate of a^{±1}
+(the model fixes the class only up to such a unit and the choice of sign of
+the exponent). The Hurewicz image of φ in H₂(K ∨ S²) = ℤ is ±(2 − 1) = ±1, so
+X is acyclic; π₁(X) = G; and H₂ of the universal cover of X maps onto
+ℤG / ℤG·(2 − g), which is nonzero because 2 − g is invertible in ℓ¹(G) with an
+inverse whose coefficient at 1 is not an integer (1/2, as g has infinite
+order). So π₂(X) ≠ 0. (The argument is in the note; it does not use the asphericity of K.)
 
 The poset model:
 
@@ -504,7 +506,7 @@ def check(verbose: bool = True) -> dict:
     report["local_points"] = len(local)
     report["local_homology"] = poset_homology(local)
     covers_h = {}
-    for n in range(1, 6):
+    for n in range(1, 8):
         cover = cyclic_cover(local, lnames, n)
         covers_h[n] = poset_homology(cover)
     report["local_cyclic_covers"] = covers_h
