@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3325
+resolution: proved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp3325.proved"
+notes: >
+  Proves Opit2Ch01To17.GutevNoguraNonCompactNonLocConnAllSelectionTopologiesCoincide (Gutev–Nogura,
+  Open Problems in Topology II, Ch. 17, Question 8, p. 165). Take X = Bool × ℝ (two disjoint copies
+  of ℝ) with the product topology t. Then X is infinite, Hausdorff, non-compact, disconnected
+  (hence not connected and locally connected), and admits the continuous lexicographic-minimum weak
+  selection. For every continuous weak selection f on X, the strict selection relation
+  {(p, q) | p ≠ q ∧ f(p, q) = p} is open in X × X (giving t ≤ τ_f), and connectedness of
+  {(r, s) ∈ ℝ² | r < s} and ℝ² forces f to agree with min or max on each copy {b} × ℝ and to have
+  a constant winner between {false} × ℝ and {true} × ℝ, so every basic open {b} × (u, v) is the
+  intersection of two subbasic τ_f-open rays (giving τ_f ≤ t and hence τ_f = t). Not claimed as
+  new; may be folklore.
