@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2212.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/307
 notes: 'Yes, in ZFC: a compact Hausdorff space cleavable over a Hausdorff space of covering dimension
   at most n has covering dimension at most n. Given a finite open cover, Urysohn functions give a map
   p of X into a finite power of the real line through which the cover factors. A Bernstein-type set S

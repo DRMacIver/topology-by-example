@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3467.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/307
 notes: 'No: for every family A of size ℵ₁, the square of the one-point compactification X of Ψ(A) is an
   LΣ(≤ 3)-space, so it is never an LΣ(4)-space. This is a corollary of the lemma `TbeOp3468.psi_square_degree_three`
   proved for TBE-OP-3468 (exact degree three). That lemma was written by an AI model (OpenAI''s Codex,

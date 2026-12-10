@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4512.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/307
 notes: 'Yes: on every metrizable space, for every family of open covers, TWO has a winning strategy in
   the game of length ω₁ in which TWO answers each cover by a pairwise disjoint open refinement and wins
   if the answers together cover the space. For each n fix a locally finite family of bump functions subordinate
