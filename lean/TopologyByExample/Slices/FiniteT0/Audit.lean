@@ -12,6 +12,7 @@ public import TopologyByExample.Slices.FiniteT0.Exclusion
 public import TopologyByExample.Slices.FiniteT0.Components
 public import TopologyByExample.Slices.FiniteT0.DimensionRules
 public import TopologyByExample.Slices.FiniteT0.Homology
+public import TopologyByExample.Slices.FiniteT0.Symmetry
 public import TopologyByExample.Slices.FiniteT0.VanKampenCover
 public import TopologyByExample.Slices.FiniteT0.Aspherical.BouquetHomology
 public import TopologyByExample.Slices.FiniteT0.Aspherical.TorusComparison
@@ -60,7 +61,7 @@ private theorem pathConnected (X : Type u) [TopologicalSpace X] [Finite X] [T0Sp
   let : Nonempty X := hne
   exact PathPreconnectedSpace.pathConnectedSpace
 
-/-- The first-homology and connected H-space rules with complete formal proofs. -/
+/-- The first-homology, connected H-space and symmetry rules with complete formal proofs. -/
 def unconditionalRules : List (ExclusionRule.{u} True) :=
   [⟨"Abelian fundamental groups inherit torsion-freeness from integral homology",
       [(.abelianFundamentalGroup, true), (.torsionFreeHomology, true)],
@@ -109,7 +110,17 @@ def unconditionalRules : List (ExclusionRule.{u} True) :=
         let : PreconnectedSpace X := h (.connected, true) (by simp)
         let : ContractibleSpace X := FiniteT0.contractibleSpace_of_admitsHSpaceStructure
           (h (.hSpace, true) (by simp))
-        exact CWComplexes.contractible_acyclic⟩]
+        exact CWComplexes.contractible_acyclic⟩,
+    ⟨"Completely normal semiregular spaces with abelian homeomorphism groups and a \
+      fixed-point-free homeomorphism are discrete",
+      [(.completelyNormal, true), (.semiregular, true), (.abelianHomeomorphismGroup, true),
+        (.homeomorphismFixedPointProperty, false)],
+      (.discrete, true), fun X _ _ _ _ h ↦ by
+        let : CompletelyNormalSpace X := h (.completelyNormal, true) (by simp)
+        let : SemiregularSpace X := h (.semiregular, true) (by simp)
+        let : AbelianHomeomorphismGroup X := h (.abelianHomeomorphismGroup, true) (by simp)
+        exact discreteTopology_of_not_homeomorphismFixedPointProperty X
+          (h (.homeomorphismFixedPointProperty, false) (by simp))⟩]
 
 /-- The covering-dimension rules with the double-overlap comparison discharged. -/
 def provedDimensionRules : List (ExclusionRule.{u} True) :=

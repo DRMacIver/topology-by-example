@@ -14,11 +14,14 @@ consistency with the resulting SAT theory.
 | Plus the proved double-overlap cover theorem | 1,782 | 2,201 |
 | Plus the aspherical free-group homology comparison | 1,870 | 2,113 |
 | Plus the aspherical abelian Euler comparison | 1,890 | 2,093 |
+| Plus the fixed-point-free symmetry rule | 1,891 | 2,092 |
 
-The default run uses all fifteen unconditional rules and leaves 2,093 unwitnessed
-candidates. Evaluating the rule predicates directly in Lean agrees with SAT
-enumeration, keeps all 228 witnesses, and reproduces the exact set of rows from
-the earlier mathematical audit.
+The default run uses all sixteen unconditional rules and leaves 2,092
+unwitnessed candidates, still consistent with all 228 witnesses. For the
+fifteen earlier rules, evaluating the rule predicates directly in Lean agreed
+with SAT enumeration, kept all 228 witnesses, and reproduced the exact set of
+rows from the earlier mathematical audit. That Lean replay has not been
+repeated with the symmetry rule.
 
 ## Lean modules
 
@@ -40,6 +43,26 @@ the earlier mathematical audit.
   labels on the components of pairwise intersections. Its monodromy
   gives the comparison with the free groupoid of the overlap graph.
   [Brown and Razak Salleh, §2](https://groupoids.org.uk/pdffiles/brown-razak.pdf)
+- `Symmetry` proves that a completely normal, semiregular finite T₀ space
+  with an abelian homeomorphism group and a fixed-point-free
+  homeomorphism is discrete
+  (`discreteTopology_of_not_homeomorphismFixedPointProperty`). In the
+  specialization order, complete normality makes every principal lower
+  set a chain. In a non-discrete space, take a point `p` that is maximal
+  among the non-maximal points. Semiregularity gives two maximal points
+  `c ≠ d` above `p`, and every point strictly below either of them lies
+  below `p`, so the transposition of `c` and `d` is a homeomorphism. A
+  fixed-point-free homeomorphism commuting with it sends `c` to `d`, so it
+  sends `p` strictly below `d`, hence below `p`. An order automorphism of
+  a finite poset that moves a point downwards fixes it, a contradiction.
+  The rule removes one candidate row. It is the only remaining row
+  matching any of the three projected 23-property gaps that the
+  construction audit left without witnesses: abelian homeomorphism group,
+  completely normal, semiregular and no homeomorphism fixed point, together
+  with one of not extremally disconnected, not discrete, or not uniquely
+  homogeneous. A brute-force check over all posets with at most nine
+  points found only the empty space and the two-point discrete space with
+  the four premises.
 - `AsphericalFree` derives the torsion and Euler exclusions from the
   graph homology comparison. `Exclusion` proves the Boolean rejection
   criterion sound. `Audit` combines and exports the rules.
