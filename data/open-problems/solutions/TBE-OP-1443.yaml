@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1443.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/351
 notes: 'No: C_k(Q), the space of continuous real functions on the rationals with the compact-open topology,
   is not stratifiable. This is the case X = Q of the theorem of P. J. Nyikos, Non-stratifiability of C_k(X)
   for a class of separable metrizable X, Topology Appl. 154 (2007) 1489-1492 (C_k(X) is not stratifiable
