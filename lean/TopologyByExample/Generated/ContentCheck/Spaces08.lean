@@ -168,6 +168,7 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SpaceProperties.CofinitePowerCoherent
 public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
@@ -435,6 +436,9 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
     inferInstance
 -- countable-power-cofinite-naturals
 noncomputable example : TopologicalSpace (ℕ → CofiniteTopology ℕ) := inferInstance
+-- countable-power-cofinite-naturals: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace (ℕ → CofiniteTopology ℕ)) :=
+    TopologyByExample.SpaceProperties.CofinitePowerCoherent.not_biconnectedSpace
 -- countable-power-cofinite-naturals: coherent = false
 example : ¬(TopologyByExample.CoherentSpace (ℕ → CofiniteTopology ℕ)) :=
     TopologyByExample.OpenProblemSpaceProperties.countablePower_cofiniteNat_not_coherent

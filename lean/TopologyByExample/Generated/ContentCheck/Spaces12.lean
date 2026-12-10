@@ -174,6 +174,7 @@ public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
+public import TopologyByExample.Theorems.SpaceProperties.SorgenfreyPowerBaire
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
@@ -529,6 +530,9 @@ example : Nonempty TopologyByExample.CountableComplementExtension :=
     inferInstance
 -- countable-power-sorgenfrey-line
 noncomputable example : TopologicalSpace (ℕ → TopologyByExample.SorgenfreyLine) := inferInstance
+-- countable-power-sorgenfrey-line: baire = true
+example : BaireSpace (ℕ → TopologyByExample.SorgenfreyLine) :=
+    TopologyByExample.SpaceProperties.SorgenfreyPowerBaire.baireSpace
 -- countable-power-sorgenfrey-line: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace (ℕ → TopologyByExample.SorgenfreyLine)) :=
     TopologyByExample.OpenProblemSpaceProperties.countablePower_sorgenfreyLine_not_countablyParacompact

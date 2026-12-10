@@ -207,6 +207,41 @@ theorem kuleszaSpace_not_linearlyOrderable :
   exact Kulesza.not_clopenSeparated
     (@Kulesza.clopenSeparated_of_orderTopology KuleszaSpace _ o ho Kulesza.zeroDimensionalSpace)
 
+/-- Kulesza's space is not weakly locally compact: every basic neighbourhood of the constant-`⊥`
+sequence leaves cofinitely many coordinates free to take all successor ordinals in `ω₁`, which is
+unbounded and hence cannot lie inside a compact subset. -/
+theorem kuleszaSpace_not_weaklyLocallyCompact : ¬ WeaklyLocallyCompactSpace KuleszaSpace := by
+  intro hwlc
+  let z0 : KuleszaSpace := ⟨fun _ ↦ ⊥, by
+    refine ⟨Order.not_isSuccLimit_bot, fun k hk ↦ (Order.not_isSuccLimit_bot hk).elim⟩⟩
+  obtain ⟨K, hKc, hKmem⟩ := hwlc.exists_compact_mem_nhds z0
+  obtain ⟨V, hVK, hVo, hz0V⟩ := mem_nhds_iff.mp hKmem
+  obtain ⟨W, hWo, rfl⟩ := isOpen_induced_iff.mp hVo
+  obtain ⟨I, u, hu, huW⟩ := isOpen_pi_iff.mp hWo z0.val hz0V
+  let m : ℕ := I.sup id + 1
+  have hm_notMem : m ∉ I :=
+    fun hm ↦ Nat.not_lt_of_ge (Finset.le_sup (f := id) hm) (Nat.lt_succ_self _)
+  have himg : IsCompact ((fun w : KuleszaSpace ↦ w.val m) '' K) :=
+    hKc.image (Kulesza.continuous_coord m)
+  obtain ⟨s, hs⟩ := himg.elim_finite_subcover (fun γ : OmegaOne ↦ Set.Iio γ)
+    (fun _ ↦ isOpen_Iio) (fun α _ ↦ mem_iUnion.mpr ⟨Order.succ α, Order.lt_succ α⟩)
+  let bound : OmegaOne := s.sup id
+  let a : ℕ → OmegaOne := fun i ↦ if i = m then Order.succ bound else ⊥
+  have ha_mem : a ∈ Kulesza.kSet := by
+    refine ⟨by simp [a, m],
+      fun k hk ↦ by
+        dsimp [a] at hk
+        split_ifs at hk
+        · exact (Order.not_isSuccLimit_succ _ hk).elim
+        · exact (Order.not_isSuccLimit_bot hk).elim⟩
+  have haW : a ∈ W := huW fun i hi ↦ by
+    have hne : i ≠ m := fun heq ↦ hm_notMem (heq ▸ hi)
+    simpa [a, hne] using (hu i hi).2
+  have hbound_mem : Order.succ bound ∈ (fun w : KuleszaSpace ↦ w.val m) '' K :=
+    ⟨⟨a, ha_mem⟩, hVK haW, by simp [a]⟩
+  obtain ⟨γ, hγs, hlt⟩ := mem_iUnion₂.mp (hs hbound_mem)
+  exact not_lt_of_ge (le_trans (Finset.le_sup (f := id) hγs) (Order.le_succ bound)) hlt
+
 /-! ### 7. Deleted rational Bernstein–Niemytzki corkscrew (TBE-OP-4861, TBE-OP-4868) -/
 
 /-- The deleted rational Bernstein–Niemytzki corkscrew. -/
@@ -232,6 +267,16 @@ abbrev SeqCompactNonUrysohnHausdorff : Type := T2NotUrysohnSeqCompact.Pt
 theorem seqCompactNonUrysohnHausdorff_not_urysohn :
     ¬ T25Space SeqCompactNonUrysohnHausdorff :=
   T2NotUrysohnSeqCompact.not_t25Space
+
+/-- `SeqCompactNonUrysohnHausdorff` is a Baire space. -/
+theorem seqCompactNonUrysohnHausdorff_baire :
+    BaireSpace SeqCompactNonUrysohnHausdorff :=
+  T2NotUrysohnSeqCompact.baireSpace
+
+/-- `SeqCompactTychonoffCorkscrew` is not first countable. -/
+theorem seqCompactTychonoffCorkscrew_not_firstCountable :
+    ¬ FirstCountableTopology SeqCompactTychonoffCorkscrew :=
+  RegularNotCompletelyRegular.SquareCorkscrew.not_firstCountableTopology
 
 /-! ### 9. KC property of Van Douwen's space (TBE-OP-4893) -/
 
@@ -287,6 +332,28 @@ theorem wellFilteredSpace : WellFilteredSpace UncountableJohnstoneDcpo := by
 theorem not_soberSpace : ¬ SoberSpace UncountableJohnstoneDcpo := fun h ↦
   TbeOp0427.UncountableJohnstone.not_isSoberSpace
     (ScottBool.isSoberSpace_iff_soberSpace.2 ((Homeomorph.soberSpace_iff homeomorphVal).1 h))
+
+/-- `UncountableJohnstoneDcpo` is uncountable. -/
+theorem not_countable : ¬ Countable UncountableJohnstoneDcpo := fun h ↦ by
+  let _ : Countable UncountableJohnstoneDcpo := h
+  exact TbeOp0427.UncountableJohnstone.not_countable homeomorphVal.symm.injective.countable
+
+/-- `UncountableJohnstoneDcpo` is not compact. -/
+theorem not_compactSpace : ¬ CompactSpace UncountableJohnstoneDcpo := fun h ↦ by
+  let _ : CompactSpace UncountableJohnstoneDcpo := h
+  apply TbeOp0427.UncountableJohnstone.not_compactSpace
+  rw [← isCompact_univ_iff, ← homeomorphVal.range_coe]
+  exact isCompact_range homeomorphVal.continuous
+
+/-- `UncountableJohnstoneDcpo` is not coherent. -/
+theorem not_coherentSpace : ¬ CoherentSpace UncountableJohnstoneDcpo := fun h ↦
+  TbeOp0427.UncountableJohnstone.not_coherentSpace
+    ((Homeomorph.coherentSpace_iff homeomorphVal).1 h)
+
+/-- `UncountableJohnstoneDcpo` is a Baire space. -/
+theorem baireSpace : BaireSpace UncountableJohnstoneDcpo :=
+  have := TbeOp0427.UncountableJohnstone.baireSpace
+  homeomorphVal.isOpenEmbedding.baireSpace
 
 instance : Nonempty UncountableJohnstoneDcpo :=
   ⟨⟨.top ⊥⟩⟩

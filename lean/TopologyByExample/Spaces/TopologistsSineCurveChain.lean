@@ -364,4 +364,14 @@ public theorem fixedPoint : FixedPointProperty Space := by
 /-- The chain of sine curves is separable. -/
 public theorem separableSpace : SeparableSpace Space := inferInstance
 
+/-- The chain of sine curves is not path-connected, because its zeroth coordinate projects onto
+the closed topologist's sine curve. -/
+public theorem not_pathPreconnectedSpace : ¬ PathPreconnectedSpace Space := by
+  intro h
+  obtain ⟨γ⟩ := h.joined (block 0 tip) (block 0 foot)
+  have hjb : Joined tip foot :=
+    ⟨(γ.map (continuous_coord 0)).cast (by simp [coord, block, insertAt])
+      (by simp [coord, block, insertAt])⟩
+  exact (not_joined_tip_iff foot).mpr (by simp [foot, ClosedTopologistsSineCurve.origin]) hjb.symm
+
 end TopologyByExample.Spaces.TopologistsSineCurveChain

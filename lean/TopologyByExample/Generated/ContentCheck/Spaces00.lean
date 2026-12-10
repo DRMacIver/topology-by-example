@@ -932,6 +932,9 @@ example : ¬(∃ o : LinearOrder TopologyByExample.OpenProblemFrontierSpaces.Kul
 -- kulesza-space: metrizable = true
 example : TopologicalSpace.MetrizableSpace TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace :=
     TopologyByExample.OpenProblemFrontierSpaces.kuleszaSpace_metrizable
+-- kulesza-space: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace) :=
+    TopologyByExample.OpenProblemFrontierSpaces.kuleszaSpace_not_weaklyLocallyCompact
 -- kulesza-space: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace :=
     TopologyByExample.OpenProblemFrontierSpaces.kuleszaSpace_zeroDimensional

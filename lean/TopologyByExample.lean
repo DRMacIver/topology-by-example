@@ -1292,6 +1292,7 @@ public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.SpaceProperties.OpcSumNatHomeo
 public import TopologyByExample.Theorems.SpaceProperties.OpenLongRayHomeo
 public import TopologyByExample.Theorems.SpaceProperties.PseudoArcPowerDim
+public import TopologyByExample.Theorems.SpaceProperties.SorgenfreyPowerBaire
 public import TopologyByExample.Theorems.SpecialPoints
 public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.SpecializingArcEndpoints

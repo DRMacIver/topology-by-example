@@ -6,6 +6,7 @@ Authors: David R. MacIver, Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.CofiniteTopology
 
 /-!
@@ -104,5 +105,84 @@ theorem not_coherentSpace : ¬ CoherentSpace (ℕ → CofiniteTopology ℕ) := b
     (isSaturated_of_t1 _) (tendsto_s 1).isCompact_insert_range (isSaturated_of_t1 _)
   rw [hinter] at hcomp
   exact not_isCompact_range_s hcomp
+
+private theorem isPreconnected_of_inter_nonempty {X : Type*} [TopologicalSpace X] {s : Set X}
+    (h : ∀ U V : Set X, IsOpen U → IsOpen V → (s ∩ U).Nonempty → (s ∩ V).Nonempty →
+      (s ∩ (U ∩ V)).Nonempty) : IsPreconnected s := by
+  intro U V hU hV hsub hsU hsV
+  exact h U V hU hV hsU hsV
+
+/-- The countable power `(CofiniteTopology ℕ)^ℕ` is not biconnected, because the fibers
+`{f | f 0 = 0}` and `{f | f 0 ≠ 0}` form a partition into two nontrivial connected sets. -/
+public theorem not_biconnectedSpace : ¬ BiconnectedSpace (ℕ → _root_.CofiniteTopology ℕ) := by
+  intro hb
+  let z0 : _root_.CofiniteTopology ℕ := _root_.CofiniteTopology.of 0
+  let z1 : _root_.CofiniteTopology ℕ := _root_.CofiniteTopology.of 1
+  let s : Set (ℕ → _root_.CofiniteTopology ℕ) := {f | f 0 = z0}
+  let t : Set (ℕ → _root_.CofiniteTopology ℕ) := {f | f 0 ≠ z0}
+  have hne_cof (A B : Set (_root_.CofiniteTopology ℕ)) (hA : IsOpen A) (hB : IsOpen B)
+      (hAne : A.Nonempty) (hBne : B.Nonempty) : (A ∩ B ∩ {z0}ᶜ).Nonempty := by
+    have hAc : Aᶜ.Finite := (_root_.CofiniteTopology.isOpen_iff.mp hA) hAne
+    have hBc : Bᶜ.Finite := (_root_.CofiniteTopology.isOpen_iff.mp hB) hBne
+    have hfin : (Aᶜ ∪ Bᶜ ∪ {z0}).Finite := (hAc.union hBc).union (Set.finite_singleton z0)
+    have hinf : (univ : Set (_root_.CofiniteTopology ℕ)).Infinite := Set.infinite_univ
+    obtain ⟨x, -, hx⟩ := (hinf.sdiff hfin).nonempty
+    simp only [mem_union, mem_compl_iff, mem_singleton_iff, not_or, not_not] at hx
+    exact ⟨x, ⟨hx.1.1, hx.1.2⟩, hx.2⟩
+  have hs_conn : IsPreconnected s := isPreconnected_of_inter_nonempty fun U V hU hV
+      ⟨f, hfs, hfU⟩ ⟨g, hgs, hgV⟩ ↦ by
+    rw [isOpen_pi_iff] at hU hV
+    obtain ⟨I, u, hu, huU⟩ := hU f hfU
+    obtain ⟨J, v, hv, hvV⟩ := hV g hgV
+    classical
+    have hex (i : ℕ) : ∃ x : _root_.CofiniteTopology ℕ,
+        (i = 0 → x = z0) ∧ (i ∈ I → x ∈ u i) ∧ (i ∈ J → x ∈ v i) := by
+      by_cases hi0 : i = 0
+      · subst hi0
+        exact ⟨z0, fun _ ↦ rfl, fun hI ↦ hfs ▸ (hu 0 hI).2, fun hJ ↦ hgs ▸ (hv 0 hJ).2⟩
+      · by_cases hI : i ∈ I <;> by_cases hJ : i ∈ J
+        · obtain ⟨x, ⟨hx1, hx2⟩, -⟩ :=
+            hne_cof (u i) (v i) (hu i hI).1 (hv i hJ).1 ⟨f i, (hu i hI).2⟩ ⟨g i, (hv i hJ).2⟩
+          exact ⟨x, fun h ↦ absurd h hi0, fun _ ↦ hx1, fun _ ↦ hx2⟩
+        · exact ⟨f i, fun h ↦ absurd h hi0, fun _ ↦ (hu i hI).2, fun h ↦ absurd h hJ⟩
+        · exact ⟨g i, fun h ↦ absurd h hi0, fun h ↦ absurd h hI, fun _ ↦ (hv i hJ).2⟩
+        · exact ⟨z0, fun _ ↦ rfl, fun h ↦ absurd h hI, fun h ↦ absurd h hJ⟩
+    choose h hh0 hhI hhJ using hex
+    exact ⟨h, hh0 0 rfl, huU fun i hi ↦ hhI i hi, hvV fun i hi ↦ hhJ i hi⟩
+  have ht_conn : IsPreconnected t := isPreconnected_of_inter_nonempty fun U V hU hV
+      ⟨f, hft, hfU⟩ ⟨g, hgt, hgV⟩ ↦ by
+    rw [isOpen_pi_iff] at hU hV
+    obtain ⟨I, u, hu, huU⟩ := hU f hfU
+    obtain ⟨J, v, hv, hvV⟩ := hV g hgV
+    classical
+    have hex (i : ℕ) : ∃ x : _root_.CofiniteTopology ℕ,
+        (i = 0 → x ≠ z0) ∧ (i ∈ I → x ∈ u i) ∧ (i ∈ J → x ∈ v i) := by
+      by_cases hI : i ∈ I <;> by_cases hJ : i ∈ J
+      · obtain ⟨x, ⟨hx1, hx2⟩, hxne⟩ :=
+          hne_cof (u i) (v i) (hu i hI).1 (hv i hJ).1 ⟨f i, (hu i hI).2⟩ ⟨g i, (hv i hJ).2⟩
+        exact ⟨x, fun _ ↦ hxne, fun _ ↦ hx1, fun _ ↦ hx2⟩
+      · obtain ⟨x, ⟨hx1, -⟩, hxne⟩ :=
+          hne_cof (u i) univ (hu i hI).1 isOpen_univ ⟨f i, (hu i hI).2⟩ ⟨z0, trivial⟩
+        exact ⟨x, fun _ ↦ hxne, fun _ ↦ hx1, fun h ↦ absurd h hJ⟩
+      · obtain ⟨x, ⟨-, hx2⟩, hxne⟩ :=
+          hne_cof univ (v i) isOpen_univ (hv i hJ).1 ⟨z0, trivial⟩ ⟨g i, (hv i hJ).2⟩
+        exact ⟨x, fun _ ↦ hxne, fun h ↦ absurd h hI, fun _ ↦ hx2⟩
+      · exact ⟨z1, fun _ h ↦ Nat.one_ne_zero (_root_.CofiniteTopology.of.injective h),
+          fun h ↦ absurd h hI, fun h ↦ absurd h hJ⟩
+    choose h hh0 hhI hhJ using hex
+    exact ⟨h, hh0 0 rfl, huU fun i hi ↦ hhI i hi, hvV fun i hi ↦ hhJ i hi⟩
+  have hdisj : Disjoint s t := Set.disjoint_left.mpr fun _ hs ht ↦ ht hs
+  have hunion : s ∪ t = univ := eq_univ_of_forall fun f ↦ em (f 0 = z0)
+  have hpart := hb.partition_subsingleton s t hs_conn ht_conn hdisj hunion
+  rcases hpart with hs_sub | ht_sub
+  · have heq := hs_sub (show (fun _ ↦ z0) ∈ s from rfl)
+      (show (fun n ↦ if n = 0 then z0 else z1) ∈ s from rfl)
+    have h1 := congrFun heq 1
+    exact Nat.zero_ne_one (_root_.CofiniteTopology.of.injective h1)
+  · have hne10 : z1 ≠ z0 := fun h ↦ Nat.one_ne_zero (_root_.CofiniteTopology.of.injective h)
+    have heq := ht_sub (show (fun _ ↦ z1) ∈ t from hne10)
+      (show (fun n ↦ if n = 0 then z1 else z0) ∈ t from hne10)
+    have h1 := congrFun heq 1
+    exact hne10 h1
 
 end TopologyByExample.SpaceProperties.CofinitePowerCoherent

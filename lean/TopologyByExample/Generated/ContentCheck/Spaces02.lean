@@ -648,6 +648,9 @@ example : LocallyConnectedSpace TopologyByExample.Spaces.CountableMetricHedgehog
 -- countable-metric-hedgehog: separable = true
 example : TopologicalSpace.SeparableSpace TopologyByExample.Spaces.CountableMetricHedgehog.Hedgehog :=
     TopologyByExample.Spaces.CountableMetricHedgehog.separable
+-- countable-metric-hedgehog: sigma-compact = true
+example : SigmaCompactSpace TopologyByExample.Spaces.CountableMetricHedgehog.Hedgehog :=
+    TopologyByExample.Spaces.CountableMetricHedgehog.sigmaCompactSpace
 -- deleted-integer
 noncomputable example : TopologicalSpace TopologyByExample.DeletedIntegerContinuum.Space := inferInstance
 -- Result deleted-integer/deleted-integer-presentation: The deleted integer presentation
@@ -695,6 +698,15 @@ noncomputable example : TopologicalSpace (ℕ × OnePoint ℕ) := inferInstance
 -- discrete-naturals-times-opc-discrete-naturals: compact-open-homeo-group = false
 example : ¬(TopologyByExample.CompactOpenHomeoGroup (ℕ × OnePoint ℕ)) :=
     TopologyByExample.OpenProblemSpaceProperties.nat_prod_onePointNat_not_compactOpenHomeoGroup
+-- discrete-naturals-times-opc-discrete-naturals: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace (ℕ × OnePoint ℕ) :=
+    TopologyByExample.SpaceProperties.NatProdOpcHomeo.finitelyManyOrbitsSpace
+-- discrete-naturals-times-opc-discrete-naturals: open-orbits = false
+example : ¬(TopologyByExample.OpenOrbitsSpace (ℕ × OnePoint ℕ)) :=
+    TopologyByExample.SpaceProperties.NatProdOpcHomeo.not_openOrbitsSpace
+-- discrete-naturals-times-opc-discrete-naturals: strongly-locally-homogeneous = false
+example : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (ℕ × OnePoint ℕ)) :=
+    TopologyByExample.SpaceProperties.NatProdOpcHomeo.not_stronglyLocallyHomogeneousSpace
 -- discrete-ordinal-limit-successors
 noncomputable example : TopologicalSpace TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := inferInstance
 -- member discrete-ordinal-limit-successors of discrete-spaces: hypothesis uncountable; witness X := TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace

@@ -419,6 +419,34 @@ theorem ideal_values_eq {M : Type*} [MetricSpace M] {f : Corkscrew → M} (hf : 
   exact (tendsto_nhds_unique hneg tendsto_const_nhds).trans
     (tendsto_nhds_unique tendsto_const_nhds hpos)
 
+/-- The ordinal-square corkscrew is not first countable, because the top point of column `⊥`
+in chart `0` has uncountable character. -/
+theorem not_firstCountableTopology : ¬ FirstCountableTopology Corkscrew := by
+  intro hfc
+  let p : Corkscrew := gluing.chart 0 (top ⊥)
+  have hcb : (𝓝 p).IsCountablyGenerated := hfc.nhds_generated_countable p
+  obtain ⟨U, hU⟩ := Filter.exists_antitone_basis (𝓝 p)
+  have hcol_cont : Continuous (gluing.chart 0 ∘ col ⊥) :=
+    (gluing.continuous_chart 0).comp (Continuous.subtype_mk
+      (continuous_const.prodMk continuous_id) _)
+  have hmem (n : ℕ) : (gluing.chart 0 ∘ col ⊥) ⁻¹' U n ∈ 𝓝 (∞ : OnePoint OmegaOne) :=
+    hcol_cont.continuousAt (x := ∞) (hU.mem n)
+  choose β hβ using fun n ↦ TychonoffPlank.exists_forall_lt_mem_of_mem_nhds_infty (hmem n)
+  obtain ⟨γ, hγ⟩ := OmegaOne.bddAbove_of_countable (countable_range β)
+  let δ : OmegaOne := Order.succ γ
+  have hne : gluing.chart 0 (pt ⊥ δ) ≠ p := by
+    intro heq
+    have hpt_val : (pt ⊥ δ).val.2 = (δ : OnePoint OmegaOne) := rfl
+    have htop_val : (top ⊥).val.2 = ∞ := rfl
+    simp only [p, TopologyByExample.DoubleJones.Data.chart, TopologyByExample.DoubleJones.Data.slot,
+      gluing, mem_ofPred_eq, hpt_val, htop_val, coe_ne_infty, ↓reduceIte,
+      TopologyByExample.DoubleJones.Space.point.injEq] at heq
+    exact OnePoint.coe_ne_infty δ (congrArg (fun x : Plank ↦ x.val.2) heq.2)
+  have hcompl : ({gluing.chart 0 (pt ⊥ δ)}ᶜ : Set Corkscrew) ∈ 𝓝 p :=
+    isClosed_singleton.isOpen_compl.mem_nhds hne.symm
+  obtain ⟨n, hn⟩ := hU.mem_iff.mp hcompl
+  exact hn (hβ n δ (lt_of_le_of_lt (hγ ⟨n, rfl⟩) (Order.lt_succ γ))) rfl
+
 /-- The corkscrew is regular. -/
 theorem regularSpace : RegularSpace Corkscrew := inferInstance
 

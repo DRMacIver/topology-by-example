@@ -1117,6 +1117,9 @@ noncomputable example : TopologicalSpace TopologyByExample.Spaces.RigidNowhereLo
 -- rigid-nowhere-locally-compact-polish: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.Space :=
     TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.isCompletelyMetrizableSpace
+-- rigid-nowhere-locally-compact-polish: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.Space) :=
+    TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.not_preconnectedSpace
 -- rigid-nowhere-locally-compact-polish: discrete = false
 example : ¬(DiscreteTopology TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.Space) :=
     TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.not_discreteTopology
@@ -1309,6 +1312,18 @@ example : Nontrivial (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.om
     by have : Nonempty (Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) := ⟨⟨0, Ordinal.omega0_pos.trans TopologyByExample.OrdinalSpace.omega0_lt_omega0_add_one⟩⟩; infer_instance
 -- uncountable-johnstone-dcpo
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo := inferInstance
+-- uncountable-johnstone-dcpo: baire = true
+example : BaireSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo :=
+    TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo.baireSpace
+-- uncountable-johnstone-dcpo: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo) :=
+    TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo.not_coherentSpace
+-- uncountable-johnstone-dcpo: compact = false
+example : ¬(CompactSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo) :=
+    TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo.not_compactSpace
+-- uncountable-johnstone-dcpo: countable = false
+example : ¬(Countable TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo) :=
+    TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo.not_countable
 -- uncountable-johnstone-dcpo: scott = true
 example : TopologyByExample.ScottTopologySpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo :=
     TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo.scottTopologySpace

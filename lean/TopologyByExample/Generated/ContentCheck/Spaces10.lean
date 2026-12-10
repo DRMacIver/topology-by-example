@@ -1632,6 +1632,9 @@ example : Nonempty TopologyByExample.RefinedErdosInfinity :=
     inferInstance
 -- seq-compact-non-urysohn-hausdorff
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff := inferInstance
+-- seq-compact-non-urysohn-hausdorff: baire = true
+example : BaireSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff :=
+    TopologyByExample.OpenProblemFrontierSpaces.seqCompactNonUrysohnHausdorff_baire
 -- seq-compact-non-urysohn-hausdorff: sequentially-compact = true
 example : SeqCompactSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff :=
     inferInstance

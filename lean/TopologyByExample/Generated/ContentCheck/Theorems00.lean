@@ -2037,6 +2037,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyLocallyHomo
 -- small-cardinal-selection: Selection bounds for small spaces
 noncomputable example := @TopologyByExample.SelectionPrinciples.small_selection_bounds
 assert_standard_axioms TopologyByExample.SelectionPrinciples.small_selection_bounds
+-- smyth-powerdomain-coherent: The Smyth powerdomain of a Hausdorff space is coherent
+example (X : Type u) [TopologicalSpace X] :
+    ((T2Space X) → (TopologyByExample.CoherentSpace (TopologyByExample.SmythPowerdomain X))) :=
+    TopologyByExample.SmythPowerdomain.coherentSpace_of_t2
 -- sober-core-compact-implies-locally-compact: Sober core-compact spaces are locally compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] [TopologyByExample.CoreCompactSpace X] :
     LocallyCompactSpace X :=
