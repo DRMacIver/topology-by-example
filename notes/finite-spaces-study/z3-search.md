@@ -237,6 +237,45 @@ were re-evaluated from their cover relations and await Lean certificates.
 The consolidated report is
 `work/finite-poset-study/projected-z3-coverage-after-fixed-point.json`.
 
+## Symmetry in the point labels
+
+The Z3 encoding already labels the points in a linear extension.
+It allocates a strict-order variable for each pair `i < j` and allows
+comparability only from the earlier label to the later label. A poset can
+still occur under several labelings that order its incomparable points
+differently.
+
+One stronger ordering sorts by the number of strict predecessors. This
+preserves a linear extension because if `x < y` in the poset, every
+strict predecessor of `x` and `x` itself are strict predecessors of
+`y`. Ties can be sorted by decreasing number of strict successors.
+For one of the 14-point witnesses, these constraints reduced the number
+of linear extensions from 59,819,760 to 28,800, and the second sorting
+key reduced it to 576.
+
+The number of extensions does not predict time to the first witness.
+The table records witnesses in 16 matched assignment-size trials per
+strategy and ordering, with five seconds and 350 models per trial.
+These were unseeded trials. A fixed seed placement can constrain which
+linear extensions are available.
+
+| Label ordering | General SMT | Explicit bit-blasting |
+|---|---:|---:|
+| Linear extension | 6 | 2 |
+| Predecessor count | 2 | 3 |
+| Predecessor count with successor tie-break | 1 | 2 |
+| Minimal points first, nonminimal maximal points last | 4 | 1 |
+
+The linear-extension runs found seven distinct targets across the two
+strategies. Every witness from a stronger ordering hit one of those
+same targets. Packing the minimal and maximal points at the ends
+contributed two complete projections beyond the longer fixed-point
+sweeps, including the projections found by the count-based orderings.
+The updated frontier has 199 witnessed
+projections out of 231 and 20 minimal gaps. The production search
+retains the linear-extension constraints. The new frontier is in
+`work/finite-poset-study/projected-z3-coverage-after-symmetry.json`.
+
 ---
 
 This note was written by Codex (OpenAI's AI model) working under the direction
