@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4910
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4910.disproved
+notes: 'No, for the question as stated over all topological spaces: let K be the one-point compactification
+  of an uncountable discrete space and X the cube K³ with the point (∞, ∞, ∞) removed. X has a base of
+  clopen sets, but the cover of X by the three sets {p : p_i ≠ ∞} has no open shrinking of order at most
+  two, because a neighbourhood of an axis point omits only finitely many values in each other coordinate
+  and an uncountable index set leaves room for a point lying in all three members. X is not normal (it
+  contains a closed copy of K² with its corner removed), and the covering dimension used is the finite-open-cover
+  one for arbitrary spaces; the question restricted to normal or metrizable spaces is not addressed. The
+  answer is elementary for the question as stated. The construction and the Lean proof were written by
+  an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. No published
+  source recording this answer was found (no literature search beyond the catalogue''s references was
+  made); the argument may well be known or folklore. Not checked by a human. Not claimed as new.'
