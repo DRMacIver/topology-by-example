@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3307.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/308
 notes: 'Yes: a distal group H of homeomorphisms of a compact Hausdorff space X is left bounded in the
   topology of pointwise convergence; transitivity is not needed (Protasov''s Problem 5 in T. Banakh, M.
   Choban, I. Guran and I. Protasov, "Some open problems in topological algebra", arXiv:1202.1619, read;
