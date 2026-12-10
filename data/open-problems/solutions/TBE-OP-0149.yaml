@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0149.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/338
 notes: 'Yes, in ZFC: R. Hernández-Gutiérrez, M. Hrušák and J. van Mill, Countable dense homogeneity and
   λ-sets, Fund. Math. 226 (2014), 157-172 (arXiv:1809.06819, read in full), Theorems 5.5 and 5.7: the
   double arrow space A(Y) over an uncountable λ′-set Y in 2^ω, saturated under tail equivalence and missing
