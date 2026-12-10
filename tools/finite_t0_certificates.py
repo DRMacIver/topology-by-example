@@ -10,16 +10,20 @@ A poset on points 0..n-1 is given by `downs`: bit i of `downs[j]` is set iff i <
 state is a list of domains, one bit mask per point; a map f is *in* a state when bit f(x) of
 the domain of x is set for every x.
 
-One propagation sweep:
+One propagation sweep (in Lean each step is a few products of block matrices,
+`MapSearch.matMul`, over the whole state at once):
 
-1. for each edge (x, y) of the edge list (the covering pairs) with x <= y,
-   `D[y] &= upClosure(D[x])` and then `D[x] &= downClosure(D[y])` (in Lean the closures are
-   unions of blocks read a byte of the domain at a time from a table, `MapSearch.close`);
-2. in strict mode (order automorphisms), for each x, in decreasing order, whose domain is a
-   single point v, and each y != x: `D[y] &=` the up set of v if x <= y, the down set of v if
-   y <= x, the points incomparable with v if x and y are incomparable, and the complement of v.
+1. up step: for all comparable `x <= y`, `D[y] &= upClosure(D[x])`, with the closures of the
+   current state;
+2. down step, on the result: for all `x <= y`, `D[x] &= downClosure(D[y])`;
+3. in strict mode (order automorphisms), on the result: for each point y, remove from `D[y]`
+   the single points of the domains of the other points whose domain is a single point, and
+   the points comparable with the single point `v` of the domain of each point `x`
+   incomparable with `y`.
 
-Propagation repeats sweeps until nothing changes, or `FUEL` sweeps. The certificate is a list
+Propagation repeats sweeps until nothing changes, or `FUEL` sweeps; at a leaf the Lean checker
+stops as soon as the leaf's condition holds. The fixpoints are those of propagation along the
+covering pairs, so the certificates do not depend on these choices. The certificate is a list
 of tokens read in preorder: `0` (propagation has emptied a domain), `1 j` (every domain is
 the single point of the listed map number j, given as its list of images), `2 x v` (split:
 first the state with the domain of x cut down to {v}, then the state with v removed from it).
@@ -100,10 +104,8 @@ class Poset:
         return len(self.downs)
 
 
-def or_blocks(masks: Order, s: int, stats: Stats) -> int:
-    """The union of `masks[v]` over the bits `v` of `s` (Lean: `close`, one table lookup for
-    each byte of `s`)."""
-    stats.ops += 9 * ((s.bit_length() + 7) // 8) + 2
+def or_blocks(masks: Order, s: int) -> int:
+    """The union of `masks[v]` over the bits `v` of `s`."""
     out = 0
     while s:
         v = s.bit_length() - 1
@@ -119,42 +121,40 @@ def single(s: int) -> int | None:
     return None
 
 
+def narrow(p: Poset, d: list[int], closures: Order, pairs: Order) -> list[int]:
+    """`D[y] &= closures[D[x]]` for all `x` in `pairs[y]` (Lean: `upStep`, `downStep`)."""
+    close = [or_blocks(closures, s) for s in d]
+    return [d[y] & ~or_blocks([p.full ^ c for c in close], pairs[y]) for y in range(p.n)]
+
+
+def strict_step(p: Poset, d: list[int]) -> list[int]:
+    """Lean: `strictStep`."""
+    singles = [x for x in range(p.n) if single(d[x]) is not None]
+    new = []
+    for y in range(p.n):
+        incomparable = p.full ^ (p.downs[y] | p.ups[y])
+        rem = 0
+        for x in singles:
+            if x != y:
+                rem |= d[x]
+            if incomparable >> x & 1:
+                rem |= p.ups[single(d[x])] | p.downs[single(d[x])]
+        new.append(d[y] & ~rem)
+    return new
+
+
 def sweep(p: Poset, domains: list[int], strict: bool, stats: Stats) -> list[int]:
-    d = domains.copy()
-    for x, y in p.edges:
-        stats.ops += 3
-        if not p.downs[y] >> x & 1:
-            continue
-        stats.ops += 8
-        d[y] &= or_blocks(p.ups, d[x], stats)
-        d[x] &= or_blocks(p.downs, d[y], stats)
-    if strict:
-        for x in reversed(range(p.n)):
-            stats.ops += 4
-            v = single(d[x])
-            if v is None:
-                continue
-            stats.ops += 8 * p.n
-            up, down, s = p.ups[v], p.downs[v], d[x]
-            unrelated = p.full ^ (up | down)
-            for y in range(p.n):
-                if y == x:
-                    continue
-                mask = p.full ^ s
-                le = p.downs[y] >> x & 1
-                ge = p.downs[x] >> y & 1
-                if le:
-                    mask &= up
-                if ge:
-                    mask &= down
-                if not le and not ge:
-                    mask &= unrelated
-                d[y] &= mask
-    return d
+    stats.ops += (7 if strict else 4) * ((p.n + 3) // 4) * 4 * 6 + (8 * p.n if strict else 0)
+    d = narrow(p, narrow(p, domains, p.ups, p.downs), p.downs, p.ups)
+    return strict_step(p, d) if strict else d
 
 
-def propagate(p: Poset, domains: list[int], strict: bool, stats: Stats) -> list[int]:
+def propagate(p: Poset, domains: list[int], strict: bool, stats: Stats,
+              stop=lambda d: False) -> list[int]:
+    """Lean: `Problem.propagate`; `stop` is the leaf condition."""
     for _ in range(FUEL):
+        if stop(domains):
+            return domains
         stats.sweeps += 1
         new = sweep(p, domains, strict, stats)
         stats.ops += 1
@@ -274,20 +274,23 @@ def replay(p: Poset, domains: list[int], tokens: list[int], accepted: list[Order
         nonlocal pos
         if pos >= len(tokens):
             return False
-        d = propagate(p, d, strict, scratch)
         t = tokens[pos]
         pos += 1
         if t == 0:
-            return 0 in d
+            return 0 in propagate(p, d, strict, scratch, stop=lambda e: 0 in e)
         if t == 1:
             j = tokens[pos]
             pos += 1
-            return j < len(accepted) and all(d[i] == 1 << accepted[j][i] for i in range(p.n))
+            if j >= len(accepted):
+                return False
+            target = [1 << accepted[j][i] for i in range(p.n)]
+            return propagate(p, d, strict, scratch, stop=lambda e: e == target) == target
         if t == 2:
             x, v = tokens[pos], tokens[pos + 1]
             pos += 2
             if x >= p.n:
                 return False
+            d = propagate(p, d, strict, scratch)
             left, right = d.copy(), d.copy()
             left[x] &= 1 << v
             right[x] &= ~(1 << v)

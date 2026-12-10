@@ -23,10 +23,11 @@ with GMP, so the checker runs under `decide +kernel` without lists of masks.
 Propagation narrows a state without losing any order-preserving map in it. For a pair `x ≤ y`,
 the image of `y` lies above some point of the domain of `x`, and the image of `x` lies below
 some point of the domain of `y`. In strict mode, for injective maps that also reflect the order,
-a point `x` whose domain is a single point `v` restricts the domain of every other point `y`
-to the points other than `v` related to `v` as `y` is related to `x`. The points above (below)
-some point of a domain are read from a table of unions of blocks, one entry for each byte of
-the domain (`chunkTable`, `close`), so no bit of the domain is scanned on its own.
+a point `x` whose domain is a single point `v` removes `v` from the domain of every other point,
+and the points comparable with `v` from the domain of every point incomparable with `x`. A state
+is a square matrix of bits, and each of these steps narrows all the domains at once using a few
+products of block matrices (`matMul`), each costing `O(n)` operations on numerals; a sweep
+uses all the comparable pairs, not only the covering ones.
 
 A certificate is a list of tokens, read in preorder as a search tree:
 
@@ -34,6 +35,9 @@ A certificate is a list of tokens, read in preorder as a search tree:
 * `1 j`: propagation has reached the single map number `j` of the list `accepted`, given by its
   list of images;
 * `2 x v`: split into the states with the domain of `x` cut down to `v`, and with `v` removed.
+
+Propagation runs until nothing changes, at most `fuel` sweeps, and at a leaf stops as soon as
+the leaf's condition holds.
 
 `Problem.run_sound` proves once that a checked certificate covers every admissible map in the
 starting state: it is one of the accepted maps. The certificates themselves are produced by
@@ -202,163 +206,236 @@ theorem testBit_blk_buildState (n : ℕ) (F : ℕ → ℕ) (k x b : ℕ) :
   · rw [testBit_buildState_block F hb, decide_eq_true hb, Bool.true_and, Bool.true_and]
   · rw [decide_eq_false hb, Bool.false_and, Bool.false_and, Bool.false_and]
 
-/-! ### Unions of blocks
+/-! ### Products of block matrices
 
-The union of the blocks `v` of a number `B` over the bits `v` of a mask `s` is read from a table
-of the unions over each byte of `s`, computed once for each `B`; a union then costs one lookup
-for each byte of `s`. -/
+A number of `n` blocks of `n` bits is a square matrix of bits, block `y` being row `y`. The
+product `matMul n A B` has as block `y` the union of the blocks `v` of `B` over the bits `v` of
+block `y` of `A`. It is computed one column `v` at a time: the bits `v` of all the blocks of
+`A`, brought down to the lowest bit of each block by a shift and the mask `ones n`, are
+multiplied by block `v` of `B`, which copies that block into every selected place without
+carries. A product costs `O(n)` operations on numerals of `n ^ 2` bits; the loop handles four
+columns at a time. -/
 
-/-- The union of the blocks `base + j` of `B` over the bits `j < k` of `c`. -/
-def orScan (n B base c : ℕ) : ℕ → ℕ
-  | 0 => 0
-  | k + 1 => Nat.lor (orScan n B base c k) (cond (bit c k) (blk n B (Nat.add base k)) 0)
+/-- The number whose `n` blocks of width `n` are all `1`. -/
+def ones (n : ℕ) : ℕ := buildState n (fun _ ↦ 1) n
 
-theorem testBit_orScan {n B base c b : ℕ} :
-    ∀ k, (orScan n B base c k).testBit b = true ↔
-      ∃ j < k, c.testBit j = true ∧ (blk n B (base + j)).testBit b = true
-  | 0 => by simp [orScan]
-  | k + 1 => by
-    change (orScan n B base c k ||| cond (bit c k) (blk n B (base + k)) 0).testBit b = true ↔ _
-    rw [Nat.testBit_or, Bool.or_eq_true, testBit_orScan k, bit_eq]
-    constructor
-    · rintro (⟨j, hj, h⟩ | h)
-      · exact ⟨j, Nat.lt_succ_of_lt hj, h⟩
-      · cases hc : c.testBit k
-        · rw [hc] at h
-          simp at h
-        · rw [hc] at h
-          exact ⟨k, Nat.lt_succ_self k, hc, h⟩
-    · rintro ⟨j, hj, hcj, h⟩
-      rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hj | rfl
-      · exact Or.inl ⟨j, hj, hcj, h⟩
-      · right
-        rw [hcj]
-        exact h
+theorem eq_zero_of_testBit_one {j : ℕ} (h : (1 : ℕ).testBit j = true) : j = 0 := by
+  rw [show (1 : ℕ) = 2 ^ 0 from rfl, Nat.testBit_two_pow, decide_eq_true_eq] at h
+  exact h.symm
 
-/-- The number of bytes of an `n`-bit mask. -/
-def chunks (n : ℕ) : ℕ := Nat.div (Nat.add n 7) 8
+theorem mod_eq_zero_of_testBit_ones {n p : ℕ} (h : (ones n).testBit p = true) : p % n = 0 := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp [ones, buildState] at h
+  · have hb := testBit_buildState_block (n := n) (fun _ ↦ 1) (x := p / n) (Nat.mod_lt p hn) n
+    rw [Nat.div_add_mod'] at hb
+    unfold ones at h
+    rw [hb, Bool.and_eq_true] at h
+    exact eq_zero_of_testBit_one h.2
 
-/-- The union table of `B`: block `256 q + c` is the union of the blocks `8 q + j` of `B` over
-the bits `j` of the byte `c`. -/
-def chunkTable (n B : ℕ) : ℕ :=
-  buildState n (fun i ↦ orScan n B (Nat.mul 8 (Nat.div i 256)) (Nat.mod i 256) 8)
-    (Nat.mul (chunks n) 256)
+theorem testBit_ones_mul {n y : ℕ} (hy : y < n) : (ones n).testBit (y * n) = true := by
+  have hb := testBit_buildState_block (n := n) (fun _ ↦ 1) (x := y) (i := 0) (by omega) n
+  rw [Nat.add_zero] at hb
+  unfold ones
+  rw [hb, decide_eq_true hy]
+  rfl
 
-theorem testBit_chunkTable {n B q c b : ℕ} (hq : q < chunks n) (hc : c < 256) :
-    (blk n (chunkTable n B) (q * 256 + c)).testBit b = true ↔
-      ∃ j < 8, c.testBit j = true ∧ (blk n B (8 * q + j)).testBit b = true := by
-  unfold chunkTable
-  rw [testBit_blk_buildState]
-  have hi : q * 256 + c < chunks n * 256 := by
-    have : (q + 1) * 256 ≤ chunks n * 256 := Nat.mul_le_mul_right 256 hq
-    rw [Nat.succ_mul] at this
+/-- A number whose bits are at multiples of `n` splits as its lowest bit and the rest. -/
+theorem mul_split {n m c : ℕ} (hm : m < 2 ^ n) (hc : ∀ p, c.testBit p = true → p % n = 0) :
+    c * m = 2 ^ n * (c / 2 ^ n * m) + c % 2 ^ n * m ∧ c % 2 ^ n * m < 2 ^ n ∧
+      (c % 2 ^ n = 0 ∨ c % 2 ^ n = 1) := by
+  have hlow : c % 2 ^ n < 2 ^ 1 := Nat.lt_pow_two_of_testBit _ fun j hj ↦ by
+    rw [Nat.testBit_mod_two_pow]
+    cases hcj : c.testBit j
+    · rw [Bool.and_false]
+    · have h0 := hc j hcj
+      have : ¬j < n := fun h ↦ by rw [Nat.mod_eq_of_lt h] at h0; omega
+      rw [decide_eq_false this, Bool.false_and]
+  have h01 : c % 2 ^ n = 0 ∨ c % 2 ^ n = 1 := by
+    rw [pow_one] at hlow
     omega
-  have hdiv : (q * 256 + c) / 256 = q := by omega
-  have hmod : (q * 256 + c) % 256 = c := by omega
-  change (decide (b < n) && decide (q * 256 + c < chunks n * 256) &&
-    (orScan n B (8 * ((q * 256 + c) / 256)) ((q * 256 + c) % 256) 8).testBit b) = true ↔ _
-  rw [hdiv, hmod, decide_eq_true hi, Bool.and_true, Bool.and_eq_true, testBit_orScan,
-    decide_eq_true_eq]
+  refine ⟨?_, ?_, h01⟩
+  · conv_lhs => rw [← Nat.div_add_mod c (2 ^ n)]
+    rw [Nat.add_mul, Nat.mul_assoc]
+  · rcases h01 with h | h <;> rw [h]
+    · simpa using Nat.two_pow_pos n
+    · simpa using hm
+
+/-- Multiplying a number whose bits are at multiples of `n` by `m < 2 ^ n` puts a copy of `m`
+in each block whose lowest bit is set. -/
+theorem testBit_mul_block {n m i : ℕ} (hm : m < 2 ^ n) (hi : i < n) :
+    ∀ (y c : ℕ), (∀ p, c.testBit p = true → p % n = 0) →
+      (c * m).testBit (y * n + i) = (c.testBit (y * n) && m.testBit i) := by
+  intro y
+  induction y with
+  | zero =>
+    intro c hc
+    obtain ⟨hdec, hb, h01⟩ := mul_split hm hc
+    rw [hdec, Nat.testBit_two_pow_mul_add _ hb, Nat.zero_mul, Nat.zero_add]
+    simp only [hi, ↓reduceIte]
+    have h0 : c.testBit 0 = (c % 2 ^ n).testBit 0 := by
+      rw [Nat.testBit_mod_two_pow, decide_eq_true (by omega : 0 < n), Bool.true_and]
+    rw [h0]
+    rcases h01 with h | h <;> rw [h] <;> simp
+  | succ y ih =>
+    intro c hc
+    obtain ⟨hdec, hb, -⟩ := mul_split hm hc
+    have hlt : ¬(y + 1) * n + i < n := by rw [Nat.succ_mul]; omega
+    rw [hdec, Nat.testBit_two_pow_mul_add _ hb]
+    simp only [hlt, ↓reduceIte]
+    rw [show (y + 1) * n + i - n = y * n + i by rw [Nat.succ_mul]; omega,
+      ih _ fun p hp ↦ ?_, Nat.testBit_div_two_pow, Nat.succ_mul]
+    rw [Nat.testBit_div_two_pow] at hp
+    have := hc _ hp
+    rwa [Nat.add_mod_right] at this
+
+/-- `acc` with block `b` (of width `n`) copied into each block `y` such that bit `y * n` of
+`A` is set, where `R` is `ones n`. -/
+def colOr (n R A b acc : ℕ) : ℕ := Nat.lor acc (Nat.mul (Nat.land A R) (Nat.land b (full n)))
+
+theorem testBit_colOr {n A b acc y i : ℕ} (hy : y < n) (hi : i < n) :
+    (colOr n (ones n) A b acc).testBit (y * n + i) =
+      (acc.testBit (y * n + i) || (A.testBit (y * n) && b.testBit i)) := by
+  change (acc ||| (A &&& ones n) * (b &&& full n)).testBit _ = _
+  rw [Nat.testBit_or, testBit_mul_block (Nat.and_lt_two_pow _ (full_lt n)) hi y _ fun p hp ↦ ?_,
+    Nat.testBit_and, Nat.testBit_and, testBit_ones_mul hy, testBit_full, decide_eq_true hi,
+    Bool.and_true, Bool.and_true]
+  rw [Nat.testBit_and, Bool.and_eq_true] at hp
+  exact mod_eq_zero_of_testBit_ones hp.2
+
+/-- Four columns of a product: `colOr` for the columns `0, 1, 2, 3` of `A` and the blocks
+`0, 1, 2, 3` of `b`. -/
+def colOr4 (n R A b acc : ℕ) : ℕ :=
+  colOr n R (Nat.shiftRight A 3) (Nat.shiftRight b (Nat.mul 3 n))
+    (colOr n R (Nat.shiftRight A 2) (Nat.shiftRight b (Nat.mul 2 n))
+      (colOr n R (Nat.shiftRight A 1) (Nat.shiftRight b n) (colOr n R A b acc)))
+
+theorem testBit_colOr4 {n A b acc y i : ℕ} (hy : y < n) (hi : i < n) :
+    (colOr4 n (ones n) A b acc).testBit (y * n + i) = true ↔
+      acc.testBit (y * n + i) = true ∨
+        ∃ v < 4, A.testBit (y * n + v) = true ∧ b.testBit (v * n + i) = true := by
+  change (colOr n (ones n) (A >>> 3) (b >>> (3 * n)) (colOr n (ones n) (A >>> 2) (b >>> (2 * n))
+    (colOr n (ones n) (A >>> 1) (b >>> n) (colOr n (ones n) A b acc)))).testBit _ = true ↔ _
+  simp only [testBit_colOr hy hi, Nat.testBit_shiftRight, Bool.or_eq_true, Bool.and_eq_true]
   constructor
-  · exact fun h ↦ h.2
-  · intro h
-    refine ⟨?_, h⟩
-    obtain ⟨j, -, -, hb⟩ := h
-    exact lt_of_testBit_blk hb
+  · rintro ((((h | h) | h) | h) | h)
+    · exact Or.inl h
+    · exact Or.inr ⟨0, by omega, by simpa using h⟩
+    · exact Or.inr ⟨1, by omega,
+        by rw [show y * n + 1 = 1 + y * n by omega, show 1 * n + i = n + i by omega]; exact h⟩
+    · exact Or.inr ⟨2, by omega, by rw [show y * n + 2 = 2 + y * n by omega]; exact h⟩
+    · exact Or.inr ⟨3, by omega, by rw [show y * n + 3 = 3 + y * n by omega]; exact h⟩
+  · rintro (h | ⟨v, hv, h⟩)
+    · exact Or.inl (Or.inl (Or.inl (Or.inl h)))
+    · rcases (by omega : v = 0 ∨ v = 1 ∨ v = 2 ∨ v = 3) with rfl | rfl | rfl | rfl
+      · exact Or.inl (Or.inl (Or.inl (Or.inr (by simpa using h))))
+      · exact Or.inl (Or.inl (Or.inr
+          (by rw [show 1 + y * n = y * n + 1 by omega, show n + i = 1 * n + i by omega]; exact h)))
+      · exact Or.inl (Or.inr (by rw [show 2 + y * n = y * n + 2 by omega]; exact h))
+      · exact Or.inr (by rw [show 3 + y * n = y * n + 3 by omega]; exact h)
 
-/-- The union of the blocks `8 q + v` of `B` over the bits `v` of `s`, read from the table `T`
-of `B`, one byte at a time; all `n` bits if more than `k` bytes remain. -/
-def closeChunks (n T : ℕ) : ℕ → ℕ → ℕ → ℕ
-  | 0, _, s => cond (Nat.beq s 0) 0 (full n)
-  | k + 1, q, s => cond (Nat.beq s 0) 0
-      (Nat.lor (blk n T (Nat.add (Nat.mul q 256) (Nat.mod s 256)))
-        (closeChunks n T k (Nat.succ q) (Nat.div s 256)))
+/-- `acc` with, in each block `y`, the union of the blocks `v < 4 k` of `B` over the bits `v`
+of block `y` of `A`, where `R` is `ones n`. -/
+def mulOr (n R : ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ
+  | 0, _, _, acc => acc
+  | k + 1, A, B, acc => mulOr n R k (Nat.shiftRight A 4) (Nat.shiftRight B (Nat.mul 4 n))
+      (colOr4 n R A (Nat.land B (full (Nat.mul 4 n))) acc)
 
-theorem ne_zero_of_testBit {s v : ℕ} (h : s.testBit v = true) : s ≠ 0 := by
-  rintro rfl
-  rw [Nat.zero_testBit] at h
-  exact absurd h (by decide)
+theorem testBit_mulOr {n y i : ℕ} (hy : y < n) (hi : i < n) :
+    ∀ (k A B acc : ℕ), (mulOr n (ones n) k A B acc).testBit (y * n + i) = true ↔
+      acc.testBit (y * n + i) = true ∨
+        ∃ v < 4 * k, A.testBit (y * n + v) = true ∧ B.testBit (v * n + i) = true
+  | 0, A, B, acc => by simp [mulOr]
+  | k + 1, A, B, acc => by
+    change (mulOr n (ones n) k (A >>> 4) (B >>> (4 * n))
+      (colOr4 n (ones n) A (B &&& full (4 * n)) acc)).testBit (y * n + i) = true ↔ _
+    rw [testBit_mulOr hy hi k, testBit_colOr4 hy hi]
+    simp only [Nat.testBit_shiftRight, Nat.testBit_and, testBit_full, Bool.and_eq_true,
+      decide_eq_true_eq]
+    constructor
+    · rintro ((h | ⟨v, hv, h₁, h₂, -⟩) | ⟨v, hv, h₁, h₂⟩)
+      · exact Or.inl h
+      · exact Or.inr ⟨v, by omega, h₁, h₂⟩
+      · refine Or.inr ⟨v + 4, by omega, ?_, ?_⟩
+        · rwa [show y * n + (v + 4) = 4 + (y * n + v) by omega]
+        · rwa [show (v + 4) * n + i = 4 * n + (v * n + i) by rw [Nat.add_mul]; omega]
+    · rintro (h | ⟨v, hv, h₁, h₂⟩)
+      · exact Or.inl (Or.inl h)
+      · by_cases h4 : v < 4
+        · refine Or.inl (Or.inr ⟨v, h4, h₁, h₂, ?_⟩)
+          have : v * n ≤ 3 * n := Nat.mul_le_mul_right n (by omega)
+          rw [show 4 * n = 3 * n + n by omega]
+          omega
+        · refine Or.inr ⟨v - 4, by omega, ?_, ?_⟩
+          · rwa [show 4 + (y * n + (v - 4)) = y * n + v by omega]
+          · have : (v - 4) * n + 4 * n = v * n := by
+              rw [← Nat.add_mul, Nat.sub_add_cancel (by omega)]
+            rwa [show 4 * n + ((v - 4) * n + i) = v * n + i by omega]
 
-theorem beq_zero_eq_false {s : ℕ} (h : s ≠ 0) : Nat.beq s 0 = false :=
-  Bool.eq_false_iff.mpr fun h' ↦ h (Nat.eq_of_beq_eq_true h')
+/-- The product of block matrices: block `y` is the union of the blocks `v` of `B` over the
+bits `v` of block `y` of `A`. -/
+def matMul (n A B : ℕ) : ℕ :=
+  mulOr n (ones n) (Nat.div (Nat.add n 3) 4) A (Nat.land B (full (Nat.mul n n))) 0
 
-/-- Every block of `B` over a bit of `s` lies in the union. -/
-theorem testBit_closeChunks {n B : ℕ} :
-    ∀ (k q s v b : ℕ), q + k ≤ chunks n → s.testBit v = true →
-      (blk n B (8 * q + v)).testBit b = true →
-      (closeChunks n (chunkTable n B) k q s).testBit b = true
-  | 0, q, s, v, b, _, hv, hb => by
-    unfold closeChunks
-    rw [beq_zero_eq_false (ne_zero_of_testBit hv), Bool.cond_false, testBit_full,
-      decide_eq_true (lt_of_testBit_blk hb)]
-  | k + 1, q, s, v, b, hk, hv, hb => by
-    unfold closeChunks
-    rw [beq_zero_eq_false (ne_zero_of_testBit hv), Bool.cond_false]
-    change (blk n (chunkTable n B) (q * 256 + s % 256) |||
-      closeChunks n (chunkTable n B) k (q + 1) (s / 256)).testBit b = true
-    rw [Nat.testBit_or, Bool.or_eq_true]
-    by_cases h8 : v < 8
-    · left
-      rw [testBit_chunkTable (by omega) (Nat.mod_lt _ (by decide))]
-      refine ⟨v, h8, ?_, hb⟩
-      rw [show (256 : ℕ) = 2 ^ 8 from rfl, Nat.testBit_mod_two_pow, decide_eq_true h8, hv]
-      rfl
-    · right
-      refine testBit_closeChunks k (q + 1) _ (v - 8) b (by omega) ?_ ?_
-      · rw [show (256 : ℕ) = 2 ^ 8 from rfl, Nat.testBit_div_two_pow, Nat.sub_add_cancel
-          (by omega), hv]
-      · rwa [show 8 * (q + 1) + (v - 8) = 8 * q + v by omega]
+theorem mul_add_lt_mul {n x j : ℕ} (hx : x < n) (hj : j < n) : x * n + j < n * n := by
+  have := Nat.mul_le_mul_right n (Nat.succ_le_of_lt hx)
+  rw [Nat.succ_mul] at this
+  omega
 
-/-- Every bit of the union comes from a block of `B` over a bit of `s`, when `s` has at most
-`k` bytes. -/
-theorem exists_of_testBit_closeChunks {n B : ℕ} :
-    ∀ (k q s b : ℕ), q + k ≤ chunks n → s < 2 ^ (8 * k) →
-      (closeChunks n (chunkTable n B) k q s).testBit b = true →
-      ∃ v, s.testBit v = true ∧ (blk n B (8 * q + v)).testBit b = true
-  | 0, q, s, b, _, hs, h => by
-    have : s = 0 := by simpa using hs
-    subst this
-    simp [closeChunks] at h
-  | k + 1, q, s, b, hk, hs, h => by
-    unfold closeChunks at h
-    cases h0 : Nat.beq s 0
-    · rw [h0, Bool.cond_false] at h
-      change (blk n (chunkTable n B) (q * 256 + s % 256) |||
-        closeChunks n (chunkTable n B) k (q + 1) (s / 256)).testBit b = true at h
-      rw [Nat.testBit_or, Bool.or_eq_true] at h
-      rcases h with h | h
-      · rw [testBit_chunkTable (by omega) (Nat.mod_lt _ (by decide))] at h
-        obtain ⟨j, hj, hcj, hb⟩ := h
-        refine ⟨j, ?_, hb⟩
-        rw [show (256 : ℕ) = 2 ^ 8 from rfl, Nat.testBit_mod_two_pow] at hcj
-        simpa [hj] using hcj
-      · obtain ⟨v, hv, hb⟩ := exists_of_testBit_closeChunks k (q + 1) (s / 256) b (by omega)
-          (by
-            rw [Nat.div_lt_iff_lt_mul (by decide)]
-            calc s < 2 ^ (8 * (k + 1)) := hs
-              _ = 2 ^ (8 * k) * 256 := by rw [Nat.mul_succ, Nat.pow_add]) h
-        refine ⟨v + 8, ?_, ?_⟩
-        · rwa [show (256 : ℕ) = 2 ^ 8 from rfl, Nat.testBit_div_two_pow] at hv
-        · rwa [show 8 * q + (v + 8) = 8 * (q + 1) + v by omega]
-    · rw [h0, Bool.cond_true, Nat.zero_testBit] at h
-      exact absurd h (by decide)
+theorem testBit_blk_matMul {n A B y i : ℕ} (hy : y < n) :
+    (blk n (matMul n A B) y).testBit i = true ↔
+      ∃ v, (blk n A y).testBit v = true ∧ (blk n B v).testBit i = true := by
+  rw [testBit_blk]
+  by_cases hi : i < n
+  · rw [decide_eq_true hi, Bool.true_and]
+    change (mulOr n (ones n) ((n + 3) / 4) A (B &&& full (n * n)) 0).testBit (y * n + i) = true
+      ↔ _
+    rw [testBit_mulOr hy hi, Nat.zero_testBit]
+    simp only [testBit_blk, Nat.testBit_and, testBit_full, Bool.and_eq_true, decide_eq_true_eq]
+    constructor
+    · rintro (h | ⟨v, -, h₁, h₂, h₃⟩)
+      · exact absurd h (by decide)
+      · have hv : v < n := by
+          by_contra hv
+          have := Nat.mul_le_mul_right n (not_lt.mp hv)
+          omega
+        exact ⟨v, ⟨hv, h₁⟩, hi, h₂⟩
+    · rintro ⟨v, ⟨hv, h₁⟩, -, h₂⟩
+      exact Or.inr ⟨v, by omega, h₁, h₂, mul_add_lt_mul hv hi⟩
+  · rw [decide_eq_false hi, Bool.false_and]
+    simp only [Bool.false_eq_true, false_iff, not_exists, not_and]
+    intro v _ h
+    exact hi (lt_of_testBit_blk h)
 
-/-- The union of the blocks of `B` over the bits of `s`, given the table `T` of `B`. -/
-def close (n T s : ℕ) : ℕ := closeChunks n T (chunks n) 0 s
+/-- Bit `j` of block `x` of the complement `full (n * n) ^^^ X`, for points `x` and `j`. -/
+theorem testBit_blk_xor_full {n X x j : ℕ} (hx : x < n) (hj : j < n) :
+    (blk n (Nat.xor (full (Nat.mul n n)) X) x).testBit j = !(blk n X x).testBit j := by
+  change (blk n (full (n * n) ^^^ X) x).testBit j = _
+  rw [testBit_blk, testBit_blk, Nat.testBit_xor, testBit_full, decide_eq_true hj,
+    decide_eq_true (mul_add_lt_mul hx hj), Bool.true_and, Bool.true_and, Bool.true_xor]
 
-theorem testBit_close {n B s v b : ℕ} (hv : s.testBit v = true)
-    (hb : (blk n B v).testBit b = true) : (close n (chunkTable n B) s).testBit b = true :=
-  testBit_closeChunks _ 0 s v b (by omega) hv (by rwa [Nat.mul_zero, Nat.zero_add])
+theorem testBit_blk_lor (n X Y x j : ℕ) :
+    (blk n (Nat.lor X Y) x).testBit j = ((blk n X x).testBit j || (blk n Y x).testBit j) := by
+  change (blk n (X ||| Y) x).testBit j = _
+  rw [testBit_blk, testBit_blk, testBit_blk, Nat.testBit_or]
+  cases decide (j < n) <;> rfl
 
-theorem exists_of_testBit_close {n B s b : ℕ} (hs : s < 2 ^ n)
-    (h : (close n (chunkTable n B) s).testBit b = true) :
-    ∃ v, s.testBit v = true ∧ (blk n B v).testBit b = true := by
-  have hn : n ≤ 8 * chunks n := by
-    change n ≤ 8 * ((n + 7) / 8)
-    omega
-  obtain ⟨v, hv, hb⟩ := exists_of_testBit_closeChunks _ 0 s b (by omega)
-    (hs.trans_le (Nat.pow_le_pow_right Nat.zero_lt_two hn)) h
-  exact ⟨v, hv, by rwa [Nat.mul_zero, Nat.zero_add] at hb⟩
+theorem testBit_blk_land (n X Y x j : ℕ) :
+    (blk n (Nat.land X Y) x).testBit j = ((blk n X x).testBit j && (blk n Y x).testBit j) := by
+  change (blk n (X &&& Y) x).testBit j = _
+  rw [testBit_blk, testBit_blk, testBit_blk, Nat.testBit_and]
+  cases decide (j < n) <;> rfl
+
+theorem sat_diff {n S X : ℕ} {f : ℕ → ℕ} (hS : Sat n S f)
+    (hX : ∀ y < n, (blk n X y).testBit (f y) = false) : Sat n (diff S X) f := by
+  intro y hy
+  have h₁ := hS y hy
+  have h₂ := hX y hy
+  rw [testBit_blk] at h₁ h₂ ⊢
+  rw [testBit_diff]
+  rw [Bool.and_eq_true, decide_eq_true_eq] at h₁
+  rw [decide_eq_true h₁.1, Bool.true_and] at h₂ ⊢
+  rw [h₁.2, h₂]
+  rfl
 
 /-- A number whose bits `a` and `b` are set, and which shares no bit with its predecessor, has
 `a = b`. -/
@@ -433,17 +510,42 @@ def getL : List ℕ → ℕ → ℕ
   | a :: _, 0 => a
   | _ :: l, i + 1 => getL l i
 
+/-- The state with the single point `a` in block `x`, the next entry of the list in block
+`x + 1`, and so on; images of `n` or more give empty blocks. -/
+def encodeFrom (n : ℕ) : ℕ → List ℕ → ℕ
+  | _, [] => 0
+  | x, a :: l => Nat.lor (Nat.shiftLeft (Nat.land (Nat.shiftLeft 1 a) (full n)) (Nat.mul x n))
+      (encodeFrom n (Nat.succ x) l)
+
+theorem eq_of_testBit_encodeFrom {n b : ℕ} (hb : b < n) :
+    ∀ (l : List ℕ) (x j : ℕ), (encodeFrom n x l).testBit (j * n + b) = true →
+      x ≤ j ∧ getL l (j - x) = b
+  | [], _, _, h => by simp [encodeFrom] at h
+  | a :: l, x, j, h => by
+    change ((((1 <<< a) &&& full n) <<< (x * n)) ||| encodeFrom n (x + 1) l).testBit _ = true
+      at h
+    rw [Nat.testBit_or, Bool.or_eq_true,
+      testBit_shiftLeft_block (Nat.and_lt_two_pow _ (full_lt n)) hb] at h
+    rcases h with h | h
+    · rw [Bool.and_eq_true, decide_eq_true_eq, Nat.testBit_and, Bool.and_eq_true,
+        Nat.one_shiftLeft, Nat.testBit_two_pow, decide_eq_true_eq] at h
+      obtain ⟨rfl, h, -⟩ := h
+      exact ⟨le_rfl, by rw [Nat.sub_self]; exact h⟩
+    · obtain ⟨hx, hg⟩ := eq_of_testBit_encodeFrom hb l (x + 1) j h
+      refine ⟨by omega, ?_⟩
+      rw [show j - x = j - (x + 1) + 1 by omega]
+      exact hg
+
 /-- The single-point state of the map sending `i` to entry `i` of `g`. -/
-def encodeMap (n : ℕ) (g : List ℕ) : ℕ := buildState n (fun i ↦ Nat.shiftLeft 1 (getL g i)) n
+def encodeMap (n : ℕ) (g : List ℕ) : ℕ := encodeFrom n 0 g
 
 theorem eq_of_sat_encodeMap {n : ℕ} {g : List ℕ} {f : ℕ → ℕ} (h : Sat n (encodeMap n g) f)
     {i : ℕ} (hi : i < n) : f i = getL g i := by
   have := h i hi
-  rw [encodeMap, testBit_blk_buildState, Bool.and_eq_true, Bool.and_eq_true] at this
-  have h' := this.2
-  change (1 <<< _).testBit _ = true at h'
-  rw [Nat.one_shiftLeft, Nat.testBit_two_pow, decide_eq_true_eq] at h'
-  exact h'.symm
+  rw [testBit_blk, Bool.and_eq_true, decide_eq_true_eq] at this
+  have := (eq_of_testBit_encodeFrom this.1 g 0 i this.2).2
+  rw [Nat.sub_zero] at this
+  exact this.symm
 
 /-! ### The checker -/
 
@@ -455,7 +557,8 @@ structure Problem where
   downs : ℕ
   /-- Bit `j` of block `i` is set exactly when `i ≤ j` (checked). -/
   ups : ℕ
-  /-- Pairs `(x, y)` with `x ≤ y` to propagate along (normally the covering pairs). -/
+  /-- The covering pairs, recorded with the problem; propagation runs along all comparable
+  pairs and does not read them. -/
   edges : List (ℕ × ℕ)
   /-- Whether the maps searched for are injective and reflect the order. -/
   strict : Bool
@@ -471,79 +574,74 @@ variable (P : Problem)
 /-- The relation `i ≤ j` read from the blocks. -/
 def Rel (i j : ℕ) : Prop := (blk P.n P.downs j).testBit i = true
 
-/-- The union table of the blocks of `ups`. -/
-def upTable : ℕ := chunkTable P.n P.ups
+/-- The matrix of the pairs of distinct points. -/
+def neMat : ℕ := buildState P.n (fun y ↦ Nat.xor (full P.n) (Nat.shiftLeft 1 y)) P.n
 
-/-- The union table of the blocks of `downs`. -/
-def downTable : ℕ := chunkTable P.n P.downs
+/-- The matrix of the pairs of incomparable points. -/
+def incMat : ℕ := Nat.xor (full (Nat.mul P.n P.n)) (Nat.lor P.downs P.ups)
 
-/-- Narrow the domain of `e.1` to the points below the domain of `e.2`. -/
-def edgeStepDown (S : ℕ) (e : ℕ × ℕ) : ℕ :=
-  andBlk P.n S e.1 (close P.n P.downTable (blk P.n S e.2))
+/-- Narrow the domain of each point `y` to the points above some point of the domain of each
+point `x ≤ y`: remove the points outside the up set of the domain of `x`. -/
+def upStep (S : ℕ) : ℕ :=
+  diff S (matMul P.n P.downs (Nat.xor (full (Nat.mul P.n P.n)) (matMul P.n S P.ups)))
 
-/-- Narrow along one pair `x ≤ y`. -/
-def edgeStep (S : ℕ) (e : ℕ × ℕ) : ℕ :=
-  cond (bit (blk P.n P.downs e.2) e.1)
-    (P.edgeStepDown (andBlk P.n S e.2 (close P.n P.upTable (blk P.n S e.1))) e)
-    S
-
-/-- Narrow the domain `d` of a point `y` given that a point `x` has the single image `v`, where
-`s` is the bit of `v`, `U` and `L` the points above and below `v`, and `le`, `ge` record whether
-`x ≤ y` and `y ≤ x`. -/
-def strictNarrow (d s U L : ℕ) (le ge : Bool) : ℕ :=
-  diff (cond ge (Nat.land (cond le (Nat.land d U) d) L) (cond le (Nat.land d U) d))
-    (cond (le || ge) s (Nat.lor s (Nat.lor U L)))
-
-/-- Strict narrowing from the point `x` of the blocks `y < k`. -/
-def strictRow (x s U L : ℕ) : ℕ → ℕ → ℕ
-  | 0, S => S
-  | y + 1, S => strictRow x s U L y (cond (Nat.beq y x) S
-      (setBlk P.n S y (strictNarrow (blk P.n S y) s U L (bit (blk P.n P.downs y) x)
-        (bit (blk P.n P.downs x) y))))
+/-- Narrow the domain of each point `x` to the points below some point of the domain of each
+point `y ≥ x`. -/
+def downStep (S : ℕ) : ℕ :=
+  diff S (matMul P.n P.ups (Nat.xor (full (Nat.mul P.n P.n)) (matMul P.n S P.downs)))
 
 /-- Whether `s` has exactly one bit. -/
 def isSingle (s : ℕ) : Bool := !Nat.beq s 0 && Nat.beq (Nat.land s (Nat.sub s 1)) 0
 
-/-- Strict narrowing from the point `x`, if its domain is a single point. -/
-def strictAt (S x : ℕ) : ℕ :=
-  cond (isSingle (blk P.n S x))
-    (P.strictRow x (blk P.n S x) (close P.n P.upTable (blk P.n S x))
-      (close P.n P.downTable (blk P.n S x)) P.n S)
-    S
+/-- The full blocks of the points whose domain is a single point. -/
+def singleBlocks (S : ℕ) : ℕ :=
+  buildState P.n (fun x ↦ cond (isSingle (blk P.n S x)) (full P.n) 0) P.n
 
-/-- Strict narrowing from the points `k - 1, k - 2, …, 0`, in turn. -/
-def strictAll : ℕ → ℕ → ℕ
-  | 0, S => S
-  | x + 1, S => strictAll x (P.strictAt S x)
+/-- Strict narrowing given the blocks `K` of the points whose domain is a single point: the
+domain of each point `y` loses the images of the other such points, and the points comparable
+with the image of each such point incomparable with `y`. -/
+def strictWith (S K : ℕ) : ℕ :=
+  diff S (Nat.lor (matMul P.n P.neMat K)
+    (matMul P.n P.incMat (matMul P.n K (Nat.lor P.ups P.downs))))
+
+/-- Strict narrowing from the points whose domain is a single point. -/
+def strictStep (S : ℕ) : ℕ := P.strictWith S (Nat.land S (P.singleBlocks S))
 
 /-- One sweep of propagation. -/
 def sweep (S : ℕ) : ℕ :=
-  cond P.strict (P.strictAll P.n (P.edges.foldl P.edgeStep S)) (P.edges.foldl P.edgeStep S)
+  cond P.strict (P.strictStep (P.downStep (P.upStep S))) (P.downStep (P.upStep S))
 
-/-- Sweep until nothing changes, at most `k` times. -/
-def propagate : ℕ → ℕ → ℕ
+/-- Sweep until `p` holds or nothing changes, at most `k` times. -/
+def propagate (p : ℕ → Bool) : ℕ → ℕ → ℕ
   | 0, S => S
-  | k + 1, S => cond (Nat.beq (P.sweep S) S) S (propagate k (P.sweep S))
+  | k + 1, S => cond (p S) S (cond (Nat.beq (P.sweep S) S) S (propagate p k (P.sweep S)))
 
 /-- Check a certificate from the state `S`, returning the unread tokens. The first argument
-bounds the depth of the tree. -/
+bounds the depth of the tree. Propagation stops early at a leaf as soon as the leaf's condition
+holds. -/
 def check : ℕ → ℕ → List ℕ → Option (List ℕ)
   | 0, _, _ => none
   | _ + 1, _, [] => none
   | k + 1, S, t :: rest =>
-    cond (Nat.beq t 0) (cond (hasZero P.n (P.propagate P.fuel S) P.n) (some rest) none) <|
+    cond (Nat.beq t 0)
+      (cond (hasZero P.n (P.propagate (fun T ↦ hasZero P.n T P.n) P.fuel S) P.n) (some rest)
+        none) <|
     cond (Nat.beq t 1)
       (match rest with
         | j :: rest' =>
           match getMap P.accepted j with
-          | some g => cond (Nat.beq (P.propagate P.fuel S) (encodeMap P.n g)) (some rest') none
+          | some g =>
+            cond (Nat.beq (P.propagate (fun T ↦ Nat.beq T (encodeMap P.n g)) P.fuel S)
+              (encodeMap P.n g)) (some rest') none
           | none => none
         | [] => none) <|
     cond (Nat.beq t 2)
       (match rest with
         | x :: v :: rest' =>
-          match check k (andBlk P.n (P.propagate P.fuel S) x (Nat.shiftLeft 1 v)) rest' with
-          | some r => check k (diffBlk P.n (P.propagate P.fuel S) x (Nat.shiftLeft 1 v)) r
+          match check k (andBlk P.n (P.propagate (fun _ ↦ false) P.fuel S) x (Nat.shiftLeft 1 v))
+              rest' with
+          | some r =>
+            check k (diffBlk P.n (P.propagate (fun _ ↦ false) P.fuel S) x (Nat.shiftLeft 1 v)) r
           | none => none
         | _ => none)
       none
@@ -591,136 +689,100 @@ theorem ups_spec (hups : P.upsValid = true) {v w : ℕ} (hv : v < P.n) (hw : w <
   revert this
   cases (blk P.n P.ups v).testBit w <;> cases (blk P.n P.downs w).testBit v <;> simp
 
-theorem testBit_strictNarrow {d s U L b : ℕ} {le ge : Bool} (hd : d.testBit b = true)
-    (hU : le = true → U.testBit b = true) (hL : ge = true → L.testBit b = true)
-    (hs : s.testBit b = false)
-    (hn : le = false → ge = false → U.testBit b = false ∧ L.testBit b = false) :
-    (strictNarrow d s U L le ge).testBit b = true := by
-  unfold strictNarrow
-  rw [testBit_diff]
-  cases le <;> cases ge
-  · obtain ⟨h₁, h₂⟩ := hn rfl rfl
-    change d.testBit b && !(s ||| (U ||| L)).testBit b = true
-    rw [Nat.testBit_or, Nat.testBit_or, hd, hs, h₁, h₂]
-    rfl
-  · change (d &&& L).testBit b && !s.testBit b = true
-    rw [Nat.testBit_and, hd, hL rfl, hs]
-    rfl
-  · change (d &&& U).testBit b && !s.testBit b = true
-    rw [Nat.testBit_and, hd, hU rfl, hs]
-    rfl
-  · change ((d &&& U) &&& L).testBit b && !s.testBit b = true
-    rw [Nat.testBit_and, Nat.testBit_and, hd, hU rfl, hL rfl, hs]
-    rfl
-
 section Sound
 
 variable {f : ℕ → ℕ} (hwf : P.downs < 2 ^ (P.n * P.n)) (hups : P.upsValid = true)
   (hf : P.Admissible f)
 include hwf hups hf
 
-theorem sat_edgeStep {S : ℕ} (hS : Sat P.n S f) (e : ℕ × ℕ) : Sat P.n (P.edgeStep S e) f := by
-  unfold edgeStep
-  cases hb : bit (blk P.n P.downs e.2) e.1
-  · exact hS
-  rw [Bool.cond_true]
-  have hxy : P.Rel e.1 e.2 := by rw [Rel, ← bit_eq]; exact hb
-  obtain ⟨hx, hy⟩ := rel_lt hwf hxy
-  have hfxy := hf.mono _ _ hxy
-  obtain ⟨hfx, hfy⟩ := rel_lt hwf hfxy
-  unfold edgeStepDown
-  have h₁ : Sat P.n (andBlk P.n S e.2 (close P.n P.upTable (blk P.n S e.1))) f :=
-    sat_andBlk hS fun _ ↦ testBit_close (hS _ hx) (by rw [ups_spec hups hfx hfy]; exact hfxy)
-  exact sat_andBlk h₁ fun _ ↦ testBit_close (h₁ _ hy) hfxy
+theorem sat_upStep {S : ℕ} (hS : Sat P.n S f) : Sat P.n (P.upStep S) f := by
+  refine sat_diff hS fun y hy ↦ Bool.eq_false_iff.mpr fun h ↦ ?_
+  obtain ⟨x, hxy, hx⟩ := (testBit_blk_matMul hy).1 h
+  have hrel : P.Rel x y := hxy
+  have hxn := (rel_lt hwf hrel).1
+  have hm := hf.mono _ _ hrel
+  obtain ⟨hfx, hfy⟩ := rel_lt hwf hm
+  rw [testBit_blk_xor_full hxn hfy,
+    (testBit_blk_matMul hxn).2 ⟨f x, hS x hxn, by rw [ups_spec hups hfx hfy]; exact hm⟩] at hx
+  exact absurd hx (by decide)
 
-theorem sat_foldl_edgeStep : ∀ (l : List (ℕ × ℕ)) {S : ℕ}, Sat P.n S f →
-    Sat P.n (l.foldl P.edgeStep S) f
-  | [], _, hS => hS
-  | e :: l, _, hS => sat_foldl_edgeStep l (sat_edgeStep hwf hups hf hS e)
-
-omit hwf in
-theorem sat_strictRow (hs : P.strict = true) {x s : ℕ} (hx : x < P.n) (hs₀ : s < 2 ^ P.n)
-    (hsx : s.testBit (f x) = true) (hsing : ∀ w, s.testBit w = true → w = f x) :
-    ∀ (k : ℕ) {S : ℕ}, Sat P.n S f →
-      Sat P.n (P.strictRow x s (close P.n P.upTable s) (close P.n P.downTable s) k S) f
-  | 0, _, hS => hS
-  | y + 1, S, hS => by
-    unfold strictRow
-    apply sat_strictRow hs hx hs₀ hsx hsing y
-    cases hyx : Nat.beq y x
-    · rw [Bool.cond_false]
-      have hyx' : y ≠ x := fun h ↦ by rw [h, Nat.beq_refl] at hyx; exact absurd hyx (by decide)
-      refine sat_setBlk hS (Nat.lt_pow_two_of_testBit _ fun i hi ↦ ?_) fun hy ↦ ?_
-      · unfold strictNarrow
-        rw [testBit_diff, Nat.testBit_lt_two_pow (?_ : _ < 2 ^ i), Bool.false_and]
-        refine Nat.lt_of_le_of_lt (?_ : _ ≤ blk P.n S y) ((blk_lt _ _ _).trans_le
-          (Nat.pow_le_pow_right Nat.zero_lt_two hi))
-        cases bit (blk P.n P.downs y) x <;> cases bit (blk P.n P.downs x) y
-        · exact le_rfl
-        · exact Nat.and_le_left
-        · exact Nat.and_le_left
-        · exact Nat.and_le_left.trans Nat.and_le_left
-      have hfx := hf.lt x hx
-      have hfy := hf.lt y hy
-      apply testBit_strictNarrow (hS y hy)
-      · intro h
-        rw [bit_eq] at h
-        exact testBit_close hsx (by rw [ups_spec hups hfx hfy]; exact hf.mono x y h)
-      · intro h
-        rw [bit_eq] at h
-        exact testBit_close hsx (hf.mono y x h)
-      · rw [Bool.eq_false_iff]
-        intro h
-        exact hyx' (hf.inj hs y x hy hx (hsing _ h))
-      · intro hle hge
-        rw [bit_eq] at hle hge
-        constructor
-        · rw [Bool.eq_false_iff]
-          intro h
-          obtain ⟨w, hw, hwb⟩ := exists_of_testBit_close hs₀ h
-          rw [hsing w hw, ups_spec hups hfx hfy] at hwb
-          rw [hf.reflect hs x y hx hy hwb] at hle
-          exact absurd hle (by decide)
-        · rw [Bool.eq_false_iff]
-          intro h
-          obtain ⟨w, hw, hwb⟩ := exists_of_testBit_close hs₀ h
-          rw [hsing w hw] at hwb
-          rw [hf.reflect hs y x hy hx hwb] at hge
-          exact absurd hge (by decide)
-    · rw [Bool.cond_true]
-      exact hS
+theorem sat_downStep {S : ℕ} (hS : Sat P.n S f) : Sat P.n (P.downStep S) f := by
+  refine sat_diff hS fun x hx ↦ Bool.eq_false_iff.mpr fun h ↦ ?_
+  obtain ⟨y, hxy, hy⟩ := (testBit_blk_matMul hx).1 h
+  have hyn := lt_of_testBit_blk hxy
+  have hrel : P.Rel x y := by rw [ups_spec hups hx hyn] at hxy; exact hxy
+  have hm := hf.mono _ _ hrel
+  obtain ⟨hfx, hfy⟩ := rel_lt hwf hm
+  rw [testBit_blk_xor_full hyn hfx, (testBit_blk_matMul hyn).2 ⟨f y, hS y hyn, hm⟩] at hy
+  exact absurd hy (by decide)
 
 omit hwf in
-theorem sat_strictAt (hs : P.strict = true) {S x : ℕ} (hx : x < P.n) (hS : Sat P.n S f) :
-    Sat P.n (P.strictAt S x) f := by
-  unfold strictAt
+theorem sat_strictWith (hs : P.strict = true) {S K : ℕ} (hS : Sat P.n S f)
+    (hK : ∀ x < P.n, ∀ w, (blk P.n K x).testBit w = true → w = f x) :
+    Sat P.n (P.strictWith S K) f := by
+  refine sat_diff hS fun y hy ↦ ?_
+  have hfy := hf.lt y hy
+  rw [testBit_blk_lor, Bool.or_eq_false_iff]
+  constructor
+  · refine Bool.eq_false_iff.mpr fun h ↦ ?_
+    obtain ⟨x, hne, hk⟩ := (testBit_blk_matMul hy).1 h
+    have hxn := lt_of_testBit_blk hne
+    rw [neMat, testBit_blk_buildState, decide_eq_true hxn, decide_eq_true hy, Bool.true_and,
+      Bool.true_and] at hne
+    change (full P.n ^^^ 1 <<< y).testBit x = true at hne
+    rw [Nat.testBit_xor, testBit_full, decide_eq_true hxn, Nat.one_shiftLeft,
+      Nat.testBit_two_pow] at hne
+    have hyx : y ≠ x := fun h ↦ by rw [h, decide_eq_true rfl] at hne; exact absurd hne (by decide)
+    exact hyx (hf.inj hs y x hy hxn (hK x hxn _ hk))
+  · refine Bool.eq_false_iff.mpr fun h ↦ ?_
+    obtain ⟨x, hinc, hw⟩ := (testBit_blk_matMul hy).1 h
+    have hxn := lt_of_testBit_blk hinc
+    obtain ⟨w, hkw, hud⟩ := (testBit_blk_matMul hxn).1 hw
+    rw [hK x hxn w hkw] at hud
+    have hfx := hf.lt x hxn
+    unfold incMat at hinc
+    rw [testBit_blk_xor_full hy hxn, testBit_blk_lor, ups_spec hups hy hxn] at hinc
+    rw [testBit_blk_lor, ups_spec hups hfx hfy] at hud
+    simp only [Bool.not_eq_true', Bool.or_eq_false_iff] at hinc
+    rw [Bool.or_eq_true] at hud
+    rcases hud with hud | hud
+    · have := hf.reflect hs x y hxn hy hud
+      rw [Rel, hinc.1] at this
+      exact absurd this (by decide)
+    · have := hf.reflect hs y x hy hxn hud
+      rw [Rel, hinc.2] at this
+      exact absurd this (by decide)
+
+omit hwf in
+theorem sat_strictStep (hs : P.strict = true) {S : ℕ} (hS : Sat P.n S f) :
+    Sat P.n (P.strictStep S) f := by
+  refine sat_strictWith hups hf hs hS fun x hx w hw ↦ ?_
+  rw [testBit_blk_land, Bool.and_eq_true] at hw
+  have hb := hw.2
+  rw [singleBlocks, testBit_blk_buildState, decide_eq_true hx, Bool.and_true] at hb
   cases h : isSingle (blk P.n S x)
-  · exact hS
-  rw [Bool.cond_true]
+  · rw [h] at hb
+    simp at hb
   unfold isSingle at h
   rw [Bool.and_eq_true, Nat.beq_eq] at h
-  have hsing (w : ℕ) (hw : (blk P.n S x).testBit w = true) : w = f x :=
-    eq_of_land_pred_eq_zero h.2 hw (hS x hx)
-  exact sat_strictRow hups hf hs hx (blk_lt _ _ _) (hS x hx) hsing P.n hS
-
-omit hwf in
-theorem sat_strictAll (hs : P.strict = true) :
-    ∀ (k : ℕ) {S : ℕ}, k ≤ P.n → Sat P.n S f → Sat P.n (P.strictAll k S) f
-  | 0, _, _, hS => hS
-  | k + 1, _, hk, hS => sat_strictAll hs k (by omega) (sat_strictAt hups hf hs (by omega) hS)
+  exact eq_of_land_pred_eq_zero h.2 hw.1 (hS x hx)
 
 theorem sat_sweep {S : ℕ} (hS : Sat P.n S f) : Sat P.n (P.sweep S) f := by
+  have h := sat_downStep hwf hups hf (sat_upStep hwf hups hf hS)
   unfold sweep
   cases hs : P.strict
-  · exact sat_foldl_edgeStep hwf hups hf _ hS
-  · exact sat_strictAll hups hf hs _ le_rfl (sat_foldl_edgeStep hwf hups hf _ hS)
+  · exact h
+  · exact sat_strictStep hups hf hs h
 
-theorem sat_propagate : ∀ (k : ℕ) {S : ℕ}, Sat P.n S f → Sat P.n (P.propagate k S) f
+theorem sat_propagate (p : ℕ → Bool) :
+    ∀ (k : ℕ) {S : ℕ}, Sat P.n S f → Sat P.n (P.propagate p k S) f
   | 0, _, hS => hS
   | k + 1, S, hS => by
     unfold propagate
-    cases Nat.beq (P.sweep S) S
-    · exact sat_propagate k (sat_sweep hwf hups hf hS)
+    cases p S
+    · cases Nat.beq (P.sweep S) S
+      · exact sat_propagate p k (sat_sweep hwf hups hf hS)
+      · exact hS
     · exact hS
 
 /-- A checked certificate covers every admissible map in its starting state. -/
@@ -729,7 +791,7 @@ theorem check_sound : ∀ (k S : ℕ) (tokens rest : List ℕ), P.check k S toke
   | 0, _, _, _, h, _ => by simp [check] at h
   | _ + 1, _, [], _, h, _ => by simp [check] at h
   | k + 1, S, t :: rest, rest₀, h, hS => by
-    have hE := sat_propagate hwf hups hf P.fuel hS
+    have hE (p : ℕ → Bool) := sat_propagate hwf hups hf p P.fuel hS
     unfold check at h
     cases ht0 : Nat.beq t 0
     · rw [ht0, Bool.cond_false] at h
@@ -742,15 +804,16 @@ theorem check_sound : ∀ (k S : ℕ) (tokens rest : List ℕ), P.check k S toke
         match rest, h with
         | x :: v :: rest', h =>
           simp only at h
-          cases hl : P.check k (andBlk P.n (P.propagate P.fuel S) x (Nat.shiftLeft 1 v)) rest'
+          cases hl : P.check k
+              (andBlk P.n (P.propagate (fun _ ↦ false) P.fuel S) x (Nat.shiftLeft 1 v)) rest'
           · rw [hl] at h
             exact absurd h (by simp)
           rw [hl] at h
           by_cases hfx : f x = v
-          · exact check_sound k _ _ _ hl (sat_andBlk hE fun _ ↦ by
+          · exact check_sound k _ _ _ hl (sat_andBlk (hE _) fun _ ↦ by
               change (1 <<< v).testBit (f x) = true
               rw [Nat.one_shiftLeft, Nat.testBit_two_pow, hfx, decide_eq_true rfl])
-          · exact check_sound k _ _ _ h (sat_diffBlk hE fun _ ↦ by
+          · exact check_sound k _ _ _ h (sat_diffBlk (hE _) fun _ ↦ by
               change (1 <<< v).testBit (f x) = false
               rw [Nat.one_shiftLeft, Nat.testBit_two_pow, decide_eq_false (Ne.symm hfx)])
         | [], h => exact absurd h (by simp)
@@ -765,15 +828,16 @@ theorem check_sound : ∀ (k S : ℕ) (tokens rest : List ℕ), P.check k S toke
         rename_i g
         rw [hg] at h
         simp only at h
-        cases hG : Nat.beq (P.propagate P.fuel S) (encodeMap P.n g)
+        cases hG : Nat.beq (P.propagate (fun T ↦ Nat.beq T (encodeMap P.n g)) P.fuel S)
+          (encodeMap P.n g)
         · rw [hG, Bool.cond_false] at h
           exact absurd h (by simp)
         refine ⟨g, mem_of_getMap hg, ?_⟩
         rw [← Nat.eq_of_beq_eq_true hG]
-        exact hE
+        exact hE _
       | [], h => exact absurd h (by simp)
     · rw [ht0, Bool.cond_true] at h
-      rw [not_sat_of_hasZero hE le_rfl, Bool.cond_false] at h
+      rw [not_sat_of_hasZero (hE _) le_rfl, Bool.cond_false] at h
       exact absurd h (by simp)
 
 end Sound
