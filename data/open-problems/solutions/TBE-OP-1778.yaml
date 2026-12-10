@@ -1,0 +1,24 @@
+problem_id: TBE-OP-1778
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1778.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/297
+notes: 'Yes, in ZFC: R. Hernández-Gutiérrez, M. Hrušák and J. van Mill, Countable dense homogeneity and
+  λ-sets, Fund. Math. 226 (2014), 157-172 (arXiv:1809.06819, read), Theorem 4.1: every uncountable λ-set
+  in 2^ω saturated under tail equivalence is countable dense homogeneous; such sets exist in ZFC and,
+  being meagre in themselves, are not completely metrizable. The Lean proof adapts this inside Baire space:
+  the space is the union of the eventual-equality classes of an ω₁-sequence strictly increasing modulo
+  finite (a λ-set: every countable subset is relatively Gδ). Countable dense homogeneity is proved by
+  a back-and-forth construction whose local homeomorphisms are digit swaps along a branch (each moves
+  one point of a cylinder to another, is the identity off the cylinder, and changes every other point
+  in finitely many coordinates), frozen on closed sets exhausting the complement of a countable saturated
+  set, with the limit taken coordinatewise; this replaces the paper''s maps h_{s,t} and Knaster-Reichbach
+  covers. Not completely metrizable: a countable dense set and a disjoint countable dense saturated remainder
+  would be two disjoint dense Gδ sets in a Baire space. The Lean proof was written by an AI model (OpenAI''s
+  Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean; it has not been checked by a human.
+  Not claimed as new.'

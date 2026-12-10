@@ -1,0 +1,22 @@
+problem_id: TBE-OP-4263
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4263.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/297
+notes: 'Yes: for P = ℕ^ℕ there is a closed subset C of the box power □^ω P meeting each fibre of the quotient
+  map onto ∇^ω P in at most one point, with dense image. The printed Problem P30 of Lawrence (Pearl, Problems
+  from Topology Proceedings, Contributed Problems, p. 49: P29 with the irrationals in place of the rationals)
+  was compared with the Lean statement. A point r of ℕ^ℕ codes the matrix whose row 0 is r and whose row
+  n + 1 starts with a finite prefix of length r⟨n, 0⟩ read off from r⟨n, 1⟩, r⟨n, 2⟩, … and continues
+  with the digits of r, each repeated at arbitrarily late positions; each row map is continuous and injective,
+  so C is closed (an intersection of equalizers) and two of its members agreeing in one row of positive
+  index are equal, while the arbitrary prefixes make every basic box meet the saturation of C. The rational
+  case P29 is not addressed. For the question as printed the answer is elementary. No published source
+  recording this answer was found; it may well be known. The Lean proof was written by an AI model (OpenAI''s
+  Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean; it has not been checked by a human.
+  Not claimed as new.'

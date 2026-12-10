@@ -1,0 +1,32 @@
+problem_id: TBE-OP-4406
+resolution: independent
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4406.independentOfZFC
+forcing_declaration: TopologyByExample.Forcing.dominatingNumberEqAleph1IndependentOfZFC
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/297
+notes: 'Independent of ZFC in the sense below: as formalized, the statement is equivalent to 𝔡 = ℵ₁ (TopologyByExample.OpenProblems.Solutions.TbeOp4406.iff_dominatingNumber),
+  so it holds under CH and fails whenever 𝔡 > ℵ₁, e.g. after adding ℵ₂ Cohen reals. The printed Open Problem
+  4.6.8 of Arhangel''skii and Tkachenko (Topological Groups and Related Structures, Sec. 4.6, p. 272)
+  asks the reader to consider analogues of Problems 4.6.5-4.6.7 for the Σ-product of ω₁ copies of ℝ (as
+  recorded when TBE-OP-4407 was compared with the printed page; the page was not re-read for this record);
+  the catalogue states this instance (a locally compact subspace algebraically generating the Σ-product,
+  the analogue of the locally compact case of 4.6.5) as a ZFC question. Necessity: a locally compact subspace
+  of weight ≤ ℵ₁ is covered by ≤ ℵ₁ basic open sets with compact closure, each bounded in every coordinate;
+  finite sums of these bounds bound every integer combination, and on countably many coordinates they
+  give a dominating family of size ≤ ℵ₁. Sufficiency: a dominating family of size ℵ₁ covers the Σ-product
+  by ℵ₁ compact boxes; with the coordinates in three colours, compact cells vary the coordinates of one
+  colour within a box and carry two marker coordinates that make each cell relatively open in the union,
+  which is therefore locally compact and generates every point as a sum of three differences. What is
+  certified (independentOfZFC, obtained by transporting the library''s certificate TopologyByExample.Forcing.dominatingNumberEqAleph1IndependentOfZFC
+  along this equivalence, as for TBE-OP-4407): the cardinal-characteristic sentence for 𝔡 = ℵ₁, faithful
+  to 𝔡 = ℵ₁ in the ambient universe ZFSet.{0}, holds in one countable transitive model of ZFC and fails
+  in another; the link to the topological statement is the equivalence proved in Lean''s type theory,
+  not a derivation in ZFC, and no first-order encoding of the topological statement itself is given. No
+  published source recording this equivalence was found. The equivalence and its Lean proof were written
+  by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean; they have
+  not been checked by a human. Not claimed as new.'
