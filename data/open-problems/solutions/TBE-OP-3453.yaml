@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3453.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/354
 notes: 'Yes, in ZFC: A. Medini, Countable dense homogeneity in powers of zero-dimensional definable spaces,
   Canad. Math. Bull. (2016), arXiv:1408.2137 (the arXiv version was read: Sections 2 and 5-8), Theorem
   8.4: if Y is a λ′-set of size ω₁ that is h-homogeneously embedded in 2^ω, then X = 2^ω \ Y is not Polish
