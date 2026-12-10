@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4915.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/285
 notes: 'Yes: every compact scattered space is sequentially compact, with no separation axiom. For a sequence
   u, Zorn''s lemma and compactness give a minimal closed set K meeting the set of cluster points of every
   subsequence of u. If x is isolated in K, with V an open set meeting K only in x, minimality gives a

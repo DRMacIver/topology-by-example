@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4914.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/285
 notes: 'Yes: every countable, sober, locally compact space is second countable, without the coherence
   hypothesis. At a point x, enumerate the space as e(0), e(1), ...; choose compact saturated neighbourhoods
   K(n+1) of x inside K(n) minus the closure of {e(n)} whenever x is not in that closure. Every open neighbourhood

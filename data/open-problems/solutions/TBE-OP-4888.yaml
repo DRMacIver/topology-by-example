@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4888.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/285
 notes: 'Yes: there is, in ZFC, a T1 core-compact space that is not locally compact. The witness is the
   space of countably many copies of each point of the Hofmann-Lawson space (already in the library as
   core-compact and not locally compact), with basic open sets the preimages of open sets under the projection
