@@ -15,7 +15,7 @@ Project the graph of the given lower semicontinuous map onto the base. This is a
 open map with compact crowded fibers. Of two disjoint closed sections, retain one
 as a point to omit in each fiber. Its complement contains an upper semicontinuous
 compact-valued section, as in Gutev and Valov, *Open maps having the Bula property*,
-Fund. Math. 205 (2009), Corollary 4.4.
+Fund. Math. 205 (2009), Corollary 4.3.
 
 This file was written by Codex (OpenAI, GPT-6) under the direction of Evgenii Pavlov.
 -/
