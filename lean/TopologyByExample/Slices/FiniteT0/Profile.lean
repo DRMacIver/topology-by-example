@@ -77,8 +77,8 @@ def Property.holds (X : Type*) [TopologicalSpace X] : Property → Prop
 /-- A full profile assigns a truth value to every coordinate. -/
 abbrev Profile := Property → Bool
 
-/-- A finite T₀ space realizes a profile when its topological properties agree with every value. -/
-def Realizes (X : Type*) [TopologicalSpace X] [Finite X] [T0Space X] (row : Profile) : Prop :=
-  ∀ p, p.holds X ↔ row p = true
+/-- Realizing a profile requires a finite T₀ space whose properties agree with every value. -/
+def Realizes (X : Type*) [TopologicalSpace X] (row : Profile) : Prop :=
+  Finite X ∧ T0Space X ∧ ∀ p, p.holds X ↔ row p = true
 
 end TopologyByExample.FinitePoset

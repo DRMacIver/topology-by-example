@@ -286,7 +286,7 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Slices/FiniteT0/Profile.lean` defines the 32-coordinate profile
   for finite $T_0$ spaces. `Theorems/FiniteT0.lean` relates the specialization order
   to the topological properties. `Theorems/FinitePosetDimension.lean` gives the
-  minimal-element formula for covering dimension, and `Theorems/FinitePosetMaps.lean`
+  minimal-element formula for covering dimension, and `Slices/FiniteT0/Maps.lean`
   gives decidable order tests for fixed points and symmetry.
 - `TopologyByExample/Slices/Sparse.lean`: checked decision-tree certificates covering projected
   candidate rows under arbitrary signed clauses, without enumerating every full assignment.
