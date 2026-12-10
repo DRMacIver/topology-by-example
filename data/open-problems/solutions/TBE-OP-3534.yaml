@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3534
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3534.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/269
+notes: 'Yes: for every Tychonoff space X, if C_p(X) is orthocompact (every open cover has an open interior-preserving
+  refinement) then C_p(X) is metacompact. The question is the metacompactness part of Open Problem 4.5.9
+  of V. V. Tkachuk, A C_p-Theory Problem Book. Topological and Function Spaces (2011); the book was not
+  read, and the question was taken as it is stated in the problem catalogue. No published source recording
+  this answer was found. The argument was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and
+  checked by the agents and by Lean; it is elementary for the question as stated: for infinite X, index
+  a subcover by the rational boxes it contains, mark each index by a distinct point of X, bound the value
+  at the marked point, take an interior-preserving refinement and regroup it; the open intersection at
+  a point depends on finitely many coordinates, so by complete regularity only finitely many regrouped
+  sets contain the point. Finite X gives a metrizable C_p(X). The reusable theorem is TopologyByExample.OpenProblems.Solutions.TbeOp3534.metacompactSpace_of_isOrthocompact.
+  Not checked by a human. Not claimed as new (it may well be known).'

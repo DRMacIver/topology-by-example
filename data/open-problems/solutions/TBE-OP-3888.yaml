@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3888
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); reference proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3888.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/269
+notes: 'No: a realcompact monotonically retractable space need not be Lindelöf. M. Sakai, A monotonically
+  retractable realcompact space which is not Lindelöf, Topology Proc. 52 (2018), 95–99, Proposition 2.2
+  (read), answers in the negative Rojas-Hernández''s question, which is Problem 45 of V. V. Tkachuk, Sixteen
+  years of C_p-theory, Questions and Answers in General Topology 35 (2017), p. 28 (statement read): for
+  a second countable Y of size ω₁ and φ : Y → ω₁ onto, the subspace {(y, α) : α ≤ φ(y)} of Y × ω₁ is monotonically
+  retractable, hereditarily realcompact and not Lindelöf. The reference was proposed by an AI model (OpenAI''s
+  Codex, GPT-6.2 Astra) and checked by the agents. The Lean proof takes Y = ℝ with a height function onto
+  ω₁ (ZFC), reuses the library''s realcompactness and non-Lindelöf results for this space (proved there
+  by a route different from Sakai''s lemma), and proves monotone retractability with truncation retractions
+  as Sakai does, using a variant of his networks that also includes pieces around the least ordinal and
+  is indexed through the ordinals below the heights of the points of A. Not checked by a human.'

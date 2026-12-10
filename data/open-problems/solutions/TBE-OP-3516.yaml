@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3516
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3516.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/269
+notes: 'Yes: if X is a Tychonoff space and (X × X) \ Δ is a Sokolov space, then X has a countable network.
+  Question: V. V. Tkachuk, Sixteen years of C_p-theory, Questions and Answers in General Topology 35 (2017),
+  Problem 28, p. 20 (statement and Definition 5.1 read). No published source recording this answer was
+  found. The argument was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the
+  agents and by Lean; it is elementary for the question as printed. Applied to the closed sets {(u, v)
+  : u.1 = v.2}, the Sokolov property gives a self-map of Y = (X × X) \ Δ of the form (x, y) ↦ (g x, g
+  y) with g injective, whose image has a countable network; this yields countably many closed sets separating
+  the points of Y, and a second application of the Sokolov property then gives a map fixing every point,
+  so Y, and hence X, has a countable network. The use of the injectivity of the first map in place of
+  a continuity argument for g is the agents'' own. Not checked by a human. Not claimed as new (it may
+  well be known).'
