@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2230.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/315
 notes: 'No: the image of an LΣ(≤ ω)-space under a finite-valued upper semicontinuous map need not be an
   LΣ(≤ ω)-space (Question 7.5 of W. Kubiś, O. Okunev and P. J. Szeptycki, Topology Appl. 153 (2006); Problem
   13 of Okunev''s chapter of Open Problems in Topology II). The witness is a compact space Y fibred over
