@@ -1,0 +1,22 @@
+problem_id: TBE-OP-0478
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0478.disproved
+notes: 'No for n = 1: there is no separable metrizable Abelian Hausdorff topological group of covering
+  dimension at most one into which every such group embeds as a topological subgroup. The real line and
+  the circle would both embed; the copy of the line is closed (a locally compact subgroup of a Hausdorff
+  group is closed) and meets the compact copy of the circle only in the identity, so (s, t) ↦ φ(s)ψ(exp(πit))
+  is a closed embedding of the square [0, 1]², which has covering dimension two (Brouwer). The source,
+  D. Dikranjan and D. Shakhmatov, Open Problems in Topology II (2007), Ch. 41, Question 7, p. 390, read
+  directly, asks the question for each infinite cardinal τ and each natural number n; the catalogue statement
+  is its countable-weight Abelian case with all n taken together, so refuting n = 1 refutes it. The same
+  argument, with ℝⁿ in place of the line, covers every n ≥ 1 (not formalized); the case n = 0 is not addressed
+  here. The answer is elementary for the question as printed. The argument was proposed by
+  an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean. No published source
+  recording this answer was found; it may well be known. It has not been checked by a human. Not claimed
+  as new.'
