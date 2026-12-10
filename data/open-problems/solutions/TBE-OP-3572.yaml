@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3572.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/271
 notes: 'Yes: the Markov free topological group of a Tychonoff space that is a countable union of discrete
   subspaces is again a countable union of discrete subspaces (Arhangel''skii–Tkachenko, Topological Groups
   and Related Structures, 2008, Open Problem 7.6.16). The book was not read: the statement formalized

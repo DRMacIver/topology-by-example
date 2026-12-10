@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3784.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/271
 notes: 'Yes: in a regular space with a pluming of at most κ open covers (κ infinite), every compact set
   lies in a compact set with a neighbourhood base of at most κ open sets (A. García-Máynez, Topology Proc.
   10 (1985), p. 152, where pluming is defined on p. 153; read directly; also Pearl, Problems from Topology
