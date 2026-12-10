@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0018
+resolution: literature_resolution
+date: '2026-12-10'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0018.disproved
+notes: >-
+  Negative in ZFC. The witness is a regular nonseparable T1 space whose square has
+  only countable discrete subspaces. We formalize the two-column coloring from
+  Assaf Shani, On Moore's partition (2016), Theorems 13–14 and Corollary 15,
+  https://people.math.harvard.edu/~shani/Papers/Moore_s_coloring.pdf.
+  Shani credits Yinhe Peng and Liuzhen Wu with an earlier announcement of the
+  counterexample. The proof builds on the repository's formalization of Justin
+  Moore's oscillation machinery by Lucas Wiman. It refutes the catalogue assertion
+  without a forcing hypothesis.
