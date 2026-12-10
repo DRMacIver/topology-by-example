@@ -12,8 +12,11 @@ public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.AppertSpace
 public import TopologyByExample.Spaces.BernsteinConnectedSet
@@ -34,7 +37,9 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.CompactHausdorffBatch8ConnectedOstaszewski
 public import TopologyByExample.Spaces.CompactHausdorffBatch8Fedorchuk77
 public import TopologyByExample.Spaces.CompactHausdorffBatch9LuzinCompactS
+public import TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
+public import TopologyByExample.Spaces.DeletedFortCube
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
@@ -60,6 +65,7 @@ public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
+public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
@@ -74,6 +80,7 @@ public import TopologyByExample.Spaces.RealRaySums
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
+public import TopologyByExample.Spaces.TopologistsSineCurveChain
 public import TopologyByExample.Spaces.UltrafilterAttachment
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AlexandrovSpaces
@@ -116,6 +123,8 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
+public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
@@ -131,10 +140,19 @@ public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KappaDowker.Basic
+public import TopologyByExample.Theorems.KappaDowker.Cardinals
+public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.Morita.Balogh.Basic
+public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
+public import TopologyByExample.Theorems.Morita.Balogh.Setup
+public import TopologyByExample.Theorems.Morita.BingH
+public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
+public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OrdinalCardinalities
@@ -164,6 +182,7 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.SplittingNumber
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
@@ -731,6 +750,17 @@ example : ¬(TopologyByExample.RadialSpace TopologyByExample.CompactFranklinRaja
 -- Condition nonempty of compact-franklin-rajagopalan
 example : Nonempty TopologyByExample.CompactFranklinRajagopalan :=
     inferInstance
+-- compact-t1-non-compact-open-homeo-space
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace.Point := inferInstance
+-- compact-t1-non-compact-open-homeo-space: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace.Point) :=
+    TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace.inversion_fails
+-- compact-t1-non-compact-open-homeo-space: compact = true
+example : CompactSpace TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace.Point :=
+    inferInstance
+-- compact-t1-non-compact-open-homeo-space: t1 = true
+example : T1Space TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace.Point :=
+    inferInstance
 -- compact-ultrafilter-doubled-cantor
 noncomputable example : TopologicalSpace TopologyByExample.CompactUltrafilterDoubledCantor := inferInstance
 -- compact-ultrafilter-doubled-cantor: biconnected = true
@@ -801,6 +831,14 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of connected-ostaszewski-compactum
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.ConnectedOstaszewski.Space required_pos_diamond) :=
     TopologyByExample.ConnectedOstaszewski.instNontrivial required_pos_diamond
+-- deleted-fort-cube
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.DeletedFortCube.Space := inferInstance
+-- deleted-fort-cube: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.Spaces.DeletedFortCube.Space) :=
+    TopologyByExample.Spaces.DeletedFortCube.not_dimAtMostOneSpace
+-- deleted-fort-cube: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.Spaces.DeletedFortCube.Space :=
+    TopologyByExample.Spaces.DeletedFortCube.zeroDimensionalSpace
 -- fedorchuk-77-conn
 noncomputable example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.Fedorchuk77Conn.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) := inferInstance
 -- fedorchuk-77-conn: cardinality-at-most-c = true
@@ -873,6 +911,17 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
     TopologyByExample.FedorchukConeMeasureAlgebra.nontrivial
 -- franklin-rajagopalan-initial-plus-naturals
 noncomputable example : TopologicalSpace (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) := inferInstance
+-- lex-omega1-times-int-top
+noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.LexOmegaOneIntTop := inferInstance
+-- lex-omega1-times-int-top: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.OpenProblemFrontierSpaces.LexOmegaOneIntTop) :=
+    TopologyByExample.OpenProblemFrontierSpaces.lexOmegaOneIntTop_not_firstCountable
+-- lex-omega1-times-int-top: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.OpenProblemFrontierSpaces.LexOmegaOneIntTop :=
+    TopologyByExample.OpenProblemFrontierSpaces.lexOmegaOneIntTop_hereditarilyParacompact
+-- lex-omega1-times-int-top: linearly-orderable = true
+example : ∃ o : LinearOrder TopologyByExample.OpenProblemFrontierSpaces.LexOmegaOneIntTop, @OrderTopology TopologyByExample.OpenProblemFrontierSpaces.LexOmegaOneIntTop _ o.toPreorder :=
+    TopologyByExample.OpenProblemFrontierSpaces.lexOmegaOneIntTop_linearlyOrderable
 -- lexicographic-integer-omega-one
 noncomputable example : TopologicalSpace TopologyByExample.LexicographicIntegerOmegaOne := inferInstance
 -- lexicographic-integer-omega-one: anticompact = true
@@ -1382,6 +1431,23 @@ example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.Car
 -- Condition nontrivial of todorcevic-strong-s-prod-seq
 example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Nontrivial TopologyByExample.TodorcevicStrongSProdSeq.Space :=
     TopologyByExample.TodorcevicStrongSProdSeq.nontrivial
+-- topologists-sine-curve-chain
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.TopologistsSineCurveChain.Space := inferInstance
+-- topologists-sine-curve-chain: compact = false
+example : ¬(CompactSpace TopologyByExample.Spaces.TopologistsSineCurveChain.Space) :=
+    TopologyByExample.Spaces.TopologistsSineCurveChain.not_compact
+-- topologists-sine-curve-chain: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Spaces.TopologistsSineCurveChain.Space :=
+    inferInstance
+-- topologists-sine-curve-chain: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.Spaces.TopologistsSineCurveChain.Space :=
+    TopologyByExample.Spaces.TopologistsSineCurveChain.fixedPoint
+-- topologists-sine-curve-chain: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.Spaces.TopologistsSineCurveChain.Space :=
+    inferInstance
+-- topologists-sine-curve-chain: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.Spaces.TopologistsSineCurveChain.Space :=
+    TopologyByExample.Spaces.TopologistsSineCurveChain.separableSpace
 -- ultrafilter-attachment-punctured-fan-naturals-power
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCap.fanPower := inferInstance
 -- ultrafilter-attachment-punctured-fan-naturals-power: biconnected = true

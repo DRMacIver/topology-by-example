@@ -13,8 +13,11 @@ public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
+public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
@@ -114,6 +117,8 @@ public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
+public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.DowkerCompactProduct
 public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
@@ -143,6 +148,9 @@ public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteFactorArcs
 public import TopologyByExample.Theorems.IntervalGaps
 public import TopologyByExample.Theorems.IntervalPathExtension
+public import TopologyByExample.Theorems.KappaDowker.Basic
+public import TopologyByExample.Theorems.KappaDowker.Cardinals
+public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.KatetovSequence
 public import TopologyByExample.Theorems.LexicographicSum
@@ -157,6 +165,12 @@ public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.MADLabelled
 public import TopologyByExample.Theorems.MathiasAnalytic
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.Morita.Balogh.Basic
+public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
+public import TopologyByExample.Theorems.Morita.Balogh.Setup
+public import TopologyByExample.Theorems.Morita.BingH
+public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
+public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.NestedSubcontinua
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
@@ -169,6 +183,7 @@ public import TopologyByExample.Theorems.OnePointCompletelyNormal
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenExtensionArcs
 public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.OrderRefinement
 public import TopologyByExample.Theorems.OrderTopology
@@ -230,6 +245,7 @@ public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SorgenfreyPerfectProducts
 public import TopologyByExample.Theorems.SorgenfreyResidual
+public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.SplitInverseSequenceDensity
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
@@ -558,6 +574,10 @@ assert_standard_axioms TopologyByExample.separatedNhds_union_of_isCompact_of_isC
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
     TotallyDisconnectedSpace X :=
     TopologyByExample.PolishSpaces.compact_embeddableInRealLine_cdh_totallyDisconnected
+-- compact-first-countable-t1-implies-cardinality-at-most-c: Compact first-countable $T_1$ spaces have cardinality at most continuum
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [FirstCountableTopology X] [T1Space X] :
+    Cardinal.mk X ≤ Cardinal.continuum :=
+    TopologyByExample.OpenProblemTheorems.gryzlov_compact_firstCountable_t1_card_le_continuum
 -- compact-hausdorff-implies-realcompact: Compact Hausdorff spaces are realcompact
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] :
     TopologyByExample.RealcompactSpace X :=
@@ -831,6 +851,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] [T1Space X] :
 example (X : Type u) [TopologicalSpace X] [Countable X] [T1Space X] [NormalSpace X] :
     PerfectlyNormalSpace X :=
     TopologyByExample.perfectlyNormalSpace_of_countable
+-- countable-well-filtered-locally-compact-implies-first-countable: Countable well-filtered locally compact spaces are first countable
+example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.WellFilteredSpace X] [LocallyCompactSpace X] :
+    FirstCountableTopology X :=
+    TopologyByExample.OpenProblemTheorems.firstCountableTopology_of_countable_wellFiltered_locallyCompact
 -- countably-compact-implies-pseudocompact: Countably compact spaces are pseudocompact
 example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] :
     TopologyByExample.PseudocompactSpace X :=
@@ -1256,6 +1280,9 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     ParacompactSpace X :=
     TopologyByExample.paracompactSpace_of_pseudoMetrizableSpace
+-- morita-conjecture-ma: Morita's conjecture M(a)
+noncomputable example := @TopologyByExample.OpenProblemTheorems.morita_M_a
+assert_standard_axioms TopologyByExample.OpenProblemTheorems.morita_M_a
 -- multiplying-a-point-preserves-local-arc-connectedness: Multiplying a point preserves local arc connectedness
 noncomputable example := @TopologyByExample.WithOrigins.locallyArcConnectedSpace
 assert_standard_axioms TopologyByExample.WithOrigins.locallyArcConnectedSpace
@@ -1619,6 +1646,14 @@ assert_standard_axioms TopologyByExample.CompactHausdorff.pfa_compact_t2_countab
 -- plane-horizontal-vertical-baire: A topology on the plane finer than the Euclidean one, in which horizontal and vertical lines are continuous, is Baire
 noncomputable example := @TopologyByExample.baireSpace_of_continuous_horizontal_vertical
 assert_standard_axioms TopologyByExample.baireSpace_of_continuous_horizontal_vertical
+-- pointwise-function-space-regular: Pointwise function space into a regular space is regular
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((RegularSpace Y) → (RegularSpace (TopologyByExample.PointwiseFunctionSpace X Y))) :=
+    TopologyByExample.PointwiseFunctionSpace.regularSpace
+-- pointwise-function-space-t1: Pointwise function space into a $T_1$ space is $T_1$
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((T1Space Y) → (T1Space (TopologyByExample.PointwiseFunctionSpace X Y))) :=
+    TopologyByExample.PointwiseFunctionSpace.t1Space
 -- polish-biconnected-implies-countable-dispersion-set: Polish biconnected spaces have countable dispersion sets
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.BiconnectedSpace X] :
     TopologyByExample.HasCountableDispersionSet X :=

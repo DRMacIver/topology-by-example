@@ -14,8 +14,11 @@ public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ArensSpace
 public import TopologyByExample.Spaces.BernsteinConnectedSet
@@ -74,16 +77,19 @@ public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedInterval
+public import TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.SequentialFan
+public import TopologyByExample.Spaces.SharpLayeredSpace
 public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SolomonVariantDouble
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SuslinLine
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
+public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
@@ -118,6 +124,8 @@ public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
+public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -129,10 +137,19 @@ public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KappaDowker.Basic
+public import TopologyByExample.Theorems.KappaDowker.Cardinals
+public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.Morita.Balogh.Basic
+public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
+public import TopologyByExample.Theorems.Morita.Balogh.Setup
+public import TopologyByExample.Theorems.Morita.BingH
+public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
+public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.NaturalsPowerMetacompact
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
@@ -166,6 +183,7 @@ public import TopologyByExample.Theorems.SineCurveArcs
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
@@ -177,6 +195,7 @@ public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -1231,6 +1250,17 @@ assert_standard_axioms TopologyByExample.BookIllustrations.regular_open_union
 -- Result punctured-open-interval/two-real-lines: The punctured interval is the sum of two real lines
 noncomputable example := @TopologyByExample.PuncturedInterval.homeomorph
 assert_standard_axioms TopologyByExample.PuncturedInterval.homeomorph
+-- rational-affine-plane-co-line-space
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space := inferInstance
+-- rational-affine-plane-co-line-space: strongly-2-homogeneous = true
+example : TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space :=
+    TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.stronglyTwoHomogeneousSpace
+-- rational-affine-plane-co-line-space: strongly-locally-homogeneous = false
+example : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space) :=
+    TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.not_stronglyLocallyHomogeneousSpace
+-- rational-affine-plane-co-line-space: t1 = true
+example : T1Space TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space :=
+    TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.t1Space
 -- sequential-fan
 noncomputable example : TopologicalSpace TopologyByExample.SequentialFan := inferInstance
 -- sequential-fan: almost-discrete = true
@@ -1254,6 +1284,17 @@ assert_standard_axioms TopologyByExample.SequentialFan.exists_spine_bound_of_isC
 -- Condition nonempty of sequential-fan
 example : Nonempty TopologyByExample.SequentialFan :=
     inferInstance
+-- sharp-layered-space
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.SharpLayeredSpace.X := inferInstance
+-- sharp-layered-space: abelian-homeomorphism-group = false
+example : ¬(TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SharpLayeredSpace.X) :=
+    TopologyByExample.Spaces.SharpLayeredSpace.noncomm
+-- sharp-layered-space: t0 = true
+example : T0Space TopologyByExample.Spaces.SharpLayeredSpace.X :=
+    TopologyByExample.Spaces.SharpLayeredSpace.t0Space
+-- sharp-layered-space: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SharpLayeredSpace.X :=
+    TopologyByExample.Spaces.SharpLayeredSpace.unique
 -- suslin-line
 noncomputable example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologicalSpace (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree) := inferInstance
 -- suslin-line: cardinality-c = true
@@ -1529,5 +1570,10 @@ example : ¬(TopologyByExample.RigidSpace TopologyByExample.WarsawCircle) :=
 -- Condition nonempty of warsaw-circle
 example : Nonempty TopologyByExample.WarsawCircle :=
     inferInstance
+-- wilansky-ultrafilter-space
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space := inferInstance
+-- wilansky-ultrafilter-space: unique-sequential-limits = true
+example : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space :=
+    TopologyByExample.Spaces.WilanskyUltrafilterSpace.unique
 
 end TopologyByExample.Generated.ContentCheck.Spaces01

@@ -16,8 +16,10 @@ import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
+import TopologyByExample.Operators.PointwiseFunctionSpace
 import TopologyByExample.Operators.Product
 import TopologyByExample.Operators.ProductTransfers
+import TopologyByExample.Operators.SmythPowerdomain
 import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.AppertSpace
@@ -290,7 +292,7 @@ private theorem fact2 : TopologyByExample.HasClosedPoint TopologyByExample.Corks
   have _h4 : Nonempty TopologyByExample.CorkscrewDispersionTreeRudin := condition1
   propLogic3 _ _ fact0 (fun _ ↦ «conditional_rule.t1-nonempty-implies-has-closed-point» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact3 : ¬(T0Space (sp39)) :=
-  propLogic48 _ _ fact2 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
+  propLogic47 _ _ fact2 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact4 : ¬(T1Space (sp39)) :=
   propLogic1 _ _ fact3 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (sp39)))
 private theorem fact5 : ¬(T2Space (sp39)) :=
@@ -355,21 +357,21 @@ private theorem fact36 : ¬(LocallyPathConnectedSpace TopologyByExample.Corkscre
 private theorem fact37 : ¬(LocallyPathConnectedSpace (sp39)) :=
   propLogic84 _ _ _ fact2 fact36 («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact38 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp39)) :=
-  propLogic48 _ _ fact2 («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
+  propLogic47 _ _ fact2 («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact39 : ¬(TopologyByExample.BiconnectedSpace (sp39)) :=
   propLogic24 _ _ fact2 («conditional_rule.indiscrete-loop-blowup-not-biconnected» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact40 : ¬(TopologyByExample.HasDispersionPoint (sp39)) :=
   propLogic1 _ _ fact39 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp39)))
 private theorem fact41 : ¬(TopologyByExample.StronglyConnectedSpace (sp39)) :=
-  propLogic48 _ _ fact2 («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
+  propLogic47 _ _ fact2 («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact42 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp39)) :=
-  propLogic48 _ _ fact2 («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
+  propLogic47 _ _ fact2 («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact43 : ¬(TotallyDisconnectedSpace (sp39)) :=
   propLogic0 _ _ fact42 (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (sp39)))
 private theorem fact44 : ¬(TotallySeparatedSpace (sp39)) :=
   propLogic1 _ _ fact43 (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (sp39)))
 private theorem fact45 : ¬(ZeroDimensionalSpace (sp39)) :=
-  propLogic48 _ _ fact2 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
+  propLogic47 _ _ fact2 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact46 : ¬(TopologyByExample.ScatteredSpace (sp39)) :=
   propLogic0 _ _ fact3 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (sp39)))
 private theorem fact47 : ¬(WeaklyLocallyCompactSpace TopologyByExample.CorkscrewDispersionTreeRudin) :=
@@ -397,13 +399,13 @@ private theorem fact57 : ¬(ParacompactSpace (sp39)) :=
 private theorem fact58 : TopologyByExample.HasClosedPoint (sp47) :=
   propLogic25 _ («conditional_rule.uniform-cone-has-closed-point» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact59 : ¬(T0Space (sp22)) :=
-  propLogic48 _ _ fact58 («conditional_rule.indiscrete-tail-blowup-not-t0» (X := (sp47)))
+  propLogic47 _ _ fact58 («conditional_rule.indiscrete-tail-blowup-not-t0» (X := (sp47)))
 private theorem fact60 : ¬(T1Space (sp22)) :=
   propLogic1 _ _ fact59 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (sp22)))
 private theorem fact61 : TopologyByExample.PathPreconnectedSpace (sp47) :=
   propLogic25 _ («conditional_rule.uniform-cone-path-connected» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact62 : TopologyByExample.PathPreconnectedSpace (sp22) :=
-  propLogic46 _ _ _ fact58 fact61 («conditional_rule.indiscrete-tail-blowup-path-connected» (X := (sp47)))
+  propLogic45 _ _ _ fact58 fact61 («conditional_rule.indiscrete-tail-blowup-path-connected» (X := (sp47)))
 private theorem fact63 : ¬(TopologyByExample.ArcConnectedSpace (sp22)) :=
   propLogic24 _ _ fact58 («conditional_rule.indiscrete-tail-blowup-not-arc-connected» (X := (sp47)))
 private theorem fact64 : ¬(T2Space (sp22)) :=
@@ -415,57 +417,57 @@ private theorem fact66 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp22))
 private theorem fact67 : RegularSpace (sp47) :=
   propLogic4 _ _ fact8 (fun _ ↦ «conditional_rule.uniform-cone-regular» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact68 : RegularSpace (sp22) :=
-  propLogic46 _ _ _ fact58 fact67 («conditional_rule.indiscrete-tail-blowup-regular» (X := (sp47)))
+  propLogic45 _ _ _ fact58 fact67 («conditional_rule.indiscrete-tail-blowup-regular» (X := (sp47)))
 private theorem fact69 : ¬(CompletelyRegularSpace (sp47)) :=
   propLogic107 _ _ fact14 («conditional_rule.uniform-cone-completely-regular» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact70 : ¬(CompletelyRegularSpace (sp22)) :=
-  propLogic45 _ _ _ fact58 fact69 («conditional_rule.indiscrete-tail-blowup-completely-regular» (X := (sp47)))
+  propLogic44 _ _ _ fact58 fact69 («conditional_rule.indiscrete-tail-blowup-completely-regular» (X := (sp47)))
 private theorem fact71 : ¬(NormalSpace (sp47)) :=
   propLogic32 _ _ fact17 («conditional_rule.uniform-cone-normal-reflection» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact72 : ¬(NormalSpace (sp22)) :=
-  propLogic47 _ _ _ fact58 fact71 («conditional_rule.indiscrete-tail-blowup-normal» (X := (sp47)))
+  propLogic46 _ _ _ fact58 fact71 («conditional_rule.indiscrete-tail-blowup-normal» (X := (sp47)))
 private theorem fact73 : ¬(CompletelyNormalSpace (sp47)) :=
   propLogic32 _ _ fact19 («conditional_rule.uniform-cone-completely-normal-reflection» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact74 : ¬(CompletelyNormalSpace (sp22)) :=
-  propLogic45 _ _ _ fact58 fact73 («conditional_rule.indiscrete-tail-blowup-completely-normal» (X := (sp47)))
+  propLogic44 _ _ _ fact58 fact73 («conditional_rule.indiscrete-tail-blowup-completely-normal» (X := (sp47)))
 private theorem fact75 : ¬(PerfectlyNormalSpace (sp47)) :=
   propLogic13 _ _ fact23 («conditional_rule.uniform-cone-perfectly-normal» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact76 : ¬(PerfectlyNormalSpace (sp22)) :=
-  propLogic47 _ _ _ fact58 fact75 («conditional_rule.indiscrete-tail-blowup-perfectly-normal» (X := (sp47)))
+  propLogic46 _ _ _ fact58 fact75 («conditional_rule.indiscrete-tail-blowup-perfectly-normal» (X := (sp47)))
 private theorem fact77 : PreconnectedSpace (sp47) :=
   propLogic3 _ _ fact61 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (sp47)))
 private theorem fact78 : PreconnectedSpace (sp22) :=
-  propLogic44 _ _ _ fact58 fact77 («conditional_rule.indiscrete-tail-blowup-connected» (X := (sp47)))
+  propLogic43 _ _ _ fact58 fact77 («conditional_rule.indiscrete-tail-blowup-connected» (X := (sp47)))
 private theorem fact79 : ¬(LocallyConnectedSpace (sp47)) :=
   propLogic32 _ _ fact34 («conditional_rule.uniform-cone-locally-connected-reflection» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact80 : ¬(LocallyConnectedSpace (sp22)) :=
-  propLogic47 _ _ _ fact58 fact79 («conditional_rule.indiscrete-tail-blowup-locally-connected» (X := (sp47)))
+  propLogic46 _ _ _ fact58 fact79 («conditional_rule.indiscrete-tail-blowup-locally-connected» (X := (sp47)))
 private theorem fact81 : ¬(LocallyPathConnectedSpace (sp47)) :=
   propLogic32 _ _ fact36 («conditional_rule.uniform-cone-locally-path-connected-reflection» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact82 : ¬(LocallyPathConnectedSpace (sp22)) :=
-  propLogic47 _ _ _ fact58 fact81 («conditional_rule.indiscrete-tail-blowup-locally-path-connected» (X := (sp47)))
+  propLogic46 _ _ _ fact58 fact81 («conditional_rule.indiscrete-tail-blowup-locally-path-connected» (X := (sp47)))
 private theorem fact83 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp22)) :=
-  propLogic48 _ _ fact58 («conditional_rule.indiscrete-tail-blowup-not-locally-arc-connected» (X := (sp47)))
+  propLogic47 _ _ fact58 («conditional_rule.indiscrete-tail-blowup-not-locally-arc-connected» (X := (sp47)))
 private theorem fact84 : ¬(TopologyByExample.BiconnectedSpace (sp22)) :=
   propLogic24 _ _ fact58 («conditional_rule.indiscrete-tail-blowup-not-biconnected» (X := (sp47)))
 private theorem fact85 : ¬(TopologyByExample.HasDispersionPoint (sp22)) :=
   propLogic1 _ _ fact84 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp22)))
 private theorem fact86 : ¬(TopologyByExample.StronglyConnectedSpace (sp22)) :=
-  propLogic48 _ _ fact58 («conditional_rule.indiscrete-tail-blowup-not-strongly-connected» (X := (sp47)))
+  propLogic47 _ _ fact58 («conditional_rule.indiscrete-tail-blowup-not-strongly-connected» (X := (sp47)))
 private theorem fact87 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp22)) :=
-  propLogic48 _ _ fact58 («conditional_rule.indiscrete-tail-blowup-not-totally-path-disconnected» (X := (sp47)))
+  propLogic47 _ _ fact58 («conditional_rule.indiscrete-tail-blowup-not-totally-path-disconnected» (X := (sp47)))
 private theorem fact88 : ¬(TotallyDisconnectedSpace (sp22)) :=
   propLogic0 _ _ fact87 (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (sp22)))
 private theorem fact89 : ¬(TotallySeparatedSpace (sp22)) :=
   propLogic1 _ _ fact64 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (sp22)))
 private theorem fact90 : ¬(ZeroDimensionalSpace (sp22)) :=
-  propLogic48 _ _ fact58 («conditional_rule.indiscrete-tail-blowup-not-zero-dimensional» (X := (sp47)))
+  propLogic47 _ _ fact58 («conditional_rule.indiscrete-tail-blowup-not-zero-dimensional» (X := (sp47)))
 private theorem fact91 : ¬(TopologyByExample.ScatteredSpace (sp22)) :=
   propLogic0 _ _ fact59 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (sp22)))
 private theorem fact92 : ¬(WeaklyLocallyCompactSpace (sp47)) :=
   propLogic107 _ _ fact54 («conditional_rule.uniform-cone-weakly-locally-compact» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact93 : ¬(WeaklyLocallyCompactSpace (sp22)) :=
-  propLogic47 _ _ _ fact58 fact92 («conditional_rule.indiscrete-tail-blowup-weakly-locally-compact» (X := (sp47)))
+  propLogic46 _ _ _ fact58 fact92 («conditional_rule.indiscrete-tail-blowup-weakly-locally-compact» (X := (sp47)))
 private theorem fact94 : ¬(DiscreteTopology (sp22)) :=
   propLogic0 _ _ fact93 (fun _ ↦ «conditional_rule.discrete-implies-weakly-locally-compact» (X := (sp22)))
 private theorem fact95 : ¬(TopologicalSpace.MetrizableSpace (sp22)) :=
@@ -475,15 +477,15 @@ private theorem fact96 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp22))
 private theorem fact97 : ¬(TopologyByExample.CountablyMetacompactSpace (sp47)) :=
   propLogic107 _ _ fact21 («conditional_rule.uniform-cone-countably-metacompact» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact98 : ¬(TopologyByExample.CountablyMetacompactSpace (sp22)) :=
-  propLogic45 _ _ _ fact58 fact97 («conditional_rule.indiscrete-tail-blowup-countably-metacompact» (X := (sp47)))
+  propLogic44 _ _ _ fact58 fact97 («conditional_rule.indiscrete-tail-blowup-countably-metacompact» (X := (sp47)))
 private theorem fact99 : ¬(CompactSpace (sp47)) :=
   propLogic32 _ _ fact54 («conditional_rule.uniform-cone-compact-reflection» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact100 : ¬(CompactSpace (sp22)) :=
-  propLogic45 _ _ _ fact58 fact99 («conditional_rule.indiscrete-tail-blowup-compact» (X := (sp47)))
+  propLogic44 _ _ _ fact58 fact99 («conditional_rule.indiscrete-tail-blowup-compact» (X := (sp47)))
 private theorem fact101 : ¬(ParacompactSpace (sp47)) :=
   propLogic13 _ _ fact56 («conditional_rule.uniform-cone-paracompact» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact102 : ¬(ParacompactSpace (sp22)) :=
-  propLogic47 _ _ _ fact58 fact101 («conditional_rule.indiscrete-tail-blowup-paracompact» (X := (sp47)))
+  propLogic46 _ _ _ fact58 fact101 («conditional_rule.indiscrete-tail-blowup-paracompact» (X := (sp47)))
 private theorem fact103 : T2Space TopologyByExample.S1ClusterCT2NonUrysohnNonCM := TopologyByExample.S1ClusterCT2NonUrysohnNonCM.t2Space
 private theorem fact104 : T1Space TopologyByExample.S1ClusterCT2NonUrysohnNonCM :=
   propLogic3 _ _ fact103 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.S1ClusterCT2NonUrysohnNonCM)))
@@ -570,7 +572,7 @@ private theorem fact144 : ¬(TopologyByExample.StronglyConnectedSpace (sp49)) :=
 private theorem fact145 : ¬(Subsingleton (sp49)) :=
   propLogic1 _ _ fact142 (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (sp49)))
 private theorem fact146 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp49)) :=
-  propLogic49 _ _ _ fact129 fact145 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (sp49)))
+  propLogic48 _ _ _ fact129 fact145 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (sp49)))
 private theorem fact147 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.S1ClusterCT2NonUrysohnNonCM) :=
   propLogic0 _ _ fact127 (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (TopologyByExample.S1ClusterCT2NonUrysohnNonCM)))
 private theorem fact148 : ¬(TopologicalSpace.MetrizableSpace (sp49)) :=
@@ -660,7 +662,7 @@ private theorem fact191 : TopologyByExample.HasDispersionPoint TopologyByExample
 private theorem fact192 : TopologyByExample.BiconnectedSpace TopologyByExample.S1ClusterCUrysohnNonRegNonCM :=
   propLogic3 _ _ fact191 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (TopologyByExample.S1ClusterCUrysohnNonRegNonCM)))
 private theorem fact193 : ¬(LocallyConnectedSpace TopologyByExample.S1ClusterCUrysohnNonRegNonCM) :=
-  propLogic40 _ _ _ _ fact192 fact162 fact170 (fun _ _ _ ↦ «conditional_rule.biconnected-t2-locally-connected-implies-subsingleton» (X := (TopologyByExample.S1ClusterCUrysohnNonRegNonCM)))
+  propLogic54 _ _ _ _ fact192 fact162 fact170 (fun _ _ _ ↦ «conditional_rule.biconnected-t2-locally-connected-implies-subsingleton» (X := (TopologyByExample.S1ClusterCUrysohnNonRegNonCM)))
 private theorem fact194 : ¬(LocallyConnectedSpace (sp48)) :=
   propLogic32 _ _ fact193 («conditional_rule.uniform-cone-locally-connected-reflection» (X := (TopologyByExample.S1ClusterCUrysohnNonRegNonCM)))
 private theorem fact195 : ¬(LocallyPathConnectedSpace TopologyByExample.S1ClusterCUrysohnNonRegNonCM) :=
@@ -685,7 +687,7 @@ private theorem fact201 : ¬(TopologyByExample.StronglyConnectedSpace (sp48)) :=
 private theorem fact202 : ¬(Subsingleton (sp48)) :=
   propLogic1 _ _ fact199 (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (sp48)))
 private theorem fact203 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp48)) :=
-  propLogic49 _ _ _ fact188 fact202 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (sp48)))
+  propLogic48 _ _ _ fact188 fact202 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (sp48)))
 private theorem fact204 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.S1ClusterCUrysohnNonRegNonCM) :=
   propLogic0 _ _ fact173 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (TopologyByExample.S1ClusterCUrysohnNonRegNonCM)))
 private theorem fact205 : ¬(TopologicalSpace.MetrizableSpace (sp48)) :=
@@ -717,7 +719,7 @@ private theorem fact216 : ¬(ParacompactSpace TopologyByExample.S1ClusterCUrysoh
 private theorem fact217 : ¬(ParacompactSpace (sp48)) :=
   propLogic13 _ _ fact216 («conditional_rule.uniform-cone-paracompact» (X := (TopologyByExample.S1ClusterCUrysohnNonRegNonCM)))
 private theorem fact218 : ¬(T0Space (sp21)) :=
-  propLogic48 _ _ fact58 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (sp47)))
+  propLogic47 _ _ fact58 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (sp47)))
 private theorem fact219 : ¬(T1Space (sp21)) :=
   propLogic1 _ _ fact218 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (sp21)))
 private theorem fact220 : ¬(T2Space (sp21)) :=
@@ -727,47 +729,47 @@ private theorem fact221 : ¬(T25Space (sp21)) :=
 private theorem fact222 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp21)) :=
   propLogic0 _ _ fact221 (fun _ ↦ «conditional_rule.functionally-hausdorff-implies-urysohn» (X := (sp21)))
 private theorem fact223 : RegularSpace (sp21) :=
-  propLogic46 _ _ _ fact58 fact67 («conditional_rule.indiscrete-loop-blowup-regular» (X := (sp47)))
+  propLogic45 _ _ _ fact58 fact67 («conditional_rule.indiscrete-loop-blowup-regular» (X := (sp47)))
 private theorem fact224 : ¬(CompletelyRegularSpace (sp21)) :=
-  propLogic45 _ _ _ fact58 fact69 («conditional_rule.indiscrete-loop-blowup-completely-regular» (X := (sp47)))
+  propLogic44 _ _ _ fact58 fact69 («conditional_rule.indiscrete-loop-blowup-completely-regular» (X := (sp47)))
 private theorem fact225 : ¬(NormalSpace (sp21)) :=
-  propLogic47 _ _ _ fact58 fact71 («conditional_rule.indiscrete-loop-blowup-normal» (X := (sp47)))
+  propLogic46 _ _ _ fact58 fact71 («conditional_rule.indiscrete-loop-blowup-normal» (X := (sp47)))
 private theorem fact226 : ¬(CompletelyNormalSpace (sp21)) :=
-  propLogic45 _ _ _ fact58 fact73 («conditional_rule.indiscrete-loop-blowup-completely-normal» (X := (sp47)))
+  propLogic44 _ _ _ fact58 fact73 («conditional_rule.indiscrete-loop-blowup-completely-normal» (X := (sp47)))
 private theorem fact227 : ¬(PerfectlyNormalSpace (sp21)) :=
-  propLogic47 _ _ _ fact58 fact75 («conditional_rule.indiscrete-loop-blowup-perfectly-normal» (X := (sp47)))
+  propLogic46 _ _ _ fact58 fact75 («conditional_rule.indiscrete-loop-blowup-perfectly-normal» (X := (sp47)))
 private theorem fact228 : PreconnectedSpace (sp21) :=
-  propLogic44 _ _ _ fact58 fact77 («conditional_rule.indiscrete-loop-blowup-connected» (X := (sp47)))
+  propLogic43 _ _ _ fact58 fact77 («conditional_rule.indiscrete-loop-blowup-connected» (X := (sp47)))
 private theorem fact229 : TopologyByExample.PathPreconnectedSpace (sp21) :=
-  propLogic46 _ _ _ fact58 fact61 («conditional_rule.indiscrete-loop-blowup-path-connected» (X := (sp47)))
+  propLogic45 _ _ _ fact58 fact61 («conditional_rule.indiscrete-loop-blowup-path-connected» (X := (sp47)))
 private theorem fact230 : TopologyByExample.ArcConnectedSpace (sp47) :=
   propLogic25 _ («conditional_rule.uniform-cone-arc-connected-unconditional» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact231 : TopologyByExample.ArcConnectedSpace (sp21) :=
-  propLogic44 _ _ _ fact58 fact230 («conditional_rule.indiscrete-loop-blowup-arc-connected» (X := (sp47)))
+  propLogic43 _ _ _ fact58 fact230 («conditional_rule.indiscrete-loop-blowup-arc-connected» (X := (sp47)))
 private theorem fact232 : ¬(LocallyConnectedSpace (sp21)) :=
-  propLogic47 _ _ _ fact58 fact79 («conditional_rule.indiscrete-loop-blowup-locally-connected» (X := (sp47)))
+  propLogic46 _ _ _ fact58 fact79 («conditional_rule.indiscrete-loop-blowup-locally-connected» (X := (sp47)))
 private theorem fact233 : ¬(LocallyPathConnectedSpace (sp21)) :=
-  propLogic47 _ _ _ fact58 fact81 («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (sp47)))
+  propLogic46 _ _ _ fact58 fact81 («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (sp47)))
 private theorem fact234 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp21)) :=
-  propLogic48 _ _ fact58 («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (sp47)))
+  propLogic47 _ _ fact58 («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (sp47)))
 private theorem fact235 : ¬(TopologyByExample.BiconnectedSpace (sp21)) :=
   propLogic24 _ _ fact58 («conditional_rule.indiscrete-loop-blowup-not-biconnected» (X := (sp47)))
 private theorem fact236 : ¬(TopologyByExample.HasDispersionPoint (sp21)) :=
   propLogic1 _ _ fact235 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp21)))
 private theorem fact237 : ¬(TopologyByExample.StronglyConnectedSpace (sp21)) :=
-  propLogic48 _ _ fact58 («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := (sp47)))
+  propLogic47 _ _ fact58 («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := (sp47)))
 private theorem fact238 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp21)) :=
-  propLogic48 _ _ fact58 («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := (sp47)))
+  propLogic47 _ _ fact58 («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := (sp47)))
 private theorem fact239 : ¬(TotallyDisconnectedSpace (sp21)) :=
   propLogic0 _ _ fact238 (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (sp21)))
 private theorem fact240 : ¬(TotallySeparatedSpace (sp21)) :=
   propLogic1 _ _ fact239 (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (sp21)))
 private theorem fact241 : ¬(ZeroDimensionalSpace (sp21)) :=
-  propLogic48 _ _ fact58 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (sp47)))
+  propLogic47 _ _ fact58 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (sp47)))
 private theorem fact242 : ¬(TopologyByExample.ScatteredSpace (sp21)) :=
   propLogic0 _ _ fact218 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (sp21)))
 private theorem fact243 : ¬(WeaklyLocallyCompactSpace (sp21)) :=
-  propLogic47 _ _ _ fact58 fact92 («conditional_rule.indiscrete-loop-blowup-weakly-locally-compact» (X := (sp47)))
+  propLogic46 _ _ _ fact58 fact92 («conditional_rule.indiscrete-loop-blowup-weakly-locally-compact» (X := (sp47)))
 private theorem fact244 : ¬(DiscreteTopology (sp21)) :=
   propLogic0 _ _ fact243 (fun _ ↦ «conditional_rule.discrete-implies-weakly-locally-compact» (X := (sp21)))
 private theorem fact245 : ¬(TopologicalSpace.MetrizableSpace (sp21)) :=
@@ -775,11 +777,11 @@ private theorem fact245 : ¬(TopologicalSpace.MetrizableSpace (sp21)) :=
 private theorem fact246 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp21)) :=
   propLogic0 _ _ fact245 (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (sp21)))
 private theorem fact247 : ¬(TopologyByExample.CountablyMetacompactSpace (sp21)) :=
-  propLogic45 _ _ _ fact58 fact97 («conditional_rule.indiscrete-loop-blowup-countably-metacompact» (X := (sp47)))
+  propLogic44 _ _ _ fact58 fact97 («conditional_rule.indiscrete-loop-blowup-countably-metacompact» (X := (sp47)))
 private theorem fact248 : ¬(CompactSpace (sp21)) :=
-  propLogic45 _ _ _ fact58 fact99 («conditional_rule.indiscrete-loop-blowup-compact» (X := (sp47)))
+  propLogic44 _ _ _ fact58 fact99 («conditional_rule.indiscrete-loop-blowup-compact» (X := (sp47)))
 private theorem fact249 : ¬(ParacompactSpace (sp21)) :=
-  propLogic47 _ _ _ fact58 fact101 («conditional_rule.indiscrete-loop-blowup-paracompact» (X := (sp47)))
+  propLogic46 _ _ _ fact58 fact101 («conditional_rule.indiscrete-loop-blowup-paracompact» (X := (sp47)))
 private theorem fact250 : T0Space (sp47) :=
   propLogic105 _ _ fact10 («conditional_rule.uniform-cone-t0» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact251 : T1Space (sp47) :=
@@ -807,7 +809,7 @@ private theorem fact260 : ¬(TopologyByExample.StronglyConnectedSpace (sp47)) :=
 private theorem fact261 : ¬(Subsingleton (sp47)) :=
   propLogic1 _ _ fact258 (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (sp47)))
 private theorem fact262 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp47)) :=
-  propLogic49 _ _ _ fact61 fact261 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (sp47)))
+  propLogic48 _ _ _ fact61 fact261 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (sp47)))
 private theorem fact263 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CorkscrewDispersionTreeRudin) :=
   propLogic0 _ _ fact23 (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact264 : ¬(TopologicalSpace.MetrizableSpace (sp47)) :=
@@ -950,7 +952,7 @@ private theorem fact325 : ¬(ZeroDimensionalSpace TopologyByExample.BernsteinNie
 private theorem fact326 : ¬(ZeroDimensionalSpace (sp6)) :=
   propLogic159 _ _ _ fact325 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted)) (Y := ((OnePoint TopologyByExample.LongRay) ⊕ (TopologyByExample.RealsContinuumPower))))
 private theorem fact327 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted :=
-  propLogic50 _ _ _ fact272 fact305 (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted)))
+  propLogic49 _ _ _ fact272 fact305 (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted)))
 private theorem fact328 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted) :=
   propLogic27 _ _ _ fact327 fact315 (fun _ _ ↦ «conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := (TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted)))
 private theorem fact329 : ¬(TopologyByExample.ScatteredSpace (sp6)) :=
@@ -1309,13 +1311,13 @@ private theorem fact489 : PreconnectedSpace ((TopologyByExample.ConeLexicographi
 private theorem fact490 : PreconnectedSpace (sp2) :=
   propLogic161 _ _ _ _ _ fact341 fact466 fact320 fact489 («conditional_rule.wedge-connected» (X := (TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted)) (Y := ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RealsContinuumPower))))
 private theorem fact491 : TopologyByExample.PathPreconnectedSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted :=
-  propLogic42 _ _ _ fact320 fact305 (fun _ _ ↦ «conditional_rule.connected-locally-path-connected-implies-path-connected» (X := (TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted)))
+  propLogic41 _ _ _ fact320 fact305 (fun _ _ ↦ «conditional_rule.connected-locally-path-connected-implies-path-connected» (X := (TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted)))
 private theorem fact492 : TopologyByExample.PathPreconnectedSpace ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RealsContinuumPower)) :=
   propLogic5 _ _ _ fact430 Shared00.fact968 (fun _ _ ↦ «conditional_rule.product-path-connected.forward» (X := (TopologyByExample.ConeLexicographicSquare)) (Y := (TopologyByExample.RealsContinuumPower)))
 private theorem fact493 : TopologyByExample.PathPreconnectedSpace (sp2) :=
   propLogic160 _ _ _ _ _ fact341 fact466 fact491 fact492 («conditional_rule.wedge-path-connected» (X := (TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted)) (Y := ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RealsContinuumPower))))
 private theorem fact494 : TopologyByExample.ArcConnectedSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted :=
-  propLogic50 _ _ _ fact272 fact491 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted)))
+  propLogic49 _ _ _ fact272 fact491 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted)))
 private theorem fact495 : TopologyByExample.ArcConnectedSpace ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RealsContinuumPower)) :=
   propLogic5 _ _ _ fact429 Shared00.fact969 (fun _ _ ↦ «conditional_rule.product-arc-connected» (X := (TopologyByExample.ConeLexicographicSquare)) (Y := (TopologyByExample.RealsContinuumPower)))
 private theorem fact496 : TopologyByExample.ArcConnectedSpace (sp2) :=
@@ -1450,7 +1452,7 @@ private theorem fact554 : TopologyByExample.PathPreconnectedSpace (TopologyByExa
 private theorem fact555 : TopologyByExample.PathPreconnectedSpace (sp0) :=
   propLogic184 _ _ _ _ _ Shared01.fact369 fact522 Shared01.fact372 fact554 («conditional_rule.wedge-path-connected» (X := (TopologyByExample.RudinArcSpace)) (Y := (TopologyByExample.ClosedPointWedge (sp51) (TopologyByExample.ConeLexicographicSquare))))
 private theorem fact556 : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ConeLexicographicSquare) :=
-  propLogic49 _ _ _ fact430 fact504 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.ConeLexicographicSquare)))
+  propLogic48 _ _ _ fact430 fact504 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact557 : TopologyByExample.ArcConnectedSpace (sp51) :=
   propLogic91 _ _ _ fact429 fact556 («conditional_rule.open-extension-nonconstant-path-arc-connected» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact558 : TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (sp51) (TopologyByExample.ConeLexicographicSquare)) :=
@@ -1776,7 +1778,7 @@ private theorem fact706 : ¬(TotallySeparatedSpace TopologyByExample.S1ClusterCT
 private theorem fact707 : ¬(TotallySeparatedSpace (sp18)) :=
   propLogic74 _ _ _ _ _ Shared03.fact253 fact660 fact706 («conditional_rule.wedge-totally-separated» (X := (TopologyByExample.HewittCondensedRudinArc)) (Y := (TopologyByExample.S1ClusterCT2NonUrysohnCM)))
 private theorem fact708 : ¬(ZeroDimensionalSpace TopologyByExample.S1ClusterCT2NonUrysohnCM) :=
-  propLogic49 _ _ _ fact661 fact706 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.S1ClusterCT2NonUrysohnCM)))
+  propLogic48 _ _ _ fact661 fact706 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.S1ClusterCT2NonUrysohnCM)))
 private theorem fact709 : ¬(ZeroDimensionalSpace (sp18)) :=
   propLogic74 _ _ _ _ _ Shared03.fact253 fact660 fact708 («conditional_rule.wedge-zero-dimensional» (X := (TopologyByExample.HewittCondensedRudinArc)) (Y := (TopologyByExample.S1ClusterCT2NonUrysohnCM)))
 private theorem fact710 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.S1ClusterCT2NonUrysohnCM) :=
@@ -2035,7 +2037,7 @@ private theorem fact809 : ¬(TopologyByExample.HasDispersionPoint (sp13)) :=
 private theorem fact810 : ¬(TopologyByExample.StronglyConnectedSpace (sp13)) :=
   propLogic124 _ _ _ _ _ Shared02.fact121 fact789 Shared02.fact130 («conditional_rule.wedge-strongly-connected» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (TopologyByExample.S1ClusterCUrysohnNonRegNonCM)))
 private theorem fact811 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.S1ClusterCUrysohnNonRegNonCM :=
-  propLogic42 _ _ _ fact192 fact162 (fun _ _ ↦ «conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := (TopologyByExample.S1ClusterCUrysohnNonRegNonCM)))
+  propLogic41 _ _ _ fact192 fact162 (fun _ _ ↦ «conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := (TopologyByExample.S1ClusterCUrysohnNonRegNonCM)))
 private theorem fact812 : TopologyByExample.TotallyPathDisconnectedSpace (sp13) :=
   propLogic123 _ _ _ _ _ Shared02.fact121 fact789 Shared02.fact93 fact811 («conditional_rule.wedge-totally-path-disconnected» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (TopologyByExample.S1ClusterCUrysohnNonRegNonCM)))
 private theorem fact813 : ¬(TotallyDisconnectedSpace (sp13)) :=
@@ -2599,7 +2601,7 @@ private theorem fact1083 : ¬(TotallyDisconnectedSpace TopologyByExample.S1Clust
 private theorem fact1084 : ¬(TotallySeparatedSpace TopologyByExample.S1ClusterCT2NonUrysohnNonCM) :=
   propLogic0 _ _ fact109 (fun _ ↦ «conditional_rule.totally-separated-implies-urysohn» (X := (TopologyByExample.S1ClusterCT2NonUrysohnNonCM)))
 private theorem fact1085 : ¬(ZeroDimensionalSpace TopologyByExample.S1ClusterCT2NonUrysohnNonCM) :=
-  propLogic49 _ _ _ fact105 fact1084 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.S1ClusterCT2NonUrysohnNonCM)))
+  propLogic48 _ _ _ fact105 fact1084 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.S1ClusterCT2NonUrysohnNonCM)))
 private theorem fact1086 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.S1ClusterCT2NonUrysohnNonCM) :=
   propLogic8 _ _ _ fact104 fact1083 (fun _ _ ↦ «conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.S1ClusterCT2NonUrysohnNonCM)))
 private theorem fact1087 : T0Space (sp46) :=
@@ -3136,7 +3138,7 @@ private theorem fact1323 : ¬(ParacompactSpace (sp33)) :=
 private theorem fact1324 : TopologyByExample.HasClosedPoint (sp41) :=
   propLogic25 _ («conditional_rule.indiscrete-tail-blowup-has-closed-point» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact1325 : ¬(T0Space (sp41)) :=
-  propLogic48 _ _ fact397 («conditional_rule.indiscrete-tail-blowup-not-t0» (X := (TopologyByExample.ConeLexicographicSquare)))
+  propLogic47 _ _ fact397 («conditional_rule.indiscrete-tail-blowup-not-t0» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact1326 : ¬(T0Space (sp5)) :=
   propLogic112 _ _ _ _ _ Shared03.fact413 fact1324 fact1325 («conditional_rule.wedge-t0» (X := (TopologyByExample.LongLine)) (Y := (sp41)))
 private theorem fact1327 : ¬(T1Space (sp41)) :=
@@ -3196,7 +3198,7 @@ private theorem fact1353 : ¬(LocallyPathConnectedSpace (sp41)) :=
 private theorem fact1354 : ¬(LocallyPathConnectedSpace (sp5)) :=
   propLogic112 _ _ _ _ _ Shared03.fact413 fact1324 fact1353 («conditional_rule.wedge-locally-path-connected» (X := (TopologyByExample.LongLine)) (Y := (sp41)))
 private theorem fact1355 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp41)) :=
-  propLogic48 _ _ fact397 («conditional_rule.indiscrete-tail-blowup-not-locally-arc-connected» (X := (TopologyByExample.ConeLexicographicSquare)))
+  propLogic47 _ _ fact397 («conditional_rule.indiscrete-tail-blowup-not-locally-arc-connected» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact1356 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp5)) :=
   propLogic112 _ _ _ _ _ Shared03.fact413 fact1324 fact1355 («conditional_rule.wedge-locally-arc-connected» (X := (TopologyByExample.LongLine)) (Y := (sp41)))
 private theorem fact1357 : ¬(TopologyByExample.BiconnectedSpace (sp41)) :=
@@ -3214,11 +3216,11 @@ private theorem fact1360 : ¬(TopologyByExample.BiconnectedSpace (sp5)) :=
 private theorem fact1361 : ¬(TopologyByExample.HasDispersionPoint (sp5)) :=
   propLogic1 _ _ fact1360 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp5)))
 private theorem fact1362 : ¬(TopologyByExample.StronglyConnectedSpace (sp41)) :=
-  propLogic48 _ _ fact397 («conditional_rule.indiscrete-tail-blowup-not-strongly-connected» (X := (TopologyByExample.ConeLexicographicSquare)))
+  propLogic47 _ _ fact397 («conditional_rule.indiscrete-tail-blowup-not-strongly-connected» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact1363 : ¬(TopologyByExample.StronglyConnectedSpace (sp5)) :=
   propLogic112 _ _ _ _ _ Shared03.fact413 fact1324 fact1362 («conditional_rule.wedge-strongly-connected» (X := (TopologyByExample.LongLine)) (Y := (sp41)))
 private theorem fact1364 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp41)) :=
-  propLogic48 _ _ fact397 («conditional_rule.indiscrete-tail-blowup-not-totally-path-disconnected» (X := (TopologyByExample.ConeLexicographicSquare)))
+  propLogic47 _ _ fact397 («conditional_rule.indiscrete-tail-blowup-not-totally-path-disconnected» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact1365 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp5)) :=
   propLogic112 _ _ _ _ _ Shared03.fact413 fact1324 fact1364 («conditional_rule.wedge-totally-path-disconnected» (X := (TopologyByExample.LongLine)) (Y := (sp41)))
 private theorem fact1366 : ¬(TotallyDisconnectedSpace (sp41)) :=
@@ -3230,7 +3232,7 @@ private theorem fact1368 : ¬(TotallySeparatedSpace (sp41)) :=
 private theorem fact1369 : ¬(TotallySeparatedSpace (sp5)) :=
   propLogic112 _ _ _ _ _ Shared03.fact413 fact1324 fact1368 («conditional_rule.wedge-totally-separated» (X := (TopologyByExample.LongLine)) (Y := (sp41)))
 private theorem fact1370 : ¬(ZeroDimensionalSpace (sp41)) :=
-  propLogic48 _ _ fact397 («conditional_rule.indiscrete-tail-blowup-not-zero-dimensional» (X := (TopologyByExample.ConeLexicographicSquare)))
+  propLogic47 _ _ fact397 («conditional_rule.indiscrete-tail-blowup-not-zero-dimensional» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact1371 : ¬(ZeroDimensionalSpace (sp5)) :=
   propLogic112 _ _ _ _ _ Shared03.fact413 fact1324 fact1370 («conditional_rule.wedge-zero-dimensional» (X := (TopologyByExample.LongLine)) (Y := (sp41)))
 private theorem fact1372 : ¬(TopologyByExample.ScatteredSpace (sp41)) :=
@@ -3300,7 +3302,7 @@ private theorem fact1402 : ¬(TopologyByExample.StronglyConnectedSpace (sp42)) :
 private theorem fact1403 : ¬(Subsingleton (sp42)) :=
   propLogic1 _ _ fact1400 (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (sp42)))
 private theorem fact1404 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp42)) :=
-  propLogic49 _ _ _ fact1394 fact1403 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (sp42)))
+  propLogic48 _ _ _ fact1394 fact1403 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (sp42)))
 private theorem fact1405 : ¬(TopologicalSpace.MetrizableSpace (sp42)) :=
   propLogic32 _ _ fact873 («conditional_rule.uniform-cone-metrizable-reflection» (X := (TopologyByExample.DeletedCorkscrewBernsteinSpace)))
 private theorem fact1406 : ¬(DiscreteTopology (sp42)) :=
@@ -3326,7 +3328,7 @@ private theorem fact1414 : ¬(ParacompactSpace (sp42)) :=
 private theorem fact1415 : TopologyByExample.HasClosedPoint (sp40) :=
   propLogic25 _ («conditional_rule.indiscrete-loop-blowup-has-closed-point» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact1416 : ¬(T0Space (sp40)) :=
-  propLogic48 _ _ fact397 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (TopologyByExample.ConeLexicographicSquare)))
+  propLogic47 _ _ fact397 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact1417 : ¬(T0Space (sp4)) :=
   propLogic112 _ _ _ _ _ Shared03.fact413 fact1415 fact1416 («conditional_rule.wedge-t0» (X := (TopologyByExample.LongLine)) (Y := (sp40)))
 private theorem fact1418 : ¬(T1Space (sp40)) :=
@@ -3386,7 +3388,7 @@ private theorem fact1444 : ¬(LocallyPathConnectedSpace (sp40)) :=
 private theorem fact1445 : ¬(LocallyPathConnectedSpace (sp4)) :=
   propLogic112 _ _ _ _ _ Shared03.fact413 fact1415 fact1444 («conditional_rule.wedge-locally-path-connected» (X := (TopologyByExample.LongLine)) (Y := (sp40)))
 private theorem fact1446 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp40)) :=
-  propLogic48 _ _ fact397 («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (TopologyByExample.ConeLexicographicSquare)))
+  propLogic47 _ _ fact397 («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact1447 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp4)) :=
   propLogic112 _ _ _ _ _ Shared03.fact413 fact1415 fact1446 («conditional_rule.wedge-locally-arc-connected» (X := (TopologyByExample.LongLine)) (Y := (sp40)))
 private theorem fact1448 : ¬(TopologyByExample.BiconnectedSpace (sp40)) :=
@@ -3399,11 +3401,11 @@ private theorem fact1450 : ¬(TopologyByExample.BiconnectedSpace (sp4)) :=
 private theorem fact1451 : ¬(TopologyByExample.HasDispersionPoint (sp4)) :=
   propLogic1 _ _ fact1450 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp4)))
 private theorem fact1452 : ¬(TopologyByExample.StronglyConnectedSpace (sp40)) :=
-  propLogic48 _ _ fact397 («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := (TopologyByExample.ConeLexicographicSquare)))
+  propLogic47 _ _ fact397 («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact1453 : ¬(TopologyByExample.StronglyConnectedSpace (sp4)) :=
   propLogic112 _ _ _ _ _ Shared03.fact413 fact1415 fact1452 («conditional_rule.wedge-strongly-connected» (X := (TopologyByExample.LongLine)) (Y := (sp40)))
 private theorem fact1454 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp40)) :=
-  propLogic48 _ _ fact397 («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := (TopologyByExample.ConeLexicographicSquare)))
+  propLogic47 _ _ fact397 («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact1455 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp4)) :=
   propLogic112 _ _ _ _ _ Shared03.fact413 fact1415 fact1454 («conditional_rule.wedge-totally-path-disconnected» (X := (TopologyByExample.LongLine)) (Y := (sp40)))
 private theorem fact1456 : ¬(TotallyDisconnectedSpace (sp40)) :=
@@ -3415,7 +3417,7 @@ private theorem fact1458 : ¬(TotallySeparatedSpace (sp40)) :=
 private theorem fact1459 : ¬(TotallySeparatedSpace (sp4)) :=
   propLogic112 _ _ _ _ _ Shared03.fact413 fact1415 fact1458 («conditional_rule.wedge-totally-separated» (X := (TopologyByExample.LongLine)) (Y := (sp40)))
 private theorem fact1460 : ¬(ZeroDimensionalSpace (sp40)) :=
-  propLogic48 _ _ fact397 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (TopologyByExample.ConeLexicographicSquare)))
+  propLogic47 _ _ fact397 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact1461 : ¬(ZeroDimensionalSpace (sp4)) :=
   propLogic112 _ _ _ _ _ Shared03.fact413 fact1415 fact1460 («conditional_rule.wedge-zero-dimensional» (X := (TopologyByExample.LongLine)) (Y := (sp40)))
 private theorem fact1462 : ¬(TopologyByExample.ScatteredSpace (sp40)) :=
@@ -3445,7 +3447,7 @@ private theorem fact1473 : ¬(ParacompactSpace (sp4)) :=
 private theorem fact1474 : TopologyByExample.HasClosedPoint (sp66) :=
   propLogic214 _ _ _ Shared02.fact384 («conditional_rule.sum-has-closed-point» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.LongLine)))
 private theorem fact1475 : ¬(T0Space (sp32)) :=
-  propLogic48 _ _ fact1474 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (sp66)))
+  propLogic47 _ _ fact1474 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (sp66)))
 private theorem fact1476 : ¬(T1Space (sp32)) :=
   propLogic1 _ _ fact1475 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (sp32)))
 private theorem fact1477 : LocallyPathConnectedSpace (sp66) :=
@@ -3453,7 +3455,7 @@ private theorem fact1477 : LocallyPathConnectedSpace (sp66) :=
 private theorem fact1478 : LocallyPathConnectedSpace (sp32) :=
   propLogic81 _ _ _ fact1474 fact1477 («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (sp66)))
 private theorem fact1479 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp32)) :=
-  propLogic48 _ _ fact1474 («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (sp66)))
+  propLogic47 _ _ fact1474 («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (sp66)))
 private theorem fact1480 : ¬(T2Space (sp32)) :=
   propLogic10 _ _ _ fact1478 fact1479 (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (sp32)))
 private theorem fact1481 : ¬(T25Space (sp32)) :=
@@ -3510,15 +3512,15 @@ private theorem fact1502 : ¬(TopologyByExample.BiconnectedSpace (sp32)) :=
 private theorem fact1503 : ¬(TopologyByExample.HasDispersionPoint (sp32)) :=
   propLogic1 _ _ fact1502 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp32)))
 private theorem fact1504 : ¬(TopologyByExample.StronglyConnectedSpace (sp32)) :=
-  propLogic48 _ _ fact1474 («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := (sp66)))
+  propLogic47 _ _ fact1474 («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := (sp66)))
 private theorem fact1505 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp32)) :=
-  propLogic48 _ _ fact1474 («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := (sp66)))
+  propLogic47 _ _ fact1474 («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := (sp66)))
 private theorem fact1506 : ¬(TotallyDisconnectedSpace (sp32)) :=
   propLogic0 _ _ fact1505 (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (sp32)))
 private theorem fact1507 : ¬(TotallySeparatedSpace (sp32)) :=
   propLogic1 _ _ fact1480 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (sp32)))
 private theorem fact1508 : ¬(ZeroDimensionalSpace (sp32)) :=
-  propLogic48 _ _ fact1474 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (sp66)))
+  propLogic47 _ _ fact1474 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (sp66)))
 private theorem fact1509 : ¬(TopologyByExample.ScatteredSpace (sp32)) :=
   propLogic0 _ _ fact1475 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (sp32)))
 private theorem fact1510 : ¬(DiscreteTopology (sp32)) :=
@@ -3635,7 +3637,7 @@ private theorem fact1561 : ¬(TotallySeparatedSpace (sp66)) :=
 private theorem fact1562 : ¬(ZeroDimensionalSpace (sp66)) :=
   propLogic100 _ _ _ Shared00.fact271 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.LongLine)))
 private theorem fact1563 : ¬(TopologyByExample.ScatteredSpace (sp66)) :=
-  propLogic100 _ _ _ Shared01.fact654 («conditional_rule.sum-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.LongLine)))
+  propLogic100 _ _ _ Shared01.fact653 («conditional_rule.sum-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.LongLine)))
 private theorem fact1564 : ¬(DiscreteTopology (sp66)) :=
   propLogic100 _ _ _ Shared00.fact251 («conditional_rule.sum-discrete» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.LongLine)))
 private theorem fact1565 : ¬(TopologicalSpace.MetrizableSpace (sp66)) :=
@@ -3981,7 +3983,7 @@ private theorem fact1691 : ¬(ExtremallyDisconnected TopologyByExample.DeletedCo
 private theorem fact1692 : ¬(PreirreducibleSpace TopologyByExample.DeletedCorkscrewBernsteinSpace) :=
   propLogic1 _ _ fact1691 (fun _ ↦ «conditional_rule.hyperconnected-implies-extremally-disconnected» (X := (TopologyByExample.DeletedCorkscrewBernsteinSpace)))
 private theorem fact1693 : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.DeletedCorkscrewBernsteinSpace) :=
-  propLogic54 _ _ _ _ fact824 fact850 fact1692 (fun _ _ _ ↦ «conditional_rule.t1-locally-connected-biconnected-implies-hyperconnected» (X := (TopologyByExample.DeletedCorkscrewBernsteinSpace)))
+  propLogic53 _ _ _ _ fact824 fact850 fact1692 (fun _ _ _ ↦ «conditional_rule.t1-locally-connected-biconnected-implies-hyperconnected» (X := (TopologyByExample.DeletedCorkscrewBernsteinSpace)))
 private theorem fact1694 : TopologyByExample.HasClosedPoint TopologyByExample.CorkscrewDispersionTreeUnit :=
   have _h3506 : Nonempty TopologyByExample.CorkscrewDispersionTreeUnit := condition1597
   propLogic3 _ _ fact1608 (fun _ ↦ «conditional_rule.t1-nonempty-implies-has-closed-point» (X := (TopologyByExample.CorkscrewDispersionTreeUnit)))
@@ -4405,7 +4407,7 @@ private theorem fact1884 : ¬(ParacompactSpace (sp65)) :=
 private theorem fact1885 : TopologyByExample.HasClosedPoint (sp45) :=
   propLogic214 _ _ _ Shared02.fact121 («conditional_rule.sum-has-closed-point» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (TopologyByExample.ContinuumCube)))
 private theorem fact1886 : ¬(T0Space (sp20)) :=
-  propLogic48 _ _ fact1885 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (sp45)))
+  propLogic47 _ _ fact1885 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (sp45)))
 private theorem fact1887 : ¬(T1Space (sp20)) :=
   propLogic1 _ _ fact1886 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (sp20)))
 private theorem fact1888 : ¬(T2Space (sp20)) :=
@@ -4464,21 +4466,21 @@ private theorem fact1910 : ¬(LocallyPathConnectedSpace (sp45)) :=
 private theorem fact1911 : ¬(LocallyPathConnectedSpace (sp20)) :=
   propLogic84 _ _ _ fact1885 fact1910 («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (sp45)))
 private theorem fact1912 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp20)) :=
-  propLogic48 _ _ fact1885 («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (sp45)))
+  propLogic47 _ _ fact1885 («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (sp45)))
 private theorem fact1913 : ¬(TopologyByExample.BiconnectedSpace (sp20)) :=
   propLogic24 _ _ fact1885 («conditional_rule.indiscrete-loop-blowup-not-biconnected» (X := (sp45)))
 private theorem fact1914 : ¬(TopologyByExample.HasDispersionPoint (sp20)) :=
   propLogic1 _ _ fact1913 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp20)))
 private theorem fact1915 : ¬(TopologyByExample.StronglyConnectedSpace (sp20)) :=
-  propLogic48 _ _ fact1885 («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := (sp45)))
+  propLogic47 _ _ fact1885 («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := (sp45)))
 private theorem fact1916 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp20)) :=
-  propLogic48 _ _ fact1885 («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := (sp45)))
+  propLogic47 _ _ fact1885 («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := (sp45)))
 private theorem fact1917 : ¬(TotallyDisconnectedSpace (sp20)) :=
   propLogic0 _ _ fact1916 (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (sp20)))
 private theorem fact1918 : ¬(TotallySeparatedSpace (sp20)) :=
   propLogic1 _ _ fact1917 (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (sp20)))
 private theorem fact1919 : ¬(ZeroDimensionalSpace (sp20)) :=
-  propLogic48 _ _ fact1885 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (sp45)))
+  propLogic47 _ _ fact1885 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (sp45)))
 private theorem fact1920 : ¬(TopologyByExample.ScatteredSpace (sp20)) :=
   propLogic0 _ _ fact1886 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (sp20)))
 private theorem fact1921 : ¬(WeaklyLocallyCompactSpace (sp45)) :=
@@ -4543,13 +4545,13 @@ private theorem fact1949 : TopologyByExample.HasClosedPoint ℕ :=
   have _h4036 : Nonempty ℕ := condition1152
   propLogic3 _ _ Shared02.fact274 (fun _ ↦ «conditional_rule.t1-nonempty-implies-has-closed-point» (X := (ℕ)))
 private theorem fact1950 : ¬(T0Space (sp74)) :=
-  propLogic48 _ _ fact1949 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (ℕ)))
+  propLogic47 _ _ fact1949 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (ℕ)))
 private theorem fact1951 : ¬(T1Space (sp74)) :=
   propLogic1 _ _ fact1950 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (sp74)))
 private theorem fact1952 : LocallyPathConnectedSpace (sp74) :=
-  propLogic46 _ _ _ fact1949 Shared02.fact266 («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (ℕ)))
+  propLogic45 _ _ _ fact1949 Shared02.fact266 («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (ℕ)))
 private theorem fact1953 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp74)) :=
-  propLogic48 _ _ fact1949 («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (ℕ)))
+  propLogic47 _ _ fact1949 («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (ℕ)))
 private theorem fact1954 : ¬(T2Space (sp74)) :=
   propLogic10 _ _ _ fact1952 fact1953 (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (sp74)))
 private theorem fact1955 : ¬(T25Space (sp74)) :=
@@ -4557,39 +4559,39 @@ private theorem fact1955 : ¬(T25Space (sp74)) :=
 private theorem fact1956 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp74)) :=
   propLogic0 _ _ fact1955 (fun _ ↦ «conditional_rule.functionally-hausdorff-implies-urysohn» (X := (sp74)))
 private theorem fact1957 : RegularSpace (sp74) :=
-  propLogic46 _ _ _ fact1949 Shared03.fact703 («conditional_rule.indiscrete-loop-blowup-regular» (X := (ℕ)))
+  propLogic45 _ _ _ fact1949 Shared03.fact703 («conditional_rule.indiscrete-loop-blowup-regular» (X := (ℕ)))
 private theorem fact1958 : CompletelyRegularSpace (sp74) :=
-  propLogic44 _ _ _ fact1949 Shared03.fact679 («conditional_rule.indiscrete-loop-blowup-completely-regular» (X := (ℕ)))
+  propLogic43 _ _ _ fact1949 Shared03.fact679 («conditional_rule.indiscrete-loop-blowup-completely-regular» (X := (ℕ)))
 private theorem fact1959 : NormalSpace (sp74) :=
-  propLogic46 _ _ _ fact1949 Shared02.fact268 («conditional_rule.indiscrete-loop-blowup-normal» (X := (ℕ)))
+  propLogic45 _ _ _ fact1949 Shared02.fact268 («conditional_rule.indiscrete-loop-blowup-normal» (X := (ℕ)))
 private theorem fact1960 : CompletelyNormalSpace (sp74) :=
-  propLogic44 _ _ _ fact1949 Shared02.fact250 («conditional_rule.indiscrete-loop-blowup-completely-normal» (X := (ℕ)))
+  propLogic43 _ _ _ fact1949 Shared02.fact250 («conditional_rule.indiscrete-loop-blowup-completely-normal» (X := (ℕ)))
 private theorem fact1961 : PerfectlyNormalSpace ℕ :=
   propLogic4 _ _ Shared03.fact698 (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (ℕ)))
 private theorem fact1962 : PerfectlyNormalSpace (sp74) :=
-  propLogic46 _ _ _ fact1949 fact1961 («conditional_rule.indiscrete-loop-blowup-perfectly-normal» (X := (ℕ)))
+  propLogic45 _ _ _ fact1949 fact1961 («conditional_rule.indiscrete-loop-blowup-perfectly-normal» (X := (ℕ)))
 private theorem fact1963 : ¬(PreconnectedSpace (sp74)) :=
-  propLogic45 _ _ _ fact1949 Shared03.fact684 («conditional_rule.indiscrete-loop-blowup-connected» (X := (ℕ)))
+  propLogic44 _ _ _ fact1949 Shared03.fact684 («conditional_rule.indiscrete-loop-blowup-connected» (X := (ℕ)))
 private theorem fact1964 : ¬(TopologyByExample.PathPreconnectedSpace (sp74)) :=
-  propLogic47 _ _ _ fact1949 Shared03.fact701 («conditional_rule.indiscrete-loop-blowup-path-connected» (X := (ℕ)))
+  propLogic46 _ _ _ fact1949 Shared03.fact701 («conditional_rule.indiscrete-loop-blowup-path-connected» (X := (ℕ)))
 private theorem fact1965 : ¬(TopologyByExample.ArcConnectedSpace (sp74)) :=
-  propLogic45 _ _ _ fact1949 Shared02.fact246 («conditional_rule.indiscrete-loop-blowup-arc-connected» (X := (ℕ)))
+  propLogic44 _ _ _ fact1949 Shared02.fact246 («conditional_rule.indiscrete-loop-blowup-arc-connected» (X := (ℕ)))
 private theorem fact1966 : LocallyConnectedSpace (sp74) :=
-  propLogic46 _ _ _ fact1949 Shared02.fact265 («conditional_rule.indiscrete-loop-blowup-locally-connected» (X := (ℕ)))
+  propLogic45 _ _ _ fact1949 Shared02.fact265 («conditional_rule.indiscrete-loop-blowup-locally-connected» (X := (ℕ)))
 private theorem fact1967 : ¬(TopologyByExample.BiconnectedSpace (sp74)) :=
   propLogic24 _ _ fact1949 («conditional_rule.indiscrete-loop-blowup-not-biconnected» (X := (ℕ)))
 private theorem fact1968 : ¬(TopologyByExample.HasDispersionPoint (sp74)) :=
   propLogic1 _ _ fact1967 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp74)))
 private theorem fact1969 : ¬(TopologyByExample.StronglyConnectedSpace (sp74)) :=
-  propLogic48 _ _ fact1949 («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := (ℕ)))
+  propLogic47 _ _ fact1949 («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := (ℕ)))
 private theorem fact1970 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp74)) :=
-  propLogic48 _ _ fact1949 («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := (ℕ)))
+  propLogic47 _ _ fact1949 («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := (ℕ)))
 private theorem fact1971 : ¬(TotallyDisconnectedSpace (sp74)) :=
   propLogic0 _ _ fact1970 (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (sp74)))
 private theorem fact1972 : ¬(TotallySeparatedSpace (sp74)) :=
   propLogic1 _ _ fact1954 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (sp74)))
 private theorem fact1973 : ¬(ZeroDimensionalSpace (sp74)) :=
-  propLogic48 _ _ fact1949 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (ℕ)))
+  propLogic47 _ _ fact1949 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (ℕ)))
 private theorem fact1974 : ¬(TopologyByExample.ScatteredSpace (sp74)) :=
   propLogic0 _ _ fact1950 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (sp74)))
 private theorem fact1975 : ¬(DiscreteTopology (sp74)) :=
@@ -4599,15 +4601,15 @@ private theorem fact1976 : ¬(TopologicalSpace.MetrizableSpace (sp74)) :=
 private theorem fact1977 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp74)) :=
   propLogic0 _ _ fact1976 (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (sp74)))
 private theorem fact1978 : TopologyByExample.CountablyMetacompactSpace (sp74) :=
-  propLogic44 _ _ _ fact1949 Shared03.fact688 («conditional_rule.indiscrete-loop-blowup-countably-metacompact» (X := (ℕ)))
+  propLogic43 _ _ _ fact1949 Shared03.fact688 («conditional_rule.indiscrete-loop-blowup-countably-metacompact» (X := (ℕ)))
 private theorem fact1979 : ¬(CompactSpace (sp74)) :=
-  propLogic45 _ _ _ fact1949 Shared03.fact671 («conditional_rule.indiscrete-loop-blowup-compact» (X := (ℕ)))
+  propLogic44 _ _ _ fact1949 Shared03.fact671 («conditional_rule.indiscrete-loop-blowup-compact» (X := (ℕ)))
 private theorem fact1980 : ParacompactSpace (sp74) :=
-  propLogic46 _ _ _ fact1949 Shared03.fact699 («conditional_rule.indiscrete-loop-blowup-paracompact» (X := (ℕ)))
+  propLogic45 _ _ _ fact1949 Shared03.fact699 («conditional_rule.indiscrete-loop-blowup-paracompact» (X := (ℕ)))
 private theorem fact1981 : TopologyByExample.HasClosedPoint (sp58) :=
   propLogic25 _ («conditional_rule.indiscrete-tail-blowup-has-closed-point» (X := (TopologyByExample.ContinuumCube)))
 private theorem fact1982 : ¬(T0Space (sp58)) :=
-  propLogic48 _ _ Shared02.fact384 («conditional_rule.indiscrete-tail-blowup-not-t0» (X := (TopologyByExample.ContinuumCube)))
+  propLogic47 _ _ Shared02.fact384 («conditional_rule.indiscrete-tail-blowup-not-t0» (X := (TopologyByExample.ContinuumCube)))
 private theorem fact1983 : ¬(T0Space (sp27)) :=
   propLogic112 _ _ _ _ _ Shared01.fact68 fact1981 fact1982 («conditional_rule.wedge-t0» (X := (ℝ)) (Y := (sp58)))
 private theorem fact1984 : ¬(T1Space (sp58)) :=
@@ -4667,19 +4669,19 @@ private theorem fact2010 : LocallyPathConnectedSpace (sp58) :=
 private theorem fact2011 : LocallyPathConnectedSpace (sp27) :=
   propLogic113 _ _ _ _ _ Shared01.fact68 fact1981 Shared01.fact206 fact2010 («conditional_rule.wedge-locally-path-connected» (X := (ℝ)) (Y := (sp58)))
 private theorem fact2012 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp58)) :=
-  propLogic48 _ _ Shared02.fact384 («conditional_rule.indiscrete-tail-blowup-not-locally-arc-connected» (X := (TopologyByExample.ContinuumCube)))
+  propLogic47 _ _ Shared02.fact384 («conditional_rule.indiscrete-tail-blowup-not-locally-arc-connected» (X := (TopologyByExample.ContinuumCube)))
 private theorem fact2013 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp27)) :=
   propLogic112 _ _ _ _ _ Shared01.fact68 fact1981 fact2012 («conditional_rule.wedge-locally-arc-connected» (X := (ℝ)) (Y := (sp58)))
 private theorem fact2014 : ¬(TopologyByExample.BiconnectedSpace (sp27)) :=
   propLogic196 _ _ _ fact1983 fact2001 (fun _ h2 ↦ «conditional_rule.biconnected-not-t0-implies-completely-normal» (X := (sp27)) (h2 := h2))
 private theorem fact2015 : ¬(TopologyByExample.StronglyConnectedSpace (sp58)) :=
-  propLogic48 _ _ Shared02.fact384 («conditional_rule.indiscrete-tail-blowup-not-strongly-connected» (X := (TopologyByExample.ContinuumCube)))
+  propLogic47 _ _ Shared02.fact384 («conditional_rule.indiscrete-tail-blowup-not-strongly-connected» (X := (TopologyByExample.ContinuumCube)))
 private theorem fact2016 : ¬(TopologyByExample.StronglyConnectedSpace (sp27)) :=
   propLogic112 _ _ _ _ _ Shared01.fact68 fact1981 fact2015 («conditional_rule.wedge-strongly-connected» (X := (ℝ)) (Y := (sp58)))
 private theorem fact2017 : ¬(TopologyByExample.HasDispersionPoint (sp27)) :=
   propLogic8 _ _ _ fact2009 fact2016 (fun _ _ ↦ «conditional_rule.dispersion-point-locally-connected-implies-strongly-connected» (X := (sp27)))
 private theorem fact2018 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp58)) :=
-  propLogic48 _ _ Shared02.fact384 («conditional_rule.indiscrete-tail-blowup-not-totally-path-disconnected» (X := (TopologyByExample.ContinuumCube)))
+  propLogic47 _ _ Shared02.fact384 («conditional_rule.indiscrete-tail-blowup-not-totally-path-disconnected» (X := (TopologyByExample.ContinuumCube)))
 private theorem fact2019 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp27)) :=
   propLogic112 _ _ _ _ _ Shared01.fact68 fact1981 fact2018 («conditional_rule.wedge-totally-path-disconnected» (X := (ℝ)) (Y := (sp58)))
 private theorem fact2020 : ¬(TotallyDisconnectedSpace (sp58)) :=
@@ -4691,7 +4693,7 @@ private theorem fact2022 : ¬(TotallySeparatedSpace (sp58)) :=
 private theorem fact2023 : ¬(TotallySeparatedSpace (sp27)) :=
   propLogic112 _ _ _ _ _ Shared01.fact68 fact1981 fact2022 («conditional_rule.wedge-totally-separated» (X := (ℝ)) (Y := (sp58)))
 private theorem fact2024 : ¬(ZeroDimensionalSpace (sp58)) :=
-  propLogic48 _ _ Shared02.fact384 («conditional_rule.indiscrete-tail-blowup-not-zero-dimensional» (X := (TopologyByExample.ContinuumCube)))
+  propLogic47 _ _ Shared02.fact384 («conditional_rule.indiscrete-tail-blowup-not-zero-dimensional» (X := (TopologyByExample.ContinuumCube)))
 private theorem fact2025 : ¬(ZeroDimensionalSpace (sp27)) :=
   propLogic112 _ _ _ _ _ Shared01.fact68 fact1981 fact2024 («conditional_rule.wedge-zero-dimensional» (X := (ℝ)) (Y := (sp58)))
 private theorem fact2026 : ¬(TopologyByExample.ScatteredSpace (sp58)) :=
@@ -4723,17 +4725,17 @@ private theorem fact2038 : ParacompactSpace (sp27) :=
 private theorem fact2039 : TopologyByExample.HasClosedPoint (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros))) :=
   propLogic25 _ («conditional_rule.uniform-cone-has-closed-point» (X := ((ℕ) × (TopologyByExample.PosetTwoZeros))))
 private theorem fact2040 : ¬(T0Space (sp28)) :=
-  propLogic48 _ _ fact2039 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
+  propLogic47 _ _ fact2039 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2041 : ¬(T1Space (sp28)) :=
   propLogic1 _ _ fact2040 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (sp28)))
 private theorem fact2042 : LocallyPathConnectedSpace ((ℕ) × (TopologyByExample.PosetTwoZeros)) :=
-  propLogic50 _ _ _ Shared02.fact266 Shared03.fact1036 (fun _ _ ↦ «conditional_rule.product-locally-path-connected.forward» (X := (ℕ)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic49 _ _ _ Shared02.fact266 Shared03.fact1036 (fun _ _ ↦ «conditional_rule.product-locally-path-connected.forward» (X := (ℕ)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact2043 : LocallyPathConnectedSpace (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros))) :=
   propLogic18 _ _ fact2042 («conditional_rule.uniform-cone-locally-path-connected» (X := ((ℕ) × (TopologyByExample.PosetTwoZeros))))
 private theorem fact2044 : LocallyPathConnectedSpace (sp28) :=
-  propLogic46 _ _ _ fact2039 fact2043 («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
+  propLogic45 _ _ _ fact2039 fact2043 («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2045 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp28)) :=
-  propLogic48 _ _ fact2039 («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
+  propLogic47 _ _ fact2039 («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2046 : ¬(T2Space (sp28)) :=
   propLogic10 _ _ _ fact2044 fact2045 (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (sp28)))
 private theorem fact2047 : ¬(T25Space (sp28)) :=
@@ -4752,7 +4754,7 @@ private theorem fact2050 : ¬(RegularSpace ((ℕ) × (TopologyByExample.PosetTwo
 private theorem fact2051 : ¬(RegularSpace (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))) :=
   propLogic32 _ _ fact2050 («conditional_rule.uniform-cone-regular-reflection» (X := ((ℕ) × (TopologyByExample.PosetTwoZeros))))
 private theorem fact2052 : ¬(RegularSpace (sp28)) :=
-  propLogic47 _ _ _ fact2039 fact2051 («conditional_rule.indiscrete-loop-blowup-regular» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
+  propLogic46 _ _ _ fact2039 fact2051 («conditional_rule.indiscrete-loop-blowup-regular» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2053 : ¬(CompletelyRegularSpace ((ℕ) × (TopologyByExample.PosetTwoZeros))) :=
   have _h4247 : Nonempty ℕ := condition1152
   have _h4248 : Nonempty TopologyByExample.PosetTwoZeros := condition2049
@@ -4760,63 +4762,63 @@ private theorem fact2053 : ¬(CompletelyRegularSpace ((ℕ) × (TopologyByExampl
 private theorem fact2054 : ¬(CompletelyRegularSpace (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))) :=
   propLogic107 _ _ fact2053 («conditional_rule.uniform-cone-completely-regular» (X := ((ℕ) × (TopologyByExample.PosetTwoZeros))))
 private theorem fact2055 : ¬(CompletelyRegularSpace (sp28)) :=
-  propLogic45 _ _ _ fact2039 fact2054 («conditional_rule.indiscrete-loop-blowup-completely-regular» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
+  propLogic44 _ _ _ fact2039 fact2054 («conditional_rule.indiscrete-loop-blowup-completely-regular» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2056 : NormalSpace ((ℕ) × (TopologyByExample.PosetTwoZeros)) :=
   have _h4255 : Nonempty ℕ := condition1152
-  propLogic46 _ _ _ Shared03.fact669 Shared03.fact1037 («conditional_rule.product-with-discrete-first-factor-normal» (X := (ℕ)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic45 _ _ _ Shared03.fact669 Shared03.fact1037 («conditional_rule.product-with-discrete-first-factor-normal» (X := (ℕ)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact2057 : TopologyByExample.CountablyParacompactSpace ((ℕ) × (TopologyByExample.PosetTwoZeros)) :=
   have _h4258 : Nonempty ℕ := condition1152
-  propLogic44 _ _ _ Shared03.fact669 Shared03.fact1024 («conditional_rule.product-with-discrete-first-factor-countably-paracompact» (X := (ℕ)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic43 _ _ _ Shared03.fact669 Shared03.fact1024 («conditional_rule.product-with-discrete-first-factor-countably-paracompact» (X := (ℕ)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact2058 : NormalSpace (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros))) :=
   propLogic80 _ _ _ fact2056 fact2057 («conditional_rule.uniform-cone-normal-countably-paracompact» (X := ((ℕ) × (TopologyByExample.PosetTwoZeros))))
 private theorem fact2059 : NormalSpace (sp28) :=
-  propLogic46 _ _ _ fact2039 fact2058 («conditional_rule.indiscrete-loop-blowup-normal» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
+  propLogic45 _ _ _ fact2039 fact2058 («conditional_rule.indiscrete-loop-blowup-normal» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2060 : ¬(CompletelyNormalSpace ((ℕ) × (TopologyByExample.PosetTwoZeros))) :=
   have _h4265 : Nonempty ℕ := condition1152
   propLogic28 _ _ Shared03.fact1012 («conditional_rule.product-completely-normal-second-factor» (X := (ℕ)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact2061 : ¬(CompletelyNormalSpace (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))) :=
   propLogic32 _ _ fact2060 («conditional_rule.uniform-cone-completely-normal-reflection» (X := ((ℕ) × (TopologyByExample.PosetTwoZeros))))
 private theorem fact2062 : ¬(CompletelyNormalSpace (sp28)) :=
-  propLogic45 _ _ _ fact2039 fact2061 («conditional_rule.indiscrete-loop-blowup-completely-normal» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
+  propLogic44 _ _ _ fact2039 fact2061 («conditional_rule.indiscrete-loop-blowup-completely-normal» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2063 : ¬(PerfectlyNormalSpace ((ℕ) × (TopologyByExample.PosetTwoZeros))) :=
   have _h4272 : Nonempty ℕ := condition1152
   propLogic28 _ _ Shared03.fact1013 («conditional_rule.product-perfectly-normal-second-factor» (X := (ℕ)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact2064 : ¬(PerfectlyNormalSpace (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))) :=
   propLogic13 _ _ fact2063 («conditional_rule.uniform-cone-perfectly-normal» (X := ((ℕ) × (TopologyByExample.PosetTwoZeros))))
 private theorem fact2065 : ¬(PerfectlyNormalSpace (sp28)) :=
-  propLogic47 _ _ _ fact2039 fact2064 («conditional_rule.indiscrete-loop-blowup-perfectly-normal» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
+  propLogic46 _ _ _ fact2039 fact2064 («conditional_rule.indiscrete-loop-blowup-perfectly-normal» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2066 : TopologyByExample.PathPreconnectedSpace (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros))) :=
   propLogic25 _ («conditional_rule.uniform-cone-path-connected» (X := ((ℕ) × (TopologyByExample.PosetTwoZeros))))
 private theorem fact2067 : PreconnectedSpace (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros))) :=
   propLogic3 _ _ fact2066 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2068 : PreconnectedSpace (sp28) :=
-  propLogic44 _ _ _ fact2039 fact2067 («conditional_rule.indiscrete-loop-blowup-connected» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
+  propLogic43 _ _ _ fact2039 fact2067 («conditional_rule.indiscrete-loop-blowup-connected» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2069 : TopologyByExample.PathPreconnectedSpace (sp28) :=
-  propLogic46 _ _ _ fact2039 fact2066 («conditional_rule.indiscrete-loop-blowup-path-connected» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
+  propLogic45 _ _ _ fact2039 fact2066 («conditional_rule.indiscrete-loop-blowup-path-connected» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2070 : TopologyByExample.ArcConnectedSpace (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros))) :=
   propLogic25 _ («conditional_rule.uniform-cone-arc-connected-unconditional» (X := ((ℕ) × (TopologyByExample.PosetTwoZeros))))
 private theorem fact2071 : TopologyByExample.ArcConnectedSpace (sp28) :=
-  propLogic44 _ _ _ fact2039 fact2070 («conditional_rule.indiscrete-loop-blowup-arc-connected» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
+  propLogic43 _ _ _ fact2039 fact2070 («conditional_rule.indiscrete-loop-blowup-arc-connected» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2072 : LocallyConnectedSpace ((ℕ) × (TopologyByExample.PosetTwoZeros)) :=
-  propLogic50 _ _ _ Shared02.fact265 Shared03.fact1035 (fun _ _ ↦ «conditional_rule.product-locally-connected.forward» (X := (ℕ)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic49 _ _ _ Shared02.fact265 Shared03.fact1035 (fun _ _ ↦ «conditional_rule.product-locally-connected.forward» (X := (ℕ)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact2073 : LocallyConnectedSpace (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros))) :=
   propLogic4 _ _ fact2072 (fun _ ↦ «conditional_rule.uniform-cone-locally-connected» (X := ((ℕ) × (TopologyByExample.PosetTwoZeros))))
 private theorem fact2074 : LocallyConnectedSpace (sp28) :=
-  propLogic46 _ _ _ fact2039 fact2073 («conditional_rule.indiscrete-loop-blowup-locally-connected» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
+  propLogic45 _ _ _ fact2039 fact2073 («conditional_rule.indiscrete-loop-blowup-locally-connected» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2075 : ¬(TopologyByExample.BiconnectedSpace (sp28)) :=
   propLogic24 _ _ fact2039 («conditional_rule.indiscrete-loop-blowup-not-biconnected» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2076 : ¬(TopologyByExample.HasDispersionPoint (sp28)) :=
   propLogic1 _ _ fact2075 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp28)))
 private theorem fact2077 : ¬(TopologyByExample.StronglyConnectedSpace (sp28)) :=
-  propLogic48 _ _ fact2039 («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
+  propLogic47 _ _ fact2039 («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2078 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp28)) :=
-  propLogic48 _ _ fact2039 («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
+  propLogic47 _ _ fact2039 («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2079 : ¬(TotallyDisconnectedSpace (sp28)) :=
   propLogic0 _ _ fact2078 (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (sp28)))
 private theorem fact2080 : ¬(TotallySeparatedSpace (sp28)) :=
   propLogic1 _ _ fact2046 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (sp28)))
 private theorem fact2081 : ¬(ZeroDimensionalSpace (sp28)) :=
-  propLogic48 _ _ fact2039 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
+  propLogic47 _ _ fact2039 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2082 : ¬(TopologyByExample.ScatteredSpace (sp28)) :=
   propLogic0 _ _ fact2040 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (sp28)))
 private theorem fact2083 : ¬(CompactSpace ((ℕ) × (TopologyByExample.PosetTwoZeros))) :=
@@ -4826,7 +4828,7 @@ private theorem fact2083 : ¬(CompactSpace ((ℕ) × (TopologyByExample.PosetTwo
 private theorem fact2084 : ¬(WeaklyLocallyCompactSpace (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))) :=
   propLogic107 _ _ fact2083 («conditional_rule.uniform-cone-weakly-locally-compact» (X := ((ℕ) × (TopologyByExample.PosetTwoZeros))))
 private theorem fact2085 : ¬(WeaklyLocallyCompactSpace (sp28)) :=
-  propLogic47 _ _ _ fact2039 fact2084 («conditional_rule.indiscrete-loop-blowup-weakly-locally-compact» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
+  propLogic46 _ _ _ fact2039 fact2084 («conditional_rule.indiscrete-loop-blowup-weakly-locally-compact» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2086 : ¬(DiscreteTopology (sp28)) :=
   propLogic0 _ _ fact2085 (fun _ ↦ «conditional_rule.discrete-implies-weakly-locally-compact» (X := (sp28)))
 private theorem fact2087 : ¬(TopologicalSpace.MetrizableSpace (sp28)) :=
@@ -4838,17 +4840,17 @@ private theorem fact2089 : TopologyByExample.CountablyMetacompactSpace ((ℕ) ×
 private theorem fact2090 : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros))) :=
   propLogic105 _ _ fact2089 («conditional_rule.uniform-cone-countably-metacompact» (X := ((ℕ) × (TopologyByExample.PosetTwoZeros))))
 private theorem fact2091 : TopologyByExample.CountablyMetacompactSpace (sp28) :=
-  propLogic44 _ _ _ fact2039 fact2090 («conditional_rule.indiscrete-loop-blowup-countably-metacompact» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
+  propLogic43 _ _ _ fact2039 fact2090 («conditional_rule.indiscrete-loop-blowup-countably-metacompact» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2092 : ¬(CompactSpace (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))) :=
   propLogic32 _ _ fact2083 («conditional_rule.uniform-cone-compact-reflection» (X := ((ℕ) × (TopologyByExample.PosetTwoZeros))))
 private theorem fact2093 : ¬(CompactSpace (sp28)) :=
-  propLogic45 _ _ _ fact2039 fact2092 («conditional_rule.indiscrete-loop-blowup-compact» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
+  propLogic44 _ _ _ fact2039 fact2092 («conditional_rule.indiscrete-loop-blowup-compact» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2094 : ParacompactSpace ((ℕ) × (TopologyByExample.PosetTwoZeros)) :=
   propLogic126 _ _ _ Shared03.fact699 Shared03.fact1011 («conditional_rule.product-paracompact-compact» (X := (ℕ)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact2095 : ParacompactSpace (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros))) :=
   propLogic14 _ _ fact2094 («conditional_rule.uniform-cone-paracompact» (X := ((ℕ) × (TopologyByExample.PosetTwoZeros))))
 private theorem fact2096 : ParacompactSpace (sp28) :=
-  propLogic46 _ _ _ fact2039 fact2095 («conditional_rule.indiscrete-loop-blowup-paracompact» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
+  propLogic45 _ _ _ fact2039 fact2095 («conditional_rule.indiscrete-loop-blowup-paracompact» (X := (TopologyByExample.UniformCone ((ℕ) × (TopologyByExample.PosetTwoZeros)))))
 private theorem fact2097 : TopologyByExample.HasClosedPoint (sp57) :=
   propLogic25 _ («conditional_rule.indiscrete-loop-blowup-has-closed-point» (X := (TopologyByExample.ContinuumCube)))
 private theorem fact2098 : ¬(T0Space (sp26)) :=
@@ -4906,7 +4908,7 @@ private theorem fact2123 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp26))
 private theorem fact2124 : ¬(TopologyByExample.BiconnectedSpace (sp26)) :=
   propLogic196 _ _ _ fact2098 fact2113 (fun _ h2 ↦ «conditional_rule.biconnected-not-t0-implies-completely-normal» (X := (sp26)) (h2 := h2))
 private theorem fact2125 : ¬(TopologyByExample.StronglyConnectedSpace (sp57)) :=
-  propLogic48 _ _ Shared02.fact384 («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := (TopologyByExample.ContinuumCube)))
+  propLogic47 _ _ Shared02.fact384 («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := (TopologyByExample.ContinuumCube)))
 private theorem fact2126 : ¬(TopologyByExample.StronglyConnectedSpace (sp26)) :=
   propLogic112 _ _ _ _ _ Shared01.fact68 fact2097 fact2125 («conditional_rule.wedge-strongly-connected» (X := (ℝ)) (Y := (sp57)))
 private theorem fact2127 : ¬(TopologyByExample.HasDispersionPoint (sp26)) :=
@@ -4922,7 +4924,7 @@ private theorem fact2131 : ¬(TotallySeparatedSpace (sp57)) :=
 private theorem fact2132 : ¬(TotallySeparatedSpace (sp26)) :=
   propLogic112 _ _ _ _ _ Shared01.fact68 fact2097 fact2131 («conditional_rule.wedge-totally-separated» (X := (ℝ)) (Y := (sp57)))
 private theorem fact2133 : ¬(ZeroDimensionalSpace (sp57)) :=
-  propLogic48 _ _ Shared02.fact384 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (TopologyByExample.ContinuumCube)))
+  propLogic47 _ _ Shared02.fact384 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (TopologyByExample.ContinuumCube)))
 private theorem fact2134 : ¬(ZeroDimensionalSpace (sp26)) :=
   propLogic112 _ _ _ _ _ Shared01.fact68 fact2097 fact2133 («conditional_rule.wedge-zero-dimensional» (X := (ℝ)) (Y := (sp57)))
 private theorem fact2135 : ¬(TopologyByExample.ScatteredSpace (sp26)) :=
@@ -4996,7 +4998,7 @@ private theorem fact2168 : ¬(TotallySeparatedSpace (sp30)) :=
 private theorem fact2169 : ¬(ZeroDimensionalSpace (sp30)) :=
   propLogic112 _ _ _ _ _ fact1949 Shared01.fact639 Shared01.fact665 («conditional_rule.wedge-zero-dimensional» (X := (ℕ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.ContinuumCube))))
 private theorem fact2170 : ¬(TopologyByExample.ScatteredSpace (sp30)) :=
-  propLogic112 _ _ _ _ _ fact1949 Shared01.fact639 Shared01.fact655 («conditional_rule.wedge-scattered» (X := (ℕ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.ContinuumCube))))
+  propLogic112 _ _ _ _ _ fact1949 Shared01.fact639 Shared01.fact654 («conditional_rule.wedge-scattered» (X := (ℕ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.ContinuumCube))))
 private theorem fact2171 : ¬(DiscreteTopology (sp30)) :=
   propLogic173 _ _ _ _ _ fact1949 Shared01.fact639 Shared01.fact637 («conditional_rule.wedge-discrete» (X := (ℕ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.ContinuumCube))))
 private theorem fact2172 : ¬(TopologicalSpace.MetrizableSpace (sp30)) :=
@@ -5078,7 +5080,7 @@ private theorem fact2201 : ¬(TotallySeparatedSpace (sp69)) :=
 private theorem fact2202 : ¬(ZeroDimensionalSpace (sp69)) :=
   propLogic100 _ _ _ Shared00.fact271 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.ContinuumCube)) (Y := (ℝ × WithTopology Bool ⊤)))
 private theorem fact2203 : ¬(TopologyByExample.ScatteredSpace (sp69)) :=
-  propLogic100 _ _ _ Shared01.fact654 («conditional_rule.sum-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (ℝ × WithTopology Bool ⊤)))
+  propLogic100 _ _ _ Shared01.fact653 («conditional_rule.sum-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (ℝ × WithTopology Bool ⊤)))
 private theorem fact2204 : ¬(DiscreteTopology (sp69)) :=
   propLogic100 _ _ _ Shared00.fact251 («conditional_rule.sum-discrete» (X := (TopologyByExample.ContinuumCube)) (Y := (ℝ × WithTopology Bool ⊤)))
 private theorem fact2205 : ¬(TopologicalSpace.MetrizableSpace (sp69)) :=
@@ -5144,7 +5146,7 @@ private theorem fact2231 : ¬(TotallySeparatedSpace (sp76)) :=
 private theorem fact2232 : ¬(ZeroDimensionalSpace (sp76)) :=
   propLogic100 _ _ _ Shared00.fact271 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.ContinuumCube)) (Y := (ℝ)))
 private theorem fact2233 : ¬(TopologyByExample.ScatteredSpace (sp76)) :=
-  propLogic100 _ _ _ Shared01.fact654 («conditional_rule.sum-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (ℝ)))
+  propLogic100 _ _ _ Shared01.fact653 («conditional_rule.sum-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (ℝ)))
 private theorem fact2234 : ¬(DiscreteTopology (sp76)) :=
   propLogic100 _ _ _ Shared00.fact251 («conditional_rule.sum-discrete» (X := (TopologyByExample.ContinuumCube)) (Y := (ℝ)))
 private theorem fact2235 : ¬(TopologicalSpace.MetrizableSpace (sp76)) :=
@@ -5268,7 +5270,7 @@ private theorem fact2293 : ¬(TotallySeparatedSpace (sp31)) :=
 private theorem fact2294 : ¬(ZeroDimensionalSpace (sp31)) :=
   propLogic112 _ _ _ _ _ Shared01.fact68 Shared01.fact639 Shared01.fact665 («conditional_rule.wedge-zero-dimensional» (X := (ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.ContinuumCube))))
 private theorem fact2295 : ¬(TopologyByExample.ScatteredSpace (sp31)) :=
-  propLogic112 _ _ _ _ _ Shared01.fact68 Shared01.fact639 Shared01.fact655 («conditional_rule.wedge-scattered» (X := (ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.ContinuumCube))))
+  propLogic112 _ _ _ _ _ Shared01.fact68 Shared01.fact639 Shared01.fact654 («conditional_rule.wedge-scattered» (X := (ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.ContinuumCube))))
 private theorem fact2296 : ¬(DiscreteTopology (sp31)) :=
   propLogic173 _ _ _ _ _ Shared01.fact68 Shared01.fact639 Shared01.fact637 («conditional_rule.wedge-discrete» (X := (ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.ContinuumCube))))
 private theorem fact2297 : ¬(TopologicalSpace.MetrizableSpace (sp31)) :=
@@ -5312,7 +5314,7 @@ private theorem fact2310 : LindelofSpace (ℝ × WithTopology Bool ⊤) :=
 private theorem fact2311 : LindelofSpace (sp68) :=
   propLogic99 _ _ _ _ _ Shared01.fact651 fact2310 («conditional_rule.product-lindelof-compact-factor» (X := (TopologyByExample.ContinuumCube)) (Y := (ℝ × WithTopology Bool ⊤)))
 private theorem fact2312 : NormalSpace (sp68) :=
-  propLogic43 _ _ _ fact2307 fact2311 (fun _ _ ↦ «conditional_rule.regular-lindelof-implies-normal» (X := (sp68)))
+  propLogic42 _ _ _ fact2307 fact2311 (fun _ _ ↦ «conditional_rule.regular-lindelof-implies-normal» (X := (sp68)))
 private theorem fact2313 : ¬(CompletelyNormalSpace (sp68)) :=
   have _h4795 : Nonempty (ℝ × WithTopology Bool ⊤) := condition2188
   propLogic28 _ _ Shared02.fact387 («conditional_rule.product-completely-normal-first-factor» (X := (TopologyByExample.ContinuumCube)) (Y := (ℝ × WithTopology Bool ⊤)))
@@ -5332,7 +5334,7 @@ private theorem fact2319 : LocallyPathConnectedSpace (sp68) :=
 private theorem fact2320 : TopologyByExample.LocallyArcConnectedSpace (sp68) :=
   propLogic5 _ _ _ Shared02.fact390 Shared01.fact205 (fun _ _ ↦ «conditional_rule.product-locally-arc-connected» (X := (TopologyByExample.ContinuumCube)) (Y := (ℝ × WithTopology Bool ⊤)))
 private theorem fact2321 : ¬(IndiscreteTopology TopologyByExample.ContinuumCube) :=
-  propLogic0 _ _ Shared01.fact653 (fun _ ↦ «conditional_rule.indiscrete-implies-sequentially-compact» (X := (TopologyByExample.ContinuumCube)))
+  propLogic0 _ _ Shared01.fact652 (fun _ ↦ «conditional_rule.indiscrete-implies-sequentially-compact» (X := (TopologyByExample.ContinuumCube)))
 private theorem fact2322 : ¬(Subsingleton TopologyByExample.ContinuumCube) :=
   propLogic1 _ _ fact2321 (fun _ ↦ «conditional_rule.subsingleton-implies-indiscrete» (X := (TopologyByExample.ContinuumCube)))
 private theorem fact2323 : ¬(TopologyByExample.BiconnectedSpace (sp68)) :=
@@ -5362,7 +5364,7 @@ private theorem fact2329 : ¬(ZeroDimensionalSpace (sp68)) :=
 private theorem fact2330 : ¬(TopologyByExample.ScatteredSpace (sp68)) :=
   have _h4841 : Nonempty TopologyByExample.ContinuumCube := condition1493
   have _h4842 : Nonempty (ℝ × WithTopology Bool ⊤) := condition2188
-  propLogic100 _ _ _ Shared01.fact654 («conditional_rule.product-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (ℝ × WithTopology Bool ⊤)))
+  propLogic100 _ _ _ Shared01.fact653 («conditional_rule.product-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (ℝ × WithTopology Bool ⊤)))
 private theorem fact2331 : ¬(DiscreteTopology (sp68)) :=
   have _h4845 : Nonempty (ℝ × WithTopology Bool ⊤) := condition2188
   propLogic28 _ _ Shared00.fact251 («conditional_rule.product-discrete-first-factor» (X := (TopologyByExample.ContinuumCube)) (Y := (ℝ × WithTopology Bool ⊤)))
@@ -5435,7 +5437,7 @@ private theorem fact2359 : ¬(TotallySeparatedSpace (sp56)) :=
 private theorem fact2360 : ¬(ZeroDimensionalSpace (sp56)) :=
   propLogic73 _ _ _ _ _ Shared02.fact384 Shared01.fact68 Shared00.fact271 («conditional_rule.wedge-zero-dimensional» (X := (TopologyByExample.ContinuumCube)) (Y := (ℝ)))
 private theorem fact2361 : ¬(TopologyByExample.ScatteredSpace (sp56)) :=
-  propLogic73 _ _ _ _ _ Shared02.fact384 Shared01.fact68 Shared01.fact654 («conditional_rule.wedge-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (ℝ)))
+  propLogic73 _ _ _ _ _ Shared02.fact384 Shared01.fact68 Shared01.fact653 («conditional_rule.wedge-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (ℝ)))
 private theorem fact2362 : ¬(DiscreteTopology (sp56)) :=
   propLogic114 _ _ _ _ _ Shared02.fact384 Shared01.fact68 Shared00.fact251 («conditional_rule.wedge-discrete» (X := (TopologyByExample.ContinuumCube)) (Y := (ℝ)))
 private theorem fact2363 : ¬(TopologicalSpace.MetrizableSpace (sp56)) :=
@@ -5449,19 +5451,19 @@ private theorem fact2366 : ¬(CompactSpace (sp56)) :=
 private theorem fact2367 : ParacompactSpace (sp56) :=
   propLogic72 _ _ _ _ _ Shared02.fact384 Shared01.fact68 Shared00.fact264 Shared01.fact221 («conditional_rule.wedge-paracompact» (X := (TopologyByExample.ContinuumCube)) (Y := (ℝ)))
 private theorem fact2368 : T0Space (sp59) :=
-  propLogic50 _ _ _ Shared02.fact239 Shared00.fact302 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
+  propLogic49 _ _ _ Shared02.fact239 Shared00.fact302 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact2369 : T1Space (sp59) :=
-  propLogic50 _ _ _ Shared02.fact219 Shared00.fact301 (fun _ _ ↦ «conditional_rule.product-t1.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
+  propLogic49 _ _ _ Shared02.fact219 Shared00.fact301 (fun _ _ ↦ «conditional_rule.product-t1.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact2370 : T2Space (sp59) :=
-  propLogic50 _ _ _ Shared02.fact217 Shared00.fact300 (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
+  propLogic49 _ _ _ Shared02.fact217 Shared00.fact300 (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact2371 : T25Space (sp59) :=
-  propLogic50 _ _ _ Shared02.fact241 Shared00.fact316 (fun _ _ ↦ «conditional_rule.product-urysohn.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
+  propLogic49 _ _ _ Shared02.fact241 Shared00.fact316 (fun _ _ ↦ «conditional_rule.product-urysohn.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact2372 : TopologyByExample.FunctionallyHausdorffSpace (sp59) :=
-  propLogic50 _ _ _ Shared02.fact228 Shared00.fact303 (fun _ _ ↦ «conditional_rule.product-functionally-hausdorff.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
+  propLogic49 _ _ _ Shared02.fact228 Shared00.fact303 (fun _ _ ↦ «conditional_rule.product-functionally-hausdorff.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact2373 : RegularSpace (sp59) :=
-  propLogic50 _ _ _ Shared02.fact234 Shared00.fact311 (fun _ _ ↦ «conditional_rule.product-regular.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
+  propLogic49 _ _ _ Shared02.fact234 Shared00.fact311 (fun _ _ ↦ «conditional_rule.product-regular.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact2374 : CompletelyRegularSpace (sp59) :=
-  propLogic50 _ _ _ Shared02.fact221 Shared00.fact294 (fun _ _ ↦ «conditional_rule.product-completely-regular.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
+  propLogic49 _ _ _ Shared02.fact221 Shared00.fact294 (fun _ _ ↦ «conditional_rule.product-completely-regular.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact2375 : ParacompactSpace (sp59) :=
   propLogic126 _ _ _ Shared02.fact215 Shared00.fact289 («conditional_rule.product-paracompact-compact» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact2376 : NormalSpace (sp59) :=
@@ -5509,11 +5511,11 @@ private theorem fact2389 : ¬(TopologyByExample.StronglyConnectedSpace (sp59)) :
   have _h4977 : Nonempty (OnePoint (WithDiscreteTopology ℝ)) := condition2380
   propLogic68 _ _ _ Shared02.fact238 («conditional_rule.product-strongly-connected» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact2390 : TopologyByExample.TotallyPathDisconnectedSpace (sp59) :=
-  propLogic50 _ _ _ Shared02.fact240 Shared00.fact314 (fun _ _ ↦ «conditional_rule.product-totally-path-disconnected.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
+  propLogic49 _ _ _ Shared02.fact240 Shared00.fact314 (fun _ _ ↦ «conditional_rule.product-totally-path-disconnected.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact2391 : TotallyDisconnectedSpace (sp59) :=
-  propLogic50 _ _ _ Shared02.fact222 Shared00.fact313 (fun _ _ ↦ «conditional_rule.product-totally-disconnected.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
+  propLogic49 _ _ _ Shared02.fact222 Shared00.fact313 (fun _ _ ↦ «conditional_rule.product-totally-disconnected.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact2392 : TotallySeparatedSpace (sp59) :=
-  propLogic50 _ _ _ Shared02.fact216 Shared00.fact315 (fun _ _ ↦ «conditional_rule.product-totally-separated.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
+  propLogic49 _ _ _ Shared02.fact216 Shared00.fact315 (fun _ _ ↦ «conditional_rule.product-totally-separated.forward» (X := (TopologyByExample.CompleteErdos)) (Y := (OnePoint (WithDiscreteTopology ℝ))))
 private theorem fact2393 : ¬(ZeroDimensionalSpace (sp59)) :=
   have _h4986 : Nonempty TopologyByExample.CompleteErdos := condition1097
   have _h4987 : Nonempty (OnePoint (WithDiscreteTopology ℝ)) := condition2380
@@ -6054,7 +6056,7 @@ private theorem fact2630 : PerfectlyNormalSpace ((ℕ) ⊕ (OnePoint (ℕ))) :=
 private theorem fact2631 : TopologyByExample.ScatteredSpace (OnePoint (ℕ)) :=
   propLogic26 _ _ Shared02.fact243 («conditional_rule.one-point-compactification-scattered» (X := (ℕ)))
 private theorem fact2632 : TotallyDisconnectedSpace (OnePoint (ℕ)) :=
-  propLogic42 _ _ _ fact2631 fact2611 (fun _ _ ↦ «conditional_rule.scattered-t1-implies-totally-disconnected» (X := (OnePoint (ℕ))))
+  propLogic41 _ _ _ fact2631 fact2611 (fun _ _ ↦ «conditional_rule.scattered-t1-implies-totally-disconnected» (X := (OnePoint (ℕ))))
 private theorem fact2633 : TotallyDisconnectedSpace ((ℕ) ⊕ (OnePoint (ℕ))) :=
   propLogic137 _ _ _ Shared02.fact276 fact2632 («conditional_rule.sum-totally-disconnected» (X := (ℕ)) (Y := (OnePoint (ℕ))))
 private theorem fact2634 : ¬(DiscreteTopology (OnePoint (ℕ))) :=
@@ -6096,13 +6098,13 @@ private theorem fact2651 : ¬(CompactSpace ((ℕ) ⊕ (OnePoint (ℕ)))) :=
 private theorem fact2652 : ¬(TopologyByExample.HasDispersionPoint ((ℕ) ⊕ (OnePoint (ℕ)))) :=
   propLogic174 _ _ _ _ fact2650 fact2637 fact2651 (fun _ _ _ ↦ «conditional_rule.paracompact-scattered-dispersion-point-implies-compact» (X := ((ℕ) ⊕ (OnePoint (ℕ)))))
 private theorem fact2653 : TopologyByExample.TotallyPathDisconnectedSpace (OnePoint (ℕ)) :=
-  propLogic42 _ _ _ fact2628 fact2611 (fun _ _ ↦ «conditional_rule.countable-t1-implies-totally-path-disconnected» (X := (OnePoint (ℕ))))
+  propLogic41 _ _ _ fact2628 fact2611 (fun _ _ ↦ «conditional_rule.countable-t1-implies-totally-path-disconnected» (X := (OnePoint (ℕ))))
 private theorem fact2654 : TopologyByExample.TotallyPathDisconnectedSpace ((ℕ) ⊕ (OnePoint (ℕ))) :=
   propLogic137 _ _ _ Shared02.fact277 fact2653 («conditional_rule.sum-totally-path-disconnected» (X := (ℕ)) (Y := (OnePoint (ℕ))))
 private theorem fact2655 : ZeroDimensionalSpace (OnePoint (ℕ)) :=
   propLogic126 _ _ _ Shared03.fact678 fact2613 («conditional_rule.one-point-compactification-zero-dimensional-weakly-locally-compact» (X := (ℕ)))
 private theorem fact2656 : TotallySeparatedSpace (OnePoint (ℕ)) :=
-  propLogic43 _ _ _ fact2655 fact2609 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (OnePoint (ℕ))))
+  propLogic42 _ _ _ fact2655 fact2609 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (OnePoint (ℕ))))
 private theorem fact2657 : TotallySeparatedSpace ((ℕ) ⊕ (OnePoint (ℕ))) :=
   propLogic137 _ _ _ Shared02.fact275 fact2656 («conditional_rule.sum-totally-separated» (X := (ℕ)) (Y := (OnePoint (ℕ))))
 private theorem fact2658 : ZeroDimensionalSpace ((ℕ) ⊕ (OnePoint (ℕ))) :=
@@ -6189,7 +6191,7 @@ private theorem fact2693 : ¬(TotallySeparatedSpace (sp23)) :=
 private theorem fact2694 : ¬(ZeroDimensionalSpace (sp23)) :=
   propLogic100 _ _ _ Shared00.fact271 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.OpenLongRay))))
 private theorem fact2695 : ¬(TopologyByExample.ScatteredSpace (sp23)) :=
-  propLogic100 _ _ _ Shared01.fact654 («conditional_rule.sum-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.OpenLongRay))))
+  propLogic100 _ _ _ Shared01.fact653 («conditional_rule.sum-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.OpenLongRay))))
 private theorem fact2696 : ¬(DiscreteTopology (sp23)) :=
   propLogic100 _ _ _ Shared00.fact251 («conditional_rule.sum-discrete» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.OpenLongRay))))
 private theorem fact2697 : ¬(TopologicalSpace.MetrizableSpace (sp23)) :=
@@ -6260,7 +6262,7 @@ private theorem fact2724 : ¬(TotallySeparatedSpace (sp50)) :=
 private theorem fact2725 : ¬(ZeroDimensionalSpace (sp50)) :=
   propLogic68 _ _ _ Shared00.fact271 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.ContinuumCube)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem fact2726 : ¬(TopologyByExample.ScatteredSpace (sp50)) :=
-  propLogic68 _ _ _ Shared01.fact654 («conditional_rule.sum-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
+  propLogic68 _ _ _ Shared01.fact653 («conditional_rule.sum-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem fact2727 : ¬(DiscreteTopology (sp50)) :=
   propLogic68 _ _ _ Shared00.fact251 («conditional_rule.sum-discrete» (X := (TopologyByExample.ContinuumCube)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem fact2728 : ¬(TopologicalSpace.MetrizableSpace (sp50)) :=
@@ -6278,15 +6280,15 @@ private theorem fact2733 : CompactSpace (sp41) :=
 private theorem fact2734 : ParacompactSpace (sp41) :=
   propLogic81 _ _ _ fact397 fact1278 («conditional_rule.indiscrete-tail-blowup-paracompact» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact2735 : ¬(T0Space (sp24)) :=
-  propLogic48 _ _ fact523 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (sp51)))
+  propLogic47 _ _ fact523 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (sp51)))
 private theorem fact2736 : ¬(T1Space (sp24)) :=
   propLogic1 _ _ fact2735 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (sp24)))
 private theorem fact2737 : WeaklyLocallyCompactSpace (sp51) :=
   propLogic25 _ («conditional_rule.open-extension-weakly-locally-compact» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact2738 : WeaklyLocallyCompactSpace (sp24) :=
-  propLogic46 _ _ _ fact523 fact2737 («conditional_rule.indiscrete-loop-blowup-weakly-locally-compact» (X := (sp51)))
+  propLogic45 _ _ _ fact523 fact2737 («conditional_rule.indiscrete-loop-blowup-weakly-locally-compact» (X := (sp51)))
 private theorem fact2739 : ¬(RegularSpace (sp24)) :=
-  propLogic47 _ _ _ fact523 fact539 («conditional_rule.indiscrete-loop-blowup-regular» (X := (sp51)))
+  propLogic46 _ _ _ fact523 fact539 («conditional_rule.indiscrete-loop-blowup-regular» (X := (sp51)))
 private theorem fact2740 : ¬(T2Space (sp24)) :=
   propLogic39 _ _ _ fact2738 fact2739 (fun _ _ ↦ «conditional_rule.t2-weakly-locally-compact-implies-regular» (X := (sp24)))
 private theorem fact2741 : ¬(T25Space (sp24)) :=
@@ -6294,46 +6296,46 @@ private theorem fact2741 : ¬(T25Space (sp24)) :=
 private theorem fact2742 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp24)) :=
   propLogic0 _ _ fact2741 (fun _ ↦ «conditional_rule.functionally-hausdorff-implies-urysohn» (X := (sp24)))
 private theorem fact2743 : ¬(CompletelyRegularSpace (sp24)) :=
-  propLogic45 _ _ _ fact523 fact542 («conditional_rule.indiscrete-loop-blowup-completely-regular» (X := (sp51)))
+  propLogic44 _ _ _ fact523 fact542 («conditional_rule.indiscrete-loop-blowup-completely-regular» (X := (sp51)))
 private theorem fact2744 : NormalSpace (sp24) :=
-  propLogic46 _ _ _ fact523 fact545 («conditional_rule.indiscrete-loop-blowup-normal» (X := (sp51)))
+  propLogic45 _ _ _ fact523 fact545 («conditional_rule.indiscrete-loop-blowup-normal» (X := (sp51)))
 private theorem fact2745 : ¬(CompletelyNormalSpace (sp51)) :=
   propLogic13 _ _ fact1257 («conditional_rule.open-extension-completely-normal» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact2746 : ¬(CompletelyNormalSpace (sp24)) :=
-  propLogic45 _ _ _ fact523 fact2745 («conditional_rule.indiscrete-loop-blowup-completely-normal» (X := (sp51)))
+  propLogic44 _ _ _ fact523 fact2745 («conditional_rule.indiscrete-loop-blowup-completely-normal» (X := (sp51)))
 private theorem fact2747 : ¬(PerfectlyNormalSpace (sp51)) :=
   have _h5754 : Nonempty TopologyByExample.ConeLexicographicSquare := condition396
   propLogic22 _ («conditional_rule.open-extension-not-perfectly-normal» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact2748 : ¬(PerfectlyNormalSpace (sp24)) :=
-  propLogic47 _ _ _ fact523 fact2747 («conditional_rule.indiscrete-loop-blowup-perfectly-normal» (X := (sp51)))
+  propLogic46 _ _ _ fact523 fact2747 («conditional_rule.indiscrete-loop-blowup-perfectly-normal» (X := (sp51)))
 private theorem fact2749 : PreconnectedSpace (sp24) :=
-  propLogic44 _ _ _ fact523 fact550 («conditional_rule.indiscrete-loop-blowup-connected» (X := (sp51)))
+  propLogic43 _ _ _ fact523 fact550 («conditional_rule.indiscrete-loop-blowup-connected» (X := (sp51)))
 private theorem fact2750 : TopologyByExample.PathPreconnectedSpace (sp24) :=
-  propLogic46 _ _ _ fact523 fact553 («conditional_rule.indiscrete-loop-blowup-path-connected» (X := (sp51)))
+  propLogic45 _ _ _ fact523 fact553 («conditional_rule.indiscrete-loop-blowup-path-connected» (X := (sp51)))
 private theorem fact2751 : TopologyByExample.ArcConnectedSpace (sp24) :=
-  propLogic44 _ _ _ fact523 fact557 («conditional_rule.indiscrete-loop-blowup-arc-connected» (X := (sp51)))
+  propLogic43 _ _ _ fact523 fact557 («conditional_rule.indiscrete-loop-blowup-arc-connected» (X := (sp51)))
 private theorem fact2752 : LocallyConnectedSpace (sp24) :=
-  propLogic46 _ _ _ fact523 fact560 («conditional_rule.indiscrete-loop-blowup-locally-connected» (X := (sp51)))
+  propLogic45 _ _ _ fact523 fact560 («conditional_rule.indiscrete-loop-blowup-locally-connected» (X := (sp51)))
 private theorem fact2753 : ¬(LocallyPathConnectedSpace (sp51)) :=
   propLogic13 _ _ fact444 («conditional_rule.open-extension-locally-path-connected» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact2754 : ¬(LocallyPathConnectedSpace (sp24)) :=
-  propLogic47 _ _ _ fact523 fact2753 («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (sp51)))
+  propLogic46 _ _ _ fact523 fact2753 («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (sp51)))
 private theorem fact2755 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp24)) :=
-  propLogic48 _ _ fact523 («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (sp51)))
+  propLogic47 _ _ fact523 («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (sp51)))
 private theorem fact2756 : ¬(TopologyByExample.BiconnectedSpace (sp24)) :=
   propLogic24 _ _ fact523 («conditional_rule.indiscrete-loop-blowup-not-biconnected» (X := (sp51)))
 private theorem fact2757 : ¬(TopologyByExample.HasDispersionPoint (sp24)) :=
   propLogic1 _ _ fact2756 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp24)))
 private theorem fact2758 : ¬(TopologyByExample.StronglyConnectedSpace (sp24)) :=
-  propLogic48 _ _ fact523 («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := (sp51)))
+  propLogic47 _ _ fact523 («conditional_rule.indiscrete-loop-blowup-not-strongly-connected» (X := (sp51)))
 private theorem fact2759 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp24)) :=
-  propLogic48 _ _ fact523 («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := (sp51)))
+  propLogic47 _ _ fact523 («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := (sp51)))
 private theorem fact2760 : ¬(TotallyDisconnectedSpace (sp24)) :=
   propLogic0 _ _ fact2759 (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (sp24)))
 private theorem fact2761 : ¬(TotallySeparatedSpace (sp24)) :=
   propLogic1 _ _ fact2740 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (sp24)))
 private theorem fact2762 : ¬(ZeroDimensionalSpace (sp24)) :=
-  propLogic48 _ _ fact523 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (sp51)))
+  propLogic47 _ _ fact523 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (sp51)))
 private theorem fact2763 : ¬(TopologyByExample.ScatteredSpace (sp24)) :=
   propLogic0 _ _ fact2735 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (sp24)))
 private theorem fact2764 : ¬(DiscreteTopology (sp24)) :=
@@ -6347,15 +6349,15 @@ private theorem fact2767 : TopologyByExample.CountablyParacompactSpace (sp51) :=
 private theorem fact2768 : TopologyByExample.CountablyMetacompactSpace (sp51) :=
   propLogic3 _ _ fact2767 (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (sp51)))
 private theorem fact2769 : TopologyByExample.CountablyMetacompactSpace (sp24) :=
-  propLogic44 _ _ _ fact523 fact2768 («conditional_rule.indiscrete-loop-blowup-countably-metacompact» (X := (sp51)))
+  propLogic43 _ _ _ fact523 fact2768 («conditional_rule.indiscrete-loop-blowup-countably-metacompact» (X := (sp51)))
 private theorem fact2770 : CompactSpace (sp51) :=
   propLogic25 _ («conditional_rule.open-extension-compact» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact2771 : CompactSpace (sp24) :=
-  propLogic44 _ _ _ fact523 fact2770 («conditional_rule.indiscrete-loop-blowup-compact» (X := (sp51)))
+  propLogic43 _ _ _ fact523 fact2770 («conditional_rule.indiscrete-loop-blowup-compact» (X := (sp51)))
 private theorem fact2772 : ParacompactSpace (sp51) :=
   propLogic25 _ («conditional_rule.open-extension-paracompact» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact2773 : ParacompactSpace (sp24) :=
-  propLogic46 _ _ _ fact523 fact2772 («conditional_rule.indiscrete-loop-blowup-paracompact» (X := (sp51)))
+  propLogic45 _ _ _ fact523 fact2772 («conditional_rule.indiscrete-loop-blowup-paracompact» (X := (sp51)))
 private theorem fact2774 : CompactSpace (sp40) :=
   propLogic61 _ _ _ fact397 fact422 («conditional_rule.indiscrete-loop-blowup-compact» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact2775 : ParacompactSpace (sp40) :=
@@ -6364,11 +6366,11 @@ private theorem fact2776 : ¬(∀ S : Set (Set TopologyByExample.ConeLexicograph
 private theorem fact2777 : ¬(PreirreducibleSpace TopologyByExample.ConeLexicographicSquare) :=
   propLogic1 _ _ fact2776 (fun _ ↦ «conditional_rule.hyperconnected-implies-countable-chain-condition» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact2778 : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.ConeLexicographicSquare) :=
-  propLogic54 _ _ _ _ fact395 fact441 fact2777 (fun _ _ _ ↦ «conditional_rule.t1-locally-connected-biconnected-implies-hyperconnected» (X := (TopologyByExample.ConeLexicographicSquare)))
+  propLogic53 _ _ _ _ fact395 fact441 fact2777 (fun _ _ _ ↦ «conditional_rule.t1-locally-connected-biconnected-implies-hyperconnected» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact2779 : ¬(IndiscreteTopology TopologyByExample.ConeLexicographicSquare) :=
   propLogic0 _ _ fact444 (fun _ ↦ «conditional_rule.indiscrete-implies-locally-path-connected» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact2780 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.ConeLexicographicSquare) :=
-  propLogic49 _ _ _ fact479 fact2779 (fun _ _ ↦ «conditional_rule.strongly-connected-completely-regular-implies-indiscrete» (X := (TopologyByExample.ConeLexicographicSquare)))
+  propLogic48 _ _ _ fact479 fact2779 (fun _ _ ↦ «conditional_rule.strongly-connected-completely-regular-implies-indiscrete» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact2781 : ¬(T0Space (sp29)) :=
   propLogic97 _ _ _ Shared02.fact395 («conditional_rule.sum-t0» (X := (TopologyByExample.ContinuumCube)) (Y := (sp57)))
 private theorem fact2782 : ¬(T1Space (sp29)) :=
@@ -6427,7 +6429,7 @@ private theorem fact2803 : ¬(TotallySeparatedSpace (sp29)) :=
 private theorem fact2804 : ¬(ZeroDimensionalSpace (sp29)) :=
   propLogic100 _ _ _ Shared00.fact271 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.ContinuumCube)) (Y := (sp57)))
 private theorem fact2805 : ¬(TopologyByExample.ScatteredSpace (sp29)) :=
-  propLogic100 _ _ _ Shared01.fact654 («conditional_rule.sum-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (sp57)))
+  propLogic100 _ _ _ Shared01.fact653 («conditional_rule.sum-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (sp57)))
 private theorem fact2806 : ¬(DiscreteTopology (sp29)) :=
   propLogic100 _ _ _ Shared00.fact251 («conditional_rule.sum-discrete» (X := (TopologyByExample.ContinuumCube)) (Y := (sp57)))
 private theorem fact2807 : ¬(TopologicalSpace.MetrizableSpace (sp29)) :=
@@ -6535,7 +6537,7 @@ private theorem fact2846 : ¬(TopologyByExample.BiconnectedSpace (sp35)) :=
 private theorem fact2847 : BaireSpace TopologyByExample.ContinuumCube :=
   propLogic5 _ _ _ Shared00.fact246 Shared00.fact266 (fun _ _ ↦ «conditional_rule.countably-compact-regular-implies-baire» (X := (TopologyByExample.ContinuumCube)))
 private theorem fact2848 : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.ContinuumCube) :=
-  propLogic40 _ _ _ _ Shared00.fact245 Shared02.fact382 fact2322 (fun _ _ _ ↦ «conditional_rule.connected-t1-has-isolated-point-implies-subsingleton» (X := (TopologyByExample.ContinuumCube)))
+  propLogic54 _ _ _ _ Shared00.fact245 Shared02.fact382 fact2322 (fun _ _ _ ↦ «conditional_rule.connected-t1-has-isolated-point-implies-subsingleton» (X := (TopologyByExample.ContinuumCube)))
 private theorem fact2849 : ¬(TopologyByExample.HasCountableDispersionSet (sp71)) :=
   have _h5979 : Nonempty TopologyByExample.ContinuumCube := condition1493
   have _h5980 : Nonempty (WithTopology Bool ⊤) := condition722
@@ -6557,7 +6559,7 @@ private theorem fact2855 : ¬(TotallySeparatedSpace (sp35)) :=
 private theorem fact2856 : ¬(ZeroDimensionalSpace (sp35)) :=
   propLogic159 _ _ _ Shared00.fact271 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.ContinuumCube)) (Y := (sp71)))
 private theorem fact2857 : ¬(TopologyByExample.ScatteredSpace (sp35)) :=
-  propLogic159 _ _ _ Shared01.fact654 («conditional_rule.sum-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (sp71)))
+  propLogic159 _ _ _ Shared01.fact653 («conditional_rule.sum-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (sp71)))
 private theorem fact2858 : ¬(DiscreteTopology (sp35)) :=
   propLogic159 _ _ _ Shared00.fact251 («conditional_rule.sum-discrete» (X := (TopologyByExample.ContinuumCube)) (Y := (sp71)))
 private theorem fact2859 : ¬(TopologicalSpace.MetrizableSpace (sp35)) :=
@@ -6629,7 +6631,7 @@ private theorem fact2888 : ¬(TotallySeparatedSpace (sp62)) :=
 private theorem fact2889 : ¬(ZeroDimensionalSpace (sp62)) :=
   propLogic179 _ _ Shared00.fact271 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.ContinuumCube)))
 private theorem fact2890 : ¬(TopologyByExample.ScatteredSpace (sp62)) :=
-  propLogic179 _ _ Shared01.fact654 («conditional_rule.sum-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.ContinuumCube)))
+  propLogic179 _ _ Shared01.fact653 («conditional_rule.sum-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.ContinuumCube)))
 private theorem fact2891 : ¬(DiscreteTopology (sp62)) :=
   propLogic179 _ _ Shared00.fact251 («conditional_rule.sum-discrete» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.ContinuumCube)))
 private theorem fact2892 : ¬(TopologicalSpace.MetrizableSpace (sp62)) :=
@@ -6690,7 +6692,7 @@ private theorem fact2918 : ¬(TotallySeparatedSpace (sp10)) :=
 private theorem fact2919 : ¬(ZeroDimensionalSpace (sp10)) :=
   propLogic73 _ _ _ _ _ Shared02.fact384 Shared00.fact782 Shared00.fact271 («conditional_rule.wedge-zero-dimensional» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.OpenExtension (ℝ × WithTopology Bool ⊤))))
 private theorem fact2920 : ¬(TopologyByExample.ScatteredSpace (sp10)) :=
-  propLogic73 _ _ _ _ _ Shared02.fact384 Shared00.fact782 Shared01.fact654 («conditional_rule.wedge-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.OpenExtension (ℝ × WithTopology Bool ⊤))))
+  propLogic73 _ _ _ _ _ Shared02.fact384 Shared00.fact782 Shared01.fact653 («conditional_rule.wedge-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.OpenExtension (ℝ × WithTopology Bool ⊤))))
 private theorem fact2921 : ¬(DiscreteTopology (sp10)) :=
   propLogic114 _ _ _ _ _ Shared02.fact384 Shared00.fact782 Shared00.fact251 («conditional_rule.wedge-discrete» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.OpenExtension (ℝ × WithTopology Bool ⊤))))
 private theorem fact2922 : ¬(TopologicalSpace.MetrizableSpace (sp10)) :=
@@ -6753,7 +6755,7 @@ private theorem fact2949 : ¬(TotallySeparatedSpace (sp7)) :=
 private theorem fact2950 : ¬(ZeroDimensionalSpace (sp7)) :=
   propLogic73 _ _ _ _ _ Shared02.fact384 Shared01.fact639 Shared00.fact271 («conditional_rule.wedge-zero-dimensional» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.ContinuumCube))))
 private theorem fact2951 : ¬(TopologyByExample.ScatteredSpace (sp7)) :=
-  propLogic73 _ _ _ _ _ Shared02.fact384 Shared01.fact639 Shared01.fact654 («conditional_rule.wedge-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.ContinuumCube))))
+  propLogic73 _ _ _ _ _ Shared02.fact384 Shared01.fact639 Shared01.fact653 («conditional_rule.wedge-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.ContinuumCube))))
 private theorem fact2952 : ¬(DiscreteTopology (sp7)) :=
   propLogic114 _ _ _ _ _ Shared02.fact384 Shared01.fact639 Shared00.fact251 («conditional_rule.wedge-discrete» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.ContinuumCube))))
 private theorem fact2953 : ¬(TopologicalSpace.MetrizableSpace (sp7)) :=
@@ -6805,7 +6807,7 @@ private theorem fact2969 : ¬(ZeroDimensionalSpace (sp71)) :=
 private theorem fact2970 : ¬(TopologyByExample.ScatteredSpace (sp71)) :=
   have _h6243 : Nonempty TopologyByExample.ContinuumCube := condition1493
   have _h6244 : Nonempty (WithTopology Bool ⊤) := condition722
-  propLogic100 _ _ _ Shared01.fact654 («conditional_rule.product-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (WithTopology Bool ⊤)))
+  propLogic100 _ _ _ Shared01.fact653 («conditional_rule.product-scattered» (X := (TopologyByExample.ContinuumCube)) (Y := (WithTopology Bool ⊤)))
 private theorem fact2971 : ¬(DiscreteTopology (sp71)) :=
   have _h6247 : Nonempty (WithTopology Bool ⊤) := condition722
   propLogic28 _ _ Shared00.fact251 («conditional_rule.product-discrete-first-factor» (X := (TopologyByExample.ContinuumCube)) (Y := (WithTopology Bool ⊤)))
@@ -7931,11 +7933,11 @@ theorem existsRow1304 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow
 -- 111111110011111100000000000111: continuum-cube
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1305 : (T0Space TopologyByExample.ContinuumCube) ∧ (T1Space TopologyByExample.ContinuumCube) ∧ (T2Space TopologyByExample.ContinuumCube) ∧ (T25Space TopologyByExample.ContinuumCube) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.ContinuumCube) ∧ (RegularSpace TopologyByExample.ContinuumCube) ∧ (CompletelyRegularSpace TopologyByExample.ContinuumCube) ∧ (NormalSpace TopologyByExample.ContinuumCube) ∧ (¬(CompletelyNormalSpace TopologyByExample.ContinuumCube)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.ContinuumCube)) ∧ (PreconnectedSpace TopologyByExample.ContinuumCube) ∧ (TopologyByExample.PathPreconnectedSpace TopologyByExample.ContinuumCube) ∧ (TopologyByExample.ArcConnectedSpace TopologyByExample.ContinuumCube) ∧ (LocallyConnectedSpace TopologyByExample.ContinuumCube) ∧ (LocallyPathConnectedSpace TopologyByExample.ContinuumCube) ∧ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.ContinuumCube) ∧ (¬(TopologyByExample.BiconnectedSpace TopologyByExample.ContinuumCube)) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.ContinuumCube)) ∧ (¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.ContinuumCube)) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ContinuumCube)) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.ContinuumCube)) ∧ (¬(TotallySeparatedSpace TopologyByExample.ContinuumCube)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.ContinuumCube)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.ContinuumCube)) ∧ (¬(DiscreteTopology TopologyByExample.ContinuumCube)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.ContinuumCube)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ContinuumCube)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.ContinuumCube) ∧ (CompactSpace TopologyByExample.ContinuumCube) ∧ (ParacompactSpace TopologyByExample.ContinuumCube) := ⟨Shared01.fact657, Shared02.fact382, Shared02.fact381, Shared00.fact270, Shared00.fact254, Shared00.fact266, Shared00.fact243, Shared00.fact260, Shared02.fact387, Shared00.fact238, Shared00.fact245, Shared00.fact244, Shared02.fact385, Shared02.fact392, Shared02.fact391, Shared02.fact390, fact2974, Shared00.fact263, Shared00.fact262, Shared00.fact268, Shared00.fact267, Shared00.fact269, Shared00.fact271, Shared01.fact654, Shared00.fact251, Shared00.fact239, Shared00.fact240, Shared00.fact248, Shared01.fact651, Shared00.fact264⟩
+theorem witness1305 : (T0Space TopologyByExample.ContinuumCube) ∧ (T1Space TopologyByExample.ContinuumCube) ∧ (T2Space TopologyByExample.ContinuumCube) ∧ (T25Space TopologyByExample.ContinuumCube) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.ContinuumCube) ∧ (RegularSpace TopologyByExample.ContinuumCube) ∧ (CompletelyRegularSpace TopologyByExample.ContinuumCube) ∧ (NormalSpace TopologyByExample.ContinuumCube) ∧ (¬(CompletelyNormalSpace TopologyByExample.ContinuumCube)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.ContinuumCube)) ∧ (PreconnectedSpace TopologyByExample.ContinuumCube) ∧ (TopologyByExample.PathPreconnectedSpace TopologyByExample.ContinuumCube) ∧ (TopologyByExample.ArcConnectedSpace TopologyByExample.ContinuumCube) ∧ (LocallyConnectedSpace TopologyByExample.ContinuumCube) ∧ (LocallyPathConnectedSpace TopologyByExample.ContinuumCube) ∧ (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.ContinuumCube) ∧ (¬(TopologyByExample.BiconnectedSpace TopologyByExample.ContinuumCube)) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.ContinuumCube)) ∧ (¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.ContinuumCube)) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ContinuumCube)) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.ContinuumCube)) ∧ (¬(TotallySeparatedSpace TopologyByExample.ContinuumCube)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.ContinuumCube)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.ContinuumCube)) ∧ (¬(DiscreteTopology TopologyByExample.ContinuumCube)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.ContinuumCube)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ContinuumCube)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.ContinuumCube) ∧ (CompactSpace TopologyByExample.ContinuumCube) ∧ (ParacompactSpace TopologyByExample.ContinuumCube) := ⟨Shared01.fact657, Shared02.fact382, Shared02.fact381, Shared00.fact270, Shared00.fact254, Shared00.fact266, Shared00.fact243, Shared00.fact260, Shared02.fact387, Shared00.fact238, Shared00.fact245, Shared00.fact244, Shared02.fact385, Shared02.fact392, Shared02.fact391, Shared02.fact390, fact2974, Shared00.fact263, Shared00.fact262, Shared00.fact268, Shared00.fact267, Shared00.fact269, Shared00.fact271, Shared01.fact653, Shared00.fact251, Shared00.fact239, Shared00.fact240, Shared00.fact248, Shared01.fact651, Shared00.fact264⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1305 : Core.studyRow (TopologyByExample.ContinuumCube) = (fun i ↦ (939588863 : Nat).testBit i.val) :=
-  Core.mk_realises 939588863 (dec_true Shared01.fact657) (dec_true Shared02.fact382) (dec_true Shared02.fact381) (dec_true Shared00.fact270) (dec_true Shared00.fact254) (dec_true Shared00.fact266) (dec_true Shared00.fact243) (dec_true Shared00.fact260) (dec_false Shared02.fact387) (dec_false Shared00.fact238) (dec_true Shared00.fact245) (dec_true Shared00.fact244) (dec_true Shared02.fact385) (dec_true Shared02.fact392) (dec_true Shared02.fact391) (dec_true Shared02.fact390) (dec_false fact2974) (dec_false Shared00.fact263) (dec_false Shared00.fact262) (dec_false Shared00.fact268) (dec_false Shared00.fact267) (dec_false Shared00.fact269) (dec_false Shared00.fact271) (dec_false Shared01.fact654) (dec_false Shared00.fact251) (dec_false Shared00.fact239) (dec_false Shared00.fact240) (dec_true Shared00.fact248) (dec_true Shared01.fact651) (dec_true Shared00.fact264)
+  Core.mk_realises 939588863 (dec_true Shared01.fact657) (dec_true Shared02.fact382) (dec_true Shared02.fact381) (dec_true Shared00.fact270) (dec_true Shared00.fact254) (dec_true Shared00.fact266) (dec_true Shared00.fact243) (dec_true Shared00.fact260) (dec_false Shared02.fact387) (dec_false Shared00.fact238) (dec_true Shared00.fact245) (dec_true Shared00.fact244) (dec_true Shared02.fact385) (dec_true Shared02.fact392) (dec_true Shared02.fact391) (dec_true Shared02.fact390) (dec_false fact2974) (dec_false Shared00.fact263) (dec_false Shared00.fact262) (dec_false Shared00.fact268) (dec_false Shared00.fact267) (dec_false Shared00.fact269) (dec_false Shared00.fact271) (dec_false Shared01.fact653) (dec_false Shared00.fact251) (dec_false Shared00.fact239) (dec_false Shared00.fact240) (dec_true Shared00.fact248) (dec_true Shared01.fact651) (dec_true Shared00.fact264)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1305 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (939588863 : Nat).testBit i.val) :=

@@ -13,8 +13,11 @@ public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
@@ -54,7 +57,9 @@ public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.ParacompactCantorChains
+public import TopologyByExample.Spaces.RationalIntervalsUpperSetSpace
 public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RudinPart01
@@ -63,6 +68,8 @@ public import TopologyByExample.Spaces.RudinPart03
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.SimpleProducts
+public import TopologyByExample.Spaces.SorgenfreyLine
+public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SplitOriginHewittBernsteinTPD
 public import TopologyByExample.Spaces.StationaryGraphQuotients
@@ -107,6 +114,8 @@ public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
+public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -119,12 +128,22 @@ public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KappaDowker.Basic
+public import TopologyByExample.Theorems.KappaDowker.Cardinals
+public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.Morita.Balogh.Basic
+public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
+public import TopologyByExample.Theorems.Morita.Balogh.Setup
+public import TopologyByExample.Theorems.Morita.BingH
+public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
+public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.PSpaces
@@ -154,6 +173,7 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
@@ -506,6 +526,14 @@ noncomputable example := @TopologyByExample.CountableComplementExtension.isMeagr
 assert_standard_axioms TopologyByExample.CountableComplementExtension.isMeagre_iff
 -- Condition nonempty of countable-complement-extension
 example : Nonempty TopologyByExample.CountableComplementExtension :=
+    inferInstance
+-- countable-power-sorgenfrey-line
+noncomputable example : TopologicalSpace (ℕ → TopologyByExample.SorgenfreyLine) := inferInstance
+-- countable-power-sorgenfrey-line: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace (ℕ → TopologyByExample.SorgenfreyLine)) :=
+    TopologyByExample.OpenProblemSpaceProperties.countablePower_sorgenfreyLine_not_countablyParacompact
+-- Condition nonempty of countable-power-sorgenfrey-line
+example : Nonempty (ℕ → TopologyByExample.SorgenfreyLine) :=
     inferInstance
 -- deleted-tychonoff-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.DeletedTychonoffCorkscrew.Space := inferInstance
@@ -1244,6 +1272,20 @@ example : T0Space TopologyByExample.PowerNatScottSpace :=
 -- Condition nonempty of power-nat-scott
 example : Nonempty TopologyByExample.PowerNatScottSpace :=
     inferInstance
+-- rational-intervals-upper-set-space
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.RationalIntervalsUpperSetSpace.Interval := inferInstance
+-- rational-intervals-upper-set-space: compact-open-homeo-group = true
+example : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.RationalIntervalsUpperSetSpace.Interval :=
+    TopologyByExample.Spaces.RationalIntervalsUpperSetSpace.compact_open
+-- rational-intervals-upper-set-space: homogeneous = true
+example : TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.RationalIntervalsUpperSetSpace.Interval :=
+    TopologyByExample.Spaces.RationalIntervalsUpperSetSpace.homogeneous
+-- rational-intervals-upper-set-space: t0 = true
+example : T0Space TopologyByExample.Spaces.RationalIntervalsUpperSetSpace.Interval :=
+    TopologyByExample.Spaces.RationalIntervalsUpperSetSpace.t0Space
+-- rational-intervals-upper-set-space: t1 = false
+example : ¬(T1Space TopologyByExample.Spaces.RationalIntervalsUpperSetSpace.Interval) :=
+    TopologyByExample.Spaces.RationalIntervalsUpperSetSpace.nonT1
 -- reciprocal-sequence-and-interval
 noncomputable example : TopologicalSpace (ℕ ⊕ unitInterval) := inferInstance
 -- reciprocal-sequence-and-interval: linearly-orderable = true

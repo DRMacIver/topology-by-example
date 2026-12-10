@@ -13,8 +13,11 @@ public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.BernsteinConnectedSet
@@ -64,6 +67,8 @@ public import TopologyByExample.Spaces.OpenLongRaySigmaBasis
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatCantorIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
+public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
@@ -77,6 +82,7 @@ public import TopologyByExample.Spaces.RudinPart03
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SimpleProducts
+public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasCorkscrew
 public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
@@ -119,6 +125,8 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
+public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -127,21 +135,32 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteCardinality
 public import TopologyByExample.Theorems.IndiscreteFactorArcs
 public import TopologyByExample.Theorems.IntervalGaps
 public import TopologyByExample.Theorems.IrrationalSlopeBiconnected
+public import TopologyByExample.Theorems.KappaDowker.Basic
+public import TopologyByExample.Theorems.KappaDowker.Cardinals
+public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.Morita.Balogh.Basic
+public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
+public import TopologyByExample.Theorems.Morita.Balogh.Setup
+public import TopologyByExample.Theorems.Morita.BingH
+public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
+public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenLongRayMetacompact
 public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalRayArcs
 public import TopologyByExample.Theorems.PSpaces
@@ -169,6 +188,7 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.SplittingNumber
 public import TopologyByExample.Theorems.SquareConeArcs
 public import TopologyByExample.Theorems.StationaryGraphTail
@@ -505,6 +525,23 @@ example : Nonempty TopologyByExample.CofiniteRealChain :=
 -- Condition nontrivial of cofinite-real-chain
 example : Nontrivial TopologyByExample.CofiniteRealChain :=
     inferInstance
+-- complete-q-branching-tree
+noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.CompleteQBranchingTree := inferInstance
+-- complete-q-branching-tree: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.OpenProblemFrontierSpaces.CompleteQBranchingTree :=
+    inferInstance
+-- complete-q-branching-tree: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.OpenProblemFrontierSpaces.CompleteQBranchingTree :=
+    TopologyByExample.OpenProblemFrontierSpaces.completeQBranchingTree_fpp
+-- complete-q-branching-tree: nowhere-locally-compact = true
+example : TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.OpenProblemFrontierSpaces.CompleteQBranchingTree :=
+    TopologyByExample.OpenProblemFrontierSpaces.completeQBranchingTree_nowhereLocallyCompact
+-- complete-q-branching-tree: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.OpenProblemFrontierSpaces.CompleteQBranchingTree :=
+    inferInstance
+-- complete-q-branching-tree: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.OpenProblemFrontierSpaces.CompleteQBranchingTree) :=
+    TopologyByExample.OpenProblemFrontierSpaces.completeQBranchingTree_not_sigmaCompact
 -- cone-lexicographic-square
 noncomputable example : TopologicalSpace TopologyByExample.ConeLexicographicSquare := inferInstance
 -- cone-lexicographic-square: arc-connected = true
@@ -603,6 +640,14 @@ example : Nonempty TopologyByExample.CorkscrewDispersionTreeUnit :=
     inferInstance
 -- Condition nontrivial of corkscrew-dispersion-tree
 example : Nontrivial TopologyByExample.CorkscrewDispersionTreeUnit :=
+    inferInstance
+-- countable-power-pseudo-arc
+noncomputable example : TopologicalSpace (ℕ → TopologyByExample.PseudoArcConstruction.Space) := inferInstance
+-- countable-power-pseudo-arc: weakly-infinite-dimensional = false
+example : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace (ℕ → TopologyByExample.PseudoArcConstruction.Space)) :=
+    TopologyByExample.OpenProblemSpaceProperties.countablePower_pseudoArc_not_weaklyInfiniteDimensional
+-- Condition nonempty of countable-power-pseudo-arc
+example : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) :=
     inferInstance
 -- double-pointed-reals
 noncomputable example : TopologicalSpace (ℝ × WithTopology Bool ⊤) := inferInstance
@@ -1235,6 +1280,9 @@ example : Nontrivial TopologyByExample.OmegaOneTailCircle :=
     TopologyByExample.OmegaOneTailCircle.nontrivial
 -- open-long-ray
 noncomputable example : TopologicalSpace TopologyByExample.OpenLongRay := inferInstance
+-- open-long-ray: bihomogeneous = false
+example : ¬(TopologyByExample.BihomogeneousSpace TopologyByExample.OpenLongRay) :=
+    TopologyByExample.OpenProblemSpaceProperties.openLongRay_not_bihomogeneous
 -- open-long-ray: cardinality-c = true
 example : Cardinal.mk TopologyByExample.OpenLongRay = Cardinal.continuum :=
     TopologyByExample.LongSpaceCardinalities.openLongRay
@@ -1256,6 +1304,12 @@ example : FirstCountableTopology TopologyByExample.OpenLongRay :=
 -- open-long-ray: fully-t4 = false
 example : ¬(TopologyByExample.FullyT4Space TopologyByExample.OpenLongRay) :=
     TopologyByExample.OpenLongRay.not_fullyT4Space
+-- open-long-ray: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OpenLongRay :=
+    TopologyByExample.OpenProblemSpaceProperties.openLongRay_hfpp
+-- open-long-ray: homogeneous = true
+example : TopologyByExample.HomogeneousSpace TopologyByExample.OpenLongRay :=
+    TopologyByExample.OpenProblemSpaceProperties.openLongRay_homogeneous
 -- open-long-ray: linearly-orderable = true
 example : ∃ o : LinearOrder TopologyByExample.OpenLongRay, @OrderTopology TopologyByExample.OpenLongRay _ o.toPreorder :=
     TopologyByExample.OpenLongRay.exists_linearOrder_orderTopology

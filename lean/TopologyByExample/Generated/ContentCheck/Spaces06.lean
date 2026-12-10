@@ -12,8 +12,11 @@ public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.CofiniteNat
@@ -60,6 +63,7 @@ public import TopologyByExample.Spaces.OpcHewittCondensations
 public import TopologyByExample.Spaces.OpcSequentialFan
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatTychonoffPlank
+public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.RSWPol
 public import TopologyByExample.Spaces.RationalErdosDimension
 public import TopologyByExample.Spaces.RationalSequence
@@ -74,6 +78,7 @@ public import TopologyByExample.Spaces.TodorcevicStrongSResults
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Spaces.WheelWithoutHub
+public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
@@ -110,6 +115,8 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
+public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
@@ -123,11 +130,20 @@ public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KappaDowker.Basic
+public import TopologyByExample.Theorems.KappaDowker.Cardinals
+public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.Morita.Balogh.Basic
+public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
+public import TopologyByExample.Theorems.Morita.Balogh.Setup
+public import TopologyByExample.Theorems.Morita.BingH
+public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
+public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OrdinalCardinalities
@@ -156,6 +172,7 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
@@ -748,6 +765,23 @@ assert_standard_axioms TopologyByExample.OrdinalCardinalities.deletedDieudonne
 -- Condition nonempty of deleted-dieudonne-plank
 example : Nonempty TopologyByExample.DeletedDieudonnePlank :=
     inferInstance
+-- deleted-rational-bernstein-niemytzki-corkscrew
+noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew := inferInstance
+-- deleted-rational-bernstein-niemytzki-corkscrew: completely-regular = false
+example : ¬(CompletelyRegularSpace TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew) :=
+    TopologyByExample.OpenProblemFrontierSpaces.deletedRatNiemytzkiCorkscrew_not_completelyRegular
+-- deleted-rational-bernstein-niemytzki-corkscrew: first-countable = true
+example : FirstCountableTopology TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew :=
+    TopologyByExample.OpenProblemFrontierSpaces.deletedRatNiemytzkiCorkscrew_firstCountable
+-- deleted-rational-bernstein-niemytzki-corkscrew: regular = true
+example : RegularSpace TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew :=
+    inferInstance
+-- deleted-rational-bernstein-niemytzki-corkscrew: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew :=
+    inferInstance
+-- deleted-rational-bernstein-niemytzki-corkscrew: t2 = true
+example : T2Space TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew :=
+    inferInstance
 -- disjoint-cubes
 noncomputable example : TopologicalSpace TopologyByExample.DisjointCubes := inferInstance
 -- disjoint-cubes: compact = false
@@ -1326,6 +1360,11 @@ assert_standard_axioms TopologyByExample.OpcSequentialFan.nonempty_homeomorph_on
 -- Condition nonempty of opc-sequential-fan
 example : Nonempty (OnePoint TopologyByExample.SequentialFan) :=
     inferInstance
+-- opc-wilansky-ultrafilter-space
+noncomputable example : TopologicalSpace (OnePoint TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space) := inferInstance
+-- opc-wilansky-ultrafilter-space: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace (OnePoint TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space)) :=
+    TopologyByExample.Spaces.WilanskyUltrafilterSpace.not_uniqueSequentialLimits_onePoint
 -- open-nat-tychonoff-plank
 noncomputable example : TopologicalSpace TopologyByExample.OpenNatTychonoffPlank := inferInstance
 -- open-nat-tychonoff-plank: biconnected = false

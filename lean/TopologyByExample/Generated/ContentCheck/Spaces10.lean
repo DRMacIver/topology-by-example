@@ -14,8 +14,11 @@ public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
@@ -58,9 +61,11 @@ public import TopologyByExample.Spaces.NestedAngles
 public import TopologyByExample.Spaces.NestedRectangles
 public import TopologyByExample.Spaces.NonUrysohn
 public import TopologyByExample.Spaces.NonUrysohnMinimal
+public import TopologyByExample.Spaces.NovakCofiniteExtension
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenNatSierpinskiCircle
+public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RadialPlane
@@ -113,6 +118,8 @@ public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
+public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
@@ -129,10 +136,19 @@ public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KappaDowker.Basic
+public import TopologyByExample.Theorems.KappaDowker.Cardinals
+public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.Morita.Balogh.Basic
+public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
+public import TopologyByExample.Theorems.Morita.Balogh.Setup
+public import TopologyByExample.Theorems.Morita.BingH
+public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
+public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OrdinalCardinalities
@@ -167,6 +183,7 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.SplittingNumber
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
@@ -549,6 +566,23 @@ example : Nonempty TopologyByExample.S1ClusterCUrysohnNonRegNonCM :=
 -- Condition nontrivial of corkscrew-dispersion-tree-irregular-lattice-rudin
 example : Nontrivial TopologyByExample.S1ClusterCUrysohnNonRegNonCM :=
     TopologyByExample.S1ClusterCUrysohnNonRegNonCM.nontrivial
+-- countable-cofinality-ordinals-omega1-omega
+noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.CountableCofinalityOrdinalsSpace := inferInstance
+-- countable-cofinality-ordinals-omega1-omega: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.OpenProblemFrontierSpaces.CountableCofinalityOrdinalsSpace :=
+    inferInstance
+-- countable-cofinality-ordinals-omega1-omega: sequentially-compact = true
+example : SeqCompactSpace TopologyByExample.OpenProblemFrontierSpaces.CountableCofinalityOrdinalsSpace :=
+    inferInstance
+-- countable-cofinality-ordinals-omega1-omega: t2 = true
+example : T2Space TopologyByExample.OpenProblemFrontierSpaces.CountableCofinalityOrdinalsSpace :=
+    inferInstance
+-- countable-cofinality-ordinals-omega1-omega: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.OpenProblemFrontierSpaces.CountableCofinalityOrdinalsSpace) :=
+    TopologyByExample.OpenProblemFrontierSpaces.countableCofinalityOrdinals_not_wlc
+-- Condition nonempty of countable-cofinality-ordinals-omega1-omega
+example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.CountableCofinalityOrdinalsSpace :=
+    inferInstance
 -- countable-limit-ordinal
 noncomputable example : TopologicalSpace (Set.Iio ((Ordinal.omega0 * 2 : Ordinal.{0}))) := inferInstance
 -- member countable-limit-ordinal of countable-ordinal-spaces: hypothesis countable, above-omega, limit; witness α := (Ordinal.omega0 * 2 : Ordinal.{0})
@@ -1288,6 +1322,11 @@ assert_standard_axioms TopologyByExample.NonUrysohn.minimal_hausdorff
 -- Condition nonempty of non-urysohn-space
 example : Nonempty TopologyByExample.NonUrysohn :=
     ⟨TopologyByExample.NonUrysohn.pole false⟩
+-- novak-cofinite-extension-square
+noncomputable example : TopologicalSpace (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space) := inferInstance
+-- novak-cofinite-extension-square: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space)) :=
+    TopologyByExample.Spaces.NovakCofiniteExtension.not_countablyMetacompactSpace_square
 -- omega-one-tail-long-circle
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailLongCircle := inferInstance
 -- omega-one-tail-long-circle: arc-connected = true
@@ -1591,6 +1630,17 @@ assert_standard_axioms TopologyByExample.RefinedErdosInfinity.exists_deletedSet
 -- Condition nonempty of refined-erdos-infinity
 example : Nonempty TopologyByExample.RefinedErdosInfinity :=
     inferInstance
+-- seq-compact-non-urysohn-hausdorff
+noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff := inferInstance
+-- seq-compact-non-urysohn-hausdorff: sequentially-compact = true
+example : SeqCompactSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff :=
+    inferInstance
+-- seq-compact-non-urysohn-hausdorff: t2 = true
+example : T2Space TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff :=
+    inferInstance
+-- seq-compact-non-urysohn-hausdorff: urysohn = false
+example : ¬(T25Space TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) :=
+    TopologyByExample.OpenProblemFrontierSpaces.seqCompactNonUrysohnHausdorff_not_urysohn
 -- spec-reals
 noncomputable example : TopologicalSpace TopologyByExample.SpecRealSpace := inferInstance
 -- spec-reals: baire = true

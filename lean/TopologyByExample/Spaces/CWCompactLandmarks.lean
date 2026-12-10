@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.RingTheory.Finiteness.Prod
-public import TopologyByExample.OpenProblems.Solutions.TbeOp4583.PuncturedLoops
+public import TopologyByExample.Theorems.PuncturedLoops
 public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Theorems.CWComplexExclusions

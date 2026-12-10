@@ -12,8 +12,11 @@ public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
@@ -34,6 +37,7 @@ public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
+public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.FranklinRajagopalanPoint
@@ -53,16 +57,21 @@ public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.NestedIntervalContinuum
+public import TopologyByExample.Spaces.NovakCompleteNormal
+public import TopologyByExample.Spaces.NovakPair
+public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
+public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.RationalTangentDisc
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.ThomasPlank
@@ -105,6 +114,8 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
+public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.FilterAttachment
@@ -120,12 +131,22 @@ public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteCardinality
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KappaDowker.Basic
+public import TopologyByExample.Theorems.KappaDowker.Cardinals
+public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.Morita.Balogh.Basic
+public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
+public import TopologyByExample.Theorems.Morita.Balogh.Setup
+public import TopologyByExample.Theorems.Morita.BingH
+public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
+public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -156,6 +177,7 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.SpecializingArcEndpoints
 public import TopologyByExample.Theorems.StationaryGraphTail
@@ -549,6 +571,9 @@ example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.DeletedTychono
 -- deleted-tychonoff-plank: pseudocompact = true
 example : TopologyByExample.PseudocompactSpace TopologyByExample.DeletedTychonoffPlank :=
     TopologyByExample.DeletedTychonoffPlank.pseudocompactSpace
+-- deleted-tychonoff-plank: radial = true
+example : TopologyByExample.RadialSpace TopologyByExample.DeletedTychonoffPlank :=
+    TopologyByExample.OpenProblemSpaceProperties.deletedTychonoffPlank_radial
 -- deleted-tychonoff-plank: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.DeletedTychonoffPlank :=
     TopologyByExample.DeletedTychonoffPlank.scatteredSpace
@@ -1018,6 +1043,11 @@ example : Nonempty TopologyByExample.OmegaOneTailKirch :=
 -- Condition nontrivial of omega-one-tail-kirch
 example : Nontrivial TopologyByExample.OmegaOneTailKirch :=
     TopologyByExample.OmegaOneTailKirch.nontrivial
+-- opc-discrete-naturals
+noncomputable example : TopologicalSpace (OnePoint ℕ) := inferInstance
+-- Condition nonempty of opc-discrete-naturals
+example : Nonempty (OnePoint ℕ) :=
+    inferInstance
 -- rational-tangent-disc
 noncomputable example : TopologicalSpace TopologyByExample.RationalTangentDisc := inferInstance
 -- rational-tangent-disc: completely-metrizable = true
@@ -1082,6 +1112,23 @@ noncomputable example : TopologicalSpace (ℝ ⊕ Unit) := inferInstance
 -- real-line-plus-point: linearly-orderable = false
 example : ¬(∃ o : LinearOrder (ℝ ⊕ Unit), @OrderTopology (ℝ ⊕ Unit) _ o.toPreorder) :=
     TopologyByExample.PolishSpaces.realLinePlusPoint_not_linearlyOrderable
+-- rigid-nowhere-locally-compact-polish
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.Space := inferInstance
+-- rigid-nowhere-locally-compact-polish: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.Space :=
+    TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.isCompletelyMetrizableSpace
+-- rigid-nowhere-locally-compact-polish: discrete = false
+example : ¬(DiscreteTopology TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.Space) :=
+    TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.not_discreteTopology
+-- rigid-nowhere-locally-compact-polish: nowhere-locally-compact = true
+example : TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.Space :=
+    TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.nowhereLocallyCompactSpace
+-- rigid-nowhere-locally-compact-polish: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.Space :=
+    TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.rigidSpace
+-- rigid-nowhere-locally-compact-polish: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.Space :=
+    TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.separableSpace
 -- rp3-stick
 noncomputable example : TopologicalSpace TopologyByExample.RP3Stick := inferInstance
 -- rp3-stick: abelian-fundamental-group = true
@@ -1260,5 +1307,27 @@ example : Nonempty (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omeg
 -- Condition nontrivial of tychonoff-plank
 example : Nontrivial (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) :=
     by have : Nonempty (Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) := ⟨⟨0, Ordinal.omega0_pos.trans TopologyByExample.OrdinalSpace.omega0_lt_omega0_add_one⟩⟩; infer_instance
+-- uncountable-johnstone-dcpo
+noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo := inferInstance
+-- uncountable-johnstone-dcpo: scott = true
+example : TopologyByExample.ScottTopologySpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo :=
+    TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo.scottTopologySpace
+-- uncountable-johnstone-dcpo: sober = false
+example : ¬(TopologyByExample.SoberSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo) :=
+    TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo.not_soberSpace
+-- uncountable-johnstone-dcpo: t0 = true
+example : T0Space TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo :=
+    TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo.t0Space
+-- uncountable-johnstone-dcpo: well-filtered = true
+example : TopologyByExample.WellFilteredSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo :=
+    TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo.wellFilteredSpace
+-- Condition nonempty of uncountable-johnstone-dcpo
+example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo :=
+    inferInstance
+-- van-mill-pol-baire-space
+noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace := inferInstance
+-- van-mill-pol-baire-space: baire = true
+example : BaireSpace TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace :=
+    TopologyByExample.OpenProblemFrontierSpaces.vanMillPolBaireSpace_baire
 
 end TopologyByExample.Generated.ContentCheck.Spaces05

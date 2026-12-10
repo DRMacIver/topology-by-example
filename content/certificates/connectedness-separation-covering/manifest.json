@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-  "input_sha256": "4e4103b7ae2f491ac1957dbd55809e6343712078a55b523200d5b607548f7a98",
+  "input_sha256": "1e6dda5b651f160b31c30078fe9839c367134f7141a3a30e80b26b498dd9ef58",
   "properties": [
     "t0",
     "t1",
@@ -8763,35 +8763,35 @@
     "classify": "TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "6ce0659de9d5273968207c34a8759223d3c955d3014eeafd7144b3c73df8dddd",
-    "CandidateCoverage.lean": "345744cba1fac8f5c8e7d42b668bae64b283fae63e822914b8e1df011bc09b46",
-    "WitnessCore.lean": "63c23be849e1294958d7e99109373d2e426bb8e454adfce04a29cd7d01aa7720",
-    "WitnessShared00.lean": "a64c307b6f4020d15e00e420fe5e083c1122ba2d56bafe09f42ab2a8bbe8bb03",
-    "WitnessShared01.lean": "b78799c2c4f764fb339e7890f256d06bcb59d2d3a9f0b76cd98f751be6ec5568",
-    "WitnessShared02.lean": "28d4912c772c95fd2ebbf98519a0b3a1305e6ee8cf0ee61e093f1f7d3685ab5f",
-    "WitnessShared03.lean": "9d78517d5d2e9ed44f948cac3051b24182dd5b8052fb5a9c3705b1f3f71cd0a7",
-    "WitnessShard00.lean": "210cf99db88944196ea07344cb4f716ca4a31d0154ed4c6431fcb8912e3583e7",
-    "WitnessShard01.lean": "361fda144a0e2d33d0d81c961f7c58b8d1dd9b708e49fcef7e39a2c91ec12756",
-    "WitnessShard02.lean": "384fa63ff79fec37145594033cbc63f0d028517c0bd2686e958c9b0b1b5cc194",
-    "WitnessShard03.lean": "6875088a10dfb81376cb790fca8c6793f5182b3b9cfd6a9164f6ce7f91315ef8",
-    "WitnessShard04.lean": "9947ba48f5a483432f2686c9f80f223724bf8099a0c23ebb8d268e334c300769",
-    "WitnessShard05.lean": "e015d7b1cd98472c6fbff77269569a82c9c15211442fa22dd51078ac31689130",
-    "WitnessShard06.lean": "3b3b05492aae6100864316581fd41a712e8ad7e1eff3aa2af74d9d86329a1faf",
-    "WitnessShard07.lean": "08f3c263d981c219751035c314c60a459f463a471e822ea59864a1e93c4874bc",
-    "WitnessShard08.lean": "9314a7a0ebbc2d92b00c6d16ffa505ffac94780b0a7ed57722e91ff478ed71ea",
-    "WitnessShard09.lean": "d09a9daf63d8854f0d99fd2cd374b45907bfeec9e731ab533c60a288843ab63c",
-    "WitnessShard10.lean": "9c644bf61cc11c2249ed74a1a69d8136581dd5e3a0e6478f81b5a6847d9e6df1",
-    "WitnessShard11.lean": "746146dc383651f8b1b4199ee7cfbd77195f0e61d99b2203356599d746efe346",
-    "WitnessShard12.lean": "c94f27ddaa3c99529dee72a3ebbf69fe0ea936fe7b693ba1b86c9b0c10bf7932",
-    "WitnessShard13.lean": "9d6e1e01195f9accd6da28278da8103820d779f4872619a8b7a57c0599089ad1",
-    "WitnessShard14.lean": "bb942c3c85fb32f8deb5c2bcc4936eae211de9aa81a77a88c81d3b0d93a761c3",
-    "WitnessShard15.lean": "8c83282164697d97e2dbddb1cfefdb76b32804ada3794048bb576c6abb34558f",
+    "CandidateTable.lean": "95b3b9c5dcad31ad2adb4409aa4834c745cc9294377d4b3b97359fea63da4076",
+    "CandidateCoverage.lean": "8f0c7941cb6d99dea67475f2a95cf22d4d70d8fb87d62d6b4e26f6e0c06fd3ce",
+    "WitnessCore.lean": "c838d99853312e79b5d035954667c4272f221d389e59c2e4b29fb474799ff91e",
+    "WitnessShared00.lean": "ab5af8bffb78ee49172281b3b4f0d44ac174e2610393d9031ffadb1d34aaed58",
+    "WitnessShared01.lean": "32debb757787aac11c35b195271cd7253ca913dad719f5380f4bc629abc2c1b4",
+    "WitnessShared02.lean": "5dff6c4fc5a43fd277d778c4f20d3cc5641116b1a9aa76c1f0447a3aad06367a",
+    "WitnessShared03.lean": "91614c30413efed145720b068be871742c6c80826240f29ef8ce6262fb9d8174",
+    "WitnessShard00.lean": "2f62436033a94af2ee7c392d09604711bd7a25131bc8c768ce56d2c7aa4f34af",
+    "WitnessShard01.lean": "39990ef2b1fc5c303bdf3cf4c54119519cc74f10b72d856d1a16407be0384efa",
+    "WitnessShard02.lean": "6a51105b4a426bd872e733a37d9b42e1359ab75a47b69dc72ff3446efc070da4",
+    "WitnessShard03.lean": "955fb738380c3479e3cb2e2741f4f6e17f8154ed0006405d0643019cd39cbcad",
+    "WitnessShard04.lean": "7322b69e7a0a1c2b3f763a94595e40f8db25f95302bdc4829beade0d30d495bc",
+    "WitnessShard05.lean": "1b17a8c857cb7cd4292f48b8ed33147e5ef8edd96a1d1b647e6d337b9e59f398",
+    "WitnessShard06.lean": "7fad0c05b2bdaab81b57360ff0ec757b4fdae6cec64f15c9599cc7e040f60fd6",
+    "WitnessShard07.lean": "e170d3e04032c5b32abc8a6a12ad794a627aae0db3fc84ee7de9433581a69c2a",
+    "WitnessShard08.lean": "dc53dd236ac15f4c4dd435aa45b20ab1fd29c64cda1df7f435253b2a4cfd9890",
+    "WitnessShard09.lean": "ec652e3137af2fc484e0a2eb3d7a9d70c9e068dd7963136847eb6762fc39f864",
+    "WitnessShard10.lean": "930e1a45439bb296da84d5415032090ec1c6b0dbb6bd2f795321d865db16b921",
+    "WitnessShard11.lean": "46ff11b31f25c3a983a5f60a3f7b1807f6bfe0d25f329cbe86e4fb13470db487",
+    "WitnessShard12.lean": "265b2cc94e46287fd7488490428e832516b6d5c1bcc2f4802db76b961a5bfb37",
+    "WitnessShard13.lean": "e9af7eb335dc2a603aeb3e63ce818304dc2141df795c433d080e879d8833c290",
+    "WitnessShard14.lean": "ac30989fd21b7368bc9559c9a6216df5669e597aaedccc4be9ae540007c64073",
+    "WitnessShard15.lean": "e5e6ffb2813da1712b090ab7583323eab0038bbb58322356617c4d0ff14a5c1b",
     "AllWitnessRows.lean": "9056e8fd70d56ca3ea3471c7ef89735c411e136f59e6ccc2039f6e3c7a3724ab",
     "StudyClassification.lean": "34028a2840b248ce67590337cafd9b83dbb72df30ebe6cf6a82b6c98df1ccb61"
   },
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "9e3375b5839b1b3d21ee69be66f9e8629a23b6e3f3c3f26dc0e6c597139f2d82"
+    "source_sha256": "c4a9782dd61bb69c262e0e360b22f349bbdef80bb8ee42d303d57451a5eae923"
   },
   "import_plan": {
     "format": 1,
@@ -8799,7 +8799,7 @@
       "CandidateTable.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "fa9e62cd49b151911e8ecbc4fc995e11c50376d966cb394998fdac76ac59bf3d",
+        "body_sha256": "29d71cf99051e84e2010dfc6e374e3c42b0391b3b0be9db8d291b316d6e0d0f0",
         "imports": [
           {
             "kind": "public import",
@@ -8810,7 +8810,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "397f67d0903804c3c384a9927134261c093fd53a471409b3719af42e7d491827",
+        "body_sha256": "c3958e3fd598495f712b9a5a2620c30c9a88497dac225545919df41a5dab0512",
         "imports": [
           {
             "kind": "public import",
@@ -8837,7 +8837,7 @@
       "WitnessCore.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "425bc2ceb542e5ac3b1a415291d47d0431c9db699a38afa428c62e914fc575dd",
+        "body_sha256": "00cebff6ab5cf1670db5b3e47eca1131c74a13da7914b0303143131206ad2a97",
         "imports": [
           {
             "kind": "public import",
@@ -8869,11 +8869,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -9345,6 +9353,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.OpenProblemTheorems"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.OrderSeqCompact"
           },
           {
@@ -9676,7 +9688,7 @@
       "WitnessShared00.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "aee6f64fed9a307b5096fa4edd41ad2b9ef5840521f06337a12383399aeb6087",
+        "body_sha256": "1740f21fcce4febfb665581b3ef15b9cd65cb5d4c8cded4f6450c4b6ad96bea9",
         "imports": [
           {
             "kind": "public import",
@@ -9712,11 +9724,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -10287,7 +10307,7 @@
       "WitnessShared01.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "24f384010a61a3a8e6641584f9547fa208e71f9993a48f546cd21a6ac9aefbb1",
+        "body_sha256": "9f3be8536340d16982ca720b06d7f074593e10b19ab56b6e537ae8e14ace2f4f",
         "imports": [
           {
             "kind": "public import",
@@ -10323,11 +10343,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -10938,7 +10966,7 @@
       "WitnessShared02.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "1e5214c0ff5aaa80949ad8a70a99784594f3a2f8442d871228df16a175c73a6f",
+        "body_sha256": "3ce424e104829dff2426527bc4edb8349ee08a95b0a454b5470dc79bdbedc312",
         "imports": [
           {
             "kind": "public import",
@@ -10974,11 +11002,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -11549,7 +11585,7 @@
       "WitnessShared03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "3b60d82391e3a3038aeba52697f35e29dbcd5eb5f6ec5712d9984ce3e01f943e",
+        "body_sha256": "2cddf2061a2e57151df79a686fec705c58430e5229773a740690eadfed3b47b8",
         "imports": [
           {
             "kind": "public import",
@@ -11585,11 +11621,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -12216,7 +12260,7 @@
       "WitnessShard00.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "4fadf9edfde624c4129c5d8eb6d465fce6224c0b0ad184fbbe210b32bc749d59",
+        "body_sha256": "15a99799f4b85ba36cab76170b81720f0b500c76328e2d8b1aceb24db75df352",
         "imports": [
           {
             "kind": "public import",
@@ -12268,11 +12312,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -12859,7 +12911,7 @@
       "WitnessShard01.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "ef90f1552c82f74cefd10a8708c0e4620a96a456cb625a2103177010eeca2c16",
+        "body_sha256": "23c7b8a4eba6e8ec7cfd558782a70ab451492a0fec647315370f3b919cee8279",
         "imports": [
           {
             "kind": "public import",
@@ -12911,11 +12963,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -13478,7 +13538,7 @@
       "WitnessShard02.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "e353a9ff00a0d8cc699306436fc2eade69c2233acd9ab9a285b1faf133ae07b8",
+        "body_sha256": "9163a8f3e44b5a23d6a33e688c521338b9f36592084b9733729485fe8b896f92",
         "imports": [
           {
             "kind": "public import",
@@ -13530,11 +13590,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -14045,7 +14113,7 @@
       "WitnessShard03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "028a449bea600c02fda208c22b6ae69bf2676b5edf37ebaf0fe01ff47f2fb421",
+        "body_sha256": "22059afcc2c1017580d5060dbe27a71deb62ae1488efd5e4390e783d88069e00",
         "imports": [
           {
             "kind": "public import",
@@ -14097,11 +14165,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -14716,7 +14792,7 @@
       "WitnessShard04.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "f36c36ada7f9c28645dcb8b06bd3d76b26eefd5b3887dded6cf4f583c1f72942",
+        "body_sha256": "4fd5989a62eba25eb42405352d9d29281f28b40da7061a7777b54fe685971d67",
         "imports": [
           {
             "kind": "public import",
@@ -14768,11 +14844,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -15439,7 +15523,7 @@
       "WitnessShard05.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "a0ed70db2133fbcc434faa036b4e254a5a99ee46e84e5330a8153a8e4abc38d0",
+        "body_sha256": "9331bd28d59dbe73f3649891bc6b4773f9f0813666ec516dd2f4ad39c1f2261a",
         "imports": [
           {
             "kind": "public import",
@@ -15491,11 +15575,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -16026,7 +16118,7 @@
       "WitnessShard06.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "1d767ea114cc96aa11ef4b807cd037a162a7f82294ffa695df9756da618e9172",
+        "body_sha256": "7ab2af34ba4638ad41be573f4eee871f0e91ffc113476e1cf2467cb530cc3923",
         "imports": [
           {
             "kind": "public import",
@@ -16078,11 +16170,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -16645,7 +16745,7 @@
       "WitnessShard07.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "2370e8970d795c96ef8b3fa5b9ca510b5b4d5893bbcbd4e6566441828fd678d2",
+        "body_sha256": "f8fa3b878dc7c779ea002678f8565e214f03bb9dc9f906f502d4df98ffa49f62",
         "imports": [
           {
             "kind": "public import",
@@ -16697,11 +16797,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -17212,7 +17320,7 @@
       "WitnessShard08.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "89c2c05d0e08cc13d75ab53bfa63b182f483e3f8a3d4c77bc9560b109dad6c91",
+        "body_sha256": "2f37167568d2afc892e334fd8f7b757251d3dc2c3680e0163dce766ac507d151",
         "imports": [
           {
             "kind": "public import",
@@ -17264,11 +17372,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -17823,7 +17939,7 @@
       "WitnessShard09.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "c0119e1def0cd70e73ec2e0ba56ca97c15af7c45582f3317d664ed039f4f6647",
+        "body_sha256": "2b7bcdca84b9a4ac7af92ab80f8c828da556fd0e8d9734113e2b18403e2640c6",
         "imports": [
           {
             "kind": "public import",
@@ -17875,11 +17991,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -18394,7 +18518,7 @@
       "WitnessShard10.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "441ffc4a2f315e778d0d0e5adb71e1f06c893dbe30d15f58c434f5ef51742103",
+        "body_sha256": "0a3e1fe6fde7c68fa519d3467325b0e18340f9330f92f2b22f86ddd3581f7e69",
         "imports": [
           {
             "kind": "public import",
@@ -18446,11 +18570,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -18977,7 +19109,7 @@
       "WitnessShard11.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "6c8145667dd3f3fdaa2e1cca93bee4db4d4cff2813aaec54194415f424da08b6",
+        "body_sha256": "8126cce23a92cc90c5c32088f9d4d6876c6dc9c07023a861dbbbe069d3e04fec",
         "imports": [
           {
             "kind": "public import",
@@ -19029,11 +19161,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -19540,7 +19680,7 @@
       "WitnessShard12.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "a0235713c630612580314a43e4b7dd52053f556c562fe76a8f2a92345489cb71",
+        "body_sha256": "c640263da6936569f16e27636c432904ed59ce0d6dd21daa35d5f0ff74c30bd8",
         "imports": [
           {
             "kind": "public import",
@@ -19592,11 +19732,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -20215,7 +20363,7 @@
       "WitnessShard13.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "e4e1ba207ddc788e963b7cfd496fd119e1590a8b36767e09200bf73e6e39bf38",
+        "body_sha256": "4df2bfa352d1e3b6b45332baeb2718cc552c9bef444ef9bd2399f3c034db1c63",
         "imports": [
           {
             "kind": "public import",
@@ -20267,11 +20415,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -20870,7 +21026,7 @@
       "WitnessShard14.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "6a34c6e98619e38a0efd25f6efbbb5b1a4e6039ef42ee31ed7babe51819fc37b",
+        "body_sha256": "a5c243b1aa0c083942f7deb0493c376846e233c848315217bcd0bb3f586fdd45",
         "imports": [
           {
             "kind": "public import",
@@ -20922,11 +21078,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",
@@ -21501,7 +21665,7 @@
       "WitnessShard15.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "6288d4504a3ab6a1daab927809153650105a6e56e85092fe80bf7361a4a5e2f5",
+        "body_sha256": "87e597692e3919420bbf33e5f92381c75ccf6c8381880a77333b749306b9ccbb",
         "imports": [
           {
             "kind": "public import",
@@ -21553,11 +21717,19 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Operators.Product"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain"
           },
           {
             "kind": "import",

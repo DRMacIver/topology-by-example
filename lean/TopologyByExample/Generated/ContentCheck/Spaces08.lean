@@ -12,8 +12,11 @@ public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ArensPlane
 public import TopologyByExample.Spaces.ArensSquare
@@ -22,6 +25,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CHScatteredQuotients
 public import TopologyByExample.Spaces.CWCompactLandmarks
+public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
@@ -41,6 +45,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.HewittCondensedBernsteinCone
 public import TopologyByExample.Spaces.HewittCondensedLongPlank
 public import TopologyByExample.Spaces.HewittStarIndiscreteTail
+public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
@@ -56,6 +61,8 @@ public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
+public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.PostOfficeMetric
 public import TopologyByExample.Spaces.PseudoArc
@@ -102,6 +109,8 @@ public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
+public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -114,14 +123,24 @@ public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KappaDowker.Basic
+public import TopologyByExample.Theorems.KappaDowker.Cardinals
+public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MichaelProductDiscreteGraph
 public import TopologyByExample.Theorems.MichaelProductMetacompact
+public import TopologyByExample.Theorems.Morita.Balogh.Basic
+public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
+public import TopologyByExample.Theorems.Morita.Balogh.Setup
+public import TopologyByExample.Theorems.Morita.BingH
+public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
+public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -149,6 +168,7 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
@@ -413,11 +433,52 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of connected-fedorchuk-partial-duplicate
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.ConnectedFedorchukPartialDuplicate.Space required_pos_diamond) :=
     inferInstance
+-- countable-power-cofinite-naturals
+noncomputable example : TopologicalSpace (ℕ → CofiniteTopology ℕ) := inferInstance
+-- countable-power-cofinite-naturals: coherent = false
+example : ¬(TopologyByExample.CoherentSpace (ℕ → CofiniteTopology ℕ)) :=
+    TopologyByExample.OpenProblemSpaceProperties.countablePower_cofiniteNat_not_coherent
+-- Condition nonempty of countable-power-cofinite-naturals
+example : Nonempty (ℕ → CofiniteTopology ℕ) :=
+    inferInstance
+-- countable-power-van-mill-pol-baire-space
+noncomputable example : TopologicalSpace (ℕ → TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace) := inferInstance
+-- countable-power-van-mill-pol-baire-space: baire = false
+example : ¬(BaireSpace (ℕ → TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace)) :=
+    TopologyByExample.OpenProblemFrontierSpaces.vanMillPolBaireSpace_countablePower_not_baire
 -- doubled-discrete-reals
 noncomputable example : TopologicalSpace TopologyByExample.DoubledDiscreteReals.Space := inferInstance
 -- doubled-discrete-reals: locally-arc-connected = false
 example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DoubledDiscreteReals.Space) :=
     TopologyByExample.DoubledDiscreteReals.not_locallyArcConnectedSpace
+-- dow-van-mill-extremally-disconnected-dowker
+noncomputable example : TopologicalSpace TopologyByExample.OpenProblemLiteratureSpaces.DowVanMillExtremallyDisconnectedDowker := inferInstance
+-- dow-van-mill-extremally-disconnected-dowker: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.OpenProblemLiteratureSpaces.DowVanMillExtremallyDisconnectedDowker) :=
+    TopologyByExample.OpenProblemLiteratureSpaces.dowVanMillEDDowker_not_countablyParacompact
+-- dow-van-mill-extremally-disconnected-dowker: extremally-disconnected = true
+example : ExtremallyDisconnected TopologyByExample.OpenProblemLiteratureSpaces.DowVanMillExtremallyDisconnectedDowker :=
+    inferInstance
+-- dow-van-mill-extremally-disconnected-dowker: normal = true
+example : NormalSpace TopologyByExample.OpenProblemLiteratureSpaces.DowVanMillExtremallyDisconnectedDowker :=
+    inferInstance
+-- dow-van-mill-extremally-disconnected-dowker: t2 = true
+example : T2Space TopologyByExample.OpenProblemLiteratureSpaces.DowVanMillExtremallyDisconnectedDowker :=
+    inferInstance
+-- fitzpatrick-zhou-cdh-non-polish-metric
+noncomputable example : TopologicalSpace TopologyByExample.OpenProblemLiteratureSpaces.FitzpatrickZhouCdhNonPolishMetric := inferInstance
+-- fitzpatrick-zhou-cdh-non-polish-metric: completely-metrizable = false
+example : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.OpenProblemLiteratureSpaces.FitzpatrickZhouCdhNonPolishMetric) :=
+    TopologyByExample.OpenProblemLiteratureSpaces.fitzpatrickZhou_not_completelyMetrizable
+-- fitzpatrick-zhou-cdh-non-polish-metric: countable-dense-homogeneous = true
+example : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.OpenProblemLiteratureSpaces.FitzpatrickZhouCdhNonPolishMetric :=
+    TopologyByExample.OpenProblemLiteratureSpaces.fitzpatrickZhou_cdh
+-- fitzpatrick-zhou-cdh-non-polish-metric: metrizable = true
+example : TopologicalSpace.MetrizableSpace TopologyByExample.OpenProblemLiteratureSpaces.FitzpatrickZhouCdhNonPolishMetric :=
+    inferInstance
+-- fitzpatrick-zhou-cdh-non-polish-metric: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.OpenProblemLiteratureSpaces.FitzpatrickZhouCdhNonPolishMetric :=
+    inferInstance
 -- hewitt-condensed-bernstein-cone
 noncomputable example : TopologicalSpace TopologyByExample.HewittCondensedBernsteinCone := inferInstance
 -- hewitt-condensed-bernstein-cone: countably-metacompact = true
@@ -511,6 +572,20 @@ example : Nonempty TopologyByExample.HewittStarIndiscreteTail :=
 -- Condition nontrivial of hewitt-star-indiscrete-tail
 example : Nontrivial TopologyByExample.HewittStarIndiscreteTail :=
     inferInstance
+-- high-dim-dispersion-polish-space
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.HighDimDispersionPolishSpace.Space := inferInstance
+-- high-dim-dispersion-polish-space: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Spaces.HighDimDispersionPolishSpace.Space :=
+    TopologyByExample.Spaces.HighDimDispersionPolishSpace.isCompletelyMetrizableSpace
+-- high-dim-dispersion-polish-space: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.Spaces.HighDimDispersionPolishSpace.Space) :=
+    TopologyByExample.Spaces.HighDimDispersionPolishSpace.not_dimAtMostOneSpace
+-- high-dim-dispersion-polish-space: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.Spaces.HighDimDispersionPolishSpace.Space :=
+    TopologyByExample.Spaces.HighDimDispersionPolishSpace.hasDispersionPoint
+-- high-dim-dispersion-polish-space: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.Spaces.HighDimDispersionPolishSpace.Space :=
+    TopologyByExample.Spaces.HighDimDispersionPolishSpace.separableSpace
 -- ivanov-conn-square
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.IvanovConnSquare.Space required_pos_diamond) := inferInstance
 -- ivanov-conn-square: cardinality-at-most-c = false

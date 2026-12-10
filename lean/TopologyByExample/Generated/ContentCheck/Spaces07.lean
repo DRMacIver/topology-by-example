@@ -13,8 +13,11 @@ public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BernsteinConnectedSet
@@ -78,6 +81,7 @@ public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatKhalimskyOmegaOne
+public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
@@ -130,6 +134,8 @@ public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
+public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
@@ -146,12 +152,22 @@ public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KappaDowker.Basic
+public import TopologyByExample.Theorems.KappaDowker.Cardinals
+public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.Morita.Balogh.Basic
+public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
+public import TopologyByExample.Theorems.Morita.Balogh.Setup
+public import TopologyByExample.Theorems.Morita.BingH
+public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
+public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.PSpaces
@@ -184,6 +200,7 @@ public import TopologyByExample.Theorems.SimplifiedArensArcs
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.SplittingNumber
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
@@ -930,6 +947,20 @@ assert_standard_axioms TopologyByExample.MisraSubspace.cardinality
 -- Condition nonempty of misra-subspace
 example : Nonempty TopologyByExample.MisraSubspace :=
     inferInstance
+-- moore-zfc-l-space
+noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace := inferInstance
+-- moore-zfc-l-space: hereditarily-lindelof = true
+example : HereditarilyLindelofSpace TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace :=
+    TopologyByExample.OpenProblemFrontierSpaces.mooreZfcLSpace_hereditarilyLindelof
+-- moore-zfc-l-space: perfectly-normal = true
+example : PerfectlyNormalSpace TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace :=
+    TopologyByExample.OpenProblemFrontierSpaces.mooreZfcLSpace_perfectlyNormal
+-- moore-zfc-l-space: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace) :=
+    TopologyByExample.OpenProblemFrontierSpaces.mooreZfcLSpace_not_separable
+-- Condition nonempty of moore-zfc-l-space
+example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace :=
+    TopologyByExample.OpenProblemFrontierSpaces.mooreZfcLSpace_nonempty
 -- nested-interval
 noncomputable example : TopologicalSpace (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) := inferInstance
 -- nested-interval: countable = true
@@ -1143,6 +1174,11 @@ example : Nonempty TopologyByExample.OmegaOneTailBernstein :=
 -- Condition nontrivial of omega-one-tail-bernstein
 example : Nontrivial TopologyByExample.OmegaOneTailBernstein :=
     TopologyByExample.OmegaOneTailBernstein.nontrivial
+-- opc-discrete-naturals-plus-discrete-naturals
+noncomputable example : TopologicalSpace (OnePoint ℕ ⊕ ℕ) := inferInstance
+-- opc-discrete-naturals-plus-discrete-naturals: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup (OnePoint ℕ ⊕ ℕ)) :=
+    TopologyByExample.OpenProblemSpaceProperties.onePointNat_sum_nat_not_compactOpenHomeoGroup
 -- open-nat-khalimsky-omega-one
 noncomputable example : TopologicalSpace TopologyByExample.OpenNatKhalimskyOmegaOne := inferInstance
 -- open-nat-khalimsky-omega-one: biconnected = false

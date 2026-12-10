@@ -12,8 +12,11 @@ public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
@@ -54,6 +57,7 @@ public import TopologyByExample.Spaces.OpenNatHewittStar
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RigidCompactCombAttachment
 public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.StationaryGraphQuotients
@@ -65,6 +69,7 @@ public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
@@ -96,6 +101,8 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
+public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -110,6 +117,9 @@ public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KappaDowker.Basic
+public import TopologyByExample.Theorems.KappaDowker.Cardinals
+public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.KatetovMetacompact
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
@@ -117,9 +127,16 @@ public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.ManifoldArcs
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.Morita.Balogh.Basic
+public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
+public import TopologyByExample.Theorems.Morita.Balogh.Setup
+public import TopologyByExample.Theorems.Morita.BingH
+public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
+public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.MysiorMetacompact
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -145,6 +162,7 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
@@ -221,6 +239,9 @@ example : PreconnectedSpace TopologyByExample.SineInsertionConstruction.Space :=
 -- arcless-hereditarily-decomposable-continuum: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.SineInsertionConstruction.Space) :=
     TopologyByExample.PolishSpaces.sineInsertion_not_embeddableInRealLine
+-- arcless-hereditarily-decomposable-continuum: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.SineInsertionConstruction.Space :=
+    TopologyByExample.OpenProblemSpaceProperties.arclessDecomposableContinuum_hasCountableDispersionSet
 -- arcless-hereditarily-decomposable-continuum: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.SineInsertionConstruction.Space) :=
     TopologyByExample.SineInsertionConstruction.not_locallyConnectedSpace
@@ -837,6 +858,9 @@ example : ¬(∀ s : Set TopologyByExample.Mysior, ¬ s.Countable → ∃ x, Acc
 -- mysior-space: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.Mysior) :=
     TopologyByExample.Mysior.not_countablyParacompactSpace
+-- mysior-space: finite-cantor-bendixson-rank = true
+example : TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.Mysior :=
+    TopologyByExample.OpenProblemSpaceProperties.mysior_finiteCantorBendixsonRank
 -- mysior-space: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.Mysior) :=
     TopologyByExample.Mysior.not_firstCountableTopology
@@ -996,6 +1020,26 @@ assert_standard_axioms TopologyByExample.RationalSequence.finite_inter_irrationa
 -- Result rational-sequence-topology/compact-sets-covered-by-basic-neighbourhoods: Compact sets lie in finitely many basic neighbourhoods
 noncomputable example := @TopologyByExample.RationalSequence.exists_finite_subset_biUnion_basicNhd_of_isCompact
 assert_standard_axioms TopologyByExample.RationalSequence.exists_finite_subset_biUnion_basicNhd_of_isCompact
+-- rigid-compact-comb-attachment
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := inferInstance
+-- rigid-compact-comb-attachment: compact = true
+example : CompactSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space :=
+    TopologyByExample.Spaces.RigidCompactCombAttachment.compactSpace
+-- rigid-compact-comb-attachment: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space :=
+    TopologyByExample.Spaces.RigidCompactCombAttachment.isCompletelyMetrizableSpace
+-- rigid-compact-comb-attachment: contractible = true
+example : ContractibleSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space :=
+    TopologyByExample.Spaces.RigidCompactCombAttachment.contractibleSpace
+-- rigid-compact-comb-attachment: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space) :=
+    TopologyByExample.Spaces.RigidCompactCombAttachment.not_locallyConnectedSpace
+-- rigid-compact-comb-attachment: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space :=
+    TopologyByExample.Spaces.RigidCompactCombAttachment.rigidSpace
+-- rigid-compact-comb-attachment: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space :=
+    TopologyByExample.Spaces.RigidCompactCombAttachment.separableSpace
 -- sphere
 noncomputable example : TopologicalSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := inferInstance
 -- sphere: admits-topological-group-structure = false

@@ -13,8 +13,11 @@ public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BaireMetricC
@@ -65,6 +68,7 @@ public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.NiemytzkiPlane
+public import TopologyByExample.Spaces.NovakCofiniteExtension
 public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
@@ -73,6 +77,7 @@ public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.OpcRationalsSquare
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
+public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OverlappingInterval
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PrimeIdealTopology
@@ -138,6 +143,8 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
+public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.EllentuckMetacompact
 public import TopologyByExample.Theorems.EllentuckVanDouwen
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -156,10 +163,19 @@ public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KappaDowker.Basic
+public import TopologyByExample.Theorems.KappaDowker.Cardinals
+public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.Morita.Balogh.Basic
+public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
+public import TopologyByExample.Theorems.Morita.Balogh.Setup
+public import TopologyByExample.Theorems.Morita.BingH
+public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
+public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
@@ -198,6 +214,7 @@ public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SorgenfreyPerfectPlane
+public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
@@ -907,6 +924,17 @@ assert_standard_axioms TopologyByExample.KirchSpace.isPreconnected_prog
 -- Condition nonempty of kirch-space
 example : Nonempty TopologyByExample.KirchSpace :=
     inferInstance
+-- kulesza-space
+noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace := inferInstance
+-- kulesza-space: linearly-orderable = false
+example : ¬(∃ o : LinearOrder TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace, @OrderTopology TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace _ o.toPreorder) :=
+    TopologyByExample.OpenProblemFrontierSpaces.kuleszaSpace_not_linearlyOrderable
+-- kulesza-space: metrizable = true
+example : TopologicalSpace.MetrizableSpace TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace :=
+    TopologyByExample.OpenProblemFrontierSpaces.kuleszaSpace_metrizable
+-- kulesza-space: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace :=
+    TopologyByExample.OpenProblemFrontierSpaces.kuleszaSpace_zeroDimensional
 -- miller-diamond-compact-attachment
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.S2MillerRefinements.MillerDiamondCompact required_pos_diamond) := inferInstance
 -- miller-diamond-compact-attachment: biconnected = true
@@ -1027,6 +1055,14 @@ assert_standard_axioms TopologyByExample.Niemytzki.isClosed_discreteTopology_mk_
 -- Condition nonempty of niemytzki-plane
 example : Nonempty TopologyByExample.Niemytzki :=
     inferInstance
+-- novak-cofinite-extension
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.NovakCofiniteExtension.Space := inferInstance
+-- novak-cofinite-extension: countably-compact = true
+example : CountablyCompactSpace TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
+    TopologyByExample.Spaces.NovakCofiniteExtension.countablyCompactSpace
+-- novak-cofinite-extension: t1 = true
+example : T1Space TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
+    TopologyByExample.Spaces.NovakCofiniteExtension.t1Space
 -- omega-one-times-continuum-cube
 noncomputable example : TopologicalSpace (TopologyByExample.OmegaOne × TopologyByExample.ContinuumCube) := inferInstance
 -- omega-one-times-continuum-cube: cardinality-c = false
@@ -1563,6 +1599,23 @@ example : Nonempty TopologyByExample.ScatteredOmegaOneNatTail :=
 -- Condition nontrivial of scattered-omega-one-nat-tail
 example : Nontrivial TopologyByExample.ScatteredOmegaOneNatTail :=
     inferInstance
+-- sigma-product-cantor-cube-powerset-reals
+noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals := inferInstance
+-- sigma-product-cantor-cube-powerset-reals: cardinality-at-most-c = false
+example : ¬(Cardinal.mk TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals ≤ Cardinal.continuum) :=
+    TopologyByExample.OpenProblemFrontierSpaces.sigmaProductCantorCube_not_cardLeC
+-- sigma-product-cantor-cube-powerset-reals: countable-chain-condition = true
+example : ∀ S : Set (Set TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    TopologyByExample.OpenProblemFrontierSpaces.sigmaProductCantorCube_ccc
+-- sigma-product-cantor-cube-powerset-reals: frechet-urysohn = true
+example : FrechetUrysohnSpace TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals :=
+    inferInstance
+-- sigma-product-cantor-cube-powerset-reals: t2 = true
+example : T2Space TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals :=
+    inferInstance
+-- sigma-product-cantor-cube-powerset-reals: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals) :=
+    TopologyByExample.OpenProblemFrontierSpaces.sigmaProductCantorCube_not_weightLeC
 -- single-ultrafilter
 noncomputable example : TopologicalSpace (TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ)) := inferInstance
 -- single-ultrafilter: almost-discrete = true
