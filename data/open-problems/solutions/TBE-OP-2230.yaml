@@ -1,0 +1,22 @@
+problem_id: TBE-OP-2230
+resolution: disproved
+date: '2026-12-10'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2230.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/315
+notes: 'No: the image of an LΣ(≤ ω)-space under a finite-valued upper semicontinuous map need not be an
+  LΣ(≤ ω)-space (Question 7.5 of W. Kubiś, O. Okunev and P. J. Szeptycki, Topology Appl. 153 (2006); Problem
+  13 of Okunev''s chapter of Open Problems in Topology II). The witness is a compact space Y fibred over
+  the Cantor set whose fibres are spaces of cuts of the real line (copies of a double-arrow space), glued
+  so that a closed set whose projection contains a base point in its interior contains an uncountable
+  Sorgenfrey-type family of the fibre; by the Baire category theorem no countable family of closed sets
+  with second-countable intersections can witness LΣ(≤ ω). Restricting every cut to the rationals gives
+  a compact LΣ(≤ ω)-space X with metrizable fibres, and the fibres of the restriction map (at most two
+  points each) form the required map from X onto Y. The structure adapts the space of Example A of A.
+  Avilés and M. Krupski (arXiv:2307.05271, read), who answer the neighbouring Question 7.6 but do not
+  address Question 7.5. No published source recording this answer was found (one bibliographic web search);
+  the argument is the agents'' own and may well be known or folklore. Not checked by a human. Not claimed
+  as new.'

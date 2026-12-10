@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2682
+resolution: disproved
+date: '2026-12-10'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2682.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/315
+notes: 'No: the image of an LΣ(≤ ω)-space under a compact-metrizable-valued upper semicontinuous map need
+  not be an LΣ(≤ ω)-space (Problem 14 of Okunev''s chapter of Open Problems in Topology II, the compact-metrizable-valued
+  variant of Question 7.5 of W. Kubiś, O. Okunev and P. J. Szeptycki, Topology Appl. 153 (2006)). The
+  witness of TBE-OP-2230 serves, since its map has values with at most two points. No published source
+  recording this answer was found; the argument is the agents'' own and may well be known or folklore.
+  Not checked by a human. Not claimed as new.'
