@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0054
+resolution: literature_resolution
+date: '2026-12-10'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0054.disproved
+notes: >-
+  No. The negative answer is due to Sam B. Nadler Jr. and J. T. Rogers Jr.,
+  A note on hyperspaces and the fixed point property, Colloquium Mathematicum
+  25 (1972), 255–257, doi:10.4064/cm-25-2-255-257. The formal proof uses a
+  square with a ray winding around its inscribed circle. The resulting metric
+  continuum has the fixed-point property. The Vietoris hyperspace of its
+  nonempty subcontinua retracts onto a cone for which the proof constructs a
+  continuous fixed-point-free map.
