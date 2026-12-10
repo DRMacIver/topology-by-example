@@ -1,0 +1,23 @@
+problem_id: TBE-OP-2453
+resolution: proved
+date: '2026-12-10'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TransversalHeisenberg.proved
+notes: >-
+  The existential catalogue assertion holds. Thus the universal
+  nonexistence question in Dikranjan and Shakhmatov, Selected topics
+  from the structure theory of topological groups, Question 57(i),
+  p. 402, has a negative answer. Pair the countable product of
+  two-element groups with its continuous binary characters by evaluation.
+  On the associated Heisenberg group give the characters the discrete
+  topology and the product its compact topology. For background on the
+  minimality of Boolean Heisenberg groups see M. Megrelishvili and
+  M. Shlossberg, Notes on non-archimedean topological groups (2012),
+  Theorem 4.1, https://doi.org/10.1016/j.topol.2011.06.069.
+  Here compactness and the finite center give a direct proof.
+  A second Hausdorff group topology makes the product coordinate discrete
+  and gives the characters their nondiscrete topology of pointwise
+  convergence. Together the two topologies generate the discrete topology.
