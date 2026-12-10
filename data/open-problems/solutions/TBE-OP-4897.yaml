@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4897
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); reference proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4897.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/268
+notes: 'Yes, in ZFC: X. Jia, "Meet-continuity and locally compact sober dcpos", PhD thesis, University
+  of Birmingham, 2018, Example 2.6.1 with Claims 2.6.2 and 2.6.4 (read), gives a dcpo whose Scott topology
+  is well-filtered and not sober; the thesis credits the first such dcpo to H. Kou (2001; not read). The
+  Lean proof does not formalize Jia''s example: it transfers the witness of TBE-OP-0427, the ω₁ variant
+  of Johnstone''s dcpo with its Scott topology, to the catalogue''s class-based formulation through routine
+  bridge lemmas (the Scott topology of a poset is a T0 Scott space of its specialisation order; the catalogue''s
+  well-filteredness and sobriety predicates agree with the library classes). The reference to Jia''s example
+  was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra). Not checked by a human. Not claimed as
+  new.'

@@ -1,0 +1,23 @@
+problem_id: TBE-OP-4899
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4899.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/268
+notes: 'Yes, in ZFC: the nonempty compact subsets of ℚ with the upper Vietoris topology (the catalogue''s
+  SmythCarrier ℚ with smythTopology) form a T0 well-filtered Scott space that is not locally compact.
+  The space is that of X. Xie and H. Kou, "The Cartesian closedness of c-spaces", AIMS Mathematics 7 (2022),
+  Example 4.4, p. 16322 (read), which takes the space of all compact saturated subsets of ℚ (the empty
+  set included) with its Scott topology, identifies that topology with the upper Vietoris topology through
+  a cited result, and states that the space is first countable and not core-compact; here it is restricted
+  to nonempty compact sets. The paper does not state well-filteredness or the failure of local compactness,
+  and no published source recording this answer was found. The proofs formalized here are not taken from
+  the paper; they were proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents
+  and by Lean: the Scott topology of the hyperspace of a metric space is the upper Vietoris topology;
+  the hyperspace of a regular Hausdorff space is sober, hence well-filtered; and an explicit open cover
+  shows that the hyperspace of ℚ is not locally compact. The answer may well be known or folklore. Not
+  checked by a human. Not claimed as new.'
