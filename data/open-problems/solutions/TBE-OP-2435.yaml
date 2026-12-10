@@ -1,0 +1,27 @@
+problem_id: TBE-OP-2435
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2435.disproved
+notes: 'No: there is an infinite totally minimal Hausdorff topological group with no nontrivial convergent
+  sequence (Dikranjan and Megrelishvili, Question 9.1(iii), Recent Progress in General Topology III, Ch.
+  6). This is Theorem 1.4 of D. Shakhmatov, "Convergent sequences in minimal groups", arXiv:0901.0175
+  (v1, 2009), an arXiv preprint; whether it later appeared in a refereed journal was not checked (the
+  arXiv page lists no journal reference). The whole preprint was read directly by the agent, including
+  the construction in Section 3 (Claims 1-6). The Lean formalizes the case kappa = omega_1: a dense subgroup
+  of the symmetric group of a set X, with the topology of pointwise convergence, in which every countable
+  subset lies in a subgroup on which evaluation at one point is injective, so that no injective sequence
+  converges. Departures from the source: (1) Shakhmatov cites Dierolf and Schwanengel (1977) for the facts
+  that every dense subgroup of an infinite symmetric group is minimal and has no closed normal subgroups
+  other than the trivial ones; that paper was not consulted, and both facts are proved here by the agents''
+  own argument (closures of the neighbourhoods of the identity form a group filter basis on the full symmetric
+  group, whose kernel is a closed normal subgroup and so trivial, and Gaughan''s theorem in the library''s
+  form, after Banakh, Guran and Protasov, then gives minimality); (2) every layer of X is a copy of the
+  free group on the natural numbers, with an injective numbering of the generators of stage at most gamma,
+  instead of the free group on the ordinal gamma; (3) generators are indexed directly by finite partial
+  maps on the lower layers, instead of by an enumeration of the finitary permutations; (4) the group is
+  not identified with a free group, since the question does not need it. Not checked by a human. Not claimed
+  as new.'
