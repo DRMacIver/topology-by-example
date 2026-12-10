@@ -13,8 +13,9 @@ This port keeps the upstream namespaces and adapts the proof from Lean 4.34.1 to
 the catalogue's pinned Lean and Mathlib. Changes include explicit module visibility,
 updated Mathlib imports and theorem names, repairs to elaboration and simplification,
 and removal of unused finiteness assumptions on internal lemmas. Each source
-file identifies the adaptation. The per-file headers identify the contributor
-responsible for this port. Upstream's files have no per-file author headers.
+file identifies the adaptation. Upstream's files have no per-file headers and name no
+individual authors; the headers here keep OpenAI's copyright and add that of
+Evgenii Pavlov, the contributor responsible for this port.
 
 From the project's `lean` directory, run
 `lake build --wfail TopologyByExample.OpenProblems.Solutions.TbeOp0074` to check both
