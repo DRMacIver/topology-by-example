@@ -54,8 +54,9 @@ witness at that depth. Nine targeted constructions raise the witnessed total to
 involving only point-set, symmetry, and fixed-point conditions. Lean foundations are in place for the
 order-theoretic criteria and the profile propositions. The computed profiles
 await Lean certificates. The [exclusion audit](finite-spaces-study/exclusion-audit.md)
-reduces the 3,983 unwitnessed candidates to 3,215 with unconditional checked
-rules, or to 2,093 when the three stated literature comparisons are supplied.
+reduces the 3,983 unwitnessed candidates to 2,093 with fifteen unconditional Lean
+rules, including the double-overlap cover theorem and the bouquet and torus
+homology comparisons.
 
 ### Open problems desk & literature infrastructure
 

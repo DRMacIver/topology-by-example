@@ -13,6 +13,8 @@ public import TopologyByExample.Slices.FiniteT0.Components
 public import TopologyByExample.Slices.FiniteT0.DimensionRules
 public import TopologyByExample.Slices.FiniteT0.Homology
 public import TopologyByExample.Slices.FiniteT0.VanKampenCover
+public import TopologyByExample.Slices.FiniteT0.Aspherical.BouquetHomology
+public import TopologyByExample.Slices.FiniteT0.Aspherical.TorusComparison
 
 /-!
 # Finite T₀ exclusion audit
@@ -36,6 +38,13 @@ namespace TopologyByExample.FinitePoset
 def AsphericalAbelianEulerComparison : Prop :=
   ∀ (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X],
     AsphericalSpace X → AbelianFundamentalGroupSpace X → FiniteT0.RationalTorusBettiProfiles X
+
+/-- The finite-space torus comparison needed for the Euler exclusion. -/
+theorem asphericalAbelianEulerComparison : AsphericalAbelianEulerComparison.{u} := by
+  intro X _ _ _ ha hab
+  let : AsphericalSpace X := ha
+  let : AbelianFundamentalGroupSpace X := hab
+  exact FiniteT0.rationalTorusBettiProfiles_of_aspherical_abelian
 
 private theorem locallyPathConnected (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
     LocallyPathConnectedSpace X := by
@@ -106,7 +115,7 @@ def unconditionalRules : List (ExclusionRule.{u} True) :=
 def provedDimensionRules : List (ExclusionRule.{u} True) :=
   dimensionRules.map fun rule ↦ rule.discharge doubleOverlapCoverFreeFundamentalGroup
 
-/-- The homology deductions needing the aspherical graph comparison. -/
+/-- The homology deductions from the aspherical graph comparison. -/
 def graphRules : List (ExclusionRule.{u} AsphericalFreeComparison.{u}) :=
   [⟨"An aspherical space with a double-overlap contractible cover has torsion-free homology",
       [(.dimAtMostOne, true), (.aspherical, true)],
@@ -123,13 +132,14 @@ def graphRules : List (ExclusionRule.{u} AsphericalFreeComparison.{u}) :=
           (dimAtMostOneSpace_freeFundamentalGroup doubleOverlapCoverFreeFundamentalGroup)
           (h (.connected, true) (by simp)) (h (.abelianFundamentalGroup, false) (by simp))⟩]
 
-/-- The Whitehead consequence of the graph comparison, with trivial free group. -/
-def whiteheadRules : List (ExclusionRule.{u} AsphericalFreeComparison.{u}) :=
+/-- The acyclicity exclusion for simply connected aspherical spaces. -/
+def whiteheadRules : List (ExclusionRule.{u} True) :=
   [⟨"Simply connected aspherical spaces are acyclic",
       [(.simplyConnected, true), (.aspherical, true)], (.acyclic, true),
-      fun X _ _ _ input h ↦ by
+      fun X _ _ _ _ h ↦ by
         let : SimplyConnectedSpace X := h (.simplyConnected, true) (by simp)
-        exact acyclic_of_simplyConnected_aspherical input (h (.aspherical, true) (by simp))⟩]
+        exact TopologyByExample.acyclic_of_simplyConnected_aspherical
+          (h (.aspherical, true) (by simp))⟩]
 
 /-- The Euler exclusion needing the componentwise homology comparison. -/
 def eulerRules : List (ExclusionRule.{u} AsphericalAbelianEulerComparison.{u}) :=
@@ -146,21 +156,24 @@ assert_standard_axioms graphRules
 assert_standard_axioms whiteheadRules
 assert_standard_axioms eulerRules
 
+/-- Every additional exclusion in the finite T₀ audit holds unconditionally. -/
+def provedRules : List (ExclusionRule.{u} True) :=
+  unconditionalRules ++ provedDimensionRules ++ whiteheadRules ++
+    graphRules.map (fun rule ↦ rule.discharge asphericalFreeComparison) ++
+    eulerRules.map (fun rule ↦ rule.discharge asphericalAbelianEulerComparison)
+
+assert_standard_axioms provedRules
+
 /-- Serialize rules that share the stated theorem dependencies. -/
 def exportGroup {input : Prop} (names : List String)
     (rules : List (ExclusionRule input)) : Lean.Json :=
   Lean.Json.mkObj [("inputs", Lean.toJson names),
     ("rules", Lean.toJson (rules.map ExclusionRule.toJson))]
 
-/-- The proof-bearing rule groups, serialized for SAT enumeration. Each group has one input for
-each named deferred mathematical theorem on which its validity depends. -/
+/-- The proof-bearing rule groups, serialized for SAT enumeration. -/
 def auditExport : Lean.Json :=
   Lean.Json.mkObj [("format", Lean.toJson ("finite-t0-lean-clauses-v1" : String)),
     ("groups", Lean.toJson [
-      exportGroup.{0} [] unconditionalRules,
-      exportGroup.{0} [] provedDimensionRules,
-      exportGroup.{0} ["aspherical-free-homology"] whiteheadRules,
-      exportGroup.{0} ["aspherical-free-homology"] graphRules,
-      exportGroup.{0} ["aspherical-abelian-euler"] eulerRules])]
+      exportGroup.{0} [] provedRules])]
 
 end TopologyByExample.FinitePoset
