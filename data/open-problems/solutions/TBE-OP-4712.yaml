@@ -1,0 +1,22 @@
+problem_id: TBE-OP-4712
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4712.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/273
+notes: 'Yes: every weakly infinite-dimensional normal T₁ space is 𝒦-weakly infinite-dimensional for every
+  class 𝒦 of finite simplicial complexes (V. V. Fedorchuk, "Questions on dimensions modulo simplicial
+  complexes. II. Infinite-dimensional spaces", Questions Answers Gen. Topology 28 (2010) 27–53, Question
+  2.1, read). The catalogue statement fixes one complex K for all stages; the source asks about classes,
+  where every infinite sequence of complexes from the class must be inessential (Definitions 2.6–2.7),
+  and the Lean file also proves that form: in a weakly infinite-dimensional normal space every infinite
+  sequence of finite complexes is inessential (TbeOp4712.inessential_of_isWeaklyInfiniteDimensional).
+  The argument swells each closed family to an open family with the same nerve, applies weak infinite-dimensionality
+  once to the pairs (the union of the family, the complement of its swelling), and lets a fixed vertex
+  absorb the second neighbourhood. It was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and
+  checked by the agents and by Lean. It is short and elementary; no published source recording this answer
+  was found. Not checked by a human. Not claimed as new.'
