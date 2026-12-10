@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3385
+resolution: disproved
+date: '2026-12-10'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code / Codex
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator) / GPT-6.2 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3385.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/333
+notes: 'No: this is the same question as TBE-OP-2703 (Question 4.9 of J. Cao, Three open problems on the
+  Wijsman topology, as recorded in the catalogue; the paper was not re-read for this record), stated with
+  the hyperspace of nonempty closed sets and the Wijsman and Vietoris topologies given by subbasic sets.
+  Both presentations are homeomorphic to those of TBE-OP-2703 by the identity on closed sets, and the
+  counterexample of TBE-OP-2703 (a metric space with a Baire Vietoris hyperspace and a non-Baire Wijsman
+  hyperspace) is transferred along these identifications. The counterexample was written in part by an
+  AI model (OpenAI''s Codex, GPT-6.2 Astra) and completed by Claude; the reduction was written by Claude;
+  everything was checked by Lean. No published source recording this answer was found; it may well be
+  known. Not checked by a human. Not claimed as new.'
