@@ -1,0 +1,22 @@
+problem_id: TBE-OP-0912
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0912.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/239
+notes: 'No: a weakly chainable uniquely arcwise connected metric continuum need not have the fixed point
+  property (Bellamy''s question in Continua with the Houston Problem Book, 1995, Ch. 3, p. 34). M. Sobolewski,
+  "A weakly chainable uniquely arcwise connected continuum without the fixed point property", Fund. Math.
+  228 (2015), 81–86 (read in full), constructs a counterexample: a quotient of a countable family of double
+  sin(1/x)-curves with a simple 5-od attached, mapped onto by a chainable "booklet" and admitting a fixed-point-free
+  self-map. The Lean witness is a variant of this example constructed by the agents, a concrete subset
+  of R^4 in which pairs of points of consecutive pages are joined by small arcs instead of being identified;
+  it is not claimed to be homeomorphic to Sobolewski''s continuum. The booklet (realised in R^4 with the
+  paper''s identifications), the idea of mapping it onto the continuum, and the fixed-point-free map follow
+  the paper; the model and all formulas are the agents'' own. The paper states without proof that its
+  continuum is uniquely arcwise connected and that the booklet is chainable; the proofs here (gluing arcs
+  along finite stages with a sin(1/x) lemma; explicit epsilon-maps onto [0, 1]) are the agents'' own.
+  Not checked by a human. Not claimed as new.'
