@@ -48078,9 +48078,9 @@
       "logical_type": "Type A (ZFC)",
       "importance_score": 84,
       "tier": "B",
-      "statement_prose": "Does every infinite second-countable totally disconnected Hausdorff space admit a continuous Vietoris selection on its hyperspace 𝒞(X) of nonempty compact subsets?",
+      "statement_prose": "Does every infinite second-countable totally separated Hausdorff space admit a continuous Vietoris selection on its hyperspace 𝒞(X) of nonempty compact subsets?",
       "standing_assumptions": [
-        "Infinite second-countable totally disconnected Hausdorff space"
+        "Infinite second-countable Hausdorff space in which clopen sets separate distinct points"
       ],
       "origin_authors": [
         "V. Gutev",
@@ -48089,7 +48089,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 17 (Gutev-Nogura), Question 17, p. 168",
       "axioms_or_forcing_note": "ZFC problem; Sel[F_n(X)] != empty holds for all n for such spaces (Gutev-Nogura).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 17 (Gutev-Nogura), Question 17, p. 168).",
+      "status_notes": "Gutev, Fund. Math. 196 (2007), 275–287, p. 276 and Remarks 5.5–5.6, answers this affirmatively. The chapter uses totally disconnected to mean that each singleton is the intersection of clopen sets.",
       "rank": 1612,
       "id": "TBE-OP-1612"
     },
