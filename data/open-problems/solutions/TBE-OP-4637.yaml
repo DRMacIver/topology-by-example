@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4637.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/277
 notes: 'No: an LΣ(n)-space (n finite; all spaces Tychonoff) cannot have uncountable tightness (O. Okunev,
   "LΣ(κ)-spaces", Open Problems in Topology II, E. Pearl, ed., 2007, Ch. 6, Problem 11, p. 49, read in
   a text copy of the volume). Every regular LΣ(≤ n)-space has countable tightness, by induction on n:

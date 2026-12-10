@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2268.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/277
 notes: 'Yes: the lattice of closed sets of some topological space has a non-sober Scott topology (Xu and
   Zhao, "Some open problems on well-filtered spaces and sober spaces", Question 3.5, read in the arXiv
   version). The space is the Scott space of the countable complete lattice L with non-sober Scott topology
