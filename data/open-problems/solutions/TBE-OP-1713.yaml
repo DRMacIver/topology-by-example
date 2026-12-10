@@ -1,0 +1,22 @@
+problem_id: TBE-OP-1713
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1713.proved
+notes: 'Yes: there is a C-sequence on ω₁ whose walk tree T(ρ₁) is special. This formalizes the case µ
+  = ω of T. Inamdar and A. Rinot, ''Walks on uncountable ordinals and non-structure theorems for higher
+  Aronszajn lines'', arXiv:2410.08757 (preprint; journal publication not checked), Lemma 6.5 and Corollary
+  6.6, which answer Todorčević''s Walks on Ordinals Question 2.2.18 in ZFC. Sections 2 and 6 of the preprint
+  (Definitions 2.2, 2.4 and 2.7, Lemmas 2.5 and 2.8, Fact 2.6, Lemmas 6.3–6.5, Corollary 6.6) were read;
+  Todorčević''s book was not read, and the wording of the question was taken from the catalogue and from
+  the preprint. Departures: the C-sequence of Lemma 6.5 is given in an explicit form on ω₁ (ladders at
+  points of a fixed class D of limits pass through classes Z_n defined by the remainder modulo ω², and
+  ladders at points of Z_i begin with 0, …, i + 2); the key step follows Lemma 6.4; the specialness of
+  the tree is proved by a direct coding of nodes along a descending path (countable levels from coherence,
+  then an injective code on strictly comparable nodes), of the agents'' own, in place of Lemma 2.8 and
+  Todorčević''s Fact 2.6. The catalogue statement counts the points of C_β at or below α, while Todorčević''s
+  ρ₁ counts C_β ∩ α; the Lean file proves both versions with the same construction (proved and proved_strict).
+  Not checked by a human. Not claimed as new.'
