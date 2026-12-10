@@ -1,0 +1,25 @@
+problem_id: TBE-OP-3880
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3880.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/265
+notes: 'Yes: there is a metacompact nonparacompact Eberlein-Grothendieck space, i.e. a space embedded
+  in C_p(K) for a compact Hausdorff K (Arhangel''skii''s question, Pearl (ed.), Problems from Topology
+  Proceedings, 2003, Arhangel''skii survey, From §4.4, p. 129; read; no answer is recorded there). Let
+  K be the one-point compactification of the discrete space with points L a, R a (a real) and s. The space
+  X has points l a, r b and, for a ≠ b, e(a,b), embedded in C_p(K) as the indicator of L a, the indicator
+  of R b, and the function equal to 1 at L a and R b, to |a - b| at s and to 0 elsewhere. The edges are
+  isolated, and the stars {l a} ∪ {e(a,b) : |a - b| < ε} and their right-hand analogues are local bases
+  at the vertices. The left and right vertices are disjoint closed sets that cannot be separated (two
+  of uncountably many reals have stars of the same radius meeting in an edge), so the Hausdorff space
+  X is not normal. Choosing one star inside a member of a given open cover at each vertex, together with
+  the edge singletons, gives a point-finite open refinement, so X is metacompact but not paracompact.
+  The same space answers the companion question TBE-OP-3879. The construction was proposed by an AI model
+  (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean. No published source recording
+  this answer was found; the argument may well be known or folklore. Not checked by a human. Not claimed
+  as new.'

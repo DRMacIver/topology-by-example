@@ -1,0 +1,23 @@
+problem_id: TBE-OP-3948
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3948.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/265
+notes: 'Yes: there is a Hausdorff quasigroup whose multiplication is jointly continuous and whose divisions
+  are separately continuous but not jointly continuous (E. van Douwen, Contributed Problems L5(2), Pearl
+  (ed.), Problems from Topology Proceedings, 2003; read). The source asks for a preferably compact example;
+  that cannot exist, since in a compact Hausdorff quasigroup with continuous multiplication both divisions
+  have closed graphs and are continuous, so the formal statement drops compactness. The printed ''are
+  not jointly continuous'' is read in the formal statement as ''not both jointly continuous''; the stronger
+  reading, that neither division is jointly continuous, is also proved (TopologyByExample.OpenProblems.Solutions.TbeOp3948.neither_div_jointly_continuous,
+  using the product with the opposite quasigroup). The example is S × V with S = ℤ^ℕ (product of discrete
+  topologies) and V the finitely supported real sequences with the sup norm; the multiplication twists
+  the second coordinate by a contraction of the k-th coordinate by 1/(k+2) when both first coordinates
+  have their first nonzero entry at k. The construction was proposed by an AI model (OpenAI''s Codex,
+  GPT-6.2 Astra) and checked by the agents and by Lean. No published source recording this answer was
+  found; the argument may well be known or folklore. Not checked by a human. Not claimed as new.'

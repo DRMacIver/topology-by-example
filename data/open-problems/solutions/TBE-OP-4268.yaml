@@ -1,0 +1,25 @@
+problem_id: TBE-OP-4268
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4268.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/265
+notes: 'Yes, in ZFC, with λ = ℵ₁: there is a non-normal Hausdorff space of scattered height 2 whose set
+  of nonisolated points has cardinality λ and in which any two disjoint closed sets, one of size less
+  than λ, can be separated (L. Ludwig, Question 3, Pearl (ed.), Problems from Topology Proceedings, 2003,
+  Oxford 2000 problems, p. 157; read). The printed question does not fix λ, and the formal statement reads
+  it existentially; for the question as printed the answer is elementary. Ludwig''s Question 4 there asks
+  for an uncountable λ answering his Questions 2 and 3 simultaneously; that question, and Question 3 for
+  a prescribed λ, are not addressed. The witness has row vertices and column vertices indexed by countable
+  ordinals and isolated cells (α, β); a neighbourhood of the row vertex α contains the cells (α, β) for
+  β in a left neighbourhood of α, and a neighbourhood of the column vertex β contains the cells (α, β)
+  for all large α. Rows and columns cannot be separated (a closing-off argument gives a limit ordinal
+  where they meet), and a countable closed set lies in a clopen set with countably many vertices, where
+  a countable separation argument in a zero-dimensional space applies. The construction was proposed by
+  an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean. No published source
+  recording this answer was found; the argument may well be known or folklore. Not checked by a human.
+  Not claimed as new.'
