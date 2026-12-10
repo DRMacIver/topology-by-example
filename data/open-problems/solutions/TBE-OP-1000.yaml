@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1000
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1000.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/274
+notes: 'Yes, for every topological space X (the Tychonoff hypothesis is not used): X is a QN-space if
+  and only if C_p(X) is an α1-space. This is Theorem 11 ((a) ⇔ (d)) of L. Bukovský and J. Haleš, "QN-spaces,
+  wQN-spaces and covering properties", Topology Appl. 154 (2007) 848–858 (read: the theorem and its proof,
+  pp. 853–854), which also attributes the implication from α1 to QN to M. Scheepers. The Lean proofs of
+  both directions are direct variants that differ in detail from that paper''s, proposed by an AI model
+  (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean; in the formalization the agents
+  indexed the combined sequence for QN ⇒ α1 directly by the pairing function, and defined the control
+  sequence for α1 ⇒ QN by a greatest-index function rather than by explicit blocks. Not checked by a human.
+  Not claimed as new.'

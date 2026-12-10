@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3749
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3749.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/274
+notes: 'Yes. D. Buhagiar and V. Gutev, "Selections and deleted symmetric products", Tsukuba J. Math. 41
+  (2017) 1–20 (read: pp. 1–2 and Example 2.5), answer Question 1 (Hrušák and Martínez-Ruiz''s Question
+  4.4) with X the topologist''s sine curve {(t, sin(1/t)) : 0 < t ≤ 1} together with (0, 1) and (0, -1),
+  a second-countable Hausdorff subspace of the plane, and n = 3: each three-point subset has a unique
+  point of largest first coordinate, and selecting it is continuous. The Lean proof formalizes this space
+  and selection. The source deduces that X has no continuous weak selection from X having three noncut
+  points; the Lean proof instead uses a direct argument (connectedness of the parameter region {0 < s
+  < t ≤ 1} and two sequences of curve points approaching (0, 1) and (0, -1)), proposed by an AI model
+  (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean. Not checked by a human. Not
+  claimed as new.'

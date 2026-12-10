@@ -1,0 +1,22 @@
+problem_id: TBE-OP-1328
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1328.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/274
+notes: 'No: there are closed convex sets A, B in R^3 whose Minkowski sum C admits no continuous a : C
+  → A, b : C → B with c = a(c) + b(c). M. V. Balashov and D. Repovš, "On the splitting problem for selections",
+  J. Math. Anal. Appl. 355 (2009) 277–287 (arXiv:0807.3104; read), Example 1.1, state that the answer
+  to this question is negative in every space of dimension at least 3, with compact convex sets A, B in
+  R^3 (A built from an upper unit half-circle at height 0 and a lower unit half-circle at height 1, B
+  a vertical unit segment) for which no continuous a : A + B → A with c - a(c) ∈ B exists, by an exposed-point
+  argument. The Lean proof formalizes a simplified variant of that example, proposed by an AI model (OpenAI''s
+  Codex, GPT-6.2 Astra) and checked by the agents and by Lean: A is the closed convex hull of two parabolic
+  regions v0 + v1^2 ≤ 1 (v1 ≥ 0 at height 0, v1 ≤ 0 at height 1), B is the vertical unit segment over
+  the origin, and closed half-spaces replace exposed points. This A is closed and convex but unbounded,
+  whereas the source''s sets are compact; the question asks only for closed convex sets, so both examples
+  answer it. Only the continuity of a is used. Not checked by a human. Not claimed as new.'
