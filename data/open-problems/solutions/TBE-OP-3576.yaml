@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3576
+resolution: disproved
+date: '2026-12-10'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3576.disproved
+notes: 'No: the isometry group of the Urysohn sphere U₁ with the uniform topology has small subgroups;
+  every neighbourhood of the identity contains a subgroup {1, σ} with σ a nontrivial involution. The
+  Lean proof builds U₁ from scratch as the completion of a countable rational space realising every
+  finite rational Katětov request, proves the extension property for finite Katětov functions, and
+  derives finite ultrahomogeneity and finite universality by back and forth along a dense sequence.
+  A symmetric variant of the forth step, sending a new point x to a point y with d(x, y) = max over
+  matched points a of |d(x, σa) − d(x, a)|, extends a swapped pair at distance r to an involution
+  moving every point by at most r. Pestov''s chapter was not consulted beyond the catalogue statement.
+  A brief literature search (arXiv) found no published answer to this question; a related 2026 arXiv
+  preprint on no-small-subgroup properties of generic free subgroups of Iso(U₁) was seen at abstract
+  level only. Not checked by a human. Not claimed as new.'
