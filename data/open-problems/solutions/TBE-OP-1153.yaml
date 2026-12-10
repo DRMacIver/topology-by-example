@@ -1,0 +1,25 @@
+problem_id: TBE-OP-1153
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1153.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/257
+notes: 'No: a topological group all of whose finite powers are minimal can have a non-minimal power (D.
+  L. Grant, Problem L2 in Problems from Topology Proceedings, ed. E. Pearl, 2003). This is Theorem 4.1
+  of D. L. Grant and W. W. Comfort, Products and cardinal invariants of minimal topological groups, Canad.
+  Math. Bull. 29 (1986), 44-49: for r > 1 let G_r be the group of elements of the torsion subgroup of
+  the circle whose order is divisible by no r-th power of a prime; every finite power of G_r is minimal
+  and its countable power is not (Remark 4.2(a): no infinite power is). The Lean proof uses G_2, the elements
+  of squarefree order, but its arguments differ from the paper''s: the finite powers are handled by a
+  minimality criterion for subgroups of compact groups and the fact that every nontrivial closed subgroup
+  of a finite-dimensional torus contains a nonzero element of prime order, in place of the paper''s appeal
+  to Stephenson''s criterion and to the minimality of powers of the torsion of the circle; the countable
+  power is handled by a solenoid-type closed subgroup (sequences x with 2x_0 = 0 and 2x_{j+1} = x_j) meeting
+  it only in 0, in place of the closure of a cyclic subgroup. These two routes were proposed by an AI
+  model (OpenAI''s Codex, GPT-6.2 Astra) asked for help on this problem, and checked by the agents and
+  by Lean. Grant and Comfort''s Section 4 and Pearl''s Problem L2 were read directly; Stephenson''s 1971
+  paper was not read. Not checked by a human. Not claimed as new.'
