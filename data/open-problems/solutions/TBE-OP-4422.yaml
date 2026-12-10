@@ -1,0 +1,23 @@
+problem_id: TBE-OP-4422
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4422.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/308
+notes: 'No, for the catalogue''s universal reading: at α = ℶ_{ω₁}, a strong limit cardinal of uncountable
+  cofinality with 2^{<α} = α, there is no precompact Hausdorff abelian torsion group G with w(G) = |G|
+  = 2^{<α} and no proper dense subgroup. Comfort''s Question 2A.1(b) (Open Problems in Topology (1990),
+  pp. 326–327, read; also Question 5.4 of W. W. Comfort and J. van Mill, "Some topological groups with,
+  and some without, proper dense subgroups", Topology Appl. 41 (1991), read) asks for which α such groups
+  exist; Comfort and van Mill construct them when α is a strong limit of countable cofinality, and the
+  general question is not settled here. The Lean proof shows more: every precompact abelian torsion group
+  G with |G| of uncountable cofinality and w(G) ≤ |G| has a proper dense subgroup (choose one point in
+  each basic open set, by transfinite recursion, so that the generated subgroup misses a fixed element
+  of order p in a suitable quotient). The construction and the Lean proof were written by an AI model
+  (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. No published source recording
+  this answer was found (one bibliographic web search); the argument may well be known or folklore. Not
+  checked by a human. Not claimed as new.'

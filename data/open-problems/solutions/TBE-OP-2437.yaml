@@ -1,0 +1,26 @@
+problem_id: TBE-OP-2437
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2437.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/308
+notes: 'No: a metabelian countably compact totally minimal Hausdorff topological group need not be compact
+  (the metabelian case of Question 8.17(ii) of D. Dikranjan and M. Megrelishvili, "Minimality conditions
+  in topological groups", read in a 2013 manuscript version of the survey; the published page was not
+  checked). This is a corollary of the construction filed for TBE-OP-3974: the group of functions ℝ →
+  S₃ (discrete) taking values outside {1, t}, for a fixed reflection t, at only countably many points,
+  with the product topology. It is countably compact and totally minimal; it is metabelian (commutators
+  have rotation values, and rotations commute), hence solvable; and it is not compact, being a proper
+  dense subgroup of the compact product. The group and the Lean proofs of countable compactness and total
+  minimality were written by an AI model (OpenAI''s Codex, GPT-6.2 Astra); the Lean lemmas that it is
+  metabelian and solvable in the library''s sense and not compact, and the deduction, were written by
+  Claude agents; all were checked by Lean. The survey records, as known results, that sequentially complete
+  (in particular countably compact) totally minimal abelian groups are compact, and that totally minimal
+  nilpotent groups of finite exponent are compact; the witness is not nilpotent, so it is consistent with
+  these. The same group also settles TBE-OP-1580 (the solvable case). No published source recording this
+  answer was found (one bibliographic web search); it may well be known. Not checked by a human. Not claimed
+  as new.'
