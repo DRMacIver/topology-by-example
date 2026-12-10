@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3250
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3250.disproved
+notes: This answers in the negative the first part of Arhangel'skii and Tkachenko, Topological Groups
+  and Related Structures (2008), Open Problem 6.4.8, as worded in M. Tkachenko, Report on solutions to
+  open problems from the book "Topological groups and related structures", Questions Answers Gen. Topology
+  37 (2019), 47-64, item 37, p. 55, which lists this part as open. The 2008 book was not consulted (apart
+  from short search snippets, which show the same wording). The Sorgenfrey line, as an additive group,
+  is a Tychonoff paratopological group in which {0} is a compact set of countable character, but it admits
+  no perfect map onto a metrizable space; for the question as printed the answer is elementary. That the
+  Sorgenfrey line has no perfect metrizable image is stated in M. Patrakeev, Metrizable images of the
+  Sorgenfrey line, Topology Proc. 45 (2015), 253-269, Remark 24 (read); the proof here is the agents'
+  own and differs from Patrakeev's. The example was proposed by an AI model (OpenAI's Codex, GPT-6.2 Astra)
+  and checked by the agents and by Lean. Not checked by a human. Not claimed as new.
