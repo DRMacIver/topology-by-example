@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1957.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/299
 notes: 'Yes, under the catalogue''s hypotheses: if a second-countable Hausdorff group G acts continuously
   on a compact Hausdorff space X and the orbit space X/G is Hausdorff and second-countable, then X has
   a countable base. The question is Open Problem 10.3.2 of A. V. Arhangel''skii and M. Tkachenko, Topological

@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1979.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/299
 notes: 'No: for the two-element group acting freely on a suitable Tychonoff space X there is a compactification
   B of the orbit space X/G that is not the orbit space, over X/G, of any G-compactification of X (a compact
   Hausdorff G-space containing X as a dense subspace). The question is Zambakhidze''s, Question 2.9 of

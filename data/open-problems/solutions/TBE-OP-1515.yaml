@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1515.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/299
 notes: 'No: a Tychonoff space X with a free continuous action of the two-element group can have a submetrizable
   orbit space without being submetrizable. The question is Open Problem 10.4.1 of A. V. Arhangel''skii
   and M. Tkachenko, Topological Groups and Related Structures (2008) (read). The orbit space consists

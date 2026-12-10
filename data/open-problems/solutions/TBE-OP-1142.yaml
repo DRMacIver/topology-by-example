@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1142.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/299
 notes: 'No: the isometry group of L^1(R^2), with the topology of pointwise convergence, is a second-countable
   Hausdorff topological group with no finer second-countable zero-dimensional Hausdorff group topology.
   The question is Open Problem 7.6.1 of A. V. Arhangel''skii and M. Tkachenko, Topological Groups and
