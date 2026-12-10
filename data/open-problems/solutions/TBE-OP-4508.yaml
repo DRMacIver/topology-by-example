@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4508.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/280
 notes: 'Yes: the set X = (ℚ × ℚ) ⊔ P(P(ℚ × ℚ)) carries an infinite family F of mutually complementary
   topologies with |F| < |X| admitting no further topology complementary to every member. For each rational
   s the topology is the Alexandrov topology of a preorder whose classes off the origin lie on the lines

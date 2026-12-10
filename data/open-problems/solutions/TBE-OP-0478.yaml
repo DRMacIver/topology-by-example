@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0478.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/280
 notes: 'No for n = 1: there is no separable metrizable Abelian Hausdorff topological group of covering
   dimension at most one into which every such group embeds as a topological subgroup. The real line and
   the circle would both embed; the copy of the line is closed (a locally compact subgroup of a Hausdorff
@@ -16,7 +17,6 @@ notes: 'No for n = 1: there is no separable metrizable Abelian Hausdorff topolog
   directly, asks the question for each infinite cardinal τ and each natural number n; the catalogue statement
   is its countable-weight Abelian case with all n taken together, so refuting n = 1 refutes it. The same
   argument, with ℝⁿ in place of the line, covers every n ≥ 1 (not formalized); the case n = 0 is not addressed
-  here. The answer is elementary for the question as printed. The argument was proposed by
-  an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean. No published source
-  recording this answer was found; it may well be known. It has not been checked by a human. Not claimed
-  as new.'
+  here. The answer is elementary for the question as printed. The argument was proposed by an AI model
+  (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean. No published source recording
+  this answer was found; it may well be known. It has not been checked by a human. Not claimed as new.'
