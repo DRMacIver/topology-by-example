@@ -1,0 +1,23 @@
+problem_id: TBE-OP-4281
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4281.disproved
+notes: 'No: there is a completely metrizable, totally d-disconnected metric space (X, d) whose hyperspace
+  of nonempty closed sets has no selection continuous for the d-proximal topology. X is the group of convergent
+  real sequences whose n-th term lies in (n+1)^(-1) Z, with the supremum metric; it is a closed subgroup
+  of the space of convergent sequences, hence complete, and two points differing in coordinate n are separated
+  by a set at distance at least 1/(n+1) from its complement. The fibres of the limit map X -> R move continuously
+  with the limit, even in the Hausdorff metric, so a proximal-continuous selection would give a continuous
+  section R -> X, which a d-clopen set separating its values at 0 and 1 rules out. Question 1 of C. Costantini
+  and V. Gutev, "Recognizing special metrics by topological properties of the ''metric''-proximal hyperspace",
+  Tsukuba J. Math. 26 (2002) 145-169, was read; it is printed with the hypothesis "strongly zero-dimensional"
+  in parentheses, and this entry is the reading without it. The strongly zero-dimensional case (TBE-OP-4282)
+  is not addressed. Gutev''s survey "Selections and hyperspaces" (Recent Progress in General Topology
+  III), Problem 5.15, was not read. No published source recording this answer was found. The construction
+  and proof were written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents
+  and by Lean; they have not been checked by a human. Not claimed as new.'

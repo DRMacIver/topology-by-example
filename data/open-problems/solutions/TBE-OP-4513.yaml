@@ -1,0 +1,21 @@
+problem_id: TBE-OP-4513
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4513.proved
+notes: 'Yes: the strongly zero-dimensional metrizable space of TBE-OP-4517 has two compatible metrics
+  d and rho such that the hyperspace of nonempty closed sets has a selection continuous for the Ball topology
+  of d but none for that of rho. For d the selector of TBE-OP-4517 works. For rho, distinct points have
+  distance the sum of their heights; then the Ball topology does not separate a singleton on level zero
+  from the shrinking cylinders of level-zero points whose labels agree with it on an initial segment,
+  so a continuous selection would take each of the uncountably many isolated level-zero values on one
+  of only countably many cylinders. The example is not separable. The problem was taken from the catalogue
+  entry for V. Gutev, "Selections and hyperspaces" (Recent Progress in General Topology III), Problem
+  5.30; that survey and the paper in which the question was first asked were not read. No published source
+  recording this answer was found. The construction and proof were written by an AI model (OpenAI''s Codex,
+  GPT-6.2 Astra) and checked by Claude agents and by Lean; they have not been checked by a human. Not
+  claimed as new.'

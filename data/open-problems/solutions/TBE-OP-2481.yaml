@@ -1,0 +1,26 @@
+problem_id: TBE-OP-2481
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2481.proved
+notes: 'Yes, for the question as printed (Hausdorff spaces): the irregular lattice (Steen and Seebach,
+  Counterexamples in Topology, Example 79) is an infinite Hausdorff space that is not zero-dimensional
+  although the values s(X) of the Vietoris continuous selections s are dense. Ordering it column by column,
+  with the corner last, makes every principal initial segment clopen, so the least-point selector is continuous;
+  giving an isolated point priority on the clopen set of closed sets containing it gives a continuous
+  selector taking the whole space to that point, and the isolated points are dense. The corner has no
+  clopen neighbourhood inside its basic neighbourhood. The question was read as restated by V. Gutev,
+  "Approaching points by continuous selections", J. Math. Soc. Japan 58 (2006) 1203-1210, where all spaces
+  are assumed Hausdorff and it is called open whether "totally disconnected" can be strengthened to "zero-dimensional"
+  for spaces with dense selection values; the chapter of Open Problems in Topology II was not read. The
+  witness is not regular: for the question as printed the answer is elementary, and the question for regular
+  spaces is not addressed. A similar non-regular space (omega_1 + 1 with the countable limit ordinals
+  made closed) is described, in another context, in V. Gutev, "Extension of hyperspace selections" (arXiv:2310.19085),
+  together with the theorem that dense selection values are equivalent to a clopen pi-base; no published
+  source stating this answer to the question was found. The construction and proof were written by an
+  AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean; they have not been
+  checked by a human. Not claimed as new.'
