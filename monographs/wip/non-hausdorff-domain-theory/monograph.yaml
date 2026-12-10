@@ -3,8 +3,8 @@ series: Topology by Example
 status: wip
 title: Non-Hausdorff Topology and Domain Theory
 subtitle: A Work-in-Progress Classification of Twenty-Three Properties of T0 Spaces
-version: "0.2.1"
-date: "2026-12-09"
+version: "0.2.2"
+date: "2026-12-10"
 slice: non-hausdorff-domain-theory
 summary: >-
   An unnumbered work-in-progress monograph classifying twenty-three separation,

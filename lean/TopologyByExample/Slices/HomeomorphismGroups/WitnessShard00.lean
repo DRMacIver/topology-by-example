@@ -7,14 +7,16 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Slices.HomeomorphismGroups.WitnessCore
 import TopologyByExample.Slices.HomeomorphismGroups.WitnessShared01
-import TopologyByExample.Slices.HomeomorphismGroups.WitnessShared03
+import TopologyByExample.Slices.HomeomorphismGroups.WitnessShared02
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.OpenExtension
+import TopologyByExample.Operators.PointwiseFunctionSpace
 import TopologyByExample.Operators.Product
 import TopologyByExample.Operators.ProductTransfers
+import TopologyByExample.Operators.SmythPowerdomain
 import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.CantorSet
@@ -146,18 +148,18 @@ private theorem fact2 : ¬(TopologyByExample.TorsionHomeomorphismGroup (ℕ → 
 private theorem fact3 : ¬(TopologyByExample.FiniteHomeomorphismGroup (ℕ → ℕ)) :=
   propLogic6 _ _ fact2 (fun _ ↦ «conditional_rule.finite-homeo-implies-torsion-homeo» (X := (ℕ → ℕ)))
 private theorem fact4 : TopologyByExample.HomogeneousSpace (ℕ → ℕ) :=
-  propLogic0 _ _ Shared03.fact13 (fun _ ↦ «conditional_rule.countable-power-homogeneous» (X := (ℕ)))
+  propLogic0 _ _ Shared02.fact13 (fun _ ↦ «conditional_rule.countable-power-homogeneous» (X := (ℕ)))
 private theorem fact5 : ¬(SigmaCompactSpace (ℕ → ℕ)) :=
-  propLogic33 _ _ Shared03.fact5 («conditional_rule.countable-power-sigma-compact» (X := (ℕ)))
+  propLogic33 _ _ Shared02.fact5 («conditional_rule.countable-power-sigma-compact» (X := (ℕ)))
 private theorem fact6 : ¬(Countable (ℕ → ℕ)) :=
   propLogic6 _ _ fact5 (fun _ ↦ «conditional_rule.countable-implies-sigma-compact» (X := (ℕ → ℕ)))
 private theorem fact7 : ¬(TopologyByExample.CountableHomeomorphismGroup (ℕ → ℕ)) :=
   propLogic5 _ _ _ fact4 fact6 (fun _ _ ↦ «conditional_rule.homogeneous-countable-homeo-implies-countable» (X := (ℕ → ℕ)))
 private theorem fact8 : TopologyByExample.StronglyLocallyHomogeneousSpace (ℕ → ℕ) := TopologyByExample.HomeoGroups.baire_slh
 private theorem fact9 : T0Space (ℕ → ℕ) :=
-  propLogic34 _ _ Shared03.fact22 («conditional_rule.countable-power-t0» (X := (ℕ)))
+  propLogic34 _ _ Shared02.fact22 («conditional_rule.countable-power-t0» (X := (ℕ)))
 private theorem fact10 : ¬(DiscreteTopology (ℕ → ℕ)) :=
-  propLogic35 _ _ Shared03.fact7 («conditional_rule.countable-power-discrete» (X := (ℕ)))
+  propLogic35 _ _ Shared02.fact7 («conditional_rule.countable-power-discrete» (X := (ℕ)))
 private theorem fact11 : ¬(TopologyByExample.AbelianHomeomorphismGroup (ℕ → ℕ)) :=
   propLogic36 _ _ _ _ fact8 fact9 fact10 (fun _ _ _ ↦ «conditional_rule.slh-abelian-t0-implies-discrete» (X := (ℕ → ℕ)))
 private theorem fact12 : TopologyByExample.AdmitsTopologicalGroupStructure (ℕ → ℕ) := TopologyByExample.PolishSpaces.baireSpace_admitsTopologicalGroupStructure
@@ -165,7 +167,7 @@ private theorem fact13 : TopologyByExample.BihomogeneousSpace (ℕ → ℕ) :=
   propLogic0 _ _ fact12 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (ℕ → ℕ)))
 private theorem fact14 : TopologyByExample.StronglyTwoHomogeneousSpace (ℕ → ℕ) := TopologyByExample.HomeoGroups.baire_stronglyTwoHomogeneous
 private theorem fact15 : ¬(TopologyByExample.UniquelyHomogeneousSpace (ℕ → ℕ)) :=
-  propLogic23 _ _ _ _ fact8 fact9 fact10 (fun _ _ _ ↦ «conditional_rule.slh-uniquely-homogeneous-t0-implies-discrete» (X := (ℕ → ℕ)))
+  propLogic21 _ _ _ _ fact8 fact9 fact10 (fun _ _ _ ↦ «conditional_rule.slh-uniquely-homogeneous-t0-implies-discrete» (X := (ℕ → ℕ)))
 private theorem fact16 : TopologyByExample.FinitelyManyOrbitsSpace (ℕ → ℕ) :=
   propLogic2 _ _ fact4 (fun _ ↦ «conditional_rule.homogeneous-implies-finitely-many-orbits» (X := (ℕ → ℕ)))
 private theorem fact17 : TopologyByExample.OpenOrbitsSpace (ℕ → ℕ) :=
@@ -175,15 +177,15 @@ private theorem fact18 : ¬(Subsingleton (ℕ → ℕ)) :=
 private theorem fact19 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (ℕ → ℕ)) :=
   propLogic7 _ _ _ fact12 fact18 (fun _ _ ↦ «conditional_rule.admits-group-hfpp-implies-subsingleton» (X := (ℕ → ℕ)))
 private theorem fact20 : TopologicalSpace.IsCompletelyMetrizableSpace ℕ :=
-  propLogic2 _ _ Shared03.fact0 (fun _ ↦ «conditional_rule.discrete-implies-completely-metrizable» (X := (ℕ)))
+  propLogic2 _ _ Shared02.fact0 (fun _ ↦ «conditional_rule.discrete-implies-completely-metrizable» (X := (ℕ)))
 private theorem fact21 : TopologicalSpace.IsCompletelyMetrizableSpace (ℕ → ℕ) :=
   propLogic34 _ _ fact20 («conditional_rule.countable-power-completely-metrizable» (X := (ℕ)))
 private theorem fact22 : TopologicalSpace.SeparableSpace (ℕ → ℕ) :=
-  propLogic34 _ _ Shared03.fact21 («conditional_rule.countable-power-separable» (X := (ℕ)))
+  propLogic34 _ _ Shared02.fact21 («conditional_rule.countable-power-separable» (X := (ℕ)))
 private theorem fact23 : ZeroDimensionalSpace (ℕ → ℕ) :=
-  propLogic34 _ _ Shared03.fact26 («conditional_rule.countable-power-zero-dimensional» (X := (ℕ)))
+  propLogic34 _ _ Shared02.fact26 («conditional_rule.countable-power-zero-dimensional» (X := (ℕ)))
 private theorem fact24 : TopologyByExample.NowhereLocallyCompactSpace (ℕ → ℕ) :=
-  propLogic37 _ _ _ _ Shared03.fact5 («conditional_rule.countable-power-polish-clauses» (X := (ℕ)))
+  propLogic37 _ _ _ _ Shared02.fact5 («conditional_rule.countable-power-polish-clauses» (X := (ℕ)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition25 : Nonempty (ℕ → ℕ) := by
@@ -193,15 +195,15 @@ private theorem fact26 : TopologyByExample.CountableDenseHomogeneousSpace (ℕ �
   have _h43 : Nonempty (ℕ → ℕ) := condition25
   propLogic38 _ _ _ _ _ fact21 fact22 fact23 fact24 (fun _ _ _ _ ↦ «conditional_rule.nlc-zero-dim-polish-nonempty-implies-cdh» (X := (ℕ → ℕ)))
 private theorem fact27 : T1Space (ℕ → ℕ) :=
-  propLogic34 _ _ Shared03.fact24 («conditional_rule.countable-power-t1» (X := (ℕ)))
+  propLogic34 _ _ Shared02.fact24 («conditional_rule.countable-power-t1» (X := (ℕ)))
 private theorem fact28 : T2Space (ℕ → ℕ) :=
-  propLogic34 _ _ Shared03.fact23 («conditional_rule.countable-power-t2» (X := (ℕ)))
+  propLogic34 _ _ Shared02.fact23 («conditional_rule.countable-power-t2» (X := (ℕ)))
 private theorem fact29 : ¬(CompactSpace (ℕ → ℕ)) :=
-  propLogic39 _ _ Shared03.fact5 («conditional_rule.countable-power-compact» (X := (ℕ)))
+  propLogic39 _ _ Shared02.fact5 («conditional_rule.countable-power-compact» (X := (ℕ)))
 private theorem fact30 : ¬(PreconnectedSpace (ℕ → ℕ)) :=
-  propLogic39 _ _ Shared03.fact8 («conditional_rule.countable-power-connected» (X := (ℕ)))
+  propLogic39 _ _ Shared02.fact8 («conditional_rule.countable-power-connected» (X := (ℕ)))
 private theorem fact31 : TopologicalSpace.MetrizableSpace (ℕ → ℕ) :=
-  propLogic34 _ _ Shared03.fact16 («conditional_rule.countable-power-metrizable» (X := (ℕ)))
+  propLogic34 _ _ Shared02.fact16 («conditional_rule.countable-power-metrizable» (X := (ℕ)))
 private theorem fact32 : ¬(Finite (ℕ → ℕ)) :=
   propLogic3 _ _ fact0 (fun _ ↦ «conditional_rule.finite-implies-compact-open-homeo-group» (X := (ℕ → ℕ)))
 private theorem fact33 : ZeroDimensionalSpace Bool :=
@@ -236,13 +238,13 @@ private theorem fact48 : CompactSpace (ℕ → Bool) :=
 private theorem fact49 : T2Space (ℕ → Bool) :=
   propLogic34 _ _ Shared01.fact52 («conditional_rule.countable-power-t2» (X := (Bool)))
 private theorem fact50 : TopologyByExample.CompactOpenHomeoGroup (ℕ → Bool) :=
-  propLogic16 _ _ _ fact48 fact49 (fun _ _ ↦ «conditional_rule.compact-t2-implies-compact-open-homeo-group» (X := (ℕ → Bool)))
+  propLogic14 _ _ _ fact48 fact49 (fun _ _ ↦ «conditional_rule.compact-t2-implies-compact-open-homeo-group» (X := (ℕ → Bool)))
 private theorem fact51 : TopologyByExample.AdmitsTopologicalGroupStructure (ℕ → Bool) := TopologyByExample.PolishSpaces.cantorSet_admitsTopologicalGroupStructure
 private theorem fact52 : TopologyByExample.BihomogeneousSpace (ℕ → Bool) :=
   propLogic0 _ _ fact51 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (ℕ → Bool)))
 private theorem fact53 : TopologyByExample.StronglyTwoHomogeneousSpace (ℕ → Bool) := TopologyByExample.HomeoGroups.cantor_stronglyTwoHomogeneous
 private theorem fact54 : ¬(TopologyByExample.UniquelyHomogeneousSpace (ℕ → Bool)) :=
-  propLogic23 _ _ _ _ fact45 fact46 fact38 (fun _ _ _ ↦ «conditional_rule.slh-uniquely-homogeneous-t0-implies-discrete» (X := (ℕ → Bool)))
+  propLogic21 _ _ _ _ fact45 fact46 fact38 (fun _ _ _ ↦ «conditional_rule.slh-uniquely-homogeneous-t0-implies-discrete» (X := (ℕ → Bool)))
 private theorem fact55 : TopologyByExample.FinitelyManyOrbitsSpace (ℕ → Bool) :=
   propLogic2 _ _ fact42 (fun _ ↦ «conditional_rule.homogeneous-implies-finitely-many-orbits» (X := (ℕ → Bool)))
 private theorem fact56 : TopologyByExample.OpenOrbitsSpace (ℕ → Bool) :=

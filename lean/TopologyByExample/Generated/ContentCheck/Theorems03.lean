@@ -13,8 +13,11 @@ public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
+public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
@@ -121,6 +124,8 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.DoubleJonesMetacompact
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
+public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -147,6 +152,9 @@ public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
 public import TopologyByExample.Theorems.InverseApproximationLimit
+public import TopologyByExample.Theorems.KappaDowker.Basic
+public import TopologyByExample.Theorems.KappaDowker.Cardinals
+public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
@@ -155,11 +163,18 @@ public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
 public import TopologyByExample.Theorems.MonotoneMapsAndLimits
+public import TopologyByExample.Theorems.Morita.Balogh.Basic
+public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
+public import TopologyByExample.Theorems.Morita.Balogh.Setup
+public import TopologyByExample.Theorems.Morita.BingH
+public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
+public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.NagataSmirnov
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenExtensionArcs
 public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.OrderEndpoints
 public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.OrderJumps
@@ -217,6 +232,7 @@ public import TopologyByExample.Theorems.SineCurveArcs
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.SpecializingArcEndpoints
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
@@ -1138,6 +1154,12 @@ assert_standard_axioms TopologyByExample.MisraSparse.not_connectedSpace
 -- monotone-inverse-limit-projection-fibers: Connected fibres of monotone inverse-limit projections
 noncomputable example := @TopologyByExample.SequentialInverseLimit.hasConnectedFibers_projection
 assert_standard_axioms TopologyByExample.SequentialInverseLimit.hasConnectedFibers_projection
+-- morita-conjecture-mb: Morita's conjecture M(b)
+noncomputable example := @TopologyByExample.OpenProblemTheorems.morita_M_b
+assert_standard_axioms TopologyByExample.OpenProblemTheorems.morita_M_b
+-- morita-conjecture-mc: Morita's conjecture M(c)
+noncomputable example := @TopologyByExample.OpenProblemTheorems.morita_M_c
+assert_standard_axioms TopologyByExample.OpenProblemTheorems.morita_M_c
 -- multiplying-a-point-in-a-subspace-of-the-line-obstructs-arcs: Multiplying a point in a space with a continuous injection into the line obstructs arc connectedness
 noncomputable example := @TopologyByExample.WithOrigins.not_arcConnectedSpace
 assert_standard_axioms TopologyByExample.WithOrigins.not_arcConnectedSpace
@@ -1417,6 +1439,10 @@ example (X : Type u) [TopologicalSpace X] :
 -- plane-open-separation-continuum: A continuum outside two disjoint plane opens
 noncomputable example := @TopologyByExample.PlaneRectangle.exists_compact_connected_outside
 assert_standard_axioms TopologyByExample.PlaneRectangle.exists_compact_connected_outside
+-- pointwise-function-space-t0: Pointwise function space into a $T_0$ space is $T_0$
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((T0Space Y) → (T0Space (TopologyByExample.PointwiseFunctionSpace X Y))) :=
+    TopologyByExample.PointwiseFunctionSpace.t0Space
 -- polish-locally-compact-locally-connected-noncompact-implies-not-fpp: Noncompact locally compact locally connected Polish spaces lack the fixed-point property
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [TopologicalSpace.SeparableSpace X] [LocallyCompactSpace X] [LocallyConnectedSpace X] (h5 : ¬(CompactSpace X)) :
     ¬(TopologyByExample.FixedPointProperty X) :=
@@ -1787,6 +1813,10 @@ example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [RegularSpace X]
 example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [SecondCountableTopology X] [T2Space X] [BaireSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
     LocallyCompactSpace X :=
     TopologyByExample.PolishSpaces.sigmaCompact_secondCountable_t2_baire_cdh_locallyCompact
+-- sigma-compact-second-countable-t2-cdh-implies-locally-compact: Sigma-compact second-countable Hausdorff CDH spaces are locally compact
+example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [SecondCountableTopology X] [T2Space X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+    LocallyCompactSpace X :=
+    TopologyByExample.OpenProblemTheorems.locallyCompactSpace_of_sigmaCompact_secondCountable_t2_cdh
 -- sigma-compact-t2-baire-nowhere-locally-compact-implies-not-groupable: Nowhere locally compact σ-compact Hausdorff Baire spaces admit no topological group structure
 example (X : Type u) [TopologicalSpace X] [T2Space X] [BaireSpace X] [SigmaCompactSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
     ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) :=
@@ -1994,10 +2024,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     ((TopologyByExample.PathPreconnectedSpace (X ⊕ Y)) → False) :=
     TopologyByExample.not_pathPreconnectedSpace_sum
--- sum-open-orbits: A disjoint sum of spaces with open orbits has open orbits
-example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.OpenOrbitsSpace X] [TopologyByExample.OpenOrbitsSpace Y] :
-    TopologyByExample.OpenOrbitsSpace (X ⊕ Y) :=
-    TopologyByExample.HomeoGroups.sum_openOrbits
+-- sum-open-orbits: A disjoint sum has open orbits if and only if both summands do
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    (TopologyByExample.OpenOrbitsSpace (X ⊕ Y)) ↔ (TopologyByExample.OpenOrbitsSpace X) ∧ (TopologyByExample.OpenOrbitsSpace Y) :=
+    TopologyByExample.OpenProblemTheorems.openOrbitsSpace_sum_iff
 -- sum-p-space: Disjoint sums of two P-spaces are P-spaces
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.PSpace X] [TopologyByExample.PSpace Y] :
     TopologyByExample.PSpace (X ⊕ Y) :=

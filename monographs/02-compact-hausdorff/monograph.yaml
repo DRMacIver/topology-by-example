@@ -4,8 +4,8 @@ status: series
 volume: 2
 title: Compact Hausdorff Spaces
 subtitle: A Classification of Twenty-Eight Properties of Compacta
-version: "0.11.2"
-date: "2026-12-09"
+version: "0.11.3"
+date: "2026-12-10"
 slice: compact-hausdorff
 summary: >-
   Volume 2 of the Topology by Example series, classifying twenty-eight cardinal,

@@ -15,8 +15,13 @@ public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
+public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.SmythPowerdomain.Countable
+public import TopologyByExample.Operators.SmythPowerdomain.Rat
+public import TopologyByExample.Operators.SmythPowerdomain.Scott
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
@@ -126,6 +131,8 @@ public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
+public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.DowkerCompactProduct
 public import TopologyByExample.Theorems.DowkerProduct
 public import TopologyByExample.Theorems.EngelkingIntegration
@@ -152,6 +159,9 @@ public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteFactorArcs
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KappaDowker.Basic
+public import TopologyByExample.Theorems.KappaDowker.Cardinals
+public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
@@ -162,6 +172,12 @@ public import TopologyByExample.Theorems.MengerNotHurewicz
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricSigmaBasis
 public import TopologyByExample.Theorems.MonotoneMapsAndLimits
+public import TopologyByExample.Theorems.Morita.Balogh.Basic
+public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
+public import TopologyByExample.Theorems.Morita.Balogh.Setup
+public import TopologyByExample.Theorems.Morita.BingH
+public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
+public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.NestedSubcontinua
 public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OmegaBounded
@@ -172,6 +188,7 @@ public import TopologyByExample.Theorems.OpenExtensionArcs
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenPartCompactMetacompact
 public import TopologyByExample.Theorems.OpenPartMetacompact
+public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.OrdConnectedCofinal
 public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.OrderRefinement
@@ -234,6 +251,7 @@ public import TopologyByExample.Theorems.SineResolutionAtomic
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
@@ -543,6 +561,10 @@ assert_standard_axioms TopologyByExample.IndecomposableSpace.of_surjective_monot
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [NormalSpace X] [TopologyByExample.BiconnectedSpace X] :
     TopologyByExample.StronglyConnectedSpace X :=
     TopologyByExample.stronglyConnectedSpace_of_compactSpace_of_normalSpace_of_biconnectedSpace
+-- compact-scattered-implies-sequentially-compact: Compact scattered spaces are sequentially compact
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.ScatteredSpace X] :
+    SeqCompactSpace X :=
+    TopologyByExample.OpenProblemTheorems.seqCompactSpace_of_compact_scattered
 -- compact-t2-frechet-urysohn-ccc-implies-cardinality-at-most-c: Compact Hausdorff Fréchet–Urysohn ccc spaces have cardinality at most continuum
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [FrechetUrysohnSpace X] (h4 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     Cardinal.mk X ≤ Cardinal.continuum :=
@@ -800,6 +822,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [
 -- day-kelly-exponentiability: Day–Kelly exponentiability theorem
 noncomputable example := @TopologyByExample.coreCompactSpace_iff_exponentiable_sierpinski
 assert_standard_axioms TopologyByExample.coreCompactSpace_iff_exponentiable_sierpinski
+-- de-la-vega-compact-t2-homogeneous-countably-tight-cardinality: De la Vega's theorem on compact homogeneous spaces of countable tightness
+noncomputable example := @TopologyByExample.OpenProblemTheorems.deLaVega_compact_t2_homogeneous_countablyTight_card_le_continuum
+assert_standard_axioms TopologyByExample.OpenProblemTheorems.deLaVega_compact_t2_homogeneous_countablyTight_card_le_continuum
 -- deleted-product-not-normal: A product with one point removed that is neither normal nor countably paracompact
 noncomputable example := @TopologyByExample.not_normalSpace_and_not_countablyParacompactSpace_compl_singleton_prod
 assert_standard_axioms TopologyByExample.not_normalSpace_and_not_countablyParacompactSpace_compl_singleton_prod
@@ -1494,6 +1519,10 @@ assert_standard_axioms TopologyByExample.alexandrovDiscrete_generateFrom
 -- point-in-every-closure-hyperconnected: A space with a point whose closure is the whole space is hyperconnected
 noncomputable example := @TopologyByExample.preirreducibleSpace_of_forall_specializes
 assert_standard_axioms TopologyByExample.preirreducibleSpace_of_forall_specializes
+-- pointwise-function-space-t2: Pointwise function space into a Hausdorff space is Hausdorff
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((T2Space Y) → (T2Space (TopologyByExample.PointwiseFunctionSpace X Y))) :=
+    TopologyByExample.PointwiseFunctionSpace.t2Space
 -- preconnected-subset-clopen: A preconnected set meeting a clopen set lies in it
 noncomputable example := @IsPreconnected.subset_isClopen
 assert_standard_axioms IsPreconnected.subset_isClopen
@@ -1919,6 +1948,14 @@ assert_standard_axioms TopologyByExample.SineInsertion.projection_eq_of_joined
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] [T1Space X] [PreconnectedSpace X] (h4 : ¬(TopologyByExample.TotallyPathDisconnectedSpace X)) :
     TopologyByExample.PathPreconnectedSpace X :=
     TopologyByExample.HomeoGroups.slh_t1_connected_not_totallyPathDisconnected_pathPreconnected h4
+-- smyth-powerdomain-scott: The Smyth powerdomain of a metrizable space is a Scott space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologicalSpace.MetrizableSpace X) → (TopologyByExample.ScottTopologySpace (TopologyByExample.SmythPowerdomain X))) :=
+    TopologyByExample.SmythPowerdomain.scottTopologySpace
+-- smyth-powerdomain-second-countable: The Smyth powerdomain of a second-countable space is second countable
+example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
+    SecondCountableTopology (TopologyByExample.SmythPowerdomain X) :=
+    TopologyByExample.SmythPowerdomain.secondCountableTopology
 -- sober-implies-well-filtered: Sober spaces are well-filtered
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] :
     TopologyByExample.WellFilteredSpace X :=

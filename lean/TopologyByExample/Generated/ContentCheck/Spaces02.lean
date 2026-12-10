@@ -14,8 +14,11 @@ public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
+public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.AlteredLongRay
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
@@ -30,6 +33,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
 public import TopologyByExample.Spaces.CompactHausdorffBatch8Fedorchuk77
+public import TopologyByExample.Spaces.CountableMetricHedgehog
 public import TopologyByExample.Spaces.DeletedIntegerContinuum
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
@@ -57,7 +61,9 @@ public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
+public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.RealExtensions
+public import TopologyByExample.Spaces.RealLayeredSpace
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.ScatteredDoubleSolomon
 public import TopologyByExample.Spaces.SineCurves
@@ -69,6 +75,7 @@ public import TopologyByExample.Spaces.StrongParallelLine
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.ThomasPlank
+public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
 public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.UniformCorkscrewCone
@@ -108,6 +115,8 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
+public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -123,15 +132,25 @@ public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteCardinality
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KappaDowker.Basic
+public import TopologyByExample.Theorems.KappaDowker.Cardinals
+public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.ManyOriginsCardinality
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
+public import TopologyByExample.Theorems.Morita.Balogh.Basic
+public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
+public import TopologyByExample.Theorems.Morita.Balogh.Setup
+public import TopologyByExample.Theorems.Morita.BingH
+public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
+public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OriginsMetacompact
 public import TopologyByExample.Theorems.PSpaces
@@ -162,6 +181,7 @@ public import TopologyByExample.Theorems.SineCurveArcs
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.SplittingNumber
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
@@ -524,6 +544,20 @@ example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Colla
 -- Condition nonempty of collapsed-bernstein-set
 example : Nonempty TopologyByExample.CollapsedBernstein.Space :=
     inferInstance
+-- compact-t1-homogeneous-non-bihomogeneous-int
+noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.CompactT1HomogeneousNonBihomogeneousInt := inferInstance
+-- compact-t1-homogeneous-non-bihomogeneous-int: bihomogeneous = false
+example : ¬(TopologyByExample.BihomogeneousSpace TopologyByExample.OpenProblemFrontierSpaces.CompactT1HomogeneousNonBihomogeneousInt) :=
+    TopologyByExample.OpenProblemFrontierSpaces.compactT1HomogeneousNonBihomogeneousInt_not_bihomogeneous
+-- compact-t1-homogeneous-non-bihomogeneous-int: compact = true
+example : CompactSpace TopologyByExample.OpenProblemFrontierSpaces.CompactT1HomogeneousNonBihomogeneousInt :=
+    inferInstance
+-- compact-t1-homogeneous-non-bihomogeneous-int: homogeneous = true
+example : TopologyByExample.HomogeneousSpace TopologyByExample.OpenProblemFrontierSpaces.CompactT1HomogeneousNonBihomogeneousInt :=
+    inferInstance
+-- compact-t1-homogeneous-non-bihomogeneous-int: t1 = true
+example : T1Space TopologyByExample.OpenProblemFrontierSpaces.CompactT1HomogeneousNonBihomogeneousInt :=
+    inferInstance
 -- connected-fedorchuk-compactum
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.ConnectedFedorchuk.Space required_pos_diamond) := inferInstance
 -- connected-fedorchuk-compactum: cardinality-at-most-c = false
@@ -597,6 +631,23 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of connected-fedorchuk-duplicate
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.ConnectedFedorchukDuplicate.Space required_pos_diamond) :=
     inferInstance
+-- countable-metric-hedgehog
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.CountableMetricHedgehog.Hedgehog := inferInstance
+-- countable-metric-hedgehog: compact = false
+example : ¬(CompactSpace TopologyByExample.Spaces.CountableMetricHedgehog.Hedgehog) :=
+    TopologyByExample.Spaces.CountableMetricHedgehog.not_compact
+-- countable-metric-hedgehog: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Spaces.CountableMetricHedgehog.Hedgehog :=
+    TopologyByExample.Spaces.CountableMetricHedgehog.isCompletelyMetrizableSpace
+-- countable-metric-hedgehog: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.Spaces.CountableMetricHedgehog.Hedgehog :=
+    TopologyByExample.Spaces.CountableMetricHedgehog.fpp
+-- countable-metric-hedgehog: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.Spaces.CountableMetricHedgehog.Hedgehog :=
+    TopologyByExample.Spaces.CountableMetricHedgehog.locallyConnected
+-- countable-metric-hedgehog: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.Spaces.CountableMetricHedgehog.Hedgehog :=
+    TopologyByExample.Spaces.CountableMetricHedgehog.separable
 -- deleted-integer
 noncomputable example : TopologicalSpace TopologyByExample.DeletedIntegerContinuum.Space := inferInstance
 -- Result deleted-integer/deleted-integer-presentation: The deleted integer presentation
@@ -639,6 +690,11 @@ assert_standard_axioms TopologyByExample.BookIllustrations.reciprocal_sequence
 -- Result discrete-naturals/reciprocal-metric: Complete and incomplete metrics with the same discrete topology
 noncomputable example := @TopologyByExample.BookIllustrations.reciprocal_metric
 assert_standard_axioms TopologyByExample.BookIllustrations.reciprocal_metric
+-- discrete-naturals-times-opc-discrete-naturals
+noncomputable example : TopologicalSpace (ℕ × OnePoint ℕ) := inferInstance
+-- discrete-naturals-times-opc-discrete-naturals: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup (ℕ × OnePoint ℕ)) :=
+    TopologyByExample.OpenProblemSpaceProperties.nat_prod_onePointNat_not_compactOpenHomeoGroup
 -- discrete-ordinal-limit-successors
 noncomputable example : TopologicalSpace TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := inferInstance
 -- member discrete-ordinal-limit-successors of discrete-spaces: hypothesis uncountable; witness X := TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace
@@ -1807,6 +1863,17 @@ example : Nonempty (OnePoint ℚ) :=
 -- Condition nontrivial of opc-rationals
 example : Nontrivial (OnePoint ℚ) :=
     TopologyByExample.OpcRationals.nontrivial
+-- real-layered-space
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.RealLayeredSpace.X := inferInstance
+-- real-layered-space: countable-homeomorphism-group = false
+example : ¬(TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.RealLayeredSpace.X) :=
+    TopologyByExample.Spaces.RealLayeredSpace.not_countableHomeomorphismGroup
+-- real-layered-space: t0 = true
+example : T0Space TopologyByExample.Spaces.RealLayeredSpace.X :=
+    TopologyByExample.Spaces.RealLayeredSpace.t0Space
+-- real-layered-space: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.RealLayeredSpace.X :=
+    TopologyByExample.Spaces.RealLayeredSpace.unique
 -- solomon-scattered
 noncomputable example : TopologicalSpace TopologyByExample.SolomonScattered := inferInstance
 -- solomon-scattered: completely-regular = true
@@ -1982,6 +2049,14 @@ example : Nonempty TopologyByExample.SwingleArensGlobal :=
 -- Condition nontrivial of swingle-arens-global
 example : Nontrivial TopologyByExample.SwingleArensGlobal :=
     TopologyByExample.SwingleArensGlobal.nontrivial
+-- torsion-homeo-non-compact-open-space
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point := inferInstance
+-- torsion-homeo-non-compact-open-space: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point) :=
+    TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.composition_fails
+-- torsion-homeo-non-compact-open-space: torsion-homeomorphism-group = true
+example : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.torsion
 -- torus-stick
 noncomputable example : TopologicalSpace TopologyByExample.TorusStick := inferInstance
 -- torus-stick: abelian-fundamental-group = true

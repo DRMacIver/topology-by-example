@@ -11,8 +11,10 @@ import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.OpenExtension
+import TopologyByExample.Operators.PointwiseFunctionSpace
 import TopologyByExample.Operators.Product
 import TopologyByExample.Operators.ProductTransfers
+import TopologyByExample.Operators.SmythPowerdomain
 import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.Circle
@@ -150,7 +152,7 @@ theorem fact6 : TopologicalSpace.MetrizableSpace Circle := TopologyByExample.Cir
 theorem fact7 : T2Space Circle :=
   propLogic0 _ _ fact6 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (Circle)))
 theorem fact8 : TopologyByExample.CompactOpenHomeoGroup Circle :=
-  propLogic16 _ _ _ fact5 fact7 (fun _ _ ↦ «conditional_rule.compact-t2-implies-compact-open-homeo-group» (X := (Circle)))
+  propLogic14 _ _ _ fact5 fact7 (fun _ _ ↦ «conditional_rule.compact-t2-implies-compact-open-homeo-group» (X := (Circle)))
 theorem fact9 : TopologyByExample.PathPreconnectedSpace Circle :=
   propLogic0 _ _ fact4 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (Circle)))
 theorem fact10 : PreconnectedSpace Circle :=
@@ -161,7 +163,7 @@ theorem fact13 : ¬(DiscreteTopology Circle) :=
   propLogic6 _ _ fact12 (fun _ ↦ «conditional_rule.discrete-implies-linearly-orderable» (X := (Circle)))
 theorem fact14 : TopologyByExample.CountableDenseHomogeneousSpace Circle := TopologyByExample.PolishSpaces.circle_countableDenseHomogeneous
 theorem fact15 : ¬(Countable Circle) :=
-  propLogic20 _ _ _ fact13 fact14 (fun _ h2 ↦ «conditional_rule.countable-not-discrete-not-cdh» (X := (Circle)) (h2 := h2))
+  propLogic18 _ _ _ fact13 fact14 (fun _ h2 ↦ «conditional_rule.countable-not-discrete-not-cdh» (X := (Circle)) (h2 := h2))
 theorem fact16 : TopologyByExample.HomogeneousSpace Circle :=
   propLogic0 _ _ fact1 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (Circle)))
 theorem fact17 : ¬(TopologyByExample.CountableHomeomorphismGroup Circle) :=
@@ -172,7 +174,7 @@ theorem fact20 : ¬(Finite Circle) := TopologyByExample.Circle.not_finite
 theorem fact21 : ¬(TopologyByExample.FiniteHomeomorphismGroup Circle) :=
   propLogic6 _ _ fact2 (fun _ ↦ «conditional_rule.finite-homeo-implies-torsion-homeo» (X := (Circle)))
 theorem fact22 : TopologyByExample.FinitelyManyOrbitsSpace Circle :=
-  propLogic21 _ _ _ _ fact18 fact5 fact19 (fun _ _ _ ↦ «conditional_rule.cw-compact-dim1-implies-finitely-many-orbits» (X := (Circle)))
+  propLogic19 _ _ _ _ fact18 fact5 fact19 (fun _ _ _ ↦ «conditional_rule.cw-compact-dim1-implies-finitely-many-orbits» (X := (Circle)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem condition23 : Nonempty Circle := by
@@ -189,13 +191,13 @@ theorem fact27 : TopologyByExample.OpenOrbitsSpace Circle :=
 theorem fact28 : ¬(TopologyByExample.RigidSpace Circle) :=
   propLogic3 _ _ fact21 (fun _ ↦ «conditional_rule.rigid-implies-finite-homeomorphism-group» (X := (Circle)))
 theorem fact29 : TopologicalSpace.SeparableSpace Circle :=
-  propLogic22 _ _ _ fact18 fact5 (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-separable» (X := (Circle)))
+  propLogic20 _ _ _ fact18 fact5 (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-separable» (X := (Circle)))
 theorem fact30 : T0Space Circle :=
-  propLogic22 _ _ _ fact29 fact14 (fun _ _ ↦ «conditional_rule.separable-cdh-implies-t0» (X := (Circle)))
+  propLogic20 _ _ _ fact29 fact14 (fun _ _ ↦ «conditional_rule.separable-cdh-implies-t0» (X := (Circle)))
 theorem fact31 : T1Space Circle :=
   propLogic2 _ _ fact7 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Circle)))
 theorem fact32 : ¬(TopologyByExample.UniquelyHomogeneousSpace Circle) :=
-  propLogic23 _ _ _ _ fact26 fact30 fact13 (fun _ _ _ ↦ «conditional_rule.slh-uniquely-homogeneous-t0-implies-discrete» (X := (Circle)))
+  propLogic21 _ _ _ _ fact26 fact30 fact13 (fun _ _ _ ↦ «conditional_rule.slh-uniquely-homogeneous-t0-implies-discrete» (X := (Circle)))
 theorem fact33 : TopologyByExample.AdmitsTopologicalGroupStructure Bool := TopologyByExample.PolishSpaces.bool_admitsTopologicalGroupStructure
 theorem fact34 : TopologyByExample.BihomogeneousSpace Bool :=
   propLogic0 _ _ fact33 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (Bool)))
@@ -249,7 +251,7 @@ theorem fact52 : T2Space Bool :=
 theorem fact53 : T1Space Bool :=
   propLogic2 _ _ fact52 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Bool)))
 theorem fact54 : TotallyDisconnectedSpace Bool :=
-  propLogic24 _ _ _ _ fact36 fact42 fact41 (fun _ _ _ ↦ «conditional_rule.compact-embeddable-in-real-line-cdh-implies-td» (X := (Bool)))
+  propLogic22 _ _ _ _ fact36 fact42 fact41 (fun _ _ _ ↦ «conditional_rule.compact-embeddable-in-real-line-cdh-implies-td» (X := (Bool)))
 theorem fact55 : ¬(TopologyByExample.AbelianHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) := TopologyByExample.HomeoGroups.halfOpenInterval_not_abelian
 theorem fact56 : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.arcConnectedSpace_halfOpenInterval
 theorem fact57 : ¬(CompactSpace (Set.Ico (0 : ℝ) 1)) := TopologyByExample.HalfOpenInterval.not_compactSpace
