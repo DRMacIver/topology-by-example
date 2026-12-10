@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4308.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/287
 notes: 'Yes, for Problem 6.6 of A. V. Arhangel''skii and J. van Mill, Topological homogeneity, in Recent
   Progress in General Topology III (2014), as printed there (the authors'' copy of the chapter was read):
   the space is homogeneous at the points of A(tau) in the authors'' sense, i.e. any two of them are exchanged

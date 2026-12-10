@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4919.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/287
 notes: 'No: there is a noncompact, locally compact Polish space with the fixed-point property. It is a
   sequence of closed topologist''s sine curves joined end to end inside their countable power, with the
   graph endpoint used as the left endpoint exactly at the square indices; the fixed-point property of

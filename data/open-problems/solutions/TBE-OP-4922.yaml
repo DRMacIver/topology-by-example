@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4922.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/287
 notes: 'No: a Polish space with a dispersion point can have covering dimension greater than one. In Y
   x Z, where Y is a totally disconnected Polish space with a compact proper subset T meeting every nonempty
   clopen set and Z is the Rubin-Schori-Walsh-Pol space (totally disconnected, Polish, not of dimension

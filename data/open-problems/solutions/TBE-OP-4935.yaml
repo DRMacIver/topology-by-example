@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4935.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/287
 notes: 'No: the Sorgenfrey line is paracompact, its countable power contains the Sorgenfrey plane as a
   closed retract, and the Sorgenfrey plane (separable, with a closed discrete antidiagonal of size c)
   is not countably paracompact; countable paracompactness passes to closed subspaces. The argument is
