@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4637
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4637.disproved
+notes: 'No: an LΣ(n)-space (n finite; all spaces Tychonoff) cannot have uncountable tightness (O. Okunev,
+  "LΣ(κ)-spaces", Open Problems in Topology II, E. Pearl, ed., 2007, Ch. 6, Problem 11, p. 49, read in
+  a text copy of the volume). Every regular LΣ(≤ n)-space has countable tightness, by induction on n:
+  given x in the closure of A, a countable D₀ ⊆ A is chosen along a countable base of the second countable
+  index space; if x is not in the closure of D₀, a closed neighbourhood H of x missing it meets each relevant
+  fibre in at most n - 1 points, and the traces of the fibres on H, with {x}, make an LΣ(≤ n - 1)-subspace
+  to which the induction hypothesis applies. The argument was proposed by an AI model (OpenAI''s Codex,
+  GPT-6.2 Astra) and checked by the agents and by Lean. O. Okunev and A. Hernández Rendón, "On LΣ(n)-spaces:
+  G_δ-points and tightness", Topology Appl. 157 (2010) 1491-1494, is reported to prove that LΣ(n)-spaces
+  have countable tightness; neither the paper nor its abstract was read, so no source recording this answer
+  was read, and the proof here is the agents'' own. Not checked by a human. Not claimed as new.'
