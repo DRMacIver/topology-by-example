@@ -1,0 +1,26 @@
+problem_id: TBE-OP-2343
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2343.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/295
+notes: 'No, in ZFC, for the all-topologies reading of Open Problem 4.4.5 of A. V. Arhangel''skii and M.
+  Tkachenko, Topological Groups and Related Structures (2008), p. 254, whose printed wording was checked
+  against the book: no non-discrete Hausdorff Lindelöf P-group has the property that every strictly finer
+  topology has an isolated point. For this reading the answer follows quickly from a result in the same
+  book. A space without isolated points whose topology is maximal among such topologies is extremally
+  disconnected (the classical argument behind Hewitt''s maximal spaces: if the closure F of an open set
+  is not open, adding F as an open set gives a strictly finer topology without isolated points), and no
+  non-discrete Lindelöf P-group is extremally disconnected, which the book derives from its Proposition
+  6.2.1 and Corollary 6.2.9 by way of Ulam-measurable cardinals. The Lean proof of the last fact is a
+  direct argument instead: an ω₁-sequence of open subgroups, each strictly inside the intersection of
+  the earlier ones, yields uncountably many disjoint nonempty open sets which, by the Lindelöf property,
+  accumulate co-countably at the identity, and splitting them into two uncountable families gives an open
+  set whose closure is not open. The route was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra)
+  and checked by the agents and by Lean. The printed question offers the alternative "stronger (topological
+  group) topology"; the group-topology reading is a separate catalogue entry and is not addressed. Not
+  checked by a human. Not claimed as new.'
