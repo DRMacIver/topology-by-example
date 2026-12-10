@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3691.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/347
 notes: 'Yes. G. Gruenhage and P. Koszmider, "The Arkhangel''skiĭ–Tall problem under Martin''s Axiom",
   Fund. Math. 149 (1996), 275–285, Main Result: MA(ω₁) implies that every normal, locally compact, metalindelöf
   space is paracompact, answering Watson''s question. The paper was read in full; the mathematics is theirs.
