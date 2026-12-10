@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1049.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/300
 notes: 'Yes, with ε = 1/20: for n ≥ 10 there are ⌊n/10⌋ pairwise complementary T₀ topologies (join discrete,
   meet indiscrete) on an n-element set. They are the Alexandrov topologies of two-strand partial orders
   on 10k points plus fillers, each strand with a least and a greatest point and three middle levels whose

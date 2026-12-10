@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3889.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/300
 notes: 'Yes, in ZFC: every monotonically retractable space with a small diagonal has a countable network.
   If X had none, closing off under the monotone networks shows that countably many of the retractions
   identify some pair of distinct points; recursion along ω₁ gives uncountably many off-diagonal pairs,

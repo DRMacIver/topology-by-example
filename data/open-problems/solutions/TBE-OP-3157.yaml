@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3157.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/300
 notes: 'No: there is a nonempty crowded countably compact Tychonoff space X such that C_p(X) does not
   have the Banakh property (B). A. V. Osipov, The κ-Fréchet-Urysohn property for C_p(X) is equivalent
   to Baireness of B_1(X), arXiv:2501.06898v2 (preprint, read), Corollary 3.2 and Proposition 3.6, records

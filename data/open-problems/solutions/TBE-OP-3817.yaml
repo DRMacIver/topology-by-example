@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3817.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/300
 notes: 'No, as formalized: P = ℕ with the reversed order (a DCPO without a least element) makes [X → P]
   a continuous DCPO for every compact core-compact X (compactness bounds each map, giving a constant way
   below it, and core-compactness gives step functions), but not for the countable discrete space, where
