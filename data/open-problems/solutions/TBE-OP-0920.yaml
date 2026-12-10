@@ -1,0 +1,24 @@
+problem_id: TBE-OP-0920
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0920.disproved
+notes: 'No, for arbitrary compatible metrics: there is a metric on the circle whose semispan exceeds its
+  span. On R/Z the arc K = {(1/16 + 7t/8, 5/16 + t) : t in [0,1]} has second projection the whole circle,
+  first projection missing 0, and is disjoint from its transpose. Adding to the usual metric M times the
+  uniform distance between the functions t -> d(x, r(t)) / (d(x, r(t)) + d(x, b(t))), with M above the
+  diameter, gives a compatible metric whose pairs at distance M are exactly K and its transpose, so the
+  semispan is M. For d close to M every connected relation at distance at least d lies near K or near
+  its transpose and so misses 0 in one projection; with equal projections it lives over an arc, and an
+  arc has span zero, so the span is less than M. The general construction (a compatible metric realizing
+  a prescribed compact relation as the set of diametral pairs) is shared with TBE-OP-2472. The metric
+  is not induced by an embedding in the plane; the formal statement and the catalogue quantify over all
+  compatible metrics, and the question for planar curves with the Euclidean metric, which the later literature
+  on spans of simple closed curves studies, is not addressed. The printed problem (Houston Problem Book,
+  Problem 201) was not read. No published source recording this answer was found, and it may well be known.
+  The proof was written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and
+  by Lean. Not checked by a human. Not claimed as new.'

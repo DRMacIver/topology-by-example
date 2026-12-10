@@ -1,0 +1,23 @@
+problem_id: TBE-OP-0932
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0932.disproved
+notes: 'No: the pseudo-arc admits a compatible metric for which the diameter map on its hyperspace of
+  subcontinua is a Whitney map. In a hereditarily indecomposable continuum intersecting subcontinua are
+  nested, so each intermediate level t of a Whitney size gives a continuous decomposition into the subcontinua
+  of size t. Compatible metrics dominating a fixed one form a complete metric space under the uniform
+  distance; adding a small multiple of the Hausdorff distance between the level-t pieces of two points
+  makes diameters increase strictly from subcontinua inside one piece to subcontinua meeting several pieces.
+  For each pair of rational levels this gives an open dense set of metrics with strictly increasing diameter
+  on the corresponding compact family of nested pairs, and the Baire category theorem gives one metric
+  in all of them. The pseudo-arc is not an arc. The argument applies to every nondegenerate hereditarily
+  indecomposable metric continuum. The question (Open Problems in Topology II, Chapter 32, Problem 1)
+  was checked against a summary and partial quotation of the printed page, not read in full. No published
+  source recording this answer was found, and it may well be known. The proof was written by an AI model
+  (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. Not checked by a human. Not
+  claimed as new.'
