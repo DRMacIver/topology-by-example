@@ -3,9 +3,8 @@ resolution: disproved
 date: '2026-12-09'
 contributor: lucaswiman
 github: lucaswiman
-agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
-  Astra)
+agent: Claude Code / Codex
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator) / GPT-6.2 Astra
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4922.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/287
 notes: 'No: a Polish space with a dispersion point can have covering dimension greater than one. In Y
