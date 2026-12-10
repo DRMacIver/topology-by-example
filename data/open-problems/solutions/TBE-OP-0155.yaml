@@ -1,0 +1,27 @@
+problem_id: TBE-OP-0155
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon (XHigh)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0155.disproved
+notes: >-
+  Disproved in ZFC, formalizing the known resolution by G. A. Sokolov,
+  "Lindelof property and the iterated continuous function spaces", Fund. Math.
+  143 (1993), 87-95 (answering Gul'ko's problem, van Mill-Reed 1990, Ch. 31,
+  Problem 27, p. 610). Using an Ulam matrix on OmegaOne, fix a bistationary
+  subset A of limit ordinals and a ladder system of strictly increasing
+  successor ordinals converging to each alpha in A, yielding a locally compact
+  Hausdorff space Y_A and its one-point compactification K_A = OnePoint Y_A
+  (compact T2, hence T3.5). Fodor's pressing-down lemma and countable-support
+  pigeonhole refute CorsonCompactSpace K_A. Defining Sokolov's class of spaces
+  whose finite powers are Lindelof and countably tight and which admit
+  continuous retractions onto spaces with countable networks preserving any
+  countable family of closed sets in finite powers, we prove K_A lies in this
+  class (via direct countable tightness at infinity, Malykhin's compact product
+  lemma, and clubness of the invariance set for truncation retractions
+  intersected with stationary A^c) and that the class is preserved by CpSpace
+  (via dual retractions and Arhangel'skii-Pytkeev countable tightness) and
+  homeomorphisms, so every iterated C_p-chain starting at K_A consists entirely
+  of Lindelof spaces. Not claimed as new.
