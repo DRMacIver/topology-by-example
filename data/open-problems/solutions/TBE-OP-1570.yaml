@@ -1,0 +1,23 @@
+problem_id: TBE-OP-1570
+resolution: disproved
+date: '2026-12-10'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1570.disproved
+notes: 'No: a Hausdorff topological field of countable cellularity need not be separable. The field ℚ(t_j
+  : j < ω₁) is topologized by ω₁ + 1 field embeddings into ℝ, built from reals r(inl j), r(inr j) algebraically
+  independent over ℚ: one embedding sends every t_j to r(inl j), and for each γ < ω₁ another sends t_j
+  to r(inl j) for j < γ and to r(inr j) for j ≥ γ. The resulting subspace of ℝ^(ω₁+1) is a Hausdorff topological
+  field, dense in that product (a finite set of coordinates is handled by induction, adding the least
+  new coordinate with a rational polynomial in one variable), hence of countable cellularity because the
+  product is separable; it is not separable, since a countable subset lies in some ℚ(t_j : j < γ), where
+  the first embedding and the γ-th agree, while they differ at t_γ. The question is a case of D. B. Shakhmatov''s
+  Question 9 in Trudy Moskov. Mat. Obshch. 50 (1987), §3 (read directly), which asks whether c(F) = d(F)
+  for every topological field F; the chapter of Recent Progress in General Topology II cited by the catalogue
+  was not read. The answer is elementary for the question as printed. A topology on ℚ(t_j : j < ω₁) given
+  by field embeddings was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra); the construction and
+  proof were worked out by Claude and checked by Lean. No published source recording this answer was found;
+  it may well be known. It has not been checked by a human. Not claimed as new.'
