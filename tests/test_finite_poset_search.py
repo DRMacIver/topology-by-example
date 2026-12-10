@@ -104,3 +104,33 @@ def test_fixed_point_free_map_matches_exhaustive_search():
             if answer is not None:
                 assert all(i != j for i, j in enumerate(answer))
                 assert monotone(answer)
+
+
+def _relabel(order, perm):
+    """The same poset with point `old` renamed `perm[old]`."""
+    out = [0] * len(order)
+    for old, row in enumerate(order):
+        out[perm[old]] = sum(1 << perm[i] for i in search.bits(row))
+    return tuple(out)
+
+
+def test_order_complex_does_not_depend_on_point_labels():
+    # The non-Hausdorff suspension of the four-point circle (a model of S²),
+    # with its two suspension points labelled last, so that the labels are
+    # not a linear extension. The chain count and every coordinate must agree.
+    sphere = (1, 2, 7, 11, 31, 47)
+    perm = (4, 5, 0, 1, 2, 3)
+    relabelled = _relabel(sphere, perm)
+    assert any(row >> (j + 1) for j, row in enumerate(relabelled))
+    whole = (1 << 6) - 1
+    assert len(search.order_complex(whole, relabelled)) == len(search.order_complex(whole, sphere))
+    betti, torsion, *_ = search.component_invariants(whole, relabelled)
+    assert betti == [1, 0, 1] and not any(torsion)
+    assert search.evaluate(relabelled) == search.evaluate(sphere)
+
+
+def test_evaluation_is_invariant_under_reversed_labels():
+    for n, layer in enumerate(search.posets_by_size(5)):
+        reverse = tuple(range(n - 1, -1, -1))
+        for order in layer:
+            assert search.evaluate(_relabel(order, reverse)) == search.evaluate(order), order

@@ -1,7 +1,8 @@
 """Diagnose the minimal gaps of the projected finite T₀ coverage.
 
 A minimal gap is a partial assignment to the 23 projected coordinates of
-`finite_poset_constructions.py` that some allowed complete projection
+`finite_poset_constructions.py` (or, with `--properties full`, to all 32
+coordinates of `finite_poset_search.py`) that some allowed complete projection
 satisfies, that no computed witness satisfies, and that every proper
 sub-assignment of which is witnessed. For each gap this tool reports
 
@@ -44,13 +45,25 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from finite_poset_constructions import PROJECTED, minimal_gaps, satisfies  # noqa: E402
+from finite_poset_constructions import (  # noqa: E402
+    NINE, PROJECTED, minimal_gaps, sat_fixed_point_free_map, satisfies,
+)
 from finite_poset_search import (  # noqa: E402
-    Order, beat_core, bits, covers as covers_of, evaluate, posets_by_size, upper_sets,
+    PROPERTIES, Order, beat_core, bits, covers as covers_of, evaluate, posets_by_size, upper_sets,
 )
 
-WIDTH = len(PROJECTED)
-INDEX = {p: i for i, p in enumerate(PROJECTED)}
+# The coordinates diagnosed: the 23 projected ones by default, or all 32 (`use_properties`).
+PROPS: tuple[str, ...] = PROJECTED
+WIDTH = len(PROPS)
+INDEX = {p: i for i, p in enumerate(PROPS)}
+
+
+def use_properties(props: Sequence[str]) -> None:
+    """Diagnose over these coordinates (in this order) from now on."""
+    global PROPS, WIDTH, INDEX
+    PROPS = tuple(props)
+    WIDTH = len(PROPS)
+    INDEX = {p: i for i, p in enumerate(PROPS)}
 
 # Whether each coordinate is unchanged by adding or removing one beat point
 # (equivalently, depends only on the beat-point core). "invariant" entries
@@ -97,6 +110,9 @@ CORE_INVARIANCE: dict[str, tuple[str, str]] = {
                              "homotopy equivalence preserving components"),
     "euler-characteristic-zero": ("invariant", "beat-point removal is a homotopy equivalence, and the "
                                                "Euler characteristic is that of the order complex"),
+    **{p: ("invariant", "beat-point removal is a strong deformation retraction preserving path "
+                        "components, and the property depends only on the homotopy groups or the singular "
+                        "homology of each path component (or of the whole space)") for p in NINE},
 }
 
 
@@ -141,20 +157,20 @@ def literal_mask(literals: Iterable[str]) -> tuple[int, int]:
 
 
 def literals_of(mask: int, care: int) -> list[str]:
-    return [p if mask >> i & 1 else "~" + p for i, p in enumerate(PROJECTED) if care >> i & 1]
+    return [p if mask >> i & 1 else "~" + p for i, p in enumerate(PROPS) if care >> i & 1]
 
 
 def project(values: dict) -> int | None:
-    if any(values.get(p) is None for p in PROJECTED):
+    if any(values.get(p) is None for p in PROPS):
         return None
-    return sum(1 << i for i, p in enumerate(PROJECTED) if values[p])
+    return sum(1 << i for i, p in enumerate(PROPS) if values[p])
 
 
 def allowed_projections(frontier: dict, forbidden: Sequence[Sequence[str]] = ()) -> set[int]:
     """Project every allowed profile of a complete frontier enumeration."""
     if not frontier.get("candidate_enumeration_complete", True):
         raise ValueError("the frontier's candidate enumeration is incomplete")
-    indices = [frontier["properties"].index(p) for p in PROJECTED]
+    indices = [frontier["properties"].index(p) for p in PROPS]
     rows = chain.from_iterable(frontier["candidate_profiles"].values())
     allowed = {sum(1 << i for i, j in enumerate(indices) if row[j] == "1") for row in rows}
     for literals in forbidden:
@@ -253,13 +269,14 @@ def diagnose(allowed: set[int], witnesses: Sequence[Witness], gaps: Sequence[Seq
     def core_values(w: Witness) -> dict | None:
         if w.profile not in cores:
             cores[w.profile] = None if w.covers is None else {
-                "n": len(core := core_of(order_from_covers(w.n, w.covers))), **evaluate(core)}
+                "n": len(core := core_of(order_from_covers(w.n, w.covers))),
+                **evaluate(core, has_fixed_point_free_map=sat_fixed_point_free_map)}
         return cores[w.profile]
 
     seen = set(best) & allowed
     outside = sorted(set(best) - allowed)
     if gaps is None:
-        gaps = minimal_gaps(allowed, seen)
+        gaps = minimal_gaps(allowed, seen, PROPS)
     gaps = [list(g) for g in gaps]
     full = (1 << WIDTH) - 1
     masks = [literal_mask(g) for g in gaps]
@@ -374,7 +391,7 @@ def diagnose(allowed: set[int], witnesses: Sequence[Witness], gaps: Sequence[Seq
             "support": support,
         })
     return {
-        "properties": list(PROJECTED),
+        "properties": list(PROPS),
         "allowed_complete_projections": len(allowed),
         "witnessed_complete_projections": len(seen),
         "witnessed_projections_outside_theory": len(outside),
@@ -455,7 +472,7 @@ def probe_decorations(gap: Sequence[str], order: Order, limit: int) -> dict | No
             if tried >= limit:
                 return {"found": False, "tried": tried}
             tried += 1
-            values = evaluate(extension)
+            values = evaluate(extension, has_fixed_point_free_map=sat_fixed_point_free_map)
             if satisfies(gap, values):
                 return {"found": True, "tried": tried, "copies": copies, "n": len(extension),
                         "covers": covers_of(extension)}
@@ -470,8 +487,8 @@ def beat_check(max_points: int) -> dict:
     `gained` counts pairs where the value is true only after adding the
     point and `lost` pairs where it is true only before.
     """
-    gained = {p: 0 for p in PROJECTED}
-    lost = {p: 0 for p in PROJECTED}
+    gained = {p: 0 for p in PROPS}
+    lost = {p: 0 for p in PROPS}
     examples: dict[str, dict] = {}
     pairs = 0
     for layer in posets_by_size(max_points - 1):
@@ -480,12 +497,12 @@ def beat_check(max_points: int) -> dict:
             for extension in beat_extensions(order):
                 after = evaluate(extension)
                 pairs += 1
-                for p in PROJECTED:
+                for p in PROPS:
                     if before[p] != after[p]:
                         (gained if after[p] else lost)[p] += 1
                         examples.setdefault(p, {"before": covers_of(order), "after": covers_of(extension)})
-    unchanged = {p for p in PROJECTED if not gained[p] and not lost[p]}
-    disagreements = [p for p in PROJECTED if (CORE_INVARIANCE[p][0] == "invariant") != (p in unchanged)]
+    unchanged = {p for p in PROPS if not gained[p] and not lost[p]}
+    disagreements = [p for p in PROPS if (CORE_INVARIANCE[p][0] == "invariant") != (p in unchanged)]
     for p, (value, _) in PASSES_TO_CORE.items():
         # A value passing to the core is never gained without already holding before.
         if (value is True and gained[p]) or (value is False and lost[p]):
@@ -573,6 +590,8 @@ def main() -> None:
     parser.add_argument("--gaps", type=Path,
                         help="JSON list of gaps, or a report with minimal_unwitnessed_assignments "
                              "(default: recompute)")
+    parser.add_argument("--properties", choices=("projected", "full"), default="projected",
+                        help="diagnose over the 23 projected coordinates (default) or all 32")
     parser.add_argument("--max-rule-literals", type=int, default=4)
     parser.add_argument("--representatives", type=int, default=3)
     parser.add_argument("--probe-decorations", type=int, default=0, metavar="LIMIT",
@@ -586,6 +605,7 @@ def main() -> None:
     parser.add_argument("--output", "-o", type=Path, help="write here instead of stdout")
     args = parser.parse_args()
 
+    use_properties(PROPERTIES if args.properties == "full" else PROJECTED)
     documents = []
     catalogue_points = None
     if args.catalogue:

@@ -67,7 +67,7 @@ def test_a_witnessed_gap_is_rejected(diagnosis):
 
 
 def test_classification_table_is_complete(diagnosis):
-    assert set(diagnosis.CORE_INVARIANCE) == set(diagnosis.PROJECTED)
+    assert set(diagnosis.CORE_INVARIANCE) == set(diagnosis.PROPERTIES)
     assert {k for k, _ in diagnosis.CORE_INVARIANCE.values()} <= {"invariant", "sensitive", "unknown"}
     for name in diagnosis.PASSES_TO_CORE:
         assert diagnosis.CORE_INVARIANCE[name][0] == "sensitive"
@@ -99,3 +99,16 @@ def test_twin_beat_points_break_commutativity(diagnosis):
     point = diagnosis.order_from_covers(1, [])
     result = diagnosis.probe_decorations(["~abelian-homeomorphism-group", "connected"], point, 100)
     assert result["found"] and result["copies"] == 3 and result["n"] == 4
+
+
+def test_full_property_set(diagnosis):
+    """Over all 32 coordinates the nine homotopy coordinates are core-invariant."""
+    try:
+        diagnosis.use_properties(diagnosis.PROPERTIES)
+        assert diagnosis.WIDTH == 32
+        result = diagnosis.beat_check(5)
+        assert result["disagreements_with_table"] == []
+        assert all(diagnosis.CORE_INVARIANCE[p][0] == "invariant" for p in diagnosis.NINE)
+        assert diagnosis.classify(["simply-connected", "~aspherical"]) == "new-core"
+    finally:
+        diagnosis.use_properties(diagnosis.PROJECTED)

@@ -52,14 +52,16 @@ from __future__ import annotations
 
 import argparse
 from collections.abc import Iterable, Sequence
+from dataclasses import dataclass
 from functools import cache
-from itertools import chain, combinations
+from itertools import chain, combinations, combinations_with_replacement
 import json
 from pathlib import Path
 import sys
 
 from finite_poset_search import (
-    Order, automorphisms, beat_core, bits, covers, evaluate, upper_sets,
+    PROPERTIES, Order, automorphisms, beat_core, bits, component_invariants, connected_components,
+    covers, evaluate, order_complex, simplicial_core, upper_sets,
 )
 
 # The 23 coordinates handled by the solver-guided search.
@@ -344,6 +346,85 @@ def suspension(order: Order) -> Order:
     return (1, 2) + tuple(row << 2 | 3 for row in order)
 
 
+# The four-point circle: two minimal points below two maximal points.
+CIRCLE_4: Order = (1, 2, 7, 11)
+
+
+def wedge_posets(a: Order, b: Order) -> Order:
+    """Identify the last point of `a` with the last point of `b`, both maximal.
+
+    With labels along linear extensions the last points are maximal. Chains
+    through the common point lie in one of the two pieces, so the order complex
+    is the one-point union of the two order complexes.
+    """
+    for order in (a, b):
+        if not is_linear_extension(order):
+            raise ValueError("wedge pieces must be labelled along linear extensions")
+    n, m = len(a), len(b)
+    glue = lambda j: n - 1 if j == m - 1 else n + j
+    lower = list(a) + [0] * (m - 1)
+    for j, row in enumerate(b):
+        k = glue(j)
+        lower[k] |= sum(1 << glue(i) for i in bits(row))
+    return relabel(lower)
+
+
+def product_posets(a: Order, b: Order) -> Order:
+    """The product order; its order complex realizes the product of the realizations."""
+    m = len(b)
+    return tuple(sum(1 << (i * m + j) for i in bits(x) for j in bits(y)) for x in a for y in b)
+
+
+def presentation_complex(generators: int, relators: Sequence[Sequence[int]]) -> Order:
+    """A finite model of the presentation complex of a group presentation.
+
+    Letters are ±(i + 1) for generator i. The 1-skeleton is a wedge of four-point
+    circles at a minimal point v: generator i has a minimal point pᵢ and two
+    maximal points eᵢ, eᵢ' above v and pᵢ, and the letter +(i + 1) runs
+    v, eᵢ, pᵢ, eᵢ', v. A relator of length L is attached along a crown S of 2L
+    minimal and 2L maximal points by the non-Hausdorff mapping cylinder of the
+    order-preserving map f from S onto its edge path (s ≤ x when f(s) ≤ x),
+    and S is coned off by one new point above S. The order complex is
+    homotopy equivalent to the 1-skeleton with one disc glued along each
+    relator (McCord and Barmak's non-Hausdorff mapping cylinder).
+    """
+    graph_points = 1 + 3 * generators
+    crowns = [4 * len(r) for r in relators]
+    first_graph = sum(crowns)
+    v = first_graph
+    p = [first_graph + 1 + 3 * i for i in range(generators)]
+    e = [(p[i] + 1, p[i] + 2) for i in range(generators)]
+    n = first_graph + graph_points + len(relators)
+    lower = [1 << x for x in range(n)]
+    for i in range(generators):
+        for edge in e[i]:
+            lower[edge] |= 1 << v | 1 << p[i]
+    offset = 0
+    for r, relator in enumerate(relators):
+        vertices, edges = [], []  # edges[j] joins vertices[j] and vertices[j + 1]
+        for letter in relator:
+            i = abs(letter) - 1
+            vertices += [v, p[i]]
+            edges += [e[i][0], e[i][1]] if letter > 0 else [e[i][1], e[i][0]]
+        length = len(vertices)
+        minima = list(range(offset, offset + length))
+        maxima = list(range(offset + length, offset + 2 * length))
+        for j in range(length):
+            lower[maxima[j]] |= 1 << minima[j] | 1 << minima[(j + 1) % length]
+            # The mapping cylinder: below every point above the image.
+            lower[vertices[j]] |= 1 << minima[j]
+            lower[edges[j]] |= 1 << minima[j] | 1 << minima[(j + 1) % length] | 1 << maxima[j]
+        cone = first_graph + graph_points + r
+        lower[cone] |= sum(1 << x for x in minima + maxima)
+        offset += 2 * length
+    for j in range(n):  # labels follow a linear extension
+        for i in bits(lower[j] ^ (1 << j)):
+            lower[j] |= lower[i]
+    out = tuple(lower)
+    assert is_linear_extension(out)
+    return out
+
+
 # ---------------------------------------------------------------- recipes
 
 @cache
@@ -379,12 +460,29 @@ def _build(term) -> Order:
         return suspension(_build(term["of"]))
     if op == "semiregularise":
         return semiregularise(_build(term["of"]))
+    if op == "dual":
+        return relabel(upper_sets(_build(term["of"])))
+    if op == "presentation":
+        generators, relators = PRESENTATIONS[term["name"]][:2]
+        return presentation_complex(generators, relators)
+    if op == "wedge":
+        out = _build(term["of"][0])
+        for t in term["of"][1:]:
+            out = wedge_posets(out, _build(t))
+        return out
+    if op == "product":
+        out = _build(term["of"][0])
+        for t in term["of"][1:]:
+            out = product_posets(out, _build(t))
+        return out
     raise ValueError(f"unknown operator {op}")
 
 
 def _named(name: str) -> Order:
     if name == "circle-model":
         return circle_model()
+    if name == "circle-4":
+        return CIRCLE_4
     if name == "rooted-tree":
         return rooted_tree()
     if name == "bicycle":
@@ -488,6 +586,549 @@ def constructions() -> dict[str, Order]:
     return {name: _named(name) for name in NAMES}
 
 
+# ---------------------------------------------------------------- homotopy transfer rules
+#
+# The coordinates below depend only on the weak homotopy type of the space
+# (McCord: a finite T₀ space is weakly equivalent to its order complex), so
+# they can be carried through a recipe term from the homotopy types of its
+# atoms. Each rule is a paper argument, not a Lean proof. Every derived value
+# is cross-checked against the evaluator wherever the evaluator decides it.
+
+# The nine coordinates outside the 23-property projection.
+NINE = (
+    "simply-connected", "aspherical", "abelian-fundamental-group", "finite-fundamental-group",
+    "torsion-free-fundamental-group", "acyclic", "rationally-acyclic", "torsion-free-homology",
+    "trivial-first-homology",
+)
+# The coordinates the transfer rules derive.
+DERIVED = ("empty", "connected", *NINE, "euler-characteristic-zero")
+
+Tri = bool | None
+
+# The rules, by name. Each is a paper argument (not proved in Lean).
+TRANSFER_RULES: dict[str, str] = {
+    "definitions": (
+        "componentwise definitions of the catalogue (Profile.lean): simply connected and the two "
+        "acyclicities need a nonempty path-connected space; asphericity and the three properties of "
+        "fundamental groups quantify over all basepoints, so they hold on a disjoint union exactly when "
+        "they hold on every component (vacuously on the empty space); integral homology is the direct "
+        "sum over path components, so torsion-free homology and trivial H₁ are componentwise and the "
+        "Euler characteristic is additive"),
+    "beat-points": (
+        "removing a beat point is a strong deformation retraction (Stong), so adding beat points or a "
+        "new maximal point directly above an existing point (a down beat point) keeps the homotopy "
+        "type and the components"),
+    "suspension": (
+        "the order complex of the non-Hausdorff suspension S(X) is the simplicial suspension of the "
+        "order complex of X, so H̃ₙ₊₁(S(X)) = H̃ₙ(X) and S(∅) is two points; for X with k ≥ 1 components "
+        "X₁, …, Xₖ, S(X) is homotopy equivalent to the wedge of the S(Xᵢ) and k − 1 circles, each S(Xᵢ) "
+        "simply connected (van Kampen over the two cones), so π₁(S(X)) is free of rank k − 1; S(X) is "
+        "aspherical exactly when every Xᵢ is integrally acyclic: then S(X) is a wedge of circles, and "
+        "otherwise some S(Xᵢ) is a simply connected homotopy retract with nonzero reduced homology, hence "
+        "(Hurewicz) a nonzero higher homotopy group"),
+    "wedge": (
+        "the wedge of connected spaces at common maximal (or common minimal) points has as order complex "
+        "the one-point union of the order complexes; reduced homology adds, π₁ is the free product "
+        "(van Kampen), and the wedge is aspherical exactly when both pieces are (K(G,1) ∨ K(H,1) is a "
+        "K(G∗H,1); each piece is a retract)"),
+    "product": (
+        "the order complex of a product of posets is homeomorphic to the product of the order "
+        "complexes; homology by the Künneth formula, π₁ the direct product, and the product of "
+        "connected spaces is aspherical exactly when both factors are (πₙ of a product is the product)"),
+    "free-product": (
+        "a free product of two nontrivial groups is infinite and nonabelian; its torsion elements are "
+        "conjugate into the factors"),
+    "direct-product": ("a direct product of groups is trivial, abelian, finite or torsion-free exactly "
+                       "when both factors are"),
+    "dual": "the opposite order has the same order complex, hence the same weak homotopy type",
+    "known-type": "the stated homotopy type of an atom (see HOMOTOPY_TYPES)",
+    "computed": "computed from the order complex of the beat-point core of an atom by the evaluator",
+}
+
+
+def _and(*values: Tri) -> Tri:
+    if any(v is False for v in values):
+        return False
+    return None if any(v is None for v in values) else True
+
+
+@dataclass(frozen=True)
+class Group:
+    """What is known of the fundamental group of one path component."""
+    name: str
+    trivial: Tri
+    abelian: Tri
+    finite: Tri
+    torsion_free: Tri
+
+
+TRIVIAL_GROUP = Group("1", True, True, True, True)
+
+
+def free_group(rank: int) -> Group:
+    if rank == 0:
+        return TRIVIAL_GROUP
+    return Group(f"F{rank}" if rank > 1 else "Z", False, rank == 1, False, True)
+
+
+def cyclic_group(order: int) -> Group:
+    return TRIVIAL_GROUP if order == 1 else Group(f"Z/{order}", False, True, True, False)
+
+
+def free_product(g: Group, h: Group) -> Group:
+    if g.trivial:
+        return h
+    if h.trivial:
+        return g
+    both_nontrivial = g.trivial is False and h.trivial is False
+    return Group(
+        f"({g.name})*({h.name})", _and(g.trivial, h.trivial),
+        False if both_nontrivial or g.abelian is False or h.abelian is False else None,
+        False if both_nontrivial or g.finite is False or h.finite is False else None,
+        _and(g.torsion_free, h.torsion_free))
+
+
+def direct_product(g: Group, h: Group) -> Group:
+    if g.trivial:
+        return h
+    if h.trivial:
+        return g
+    return Group(f"({g.name})x({h.name})", _and(g.trivial, h.trivial), _and(g.abelian, h.abelian),
+                 _and(g.finite, h.finite), _and(g.torsion_free, h.torsion_free))
+
+
+# Integral homology of one component: (Betti number, primary torsion orders) by degree from 0.
+Homology = tuple[tuple[int, tuple[int, ...]], ...]
+
+
+@dataclass(frozen=True)
+class Component:
+    """The homotopy invariants of one path component."""
+    homology: Homology | None  # None only in a declaration: take the computed homology
+    pi1: Group
+    aspherical: Tri
+    rules: frozenset[str] = frozenset()
+
+
+def _trim(groups: Sequence[tuple[int, tuple[int, ...]]]) -> Homology:
+    groups = [(b, tuple(sorted(t))) for b, t in groups]
+    while len(groups) > 1 and groups[-1] == (0, ()):
+        groups.pop()
+    return tuple(groups)
+
+
+def _primary(n: int) -> list[int]:
+    """The prime-power factors of n."""
+    out, p = [], 2
+    while n > 1:
+        if n % p == 0:
+            q = 1
+            while n % p == 0:
+                n //= p
+                q *= p
+            out.append(q)
+        p += 1
+    return out
+
+
+def _gcd_primary(a: int, b: int) -> int:
+    from math import gcd
+    return gcd(a, b)  # prime powers: the smaller power of a common prime, else 1
+
+
+def _tensor(x: tuple[int, tuple[int, ...]], y: tuple[int, tuple[int, ...]]) -> tuple[int, list[int]]:
+    (a, s), (b, t) = x, y
+    torsion = [q for q in s for _ in range(b)] + [q for q in t for _ in range(a)]
+    torsion += [g for p in s for q in t if (g := _gcd_primary(p, q)) > 1]
+    return a * b, torsion
+
+
+def _tor(x: tuple[int, tuple[int, ...]], y: tuple[int, tuple[int, ...]]) -> list[int]:
+    return [g for p in x[1] for q in y[1] if (g := _gcd_primary(p, q)) > 1]
+
+
+def kunneth(h: Homology, k: Homology) -> Homology:
+    top = len(h) + len(k)
+    out = [[0, []] for _ in range(top)]
+    for i, x in enumerate(h):
+        for j, y in enumerate(k):
+            rank, torsion = _tensor(x, y)
+            out[i + j][0] += rank
+            out[i + j][1] += torsion
+            out[i + j + 1][1] += _tor(x, y)
+    return _trim([(b, tuple(t)) for b, t in out])
+
+
+def _reduced_is_zero(h: Homology) -> bool:
+    return all(b == 0 and not t for b, t in h[1:])
+
+
+def _euler(h: Homology) -> int:
+    return sum((-1) ** n * b for n, (b, _) in enumerate(h))
+
+
+POINT = Component(((1, ()),), TRIVIAL_GROUP, True)
+
+
+def sphere(n: int) -> Component:
+    if n == 0:
+        raise ValueError("S⁰ is two components")
+    homology = _trim([(1, ())] + [(0, ())] * (n - 1) + [(1, ())])
+    return Component(homology, free_group(1) if n == 1 else TRIVIAL_GROUP, n == 1)
+
+
+def suspend(components: Sequence[Component]) -> list[Component]:
+    """Rule `suspension`."""
+    if not components:
+        return [POINT, POINT]
+    k = len(components)
+    reduced = [(k - 1, ())] + [(0, ())] * (max(len(c.homology) for c in components) - 1)
+    for c in components:
+        for n, (b, t) in enumerate(c.homology[1:], 1):
+            reduced[n] = (reduced[n][0] + b, reduced[n][1] + t)
+    rules = frozenset({"suspension"}).union(*(c.rules for c in components))
+    aspherical = all(_reduced_is_zero(c.homology) for c in components)
+    return [Component(_trim([(1, ())] + reduced), free_group(k - 1), aspherical, rules)]
+
+
+def wedge(a: Component, b: Component) -> Component:
+    """Rule `wedge`, for two connected spaces."""
+    reduced = [(0, ())] * (max(len(a.homology), len(b.homology)))
+    for c in (a, b):
+        for n, (x, t) in enumerate(c.homology[1:], 1):
+            reduced[n] = (reduced[n][0] + x, reduced[n][1] + t)
+    reduced[0] = (1, ())
+    return Component(_trim(reduced), free_product(a.pi1, b.pi1), _and(a.aspherical, b.aspherical),
+                     a.rules | b.rules | {"wedge", "free-product"})
+
+
+def product(a: Component, b: Component) -> Component:
+    """Rule `product`, for two connected spaces."""
+    return Component(kunneth(a.homology, b.homology), direct_product(a.pi1, b.pi1),
+                     _and(a.aspherical, b.aspherical), a.rules | b.rules | {"product", "direct-product"})
+
+
+def _diagonal(matrix: list[list[int]], width: int) -> list[int]:
+    """Nonzero diagonal entries after unimodular Euclidean row and column operations."""
+    height = len(matrix)
+    out = []
+    rank = 0
+    while rank < min(width, height):
+        pivot = next(((i, j) for i in range(rank, height) for j in range(rank, width) if matrix[i][j]),
+                     None)
+        if pivot is None:
+            break
+        i, j = pivot
+        matrix[rank], matrix[i] = matrix[i], matrix[rank]
+        for row in matrix:
+            row[rank], row[j] = row[j], row[rank]
+        while True:
+            d = matrix[rank][rank]
+            moved = False
+            for i in range(rank + 1, height):
+                if matrix[i][rank]:
+                    q = matrix[i][rank] // d
+                    for j in range(rank, width):
+                        matrix[i][j] -= q * matrix[rank][j]
+                    if matrix[i][rank]:
+                        matrix[rank], matrix[i] = matrix[i], matrix[rank]
+                        moved = True
+                        break
+            if moved:
+                continue
+            for j in range(rank + 1, width):
+                if matrix[rank][j]:
+                    q = matrix[rank][j] // d
+                    for row in matrix:
+                        row[j] -= q * row[rank]
+                    if matrix[rank][j]:
+                        for row in matrix:
+                            row[rank], row[j] = row[j], row[rank]
+                        moved = True
+                        break
+            if not moved:
+                break
+        out.append(abs(matrix[rank][rank]))
+        rank += 1
+    return out
+
+
+def integral_homology(simplices: set[int]) -> Homology:
+    """Integral homology of a simplicial complex, with torsion as prime powers.
+
+    A diagonal form of a boundary matrix presents its cokernel as the direct sum of
+    the cyclic groups of the diagonal entries, so no divisibility is needed.
+    """
+    dimension = max(s.bit_count() for s in simplices) - 1
+    chains = [sorted(s for s in simplices if s.bit_count() == d + 1) for d in range(dimension + 1)]
+    ranks, torsion = [0], []
+    for low, high in zip(chains, chains[1:]):
+        index = {s: i for i, s in enumerate(low)}
+        matrix = [[0] * len(high) for _ in low]
+        for column, s in enumerate(high):
+            for i, point in enumerate(bits(s)):
+                matrix[index[s ^ (1 << point)]][column] = (-1) ** i
+        diagonal = _diagonal(matrix, len(high))
+        ranks.append(len(diagonal))
+        torsion.append([q for d in diagonal if d > 1 for q in _primary(d)])
+    ranks.append(0)
+    torsion.append([])
+    return _trim([(len(group) - ranks[i] - ranks[i + 1], tuple(torsion[i]))
+                  for i, group in enumerate(chains)])
+
+
+def computed_components(order: Order) -> list[Component]:
+    """Invariants of each component computed from the order complex of its core."""
+    n = len(order)
+    up = upper_sets(order)
+    adjacency = tuple(lo | hi for lo, hi in zip(order, up, strict=True))
+    out = []
+    for component in connected_components(adjacency, (1 << n) - 1):
+        core = beat_core(component, order, up)
+        homology = integral_homology(simplicial_core(order_complex(core, order)))
+        inv = component_invariants(core, order)
+        flags = [bool(t) for _, t in homology]
+        if (_trim([(b, ()) for b in inv.betti]) != _trim([(b, ()) for b, _ in homology])
+                or any(inv.torsion[len(flags):]) or flags != inv.torsion[:len(flags)]):
+            raise AssertionError("integral homology disagrees with the evaluator")
+        group = Group("computed", inv.simply_connected, inv.abelian_fundamental_group,
+                      inv.finite_fundamental_group, inv.torsion_free_fundamental_group)
+        out.append(Component(homology, group, inv.aspherical, frozenset({"computed"})))
+    return out
+
+
+def _merge_group(computed: Group, known: Group) -> Group:
+    fields = {}
+    for field in ("trivial", "abelian", "finite", "torsion_free"):
+        a, b = getattr(computed, field), getattr(known, field)
+        if a is not None and b is not None and a != b:
+            raise ValueError(f"declared π₁ {known.name} disagrees with the evaluator on {field}")
+        fields[field] = b if b is not None else a
+    return Group(known.name, **fields)
+
+
+def merge(computed: Sequence[Component], known: Sequence[Component]) -> list[Component]:
+    """Fill the computed invariants of an atom from its declared homotopy type, checking agreement.
+
+    Components are matched by homology after sorting; a mismatch is an error.
+    """
+    if len(known) == len(computed) == 1 and known[0].homology is None:
+        known = [Component(computed[0].homology, known[0].pi1, known[0].aspherical, known[0].rules)]
+    key = lambda c: c.homology
+    computed, known = sorted(computed, key=key), sorted(known, key=key)
+    if [c.homology for c in computed] != [c.homology for c in known]:
+        raise ValueError("declared homotopy type disagrees with the computed homology")
+    out = []
+    for c, k in zip(computed, known, strict=True):
+        if None not in (c.aspherical, k.aspherical) and c.aspherical != k.aspherical:
+            raise ValueError("declared asphericity disagrees with the evaluator")
+        out.append(Component(c.homology, _merge_group(c.pi1, k.pi1),
+                             k.aspherical if k.aspherical is not None else c.aspherical,
+                             c.rules | k.rules | {"known-type"}))
+    return out
+
+
+RP2 = Component(((1, ()), (0, (2,))), cyclic_group(2), False)
+CIRCLE = sphere(1)
+
+# Declared homotopy types of atoms and complexes, with the reason.
+HOMOTOPY_TYPES: dict[str, tuple[list[Component], str]] = {
+    "circle-model": ([CIRCLE], "the double mapping cylinder of a degree-one and a degree-two map from a "
+                               "circle; the degree-one map is a homotopy equivalence, so the double mapping "
+                               "cylinder is homotopy equivalent to the target circle of the other map"),
+    "rooted-tree": ([POINT], "it has a least point"),
+    "bicycle": ([wedge(CIRCLE, CIRCLE)], "a connected graph with Euler characteristic −1 is a wedge of "
+                                         "two circles up to homotopy"),
+    "projective-plane-6": ([RP2], "the six-vertex triangulation of the real projective plane"),
+    "rigid-projective-plane": ([RP2], "stellar subdivisions of the six-vertex projective plane"),
+    "rigid-projective-plane-2": ([RP2], "stellar subdivisions of the six-vertex projective plane"),
+    "z3-sweep-242": ([CIRCLE, CIRCLE], "each component's order complex collapses to a cycle graph"),
+    "circle-4": ([CIRCLE], "the four-point circle, the non-Hausdorff suspension of two points"),
+}
+
+KLEIN_GROUP = Group("Klein bottle group", False, False, False, True)
+SURFACE_GROUP = Group("genus-two surface group", False, False, False, True)
+BINARY_ICOSAHEDRAL = Group("binary icosahedral group (order 120)", False, False, True, False)
+S3_GROUP = Group("symmetric group S3", False, False, True, False)
+HIGMAN_GROUP = Group("Higman's group", False, False, False, True)
+
+# name: (generators, relators, declared component with homology from the complex, reason).
+# Letters are ±(i + 1) for generator i.
+PRESENTATIONS: dict[str, tuple[int, list[list[int]], Component, str]] = {
+    "z2": (1, [[1, 1]], Component(None, cyclic_group(2), False),
+           "⟨a | a²⟩, the projective plane: a finite nontrivial π₁ is not torsion-free, so a "
+           "finite-dimensional complex with it is not aspherical"),
+    "z3": (1, [[1, 1, 1]], Component(None, cyclic_group(3), False),
+           "⟨a | a³⟩, a Moore space M(Z/3, 1); as for the projective plane"),
+    "torus": (2, [[1, 2, -1, -2]], Component(None, Group("Z^2", False, True, False, True), True),
+              "⟨a, b | aba⁻¹b⁻¹⟩, the torus, a closed surface of nonpositive Euler characteristic, "
+              "hence aspherical"),
+    "klein-bottle": (2, [[1, 2, -1, 2]], Component(None, KLEIN_GROUP, True),
+                     "⟨a, b | aba⁻¹b⟩, the Klein bottle: aspherical (a closed surface "
+                     "other than the sphere and projective plane); π₁ is torsion-free and nonabelian, "
+                     "an extension of Z by Z"),
+    "genus-two": (4, [[1, 2, -1, -2, 3, 4, -3, -4]], Component(None, SURFACE_GROUP, True),
+                  "⟨a, b, c, d | [a, b][c, d]⟩, the closed orientable surface of genus two: aspherical, "
+                  "π₁ torsion-free and nonabelian"),
+    "binary-icosahedral": (2, [[1, 1, -2, -2, -2], [1, 1, -1, 2, -1, 2, -1, 2, -1, 2, -1, 2]],
+                           Component(None, BINARY_ICOSAHEDRAL, False),
+                           "⟨r, s | r² = s³ = (s⁻¹r)⁵⟩, from ⟨r, s, t | r² = s³ = t⁵ = rst⟩ with "
+                           "t = s⁻¹r, the binary icosahedral group of order 120 (Coxeter–Moser): perfect, "
+                           "nonabelian, finite with an element of order two, so the complex is not "
+                           "aspherical; the presentation is balanced, so the complex is acyclic"),
+    "s3": (2, [[1, 1], [2, 2], [1, 2, 1, 2, 1, 2]], Component(None, S3_GROUP, False),
+           "⟨a, b | a², b², (ab)³⟩, the symmetric group S₃: finite, nonabelian, with torsion"),
+    "higman": (4, [[2, 1, -2, -1, -1], [3, 2, -3, -2, -2], [4, 3, -4, -3, -3], [1, 4, -1, -4, -4]],
+               Component(None, HIGMAN_GROUP, True),
+               "Higman's group ⟨a, b, c, d | bab⁻¹ = a², cbc⁻¹ = b², dcd⁻¹ = c², ada⁻¹ = d²⟩: infinite, "
+               "nonabelian, torsion-free and acyclic, and its presentation complex is aspherical "
+               "(Baumslag, Dyer and Heller 1980; LITERATURE CLAIM, NOT CHECKED HERE)"),
+}
+HOMOTOPY_TYPES.update({"presentation:" + name: ([component], reason)
+                       for name, (_, _, component, reason) in PRESENTATIONS.items()})
+
+
+def homotopy(term) -> list[Component]:
+    """The components of a recipe term with their invariants, by the transfer rules."""
+    return list(_homotopy_cached(json.dumps(term, sort_keys=True)))
+
+
+@cache
+def _homotopy_cached(key: str) -> tuple[Component, ...]:
+    return tuple(_homotopy(json.loads(key)))
+
+
+def _atom(name: str, order: Order) -> list[Component]:
+    computed = computed_components(order)
+    if name in HOMOTOPY_TYPES:
+        return merge(computed, HOMOTOPY_TYPES[name][0])
+    return computed
+
+
+def _homotopy(term) -> list[Component]:
+    if isinstance(term, str):
+        if term in RECIPES:
+            return homotopy(RECIPES[term])
+        return _atom(term, _named(term))
+    op = term["op"]
+    if op == "stored":
+        return _atom(term["name"], stored_base(term["name"]))
+    if op in ("face-poset", "reverse-face-poset"):
+        return _atom(term["complex"], build(term))
+    if op == "presentation":
+        return _atom("presentation:" + term["name"], build(term))
+    if op == "decorated-suspension":
+        # The non-Hausdorff suspension of the reverse face poset, with beat points.
+        base = _atom(term["complex"], reverse_inclusion(face_masks(complexes()[term["complex"]])))
+        return _with_rule(suspend(base), "beat-points")
+    if op == "disjoint-union":
+        return [c for t in term["of"] for c in homotopy(t)]
+    if op in ("add-beat-points", "add-maximal-points", "semiregularise"):
+        return _with_rule(homotopy(term["of"]), "beat-points")
+    if op == "dual":
+        return _with_rule(homotopy(term["of"]), "dual")
+    if op == "suspension":
+        return suspend(homotopy(term["of"]))
+    if op == "wedge":
+        parts = [homotopy(t) for t in term["of"]]
+        if any(len(p) != 1 for p in parts):
+            raise ValueError("wedges are taken of connected spaces")
+        out = parts[0][0]
+        for p in parts[1:]:
+            out = wedge(out, p[0])
+        return [out]
+    if op == "product":
+        out = [POINT]
+        for t in term["of"]:
+            out = [product(a, b) for a in out for b in homotopy(t)]
+        return out
+    raise ValueError(f"no transfer rule for {op}")
+
+
+def _with_rule(components: Sequence[Component], rule: str) -> list[Component]:
+    return [Component(c.homology, c.pi1, c.aspherical, c.rules | {rule}) for c in components]
+
+
+def derived_values(components: Sequence[Component]) -> dict[str, Tri]:
+    """The derived coordinates of a space with these components (rule `definitions`)."""
+    k = len(components)
+    one = components[0] if k == 1 else None
+    h1_zero = [len(c.homology) < 2 or c.homology[1] == (0, ()) for c in components]
+    return {
+        "empty": k == 0,
+        "connected": k <= 1,
+        "simply-connected": one.pi1.trivial if one else False,
+        "aspherical": _and(*(c.aspherical for c in components)),
+        "abelian-fundamental-group": _and(*(c.pi1.abelian for c in components)),
+        "finite-fundamental-group": _and(*(c.pi1.finite for c in components)),
+        "torsion-free-fundamental-group": _and(*(c.pi1.torsion_free for c in components)),
+        "acyclic": bool(one) and _reduced_is_zero(one.homology),
+        "rationally-acyclic": bool(one) and all(b == 0 for b, _ in one.homology[1:]),
+        "torsion-free-homology": not any(t for c in components for _, t in c.homology),
+        "trivial-first-homology": all(h1_zero),
+        "euler-characteristic-zero": sum(_euler(c.homology) for c in components) == 0,
+    }
+
+
+def sat_fixed_point_free_map(order: Order, up: Order) -> bool:
+    """Whether an order-preserving self-map without a fixed point exists, by SAT.
+
+    A point comparable with its image starts a monotone sequence of iterates,
+    which stops at a fixed point, so images are sought among incomparable points.
+    """
+    from pysat.card import CardEnc, EncType
+    from pysat.solvers import Solver
+
+    n = len(order)
+    whole = (1 << n) - 1
+    domains = [list(bits(whole ^ (order[x] | up[x]))) for x in range(n)]
+    if any(not d for d in domains):
+        return False
+    var = {(x, y): k + 1 for k, (x, y) in enumerate((x, y) for x in range(n) for y in domains[x])}
+    top = len(var)
+    with Solver(name="cadical153") as sat:
+        for x in range(n):
+            literals = [var[x, y] for y in domains[x]]
+            encoding = CardEnc.equals(lits=literals, bound=1, top_id=top, encoding=EncType.seqcounter)
+            top = max(top, encoding.nv)
+            for clause in encoding.clauses:
+                sat.add_clause(clause)
+        for x in range(n):
+            for w in bits(order[x] ^ (1 << x)):  # w < x forces f(w) <= f(x)
+                for y in domains[w]:
+                    sat.add_clause([-var[w, y]] + [var[x, z] for z in domains[x] if order[z] >> y & 1])
+        return sat.solve()
+
+
+def full_row(term, order: Order | None = None, computed: dict | None = None) -> dict:
+    """All 32 coordinates of a term: computed by the evaluator, derived by the rules, or undecided.
+
+    Raises if a derived value contradicts a computed one.
+    """
+    order = build(term) if order is None else order
+    if computed is None:
+        computed = evaluate(order, has_fixed_point_free_map=sat_fixed_point_free_map)
+    components = homotopy(term)
+    derived = derived_values(components)
+    values, source = {}, {}
+    for p in PROPERTIES:
+        c, d = computed[p], derived.get(p)
+        if c is not None and d is not None and c != d:
+            raise ValueError(f"{p}: evaluator {c}, transfer rules {d}")
+        values[p] = c if c is not None else d
+        source[p] = ("computed+derived" if c is not None and d is not None else "computed"
+                     if c is not None else "derived" if d is not None else "undecided")
+    return {
+        "values": values,
+        "source": source,
+        "undecided": [p for p in PROPERTIES if values[p] is None],
+        "euler_characteristic": sum(_euler(c.homology) for c in components),
+        "components": [{"homology": [[b, list(t)] for b, t in c.homology], "pi1": c.pi1.name,
+                        "aspherical": c.aspherical} for c in components],
+        "rules": sorted(set().union(*(c.rules for c in components))) if components else [],
+    }
+
+
 def satisfies(literals: Iterable[str], values: dict[str, bool | None]) -> bool:
     return all(values[lit.removeprefix("~")] is (not lit.startswith("~")) for lit in literals)
 
@@ -495,9 +1136,13 @@ def satisfies(literals: Iterable[str], values: dict[str, bool | None]) -> bool:
 def witnesses(gaps: Sequence[Sequence[str]] = GAPS) -> list[dict]:
     report = []
     for name, order in constructions().items():
-        values = evaluate(order)
+        row = full_row(name, order)
+        values = row["values"]
         report.append({
             "name": name, "n": len(order), "covers": covers(order), "values": values,
+            "source": row["source"], "undecided": row["undecided"],
+            "euler_characteristic": row["euler_characteristic"], "homotopy": row["components"],
+            "transfer_rules": row["rules"],
             "gaps": [i for i, gap in enumerate(gaps, 1) if satisfies(gap, values)],
             "diagnosis_gaps": [i for i, gap in enumerate(DIAGNOSIS_GAPS, 1) if satisfies(gap, values)],
         })
@@ -535,8 +1180,169 @@ def manifest(found: Sequence[dict]) -> dict:
             "projection": "".join("1" if w["values"][p] else "0" for p in PROJECTED),
             "diagnosis_gaps": w["diagnosis_gaps"],
             "first_round_gaps": w["gaps"],
+            "full_values": w["values"],
+            "full_source": w["source"],
+            "undecided": w["undecided"],
+            "homotopy": w["homotopy"],
+            "transfer_rules": w["transfer_rules"],
         } for w in found],
+        "full_properties": list(PROPERTIES),
+        "transfer_rules": {"status": "paper arguments, not proved in Lean", **TRANSFER_RULES},
+        "homotopy_types": {name: reason for name, (_, reason) in HOMOTOPY_TYPES.items()},
     }
+
+
+# ---------------------------------------------------------------- term search over blocks
+
+def _pres(name: str) -> dict:
+    return {"op": "presentation", "name": name}
+
+
+def _susp(term) -> dict:
+    return {"op": "suspension", "of": term}
+
+
+# Connected building blocks for the term search, with small finite models.
+SEARCH_BLOCKS: dict[str, object] = {
+    "point": "rooted-tree",
+    "S1": "circle-4",
+    "S1-fpp": "circle-model",
+    "S2": _susp("circle-4"),
+    "S3": _susp(_susp("circle-4")),
+    "S2-fpp": _susp("circle-model"),
+    "S3-fpp": _susp(_susp("circle-model")),
+    "wedge-two-circles": {"op": "wedge", "of": ["circle-4", "circle-4"]},
+    "RP2": _pres("z2"),
+    "M(Z3,1)": _pres("z3"),
+    "M(Z2,2)": _susp(_pres("z2")),
+    "torus": {"op": "product", "of": ["circle-4", "circle-4"]},
+    "klein-bottle": _pres("klein-bottle"),
+    "genus-two": _pres("genus-two"),
+    "binary-icosahedral": _pres("binary-icosahedral"),
+    "s3": _pres("s3"),
+    "higman": _pres("higman"),
+    "S1xRP2": {"op": "product", "of": ["circle-4", _pres("z2")]},
+    "RP2vM(Z3,1)": {"op": "wedge", "of": [_pres("z2"), _pres("z3")]},
+}
+# Pieces wedged onto a block: they shift the Euler characteristic, add free or
+# torsion homology, or enlarge the fundamental group.
+WEDGE_FACTORS = ("S1", "S2", "S3", "M(Z2,2)", "RP2", "S1-fpp", "S3-fpp")
+# Factors with the fixed-point property: in the searches so far, wedging finite
+# spaces with the property at maximal points kept it (an observation, unproved).
+FPP_FACTORS = ("S1-fpp", "S2-fpp", "S3-fpp", "M(Z2,2)", "RP2")
+# Decorations that keep the homotopy type: beat points and maximal points.
+DECORATIONS = {
+    "plain": lambda t: t,
+    "semiregular": lambda t: {"op": "semiregularise", "of": t},
+    "beat": lambda t: _beat(t, 0),
+    "three-twins": lambda t: _beat(t, 0, copies=3),
+    "dual": lambda t: {"op": "dual", "of": t},
+    "dual-semiregular": lambda t: {"op": "semiregularise", "of": {"op": "dual", "of": t}},
+}
+
+
+def connected_terms(wedges: int = 1, factors: Sequence[str] = WEDGE_FACTORS,
+                    blocks: Sequence[str] | None = None) -> dict[str, object]:
+    """Blocks, and blocks with up to `wedges` wedge factors (in nondecreasing order)."""
+    chosen = {name: SEARCH_BLOCKS[name] for name in (blocks or SEARCH_BLOCKS)}
+    out = dict(chosen)
+    layer = {name: (term, "") for name, term in chosen.items()}
+    for _ in range(wedges):
+        layer = {f"{name}v{w}": ({"op": "wedge", "of": [term, SEARCH_BLOCKS[w]]}, w)
+                 for name, (term, last) in layer.items() for w in factors if last <= w}
+        out.update({name: term for name, (term, _) in layer.items()})
+    for name, term in chosen.items():
+        out[f"S({name})"] = _susp(term)
+    return out
+
+
+HOMOTOPY_KEY = ("connected", "fixed-point-property", "h-space", *NINE, "euler-characteristic-zero")
+
+
+def union_representatives(witnesses: Iterable[dict]) -> dict[str, object]:
+    """The smallest connected witness recipe per homotopy key, FPP, H-space and Euler characteristic."""
+    best: dict[tuple, dict] = {}
+    for w in witnesses:
+        if not w["values"]["connected"] or w["values"]["empty"] or "recipe" not in w:
+            continue
+        # The Euler characteristic itself matters for unions, not only whether it vanishes.
+        euler = sum(sum((-1) ** n * b for n, (b, _) in enumerate(c["homology"]))
+                    for c in w.get("homotopy", ()))
+        key = (*(w["values"][p] for p in HOMOTOPY_KEY), euler)
+        if key not in best or w["n"] < best[key]["n"]:
+            best[key] = w
+    return {w["name"]: w["recipe"] for w in best.values()}
+
+
+def union_terms(bases: dict[str, object], *, sizes: Sequence[int] = (2,), with_point: bool = True,
+                decorations: Sequence[str] = ("plain", "beat", "three-twins")):
+    """Disjoint unions of the bases (and of a point with them), decorated."""
+    names = sorted(bases)
+    for k in sizes:
+        for parts in combinations_with_replacement(names, k):
+            terms = [bases[p] for p in parts]
+            variants = [("+".join(parts), terms)]
+            if with_point:
+                variants.append(("point+" + "+".join(parts), ["rooted-tree", *terms]))
+            for label, ts in variants:
+                for d in decorations:
+                    yield f"{label}/{d}", DECORATIONS[d](_union(*ts))
+
+
+def term_pool(wedges: int = 1, unions: int = 2, union_bases: Sequence[str] | None = None,
+              factors: Sequence[str] = WEDGE_FACTORS, blocks: Sequence[str] | None = None):
+    """Decorated connected terms, and disjoint unions of up to `unions` connected terms."""
+    connected = connected_terms(wedges, factors, blocks)
+    for name, term in connected.items():
+        for d, decorate in DECORATIONS.items():
+            yield f"{name}/{d}", decorate(term)
+    bases = list(union_bases if union_bases is not None else SEARCH_BLOCKS)
+    for k in range(2, unions + 1):
+        for parts in combinations_with_replacement(bases, k):
+            union = _union(*(connected[p] for p in parts))
+            for d in ("plain", "beat", "three-twins"):
+                yield "+".join(parts) + f"/{d}", DECORATIONS[d](union)
+
+
+class _Timeout(Exception):
+    pass
+
+
+def term_search(pool, *, seconds: float = 20.0, max_points: int = 260,
+                keep=lambda values: True, log=None) -> list[dict]:
+    """Evaluate every term of the pool; keep one witness per full profile."""
+    import time
+
+    found: dict[tuple, dict] = {}
+    for label, term in pool:
+        try:
+            order = build(term)
+        except ValueError:
+            continue
+        if len(order) > max_points:
+            continue
+        deadline = time.monotonic() + seconds
+
+        def budget() -> None:
+            if time.monotonic() > deadline:
+                raise _Timeout
+
+        try:
+            computed = evaluate(order, check_budget=budget, has_fixed_point_free_map=sat_fixed_point_free_map)
+        except _Timeout:
+            if log:
+                log(f"timeout: {label} ({len(order)} points)")
+            continue
+        row = full_row(term, order, computed)
+        values = row["values"]
+        if row["undecided"] or not keep(values):
+            continue
+        key = tuple(values[p] for p in PROPERTIES)
+        if key not in found or len(order) < found[key]["n"]:
+            found[key] = {"name": label, "n": len(order), "covers": covers(order), "values": values,
+                          "recipe": term, "source": row["source"], "homotopy": row["components"],
+                          "transfer_rules": row["rules"]}
+    return list(found.values())
 
 
 # ---------------------------------------------------------------- projected coverage
@@ -545,12 +1351,13 @@ def _mask(values: Iterable[bool]) -> int:
     return sum(1 << i for i, v in enumerate(values) if v)
 
 
-def minimal_gaps(allowed: set[int], seen: set[int]) -> list[tuple[str, ...]]:
+def minimal_gaps(allowed: set[int], seen: set[int],
+                 props: Sequence[str] = PROJECTED) -> list[tuple[str, ...]]:
     """Minimal partial assignments true of some allowed unwitnessed profile and of no witness."""
     from pysat.solvers import Solver
 
     gaps = set()
-    width = len(PROJECTED)
+    width = len(props)
     for profile in sorted(allowed - seen):
         differences = [witness ^ profile for witness in seen]
         clauses = [[i + 1 for i in range(width) if d >> i & 1] for d in differences]
@@ -562,7 +1369,7 @@ def minimal_gaps(allowed: set[int], seen: set[int]) -> list[tuple[str, ...]]:
                     if all(smaller & d for d in differences):
                         chosen = smaller
                 indices = [i for i in range(width) if chosen >> i & 1]
-                gaps.add(tuple(PROJECTED[i] if profile >> i & 1 else "~" + PROJECTED[i]
+                gaps.add(tuple(props[i] if profile >> i & 1 else "~" + props[i]
                                for i in indices))
                 sat.add_clause([-i - 1 for i in indices])
     return sorted(gaps, key=lambda row: (len(row), row))
@@ -602,11 +1409,49 @@ def main() -> None:
     parser.add_argument("--forbid", action="append", default=[], metavar="LITERALS",
                         help="comma-separated literals no allowed profile may satisfy (repeatable)")
     parser.add_argument("--output", "-o", type=Path, help="write JSON here instead of stdout")
+    parser.add_argument("--term-search", type=Path, metavar="OUT",
+                        help="evaluate the term pool over SEARCH_BLOCKS and write its witnesses here")
+    parser.add_argument("--wedges", type=int, default=1, help="wedge factors per block (term search)")
+    parser.add_argument("--unions", type=int, default=2, help="components per union (term search)")
+    parser.add_argument("--seconds", type=float, default=20.0, help="evaluation budget per term")
+    parser.add_argument("--union-decorations", default="plain,beat,three-twins",
+                        help="comma-separated decorations of the unions (with --union-from)")
+    parser.add_argument("--blocks", help="semicolon-separated SEARCH_BLOCKS to start from (term search)")
+    parser.add_argument("--factors", help="semicolon-separated SEARCH_BLOCKS to wedge on (term search)")
+    parser.add_argument("--decorate-all", action="store_true",
+                        help="with --union-from: apply --union-decorations to every witness recipe of REPORT")
+    parser.add_argument("--fpp-factors", action="store_true",
+                        help="wedge only factors with the fixed-point property (term search)")
+    parser.add_argument("--union-from", type=Path, metavar="REPORT",
+                        help="term search over disjoint unions of pairs (with and without a point) of "
+                             "the smallest connected witness per homotopy key in REPORT")
     parser.add_argument("--manifest", type=Path,
                         help="also write the recipes, projected values and settled gaps here")
     args = parser.parse_args()
     if args.known and not args.frontier:
         parser.error("--known requires --frontier")
+    if args.term_search:
+        if args.union_from:
+            witnesses = json.loads(args.union_from.read_text())["witnesses"]
+            if args.decorate_all:
+                pool = [(f"{w['name']}|{d}", DECORATIONS[d](w["recipe"]))
+                        for w in witnesses if "recipe" in w for d in args.union_decorations.split(",")]
+            else:
+                pool = list(union_terms(union_representatives(witnesses),
+                                        decorations=args.union_decorations.split(",")))
+        else:
+            factors = args.factors.split(";") if args.factors else (
+                FPP_FACTORS if args.fpp_factors else WEDGE_FACTORS)
+            pool = list(term_pool(args.wedges, args.unions, factors=factors,
+                                  blocks=args.blocks.split(";") if args.blocks else None))
+        found = term_search(pool, seconds=args.seconds, log=lambda m: print(m, file=sys.stderr))
+        args.term_search.write_text(json.dumps({
+            "properties": list(PROPERTIES), "terms": len(pool),
+            "note": "term search of finite_poset_constructions.py; values computed by the evaluator or "
+                    "derived by the transfer rules (paper arguments), see `source`",
+            "witnesses": found}, indent=1) + "\n", encoding="utf-8")
+        print(f"term search: {len(pool)} terms, {len(found)} distinct full profiles", file=sys.stderr)
+        return
     found = witnesses()
     if args.manifest:
         args.manifest.write_text(json.dumps(manifest(found), indent=1) + "\n", encoding="utf-8")

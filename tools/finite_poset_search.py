@@ -311,9 +311,14 @@ def fixed_point_free_map(down: Order, up: Order, *,
 
 
 def order_complex(points: int, down: Order) -> set[int]:
-    """One bit set per nonempty chain."""
+    """One bit set per nonempty chain.
+
+    Each chain is grown by adding points in increasing order of the size of
+    their principal lower sets, a linear extension, so every chain is reached
+    by adding its elements from the bottom up whatever the point labels are.
+    """
     chains = {0}
-    for point in bits(points):
+    for point in sorted(bits(points), key=lambda i: down[i].bit_count()):
         bit = 1 << point
         chains.update(
             chain | bit for chain in list(chains) if chain & down[point] == chain
@@ -532,7 +537,9 @@ def all_known(values: Iterator[bool | None]) -> bool | None:
     return result
 
 
-def evaluate(down: Order, *, check_budget: Callable[[], None] | None = None) -> Profile:
+def evaluate(down: Order, *, check_budget: Callable[[], None] | None = None,
+             has_fixed_point_free_map: Callable[[Order, Order], bool] | None = None) -> Profile:
+    """All coordinates; `has_fixed_point_free_map` may replace the built-in backtracking search."""
     n = len(down)
     whole = (1 << n) - 1
     up = upper_sets(down)
@@ -569,7 +576,9 @@ def evaluate(down: Order, *, check_budget: Callable[[], None] | None = None) -> 
     # Finite-poset Lefschetz gives a fixed point when the space is rationally acyclic.
     fixed = (
         homeo_fixed and len(cores) == 1
-        and (rationally_acyclic or not fixed_point_free_map(down, up, check_budget=check_budget))
+        and (rationally_acyclic or not (
+            has_fixed_point_free_map(down, up) if has_fixed_point_free_map is not None
+            else fixed_point_free_map(down, up, check_budget=check_budget)))
     )
     torsion_free_homology = not any(any(invariant.torsion) for invariant in invariants)
     return dict(zip(PROPERTIES, (

@@ -173,3 +173,70 @@ def test_suspension_pieces_are_rigid_and_distinct(constructions):
     other = constructions.decorated_suspension(second, marked=True)
     assert constructions.is_rigid(constructions.disjoint(rigid, other))
     assert not constructions.is_rigid(constructions.decorated_suspension(first, marked=False))
+
+
+def test_full_rows_of_the_constructions(constructions, report):
+    """Every derived coordinate agrees with the evaluator, and none is undecided."""
+    for name, w in report.items():
+        assert w["undecided"] == [], name
+        assert all(w["source"][p] == "computed+derived" for p in constructions.DERIVED), name
+    assert report["double-suspension-of-circle-model"]["homotopy"][0]["homology"] == [
+        [1, []], [0, []], [0, []], [1, []]]
+    assert not report["double-suspension-of-circle-model"]["values"]["aspherical"]
+
+
+def test_presentation_complexes_and_block_operators(constructions):
+    c = constructions
+    homology = lambda term: [comp.homology for comp in c.computed_components(c.build(term))]
+    assert len(c.build(c._pres("z2"))) == 13
+    assert homology(c._pres("z2")) == [((1, ()), (0, (2,)))]
+    assert homology(c._pres("torus")) == [((1, ()), (2, ()), (1, ()))]
+    assert homology(c._pres("klein-bottle")) == [((1, ()), (1, (2,)))]
+    assert homology(c._pres("binary-icosahedral")) == [((1, ()),)]
+    assert homology({"op": "wedge", "of": ["circle-4", "circle-4"]}) == [((1, ()), (2, ()))]
+    assert homology({"op": "product", "of": ["circle-4", "circle-4"]}) == [((1, ()), (2, ()), (1, ()))]
+    assert homology({"op": "product", "of": ["circle-4", c._pres("z2")]}) == [
+        ((1, ()), (1, (2,)), (0, (2,)))]
+    # The evaluator leaves the torus's π₁ coordinates open; the declared type fills them.
+    torus = c.full_row(c._pres("torus"))
+    assert torus["source"]["abelian-fundamental-group"] == "derived"
+    assert torus["values"]["abelian-fundamental-group"] and torus["values"]["aspherical"]
+    icosahedral = c.full_row(c._pres("binary-icosahedral"))
+    assert icosahedral["values"]["acyclic"] and not icosahedral["values"]["simply-connected"]
+    assert not icosahedral["values"]["abelian-fundamental-group"]
+
+
+def test_suspension_of_a_disconnected_space(constructions):
+    c = constructions
+    term = c._susp(c._union("circle-4", "circle-4"))
+    row = c.full_row(term)  # raises if the rules contradict the evaluator
+    [component] = row["components"]
+    assert component["pi1"] == "Z" and component["homology"] == [[1, []], [1, []], [2, []]]
+    assert row["values"]["abelian-fundamental-group"] and not row["values"]["aspherical"]
+
+
+def test_sat_fixed_point_free_map(constructions):
+    from finite_poset_search import fixed_point_free_map, posets_by_size
+
+    for layer in posets_by_size(6):
+        for order in layer:
+            up = constructions.upper_sets(order)
+            assert constructions.sat_fixed_point_free_map(order, up) == fixed_point_free_map(order, up)
+
+
+def test_dual_and_term_pool(constructions):
+    c = constructions
+    row = c.full_row({"op": "dual", "of": c._pres("torus")})
+    assert row["undecided"] == [] and row["values"]["aspherical"]
+    assert "dual" in row["rules"]
+    names = [label for label, _ in c.term_pool(1, 2)]
+    assert len(names) == len(set(names))
+    witnesses = [{"name": "a", "n": 4, "recipe": "circle-4",
+                  "values": {**{p: False for p in c.PROPERTIES}, "connected": True},
+                  "homotopy": [{"homology": [[1, []], [1, []]]}]},
+                 {"name": "b", "n": 14, "recipe": "circle-model",
+                  "values": {**{p: False for p in c.PROPERTIES}, "connected": True},
+                  "homotopy": [{"homology": [[1, []], [1, []]]}]}]
+    assert c.union_representatives(witnesses) == {"a": "circle-4"}
+    unions = dict(c.union_terms({"a": "circle-4"}, decorations=("plain",)))
+    assert set(unions) == {"a+a/plain", "point+a+a/plain"}
