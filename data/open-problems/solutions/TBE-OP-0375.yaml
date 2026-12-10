@@ -1,0 +1,36 @@
+problem_id: TBE-OP-0375
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0375.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/353
+notes: 'No, in ZFC: K. Kunen, Locally compact linearly Lindelöf spaces, Comment. Math. Univ. Carolinae
+  43 (2002), no. 1, 155-158, Theorem 1 and the remark after it, which give a compact Hausdorff space X
+  and a point p such that X \ {p} is locally compact, linearly Lindelöf and not Lindelöf. Sources read:
+  Kunen 2002 in full; K. Kunen, Ultrafilters and independent sets, Trans. Amer. Math. Soc. 172 (1972),
+  299-306, Sections 1 and 3 (Theorem 3.2 and its proof, Theorem 3.4 of Engelking and Karłowicz, Lemmas
+  3.5 and 3.6) and the definitions of Section 2; A. Dow, Good and OK ultrafilters, Trans. Amer. Math.
+  Soc. 290 (1985), 145-160, Section 1 (definitions) and Section 4 (Theorem 4.2, Corollaries 4.3 and 4.4).
+  J. Baker and K. Kunen, Limits in the uniform ultrafilters, Trans. Amer. Math. Soc. 353 (2001), 4083-4093,
+  cited by Kunen 2002 for Lemma 4, was not obtained and not read. The formalization follows Kunen''s construction,
+  an inverse limit of spaces of ultrafilters on sets of size beth_n with the thread of chosen ultrafilters
+  removed, with these departures. (1) The levels are K 0 = ℕ and K (n+1) = K n × P(K n), with first projections
+  as bonding maps; the ultrafilter on level n+1 is built directly so that it projects onto the one on
+  level n, which replaces Kunen''s Lemmas 6 and 7 (regular ultrafilters and onto maps). Level 0 carries
+  an arbitrary free ultrafilter. (2) Instead of good ultrafilters, the construction uses ultrafilters
+  that are good for families indexed by pairs (every family of members indexed by pairs of points is refined
+  by a family indexed by points), built by Kunen''s 1972 recursion with independent functions, started
+  from the pullback of the previous ultrafilter, with stages that decide one set and refine one pair-indexed
+  family, scheduled through a bijection of the stages with stages times data and bounded with König''s
+  theorem. (3) Kunen''s Lemma 4 (good ultrafilters on κ are weak P_κ-points) is replaced by the statement
+  that such pair-good ultrafilters on K are not in the closure of any set of fewer than |K| other ultrafilters
+  on K; the proof (induction on the size λ of the set, with a refinement indexed by the successor cardinal
+  of λ) is the agents'' own, and Dow''s Theorem 4.2 and its corollaries, which concern C*-embedded extremally
+  disconnected sets, were not used. (4) Kunen''s Lemma 3 is reorganized: the character of p and regular
+  cardinals are not used; failure of Lindelöfness is shown by a compactness argument through threads of
+  principal ultrafilters and the weak P-point property at level 1, and linear Lindelöfness by a pigeonhole
+  argument over the levels applied to an increasing open cover. Not checked by a human. Not claimed as
+  new.'
