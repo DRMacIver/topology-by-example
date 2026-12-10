@@ -1,0 +1,26 @@
+problem_id: TBE-OP-2703
+resolution: disproved
+date: '2026-12-10'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); partial proof written by OpenAI Codex (GPT-6.2
+  Astra), completed by Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2703.disproved
+notes: 'No: there is a metric space whose Vietoris hyperspace of nonempty closed sets is Baire while its
+  Wijsman hyperspace for that metric is not (Question 4.9 of J. Cao, Three open problems on the Wijsman
+  topology, Questions and Answers in General Topology 35 (2017), as recorded in the catalogue; the paper
+  was not re-read for this record). The space is a metric sum, with components four apart, of the auxiliary
+  spaces (a space with isolated test points added) over Cao-Tomita spaces X_i built on the tails S_i of
+  a sequence of disjoint stationary subsets of the successor of the continuum, so that no ordinal lies
+  in infinitely many tails. The Wijsman hyperspace maps onto a product of the block hyperspaces, each
+  with an added isolated point, which is not Baire: a point in a suitable countable intersection of dense
+  open sets would put one ordinal into infinitely many tails. The Vietoris hyperspace is Baire: every
+  nonempty open set meets the range of a continuous open map from a finite product of block hyperspaces,
+  and such finite products are Baire by a fusion of finite cylinder tests together with a stationary-set
+  reflection, the finitely many tails involved having a common stationary subset. The stationary-set method
+  for the blocks is that of Cao and Tomita (Proc. Amer. Math. Soc. 135 (2007)), as formalized earlier
+  in the library. The construction, the Wijsman half and parts of the Vietoris half were written by an
+  AI model (OpenAI''s Codex, GPT-6.2 Astra); the Vietoris half was completed by Claude, and everything
+  was checked by Lean. No published source recording this answer was found; it may well be known. Not
+  checked by a human. Not claimed as new.'
