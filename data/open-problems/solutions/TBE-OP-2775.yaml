@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2775.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/313
 notes: 'No, also in the case of countable pseudocharacter: there are two Hausdorff topological groups
   G and H of countable G_delta-tightness and countable pseudocharacter whose product does not have countable
   G_delta-tightness. Take O. Okunev''s example (A remark on the tightness of products, Comment. Math.

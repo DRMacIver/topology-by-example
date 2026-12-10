@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3220.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/313
 notes: 'No: there are two Hausdorff topological groups G and H of countable G_delta-tightness whose product
   does not have countable G_delta-tightness. Take O. Okunev''s example (A remark on the tightness of products,
   Comment. Math. Univ. Carolin. 37 (1996), 397-399, Theorem 1; read): an uncountable set B in the Cantor

@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2790.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/313
 notes: 'No: there are a Hausdorff topological group G of countable G_delta-tightness and a countable (hence
   sigma-compact) Hausdorff topological group H such that G x H does not have countable G_delta-tightness.
   Take O. Okunev''s example (A remark on the tightness of products, Comment. Math. Univ. Carolin. 37 (1996),
