@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1504.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/282
 notes: 'No (regular T₁ case), already for τ = ω: give ℤ^I, with I of cardinality 𝔠, the cone topology
   of T. Banakh and A. Ravsky (Topology Proc. 47 (2016), 221–259, arXiv:1503.04278, Section 7.1, read),
   in which the neighbourhoods of x are the sets of y that agree with x on a finite set and satisfy y(i)

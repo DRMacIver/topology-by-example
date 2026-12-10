@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2348.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/282
 notes: 'No (Tychonoff case), already for τ = ω: in the same topology on ℤ^I (cylinders and the sets {x
   : x(i) ≠ f(i) for all i}) with I of cardinality 𝔠, the subgroup of bounded functions is a Tychonoff
   quasitopological group that is ω-narrow and has countable pseudocharacter ({x} is the intersection of
