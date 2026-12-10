@@ -1,0 +1,21 @@
+problem_id: TBE-OP-4284
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4284.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/255
+notes: No. The space is a point p, the finite binary strings and a copy K of the Cantor set, with the
+  selection topology of an explicit weak selection, so it is wDS by definition; its clopen sets form a
+  base and it is a countable set together with the compact set K, so it is regular and Lindelöf, hence
+  normal. If a continuous weak selection generated the same topology, compactness of K would give p a
+  countable neighbourhood base, which a diagonal choice of a branch rules out; so the space is not DS.
+  The notions are those of M. Hrušák and I. Martínez-Ruiz, Spaces determined by selections, Topology Appl.
+  157 (2010), Definition 3.2 (read directly). The 2010 paper records a negative answer through its Example
+  3.6; this formalization uses a different example. The construction was proposed by an AI model (OpenAI's
+  Codex, GPT-6.2 Astra) asked for help on this problem, and checked by the agents and by Lean; it is not
+  taken from a published source and may well be known. Gutev's chapter in Recent Progress in General Topology
+  III was not read. Not claimed as new; not checked by a human.
