@@ -1,0 +1,26 @@
+problem_id: TBE-OP-1912
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1912.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/279
+notes: 'No for the statement as formalized: the join of two Hausdorff sequential group topologies on a
+  group need not be sequential. T. Banakh, ''Topologies on groups determined by sequences: answers to
+  several questions of I. Protasov and E. Zelenyuk'', Mat. Stud. 15 (2001), 145-150 (read in its arXiv
+  version, arXiv:1011.4554), Theorem 6, gives on a countable abelian group a group topology determined
+  by a T-sequence (a countable k_ω group topology, sequential as the paper notes in Remark 5) and a metrizable
+  group topology whose supremum is non-discrete and has no nontrivial convergent sequences, hence is not
+  sequential; Remark 5 also states that the suprema in Theorem 5 are not sequential, relying on an earlier
+  paper of Banakh that was not read. The Lean proof uses a related witness: on the direct sum of countably
+  many copies of the Cantor group 2^ℕ, the box topology joined with the first-countable group topology
+  in which each summand is discrete; the box topology is shown to be sequential, a sequence converging
+  in both topologies is eventually constant, and {0} is not open in the join. The idea of such a join
+  was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean;
+  the box-topology form and its sequentiality proof are the agents'' own. The book wording of A. V. Arhangel''skii
+  and M. G. Tkachenko, Topological Groups and Related Structures (2008), Open Problem 1.6.1, was not read:
+  the record refutes the catalogue''s statement, and its match to the book''s question is unverified.
+  Not checked by a human. Not claimed as new.'

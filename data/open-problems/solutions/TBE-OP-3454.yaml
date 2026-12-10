@@ -1,0 +1,24 @@
+problem_id: TBE-OP-3454
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example and proof route proposed by OpenAI
+  Codex (GPT-6.2 Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3454.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/279
+notes: 'No. Yun Ziqiu and H. J. K. Junnila, ''On a special metric'', Houston J. Math. 26 (2000), 877-882
+  (read), quote Nagata''s question on p. 877 in the form formalized here (the unindexed family of all
+  ε-balls) and answer it negatively in Corollary 2.3 (p. 880): the hedgehog J((2^𝔠)^+) has no such compatible
+  metric. Their proof uses the Erdős-Rado theorem and a result of Burke, Engelking and Lutzer. The Lean
+  proof uses a different witness, the space ℓ^∞ = ℕ →ᵇ ℝ with the supremum norm, and a direct argument:
+  in a connected metric space with no isolated points whose ε-ball families are all hereditarily closure-preserving,
+  each point lies in only finitely many distinct ε-balls, each ε-ball meets only finitely many ε-balls,
+  connectedness makes the family of ε-balls countable, and the space is separable; ℓ^∞ is connected and
+  not separable. The ℓ^∞ witness and this argument were proposed by an AI model (OpenAI''s Codex, GPT-6.2
+  Astra) and checked by the agents and by Lean. The star-finiteness step is a variant of Lemma 1.1 of
+  Z. Balogh and G. Gruenhage, ''When the collection of ε-balls is locally finite'', Topology Appl. 124
+  (2002), 445-450 (read in an author''s preprint copy), who also note that no metrizable space with a
+  non-separable component admits a metric whose ε-ball families are all locally finite. Not checked by
+  a human. Not claimed as new.'
