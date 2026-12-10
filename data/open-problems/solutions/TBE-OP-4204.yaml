@@ -1,0 +1,26 @@
+problem_id: TBE-OP-4204
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4204.disproved
+notes: 'No: an arcwise connected metric continuum with a free arc and the fixed set property for monotone
+  surjections need not be a simple closed curve. Source: M. Doležal, P. Ludvík, P. Pošta, P. Pyrih, M.
+  Rmoutil and B. Vejnar, "Arcwise connected continuum with a free arc and with the fixed set property
+  for monotone onto maps", Questions Answers Gen. Topology 30 (2012) 135–137; the paper was read in full.
+  Its example is a disc in C × R together with a spiral on the unit cylinder that winds onto the boundary
+  circle, with the end of the spiral identified with the centre of the disc; for a nonempty closed set
+  F the disc is rotated and the spiral advanced by the distance to F, and when F misses the centre a small
+  disc is first sent onto an initial piece of the spiral and the surrounding annulus stretched over the
+  disc it bounds. The paper''s notions (metrizable continuum, free arc with open interior, monotone onto
+  maps, every nonempty closed set) match the formal statement. Departures from the paper, all checked
+  in Lean: the space is a variant in C × R in which the spiral starts at the centre of the disc, so no
+  quotient is used (all properties are verified directly for the variant); the speed is a quarter of the
+  distance to F rather than the distance, which makes injectivity of the rotation and monotonicity of
+  the advance immediate; the small radius is min(dist(0, F)/2, 1/4); and the facts the paper states briefly
+  (that the space is a continuum, arcwise connected, has a free arc and is not a circle, and the continuity,
+  surjectivity and fibres of the maps) are proved by the agents'' own arguments; in particular the space
+  is shown not to be a circle because removing the two boundary points (±1, 0) of the disc leaves it connected.
+  Not checked by a human. Not claimed as new.'
