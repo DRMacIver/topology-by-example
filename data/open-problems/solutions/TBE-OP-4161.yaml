@@ -1,0 +1,29 @@
+problem_id: TBE-OP-4161
+resolution: independent
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4161.independentOfZFC
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: 'Independent of ZFC in the sense below: as formalized, the statement is equivalent to CH (TopologyByExample.OpenProblems.Solutions.TbeOp4161.iff_continuumHypothesis).
+  The printed Open Problem 4.6.8 of Arhangel''skii and Tkachenko (Topological Groups and Related Structures,
+  Sec. 4.6, p. 272) asks the reader to consider analogues of Problems 4.6.5-4.6.7 for the Σ-product of
+  ω₁ copies of ℝ (as recorded when TBE-OP-4407 was compared with the printed page; the page was not re-read
+  for this record); the catalogue states this instance (a discrete subspace algebraically generating the
+  Σ-product, the analogue of the discrete case of 4.6.5) as a ZFC question. Necessity: the product has
+  a base of size ℵ₁, so a discrete subspace has size ≤ ℵ₁; its values at one coordinate generate ℝ as
+  a group, and the subfield they generate has size ≤ ℵ₁, so 𝔠 = ℵ₁. Sufficiency: under CH each member
+  v of the Σ-product gets its own coordinate m(v); subtracting |v(m(v))| + 1 at m(v) from the positive
+  and the negative part of v gives two vectors with difference v, the only members of the family negative
+  at m(v), so the family is discrete and generating. What is certified (independentOfZFC, obtained by
+  transporting the library''s certificate TopologyByExample.Forcing.chIndependentOfZFC along this equivalence,
+  as in TopologyByExample.OpenProblems.Solutions.TbeOp2647.independentOfZFC): the sentence for CH, faithful
+  to 𝔠 = ℵ₁ in the ambient universe ZFSet.{0}, holds in one countable transitive model of ZFC (the collapse
+  model) and fails in another (the Cohen model); the link to the topological statement is the equivalence
+  proved in Lean''s type theory, not a derivation in ZFC, and no first-order encoding of the topological
+  statement itself is given. No published source recording this equivalence was found. The equivalence
+  and its Lean proof were written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude
+  agents and by Lean; they have not been checked by a human. Not claimed as new.'
