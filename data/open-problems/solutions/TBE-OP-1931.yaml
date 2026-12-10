@@ -1,0 +1,22 @@
+problem_id: TBE-OP-1931
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1931.disproved
+notes: 'No: the subgroup G of 2^R (the two-element discrete group, product topology) of the functions
+  that are constant off a finite set is a sigma-compact Hausdorff topological group without countable
+  delta-tightness. For m in N let D_m be the set of x in G equal to the generator at every natural number
+  k >= m; each D_m is a G_delta-set and the identity lies in the closure of their union, but each element
+  of the union differs from the generator on a finite set, so a countable subset of the union misses the
+  neighbourhood {x : x(j) = 0} of the identity for a suitable real j. The delta-tightness is the book''s
+  (Arhangel''skii and Tkachenko, Topological Groups and Related Structures (2008), p. 48: a point in the
+  closure of a union of G_delta-sets lies in the closure of a countable subset of that union), and the
+  printed wording of Open Problem 5.3.2 (p. 315) and of this definition was checked against the book.
+  For the question as printed the answer is elementary. The same group disproves the Lindelof Sigma case
+  (TBE-OP-2350). The example was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked
+  by the agents and by Lean. No published source recording this answer was found; the argument is the
+  agents'' own write-up, may well be known, and was not checked by a human. Not claimed as new.'
