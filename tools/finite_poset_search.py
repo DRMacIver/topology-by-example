@@ -10,8 +10,8 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-from collections.abc import Iterator
-from itertools import product
+from collections.abc import Callable, Iterator
+from itertools import combinations, product
 import json
 from math import gcd
 from pathlib import Path
@@ -188,36 +188,59 @@ def beat_core(points: int, down: Order, up: Order) -> int:
     return points
 
 
-def automorphism_properties(down: Order, up: Order) -> tuple[bool, bool, bool]:
-    colors = refinement(down, up)
-    identity = tuple(range(len(down)))
-    source = tuple(point for block in colors for point in block)
-    automorphisms = []
-    for labels in permutations_in_colors(down, up, colors, skip_twins=False):
-        image = list(identity)
-        for old, new in zip(source, labels, strict=True):
-            image[old] = new
-        image_bits = [1 << point for point in image]
-        if all(
-            sum(image_bits[i] for i in bits(lower)) == down[image[point]]
-            for point, lower in enumerate(down)
-        ):
-            automorphisms.append(tuple(image))
+def automorphisms(down: Order, up: Order, *, fixed_point_free: bool = False,
+                  check_budget: Callable[[], None] | None = None) -> Iterator[Order]:
+    """Enumerate order automorphisms by extending relation-preserving partial bijections."""
+    n = len(down)
+    domains = [0] * n
+    whole = (1 << n) - 1
+    unrelated = [whole ^ (lo | hi) for lo, hi in zip(down, up, strict=True)]
+    for block in refinement(down, up):
+        mask = sum(1 << i for i in block)
+        for i in block:
+            domains[i] = mask ^ (1 << i) if fixed_point_free else mask
+    image = [0] * n
 
-    rigid = len(automorphisms) == 1
-    fixed_point = all(any(i == j for i, j in enumerate(p)) for p in automorphisms)
-    # A group is abelian iff a generating set commutes. Grow the subgroup by
-    # a new generator only if it is not already contained in it.
+    def extend(choices: list[int], pending: int) -> Iterator[Order]:
+        if check_budget is not None:
+            check_budget()
+        if not pending:
+            yield tuple(image)
+            return
+        point = min(bits(pending), key=lambda i: choices[i].bit_count())
+        rest = pending ^ (1 << point)
+        for target in bits(choices[point]):
+            image[point] = target
+            available = ~(1 << target)
+            restricted = choices.copy()
+            for other in bits(rest):
+                other_bit = 1 << other
+                if down[point] & other_bit:
+                    allowed = down[target]
+                elif up[point] & other_bit:
+                    allowed = up[target]
+                else:
+                    allowed = unrelated[target]
+                restricted[other] &= allowed & available
+            yield from extend(restricted, rest)
+
+    yield from extend(domains, whole)
+
+
+def automorphism_properties(down: Order, up: Order, *,
+                            check_budget: Callable[[], None] | None = None) -> tuple[bool, bool, bool]:
+    identity = tuple(range(len(down)))
+    derangements = automorphisms(down, up, fixed_point_free=True, check_budget=check_budget)
     generators = []
     subgroup = {identity}
-    for permutation in automorphisms:
+    for permutation in automorphisms(down, up, check_budget=check_budget):
         if permutation in subgroup:
             continue
         if any(
             any(permutation[g[i]] != g[permutation[i]] for i in range(len(down)))
             for g in generators
         ):
-            return rigid, False, fixed_point
+            return False, False, next(derangements, None) is None
         generators.append(permutation)
         layers = set(subgroup)
         while layers:
@@ -225,15 +248,18 @@ def automorphism_properties(down: Order, up: Order) -> tuple[bool, bool, bool]:
                 tuple(permutation[j] for j in member) for member in layers
             } - subgroup
             subgroup.update(layers)
-    return rigid, True, fixed_point
+    return not generators, True, next(derangements, None) is None
 
 
-def fixed_point_free_map(down: Order, up: Order) -> bool:
+def fixed_point_free_map(down: Order, up: Order, *,
+                        check_budget: Callable[[], None] | None = None) -> bool:
     """Decide whether the poset admits a monotone map with no fixed point."""
     whole = (1 << len(down)) - 1
     domains = tuple(whole ^ (1 << point) for point in range(len(down)))
 
     def search(choices: tuple[int, ...]) -> bool:
+        if check_budget is not None:
+            check_budget()
         if 0 in choices:
             return False
         pending = [i for i, domain in enumerate(choices) if domain & (domain - 1)]
@@ -479,7 +505,7 @@ def all_known(values: Iterator[bool | None]) -> bool | None:
     return result
 
 
-def evaluate(down: Order) -> Profile:
+def evaluate(down: Order, *, check_budget: Callable[[], None] | None = None) -> Profile:
     n = len(down)
     whole = (1 << n) - 1
     up = upper_sets(down)
@@ -494,18 +520,10 @@ def evaluate(down: Order) -> Profile:
     connected = len(components) <= 1
     discrete = minima == whole
     chain = all(row == whole for row in adjacency)
-    if connected:
-        biconnected = True
-        for left in range(1, whole, 2):  # Point 0 picks one of the two sides.
-            right = whole ^ left
-            if left.bit_count() < 2 or right.bit_count() < 2:
-                continue
-            if (next(connected_components(adjacency, left)) == left
-                    and next(connected_components(adjacency, right)) == right):
-                biconnected = False
-                break
-    else:
-        biconnected = False
+    # Two connected pieces of size at least two must each contain an edge.
+    # In a connected graph, two disjoint edges can be grown into such a partition.
+    edges = [1 << i | 1 << j for j, row in enumerate(down) for i in bits(row ^ (1 << j))]
+    biconnected = connected and not any(not left & right for left, right in combinations(edges, 2))
 
     # Principal upsets must themselves be regular open. The closure of an
     # upset contains exactly the points whose own upsets meet it.
@@ -514,13 +532,18 @@ def evaluate(down: Order) -> Profile:
         interior = sum(1 << i for i, row in enumerate(up) if row & closure == row)
         return interior == upper
 
-    rigid, abelian_aut, homeo_fixed = automorphism_properties(down, up)
+    rigid, abelian_aut, homeo_fixed = automorphism_properties(down, up, check_budget=check_budget)
+    invariants = []
+    for core in cores:
+        if check_budget is not None:
+            check_budget()
+        invariants.append(component_invariants(core, down))
+    rationally_acyclic = len(invariants) == 1 and not any(invariants[0].betti[1:])
+    # Finite-poset Lefschetz gives a fixed point when the space is rationally acyclic.
     fixed = (
         homeo_fixed and len(cores) == 1
-        and (cores[0].bit_count() == 1 or not fixed_point_free_map(down, up))
+        and (rationally_acyclic or not fixed_point_free_map(down, up, check_budget=check_budget))
     )
-    invariants = [component_invariants(core, down) for core in cores]
-    rationally_acyclic = len(invariants) == 1 and not any(invariants[0].betti[1:])
     torsion_free_homology = not any(any(invariant.torsion) for invariant in invariants)
     return dict(zip(PROPERTIES, (
         discrete, n <= 1, n == 0, n == 1, n - maxima.bit_count() == 1,

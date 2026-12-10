@@ -1,0 +1,345 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["z3-solver>=4.13"]
+# ///
+"""Search for finite T₀ witnesses to partial assignments with Z3."""
+
+from __future__ import annotations
+
+import argparse
+from collections.abc import Callable
+from functools import cached_property
+from itertools import combinations
+import json
+from pathlib import Path
+from time import monotonic
+
+import z3
+
+from finite_poset_search import Order, PROPERTIES, Profile, covers, evaluate
+
+
+class PosetEncoding:
+    """Strict order variables indexed by pairs in a chosen linear extension."""
+
+    def __init__(self, size: int, random_seed: int = 0):
+        self.points = range(size)
+        self.pairs = tuple(combinations(self.points, 2))
+        self.less = {(i, j): z3.Bool(f"lt_{i}_{j}") for i, j in self.pairs}
+        self.solver = z3.Solver()
+        self.solver.set(random_seed=random_seed)
+        self.solver.add(*(z3.Implies(z3.And(self.less[i, j], self.less[j, k]), self.less[i, k])
+                          for i, j, k in combinations(self.points, 3)))
+
+    def le(self, i: int, j: int) -> z3.BoolRef:
+        if i >= j:
+            return z3.BoolVal(i == j)
+        return self.less[i, j]
+
+    def comparable(self, i: int, j: int) -> z3.BoolRef:
+        return self.le(min(i, j), max(i, j))
+
+    @cached_property
+    def minimal(self) -> list[z3.BoolRef]:
+        return [z3.Not(z3.Or(*(self.less[j, i] for j in range(i)))) for i in self.points]
+
+    @cached_property
+    def maximal(self) -> list[z3.BoolRef]:
+        return [z3.Not(z3.Or(*(self.less[i, j] for j in self.points if j > i)))
+                for i in self.points]
+
+    def minimum_bound(self, count: int) -> z3.BoolRef:
+        return z3.And(*(at_most([z3.And(self.minimal[j], self.le(j, i)) for j in range(i + 1)],
+                                count) for i in self.points))
+
+    def semiregular(self) -> z3.BoolRef:
+        # For each x outside ↑a there must be some y ≥ x outside cl(↑a).
+        misses = [[z3.And(*(z3.Not(z3.And(self.le(a, z), self.le(y, z)))
+                            for z in range(max(a, y), len(self.points))))
+                   for y in self.points] for a in self.points]
+        return z3.And(*(z3.Or(self.le(a, x), *(z3.And(self.le(x, y), misses[a][y])
+                                               for y in range(x, len(self.points))))
+                        for a in self.points for x in self.points if a != x))
+
+    @cached_property
+    def connected(self) -> z3.BoolRef:
+        # An unrolled reachability recurrence has exact positive and negative polarity.
+        if not self.points:
+            return z3.BoolVal(True)
+        reached = [z3.BoolVal(i == 0) for i in self.points]
+        for step in self.points[1:]:
+            fresh = [z3.Bool(f"reach_{step}_{i}") for i in self.points]
+            self.solver.add(*(fresh[i] == z3.Or(reached[i], *(
+                z3.And(reached[j], self.comparable(i, j)) for j in self.points if i != j
+            )) for i in self.points))
+            reached = fresh
+        return z3.And(*reached)
+
+    def euler_zero(self) -> z3.BoolRef:
+        # Nonempty chains ending at i contribute 1 minus the contributions
+        # of chains ending strictly below i.
+        weights = [z3.Int(f"euler_{i}") for i in self.points]
+        self.solver.add(*(weights[i] == 1 - z3.Sum(*(z3.If(self.less[j, i], weights[j], 0)
+                                                    for j in range(i))) for i in self.points))
+        return z3.Sum(*weights) == 0 if weights else z3.BoolVal(True)
+
+    def biconnected(self) -> z3.BoolRef:
+        # Two disjoint comparability edges can be grown into a connected partition.
+        return z3.And(self.connected, *(z3.Not(z3.And(self.less[a, b], self.less[c, d]))
+                                       for (a, b), (c, d) in combinations(self.pairs, 2)
+                                       if len({a, b, c, d}) == 4))
+
+    def bound_height(self, height: int) -> None:
+        levels = [z3.Int(f"level_{i}") for i in self.points]
+        self.solver.add(*(z3.And(0 <= i, i < height) for i in levels))
+        self.solver.add(*(z3.Implies(self.less[i, j], levels[i] < levels[j]) for i, j in self.pairs))
+
+    def extend(self, seed: Order, placement: str) -> None:
+        # Every order with the seed as an ideal or filter has a linear extension
+        # in which that block comes first or last, respectively.
+        offset = len(self.points) - len(seed) if placement == "filter" else 0
+        self.solver.add(*(self.less[i + offset, j + offset] == bool(seed[j] & (1 << i))
+                          for i, j in combinations(range(len(seed)), 2)))
+        if placement == "disjoint":
+            self.solver.add(*(z3.Not(self.less[i, j]) for i in range(len(seed))
+                              for j in self.points[len(seed):]))
+
+    def decode(self, model: z3.ModelRef) -> Order:
+        return tuple((1 << j) | sum(1 << i for i in range(j)
+                                    if z3.is_true(model.eval(self.less[i, j], model_completion=True)))
+                     for j in self.points)
+
+    def block(self, order: Order) -> None:
+        self.solver.add(z3.Or(*(self.less[i, j] != bool(order[j] & (1 << i)) for i, j in self.pairs)))
+
+
+def at_most(expressions: list[z3.BoolRef], bound: int) -> z3.BoolRef:
+    return z3.AtMost(*expressions, bound) if len(expressions) > bound else z3.BoolVal(True)
+
+
+ENCODINGS: dict[str, Callable[[PosetEncoding], z3.BoolRef]] = {
+    "discrete": lambda e: z3.Not(z3.Or(*e.less.values())),
+    "indiscrete": lambda e: z3.BoolVal(len(e.points) <= 1),
+    "empty": lambda e: z3.BoolVal(not e.points),
+    "size-one": lambda e: z3.BoolVal(len(e.points) == 1),
+    "almost-discrete": lambda e: z3.Or(*(z3.And(z3.Not(e.maximal[i]), *(
+        e.maximal[j] for j in e.points if i != j)) for i in e.points)),
+    "uniquely-homogeneous": lambda e: z3.And(
+        z3.BoolVal(len(e.points) <= 2), z3.Not(z3.Or(*e.less.values()))),
+    "normal": lambda e: e.minimum_bound(1),
+    "completely-normal": lambda e: z3.And(*(z3.Implies(
+        z3.And(e.le(i, k), e.le(j, k)), e.le(i, j))
+        for i, j in e.pairs for k in e.points[j:])),
+    "semiregular": PosetEncoding.semiregular,
+    "extremally-disconnected": lambda e: z3.And(*(at_most(
+        [z3.And(e.le(i, j), e.maximal[j]) for j in e.points[i:]], 1) for i in e.points)),
+    "dim-at-most-one": lambda e: e.minimum_bound(2),
+    "connected": lambda e: e.connected,
+    "hereditarily-connected": lambda e: z3.And(*e.less.values()),
+    "hyperconnected": lambda e: at_most(e.maximal, 1),
+    "ultraconnected": lambda e: at_most(e.minimal, 1),
+    "biconnected": PosetEncoding.biconnected,
+    "euler-characteristic-zero": PosetEncoding.euler_zero,
+}
+
+
+def parse_assignment(literals: list[str]) -> dict[str, bool]:
+    result = {}
+    for literal in literals:
+        name = literal.removeprefix("~")
+        value = name == literal
+        if name not in PROPERTIES:
+            raise ValueError(f"unknown property {name!r}")
+        if name in result and result[name] != value:
+            raise ValueError(f"contradictory values for {name!r}")
+        result[name] = value
+    return result
+
+
+def order_from_witness(witness: dict) -> Order:
+    n = witness["n"]
+    if type(n) is not int or n < 0:
+        raise ValueError("witness size must be a nonnegative integer")
+    lower = [1 << i for i in range(n)]
+    for i, j in witness["covers"]:
+        if type(i) is not int or type(j) is not int or not 0 <= i < j < n:
+            raise ValueError("covers must respect the witness's linear extension")
+        lower[j] |= 1 << i
+    for j, mask in enumerate(lower):
+        for i in range(j):
+            if mask & (1 << i):
+                lower[j] |= lower[i]
+    return tuple(lower)
+
+
+def signature(values: Profile) -> tuple[bool | None, ...]:
+    return tuple(values[p] for p in PROPERTIES)
+
+
+def search(*, required: dict[str, bool], sizes: range, known: set[tuple],
+           seed: Order = (), placement: str = "ideal", height: int | None = None,
+           min_relations: int = 0,
+           model_limit: int = 100, timeout_ms: int = 10_000, solutions: int = 1,
+           random_seed: int = 0) -> dict:
+    encoded = {p: v for p, v in required.items() if p in ENCODINGS}
+    filtered = {p: v for p, v in required.items() if p not in ENCODINGS}
+    witnesses, partial_witnesses, runs = [], [], []
+    seen_profiles = set(known)
+    for n in sizes:
+        encoding = PosetEncoding(n, random_seed)
+        encoding.extend(seed, placement)
+        if height is not None:
+            encoding.bound_height(height)
+        if min_relations:
+            encoding.solver.add(z3.PbGe([(edge, 1) for edge in encoding.less.values()], min_relations)
+                                if min_relations <= len(encoding.pairs) else z3.BoolVal(False))
+        for prop, expected in encoded.items():
+            encoding.solver.add(ENCODINGS[prop](encoding) == expected)
+        deadline = monotonic() + timeout_ms / 1000
+
+        def check_budget() -> None:
+            if monotonic() >= deadline:
+                raise TimeoutError
+
+        models = unknown = failed = 0
+        status = "model-limit"
+        for _ in range(model_limit):
+            remaining = int((deadline - monotonic()) * 1000)
+            if remaining <= 0:
+                status = "timeout"
+                break
+            encoding.solver.set(timeout=remaining)
+            verdict = encoding.solver.check()
+            if verdict == z3.unsat:
+                status = "exhausted"
+                break
+            if verdict == z3.unknown:
+                status = encoding.solver.reason_unknown()
+                break
+            models += 1
+            order = encoding.decode(encoding.solver.model())
+            encoding.block(order)
+            try:
+                values = evaluate(order, check_budget=check_budget)
+                check_budget()
+            except TimeoutError:
+                status = "evaluation-timeout"
+                break
+            if any(values[p] is not v for p, v in encoded.items()):
+                raise RuntimeError(f"Z3 encoding disagrees with evaluator on {covers(order)}")
+            if any(values[p] is not None and values[p] is not v for p, v in filtered.items()):
+                failed += 1
+                continue
+            if None in values.values():
+                unknown += 1
+                sig = signature(values)
+                if (len(partial_witnesses) < solutions and sig not in seen_profiles
+                        and all(values[p] is v for p, v in required.items())):
+                    partial_witnesses.append({"n": n, "covers": covers(order), "values": values})
+                    seen_profiles.add(sig)
+                continue
+            sig = signature(values)
+            if sig in seen_profiles:
+                continue
+            seen_profiles.add(sig)
+            witnesses.append({"n": n, "covers": covers(order), "values": values})
+            if len(witnesses) == solutions:
+                status = "solution-limit"
+                break
+        runs.append({"n": n, "status": status, "models": models,
+                     "order_variables": len(encoding.pairs),
+                     "rejected_by_evaluator": failed, "incomplete_profiles": unknown})
+        if len(witnesses) == solutions:
+            break
+    return {
+        "properties": list(PROPERTIES), "z3_version": z3.get_version_string(),
+        "encoded": encoded, "checked_after_solving": filtered,
+        "options": {"min_points": sizes.start, "max_points": sizes.stop - 1, "height": height,
+                    "min_relations": min_relations,
+                    "seed_points": len(seed), "seed_placement": placement,
+                    "model_limit": model_limit, "timeout_ms": timeout_ms,
+                    "solutions": solutions, "random_seed": random_seed},
+        "runs": runs, "witnesses": witnesses, "partial_witnesses": partial_witnesses,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--points", type=int, help="search exactly this many points")
+    parser.add_argument("--min-points", type=int)
+    parser.add_argument("--max-points", type=int)
+    parser.add_argument("--height", type=int, help="upper bound on the number of points in a chain")
+    parser.add_argument("--min-relations", type=int, default=0,
+                        help="lower bound on the number of strict comparable pairs")
+    targets = parser.add_mutually_exclusive_group()
+    targets.add_argument("--require", action="append", metavar="PROPERTY[,~PROPERTY...]")
+    targets.add_argument("--target-index", type=int, help="zero-based index in --frontier minimal_frontier")
+    parser.add_argument("--frontier", type=Path)
+    parser.add_argument("--known", type=Path, help="existing search report whose profiles are excluded")
+    parser.add_argument("--seed-order", type=Path, help="JSON witness with n and covers")
+    parser.add_argument("--seed-name", help="use a named witness in --known as the seed")
+    parser.add_argument("--seed-placement", choices=("ideal", "filter", "disjoint"), default="ideal")
+    parser.add_argument("--timeout-ms", type=int, default=10_000, help="search budget per point count")
+    parser.add_argument("--model-limit", type=int, default=100, help="Z3 model limit per point count")
+    parser.add_argument("--solutions", type=int, default=1, help="maximum distinct complete profiles")
+    parser.add_argument("--random-seed", type=int, default=0)
+    parser.add_argument("--list-properties", action="store_true")
+    parser.add_argument("-o", "--output", type=Path)
+    args = parser.parse_args()
+    if args.list_properties:
+        for p in PROPERTIES:
+            print(f"{p:36} {'Z3' if p in ENCODINGS else 'evaluator'}")
+        return
+
+    try:
+        if args.points is not None and (args.min_points is not None or args.max_points is not None):
+            raise ValueError("--points cannot be combined with a point range")
+        if min(args.timeout_ms, args.model_limit, args.solutions) < 1:
+            raise ValueError("timeout, model limit and solution limit must be positive")
+        if min(args.random_seed, args.min_relations) < 0 or (args.height is not None and args.height < 0):
+            raise ValueError("random seed, minimum relations and height must be nonnegative")
+        document = json.loads(args.known.read_text()) if args.known else {"witnesses": []}
+        if args.seed_order and args.seed_name:
+            raise ValueError("choose one of --seed-order and --seed-name")
+        seed = ()
+        if args.seed_order:
+            seed = order_from_witness(json.loads(args.seed_order.read_text()))
+        if args.seed_name:
+            matched = [w for w in document["witnesses"] if w.get("name") == args.seed_name]
+            if len(matched) != 1:
+                raise ValueError("--seed-name must identify one witness in --known")
+            seed = order_from_witness(matched[0])
+        low = args.points if args.points is not None else args.min_points
+        high = args.points if args.points is not None else args.max_points
+        low = max(1, len(seed)) if low is None else low
+        high = low if high is None else high
+        if not len(seed) <= low <= high:
+            raise ValueError("point range must be nonnegative, ordered and large enough for the seed")
+        if args.target_index is not None:
+            if args.frontier is None or args.target_index < 0:
+                raise ValueError("--target-index requires --frontier and a nonnegative index")
+            target = json.loads(args.frontier.read_text())["minimal_frontier"][args.target_index]
+            literals = target["literals"]
+        else:
+            literals = [p.strip() for group in args.require or [] for p in group.split(",")]
+        result = search(required=parse_assignment(literals), sizes=range(low, high + 1),
+                        known={signature(w["values"]) for w in document["witnesses"]},
+                        seed=seed, placement=args.seed_placement, height=args.height,
+                        min_relations=args.min_relations,
+                        model_limit=args.model_limit, timeout_ms=args.timeout_ms,
+                        solutions=args.solutions, random_seed=args.random_seed)
+        if args.seed_name:
+            result["options"]["seed_name"] = args.seed_name
+        if args.seed_order:
+            result["options"]["seed_order"] = str(args.seed_order)
+    except (ValueError, OSError, KeyError, IndexError, TypeError) as error:
+        parser.error(str(error))
+    output = json.dumps(result, indent=2) + "\n"
+    if args.output:
+        args.output.write_text(output)
+    else:
+        print(output, end="")
+
+
+if __name__ == "__main__":
+    main()
