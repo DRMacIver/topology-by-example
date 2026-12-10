@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3572
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3572.proved
+notes: 'Yes: the Markov free topological group of a Tychonoff space that is a countable union of discrete
+  subspaces is again a countable union of discrete subspaces (Arhangel''skii–Tkachenko, Topological Groups
+  and Related Structures, 2008, Open Problem 7.6.16). The book was not read: the statement formalized
+  is the catalogue wording, in which the discrete pieces need not be closed; whether this is the book''s
+  notion of σ-discreteness was not checked. The answer is reported (not read) to be due to P. Li, L.-H.
+  Xie and C. Xue, Topology Appl. 230 (2017) 154–160, who show that F(X) is σ-discrete if and only if X
+  is. The proof here sorts reduced words by their pattern of signs and colours and isolates each word
+  within its pattern by a continuous homomorphism into a metric group of step functions of the Hartman–Mycielski
+  kind; it was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and
+  by Lean. Not checked by a human. Not claimed as new.'

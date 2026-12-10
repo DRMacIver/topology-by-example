@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3784
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3784.proved
+notes: 'Yes: in a regular space with a pluming of at most κ open covers (κ infinite), every compact set
+  lies in a compact set with a neighbourhood base of at most κ open sets (A. García-Máynez, Topology Proc.
+  10 (1985), p. 152, where pluming is defined on p. 153; read directly; also Pearl, Problems from Topology
+  Proceedings, A20). The T₁ axiom is not used. The argument works in K × X with the diagonal of the compact
+  set K: from the covers it builds countably many shrinking open neighbourhoods of the diagonal for each
+  cover, shows by an ultrafilter argument that their intersection M is compact with the finite intersections
+  as a neighbourhood base, and projects M to the second factor. The argument was proposed by an AI model
+  (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean. No published source recording
+  this answer was found; the argument may well be known. Not checked by a human. Not claimed as new.'
