@@ -50,6 +50,14 @@ structure ExclusionRule (input : Prop) where
 
 variable {input : Prop}
 
+/-- A proof of an input discharges the corresponding assumption of a rule. -/
+def ExclusionRule.discharge (rule : ExclusionRule.{u} input) (h : input) :
+    ExclusionRule.{u} True where
+  name := rule.name
+  premises := rule.premises
+  conclusion := rule.conclusion
+  sound := fun X _ _ _ _ hp ↦ rule.sound X h hp
+
 /-- A row is excluded when it satisfies the premises and violates the conclusion. -/
 def ExclusionRule.rejects (rule : ExclusionRule input) (row : Profile) : Bool :=
   rule.premises.all (Literal.matches row) && !rule.conclusion.matches row

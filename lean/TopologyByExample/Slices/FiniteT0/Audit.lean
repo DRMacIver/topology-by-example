@@ -6,11 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Slices.FiniteT0.AsphericalAbelian
 public import TopologyByExample.Slices.FiniteT0.AsphericalFree
 public import TopologyByExample.Slices.FiniteT0.Exclusion
 public import TopologyByExample.Slices.FiniteT0.Components
 public import TopologyByExample.Slices.FiniteT0.DimensionRules
 public import TopologyByExample.Slices.FiniteT0.Homology
+public import TopologyByExample.Slices.FiniteT0.VanKampenCover
 
 /-!
 # Finite T₀ exclusion audit
@@ -30,10 +32,10 @@ open Topology TopologicalSpace
 
 namespace TopologyByExample.FinitePoset
 
-/-- The finite aspherical Euler formula used with Stong's theorem. -/
+/-- The componentwise rational homology comparison used in the Euler obstruction. -/
 def AsphericalAbelianEulerComparison : Prop :=
   ∀ (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X],
-    FiniteT0.AsphericalAbelianEulerFormula X
+    AsphericalSpace X → AbelianFundamentalGroupSpace X → FiniteT0.RationalTorusBettiProfiles X
 
 private theorem locallyPathConnected (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
     LocallyPathConnectedSpace X := by
@@ -100,23 +102,25 @@ def unconditionalRules : List (ExclusionRule.{u} True) :=
           (h (.hSpace, true) (by simp))
         exact CWComplexes.contractible_acyclic⟩]
 
-/-- The homology deductions needing both the open-cover theorem and the graph comparison. -/
-def graphRules :
-    List (ExclusionRule.{u} (DoubleOverlapCoverFreeFundamentalGroup.{u} ∧
-      AsphericalFreeComparison.{u})) :=
+/-- The covering-dimension rules with the double-overlap comparison discharged. -/
+def provedDimensionRules : List (ExclusionRule.{u} True) :=
+  dimensionRules.map fun rule ↦ rule.discharge doubleOverlapCoverFreeFundamentalGroup
+
+/-- The homology deductions needing the aspherical graph comparison. -/
+def graphRules : List (ExclusionRule.{u} AsphericalFreeComparison.{u}) :=
   [⟨"An aspherical space with a double-overlap contractible cover has torsion-free homology",
       [(.dimAtMostOne, true), (.aspherical, true)],
       (.torsionFreeHomology, true), fun X _ _ _ input h ↦ by
         let : DimAtMostOneSpace X := h (.dimAtMostOne, true) (by simp)
-        exact torsionFreeHomology_of_aspherical_free input.2 (h (.aspherical, true) (by simp))
-          (dimAtMostOneSpace_freeFundamentalGroup input.1)⟩,
+        exact torsionFreeHomology_of_aspherical_free input (h (.aspherical, true) (by simp))
+          (dimAtMostOneSpace_freeFundamentalGroup doubleOverlapCoverFreeFundamentalGroup)⟩,
     ⟨"Aspherical connected spaces with free nonabelian pi1 have nonzero Euler characteristic",
       [(.dimAtMostOne, true), (.aspherical, true), (.connected, true),
         (.abelianFundamentalGroup, false)], (.eulerCharacteristicZero, false),
       fun X _ _ _ input h ↦ by
         let : DimAtMostOneSpace X := h (.dimAtMostOne, true) (by simp)
-        exact not_eulerZero_of_aspherical_free_nonabelian input.2 (h (.aspherical, true) (by simp))
-          (dimAtMostOneSpace_freeFundamentalGroup input.1)
+        exact not_eulerZero_of_aspherical_free_nonabelian input (h (.aspherical, true) (by simp))
+          (dimAtMostOneSpace_freeFundamentalGroup doubleOverlapCoverFreeFundamentalGroup)
           (h (.connected, true) (by simp)) (h (.abelianFundamentalGroup, false) (by simp))⟩]
 
 /-- The Whitehead consequence of the graph comparison, with trivial free group. -/
@@ -127,17 +131,17 @@ def whiteheadRules : List (ExclusionRule.{u} AsphericalFreeComparison.{u}) :=
         let : SimplyConnectedSpace X := h (.simplyConnected, true) (by simp)
         exact acyclic_of_simplyConnected_aspherical input (h (.aspherical, true) (by simp))⟩]
 
-/-- The Euler exclusion needing the component Euler formula. -/
+/-- The Euler exclusion needing the componentwise homology comparison. -/
 def eulerRules : List (ExclusionRule.{u} AsphericalAbelianEulerComparison.{u}) :=
   [⟨"Aspherical H-spaces with abelian fundamental groups have nonzero Euler characteristic",
       [(.aspherical, true), (.abelianFundamentalGroup, true), (.hSpace, true)],
       (.eulerCharacteristicZero, false), fun X _ _ _ input h ↦
-        FiniteT0.not_eulerCharacteristicZeroSpace_of_hSpace (input X)
-          (h (.aspherical, true) (by simp)) (h (.abelianFundamentalGroup, true) (by simp))
+        FiniteT0.not_eulerCharacteristicZeroSpace_of_torusBettiProfiles
+          (input X (h (.aspherical, true) (by simp)) (h (.abelianFundamentalGroup, true) (by simp)))
           (h (.hSpace, true) (by simp))⟩]
 
 assert_standard_axioms unconditionalRules
-assert_standard_axioms dimensionRules
+assert_standard_axioms provedDimensionRules
 assert_standard_axioms graphRules
 assert_standard_axioms whiteheadRules
 assert_standard_axioms eulerRules
@@ -154,9 +158,9 @@ def auditExport : Lean.Json :=
   Lean.Json.mkObj [("format", Lean.toJson ("finite-t0-lean-clauses-v1" : String)),
     ("groups", Lean.toJson [
       exportGroup.{0} [] unconditionalRules,
-      exportGroup.{0} ["double-overlap-van-kampen"] dimensionRules,
+      exportGroup.{0} [] provedDimensionRules,
       exportGroup.{0} ["aspherical-free-homology"] whiteheadRules,
-      exportGroup.{0} ["double-overlap-van-kampen", "aspherical-free-homology"] graphRules,
+      exportGroup.{0} ["aspherical-free-homology"] graphRules,
       exportGroup.{0} ["aspherical-abelian-euler"] eulerRules])]
 
 end TopologyByExample.FinitePoset

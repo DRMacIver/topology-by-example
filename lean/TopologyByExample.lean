@@ -118,6 +118,8 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Sanity
 public import TopologyByExample.Slices.Basic
 public import TopologyByExample.Slices.FiniteT0.Audit
+public import TopologyByExample.Slices.FiniteT0.BouquetClassifyingMap
+public import TopologyByExample.Slices.FiniteT0.McCordLift
 public import TopologyByExample.Slices.FiniteT0.Maps
 public import TopologyByExample.Slices.FiniteT0.Profile
 public import TopologyByExample.Slices.Horn

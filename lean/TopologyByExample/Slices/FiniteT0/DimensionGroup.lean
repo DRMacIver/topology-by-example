@@ -15,9 +15,8 @@ public import TopologyByExample.Theorems.FinitePosetDimension
 
 The principal open sets of the minimal points form a cover by contractible sets.
 In covering dimension at most one, no point belongs to three members of this cover.
-Groupoid van Kampen identifies its fundamental groups with those of the
+The double-overlap comparison identifies its fundamental groups with those of the
 multigraph of pairwise intersections.
-The open-cover consequence of groupoid van Kampen is stated as an explicit hypothesis.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -77,16 +76,16 @@ theorem dimAtMostOneSpace_contractibleCover {X : Type u} [TopologicalSpace X] [F
       exact and_comm]
 
 /-- Open-cover consequence of the groupoid van Kampen theorem.
-The fundamental group of each component is free when the cover has contractible
-members and no point belongs to three distinct members. A graph presenting the
+For locally path-connected spaces the fundamental group of each component is free when the cover
+has contractible members and no point belongs to three distinct members. A graph presenting the
 fundamental groupoid has one vertex per member and one edge per path component
 of a two-fold intersection.
 
-This statement is a deferred external theorem, used only as an explicit hypothesis.
 See R. Brown and A. Razak Salleh, *A van Kampen theorem for unions of non-connected
 spaces*, Archiv der Mathematik 42 (1984), 85–88, §2 and Remark 3.2. -/
 def DoubleOverlapCoverFreeFundamentalGroup : Prop :=
-  ∀ (X : Type u) [TopologicalSpace X] (ι : Type u) [Finite ι] (U : ι → Set X),
+  ∀ (X : Type u) [TopologicalSpace X] [LocallyPathConnectedSpace X]
+    (ι : Type u) [Finite ι] (U : ι → Set X),
     (∀ i, IsOpen (U i)) → (⋃ i, U i) = univ → (∀ i, ContractibleSpace (U i)) →
     (∀ x : X, {i | x ∈ U i}.ncard ≤ 2) →
     ∀ x : X, IsFreeGroup (FundamentalGroup X x)
@@ -100,6 +99,8 @@ theorem dimAtMostOneSpace_freeFundamentalGroup
   obtain ⟨ι, hι, U, hopen, hX, hc, hm⟩ :=
     dimAtMostOneSpace_contractibleCover (X := X)
   let _ := hι
+  let : PartialOrder X := specializationOrder X
+  let : Topology.IsUpperSet X := FiniteT0.isUpperSet_specializationOrder X
   exact hcover X ι U hopen hX hc hm x
 
 /-- A space with free fundamental groups has torsion-free fundamental groups. -/

@@ -10,6 +10,7 @@ public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.FiniteT0
 public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.RingTheory.Noetherian.Basic
 public import TopologyByExample.Slices.FiniteT0.DimensionGroup
 
@@ -438,59 +439,153 @@ private theorem moduleFinite_homology_zero [Finite X] :
     (TopCat.of X).singularHomology₀Iso (ModuleCat.of ℤ (ULift.{u} ℤ)) ≪≫ sigmaULiftIsoFinsupp ℤ J
   exact Module.Finite.equiv e.toLinearEquiv.symm
 
-/-- The first integral homology of a finite T₀ space is finitely generated. Induct on the
+private theorem exists_minimal_openCover {Y : Type u} [TopologicalSpace Y]
+    [PartialOrder Y] [Topology.IsUpperSet Y] [Finite Y] [Nonempty Y] :
+    ∃ b : Y, IsOpen (Ici b) ∧ IsOpen ({b}ᶜ : Set Y) ∧ Ici b ∪ {b}ᶜ = univ := by
+  classical
+  obtain ⟨x⟩ := (inferInstance : Nonempty Y)
+  obtain ⟨a, _, ha⟩ := Finite.exists_le_maximal
+    (α := Yᵒᵈ) (p := fun _ ↦ True) (a := OrderDual.toDual x) trivial
+  let b : Y := OrderDual.ofDual a
+  have hb : IsMin b := fun _ h ↦ ha.2 trivial h
+  refine ⟨b, Topology.IsUpperSet.isOpen_iff_isUpperSet.2 (IsUpperSet.Ici b),
+    ((isClosed_singleton_iff_isMin b).2 hb).isOpen_compl, eq_univ_of_forall ?_⟩
+  intro y
+  by_cases h : y = b
+  · subst y
+    exact Or.inl (mem_Ici.mpr le_rfl)
+  · exact Or.inr (by simpa using h)
+
+/-- Every integral homology group of a finite T₀ space is finitely generated. Induct on the
 number of points using Mayer–Vietoris for a minimal point's principal upset and the open
 complement of its singleton. -/
-theorem moduleFinite_firstHomology [Finite X] [T0Space X] :
-    Module.Finite ℤ (SingularHomology ℤ X 1) := by
+theorem moduleFinite_singularHomology [Finite X] [T0Space X] (n : ℕ) :
+    Module.Finite ℤ (SingularHomology ℤ X n) := by
   classical
   let P (m : ℕ) := ∀ (Y : Type u) [TopologicalSpace Y] [Finite Y] [T0Space Y],
-    Nat.card Y = m → Module.Finite ℤ (SingularHomology ℤ Y 1)
-  suffices h : ∀ m, P m by exact h (Nat.card X) X rfl
+    Nat.card Y = m → ∀ k, Module.Finite ℤ (SingularHomology ℤ Y k)
+  suffices h : ∀ m, P m by exact h (Nat.card X) X rfl n
   intro m
   induction m using Nat.strong_induction_on with
   | ind m ih =>
     intro Y _ _ _ hm
+    rintro (_ | k)
+    · exact moduleFinite_homology_zero
     cases isEmpty_or_nonempty Y with
     | inl hE =>
       let _ := hE
-      let _ := isEmpty_singularHomology_subsingleton ℤ (X := Y) 1
+      let _ := isEmpty_singularHomology_subsingleton ℤ (X := Y) (k + 1)
       infer_instance
     | inr hN =>
-      obtain ⟨x⟩ := hN
+      let _ := hN
       let _ := specializationOrder Y
       let _ := isUpperSet_specializationOrder Y
-      obtain ⟨a, _, ha⟩ := Finite.exists_le_maximal
-        (α := Yᵒᵈ) (p := fun _ ↦ True) (a := OrderDual.toDual x) trivial
-      let b : Y := OrderDual.ofDual a
-      have hb : IsMin b := fun _ h ↦ ha.2 trivial h
+      obtain ⟨b, hU, hV, hUV⟩ := exists_minimal_openCover (Y := Y)
       let U := Ici b
       let V : Set Y := {b}ᶜ
-      have hU : IsOpen U := Topology.IsUpperSet.isOpen_iff_isUpperSet.2 (IsUpperSet.Ici b)
-      have hV : IsOpen V := ((isClosed_singleton_iff_isMin b).2 hb).isOpen_compl
-      have hUV : U ∪ V = univ := by
-        apply eq_univ_of_forall
-        intro y
-        by_cases h : y = b
-        · subst y
-          exact Or.inl (mem_Ici.mpr le_rfl)
-        · exact Or.inr h
       let : ContractibleSpace U := FinitePoset.contractibleSpace_Ici b
-      let : Subsingleton (SingularHomology ℤ U 1) :=
-        contractible_singularHomology_subsingleton ℤ le_rfl
+      let : Subsingleton (SingularHomology ℤ U (k + 1)) :=
+        contractible_singularHomology_subsingleton ℤ (Nat.succ_pos _)
       let _ := Fintype.ofFinite Y
       let _ := Fintype.ofFinite V
+      let _ := Fintype.ofFinite (U ∩ V : Set Y)
       have hcard : Nat.card V < m := by
         rw [← hm, Nat.card_eq_fintype_card, Nat.card_eq_fintype_card]
         exact Fintype.card_subtype_lt (show b ∉ V by simp [V])
-      let _ := ih (Nat.card V) hcard V rfl
-      let _ := moduleFinite_homology_zero (X := (U ∩ V : Set Y))
-      let : Module ℤ (SingularHomology ℤ U 1 × SingularHomology ℤ V 1) :=
+      have hcardUV : Nat.card (U ∩ V : Set Y) < m := by
+        rw [← hm, Nat.card_eq_fintype_card, Nat.card_eq_fintype_card]
+        exact Fintype.card_subtype_lt (show b ∉ (U ∩ V : Set Y) by simp [V])
+      let _ := ih (Nat.card V) hcard V rfl (k + 1)
+      let _ := ih (Nat.card (U ∩ V : Set Y)) hcardUV (U ∩ V : Set Y) rfl k
+      let : Module ℤ (SingularHomology ℤ U (k + 1) × SingularHomology ℤ V (k + 1)) :=
         Prod.instModule
-      let _ := isNoetherian_of_range_eq_ker (mayerVietorisOut ℤ U V 1)
-        (mayerVietorisBoundary ℤ hU hV hUV 0)
-        ((LinearMap.exact_iff.mp (mayerVietoris_exact_right ℤ hU hV hUV 0)).symm)
+      let _ := isNoetherian_of_range_eq_ker (mayerVietorisOut ℤ U V (k + 1))
+        (mayerVietorisBoundary ℤ hU hV hUV k)
+        ((LinearMap.exact_iff.mp (mayerVietoris_exact_right ℤ hU hV hUV k)).symm)
       infer_instance
+
+/-- The first integral homology of a finite T₀ space is finitely generated. -/
+theorem moduleFinite_firstHomology [Finite X] [T0Space X] :
+    Module.Finite ℤ (SingularHomology ℤ X 1) := moduleFinite_singularHomology 1
+
+/-- Homology vanishes in degrees at least the number of points of the finite
+space. The cardinal bound decreases on both the complement of a minimal
+point and its overlap with the contractible principal upper set. -/
+theorem singularHomology_subsingleton_of_card_le [Finite X] [T0Space X]
+    (R : Type) [CommRing R] (n : ℕ) (hn : Nat.card X ≤ n) :
+    Subsingleton (SingularHomology R X n) := by
+  classical
+  let P (m : ℕ) := ∀ (Y : Type u) [TopologicalSpace Y] [Finite Y] [T0Space Y],
+    Nat.card Y = m → ∀ k, m ≤ k → Subsingleton (SingularHomology R Y k)
+  suffices h : ∀ m, P m by exact h _ X rfl n hn
+  intro m
+  induction m using Nat.strong_induction_on with
+  | ind m ih =>
+    intro Y _ _ _ hm k hk
+    cases isEmpty_or_nonempty Y with
+    | inl hE =>
+      let _ := hE
+      exact isEmpty_singularHomology_subsingleton R k
+    | inr hN =>
+      let _ := hN
+      have hm₀ : 0 < m := hm ▸ Nat.card_pos
+      obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : k ≠ 0)
+      let _ := specializationOrder Y
+      let _ := isUpperSet_specializationOrder Y
+      obtain ⟨b, hU, hV, hUV⟩ := exists_minimal_openCover (Y := Y)
+      let U := Ici b
+      let V : Set Y := {b}ᶜ
+      let : ContractibleSpace U := FinitePoset.contractibleSpace_Ici b
+      let : Subsingleton (SingularHomology R U (k + 1)) :=
+        contractible_singularHomology_subsingleton R (Nat.succ_pos _)
+      let _ := Fintype.ofFinite Y
+      have card_lt (S : Set Y) (hs : b ∉ S) : Nat.card S < m := by
+        let _ := Fintype.ofFinite S
+        rw [← hm, Nat.card_eq_fintype_card, Nat.card_eq_fintype_card]
+        exact Fintype.card_subtype_lt hs
+      have hVcard := card_lt V (by simp [V])
+      have hIcard := card_lt (U ∩ V) (by simp [V])
+      let : Subsingleton (SingularHomology R V (k + 1)) :=
+        ih _ hVcard V rfl _ (by omega)
+      let : Subsingleton (SingularHomology R (U ∩ V : Set Y) k) :=
+        ih _ hIcard (U ∩ V : Set Y) rfl _ (by omega)
+      refine ⟨fun x y ↦ sub_eq_zero.mp ?_⟩
+      obtain ⟨p, hp⟩ := (mayerVietoris_exact_right R hU hV hUV k (x - y)).mp
+        (Subsingleton.elim _ _)
+      rw [show p = 0 from Subsingleton.elim _ _, map_zero] at hp
+      exact hp.symm
+
+/-- An abelian torsion-free fundamental group of a finite space is a finite-rank
+integer lattice. The rank comes from integral first homology on the path component. -/
+theorem exists_fundamentalGroup_lattice [Finite X] [T0Space X]
+    [LocallyPathConnectedSpace X] [hAb : AbelianFundamentalGroupSpace X]
+    [hTF : TorsionFreeFundamentalGroupSpace X] (x : X) :
+    ∃ r : ℕ, Nonempty (FundamentalGroup X x ≃* Multiplicative (Fin r → ℤ)) := by
+  let : CommGroup (FundamentalGroup X x) := { mul_comm := hAb.out x }
+  let lift : Group.Abelianization (FundamentalGroup X x) →* FundamentalGroup X x :=
+    Group.Abelianization.lift (MonoidHom.id _)
+  have hinj : Function.Injective (Group.Abelianization.of :
+      FundamentalGroup X x →* Group.Abelianization (FundamentalGroup X x)) :=
+    Function.LeftInverse.injective (g := lift) (by intro; simp [lift])
+  let e := (MulEquiv.ofBijective Group.Abelianization.of
+    ⟨hinj, Group.Abelianization.surjective_of _⟩).trans (hurewiczH1PathComponent x)
+  let H := SingularHomology ℤ (pathComponent x) 1
+  let : Module.Finite ℤ H := moduleFinite_firstHomology
+  let : Module.IsTorsionFree ℤ H := Module.IsTorsionFree.of_smul_eq_zero fun k h hk ↦ by
+    by_cases hk₀ : k = 0
+    · exact Or.inl hk₀
+    right
+    have hn : k.natAbs • h = 0 := natAbs_nsmul_eq_zero.mpr
+      ((int_smul_eq_zsmul (inferInstance : Module ℤ H) k h).symm.trans hk)
+    let g := e.symm (Multiplicative.ofAdd h)
+    have hg : g ^ k.natAbs = 1 := by
+      apply e.injective
+      rw [map_pow, MulEquiv.apply_symm_apply, map_one]
+      exact congrArg Multiplicative.ofAdd hn
+    have h₁ := hTF.out x g k.natAbs (Int.natAbs_ne_zero.mpr hk₀) hg
+    simpa [g] using congrArg (fun v ↦ (e v).toAdd) h₁
+  let b := Module.finBasis ℤ H
+  exact ⟨_, ⟨e.trans b.equivFun.toAddEquiv.toMultiplicative⟩⟩
 
 /-- Rationally acyclic finite T₀ spaces with abelian fundamental group have finite
 fundamental group. -/
