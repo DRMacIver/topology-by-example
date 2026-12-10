@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4000.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/306
 notes: 'Yes: there is a set X in the plane with connected complement, neither compact nor open, such that
   every continuous bijection from X onto a subset of the plane is a homeomorphism. X is built by a Bernstein-type
   transfinite recursion: it contains both coordinates of some pair of every compact relation that cannot

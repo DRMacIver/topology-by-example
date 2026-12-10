@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4484.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/306
 notes: 'No: hereditary decomposability cannot be dropped from the Duda-Kell theorem. Lewis''s list (Continuum
   theory problems, Topology Proc. 8 (1983), Problem 14, attributed to Duda; read directly) asks whether
   the theorem that a finite-to-one open map f of a hereditarily decomposable chainable continuum X onto

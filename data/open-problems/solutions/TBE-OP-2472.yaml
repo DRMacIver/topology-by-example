@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2472.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/306
 notes: 'No, for arbitrary compatible metrics: there is a metric on the simple triod whose surjective semispan
   exceeds its surjective span. A continuum K in the square of the triod, a chain of thirteen products
   of segments, has second projection the whole triod, first projection missing the top endpoint o, and

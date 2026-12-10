@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0932.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/306
 notes: 'No: the pseudo-arc admits a compatible metric for which the diameter map on its hyperspace of
   subcontinua is a Whitney map. In a hereditarily indecomposable continuum intersecting subcontinua are
   nested, so each intermediate level t of a Whitney size gives a continuous decomposition into the subcontinua

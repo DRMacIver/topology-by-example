@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0920.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/306
 notes: 'No, for arbitrary compatible metrics: there is a metric on the circle whose semispan exceeds its
   span. On R/Z the arc K = {(1/16 + 7t/8, 5/16 + t) : t in [0,1]} has second projection the whole circle,
   first projection missing 0, and is disjoint from its transpose. Adding to the usual metric M times the
