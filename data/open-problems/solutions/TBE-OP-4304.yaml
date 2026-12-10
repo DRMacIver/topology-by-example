@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4304.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/290
 notes: 'No: the fixed point need not lie in the least finite Cantor-Bendixson derivative. Take A to be
   the sum of a convergent sequence (limit p) and the one-point compactification (point q) of countably
   many convergent sequences; its first derivative is infinite and its second is {q}. The map fixing p

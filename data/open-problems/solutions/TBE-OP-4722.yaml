@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4722.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/290
 notes: 'No: the lexicographic product [0,1] x {0,1,2} is a compact LOTS that is not separable (its middle
   points are isolated), while the pairs with different first coordinates, together with the finitely many
   distinct pairs in the end fibres, form a dense sigma-compact, hence Lindelof, subspace of the square
