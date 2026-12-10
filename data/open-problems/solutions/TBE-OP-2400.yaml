@@ -1,0 +1,23 @@
+problem_id: TBE-OP-2400
+resolution: disproved
+date: '2026-12-10'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.UnitaryTransversals.disproved
+notes: >-
+  The strong unitary group on separable complex Hilbert space admits no
+  transversal Hausdorff group topology. More generally, on any complex
+  inner product space with an infinite orthonormal sequence, a Hausdorff
+  group topology that together with the strong operator topology generates
+  the discrete topology must itself be discrete. This answers the
+  catalogue formulation of Question 57(ii) of
+  D. Dikranjan and D. Shakhmatov, Selected topics from the structure
+  theory of topological groups, Open Problems in Topology II (2007),
+  p. 402, https://www.math.sci.ehime-u.ac.jp/~dima/papers/opit2/structure_theory.pdf.
+  Bessel's inequality gives finitely many rank-one reflections such that
+  every sufficiently small unitary commutes with at least one of them.
+  Consequently one reflection centralizer is open. Unitary conjugacy
+  then makes each line stabilizer a neighborhood of the identity.
+  Compactness of finite tuples of complex phases forces discreteness.
