@@ -1,0 +1,23 @@
+problem_id: TBE-OP-2873
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2873.proved
+notes: 'Yes: there is a sequence of integers u whose characterized subgroup t_u(T) = {z : z^(u_n) → 1}
+  of the circle is not G_δσ, answering Question 4.2(a) of D. Dikranjan and D. Impieri, "Questions on the
+  Borel complexity of characterized subgroups", arXiv:1309.6228 (read directly), a question they attribute
+  to S. Gabriyelyan. The same sequence as for TBE-OP-3308 (Question 4.2(b)) is used. The witness is u_n
+  = 2^(n(n+3)), which is strictly increasing and positive with u_n dividing u_{n+1}. A continuous map
+  from the Cantor space ℕ → Bool to the circle pulls t_u(T) back to the set of 0–1 matrices (indexed through
+  a pairing of ℕ with ℕ × ℕ) all of whose rows are finite, and a Baire-category argument shows that this
+  set is not a countable union of G_δ subsets of the Cantor space; a G_δσ decomposition of t_u(T) would
+  pull back to one. The answer also follows from P. Leonetti, "Complexity and Polishability of characterized
+  subgroups on the unit circle", arXiv:2608.23801 (2026), an unrefereed preprint: its Theorem 2.19 and
+  Remark 3.11 (statements read; its proofs were not used) show that the proper uncountable subgroup characterized
+  by the factorial sequence is F_σδ-complete, hence not G_δσ. The argument formalized here is not Leonetti''s;
+  it was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean.
+  Not checked by a human. Not claimed as new.'
