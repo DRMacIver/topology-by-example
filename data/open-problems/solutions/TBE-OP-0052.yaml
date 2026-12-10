@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0052
+resolution: literature_resolution
+date: '2026-12-10'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0052.proved
+notes: >-
+  Yes in ZFC. The existence result follows from Hesse's 1979 construction
+  and also from Poór and Rinot, A Shelah group in ZFC, Lemma 5.21(3).
+  The formal proof gives a different explicit witness. Its group is a central
+  extension over the two-element field. A countable set of basis involutions
+  is closed in every Hausdorff group topology. In each finite family of word
+  equations that all fail at the identity, one can choose a basis involution
+  where they still all fail. Consequently the identity is in the algebraic
+  closure of the set and the set is not algebraic.
