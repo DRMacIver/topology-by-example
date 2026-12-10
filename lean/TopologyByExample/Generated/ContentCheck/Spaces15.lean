@@ -1445,6 +1445,9 @@ example : TopologyByExample.FixedPointProperty TopologyByExample.Spaces.Topologi
 -- topologists-sine-curve-chain: locally-compact = true
 example : LocallyCompactSpace TopologyByExample.Spaces.TopologistsSineCurveChain.Space :=
     inferInstance
+-- topologists-sine-curve-chain: path-connected = false
+example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.Spaces.TopologistsSineCurveChain.Space) :=
+    TopologyByExample.Spaces.TopologistsSineCurveChain.not_pathPreconnectedSpace
 -- topologists-sine-curve-chain: separable = true
 example : TopologicalSpace.SeparableSpace TopologyByExample.Spaces.TopologistsSineCurveChain.Space :=
     TopologyByExample.Spaces.TopologistsSineCurveChain.separableSpace

@@ -9,6 +9,7 @@ public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.OnePointCompactification
 public import TopologyByExample.Theorems.SeqCompactProduct
+import Mathlib.Topology.Baire.LocallyCompactRegular
 
 /-!
 # A sequentially compact Hausdorff space that is not Urysohn
@@ -208,5 +209,35 @@ instance : SeqCompactSpace Pt := by
   rw [← isSeqCompact_univ_iff, huniv, ← image_univ]
   exact ((isSeqCompact_univ.image continuous_old.seqContinuous).union isSeqCompact_singleton).union
     isSeqCompact_singleton
+
+/-- The space is a Baire space, because `Base = ω₁ × (ℕ ∪ {∞})` is a dense open locally compact
+Hausdorff (hence Baire) subspace. -/
+theorem baireSpace : BaireSpace Pt := by
+  have hBase_lc : LocallyCompactSpace Base := inferInstance
+  have hBase_baire : BaireSpace Base := BaireSpace.of_t2Space_locallyCompactSpace
+  have hdense : Dense (range Pt.old) := by
+    rw [dense_iff_inter_open]
+    intro U hUo ⟨x, hxU⟩
+    cases x with
+    | old y => exact ⟨Pt.old y, hxU, mem_range_self y⟩
+    | pole i =>
+      obtain ⟨β, hβ⟩ := (isOpen_iff.mp hUo).2 i hxU
+      refine ⟨Pt.old (Order.succ β, (i.toNat : OnePoint ℕ)), hβ ?_, mem_range_self _⟩
+      exact ⟨Order.lt_succ β, i.toNat, by cases i <;> decide, rfl⟩
+  refine ⟨fun f hfo hfd ↦ ?_⟩
+  have hbase_dense : Dense (⋂ n, Pt.old ⁻¹' f n) :=
+    dense_iInter_of_isOpen (fun n ↦ (hfo n).preimage continuous_old) fun n ↦ by
+      rw [dense_iff_inter_open]
+      intro V hVo ⟨y, hyV⟩
+      obtain ⟨z, hzV, hzf⟩ := (hfd n).inter_open_nonempty (Pt.old '' V)
+        (isOpen_image_old hVo) ⟨Pt.old y, y, hyV, rfl⟩
+      obtain ⟨w, hwV, rfl⟩ := hzV
+      exact ⟨w, hwV, hzf⟩
+  rw [dense_iff_inter_open]
+  intro U hUo hUne
+  obtain ⟨z, hzU, ⟨y, rfl⟩⟩ := hdense.inter_open_nonempty U hUo hUne
+  obtain ⟨w, hwU, hwI⟩ := hbase_dense.inter_open_nonempty (Pt.old ⁻¹' U)
+    (hUo.preimage continuous_old) ⟨y, hzU⟩
+  exact ⟨Pt.old w, hwU, mem_iInter.mpr fun n ↦ mem_iInter.mp hwI n⟩
 
 end TopologyByExample.OpenProblems.Solutions.T2NotUrysohnSeqCompact

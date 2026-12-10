@@ -1,5 +1,5 @@
 % Auto-generated base-space inventory
-This appendix lists the 35 base $T_0$ spaces appearing in the 57 verified $\ZFC$ witnesses, together with their canonical Lean~4 carrier types.
+This appendix lists the 39 base $T_0$ spaces appearing in the 62 verified $\ZFC$ witnesses, together with their canonical Lean~4 carrier types.
 
 \begingroup\scriptsize
 \begin{longtable}{@{}r >{\raggedright\arraybackslash}p{5.2cm} l >{\raggedright\arraybackslash}p{5.5cm}@{}}
@@ -16,37 +16,41 @@ This appendix lists the 35 base $T_0$ spaces appearing in the 57 verified $\ZFC$
 1 & Baire space & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ $\mathbb{N}$} \\
 2 & Cantor set & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ Bool} \\
 3 & Circle & $\ZFC$ & \texttt{Circle} \\
-4 & Closed upper half-plane & $\ZFC$ & \texttt{$\mathbb{R}$ $\times$ Set.\allowbreak{}Ico (0 : $\mathbb{R}$) 1} \\
-5 & Cocountable topology on an uncountable set & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cocountable\allowbreak{}Topology $\mathbb{R}$} \\
-6 & Cofinite topology on a countably infinite set & $\ZFC$ & \texttt{Cofinite\allowbreak{}Topology $\mathbb{N}$} \\
-7 & Countably infinite discrete space & $\ZFC$ & \texttt{$\mathbb{N}$} \\
-8 & Dyadic solenoid & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Dyadic\allowbreak{}Solenoid.\allowbreak{}Space} \\
-9 & Empty space & $\ZFC$ & \texttt{Empty} \\
-10 & Finite discrete space with at least two points & $\ZFC$ & \texttt{Bool} \\
-11 & Four-point crown & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Four\allowbreak{}Point\allowbreak{}Crown} \\
-12 & Interval $[0, 1)$ & $\ZFC$ & \texttt{Set.\allowbreak{}Ico (0 : $\mathbb{R}$) 1} \\
-13 & One-point space & $\ZFC$ & \texttt{Unit} \\
-14 & Open rigid dendrite & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite} \\
-15 & Punctured open interval & $\ZFC$ & \texttt{$\mathbb{R}$ $\oplus$ $\mathbb{R}$} \\
-16 & Rational numbers & $\ZFC$ & \texttt{$\mathbb{Q}$} \\
-17 & Rationals with a focal point & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Extension $\mathbb{Q}$} \\
-18 & Real line & $\ZFC$ & \texttt{$\mathbb{R}$} \\
-19 & Real line with an isolated point & $\ZFC$ & \texttt{$\mathbb{R}$ $\oplus$ Unit} \\
-20 & Reciprocal sequence with a closed interval & $\ZFC$ & \texttt{$\mathbb{N}$ $\oplus$ unit\allowbreak{}Interval} \\
-21 & Right order topology on a countable conversely well-ordered set with no least element & $\ZFC$ & \texttt{Topology.\allowbreak{}With\allowbreak{}Upper $\mathbb{N}$$^o$$^d$} \\
-22 & Right order topology on a countable set with a least element and no greatest element & $\ZFC$ & \texttt{Topology.\allowbreak{}With\allowbreak{}Upper $\mathbb{N}$} \\
-23 & Right order topology on a set of reals with no least and no greatest element & $\ZFC$ & \texttt{Topology.\allowbreak{}With\allowbreak{}Upper $\mathbb{R}$} \\
-24 & Right order topology on the integers & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Right\allowbreak{}Order\allowbreak{}Integers} \\
-25 & Rigid compact dendrite & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite} \\
-26 & Sierpi\'nski cube & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Sierpinski\allowbreak{}Cube} \\
-27 & Sierpi\'nski space & $\ZFC$ & \texttt{Prop} \\
-28 & Sphere & $\ZFC$ & \texttt{Metric.\allowbreak{}sphere (0 : Euclidean\allowbreak{}Space $\mathbb{R}$ (Fin 3)) 1} \\
-29 & Square of the Sierpi\'nski space & $\ZFC$ & \texttt{Prop $\times$ Prop} \\
-30 & Sum of three open rigid dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ (Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite)} \\
-31 & Sum of three rigid compact dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ (Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite)} \\
-32 & Sum of two open rigid dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite} \\
-33 & Sum of two rigid compact dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite} \\
-34 & Three-point discrete space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Three\allowbreak{}Point\allowbreak{}Discrete} \\
-35 & Unit interval & $\ZFC$ & \texttt{unit\allowbreak{}Interval} \\
+4 & Closed annulus & $\ZFC$ & \texttt{Circle $\times$ unit\allowbreak{}Interval} \\
+5 & Closed upper half-plane & $\ZFC$ & \texttt{$\mathbb{R}$ $\times$ Set.\allowbreak{}Ico (0 : $\mathbb{R}$) 1} \\
+6 & Cocountable topology on an uncountable set & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cocountable\allowbreak{}Topology $\mathbb{R}$} \\
+7 & Cofinite topology on a countably infinite set & $\ZFC$ & \texttt{Cofinite\allowbreak{}Topology $\mathbb{N}$} \\
+8 & Countably infinite discrete space & $\ZFC$ & \texttt{$\mathbb{N}$} \\
+9 & Disjoint sum of one-point compactification of naturals and discrete naturals & $\ZFC$ & \texttt{One\allowbreak{}Point $\mathbb{N}$ $\oplus$ $\mathbb{N}$} \\
+10 & Dyadic solenoid & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Dyadic\allowbreak{}Solenoid.\allowbreak{}Space} \\
+11 & Empty space & $\ZFC$ & \texttt{Empty} \\
+12 & Finite discrete space with at least two points & $\ZFC$ & \texttt{Bool} \\
+13 & Four-point crown & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Four\allowbreak{}Point\allowbreak{}Crown} \\
+14 & Interval $[0, 1)$ & $\ZFC$ & \texttt{Set.\allowbreak{}Ico (0 : $\mathbb{R}$) 1} \\
+15 & One-point space & $\ZFC$ & \texttt{Unit} \\
+16 & Open rigid dendrite & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite} \\
+17 & Product of discrete naturals and their one-point compactification & $\ZFC$ & \texttt{$\mathbb{N}$ $\times$ One\allowbreak{}Point $\mathbb{N}$} \\
+18 & Punctured open interval & $\ZFC$ & \texttt{$\mathbb{R}$ $\oplus$ $\mathbb{R}$} \\
+19 & Rational numbers & $\ZFC$ & \texttt{$\mathbb{Q}$} \\
+20 & Rationals with a focal point & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Extension $\mathbb{Q}$} \\
+21 & Real line & $\ZFC$ & \texttt{$\mathbb{R}$} \\
+22 & Real line with an isolated point & $\ZFC$ & \texttt{$\mathbb{R}$ $\oplus$ Unit} \\
+23 & Reciprocal sequence with a closed interval & $\ZFC$ & \texttt{$\mathbb{N}$ $\oplus$ unit\allowbreak{}Interval} \\
+24 & Right order topology on a countable conversely well-ordered set with no least element & $\ZFC$ & \texttt{Topology.\allowbreak{}With\allowbreak{}Upper $\mathbb{N}$$^o$$^d$} \\
+25 & Right order topology on a countable set with a least element and no greatest element & $\ZFC$ & \texttt{Topology.\allowbreak{}With\allowbreak{}Upper $\mathbb{N}$} \\
+26 & Right order topology on a set of reals with no least and no greatest element & $\ZFC$ & \texttt{Topology.\allowbreak{}With\allowbreak{}Upper $\mathbb{R}$} \\
+27 & Right order topology on the integers & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Right\allowbreak{}Order\allowbreak{}Integers} \\
+28 & Rigid compact dendrite & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite} \\
+29 & Sierpi\'nski cube & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Sierpinski\allowbreak{}Cube} \\
+30 & Sierpi\'nski space & $\ZFC$ & \texttt{Prop} \\
+31 & Sphere & $\ZFC$ & \texttt{Metric.\allowbreak{}sphere (0 : Euclidean\allowbreak{}Space $\mathbb{R}$ (Fin 3)) 1} \\
+32 & Square of the Sierpi\'nski space & $\ZFC$ & \texttt{Prop $\times$ Prop} \\
+33 & Sum of three open rigid dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ (Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite)} \\
+34 & Sum of three rigid compact dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ (Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite)} \\
+35 & Sum of two open rigid dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite} \\
+36 & Sum of two rigid compact dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite} \\
+37 & Three-point discrete space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Three\allowbreak{}Point\allowbreak{}Discrete} \\
+38 & Uncountable discrete space & $\ZFC$ & \texttt{With\allowbreak{}Discrete\allowbreak{}Topology $\mathbb{R}$} \\
+39 & Unit interval & $\ZFC$ & \texttt{unit\allowbreak{}Interval} \\
 \end{longtable}
 \endgroup

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
 public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Theorems.DomainTheoryProperties
 
 /-!
 # TBE-OP-0427: A well-filtered dcpo whose Scott space is not sober
@@ -673,6 +674,80 @@ lemma isWellFilteredSpace : @IsWellFilteredSpace UncountableJohnstone scottTopol
               · exact h
       obtain ⟨_, ⟨m, hmM, rfl⟩, hmU⟩ := hUo.2 D hDne hDdir (fin α₁ lam) hDLUB hlamU
       exact hMnotU m hmM hmU
+
+/-- `UncountableJohnstone` is uncountable. -/
+theorem not_countable : ¬ Countable UncountableJohnstone := by
+  intro h
+  have htop : Function.Injective top := fun _ _ h ↦ by injection h
+  have : Countable OmegaOne := htop.countable
+  exact _root_.not_countable (α := OmegaOne) this
+
+/-- `UncountableJohnstone` with its Scott topology is not compact. -/
+theorem not_compactSpace : ¬ @CompactSpace UncountableJohnstone scottTopology := by
+  intro hc
+  let _ : TopologicalSpace UncountableJohnstone := scottTopology
+  have hfin := finite_cols (isCompact_univ (X := UncountableJohnstone))
+  have huniv :
+      {α : OmegaOne | ∃ β : OmegaOne, fin α β ∈ (univ : Set UncountableJohnstone)} = univ :=
+    eq_univ_of_forall fun α ↦ ⟨⊥, trivial⟩
+  rw [huniv] at hfin
+  exact Set.infinite_univ hfin
+
+/-- Principal upper sets are compact in the Scott topology. -/
+private lemma isCompact_Ici_scott (x : UncountableJohnstone) :
+    @IsCompact UncountableJohnstone scottTopology (Ici x) := by
+  let _ : TopologicalSpace UncountableJohnstone := scottTopology
+  refine isCompact_of_finite_subcover fun {ι} U hUo hUcov ↦ ?_
+  obtain ⟨i, hi⟩ := mem_iUnion.mp (hUcov (le_refl x))
+  refine ⟨{i}, fun y hy ↦ mem_iUnion₂.mpr ⟨i, Finset.mem_singleton_self i, (hUo i).1 _ hi _ hy⟩⟩
+
+/-- Principal upper sets are saturated in the Scott topology. -/
+private lemma isSaturated_Ici_scott (x : UncountableJohnstone) :
+    @TopologyByExample.IsSaturated UncountableJohnstone scottTopology (Ici x) := by
+  let _ : TopologicalSpace UncountableJohnstone := scottTopology
+  refine Subset.antisymm (fun y hy ↦ ?_) (TopologyByExample.subset_saturation _)
+  by_contra hnot
+  have hopen : IsOpen (Iic y)ᶜ := (isClosed_Iic y).isOpen_compl
+  have hsub : Ici x ⊆ (Iic y)ᶜ := fun z (hxz : x ≤ z) (hzy : z ≤ y) ↦ hnot (le_trans hxz hzy)
+  exact hy (Iic y)ᶜ ⟨hopen, hsub⟩ (le_refl y)
+
+/-- `UncountableJohnstone` with its Scott topology is not coherent. -/
+theorem not_coherentSpace : ¬ @CoherentSpace UncountableJohnstone scottTopology := by
+  intro hcoh
+  let _ : TopologicalSpace UncountableJohnstone := scottTopology
+  let α₀ : OmegaOne := ⊥
+  let α₁ : OmegaOne := Order.succ (⊥ : OmegaOne)
+  have hne : α₀ ≠ α₁ := ne_of_lt (Order.lt_succ (⊥ : OmegaOne))
+  have hK : IsCompact (Ici (fin α₀ ⊥) ∩ Ici (fin α₁ ⊥)) :=
+    hcoh.isCompact_inter _ _ (isCompact_Ici_scott _) (isSaturated_Ici_scott _)
+      (isCompact_Ici_scott _) (isSaturated_Ici_scott _)
+  have hfin := finite_diff_of_no_fin hK isOpen_empty fun α β hmem ↦ by
+    exact (hne (hmem.1.1.trans hmem.2.1.symm)).elim
+  rw [sdiff_empty] at hfin
+  have hrange : range top ⊆ Ici (fin α₀ ⊥) ∩ Ici (fin α₁ ⊥) := by
+    rintro _ ⟨γ, rfl⟩
+    exact ⟨Or.inr bot_le, Or.inr bot_le⟩
+  exact (Set.infinite_range_of_injective (fun _ _ h ↦ by injection h)) (hfin.subset hrange)
+
+/-- `UncountableJohnstone` with its Scott topology is a Baire space. -/
+theorem baireSpace : @BaireSpace UncountableJohnstone scottTopology := by
+  let _ : TopologicalSpace UncountableJohnstone := scottTopology
+  refine ⟨fun f hfo hfd ↦ ?_⟩
+  have hex (U : Set UncountableJohnstone) (hU : IsOpen U) (hne : U.Nonempty) :
+      ∃ β : OmegaOne, ∀ γ, β ≤ γ → top γ ∈ U := by
+    obtain ⟨x, hx⟩ := hne
+    cases x with
+    | fin α β => exact ⟨β, fun γ hβγ ↦ hU.1 _ hx _ (Or.inr hβγ)⟩
+    | top α =>
+      obtain ⟨β, hβ⟩ := exists_fin_mem_of_top_mem hU hx
+      exact ⟨β, fun γ hβγ ↦ hU.1 _ hβ _ (Or.inr hβγ)⟩
+  choose β hβ using fun n ↦ hex (f n) (hfo n) ((hfd n).nonempty_iff.mpr ⟨top ⊥⟩)
+  obtain ⟨δ, hδ⟩ := OmegaOne.bddAbove_of_countable (countable_range β)
+  rw [dense_iff_inter_open]
+  intro V hVo hVne
+  obtain ⟨βV, hβV⟩ := hex V hVo hVne
+  refine ⟨top (max δ βV), hβV _ (le_max_right _ _), mem_iInter.mpr fun n ↦ ?_⟩
+  exact hβ n _ (le_trans (hδ ⟨n, rfl⟩) (le_max_left _ _))
 
 end UncountableJohnstone
 

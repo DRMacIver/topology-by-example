@@ -1315,6 +1315,9 @@ noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSp
 -- seq-compact-tychonoff-corkscrew: completely-regular = false
 example : ¬(CompletelyRegularSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew) :=
     TopologyByExample.OpenProblemFrontierSpaces.seqCompactTychonoffCorkscrew_not_completelyRegular
+-- seq-compact-tychonoff-corkscrew: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew) :=
+    TopologyByExample.OpenProblemFrontierSpaces.seqCompactTychonoffCorkscrew_not_firstCountable
 -- seq-compact-tychonoff-corkscrew: regular = true
 example : RegularSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew :=
     TopologyByExample.OpenProblemFrontierSpaces.seqCompactTychonoffCorkscrew_regular

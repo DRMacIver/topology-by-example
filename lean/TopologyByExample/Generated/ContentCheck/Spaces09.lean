@@ -1523,9 +1523,15 @@ noncomputable example : TopologicalSpace (TopologyByExample.SmythPowerdomain ℚ
 -- smyth-powerdomain-rationals: baire = false
 example : ¬(BaireSpace (TopologyByExample.SmythPowerdomain ℚ)) :=
     TopologyByExample.SmythPowerdomain.rat_not_baireSpace
+-- smyth-powerdomain-rationals: compact = false
+example : ¬(CompactSpace (TopologyByExample.SmythPowerdomain ℚ)) :=
+    TopologyByExample.SmythPowerdomain.not_compactSpace
 -- smyth-powerdomain-rationals: core-compact = false
 example : ¬(TopologyByExample.CoreCompactSpace (TopologyByExample.SmythPowerdomain ℚ)) :=
     TopologyByExample.SmythPowerdomain.rat_not_coreCompactSpace
+-- smyth-powerdomain-rationals: countable = false
+example : ¬(Countable (TopologyByExample.SmythPowerdomain ℚ)) :=
+    TopologyByExample.SmythPowerdomain.not_countable
 -- Condition nonempty of smyth-powerdomain-rationals
 example : Nonempty (TopologyByExample.SmythPowerdomain ℚ) :=
     inferInstance

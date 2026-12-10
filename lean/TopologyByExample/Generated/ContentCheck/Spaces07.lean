@@ -201,6 +201,7 @@ public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
+public import TopologyByExample.Theorems.SpaceProperties.OpcSumNatHomeo
 public import TopologyByExample.Theorems.SplittingNumber
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
@@ -1179,6 +1180,18 @@ noncomputable example : TopologicalSpace (OnePoint ℕ ⊕ ℕ) := inferInstance
 -- opc-discrete-naturals-plus-discrete-naturals: compact-open-homeo-group = false
 example : ¬(TopologyByExample.CompactOpenHomeoGroup (OnePoint ℕ ⊕ ℕ)) :=
     TopologyByExample.OpenProblemSpaceProperties.onePointNat_sum_nat_not_compactOpenHomeoGroup
+-- opc-discrete-naturals-plus-discrete-naturals: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace (OnePoint ℕ ⊕ ℕ) :=
+    TopologyByExample.SpaceProperties.OpcSumNatHomeo.finitelyManyOrbitsSpace
+-- opc-discrete-naturals-plus-discrete-naturals: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty (OnePoint ℕ ⊕ ℕ) :=
+    TopologyByExample.SpaceProperties.OpcSumNatHomeo.homeomorphismFixedPointProperty
+-- opc-discrete-naturals-plus-discrete-naturals: open-orbits = false
+example : ¬(TopologyByExample.OpenOrbitsSpace (OnePoint ℕ ⊕ ℕ)) :=
+    TopologyByExample.SpaceProperties.OpcSumNatHomeo.not_openOrbitsSpace
+-- opc-discrete-naturals-plus-discrete-naturals: strongly-locally-homogeneous = false
+example : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (OnePoint ℕ ⊕ ℕ)) :=
+    TopologyByExample.SpaceProperties.OpcSumNatHomeo.not_stronglyLocallyHomogeneousSpace
 -- open-nat-khalimsky-omega-one
 noncomputable example : TopologicalSpace TopologyByExample.OpenNatKhalimskyOmegaOne := inferInstance
 -- open-nat-khalimsky-omega-one: biconnected = false

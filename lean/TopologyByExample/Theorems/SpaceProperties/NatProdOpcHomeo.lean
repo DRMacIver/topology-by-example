@@ -152,4 +152,91 @@ public theorem not_compactOpenHomeoGroup : ¬ CompactOpenHomeoGroup (ℕ × OneP
   change extend (backward n) (0, ↑n) ∈ K at him
   simp [extend_coe, backward, K] at him
 
+private theorem not_isOpen_singleton_infty (i : ℕ) :
+    ¬ IsOpen ({(i, (∞ : OnePoint ℕ))} : Set X) := by
+  intro ho
+  have hmem : ({(i, (∞ : OnePoint ℕ))} : Set X) ∈ 𝓝 (i, ∞) := ho.mem_nhds rfl
+  obtain ⟨k, hk⟩ := ((coe_tendsto i).eventually hmem).exists
+  exact OnePoint.coe_ne_infty k (congrArg Prod.snd hk)
+
+private theorem isOpen_singleton_coe (i k : ℕ) : IsOpen ({(i, (k : OnePoint ℕ))} : Set X) := by
+  have h1 : IsOpen ({i} : Set ℕ) := isOpen_discrete _
+  have h2 : IsOpen ({(k : OnePoint ℕ)} : Set (OnePoint ℕ)) :=
+    (OnePoint.isOpen_iff_of_notMem (by simp)).mpr (isOpen_discrete _)
+  simpa [Set.singleton_prod_singleton] using h1.prod h2
+
+private def swapFst (i : ℕ) : X ≃ₜ X :=
+  (Homeomorph.mk (Equiv.swap (0 : ℕ) i) continuous_of_discreteTopology
+    continuous_of_discreteTopology).prodCongr (Homeomorph.refl (OnePoint ℕ))
+
+private noncomputable def swapSndCoe (k : ℕ) : OnePoint ℕ ≃ₜ OnePoint ℕ := by
+  classical
+  let e : OnePoint ℕ ≃ OnePoint ℕ := Equiv.swap ((0 : ℕ) : OnePoint ℕ) (k : OnePoint ℕ)
+  have hcont : Continuous e := by
+    rw [continuous_iff_continuousAt]
+    intro x
+    cases x with
+    | infty =>
+      rw [ContinuousAt, Equiv.swap_apply_of_ne_of_ne (OnePoint.coe_ne_infty 0).symm
+        (OnePoint.coe_ne_infty k).symm]
+      refine tendsto_nhds.mpr fun U hU hinf ↦ ?_
+      have hcl : IsClosed ({((0 : ℕ) : OnePoint ℕ), (k : OnePoint ℕ)} : Set (OnePoint ℕ)) :=
+        (isClosed_singleton (x := ((0 : ℕ) : OnePoint ℕ))).union
+          (isClosed_singleton (x := (k : OnePoint ℕ)))
+      have hmem : ({((0 : ℕ) : OnePoint ℕ), (k : OnePoint ℕ)}ᶜ : Set (OnePoint ℕ)) ∈ 𝓝 ∞ :=
+        hcl.isOpen_compl.mem_nhds (by simp)
+      filter_upwards [hU.mem_nhds hinf, hmem] with y hyU hyne
+      simp only [Set.mem_compl_iff, Set.mem_insert_iff, Set.mem_singleton_iff, not_or] at hyne
+      simpa [e, Equiv.swap_apply_of_ne_of_ne hyne.1 hyne.2] using hyU
+    | coe n =>
+      have ho : IsOpen ({(n : OnePoint ℕ)} : Set (OnePoint ℕ)) :=
+        (OnePoint.isOpen_iff_of_notMem (by simp)).mpr (isOpen_discrete _)
+      exact tendsto_nhds.mpr fun U _ hU ↦
+        Filter.mem_of_superset (ho.mem_nhds rfl) (by rintro _ rfl; exact hU)
+  exact ⟨e, hcont, by simpa [e, Equiv.symm_swap] using hcont⟩
+
+/-- `ℕ × OnePoint ℕ` has only two homeomorphism orbits: the isolated points and the limit points. -/
+public theorem finitelyManyOrbitsSpace : FinitelyManyOrbitsSpace (ℕ × OnePoint ℕ) := by
+  refine ⟨Finite.of_surjective
+    (fun b : Bool ↦ if b then Quotient.mk (homeoOrbitSetoid X) (0, ((0 : ℕ) : OnePoint ℕ))
+      else Quotient.mk (homeoOrbitSetoid X) (0, ∞)) ?_⟩
+  intro q
+  refine Quotient.inductionOn q fun ⟨i, x⟩ ↦ ?_
+  cases x with
+  | infty =>
+    refine ⟨false, Quotient.sound ⟨swapFst i, ?_⟩⟩
+    simp [swapFst]
+  | coe k =>
+    refine ⟨true, Quotient.sound ⟨(swapFst i).trans
+      ((Homeomorph.refl ℕ).prodCongr (swapSndCoe k)), ?_⟩⟩
+    simp [swapFst, swapSndCoe]
+
+/-- The orbit of `(0, ∞)` in `ℕ × OnePoint ℕ` is not open. -/
+public theorem not_openOrbitsSpace : ¬ OpenOrbitsSpace (ℕ × OnePoint ℕ) := by
+  intro h
+  have ho : IsOpen {y : X | ∃ e : X ≃ₜ X, e (0, ∞) = y} := h.out (0, ∞)
+  have hmem : {y : X | ∃ e : X ≃ₜ X, e (0, ∞) = y} ∈ 𝓝 (0, ∞) :=
+    ho.mem_nhds ⟨Homeomorph.refl X, rfl⟩
+  obtain ⟨k, e, he⟩ := ((coe_tendsto 0).eventually hmem).exists
+  apply not_isOpen_singleton_infty 0
+  have hpre : e ⁻¹' {(0, (k : OnePoint ℕ))} = {(0, ∞)} := by
+    ext z
+    simp [← he, e.injective.eq_iff]
+  rw [← hpre]
+  exact (isOpen_singleton_coe 0 k).preimage e.continuous
+
+/-- `ℕ × OnePoint ℕ` is not strongly locally homogeneous. -/
+public theorem not_stronglyLocallyHomogeneousSpace :
+    ¬ StronglyLocallyHomogeneousSpace (ℕ × OnePoint ℕ) := by
+  intro h
+  obtain ⟨U, hU, hmem, -, htrans⟩ := h.out (0, ∞) univ isOpen_univ trivial
+  obtain ⟨k, hk⟩ := ((coe_tendsto 0).eventually (hU.mem_nhds hmem)).exists
+  obtain ⟨e, he, -⟩ := htrans (0, ∞) hmem (0, (k : OnePoint ℕ)) hk
+  apply not_isOpen_singleton_infty 0
+  have hpre : e ⁻¹' {(0, (k : OnePoint ℕ))} = {(0, ∞)} := by
+    ext z
+    simp [← he, e.injective.eq_iff]
+  rw [← hpre]
+  exact (isOpen_singleton_coe 0 k).preimage e.continuous
+
 end TopologyByExample.SpaceProperties.NatProdOpcHomeo

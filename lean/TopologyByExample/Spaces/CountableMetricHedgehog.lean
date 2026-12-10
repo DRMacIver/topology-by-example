@@ -198,4 +198,12 @@ public theorem isCompletelyMetrizableSpace : IsCompletelyMetrizableSpace Hedgeho
   have : CompleteSpace Hedgehog := closed_carrier.isComplete.completeSpace_coe
   infer_instance
 
+/-- The countable metric hedgehog is σ-compact, as the countable union of its compact spines. -/
+public theorem sigmaCompactSpace : SigmaCompactSpace Hedgehog :=
+  ⟨fun i ↦ range (spine i), fun i ↦ isCompact_range (continuous_spine i), by
+    ext x
+    simp only [mem_iUnion, mem_range, mem_univ, iff_true]
+    obtain ⟨i, u, rfl⟩ := exists_spine x
+    exact ⟨i, u, rfl⟩⟩
+
 end TopologyByExample.Spaces.CountableMetricHedgehog

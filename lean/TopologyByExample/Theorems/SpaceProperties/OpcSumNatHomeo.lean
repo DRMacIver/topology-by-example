@@ -168,4 +168,92 @@ topology. -/
 public theorem not_compactOpenHomeoGroup : ¬ CompactOpenHomeoGroup (OnePoint ℕ ⊕ ℕ) :=
   inversion_fails
 
+private theorem not_isOpen_singleton_limitPoint : ¬ IsOpen ({limitPoint} : Set Space) := by
+  intro ho
+  obtain ⟨k, hk⟩ := (tendsto_left.eventually (ho.mem_nhds rfl)).exists
+  exact OnePoint.coe_ne_infty k (Sum.inl.inj hk)
+
+private theorem isOpen_singleton_of_ne_limitPoint {x : Space} (hx : x ≠ limitPoint) :
+    IsOpen ({x} : Set Space) := by
+  cases x with
+  | inr n =>
+    simpa [Set.image_singleton] using isOpenMap_inr _ (isOpen_discrete ({n} : Set ℕ))
+  | inl y =>
+    cases y with
+    | infty => exact (hx rfl).elim
+    | coe n =>
+      have h1 : IsOpen ({(n : OnePoint ℕ)} : Set (OnePoint ℕ)) :=
+        (OnePoint.isOpen_iff_of_notMem (by simp)).mpr (isOpen_discrete _)
+      simpa [Set.image_singleton] using isOpenMap_inl _ h1
+
+private theorem homeo_fixes_limitPoint (e : Space ≃ₜ Space) : e limitPoint = limitPoint := by
+  by_contra hne
+  apply not_isOpen_singleton_limitPoint
+  have hpre : e ⁻¹' {e limitPoint} = {limitPoint} := by
+    ext z; simp [e.injective.eq_iff]
+  rw [← hpre]
+  exact (isOpen_singleton_of_ne_limitPoint hne).preimage e.continuous
+
+private noncomputable def swapIsolated (p q : Space) (hp : p ≠ limitPoint) (hq : q ≠ limitPoint) :
+    Space ≃ₜ Space := by
+  classical
+  let e : Space ≃ Space := Equiv.swap p q
+  have hcont : Continuous e := by
+    rw [continuous_iff_continuousAt]
+    intro x
+    by_cases hx : x = limitPoint
+    · subst hx
+      rw [ContinuousAt]
+      have hfix : e limitPoint = limitPoint := Equiv.swap_apply_of_ne_of_ne hp.symm hq.symm
+      rw [hfix]
+      refine tendsto_nhds.mpr fun U hU hlim ↦ ?_
+      have hcl : IsClosed ({p, q} : Set Space) :=
+        (isClosed_singleton (x := p)).union (isClosed_singleton (x := q))
+      have hmem : ({p, q}ᶜ : Set Space) ∈ 𝓝 limitPoint :=
+        hcl.isOpen_compl.mem_nhds (by simp [hp.symm, hq.symm])
+      filter_upwards [hU.mem_nhds hlim, hmem] with y hyU hyne
+      simp only [Set.mem_compl_iff, Set.mem_insert_iff, Set.mem_singleton_iff, not_or] at hyne
+      simpa [e, Equiv.swap_apply_of_ne_of_ne hyne.1 hyne.2] using hyU
+    · exact tendsto_nhds.mpr fun U _ hU ↦
+        Filter.mem_of_superset ((isOpen_singleton_of_ne_limitPoint hx).mem_nhds rfl)
+          (by rintro _ rfl; exact hU)
+  exact ⟨e, hcont, by simpa [e, Equiv.symm_swap] using hcont⟩
+
+/-- `OnePoint ℕ ⊕ ℕ` has only two homeomorphism orbits: `{limitPoint}` and the isolated points. -/
+public theorem finitelyManyOrbitsSpace : FinitelyManyOrbitsSpace (OnePoint ℕ ⊕ ℕ) := by
+  refine ⟨Finite.of_surjective
+    (fun b : Bool ↦ if b then Quotient.mk (homeoOrbitSetoid Space) (right 0)
+      else Quotient.mk (homeoOrbitSetoid Space) limitPoint) ?_⟩
+  intro q
+  refine Quotient.inductionOn q fun x ↦ ?_
+  by_cases hx : x = limitPoint
+  · exact ⟨false, by subst hx; rfl⟩
+  · refine ⟨true, Quotient.sound ⟨swapIsolated (right 0) x (by simp [right, limitPoint]) hx, ?_⟩⟩
+    simp [swapIsolated]
+
+/-- Every homeomorphism of `OnePoint ℕ ⊕ ℕ` fixes the unique non-isolated point `Sum.inl ∞`. -/
+public theorem homeomorphismFixedPointProperty :
+    HomeomorphismFixedPointProperty (OnePoint ℕ ⊕ ℕ) :=
+  ⟨fun e ↦ ⟨limitPoint, homeo_fixes_limitPoint e⟩⟩
+
+/-- The orbit `{Sum.inl ∞}` in `OnePoint ℕ ⊕ ℕ` is not open. -/
+public theorem not_openOrbitsSpace : ¬ OpenOrbitsSpace (OnePoint ℕ ⊕ ℕ) := by
+  intro h
+  have ho : IsOpen {y : Space | ∃ e : Space ≃ₜ Space, e limitPoint = y} := h.out limitPoint
+  have heq : {y : Space | ∃ e : Space ≃ₜ Space, e limitPoint = y} = {limitPoint} := by
+    ext y
+    simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]
+    exact ⟨fun ⟨e, he⟩ ↦ he.symm.trans (homeo_fixes_limitPoint e),
+      fun hy ↦ ⟨Homeomorph.refl Space, hy.symm⟩⟩
+  exact not_isOpen_singleton_limitPoint (heq ▸ ho)
+
+/-- `OnePoint ℕ ⊕ ℕ` is not strongly locally homogeneous. -/
+public theorem not_stronglyLocallyHomogeneousSpace :
+    ¬ StronglyLocallyHomogeneousSpace (OnePoint ℕ ⊕ ℕ) := by
+  intro h
+  obtain ⟨U, hU, hmem, -, htrans⟩ := h.out limitPoint univ isOpen_univ trivial
+  obtain ⟨k, hk⟩ := (tendsto_left.eventually (hU.mem_nhds hmem)).exists
+  obtain ⟨e, he, -⟩ := htrans limitPoint hmem (left k) hk
+  exact OnePoint.coe_ne_infty k (Sum.inl.inj (he.symm.trans (homeo_fixes_limitPoint e)))
+
 end TopologyByExample.SpaceProperties.OpcSumNatHomeo

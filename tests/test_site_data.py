@@ -220,26 +220,26 @@ def test_front_page_lists(built, content):
             assert "160 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == POLISH_SPACES_STUDY:
-            assert "191 combinations have examples in ZFC" in block
-            assert "3229 candidates remain unresolved" in block
+            assert "193 combinations have examples in ZFC" in block
+            assert "3227 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == HOMEO_GROUPS_STUDY:
-            assert "57 combinations have examples in ZFC" in block
-            assert "5028 candidates remain unresolved" in block
+            assert "62 combinations have examples in ZFC" in block
+            assert "5023 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == COMPACT_CW_STUDY:
             assert "16 combinations have examples in ZFC" in block
             assert "1212 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == DOMAIN_THEORY_STUDY:
-            assert "1117 combinations have examples in ZFC" in block
+            assert "1123 combinations have examples in ZFC" in block
             assert "0 further combinations have conditional examples" in block
-            assert "651 candidates remain unresolved" in block
+            assert "645 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         else:
-            assert "3073 combinations have examples in ZFC" in block
+            assert "3075 combinations have examples in ZFC" in block
             assert "51 further combinations have conditional examples" in block
-            assert "2106 candidates remain unresolved" in block
+            assert "2104 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         assert sorted(occ) == sorted(w['pattern'] for w in s.sparse.manifest['witnesses'])
         assert 'class="decide' in page and "decide-data" in page
@@ -332,8 +332,8 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
         'n', 'candidates', 'occurring', 'conditional_only', 'without_checked_resolution',
         'coverage_verified', 'incomplete',
     )} == {
-        'n': 26, 'candidates': 5230, 'occurring': 3073, 'conditional_only': 51,
-        'without_checked_resolution': 2106, 'coverage_verified': True, 'incomplete': True,
+        'n': 26, 'candidates': 5230, 'occurring': 3075, 'conditional_only': 51,
+        'without_checked_resolution': 2104, 'coverage_verified': True, 'incomplete': True,
     }
 
 

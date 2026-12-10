@@ -267,6 +267,20 @@ public theorem not_discreteTopology : ¬ DiscreteTopology Space := by
   have := nowhereLocallyCompactSpace
   exact (PolishSpaces.locallyCompact_nowhereLocallyCompact_isEmpty (X := Space)).false x
 
+/-- `Space` is not connected, because it projects onto Baire space. -/
+public theorem not_preconnectedSpace : ¬ PreconnectedSpace Space := by
+  intro h
+  have : ConnectedSpace Space := ⟨nonemptySpace⟩
+  let U : Set Space := {x | first x 0 = 0}
+  have hUcl : IsClopen U :=
+    (isClopen_discrete ({0} : Set ℕ)).preimage
+      ((continuous_apply (0 : ℕ)).comp (continuous_fst.comp continuous_subtypeVal))
+  have hne : U.Nonempty := ⟨refPt fiberAvoid fiberAvoid_notMem (fun _ ↦ 0), rfl⟩
+  have hnu : U ≠ univ := fun hu ↦ by
+    have h1 : refPt fiberAvoid fiberAvoid_notMem (fun _ ↦ 1) ∈ U := hu.symm ▸ trivial
+    exact Nat.one_ne_zero h1
+  exact hnu (IsClopen.eq_univ hUcl hne)
+
 /-- A rigid, nowhere locally compact, nonempty Polish space. -/
 public theorem exists_example : ∃ (T : Type) (_ : TopologicalSpace T),
     PolishSpace T ∧ NowhereLocallyCompactSpace T ∧ RigidSpace T ∧ Nonempty T :=
