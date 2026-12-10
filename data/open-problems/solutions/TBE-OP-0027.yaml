@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0027
+resolution: proved
+date: "2026-12-10"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0027.proved
+notes: >-
+  For compact Hausdorff spaces with homeomorphic pointwise function spaces,
+  every finite upper bound on covering dimension transfers in both directions.
+  Start with a finite cover of the output space and build two compact metrizable
+  coordinate images whose function spaces are still homeomorphic. The input
+  image preserves the dimension bound and the output image detects the cover.
+  The compact metrizable theorem then transfers the bound.
