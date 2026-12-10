@@ -3,9 +3,7 @@
 The input for this audit is the 3,983 unwitnessed candidates from the
 [initial search](initial-search.md). The exclusions are registered as signed
 implications on the same 32 topological properties. Every exported clause
-comes from a Lean rule with a proof of its soundness. The frontier tool
-selects the unconditional rules by default and records the dependencies
-of every selected rule. The 228 computed witnesses are checked for
+comes from a Lean rule with a proof of its soundness. The 228 computed witnesses are checked for
 consistency with the resulting SAT theory.
 
 ## Result
@@ -17,12 +15,10 @@ consistency with the resulting SAT theory.
 | Plus the aspherical free-group homology comparison | 1,870 | 2,113 |
 | Plus the aspherical abelian Euler comparison | 1,890 | 2,093 |
 
-The default run uses eleven unconditional rules and leaves 2,201 unwitnessed
-candidates. These counts are relative to the original frontier and its research
-assumptions. Evaluating the rule predicates directly in Lean agrees with
-SAT enumeration, keeps all 228 witnesses, and reproduces the exact set
-of rows from the earlier mathematical audit. The 2,093 survivors of
-the second run have no computed witness in the existing search.
+The default run uses all fifteen unconditional rules and leaves 2,093 unwitnessed
+candidates. Evaluating the rule predicates directly in Lean agrees with SAT
+enumeration, keeps all 228 witnesses, and reproduces the exact set of rows from
+the earlier mathematical audit.
 
 ## Lean modules
 
@@ -51,8 +47,7 @@ the second run have no computed witness in the existing search.
   to a path-connected aspherical space with free fundamental group. It
   proves that the comparison induces bijections on positive homotopy
   groups at every basepoint. In finite spaces the free basis is finite by
-  finite generation of integral first homology. The passage from this
-  weak comparison to singular homology is a separate hypothesis.
+  finite generation of integral first homology.
 - `McCord` defines the geometric order realization and the comparison
   map to the finite space. The proof contracts the inverse images of
   principal upper sets and uses the natural Mayer–Vietoris sequence in
@@ -69,21 +64,40 @@ the second run have no computed witness in the existing search.
   identifies an abelian, torsion-free fundamental group of a finite space
   with a finite-rank integer lattice.
 
-## Deferred formalisation
+## Aspherical comparisons
 
-The two inputs below remain theorem hypotheses for the indicated
-deductions. The proofs above establish parts of the comparisons.
+The three inputs from the earlier audit now have unconditional proofs.
+`doubleOverlapCoverFreeFundamentalGroup` is the open-cover result used in
+the covering dimension rules. The two homology comparisons use regular
+covering spaces and projective resolutions.
 
-| Input | Exact statement and dependent results |
-|---|---|
-| `aspherical-free-homology` | `FinitePoset.AsphericalFreeComparison`. Integral homology is free and integral and rational homology vanish above degree one when the finite space is aspherical with free fundamental groups. On connected spaces, the rational first Betti number is the rank of the free fundamental group. McCord's comparison and uniqueness of a CW model of a (K(G,1)) give a bouquet of circles on each component. The input is used for the torsion and Euler exclusions and in the simply connected case. [McCord, Theorem 1](https://www.maths.ed.ac.uk/~v1ranick/papers/mccord1.pdf) · [Hatcher, §1.B](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=96) |
-| `aspherical-abelian-euler` | `FinitePoset.AsphericalAbelianEulerComparison` requires the rational Betti numbers of a torus on each component. Classically, the geometric order realization gives finite CW models. The fundamental groups are finitely generated and torsion-free, so CW uniqueness identifies each component model with a torus. The positive-dimensional tori contribute zero and the rank-zero tori contribute one. Lean checks both contributions and uses Stong's theorem to get a rank-zero component in an H-space. The CW structure on the order realization, torsion-freeness from finite-dimensional asphericity, and CW uniqueness remain proof obligations on this route. [McCord, Theorem 1](https://www.maths.ed.ac.uk/~v1ranick/papers/mccord1.pdf) · [Hatcher, §1.B and Proposition 2.45](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=158) |
+- `Aspherical.Acyclicity` proves that every simply connected aspherical
+  space is acyclic. The proof uses a quotient of the cube to identify
+  cubical null-homotopies with extensions across simplex boundaries.
+  These extensions construct a coherent cone on the augmented singular
+  chains. `Aspherical.UniversalCover` constructs the regular universal
+  cover of a connected finite T₀ space from a simply connected atlas and
+  proves that its total space is weakly contractible in the aspherical case.
+- `Aspherical.DeckHomology` proves that the singular chains of an acyclic
+  regular cover form a projective resolution of the trivial representation
+  of its deck group. The coinvariant complex is the singular chain complex
+  of the base. `asphericalFreeComparison` compares this resolution with
+  the Cayley-tree cover of a bouquet. The first rational Betti number in
+  the connected case is the cardinality of the free basis. Integral
+  homology is free in every degree and integral and rational homology
+  vanish above degree one.
+- `asphericalAbelianEulerComparison` uses the decomposition of a finitely
+  generated abelian fundamental group as a lattice times a finite group.
+  Averaging over the finite factor proves rational homology invariance
+  under adding that factor. The lattice resolution from the torus cover
+  gives the rational Betti numbers on each component. The rank-zero
+  components contribute one to the Euler characteristic and the
+  positive-rank components contribute zero. Stong's theorem supplies a
+  contractible component in an H-space.
 
 ## Reproduce the filtering
 
 From the repository root, use the witness report from the initial search.
-The first SAT run uses only the additional clauses whose proofs have no
-deferred inputs. The second includes the stated literature comparisons.
 
 ```sh
 mkdir -p work/finite-poset-study
@@ -93,11 +107,6 @@ mkdir -p work/finite-poset-study
 uv run tools/finite_poset_frontier.py work/finite-poset-study/search-with-targeted.json \
   --lean-rules work/finite-poset-study/lean-exclusions.json --frontier-width 4 \
   -o work/finite-poset-study/frontier-lean-unconditional.json
-uv run tools/finite_poset_frontier.py work/finite-poset-study/search-with-targeted.json \
-  --lean-rules work/finite-poset-study/lean-exclusions.json --frontier-width 4 \
-  --assume-lean-input aspherical-free-homology \
-  --assume-lean-input aspherical-abelian-euler \
-  -o work/finite-poset-study/frontier-lean-with-inputs.json
 ```
 
 ---

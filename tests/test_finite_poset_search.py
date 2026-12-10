@@ -56,3 +56,51 @@ def test_projective_plane_face_poset_detects_torsion():
     assert betti == [1, 0, 0] and torsion == [False, True, False]
     assert not simply_connected and not aspherical
     assert abelian and finite and not torsion_free
+
+
+def test_automorphisms_and_biconnectedness_match_direct_checks():
+    from itertools import permutations
+
+    for n, layer in enumerate(search.posets_by_size(5)):
+        whole = (1 << n) - 1
+        for order in layer:
+            up = search.upper_sets(order)
+            expected = {
+                p for p in permutations(range(n))
+                if all(sum(1 << p[i] for i in search.bits(order[j])) == order[p[j]]
+                       for j in range(n))
+            }
+            assert set(search.automorphisms(order, up)) == expected
+            assert set(search.automorphisms(order, up, fixed_point_free=True)) == {
+                p for p in expected if all(i != j for i, j in enumerate(p))
+            }
+            adjacency = tuple(lo | hi for lo, hi in zip(order, up, strict=True))
+            reducible = any(
+                side.bit_count() >= 2 and (whole ^ side).bit_count() >= 2
+                and next(search.connected_components(adjacency, side)) == side
+                and next(search.connected_components(adjacency, whole ^ side)) == whole ^ side
+                for side in range(1, whole, 2)
+            )
+            assert search.evaluate(order)["biconnected"] == (
+                len(list(search.connected_components(adjacency, whole))) <= 1 and not reducible
+            )
+
+
+def test_fixed_point_free_map_matches_exhaustive_search():
+    from itertools import product
+
+    for n, layer in enumerate(search.posets_by_size(5)):
+        for order in layer:
+            relations = [(i, j) for j, row in enumerate(order) for i in search.bits(row) if i != j]
+
+            def monotone(image):
+                return all(order[image[j]] & (1 << image[i]) for i, j in relations)
+
+            expected = any(monotone(image) for image in product(*(
+                [j for j in range(n) if j != i] for i in range(n)
+            )))
+            answer = search.find_fixed_point_free_map(order, search.upper_sets(order))
+            assert (answer is not None) == expected, order
+            if answer is not None:
+                assert all(i != j for i, j in enumerate(answer))
+                assert monotone(answer)
