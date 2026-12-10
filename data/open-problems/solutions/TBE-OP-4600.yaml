@@ -1,0 +1,21 @@
+problem_id: TBE-OP-4600
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4600.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/266
+notes: 'Yes. Boxer''s question (W. Lewis, Continuum theory problems, Problem 58, in Pearl, Problems from
+  Topology Proceedings, 2003, p. 171) asks whether a continuous surjection f : X → Y of compact metric
+  spaces with an equicontinuous sequence of maps g_n : Y → X satisfying d(f g_n, id) < ε_n for a null
+  sequence ε_n must have a continuous right inverse. The Lean statement takes ε_n = 1/(n+1), to which
+  the general case reduces by passing to a subsequence, and uniform equicontinuity. Proof: the limit h(y)
+  of g_n(y) along an ultrafilter on ℕ finer than the cofinite filter is uniformly continuous by equicontinuity,
+  and f(h(y)) = y. The answer is elementary for the question as printed (an Arzelà-Ascoli type limit);
+  neither surjectivity of f nor compactness of Y is used. The problem list was read. The argument was
+  proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) asked for help on this problem, and checked
+  by the agents and by Lean. No published source recording this answer was found; not checked by a human.
+  Not claimed as new.'

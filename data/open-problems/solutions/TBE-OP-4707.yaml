@@ -1,0 +1,22 @@
+problem_id: TBE-OP-4707
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4707.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/266
+notes: Yes, with the notions as defined in the library. Fedorchuk (Questions on dimensions modulo simplicial
+  complexes. II, Questions Answers Gen. Topology 28 (2010), Question 3.5) asks whether {L1, L2}-wid =
+  S-wid when L1 and L2 are ordinary ANR-compacta (L-wid = S-wid). A {L1, L2}-wid space is L1-wid, hence
+  S-wid; conversely an S-wid space is L1-wid and L2-wid, and in any sequence of maps one colour occurs
+  infinitely often, so a finite inessential subsequence of the maps of that colour serves (the Lean proves
+  this for any finite family). The library defines inessentiality of finitely many partial maps by extensions
+  over open sets covering the space; Fedorchuk's definition uses maps into cones and joins, and the equivalence
+  of the two was not checked here. In Fedorchuk's setting the answer also follows from Theorem 2.15 and
+  Proposition 2.25 of the same paper. The answer is elementary for the question as printed. The paper
+  was read. The pigeonhole argument was proposed by an AI model (OpenAI's Codex, GPT-6.2 Astra) asked
+  for help on this problem, and checked by the agents and by Lean. No published source stating the answer
+  was found; not checked by a human. Not claimed as new.

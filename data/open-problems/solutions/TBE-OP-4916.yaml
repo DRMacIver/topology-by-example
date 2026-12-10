@@ -1,0 +1,22 @@
+problem_id: TBE-OP-4916
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4916.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/266
+notes: 'Yes: every preconnected, second-countable, countable dense homogeneous space is homogeneous, with
+  no Baire hypothesis and no separation axiom. If the homeomorphism orbit of x had empty interior, its
+  complement would contain a countable dense set D, and a homeomorphism carrying D ∪ {x} onto D would
+  move x out of its own orbit; so every orbit has interior, hence is open, and connectedness gives a single
+  orbit (the last step is the library''s TopologyByExample.HomeoGroups.openOrbits_connected_homogeneous).
+  For Tychonoff spaces, with separability built into the definition of countable dense homogeneity, the
+  homogeneity of connected countable dense homogeneous spaces is recorded by J. van Mill, On countable
+  dense and n-homogeneity, Canad. Math. Bull. 56 (2013), Corollary 3.2 (read), who attributes it to Fitzpatrick
+  and Lauer, and the first countable case to Bennett; the statement here assumes no separation axiom.
+  The argument was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) asked for help on this problem,
+  and checked by the agents and by Lean. No published source stating this generality was found; not checked
+  by a human. Not claimed as new.'
