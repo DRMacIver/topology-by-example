@@ -1,0 +1,22 @@
+problem_id: TBE-OP-2810
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2810.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/262
+notes: 'Yes: for every abelian group G, the Bohr space G# (the group with the initial topology of all
+  its homomorphisms to the circle) is left-separated, that is, admits a well-order whose initial segments
+  are closed; left-separated is taken in this standard sense, with no requirement on the order type (Arhangel''skii-Tkachenko,
+  Topological Groups and Related Structures (2008), Open Problem 9.9.4, which asks this for infinite G).
+  The 2008 book was not consulted: the answer is for the question as worded in the catalogue. The argument:
+  G embeds in the finitely supported functions from G to a fixed countable divisible subgroup of the circle
+  (a Zorn argument); the coordinate maps are continuous characters, and ordering G by the size of the
+  support, then the support in a fixed well-order, then an enumeration of the countably many elements
+  with a given support, makes every final segment open. The argument was proposed by an AI model (OpenAI''s
+  Codex, GPT-6.2 Astra) and checked by the agents and by Lean; it is the agents'' own write-up, and the
+  answer is elementary for the question as worded. No published source recording this answer was found;
+  it may well be known. Not checked by a human. Not claimed as new.'
