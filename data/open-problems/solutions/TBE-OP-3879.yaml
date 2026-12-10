@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3879.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/265
 notes: 'No: not every Eberlein-Grothendieck space (a space embedded in C_p(K) for a compact Hausdorff
   K) with a uniform base is metrizable (Arhangel''skii''s question, Pearl (ed.), Problems from Topology
   Proceedings, 2003, Arhangel''skii survey, From §4.4, p. 129; read; no answer is recorded there). Let

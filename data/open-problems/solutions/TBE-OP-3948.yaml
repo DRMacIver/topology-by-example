@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3948.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/265
 notes: 'Yes: there is a Hausdorff quasigroup whose multiplication is jointly continuous and whose divisions
   are separately continuous but not jointly continuous (E. van Douwen, Contributed Problems L5(2), Pearl
   (ed.), Problems from Topology Proceedings, 2003; read). The source asks for a preferably compact example;

@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3880.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/265
 notes: 'Yes: there is a metacompact nonparacompact Eberlein-Grothendieck space, i.e. a space embedded
   in C_p(K) for a compact Hausdorff K (Arhangel''skii''s question, Pearl (ed.), Problems from Topology
   Proceedings, 2003, Arhangel''skii survey, From §4.4, p. 129; read; no answer is recorded there). Let

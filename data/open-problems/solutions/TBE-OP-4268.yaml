@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4268.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/265
 notes: 'Yes, in ZFC, with λ = ℵ₁: there is a non-normal Hausdorff space of scattered height 2 whose set
   of nonisolated points has cardinality λ and in which any two disjoint closed sets, one of size less
   than λ, can be separated (L. Ludwig, Question 3, Pearl (ed.), Problems from Topology Proceedings, 2003,
