@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0015
+resolution: proved
+date: "2026-12-10"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0015.proved
+notes: >-
+  T-equivalence of Tychonoff spaces preserves covering dimension in the
+  Katětov–Smirnov sense, dim X = dim βX. In countable compact coordinate
+  models, closed partial matchings cover the image of the original output space.
+  Their union inherits the input dimension bound by the countable closed sum theorem.
+  Finite refinements on that union yield refinements of each prescribed finite
+  open cover of the output Stone–Čech compactification.
