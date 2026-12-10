@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4925
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4925.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/286
+notes: 'No: there is a compact T₁ space whose homeomorphism group, with the compact-open topology, has
+  discontinuous inversion, so Hausdorffness cannot be weakened to T₁ in Arens''s theorem. The space is
+  the grid ℕ × ℤ of isolated points with a point whose neighbourhoods are cofinite and a point whose neighbourhoods
+  contain all but finitely many points of ℕ × ℕ. The translations of single rows by one step converge
+  to the identity as the row index grows, while their inverses never map the compact open set formed by
+  ℕ × ℕ and the second added point into itself. The construction and the Lean proof were written by an
+  AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. No published source
+  recording this answer was checked; the argument may well be known or folklore. Not checked by a human.
+  Not claimed as new.'
