@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2708
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2708.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/264
+notes: 'No, for the first clause of V. V. Tkachuk''s Problem 58 ("Sixteen years of C_p-theory", Questions
+  and Answers in General Topology 35 (2017), p. 32, read) as printed: a first countable Tychonoff space
+  is itself a Σ-product of first countable spaces with one factor, and I. Juhász, L. Soukup and Z. Szentmiklóssy
+  ("First countable spaces without point-countable π-bases", Fund. Math. 196 (2007), 139–149, Theorem
+  2, read in the arXiv preprint math/0703728) give a first countable, zero-dimensional Hausdorff space
+  with no point-countable π-base. The answer is elementary for the question as printed, given their theorem.
+  The question for topological groups (the second clause, which covers spaces C_p(X), TBE-OP-3280) is
+  not addressed. The space is theirs; the Lean proof that it has no point-countable π-base reorganizes
+  their counting into a direct argument. The observation that a single factor suffices was made by an
+  AI model (OpenAI''s Codex, GPT-6.2 Astra) asked for help on this problem, and checked by the agents
+  and by Lean. Not checked by a human. Not claimed as new.'
