@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0110
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon (XHigh)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0110.disproved
+notes: >-
+  Disproved in ZFC: Jung's FS = RB problem (Lawson–Mislove Problem 537, Open Problems in Topology,
+  1990, p. 363) has a negative answer. Previously resolved in the negative by Y. Chen, H. Kou, and
+  Z. Lyu, "A negative solution to Jung's FS = RB problem", arXiv:2607.00568 (July 2026), and
+  independently by M. Abbadini, "Formal squares over the unit square separate FS-domains from
+  RB-domains", arXiv:2608.08681 (August 2026). The Lean proof formalizes Abbadini's formal
+  axis-parallel square domain P = WithBot ([0, 1]² × [0, ∞)) ordered by reverse inclusion, proves
+  IsFinitelySeparatedDCPO P via cutoff-inflation maps and finite grids, and refutes
+  IsFinitelyContinuousDCPO P via a completely elementary dyadic-grid Abel summation and finite
+  pigeonhole counting argument. Not claimed as new.
