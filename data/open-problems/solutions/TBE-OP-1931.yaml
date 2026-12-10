@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1931.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/294
 notes: 'No: the subgroup G of 2^R (the two-element discrete group, product topology) of the functions
   that are constant off a finite set is a sigma-compact Hausdorff topological group without countable
   delta-tightness. For m in N let D_m be the set of x in G equal to the generator at every natural number

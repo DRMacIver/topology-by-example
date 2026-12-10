@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2350.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/294
 notes: 'No: the group of TBE-OP-1931, the subgroup of 2^R (the two-element discrete group, product topology)
   of the functions that are constant off a finite set, is sigma-compact and hence a Lindelof Sigma-group
   (in Lean, a continuous image of the closed subset {(x, n) : x differs from a constant in at most n coordinates}

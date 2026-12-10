@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1506.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/294
 notes: 'Yes: every subgroup of the Sigma-product of copies of the discrete group Z (the elements of Z^I
   with countable support, with the product topology) has countable cellularity. The printed wording of
   Open Problem 5.4.7 (Arhangel''skii and Tkachenko, Topological Groups and Related Structures (2008),
