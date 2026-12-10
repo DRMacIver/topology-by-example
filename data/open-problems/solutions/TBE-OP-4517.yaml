@@ -1,0 +1,23 @@
+problem_id: TBE-OP-4517
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4517.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/291
+notes: 'Yes: there is a strongly zero-dimensional, non-separable metric space (X, d) whose hyperspace
+  of nonempty closed sets has a selection continuous for the Ball-proximal topology. X consists of a tip
+  and isolated points node(n, a) at height 2^(-n), for n a natural number and a an element of a well-ordered
+  set of size continuum; distances between distinct points are sums of heights, except that the distance
+  from node(n, c) to node(n+1, a) is 2^(-n) when c < a. The selector takes the tip when possible and otherwise
+  the least label on the deepest occupied level; the points preferred to node(n, a) form the single closed
+  ball of radius 2^(-n) about node(n+1, a), at positive distance from its complement, which gives continuity.
+  The same selector is continuous for the Ball topology. The problem was taken from the catalogue entry
+  for V. Gutev, "Selections and hyperspaces" (Recent Progress in General Topology III), Problem 5.31;
+  that survey and the paper in which the question was first asked were not read. No published source recording
+  this answer was found. The construction and proof were written by an AI model (OpenAI''s Codex, GPT-6.2
+  Astra) and checked by Claude agents and by Lean; they have not been checked by a human. Not claimed
+  as new.'
