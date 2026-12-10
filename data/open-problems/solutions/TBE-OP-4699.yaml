@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4699
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4699.proved
+notes: >-
+  Koyama’s Problem O10 in Pearl, Problems from Topology Proceedings,
+  printed p. 40, asks about classes of ANRs. This proof treats the compact
+  metrizable ANR targets of the catalogue. A fine map makes the oscillation
+  on each fiber small in a Banach space containing the target. Convex selection
+  and the neighborhood retraction give an approximate extension. Michael’s
+  selection theorem extends the bounded difference to correct it exactly.
+  See Chigogidze and Valov, Extension dimension and refinable maps,
+  Proposition 3.3 and Corollary 3.5, https://arxiv.org/abs/math/9909134,
+  for the general extension-dimension results for CW-complex targets.
