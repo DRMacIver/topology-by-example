@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1454
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1454.proved
+notes: 'Yes: if C_p(C_p(X)) is a Whyburn space for a Tychonoff space X, then X is finite. This is E. Murtinová''s
+  Theorem 3 ("On (weakly) Whyburn spaces", Topology Appl. 155 (2008), 2211–2215, read in the author''s
+  manuscript, with Proposition 4 and the proof of Theorem 3), answering Problem 4.3 of V. V. Tkachuk and
+  I. V. Yaschenko (Comment. Math. Univ. Carolin. 42 (2001)), listed as Open Problem 4.2.2 in Tkachuk''s
+  C_p-theory problem book. Murtinová''s definition of a Whyburn space (B ⊆ A with cl B \ A = {z}) is equivalent
+  to the one formalized. The Lean proof follows the two cases of her proof (X discrete; X with a non-isolated
+  point), but the explicit functions used in each case and the series witness in the second case were
+  proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) asked for help on this problem, and checked
+  by the agents and by Lean. Not checked by a human. Not claimed as new.'
