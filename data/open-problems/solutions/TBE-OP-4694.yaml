@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4694
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SemiKelley.monotone
+notes: >-
+  The answer is affirmative. Connected fibers give a connected inverse image of
+  the target continuum. Compactness gives convergent subsequences of lifts of the
+  endpoints. The endpoint characterization of semi-Kelley continua then transfers
+  through the map. Both parts of G38 were resolved by L. Fernández and I. Puga, On
+  semi-Kelley continua, Houston J. Math. 45 (2019), 307–315,
+  https://math.uh.edu/~hjm/Vol45-1.html. See also A. Illanes, Semi-Kelley
+  continua, https://doi.org/10.4064/cm8053-11-2019.
