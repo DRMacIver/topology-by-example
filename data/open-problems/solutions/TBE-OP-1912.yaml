@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); construction proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1912.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/279
 notes: 'No for the statement as formalized: the join of two Hausdorff sequential group topologies on a
   group need not be sequential. T. Banakh, ''Topologies on groups determined by sequences: answers to
   several questions of I. Protasov and E. Zelenyuk'', Mat. Stud. 15 (2001), 145-150 (read in its arXiv

@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example and proof route proposed by OpenAI
   Codex (GPT-6.2 Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3454.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/279
 notes: 'No. Yun Ziqiu and H. J. K. Junnila, ''On a special metric'', Houston J. Math. 26 (2000), 877-882
   (read), quote Nagata''s question on p. 877 in the form formalized here (the unindexed family of all
   ε-balls) and answer it negatively in Corollary 2.3 (p. 880): the hedgehog J((2^𝔠)^+) has no such compatible
