@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2915
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2915.disproved
+notes: 'No: Michael''s subspace of Bing''s Example G is normal, T1 and metacompact, has covering dimension
+  zero, and is not a C-space. Finite open covers have disjoint open refinements, obtained by sorting the
+  principal points by an assigned cover index through the clopen coordinate tests; the open cover by sets
+  containing at most one principal point, repeated in every inning, has no covering sequence of disjoint
+  open refinements, by a compatibility argument for the bounded-size finite patterns of basic neighbourhoods.
+  The question as printed in Open Problems in Topology II (Chapter 58, Question 10; also Question 4.5
+  of Fedorchuk''s Questions on dimensions modulo simplicial complexes II), both read, uses Addis and Gresham''s
+  definition of C-space, which the formal statement encodes. Since every C-space is screenable, classical
+  theorems of Bing and of Michael and Nagami show that any normal metacompact non-paracompact finite-dimensional
+  space answers the question, so the answer is elementary for the question as printed; no published source
+  recording it was found, and it may well be known. The proof was written by an AI model (OpenAI''s Codex,
+  GPT-6.2 Astra) and checked by Claude agents and by Lean. Not checked by a human. Not claimed as new.'

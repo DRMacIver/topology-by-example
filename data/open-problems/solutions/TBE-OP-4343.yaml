@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4343
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4343.disproved
+notes: 'No: no nondegenerate connected normal T1 space is weakly sigma-discrete in the sense printed with
+  Problem K3 of Pearl''s Problems from Topology Proceedings (the union of discrete subspaces D_n with
+  each finite union of D_i, i < n, closed), which was read. Two points are separated by disjoint closed
+  sets that are enlarged along the exhaustion: at each step the part of the new layer outside their interiors
+  is closed and discrete, so all its subsets are closed, and normality distributes it between the two
+  sides; the unions of the interiors disconnect the space. The T1 and nondegeneracy hypotheses of the
+  formal statement are tacit in the printed question. The answer is elementary for the question as printed;
+  no published source recording it was found, and it may well be known. The proof was written by an AI
+  model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. Not checked by a human.
+  Not claimed as new.'
