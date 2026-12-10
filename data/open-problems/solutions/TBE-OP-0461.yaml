@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0461.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/317
 notes: 'The question is Question 10 of the chapter of Galindo, Hernández and Wu in Open Problems in Topology
   II: does the discrete free group F_2 on two generators contain a nontrivial sequence converging in its
   Bohr topology? A. Thom answered yes (Convergent sequences in discrete groups, Canad. Math. Bull. 56

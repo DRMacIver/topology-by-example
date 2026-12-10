@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0163.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/317
 notes: 'The question is Question 5 of the chapter of Galindo, Hernández and Wu in Open Problems in Topology
   II, going back to H. Chu (1966): does the discrete free group F_2 satisfy Chu duality, equivalently
   is the evaluation map from F_2 to its Chu quasi-dual surjective? A. Thom answered no (Convergent sequences
