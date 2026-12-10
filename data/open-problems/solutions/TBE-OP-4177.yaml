@@ -1,0 +1,22 @@
+problem_id: TBE-OP-4177
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4177.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/278
+notes: 'No, as stated for the whole range 1 < p < ∞, p ≠ 2: only the exponent p = 4 is shown. The action
+  of the linear isometry group of real ℓ⁴(ℕ), with the strong operator topology, on the unit sphere is
+  not G-normal (Megrelishvili, Open Problems in Topology II, Ch. 43, Question 3.5, second case; the source
+  was read). The identity ‖x + y‖⁴ + ‖x − y‖⁴ − 2‖x‖⁴ − 2‖y‖⁴ = 12 Σ xᵢ²yᵢ² shows that linear isometries
+  preserve disjointness of supports, so no isometry maps a basis vector e_{2n} to a normalised vector
+  supported on two coordinates; the closed sets of such vectors A = {e_{2n}} and B = {normalised e_{2n}
+  + e_{2n+1}/(n+1)} are then π-disjoint, and coordinate transpositions tending to the identity show that
+  no bounded continuous π-uniform function separates them. Other exponents are not addressed. The argument
+  was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra), carried out at p = 4 by the agents, and
+  checked by the agents and by Lean; it is elementary for the question as printed. No published source
+  recording this answer was found. Not checked by a human. Not claimed as new (it may well be known or
+  folklore).'

@@ -1,0 +1,22 @@
+problem_id: TBE-OP-4576
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4576.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/278
+notes: 'No: a bounded Hausdorff topological group need not be functionally balanced (Bouziad–Troallic,
+  Open Problems in Topology II, Ch. 38, Question 6, bounded case). The preprint of D. Peng, L.-H. Xie
+  and J. Yang, Uniform retractions onto a probability measure algebra and an application to topological
+  groups, arXiv:2611.01802 (read, introduction), records that A. Bouziad answered the bounded case in
+  the negative (On proximal fineness of topological groups in their right uniformity, Appl. Gen. Topol.
+  20 (2019), 419–430), by an argument using the heredity of functional balance and the Hartman–Mycielski
+  embedding; Bouziad''s paper was not read. The Lean proof is the agents'' own and uses a different witness,
+  proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the agents and by Lean: the
+  group of increasing self-homeomorphisms of [0, 1] with the compact-open topology is bounded (each element
+  is joined to the identity by a chain of convex combinations with small steps), and g ↦ g(1/2) is bounded
+  and uniformly continuous for one uniformity but not the other. Not checked by a human. Not claimed as
+  new.'
