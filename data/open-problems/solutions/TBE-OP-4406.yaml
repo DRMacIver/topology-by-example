@@ -8,6 +8,7 @@ model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by 
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4406.independentOfZFC
 forcing_declaration: TopologyByExample.Forcing.dominatingNumberEqAleph1IndependentOfZFC
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/297
 notes: 'Independent of ZFC in the sense below: as formalized, the statement is equivalent to 𝔡 = ℵ₁ (TopologyByExample.OpenProblems.Solutions.TbeOp4406.iff_dominatingNumber),
   so it holds under CH and fails whenever 𝔡 > ℵ₁, e.g. after adding ℵ₂ Cohen reals. The printed Open Problem
   4.6.8 of Arhangel''skii and Tkachenko (Topological Groups and Related Structures, Sec. 4.6, p. 272)

@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2719.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/297
 notes: 'Yes: C_p(ω₁ + 1) has a dense metacompact subspace. The printed Problem 19 of Tkachuk''s chapter
   in Open Problems in Topology II (Ch. 55, p. 598) was compared with the Lean statement. The subspace
   D is the set of rational step functions Σ qᵢ·1_[0, αᵢ] with finitely many terms (αᵢ ≤ ω₁); initial segments

@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4263.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/297
 notes: 'Yes: for P = ℕ^ℕ there is a closed subset C of the box power □^ω P meeting each fibre of the quotient
   map onto ∇^ω P in at most one point, with dense image. The printed Problem P30 of Lawrence (Pearl, Problems
   from Topology Proceedings, Contributed Problems, p. 49: P29 with the irrationals in place of the rationals)
