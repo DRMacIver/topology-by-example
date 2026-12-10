@@ -1,0 +1,24 @@
+problem_id: TBE-OP-1205
+resolution: disproved
+date: '2026-12-10'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); example proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1205.disproved
+notes: 'Disproved in ZFC by an explicit example. The double sin(1/x) continuum X in the plane (the graph
+  of u(t) = (1 + cos(2*pi/t))/2 over (0, 1], its point reflection through the origin, and the segment
+  {0} x [-1, 1]) is a chainable metric continuum: for every epsilon > 0 it has a continuous surjection
+  onto [0, 1] whose fibres have diameter less than epsilon. For the open neighbourhood U of the diagonal
+  consisting of pairs whose heights differ by less than 1/2, no connected neighbourhood V of the diagonal
+  with V inside U exists, whether or not V is required to be open: pairs with the first point on the left
+  branch over [-1/n, -1/(n+1)] and the second on the right branch over [1/(n+1), 1/n] form a nonempty
+  proper clopen subset of V for large n. The non-open reading is refuted by TopologyByExample.OpenProblems.Solutions.TbeOp1205.disproved_nhdsSet.
+  The example was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and re-derived and formalized
+  by Claude; the argument is the agents'' own. Caveats: the printed conjecture in the source chapter (Bellamy,
+  Open Problems in Topology II, Ch. 30) was not read, and the wording formalized here is that of the catalogue
+  entry. A. Illanes, "Small connected neighborhoods containing the diagonal of a product", Topology Appl.
+  230 (2017), 506-516, is reported to characterize the chainable continua whose diagonal has arbitrarily
+  small connected neighbourhoods and so very likely already settles this question negatively; that paper
+  was not read. Not checked by a human. Not claimed as new.'
