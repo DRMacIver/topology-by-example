@@ -1,0 +1,24 @@
+problem_id: TBE-OP-2660
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2660.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/284
+notes: 'Yes: every Hausdorff topological group that is an LΣ(≤ n)-space for some n ∈ ℕ has a countable
+  network (Open Problems in Topology II, Ch. 6 (Okunev), Problem 4). The answer is in O. Okunev and A.
+  Hernández Rendón, "On LΣ(n)-spaces: Gδ-points and tightness", Topology Appl. 157 (2010) 1491-1494, Corollary
+  7 (p. 1493): a topological group that is an LΣ(n)-space for some n ∈ ω has a countable network; the
+  paper states that this answers Problems 4 and 5 of Okunev''s chapter. Their proof finds Gδ points through
+  a decomposition into n subspaces of countable pseudocharacter (Theorem 3, Corollary 5) and concludes
+  that the group is submetrizable, hence (being Lindelöf) admits a continuous bijection onto a second-countable
+  space, so that a theorem of Arhangel''skii (1982) on Lindelöf Σ-spaces gives a countable network. The
+  Lean proof is different: a Gδ point is obtained by an induction on the sizes of the traces of the values
+  on closed Gδ sets, using countably many separating continuous functions, and the countable network comes
+  directly from a countable family of translates of small neighbourhoods of the identity that separates
+  points. This argument was proposed by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by the
+  agents and by Lean. The question and the Okunev-Hernández Rendón paper were read directly. Not claimed
+  as new.'
