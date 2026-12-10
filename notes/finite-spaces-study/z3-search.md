@@ -276,7 +276,141 @@ projections out of 231 and 20 minimal gaps. The production search
 retains the linear-extension constraints. The new frontier is in
 `work/finite-poset-study/projected-z3-coverage-after-symmetry.json`.
 
+## Explicit constructions
+
+`tools/finite_poset_constructions.py` builds eight finite spaces by hand
+and evaluates them. They witness 17 of the 20 minimal gaps above. Gaps are
+numbered in the order of `GAPS` in the tool, which is the order of
+`minimal_unwitnessed_assignments` in the symmetry report.
+
+```sh
+uv run tools/finite_poset_constructions.py -o work/finite-poset-study/constructions.json
+W=work/finite-poset-study
+uv run tools/finite_poset_constructions.py --frontier $W/frontier-after-z3-expanded.json \
+  --known $W/search-before-fixed-point-sweep.json $W/projected-z3-coverage-after-fixed-point.json \
+  $W/projected-z3-coverage-after-symmetry.json -o $W/constructions-coverage.json
+```
+
+The building blocks are posets of sets ordered by reverse inclusion, so
+the facets of a complex are its closed points.
+
+* **Circle model.** Take an eight-point model of the circle and two
+  four-point models. Glue the non-Hausdorff mapping cylinders of a degree-one
+  map to the first and a degree-two map to the second along their common
+  source. Removing beat points leaves 14 points. Barmak's Lemma 10 gives a
+  14-point finite model of the circle with the fixed-point property, drawn in
+  his Figure 2. He obtains it, following G. Kun, as a core of a space glued
+  from mapping cylinders of degree-one and degree-two maps from an eight-point
+  model to a four-point model. Whether our space is isomorphic to the one in
+  the figure has not been checked.
+  [Barmak](https://arxiv.org/abs/1307.1722)
+* **Decorated suspension.** Three stellar subdivisions of facets of the
+  six-vertex projective plane give a triangulation with 9 vertices and 16
+  facets and a rigid face poset. One more subdivision gives a second rigid
+  triangulation with 18 facets. Add two points below every face, each with
+  one beat point above it, and one further beat point that tells the two
+  apart. The result has 54 points. Up to beat points it is the non-Hausdorff
+  suspension, which is rationally acyclic with Euler characteristic one.
+  Without the distinguishing point (53 points) the two suspension points can
+  be exchanged.
+* **Rooted tree.** A tree with arms of lengths 1, 2 and 3 from one vertex,
+  plus one point below all of its faces. It has 14 points and a least point,
+  so it is contractible.
+* **Bicycle.** A triangle and a square sharing a vertex, with two pendant
+  edges. It has 17 points and Euler characteristic −1.
+
+| Construction | Points | Gaps witnessed |
+|---|---:|---|
+| Circle model | 14 | 1 |
+| Decorated suspension | 54 | 2–6 |
+| Two rooted trees | 28 | 8, 9, 15, 17 |
+| Two decorated suspensions | 108 | 10 |
+| Decorated suspensions of the two triangulations | 114 | 11–13 |
+| Two rooted trees and two bicycles | 62 | 18 |
+| Three decorated suspensions and three bicycles | 213 | 19 |
+| Suspension without the distinguishing point, and a bicycle | 70 | 20 |
+
+The last three combine pieces of Euler characteristic 2, 1 and −1 so that
+the total is zero. In the doubled and tripled constructions, permuting the
+copies cyclically gives a homeomorphism without fixed points.
+
+A second checker, written separately from the evaluator, recomputed all 23
+projected coordinates for each construction. It works from the cover
+relations and the definitions in the Lean profile. It agreed with the
+evaluator on every coordinate and on the gaps each construction witnesses.
+The checker enumerates automorphisms by its own backtracking and computes
+the Euler characteristic by alternating chain counts. It finds beat-point
+cores by its own deletion. A SAT solver decides whether a fixed-point-free
+order-preserving map exists and returns one when it does. For the two
+positive fixed-point claims there are further checks.
+
+* For the circle model, a plain backtracking search over all
+  order-preserving self-maps without a fixed point finds none. Its order
+  complex has Betti numbers 1, 1, 0 modulo a large prime.
+* For the 54-point decorated suspension, the SAT search finds no
+  fixed-point-free map. The reduced Betti numbers of its order complex
+  vanish modulo a large prime, hence also rationally. Finite-poset Lefschetz
+  then gives the fixed-point property. That theorem was used as cited and
+  not re-proved.
+
+Adding the eight constructions gives 207 witnessed complete projections.
+They cover 17 previously listed minimal gaps and add eight complete
+projections. Gaps 7, 14 and 16 remain open.
+
+| Gap | Assignment |
+|---:|---|
+| 7 | abelian homeomorphism group, completely normal, semiregular, not extremally disconnected, fails the homeomorphism fixed-point property |
+| 14 | not discrete, abelian homeomorphism group, completely normal, semiregular, fails the homeomorphism fixed-point property |
+| 16 | not uniquely homogeneous, abelian homeomorphism group, completely normal, semiregular, fails the homeomorphism fixed-point property |
+
+All three have one unwitnessed complete projection in common. A proposed
+finite-space rule would exclude it. The rule says that a completely normal,
+semiregular space with an abelian homeomorphism group and a fixed-point-free
+homeomorphism is discrete. It does not yet have a Lean proof, so the three
+gaps remain pending.
+
+The minimal gaps are recomputed from the unwitnessed complete projections
+that remain.
+
+* Without the proposed rule, 207 of 231 allowed projections are witnessed
+  and there are 20 minimal gaps. Gaps 7, 14 and 16 are unchanged, and 17
+  longer assignments replace the gaps that were settled.
+* With the rule, 207 of 230 are witnessed and those 17 longer assignments
+  are the only minimal gaps.
+
+The two counts of 17 are a coincidence. Settling a gap means that some
+witness satisfies its assignment. Other complete projections extending the
+assignment can still lack a witness. For example, the circle model has the
+fixed-point property and Euler characteristic zero, but it is not rigid.
+"Rigid, fixed-point property, Euler characteristic zero" is now a minimal gap.
+Twelve of the 17 new gaps extend the six fixed-point targets. The other
+five extend the disconnected targets 10–13.
+
+| New minimal gaps (with the proposed rule) |
+|---|
+| covering dimension at most one, fixed-point property, Euler characteristic zero |
+| rigid, fixed-point property, Euler characteristic zero |
+| semiregular, fixed-point property, Euler characteristic zero |
+| nonabelian homeomorphism group, fixed-point property, Euler characteristic zero |
+| abelian homeomorphism group, semiregular, covering dimension above one, fixed-point property, not an H-space |
+| abelian homeomorphism group, not semiregular, covering dimension at most one, fixed-point property, not an H-space |
+| rigid, semiregular, covering dimension above one, fixed-point property, not an H-space |
+| rigid, not semiregular, covering dimension at most one, fixed-point property, not an H-space |
+| nonabelian homeomorphism group, semiregular, covering dimension at most one, fixed-point property, not an H-space |
+| not rigid, abelian homeomorphism group, covering dimension at most one, fixed-point property, not an H-space |
+| not rigid, abelian homeomorphism group, semiregular, fixed-point property, not an H-space |
+| not rigid, semiregular, covering dimension at most one, fixed-point property, not an H-space |
+| abelian homeomorphism group, covering dimension above one, disconnected, fails the homeomorphism fixed-point property, not an H-space, nonzero Euler characteristic |
+| abelian homeomorphism group, not semiregular, disconnected, fails the homeomorphism fixed-point property, not an H-space, nonzero Euler characteristic |
+| rigid, semiregular, covering dimension at most one, disconnected, not an H-space, Euler characteristic zero |
+| rigid, semiregular, covering dimension above one, disconnected, not an H-space, nonzero Euler characteristic |
+| rigid, not semiregular, covering dimension at most one, disconnected, not an H-space, nonzero Euler characteristic |
+
+These are computed witnesses, checked twice in Python. None has a Lean
+certificate yet.
+
 ---
 
-This note was written by Codex (OpenAI's AI model) working under the direction
-of David R. MacIver, who reviews it and is responsible for it.
+This note was written by Codex (OpenAI's AI model), with the section on explicit constructions written by
+Claude (Anthropic's AI model), working under the direction of David R. MacIver, who reviews it and is
+responsible for it.
