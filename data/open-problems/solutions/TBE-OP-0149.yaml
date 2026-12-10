@@ -1,0 +1,23 @@
+problem_id: TBE-OP-0149
+resolution: literature_resolution
+date: '2026-12-10'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0149.proved
+notes: 'Yes, in ZFC: R. Hernández-Gutiérrez, M. Hrušák and J. van Mill, Countable dense homogeneity and
+  λ-sets, Fund. Math. 226 (2014), 157-172 (arXiv:1809.06819, read in full), Theorems 5.5 and 5.7: the
+  double arrow space A(Y) over an uncountable λ′-set Y in 2^ω, saturated under tail equivalence and missing
+  the eventually constant sequences, is compact, Hausdorff, CDH and of weight |Y|, hence not metrizable;
+  λ′-sets of size ℵ₁ exist in ZFC (the paper cites A. W. Miller, whose note on λ′-sets remarks without
+  proof that a Hausdorff gap gives one). The Lean proof follows this outline but its details are the agents''
+  own: the double arrow space is modelled as a closed subspace of a Cantor cube indexed by the digits
+  and the points of Y; the λ′-set is the left side of a Hausdorff gap built by transfinite recursion,
+  with the λ′ property proved directly from the gap; and countable dense homogeneity is proved by a back-and-forth
+  construction whose local homeomorphisms swap two small clopen fans (each a point together with the cones
+  converging to it), frozen on closed sets that cover the points over Y outside a countable saturated
+  set, with the limit taken coordinatewise. This replaces the paper''s Knaster-Reichbach covers. Not metrizable:
+  the uncountably many clopen sets {coordinate at v is 1}, v in Y, cannot all occur in a compact second
+  countable space. The Lean proof was written by Claude agents and checked by Lean; it has not been checked
+  by a human. Not claimed as new.'
