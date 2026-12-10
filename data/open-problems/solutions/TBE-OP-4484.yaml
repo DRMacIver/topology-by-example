@@ -1,0 +1,23 @@
+problem_id: TBE-OP-4484
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4484.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/306
+notes: 'No: hereditary decomposability cannot be dropped from the Duda-Kell theorem. Lewis''s list (Continuum
+  theory problems, Topology Proc. 8 (1983), Problem 14, attributed to Duda; read directly) asks whether
+  the theorem that a finite-to-one open map f of a hereditarily decomposable chainable continuum X onto
+  a Hausdorff space gives a finite cover of X by subcontinua K_j with f a homeomorphism on each Int K_j
+  can be improved by dropping hereditary decomposability. Reflection about 1/2 commutes with the three-branch
+  sawtooth map of [0, 1] and induces an involution of the inverse limit, a chainable indecomposable Knaster-type
+  continuum; its orbit map is continuous, open, at most two-to-one and onto a Hausdorff space. Proper
+  subcontinua of an indecomposable continuum are nowhere dense, so every finite cover by subcontinua contains
+  the whole space, on which the orbit map is not injective; this refutes even the weaker conclusion (f
+  injective on each Int K_j) that the formal statement uses. The answer is elementary for the question
+  as printed; no published source recording it was found, and it may well be known. The proof was written
+  by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. Not checked
+  by a human. Not claimed as new.'

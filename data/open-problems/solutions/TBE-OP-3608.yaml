@@ -1,0 +1,22 @@
+problem_id: TBE-OP-3608
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3608.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/306
+notes: No, already for k = 4. Heath (Exactly k-to-1 maps, Question 12, read directly in the arXiv version)
+  recalls that every two-fold covering map has a crisp restriction to a subcontinuum and asks what the
+  relationship is between k-crisp maps and k-fold covering maps; the formal statement is the k-analogue
+  of that fact for k >= 3, with k-crisp quantifying over proper subcontinua of the image as in Heath's
+  definition of crisp maps. The squaring map (a, b) -> (a^2, b^2) of the torus is a fourfold covering;
+  restricted over the figure eight {a = 1} or {b = 1} its total space is a grid of four circles. A subcontinuum
+  of the figure eight with connected preimage has preimage whose coordinate projections are connected
+  and invariant under the antipodal map, hence onto, so it is the whole figure eight; over its horizontal
+  circle the preimage is two circles each mapped two-to-one, so the restriction is not 4-crisp. The answer
+  is elementary for the question in this form; no published source recording it was found, and it may
+  well be known. The proof was written by an AI model (OpenAI's Codex, GPT-6.2 Astra) and checked by Claude
+  agents and by Lean. Not checked by a human. Not claimed as new.
