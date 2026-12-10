@@ -1,0 +1,23 @@
+problem_id: TBE-OP-1448
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1448.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/275
+notes: 'No: C_p(X) need not be submetacompact (theta-refinable) for compact Hausdorff X; the witness is
+  X = beta omega_1, the space of ultrafilters on the countable ordinals. The question is Open Problem
+  4.5.28 of V. V. Tkachuk, A C_p-Theory Problem Book. Special Features of Function Spaces (2014); the
+  book was not read, and the question was taken as it is stated in the problem catalogue. Example 2.8
+  of A. Dow, H. Junnila and J. Pelant, Weak covering properties of weak topologies, Proc. London Math.
+  Soc. (3) 75 (1997), 349-368 (read in the authors'' manuscript), shows that C_p of the compact quotient
+  of beta omega_1 obtained by identifying the uniform ultrafilters is not sigma-relatively metacompact
+  (weakly submetacompact); a submetacompact space is weakly submetacompact, so this answers the question.
+  The Lean proof (TopologyByExample.OpenProblems.Solutions.CpBetaOmegaOne.not_isSubmetacompact) follows
+  their method in a simplified form that uses that every layer of a submetacompact refinement covers the
+  space (no Delta-system or almost disjoint family); the simplification was proposed by an AI model (OpenAI''s
+  Codex, GPT-6.2 Astra) and checked by the agents and by Lean. Not checked by a human. Not claimed as
+  new.'
