@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2849.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/314
 notes: 'No, for the integer-valued submeasure in Question 2.3 of M. Hrušák and D. Meza-Alcántara, Universal
   submeasures and ideals, Questions and Answers in General Topology 31 (2013) (read): the automorphism
   group of the Fraïssé limit of the finite integer-valued submeasures, with the topology of pointwise
