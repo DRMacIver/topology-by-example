@@ -1,0 +1,22 @@
+problem_id: TBE-OP-3062
+resolution: literature_resolution
+date: '2026-12-10'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3062.disproved
+notes: 'No: there is a Tychonoff star-Lindelof space with property (a) whose extent exceeds the continuum.
+  Y.-K. Song, ''Spaces with large relative extent'', Czechoslovak Math. J. 57 (2007), 387-394, which was
+  read, records that Matveev asked whether the extent of a star-Lindelof space with property (a) can be
+  greater than c, and that Song, ''Spaces with large extent and large star-Lindelof number'', Houston
+  J. Math. 29 (2003), answered this positively; the 2003 paper was not read, and the space and proof formalized
+  here are the agents'' own. The space is a variant of M. V. Matveev''s space (D^kappa x omega) u (Z x
+  {omega}) (Matveev, ''How weak is weak extent?'', Topology Appl. 119 (2002), read in its arXiv version),
+  with kappa = 2^c and the Cantor cube D^kappa replaced by its Alexandroff duplicate, so that every dense
+  set contains the isolated points of the levels. It is a subspace of a compact Hausdorff space; for every
+  open cover and every dense set D there is a countable closed discrete subset of D whose star is the
+  whole space, which gives star-Lindelofness and property (a); and the top points form a closed discrete
+  set of size 2^c. Reaching the top points uses a countable colouring of a finite set mapping (a special
+  case of Fodor''s free-set theorem, which Matveev uses), proved here by Rado''s selection lemma from
+  the finite case. Not checked by a human. Not claimed as new.'
