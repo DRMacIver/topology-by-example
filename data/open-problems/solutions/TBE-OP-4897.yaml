@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); reference proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4897.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/268
 notes: 'Yes, in ZFC: X. Jia, "Meet-continuity and locally compact sober dcpos", PhD thesis, University
   of Birmingham, 2018, Example 2.6.1 with Claims 2.6.2 and 2.6.4 (read), gives a dcpo whose Scott topology
   is well-filtered and not sober; the thesis credits the first such dcpo to H. Kou (2001; not read). The
