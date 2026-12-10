@@ -20,39 +20,95 @@ def report(constructions):
     return {w["name"]: w for w in constructions.witnesses()}
 
 
+# name: (points, first-round gaps, gaps of the 17-gap diagnosis)
 EXPECTED = {
-    "circle-model": (14, [1]),
-    "decorated-suspension": (54, [2, 3, 4, 5, 6]),
-    "doubled-rooted-tree": (28, [8, 9, 15, 17]),
-    "doubled-suspension": (108, [10]),
-    "distinct-suspensions": (114, [11, 12, 13]),
-    "doubled-rooted-tree-and-doubled-bicycle": (62, [18]),
-    "tripled-suspension-and-tripled-bicycle": (213, [19]),
-    "symmetric-suspension-and-bicycle": (70, [20]),
+    "circle-model": (14, [1], []),
+    "decorated-suspension": (54, [2, 3, 4, 5, 6], []),
+    "doubled-rooted-tree": (28, [8, 9, 15, 17], []),
+    "doubled-suspension": (108, [10], []),
+    "distinct-suspensions": (114, [11, 12, 13], []),
+    "doubled-rooted-tree-and-doubled-bicycle": (62, [18], []),
+    "tripled-suspension-and-tripled-bicycle": (213, [19], []),
+    "symmetric-suspension-and-bicycle": (70, [20], []),
+    "circle-model-plus-beat-point": (15, [1], [2]),
+    "circle-model-plus-three-twins": (17, [1], [4]),
+    "projective-plane-faces-plus-beat-point": (32, [3], [5, 11]),
+    "projective-plane-faces-plus-two-beat-points": (33, [3, 5], [5, 7]),
+    "dimension-one-search-plus-beat-point": (34, [2], [6, 10]),
+    "dimension-one-search-plus-other-beat-point": (34, [2, 4], [6, 8]),
+    "sweep-242-plus-beat-point": (15, [12], [15]),
+    "decorated-suspension-plus-beat-point": (55, [2, 3, 6], [10, 11, 12]),
+    "distinct-suspensions-plus-beat-point": (115, [11], [17]),
+    "doubled-rigid-projective-plane": (98, [10], [13]),
+    "distinct-rigid-projective-planes": (104, [13], [16]),
+    "doubled-rigid-projective-plane-plus-point": (100, [10], [13, 14]),
+    "doubled-decorated-suspension-plus-point": (110, [10], [14]),
+    "circle-model-semiregular": (20, [1, 3], [3, 5, 11]),
+    "circle-model-plus-beat-point-semiregular": (21, [1, 3, 5], [2, 3, 5, 7]),
+    "circle-model-plus-three-twins-semiregular": (23, [1], [3, 4]),
+    "dimension-one-search-semiregular": (35, [6], [9, 12]),
+    "double-suspension-of-circle-model": (18, [1, 2], [1, 6, 10]),
+    "double-suspension-of-circle-model-with-twins": (21, [1], [1, 4]),
+    "rigid-double-suspension-of-circle-model": (20, [1, 2, 4], [1, 2, 6, 8]),
+    "double-suspension-of-circle-model-semiregular": (32, [1, 2, 3, 6], [1, 3, 10, 11, 12]),
+    "double-suspension-of-circle-model-with-twins-semiregular": (35, [1, 6], [1, 3, 4, 9, 12]),
+    "rigid-double-suspension-of-circle-model-semiregular": (30, [1, 2, 3, 4, 5, 6], [1, 2, 3]),
 }
 
 
 def test_witnessed_gaps(constructions, report):
-    assert {name: (w["n"], w["gaps"]) for name, w in report.items()} == EXPECTED
+    assert {name: (w["n"], w["gaps"], w["diagnosis_gaps"]) for name, w in report.items()} == EXPECTED
     settled = {i for w in report.values() for i in w["gaps"]}
     assert set(range(1, 21)) - settled == {7, 14, 16}
+    diagnosed = {i for w in report.values() for i in w["diagnosis_gaps"]}
+    assert diagnosed == set(range(1, len(constructions.DIAGNOSIS_GAPS) + 1))
     for w in report.values():
         assert all(w["values"][p] is not None for p in constructions.PROJECTED)
+    # Every construction has its own projection.
+    projections = {tuple(w["values"][p] for p in constructions.PROJECTED) for w in report.values()}
+    assert len(projections) == len(report)
 
 
-def test_circle_model_directly(constructions):
-    """Euler characteristic by chain counting and the fixed-point property by SAT."""
+def test_labels_are_linear_extensions(constructions):
+    """The order complex of the evaluator assumes labels along a linear extension."""
+    for name, order in constructions.constructions().items():
+        assert constructions.is_linear_extension(order), name
+
+
+def test_stored_bases(constructions):
+    sizes = {name: len(constructions.stored_base(name)) for name in constructions.stored_bases()}
+    assert sizes == {"z3-trial-dimension-one": 33, "z3-sweep-242": 14}
+    for entry in constructions.stored_bases().values():
+        assert entry["provenance"]
+
+
+def test_manifest_recipes_rebuild(constructions, report):
+    import json
+
+    document = json.loads(json.dumps(constructions.manifest(list(report.values()))))
+    assert [c["name"] for c in document["constructions"]] == list(EXPECTED)
+    for entry in document["constructions"]:
+        for recipe in (entry["recipe"], entry["expanded_recipe"]):
+            order = constructions.build(recipe)
+            assert constructions.covers(order) == report[entry["name"]]["covers"]
+        assert entry["diagnosis_gaps"] == EXPECTED[entry["name"]][2]
+
+
+def _euler(constructions, order):
+    """Alternating count of nonempty chains, by their largest element."""
+    below = [set(constructions.bits(row)) for row in order]
+    signed = {}
+    for x in sorted(range(len(order)), key=lambda x: len(below[x])):
+        signed[x] = 1 - sum(signed[y] for y in below[x] - {x})
+    return sum(signed.values())
+
+
+def _has_fixed_point_property(constructions, order):
+    """No order-preserving self-map without a fixed point, by SAT."""
     from pysat.solvers import Solver
 
-    order = constructions.circle_model()
     n = len(order)
     below = [set(constructions.bits(row)) for row in order]
-    # Alternating count of nonempty chains, by their largest element.
-    signed = {}
-    for x in sorted(range(n), key=lambda x: len(below[x])):
-        signed[x] = 1 - sum(signed[y] for y in below[x] - {x})
-    assert sum(signed.values()) == 0
-    # No order-preserving map without a fixed point.
     var = lambda x, y: x * n + y + 1
     with Solver() as sat:
         for x in range(n):
@@ -63,7 +119,49 @@ def test_circle_model_directly(constructions):
             for w in below[x] - {x}:
                 for y in range(n):
                     sat.add_clause([-var(w, y)] + [var(x, z) for z in range(n) if y in below[z]])
-        assert not sat.solve()
+        return not sat.solve()
+
+
+def _minima_below(constructions, order):
+    minimal = {x for x, row in enumerate(order) if row == 1 << x}
+    return [len(minimal & set(constructions.bits(row))) for row in order]
+
+
+def test_suspension(constructions):
+    """S(V) has dim <= 1 and Euler characteristic 2 - chi(V); S(S(C)) keeps the FPP."""
+    circle = constructions.circle_model()
+    once = constructions.suspension(circle)
+    twice = constructions.suspension(once)
+    assert _euler(constructions, once) == 2 - _euler(constructions, circle) == 2
+    assert _euler(constructions, twice) == 0
+    assert max(_minima_below(constructions, once)) <= 2
+    assert max(_minima_below(constructions, twice)) <= 2
+    assert _has_fixed_point_property(constructions, twice)
+
+
+def test_beat_and_maximal_points_keep_the_core(constructions):
+    from finite_poset_search import beat_core, upper_sets
+
+    def core_size(order):
+        return beat_core((1 << len(order)) - 1, order, upper_sets(order)).bit_count()
+
+    circle = constructions.circle_model()
+    for order in (constructions.add_beat_points(circle, 0, copies=3),
+                  constructions.semiregularise(circle),
+                  constructions.add_maximal_points(circle, [4, 5])):
+        assert constructions.is_linear_extension(order)
+        assert core_size(order) == 14
+        assert max(_minima_below(constructions, order)) == max(_minima_below(constructions, circle))
+    regular = constructions.semiregularise(constructions.suspension(circle))
+    assert constructions.evaluate(regular)["semiregular"]
+    assert max(_minima_below(constructions, regular)) <= 2
+
+
+def test_circle_model_directly(constructions):
+    """Euler characteristic by chain counting and the fixed-point property by SAT."""
+    order = constructions.circle_model()
+    assert _euler(constructions, order) == 0
+    assert _has_fixed_point_property(constructions, order)
 
 
 def test_suspension_pieces_are_rigid_and_distinct(constructions):

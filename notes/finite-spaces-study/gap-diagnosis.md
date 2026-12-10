@@ -118,6 +118,99 @@ and six minimal gaps remain: gaps 1, 3, 9, 13, 14 and 16 above. Gap 1 needs a ne
 a semiregular decoration with the fixed-point property, and gaps 13, 14 and 16 are disconnected. Every
 one-point and twin extension of the small near-miss witnesses for gaps 13, 14 and 16 was tried.
 
+## Outcome: every gap witnessed
+
+Three later passes closed the six remaining gaps: a semiregular decoration for gaps 3 and 9, disjoint
+unions for gaps 13, 14 and 16, and a double suspension for gap 1. All the witnesses are now
+constructions in `tools/finite_poset_constructions.py`. Each is given by a recipe, a term built from
+named bases with a few operators:
+
+* adding twin beat points (`add_beat_points`), the move of the decoration probe;
+* adding one new maximal point directly above each of some chosen points (`add_maximal_points`);
+* semiregularisation (`semiregularise`), which adds a maximal point above every non-maximal point;
+* the non-Hausdorff suspension (`suspension`), which adds two incomparable points below everything;
+* disjoint union.
+
+The bases are the circle model, face posets of triangulations of the projective plane and the decorated
+suspension of the constructions note. Two bases are search outputs and are stored with their provenance
+in `tools/data/finite_poset_bases.json`: the 33-point `z3-trial-dimension-one` and the 14-point
+`search-before-fixed-point-sweep#242`, stored as `z3-sweep-242`. Each construction that replaces a
+scratch poset reproduces it, with all 23 evaluated coordinates. Those of the semiregular decorations match
+after the stable relabelling by lower-set size that their search applied; the rest match exactly. Every
+construction is labelled along a linear extension, as the evaluator's order complex requires. `--manifest`
+writes each recipe with its 23 values and the gaps it settles, for a later certification pass.
+
+| # | Smallest witness (points) | How it is built | Other witnesses |
+|---:|---|---|---|
+| 1 | double suspension of the circle model (18) | S(S(C)), C the 14-point circle model | its decorations below |
+| 2 | circle model + beat point (15) | one beat point above point 0 | rigid double suspension (20) |
+| 3 | semiregular circle model (20) | C + maximal points above 6 chosen points | the semiregularisation of S(S(C)) (32) |
+| 4 | circle model + three twins (17) | three twin beat points above point 0 | S(S(C + three twins)) (21) |
+| 5 | semiregular circle model (20) | as gap 3 | projective-plane faces + beat point (32) |
+| 6 | double suspension of the circle model (18) | as gap 1 | `z3-trial-dimension-one` + beat point (34) |
+| 7 | semiregular rigid circle model (21) | the gap 2 witness + maximal points above 6 points | projective-plane faces + 2 beat points (33) |
+| 8 | rigid double suspension (20) | S(S(C + beat point)) + a beat point above point 0 | `z3-trial-dimension-one` + another beat point (34) |
+| 9 | semiregular dimension-one witness (35) | `z3-trial-dimension-one` + maximal points above points 0 and 1 | semiregularisation of S(S(C + three twins)) (35) |
+| 10 | double suspension of the circle model (18) | as gap 1 | decorated suspension + beat point (55) |
+| 11 | semiregular circle model (20) | as gap 3 | projective-plane faces + beat point (32) |
+| 12 | semiregularisation of S(S(C)) (32) | `semiregularise` | decorated suspension + beat point (55) |
+| 13 | two copies of a rigid projective plane (98) | A ⊔ A, A the reverse face poset of the 16-facet rigid triangulation | (A + point) ⊔ (A + point) (100) |
+| 14 | two copies of a rigid projective plane, each with a point (100) | a maximal point above point 6 of each copy | two decorated suspensions, each with a point (110) |
+| 15 | `search-before-fixed-point-sweep#242` + beat point (15) | one beat point above point 3 | — |
+| 16 | two distinct rigid projective planes (104) | A ⊔ A′, from the 16- and 18-facet rigid triangulations | — |
+| 17 | distinct suspensions + beat point (115) | one beat point above point 0 | — |
+
+A gap row names one witness; the coverage count below decides whether every allowed completion of the gap
+is witnessed. For gaps 3 and 9 the search kept the pruned decoration. The full semiregularisations of the
+circle model (24 points) and of `z3-trial-dimension-one` (56 points), and the full one of the gap 4
+witness (27 points), also satisfy the gaps. They were dropped as supersets of the pruned ones; the pruned
+ones lose the argument that the homeomorphism group embeds, and their values are computed directly.
+
+**Observations used.** These are expected, with paper arguments in the scratch notebooks, and none is
+proved in Lean.
+
+* *Semiregularisation.* A finite T₀ space is semiregular exactly when, writing M(x) for the set of
+  maximal points above x, M(x) ⊆ M(p) implies p ≤ x. Add a new maximal point m_x directly above each
+  non-maximal point x. The result is semiregular, since m_x lies in M(p) only when p ≤ x. Each m_x is a
+  beat point, so the core is kept, and with it connectedness, the fixed-point property, the H-space
+  property and the Euler characteristic. The minimal points below each point are unchanged, so covering
+  dimension at most one is kept. Every homeomorphism extends, so a nonabelian homeomorphism group stays
+  nonabelian. Pruning the added points keeps only what is recomputed.
+* *Non-Hausdorff suspension.* S(V) adds two incomparable points below all of V. Every point of V then
+  lies above exactly two minimal points, so S(V) has covering dimension at most one. Its order complex is
+  the suspension of that of V, so χ(S V) = 2 − χ(V). If V is nonempty and has the fixed-point property,
+  so does S(V): an order-preserving self-map either fixes a new point or maps V into V. So S(S(C)) has
+  dimension at most one, the fixed-point property and χ = 2 − (2 − 0) = 0.
+* *Disjoint unions.* A homeomorphism of a disjoint union permutes the components, matching isomorphic
+  ones. So a union of rigid, pairwise nonisomorphic components is rigid, and for X connected and rigid
+  the homeomorphism group of X ⊔ X has order two and its generator fixes no point. Normality,
+  extremal disconnectedness, semiregularity and covering dimension are conditions on principal upper and
+  lower sets, so they hold for the union exactly when they hold for each component. Euler characteristics
+  add. A finite space is an H-space exactly when some component has a one-point core.
+
+**Combined coverage.** Over the 230 complete projections allowed by the sixteen exclusion rules, the
+earlier searches and the first round witness 207. The 23 constructions added since witness 23 more,
+one projection each, so all 230 are witnessed and no minimal gap remains. Closing gap 1 exposed three new minimal
+gaps, the analogues of gaps 2–4 on the new core: dimension at most one, the fixed-point property and
+χ = 0 together with being rigid, semiregular, or having a nonabelian homeomorphism group. Closing those
+exposed two more, rigid and semiregular, and nonabelian and semiregular, each with the same three
+literals. The same operators applied to S(S(C)) settle all five:
+
+* S(S(C + three twins)), 21 points, nonabelian;
+* S(S(C + beat point)) with one more beat point, 20 points, rigid;
+* the semiregularisation of S(S(C)), 32 points;
+* the semiregularisation of S(S(C + three twins)), 35 points, nonabelian;
+* the rigid double suspension with maximal points above ten chosen points, 30 points, rigid and
+  semiregular.
+
+The independent checker recomputed all 23 coordinates of all 31 constructions and agrees with the
+evaluator on every one, including the fixed-point property by SAT. `tools/finite_poset_gap_diagnosis.py`,
+given the constructions report as an extra `--known` input, also finds 230 witnessed and no gap.
+
+**Status.** These are computed witnesses; none has a Lean certificate yet. What remains open is
+certification. Each witness needs its 23 values proved, or at least the literals of the gaps it settles.
+The fixed-point property of the circle-model family and of S(S(C)) is the expensive part.
+
 ## Bounds and near misses
 
 The exhaustive catalogue (`search-9.json`) covers every poset with at most nine points. So none of the 17
@@ -142,12 +235,13 @@ None of them settles any longer gap.
 
 | Candidate | Allowed projections excluded | Witnessed projections satisfying FPP and χ = 0 | Status |
 |---|---:|---:|---|
-| A. FPP and χ = 0 imply dim > 1 | 6 | 1 (circle model) | open conjecture |
-| B. FPP and χ = 0 imply not semiregular | 6 | 1 (circle model) | open conjecture; no decoration by 1–3 twins |
+| A. FPP and χ = 0 imply dim > 1 | 6 | 1 (circle model) | **refuted** by the 18-point double suspension S(S(C)) |
+| B. FPP and χ = 0 imply not semiregular | 6 | 1 (circle model) | **refuted** by the 20-point semiregular circle model |
 | C. FPP and χ = 0 imply not rigid | 4 | 1 | **refuted** by the 15-point decoration |
 | D. FPP and χ = 0 imply an abelian homeomorphism group | 4 | 1 | **refuted** by the 17-point decoration |
 
-Both refutations are computed and await Lean certificates. In the other directions the data are less
+All four refutations are computed and await Lean certificates. The rest of this section records the
+evidence as it stood before the refutations of A and B. In the other directions the data are less
 thin. For candidate A, 30 witnessed projections satisfy dim ≤ 1 and χ = 0 and none has the fixed-point
 property. Thirty-two satisfy dim ≤ 1 and the fixed-point property and none has χ = 0.
 
@@ -159,19 +253,10 @@ Euler characteristic zero. The search for a counterexample can be restricted to 
 
 ## Suggested next moves
 
-1. **Close the decoration gaps by search over beat-point decorations.** The search should add several
-   non-twin beat points; the probe tries only one point or one twin set. The remaining targets are gap 3
-   (semiregular, from the circle model) and gap 9 (from the 33-point dimension-one witness and the
-   decorated suspension). Both need semiregularity, which beat points rarely create: it was gained in 175
-   of the 120,450 pairs of the beat-point check. This is cheap with the existing evaluator. The Z3
-   tool's `beat-filter` seed placement already encodes a seed kept as a deformation retract.
-2. **For gaps 13, 14 and 16, search over disjoint unions** of witnessed pieces. These gaps are disconnected, and
-   their sensitive literals concern the action of homeomorphisms across components, which depends on the
-   pieces chosen. The probe found no decoration of the near-miss witnesses by one point or one twin set.
-3. **Search for counterexamples to candidates A and B among cores.** Gap 1 needs a connected core with
-   covering dimension at most one, the fixed-point property and Euler characteristic zero. By the Lean
-   dimension rules its fundamental group is free. A proof attempt for A is the alternative.
-   Candidate B may still yield to step 1.
+The suggestions of the first diagnosis (multi-point decoration search, disjoint-union search, a search
+for counterexamples to candidates A and B) have all been carried out; see the outcome section. What
+is left is certification: a Lean pass that takes each recipe of the `--manifest` output and proves the
+literals of the gaps it settles, starting from the paper observations above.
 
 ## Reproduce
 
@@ -188,6 +273,15 @@ uv run tools/finite_poset_gap_diagnosis.py --frontier $W/frontier-lean-exclusion
 uv run tools/finite_poset_gap_diagnosis.py --frontier $W/frontier-lean-exclusions-symmetry-claude.json \
   --catalogue $W/search-9.json --known $KNOWN --probe-decorations 1500 --beat-check 8 \
   --format json -o $W/gap-diagnosis-probe.json
+```
+
+The combined coverage of the outcome section, with the manifest (about two seconds):
+
+```sh
+uv run tools/finite_poset_constructions.py --frontier $W/frontier-lean-exclusions-symmetry-claude.json \
+  --known $KNOWN -o $W/promote-coverage.json --manifest $W/witness-manifest.json
+uv run tools/finite_poset_gap_diagnosis.py --frontier $W/frontier-lean-exclusions-symmetry-claude.json \
+  --catalogue $W/search-9.json --known $KNOWN $W/promote-coverage.json
 ```
 
 The frontier report is the 16-rule frontier of the [exclusion audit](exclusion-audit.md). Its candidate
