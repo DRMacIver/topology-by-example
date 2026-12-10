@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4939
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4939.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/287
+notes: 'No, as formalized (no separation axioms): there is a countably compact T1 space whose square is
+  not countably metacompact. Adjoin to Novák''s countably compact space an uncountable cofinite part so
+  that every nonempty open set has cofinite trace on it; the square contains Novák''s square, which is
+  not countably compact, as a closed subspace, while countable metacompactness together with the cofinite
+  traces on the added diagonal would force countable compactness. The example is T1 but not Hausdorff;
+  the Hausdorff version of the question is not settled here. No published source recording this answer
+  was found; it may well be known. The proof was written by an AI model (OpenAI''s Codex, GPT-6.2 Astra)
+  and checked by Claude agents and by Lean. Not checked by a human. Not claimed as new.'

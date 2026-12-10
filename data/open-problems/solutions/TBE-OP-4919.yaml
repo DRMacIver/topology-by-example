@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4919
+resolution: disproved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4919.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/287
+notes: 'No: there is a noncompact, locally compact Polish space with the fixed-point property. It is a
+  sequence of closed topologist''s sine curves joined end to end inside their countable power, with the
+  graph endpoint used as the left endpoint exactly at the square indices; the fixed-point property of
+  each curve forces a fixed-point-free self-map to shift the joints forward by an eventually constant
+  amount, which the growing gaps between squares rule out. No published source recording this example
+  was found; examples of noncompact spaces with the fixed-point property are known in the literature,
+  and this one may well be known. The proof was written by an AI model (OpenAI''s Codex, GPT-6.2 Astra)
+  and checked by Claude agents and by Lean. Not checked by a human. Not claimed as new.'

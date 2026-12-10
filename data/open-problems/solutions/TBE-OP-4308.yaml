@@ -1,0 +1,21 @@
+problem_id: TBE-OP-4308
+resolution: proved
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof written by OpenAI Codex (GPT-6.2
+  Astra)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4308.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/287
+notes: 'Yes, for Problem 6.6 of A. V. Arhangel''skii and J. van Mill, Topological homogeneity, in Recent
+  Progress in General Topology III (2014), as printed there (the authors'' copy of the chapter was read):
+  the space is homogeneous at the points of A(tau) in the authors'' sense, i.e. any two of them are exchanged
+  by a homeomorphism of X, with no condition on the rest of A(tau). Take X = A(D)^Z with D discrete of
+  size 2^c, and embed A(D) by putting infinity at the negative indices, the given point at index 0 and
+  a fixed point c of D at the positive indices; the shift moves the image of infinity to the image of
+  c, and transpositions of D at index 0 move it to every other point. X is a countable power of a Corson
+  compactum, so it is Corson compact and countably tight. For the question as printed the answer is elementary.
+  No published source recording this answer was found; the argument may well be known. The proof was written
+  by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. Not checked
+  by a human. Not claimed as new.'
