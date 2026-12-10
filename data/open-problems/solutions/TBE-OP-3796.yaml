@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3796.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/309
 notes: 'The question is from Arhangel''skii''s survey as collected in Pearl''s ''Problems from Topology
   Proceedings'' (2003), From §3.3, p. 127, which was read: is the cellularity of every reduced extremally
   disconnected compact space countable? Here the algebraic weight n(X) is the least size of a family of
