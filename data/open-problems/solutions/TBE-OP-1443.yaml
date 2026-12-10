@@ -1,0 +1,36 @@
+problem_id: TBE-OP-1443
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1443.disproved
+notes: 'No: C_k(Q), the space of continuous real functions on the rationals with the compact-open topology,
+  is not stratifiable. This is the case X = Q of the theorem of P. J. Nyikos, Non-stratifiability of C_k(X)
+  for a class of separable metrizable X, Topology Appl. 154 (2007) 1489-1492 (C_k(X) is not stratifiable
+  for every non-scattered zero-dimensional separable metrizable X whose compact subsets are all countable),
+  which states the question as a problem of Gruenhage and gives a direct construction for Q. The author''s
+  preprint of that paper was read in full; the published version was not. Nyikos''s proof rests on Lemma
+  29 of P. M. Gartside and E. A. Reznichenko, Near metric properties of function spaces, Fund. Math. 164
+  (2000) 97-114 (for zero-dimensional separable metrizable X, C_k(X) is stratifiable iff there are compact
+  sets k(U) inside each nonempty clopen U and compact sets E(K) for each nonempty compact K with k(U)
+  meeting E(K) whenever U meets K); Lemma 29 with its proof, Section 5 (pairbases, Lemma 23, Theorem 24)
+  and the characterizations of stratifiability in Section 2 were read in the published version. The note
+  of B. Tsaban and L. Zdomskyy, A note on the method of Nyikos of detecting spaces X with non-stratifiable
+  C_k(X) (preprint dated January 2008), which restates Lemma 29 and Nyikos''s reduction, was also read.
+  G. Gruenhage''s survey Metrizable spaces and generalizations (Recent Progress in General Topology II,
+  2002), where the catalogue locates the question, was not read. Departures from the published arguments:
+  (1) only a weaker form of the forward direction of Lemma 29 is proved, directly from the definition
+  of a stratification rather than through cushioned pairbases: the compact set assigned to a clopen set
+  carries an extra index n in N chosen per compact set K, and this index is absorbed by a pigeonhole step;
+  (2) Nyikos''s large collections (countable compact sets of unbounded Cantor-Bendixson height) are replaced
+  by families that are not thin, a family being thin when one countable ordinal kills all its members
+  under Mathlib''s iterated derived sets; (3) the existence of compact subsets of Q of every countable
+  height, and the thinness of families of subsets of a countable compact set, are proved here (by induction
+  and by a Baire-category argument); (4) in the direct construction for Q each clopen set B_n is taken
+  to be the rationals near an irrational point in the real closure of the union of the current family,
+  minus the neighbourhoods of the rationals chosen so far, which are balls of irrational radius; such
+  a point exists because otherwise the family would consist of subsets of a countable compact set; all
+  sets are kept inside the unit ball of Q. Nyikos''s general Theorem 1 is not formalized. Not checked
+  by a human. Not claimed as new.'
