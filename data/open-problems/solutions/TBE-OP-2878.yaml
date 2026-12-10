@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2878.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/283
 notes: 'Yes, in ZFC: every nondiscrete countable Hausdorff topological group with no elements of order
   2 is resolvable. Y. Zelenyuk, "Regular homeomorphisms of finite order on countable spaces", Canad. J.
   Math. 61 (2009) 708–720 (read directly, except the proof of Theorem 1.4), Corollary 3.4: every countable

@@ -7,6 +7,7 @@ agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator); proof route proposed by OpenAI Codex (GPT-6.2
   Astra)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2873.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/283
 notes: 'Yes: there is a sequence of integers u whose characterized subgroup t_u(T) = {z : z^(u_n) → 1}
   of the circle is not G_δσ, answering Question 4.2(a) of D. Dikranjan and D. Impieri, "Questions on the
   Borel complexity of characterized subgroups", arXiv:1309.6228 (read directly), a question they attribute
