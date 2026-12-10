@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5112
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5112.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
+notes: 'Witness: the countable direct sum of real lines. It is a topological group, not metrizable (TBE-OP-5708),
+  and strongly locally homogeneous and not discrete, so its homeomorphism group is not abelian by a library
+  theorem. Not checked by a human. Not claimed as new.'

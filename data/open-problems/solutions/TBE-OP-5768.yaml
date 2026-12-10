@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5768
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5768.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
+notes: The three-sphere is completely metrizable and strongly locally homogeneous (a library fact), and
+  a completely metrizable strongly locally homogeneous space is countable dense homogeneous, here derived
+  from the library's local-bump criterion. Not checked by a human. Not claimed as new.

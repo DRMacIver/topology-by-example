@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5533
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5533.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
+notes: Swapping two coordinates does not commute with applying a transposition of two reals in one coordinate;
+  both are homeomorphisms of the countable power of the discrete reals. Not checked by a human. Not claimed
+  as new.

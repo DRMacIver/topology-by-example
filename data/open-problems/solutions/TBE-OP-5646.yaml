@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5646
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5646.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
+notes: For c > 0 the map that is the identity on (-inf, 2] and x -> 2 + c(x - 2) beyond fixes K pointwise
+  and is a homeomorphism of the K-topology; distinct c give distinct maps. Not checked by a human. Not
+  claimed as new.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5714
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5714.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
+notes: R^N is a locally convex Hausdorff topological vector space, so it has a separating dual and a continuous
+  linear automorphism (a shear) sends any nonzero vector to any other; with translations this gives strong
+  2-homogeneity. Not checked by a human. Not claimed as new.

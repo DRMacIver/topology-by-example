@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5072
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5072.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
+notes: 'Witness: the modified Fort space on R: T1, not Hausdorff, non-abelian homeomorphism group (TBE-OP-5666),
+  not bihomogeneous since a homogeneous scattered space is discrete (library theorems). Not checked by
+  a human. Not claimed as new.'

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5696
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5696.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
+notes: The isolated point is the only point whose singleton is both open and closed (no singleton of the
+  Sierpinski space is clopen), so every homeomorphism fixes it. Not checked by a human. Not claimed as
+  new.

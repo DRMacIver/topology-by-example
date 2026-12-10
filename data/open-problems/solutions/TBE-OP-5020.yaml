@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5020
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5020.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
+notes: 'Witness: the either-or space: T0, non-abelian homeomorphism group (TBE-OP-5597), countable dense
+  homogeneous as a sum of a non-separable space and a finite discrete space, and without open orbits,
+  hence not strongly locally homogeneous. Not checked by a human. Not claimed as new.'

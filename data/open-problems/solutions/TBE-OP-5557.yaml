@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5557
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5557.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
+notes: The closed long ray is order-homeomorphic to a linear order with a least element; the least element
+  is not a cut point but interior points are, so no homeomorphism interchanges them. Not checked by a
+  human. Not claimed as new.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5393
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5393.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
+notes: 'Witness: two disjoint copies of the dyadic solenoid. It is bihomogeneous and disconnected; countable
+  dense homogeneity of Y x Bool for connected Y would pass to Y, and the solenoid is not countable dense
+  homogeneous. Not checked by a human. Not claimed as new.'

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5721
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5721.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
+notes: 'Same argument as TBE-OP-5715 for an arbitrary index set: tent-function bump maps on finitely many
+  coordinates, with the remaining coordinates moved by the same bump, give homeomorphisms supported in
+  a basic cylinder moving any of its points to any other. Not checked by a human. Not claimed as new.'

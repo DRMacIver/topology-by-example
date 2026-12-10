@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5551
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5551.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
+notes: S^1 x RP^3 is a compact, finite-dimensional, homogeneous CW-complex, hence strongly locally homogeneous
+  by a library theorem, and a completely metrizable strongly locally homogeneous space is countable dense
+  homogeneous. Not checked by a human. Not claimed as new.

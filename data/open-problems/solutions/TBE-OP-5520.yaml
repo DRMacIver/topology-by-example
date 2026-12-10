@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5520
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5520.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
+notes: For each set S of natural numbers, exchanging 2k+1 and 2k+2 for k in S moves no point by more than
+  1, so preserves density and is a homeomorphism; distinct S give distinct homeomorphisms. Not checked
+  by a human. Not claimed as new.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5749
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5749.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
+notes: In a uniquely homogeneous bihomogeneous space every homeomorphism is an involution, so the homeomorphism
+  group is abelian; the library shows the sharp layered space has a non-abelian homeomorphism group. Not
+  checked by a human. Not claimed as new.
