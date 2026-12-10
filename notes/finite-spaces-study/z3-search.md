@@ -147,6 +147,55 @@ and no worker errors. The witnesses realize 11 previously missing
 complete projections of the 23 properties and cover 20 of the 40
 minimal gaps. These are computational results pending Lean certificates.
 
+## Timing and solver strategy
+
+The worker now counts encoding against the per-size budget and records
+time spent building constraints, checking satisfiability, and checking
+and refining models. The batch still enforces the outer hard deadline.
+In a replay of 19 selected timeouts with Z3 4.16.0, 10 of the original
+SMT runs spent most of their budget on the first solver check and returned
+no model. Two runs with a positive fixed-point requirement instead spent
+most of their time checking and excluding models. Profiling found repeated
+searches for a fixed-point-free monotone map among those checks.
+
+The two bit-vector backends encode point images and beat-point deletion
+ranks with bounded indices. They evaluate the Euler recurrence modulo
+`2^n`, which suffices because the absolute value of the signed chain
+count is smaller than `2^n`. The `bitvector` backend uses Z3's
+`QF_BV` strategy. The `bitblast` backend expands distinctness, solves
+equations, and bit-blasts into SAT. The default `smt` strategy is still
+available for targets on which it finds a witness sooner.
+
+| Encoding and strategy | Witnesses in the 19 trials | Sizes exhausted |
+|---|---:|---:|
+| Integer and function encoding, general SMT | 3 | 1 |
+| Finite bit-vector encoding, general SMT | 6 | 0 |
+| Finite bit-vector encoding, Z3's QF_BV strategy | 6 | 0 |
+| Finite bit-vector encoding, explicit SAT tactic | 10 | 1 |
+
+The four-second trials used the same point counts, targets, known
+witnesses, and cap of 150 models. The solver strategies also changed
+which models reached the evaluator. Only the original general SMT run
+reached a 12-point witness for an H-space of Euler characteristic zero
+with an abelian homeomorphism group and a fixed-point-free homeomorphism.
+
+The batch runner accepts the same `--solver bitvector` and
+`--solver bitblast` options as the individual worker. In a separate
+sweep of the 20 gaps left after the initial run, `bitvector` at 10, 12,
+and 14 points with four seconds per attempt found five more witnesses in
+50 trials. These covered five gaps and realized four new complete
+projections. All workers returned a diagnostic report, including for
+attempts that ran out of solver or model-checking time.
+
+The `bitblast` sweep on the remaining 15 gaps used the same sizes and
+budgets and found two more witnesses in 42 trials. Across both sweeps
+and the diagnostic runs, the new witnesses cover seven of the 20 gaps
+left by the initial batch and add seven complete projections. The
+updated 23-property frontier has 184 witnessed projections out of 231
+allowed by the current theory, with 30 minimal unresolved assignments.
+The consolidated report is
+`work/finite-poset-study/projected-z3-coverage-after-tactics.json`.
+
 ---
 
 This note was written by Codex (OpenAI's AI model) working under the direction

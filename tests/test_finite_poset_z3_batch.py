@@ -21,24 +21,26 @@ def settings(**overrides):
     }
 
 
-def test_batch_searches_multiple_sizes_and_resumes(batch, tmp_path):
+@pytest.mark.parametrize("backend", ({}, {"solver": "bitblast"}))
+def test_batch_searches_multiple_sizes_and_resumes(batch, tmp_path, backend):
     gaps = tmp_path / "gaps.json"
     gaps.write_text(json.dumps({"minimal_unwitnessed_assignments": [
         ["connected", "euler-characteristic-zero"], ["empty"],
     ]}))
     out = tmp_path / "progress.json"
     targets = batch.load_targets(gaps)
-    report = batch.run_batch(targets, settings(), out, jobs=2)
+    report = batch.run_batch(targets, settings(**backend), out, jobs=2)
     first, second = report["targets"]
     assert [(a["n"], a["status"]) for a in first["attempts"]] == [(3, "exhausted"), (4, "witnessed")]
     assert first["attempts"][1]["witnesses"][0]["values"]["euler-characteristic-zero"]
+    assert first["attempts"][1]["solver_checks"] >= 1
     assert [(a["n"], a["status"]) for a in second["attempts"]] == [
         (3, "exhausted"), (4, "exhausted"), (5, "exhausted"),
     ]
     assert json.loads(out.read_text()) == report
-    assert batch.run_batch(targets, settings(), out, resume=True) == report
+    assert batch.run_batch(targets, settings(**backend), out, resume=True) == report
     with pytest.raises(ValueError, match="different targets or settings"):
-        batch.run_batch(targets, settings(timeout_seconds=3), out, resume=True)
+        batch.run_batch(targets, settings(timeout_seconds=3, **backend), out, resume=True)
 
 
 def test_hard_timeout_kills_worker(batch, tmp_path):

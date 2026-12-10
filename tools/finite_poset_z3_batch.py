@@ -17,7 +17,7 @@ import sys
 from tempfile import NamedTemporaryFile
 from time import monotonic
 
-from finite_poset_z3 import parse_assignment
+from finite_poset_z3 import SOLVERS, parse_assignment
 
 
 SEARCH = Path(__file__).with_name("finite_poset_z3.py")
@@ -59,6 +59,8 @@ def attempt(literals: list[str], size: int, settings: dict, *, script: Path = SE
         command.extend(("--height", str(settings["height"])))
     if settings["known"] is not None:
         command.extend(("--known", settings["known"]["path"]))
+    if "solver" in settings:
+        command.extend(("--solver", settings["solver"]))
 
     start = monotonic()
     result = {"n": size}
@@ -137,6 +139,7 @@ def main() -> None:
     parser.add_argument("--model-limit", type=int, default=100, help="Z3 model limit per trial")
     parser.add_argument("--height", type=int, help="upper bound on the number of points in a chain")
     parser.add_argument("--random-seed", type=int, default=0)
+    parser.add_argument("--solver", choices=SOLVERS, default="smt", help="Z3 strategy used by each worker")
     parser.add_argument("--jobs", type=int, default=1, help="maximum simultaneous search processes")
     parser.add_argument("--known", type=Path, help="exclude profiles in this witness report")
     parser.add_argument("--all-sizes", action="store_true", help="continue after finding a witness")
@@ -160,6 +163,8 @@ def main() -> None:
             "model_limit": args.model_limit, "height": args.height, "random_seed": args.random_seed,
             "known": known, "all_sizes": args.all_sizes,
         }
+        if args.solver != "smt":
+            settings["solver"] = args.solver
         report = run_batch(load_targets(args.gaps), settings, args.output, jobs=args.jobs, resume=args.resume)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.error(str(error))

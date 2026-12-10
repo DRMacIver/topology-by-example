@@ -25,16 +25,25 @@ MAP_PROPERTIES = frozenset({
     "rigid", "abelian-homeomorphism-group", "homeomorphism-fixed-point-property",
     "fixed-point-property",
 })
+SOLVERS = ("smt", "bitvector", "bitblast")
 
 
 class PosetEncoding:
     """Strict order variables indexed by pairs in a chosen linear extension."""
 
-    def __init__(self, size: int, random_seed: int = 0):
+    def __init__(self, size: int, random_seed: int = 0, *, solver: str = "smt"):
         self.points = range(size)
         self.pairs = tuple(combinations(self.points, 2))
         self.less = {(i, j): z3.Bool(f"lt_{i}_{j}") for i, j in self.pairs}
-        self.solver = z3.Solver()
+        self.bitvectors = solver != "smt"
+        if solver == "bitblast":
+            # Lower Distinct before translating bit-vectors to SAT.
+            self.solver = z3.Then(z3.With("simplify", blast_distinct=True), "solve-eqs",
+                                  "bit-blast", "sat").solver()
+        elif solver == "bitvector":
+            self.solver = z3.SolverFor("QF_BV")
+        else:
+            self.solver = z3.Solver()
         self.solver.set(random_seed=random_seed)
         self.solver.add(*(z3.Implies(z3.And(self.less[i, j], self.less[j, k]), self.less[i, k])
                           for i, j, k in combinations(self.points, 3)))
@@ -86,10 +95,34 @@ class PosetEncoding:
     def euler_zero(self) -> z3.BoolRef:
         # Nonempty chains ending at i contribute 1 minus the contributions
         # of chains ending strictly below i.
-        weights = [z3.Int(f"euler_{i}") for i in self.points]
+        if not self.points:
+            return z3.BoolVal(True)
+        # There are fewer than 2^n nonempty chains. The signed sum
+        # therefore vanishes exactly when it vanishes modulo 2^n.
+        weights = [z3.BitVec(f"euler_{i}", len(self.points)) if self.bitvectors
+                   else z3.Int(f"euler_{i}") for i in self.points]
         self.solver.add(*(weights[i] == 1 - z3.Sum(*(z3.If(self.less[j, i], weights[j], 0)
                                                     for j in range(i))) for i in self.points))
-        return z3.Sum(*weights) == 0 if weights else z3.BoolVal(True)
+        return z3.Sum(*weights) == 0
+
+    def bounded_values(self, name: str, bound: int) -> list[z3.ArithRef | z3.BitVecRef]:
+        """One rank or point index per point, ranging from zero through bound minus one."""
+        if not self.points:
+            return []
+        if self.bitvectors:
+            width = max(1, (bound - 1).bit_length())
+            values = [z3.BitVec(f"{name}_{i}", width) for i in self.points]
+            if bound:
+                self.solver.add(*(z3.ULE(v, bound - 1) for v in values))
+            else:
+                self.solver.add(z3.BoolVal(False))
+        else:
+            values = [z3.Int(f"{name}_{i}") for i in self.points]
+            self.solver.add(*(z3.And(0 <= v, v < bound) for v in values))
+        return values
+
+    def rank_less(self, a: z3.ArithRef | z3.BitVecRef, b: z3.ArithRef | z3.BitVecRef) -> z3.BoolRef:
+        return z3.ULT(a, b) if self.bitvectors else a < b
 
     def biconnected(self) -> z3.BoolRef:
         # Two disjoint comparability edges can be grown into a connected partition.
@@ -121,10 +154,9 @@ class PosetEncoding:
         return z3.Or(*greatest_lower, *least_upper)
 
     def h_space_certificate(self, expected: bool) -> z3.BoolRef:
-        step = [z3.Int(f"core_step_{i}") for i in self.points]
+        step = self.bounded_values("core_step", len(self.points))
         if step:
             self.solver.add(z3.Distinct(*step))
-        self.solver.add(*(z3.And(0 <= t, t < len(self.points)) for t in step))
         if not expected:
             # Reduce the whole space to a beat-free core. Every component of
             # the core must have more than one point.
@@ -133,7 +165,7 @@ class PosetEncoding:
                 kept[i],
                 z3.And(z3.Not(self.is_beat(i, kept)), z3.Or(*(
                     z3.And(kept[j], self.comparable(i, j)) for j in self.points if j != i))),
-                self.is_beat(i, [z3.Or(kept[j], step[j] > step[i]) for j in self.points]),
+                self.is_beat(i, [z3.Or(kept[j], self.rank_less(step[i], step[j])) for j in self.points]),
             ) for i in self.points))
 
         # Reduce one component to a singleton. Closure under comparability
@@ -144,7 +176,8 @@ class PosetEncoding:
         return z3.And(
             z3.Or(*(z3.And(active[i], step[i] == len(self.points) - 1) for i in self.points)),
             *(z3.Implies(z3.And(active[i], step[i] != len(self.points) - 1),
-                         self.is_beat(i, [z3.And(active[j], step[j] > step[i]) for j in self.points]))
+                         self.is_beat(i, [z3.And(active[j], self.rank_less(step[i], step[j]))
+                                          for j in self.points]))
               for i in self.points),
         )
 
@@ -156,6 +189,8 @@ class PosetEncoding:
 
     def map_obstruction(self, prop: str) -> z3.BoolRef:
         """An existential obstruction to the requested property."""
+        if self.bitvectors:
+            return self.bitvector_map_obstruction(prop)
         le = self.indexed_order
 
         def make_map(index: int, bijective: bool) -> z3.FuncDeclRef:
@@ -180,6 +215,39 @@ class PosetEncoding:
             return z3.Or(*(f(g(i)) != g(f(i)) for i in self.points))
         return z3.And(*(f(i) != i for i in self.points))
 
+    def bitvector_map_obstruction(self, prop: str) -> z3.BoolRef:
+        size = len(self.points)
+        if size <= 1:
+            return z3.BoolVal(size == 0 and prop in {
+                "fixed-point-property", "homeomorphism-fixed-point-property",
+            })
+        # Bit j of row i records whether i ≤ j.
+        one, zero = z3.BitVecVal(1, 1), z3.BitVecVal(0, 1)
+        rows = [
+            z3.Concat(*(z3.If(self.le(i, j), one, zero) for j in reversed(self.points)))
+            for i in self.points
+        ]
+
+        def make_map(index: int) -> list[z3.BitVecRef]:
+            image = self.bounded_values(f"map_{prop}_{index}", size)
+            if prop != "fixed-point-property":
+                # A monotone bijection of a finite poset is an automorphism.
+                self.solver.add(z3.Distinct(*image))
+            image_rows = [select_bounded(rows, point) for point in image]
+            offsets = [z3.ZeroExt(size - point.size(), point) for point in image]
+            self.solver.add(*(z3.Implies(self.less[i, j],
+                                        z3.Extract(0, 0, z3.LShR(image_rows[i], offsets[j])) == 1)
+                              for i, j in self.pairs))
+            return image
+
+        f = make_map(0)
+        if prop == "rigid":
+            return z3.Or(*(f[i] != i for i in self.points))
+        if prop == "abelian-homeomorphism-group":
+            g = make_map(1)
+            return z3.Or(*(select_bounded(f, g[i]) != select_bounded(g, f[i]) for i in self.points))
+        return z3.And(*(f[i] != i for i in self.points))
+
     def exclude_obstruction(self, prop: str, maps: tuple[Order, ...]) -> None:
         """Rule out every order on which these concrete maps obstruct the property."""
         if prop == "fixed-point-property":
@@ -192,9 +260,9 @@ class PosetEncoding:
         self.solver.add(z3.Not(z3.And(*allowed)))
 
     def bound_height(self, height: int) -> None:
-        levels = [z3.Int(f"level_{i}") for i in self.points]
-        self.solver.add(*(z3.And(0 <= i, i < height) for i in levels))
-        self.solver.add(*(z3.Implies(self.less[i, j], levels[i] < levels[j]) for i, j in self.pairs))
+        levels = self.bounded_values("level", height)
+        self.solver.add(*(z3.Implies(self.less[i, j], self.rank_less(levels[i], levels[j]))
+                          for i, j in self.pairs))
 
     def extend(self, seed: Order, placement: str) -> None:
         # Every order with the seed as an ideal or filter has a linear extension
@@ -224,6 +292,15 @@ class PosetEncoding:
 
 def at_most(expressions: list[z3.BoolRef], bound: int) -> z3.BoolRef:
     return z3.AtMost(*expressions, bound) if len(expressions) > bound else z3.BoolVal(True)
+
+
+def select_bounded(values: list[z3.BitVecRef], index: z3.BitVecRef, start: int = 0) -> z3.BitVecRef:
+    """Look up a bounded index in a fixed vector of expressions."""
+    if len(values) == 1:
+        return values[0]
+    middle = len(values) // 2
+    return z3.If(z3.ULT(index, start + middle), select_bounded(values[:middle], index, start),
+                 select_bounded(values[middle:], index, start + middle))
 
 
 ENCODINGS: dict[str, Callable[[PosetEncoding], z3.BoolRef]] = {
@@ -302,7 +379,7 @@ def search(*, required: dict[str, bool], sizes: range, known: set[tuple],
            seed: Order = (), placement: str = "ideal", height: int | None = None,
            min_relations: int = 0,
            model_limit: int = 100, timeout_ms: int = 10_000, solutions: int = 1,
-           random_seed: int = 0) -> dict:
+           random_seed: int = 0, solver: str = "smt") -> dict:
     encoded = {p: v for p, v in required.items()
                if p in ENCODINGS or p == "h-space" or (p in MAP_PROPERTIES and not v)}
     refined = {p: v for p, v in required.items() if p in MAP_PROPERTIES and v}
@@ -310,7 +387,9 @@ def search(*, required: dict[str, bool], sizes: range, known: set[tuple],
     witnesses, partial_witnesses, runs = [], [], []
     seen_profiles = set(known)
     for n in sizes:
-        encoding = PosetEncoding(n, random_seed)
+        start = monotonic()
+        deadline = start + timeout_ms / 1000
+        encoding = PosetEncoding(n, random_seed, solver=solver)
         encoding.extend(seed, placement)
         if height is not None:
             encoding.bound_height(height)
@@ -326,27 +405,32 @@ def search(*, required: dict[str, bool], sizes: range, known: set[tuple],
                 encoding.solver.add(ENCODINGS[prop](encoding) == expected)
         if "fixed-point-property" in refined:
             encoding.solver.add(z3.And(z3.BoolVal(n > 0), encoding.connected))
-        deadline = monotonic() + timeout_ms / 1000
+        encoding_seconds = monotonic() - start
 
         def check_budget() -> None:
             if monotonic() >= deadline:
                 raise TimeoutError
 
-        models = unknown = failed = learned = 0
+        models = unknown = failed = learned = checks = 0
+        solve_seconds = postcheck_seconds = 0.0
         status = "model-limit"
         for _ in range(model_limit):
             remaining = int((deadline - monotonic()) * 1000)
             if remaining <= 0:
-                status = "timeout"
+                status = "timeout" if checks else "encoding-timeout"
                 break
             encoding.solver.set(timeout=remaining)
+            before_check = monotonic()
             verdict = encoding.solver.check()
+            solve_seconds += monotonic() - before_check
+            checks += 1
             if verdict == z3.unsat:
                 status = "exhausted"
                 break
             if verdict == z3.unknown:
                 status = encoding.solver.reason_unknown()
                 break
+            before_postcheck = monotonic()
             models += 1
             order = encoding.decode(encoding.solver.model())
             encoding.block(order)
@@ -368,6 +452,8 @@ def search(*, required: dict[str, bool], sizes: range, known: set[tuple],
             except TimeoutError:
                 status = "evaluation-timeout"
                 break
+            finally:
+                postcheck_seconds += monotonic() - before_postcheck
             if any(values[p] is not v for p, v in (encoded | refined).items()):
                 raise RuntimeError(f"Z3 encoding disagrees with evaluator on {covers(order)}")
             if any(values[p] is not None and values[p] is not v for p, v in filtered.items()):
@@ -390,6 +476,10 @@ def search(*, required: dict[str, bool], sizes: range, known: set[tuple],
                 status = "solution-limit"
                 break
         runs.append({"n": n, "status": status, "models": models,
+                     "solver_checks": checks,
+                     "encoding_seconds": round(encoding_seconds, 6),
+                     "solve_seconds": round(solve_seconds, 6),
+                     "postcheck_seconds": round(postcheck_seconds, 6),
                      "order_variables": len(encoding.pairs),
                      "learned_map_exclusions": learned,
                      "rejected_by_evaluator": failed, "incomplete_profiles": unknown})
@@ -402,7 +492,7 @@ def search(*, required: dict[str, bool], sizes: range, known: set[tuple],
                     "min_relations": min_relations,
                     "seed_points": len(seed), "seed_placement": placement,
                     "model_limit": model_limit, "timeout_ms": timeout_ms,
-                    "solutions": solutions, "random_seed": random_seed},
+                    "solutions": solutions, "random_seed": random_seed, "solver": solver},
         "runs": runs, "witnesses": witnesses, "partial_witnesses": partial_witnesses,
     }
 
@@ -429,6 +519,8 @@ def main() -> None:
     parser.add_argument("--model-limit", type=int, default=100, help="Z3 model limit per point count")
     parser.add_argument("--solutions", type=int, default=1, help="maximum distinct complete profiles")
     parser.add_argument("--random-seed", type=int, default=0)
+    parser.add_argument("--solver", choices=SOLVERS, default="smt",
+                        help="general SMT, Z3's QF_BV strategy, or explicit bit-blasting to SAT")
     parser.add_argument("--list-properties", action="store_true")
     parser.add_argument("-o", "--output", type=Path)
     args = parser.parse_args()
@@ -480,7 +572,7 @@ def main() -> None:
                         seed=seed, placement=args.seed_placement, height=args.height,
                         min_relations=args.min_relations,
                         model_limit=args.model_limit, timeout_ms=args.timeout_ms,
-                        solutions=args.solutions, random_seed=args.random_seed)
+                        solutions=args.solutions, random_seed=args.random_seed, solver=args.solver)
         if args.seed_name:
             result["options"]["seed_name"] = args.seed_name
         if args.seed_order:

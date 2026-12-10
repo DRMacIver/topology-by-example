@@ -13,11 +13,12 @@ def search(monkeypatch):
     return importlib.import_module("finite_poset_z3")
 
 
-def test_all_encodings_agree_on_small_posets(search):
+@pytest.mark.parametrize("solver", ("smt", "bitvector", "bitblast"))
+def test_all_encodings_agree_on_small_posets(search, solver):
     from finite_poset_search import evaluate, posets_by_size
 
     for n, layer in enumerate(posets_by_size(4)):
-        encoding = search.PosetEncoding(n)
+        encoding = search.PosetEncoding(n, solver=solver)
         formulas = {p: f(encoding) for p, f in search.ENCODINGS.items()}
         for order in layer:
             expected = evaluate(order)
@@ -30,17 +31,18 @@ def test_all_encodings_agree_on_small_posets(search):
             encoding.solver.pop()
 
 
-def test_map_obstructions_and_beat_point_certificates_agree_with_evaluator(search):
+@pytest.mark.parametrize("solver", ("smt", "bitvector", "bitblast"))
+def test_map_obstructions_and_beat_point_certificates_agree_with_evaluator(search, solver):
     from finite_poset_search import evaluate, posets_by_size, upper_sets
 
     for n, layer in enumerate(posets_by_size(4)):
         for prop in sorted(search.MAP_PROPERTIES | {"h-space"}):
-            encoding = search.PosetEncoding(n)
+            encoding = search.PosetEncoding(n, solver=solver)
             if prop in search.MAP_PROPERTIES:
                 encoding.solver.add(encoding.map_obstruction(prop))
             else:
                 encoding.solver.add(encoding.h_space_certificate(True))
-                negative = search.PosetEncoding(n)
+                negative = search.PosetEncoding(n, solver=solver)
                 negative.solver.add(negative.h_space_certificate(False))
             for order in layer:
                 expected = evaluate(order)[prop]
@@ -61,11 +63,13 @@ def test_map_obstructions_and_beat_point_certificates_agree_with_evaluator(searc
                     assert negative.solver.check(*pins) == (search.z3.unsat if expected else search.z3.sat)
 
 
-def test_search_postchecks_novelty_and_bounded_exhaustion(search):
+@pytest.mark.parametrize("solver", ("smt", "bitvector", "bitblast"))
+def test_search_postchecks_novelty_and_bounded_exhaustion(search, solver):
     from finite_poset_search import evaluate
 
     required = search.parse_assignment(["connected", "euler-characteristic-zero", "~fixed-point-property"])
-    report = search.search(required=required, sizes=range(3, 5), known=set())
+    report = search.search(required=required, sizes=range(3, 5), known=set(), solver=solver,
+                           height=2, min_relations=3)
     assert [r["status"] for r in report["runs"]] == ["exhausted", "solution-limit"]
     witness, = report["witnesses"]
     assert witness["n"] == 4
@@ -73,7 +77,7 @@ def test_search_postchecks_novelty_and_bounded_exhaustion(search):
     assert all(witness["values"][p] is v for p, v in required.items())
 
     blocked = search.search(required=required, sizes=range(4, 5),
-                            known={search.signature(witness["values"])})
+                            known={search.signature(witness["values"])}, solver=solver)
     assert not blocked["witnesses"]
     assert blocked["runs"][0]["status"] == "exhausted"
 
