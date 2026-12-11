@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5137
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5137.proved
+notes: The uncountable Johnstone dcpo is a noncoherent, well-filtered Scott space. Local compactness would make this T₀ space sober, contradicting its known failure of sobriety.
