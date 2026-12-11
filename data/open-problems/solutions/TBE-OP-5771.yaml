@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5771
+resolution: disproved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5771.disproved
+notes: >-
+  A contractible chain would be path connected, contradicting the existing projection
+  obstruction in TopologistsSineCurveChain.not_pathPreconnectedSpace.
