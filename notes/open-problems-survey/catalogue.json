@@ -95866,7 +95866,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 18, Question 13.1 (?423), p. 288",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Toruńczyk proved it affirmatively when Y is countable-dimensional.",
+      "status_notes": "Uspenskij, A note on a question of R. Pol concerning light maps (arXiv:math/0004135, p. 1), credits Dranishnikov and Uspenskij with a positive answer to the printed existence question. Pol clarified that he meant a comeager set of functions in the uniform topology. Toruńczyk treated countable-dimensional targets and Uspenskij treated targets with property C. The catalogue declaration requires only one globally nonconstant function on a nondegenerate domain.",
       "rank": 3323,
       "id": "TBE-OP-3323"
     },
