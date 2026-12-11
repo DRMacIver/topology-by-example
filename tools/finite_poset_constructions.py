@@ -341,6 +341,101 @@ def semiregularise(order: Order) -> Order:
     return add_maximal_points(order, non_maximal(order))
 
 
+def is_beat_point(lower: Sequence[int], alive: int, x: int) -> bool:
+    """Whether `x` is a beat point of the subposet on `alive` (rows are principal lower sets)."""
+    bit = 1 << x
+    below = lower[x] & alive & ~bit
+    if below and any(lower[i] & below == below for i in bits(below)):
+        return True
+    above = [y for y in bits(alive & ~bit) if lower[y] & bit]
+    return bool(above) and any(all(lower[y] >> u & 1 for y in above) for u in above)
+
+
+def beat_steps(order: Order, steps: Iterable[dict], *, compact: bool = True) -> tuple[list[int], int]:
+    """Apply beat-point insertions and deletions to `order`, checking each one.
+
+    Points keep their labels; a new point gets the next unused label and a
+    deleted point stays as a dead label (bit cleared from `alive`). Steps:
+
+    * ``{"above": p, "under": S}``: a new point q with strict lower set the
+      principal lower set of p, lying below the upper closure of S (points
+      strictly above p). Its strict lower set has maximum p: a down beat point.
+    * ``{"below": p, "over": S}``: dually, a new point q above the lower closure
+      of S (points strictly below p) and below every point of the principal
+      upper set of p: an up beat point.
+    * ``{"remove": x}``: delete x, which must be a beat point of the current poset.
+
+    Every step adds or removes a beat point, so the core is unchanged.
+    Returns the rows and the mask of live labels (rows may mention dead labels).
+    """
+    lower = list(order)
+    alive = (1 << len(lower)) - 1
+    for step in steps:
+        q = len(lower)
+        if "above" in step:
+            p, chosen = step["above"], step.get("under", ())
+            if not alive >> p & 1 or any(not alive >> s & 1 or s == p or not lower[s] >> p & 1
+                                         for s in chosen):
+                raise ValueError(f"bad beat insertion {step}")
+            mask = sum(1 << s for s in chosen)
+            row = (lower[p] & alive) | 1 << q
+            lower.append(row)
+            for y in bits(alive):
+                if lower[y] & mask:
+                    lower[y] |= row
+        elif "below" in step:
+            p, chosen = step["below"], step.get("over", ())
+            if not alive >> p & 1 or any(not alive >> s & 1 or s == p or not lower[p] >> s & 1
+                                         for s in chosen):
+                raise ValueError(f"bad beat insertion {step}")
+            row = 1 << q
+            for s in chosen:
+                row |= lower[s] & alive
+            lower.append(row)
+            for y in bits(alive):
+                if lower[y] >> p & 1:
+                    lower[y] |= 1 << q
+        elif "remove" in step:
+            x = step["remove"]
+            if not alive >> x & 1 or not is_beat_point(lower, alive, x):
+                raise ValueError(f"{x} is not a beat point")
+            alive ^= 1 << x
+            continue
+        else:
+            raise ValueError(f"unknown beat step {step}")
+        alive |= 1 << q
+    return lower, alive
+
+
+def restrict(lower: Sequence[int], alive: int) -> Order:
+    """The subposet on the live labels, renumbered in label order."""
+    labels = list(bits(alive))
+    index = {old: new for new, old in enumerate(labels)}
+    return tuple(sum(1 << index[i] for i in bits(lower[old] & alive)) for old in labels)
+
+
+def beat_extension(order: Order, steps: Iterable[dict]) -> Order:
+    """`beat_steps`, restricted to the live points and relabelled along a linear extension."""
+    return relabel(restrict(*beat_steps(order, steps)))
+
+
+def order_from_cover_list(n: int, pairs: Iterable[Sequence[int]]) -> Order:
+    """A poset from cover pairs in any labelling, relabelled along a linear extension."""
+    lower = [1 << i for i in range(n)]
+    for i, j in pairs:
+        lower[j] |= 1 << i
+    changed = True
+    while changed:
+        changed = False
+        for j in range(n):
+            closed = lower[j]
+            for i in bits(lower[j] ^ (1 << j)):
+                closed |= lower[i]
+            if closed != lower[j]:
+                lower[j], changed = closed, True
+    return relabel(lower)
+
+
 def suspension(order: Order) -> Order:
     """The non-Hausdorff suspension: new incomparable minimal points 0 and 1 below all."""
     return (1, 2) + tuple(row << 2 | 3 for row in order)
@@ -462,6 +557,10 @@ def _build(term) -> Order:
         return semiregularise(_build(term["of"]))
     if op == "dual":
         return relabel(upper_sets(_build(term["of"])))
+    if op == "beat-extension":
+        return beat_extension(_build(term["of"]), term["steps"])
+    if op == "covers":
+        return order_from_cover_list(term["n"], term["covers"])
     if op == "presentation":
         generators, relators = PRESENTATIONS[term["name"]][:2]
         return presentation_complex(generators, relators)
@@ -616,8 +715,8 @@ TRANSFER_RULES: dict[str, str] = {
         "Euler characteristic is additive"),
     "beat-points": (
         "removing a beat point is a strong deformation retraction (Stong), so adding beat points or a "
-        "new maximal point directly above an existing point (a down beat point) keeps the homotopy "
-        "type and the components"),
+        "new maximal point directly above an existing point (a down beat point), or deleting beat "
+        "points, keeps the homotopy type and the components"),
     "suspension": (
         "the order complex of the non-Hausdorff suspension S(X) is the simplicial suspension of the "
         "order complex of X, so H̃ₙ₊₁(S(X)) = H̃ₙ(X) and S(∅) is two points; for X with k ≥ 1 components "
@@ -1023,7 +1122,9 @@ def _homotopy(term) -> list[Component]:
         return _with_rule(suspend(base), "beat-points")
     if op == "disjoint-union":
         return [c for t in term["of"] for c in homotopy(t)]
-    if op in ("add-beat-points", "add-maximal-points", "semiregularise"):
+    if op == "covers":
+        return _atom("covers", build(term))
+    if op in ("add-beat-points", "add-maximal-points", "semiregularise", "beat-extension"):
         return _with_rule(homotopy(term["of"]), "beat-points")
     if op == "dual":
         return _with_rule(homotopy(term["of"]), "dual")
@@ -1070,11 +1171,13 @@ def derived_values(components: Sequence[Component]) -> dict[str, Tri]:
     }
 
 
-def sat_fixed_point_free_map(order: Order, up: Order) -> bool:
+def sat_fixed_point_free_map(order: Order, up: Order, seconds: float | None = None) -> bool:
     """Whether an order-preserving self-map without a fixed point exists, by SAT.
 
     A point comparable with its image starts a monotone sequence of iterates,
     which stops at a fixed point, so images are sought among incomparable points.
+    With `seconds`, the solver is interrupted after that long and TimeoutError
+    is raised.
     """
     from pysat.card import CardEnc, EncType
     from pysat.solvers import Solver
@@ -1097,7 +1200,19 @@ def sat_fixed_point_free_map(order: Order, up: Order) -> bool:
             for w in bits(order[x] ^ (1 << x)):  # w < x forces f(w) <= f(x)
                 for y in domains[w]:
                     sat.add_clause([-var[w, y]] + [var[x, z] for z in domains[x] if order[z] >> y & 1])
-        return sat.solve()
+        if seconds is None:
+            return sat.solve()
+        import threading
+
+        timer = threading.Timer(seconds, sat.interrupt)
+        timer.start()
+        try:
+            result = sat.solve_limited(expect_interrupt=True)
+        finally:
+            timer.cancel()
+        if result is None:
+            raise TimeoutError("SAT search for a fixed-point-free map interrupted")
+        return result
 
 
 def full_row(term, order: Order | None = None, computed: dict | None = None) -> dict:
@@ -1166,6 +1281,9 @@ def manifest(found: Sequence[dict]) -> dict:
             "add-maximal-points": "one new maximal point directly above each of `above`, appended",
             "suspension": "two new incomparable points below everything, labelled 0 and 1",
             "semiregularise": "add-maximal-points above every non-maximal point, in label order",
+            "beat-extension": "beat-point insertions and deletions (finite_poset_constructions.beat_steps), "
+                              "each checked, then relabelled",
+            "covers": "a poset given by its cover pairs (`n`, `covers`), relabelled",
         },
         "atoms": {"circle-model": "finite_poset_constructions.circle_model",
                   "rooted-tree": "finite_poset_constructions.rooted_tree",

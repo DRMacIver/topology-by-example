@@ -138,21 +138,127 @@ rules of `lean-exclusions-symmetry.json`); there are 2,320 of them, and the enum
 | + unions keyed on the Euler characteristic itself (7,310 terms) | 872 | 1,448 |
 | + opposite orders, decorated (1,836 terms) | 906 | 1,414 |
 | + wedges of two factors on perfect and circle blocks (1,656 terms) | 939 | 1,381 |
+| + decorations (`finite_poset_decorate.py`, three passes, 912 witnesses) | 1,851 | 469 |
+| + the six acyclic rows with π₁ Higman's group ([unsettled-acyclic-rows.md](unsettled-acyclic-rows.md)) | 1,857 | 463 |
 
-So the unwitnessed rows fall from 2,092 to 1,381 (by a third), and the witnessed rows rise from 228 to 939.
-Eleven minimal unresolved combinations of width at most 3 remain.
+So the unwitnessed rows fall from 2,092 to 463, and the witnessed rows rise from 228 to 1,857. Ten minimal
+unresolved combinations of width at most 3 remain (eleven before the decorations).
 
 The `dual` operator (the opposite order) is cheap and productive: it has the same order complex, hence
-the same homotopy type, but different automorphism-sensitive and dimension-sensitive coordinates, and the
-fixed-point property can change. One pass over every witness found 195 new profiles.
+the same homotopy type, but different order-sensitive coordinates (normality, semiregularity, extremal
+disconnectedness, dimension at most one and the like). A finite T₀ space and its opposite have the same
+continuous self-maps and the same homeomorphisms, so the fixed-point property, the homeomorphism
+fixed-point property, rigidity and the abelian homeomorphism group do not change (checked on every poset
+with at most seven points and on 321 stored witness/dual pairs). One pass over every witness found 195 new profiles.
 
 Every witness is consistent with the theory. The minimal gaps over 32 coordinates (gap diagnosis with
-`--properties full`) number 1,861 at the end (against 1,742 before the term search, and 2,613 midway): as short gaps are witnessed they split into more, longer ones. Of them 1,791 are classified `decorate` (a witness of the same core-invariant profile exists, so a decoration should close it) and 70 `new-core`; by width, 11 have three literals, 176 four, 461 five, 719 six, 324 seven, 169 eight and 1 nine.
+`--properties full`) number 1,861 at the end (against 1,742 before the term search, and 2,613 midway): as short gaps are witnessed they split into more, longer ones. Of them 1,791 are classified `decorate` (a witness of the same core-invariant profile exists, so a decoration should close it) and 70 `new-core`; by width, 11 have three literals, 176 four, 461 five, 719 six, 324 seven, 169 eight and 1 nine. After the decorations (and the six rows with π₁ Higman's group) there are 206 minimal gaps: 163
+`decorate` and 43 `new-core`; by width, 10 have three literals, 41 four, 116 five, 17 six, 4 seven, 10
+eight, 5 nine and 3 ten.
 
 `tools/finite_poset_gap_diagnosis.py` takes `--properties full`. The nine coordinates are classified as
 core-invariant (beat-point removal is a strong deformation retraction preserving path components, and
 they depend only on homotopy groups or singular homology); the beat-point check through five points agrees
 (`test_full_property_set`).
+
+## Decoration machinery
+
+Of the 1,381 unwitnessed rows after the term search, 1,145 shared their *key* with a witness: the
+projection onto the fourteen coordinates that no beat point can change (empty, connected, the
+fixed-point property, H-space, the nine and χ = 0; `CORE_INVARIANT` in `finite_poset_search.py`). The
+remaining eighteen *decoration coordinates* are order-theoretic or depend on the automorphism group. In
+every one of these 1,145 rows all decoration coordinates are false except at most five: rigid, abelian
+homeomorphism group, semiregular, dimension at most one and the homeomorphism fixed-point property.
+`tools/finite_poset_decorate.py` searches for them.
+
+**Fast evaluation.** `decoration_values` computes the eighteen decoration coordinates without homology
+or the search for fixed-point-free maps; `evaluate` now calls it, and its values are unchanged (every
+poset with at most seven points, and 610 stored witnesses with at most 70 points, agree with the
+previous evaluator; all 939 witnesses agree with their stored values). The automorphism coordinates
+were the bottleneck: the old routine enumerated every automorphism of an abelian group. They now come
+from a bounded enumeration that settles small and nonabelian groups, then from generators of a
+stabiliser chain (`automorphism_generators`: base points chosen in nontrivial cells of the colour
+refinement with earlier base points individualised; each candidate image tested by a search for an
+automorphism after refining the two individualised colourings in step), with the group order as the
+product of the orbit lengths; a fixed-point-free automorphism is found by closing the group when its
+order is at most 512 and by the old backtracking otherwise. The pure enumeration is kept as
+`automorphism_properties_by_enumeration`; the two agree on every poset with at most seven points (and
+the group orders on every poset with at most six). A decoration evaluation takes tens of milliseconds
+on posets of a few hundred points. The decoration probe of `finite_poset_gap_diagnosis.py` now checks
+the core-invariant literals of a gap once on the base and evaluates each extension with
+`decoration_values` only.
+
+**Grammar.** A decorated space is a base recipe followed by beat steps (`beat-extension` in
+`finite_poset_constructions.py`): a new point just above p and below the upper closure of chosen
+points over p (a down beat point), dually a new point just below p, or the deletion of a beat point.
+Each step is checked to be a beat step when the recipe is built, so the transfer rule `beat-points`
+applies, and by Stong every space with the core of the base is reachable this way. On top of single
+steps:
+
+* *orbit steps*: a step and all its images under the powers of a chosen automorphism σ; σ extends to
+  the result, so a fixed-point-free σ survives;
+* *rigidify*: mark points of nontrivial classes of the colour refinement by gadgets until the refinement
+  is discrete, either plainly or along σ-orbits (equivariant). Gadgets: a pendant maximal point over a
+  non-maximal point; an *inner* point (just above p, below one upper cover of p and below p's private
+  pendant maxima), which on a semiregular space keeps semiregularity; chains above or below;
+* a pruned semiregularisation (a pendant maximal point over each non-maximal point that lacks one; a
+  second pendant would be a twin of the first, a symmetry);
+* a randomized local search over these moves, guided by the Hamming distance to the nearest remaining
+  target.
+
+**Other models with the same key.** Beat steps keep the homotopy type, and some rows need a different
+one. If a space has a single contractible component, every automorphism fixes a point of it (a
+contractible finite space has the fixed-point property), so a row with the H-space property, a
+fixed-point-free homeomorphism and one contractible component is out of reach of decorations. And
+dimension at most one is lost by the wedge at maximal points (the common point lies above the minimal
+points of both pieces). The search therefore also starts from:
+
+* *component models*: every connected witness, its dual, the wedge at minimal points of two small models
+  of dimension at most one (the dual of the wedge of the duals: a chain through the common minimal
+  point lies in one piece, so the order complex is again the one-point union, and no point gains a
+  minimal point), and non-Hausdorff suspensions S(M) and S(M ⊔ M) of small models M (the swap of the
+  suspension points composed with a fixed-point-free automorphism, or with the swap of the copies, has
+  no fixed point), each with the homotopy data of its component from the transfer rules;
+* for a disconnected key: the base with each component replaced by a model with the same homotopy data,
+  chosen for dimension at most one, semiregularity, rigidity or the homeomorphism fixed-point property,
+  and every such space doubled. For disconnected X, X ⊔ X has the same key (the nine coordinates and
+  χ = 0 are componentwise or additive, and the fixed-point property fails), and the swap has no fixed
+  point; every newly seen decoration profile of a disconnected key is also tried doubled;
+* for a connected key: any component model whose derived coordinates give the key, with the
+  fixed-point property recomputed (false when some automorphism has no fixed point, true when
+  rationally acyclic, otherwise by the SAT test).
+
+**Observation (a paper argument; we expect it is known, and have not looked for a reference).** If every
+point of a finite T₀ space lies above at most two minimal points, the open cover by the minimal open
+sets of the minimal points has order two, so the space is weakly equivalent to a graph of spaces with
+contractible vertex spaces: a wedge of unreduced suspensions and circles. Each component then has a free
+fundamental group. All 258 nonempty witnesses of dimension at most one agree, and no allowed target row
+contradicts it, so it excludes nothing new here.
+
+Every witness found is recorded with its recipe and rebuilt from it; all 32 coordinates are evaluated by
+the evaluator (with the SAT test for the fixed-point property) and the derived coordinates
+cross-checked by `full_row`, which raises on any conflict.
+
+**Results.** Three passes over the 1,145 decoration rows (136 keys; 120 to 180 seconds a key, five or six
+keys in parallel; about four hours of wall time in all) found 912 witnesses, each rebuilt from its recipe and
+re-verified (`deco-witnesses-1.json` under `work/finite-poset-study/`; 912 of 912 re-verified, no
+conflict between derived and computed coordinates). The 233 decoration rows that remain split as follows:
+
+| Remaining decoration rows | Rows |
+|---|---:|
+| connected, needing a fixed-point-free homeomorphism | 118 |
+| connected, fixed-point property, dimension at most one, not simply connected | 60 |
+| disconnected, needing a fixed-point-free homeomorphism | 50 |
+| disconnected, other | 5 |
+
+The connected rows without the homeomorphism fixed-point property are the hard ones: a fixed-point-free
+automorphism of a connected space has Lefschetz number zero, so it needs a model with the right homology
+action, and decorating a witness only keeps the automorphisms it already has. The 60 rows of the second
+line have no witness at all among more than 1,800 profiles; by the observation above such a space is weakly
+equivalent to a wedge of suspensions and circles with nontrivial free fundamental group, and we conjecture that none has
+the fixed-point property (not proved). Most remaining disconnected rows ask for a fixed-point-free
+homeomorphism together with rigidity-breaking or semiregular decorations on components with no
+symmetric model in the pool.
 
 ## Rule mining
 
@@ -185,8 +291,9 @@ contractible non-contractible space) realizes 143 of the 149 allowed projections
 H-space, the nine and χ = 0, and none outside the theory. It includes, as literature-only blocks, finite
 aspherical complexes with prescribed homology (Kan–Thurston; finite by Baumslag–Dyer–Heller). The six
 projections it misses are realizable by wedges of more blocks (for instance a point beside
-P(S₃) ∨ S³ ∨ S³ ∨ S³), except one we could not settle: a connected, acyclic, non-aspherical space with
-infinite torsion-free nonabelian π₁. We expect it to exist but have no construction.
+P(S₃) ∨ S³ ∨ S³ ∨ S³), including one first left open here: a connected, acyclic, non-aspherical space with infinite
+torsion-free nonabelian π₁ (π₁ Higman's group); finite models are recorded in
+[unsettled-acyclic-rows.md](unsettled-acyclic-rows.md).
 
 **Mined candidates.** The negations of the minimal gaps with at most four literals are exactly the short
 clauses that hold on every witness and are not consequences of the theory. Ranked by allowed unwitnessed
@@ -202,7 +309,7 @@ rows excluded, the leading candidates are:
 | aspherical ∧ nonabelian (or infinite) π₁ ∧ trivial H₁ ∧ χ = 0 | 72 | refuted only by Kan–Thurston types |
 | dim ≤ 1 ∧ fixed-point property ∧ ¬simply connected (also with nonabelian or infinite π₁, or nontrivial H₁) | 60 each in the earlier pass | conjecture C1 below |
 | aspherical ∧ rationally acyclic ∧ ¬acyclic (and variants) | 12 | refuted only by a Kan–Thurston type with the homology of RP² |
-| ¬aspherical ∧ torsion-free π₁ ∧ acyclic | 6 | candidate rule: no catalogue type; we expect a counterexample |
+| ¬aspherical ∧ torsion-free π₁ ∧ acyclic | 6 | refuted later by finite models with π₁ Higman's group ([unsettled-acyclic-rows.md](unsettled-acyclic-rows.md)) |
 
 Earlier gaps closed by the search include H-space ∧ trivial H₁ ∧ χ = 0 (120 rows: a point beside S³ ∨ S³)
 and connected ∧ infinite π₁ with torsion ∧ trivial H₁ (76 rows: P(2I) ∨ P(2I)), both refuted in theory first.
@@ -210,7 +317,7 @@ and connected ∧ infinite π₁ with torsion ∧ trivial H₁ (76 rows: P(2I) �
 Of 187 mined clauses at width at most 4 (from the 1,861 final gaps), 174 involve a core-sensitive or
 fixed-point coordinate (empirical), 11 are refuted by a catalogue type (all but one only through
 literature-only Kan–Thurston blocks), and 2 have no catalogue type (the acyclic torsion-free projection
-above). Apart from the facts in the provenance table, none is in the Lean export; every other clause is
+above, since witnessed by models with π₁ Higman's group). Apart from the facts in the provenance table, none is in the Lean export; every other clause is
 a conjecture or a missing witness.
 
 **Conjecture C1 (empirical).** A finite T₀ space of dimension at most one with the fixed-point property is
@@ -225,21 +332,23 @@ points and send each component into another); this is a short argument, not a ne
 
 ## Remaining gap classes and the term-search plan
 
-After the last pass the 1,381 unwitnessed rows split as follows (`full32_classes.py`).
+After the decoration passes and the six rows of [unsettled-acyclic-rows.md](unsettled-acyclic-rows.md),
+the 463 unwitnessed rows split as follows (`full32_classes.py`; before the decorations the classes held
+1,145, 148, 46, 30 and 12 rows).
 
 | Class | Rows | What would close it | Plan |
 |---|---:|---|---|
-| Decoration: a witness with the same homotopy and fixed-point projection exists | 1,145 | changing semiregularity, rigidity, the automorphism group, dimension ≤ 1 or the homeomorphism fixed-point property while keeping the core | most are one or two coordinates from a witness (713 at distance one in the earlier pass: semiregular 225, ¬homeomorphism-FPP 188, abelian automorphism group 128, rigid 125, dim ≤ 1 102). Add targeted decorations: rigidifying beat chains of distinct lengths, a semiregular rigid cone, symmetric twin pairs that break an abelian group, and operations lowering dimension (barycentric subdivision raises it, so dimension one needs graph-like cores). Expected yield: several hundred rows for a few hours of search. |
+| Decoration: a witness with the same homotopy and fixed-point projection exists | 233 | changing semiregularity, rigidity, the automorphism group, dimension ≤ 1 or the homeomorphism fixed-point property while keeping the core | `finite_poset_decorate.py` (section above) closed 912 of 1,145. What remains needs fixed-point-free homeomorphisms of connected models (118), FPP spaces of dimension at most one that are not simply connected (60, conjecturally impossible), or symmetric component models (55). |
 | Aspherical with nonabelian π₁ and perfect, torsion or rationally acyclic homology | 148 | finite aspherical complexes with prescribed homology (Kan–Thurston, Baumslag–Dyer–Heller) | the theory cannot exclude them and the literature says they exist; finite models are large. A Higman-type acyclic aspherical model (97 points, asphericity unchecked) is in hand; models with torsion homology need further groups. Low yield per effort. |
-| Perfect nontrivial π₁ combinations | 46 | wedges and unions of P(2I), Higman with S¹, S², S³, M(Z/2,2) | the dedicated wedge search over these blocks (`--blocks/--factors`) cut this class from 118; the rest are mostly disconnected (unions with a perfect component) and need unions of the new witnesses. |
+| Perfect nontrivial π₁ combinations | 40 | wedges and unions of P(2I), Higman with S¹, S², S³, M(Z/2,2) | the dedicated wedge search over these blocks (`--blocks/--factors`) cut this class from 118; the rest are mostly disconnected (unions with a perfect component) and need unions of the new witnesses. |
 | Fixed-point models of non-rationally-acyclic types with trivial H₁ or abelian π₁ | 30 | FPP models of S³-like or P(2I)-like spaces | need FPP versions of the perfect blocks (cone-free models with no fixed-point-free self-map), unknown. |
 | Other connected types | 12 | wedges of three or more distinct blocks | wedge search with three factors. |
 
-The single homotopy projection we could not realize even in theory (acyclic, non-aspherical, infinite
-torsion-free nonabelian π₁) accounts for 6 rows.
+The homotopy projection first left unrealized here (acyclic, non-aspherical, infinite torsion-free
+nonabelian π₁; 6 rows) is now witnessed: see [unsettled-acyclic-rows.md](unsettled-acyclic-rows.md).
 
-The term-search plan, in order of expected yield per hour: (1) targeted decorations of existing
-witnesses; (2) the perfect-block wedge search; (3) unions of three components built from the
+The term-search plan, in order of expected yield per hour (the first item, targeted decorations, is
+done): (2) the perfect-block wedge search; (3) unions of three components built from the
 representatives; (4) FPP versions of further blocks (the perfect blocks first); (5) Kan–Thurston-type models, which need group
 theory before search.
 
@@ -275,12 +384,28 @@ uv run tools/finite_poset_gap_diagnosis.py --properties full --frontier $W/full3
   --catalogue $W/search-9.json --known $W/full32-witnesses-final.json --format json \
   -o $W/full32-gap-diagnosis-final.json
 uv run python $W/full32_rules.py $W/full32-frontier-final.json $W/full32-gaps-final.json $W/full32-rules-final.json
+# Decorations: each pass resumes from the output file and skips rows already witnessed.
+uv run tools/finite_poset_decorate.py --frontier $W/full32-frontier-final.json \
+  --bases $W/full32-term-search-*.json $W/full32-constructions.json $W/full32-witnesses-final.json \
+  -o $W/deco-witnesses-1.json --seconds 120 --jobs 6 --seed 2     # passes 1 and 2 (pass 1: seed 1)
+uv run tools/finite_poset_decorate.py --frontier $W/full32-frontier-final.json \
+  --bases $W/full32-term-search-*.json $W/full32-constructions.json $W/full32-witnesses-final.json \
+  -o $W/deco-witnesses-1.json --seconds 180 --max-bases 10 --jobs 5 --seed 3
+uv run python $W/deco_reverify.py $W/deco-witnesses-1.json 6   # rebuild and re-evaluate every witness
+uv run python $W/full32_collect.py $W/deco-collected-final.json $W/full32-constructions.json \
+  $W/full32-term-search-*.json
+uv run tools/finite_poset_frontier.py $W/deco-collected-final.json \
+  --lean-rules $W/lean-exclusions-symmetry.json --frontier-width 3 -o $W/deco-frontier-final.json
+uv run tools/finite_poset_gap_diagnosis.py --properties full --frontier $W/deco-frontier-final.json \
+  --catalogue $W/search-9.json --known $W/deco-collected-final.json --format json \
+  -o $W/deco-gap-diagnosis-final.json
 ```
 
 The term-search pool sizes and times: 945 terms in about 2 minutes, 1,161 in 3 minutes, 1,672 (two FPP
 wedge factors) in 10 minutes, 26 minutes (about 0.2 seconds a term) for the unions. The scratch scripts `full32_collect.py`,
-`full32_rules.py`, `full32_provenance.py`, `full32_split.py` and `full32_reevaluate.py` are under
-`work/finite-poset-study/` (not tracked); the notebook is `full32-notebook.md`.
+`full32_rules.py`, `full32_provenance.py`, `full32_split.py`, `full32_reevaluate.py`, `deco_reverify.py` and
+`deco_classify.py` are under
+`work/finite-poset-study/` (not tracked); the notebooks are `full32-notebook.md` and `deco-notebook.md`.
 
 ---
 

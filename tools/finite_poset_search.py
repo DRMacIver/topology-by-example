@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Sequence
 from itertools import combinations, product
 import json
 from math import gcd
@@ -251,11 +251,275 @@ def automorphism_group(down: Order, up: Order, *,
     return not generators, None
 
 
-def automorphism_properties(down: Order, up: Order, *,
-                            check_budget: Callable[[], None] | None = None) -> tuple[bool, bool, bool]:
+def automorphism_properties_by_enumeration(
+        down: Order, up: Order, *,
+        check_budget: Callable[[], None] | None = None) -> tuple[bool, bool, bool]:
+    """Rigid, abelian, every automorphism has a fixed point: by enumerating automorphisms.
+
+    Kept as an independent check of `automorphism_properties`; it enumerates the
+    whole group when the group is abelian, which is slow for large groups.
+    """
     rigid, pair = automorphism_group(down, up, check_budget=check_budget)
     derangements = automorphisms(down, up, fixed_point_free=True, check_budget=check_budget)
     return rigid, pair is None, next(derangements, None) is None
+
+
+def _cover_lists(down: Order, up: Order) -> tuple[list[list[int]], list[list[int]]]:
+    """Lower and upper covers of every point, as index lists."""
+    n = len(down)
+    below = [[] for _ in range(n)]
+    above = [[] for _ in range(n)]
+    for x in range(n):
+        strict = down[x] ^ (1 << x)
+        for y in bits(strict):
+            if not any(down[z] >> y & 1 for z in bits(strict ^ (1 << y))):
+                below[x].append(y)
+                above[y].append(x)
+    return below, above
+
+
+def _refine_together(neighbours: tuple[list[list[int]], list[list[int]]], source: Sequence[int],
+                     target: Sequence[int]) -> tuple[tuple[int, ...], tuple[int, ...]] | None:
+    """Colour refinement (over covers) of two initial colourings in step, with a shared palette.
+
+    An automorphism carrying the first colouring to the second carries the
+    refined colourings to each other; None when the refinements already differ.
+    """
+    below, above = neighbours
+
+    def signatures(colors: Sequence[int]) -> list[tuple]:
+        return [(colors[x], tuple(sorted(colors[i] for i in below[x])),
+                 tuple(sorted(colors[i] for i in above[x]))) for x in range(len(colors))]
+
+    a, b = tuple(source), tuple(target)
+    classes = len(set(a))
+    while True:
+        sa = signatures(a)
+        sb = sa if b == a else signatures(b)
+        if sb is not sa and sorted(sa) != sorted(sb):
+            return None
+        palette = {signature: i for i, signature in enumerate(sorted(set(sa)))}
+        na = tuple(palette[x] for x in sa)
+        nb = na if sb is sa else tuple(palette[x] for x in sb)
+        if len(palette) == classes:
+            return na, nb
+        a, b, classes = na, nb, len(palette)
+
+
+def find_automorphism(down: Order, up: Order, prescribed: dict[int, int], *,
+                      check_budget: Callable[[], None] | None = None,
+                      neighbours: tuple[list[list[int]], list[list[int]]] | None = None,
+                      ) -> Order | None:
+    """An automorphism extending the partial map `prescribed`, or None.
+
+    The prescribed points are individualised (each pair gets its own colour)
+    and the two colourings refined together; images are then sought among
+    points of the same refined colour, as in `automorphisms`.
+    """
+    n = len(down)
+    if neighbours is None:
+        neighbours = _cover_lists(down, up)
+    source, target = [0] * n, [0] * n
+    for k, (x, y) in enumerate(sorted(prescribed.items()), 1):
+        source[x] = target[y] = k
+    if sorted(source) != sorted(target):
+        return None
+    refined = _refine_together(neighbours, source, target)
+    if refined is None:
+        return None
+    ca, cb = refined
+    if len(set(ca)) == n:
+        # A discrete colouring determines the only candidate map.
+        where = {colour: j for j, colour in enumerate(cb)}
+        image = tuple(where[ca[i]] for i in range(n))
+        for x in range(n):
+            mapped = 0
+            for y in bits(down[x]):
+                mapped |= 1 << image[y]
+            if mapped != down[image[x]]:
+                return None
+        return image
+    by_colour: dict[int, int] = {}
+    for j, colour in enumerate(cb):
+        by_colour[colour] = by_colour.get(colour, 0) | 1 << j
+    domains = [by_colour.get(ca[i], 0) for i in range(n)]
+    return next(_extend_automorphisms(down, up, domains, check_budget), None)
+
+
+def _extend_automorphisms(down: Order, up: Order, domains: list[int],
+                          check_budget: Callable[[], None] | None) -> Iterator[Order]:
+    n = len(down)
+    whole = (1 << n) - 1
+    unrelated = [whole ^ (lo | hi) for lo, hi in zip(down, up, strict=True)]
+    image = [0] * n
+
+    def extend(choices: list[int], pending: int) -> Iterator[Order]:
+        if check_budget is not None:
+            check_budget()
+        if not pending:
+            yield tuple(image)
+            return
+        point = min(bits(pending), key=lambda i: choices[i].bit_count())
+        rest = pending ^ (1 << point)
+        for target in bits(choices[point]):
+            image[point] = target
+            available = ~(1 << target)
+            restricted = choices.copy()
+            for other in bits(rest):
+                other_bit = 1 << other
+                if down[point] & other_bit:
+                    allowed = down[target]
+                elif up[point] & other_bit:
+                    allowed = up[target]
+                else:
+                    allowed = unrelated[target]
+                restricted[other] &= allowed & available
+                if not restricted[other]:
+                    break
+            else:
+                yield from extend(restricted, rest)
+
+    if all(domains):
+        yield from extend(domains, whole)
+
+
+def _orbit(point: int, generators: Sequence[Order]) -> set[int]:
+    orbit, frontier = {point}, [point]
+    while frontier:
+        x = frontier.pop()
+        for g in generators:
+            if g[x] not in orbit:
+                orbit.add(g[x])
+                frontier.append(g[x])
+    return orbit
+
+
+def automorphism_generators(down: Order, up: Order, *,
+                            check_budget: Callable[[], None] | None = None
+                            ) -> tuple[list[Order], list[int]]:
+    """Generators of the automorphism group and the orbit lengths of a stabiliser chain.
+
+    Base points b₁, b₂, … are chosen in nontrivial cells of the refinement with
+    the earlier base points individualised, until the refinement is discrete
+    (then only the identity fixes them all). Levels are processed deepest
+    first: for the stabiliser G of b₁ … bᵢ₋₁, every candidate image c of bᵢ
+    outside the orbit of bᵢ under the generators found so far is tested by
+    `find_automorphism`, so each orbit is computed exactly and the generators
+    found generate G (Schreier). The group order is the product of the orbit
+    lengths.
+    """
+    n = len(down)
+    neighbours = _cover_lists(down, up)
+    levels = []
+    fixed: list[int] = []
+    while True:
+        colouring = [0] * n
+        for k, x in enumerate(fixed, 1):
+            colouring[x] = k
+        refined = _refine_together(neighbours, colouring, colouring)
+        assert refined is not None
+        colours = refined[0]
+        cells: dict[int, list[int]] = {}
+        for i, c in enumerate(colours):
+            cells.setdefault(c, []).append(i)
+        nontrivial = [cell for cell in cells.values() if len(cell) > 1]
+        if not nontrivial:
+            break
+        cell = min(nontrivial, key=lambda c: (len(c), c))
+        levels.append((list(fixed), cell[0], cell))
+        fixed.append(cell[0])
+    generators: list[Order] = []
+    lengths = []
+    for stabilised, point, cell in reversed(levels):
+        orbit = _orbit(point, generators)
+        for candidate in cell:
+            if candidate in orbit:
+                continue
+            prescribed = {x: x for x in stabilised}
+            prescribed[point] = candidate
+            g = find_automorphism(down, up, prescribed, check_budget=check_budget,
+                                  neighbours=neighbours)
+            if g is not None:
+                generators.append(g)
+                orbit = _orbit(point, generators)
+        lengths.append(len(orbit))
+    return generators, lengths
+
+
+def _has_fixed_point_free_element(generators: Sequence[Order], order: int, n: int, *,
+                                  check_budget: Callable[[], None] | None = None) -> bool:
+    """Close the generators to the group (of the given order) and look for a derangement."""
+    identity = tuple(range(n))
+    group = {identity}
+    frontier = [identity]
+    while frontier:
+        if check_budget is not None:
+            check_budget()
+        element = frontier.pop()
+        for g in generators:
+            product = tuple(g[element[i]] for i in range(n))
+            if product not in group:
+                if all(product[i] != i for i in range(n)):
+                    return True
+                group.add(product)
+                frontier.append(product)
+    assert len(group) == order
+    return False
+
+
+# Groups up to this order are closed to look for a fixed-point-free element;
+# larger ones use the backtracking search of `automorphisms`.
+ENUMERATION_LIMIT = 512
+
+
+class _EnumerationLimit(Exception):
+    pass
+
+
+def automorphism_properties(down: Order, up: Order, *,
+                            check_budget: Callable[[], None] | None = None,
+                            enumeration_limit: int = 5000) -> tuple[bool, bool, bool]:
+    """Rigid, abelian automorphism group, every automorphism has a fixed point.
+
+    First the enumeration of `automorphism_group`, stopped after
+    `enumeration_limit` search steps: it settles rigidity and commutativity
+    quickly for small groups and for nonabelian groups (it stops at the first
+    noncommuting pair). Otherwise, generators from `automorphism_generators`:
+    the group is abelian when they commute pairwise. A fixed-point-free
+    automorphism is looked for by closing the group when its order is at most
+    `ENUMERATION_LIMIT`, and otherwise by the backtracking of `automorphisms`.
+    """
+    n = len(down)
+    seen = 0
+
+    def bounded() -> None:
+        nonlocal seen
+        if check_budget is not None:
+            check_budget()
+        seen += 1
+        if seen > enumeration_limit:
+            raise _EnumerationLimit
+
+    order = None
+    generators: list[Order] = []
+    try:
+        rigid, pair = automorphism_group(down, up, check_budget=bounded)
+        abelian = pair is None
+    except _EnumerationLimit:
+        generators, lengths = automorphism_generators(down, up, check_budget=check_budget)
+        rigid = not generators
+        abelian = all(all(g[h[i]] == h[g[i]] for i in range(n))
+                      for k, g in enumerate(generators) for h in generators[:k])
+        order = 1
+        for length in lengths:
+            order *= length
+    if rigid:
+        return True, True, n > 0
+    if order is not None and order <= ENUMERATION_LIMIT:
+        return False, abelian, not _has_fixed_point_free_element(generators, order, n,
+                                                                 check_budget=check_budget)
+    derangements = automorphisms(down, up, fixed_point_free=True, check_budget=check_budget)
+    return False, abelian, next(derangements, None) is None
 
 
 def find_fixed_point_free_map(down: Order, up: Order, *,
@@ -537,27 +801,50 @@ def all_known(values: Iterator[bool | None]) -> bool | None:
     return result
 
 
-def evaluate(down: Order, *, check_budget: Callable[[], None] | None = None,
-             has_fixed_point_free_map: Callable[[Order, Order], bool] | None = None) -> Profile:
-    """All coordinates; `has_fixed_point_free_map` may replace the built-in backtracking search."""
+# Coordinates fixed by the beat-point core: removing a beat point is a strong
+# deformation retraction that keeps path components (Stong), and the
+# fixed-point property passes both ways between a poset and the poset with a
+# beat point removed (the argument is recorded in `CORE_INVARIANCE` of
+# finite_poset_gap_diagnosis.py). The other coordinates ("decoration
+# coordinates") are order-theoretic or automorphism-theoretic, and
+# `decoration_values` computes them without any homology.
+CORE_INVARIANT = (
+    "empty", "connected", "fixed-point-property", "h-space", "simply-connected", "aspherical",
+    "abelian-fundamental-group", "finite-fundamental-group", "torsion-free-fundamental-group",
+    "acyclic", "rationally-acyclic", "torsion-free-homology", "trivial-first-homology",
+    "euler-characteristic-zero",
+)
+DECORATION_PROPERTIES = tuple(p for p in PROPERTIES if p not in CORE_INVARIANT)
+
+
+def decoration_values(down: Order, up: Order | None = None, *,
+                      check_budget: Callable[[], None] | None = None,
+                      with_automorphisms: bool = True) -> Profile:
+    """The coordinates other than the core-invariant ones, plus `empty` and `connected`.
+
+    With `with_automorphisms=False` the three automorphism coordinates (rigid,
+    abelian homeomorphism group, homeomorphism fixed-point property) are None.
+    """
     n = len(down)
     whole = (1 << n) - 1
-    up = upper_sets(down)
+    if up is None:
+        up = upper_sets(down)
     adjacency = tuple(lower | upper for lower, upper in zip(down, up, strict=True))
-    components = list(connected_components(adjacency, whole))
-    cores = [beat_core(component, down, up) for component in components]
+    connected = next(connected_components(adjacency, whole), 0) == whole
     minima = sum(1 << i for i, lower in enumerate(down) if lower.bit_count() == 1)
     maxima = sum(1 << i for i, upper in enumerate(up) if upper.bit_count() == 1)
     # The cover by principal upsets of minimal points forces this multiplicity.
     # For any other cover, assign each such upset to one member containing it.
     least_counts = [(lower & minima).bit_count() for lower in down]
-    connected = len(components) <= 1
     discrete = minima == whole
-    chain = all(row == whole for row in adjacency)
-    # Two connected pieces of size at least two must each contain an edge.
-    # In a connected graph, two disjoint edges can be grown into such a partition.
-    edges = [1 << i | 1 << j for j, row in enumerate(down) for i in bits(row ^ (1 << j))]
-    biconnected = connected and not any(not left & right for left, right in combinations(edges, 2))
+
+    def biconnected() -> bool:
+        # Two connected pieces of size at least two must each contain an edge.
+        # In a connected graph, two disjoint edges can be grown into such a partition.
+        if not connected:
+            return False
+        edges = [1 << i | 1 << j for j, row in enumerate(down) for i in bits(row ^ (1 << j))]
+        return not any(not left & right for left, right in combinations(edges, 2))
 
     # Principal upsets must themselves be regular open. The closure of an
     # upset contains exactly the points whose own upsets meet it.
@@ -566,7 +853,46 @@ def evaluate(down: Order, *, check_budget: Callable[[], None] | None = None,
         interior = sum(1 << i for i, row in enumerate(up) if row & closure == row)
         return interior == upper
 
-    rigid, abelian_aut, homeo_fixed = automorphism_properties(down, up, check_budget=check_budget)
+    if with_automorphisms:
+        rigid, abelian_aut, homeo_fixed = automorphism_properties(down, up, check_budget=check_budget)
+    else:
+        rigid = abelian_aut = homeo_fixed = None
+    return {
+        "discrete": discrete, "indiscrete": n <= 1, "empty": n == 0, "size-one": n == 1,
+        "almost-discrete": n - maxima.bit_count() == 1,
+        "uniquely-homogeneous": discrete and n <= 2, "rigid": rigid,
+        "abelian-homeomorphism-group": abelian_aut,
+        "normal": all(count <= 1 for count in least_counts),
+        "completely-normal": all(all(adjacency[i] & lower == lower for i in bits(lower))
+                                 for lower in down),
+        "semiregular": all(regular(upper) for upper in up),
+        "extremally-disconnected": all((upper & maxima).bit_count() <= 1 for upper in up),
+        "dim-at-most-one": all(count <= 2 for count in least_counts),
+        "connected": connected,
+        "hereditarily-connected": all(row == whole for row in adjacency),
+        "hyperconnected": maxima.bit_count() <= 1,
+        "ultraconnected": minima.bit_count() <= 1,
+        "biconnected": biconnected(),
+        "has-dispersion-point": connected and any(
+            all((row & ~(1 << point)).bit_count() == 1
+                for i, row in enumerate(adjacency) if i != point)
+            for point in range(n)
+        ),
+        "homeomorphism-fixed-point-property": homeo_fixed,
+    }
+
+
+def evaluate(down: Order, *, check_budget: Callable[[], None] | None = None,
+             has_fixed_point_free_map: Callable[[Order, Order], bool] | None = None) -> Profile:
+    """All coordinates; `has_fixed_point_free_map` may replace the built-in backtracking search."""
+    n = len(down)
+    whole = (1 << n) - 1
+    up = upper_sets(down)
+    local = decoration_values(down, up, check_budget=check_budget)
+    adjacency = tuple(lower | upper for lower, upper in zip(down, up, strict=True))
+    components = list(connected_components(adjacency, whole))
+    cores = [beat_core(component, down, up) for component in components]
+    homeo_fixed = local["homeomorphism-fixed-point-property"]
     invariants = []
     for core in cores:
         if check_budget is not None:
@@ -581,33 +907,26 @@ def evaluate(down: Order, *, check_budget: Callable[[], None] | None = None,
             else fixed_point_free_map(down, up, check_budget=check_budget)))
     )
     torsion_free_homology = not any(any(invariant.torsion) for invariant in invariants)
-    return dict(zip(PROPERTIES, (
-        discrete, n <= 1, n == 0, n == 1, n - maxima.bit_count() == 1,
-        discrete and n <= 2, rigid, abelian_aut,
-        all(count <= 1 for count in least_counts),
-        all(all(adjacency[i] & lower == lower for i in bits(lower)) for lower in down),
-        all(regular(upper) for upper in up),
-        all((upper & maxima).bit_count() <= 1 for upper in up),
-        all(count <= 2 for count in least_counts),
-        connected, chain, maxima.bit_count() <= 1, minima.bit_count() <= 1,
-        biconnected,
-        connected and any(
-            all((row & ~(1 << point)).bit_count() == 1
-                for i, row in enumerate(adjacency) if i != point)
-            for point in range(n)
-        ),
-        fixed, homeo_fixed, any(core.bit_count() == 1 for core in cores),
-        invariants[0].simply_connected if len(invariants) == 1 else False,
-        all_known(component.aspherical for component in invariants),
-        all_known(component.abelian_fundamental_group for component in invariants),
-        all_known(component.finite_fundamental_group for component in invariants),
-        all_known(component.torsion_free_fundamental_group for component in invariants),
-        rationally_acyclic and torsion_free_homology, rationally_acyclic,
-        torsion_free_homology,
-        all(len(rank) < 2 or (rank[1] == 0 and not torsion[1])
-            for rank, torsion, *_ in invariants),
-        sum((-1)**i * value for rank, *_ in invariants for i, value in enumerate(rank)) == 0,
-    ), strict=True))
+    homotopy = {
+        "fixed-point-property": fixed,
+        "h-space": any(core.bit_count() == 1 for core in cores),
+        "simply-connected": invariants[0].simply_connected if len(invariants) == 1 else False,
+        "aspherical": all_known(component.aspherical for component in invariants),
+        "abelian-fundamental-group": all_known(
+            component.abelian_fundamental_group for component in invariants),
+        "finite-fundamental-group": all_known(
+            component.finite_fundamental_group for component in invariants),
+        "torsion-free-fundamental-group": all_known(
+            component.torsion_free_fundamental_group for component in invariants),
+        "acyclic": rationally_acyclic and torsion_free_homology,
+        "rationally-acyclic": rationally_acyclic,
+        "torsion-free-homology": torsion_free_homology,
+        "trivial-first-homology": all(len(rank) < 2 or (rank[1] == 0 and not torsion[1])
+                                      for rank, torsion, *_ in invariants),
+        "euler-characteristic-zero": sum((-1)**i * value for rank, *_ in invariants
+                                         for i, value in enumerate(rank)) == 0,
+    }
+    return {p: local[p] if p in local else homotopy[p] for p in PROPERTIES}
 
 
 def covers(down: Order) -> list[list[int]]:

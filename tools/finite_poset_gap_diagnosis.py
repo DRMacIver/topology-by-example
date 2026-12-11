@@ -49,7 +49,8 @@ from finite_poset_constructions import (  # noqa: E402
     NINE, PROJECTED, minimal_gaps, sat_fixed_point_free_map, satisfies,
 )
 from finite_poset_search import (  # noqa: E402
-    PROPERTIES, Order, beat_core, bits, covers as covers_of, evaluate, posets_by_size, upper_sets,
+    CORE_INVARIANT, PROPERTIES, Order, beat_core, bits, covers as covers_of, decoration_values,
+    evaluate, posets_by_size, upper_sets,
 )
 
 # The coordinates diagnosed: the 23 projected ones by default, or all 32 (`use_properties`).
@@ -465,18 +466,35 @@ def beat_extensions(order: Order, copies: int = 1) -> Iterator[Order]:
 
 
 def probe_decorations(gap: Sequence[str], order: Order, limit: int) -> dict | None:
-    """Look for one, two or three twin beat points that make `order` satisfy the gap."""
+    """Look for one, two or three twin beat points that make `order` satisfy the gap.
+
+    Beat points keep every coordinate of `CORE_INVARIANT` (finite_poset_search),
+    so those literals are checked once on the base; each extension is then
+    evaluated only on the decoration coordinates (`decoration_values`, no
+    homology and no search for fixed-point-free maps), which is what made the
+    earlier full evaluation of every extension too slow.
+    """
+    inherited = [lit for lit in gap if lit.removeprefix("~") in CORE_INVARIANT]
+    local = [lit for lit in gap if lit not in inherited]
+    if inherited:
+        base = evaluate(order, has_fixed_point_free_map=sat_fixed_point_free_map)
+        if not satisfies(inherited, base):
+            return {"found": False, "tried": 0, "blocked_by_core_invariant": inherited}
+    needs_automorphisms = any(lit.removeprefix("~") in AUTOMORPHISM_COORDINATES for lit in local)
     tried = 0
     for copies in (1, 2, 3):
         for extension in beat_extensions(order, copies):
             if tried >= limit:
                 return {"found": False, "tried": tried}
             tried += 1
-            values = evaluate(extension, has_fixed_point_free_map=sat_fixed_point_free_map)
-            if satisfies(gap, values):
+            values = decoration_values(extension, with_automorphisms=needs_automorphisms)
+            if satisfies(local, values):
                 return {"found": True, "tried": tried, "copies": copies, "n": len(extension),
                         "covers": covers_of(extension)}
     return {"found": False, "tried": tried, "exhausted": True}
+
+
+AUTOMORPHISM_COORDINATES = ("rigid", "abelian-homeomorphism-group", "homeomorphism-fixed-point-property")
 
 
 def beat_check(max_points: int) -> dict:
