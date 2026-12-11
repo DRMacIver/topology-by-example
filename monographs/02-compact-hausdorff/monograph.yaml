@@ -4,25 +4,21 @@ status: series
 volume: 2
 title: Compact Hausdorff Spaces
 subtitle: A Classification of Twenty-Eight Properties of Compacta
-version: "0.11.3"
-date: "2026-12-10"
+version: "0.12.0"
+date: "2026-12-11"
 slice: compact-hausdorff
 summary: >-
   Volume 2 of the Topology by Example series, classifying twenty-eight cardinal,
   convergence, hereditary, functional-analytic, Stone-duality, and structural
   properties under the ambient compact Hausdorff hypothesis. Unconditional
   implication theorems verified in Lean 4 reduce the universe to 598 candidate
-  profiles, of which 438 (73.2%) are formally resolved (179 in ZFC and 259
+  profiles, of which 438 (73.2%) are formally resolved (183 in ZFC and 255
   conditionally under explicit set-theoretic axioms), closing all 1,568
   combinations of size at most 2, ten complete structural layers, and every
   first-countable or Frechet-Urysohn profile outside the Corson and Eberlein
-  sector. Making no claim of completeness where open problems remain, this
-  volume formally refutes 154 of the 160 remaining unresolved candidates (96.2%)
-  in Lean 4 by conditional exclusion theorems---139 from pure Con(ZFC)
-  (including all 26 remaining Corson and Eberlein profiles under diamond for
-  stationary systems in L and all 20 separable completely normal
-  non-countably-tight profiles under the Open Coloring Axiom) and 15 more under
-  the Proper Forcing Axiom via the 2023 theorem of Dow and Juhasz---leaving 6
-  non-ccc completely normal Efimov profiles doubly open inside Lean 4 (all 6
-  refuted under PFA in the literature), backed by machine-checked forcing
-  certification in the companion work Set Theory by Example.
+  sector. Conditional exclusions cover all 160 candidates without witnesses.
+  Of these, 139 use the ordinary forcing models and 21 use the model obtained
+  from a supercompact cardinal. Of the 255 conditional witnesses, 181 also
+  have a conditional exclusion and 74 remain one-sided. The sequence-closure
+  argument applies the Dow–Juhász bound to separable subspaces and resolves
+  the negative direction for all six non-ccc completely normal Efimov profiles.

@@ -1,0 +1,55 @@
+\section{Four further unconditional witnesses}
+\label{sec:extra-zfc}
+
+Four profiles in \cref{app:conditional} admit a second construction in
+$\ZFC$. We keep both constructions so that the numbering of the conditional
+examples stays fixed. The Lean module \texttt{CompactExtraProfiles} proves
+the following lower bound using the same $28$ coordinates as the table.
+
+\begin{theorem}
+At least $183$ distinct candidate profiles are realised in $\ZFC$.
+\end{theorem}
+
+\begin{proof}
+Let $H$ be the Higson compactification of the discrete ray. Explicitly,
+take all functions $a\colon\N\to[0,1]$ with $a(n+1)-a(n)\to0$, and take
+the closure of the evaluation image of $\N$ in the cube indexed by these
+functions. The module \texttt{SlowRay} proves that $H$ admits no nontrivial
+convergent sequence and is not zero-dimensional. For the latter conclusion,
+every clopen set has eventually constant trace on the ray, since the trace
+of its characteristic function has successive differences tending to zero.
+A clopen base at a cluster point would therefore force the ray to converge.
+
+Take the disjoint sum of $H$ with each of the following three spaces:
+\begin{enumerate}
+  \item $\beta\N$ with two distinct remainder points identified,
+  \item the sum of this quotient and the Stone space of the Lebesgue measure
+    algebra,
+  \item the sum of the quotient and the Stone space of the measure algebra
+    of the coin-toss product on $2^{2^{\cont}}$.
+\end{enumerate}
+Each partner contains $\beta\N$, fails to be an $F$-space, satisfies
+$\mathrm{ccc}$ and admits no nontrivial convergent sequence. These four
+facts persist in the sums because $H$ is separable and has no nontrivial
+convergent sequence. The sums are disconnected and fail zero-dimensionality.
+The first is separable, the second is non-separable of weight at most
+$\cont$, and the third has weight above $\cont$. Indeed $H$ has weight
+at most $\cont$ by separability. The candidate table leaves exactly one
+profile for each of these three specifications.
+
+For the fourth example take $D^2\times 2^\N$, where $D$ is the double
+arrow. This space is separable, first countable and zero-dimensional.
+The square $D^2$ cannot be perfectly normal, since a $G_\delta$ diagonal
+would make $D$ metrizable. Thus the product with Cantor space fails complete
+normality by \cref{thm:katetov-obstruction}. It also fails hereditary
+separability. For $0<x<1$ let $x^-<x^+$ be the two points over $x$.
+The pairs $(x^-,x^+)$ form an uncountable discrete subspace of $D^2$,
+since the open rectangle $(-\infty,x^+)\times(x^-,\infty)$ meets this
+family only at the indicated pair. Fixing the Cantor coordinate gives the
+same obstruction in the product. These five properties determine a unique
+candidate.
+
+With the first coordinate in the least significant bit, the respective
+words are $16488$, $16456$, $16448$ and $1064940$. Direct comparison with
+the $179$ earlier words proves distinctness.
+\end{proof}
