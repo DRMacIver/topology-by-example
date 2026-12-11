@@ -1,9 +1,10 @@
 problem_id: TBE-OP-5364
 resolution: proved
-date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
+date: "2026-12-11"
+contributor: Evgenii Pavlov
+github: ep599
 agent: Codex
 model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.FixedPointWedges.op5364
-notes: Wedge the sine curve chain, the Hilbert cube and the countable metric hedgehog. Each summand has the fixed-point property and contributes a separate obstruction.
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5364.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/377
+notes: "The witness is the wedge of the Hilbert cube, the closed sine curve and the complete rational-branching tree, which inherits the fixed-point property from its summands. The branching-tree retract prevents compactness, while disjoint intervals in the Hilbert-cube summand prevent a countable dispersion set."
