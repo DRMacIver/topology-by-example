@@ -6,19 +6,27 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.Spaces.CompactHausdorffBatch6CorEb
 import all TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
-import all TopologyByExample.Spaces.CompactHausdorffCorsonNonEberlein
+import all TopologyByExample.Spaces.CompactHausdorffBatch6CorEb
 import all TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
 import Mathlib.Topology.EMetricSpace.Paracompact
+import TopologyByExample.Theorems.CountableChainCondition
 
 /-!
 # Filling the edges of the Corson tree compactum
 
 Interpolate between the strict and weak principal initial segments at each node.
-The original compactum is the closed set of vertices. Away from the vertices,
-the space is a disjoint sum of open intervals.
+Use the binary stationary-set tree underlying the first-countable example in
+`CompactHausdorffBatch6CorEb`. The vertices are all downward closed chains.
+They contain the original path space as a closed retract with isolated complement.
+Away from the vertices the space is a disjoint sum of open intervals.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
+The chain and cylinder lemmas adapt those of `CompactHausdorffCorsonNonEberlein`.
+The continuation argument adapts the cone construction in `CompactHausdorffBatch6CorEb`.
+
+This file was written by Codex (OpenAI's AI model), adapting work by Gemini
+(Google's AI model), under the direction of
 David R. MacIver, who reviews it and is responsible for it.
 -/
 
@@ -29,7 +37,372 @@ open scoped TopologyByExample
 
 namespace TopologyByExample.OpenProblems.Solutions.CorsonTree
 
-open TodorcevicCorsonCompact
+open FirstCountableCorsonNonEberlein hiding Space strictPrincipal strictPrincipal_apply root
+  exists_cyl_subset cyl
+
+/-- The predicate defining downward-closed chains in `T` as indicator functions `T → Bool`. -/
+def IsChainDown (f : T → Bool) : Prop :=
+  (∀ s t, f s = true → f t = true → s ≤ t ∨ t ≤ s) ∧
+    (∀ s t, f t = true → s ≤ t → f s = true)
+
+/-- The set of downward-closed chains is closed in the Cantor cube `T → Bool`. -/
+theorem isClosed_isChainDown : IsClosed { f : T → Bool | IsChainDown f } := by
+  have heq : { f : T → Bool | IsChainDown f } =
+      (⋂ s : T, ⋂ t : T, { f : T → Bool | f s = true → f t = true → s ≤ t ∨ t ≤ s }) ∩
+      (⋂ s : T, ⋂ t : T, { f : T → Bool | f t = true → s ≤ t → f s = true }) := by
+    ext f
+    simp [IsChainDown]
+  rw [heq]
+  refine (isClosed_iInter fun s ↦ isClosed_iInter fun t ↦ ?_).inter
+    (isClosed_iInter fun s ↦ isClosed_iInter fun t ↦ ?_)
+  · by_cases h : s ≤ t ∨ t ≤ s
+    · have hset : { f : T → Bool | f s = true → f t = true → s ≤ t ∨ t ≤ s } = Set.univ := by
+        ext f
+        simp [h]
+      rw [hset]
+      exact isClosed_univ
+    · have hset : { f : T → Bool | f s = true → f t = true → s ≤ t ∨ t ≤ s } =
+          ({ f : T → Bool | f s = true } ∩ { f : T → Bool | f t = true })ᶜ := by
+        ext f
+        cases hfs : f s <;> cases hft : f t <;> simp [h, hfs, hft]
+      rw [hset]
+      have ho1 : IsOpen { f : T → Bool | f s = true } :=
+        show IsOpen ((fun f : T → Bool ↦ f s) ⁻¹' {true}) from
+          (isOpen_discrete ({true} : Set Bool)).preimage (continuous_apply s)
+      have ho2 : IsOpen { f : T → Bool | f t = true } :=
+        show IsOpen ((fun f : T → Bool ↦ f t) ⁻¹' {true}) from
+          (isOpen_discrete ({true} : Set Bool)).preimage (continuous_apply t)
+      exact (ho1.inter ho2).isClosed_compl
+  · by_cases h : s ≤ t
+    · have hset : { f : T → Bool | f t = true → s ≤ t → f s = true } =
+          ({ f : T → Bool | f t = true } ∩ { f : T → Bool | f s = false })ᶜ := by
+        ext f
+        cases hfs : f s <;> cases hft : f t <;> simp [h, hfs, hft]
+      rw [hset]
+      have ho1 : IsOpen { f : T → Bool | f t = true } :=
+        show IsOpen ((fun f : T → Bool ↦ f t) ⁻¹' {true}) from
+          (isOpen_discrete ({true} : Set Bool)).preimage (continuous_apply t)
+      have ho2 : IsOpen { f : T → Bool | f s = false } :=
+        show IsOpen ((fun f : T → Bool ↦ f s) ⁻¹' {false}) from
+          (isOpen_discrete ({false} : Set Bool)).preimage (continuous_apply s)
+      exact (ho1.inter ho2).isClosed_compl
+    · have hset : { f : T → Bool | f t = true → s ≤ t → f s = true } = Set.univ := by
+        ext f
+        simp [h]
+      rw [hset]
+      exact isClosed_univ
+
+/-- Todorčević's Corson non-Eberlein compactum `Space : Type`: the closed subspace of `T → Bool`
+consisting of all downward-closed chains in `T`. -/
+abbrev Space : Type :=
+  { f : T → Bool // IsChainDown f }
+
+/-- The principal downward-closed chain `{ s : T | s ≤ t }` in `Space`. -/
+def principal (t : T) : Space := by
+  classical
+  exact ⟨fun s ↦ decide (s ≤ t),
+    fun s₁ s₂ h₁ h₂ ↦ tree_comparable (of_decide_eq_true h₁) (of_decide_eq_true h₂),
+    fun s₁ s₂ h₂ h₁₂ ↦ decide_eq_true (h₁₂.trans (of_decide_eq_true h₂))⟩
+
+/-- The strict principal downward-closed chain `{ s : T | s ≤ t ∧ s ≠ t }` in `Space`. -/
+def strictPrincipal (t : T) : Space := by
+  classical
+  exact ⟨fun s ↦ decide (s ≤ t ∧ s ≠ t),
+    fun s₁ s₂ h₁ h₂ ↦ tree_comparable (of_decide_eq_true h₁).1 (of_decide_eq_true h₂).1,
+    fun s₁ s₂ h₂ h₁₂ ↦ decide_eq_true ⟨h₁₂.trans (of_decide_eq_true h₂).1, fun heq ↦
+      (of_decide_eq_true h₂).2 (le_antisymm (of_decide_eq_true h₂).1 (heq ▸ h₁₂))⟩⟩
+
+/-- Evaluating `principal t` at `s`. -/
+theorem principal_apply (t s : T) : (principal t).val s = true ↔ s ≤ t := by
+  classical
+  simp [principal]
+
+/-- Evaluating `strictPrincipal t` at `s`. -/
+theorem strictPrincipal_apply (t s : T) : (strictPrincipal t).val s = true ↔ s ≤ t ∧ s ≠ t := by
+  classical
+  simp [strictPrincipal]
+
+/-- `principal t` and `strictPrincipal t` agree at every coordinate `u ≠ t`. -/
+theorem principal_eq_strictPrincipal_of_ne {t u : T} (hu : u ≠ t) :
+    (principal t).val u = (strictPrincipal t).val u := by
+  cases h1 : (principal t).val u <;> cases h2 : (strictPrincipal t).val u
+  · rfl
+  · exact False.elim (Bool.false_ne_true (h1.symm.trans
+      ((principal_apply t u).2 ((strictPrincipal_apply t u).1 h2).1)))
+  · exact False.elim (Bool.false_ne_true (h2.symm.trans
+      ((strictPrincipal_apply t u).2 ⟨(principal_apply t u).1 h1, hu⟩)))
+  · rfl
+
+/-- Basic cylinder neighbourhood in `Space` determined by a finite set of coordinates `S`. -/
+private def cyl (x : Space) (S : Finset T) : Set Space :=
+  { y : Space | ∀ t ∈ S, y.val t = x.val t }
+
+private theorem isOpen_cyl (x : Space) (S : Finset T) : IsOpen (cyl x S) := by
+  have heq : cyl x S = ⋂ t ∈ S, { y : Space | y.val t = x.val t } := by
+    ext y
+    simp [cyl]
+  rw [heq]
+  refine isOpen_biInter_finset fun t _ ↦ ?_
+  have heval : Continuous (fun y : Space ↦ y.val t) :=
+    (continuous_apply t).comp continuous_subtypeVal
+  exact show IsOpen ((fun y : Space ↦ y.val t) ⁻¹' {x.val t}) from
+    (isOpen_discrete ({x.val t} : Set Bool)).preimage heval
+
+private theorem exists_cyl_subset {U : Set Space} (hUo : IsOpen U) {x : Space} (hxU : x ∈ U) :
+    ∃ S : Finset T, cyl x S ⊆ U := by
+  rw [isOpen_induced_iff] at hUo
+  obtain ⟨W, hWo, rfl⟩ := hUo
+  obtain ⟨S, u, hu, hSu⟩ := isOpen_pi_iff.1 hWo x.val hxU
+  refine ⟨S, fun y hy ↦ hSu fun t ht ↦ ?_⟩
+  change y.val t ∈ u t
+  rw [hy t ht]
+  exact (hu t ht).2
+
+instance : CompactSpace Space :=
+  isCompact_iff_compactSpace.mp isClosed_isChainDown.isCompact
+
+private abbrev P := FirstCountableCorsonNonEberlein.Space
+
+private def path (x : P) : Space := ⟨x.val, x.property.1, x.property.2.1⟩
+
+private theorem path_emb : IsClosedEmbedding path :=
+  (continuous_subtypeVal.subtype_mk _).isClosedEmbedding
+    fun _ _ h ↦ Subtype.ext (congrArg (Subtype.val : Space → _) h)
+
+private theorem exists_min_le {t : T} {D : Set T} (hp : ∀ u ∈ D, u ≤ t) (hn : D.Nonempty) :
+    ∃ m ∈ D, ∀ u ∈ D, m ≤ u := by
+  let C := {v : {u : T // u ≤ t} | v.val ∈ D}
+  obtain ⟨a, ha⟩ := hn
+  have hc : C.Nonempty := ⟨⟨a, hp a ha⟩, ha⟩
+  let m := (wellFounded_lt_Iic t).min C hc
+  refine ⟨m.val, (wellFounded_lt_Iic t).min_mem C hc, fun u hu ↦ ?_⟩
+  rcases tree_comparable m.property (hp u hu) with h | h
+  · exact h
+  exact le_of_eq (by
+    by_contra he
+    exact (wellFounded_lt_Iic t).not_lt_min C
+      (show (⟨u, hp u hu⟩ : {u : T // u ≤ t}) ∈ C from hu) (lt_of_le_of_ne h (Ne.symm he)))
+
+private abbrev base := FirstCountableCorsonNonEberlein.root
+
+private def blank : Space := ⟨fun _ ↦ false, by simp [IsChainDown]⟩
+
+private theorem blank_eq {b : Space} (hb : b.val base ≠ true) : b = blank := by
+  ext t
+  exact Bool.eq_false_iff.mpr fun h ↦ hb (b.property.2 _ _ h (root_le t))
+
+private theorem top_eq {b : Space} {t : T} (h : b.val t = true)
+    (hl : b.val (leftChild t) ≠ true) (hr : b.val (rightChild t) ≠ true) :
+    b = principal t := by
+  ext u
+  by_cases hu : u ≤ t
+  · rw [b.property.2 _ _ h hu, (principal_apply _ _).mpr hu]
+  rw [Bool.eq_false_iff.mpr (mt (principal_apply _ _).mp hu)]
+  apply Bool.eq_false_iff.mpr
+  intro hh
+  have htu := (b.property.1 u t hh h).resolve_left hu
+  exact (lt_imp_left_or_right_le (lt_of_le_not_ge htu hu)).elim
+    (fun hle ↦ hl (b.property.2 _ _ hh hle)) (fun hle ↦ hr (b.property.2 _ _ hh hle))
+
+private theorem v_cases (b : Space) :
+    b = blank ∨ (∃ t, b = principal t) ∨ ∃ p : P, b = path p := by
+  by_cases he : b.val base = true
+  · by_cases h : ∀ t, b.val t = true →
+        b.val (leftChild t) = true ∨ b.val (rightChild t) = true
+    · exact .inr (.inr ⟨⟨b.val, b.property.1, b.property.2, he, h⟩, rfl⟩)
+    push Not at h
+    obtain ⟨t, ht, hl, hr⟩ := h
+    exact .inr (.inl ⟨t, top_eq ht hl hr⟩)
+  exact .inl (blank_eq he)
+
+private theorem isolated {b : Space} (hb : b ∉ range path) : IsOpen ({b} : Set Space) := by
+  classical
+  rcases v_cases b with rfl | ⟨t, rfl⟩ | ⟨p, rfl⟩
+  · have he : {blank} = cyl blank {base} := by
+      ext x
+      exact ⟨fun h ↦ by rw [mem_singleton_iff.mp h]; exact fun _ _ ↦ rfl,
+        fun h ↦ blank_eq (Bool.eq_false_iff.mp (h base (by simp)))⟩
+    rw [he]
+    exact isOpen_cyl _ _
+  · have he : {principal t} = cyl (principal t) {t, leftChild t, rightChild t} := by
+      ext x
+      refine ⟨fun h ↦ by rw [mem_singleton_iff.mp h]; exact fun _ _ ↦ rfl, fun h ↦ ?_⟩
+      apply top_eq
+      · rw [h t (by simp), principal_apply]
+      · rw [h _ (by simp), ne_eq, principal_apply]; exact (lt_leftChild t).not_ge
+      · rw [h _ (by simp), ne_eq, principal_apply]; exact (lt_rightChild t).not_ge
+    rw [he]
+    exact isOpen_cyl _ _
+  · exact (hb (mem_range_self p)).elim
+
+private theorem continuation (t : T) :
+    ∃ p : P, p.val t = true ∧ ∀ u, p.val u = true → u ≤ t ∨
+      (t.val.1 = u.val.1 ∧ t.val.2 <+: u.val.2) := by
+  classical
+  let extN : ℕ → T := fun n ↦ ⟨(t.val.1, t.val.2 ++ List.replicate n false), t.property⟩
+  have hextN_mono : Monotone extN := by
+    intro m n hmn
+    refine Or.inl ⟨rfl, ?_⟩
+    refine ⟨List.replicate (n - m) false, ?_⟩
+    rw [List.append_assoc, ← List.replicate_add, Nat.add_sub_of_le hmn]
+  let f : T → Bool := fun u ↦ decide (∃ n : ℕ, u ≤ extN n)
+  have hf_path : IsPath f := by
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · intro u₁ u₂ h1 h2
+      obtain ⟨n₁, hn1⟩ := of_decide_eq_true h1
+      obtain ⟨n₂, hn2⟩ := of_decide_eq_true h2
+      exact tree_comparable (hn1.trans (hextN_mono (le_max_left n₁ n₂)))
+        (hn2.trans (hextN_mono (le_max_right n₁ n₂)))
+    · intro u₁ u₂ h2 h12
+      obtain ⟨n, hn⟩ := of_decide_eq_true h2
+      exact decide_eq_true ⟨n, h12.trans hn⟩
+    · exact decide_eq_true ⟨0, root_le _⟩
+    · intro u hu
+      obtain ⟨n, hn⟩ := of_decide_eq_true hu
+      have hlt : u < extN (n + 1) := lt_of_le_of_lt hn (by
+        refine lt_of_le_of_ne (hextN_mono (Nat.le_succ n)) fun heq ↦ ?_
+        have := congrArg (fun x : T ↦ x.val.2.length) heq
+        simp [extN] at this)
+      rcases lt_imp_left_or_right_le hlt with hL | hR
+      · exact Or.inl (decide_eq_true ⟨n + 1, hL⟩)
+      · exact Or.inr (decide_eq_true ⟨n + 1, hR⟩)
+  have h0 : extN 0 = t := Subtype.ext (Prod.ext rfl (by simp [extN]))
+  refine ⟨⟨f, hf_path⟩, decide_eq_true ⟨0, h0.ge⟩, fun u hu ↦ ?_⟩
+  obtain ⟨n, hn⟩ := of_decide_eq_true hu
+  have ht : t ≤ extN n := h0 ▸ hextN_mono (Nat.zero_le n)
+  rcases tree_comparable hn ht with h | h
+  · exact Or.inl h
+  right
+  rcases h with h | h
+  · exact h
+  exact (h.2.1 (Subset.antisymm h.1.1 (by
+    rcases hn with hh | hh
+    · exact hh.1.subset
+    · exact hh.1.1))).elim
+
+private theorem retract_exists :
+    ∃ r : Space → P, Continuous r ∧ ∀ p : P, r (path p) = p := by
+  classical
+  let F := fun u : T ↦ insert blank
+    (principal '' {t | t.val.1 = u.val.1 ∧ t.val.2 <+: u.val.2})
+  have hF (u : T) : (F u).Finite := by
+    apply Finite.insert
+    apply Finite.image
+    let g : ℕ → T := fun n ↦ ⟨(u.val.1, u.val.2.take n), u.property⟩
+    apply ((finite_Iic u.val.2.length).image g).subset
+    rintro t ⟨hs, hp⟩
+    exact ⟨t.val.2.length, hp.length_le, Subtype.ext
+      (Prod.ext hs.symm (List.prefix_iff_eq_take.mp hp).symm)⟩
+  have hne (p : P) (u : T) : path p ∉ F u := by
+    rintro (he | ⟨t, _, he⟩)
+    · have h := congrArg (fun b : Space ↦ b.val base) he
+      exact Bool.false_ne_true (h.symm.trans p.property.2.2.1)
+    · have hh (s : T) : p.val s = true ↔ s ≤ t := by
+        change (path p).val s = true ↔ _
+        rw [← he, principal_apply]
+      exact (p.property.2.2.2 t ((hh _).mpr le_rfl)).elim
+        (fun h ↦ (lt_leftChild t).not_ge ((hh _).mp h))
+        (fun h ↦ (lt_rightChild t).not_ge ((hh _).mp h))
+  have h (b : Space) : ∃ p : P, ∀ u, b ∉ F u → p.val u = b.val u := by
+    rcases v_cases b with rfl | ⟨t, rfl⟩ | ⟨p, rfl⟩
+    · exact ⟨nonempty.some, fun _ hn ↦ (hn (Or.inl rfl)).elim⟩
+    · obtain ⟨p, hp, he⟩ := continuation t
+      refine ⟨p, fun u hu ↦ ?_⟩
+      by_cases hle : u ≤ t
+      · rw [p.property.2.1 u t hp hle, (principal_apply _ _).mpr hle]
+      rw [Bool.eq_false_iff.mpr (mt (principal_apply _ _).mp hle)]
+      exact Bool.eq_false_iff.mpr fun hh ↦ hu (.inr ⟨t, (he u hh).resolve_left hle, rfl⟩)
+    · exact ⟨p, fun _ _ ↦ rfl⟩
+  choose r hr using h
+  refine ⟨r, continuous_iff_continuousAt.mpr fun b ↦ ?_, fun p ↦
+    Subtype.ext (funext fun u ↦ hr _ _ (hne p u))⟩
+  by_cases hb : b ∈ range path
+  · obtain ⟨p, rfl⟩ := hb
+    apply (IsInducing.subtypeVal (t := {f | IsPath f})).continuousAt_iff.mpr
+    apply continuousAt_pi.mpr
+    intro u
+    have hc : Continuous (fun b : Space ↦ b.val u) :=
+      (continuous_apply u).comp continuous_subtypeVal
+    refine hc.continuousAt.congr ?_
+    filter_upwards [(hF u).isClosed.isOpen_compl.mem_nhds (hne p u)] with x hx
+    exact (hr x u hx).symm
+  · apply tendsto_nhds_of_eventually_eq
+    filter_upwards [(isolated hb).mem_nhds (mem_singleton b)] with y hy
+    rw [mem_singleton_iff.mp hy]
+
+private theorem vertices_paracompact : HereditarilyParacompactSpace Space := by
+  classical
+  obtain ⟨r, hr, he⟩ := retract_exists
+  apply TodorcevicCorsonCompactHereditary.hereditarilyParacompact_of_open_paracompact
+  intro S hs
+  constructor
+  intro A U ho hc
+  let D := path ⁻¹' S
+  have hd : IsOpen D := hs.preimage path_emb.continuous
+  have : ParacompactSpace D := hereditarilyParacompactSpace.out D
+  let g : D → S := fun p ↦ ⟨path p.val, p.property⟩
+  have hg : Continuous g := (path_emb.continuous.comp continuous_subtypeVal).subtype_mk _
+  obtain ⟨V, hvo, hvc, hvl, hvu⟩ := precise_refinement (fun a ↦ g ⁻¹' U a)
+    (fun a ↦ (ho a).preimage hg) (by rw [← preimage_iUnion, hc, preimage_univ])
+  let f : S → P := r ∘ Subtype.val
+  have hf : Continuous f := hr.comp continuous_subtypeVal
+  let B := fun a ↦ U a ∩ f ⁻¹' (Subtype.val '' V a)
+  have hbo (a) : IsOpen (B a) :=
+    (ho a).inter ((hd.isOpenMap_subtypeVal _ (hvo a)).preimage hf)
+  have hbc (x : S) (hx : x.val ∈ range path) : x ∈ ⋃ a, B a := by
+    obtain ⟨p, hp⟩ := hx
+    let b : D := ⟨p, show path p ∈ S from hp.symm ▸ x.property⟩
+    obtain ⟨a, ha⟩ := mem_iUnion.mp (show b ∈ ⋃ a, V a by rw [hvc]; exact mem_univ _)
+    have hgb : g b = x := Subtype.ext hp
+    exact mem_iUnion.mpr ⟨a, hgb ▸ (show g b ∈ U a from hvu a ha),
+      b, ha, (show p = r x.val by rw [← hp, he])⟩
+  have hdis (x : S) (hx : x.val ∉ range path) : IsOpen ({x} : Set S) := by
+    have h : {x} = (Subtype.val : S → Space) ⁻¹' {x.val} := by
+      ext y
+      exact Subtype.val_injective.eq_iff.symm
+    rw [h]
+    exact (isolated hx).preimage continuous_subtypeVal
+  choose a ha using fun x : S ↦ mem_iUnion.mp (show x ∈ ⋃ a, U a by rw [hc]; exact mem_univ _)
+  let E := fun i ↦ {x | x ∉ ⋃ a, B a ∧ a x = i}
+  have heo (i) : IsOpen (E i) := isOpen_iff_mem_nhds.mpr fun x hx ↦
+    mem_of_superset ((hdis x (mt (hbc x) hx.1)).mem_nhds (mem_singleton x))
+      (singleton_subset_iff.mpr hx)
+  refine ⟨A, fun i ↦ B i ∪ E i, fun i ↦ (hbo i).union (heo i), ?_, ?_, fun i ↦
+    ⟨i, union_subset inter_subset_left fun x hx ↦ hx.2 ▸ ha x⟩⟩
+  · refine eq_univ_of_forall fun x ↦ ?_
+    by_cases hx : x ∈ ⋃ a, B a
+    · obtain ⟨i, hi⟩ := mem_iUnion.mp hx
+      exact mem_iUnion.mpr ⟨i, Or.inl hi⟩
+    exact mem_iUnion.mpr ⟨a x, Or.inr ⟨hx, rfl⟩⟩
+  intro x
+  by_cases hx : f x ∈ D
+  · obtain ⟨s, hs', hfin⟩ := hvl ⟨f x, hx⟩
+    obtain ⟨L, hLs, hLo, hb⟩ := mem_nhds_iff.mp hs'
+    have hL := (hd.isOpenMap_subtypeVal L hLo).mem_nhds (mem_image_of_mem _ hb)
+    have hE : ∃ N ∈ 𝓝 x, ∀ y ∈ N, ∀ i, y ∈ E i → i = a x := by
+      by_cases h : x.val ∈ range path
+      · exact ⟨_, (isOpen_iUnion hbo).mem_nhds (hbc x h),
+          fun _ hy _ hi ↦ (hi.1 hy).elim⟩
+      exact ⟨{x}, (hdis x h).mem_nhds rfl, by rintro _ rfl i hi; exact hi.2.symm⟩
+    obtain ⟨N, hn, hn'⟩ := hE
+    refine ⟨(f ⁻¹' (Subtype.val '' L)) ∩ N, inter_mem (hf.continuousAt hL) hn,
+      (hfin.insert (a x)).subset ?_⟩
+    rintro i ⟨y, hy, hl, hyN⟩
+    rcases hy with ⟨_, b, hb, he⟩ | h
+    · obtain ⟨c, hc, he'⟩ := hl
+      exact .inr ⟨b, hb, hLs (Subtype.val_injective (he'.trans he.symm) ▸ hc)⟩
+    exact .inl (hn' y hyN i h)
+  · have hn : x.val ∉ range path := by
+      rintro ⟨p, hp⟩
+      apply hx
+      change path (r x.val) ∈ S
+      rw [← hp, he, hp]
+      exact x.property
+    refine ⟨{x}, (hdis x hn).mem_nhds rfl, (finite_singleton (a x)).subset ?_⟩
+    rintro i ⟨y, hy, rfl⟩
+    rcases hy with ⟨_, b, _, he⟩ | h
+    · exact (hx (he ▸ b.property)).elim
+    exact h.2.symm
 
 /-- A chain with at most its last entry partially filled. -/
 def valid (f : T → ℝ) : Prop :=
@@ -90,7 +463,7 @@ theorem vertex_emb : IsClosedEmbedding vertex := by
 theorem not_eberlein : ¬ EberleinCompactSpace Tree := by
   intro h
   exact not_eberleinCompactSpace
-    (CompactHausdorff.eberleinCompactSpace_of_isClosedEmbedding vertex_emb)
+    (CompactHausdorff.eberleinCompactSpace_of_isClosedEmbedding (vertex_emb.comp path_emb))
 
 /-- The edge between the two principal chains at a node. -/
 def edge (t : T) (r : Set.Icc (0 : ℝ) 1) : Tree := by
@@ -224,8 +597,8 @@ private theorem clopen_root {U : Set Tree} (ho : IsClopen U) (he : vertex root �
   obtain ⟨b, hb⟩ := hv
   have hopen := ho.isOpen.preimage vertex_emb.continuous
   obtain ⟨t, _, ht⟩ := principal_in hopen (b := b) hb he
-  obtain ⟨m, hm, hmin⟩ := TodorcevicCorsonCompactHereditary.exists_min_le
-    (P := {s | s ≤ t ∧ vertex (principal s) ∈ U}) (fun _ h ↦ h.1) ⟨t, le_rfl, ht⟩
+  obtain ⟨m, hm, hmin⟩ := exists_min_le
+    (D := {s | s ≤ t ∧ vertex (principal s) ∈ U}) (fun _ h ↦ h.1) ⟨t, le_rfl, ht⟩
   obtain ⟨s, hs, hs'⟩ := principal_in hopen (b := strictPrincipal m)
     (hzero m 1 (by rw [edge_one]; exact hm.2)) he
   obtain ⟨hsm, hne⟩ := (strictPrincipal_apply m s).mp hs
@@ -294,7 +667,7 @@ private theorem vertex_refine (hS : IsOpen S) (U : A → Set S) (ho : ∀ a, IsO
   let D := vertex ⁻¹' S
   let g : D → S := fun b ↦ ⟨vertex b.val, b.property⟩
   have hg : Continuous g := (vertex_emb.continuous.comp continuous_subtypeVal).subtype_mk _
-  have : ParacompactSpace D := todorcevicCorsonCompact_hereditarilyParacompact.out D
+  have : ParacompactSpace D := vertices_paracompact.out D
   obtain ⟨R, hro, hrc, hrl, hru⟩ := precise_refinement (fun a ↦ g ⁻¹' U a)
     (fun a ↦ (ho a).preimage hg) (by rw [← preimage_iUnion, hc, preimage_univ])
   let f : S → Space := roundVertex ∘ Subtype.val
@@ -477,6 +850,105 @@ private theorem refine_open (hS : IsOpen S) : ParacompactSpace S := by
 theorem hereditary : HereditarilyParacompactSpace Tree :=
   TodorcevicCorsonCompactHereditary.hereditarilyParacompact_of_open_paracompact
     fun _ ↦ refine_open
+
+private theorem separates (x : Tree) :
+    ∃ C : Set T, C.Countable ∧ ∀ y : Tree, (∀ t ∈ C, y.val t = x.val t) → y = x := by
+  classical
+  rcases cases_tree x with hx | ⟨t, ht⟩
+  · let b := roundVertex x
+    let D := {t | b.val t = true}
+    have hd : D.Countable := chain_countable fun s hs t ht ↦ b.property.1 s t hs ht
+    have hcut : ∃ E : Set T, E.Finite ∧ (∀ t ∈ E, t ∉ D) ∧
+        ∀ u, u ∉ D → (∀ t ∈ D, t ≤ u) → ∃ s ∈ E, s ≤ u := by
+      rcases v_cases b with hb | ⟨t, hb⟩ | ⟨p, hp⟩
+      · refine ⟨{base}, finite_singleton _, ?_, fun u _ _ ↦ ⟨base, rfl, root_le u⟩⟩
+        rintro _ rfl
+        simp [D, hb, blank]
+      · refine ⟨{leftChild t, rightChild t}, (finite_singleton _).insert _, ?_, ?_⟩
+        · rintro s (rfl | rfl)
+          · simpa [D, hb, principal_apply] using (lt_leftChild t).not_ge
+          · simpa [D, hb, principal_apply] using (lt_rightChild t).not_ge
+        intro u hu h
+        have ht : t ∈ D := by simp [D, hb, principal_apply]
+        rcases lt_imp_left_or_right_le (lt_of_le_of_ne (h t ht) (by rintro rfl; exact hu ht))
+          with hl | hr
+        · exact ⟨_, Or.inl rfl, hl⟩
+        · exact ⟨_, Or.inr rfl, hr⟩
+      · have hdp (t : T) : t ∈ D ↔ p.val t = true := by simp [D, hp, path]
+        by_cases hu : ∃ u, ∀ t ∈ D, t ≤ u
+        · obtain ⟨u, hu⟩ := hu
+          obtain ⟨w, hw, hw', he, hle⟩ := exists_lub_of_upperBound (x := p)
+            (fun t ht ↦ hu t ((hdp t).mpr ht))
+          refine ⟨{w}, finite_singleton _, ?_, fun s _ h ↦
+            ⟨w, rfl, hle s (fun t ht ↦ h t ((hdp t).mpr ht))⟩⟩
+          rintro _ rfl
+          rw [hdp, he, FirstCountableCorsonNonEberlein.strictPrincipal_apply]
+          exact lt_irrefl _
+        exact ⟨∅, finite_empty, by simp, fun u _ h ↦ (hu ⟨u, h⟩).elim⟩
+    obtain ⟨E, hf, he, hcut⟩ := hcut
+    have hval (t) : x.val t = if t ∈ D then 1 else 0 := by
+      have hxb : x = vertex b := hx
+      rw [hxb]
+      simp [vertex, D]
+    refine ⟨D ∪ E, hd.union hf.countable, fun y h ↦ ?_⟩
+    ext u
+    by_cases hu : u ∈ D
+    · exact h u (.inl hu)
+    rw [hval, ite_eq_right hu]
+    by_contra hn
+    have hub (t) (ht : t ∈ D) : t ≤ u := by
+      have hty : y.val t = 1 := by rw [h t (.inl ht), hval, ite_eq_left ht]
+      have hne : y.val t ≠ 0 := by simp [hty]
+      exact (((y.property.2.1 t u).resolve_left hne).resolve_left hn).resolve_right
+        fun hle ↦ hu (b.property.2 _ _ ht hle)
+    obtain ⟨s, hs, hsu⟩ := hcut u hu hub
+    have hsz : y.val s = 0 := by rw [h s (.inr hs), hval, ite_eq_right (he s hs)]
+    rcases hsu.eq_or_lt with rfl | hlt
+    · exact hn hsz
+    exact zero_ne_one (hsz.symm.trans ((y.property.2.2 s u hlt).resolve_left hn))
+  · refine ⟨{t}, finite_singleton t |>.countable, fun y h ↦ ?_⟩
+    have he := h t rfl
+    have hy : y ∈ arc t := ⟨he.symm ▸ ht.1, he.symm ▸ ht.2⟩
+    exact (on_arc hy).trans ((congrArg (edge t) (Subtype.ext he)).trans (on_arc ht).symm)
+
+/-- Each point is determined by a countable set of coordinates. -/
+theorem first_countable : FirstCountableTopology Tree := by
+  apply firstCountableTopology_of_regularSpace_of_isGδ_closure _
+    (fun _ ↦ ⟨univ, univ_mem, isCompact_univ.isCountablyCompact⟩)
+  intro x
+  obtain ⟨C, hc, h⟩ := separates x
+  have he : closure {x} = ⋂ t ∈ C, {y : Tree | y.val t = x.val t} := by
+    rw [isClosed_singleton.closure_eq]
+    ext y
+    simp only [mem_singleton_iff, mem_iInter, mem_ofPred_eq]
+    exact ⟨by rintro rfl _ _; rfl, h y⟩
+  rw [he]
+  exact IsGδ.biInter hc fun t _ ↦
+    IsGδ.preimage ((continuous_apply t).comp continuous_subtypeVal) isClosed_singleton.isGδ
+
+/-- The open edges form an uncountable disjoint family. -/
+theorem not_chain_condition :
+    ¬(∀ S : Set (Set Tree), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) →
+      S.PairwiseDisjoint id → S.Countable) := by
+  intro h
+  have hn (t : T) : (arc t).Nonempty := by
+    refine ⟨edge t ⟨1/2, by norm_num⟩, ?_⟩
+    simp only [arc, mem_ofPred_eq, edge_self]
+    norm_num
+  have hinj : Injective arc := by
+    intro t u he
+    obtain ⟨x, hx⟩ := hn t
+    exact one_arc hx (he ▸ hx)
+  have hr : (range arc).Countable := by
+    apply h
+    · rintro _ ⟨t, rfl⟩
+      exact ⟨arc_open t, hn t⟩
+    · rintro _ ⟨t, rfl⟩ _ ⟨u, rfl⟩ hne
+      exact disjoint_left.mpr fun _ ht hu ↦ hne (congrArg arc (one_arc ht hu))
+  have : Countable T := Set.countable_univ_iff.mp (by simpa using hr.preimage hinj)
+  have : MetrizableSpace (T → Bool) := inferInstance
+  exact FirstCountableCorsonNonEberlein.not_metrizableSpace
+    (IsEmbedding.subtypeVal (p := IsPath)).metrizableSpace
 
 open FrontierMined
 
