@@ -14,7 +14,8 @@ Checking both certifies that the two problems have opposite answers.
 
 The search accepts a small
 fragment of Lean syntax and compares explicit statements, including solved
-problems. Textual matches are suggestions. Only elaboration of the emitted
+problems. It also imports named theorems for catalogued implications that use
+a specific witness. Textual matches are suggestions. Only elaboration of the emitted
 example establishes an implication; even a verified implication between two
 open problems does not resolve either one.
 """
@@ -35,6 +36,14 @@ ROOT = Path(__file__).resolve().parents[1]
 CLOSE = {"(": ")", "[": "]", "{": "}", "⟨": "⟩"}
 IDENT = r"[^\W\d]\w*"
 DEFINITION = re.compile(r"^def (\w+)\s*:\s*Prop\s*:=\s*([^\n]*(?:\n[ \t]+[^\n]*)*)", re.M)
+
+
+# Some implications use a named witness and have no common binder shape.
+PSEUDO_ARC_SWAPS = "TopologyByExample.OpenProblems.Solutions.PseudoArcSwaps"
+EXPLICIT_IMPLICATIONS = {
+    ("TBE-OP-5697", "TBE-OP-5586"): (PSEUDO_ARC_SWAPS, "countablePower_bihomogeneous"),
+    ("TBE-OP-5697", "TBE-OP-5382"): (PSEUDO_ARC_SWAPS, "polish_witness"),
+}
 
 
 @dataclass(frozen=True)
@@ -222,15 +231,21 @@ def proof(x, y):
     return "by\n  rintro ⟨" + ", ".join(unpack) + "⟩\n  exact ⟨" + ", ".join(args + used) + "⟩"
 
 
+def is_literature_zfc(item):
+    return (item["logical_type"].startswith("Type A")
+            and item["provenance"] in {"literature", "literature-and-frontier"}
+            and not item["lean_module"].endswith(".FrontierMined"))
+
+
 def read_problem_shapes(root):
     records = json.loads((root / "notes/open-problems-survey/catalogue.json").read_text())["problems"]
     by_file = defaultdict(list)
+    explicit_ids = {pid for pair in EXPLICIT_IMPLICATIONS for pid in pair}
+    problems = {item["id"]: item for item in records if item["id"] in explicit_ids}
+    shapes = {}
     for item in records:
-        if item["logical_type"].startswith("Type A") and item["provenance"] in {
-            "literature", "literature-and-frontier"
-        } and not item["lean_module"].endswith(".FrontierMined"):
+        if is_literature_zfc(item):
             by_file[item["lean_file"]].append(item)
-    problems, shapes = {}, {}
     for filename, items in by_file.items():
         definitions = dict(DEFINITION.findall((root / filename).read_text()))
         for item in items:
@@ -287,7 +302,7 @@ def check_batch(root, imports, examples):
     return set(keep)
 
 
-def reuse(root, problems, shapes, edges, solved, checked_duals=()):
+def reuse(root, problems, shapes, edges, solved, checked_duals=(), semantic=()):
     """Try the exact recorded declaration in each logically valid direction in Lean.
 
     In particular, a literature_resolution record does not encode polarity.
@@ -313,8 +328,10 @@ def reuse(root, problems, shapes, edges, solved, checked_duals=()):
         imports.update((".".join(parts), problems[a]["lean_module"], problems[b]["lean_module"]))
         u, e = problems[a]["lean_name"], problems[b]["lean_name"]
         if kind == "implies":
+            if (a, b) in EXPLICIT_IMPLICATIONS:
+                imports.add(EXPLICIT_IMPLICATIONS[a, b][0])
             edge_type = u + " → " + e
-            term = proof(shapes[a], shapes[b])
+            term = edge_proof(a, b, shapes, semantic)
             final = "fun h ↦ " + decl + " (edge h)" if negative else "edge " + decl
         elif kind == "incompatible":
             edge_type = f"¬ ({u} ∧ {e})"
@@ -333,6 +350,16 @@ def reuse(root, problems, shapes, edges, solved, checked_duals=()):
     return sorted(check_batch(root, imports, examples))
 
 
+def edge_proof(a, b, shapes, semantic):
+    if (a, b) in EXPLICIT_IMPLICATIONS:
+        module, decl = EXPLICIT_IMPLICATIONS[a, b]
+        return f"{module}.{decl}"
+    if (a, b) in semantic:
+        from semantic_implications import semantic_proof
+        return semantic_proof(shapes[a], shapes[b])
+    return proof(shapes[a], shapes[b])
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--root", default=ROOT, type=Path)
@@ -340,15 +367,42 @@ def main(argv=None):
     parser.add_argument("--verify", action="store_true",
                         help="Elaborate examples and report accepted edges only; JSON also tries existing solutions.")
     parser.add_argument("--exclude-file", type=Path, help="Omit IDs listed one per line (e.g. pending PRs).")
+    parser.add_argument("--canonical-theory", action="store_true",
+                        help="Also compare premises and conclusions using canonical property implications.")
+    parser.add_argument("--bridge-records", action="store_true",
+                        help="Also try filling one missing premise next to a recorded problem in Lean.")
     args = parser.parse_args(argv)
     args.root = args.root.resolve()
     problems, shapes = read_problem_shapes(args.root)
     excluded = set(args.exclude_file.read_text().split()) if args.exclude_file else set()
+    solved = {p.stem for p in (args.root / "data/open-problems/solutions").glob("*.yaml")}
     edges = sorted((a, b) for a, b in discover(shapes) if a not in excluded and b not in excluded)
+    semantic = set()
+    if args.canonical_theory:
+        from semantic_implications import semantic_edges
+        from topology_by_example.content import load_content
+        semantic = {(a, b) for a, b in semantic_edges(load_content(args.root / "content"), shapes)
+                    if a not in excluded and b not in excluded}
+        edges = sorted(set(edges) | semantic)
+    bridges = set()
+    if args.bridge_records:
+        from semantic_implications import record_bridges
+        bridges = {(a, b) for a, b in record_bridges(shapes, solved)
+                   if a not in excluded and b not in excluded} - set(edges)
+        edges = sorted(set(edges) | bridges)
+    explicit = {pair for pair in EXPLICIT_IMPLICATIONS
+                if all(pid in problems and pid not in excluded for pid in pair)}
+    edges = sorted(set(edges) | explicit)
+    proof_search = semantic | bridges
     dual_edges = sorted((u, e, k) for u, e, k in duals(shapes) if u not in excluded and e not in excluded)
     imports = {problems[i]["lean_module"] for pair in [*edges, *dual_edges] for i in pair[:2]}
+    imports.update(EXPLICIT_IMPLICATIONS[pair][0] for pair in explicit)
     examples = {(a, b): f'example : {problems[a]["lean_name"]} →\n    {problems[b]["lean_name"]} :=\n'
-                + "  " + proof(shapes[a], shapes[b]).replace("\n", "\n  ") for a, b in edges}
+                + "  " + edge_proof(a, b, shapes, proof_search).replace("\n", "\n  ") for a, b in edges}
+    # A one-premise bridge is speculative. Bound its tactic search independently
+    # of the structurally justified implications and the canonical theory.
+    for pair in bridges:
+        examples[pair] = "set_option maxHeartbeats 12000 in\n" + examples[pair]
     for u, e, kind in dual_edges:
         un, en = problems[u]["lean_name"], problems[e]["lean_name"]
         typ = f"¬ ({un} ∧ {en})" if kind == "incompatible" else f"{un} ∨ {en}"
@@ -358,13 +412,13 @@ def main(argv=None):
     if args.lean:
         print(render(imports, {k: v for k, v in examples.items() if k in kept})[0], end="")
         return
-    solved = {p.stem for p in (args.root / "data/open-problems/solutions").glob("*.yaml")}
     report = {
-        "literature_zfc": len(problems), "parsed": len(shapes), "checked": args.verify,
+        "literature_zfc": sum(is_literature_zfc(p) for p in problems.values()), "parsed": len(shapes), "checked": args.verify,
         "candidates": len(edges), "dual_candidates": len(dual_edges),
+        "canonical_theory_candidates": len(semantic), "one_premise_candidates": len(bridges),
         "edges": [
             {"from": a, "to": b, "from_recorded": a in solved, "to_recorded": b in solved,
-             "hypotheses": "same" if set(shapes[a].atoms) == set(shapes[b].atoms) else "strict"}
+             "hypotheses": "named theorem" if (a, b) in explicit else "one missing premise" if (a, b) in bridges else "canonical theory" if (a, b) in semantic else "same" if set(shapes[a].atoms) == set(shapes[b].atoms) else "strict"}
             for a, b in sorted(set(edges) & kept)],
         "dual_relations": [
             {"universal": u, "existential": e, "relation": kind,
@@ -374,7 +428,7 @@ def main(argv=None):
     if args.verify:
         report["rejected"] = sorted(set(examples) - kept)
         report["checked_solution_transfers"] = reuse(
-            args.root, problems, shapes, kept & set(edges), solved, kept & set(dual_edges))
+            args.root, problems, shapes, kept & set(edges), solved, kept & set(dual_edges), proof_search)
     print(json.dumps(report, indent=2))
 
 

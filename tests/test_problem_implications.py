@@ -124,3 +124,29 @@ def test_signed_dual_transfer_emission(tmp_path, monkeypatch):
     assert mining.reuse(tmp_path, problems, shapes, [], {"u"}, [
         ("u", "e", "exhaustive"), ("u", "e", "incompatible")
     ]) == [("u", "e", "negative")]
+
+
+def test_named_frontier_implications_include_import_and_respect_exclusions(tmp_path, capsys):
+    source = "TBE-OP-5697"
+    target = "TBE-OP-5382"
+    excluded = "TBE-OP-5586"
+    catalogue = tmp_path / "notes/open-problems-survey/catalogue.json"
+    catalogue.parent.mkdir(parents=True)
+    catalogue.write_text(json.dumps({"problems": [
+        {"id": pid, "logical_type": "Type A", "provenance": "frontier",
+         "lean_module": "Example.FrontierMined", "lean_name": "Example.op" + pid[-4:]}
+        for pid in (source, target, excluded)
+    ]}))
+    omit = tmp_path / "exclusions.txt"
+    omit.write_text(excluded)
+    args = ["--root", str(tmp_path), "--exclude-file", str(omit)]
+    mining.main(args)
+    report = json.loads(capsys.readouterr().out)
+    assert report["literature_zfc"] == report["parsed"] == 0
+    assert [(e["from"], e["to"], e["hypotheses"]) for e in report["edges"]] == [
+        (source, target, "named theorem")
+    ]
+    mining.main([*args, "--lean"])
+    code = capsys.readouterr().out
+    assert "import " + mining.PSEUDO_ARC_SWAPS in code
+    assert mining.PSEUDO_ARC_SWAPS + ".polish_witness" in code
