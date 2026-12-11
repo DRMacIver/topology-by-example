@@ -350,7 +350,7 @@ variable {α : Type*} [Preorder α] [TopologicalSpace α] [Topology.IsUpperSet �
 
 /-- Every subspace of a space with the upper-set topology carries the upper-set topology of the
 induced order. -/
-theorem isUpperSet_subtype (s : Set α) : Topology.IsUpperSet s := by
+theorem isUpperSet_subtype_set (s : Set α) : Topology.IsUpperSet s := by
   refine ⟨TopologicalSpace.ext (funext fun U ↦ propext ?_)⟩
   change IsOpen U ↔ IsUpperSet U
   rw [isOpen_induced_iff]
@@ -410,7 +410,7 @@ theorem asphericalSpace_and_isFreeGroup_of_heightAtMostOne_of_pathConnected
 private theorem pathComponent_facts (h : HeightAtMostOne β) (b : β) :
     AsphericalSpace (pathComponent b) ∧
       ∀ c : pathComponent b, IsFreeGroup (FundamentalGroup (pathComponent b) c) := by
-  have := isUpperSet_subtype (pathComponent b)
+  have := isUpperSet_subtype_set (pathComponent b)
   have : PathConnectedSpace (pathComponent b) :=
     isPathConnected_iff_pathConnectedSpace.mp isPathConnected_pathComponent
   exact asphericalSpace_and_isFreeGroup_of_heightAtMostOne_of_pathConnected
