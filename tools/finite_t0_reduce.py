@@ -1229,6 +1229,162 @@ def analyse_group(gens: int, rels: list[Word], stats: dict | None = None,
     return out
 
 
+# ---------------------------------------------------------------- small cancellation
+# Definitions as in Lyndon–Schupp, Chapter V (not checked against the source). R is the
+# symmetrised closure of the relators: cyclically reduced, closed under cyclic permutation and
+# inversion. A piece is a common prefix of two distinct elements of R. C(p): no element of R is
+# a product of fewer than p pieces. C′(λ): a piece that is a prefix of r ∈ R has length < λ|r|
+# (C′(1/6) ⟹ C(7), C′(1/4) ⟹ C(5)). T(q): for 3 ≤ h < q there are no r₁, …, r_h ∈ R with every
+# product r_i r_{i+1} (i < h) and r_h r₁ cancelling, with r_{i+1} ≠ r_i⁻¹ for i < h. (We do not
+# also require r₁ ≠ r_h⁻¹: more tuples are tested, so this T(q) implies the book's.)
+
+def symmetrise(rels: Sequence[Word]) -> list[Word]:
+    out: set[Word] = set()
+    for r in rels:
+        r = cyclic_reduce(r)
+        for u in (r, inverse(r)):
+            out.update(u[k:] + u[:k] for k in range(len(u)))
+    return sorted(out)
+
+
+def _lcp(a: Word, b: Word) -> int:
+    k = 0
+    for x, y in zip(a, b):
+        if x != y:
+            break
+        k += 1
+    return k
+
+
+def piece_prefixes(R: list[Word]) -> dict[Word, int]:
+    """For each r in the (sorted, duplicate-free) symmetrised set, the length of its longest
+    prefix that is a piece: the longest common prefix with a neighbour in sorted order."""
+    out = {}
+    for i, r in enumerate(R):
+        best = 0
+        if i > 0:
+            best = _lcp(r, R[i - 1])
+        if i + 1 < len(R):
+            best = max(best, _lcp(r, R[i + 1]))
+        out[r] = best
+    return out
+
+
+def min_pieces(R: list[Word], mp: dict[Word, int] | None = None) -> float:
+    """The least number of pieces whose product (without cancellation) is an element of R."""
+    mp = mp if mp is not None else piece_prefixes(R)
+    least = float("inf")
+    for r in R:
+        n = len(r)
+        dist = [float("inf")] * (n + 1)
+        dist[0] = 0
+        for i in range(n):
+            if dist[i] == float("inf"):
+                continue
+            reach = min(mp[r[i:] + r[:i]], n - i)
+            for k in range(1, reach + 1):
+                if dist[i] + 1 < dist[i + k]:
+                    dist[i + k] = dist[i] + 1
+        least = min(least, dist[n])
+    return least
+
+
+def max_piece_ratio(R: list[Word], mp: dict[Word, int] | None = None) -> float:
+    mp = mp if mp is not None else piece_prefixes(R)
+    return max((mp[r] / len(r) for r in R), default=0.0)
+
+
+def condition_t(R: list[Word], q: int) -> bool:
+    """T(q) in the (stronger) form above, by bitset propagation over the cancellation graph."""
+    index = {r: i for i, r in enumerate(R)}
+    n = len(R)
+    by_first: dict[int, int] = defaultdict(int)
+    for i, r in enumerate(R):
+        by_first[r[0]] |= 1 << i
+    close = [by_first[r[-1] ^ 1] for r in R]                      # r → s cancels
+    strict = [close[i] & ~(1 << index[inverse(r)]) for i, r in enumerate(R)]
+    for start in range(n):
+        frontier = 1 << start
+        for h in range(1, q - 1):        # after h strict steps: walks r₁ … r_{h+1}
+            nxt = 0
+            for j in R_bits(frontier):
+                nxt |= strict[j]
+            frontier = nxt
+            if not frontier:
+                break
+            if h + 1 >= 3 and any(close[j] >> start & 1 for j in R_bits(frontier)):
+                return False
+    return True
+
+
+def R_bits(mask: int) -> Iterator[int]:
+    while mask:
+        low = mask & -mask
+        yield low.bit_length() - 1
+        mask ^= low
+
+
+def small_cancellation(gens: int, rels: Sequence[Word]) -> str | None:
+    """The first of C(6), C(4)–T(4), C(3)–T(6) that the presentation satisfies, or None.
+
+    Returns None unless the hypotheses of the asphericity theorem hold: at least one relator,
+    every relator cyclically reduced, nonempty and not a proper power, and no two relators equal
+    up to cyclic permutation and inversion. Under them the presentation complex is aspherical
+    (Huebschmann 1979, Thm 4, with Lyndon–Schupp V; not checked against the source).
+    """
+    if not rels:
+        return None
+    keys = set()
+    for r in rels:
+        if tuple(r) != cyclic_reduce(r) or not r or proper_power(tuple(r)) is not None:
+            return None
+        k = cyclic_key(tuple(r))
+        if k in keys:
+            return None
+        keys.add(k)
+    R = symmetrise(rels)
+    if len(R) > 4000:
+        return None
+    mp = piece_prefixes(R)
+    p = min_pieces(R, mp)
+    if p >= 6:
+        return "C′(1/6)" if max_piece_ratio(R, mp) < 1 / 6 else "C(6)"
+    if p >= 4 and condition_t(R, 4):
+        return "C′(1/4)-T(4)" if max_piece_ratio(R, mp) < 1 / 4 else "C(4)-T(4)"
+    if p >= 3 and condition_t(R, 6):
+        return "C(3)-T(6)"
+    return None
+
+
+def sc_group_facts(gens: int, rels: Sequence[Word], trivial: bool | None = None
+                   ) -> list[tuple[str, bool, str]]:
+    """Coordinates of G = ⟨gens | rels⟩ given that the presentation complex P is aspherical, so
+    a 2-dimensional K(G, 1):
+
+    * G is torsion-free (a finite-dimensional K(G, 1); Hatcher Prop. 2.45);
+    * χ(P) = 1 − gens + |rels| = χ(G); G trivial would make P contractible, so χ(P) ≠ 1 gives G
+      nontrivial; a torsion-free nontrivial group is infinite;
+    * an abelian G with a 2-dimensional K(G, 1) is 1, ℤ or ℤ² (finitely generated, torsion-free,
+      cohomological dimension ≤ 2), so χ(P) < 0, or an abelianisation with torsion or of rank
+      > 2, gives G nonabelian.
+    """
+    out = [("torsion-free-fundamental-group", True, "aspherical presentation complex")]
+    chi = 1 - gens + len(rels)
+    nontrivial = trivial is False
+    if chi != 1:
+        out.append(("simply-connected", False, f"χ(P) = {chi} ≠ 1"))
+        nontrivial = True
+    if nontrivial:
+        out.append(("finite-fundamental-group", False, "torsion-free and nontrivial"))
+    rank, torsion = smith_invariants([exponent_vector(tuple(w), gens) for w in rels], gens)
+    if chi < 0:
+        out.append(("abelian-fundamental-group", False, f"χ(P) = {chi} < 0"))
+    elif torsion or rank > 2:
+        out.append(("abelian-fundamental-group", False,
+                    "abelianisation not 0, ℤ or ℤ²"))
+    return out
+
+
 # ---------------------------------------------------------------- facts and the index
 
 Fact = tuple  # (value: bool, evidence: str)
@@ -1350,6 +1506,7 @@ class Profile:
     canon: Canon | None = None
     done: set = field(default_factory=set)
     checks: dict[str, list[str]] = field(default_factory=lambda: defaultdict(list))
+    pres: tuple | None = None        # (Tietze result, weak-core height), kept by `profile_pi1`
 
 
 COMP_COORDS = HOMOLOGY_COORDS + PI1_COORDS + (ASPH, "contractible")
@@ -1391,6 +1548,7 @@ class Evaluator:
             ("homology", 1, self.step_homology, HOMOLOGY_COORDS),
             ("automorphisms-small", 1, self.step_automorphisms_small, AUT_COORDS),
             ("pi1", 2, self.step_pi1, PI1_COORDS + (ASPH,)),
+            ("small-cancellation", 2, self.step_small_cancellation, PI1_COORDS + (ASPH,)),
             ("automorphisms", 1, self.step_automorphisms_short, AUT_COORDS),
             ("fpp-rules", 1, self.step_fpp_rules, (FPP,)),
             ("fpp-sat-short", 1, self.step_sat_short, (FPP,)),
@@ -1663,6 +1821,7 @@ class Evaluator:
             return
         pres = pc.edge_pres(core, pc.bfs_tree(core))
         tz = tietze_simplify(pres.gens, pres.rels)
+        pr.pres = (tz, h)
         pr.checks["pi1"].append(f"tietze: {tz.gens} generators, {len(tz.rels)} relators, "
                                 f"{tz.dropped} dropped, height {h}")
         # Library targets of finite_t0_pi1_certificates (matching up to renaming).
@@ -1903,6 +2062,74 @@ class Evaluator:
                 for m in msgs:
                     if m not in sp.checks[c]:
                         sp.checks[c].append(m)
+
+    def profile_small_cancellation(self, pr: Profile) -> None:
+        """π₁ and asphericity facts from a small-cancellation presentation complex.
+
+        The Tietze-simplified edge-path presentation (`profile_pi1`) presents π₁. When it is
+        C(6), C(4)–T(4) or C(3)–T(6) with no proper powers and no repeated relators
+        (`small_cancellation`), its presentation complex P is aspherical, so P is a K(π₁, 1) of
+        dimension two and `sc_group_facts` applies. Asphericity of the *space* is concluded only
+        on the 2-skeleton route: the weak core has height at most 2 and Tietze dropped no
+        relator, so the order complex of the weak core is homotopy equivalent to P (collapse a
+        spanning tree; Tietze eliminations are homotopy equivalences; the same argument as the
+        Lyndon rule of `profile_pi1`)."""
+        if "small-cancellation" in pr.done or all(c in pr.facts for c in PI1_COORDS + (ASPH,)):
+            return
+        pr.done.add("small-cancellation")
+        if pr.facts.get("contractible", (False,))[0]:
+            return
+        import finite_t0_pi1_certificates as pc
+        down = pr.canon.down
+        up = upper_sets(down)
+        beat = beat_core_mask((1 << len(down)) - 1, down, up, linear=True)
+        weak = weak_core_mask(beat, down, up, linear=True)
+        core = canonical(restrict(down, weak)).down
+        h = height(core)
+        if h <= 1:
+            return    # a graph: `profile_pi1` settles everything
+        # The Tietze result depends on the spanning tree; every root gives a presentation of π₁
+        # whose complex is the order complex up to the dropped S² summands. Try a few.
+        n_core = len(core)
+        roots = [0] + sorted({n_core - 1, n_core // 2, n_core // 3, (2 * n_core) // 3} - {0})
+        tz = sc = None
+        for i, root in enumerate(roots if n_core <= 1500 else [0]):
+            if i == 0 and pr.pres is not None:
+                t = pr.pres[0]
+            else:
+                pres = pc.edge_pres(core, pc.bfs_tree(core, root))
+                t = tietze_simplify(pres.gens, pres.rels)
+            got = small_cancellation(t.gens, t.rels)
+            if got is not None:
+                tz, sc = t, got
+                if t.dropped == 0:
+                    break
+        if sc is None:
+            pr.checks[ASPH].append("small cancellation: no C(6), C(4)-T(4) or C(3)-T(6)")
+            self.fire("small-cancellation", False)
+            return
+        before = dict(pr.facts)
+        trivial = pr.facts.get("simply-connected", (None,))[0]
+        for c, v, why in sc_group_facts(tz.gens, tz.rels, trivial):
+            pr.facts.setdefault(c, (v, f"tier2:small-cancellation {sc} ({why}; Huebschmann 1979, "
+                                       "not checked against the source)"))
+        if h <= 2 and tz.dropped == 0:
+            pr.facts.setdefault(ASPH, (True, f"tier2:small-cancellation {sc} (2-dimensional weak core, "
+                                             "no relator dropped: the order complex is ≃ the "
+                                             "aspherical presentation complex)"))
+        self.profile_rules(pr)
+        self.fire("small-cancellation", pr.facts != before)
+
+    def step_small_cancellation(self, sp: Space) -> None:
+        if sp.n == 0:
+            return
+        profiles = self.comp_profiles(sp)
+        for pr in profiles:
+            try:
+                self.profile_small_cancellation(pr)
+            except Timeout:
+                pr.checks["pi1"].append("small cancellation: timeout")
+        self.assemble(sp, profiles, "components")
 
 
 # ---------------------------------------------------------------- passes
@@ -2647,6 +2874,7 @@ def core_chain_count(rec: dict) -> int:
 TIER2_CHECKS = {"pi1", "pi1-target", "graph", "s2-summand", "collapse-to-graph", "lyndon",
                 "free-higher", "cyclic", "abelianisation", "one-relator", "todd-coxeter",
                 "permutation-rep", "torsion-power", "knuth-bendix", "free-product", "group-timeout",
+                "small-cancellation",
                 "automorphisms-long", "sat-long", "propagation"}
 
 
