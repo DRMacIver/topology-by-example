@@ -25,6 +25,9 @@ growing gaps between the squares rule out every such shift.
 The construction and proof were proposed by OpenAI's Codex; no published source recording this
 example was found. It is not claimed as new.
 
+The countable dispersion set and nonopen orbit arguments were added by OpenAI Codex (GPT-6)
+under the direction of Evgenii Pavlov.
+
 This file was written by OpenAI's Codex (GPT-6.2 Astra) and revised by Claude (Anthropic's AI
 model), working under the direction of Lucas Wiman (lucaswiman); the proof was checked by Claude
 agents and by Lean.
@@ -373,5 +376,114 @@ public theorem not_pathPreconnectedSpace : ¬ PathPreconnectedSpace Space := by
     ⟨(γ.map (continuous_coord 0)).cast (by simp [coord, block, insertAt])
       (by simp [coord, block, insertAt])⟩
   exact (not_joined_tip_iff foot).mpr (by simp [foot, ClosedTopologistsSineCurve.origin]) hjb.symm
+
+private theorem block_of_ne_ends {x : Space} {n : ℕ}
+    (hl : coord n x ≠ left n) (hr : coord n x ≠ right n) :
+    block n (coord n x) = x := by
+  apply Subtype.ext
+  funext i
+  change insertAt n (coord n x) i = coord i x
+  rcases lt_trichotomy i n with hi | rfl | hi
+  · simpa [insertAt, hi] using ((ordered x hi).resolve_right hl).symm
+  · simp [insertAt]
+  · simpa [insertAt, hi.not_gt, hi.ne'] using ((ordered x hi).resolve_left hr).symm
+
+private theorem blocks_cover (x : Space) : ∃ n, x ∈ range (block n) := by
+  classical
+  have ex : ∃ n, coord n x ≠ right n := by
+    by_contra! h
+    exact x.property.2 (funext h)
+  let n := Nat.find ex
+  have hn : coord n x ≠ right n := Nat.find_spec ex
+  refine ⟨n, coord n x, Subtype.ext (funext fun i ↦ ?_)⟩
+  change insertAt n (coord n x) i = coord i x
+  rcases lt_trichotomy i n with hi | rfl | hi
+  · simpa [insertAt, hi] using (not_not.mp (Nat.find_min ex hi)).symm
+  · simp [insertAt]
+  · simpa [insertAt, hi.not_gt, hi.ne'] using ((ordered x hi).resolve_left hn).symm
+
+/-- Removing the joints and a countable dispersion set from each block totally
+disconnects the chain. Any connected set left over must stay in one block. -/
+public theorem hasCountableDispersionSet : HasCountableDispersionSet Space := by
+  obtain ⟨D, hc, hd⟩ := PolishSpaces.closedSineCurve_hasCountableDispersionSet.exists_set
+  let E (n : ℕ) : Set Block := insert (left n) (insert (right n) D)
+  let S := ⋃ n, block n '' E n
+  refine ⟨S, countable_iUnion fun n ↦ ((hc.insert (right n)).insert (left n)).image _,
+    fun s hs hconn x hx y hy ↦ ?_⟩
+  obtain ⟨n, t, ht⟩ := blocks_cover x
+  let U : Set Space := {z | coord n z ≠ left n ∧ coord n z ≠ right n}
+  have hU : IsOpen U := (isOpen_ne_fun (continuous_coord n) continuous_const).inter
+    (isOpen_ne_fun (continuous_coord n) continuous_const)
+  have outside {z : Space} (hz : z ∈ s) {b : Block} (hb : block n b = z) : b ∉ E n := by
+    intro h
+    exact hs hz (mem_iUnion.mpr ⟨n, b, h, hb⟩)
+  have interior_of_mem {z : Space} (hz : z ∈ s) (hb : z ∈ range (block n)) : z ∈ U := by
+    obtain ⟨b, rfl⟩ := hb
+    have hn := outside hz rfl
+    simpa [U, E, coord_block] using (show b ≠ left n ∧ b ≠ right n from
+      ⟨fun h ↦ hn (Or.inl h), fun h ↦ hn (Or.inr (Or.inl h))⟩)
+  have closedBlock : IsClosed (range (block n)) := (isCompact_range (continuous_block n)).isClosed
+  have hstay : s ⊆ U := hconn.subset_left_of_subset_union hU closedBlock.isOpen_compl
+    (Set.disjoint_left.mpr fun z hz hn ↦ hn ⟨_, block_of_ne_ends hz.1 hz.2⟩)
+    (fun z hz ↦ (em (z ∈ range (block n))).imp (interior_of_mem hz) id)
+    ⟨x, hx, interior_of_mem hx ⟨t, ht⟩⟩
+  have him : coord n '' s ⊆ Dᶜ := by
+    rintro _ ⟨z, hz, rfl⟩ hD
+    have hi := hstay hz
+    exact outside hz (block_of_ne_ends hi.1 hi.2) (Or.inr (Or.inr hD))
+  have eq := hd _ him (hconn.image _ (continuous_coord n).continuousOn)
+    ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩
+  have h₁ := hstay hx
+  have h₂ := hstay hy
+  exact (block_of_ne_ends h₁.1 h₁.2).symm.trans
+    ((congrArg (block n) eq).trans (block_of_ne_ends h₂.1 h₂.2))
+
+/-- The orbit of the foot of the first block is not open. Every neighbourhood of the foot
+meets the open graph branch, but the foot cannot be joined to any point of that branch. -/
+public theorem exists_nonopen_orbit :
+    ∃ p : Space, ¬IsOpen {z : Space | ∃ e : Space ≃ₜ Space, e p = z} := by
+  let p := block 0 foot
+  let q := block 0 tip
+  let U : Set Space := {z | 0 < (coord 0 z).val.1}
+  have hU : IsOpen U := isOpen_lt continuous_const
+    (continuous_fst.comp (continuous_subtypeVal.comp (continuous_coord 0)))
+  have hright : right 0 = foot := by simp [right, Square]
+  have hbranch {z : Space} (hz : z ∈ U) : Joined q z := by
+    change 0 < (coord 0 z).val.1 at hz
+    have hr : coord 0 z ≠ right 0 := by
+      rw [hright]
+      intro he
+      simp [he, foot, ClosedTopologistsSineCurve.origin] at hz
+    have he : z = block 0 (coord 0 z) := by
+      apply Subtype.ext
+      funext i
+      change coord i z = insertAt 0 (coord 0 z) i
+      cases i with
+      | zero => simp [insertAt]
+      | succ i => simpa [insertAt] using (ordered z (Nat.zero_lt_succ i)).resolve_left hr
+    have hj : Joined tip (coord 0 z) := (ClosedTopologistsSineCurve.joined_iff _ _).mpr (by
+      simp [tip, ClosedTopologistsSineCurve.one, hz.ne'])
+    exact he ▸ hj.map (continuous_block 0)
+  have hpq : ¬ Joined q p := by
+    intro hj
+    apply not_joined_ends
+    simpa only [q, p, coord_block] using hj.map (continuous_coord 0)
+  have hcl : p ∈ closure U := by
+    have him : block 0 '' {x : Block | Joined tip x} ⊆ U := by
+      rintro _ ⟨x, hx, rfl⟩
+      change 0 < (coord 0 (block 0 x)).val.1
+      rw [coord_block]
+      have hx0 : x.val.1 ≠ 0 := by
+        have he := (ClosedTopologistsSineCurve.joined_iff _ _).mp hx
+        simpa [tip, ClosedTopologistsSineCurve.one] using he
+      exact lt_of_le_of_ne (ClosedTopologistsSineCurve.fst_nonneg x.property) hx0.symm
+    exact closure_mono him (mem_closure_image (continuous_block 0).continuousAt (dense_graph foot))
+  refine ⟨p, fun hopen ↦ ?_⟩
+  obtain ⟨z, ⟨e, he⟩, hz⟩ := mem_closure_iff.mp hcl _ hopen ⟨Homeomorph.refl _, rfl⟩
+  obtain ⟨w, hw, hwU⟩ := mem_closure_iff.mp hcl (e ⁻¹' U) (hU.preimage e.continuous)
+    (show e p ∈ U from he ▸ hz)
+  have hj : Joined (e p) (e w) := (hbranch (he ▸ hz)).symm.trans (hbranch hw)
+  have hpw : Joined p w := by simpa using hj.map e.symm.continuous
+  exact hpq ((hbranch hwU).trans hpw.symm)
 
 end TopologyByExample.Spaces.TopologistsSineCurveChain

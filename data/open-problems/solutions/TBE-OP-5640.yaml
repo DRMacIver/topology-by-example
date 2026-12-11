@@ -1,0 +1,10 @@
+problem_id: TBE-OP-5640
+resolution: proved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.IrrationalPlaneSymmetry.homogeneous
+notes: Rational-grid preserving shears take any two distinct points of the complement to opposite
+  points on a vertical axis. Conjugating central reflection interchanges the pair.

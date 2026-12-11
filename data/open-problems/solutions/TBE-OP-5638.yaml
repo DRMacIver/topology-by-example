@@ -1,9 +1,11 @@
 problem_id: TBE-OP-5638
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.FixedPointWedges.op5638
-notes: Apply Lucas Wiman’s dimension bounds in Sweep29FIrrationalPlane.
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: >-
+  Wiman proved the dimension bound in Sweep29FIrrationalPlane in #358. Pavlov supplied an independent proof in #365, which also proves the symmetry results.
