@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5126
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5126.proved
+notes: Witnessed by the countable product `IntSeqUpper := ℕ → IntUpper` of `ℤ` with the upper-set Alexandrov
+  topology. It is T0 and second countable (hence first countable); its product topology coincides with
+  the Scott topology of the pointwise order; it is not core-compact (every nonempty open cylinder leaves
+  a tail coordinate unconstrained against an open cover of `univ`); and it is not well-filtered (principal
+  upper sets of `(m, 0, 0, ...)` form a descending chain of compact saturated sets with empty intersection).
+  Not checked by a human. Not claimed as new.

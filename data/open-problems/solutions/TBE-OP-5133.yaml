@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5133
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5133.proved
+notes: Witnessed by the disjoint sum `TbeOp4888.Copies HofmannLawsonSpace ⊕ NatUpperSpace`. Both summands
+  are T0 core-compact T_D spaces, the left summand is not locally compact, and `NatUpperSpace` is not
+  T1. Not checked by a human. Not claimed as new.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5139
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5139.disproved
+notes: 'We prove in ZFC (`secondCountableTopology_of_countable_of_coreCompact_of_scott`) that every countable
+  core-compact Scott space is second countable (hence first countable and locally compact): whenever `V
+  ≪ U` in a countable Scott space, `V` is contained in the saturation of a finite subset of `U`, so `{interior
+  (saturation F) | F : Finset X}` is a countable basis. Not checked by a human. Not claimed as new.'
