@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5368
+resolution: proved
+date: "2026-12-11"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PolishRemainder.op5368
+notes: >-
+  Baire space times the real projective plane is bihomogeneous. The fibres are its connected
+  components. Their intersections with countable dense sets obstruct countable dense
+  homogeneity, and a compatible group structure would induce one on the real projective plane.
