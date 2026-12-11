@@ -1,0 +1,16 @@
+problem_id: TBE-OP-5001
+resolution: independent
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PerfectNormal.independent5001
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.PerfectNormal.models4829
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/396"
+notes: >-
+  In a perfectly normal compact Hausdorff space, first countability gives countable
+  tightness. If a subspace is nonseparable, its closure must therefore be
+  nonseparable too. This closed subspace is again compact and perfectly normal. The
+  equivalence with TBE-OP-4945 in the ambient universe transfers the independence
+  certificate for TBE-OP-4829.

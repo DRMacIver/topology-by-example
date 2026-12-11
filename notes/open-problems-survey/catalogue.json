@@ -136748,7 +136748,7 @@
       "source_id": "steen-seebach-2e",
       "locator": "WIP Other Properties study minimal size-3 triple #14",
       "axioms_or_forcing_note": "Split in Lean by ◊ (holds via the compact Suslin interval) and MA(aleph_1) (fails via MA(aleph_1) σ-compact perfectly normal separability); both hypotheses certified consistent with ZFC at ZFSet.{0} (TopologyByExample.OpenProblems.Conditional.frontier14Split). (covers 74 rows)",
-      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier14Split: holds under ◊ (via the compact Suslin interval) and fails under MA(aleph_1) (via MA(aleph_1) σ-compact perfectly normal separability). Formal internal ZFC independence of the topological statement itself remains unformalized.",
+      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier14Split: holds under ◊ (via the compact Suslin interval) and fails under MA(aleph_1) (via MA(aleph_1) σ-compact perfectly normal separability). An equivalence in the ambient set universe transfers the independence certificate for the sentence of TBE-OP-4829.",
       "rank": 4789,
       "id": "TBE-OP-4826"
     },
@@ -136775,7 +136775,7 @@
       "source_id": "steen-seebach-2e",
       "locator": "WIP Other Properties study minimal size-3 triple #18",
       "axioms_or_forcing_note": "Split in Lean by ◊ (holds via the compact Suslin interval) and MA(aleph_1) (fails via Weiss's theorem and compact perfectly normal separability); both hypotheses certified consistent with ZFC at ZFSet.{0} (TopologyByExample.OpenProblems.Conditional.frontier18Split). (covers 57 rows)",
-      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier18Split: holds under ◊ (via the compact Suslin interval) and fails under MA(aleph_1) (via Weiss's theorem and compact perfectly normal separability). Formal internal ZFC independence of the topological statement itself remains unformalized.",
+      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier18Split: holds under ◊ (via the compact Suslin interval) and fails under MA(aleph_1) (via Weiss's theorem and compact perfectly normal separability). The topological sentence is verified in a diamond model and refuted in the Solovay–Tennenbaum model.",
       "rank": 4790,
       "id": "TBE-OP-4827"
     },
@@ -136802,7 +136802,7 @@
       "source_id": "steen-seebach-2e",
       "locator": "WIP Other Properties study minimal size-3 triple #19",
       "axioms_or_forcing_note": "Split in Lean by ◊ (holds via the compact Suslin interval) and MA(aleph_1) (fails via Weiss's theorem and compact perfectly normal separability); both hypotheses certified consistent with ZFC at ZFSet.{0} (TopologyByExample.OpenProblems.Conditional.frontier19Split). (covers 57 rows)",
-      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier19Split: holds under ◊ (via the compact Suslin interval) and fails under MA(aleph_1) (via Weiss's theorem and compact perfectly normal separability). Formal internal ZFC independence of the topological statement itself remains unformalized.",
+      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier19Split: holds under ◊ (via the compact Suslin interval) and fails under MA(aleph_1) (via Weiss's theorem and compact perfectly normal separability). An equivalence in the ambient set universe transfers the independence certificate for the sentence of TBE-OP-4827.",
       "rank": 4791,
       "id": "TBE-OP-4828"
     },
@@ -136829,7 +136829,7 @@
       "source_id": "steen-seebach-2e",
       "locator": "WIP Other Properties study minimal size-3 triple #23",
       "axioms_or_forcing_note": "Split in Lean by ◊ (holds via the compact Suslin interval) and MA(aleph_1) (fails via MA(aleph_1) compact perfectly normal separability); both hypotheses certified consistent with ZFC at ZFSet.{0} (TopologyByExample.OpenProblems.Conditional.frontier23Split). (covers 19 rows)",
-      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier23Split: holds under ◊ (via the compact Suslin interval) and fails under MA(aleph_1) (via MA(aleph_1) compact perfectly normal separability). Formal internal ZFC independence of the topological statement itself remains unformalized.",
+      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier23Split: holds under ◊ (via the compact Suslin interval) and fails under MA(aleph_1) (via MA(aleph_1) compact perfectly normal separability). The topological sentence is verified in a diamond model and refuted in the Solovay–Tennenbaum model.",
       "rank": 4792,
       "id": "TBE-OP-4829"
     },
@@ -137450,7 +137450,7 @@
       "source_id": "steen-seebach-2e",
       "locator": "WIP Other Properties study minimal size-3 triple #8",
       "axioms_or_forcing_note": "Split in Lean by ◊ (holds via Ostaszewski's space) and MA(aleph_1) (fails via Weiss's theorem); both hypotheses certified consistent with ZFC at ZFSet.{0} (TopologyByExample.OpenProblems.Conditional.frontier08Split). (covers 76 rows)",
-      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier08Split: holds under ◊ (via Ostaszewski's space) and fails under MA(aleph_1) (via Weiss's theorem). Formal internal ZFC independence of the topological statement itself remains unformalized.",
+      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier08Split: holds under ◊ (via Ostaszewski's space) and fails under MA(aleph_1) (via Weiss's theorem). An equivalence in the ambient set universe transfers the independence certificate for the sentence of TBE-OP-4864.",
       "rank": 4815,
       "id": "TBE-OP-4862"
     },
@@ -137477,7 +137477,7 @@
       "source_id": "steen-seebach-2e",
       "locator": "WIP Other Properties study minimal size-3 triple #9",
       "axioms_or_forcing_note": "Split in Lean by ◊ (holds via Ostaszewski's space) and MA(aleph_1) (fails via Weiss's theorem); both hypotheses certified consistent with ZFC at ZFSet.{0} (TopologyByExample.OpenProblems.Conditional.frontier09Split). (covers 76 rows)",
-      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier09Split: holds under ◊ (via Ostaszewski's space) and fails under MA(aleph_1) (via Weiss's theorem). Formal internal ZFC independence of the topological statement itself remains unformalized.",
+      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier09Split: holds under ◊ (via Ostaszewski's space) and fails under MA(aleph_1) (via Weiss's theorem). An equivalence in the ambient set universe transfers the independence certificate for the sentence of TBE-OP-4864.",
       "rank": 4816,
       "id": "TBE-OP-4863"
     },
@@ -137504,7 +137504,7 @@
       "source_id": "steen-seebach-2e",
       "locator": "WIP Other Properties study minimal size-3 triple #10",
       "axioms_or_forcing_note": "Split in Lean by ◊ (holds via Ostaszewski's space) and MA(aleph_1) (fails via Weiss's theorem); both hypotheses certified consistent with ZFC at ZFSet.{0} (TopologyByExample.OpenProblems.Conditional.frontier10Split). (covers 76 rows)",
-      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier10Split: holds under ◊ (via Ostaszewski's space) and fails under MA(aleph_1) (via Weiss's theorem). Formal internal ZFC independence of the topological statement itself remains unformalized.",
+      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier10Split: holds under ◊ (via Ostaszewski's space) and fails under MA(aleph_1) (via Weiss's theorem). The topological sentence is verified in a diamond model and refuted in the Solovay–Tennenbaum model.",
       "rank": 4817,
       "id": "TBE-OP-4864"
     },
@@ -137531,7 +137531,7 @@
       "source_id": "steen-seebach-2e",
       "locator": "WIP Other Properties study minimal size-3 triple #11",
       "axioms_or_forcing_note": "Split in Lean by ◊ (holds via Ostaszewski's space) and MA(aleph_1) (fails via Weiss's theorem); both hypotheses certified consistent with ZFC at ZFSet.{0} (TopologyByExample.OpenProblems.Conditional.frontier11Split). (covers 76 rows)",
-      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier11Split: holds under ◊ (via Ostaszewski's space) and fails under MA(aleph_1) (via Weiss's theorem). Formal internal ZFC independence of the topological statement itself remains unformalized.",
+      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier11Split: holds under ◊ (via Ostaszewski's space) and fails under MA(aleph_1) (via Weiss's theorem). An equivalence in the ambient set universe transfers the independence certificate for the sentence of TBE-OP-4864.",
       "rank": 4818,
       "id": "TBE-OP-4865"
     },
@@ -137558,7 +137558,7 @@
       "source_id": "steen-seebach-2e",
       "locator": "WIP Other Properties study minimal size-3 triple #12",
       "axioms_or_forcing_note": "Split in Lean by ◊ (holds via Ostaszewski's space) and MA(aleph_1) (fails via Weiss's theorem); both hypotheses certified consistent with ZFC at ZFSet.{0} (TopologyByExample.OpenProblems.Conditional.frontier12Split). (covers 76 rows)",
-      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier12Split: holds under ◊ (via Ostaszewski's space) and fails under MA(aleph_1) (via Weiss's theorem). Formal internal ZFC independence of the topological statement itself remains unformalized. Literature check 2026-12-08: reported resolved (independent of ZFC: under diamond there is a perfectly normal countably compact non-compact space, while under MA_aleph_1 every such space is compact) by A. J. Ostaszewski, J. London Math. Soc. 14 (1976) 505-516, and W. Weiss, Canad. J. Math. 30 (1978) 243-249; the two conditional halves are formalised as stated above.",
+      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier12Split: holds under ◊ (via Ostaszewski's space) and fails under MA(aleph_1) (via Weiss's theorem). An equivalence in the ambient set universe transfers the independence certificate for the sentence of TBE-OP-4864. Literature check 2026-12-08: reported resolved (independent of ZFC: under diamond there is a perfectly normal countably compact non-compact space, while under MA_aleph_1 every such space is compact) by A. J. Ostaszewski, J. London Math. Soc. 14 (1976) 505-516, and W. Weiss, Canad. J. Math. 30 (1978) 243-249; the two conditional halves are formalised as stated above.",
       "rank": 4819,
       "id": "TBE-OP-4866"
     },
@@ -137585,7 +137585,7 @@
       "source_id": "steen-seebach-2e",
       "locator": "WIP Other Properties study minimal size-3 triple #13",
       "axioms_or_forcing_note": "Split in Lean by ◊ (holds via Ostaszewski's space) and MA(aleph_1) (fails via Weiss's theorem); both hypotheses certified consistent with ZFC at ZFSet.{0} (TopologyByExample.OpenProblems.Conditional.frontier13Split). (covers 76 rows)",
-      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier13Split: holds under ◊ (via Ostaszewski's space) and fails under MA(aleph_1) (via Weiss's theorem). Formal internal ZFC independence of the topological statement itself remains unformalized.",
+      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier13Split: holds under ◊ (via Ostaszewski's space) and fails under MA(aleph_1) (via Weiss's theorem). An equivalence in the ambient set universe transfers the independence certificate for the sentence of TBE-OP-4864.",
       "rank": 4820,
       "id": "TBE-OP-4867"
     },
@@ -137693,7 +137693,7 @@
       "source_id": "steen-seebach-2e",
       "locator": "WIP Other Properties study minimal size-3 triple #20",
       "axioms_or_forcing_note": "Split in Lean by ◊ (holds via the uniform-height cone over Ostaszewski's space) and MA(aleph_1) (fails via Weiss's theorem); both hypotheses certified consistent with ZFC at ZFSet.{0} (TopologyByExample.OpenProblems.Conditional.frontier20Split). (covers 40 rows)",
-      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier20Split: holds under ◊ (via the uniform-height cone over Ostaszewski's space) and fails under MA(aleph_1) (via Weiss's theorem). Formal internal ZFC independence of the topological statement itself remains unformalized.",
+      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier20Split: holds under ◊ (via the uniform-height cone over Ostaszewski's space) and fails under MA(aleph_1) (via Weiss's theorem). An equivalence in the ambient set universe transfers the independence certificate for the sentence of TBE-OP-4864.",
       "rank": 4824,
       "id": "TBE-OP-4871"
     },
@@ -137720,7 +137720,7 @@
       "source_id": "steen-seebach-2e",
       "locator": "WIP Other Properties study minimal size-3 triple #21",
       "axioms_or_forcing_note": "Split in Lean by ◊ (holds via the uniform-height cone over Ostaszewski's space) and MA(aleph_1) (fails via Weiss's theorem); both hypotheses certified consistent with ZFC at ZFSet.{0} (TopologyByExample.OpenProblems.Conditional.frontier21Split). (covers 40 rows)",
-      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier21Split: holds under ◊ (via the uniform-height cone over Ostaszewski's space) and fails under MA(aleph_1) (via Weiss's theorem). Formal internal ZFC independence of the topological statement itself remains unformalized.",
+      "status_notes": "Split by certified-consistent hypotheses in TopologyByExample.OpenProblems.Conditional.frontier21Split: holds under ◊ (via the uniform-height cone over Ostaszewski's space) and fails under MA(aleph_1) (via Weiss's theorem). An equivalence in the ambient set universe transfers the independence certificate for the sentence of TBE-OP-4864.",
       "rank": 4825,
       "id": "TBE-OP-4872"
     },
@@ -139698,7 +139698,7 @@
       "source_id": "steen-seebach-2e",
       "locator": "Compact Hausdorff frontier (size 2): perfectly-normal, ~separable",
       "axioms_or_forcing_note": "",
-      "status_notes": "",
+      "status_notes": "An equivalence in the ambient set universe transfers the independence certificate for the sentence of TBE-OP-4829.",
       "rank": 4898,
       "id": "TBE-OP-4945"
     },
@@ -141242,8 +141242,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff spaces minimal unrealised assignment (size 2, 3 open rows)",
-      "axioms_or_forcing_note": "Witnessed conditionally under: binary-souslin-tree, ch; ZFC status open.",
-      "status_notes": "Minimal unrealised assignment (size 2) covering 3 uncovered open row(s) of the Compact Hausdorff spaces monograph.",
+      "axioms_or_forcing_note": "The compact nonseparability sentence holds in a diamond model and fails in the Solovay–Tennenbaum model.",
+      "status_notes": "An equivalence in the ambient set universe transfers the independence certificate for the sentence of TBE-OP-4829.",
       "rank": 4954,
       "id": "TBE-OP-5001"
     },
