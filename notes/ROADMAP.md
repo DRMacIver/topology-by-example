@@ -99,6 +99,22 @@ witnesses are computed and have no Lean certificates.
 4. **Tier-2 textbook bridges:** Prove `Bridge.lean` equivalences in `lean/Textbooks/Engelking/` and `Halbeisen/` on demand whenever harvesting a theorem resolves a study candidate or open problem.
 5. **Partial-profile policy:** Continue prioritising study-relevant coordinates for new spaces without forcing full-grid settlement; leave missing facts honestly as "currently unknown" and distinguish researched open problems from unformalised gaps.
 
+### Later plans
+
+- **_Group Theory by Example_ companion (owner, 2026-12-11; not started).** An example-driven,
+  Lean-verified companion on finitely presented groups: properties (finite, abelian,
+  torsion-free, residually finite, Hopfian, one-relator, hyperbolic, amenable, linear, …), example
+  groups with their own pages, and theorems relating the properties. The two projects share
+  examples: every finitely presented group is π₁ of a finite space (via its presentation complex),
+  so each group page can link its smallest known finite model and vice versa. Unlike the
+  finite-space study, most of these properties are undecidable from a presentation (Adian–Rabin),
+  so the aim is examples and theorems, not an algorithm. Begin after the finite-space study; seed it
+  from the group examples the finite-space automation turns up
+  ([problem backlog](finite-spaces-study/problem-backlog.md)), the existing Lean
+  (`Wip/GroupTheory*.lean`: Baumslag–Solitar, Higman, amalgams; free-product torsion) and the
+  automation's group rules (`tools/finite_t0_rules_*.py`). Position it against existing resources
+  (e.g. the Groupprops wiki) after a literature check.
+
 ## Verification cadence
 
 One full finishing gate covers each substantial integrated batch: `uv run pytest` (which includes canonical content validation, generated-Lean freshness, monograph generated-file freshness, and strict/draft site builds), `lake build --wfail`, and `lake lint` when Lean inputs change. Use `uv run pytest -m 'not integration'` for fast development checks. After local verification and a push, open a PR with auto-merge and continue unrelated work while monitoring CI asynchronously.
