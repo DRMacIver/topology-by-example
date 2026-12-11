@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5254
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5254.proved
+notes: Witnessed by `Deep1OtherPropsSpaces.OrdinalSquareCorkscrew.Space` (`DoubleJones.Space` on `DeletedOrdinalSquare`),
+  which is regular Hausdorff (hence Urysohn), countably compact, scattered (hence totally disconnected),
+  and not totally separated. Not checked by a human. Not claimed as new.

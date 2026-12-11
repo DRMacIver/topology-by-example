@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5268
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5268.proved
+notes: Witnessed by `Deep1OtherPropsSpaces.BetaHalfLine.BetaHalfLineProduct = (β[0, ∞) \ {remPt}) × β[0,
+  ∞)`, which is regular (completely regular), connected, separable, weakly locally compact, countably
+  compact, and not normal by a Tamano-style product lemma. Not checked by a human. Not claimed as new.

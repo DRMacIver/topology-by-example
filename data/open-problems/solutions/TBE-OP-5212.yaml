@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5212
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5212.proved
+notes: 'Witnessed by `Deep1OtherPropsSpaces.LeftRayCard.NormConnSpace = (ContinuumCube × PseudoArc) ×
+  (ℕ → LeftRayCard bigCard)` for regular `bigCard > 2 ^ #(ContinuumCube × PseudoArc)`. The closed projection
+  onto the compact factor makes it normal; it is also connected, not path connected, countably compact,
+  not sequentially compact, and not weakly locally compact. Not checked by a human. Not claimed as new.'

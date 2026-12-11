@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5180
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5180.proved
+notes: Witnessed by `Deep1OtherPropsSpaces.LongConeProduct = LongRay × OnePoint (LongRay × Ioc 0 1)`.
+  It is completely regular, not normal, locally path connected, and sequentially compact. Not checked
+  by a human. Not claimed as new.
