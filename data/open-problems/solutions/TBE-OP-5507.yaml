@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5507
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PolishReuse.op5507
+notes: Use the rigid compact comb attachment with the dimension and dispersion bounds from Sweep29CComb.

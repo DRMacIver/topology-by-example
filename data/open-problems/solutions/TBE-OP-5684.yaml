@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5684
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TailSweep.op5684
+notes: The base of the ordinal tail extension is open and dense, so separability is equivalent to separability of the base.
