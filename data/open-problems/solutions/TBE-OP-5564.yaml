@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5564
+resolution: disproved
+date: "2026-12-11"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5564.disproved
+notes: "Self-homeomorphisms permute the horizontal projection fibres. Boundary ports are isolated in their fibres, while points on the Cantor section over generic coordinates are not."

@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5440
+resolution: proved
+date: "2026-12-11"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5440.proved
+notes: "The compact-transversal Cantor strip is totally disconnected, fails total separation, and has two points that no homeomorphism can interchange."
