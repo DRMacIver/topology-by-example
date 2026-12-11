@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.Solutions.PerfectNormal.Sentences
-import Mathlib.Data.Set.Finite.Lattice
+import TopologyByExample.OpenProblems.Solutions.PerfectNormal.Finite
 import TopologyByExample.Forcing.Examples.NSVGammaNModel
 import TopologyByExample.Forcing.Iteration.FiniteSupport
 
@@ -27,17 +27,6 @@ namespace TopologyByExample.OpenProblems.Solutions.PerfectNormal
 open TopologyByExample.Forcing
 
 variable {M : Set ZFSet.{0}} [TransitiveModel M]
-
-omit [TransitiveModel M] in
-private theorem finite_members {F : ZFSet.{0}} (hF : IsFiniteIn M F) :
-    Set.Finite {x : ZFSet.{0} | x ∈ F} := by
-  obtain ⟨n, f, _, hf, hs⟩ := hF
-  apply (Set.finite_range (fun i : Fin n ↦ apply f (zfNat i.val))).subset
-  intro x hx
-  obtain ⟨j, hj, hjx⟩ := hs.2 x hx
-  obtain ⟨m, rfl⟩ := mem_omega_iff.mp
-    (isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) hj)
-  exact ⟨⟨m, zfNat_mem_iff.mp hj⟩, apply_eq_of_mem (isFunction_of_isFunc hf.1) hjx⟩
 
 private theorem countable_image {D : ZFSet.{0}} (hd : D ∈ M) (hc : IsCountableIn M D)
     {F : ZFSet.{0} → ZFSet.{0}} (hm : ∀ x ∈ D, F x ∈ M)

@@ -17,9 +17,9 @@ The noncompactness questions TBE-OP-4862–4867 and 4871–4872 are equivalent.
 TBE-OP-4826, 4829, 4945 and 5001 reduce to the compact nonseparability question.
 TBE-OP-4827 and 4828 ask for nonseparability under countable or sequential compactness.
 
-The equivalences are in the ambient universe. A proof of independence for one of the
-three sentences could be transported to the corresponding questions by
-`IndependentOfZFC.congr`. The last section makes each faithfulness proof explicit.
+The equivalences are in the ambient universe. The last section makes each faithfulness
+proof explicit. The companion independence module applies `IndependentOfZFC.congr`
+to the eight noncompactness questions.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Lucas Wiman.
 -/
@@ -174,12 +174,6 @@ theorem op4829_or_op4864_of_op4827 :
   by_cases hK : CompactSpace Y
   · exact Or.inl ⟨Y, inferInstance, h, hn, hK⟩
   · exact Or.inr ⟨Y, inferInstance, h, hK, hc⟩
-
-/-- Transport independence along the cone reduction, given a certificate for TBE-OP-4864. -/
-def transfer4872 (cert :
-    IndependentOfZFC OtherPropsFrontier10T6AndNotCompactAndCountCompact) :
-    IndependentOfZFC OtherPropsFrontier21T6AndSeqCompactAndNotWlc :=
-  cert.congr op4872.symm
 
 /-- Countable tightness lets a countable dense set in the closure be approximated from within. -/
 theorem separable_of_closure [CountablyTightSpace X] (A : Set X)

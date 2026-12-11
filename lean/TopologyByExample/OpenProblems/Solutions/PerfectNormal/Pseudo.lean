@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
+public import TopologyByExample.OpenProblems.Solutions.PerfectNormal.Finite
 
 /-!
 # Thinning a countable set by a pseudo-intersection
@@ -29,13 +29,6 @@ private theorem finite_zfNat (k : ℕ) : (zfNat.{0} k).toSet.Finite := by
   | succ k ih =>
     exact (ih.insert (zfNat k)).subset fun x hx =>
       Set.mem_insert_iff.mpr (ZFSet.mem_insert_iff.mp hx)
-
-omit [TransitiveModel M] in
-private theorem finite_of_internal {X : ZFSet.{0}} (hX : IsFiniteIn M X) : X.toSet.Finite := by
-  obtain ⟨k, f, _, _, hf⟩ := hX
-  refine ((finite_zfNat k).image (apply f)).subset fun x hx => ?_
-  obtain ⟨n, hn, hnx⟩ := hf.2 x hx
-  exact ⟨n, hn, apply_eq_of_mem (isFunction_of_isFunc hf.1) hnx⟩
 
 private theorem exists_internal_finite_choice {X : Set ZFSet.{0}} (hX : X.Finite)
     {A : ZFSet.{0}} (hA : A ∈ M) {R : ZFSet.{0} → ZFSet.{0} → Prop}
@@ -191,7 +184,7 @@ theorem thin_set {D A : ZFSet.{0}}
       exact ZFSet.notMem_empty _ (heq ▸ hX)
     · intro G _ hGF _ hGfin N hN
       obtain ⟨B, hBM, hBA, hBfin, hB⟩ :=
-        exists_internal_finite_choice (finite_of_internal hGfin) ha
+        exists_internal_finite_choice (finite_members hGfin) ha
           (fun X hX => (hmem X).mp (hGF hX))
       obtain ⟨C, hCM, hCA, hCfin, hC⟩ :=
         exists_internal_finite_choice (finite_of_nat_bound hf hN) ha
@@ -233,7 +226,7 @@ theorem thin_set {D A : ZFSet.{0}}
       obtain ⟨_, x, hx, _, hxn⟩ := ZFSet.mem_sep.mp (hTail n hn.1 hn.2)
       have hEq := apply_eq_of_mem (isFunction_of_isFunc hf.1) hxn
       exact ⟨x, (hPmem x).mpr ⟨hx, hEq.symm ▸ hn.1⟩, hEq⟩
-    have hTailFin := ((finite_of_internal hfinite).image (apply f)).subset hTailSub
+    have hTailFin := ((finite_members hfinite).image (apply f)).subset hTailSub
     obtain ⟨K, hK, hbound⟩ := finite_subset_omega_bound hTailFin (fun _ hn => hQinf.1 hn.1)
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp hK
     obtain ⟨j, rfl⟩ := mem_omega_iff.mp hN

@@ -17,8 +17,9 @@ families of subsets. Conversely every ZF set is the image of a small type. In th
 universe the coded topology and each covering and separation property correspond to
 their usual counterparts on this type.
 
-The final construction takes two positive models and a joint negative model as hypotheses.
-Producing those models remains open here.
+The final construction packages three certificates from two positive models and
+a joint negative model. The companion proofs supply both models for TBE-OP-4864.
+The nonseparability questions still need the compact witness and the joint exclusion.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Lucas Wiman.
 -/
