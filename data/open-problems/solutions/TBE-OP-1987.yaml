@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1987
+resolution: disproved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5792.finite_union_disproved
+notes: >-
+  No for the countable cube. The middle coordinate slice and a transverse edge are compact.
+  Each lies in an embedded copy of the countable power of the real line. Their union cannot
+  lie in any compatible group subspace, by the same fixed-point obstruction as TBE-OP-5792.
+  This answers Question 4.4 of Arhangel’skii and van Mill, QAGT 40 (2022), 107–112.

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.QagtPartQ3
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+import TopologyByExample.OpenProblems.Solutions.HilbertCubeSlices
 
 /-!
 # A nowhere dense slice and a transverse arc cannot lie in a group subspace
@@ -152,5 +153,30 @@ theorem disproved : ¬ ArhangelskiiVanMillHilbertCubeNowhereDenseClosedGroupwise
   have hc : IsClosed cross := (closed_sheet 0 half).union closed_edge
   have thin : IsNowhereDense cross := (thin_sheet 0 half).union thin_edge
   exact no_group (h cross hc (by simpa only [IsNowhereDense, hc.closure_eq] using thin))
+
+private theorem two_pieces :
+    IsGroupwiseEmbedded (sheet 0 half) ∧ IsGroupwiseEmbedded (range edge) := by
+  obtain ⟨f, hf, cover⟩ := HilbertCubeSlices.exists_embedding half (by norm_num [half])
+  obtain ⟨Z, hin, group⟩ := HilbertCubeSlices.groupwiseEmbedded_pseudoInterior f hf
+  refine ⟨⟨Z, cover.trans hin, group⟩, ?_⟩
+  obtain ⟨g, hg, all⟩ := HilbertCubeSlices.exists_embedding 1 (by norm_num)
+  let e : Q ≃ₜ Q := Homeomorph.piCongrLeft (Y := fun _ : ℕ ↦ I) (Equiv.swap 0 1)
+  obtain ⟨W, hw, grp⟩ :=
+    HilbertCubeSlices.groupwiseEmbedded_pseudoInterior (e ∘ g) (e.isEmbedding.comp hg)
+  refine ⟨W, fun z hz ↦ hw ?_, grp⟩
+  have hone : z 1 = 1 := by
+    obtain ⟨u, rfl⟩ := hz
+    norm_num [edge, pin]
+  have hzero : (e.symm z) 0 = 1 := by
+    simpa [e, Homeomorph.piCongrLeft_symm_apply] using hone
+  obtain ⟨x, hx, he⟩ := all hzero
+  exact ⟨x, hx, by simp [Function.comp_apply, he]⟩
+
+/-- In the Hilbert cube, two compact groupwise embedded subspaces can have a union that
+is not groupwise embedded (Arhangel’skii and van Mill, Question 4.4). -/
+theorem finite_union_disproved : ¬ ArhangelskiiVanMillGroupwiseEmbeddedUnion := by
+  intro h
+  exact no_group (h ℕ _ _ inferInstance (closed_sheet 0 half).isCompact closed_edge.isCompact
+    two_pieces.1 two_pieces.2)
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp5792
