@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5201
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5201.proved
+notes: Witnessed by `Deep1OtherPropsSpaces.CubeClosure.CubeClosureProduct = carrier × ContinuumCube`,
+  where `carrier ⊆ ContinuumCube` is the `ω₁`-closure of a countable dense set under sequential cluster
+  points and convex segments. It is regular, locally connected, separable, countably compact, and not
+  normal by a Tamano-style product lemma. Not checked by a human. Not claimed as new.

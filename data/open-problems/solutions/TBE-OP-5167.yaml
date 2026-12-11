@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5167
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5167.proved
+notes: 'Witnessed by `Deep1OtherPropsSpaces.AlteredLongStrip`, the one-point extension of `LongRay × [0,
+  1]` whose neighbourhoods of `∞` omit the closed cofinal set `{(ofOmegaOne β, 0) | β : OmegaOne}`. It
+  is Hausdorff, not regular, locally connected, and countably compact. Not checked by a human. Not claimed
+  as new.'
