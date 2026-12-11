@@ -4,7 +4,7 @@ date: '2026-12-09'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4136.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/128
 notes: 'No. The domain is a countable subset of the plane: points a(k,j) = (1/(k+1), h(k,j)) and b(k,j)

@@ -4,7 +4,7 @@ date: '2026-12-09'
 contributor: Evgenii Pavlov
 github: ep599
 agent: Antigravity
-model: Gemini 4 Neon (XHigh)
+model: Gemini 4 Neon
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0884.disproved
 notes: >-
   Disproved in ZFC (Arhangel'skii and Buzyakova, "Better subtopologies", QAGT 44(2) (2026),

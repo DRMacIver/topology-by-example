@@ -4,7 +4,7 @@ date: '2026-12-08'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4163.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/55
 notes: Yes. This is Theorem 3.2 of F. Lin and R. Shen, "On rectifiable spaces and paratopological groups",

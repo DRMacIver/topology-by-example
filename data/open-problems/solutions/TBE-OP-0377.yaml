@@ -4,7 +4,7 @@ date: '2026-12-08'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0377.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/96
 notes: 'Yes. Z. Balogh, A small Dowker space in ZFC, Proc. Amer. Math. Soc. 124 (1996), 2555-2560, constructs

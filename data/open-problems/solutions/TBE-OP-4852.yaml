@@ -4,7 +4,7 @@ date: '2026-12-08'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4852.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/41
 notes: 'The counterexample is the σ-product of the Cantor cube indexed by the subsets of ℝ (the points

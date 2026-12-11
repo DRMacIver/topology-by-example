@@ -4,7 +4,7 @@ date: '2026-12-11'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5725.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. The comb space is a closed subset of the plane, so it is finite-dimensional. Its product with

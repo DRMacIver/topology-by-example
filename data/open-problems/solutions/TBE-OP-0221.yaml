@@ -4,7 +4,7 @@ date: '2026-12-08'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0221.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/70
 notes: 'No: the product of two dcpos with sober Scott spaces need not have a sober Scott space, for the

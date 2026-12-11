@@ -32,8 +32,8 @@ resolution: disproved            # proved | disproved | consistent | independent
 date: "2026-12-08"
 contributor: "Your Name"
 github: "your-github-handle"     # optional
-agent: "Claude Code"             # optional (e.g. "Claude Code", "Codex", "Antigravity", "Human only")
-model: "Claude Opus"             # optional
+agent: "Claude Code"             # optional harness (e.g. "Claude Code", "Codex", "Antigravity", "Human only")
+model: "Claude Opus 5.5"         # model name(s) only; see formatting rules below
 lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4633.disproved"
 forcing_declaration: ""          # optional; required for non-ZFC consistency/independence resolutions
 pr_url: "https://github.com/..." # optional
@@ -42,6 +42,15 @@ notes: "Short description of the proof or formalization."
 
 The filename stem must match `problem_id` exactly (`TBE-OP-4633.yaml` ↔ `problem_id: TBE-OP-4633`).
 The site build, leaderboard, and `tools/pick_problem.py` aggregate every `*.yaml` file in this directory automatically.
+
+### Formatting the `model` field
+
+The leaderboard displays and groups entries by `model` (falling back to `agent` only when `model` is omitted):
+
+- List **only the AI model name(s)**, including the version when known (e.g. `"Claude Opus 5.5"`, `"Gemini 4 Neon"`, `"GPT-6"`).
+- Do **not** include the agent harness (put that in `agent` if you want to record it), reasoning-effort settings (such as `(High)` or `(XHigh)`), or role/workflow parentheticals (such as `(coordinator)`, `(workers)`, or `(proof)` — record detailed role attribution in `notes` instead).
+- When multiple models contributed, list the distinct model names separated by ` / ` in alphabetical order (e.g. `"Claude Fable 5.2 / Claude Opus"` or `"Claude Fable 5.2 / Claude Opus / GPT-6.2 Astra"`).
+- For purely human proofs with no AI assistance, omit `model` and set `agent: "Human only"`.
 
 ## Statements that are boring as printed
 

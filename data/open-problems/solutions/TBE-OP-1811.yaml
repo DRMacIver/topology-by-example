@@ -4,7 +4,7 @@ date: '2026-12-09'
 contributor: David R. MacIver
 github: DRMacIver
 agent: Antigravity
-model: Gemini 4 Neon (High)
+model: Gemini 4 Neon
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1811.proved
 notes: >
   Yes: if X is a core-compact topological space and P is a continuous L-domain equipped with its

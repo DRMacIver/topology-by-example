@@ -4,7 +4,7 @@ date: '2026-12-10'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code / Codex
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator) / GPT-6.2 Astra
+model: Claude Fable 5.2 / Claude Opus / GPT-6.2 Astra
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2790.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/313
 notes: 'No: there are a Hausdorff topological group G of countable G_delta-tightness and a countable (hence

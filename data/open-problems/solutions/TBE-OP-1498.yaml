@@ -4,7 +4,7 @@ date: '2026-12-08'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1498.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/84
 notes: 'Yes. Every compact subset of an extremally disconnected regular T₁ paratopological group is finite.

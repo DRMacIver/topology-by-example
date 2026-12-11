@@ -4,7 +4,7 @@ date: '2026-12-08'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2254.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/98
 notes: 'No: a product of two C_sigma-determined dcpos need not be C_sigma-determined (D. Zhao, Directed

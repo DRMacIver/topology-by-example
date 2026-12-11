@@ -4,7 +4,7 @@ date: '2026-12-09'
 contributor: David R. MacIver
 github: DRMacIver
 agent: Antigravity
-model: Gemini 4 Neon (High)
+model: Gemini 4 Neon
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3738.disproved
 notes: >
   No (ZFC counterexample): for L = Fortissimo omega_1 (the one-point Lindelofication of the

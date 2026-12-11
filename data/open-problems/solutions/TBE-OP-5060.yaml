@@ -4,7 +4,7 @@ date: '2026-12-11'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5060.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
 notes: 'Witness: the Fort space on a set of size 2^c: compact Hausdorff (so the compact-open homeomorphism
