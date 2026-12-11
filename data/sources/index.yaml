@@ -1182,3 +1182,30 @@
   isbn: 978-0-521-87426-7
   notes: Hardback, Cambridge Tracts in Mathematics 174; the front matter gives the first print publication
     as 2008 and an electronic ISBN 978-0-511-54273-2 (OCeISBN).
+
+- id: bell-1989-ideals-partial-functions
+  kind: reference
+  authors: [Murray G. Bell]
+  title: Spaces of ideals of partial functions
+  year: 1989
+  publisher: Springer-Verlag, Berlin
+  doi: 10.1007/BFb0097327
+  notes: >-
+    In J. Steprāns and S. Watson (eds.), Set Theory and its Applications (proceedings of the
+    conference at York University, Ontario, August 1987), Lecture Notes in Mathematics 1401,
+    pp. 1–4. Metadata (author Murray G. Bell, volume, editors Juris Steprāns and Stephen Watson,
+    pages, year) checked against Crossref/Springer. That its Example 1 is the total-ideal
+    construction whose finite-zero patterns the bounded part of Bell's ladder space uses is the
+    upstream proof's attribution, not checked against the paper.
+
+- id: baillif-mo-124458
+  kind: reference
+  authors: [Mathieu Baillif]
+  title: >-
+    Is there in ZFC a topological space which is normal, ccc, countably compact, first countable
+    and non-compact?
+  year: 2013
+  publisher: MathOverflow
+  url: https://mathoverflow.net/questions/124458
+  notes: >-
+    Question 124458. Title and author checked against the Stack Exchange API.
