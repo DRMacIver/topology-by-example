@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.BellLadder.BoundedSpace"
-  module: TopologyByExample.Wip.BellLadderBoundedSpace
+  module: TopologyByExample.Spaces.BellLadderBoundedSpace
 references:
   - {source: bell-1989-ideals-partial-functions, locator: "Example 1", note: "the total-ideal construction whose finite-zero patterns give the ambient compact space (attribution from the formal proof, not checked against the paper)"}
   - {source: baillif-mo-124458, locator: "question 124458", note: "asks for a normal, ccc, countably compact, first countable, non-compact space in ZFC"}

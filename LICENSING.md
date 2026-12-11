@@ -170,7 +170,7 @@ their text is not reproduced.
   #193514), resubmitted by the GitHub user deetilya in pull request #248867. The proof was
   produced by Codex (OpenAI's AI model, gpt-6.2-sol): both pull requests disclose that agent and
   model. Adapted into
-  `lean/TopologyByExample/Wip/BellLadderBoundedSpace.lean` (the bounded part of Bell's ladder
+  `lean/TopologyByExample/Spaces/BellLadderBoundedSpace.lean` (the bounded part of Bell's ladder
   space), whose header keeps the original copyright and authors and adds the adapter. Changes:
   namespace `OMA.S_mo_124458` moved to `TopologyByExample.BellLadder`; declarations made public
   and every definition documented; the set `space` renamed `boundedSet` and several lemmas renamed

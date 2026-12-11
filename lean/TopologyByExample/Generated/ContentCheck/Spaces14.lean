@@ -20,6 +20,7 @@ public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.AlexandroffSquare
+public import TopologyByExample.Spaces.BellLadderBoundedSpace
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinPlane
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
@@ -325,6 +326,35 @@ example : Nonempty TopologyByExample.AttachedKnasterOmegaOneBouquet :=
 -- Condition nontrivial of attached-knaster-omega-one-bouquet
 example : Nontrivial TopologyByExample.AttachedKnasterOmegaOneBouquet :=
     TopologyByExample.AttachedKnasterOmegaOneBouquet.nontrivial
+-- bell-ladder-bounded-space
+noncomputable example : TopologicalSpace TopologyByExample.BellLadder.BoundedSpace := inferInstance
+-- bell-ladder-bounded-space: compact = false
+example : ¬(CompactSpace TopologyByExample.BellLadder.BoundedSpace) :=
+    TopologyByExample.BellLadder.not_compactSpace
+-- bell-ladder-bounded-space: countable-chain-condition = true
+example : ∀ S : Set (Set TopologyByExample.BellLadder.BoundedSpace), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    TopologyByExample.BellLadder.countableChainCondition
+-- bell-ladder-bounded-space: countably-compact = true
+example : CountablyCompactSpace TopologyByExample.BellLadder.BoundedSpace :=
+    TopologyByExample.BellLadder.instCountablyCompactSpace
+-- bell-ladder-bounded-space: first-countable = true
+example : FirstCountableTopology TopologyByExample.BellLadder.BoundedSpace :=
+    TopologyByExample.BellLadder.instFirstCountableTopology
+-- bell-ladder-bounded-space: normal = true
+example : NormalSpace TopologyByExample.BellLadder.BoundedSpace :=
+    TopologyByExample.BellLadder.instNormalSpace
+-- bell-ladder-bounded-space: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BellLadder.BoundedSpace) :=
+    TopologyByExample.BellLadder.not_separableSpace
+-- bell-ladder-bounded-space: t2 = true
+example : T2Space TopologyByExample.BellLadder.BoundedSpace :=
+    TopologyByExample.BellLadder.instT2Space
+-- bell-ladder-bounded-space: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.BellLadder.BoundedSpace :=
+    TopologyByExample.BellLadder.zeroDimensionalSpace
+-- Condition nonempty of bell-ladder-bounded-space
+example : Nonempty TopologyByExample.BellLadder.BoundedSpace :=
+    inferInstance
 -- bernstein-connected-set
 noncomputable example : TopologicalSpace TopologyByExample.BernsteinPlane.carrier := inferInstance
 -- bernstein-connected-set: cardinality-c = true
