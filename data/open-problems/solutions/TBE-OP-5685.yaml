@@ -1,9 +1,13 @@
 problem_id: TBE-OP-5685
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.TailSweep.op5685
-notes: Every bounded initial segment including its last ordinal is a compact open neighbourhood.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5685.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: '`OmegaOneTailComb` is `RightOrderOmegaOneTail CombSpace`. For every `α : OmegaOne`, the canonical
+  open set `RightOrderOmegaOneTail.upTo α` is compact (any open set containing `inr α` already contains
+  all of `upTo α`), giving a compact open neighbourhood of every point. This is. Not checked by a human.
+  Not claimed as new.'

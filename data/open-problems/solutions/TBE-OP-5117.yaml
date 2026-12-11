@@ -1,9 +1,13 @@
 problem_id: TBE-OP-5117
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OrbitReuse.op5117
-notes: Use the rational affine plane with the co-line topology.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5117.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove `HomeomorphismGroupsRowMUA3x104NotTorsionHomeomorphismGroupAndStrongly2HomH4DBD1B`. The
+  witness is `RealCoLine.Sp`, the real affine plane `ℝ × ℝ` with complements of affine lines as a subbasis.
+  It is `T₁`, strongly 2-homogeneous, fails strong local homogeneity, and admits the horizontal translation
+  `(x, y) ↦ (x + 1, y)` of infinite order. Not checked by a human. Not claimed as new.

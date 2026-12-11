@@ -1,9 +1,14 @@
 problem_id: TBE-OP-5195
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OtherReuse.op5195
-notes: Use the scattered ordinal interval with the earlier ScatteredIntervalProperties results.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5195.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove the row using `ScatteredOmegaOneInterval`. It is already known to be normal, connected,
+  scattered (hence neither regular nor path connected, as it is nontrivial and connected), and countably
+  compact. We show by transfinite induction on the ordinal level bound that every compact subset is countable,
+  whereas every neighbourhood of `(0, 1)` contains an uncountable subset of level `0`, so the space is
+  not weakly locally compact. Not checked by a human. Not claimed as new.

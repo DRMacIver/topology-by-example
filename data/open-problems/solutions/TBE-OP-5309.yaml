@@ -1,9 +1,14 @@
 problem_id: TBE-OP-5309
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OtherReuse.op5309
-notes: Take the product of the Alexandroff duplicate of Cantor space with the two-limit lattice.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5309.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove the row using `TwoLimitLattice ⊕ AlexandroffDuplicateCantor.Space`. Both summands are
+  first countable, compact (hence Lindelöf), and totally disconnected (`TwoLimitLattice` is scattered
+  `T₁`; `AlexandroffDuplicateCantor.Space` is zero-dimensional `T₂`); `TwoLimitLattice` is compact and
+  non-normal hence not `T₂`, and `AlexandroffDuplicateCantor.Space` fails CCC hence is not separable.
+  Not checked by a human. Not claimed as new.

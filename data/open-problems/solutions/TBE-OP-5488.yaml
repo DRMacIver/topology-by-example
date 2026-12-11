@@ -1,9 +1,14 @@
 problem_id: TBE-OP-5488
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.DispersionSweep.op5488
-notes: Use the collapse from Lucas Wiman’s TBE-OP-4922 solution, retaining the embedding of the Rubin–Schori–Walsh space to exclude countable dimension.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5488.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove `FrontierMined.PolishSpacesRowMUA4x137TotallyPathDisconnectedAndNotTotallyDisconnectedAnHCD7A06`
+  using `CompleteErdosInfinity ⊕ RSWSpace`. Both summands are totally path-disconnected Polish spaces
+  with countable dispersion sets; `CompleteErdosInfinity` is nontrivial connected (not totally disconnected),
+  while `RSWSpace` is strongly infinite-dimensional (not finite-dimensional). Not checked by a human.
+  Not claimed as new.
