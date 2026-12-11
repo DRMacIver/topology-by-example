@@ -1,0 +1,10 @@
+problem_id: TBE-OP-5743
+resolution: proved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ScatteredIntervalProperties.sequentially_compact
+notes: Take a convergent subsequence of the horizontal coordinates. All ordinal levels of the sequence
+  are bounded below a single countable successor, where the subsequence converges.

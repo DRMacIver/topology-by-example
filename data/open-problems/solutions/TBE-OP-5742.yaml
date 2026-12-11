@@ -1,0 +1,10 @@
+problem_id: TBE-OP-5742
+resolution: disproved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ScatteredIntervalProperties.not_separable
+notes: Each horizontal coordinate gives a distinct open singleton at the bottom level. Any dense set
+  contains all those points.
