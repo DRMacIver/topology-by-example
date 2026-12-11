@@ -1,5 +1,5 @@
 problem_id: TBE-OP-1205
-resolution: disproved
+resolution: literature_resolution
 date: '2026-12-10'
 contributor: lucaswiman
 github: lucaswiman
@@ -19,6 +19,7 @@ notes: 'Disproved in ZFC by an explicit example. The double sin(1/x) continuum X
   by Claude; the argument is the agents'' own. Caveats: the printed conjecture in the source chapter (Bellamy,
   Open Problems in Topology II, Ch. 30) was not read, and the wording formalized here is that of the catalogue
   entry. A. Illanes, "Small connected neighborhoods containing the diagonal of a product", Topology Appl.
-  230 (2017), 506-516, is reported to characterize the chainable continua whose diagonal has arbitrarily
-  small connected neighbourhoods and so very likely already settles this question negatively; that paper
-  was not read. Not checked by a human. Not claimed as new.'
+  230 (2017), 506–516 (https://doi.org/10.1016/j.topol.2017.08.029), explicitly refutes Bellamy''s
+  Conjecture 8 and characterizes the chainable continua with arbitrarily small connected neighbourhoods
+  of the diagonal in Corollary 3.2. This proof gives an explicit double sine-curve witness.
+  Not checked by a human. Not claimed as new.'

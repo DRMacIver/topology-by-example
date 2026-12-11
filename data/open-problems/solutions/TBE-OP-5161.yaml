@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5161
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OtherReuse.op5161
+notes: Use the right-order tail of the Bernstein connected set with the separability and compactness lemmas of TailSweep.
