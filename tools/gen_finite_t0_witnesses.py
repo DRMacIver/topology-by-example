@@ -887,10 +887,14 @@ class Generator:
                     f"  (Code.not_orderRigid_of_lists (g := {n}Moving) {DK} {DK}",
                     f"    {DK} {DK})"])
             if abel:
-                assert noncommuting_pair(p, auts) is None, (w.label, "abelian")
+                if direct_maps and all(g[g[x]] == x for g in auts for x in range(w.n)):
+                    rule = "orderAutomorphismsCommute_of_involutions"
+                else:
+                    assert noncommuting_pair(p, auts) is None, (w.label, "abelian")
+                    rule = "orderAutomorphismsCommute_of_run"
                 prove("abel", "AbelianHomeomorphismGroup", True, [
                     "Code.abelian_of_orderAutomorphismsCommute",
-                    f"  (MapSearch.Code.orderAutomorphismsCommute_of_run {n}_autMatches {n}_autRun",
+                    f"  (MapSearch.Code.{rule} {n}_autMatches {n}_autRun",
                     f"    rfl {DK})"])
             else:
                 if auts is not None:

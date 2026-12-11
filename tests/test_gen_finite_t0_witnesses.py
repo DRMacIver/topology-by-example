@@ -89,3 +89,9 @@ def test_noncommuting_generators_with_central_first_symmetry():
     assert gen.cert.is_automorphism(p, k)
     assert any(g[k[i]] != k[g[i]] for i in range(p.n))
     assert gen.noncommuting_generators(gen.cert.Poset((1, 2, 7, 11))) is None
+
+
+def test_direct_maps_use_squares_for_the_circle():
+    circle = next(w for w in gen.parse_witnesses() if w.downs == (1, 2, 7, 11))
+    item = gen.Generator([]).emit(0, circle, direct_maps=True)
+    assert "orderAutomorphismsCommute_of_involutions" in item.text
