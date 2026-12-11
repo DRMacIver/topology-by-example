@@ -57,6 +57,7 @@ private theorem map_pull (s t : Finset ℕ) (h : Disjoint s t) : (pull s t).map 
     obtain ⟨j, rfl⟩ := free_surj s (fun hs ↦ Finset.disjoint_left.mp h hs hi)
     exact Finset.mem_map.mpr ⟨j, Finset.mem_preimage.mpr hi, rfl⟩
 
+/-- A sequence of finite sets indexed by the reciprocal levels. -/
 abbrev Levels := ℕ → Finset ℕ
 
 /-- Positions occupied before the given level. -/
