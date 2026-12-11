@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5171
+resolution: proved
+date: "2026-12-11"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5171.proved
+notes: >-
+  Lucas Wiman’s witness for TBE-OP-5264 is metrizable and therefore perfectly normal.
+  The same space is σ-compact and locally connected and fails local path connectedness.

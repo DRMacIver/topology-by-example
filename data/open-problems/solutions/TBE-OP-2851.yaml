@@ -1,0 +1,11 @@
+problem_id: TBE-OP-2851
+resolution: proved
+date: "2026-12-11"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2851.proved
+notes: >-
+  A regular T₁ paratopological group is Hausdorff. The Hausdorff result from Lucas
+  Wiman’s solution to TBE-OP-1495 therefore makes each compact Gδ subset dyadic.
