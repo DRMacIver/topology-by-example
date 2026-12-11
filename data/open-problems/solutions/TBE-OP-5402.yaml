@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5402
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DispersionSweep.op5402
+notes: Use the collapse from Lucas Wiman’s TBE-OP-4922 solution, retaining the embedding of the Rubin–Schori–Walsh space to exclude countable dimension.
