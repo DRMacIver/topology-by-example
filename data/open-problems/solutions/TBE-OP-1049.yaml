@@ -13,7 +13,9 @@ notes: 'Yes, with ε = 1/20: for n ≥ 10 there are ⌊n/10⌋ pairwise compleme
   comparabilities are governed by the keys i + 2j and j + 2i; every strict comparison occurs in only one
   order, and short paths through the middle levels connect any two of the orders. Watson''s Problem 2
   (New Classic Problems, Pearl''s Topology Proceedings problem list, p. 103) and its note, which records
-  the bound n/log n = O(ω(n)) of Brown and Watson, were read; the papers of Brown and Watson were not.
+  the bound n/log n = O(ω(n)) of Brown and Watson, were read. Brown and Watson, "Mutually complementary
+  partial orders", Discrete Math. 113 (1993), 27–39 (https://doi.org/10.1016/0012-365X(93)90506-O),
+  also give an upper bound of 0.486n for all sufficiently large n.
   The answer is elementary for the question as printed. The argument and its Lean formalization were written
   by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. No published
   source recording this answer was found; the argument may well be known or folklore. Not checked by a

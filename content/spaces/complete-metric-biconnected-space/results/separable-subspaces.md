@@ -3,6 +3,8 @@ name: Every separable subspace is totally disconnected
 status: lean
 lean: TopologyByExample.Conj5Complete.isTotallyDisconnected_of_isSeparable
 order: 1
+references:
+  - {source: banakh-vovk-wojcik-2009, locator: "Corollary 19", note: "a complete connected metric space whose separable subspaces are zero-dimensional"}
 ---
 ## Statement
 

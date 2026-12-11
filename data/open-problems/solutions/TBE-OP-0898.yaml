@@ -1,5 +1,5 @@
 problem_id: TBE-OP-0898
-resolution: proved
+resolution: literature_resolution
 date: '2026-12-10'
 contributor: lucaswiman
 github: lucaswiman
@@ -7,11 +7,13 @@ agent: Claude Code / Codex
 model: Claude Fable 5.2 / Claude Opus / GPT-6.2 Astra
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0898.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/332
-notes: 'The question (Dikranjan, He and Peng, Questions and Answers in General Topology 42 (2024)) asks
-  whether the square G x G of every countably compact minimal Hausdorff topological group G is minimal;
-  commutativity is not assumed. Answered yes. The abelian case is a published theorem of Dikranjan and
-  Shakhmatov (Trans. Amer. Math. Soc. 335 (1993)), which was not read; it is quoted in Dikranjan and Uspenskij
-  (arXiv:2112.08488), which was read. No source recording the answer for nonabelian groups was found.
+notes: 'Yes. The formal statement is a corollary of Dikranjan and Megrelishvili,
+  "Minimality conditions in topological groups", Theorem 3.20 (https://u.cs.biu.ac.il/~megereli/DMsurveyFinal.pdf).
+  They prove that every sequentially complete minimal group is perfectly minimal, including nonabelian
+  groups. See also Dikranjan and Uspenskij, "Countably compact groups having minimal infinite powers",
+  Lemma 2.7 (https://arxiv.org/abs/2112.08488). Dikranjan, He and Peng (2024), Theorem 3.9 and
+  p. 87 (https://www.jstage.jst.go.jp/article/qagt/42/2/42_75/_pdf/-char/ja#page=13), explicitly
+  state the finite-power consequence. Their Question 3.10 asks about the countably infinite power.
   Proof: a countably compact group has small invariant neighbourhoods and is totally bounded, so it is
   a dense topological subgroup of a compact Hausdorff group K (its completion); a dense subgroup of K
   is minimal exactly when it meets every nontrivial closed normal subgroup of K (the standard criterion

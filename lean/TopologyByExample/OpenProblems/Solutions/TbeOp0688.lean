@@ -24,6 +24,9 @@ has a cluster point `y` in the Lindelöf space `G`; refine to an ultrafilter `F`
 image of `e` is closed and `e` is an embedding, `-t` would converge in `S`, which is impossible
 since `-t → -a` from below. The case `t < a` is symmetric.
 
+Arhangel'skii states the question as Problem 24 in *Some problems and lines of investigation
+in general topology*, Comment. Math. Univ. Carolin. 29 (1988), p. 621.
+
 No published source recording this answer was found.
 
 The argument and the Lean proof were written by OpenAI's Codex (GPT-6.2 Astra) and checked by
