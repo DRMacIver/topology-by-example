@@ -708,6 +708,14 @@ def emit(cert: Certificate) -> str:
         break_on_hyphens=False)
     em.add(HEADER.format(imports="\n".join(f"public import {i}" for i in imports),
                          title=md.title, summary=summary))
+    emit_body(em, cert)
+    em.add(FOOTER)
+    return em.render()
+
+
+def emit_body(em: gc.Emitter, cert: Certificate) -> None:
+    """Emit declarations for one model inside an existing certificate namespace."""
+    md, tg, p = cert.model, cert.target, cert.model.name
     emit_target(em, tg)
     rows = gc.lean_list([str(x) for x in cert.order], "    ")
     tr = cert.tree
@@ -762,8 +770,6 @@ def emit(cert: Certificate) -> str:
            f"  haveI := {p}_pathConnectedSpace\n"
            f"  Pi1Values.agrees_of_mulEquiv {p}Pi1 _\n"
            + "".join(f"    ({f})\n" for f in facts))
-    em.add(FOOTER)
-    return em.render()
 
 
 LEAN_DIR = Path(__file__).resolve().parents[1] / "lean" / "TopologyByExample" / "Wip"

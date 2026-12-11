@@ -7,6 +7,7 @@ Pass --study PATH to additionally compare all orders and all 32 bits to a reduce
 from __future__ import annotations
 
 import argparse
+from collections.abc import Iterator
 import json
 from pathlib import Path
 import sys
@@ -99,23 +100,29 @@ CIRCLE_ROWS: dict[int, Order] = {
 }
 
 
-def pieces(down: Order, *, circles: bool = False) -> list[str] | None:
-    """Give a partition with a beat deletion trace on the original labels."""
+def components(down: Order) -> Iterator[tuple[int, str, list[int], Order]]:
+    """Yield the component mask, beat trace, retained labels and induced core."""
     adjacency = tuple(a | b for a, b in zip(down, projected.ups_of(down), strict=True))
-    result = []
-    found_circle = False
     for mask in connected_components(adjacency, (1 << len(down)) - 1):
         labels = projected.bits(mask)
         steps, core = projected.dismantle(projected.restrict(down, labels))
         kept = [labels[i] for i in projected.bits(core)]
+        trace = projected.pair_list((labels[i], labels[j]) for i, j in steps)
+        yield mask, trace, kept, projected.restrict(down, kept)
+
+
+def pieces(down: Order, *, circles: bool = False) -> list[str] | None:
+    """Give a partition with a beat deletion trace on the original labels."""
+    result = []
+    found_circle = False
+    for mask, trace, kept, sub in components(down):
         if len(kept) == 1:
             code, proof = "pointCode", "pointData"
-        elif circles and projected.restrict(down, kept) == CIRCLE:
+        elif circles and sub == CIRCLE:
             code, proof = "circle4Code", "circleData"
             found_circle = True
         else:
             return None
-        trace = projected.pair_list((labels[i], labels[j]) for i, j in steps)
         mask_core = sum(1 << i for i in kept)
         result.append(f"⟨{mask}, {trace}, {mask_core}, {code}, {projected.nat_list(kept)}, {proof}⟩")
     return result if found_circle == circles else None
