@@ -96,6 +96,19 @@ def test_passes_preserve_posetness():
                     assert len(cand) == len(down) and R.relations(cand) < R.relations(sp.down)
 
 
+def test_cover_contraction_checks_weak_homotopy_preservation():
+    circle = R.from_covers(6, [(i, 3 + j) for i in range(3) for j in (i, (i + 1) % 3)])
+    assert R.contraction_has_contractible_fibres(circle, upper_sets(circle), 0, 3)
+    space = R.Space(R.canonical(circle))
+    assert all(move == "weak-contract-cover" for _, move in R.pass_contract(space, {}))
+    assert set(R.PRESERVED["weak-contract-cover"]) == set(R.WHI)
+
+    minimal_circle = fc.build("circle-4")
+    for lo, hi in R.covers_of(minimal_circle):
+        assert not R.contraction_has_contractible_fibres(minimal_circle, upper_sets(minimal_circle),
+                                                        lo, hi)
+
+
 def test_deletion_classification():
     # A point with a unique lower cover and nothing above is a beat point; deleting it keeps
     # the homotopy type.

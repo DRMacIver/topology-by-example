@@ -118,9 +118,8 @@ def neighbours(sp: R.Space, pool: dict, ev: R.Evaluator) -> list[tuple[R.Canon, 
         if canon.digest == sp.digest:
             return
         got = seen.get(canon.digest)
-        if got is None or (got[2] not in ("beat-deletion", "weak-deletion") and
-                           move in ("beat-deletion", "weak-deletion")):
-            # Prefer the move that carries the most (a beat or weak deletion).
+        if got is None or len(R.PRESERVED[move]) > len(R.PRESERVED[got[2]]):
+            # Prefer the move that carries the most.
             seen[canon.digest] = (canon, canon.down, move, term)
 
     for name, gen in (("delete-block", R.pass_delete_block), ("delete-point", R.pass_delete_point),

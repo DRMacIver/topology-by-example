@@ -128,6 +128,7 @@ PRESERVED: dict[str, tuple[str, ...]] = {
     "delete-block": (),
     "delete-point": (),
     "contract-cover": (),
+    "weak-contract-cover": WHI,
     "delete-cover": (),
     "chain-to-v": (),
     "move-cover": (),
@@ -2010,7 +2011,7 @@ class Evaluator:
         collapses = None
         if h > 1 and chain_count(core) <= 20_000:
             collapses = collapse_to_graph(order_complex((1 << len(core)) - 1, core))
-            self.fire("collapse-to-graph", collapses is not None)
+            self.fire("simplicial-collapse-to-graph", collapses is not None)
         if h <= 1 or collapses is not None:
             # The order complex is homotopy equivalent to a connected graph.
             rank = 1 - pr.chi
@@ -2548,10 +2549,32 @@ def contract(down: Order, a: int, b: int) -> Order:
     return from_covers(n - 1, pairs)
 
 
+def contraction_has_contractible_fibres(down: Order, up: Order, lo: int, hi: int) -> bool:
+    """Sufficient test for a cover contraction to preserve weak homotopy type.
+
+    For the quotient identifying lo with hi, the inverse lower ideal of the merged point
+    is down[hi]. For any other point y its inverse lower ideal is down[y], augmented by
+    down[hi] if lo <= y. Only the points strictly above lo and not above hi give a new
+    union to test. If each such union reduces to a point by weak deletions, its order
+    complex is contractible. Apply McCord–Quillen's fibre lemma, trying the opposite
+    orders too (Barmak, On Quillen's Theorem A for posets, Theorem 1.1).
+    """
+    for lower, upper, a, b in ((down, up, lo, hi), (up, down, hi, lo)):
+        changed = upper[a] & ~upper[b] & ~(1 << a)
+        if all(weak_core_mask(lower[y] | lower[b], lower, upper).bit_count() == 1
+               for y in bits(changed)):
+            return True
+    return False
+
+
 def pass_contract(sp: Space, state: dict) -> Iterator[tuple[Order, str]]:
     for lo, hi in covers_of(sp.down)[state.get("i", 0):]:
         state["i"] = state.get("i", 0) + 1
-        yield contract(sp.down, lo, hi), "contract-cover"
+        move = "contract-cover"
+        # Keep the fibre search small on large witnesses, where it would run for every cover.
+        if sp.n <= 200 and contraction_has_contractible_fibres(sp.down, sp.up, lo, hi):
+            move = "weak-contract-cover"
+        yield contract(sp.down, lo, hi), move
 
 
 def pass_delete_cover(sp: Space, state: dict) -> Iterator[tuple[Order, str]]:

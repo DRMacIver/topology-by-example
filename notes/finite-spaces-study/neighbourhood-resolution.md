@@ -68,6 +68,32 @@ torsion-free rows by point count.
 
 The XB and XC witness sizes stayed between 792 and 1,665 points.
 
+## Cover contractions
+
+A targeted follow-up reduced the 29-point witness further. Identifying the
+endpoints of one cover gave a 28-point candidate whose only undecided
+coordinate was asphericity. Every inverse principal lower ideal of the
+quotient map has a contractible order complex, as verified by weak-point
+reductions. The McCord–Quillen theorem transfers the homotopy type of the
+order complex of the 29-point parent to the candidate. [Barmak,
+*On Quillen's Theorem A for posets*, Theorem 1.1][quillen]
+
+Deleting a beat point from the 28-point candidate gave a **27-point
+witness** for the same row. To reproduce the poset, take the weak core of
+the finite model of $\langle a,b,c\mid cbacb\rangle$ and form its product
+with `circle_model()`. Relabel the product with `relabel` before taking its
+weak core. On the resulting canonical 29-point poset, identify 1 with 15
+using the cover contraction. Canonically relabel again and delete point 11.
+The final canonical digest is `3d01102bdcae8cde152daae40864d1af9d2a827d`.
+
+The reducer now tests this condition, and the dual condition on principal
+upper ideals, on cover contractions of witnesses up to 200 points. For
+a cover $a<b$, the only inverse lower ideals that need checking are
+$\downarrow y\cup\downarrow b$ for $y>a$ with $y\not\ge b$. All other
+inverse ideals are principal, including $\downarrow b$ for the merged
+point. The reducer carries homotopy and homology coordinates through a
+successful check. It recomputes the order and fixed-point coordinates.
+
 ## Running the search
 
 ```sh
@@ -89,6 +115,7 @@ Lean certificates before publication.
 
 [pr]: https://github.com/DRMacIver/topology-by-example/pull/356
 [collapse]: https://www.sciencedirect.com/science/article/pii/S0001870807003271
+[quillen]: https://arxiv.org/abs/1005.0538
 
 ---
 
