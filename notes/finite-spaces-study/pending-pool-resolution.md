@@ -53,7 +53,9 @@ finiteness, and torsion-freeness remain undetermined, along with the space's asp
   denoting inverses. After attaching the first relation, the second attaching loop is
   homotopic to `cBC`. Elimination gives a free group of rank two and leaves a sphere
   summand in the presentation complex. This proves torsion-freeness and disproves
-  asphericity. [Hatcher, Algebraic Topology, Proposition 0.18][hatcher]
+  asphericity. Lean independently checks the rank-two free fundamental group of the
+  exact 27-point code and uses its Euler number to rule out asphericity.
+  [Hatcher, Algebraic Topology, Proposition 0.18][hatcher]
 - The 65-point sample `4aba8e28` has fundamental group `ℤ² ⋊ ℤ`, with the generator of
   the infinite cyclic factor acting by an automorphism of order six. The resulting
   rank-three free abelian subgroup obstructs asphericity in dimension two. Lean checks
