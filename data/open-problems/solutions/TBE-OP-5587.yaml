@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5587
+resolution: proved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PseudoArcExtension.countablePower_fixedPointProperty
+notes: >-
+  For an arc-like metric continuum, let f be a continuous self-map of its
+  countable power. Given an interval surjection p, Hilbert cube coincidence
+  and compactness give a sequence x with p(xᵢ) = p(f(x)ᵢ) for all i at once.
+  Choosing surjections with arbitrarily small fibers and applying compactness
+  again gives a fixed point.
