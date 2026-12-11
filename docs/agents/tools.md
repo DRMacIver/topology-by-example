@@ -270,6 +270,27 @@ intermediate proofs, and optionally saves declaration mappings with
 Lean compilation per transition. Published study integration still uses the
 study certificate pipeline.
 
+## Search from open-problem solutions
+
+Run `uv run tools/solution_witness_search.py --rounds 2 --max-nodes 1200 > work/candidates.json`
+to look for unresolved `FrontierMined` existence statements and named-space questions.
+Use `--rounds 0` to inspect the starting spaces alone. Repeat `--seed SPACE-ID` to
+add canonical spaces, for instance `--seed hilbert-cube`.
+
+The search recognises explicit named witnesses in solution tuples, matches resolved
+space cells to their Lean statements and mines simple public theorem signatures.
+It adds these leads to a separate in-memory copy of the profiles as assumptions.
+The report lists the witness files, evidence by property, candidate recipes and
+skipped statements. For existence problems it matches the entire conjunction,
+including ambient assumptions. For named spaces it reports the proposed truth value.
+Each round interleaves sums, products and closed-point wedges. When a round
+reaches its share of the node budget, later rounds can still try nested constructions.
+
+These are leads for Lean proofs. Text matching can miss aliases, implicit hypotheses
+or names introduced by local notation. The search excludes conditional seeds, but
+it does not elaborate signatures or certify recipes. Always check the underlying
+declarations and prove the actual catalogue proposition before recording a solution.
+
 ## Focused study witness search
 
 `tools/study_witness_search.py --spec SPEC --output FILE --rounds N --max-nodes K`

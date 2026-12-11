@@ -80,6 +80,8 @@ One full finishing gate covers each substantial integrated batch: `uv run pytest
 
 ## Reference and historical records
 
+- [Publication audit](publication-audit.md) records standalone paper candidates and citation findings.
+
 - [Monograph series roadmap](monograph-series-roadmap.md): focused-category strategy and Volume 3 (*Continua*) prospectus.
 - [Unified completion plan](../plans/unified-completion.md) and [programme history](../plans/unified-completion-history.md): historical execution plan for the 28-property automation programme (batches 1–7, superseded by Volume 1's complete 30-property classification).
 - [Study automation batch records](study-automation/): batches 1–7, dependency-bound proof reuse, connected long-plank pilot, and Miller support parcels.

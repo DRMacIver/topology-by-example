@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5776
+resolution: disproved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.FixedPointWedges.op5776
+notes: Use the noncompact locally compact sine curve chain of TBE-OP-4919. It has the fixed-point property but is not path connected.

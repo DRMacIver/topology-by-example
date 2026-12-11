@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5481
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.FixedPointWedges.op5481
+notes: Wedge the sine curve chain, the Hilbert cube and the countable metric hedgehog. Each summand has the fixed-point property and contributes a separate obstruction.

@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5463
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PolishReuse.op5463
+notes: Take the circle times the countable power of the real line. The circle obstructs contractibility and the second factor forces large dimension.

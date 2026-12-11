@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5292
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OtherReuse.op5292
+notes: Apply the modified Helly space results, including the local path connectedness proof in Sweep29CHelly.

@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5273
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TailSweep.op5273
+notes: Use the right-order ordinal tail over the Bernstein connected set. Every sequence converges to a sufficiently high tail point.

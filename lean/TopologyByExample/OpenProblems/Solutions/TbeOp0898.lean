@@ -31,12 +31,14 @@ The proof:
 * Minimality is transported along the topological isomorphisms between `G` and its image in `K`
   and between `G × G` and its image in `K × K` (`isMinimalGroup_of_mulEquiv`).
 
-The abelian case is a theorem of Dikranjan and Shakhmatov (finite powers of countably compact
-minimal abelian groups are minimal; that paper was not read). The minimality criterion for dense
+The conclusion follows from Dikranjan and Megrelishvili, *Minimality conditions in
+topological groups*, Theorem 3.20, or Dikranjan and Uspenskij, *Countably compact groups
+having minimal infinite powers*, Lemma 2.7. Both results apply to nonabelian groups and
+require sequential completeness in place of countable compactness.
+The minimality criterion for dense
 subgroups of compact groups is standard. The criterion `minimal_of_essential` and the square
 argument `square_essential` were written by OpenAI's Codex (GPT-6.2 Astra); the compact
-completion, the metrizable subgroups and the transfers were written by Claude. No source
-recording the answer for nonabelian groups was found; the result is not claimed as new.
+completion, the metrizable subgroups and the transfers were written by Claude.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 Lucas Wiman (lucaswiman).
