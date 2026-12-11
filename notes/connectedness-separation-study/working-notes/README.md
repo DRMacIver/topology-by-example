@@ -10,7 +10,9 @@ splitting result for the remaining Polish question. The
 [restoration argument](two-core-restoration.md) applies it to both cores.
 The [diagonal argument](two-core-diagonal.md) excludes exact ultrafilter
 restoration, leaving a co-countable candidate with infinitely many
-pairwise disjoint separators inside each inherited core.
+pairwise disjoint separators inside each inherited core. The
+[trace argument](two-core-traces.md) colours the cores simultaneously
+and gives open exhaustions on both sides of a cut missing a colour.
 
 The [attempted two-core construction](two-core-colouring.md) fails for
 every choice of its tests. Its last section gives a disconnecting
