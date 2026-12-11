@@ -129,8 +129,11 @@ conventions for disclosure and is transparent wherever a convention is unclear.
   or `lean/TopologyByExample/OpenProblems/Solutions.lean`, as `lean/lakefile.toml` builds all modules under
   `OpenProblems/Solutions/` automatically via `globs`, keeping concurrent PRs conflict-free. Credit the human
   operator (`David R. MacIver` / `github: DRMacIver` for owner-directed sessions, or the external contributor's
-  own name/handle), disclose `agent` and `model`, point `lean_declaration` at the Lean theorem proving `P` or
-  `¬ P` (plus `forcing_declaration` for non-ZFC consistency/independence proofs), and use
+  own name/handle), disclose `agent` and `model` — where `model` lists only the AI model name(s) with version
+  when known, separated by ` / ` in alphabetical order, with no harness name, effort setting, or role
+  parentheticals (e.g. `"Claude Fable 5.2 / Claude Opus"`; put detailed role attribution in `notes`, or omit
+  `model` and set `agent: "Human only"` for unassisted human proofs) — point `lean_declaration` at the Lean
+  theorem proving `P` or `¬ P` (plus `forcing_declaration` for non-ZFC consistency/independence proofs), and use
   `resolution: literature_resolution` when formalizing a known published proof rather than a new discovery.
   For owner-directed work, apply this going forward only; do not retroactively backfill earlier in-house
   monograph work.

@@ -4,7 +4,7 @@ date: '2026-12-09'
 contributor: David R. MacIver
 github: DRMacIver
 agent: Antigravity
-model: Gemini 4 Neon (High)
+model: Gemini 4 Neon
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0747.proved
 notes: >
   Yes: formalizes the ZFC theorem of A. Dow and J. R. Porter, 'Cardinalities of H-closed spaces',

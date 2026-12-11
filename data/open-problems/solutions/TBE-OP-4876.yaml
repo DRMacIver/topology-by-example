@@ -3,7 +3,7 @@ resolution: disproved
 date: '2026-12-03'
 contributor: deklanw
 github: deklanw
-model: Fable 5.2 / Astra 6.2 / Gemini 4 Neon
+model: Claude Fable 5.2 / Gemini 4 Neon / GPT-6.2 Astra
 lean_declaration: TopologyByExample.NovakSpace.not_normalSpace
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/1
 notes: Removed the CH assumption from van Douwen's non-normality argument, proving in ZFC that Novak's

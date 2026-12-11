@@ -4,7 +4,7 @@ date: '2026-12-08'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3222.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/55
 notes: 'Yes. This is Proposition 5 of A. Ravsky, arXiv:1003.5343v1 (read, with its definition of 2-pseudocompactness),

@@ -4,7 +4,7 @@ date: '2026-12-10'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3796.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/309
 notes: 'The question is from Arhangel''skii''s survey as collected in Pearl''s ''Problems from Topology

@@ -4,7 +4,7 @@ date: '2026-12-09'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3187.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/202
 notes: 'Yes: for every uncountable first-countable compact Hausdorff space X, Player P has a winning strategy

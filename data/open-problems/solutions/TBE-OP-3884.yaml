@@ -4,7 +4,7 @@ date: '2026-12-09'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code / Codex
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator) / GPT-6.2 Astra
+model: Claude Fable 5.2 / Claude Opus / GPT-6.2 Astra
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3884.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/267
 notes: 'Answers Problem 50 of V. V. Tkachuk, Sixteen years of C_p-theory, Questions and Answers in General

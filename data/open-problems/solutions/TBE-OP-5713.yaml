@@ -4,7 +4,7 @@ date: '2026-12-11'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5713.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
 notes: The shift (n, t) -> (n, t + 1) is a homeomorphism whose k-th iterate moves (0, 0) to (0, k), so

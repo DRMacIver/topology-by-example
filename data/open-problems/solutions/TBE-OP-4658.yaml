@@ -4,7 +4,7 @@ date: '2026-12-08'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4658.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/111
 notes: 'Yes. Question 3.1 of Georgiou, Megaritis and Papadopoulos (arXiv:1710.06878, QAGT 32 (2014), read

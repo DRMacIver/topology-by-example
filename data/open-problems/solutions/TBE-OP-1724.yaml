@@ -4,7 +4,7 @@ date: '2026-12-09'
 contributor: David R. MacIver
 github: DRMacIver
 agent: Antigravity
-model: Gemini 4 Neon (High)
+model: Gemini 4 Neon
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1724.proved
 notes: >
   Yes: formalizes the ZFC counting proof (Marciszewski--Pol; F. Cabello Sánchez, J. M. F.

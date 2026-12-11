@@ -4,7 +4,7 @@ date: '2026-12-11'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5014.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
 notes: 'Witness: for each n, two copies of the (n+1)-point chain with the upper-set topology. Homeomorphisms

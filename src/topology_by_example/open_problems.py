@@ -82,8 +82,7 @@ class SolutionRecord:
 
     @property
     def agent_label(self) -> str:
-        parts = [p for p in (self.agent, self.model) if p]
-        return " / ".join(parts) if parts else "Unspecified"
+        return self.model or self.agent or "Unspecified"
 
 
 @dataclass(frozen=True)
@@ -971,6 +970,8 @@ def format_agent_prompt(
         "   ```\n"
         f"4. Record your verified proof in a new file `data/open-problems/solutions/{entry.id}.yaml` "
         "(a single YAML mapping with `problem_id`, `resolution`, `date`, `contributor`, `github`, "
-        "`agent`, `model`, `lean_declaration`, and `notes`; mark known-literature proofs as "
-        "`literature_resolution`) and open a pull request to claim credit on the leaderboard.\n"
+        "`agent`, `model`, `lean_declaration`, and `notes`; in `model`, list only the AI model name(s) "
+        "with version if known, separated by ` / ` in alphabetical order, with no harness name, effort "
+        "setting, or role parentheticals; mark known-literature proofs as `literature_resolution`) and "
+        "open a pull request to claim credit on the leaderboard.\n"
     )

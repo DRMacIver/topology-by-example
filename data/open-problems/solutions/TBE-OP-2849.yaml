@@ -4,7 +4,7 @@ date: '2026-12-10'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2849.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/314
 notes: 'No, for the integer-valued submeasure in Question 2.3 of M. Hrušák and D. Meza-Alcántara, Universal
