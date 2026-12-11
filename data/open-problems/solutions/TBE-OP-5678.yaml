@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5678
+resolution: disproved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5678.disproved
+notes: >-
+  Shift a tail of one fixed convergent sequence forward and a second sequence above an
+  arbitrary bound backward. The homeomorphisms converge to the identity, while each inverse
+  sends a point of the first sequence above its limit.
