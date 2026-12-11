@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5113
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OrbitReuse.op5113
+notes: Use the countable power of the real line with its compact-open obstruction.

@@ -9,7 +9,8 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0666.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/301
 notes: 'No: this is a corollary of the argument recorded for TBE-OP-0688. The Sorgenfrey line is a Lindelof
   Tychonoff space that is not a closed subspace of any Lindelof topological group. The Sorgenfrey line
-  S is not a closed subspace of any topological group whose underlying space is Lindelof (TBE-OP-0688):
+  This answers Arhangel''skii''s Problem 23 (Comment. Math. Univ. Carolin. 29 (1988), p. 621,
+  https://dml.cz/handle/10338.dmlcz/106678). S is not a closed subspace of any topological group whose underlying space is Lindelof (TBE-OP-0688):
   along an ultrafilter refining the cocountable filter on [0,1] on which t -> e(t)e(-t) converges, one
   of t, -t converges in S and the other cannot, while group operations, closedness of the image of e and
   the embedding property would force it to. The argument for TBE-OP-0688 and its Lean proof were written

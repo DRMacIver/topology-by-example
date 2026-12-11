@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5309
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OtherReuse.op5309
+notes: Take the product of the Alexandroff duplicate of Cantor space with the two-limit lattice.

@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5583
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HedgehogSweep.op5583
+notes: Apply the existing countable cover by compact spines.

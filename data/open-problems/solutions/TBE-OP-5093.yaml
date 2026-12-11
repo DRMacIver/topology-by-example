@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5093
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OrbitReuse.op5093
+notes: Countably many copies of Sierpiński space have two orbits and one fails to be open.

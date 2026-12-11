@@ -578,6 +578,10 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   locally compact, not Lindelöf, not separable; normal but not completely normal.
 - `TopologyByExample/Spaces/BaireSpace.lean`: the Baire space `ℕ → ℕ`: second countable and
   metrizable (instances), not σ-compact, not weakly locally compact.
+- `TopologyByExample/Spaces/BellLadderBoundedSpace.lean`: the bounded part of Bell's ladder space
+  `TopologyByExample.BellLadder.BoundedSpace` (adapted from Left to Solve; see `LICENSING.md`):
+  normal, Hausdorff, zero-dimensional, first countable, countably compact, ccc, not compact and
+  not separable, in ZFC (MathOverflow question 124458).
 - `TopologyByExample/Spaces/FranklinRajagopalan.lean`: the Franklin–Rajagopalan space
   `TopologyByExample.FranklinRajagopalan` (`ℕ ⊕ towerLength.ToType`, from a tower of length 𝔱):
   Hausdorff, separable, locally compact, totally separated, sequentially (so countably) compact,

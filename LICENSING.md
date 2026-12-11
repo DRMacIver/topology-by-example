@@ -159,6 +159,28 @@ their text is not reproduced.
   The [port description](lean/OAI/README.md) records the
   upstream commit, license, changes and verification command. Only Lean code is adapted.
 
+- **Left to Solve, `proofs/mo-124458.lean`** (<https://lefttosolve.com>; repository
+  <https://github.com/lefttosolve2/open-math-agents>, the file as merged by pull request #248867,
+  merge commit `3c48a9f21b9d3218d8aa15e9bcb33ebc8461d2f3`, 2026-12-11, identical apart from its
+  attribution header and line endings to the file at commit
+  `fdaa95dc943a050293b675e63b90bb3f0da850c2` of pull request #193514; Lean files
+  Apache-2.0, Copyright 2026 Guillaume Baud and the Left to Solve contributors, each proof credited
+  to the GitHub account named in its header). The formal statement of MathOverflow question 124458
+  is by the GitHub user jeremyfo; the proof is by the GitHub user UlteriorAI (upstream pull request
+  #193514), resubmitted by the GitHub user deetilya in pull request #248867. The proof was
+  produced by Codex (OpenAI's AI model, gpt-6.2-sol): both pull requests disclose that agent and
+  model. Adapted into
+  `lean/TopologyByExample/Spaces/BellLadderBoundedSpace.lean` (the bounded part of Bell's ladder
+  space), whose header keeps the original copyright and authors and adds the adapter. Changes:
+  namespace `OMA.S_mo_124458` moved to `TopologyByExample.BellLadder`; declarations made public
+  and every definition documented; the set `space` renamed `boundedSet` and several lemmas renamed
+  to Mathlib style; the space exposed as the named type `BoundedSpace` with its instances; Mathlib
+  deprecations and this project's linters (numeric projections, `open Classical`, line length,
+  flexible `simp`) addressed; the statement's definitions `CCC` and `CountablyCompact` kept in
+  `TopologyByExample.BellLadder.Upstream` and connected to the countable chain condition and to
+  Mathlib's `CountablyCompactSpace`. Added (our own): the `T2Space` instance, zero-dimensionality,
+  non-separability and nonemptiness. The file's Provenance section records the same.
+
 Any code adapted from other Apache-2.0 projects will be listed here, with its
 source and a statement of the changes made.
 

@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5149
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OtherReuse.op5149
+notes: Use the Scott topology of the right-order rational interval and its failure to have a compact open basis.

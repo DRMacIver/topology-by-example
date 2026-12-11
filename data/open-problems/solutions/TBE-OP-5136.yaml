@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5136
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RationalPowerdomain.op5136
+notes: Apply the existing Scott topology, compactness and cardinality results for the upper Vietoris hyperspace of nonempty compact subsets of the rationals.
