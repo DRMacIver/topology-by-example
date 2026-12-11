@@ -1,7 +1,6 @@
 ---
 name: Unique sequential limits
 aliases: [US, sequentially Hausdorff, semi-Hausdorff]
-role: secondary
 cross_ids:
   pi-base: P000099
 lean: TopologyByExample.UniqueSequentialLimitsSpace X

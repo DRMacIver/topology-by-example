@@ -1,0 +1,119 @@
+\chapter{A partial classification}
+\section{Reading a profile}\label{key}
+Each space receives fifteen digits, with 1 for true and 0 for false.
+Read down each column before moving to the next.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Separation & Compactness & Convergence\\
+\midrule
+$T_1$ & Compact & Sequential\\
+US & Countably compact & Fr\'echet--Urysohn\\
+KC & Anticompact & First countable\\
+KC square & Locally compact & Sequentially discrete\\
+Hausdorff & Coherent & Countable tightness\\
+\bottomrule
+\end{tabular}
+\end{center}
+Compactness requires a finite subcover of every open cover.
+Countable compactness restricts this test to countable open covers.
+Local compactness means that each point has a base of compact
+neighbourhoods. The distinction between a base and a single compact
+neighbourhood matters outside the Hausdorff setting.
+
+\begin{summarybox}[Two profiles that differ in just one place]
+The doubled endpoint has profile
+$\mathtt{11000\ 11010\ 00000}$. The doubled free ultrafilter has profile
+$\mathtt{11000\ 11010\ 00010}$. Only sequential discreteness changes.
+In the ordinal example the finite ordinals converge to $\omega$.
+In the ultrafilter example every convergent sequence is eventually constant.
+\end{summarybox}
+
+\section{Combining examples}
+Every property in the table holds in $X\sqcup Y$ precisely when it holds
+in both summands. The compactness tests split over the two clopen pieces.
+In particular a compact set is a union of two compact parts. Saturation
+can be checked on each summand by restricting open sets, or extending
+them by the entire other summand. This gives coherence in both directions.
+For KC square apply \cref{thm:square} to the two compact parts.
+Local questions reduce to a single open summand. Closures restrict to
+closures there, and a convergent sequence eventually stays there, so
+sequential closedness too can be tested separately.
+
+Consequently one takes the smaller digit in each position. For instance,
+summing Van Douwen's space with the Euclidean plane gives
+\[
+\begin{array}{r@{\quad}ccc}
+  \text{Van Douwen} & \mathtt{11100}&\mathtt{11001}&\mathtt{11001}\\
+  \text{Plane}      & \mathtt{11111}&\mathtt{00011}&\mathtt{11101}\\
+  \hline
+  \text{Sum}        & \mathtt{11100}&\mathtt{00001}&\mathtt{11001}
+\end{array}
+\]
+The sum retains KC and the Fr\'echet--Urysohn property but loses even
+countable compactness. Failure of KC in the square persists.
+
+\section{What the bounds say}
+The classification starts with all $2^{15}=32{,}768$ assignments.
+Implications between properties exclude \Excluded\ of them. The table
+splits the remaining \Candidates\ by the first five digits.
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+Digits & Separation level & Candidates & Realised & Unresolved\\
+\midrule
+\input{generated/summary}
+& Total & \Candidates & \Realised & \Remaining\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To decide a partial specification, look for profiles extending it in
+\cref{atlas}. A single construction suffices. If no candidate extends
+it, the specification is impossible, since the upper bound is proved
+by covering every space with the listed candidates. Otherwise, if
+only unresolved profiles extend it, the classification gives no decision.
+
+\begin{summarybox}[All pairs are decided]
+Choose two distinct properties and prescribe a truth value for each.
+There are $4\binom{15}{2}=420$ such prescriptions. Projecting the
+candidate table and the constructions onto each pair yields identical
+sets. In total \PairYes\ prescriptions have examples and \PairNo\ are
+impossible.
+\end{summarybox}
+
+Each excluded pair requires one property and forbids another.
+The table gives the full list, including consequences of transitivity.
+Each entry in the right column is forced separately.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{.62\linewidth}@{}}
+\toprule
+Assumption & Consequences among the other properties\\
+\midrule
+\input{generated/implications}
+\end{tabular}
+\end{center}
+
+For instance, sequential discreteness forces US and $T_1$. It forces
+neither coherence nor KC, as the doubled ultrafilter demonstrates.
+The absence of local compactness from the left column says that it
+alone forces none of the other fourteen properties.
+
+\clearpage
+\section{Where three properties make a difference}
+For example, ask for US, coherence and failure of KC together.
+The doubled endpoint gives US without KC, but fails coherence.
+Van Douwen's space gives US and coherence, but is KC. The cofinite
+naturals are coherent and fail KC, but a sequence can have many limits.
+A disjoint sum of these examples cannot supply the missing combination.
+To retain US and coherence, each summand would already have to satisfy
+both, and one would have to fail KC.
+
+The table below lists all \TripleGaps\ prescriptions of three properties
+that survive the exclusions and lack a construction. A plus sign requires
+a property and a minus sign forbids it. These are targets for further
+classification. Some may follow quickly from facts outside the current
+list of implications.
+\input{generated/triples}

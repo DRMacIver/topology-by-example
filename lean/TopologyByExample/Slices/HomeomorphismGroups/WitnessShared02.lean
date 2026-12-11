@@ -292,16 +292,18 @@ theorem fact60 : TopologyByExample.FinitelyManyOrbitsSpace (Set.Ico (0 : ℝ) 1)
 theorem fact61 : TopologicalSpace.MetrizableSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.HalfOpenInterval.metrizableSpace
 theorem fact62 : RegularSpace (Set.Ico (0 : ℝ) 1) :=
   propLogic3 _ _ fact61 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (Set.Ico (0 : ℝ) 1)))
-theorem fact63 : ¬(TopologyByExample.RigidSpace (Set.Ico (0 : ℝ) 1)) :=
+theorem fact63 : SigmaCompactSpace (Set.Ico (0 : ℝ) 1) ∧ WeaklyLocallyCompactSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.HalfOpenInterval.sigmaLocallyCompact
+theorem fact64 : WeaklyLocallyCompactSpace (Set.Ico (0 : ℝ) 1) :=
+  propLogic3 _ _ fact63 (fun h1 ↦ «conditional_rule.sigma-locally-compact-implies-weakly-locally-compact» (X := (Set.Ico (0 : ℝ) 1)) (h1 := h1))
+theorem fact65 : LocallyCompactSpace (Set.Ico (0 : ℝ) 1) :=
+  propLogic34 _ _ _ fact62 fact64 (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (Set.Ico (0 : ℝ) 1)))
+theorem fact66 : ¬(TopologyByExample.RigidSpace (Set.Ico (0 : ℝ) 1)) :=
   propLogic11 _ _ fact52 (fun _ ↦ «conditional_rule.rigid-implies-abelian-homeomorphism-group» (X := (Set.Ico (0 : ℝ) 1)))
-theorem fact64 : SigmaCompactSpace (Set.Ico (0 : ℝ) 1) ∧ WeaklyLocallyCompactSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.HalfOpenInterval.sigmaLocallyCompact
-theorem fact65 : T2Space (Set.Ico (0 : ℝ) 1) :=
+theorem fact67 : T2Space (Set.Ico (0 : ℝ) 1) :=
   propLogic3 _ _ fact61 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (Set.Ico (0 : ℝ) 1)))
-theorem fact66 : T1Space (Set.Ico (0 : ℝ) 1) :=
-  propLogic8 _ _ fact65 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Set.Ico (0 : ℝ) 1)))
-theorem fact67 : T0Space (Set.Ico (0 : ℝ) 1) :=
-  propLogic8 _ _ fact66 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (Set.Ico (0 : ℝ) 1)))
-theorem fact68 : ¬(TopologyByExample.TorsionHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) := TopologyByExample.HomeoGroups.halfOpenInterval_not_torsion
-theorem fact69 : WeaklyLocallyCompactSpace (Set.Ico (0 : ℝ) 1) :=
-  propLogic3 _ _ fact64 (fun h1 ↦ «conditional_rule.sigma-locally-compact-implies-weakly-locally-compact» (X := (Set.Ico (0 : ℝ) 1)) (h1 := h1))
+theorem fact68 : T1Space (Set.Ico (0 : ℝ) 1) :=
+  propLogic8 _ _ fact67 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Set.Ico (0 : ℝ) 1)))
+theorem fact69 : T0Space (Set.Ico (0 : ℝ) 1) :=
+  propLogic8 _ _ fact68 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (Set.Ico (0 : ℝ) 1)))
+theorem fact70 : ¬(TopologyByExample.TorsionHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) := TopologyByExample.HomeoGroups.halfOpenInterval_not_torsion
 end TopologyByExample.Slices.HomeomorphismGroups.Witnesses.Shared02

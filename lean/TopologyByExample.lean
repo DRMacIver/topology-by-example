@@ -295,7 +295,9 @@ public import TopologyByExample.Spaces.DivisorTopology
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DoubleArrow
+public import TopologyByExample.Spaces.DoubleEndpointUS
 public import TopologyByExample.Spaces.DoubleOriginPlane
+public import TopologyByExample.Spaces.DoubleUltrafilter
 public import TopologyByExample.Spaces.DoubledBridgePoint
 public import TopologyByExample.Spaces.DoubledDiscreteReals
 public import TopologyByExample.Spaces.DowVanMillEDDowker
@@ -641,6 +643,7 @@ public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
 public import TopologyByExample.Theorems.AlexandroffCountablyMetacompact
 public import TopologyByExample.Theorems.AlexandroffMetacompact
 public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.AnticompactCoherent
 public import TopologyByExample.Theorems.AlmostDisjointFamily
 public import TopologyByExample.Theorems.AlternatingReciprocals
 public import TopologyByExample.Theorems.ArcAttachmentMaps
@@ -974,6 +977,7 @@ public import TopologyByExample.Theorems.InverseApproximationLimit
 public import TopologyByExample.Theorems.InverseApproximationMaps
 public import TopologyByExample.Theorems.InverseLimitConjugacy
 public import TopologyByExample.Theorems.IrrationalSlopeBiconnected
+public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KappaDowker
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
@@ -1379,6 +1383,9 @@ public import TopologyByExample.Theorems.UniqueArcs
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.UpperMetacompactness
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
+public import TopologyByExample.Theorems.WeakConvergence
+public import TopologyByExample.Theorems.WeakConvergenceSum
+public import TopologyByExample.Theorems.WeakSeparationSum
 public import TopologyByExample.Theorems.WeightConstructions
 public import TopologyByExample.Theorems.WeissCountablyCompact
 public import TopologyByExample.Theorems.WellFilteredBridge

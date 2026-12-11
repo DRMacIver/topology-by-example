@@ -159,6 +159,7 @@ public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteFactorArcs
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -284,6 +285,7 @@ public import TopologyByExample.Theorems.UniformConeCovering
 public import TopologyByExample.Theorems.UniformConeLocalProperties
 public import TopologyByExample.Theorems.UniformConeTransfers
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.WeakConvergence
 public import TopologyByExample.Theorems.WellOrder
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
@@ -547,6 +549,10 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.Em
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.EmbeddableInRealLine X] :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
     TopologyByExample.PolishSpaces.compact_embeddableInRealLine_linearlyOrderable
+-- compact-kc-square-implies-t2: A compact space with a KC square is Hausdorff
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.KCSquare X] :
+    T2Space X :=
+    TopologyByExample.t2Space_of_compactSpace_of_kcSquare
 -- compact-metric-no-separated-sequence: Compact metric sets contain no infinite uniformly separated sequence
 noncomputable example := @TopologyByExample.CompleteErdos.no_compact_separated_sequence
 assert_standard_axioms TopologyByExample.CompleteErdos.no_compact_separated_sequence
@@ -963,6 +969,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteFundamentalGr
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteHomeomorphismGroup X] :
     TopologyByExample.CountableHomeomorphismGroup X :=
     TopologyByExample.HomeoGroups.finiteHomeomorphismGroup_countableHomeomorphismGroup
+-- finite-implies-anticompact: Finite spaces are anticompact
+example (X : Type u) [TopologicalSpace X] [Finite X] :
+    TopologyByExample.AnticompactSpace X :=
+    TopologyByExample.AnticompactSpace.of_finite
 -- finite-implies-compact: Finite spaces are compact
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     CompactSpace X :=
@@ -1904,6 +1914,10 @@ assert_standard_axioms TopologyByExample.SequentialInverseLimit.nonempty_carrier
 example (X : Type u) [TopologicalSpace X] [SequentialSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
     DiscreteTopology X :=
     TopologyByExample.discreteTopology_of_sequentialSpace_of_sequentiallyDiscreteSpace
+-- sequential-unique-sequential-limits-implies-kc: Sequential spaces with unique sequential limits are KC
+example (X : Type u) [TopologicalSpace X] [SequentialSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
+    TopologyByExample.KCSpace X :=
+    TopologyByExample.kcSpace_of_sequentialSpace_uniqueSequentialLimitsSpace
 -- sequentially-discrete-implies-totally-path-disconnected: Sequentially discrete spaces are totally path disconnected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=

@@ -40,6 +40,7 @@ public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
+public import TopologyByExample.Spaces.DoubleUltrafilter
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.Earring
 public import TopologyByExample.Spaces.FortissimoCardinalities
@@ -792,6 +793,26 @@ example : Nonempty TopologyByExample.DispersionTailNat :=
 -- Condition nontrivial of dispersion-tail-nat
 example : Nontrivial TopologyByExample.DispersionTailNat :=
     inferInstance
+-- double-ultrafilter
+noncomputable example : TopologicalSpace TopologyByExample.DoubleUltrafilter.Space := inferInstance
+-- double-ultrafilter: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.DoubleUltrafilter.Space) :=
+    TopologyByExample.DoubleUltrafilter.not_coherentSpace
+-- double-ultrafilter: compact = true
+example : CompactSpace TopologyByExample.DoubleUltrafilter.Space :=
+    TopologyByExample.DoubleUltrafilter.compactSpace
+-- double-ultrafilter: contains-beta-nat = true
+example : TopologyByExample.ContainsBetaNat TopologyByExample.DoubleUltrafilter.Space :=
+    TopologyByExample.DoubleUltrafilter.containsBetaNat
+-- double-ultrafilter: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.DoubleUltrafilter.Space :=
+    TopologyByExample.DoubleUltrafilter.locallyCompactSpace
+-- double-ultrafilter: sequentially-discrete = true
+example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.DoubleUltrafilter.Space :=
+    TopologyByExample.DoubleUltrafilter.sequentiallyDiscreteSpace
+-- double-ultrafilter: t1 = true
+example : T1Space TopologyByExample.DoubleUltrafilter.Space :=
+    TopologyByExample.DoubleUltrafilter.t1Space
 -- duncan-space
 noncomputable example : TopologicalSpace TopologyByExample.DuncanSpace := inferInstance
 -- duncan-space: cardinality-c = true

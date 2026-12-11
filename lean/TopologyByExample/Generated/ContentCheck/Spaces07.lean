@@ -45,6 +45,7 @@ public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DoubleEndpointUS
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
@@ -216,6 +217,7 @@ public import TopologyByExample.Theorems.TriageBatch4Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -1107,15 +1109,24 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk Topolo
 -- Case 2 of omega-one-plus-one-doubled-endpoint/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.OmegaOnePlusOneDoubledEndpoint < Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalityRemainder.doubledEndpoint
+-- omega-one-plus-one-doubled-endpoint: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint) :=
+    TopologyByExample.OmegaOnePlusOneDoubledEndpoint.not_coherentSpace
 -- omega-one-plus-one-doubled-endpoint: compact = true
 example : CompactSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint :=
     TopologyByExample.OmegaOnePlusOneDoubledEndpoint.compactSpace
 -- omega-one-plus-one-doubled-endpoint: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.OmegaOnePlusOneDoubledEndpoint), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.OmegaOnePlusOneDoubledEndpoint.not_countableChainCondition
+-- omega-one-plus-one-doubled-endpoint: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint) :=
+    TopologyByExample.OmegaOnePlusOneDoubledEndpoint.not_countablyTightSpace
 -- omega-one-plus-one-doubled-endpoint: extremally-disconnected = false
 example : ¬(ExtremallyDisconnected TopologyByExample.OmegaOnePlusOneDoubledEndpoint) :=
     TopologyByExample.OmegaOnePlusOneDoubledEndpoint.not_extremallyDisconnected
+-- omega-one-plus-one-doubled-endpoint: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint :=
+    TopologyByExample.OmegaOnePlusOneDoubledEndpoint.locallyCompactSpace
 -- omega-one-plus-one-doubled-endpoint: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint :=
     TopologyByExample.OmegaOnePlusOneDoubledEndpoint.scatteredSpace
@@ -1131,6 +1142,9 @@ example : SeqCompactSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint :=
 -- omega-one-plus-one-doubled-endpoint: t1 = true
 example : T1Space TopologyByExample.OmegaOnePlusOneDoubledEndpoint :=
     TopologyByExample.OmegaOnePlusOneDoubledEndpoint.t1Space
+-- omega-one-plus-one-doubled-endpoint: unique-sequential-limits = true
+example : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint :=
+    TopologyByExample.OmegaOnePlusOneDoubledEndpoint.uniqueSequentialLimitsSpace
 -- Result omega-one-plus-one-doubled-endpoint/cardinality: Cardinality
 noncomputable example := @TopologyByExample.OrdinalCardinalityRemainder.doubledEndpoint
 assert_standard_axioms TopologyByExample.OrdinalCardinalityRemainder.doubledEndpoint

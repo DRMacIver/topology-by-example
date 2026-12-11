@@ -1,0 +1,15 @@
+id: weak-separation
+series: Topology by Example
+status: wip
+title: Weak Separation and Compact Subsets
+subtitle: What sequences and compact sets can tell us about separation
+version: "0.1.0"
+date: "2026-12-11"
+slice: weak-separation
+summary: >-
+  A compact space can have unique sequential limits while some compact
+  subsets fail to be closed. A second example has every compact subset closed
+  but loses this property on taking its square. Together with two elementary topologies, these examples separate
+  five conditions from T1 to Hausdorff. The classification follows their
+  interaction with ten properties of compactness and convergence, with a
+  construction for each realised profile and a list of remaining cases.

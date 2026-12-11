@@ -28,9 +28,10 @@ DOMAIN_THEORY_STUDY = "non-hausdorff-domain-theory"
 WIP_STUDY = "other-properties"
 POLISH_SPACES_STUDY = "polish-spaces"
 HOMEO_GROUPS_STUDY = "homeomorphism-groups"
+WEAK_STUDY = "weak-separation"
 PUBLISHED_MONOS = [
     SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, COMPACT_CW_STUDY, HOMEO_GROUPS_STUDY, DOMAIN_THEORY_STUDY,
-    WIP_STUDY, POLISH_SPACES_STUDY,
+    WIP_STUDY, POLISH_SPACES_STUDY, WEAK_STUDY,
 ]
 
 
@@ -156,7 +157,8 @@ def test_properties_index_diagram(built, content):
     lists the implications between properties of different diagrams."""
     page = (built.out / "properties" / "index.html").read_text(encoding="utf-8")
     svgs = re.findall(r'<svg class="dag-svg" id="dag-properties-([a-z0-9-]+)".*?</svg>', page, re.S)
-    assert svgs == [SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, WIP_STUDY, "further-separation", "cardinality"]
+    assert svgs == [SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, DOMAIN_THEORY_STUDY, WIP_STUDY,
+                    WEAK_STUDY, "further-separation", "cardinality"]
     ov = built.site.property_overview("../")
     main = [p for _, ps in built.site.property_groups for p in ps]
     assert sorted(p for d in ov.diagrams for p in d.properties) == sorted(main)
@@ -196,7 +198,7 @@ def test_front_page_lists(built, content):
         "01-separation-connectedness-covering", "02-compact-hausdorff",
         "set-theory-by-example",
         "cardinal-invariants", "compact-connected-cw-complexes", "homeomorphism-groups",
-        "non-hausdorff-domain-theory", "other-properties", "polish-spaces",
+        "non-hausdorff-domain-theory", "other-properties", "polish-spaces", "weak-separation",
     ]
     monos_html = (built.out / "monographs/index.html").read_text(encoding="utf-8")
     assert 'id="monograph-cardinal-invariants"' in monos_html
@@ -235,6 +237,10 @@ def test_front_page_lists(built, content):
             assert "1123 combinations have examples in ZFC" in block
             assert "0 further combinations have conditional examples" in block
             assert "645 candidates remain unresolved" in block
+            assert "Incomplete classification" in block
+        elif sid == WEAK_STUDY:
+            assert "166 combinations have examples in ZFC" in block
+            assert "98 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         else:
             assert "3075 combinations have examples in ZFC" in block
@@ -1026,13 +1032,14 @@ def test_grid_columns_are_grouped_by_study(built):
     groups = built.site.property_groups
     assert [g.id for g, _ in groups] == [
         SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, DOMAIN_THEORY_STUDY, WIP_STUDY, POLISH_SPACES_STUDY,
-        "further-separation", "further-countability", "further-compactness",
+        WEAK_STUDY, "further-separation", "further-countability", "further-compactness",
         "category-and-completeness", "extreme-connectedness", "cardinality"]
     assert len(groups[0][1]) == 30
-    assert len(groups[1][1]) == 6
-    assert len(groups[2][1]) == 1
+    assert len(groups[1][1]) == 9
+    assert len(groups[2][1]) == 4
     assert len(groups[3][1]) == 4
     assert len(groups[4][1]) == 1
+    assert groups[5][1] == ["unique-sequential-limits", "kc-square", "anticompact", "sequentially-discrete"]
     gdata = json.loads((built.out / "static" / "grid-data.js").read_text(encoding="utf-8")[len("window.TBX_GRID = "):-2])
     assert len(gdata["props"]) == len(built.site.grid_all_properties)
     assert sum(1 for p in gdata["props"] if p["m"] == 1) == len(built.site.property_order)
