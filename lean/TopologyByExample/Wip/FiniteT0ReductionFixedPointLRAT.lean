@@ -71,12 +71,17 @@ def supportClauses (domain : α → List α) (x x' : α) : List (Clause α) :=
   ((domain x').map fun z ↦ (Variable.image x' z, false) ::
       (((domain x).filter fun y ↦ decide (y ≤ z)).map fun y ↦ (Variable.image x y, true)))
 
+/-- The numbered clauses before packing them as a CNF. -/
+def literalFormula (number : Variable α → ℕ) (points : List α) (domain : α → List α)
+    (edges : List (α × α)) : Array (List (ℕ × Bool)) :=
+  ((points.flatMap fun x ↦ rowClauses x (domain x)) ++
+    (edges.flatMap fun e ↦ supportClauses domain e.1 e.2)).toArray.map fun c ↦
+    c.map fun (v, sign) ↦ (number v, sign)
+
 /-- The CNF for the given domain and ordered-pair lists. -/
 def formula (number : Variable α → ℕ) (points : List α) (domain : α → List α)
     (edges : List (α × α)) : CNF Nat :=
-  ⟨((points.flatMap fun x ↦ rowClauses x (domain x)) ++
-      (edges.flatMap fun e ↦ supportClauses domain e.1 e.2)).toArray.map fun c ↦
-    CNF.Clause.ofLiterals (c.map fun (v, sign) ↦ (number v, sign))⟩
+  ⟨(literalFormula number points domain edges).map CNF.Clause.ofLiterals⟩
 
 end Ordered
 
@@ -223,7 +228,8 @@ private theorem formula_satisfiable (number : Variable α → ℕ)
     · next h => rw [hn h.choose_spec]
     · next h => exact (h ⟨v, rfl⟩).elim
   refine ⟨encode, CNF.sat_of_all_mem_sat fun c hc ↦ ?_⟩
-  simp only [CNF.Internal.mem_iff, formula, Array.mem_map, List.mem_toArray,
+  simp only [CNF.Internal.mem_iff, formula, literalFormula, Array.map_map, Function.comp_def,
+    Array.mem_map, List.mem_toArray,
     List.mem_append, List.mem_flatMap] at hc
   obtain ⟨clause, hclause, rfl⟩ := hc
   have hs : Satisfied (assignment domain f) clause := by
@@ -237,8 +243,23 @@ private theorem formula_satisfiable (number : Variable α → ℕ)
   rw [CNF.Clause.literals_ofLiterals]
   exact List.mem_map.mpr ⟨(v, b), hmem, rfl⟩
 
-/-- A checked LRAT proof certifies the fixed-point property. Every fixed-point-free map must
-retain its images in the given domains. Every pair used for a support clause must be ordered. -/
+/-- A refutation certifies the fixed-point property when the domains retain every
+fixed-point-free map and the support pairs are ordered. -/
+theorem orderFixedPointProperty_of_unsat (number : Variable α → ℕ)
+    (hn : Function.Injective number) (points : List α) (domain : α → List α)
+    (edges : List (α × α)) (hnd : ∀ x, (domain x).Nodup)
+    (hordered : ∀ e ∈ edges, e.1 ≤ e.2)
+    (hdom : ∀ f : α → α, Monotone f → (∀ x, f x ≠ x) → ∀ x, f x ∈ domain x)
+    (hproof : (formula number points domain edges).Unsat) :
+    OrderFixedPointProperty α := by
+  classical
+  intro f hmono
+  by_contra! hfree
+  obtain ⟨a, ha⟩ := formula_satisfiable number hn points domain edges hnd hordered
+    f hmono (hdom f hmono hfree)
+  exact CNF.unsat_iff_not_sat.mp hproof a ha
+
+/-- A checked LRAT proof certifies the fixed-point property. -/
 theorem orderFixedPointProperty_of_lrat (number : Variable α → ℕ)
     (hn : Function.Injective number) (points : List α) (domain : α → List α)
     (edges : List (α × α)) (hnd : ∀ x, (domain x).Nodup)
@@ -246,13 +267,9 @@ theorem orderFixedPointProperty_of_lrat (number : Variable α → ℕ)
     (hdom : ∀ f : α → α, Monotone f → (∀ x, f x ≠ x) → ∀ x, f x ∈ domain x)
     (proof : Array LRAT.IntAction)
     (hproof : LRAT.check proof (formula number points domain edges)) :
-    OrderFixedPointProperty α := by
-  classical
-  intro f hmono
-  by_contra! hfree
-  obtain ⟨a, ha⟩ := formula_satisfiable number hn points domain edges hnd hordered
-    f hmono (hdom f hmono hfree)
-  exact CNF.unsat_iff_not_sat.mp (LRAT.check_sound _ _ hproof) a ha
+    OrderFixedPointProperty α :=
+  orderFixedPointProperty_of_unsat number hn points domain edges hnd hordered hdom
+    (LRAT.check_sound _ _ hproof)
 
 assert_standard_axioms orderFixedPointProperty_of_lrat
 
