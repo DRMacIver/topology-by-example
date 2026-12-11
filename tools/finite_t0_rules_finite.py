@@ -816,10 +816,14 @@ def run(out_path: Path = STUDY / "PEND-finite-results.json", seconds: float = 20
     cands: dict[str, dict] = {}
     for row, entries in pending.items():
         for e in entries:
+            if e["digest"] in R.DEFERRED_DIGESTS:
+                continue
             c = cands.setdefault(e["digest"], dict(e, rows=[]))
             if row not in c["rows"]:
                 c["rows"].append(row)
     for d, e in resolved.items():
+        if d in R.DEFERRED_DIGESTS:
+            continue
         if d in cands:
             for row in e.get("rows", []):
                 if row not in cands[d]["rows"]:

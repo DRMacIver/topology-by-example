@@ -124,6 +124,7 @@ public import TopologyByExample.Spaces.ErdosNormExtension
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.ErdosSpace
 public import TopologyByExample.Spaces.FilippovDisk
+public import TopologyByExample.Spaces.FinitePresentation22851dff
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
@@ -2024,6 +2025,31 @@ noncomputable example := @TopologyByExample.VanDouwenOmega.countablyMetacompactS
 /-- info: 'TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff
+-- problem finite-presentation-22851dff-asphericity: TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpace_aspherical_of_simplyConnected
+noncomputable example := @TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpace_aspherical_of_simplyConnected
+/-- info: 'TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpace_aspherical_of_simplyConnected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpace_aspherical_of_simplyConnected
+-- problem finite-presentation-22851dff-fundamental-group-finiteness: TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1
+noncomputable example := @TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1
+/-- info: 'TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1
+-- problem finite-presentation-22851dff-fundamental-group-torsion: TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1
+noncomputable example := @TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1
+/-- info: 'TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1
+-- problem finite-presentation-22851dff-simple-connectedness: TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1
+noncomputable example := @TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1
+/-- info: 'TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1
+-- problem finite-presentation-22851dff-simple-connectedness: TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpace_abelian_iff_simplyConnected
+noncomputable example := @TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpace_abelian_iff_simplyConnected
+/-- info: 'TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpace_abelian_iff_simplyConnected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpace_abelian_iff_simplyConnected
 -- problem franklin-rajagopalan-complete-normality: TopologyByExample.FranklinRajagopalan.instNormalSpace
 noncomputable example := @TopologyByExample.FranklinRajagopalan.instNormalSpace
 /-- info: 'TopologyByExample.FranklinRajagopalan.instNormalSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/

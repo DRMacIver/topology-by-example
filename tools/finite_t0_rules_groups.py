@@ -1086,12 +1086,15 @@ def run_pending(out_path: Path) -> dict:
     rows_of: dict[str, set] = defaultdict(set)
     for row, es in pending.items():
         for e in es:
+            if e["digest"] in red.DEFERRED_DIGESTS:
+                continue
             entries.setdefault(e["digest"], e)
             rows_of[e["digest"]].add(row)
     for dg, v in resolved.items():
-        rows_of[dg].update(v.get("rows", []))
+        if dg not in red.DEFERRED_DIGESTS:
+            rows_of[dg].update(v.get("rows", []))
     results = []
-    for dg in sorted(set(entries) | set(resolved), key=lambda d: (entries.get(d) or resolved[d])["n"]):
+    for dg in sorted(rows_of, key=lambda d: (entries.get(d) or resolved[d])["n"]):
         e = entries.get(dg)
         if e is None:
             v = resolved[dg]

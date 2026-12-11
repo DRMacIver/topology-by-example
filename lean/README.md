@@ -516,6 +516,9 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   disconnected, totally path disconnected, paracompact, countably paracompact and the countable
   chain condition hold of `X ⊕ Y` iff of both; it is of second category iff a summand is; a sum of
   two nonempty spaces is not hyperconnected, ultraconnected or strongly connected.
+- `TopologyByExample/Spaces/FinitePresentation22851dff.lean` gives the exact 93-point finite
+  poset, its integral acyclicity, and a checked identification of its fundamental group with
+  a two-generator, two-relator perfect group.
 - `TopologyByExample/Spaces/FiniteSupportSequences.lean`: eventually-zero real sequences in the
   product topology: metrizability, local and global arcs, σ-compactness and meagreness.
 - `TopologyByExample/Spaces/Sierpinski.lean`: the Sierpiński space `Prop` is T₀, not T₁, not

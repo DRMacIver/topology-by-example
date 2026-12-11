@@ -15,7 +15,11 @@ whose full row is available. In that case the journal retains the parent, move a
 used by the transfer. Independently re-evaluated computational improvements go into the
 local reducer table through `adopt`.
 
-The Codex worktree's active queues retain only the remaining candidate. The original
+The active queues are empty after deferring the one remaining candidate. The exact
+[93-point space](../../content/spaces/finite-presentation-22851dff/index.md) is recorded with
+partial results and links to four open problems. Simple connectedness and abelianness share
+one entry because either answer settles both. The reducer excludes canonical digest
+`22851dff2978daceba395f053e6679a22ad99dd6` from active search. The original
 queue files are archived under `work/finite-poset-study/goal/queues-before-reconciliation/`,
 and `resolution-summary.json` records the full computed rows and the remaining coordinates.
 The completed rows added 435 beat cores and 340 weak cores to the reducer's index.
@@ -26,7 +30,7 @@ remaining candidate, `22851dff`, is a connected acyclic 93-point space. Its
 two-generator, two-relator presentation has trivial abelianization, and the group
 remains undetermined. `FiniteT0ReductionGroupPerfectCandidate` checks the trivial
 abelianization on the recipe using the original relators and generator commutators,
-and `FiniteT0ReductionGroupPerfectCandidateSpace` checks that the recipe presents
+and `Spaces.FinitePresentation22851dff` checks that the recipe presents
 the exact space's fundamental group and that the space is integrally acyclic.
 An independently checked row can still have proof obligations
 in Lean.
@@ -41,6 +45,12 @@ search propagated both relators for every conjugacy type of the first generator 
 8 through 15 and found no noncommuting images. A search restricted to transitive actions
 also found none in degrees 16 through 18. The group's triviality, commutativity,
 finiteness, and torsion-freeness remain undetermined, along with the space's asphericity.
+The literal relators and the published enumerations of short balanced presentations of perfect
+groups were checked for an identification. The shorter census stops at total relator length 17.
+The later paper reports enumeration through length 24 and gives selected presentations. No
+classification of this exact length-21 presentation was found.
+[Short balanced presentations of perfect groups](https://staff.itee.uq.edu.au/havas/sbppg.pdf)
+and [Nice efficient presentations for all small simple groups and their covers](https://doi.org/10.1112/S1461157000001121).
 
 ## Examples resolved in this round
 

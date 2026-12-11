@@ -321,6 +321,8 @@ def reduce_candidate(down: R.Order, settings: R.Settings, max_tests: int, pres_t
     ev = R.Evaluator(allowed, {}, index if index is not None else R.CoreIndex(), settings, {})
     sp = full_status(ev, down)
     out = {"start_n": sp.n, "start_digest": sp.digest, "status_det": sp.status}
+    if sp.status == "deferred":
+        return out
     if sp.status != "pending":
         out["note"] = "decided under the deterministic budgets"
         out["row"] = R.row_string(sp.row()) if sp.status == "realises" else None
@@ -349,7 +351,7 @@ def reduce_candidate(down: R.Order, settings: R.Settings, max_tests: int, pres_t
                 if not cand:
                     continue
                 canon = R.canonical(cand)
-                if canon.digest in seen or not canon.key < cur.key:
+                if canon.digest in R.DEFERRED_DIGESTS or canon.digest in seen or not canon.key < cur.key:
                     continue
                 seen.add(canon.digest)
                 scanned += 1
@@ -397,7 +399,8 @@ def resolve_witness(rec: dict, cap: int, known: set) -> dict:
     ev = R.Evaluator(ctx["allowed"], {}, ctx["index"], resolve_settings(), {})
     parent = R.space_of_record(rec)
     parent = ev.cache.setdefault(parent.digest, parent)
-    cands = neighbours(parent, ctx["pool"], ev)
+    cands = [candidate for candidate in neighbours(parent, ctx["pool"], ev)
+             if candidate[0].digest not in R.DEFERRED_DIGESTS]
     total = len(cands)
     cands = cands[:cap]
     results = []
@@ -601,7 +604,7 @@ def run(args) -> None:
         heapq.heappush(queue, (rec["n"], 1, next(counter), ("witness", rec)))
     by_digest = {r["digest"]: r for r in results if not r.get("cached") and "status" in r}
     for d, r in by_digest.items():
-        if r["status"] == "pending" and d not in reduced and r.get("covers"):
+        if r["status"] == "pending" and d not in reduced and d not in R.DEFERRED_DIGESTS and r.get("covers"):
             heapq.heappush(queue, (r["n"], 0, next(counter),
                                    ("reduce", d, r["n"], r["covers"], args.reduce_tests, args.pres_tests)))
     res_file = RESULTS.open("a")

@@ -736,6 +736,8 @@ def merge_result(res: dict, hits: dict, pending: dict, stats: dict, log) -> None
              "reducer_n": rec.get("reducer_n"), "generator": res["generator"], "index": res["index"],
              "candidate": rec["provenance"]["candidate"]})
     for e in res["pending"]:
+        if e["digest"] in R.DEFERRED_DIGESTS:
+            continue
         b["pending"] += 1
         for row in e["rows"]:
             cur = pending.setdefault("rows", {}).setdefault(row, [])
@@ -745,7 +747,7 @@ def merge_result(res: dict, hits: dict, pending: dict, stats: dict, log) -> None
             cur.sort(key=lambda x: (x["n"], x["relations"], x["digest"]))
             del cur[5:]
     full = res.get("full")
-    if full is not None:
+    if full is not None and full["status"] != "deferred":
         f = stats["full"].setdefault(res["generator"], {"evaluated": 0, "realised": 0,
                                                          "pending": 0, "ratios": []})
         f["evaluated"] += 1
@@ -774,7 +776,7 @@ def sample(args) -> None:
                                     "reducer's best table, up to three per row, in the record format of "
                                     "reduced-witnesses.json; full_realised: rows realised by fully "
                                     "evaluated samples", "improvements": {}, "full_realised": {}})
-    pending = load_json(PENDING, {"rows": {}})
+    pending = R.active_pending(load_json(PENDING, {"rows": {}}))
     mix = parse_mix(args.mix) if args.mix else (stats["mix_history"][-1]["mix"] if stats["mix_history"]
                                                  else dict(DEFAULT_MIX))
     if not stats["mix_history"] or stats["mix_history"][-1]["mix"] != mix:
@@ -850,7 +852,7 @@ def sample(args) -> None:
 def report(args) -> None:
     stats = load_json(STATS, empty_stats())
     hits = load_json(HITS, {"improvements": {}})
-    pending = load_json(PENDING, {"rows": {}})
+    pending = R.active_pending(load_json(PENDING, {"rows": {}}))
     _keys, best_n = load_best_reducer_only()
     lines = [f"samples: {stats['samples']} (errors {stats['errors']}), next index {stats['next_index']}"]
     lines.append("mix history: " + "; ".join(f"from {m['from_index']}: {m['mix']} {m.get('note', '')}"
@@ -936,7 +938,7 @@ def load_best_reducer_only() -> tuple[dict, dict]:
 
 def scan_pending(args) -> None:
     """Run the small-cancellation step over the reducer's pending pool (read-only)."""
-    data = json.loads(R.PENDING.read_text())
+    data = R.active_pending(json.loads(R.PENDING.read_text()))
     ev = R.Evaluator(R.load_allowed(), {}, R.CoreIndex(), sampling_settings(), {})
     seen = set()
     total = fired = settled = 0
@@ -983,7 +985,7 @@ RESOLVED = STUDY / "RAND-resolved.json"
 def resolve_pending(args) -> None:
     """Re-evaluate the sampling pending pool with long budgets (SAT, groups, automorphisms)
     against the current best table; results go to RAND-resolved.json (own file)."""
-    pending = load_json(PENDING, {"rows": {}})
+    pending = R.active_pending(load_json(PENDING, {"rows": {}}))
     resolved = load_json(RESOLVED, {"done": [], "improvements": {}, "still_pending": {}})
     done = set(resolved["done"])
     best_key, best_n = load_best()

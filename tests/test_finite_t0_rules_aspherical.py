@@ -163,14 +163,16 @@ def test_recipe_product_of_free_complex_and_circle():
     assert got[ASPH][0] is True and got[TF][0] is True
 
 
-@needs_work
 def test_recipe_rejects_a_wrong_digest():
-    pend = json.loads((STUDY / "RAND-pending.json").read_text())["rows"]
-    e = next(e for es in pend.values() for e in es if e["origin"]["generator"] == "presentation")
-    down = R.from_covers(e["n"], e["covers"])
-    assert A.recipe_rules(down, e["origin"], "0" * 40) == {}
-    other = dict(e["origin"], index=e["origin"]["index"] + 1)
-    assert A.recipe_rules(down, other, e["digest"]) == {}
+    params = {"gens": 2, "relators": [[1, 2, -1, -2]]}
+    down = fc.presentation_complex(params["gens"], params["relators"])
+    origin = {"generator": "presentation", "index": 0, "seed": 1, "params": params,
+              "candidate": "raw"}
+    digest = R.canonical(down).digest
+    assert A.recipe_rules(down, origin, digest)[ASPH][0] is True
+    assert A.recipe_rules(down, origin, "0" * 40) == {}
+    other = dict(origin, params={"gens": 2, "relators": [[1, 2, 1, -2]]})
+    assert A.recipe_rules(down, other, digest) == {}
 
 
 @pytest.mark.parametrize("gens, rels, expected", [

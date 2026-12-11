@@ -695,6 +695,8 @@ def _entries(found_origins: dict | None = None) -> list[dict]:
     out: dict[str, dict] = {}
     for row, es in pend.items():
         for e in es:
+            if e["digest"] in R.DEFERRED_DIGESTS:
+                continue
             ent = out.setdefault(e["digest"], {
                 "digest": e["digest"], "n": e["n"], "rows": set(), "unknown": e["unknown"],
                 "established": {c: v[0] for c, v in e["established"].items()},
@@ -702,6 +704,8 @@ def _entries(found_origins: dict | None = None) -> list[dict]:
             ent["rows"].add(row)
             ent["files"].add("RAND-pending")
     for dg, e in res.items():
+        if dg in R.DEFERRED_DIGESTS:
+            continue
         ent = out.get(dg)
         if ent is None:
             rows = e["rows"]
@@ -771,7 +775,9 @@ def run_pending(out_path: Path, origins_path: Path | None = None, cpu_budget: fl
         res = json.loads((W / "RAND-resolved.json").read_text()).get("still_pending", {})
         pend = json.loads((W / "RAND-pending.json").read_text())["rows"]
         have = {e["digest"] for es in pend.values() for e in es}
-        found = find_origins({d: e["n"] for d, e in res.items() if d not in have})
+        found = find_origins({
+            d: e["n"] for d, e in res.items() if d not in have and d not in R.DEFERRED_DIGESTS
+        })
     allowed = R.load_allowed()
     best_key, best_n = T.load_best()
     results = []

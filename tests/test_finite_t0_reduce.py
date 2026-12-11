@@ -647,3 +647,19 @@ def test_adopt_accepts_only_smaller_fully_established_witnesses():
     sp2 = ev.space(fc.CIRCLE_4)
     sp2.sample_origin = origin
     assert R.space_of_record(R.record_of(sp2, {})).sample_origin == origin
+
+
+def test_deferred_candidate_is_skipped_before_evaluation(monkeypatch):
+    order = fc.relabel(R.from_covers(3, [(0, 2), (1, 2)]))
+    digest = R.canonical(order).digest
+    monkeypatch.setattr(R, "DEFERRED_DIGESTS", {digest})
+    ev = R.Evaluator([], {}, R.CoreIndex())
+    sp = ev.evaluate(shuffled(order, random.Random(7)))
+    assert sp.status == "deferred"
+    assert ev.stats == {}
+    assert ev.cache == {}
+
+    archived = {"digest": digest}
+    active = {"digest": R.canonical(R.from_covers(2, [(0, 1)])).digest}
+    pending = {"rows": {"001": [archived], "010": [archived, active]}}
+    assert R.active_pending(pending) == {"rows": {"010": [active]}}

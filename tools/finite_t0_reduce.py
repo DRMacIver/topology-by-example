@@ -92,6 +92,10 @@ OUT = STUDY / "reduced-witnesses.json"
 PENDING = STUDY / "reduction-pending.json"
 PROGRESS = STUDY / "RED-progress.json"
 LOG = STUDY / "RED-log.jsonl"
+# Exact canonical digests of spaces deferred to the open problems list.
+DEFERRED_DIGESTS = {
+    "22851dff2978daceba395f053e6679a22ad99dd6",  # finite-presentation-22851dff
+}
 INDEX = {p: i for i, p in enumerate(PROPERTIES)}
 NPROP = len(PROPERTIES)
 
@@ -1571,7 +1575,7 @@ class Space:
     est: dict[str, Fact] = field(default_factory=dict)
     checks: dict[str, list[str]] = field(default_factory=lambda: defaultdict(list))
     origin: str = ""
-    status: str = "new"          # new / realises / pruned / pending / contradiction
+    status: str = "new"          # new / realises / pruned / pending / contradiction / deferred
     steps: set = field(default_factory=set)
     _up: Order | None = None
     _comps: list[int] | None = None
@@ -1893,6 +1897,8 @@ class Evaluator:
         sampler's record of how this poset was drawn, when it is one (see `Space`)."""
         if canon is None:
             canon = canonical(down)
+        if canon.digest in DEFERRED_DIGESTS:
+            return Space(canon, origin=origin, status="deferred")
         sp = self.cache.get(canon.digest)
         fresh = sp is None
         if fresh:
@@ -3186,12 +3192,22 @@ def write_json(path: Path, data) -> None:
     os.replace(tmp, path)
 
 
+def active_pending(data: dict) -> dict:
+    """Keep the active queue free of deferred spaces, including records from older runs."""
+    rows = {}
+    for row, entries in data.get("rows", {}).items():
+        active = [entry for entry in entries if entry["digest"] not in DEFERRED_DIGESTS]
+        if active:
+            rows[row] = active
+    return {**data, "rows": rows}
+
+
 def load_state() -> tuple[dict, dict, dict, CoreIndex]:
     out = json.loads(OUT.read_text())
     pending = json.loads(PENDING.read_text()) if PENDING.exists() else {"rows": {}}
     progress = json.loads(PROGRESS.read_text()) if PROGRESS.exists() else {}
     index = CoreIndex.from_json(json.loads((STUDY / "RED-index.json").read_text()))
-    return out, pending, progress, index
+    return out, active_pending(pending), progress, index
 
 
 def build_pool(best: dict[int, dict], max_points: int = 400) -> dict:
@@ -3305,7 +3321,7 @@ def run(args) -> None:
                 beat_d, weak_d = core_digests(down_of_encoding(rec["n"], rec["encoding"]))
                 index.add(beat_d, weak_d, rec["values"], f"reduced:{rec['digest'][:12]}")
         progress["spray"] += len(res["spray"])
-        for rstr, entries in res["pending"].items():
+        for rstr, entries in active_pending({"rows": res["pending"]})["rows"].items():
             cur = pending["rows"].setdefault(rstr, [])
             have = {e["digest"] for e in cur}
             cur.extend(e for e in entries if e["digest"] not in have)
@@ -3469,6 +3485,9 @@ def adopt_items(items: Iterable[tuple[str, dict]], ev: Evaluator, best: dict[int
         if sp.status == "contradiction":
             reject(source, "contradiction", **info)
             print(f"ADOPT CONTRADICTION: {source} {sp.digest}", file=sys.stderr, flush=True)
+            continue
+        if sp.status == "deferred":
+            reject(source, "deferred to an open problem", **info)
             continue
         if sp.status == "pruned":
             reject(source, "not smaller than the best of any consistent row", **info)
