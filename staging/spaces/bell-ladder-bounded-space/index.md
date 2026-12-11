@@ -17,9 +17,9 @@ Write $D = \mathbb{N} \times \mathbb{N}$ and let $\omega_1$ be the set of counta
 
 *The ladder.* There are functions $\ell_\alpha : \mathbb{N} \to \mathbb{N}$, $\alpha < \omega_1$, with
 $\ell_\alpha(n) \ge 1$ for all $n$ and such that for $\alpha < \beta$ we have $\ell_\alpha(n) < \ell_\beta(n)$
-for all sufficiently large $n$. Choose them by recursion: the countably many earlier functions
-$\ell_{\alpha_0}, \ell_{\alpha_1}, \dots$ below $\beta$ are listed, and
-$\ell_\beta(n) = 1 + \max_{k \le n} \ell_{\alpha_k}(n)$ (with the maximum taken as $0$ if $\beta = 0$). For each
+for all sufficiently large $n$. Choose them by recursion: index the earlier levels $\alpha < \beta$ injectively by natural numbers $k(\alpha)$, and put
+$\ell_\beta(n) = 1 + \max\{\ell_\alpha(n) : \alpha < \beta,\ k(\alpha) \le n\}$ (the maximum of the empty set being $0$).
+Then $\ell_\alpha(n) < \ell_\beta(n)$ for $n \ge k(\alpha)$. For each
 $\alpha < \omega_1$ put
 $$D_\alpha = \{(n, m) \in D : m < \ell_\alpha(n)\}.$$
 
@@ -41,8 +41,8 @@ for $y$.
 The **bounded part of Bell's ladder space** is the subspace
 $$X = \{y \in K : y \text{ is bounded at some } \alpha < \omega_1\}$$
 of $\{0, 1\}^I$. It is the union of the increasing family of compact sets
-$\{y \in K : y \text{ is bounded at } \alpha\}$, $\alpha < \omega_1$. The coordinates of $K$ at the pairs $(\alpha, t)$ come from the finite-zero
-patterns of Bell's construction of a space of total ideals of partial functions.
+$\{y \in K : y \text{ is bounded at } \alpha\}$, $\alpha < \omega_1$. The coordinates of $K$ at the pairs $(\alpha, t)$ follow the finite-zero
+patterns used in Bell's construction of spaces of ideals of partial functions.
 
 ## Basic facts
 
@@ -98,16 +98,14 @@ Moreover $X$ is dense in $K$, and $K$ is separable.
 
 *Proof.* Let $F$ be a finite set of coordinates; we find a point $g_{s'}$ agreeing with $y{\restriction}\alpha$ on $F$.
 Let $R$ be the set of levels $\beta < \alpha$ occurring in $F$ and $T$ the set of points of $D$ occurring in $F$
-or in a pattern $t$ with $(\beta, t) \in F$. Choose $g_s$ agreeing with $y$ on $F$. For each coordinate in $F$ choose, by
-Fact 1, a point $d \in D_\gamma \setminus T$ lying in no $D_r$, $r \in R$, where $\gamma$ is the level of the coordinate if it is at least $\alpha$
-and $\gamma = \alpha$ otherwise. Let $s'$ be $s$ together with the chosen points. Then $g_{s'}$ agrees with $g_s$, hence with $y$, at the points of $D$ in $F$
+or in a pattern $t$ with $(\beta, t) \in F$. Choose $g_s$ agreeing with $y$ on $F$. For each coordinate $(\beta, t) \in F$ with $\beta \ge \alpha$ choose, by
+Fact 1 (every $r \in R$ is below $\alpha \le \beta$), a point $d_{\beta,t} \in D_\beta \setminus T$ lying in no $D_r$, $r \in R$. Let $s'$ be $s$ together with these points. Then $g_{s'}$ agrees with $g_s$, hence with $y$, at the points of $D$ in $F$
 (the new points avoid $T$) and at the coordinates $(\beta, t) \in F$ with $\beta < \alpha$ (the new points avoid $D_\beta$, so
 patterns at level $\beta$ are unchanged). At a coordinate $(\beta, t) \in F$ with $\beta \ge \alpha$ the chosen point
 $d \in D_\beta \setminus t$ lies in $s'$, so $f_{g_{s'}}$ does not have pattern $t$ at level $\beta$ and the coordinate is
 $0$. Hence $y{\restriction}\alpha \in K$; it is bounded at $\alpha$, so it lies in $X$.
 
-If $F$ contains only levels below $\alpha$, then $y{\restriction}\alpha$ agrees with $y$ on $F$; this shows that every point of $K$ lies in the closure
-of $X$. The points $g_s$ are countably many and dense in $K$ by definition. $\blacksquare$
+Given $y \in K$ and a finite set $F$ of coordinates, choose a level $\alpha < \omega_1$ greater than every level occurring in $F$. Then $y{\restriction}\alpha$ lies in $X$ and agrees with $y$ on $F$, so every neighbourhood of $y$ meets $X$: $X$ is dense in $K$. Finally, the points $g_s$ are countably many, since $D$ has countably many finite subsets, and they are dense in $K$ by its definition; so $K$ is separable. $\blacksquare$
 
 ## Description
 
@@ -120,9 +118,9 @@ so in ZFC, with no further set-theoretic hypothesis.
 The space $X$ is a dense subspace of the compact space $K$. The points of $K$ missing from $X$ are those for
 which every level is active. Countable compactness comes from the fact that countably many points of $X$
 are bounded at a common countable level, hence lie in a compact subset of $X$. First countability comes from the fact that,
-at a point bounded at level $\alpha$, the coordinates at higher levels are controlled by finitely many
-coordinates of countable height. The countable chain condition is inherited from the separable space $K$, and $X$ is not
-separable because countably many points are all bounded at a common countable level while $X$ has points of arbitrarily high bound.
+at a point bounded at level $\alpha$, each coordinate at a higher level is determined, near that point, by finitely many
+coordinates in $D$ and at level $\alpha$. The countable chain condition is inherited from the separable space $K$, and $X$ is not
+separable because countably many points are all bounded at a common countable level while for every countable level $\gamma$ the point $g_\emptyset{\restriction}(\gamma+1)$ of $X$ is not bounded at $\gamma$.
 
 A first countable, countably compact Hausdorff space is
 [regular](../../theorems/first-countable-t2-countably-compact-implies-regular.md), so $X$ is regular.
