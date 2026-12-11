@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2012
+resolution: literature_resolution
+date: "2026-12-11"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.MarkovSubgroup.disproved
+notes: >-
+  The answer is negative. Embed the group from Evgenii Pavlov’s solution of
+  TBE-OP-0052 into its full symmetric group by left translation. The subgroup
+  retains an unconditionally closed nonalgebraic set, whereas the ambient
+  symmetric group has coincident Markov and Zariski topologies by the
+  Banakh–Guran–Protasov theorem used in the solution of TBE-OP-2455.
