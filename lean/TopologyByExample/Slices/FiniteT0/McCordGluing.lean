@@ -86,7 +86,8 @@ private theorem mapSmallComplex_comm (R : Type) [CommRing R] (f : C(X, Y)) (U V 
   refine HomologicalComplex.hom_ext _ _ fun n ↦ ?_
   exact ModuleCat.hom_ext (mapSmallChain_comm R f U V n)
 
-private def prodChainMap {K L K' L' : ChainComplex (ModuleCat.{u} R) ℕ}
+/-- The product of two chain maps. -/
+@[expose] def prodChainMap {K L K' L' : ChainComplex (ModuleCat.{u} R) ℕ}
     (f : K ⟶ K') (g : L ⟶ L') : prodChainComplex K L ⟶ prodChainComplex K' L' where
   f n := ModuleCat.ofHom ((f.f n).hom.prodMap (g.f n).hom)
   comm' i j _ := by
@@ -96,7 +97,8 @@ private def prodChainMap {K L K' L' : ChainComplex (ModuleCat.{u} R) ℕ}
     exact Prod.ext (congrArg (fun m : K.X i ⟶ K'.X j ↦ m a) (f.comm i j))
       (congrArg (fun m : L.X i ⟶ L'.X j ↦ m b) (g.comm i j))
 
-private theorem prodChainMap_quasiIso {K L K' L' : ChainComplex (ModuleCat.{u} R) ℕ}
+/-- The product of two quasi-isomorphisms is a quasi-isomorphism. -/
+theorem prodChainMap_quasiIso {K L K' L' : ChainComplex (ModuleCat.{u} R) ℕ}
     (f : K ⟶ K') (g : L ⟶ L') [QuasiIso f] [QuasiIso g] : QuasiIso (prodChainMap f g) := by
   rw [quasiIso_iff]
   intro n

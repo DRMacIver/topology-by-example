@@ -51,11 +51,36 @@ A first mechanical search through nine points found 219 complete profiles across
 202,681 posets. The current SAT theory leaves 3,992 candidate profiles without a
 witness at that depth. Nine targeted constructions raise the witnessed total to
 228 and cover the singleton gaps and every minimal gap through width four
-involving only point-set, symmetry, and fixed-point conditions. Lean foundations are in place for the
-order-theoretic criteria and the profile propositions. The computed profiles
-await Lean certificates. The [exclusion audit](finite-spaces-study/exclusion-audit.md)
-reduces the 3,983 unwitnessed candidates to 3,215 with unconditional checked
-rules, or to 2,093 when the three stated literature comparisons are supplied.
+involving only point-set, symmetry, and fixed-point conditions. The [exclusion
+audit](finite-spaces-study/exclusion-audit.md) reduced the 3,983 unwitnessed
+candidates to 2,092 with sixteen unconditional Lean rules, including the
+double-overlap cover theorem, the bouquet and torus homology comparisons, and the
+fixed-point-free symmetry rule.
+
+The 23 projected properties (those not about the fundamental group or homology)
+are settled in Lean. The theory allows 230 complete projections, all 230 are
+witnessed (see [z3-search](finite-spaces-study/z3-search.md) and the
+[gap diagnosis](finite-spaces-study/gap-diagnosis.md)), and every witness has a
+Lean certificate (`lean/TopologyByExample/Slices/FiniteT0/Witnesses.lean`).
+Fifty-two clauses proved valid for all finite T₀ spaces bound the count, so
+exactly 230 projections are realised
+(`TopologyByExample.FinitePoset.UpperBound.ncard_realisedProjections`). The
+supporting Lean, all in `Slices/FiniteT0/`, includes the following:
+
+- beat points and Stong's theorem;
+- the Euler characteristic as an alternating chain count;
+- deciders for seventeen coordinates on poset codes;
+- search-tree certificates for fixed points and automorphisms;
+- the Lefschetz fixed-point theorem for finite posets;
+- the identification of rational singular homology with order-complex homology.
+
+The last two prove that rationally acyclic finite T₀ spaces have the fixed-point
+property. That rule and the 52 clauses are now in the exclusion export.
+
+Over all 32 properties the same theory allows 2,320 profiles, of which 939 were
+witnessed at the last count. That work continues in the
+[full-property extension](finite-spaces-study/full-property-extension.md); those
+witnesses are computed and have no Lean certificates.
 
 ### Open problems desk & literature infrastructure
 
@@ -73,6 +98,22 @@ rules, or to 2,093 when the three stated literature comparisons are supplied.
 3. **Open Problems desk & forcing extensions:** Continue accepting and producing kernel-verified solutions in `lean/TopologyByExample/OpenProblems/Solutions/` + `data/open-problems/solutions/`, expanding `TopologyByExample/Forcing/` to fill remaining simultaneous-satisfiability cells in *Set Theory by Example* (73 / 330 remaining) and support Type C independence proofs.
 4. **Tier-2 textbook bridges:** Prove `Bridge.lean` equivalences in `lean/Textbooks/Engelking/` and `Halbeisen/` on demand whenever harvesting a theorem resolves a study candidate or open problem.
 5. **Partial-profile policy:** Continue prioritising study-relevant coordinates for new spaces without forcing full-grid settlement; leave missing facts honestly as "currently unknown" and distinguish researched open problems from unformalised gaps.
+
+### Later plans
+
+- **_Group Theory by Example_ companion (owner, 2026-12-11; not started).** An example-driven,
+  Lean-verified companion on finitely presented groups: properties (finite, abelian,
+  torsion-free, residually finite, Hopfian, one-relator, hyperbolic, amenable, linear, …), example
+  groups with their own pages, and theorems relating the properties. The two projects share
+  examples: every finitely presented group is π₁ of a finite space (via its presentation complex),
+  so each group page can link its smallest known finite model and vice versa. Unlike the
+  finite-space study, most of these properties are undecidable from a presentation (Adian–Rabin),
+  so the aim is examples and theorems, not an algorithm. Begin after the finite-space study; seed it
+  from the group examples the finite-space automation turns up
+  ([problem backlog](finite-spaces-study/problem-backlog.md)), the existing Lean
+  (`Wip/GroupTheory*.lean`: Baumslag–Solitar, Higman, amalgams; free-product torsion) and the
+  automation's group rules (`tools/finite_t0_rules_*.py`). Position it against existing resources
+  (e.g. the Groupprops wiki) after a literature check.
 
 ## Verification cadence
 

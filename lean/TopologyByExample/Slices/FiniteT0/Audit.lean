@@ -11,8 +11,13 @@ public import TopologyByExample.Slices.FiniteT0.AsphericalFree
 public import TopologyByExample.Slices.FiniteT0.Exclusion
 public import TopologyByExample.Slices.FiniteT0.Components
 public import TopologyByExample.Slices.FiniteT0.DimensionRules
+public import TopologyByExample.Slices.FiniteT0.HomologyBridge
 public import TopologyByExample.Slices.FiniteT0.Homology
+public import TopologyByExample.Slices.FiniteT0.Symmetry
+public import TopologyByExample.Slices.FiniteT0.UpperBoundFinal
 public import TopologyByExample.Slices.FiniteT0.VanKampenCover
+public import TopologyByExample.Slices.FiniteT0.Aspherical.BouquetHomology
+public import TopologyByExample.Slices.FiniteT0.Aspherical.TorusComparison
 
 /-!
 # Finite T₀ exclusion audit
@@ -37,6 +42,13 @@ def AsphericalAbelianEulerComparison : Prop :=
   ∀ (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X],
     AsphericalSpace X → AbelianFundamentalGroupSpace X → FiniteT0.RationalTorusBettiProfiles X
 
+/-- The finite-space torus comparison needed for the Euler exclusion. -/
+theorem asphericalAbelianEulerComparison : AsphericalAbelianEulerComparison.{u} := by
+  intro X _ _ _ ha hab
+  let : AsphericalSpace X := ha
+  let : AbelianFundamentalGroupSpace X := hab
+  exact FiniteT0.rationalTorusBettiProfiles_of_aspherical_abelian
+
 private theorem locallyPathConnected (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
     LocallyPathConnectedSpace X := by
   let : PartialOrder X := specializationOrder X
@@ -51,7 +63,7 @@ private theorem pathConnected (X : Type u) [TopologicalSpace X] [Finite X] [T0Sp
   let : Nonempty X := hne
   exact PathPreconnectedSpace.pathConnectedSpace
 
-/-- The first-homology and connected H-space rules with complete formal proofs. -/
+/-- The first-homology, connected H-space and symmetry rules with complete formal proofs. -/
 def unconditionalRules : List (ExclusionRule.{u} True) :=
   [⟨"Abelian fundamental groups inherit torsion-freeness from integral homology",
       [(.abelianFundamentalGroup, true), (.torsionFreeHomology, true)],
@@ -100,13 +112,23 @@ def unconditionalRules : List (ExclusionRule.{u} True) :=
         let : PreconnectedSpace X := h (.connected, true) (by simp)
         let : ContractibleSpace X := FiniteT0.contractibleSpace_of_admitsHSpaceStructure
           (h (.hSpace, true) (by simp))
-        exact CWComplexes.contractible_acyclic⟩]
+        exact CWComplexes.contractible_acyclic⟩,
+    ⟨"Completely normal semiregular spaces with abelian homeomorphism groups and a \
+      fixed-point-free homeomorphism are discrete",
+      [(.completelyNormal, true), (.semiregular, true), (.abelianHomeomorphismGroup, true),
+        (.homeomorphismFixedPointProperty, false)],
+      (.discrete, true), fun X _ _ _ _ h ↦ by
+        let : CompletelyNormalSpace X := h (.completelyNormal, true) (by simp)
+        let : SemiregularSpace X := h (.semiregular, true) (by simp)
+        let : AbelianHomeomorphismGroup X := h (.abelianHomeomorphismGroup, true) (by simp)
+        exact discreteTopology_of_not_homeomorphismFixedPointProperty X
+          (h (.homeomorphismFixedPointProperty, false) (by simp))⟩]
 
 /-- The covering-dimension rules with the double-overlap comparison discharged. -/
 def provedDimensionRules : List (ExclusionRule.{u} True) :=
   dimensionRules.map fun rule ↦ rule.discharge doubleOverlapCoverFreeFundamentalGroup
 
-/-- The homology deductions needing the aspherical graph comparison. -/
+/-- The homology deductions from the aspherical graph comparison. -/
 def graphRules : List (ExclusionRule.{u} AsphericalFreeComparison.{u}) :=
   [⟨"An aspherical space with a double-overlap contractible cover has torsion-free homology",
       [(.dimAtMostOne, true), (.aspherical, true)],
@@ -123,13 +145,14 @@ def graphRules : List (ExclusionRule.{u} AsphericalFreeComparison.{u}) :=
           (dimAtMostOneSpace_freeFundamentalGroup doubleOverlapCoverFreeFundamentalGroup)
           (h (.connected, true) (by simp)) (h (.abelianFundamentalGroup, false) (by simp))⟩]
 
-/-- The Whitehead consequence of the graph comparison, with trivial free group. -/
-def whiteheadRules : List (ExclusionRule.{u} AsphericalFreeComparison.{u}) :=
+/-- The acyclicity exclusion for simply connected aspherical spaces. -/
+def whiteheadRules : List (ExclusionRule.{u} True) :=
   [⟨"Simply connected aspherical spaces are acyclic",
       [(.simplyConnected, true), (.aspherical, true)], (.acyclic, true),
-      fun X _ _ _ input h ↦ by
+      fun X _ _ _ _ h ↦ by
         let : SimplyConnectedSpace X := h (.simplyConnected, true) (by simp)
-        exact acyclic_of_simplyConnected_aspherical input (h (.aspherical, true) (by simp))⟩]
+        exact TopologyByExample.acyclic_of_simplyConnected_aspherical
+          (h (.aspherical, true) (by simp))⟩]
 
 /-- The Euler exclusion needing the componentwise homology comparison. -/
 def eulerRules : List (ExclusionRule.{u} AsphericalAbelianEulerComparison.{u}) :=
@@ -140,11 +163,53 @@ def eulerRules : List (ExclusionRule.{u} AsphericalAbelianEulerComparison.{u}) :
           (input X (h (.aspherical, true) (by simp)) (h (.abelianFundamentalGroup, true) (by simp)))
           (h (.hSpace, true) (by simp))⟩]
 
+/-- The Lefschetz fixed-point theorem for finite posets, read through the comparison of the
+singular rational homology of a finite T₀ space with that of its order complex. -/
+def lefschetzRules : List (ExclusionRule.{u} True) :=
+  [⟨"Lefschetz: rationally acyclic finite spaces have the fixed-point property",
+      [(.rationallyAcyclic, true)], (.fixedPointProperty, true), fun X _ _ _ _ h ↦ by
+        let : RationallyAcyclicSpace X := h (.rationallyAcyclic, true) (by simp)
+        exact FiniteT0.fixedPointProperty_of_rationallyAcyclicSpace X⟩]
+
 assert_standard_axioms unconditionalRules
+assert_standard_axioms lefschetzRules
 assert_standard_axioms provedDimensionRules
 assert_standard_axioms graphRules
 assert_standard_axioms whiteheadRules
 assert_standard_axioms eulerRules
+
+/-- Every additional exclusion in the finite T₀ audit holds unconditionally. -/
+def provedRules : List (ExclusionRule.{u} True) :=
+  unconditionalRules ++ provedDimensionRules ++ whiteheadRules ++ lefschetzRules ++
+    graphRules.map (fun rule ↦ rule.discharge asphericalFreeComparison) ++
+    eulerRules.map (fun rule ↦ rule.discharge asphericalAbelianEulerComparison)
+
+assert_standard_axioms provedRules
+
+/-- A valid clause over the 23 projected coordinates, read as an exclusion rule: when every
+literal after the first fails, the first holds. -/
+def ofValidClause : (cl : List (Slices.Sparse.Literal 23)) → ClauseValid cl → ExclusionRule.{0} True
+  | [], h => absurd (h Empty) (by simp)
+  | l :: rest, h =>
+    ⟨"Projected finite-space clause of the upper bound",
+      rest.map fun m ↦ (projected m.1, !m.2), (projected l.1, l.2), fun X _ _ _ _ hp ↦ by
+        obtain ⟨m, hm, hmX⟩ := h X
+        rcases List.mem_cons.mp hm with rfl | hm
+        · unfold LitHolds at hmX
+          unfold Literal.holds
+          cases hb : m.2 <;> simp_all
+        · have := hp _ (List.mem_map_of_mem hm)
+          unfold LitHolds at hmX
+          unfold Literal.holds at this
+          cases hb : m.2 <;> simp_all⟩
+
+/-- The 52 clauses of the projected upper bound (`UpperBound.upperClauses_valid`), as exclusion
+rules over all 32 coordinates. -/
+def projectedClauseRules : List (ExclusionRule.{0} True) :=
+  UpperBound.upperClauses.attach.map fun cl ↦
+    ofValidClause cl.val (UpperBound.upperClauses_valid cl.val cl.property)
+
+assert_standard_axioms projectedClauseRules
 
 /-- Serialize rules that share the stated theorem dependencies. -/
 def exportGroup {input : Prop} (names : List String)
@@ -152,15 +217,10 @@ def exportGroup {input : Prop} (names : List String)
   Lean.Json.mkObj [("inputs", Lean.toJson names),
     ("rules", Lean.toJson (rules.map ExclusionRule.toJson))]
 
-/-- The proof-bearing rule groups, serialized for SAT enumeration. Each group has one input for
-each named deferred mathematical theorem on which its validity depends. -/
+/-- The proof-bearing rule groups, serialized for SAT enumeration. -/
 def auditExport : Lean.Json :=
   Lean.Json.mkObj [("format", Lean.toJson ("finite-t0-lean-clauses-v1" : String)),
     ("groups", Lean.toJson [
-      exportGroup.{0} [] unconditionalRules,
-      exportGroup.{0} [] provedDimensionRules,
-      exportGroup.{0} ["aspherical-free-homology"] whiteheadRules,
-      exportGroup.{0} ["aspherical-free-homology"] graphRules,
-      exportGroup.{0} ["aspherical-abelian-euler"] eulerRules])]
+      exportGroup [] (provedRules.{0} ++ projectedClauseRules)])]
 
 end TopologyByExample.FinitePoset

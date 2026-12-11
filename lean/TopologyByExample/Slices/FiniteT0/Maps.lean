@@ -36,6 +36,11 @@ def OrderFixedPointProperty (α : Type*) [Preorder α] : Prop :=
 def PreservesOrder (e : Equiv.Perm α) : Prop :=
   ∀ a b, e a ≤ e b ↔ a ≤ b
 
+/-- The inverse of an order automorphism is an order automorphism. -/
+theorem PreservesOrder.symm {e : Equiv.Perm α} (he : PreservesOrder e) :
+    PreservesOrder e.symm := fun a b ↦ by
+  rw [← he, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
+
 /-- Every order-preserving and order-reflecting permutation fixes a point. -/
 def OrderAutomorphismFixedPointProperty (α : Type*) [Preorder α] : Prop :=
   ∀ e : Equiv.Perm α, PreservesOrder e → ∃ a, e a = a
