@@ -1,9 +1,11 @@
 problem_id: TBE-OP-5639
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.FixedPointWedges.op5639
-notes: Apply Lucas Wiman’s dimension bounds in Sweep29FIrrationalPlane.
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: >-
+  Wiman deduced finite dimensionality from the dimension bound in #358. Pavlov supplied the same consequence of an independent dimension proof in #365.
