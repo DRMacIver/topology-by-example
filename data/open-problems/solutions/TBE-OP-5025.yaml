@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5025
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5025.proved
+notes: We prove `HomeomorphismGroupsRowMUA3x012AbelianHomeomorphismGroupAndNotTorsionHomeoH331AF2`. The
+  witness is `ZigzagChain.Pt := ℤ × Fin 3` with the upper-set topology of the partial order `(n, 0) <
+  (n, 1) < (n, 2)` and `(n, 0) < (n + 1, 2)`. Its autohomeomorphism group is `(ℤ, +)`, which is abelian,
+  non-torsion, and discrete in the compact-open topology. Not checked by a human. Not claimed as new.

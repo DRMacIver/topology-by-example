@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5491
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5491.proved
+notes: We prove `FrontierMined.PolishSpacesRowMUA4x140PathConnectedAndNotLocallyConnectedAndNotCompactAnH5E433C`
+  using `ClosedPointWedge ℝ CombSpace`. Both summands are path-connected, finite-dimensional Polish spaces;
+  `ℝ` is non-compact and `CombSpace` is not locally connected. Not checked by a human. Not claimed as
+  new.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5242
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5242.proved
+notes: We prove the row using `(WedgeAt ℝ LongLexicographicRay 0 ⊥) × Prop`. The wedge of `ℝ` and `LongLexicographicRay`
+  is T1, normal, connected, locally connected, and weakly locally compact; `ℝ` is not countably compact,
+  and `LongLexicographicRay` is neither path connected nor Lindelöf. Multiplying by `Prop` destroys complete
+  normality while preserving all other properties. Not checked by a human. Not claimed as new.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5232
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5232.proved
+notes: We prove the row using `(LongRay × OnePoint OpenLongRay) × ℝ`. All three factors are regular, path
+  connected, and weakly locally compact. The product contains `LongRay × OnePoint OpenLongRay` as a closed
+  non-normal subspace, `OnePoint OpenLongRay` is not locally path connected, and `ℝ` is not countably
+  compact. Not checked by a human. Not claimed as new.

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4987
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4987.proved
+notes: 'The statement asks for a compact connected CW-complex with finite fundamental group that is neither
+  homogeneous nor has the homeomorphism fixed-point property. The answer is yes: take the Euclidean 3-sphere
+  `S³` with two arcs `[0, 1]` attached at antipodal points `±e₀` (`Sphere3DoubleStick`). It is a compact
+  connected CW-complex homotopy equivalent to `S³` (hence simply connected, so its fundamental group is
+  finite); it is not homogeneous because removing the midpoint of an attached arc disconnects it while
+  removing its tip does not; and the antipodal map on `S³` combined with swapping the two arcs is a fixed-point-free
+  autohomeomorphism. A short geometric argument. Not checked by a human. Not claimed as new.'

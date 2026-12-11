@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5575
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5575.proved
+notes: The connected Eberlein comb consists of a base `[0, 1] × {0}` with a hair `{t} × [0, 1]` above
+  each point `t` of the base. The base and each hair are continuous images of `[0, 1]`, so any point is
+  joined to its foot on the base along its hair, and any two feet are joined along the base. Not checked
+  by a human. Not claimed as new.

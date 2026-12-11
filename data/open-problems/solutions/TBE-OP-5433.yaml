@@ -1,0 +1,15 @@
+problem_id: TBE-OP-5433
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5433.proved
+notes: We prove `PolishSpacesRowMUA4x081NotTotallyPathDisconnectedAndNotLocallyCompactAndNH8DCF00` (in
+  `FrontierMined`). The witness is `IntervalPlusIrrationals`, the `G_δ` subspace `[0, 1] ∪ ([√2 + 1, 3)
+  \ ℚ)` of `ℝ`. It is Polish, embeds in `ℝ`, and is linearly orderable by the subspace order from `ℝ`
+  (since `1` and `√2 + 1` are adjacent). It is neither totally path-disconnected nor totally disconnected
+  (it contains `[0, 1]`), is not locally compact (its clopen irrational piece is nowhere locally compact),
+  and is not countable dense homogeneous (its compact summand `[0, 1]` is not). Not checked by a human.
+  Not claimed as new.

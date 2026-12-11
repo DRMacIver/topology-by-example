@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5071
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5071.proved
+notes: We prove `HomeomorphismGroupsRowMUA4x058NotRigidAndNotFinitelyManyOrbitsAndT2AndConnected`. The
+  witness is `RationalSlopeComb.Sp`, a path-connected subspace of `ℝ × ℝ` (hence Hausdorff) that is non-rigid
+  (swapping the two hairs at `(2, 0)`) and has infinitely many orbits (the spine points `(n, 0)` have
+  pairwise distinct branch orders `n + 2`). Not checked by a human. Not claimed as new.

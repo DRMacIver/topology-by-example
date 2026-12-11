@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5173
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5173.proved
+notes: 'We prove the row using `RegularNotCompletelyRegular.SquareCorkscrew.Corkscrew`. It is regular,
+  `T₁`, sequentially compact (hence countably compact), and not completely regular (hence not zero-dimensional,
+  as every zero-dimensional `T₁` space is completely regular). We show it is totally disconnected: every
+  non-ideal point has saturated clopen neighbourhoods contained in at most two adjacent layers separating
+  it from any other point, while the two ideal ends are separated by disjoint open neighbourhoods. Not
+  checked by a human. Not claimed as new.'

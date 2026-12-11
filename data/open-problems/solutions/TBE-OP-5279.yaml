@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5279
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5279.proved
+notes: We prove the row using `ClosedPointWedge (ClosedPointWedge LongRay Helly.Space) CompactUncountableStar`.
+  All three summands are regular, path connected, locally connected, sequentially compact, and weakly
+  locally compact; `LongRay` is not Lindelöf, `Helly.Space` is not completely normal, and `CompactUncountableStar`
+  is not first countable. Not checked by a human. Not claimed as new.

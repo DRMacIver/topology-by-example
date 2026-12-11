@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5235
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5235.proved
+notes: We prove the row using `OpenExtension (WithDiscreteTopology ℝ) ⊕ ((ℕ → ℝ) × Prop)`. Both summands
+  are normal, first countable, Lindelöf, and locally path connected. The first summand is not separable
+  (containing an uncountable discrete open subspace), and the second summand is neither completely normal
+  nor σ-compact (`ℕ → ℝ` is Baire, Hausdorff, and nowhere locally compact). Not checked by a human. Not
+  claimed as new.

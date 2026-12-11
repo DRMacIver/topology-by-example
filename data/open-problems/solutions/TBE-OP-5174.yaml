@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5174
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5174.proved
+notes: We prove the row using `Sweep30E1.KPlane`, the two-dimensional K-topology on `ℝ × ℝ`. Refining
+  the Euclidean plane makes it Urysohn (`T₂.₅`), declaring `K = {(1 / (n + 1), 0)}` closed breaks regularity
+  at `(0, 0)`, and punctured balls around `(0, 0)` remain connected while the complement of `K ∪ {(0,
+  0)}` is a countable union of compact Euclidean closed balls. Not checked by a human. Not claimed as
+  new.

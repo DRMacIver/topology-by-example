@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5358
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5358.proved
+notes: We prove `PolishSpacesRowMUA3x003PathConnectedAndNotFiniteDimensionalAndWeaklyInfinHAC314C` (in
+  `FrontierMined`). The witness is `UniformCone CompactCubes`, the uniform-height cone over the one-point
+  compactification of the disjoint union of the cubes `[0, 1]^n` (`n ≥ 1`). It is compact metrizable (hence
+  Polish), contractible (hence path connected and connected), countable-dimensional (hence weakly infinite-dimensional),
+  and not finite-dimensional (it contains `CompactCubes` as a closed subspace). Not checked by a human.
+  Not claimed as new.

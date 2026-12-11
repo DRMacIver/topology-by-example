@@ -1,0 +1,10 @@
+problem_id: TBE-OP-5259
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5259.proved
+notes: Proves `FrontierMined.OtherPropertiesRowMUA6x132NormalAndConnectedAndNotPathConnectedAndLocallyHB82033`
+  using `PointedTail LexicographicSquare x₀ (ℕ → LeftRay)`. Not checked by a human. Not claimed as new.

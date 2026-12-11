@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5357
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5357.proved
+notes: We prove `PolishSpacesRowMUA3x002TotallyPathDisconnectedAndNotDimAtMostOneAndWeaklyH14E460` (in
+  `FrontierMined`). The witness is `PA × PA`, the Cartesian square of the pseudo-arc. It is compact metrizable
+  (hence Polish), totally path-disconnected (product of totally path-disconnected spaces), countable-dimensional
+  (hence weakly infinite-dimensional, as a product of two `dim ≤ 1` spaces), and has covering dimension
+  greater than one (proved via `ε`-maps to the square and Brouwer's fixed-point theorem). Not checked
+  by a human. Not claimed as new.

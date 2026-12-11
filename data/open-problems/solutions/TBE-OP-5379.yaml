@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5379
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5379.proved
+notes: We prove `PolishSpacesRowMUA3x026NotHasIsolatedPointAndNotCountableDimensionalAndWeH1A47B8` (in
+  `FrontierMined`). The witness is `PolNoIso`, obtained from Pol's weakly infinite-dimensional non-countable-dimensional
+  compactum by attaching shrinking unit intervals at a countable dense sequence. It is compact metrizable
+  (hence Polish), has no isolated points, is not countable-dimensional (it contains `PolCompactum` as
+  a closed subspace), and is weakly infinite-dimensional (as a countable union of closed weakly infinite-dimensional
+  subspaces). Not checked by a human. Not claimed as new.

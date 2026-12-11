@@ -1,0 +1,17 @@
+problem_id: TBE-OP-5216
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5216.proved
+notes: '`TBE-OP-5216` asks for a normal, connected, locally connected, countably compact space that is
+  neither path-connected nor weakly locally compact. We prove the row using `X = (ℕ → LongRay) × LexicographicSquare`,
+  a short argument (not claimed as new). `LongRay` is ω-bounded, connected, locally connected, first countable,
+  and non-compact, so `ℕ → LongRay` is ω-bounded, connected, locally connected, and not weakly locally
+  compact. Taking the product with the compact, connected, locally connected, first countable, non-path-connected
+  `LexicographicSquare` preserves all positive properties and breaks path-connectedness. Normality follows
+  by the same coordinatewise-interleaving argument as for `ω₁^ℕ` in `OmegaOnePower.lean`, embedding `X`
+  into the compact Hausdorff space `(ℕ → WithTop LongRay) × LexicographicSquare`. Not checked by a human.
+  Not claimed as new.'

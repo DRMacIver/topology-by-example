@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5546
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5546.disproved
+notes: '`BridgeProfiles.OrdinalSeed` is `BiconnectedBridgeTree OmegaOne`. Every subset of the infinite
+  set of global apexes is closed, so the space is not countably compact. This is. Not checked by a human.
+  Not claimed as new.'

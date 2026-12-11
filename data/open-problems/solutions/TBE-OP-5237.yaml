@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5237
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5237.proved
+notes: We prove the row using `WedgeAt LeftRay (ClosedTopologistsSineCurve × ℝ) ⊥ (origin, 0)`. Both factors
+  are connected, first countable, and separable, and gluing `LeftRay` at `⊥` to the metrizable space `ClosedTopologistsSineCurve
+  × ℝ` preserves complete normality (hence normality), first countability, and separability. The left
+  factor is not Lindelöf, while the right factor is neither path connected nor countably compact. Not
+  checked by a human. Not claimed as new.

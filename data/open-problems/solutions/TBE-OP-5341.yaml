@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5341
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5341.proved
+notes: Proves `FrontierMined.OtherPropertiesRowMUA9x227T0AndNotT2AndNormalAndPathConnectedAndNotLocallHA3CA25`
+  using `PointedTail (ClosedPointWedge ℝ CombSpace) x₀ LeftRay`. Not checked by a human. Not claimed as
+  new.

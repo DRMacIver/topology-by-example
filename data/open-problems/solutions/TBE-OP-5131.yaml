@@ -1,0 +1,15 @@
+problem_id: TBE-OP-5131
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5131.proved
+notes: 'The statement asks for a countable well-filtered $T_0$ space carrying the Scott topology of its
+  specialisation order that is not core-compact. The answer is yes: take the poset `ManyChainsTop := Option
+  (ℕ × ℕ)` consisting of countably many disjoint ascending chains `{m} × ℕ` below a common top element
+  `top`, equipped with its Scott topology (upward-closed sets that, when containing `top`, meet every
+  chain). Every compact set meets only finitely many chains, so for any open neighbourhood `U` of `top`
+  and compact `K₀`, `K₀ \ U` is finite, yielding well-filteredness; yet no open neighbourhood `V` of `top`
+  is way-below `univ`, refuting core-compactness. Not checked by a human. Not claimed as new.'

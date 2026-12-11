@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5396
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5396.proved
+notes: We prove `PolishSpacesRowMUA3x043CountableDenseHomogeneousAndNotFiniteDimensionalAnH6742F3` (in
+  `FrontierMined`). The witness is `SigmaEuclid`, the countable disjoint union of the Euclidean spaces
+  `ℝ^(n + 1)` (`n ∈ ℕ`). It is Polish, countable dense homogeneous (each summand is countable dense homogeneous
+  and open), countable-dimensional (hence weakly infinite-dimensional), and not finite-dimensional (the
+  `n`-th summand has covering dimension `n + 1`). Not checked by a human. Not claimed as new.

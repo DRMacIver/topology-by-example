@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5434
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5434.proved
+notes: We prove `PolishSpacesRowMUA4x082NotConnectedAndTotallyPathDisconnectedAndLocallyCoHA4A5E0` (in
+  `FrontierMined`). The witness is `(PA × PA) ⊕ Bool`, the disjoint sum of the Cartesian square of the
+  pseudo-arc with a two-point discrete space. It is compact metrizable (hence Polish and locally compact),
+  disconnected, totally path-disconnected, and does not have covering dimension at most one (it contains
+  `PA × PA` as a closed subspace). Not checked by a human. Not claimed as new.

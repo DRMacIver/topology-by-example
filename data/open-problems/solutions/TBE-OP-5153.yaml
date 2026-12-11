@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5153
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5153.proved
+notes: We prove the row using `LongRay ⊕ CountableCofinalityOrdinalsSpace`. Both summands are completely
+  normal and sequentially compact, `LongRay` is not perfectly normal, and `CountableCofinalityOrdinalsSpace`
+  is not weakly locally compact. Not checked by a human. Not claimed as new.

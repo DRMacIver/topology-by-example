@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5429
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5429.proved
+notes: We prove `PolishSpacesRowMUA3x077RigidAndNotFiniteDimensionalAndWeaklyInfiniteDimensional` (in
+  `FrontierMined`). The witness is `RigidConeCubesI`, the rigid dendrite-attachment space over `UniformCone
+  CompactCubes × I`. It is compact metrizable (hence Polish), rigid, weakly infinite-dimensional (as a
+  countable-dimensional compactum), and not finite-dimensional (it contains `CompactCubes` as a closed
+  subspace). Not checked by a human. Not claimed as new.

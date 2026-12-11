@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5193
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5193.proved
+notes: We prove the row using `WedgeAt LeftRay RealCollapseInt ⊥ star`, where `RealCollapseInt` is the
+  quotient of `ℝ` collapsing `ℤ` to a single point `star`. The quotient map is closed and surjective onto
+  a `T₁` space, so `RealCollapseInt` is completely normal, connected, separable, and (by diagonalisation
+  across `ℤ`) not first countable. Wedging with `LeftRay` at `⊥` preserves complete normality, connectedness,
+  separability, and failure of first countability, while destroying the Lindelöf property. Not checked
+  by a human. Not claimed as new.

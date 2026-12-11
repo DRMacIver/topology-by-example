@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5076
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5076.proved
+notes: We prove `HomeomorphismGroupsRowMUA4x063BihomogeneousAndNotCountableDenseHomogeneouH29D96E`. The
+  witness is `ℝ × CofiniteTopology ℕ` (`RealCofinite.Sp`). It is connected, non-compact, and bihomogeneous.
+  Pairs sharing the same real coordinate are exactly the pairs inseparable by disjoint open sets, so homeomorphisms
+  preserve fibers `{r} × ℕ`. Thus an injective countable dense graph of `ℚ` cannot be carried onto the
+  set obtained by adding a second point on one fiber, so countable dense homogeneity fails. Not checked
+  by a human. Not claimed as new.

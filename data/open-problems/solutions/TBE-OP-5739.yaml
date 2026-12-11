@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5739
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5739.disproved
+notes: '`RudinArcSpace` is `CompleteArcSpace RudinDowker.Space`. Since `RudinDowker.Space` has cardinality
+  at least the continuum (`RudinDowker.continuum_le_cardinal`), it is uncountable, so `RudinArcSpace`
+  has uncountably many pairwise disjoint open arcs and is not separable. This is. Not checked by a human.
+  Not claimed as new.'

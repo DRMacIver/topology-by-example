@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5537
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5537.disproved
+notes: '`BingHArcSpace` is `CompleteArcSpace BingExampleH.Space`. Because `BingExampleH.Space` is an infinite
+  Hausdorff space, `CompleteArcSpace BingExampleH.Space` contains an infinite closed discrete selection
+  of points on edges incident to a vertex outside an infinite closed set, so it is not countably compact.
+  This is. Not checked by a human. Not claimed as new.'

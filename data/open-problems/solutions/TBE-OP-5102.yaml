@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5102
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5102.proved
+notes: We prove `HomeomorphismGroupsRowMUA4x089NotFiniteHomeomorphismGroupAndNotFinitelyMaH77A1A0`. The
+  witness is `RigidDendrite ⊕ Circle`, which is compact and Hausdorff (hence `T₁`), has infinitely many
+  homeomorphism orbits, and has an infinite (in fact uncountable) homeomorphism group. Not checked by
+  a human. Not claimed as new.

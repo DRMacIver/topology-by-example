@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5141
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5141.proved
+notes: 'The statement asks for a countable core-compact $T_0$ space that neither carries the Scott topology
+  of its specialisation order nor has a basis of compact open sets. The answer is yes: take `Topology.WithUpper
+  ℚ × OnePoint ℕ`. Both factors are countable, $T_0$, and locally compact, so the product is core-compact;
+  `Topology.WithUpper ℚ` is not prespectral and `OnePoint ℕ` is not Scott (its point at infinity is Scott-open
+  but not open), and both properties reflect to factors. A short argument from the library''s product
+  transfers. Not checked by a human. Not claimed as new.'

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5741
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5741.disproved
+notes: In coordinate `1` (which ranges over `[0, ω₂]`), the half-open intervals `(0, ω₁]` and `(ω₁, ω₁
+  + ω₁]` are disjoint clopen order-isomorphic pieces via `α ↦ ω₁ + α`. Swapping these two intervals in
+  coordinate `1` while fixing all values `> ω₁ + ω₁` and all other coordinates `n ≠ 1` preserves the cofinality
+  of every positive ordinal (hence preserves membership in `RudinDowker.Space`) and defines a continuous
+  involution on the box topology. It moves `RudinDowker.constantOmegaOne` (whose coordinate `1` is `ω₁`,
+  sent to `ω₁ + ω₁`), so `RudinDowker.Space` is not rigid. Not checked by a human. Not claimed as new.

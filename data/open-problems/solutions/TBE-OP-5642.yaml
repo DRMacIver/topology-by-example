@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5642
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5642.disproved
+notes: From TBE-OP-5641, `range TbeOp5641.axisSample` is an uncountable subset of `KModifiedHewittCorkscrew.Space`
+  all of whose subsets are closed. Hence the space is not Lindelöf (`countable_of_forall_isClosed`), and
+  in particular not second countable. This is. Not checked by a human. Not claimed as new.
