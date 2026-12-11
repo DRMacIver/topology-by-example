@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5573
+resolution: proved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ErdosHomogeneity.op5573
+notes: >-
+  For any ordered pair of points, the coordinate-flip homeomorphism interchanging them takes
+  the first point to the second.

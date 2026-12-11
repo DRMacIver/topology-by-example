@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5571
+resolution: proved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ErdosHomogeneity.op5571
+notes: >-
+  A homeomorphism records each reciprocal level as a row of a square-summable Boolean matrix.
+  Flipping precisely the entries where two matrices differ interchanges them.
