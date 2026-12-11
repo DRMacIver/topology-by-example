@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5000
+resolution: independent
+date: "2026-12-11"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CardinalRowReuse.op5000
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  A nonmetrizable dyadic compactum contains the Cantor cube of weight ℵ₁. Such a compactum can
+  omit βℕ exactly when CH fails. The forcing certificate checks the corresponding cardinal
+  sentence in two countable transitive models of ZFC. Its equivalence with the topological
+  statement is proved in Lean’s ambient set universe.

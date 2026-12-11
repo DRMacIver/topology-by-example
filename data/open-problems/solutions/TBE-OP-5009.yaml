@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5009
+resolution: proved
+date: "2026-12-11"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.FrontierRemainder.op5009
+notes: >-
+  Take the product of the double-arrow square and Cantor space. Katětov’s product obstruction
+  rules out complete normality, hence hereditary paracompactness.

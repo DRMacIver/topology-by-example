@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5613
+resolution: independent
+date: "2026-12-11"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.IndependentSpaceCells.op5613
+forcing_declaration: TopologyByExample.Forcing.towerNumberEqAleph1IndependentOfZFC
+notes: >-
+  The Franklin–Rajagopalan space is first countable exactly when the tower number is ℵ₁. The
+  forcing certificate checks the corresponding cardinal sentence in two countable transitive
+  models of ZFC. Its equivalence with the topological statement is proved in Lean’s ambient set
+  universe.

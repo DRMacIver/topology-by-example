@@ -1668,7 +1668,7 @@ theorem ch_compact_t2_cardAtMostContinuum_sequentiallyCompact {X : Type u} [Topo
 
 /-- **ZFC weight lower bound for non-ccc extremally disconnected compacta**: any topological basis
 `B` of a compact extremally disconnected space failing ccc satisfies `2^{ℵ₁} ≤ #(Finset B)`. -/
-private theorem two_pow_aleph_one_le_mk_finset_basis_of_compact_ed_not_ccc {X : Type u}
+theorem two_pow_aleph_one_le_mk_finset_basis_of_compact_ed_not_ccc {X : Type u}
     [TopologicalSpace X] [CompactSpace X] [ExtremallyDisconnected X]
     {B : Set (Set X)} (hB : IsTopologicalBasis B)
     (hnccc : ¬∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →

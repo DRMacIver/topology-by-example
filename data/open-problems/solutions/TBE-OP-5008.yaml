@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5008
+resolution: proved
+date: "2026-12-11"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.FrontierRemainder.op5008
+notes: >-
+  The double-arrow square is compact Hausdorff, first countable, separable and zero-dimensional.
+  Perfect normality would give a Gδ diagonal for the double arrow and force its metrizability.

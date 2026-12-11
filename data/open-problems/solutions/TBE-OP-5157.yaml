@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5157
+resolution: proved
+date: "2026-12-11"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.FrontierRemainder.op5157
+notes: >-
+  Over the Franklin–Rajagopalan space keep all vertices but only the arcs joining pairs from the
+  dense copy of the naturals. The resulting closed subspace is normal, separable and locally
+  connected and retains a closed non-Lindelöf vertex set.
