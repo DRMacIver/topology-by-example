@@ -602,6 +602,19 @@ def noncommuting_pair(p: cert.Poset, auts: list[Order]) -> tuple[Order, Order] |
     return None
 
 
+def forced_squares(p: cert.Poset) -> bool:
+    """Mirror Problem.forcedSquares. Failure is inconclusive."""
+    stats = cert.Stats()
+    domains = cert.propagate(p, cert.degree_domains(p), True, stats)
+    for x, mask in enumerate(domains):
+        for y in bits(mask & ~(1 << x)):
+            pinned = domains.copy()
+            pinned[x] = 1 << y
+            if cert.propagate(p, pinned, True, stats)[y] != 1 << x:
+                return False
+    return True
+
+
 def noncommuting_generators(p: cert.Poset) -> tuple[Order, Order] | None:
     """Try coset representatives down the chain fixing successive points.
 
@@ -771,7 +784,8 @@ class Generator:
         self.cores.append(core)
         return core, kept
 
-    def emit(self, index: int, w: Witness, *, direct_maps: bool = False) -> Emitted:
+    def emit(self, index: int, w: Witness, *, direct_maps: bool = False,
+             try_squares: bool = False) -> Emitted:
         n = f"w{index:03d}"
         p = cert.Poset(w.downs)
         ups = ups_of(w.downs)
@@ -855,14 +869,15 @@ class Generator:
                   ["Code.not_hfpp_of_n_eq_zero rfl"])
         else:
             auts: list[Order] | None = None
-            if rigid or abel or not direct_maps:
+            forced = try_squares and abel and not rigid and hfpp and forced_squares(p)
+            tree = (rigid or abel) and not forced
+            if tree or not direct_maps:
                 try:
                     tokens, accepted, _ = cert.aut_certificate(p, max_nodes=20000)
                     auts = [tuple(a) for a in accepted]
                 except cert.Budget:
                     pass
             ident = tuple(range(w.n))
-            tree = rigid or abel
             if tree:
                 assert auts is not None, (w.label, "automorphism tree")
                 out += [problem_text(p, strict=True, accepted=accepted, name=n + "Aut"),
@@ -886,7 +901,12 @@ class Generator:
                     "Code.not_rigidSpace_of_not_orderRigid",
                     f"  (Code.not_orderRigid_of_lists (g := {n}Moving) {DK} {DK}",
                     f"    {DK} {DK})"])
-            if abel:
+            if forced:
+                prove("abel", "AbelianHomeomorphismGroup", True, [
+                    "Code.abelian_of_orderAutomorphismsCommute",
+                    f"  (MapSearch.Code.orderAutomorphismsCommute_of_forcedSquares {n}_hfppMatches",
+                    f"    {DK} rfl {DK})"])
+            elif abel:
                 if direct_maps and all(g[g[x]] == x for g in auts for x in range(w.n)):
                     rule = "orderAutomorphismsCommute_of_involutions"
                 else:
