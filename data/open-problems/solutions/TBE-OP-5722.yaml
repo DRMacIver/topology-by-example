@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5722.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. Open sets of the right order topology are upper sets, so every nonempty open set contains
   the top point 1. A countable intersection of dense open sets therefore contains 1, which lies in every
   nonempty open set, so the intersection is dense. Not checked by a human. Not claimed as new.

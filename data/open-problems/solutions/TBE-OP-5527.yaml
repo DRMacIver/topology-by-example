@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5527.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: No. In Arens space the limit point is not isolated, yet each of its neighbourhoods contains isolated
   points. Homeomorphisms map isolated points to isolated points, so the orbit of the limit point contains
   no isolated point and is therefore not open. Not checked by a human. Not claimed as new.

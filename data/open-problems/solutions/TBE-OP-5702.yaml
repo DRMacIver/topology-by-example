@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5702.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: No. The space is the rational plane with complements of affine lines as a subbasis. Translation
   by (1, 0) maps lines to lines, so it and its inverse are continuous, and its n-th iterate is the translation
   by (n, 0), which moves every point when n is positive. So the homeomorphism group is not torsion. Not

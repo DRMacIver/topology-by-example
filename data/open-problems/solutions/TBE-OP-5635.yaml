@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5635.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: No. The integer broom is the open extension of its spokes, the added point having the whole space
   as its only neighbourhood. That point is fixed by every homeomorphism, so it cannot be moved to any
   other point. Not checked by a human. Not claimed as new.

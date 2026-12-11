@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5197.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. Take the product of the compact uncountable star (compact, Hausdorff, locally arc connected,
   not separable since it fails the countable chain condition) with the real line. The product is Lindelöf,
   Hausdorff and locally path connected. A dense countable set would project to one in the star, and compactness

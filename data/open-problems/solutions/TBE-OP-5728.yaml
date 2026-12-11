@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5728.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. The space is finite-dimensional, since the comb space times [0,1] is a compact finite-dimensional
   base and the rigid dendrite attachment preserves finite dimension over such a base. Hence it is countable-dimensional,
   and a countable-dimensional separable metrizable space is weakly infinite-dimensional. Not checked by

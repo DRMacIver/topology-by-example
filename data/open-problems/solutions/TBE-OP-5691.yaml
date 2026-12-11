@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5691.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: 'Yes. The graph is the union of two zero-dimensional subspaces: the countable set of its points
   over the rationals, and the set of its points over the irrationals. At an irrational the oscillating
   function is continuous, so a slab of the graph between two nearby rational abscissae is a small clopen

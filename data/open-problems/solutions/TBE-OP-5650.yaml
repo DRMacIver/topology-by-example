@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5650.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. Every nontrivial closed interval of the long line is order-isomorphic to [0,1]. Gluing the
   identity outside [a,b] with order isomorphisms of the two subintervals gives an order automorphism moving
   one point to another and fixing everything outside (a,b). Doing this twice carries any increasing pair

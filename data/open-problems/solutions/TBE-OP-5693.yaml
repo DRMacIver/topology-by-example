@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5693.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: No. The oscillatory punctiform graph is connected, Hausdorff and punctiform (every compact connected
   subset is a point) and has more than one point. A connected Hausdorff punctiform space with more than
   one point is nowhere locally compact, so no point has a compact neighbourhood. Not checked by a human.

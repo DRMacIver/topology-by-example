@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5375.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. Take the sum of two copies of the Hilbert cube. It is compact metrizable and homogeneous,
   since the Hilbert cube is homogeneous and the swap of the copies moves either copy onto the other. It
   is disconnected, and not finite-dimensional because it contains a closed copy of the Hilbert cube. Not

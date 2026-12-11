@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5671.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. The space is T₁, so it is sober once every irreducible set is a single point. The copy of
   [0,∞) is an open Hausdorff subspace, so an irreducible set meets it in at most one point, which then
   forces the set to be that point. An irreducible set inside the two points at infinity is a single point

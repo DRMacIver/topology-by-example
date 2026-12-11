@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5029.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. Take the sum of the upper (right order) topology on the integers and an isolated point. Inversion
   is discontinuous in the compact-open topology on the homeomorphisms of the integer summand, and this
   passes to the sum. The sum of two nonempty spaces is disconnected, and the integer summand is not T₁,

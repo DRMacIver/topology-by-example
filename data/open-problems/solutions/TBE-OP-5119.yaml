@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5119.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. Take the sum of the Sierpiński space and an isolated point. Homeomorphisms preserve the connected
   two-point summand and both summands are rigid, so the space is rigid with trivial, hence abelian, homeomorphism
   group. The sum is disconnected, and the Sierpiński space is not T₁. Not checked by a human. Not claimed

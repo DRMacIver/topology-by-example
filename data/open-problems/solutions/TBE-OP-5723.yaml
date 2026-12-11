@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5723.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. The specialisation order of the right order topology is the usual order. An open set containing
   the supremum of a directed set contains a basic open set, the complement of the lower closure of a finite
   set, so it meets the directed set. Conversely a Scott-open set is an upper set, and for a nonzero point

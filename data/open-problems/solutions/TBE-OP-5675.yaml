@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5675.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: 'No. Near the point (1/2, 0) of the first rectangle the space is a vertical segment, so that point
   has arbitrarily small connected neighbourhoods. The point (1, 0) has none inside the neighbourhood x
   > 3/4, |y| < 1/2: there the abscissae of points of the space lie in a countable set, so a connected

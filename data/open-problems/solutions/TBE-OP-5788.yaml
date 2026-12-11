@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5788.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: No. In the wedge of ω₁ unit intervals with the weak topology, every set of tips of spokes meets
   each spoke in at most one point, so it is closed. The tips form an uncountable closed discrete set,
   which cannot exist in a Lindelöf space. Not checked by a human. Not claimed as new.

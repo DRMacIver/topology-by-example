@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5229.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. Take the product of the Alexandroff duplicate of the Cantor set with the two-point indiscrete
   space. The product is compact, first countable and zero-dimensional. The duplicate is not perfectly
   normal and perfect normality of the product would pass to it, and the two points over a point of the

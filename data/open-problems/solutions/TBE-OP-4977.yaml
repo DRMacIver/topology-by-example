@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4977.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. The product of the figure eight and real projective three-space is compact, connected and
   a CW-complex. It has infinite fundamental group (from the figure eight), is not aspherical (higher homotopy
   of real projective three-space survives), and is not an H-space, so it admits no topological group structure.

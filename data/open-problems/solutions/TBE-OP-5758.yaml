@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5758.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. The space is the one-point compactification of the complement, in the product of the split
   interval and the pseudo-arc, of the fibre over the origin of the pseudo-arc. The split interval is a
   separable linearly ordered space, hence hereditarily separable; its product with the second countable

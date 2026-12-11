@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5719.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: No. An open set V containing the extra point contains cocountably many reals, so it contains reals
   f k at least k for every k. The sets W n, the complements of the points f k with k at least n, are open
   and cover the space; a finite subfamily lies in one W N, which misses f N in V. So no open set containing

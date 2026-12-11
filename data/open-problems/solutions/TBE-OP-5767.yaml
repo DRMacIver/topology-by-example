@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5767.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. The two right endpoints are the only pair of distinct points that cannot be separated by disjoint
   neighbourhoods, so a homeomorphism permutes them. It then maps the first copy of the interval onto some
   copy, giving in coordinates a homeomorphism of [0,1] fixing 1. Such a homeomorphism is increasing, so

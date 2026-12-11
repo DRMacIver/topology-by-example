@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5670.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: No; in fact the space is not even homogeneous. The two points at infinity cannot be separated by
   disjoint neighbourhoods, whereas a point of [0,∞) can be separated from every other point, since the
   coordinate map to [0,∞] is continuous. A homeomorphism preserves this property, so it cannot send a

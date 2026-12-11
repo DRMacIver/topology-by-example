@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5172.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. Take the product of the compact uncountable star (compact, Hausdorff, locally arc connected,
   not separable since it fails the countable chain condition) with the two-point indiscrete space. The
   product is compact, locally path connected and regular. A dense countable set would project to one in

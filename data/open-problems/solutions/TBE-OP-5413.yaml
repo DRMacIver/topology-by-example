@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5413.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. Take the plane with the rational pairs removed, that is, the points with at least one irrational
   coordinate. It is a dense G_δ subset of the plane, hence Polish; it is arc connected and locally arc
   connected and nowhere locally compact, so it is neither locally compact, σ-compact nor compact. It is

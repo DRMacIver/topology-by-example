@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5084.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. Take the sum of the Sierpiński space and an isolated point. Homeomorphisms preserve the connected
   two-point summand and both summands are rigid, so the space is rigid, and a rigid nonempty space has
   the fixed-point property. The space is finite and disconnected. Not checked by a human. Not claimed

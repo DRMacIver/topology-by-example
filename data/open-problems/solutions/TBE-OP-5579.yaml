@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5579.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. The hedgehog, the points of ℓ¹ with all coordinates in [0,1] and at most one nonzero coordinate,
   is star-shaped about the origin, because scaling a point by a factor in [0,1] keeps it in the set. The
   straight-line homotopy to the origin contracts it. Not checked by a human. Not claimed as new.

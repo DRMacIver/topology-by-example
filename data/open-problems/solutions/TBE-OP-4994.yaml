@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4994.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. The product of the figure eight and real projective three-space is a compact connected CW-complex
   whose fundamental group has torsion (the order two factor from real projective three-space). It has
   a fixed-point-free homeomorphism (identity times one of real projective three-space) and is not an H-space,

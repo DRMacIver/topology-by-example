@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5169.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. Take the product of the deleted rational Bernstein–Niemytzki corkscrew, which is first countable,
   regular and not completely regular, with the real line. First countability and regularity pass to the
   product, complete regularity of the product would pass back to the corkscrew, and total separation of

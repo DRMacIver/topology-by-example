@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5552.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. Take a countable dense set of the circle together with its copy among the circle points. A
   nonempty open set contains either a circle point with all circle points near it, or a twin point with
   all circle points near it except the point it doubles. Since the circle has no isolated points, both

@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5134.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. Take the rationals with one extra point whose open neighbourhoods are the cofinite sets containing
   it. The space is T₁, compact and second countable. The rationals form an open subspace, so core-compactness
   of the whole space would make the rationals core-compact, hence locally compact since they are Hausdorff,

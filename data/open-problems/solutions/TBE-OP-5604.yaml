@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5604.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. The space is the norm graph of dyadic complete Erdős space with one extra point adjoined.
   Removing the point leaves dyadic complete Erdős space, of small inductive dimension at most one, so
   the space is a union of two zero-dimensional subspaces and has covering dimension at most one. A second-countable

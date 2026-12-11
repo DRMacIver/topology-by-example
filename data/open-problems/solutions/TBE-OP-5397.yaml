@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5397.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. Take the product of the real line with the Hilbert cube. It is Polish, locally compact and
   contractible, hence path connected. A translation of the first factor has no fixed point, so it lacks
   the fixed-point property. It is not finite-dimensional, since it contains closed copies of the Hilbert

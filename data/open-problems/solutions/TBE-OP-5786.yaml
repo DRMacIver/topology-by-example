@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5786.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: 'Yes. The cube is a product of copies of the unit interval, each of which is path connected and
   locally path connected, being a convex subset of the reals. A product of such spaces is locally path
   connected: a basic open box restricts only finitely many coordinates, and the path components of the

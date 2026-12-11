@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5069.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: Yes. Take the sum of the upper (right order) topology on the integers and an isolated point. Every
   homeomorphism fixes the isolated point, since the connected integer summand cannot be mapped into it,
   and the orbits are open. Strong local homogeneity of the sum would pass to the integer summand, a T₀

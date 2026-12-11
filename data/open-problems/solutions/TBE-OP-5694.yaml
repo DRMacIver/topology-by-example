@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5694.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
 notes: 'Yes. Every compact connected subset of the oscillatory graph has at most one point: such a subset
   projects to a compact interval on which the oscillating function would have to be continuous, which
   it is not on any nondegenerate interval. Not checked by a human. Not claimed as new.'
