@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5692
+resolution: disproved
+date: "2026-12-11"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5692.disproved
+notes: "The graph has a connected neighbourhood basis exactly above the continuity points of the oscillation. Thus no homeomorphism can take a point above an irrational to a point above a rational pole."
