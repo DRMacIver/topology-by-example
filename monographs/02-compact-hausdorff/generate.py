@@ -330,18 +330,25 @@ def generate_meta() -> str:
     ])
 
 
+# Little-endian study words proved in CompactExtraProfiles.ray_profiles and
+# CompactExtraProfiles.product_profile. Keep the original conditional recipes
+# in the appendix so the construction references and numbering remain stable.
+EXTRA_ZFC = {format(w, "028b")[::-1] for w in (16448, 16456, 16488, 1064940)}
+
+
 def generate_summary_tables(c, m, cond_by_pat) -> str:
     props = m["properties"]
     cands = m["candidate_patterns"]
     zfc_set = {w["pattern"] for w in m["witnesses"]}
-    cond_set = set(cond_by_pat)
+    zfc_set.update(EXTRA_ZFC)
+    cond_set = set(cond_by_pat) - EXTRA_ZFC
     all_w = zfc_set | cond_set
     n_cands = len(cands)
     n_zfc = len(zfc_set)
     n_cond = len(cond_set)
     n_res = len(all_w)
     n_unres = n_cands - n_res
-    ax_counts = Counter(tuple(axs) for _, axs in cond_by_pat.values())
+    ax_counts = Counter(tuple(cond_by_pat[pat][1]) for pat in cond_set)
     n_st = ax_counts[("binary-souslin-tree",)]
     n_b1 = ax_counts[("bounding-number-aleph-one",)]
     n_ch = ax_counts[("ch",)]
@@ -728,8 +735,8 @@ def generate_zfc_appendix(c, m, space_names) -> str:
     rows.sort(key=lambda item: (0 if "(" not in item[0] else 1, item[0]))
 
     lines = [
-        "% Auto-generated table of all verified ZFC Compact Hausdorff witnesses",
-        f"This appendix lists all {len(rows)} distinct 28-property profiles realised in $\\ZFC$ by Lean-verified compact Hausdorff spaces and operator constructions, ordered with base spaces first followed by compound recipes.",
+        "% Auto-generated table of the original ZFC Compact Hausdorff witnesses",
+        f"This table lists the {len(rows)} distinct profiles realised in $\\ZFC$ by Lean-verified compact Hausdorff spaces and operator constructions, ordered with base spaces first followed by compound recipes.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{7.4cm} >{\raggedright\arraybackslash}p{6.2cm}@{}}",
@@ -751,6 +758,58 @@ def generate_zfc_appendix(c, m, space_names) -> str:
     return "\n".join(lines)
 
 
+def exclusion_index(m, conditional):
+    """Assign each profile to its first applicable exclusion in the synthesis table."""
+    rules = [
+        ("thm:ma-suslin-elim", "linearly-orderable countable-chain-condition ~separable"),
+        ("thm:ma-szentmiklossy", "perfectly-normal ~hereditarily-separable"),
+        ("thm:ma-szentmiklossy-s", "hereditarily-separable ~perfectly-normal"),
+        ("thm:ma-corson-ccc", "corson-compact countable-chain-condition ~metrizable"),
+        ("thm:ma-sapirovskii-sep", "countable-chain-condition countable-tightness ~separable"),
+        ("cor:ch-card-seqc", "cardinality-at-most-c ~sequentially-compact"),
+        ("thm:ch-ed-weight-ccc", "extremally-disconnected weight-at-most-c ~countable-chain-condition"),
+        ("thm:jones-scattered-hsep", "separable scattered completely-normal ~hereditarily-separable"),
+        ("thm:not-two-pow-ccc-t5-tight", "countable-chain-condition completely-normal ~countable-tightness"),
+        ("thm:watson-fleissner-corson", "corson-compact completely-normal ~hereditarily-paracompact"),
+        ("thm:pfa-dow-juhasz", "countable-tightness weight-at-most-c ~cardinality-at-most-c"),
+        ("cor:dyadic-ch", "dyadic ~metrizable ~contains-beta-nat"),
+        ("thm:sequence-closure", "countable-tightness ~sequentially-compact"),
+        ("thm:sequence-closure", "completely-normal ~sequentially-compact"),
+        ("thm:compact-sequentiality", "countable-tightness ~sequential"),
+    ]
+    props = m["properties"]
+    tests = [
+        (label, [(props.index(lit.lstrip("~")), "0" if lit.startswith("~") else "1")
+                 for lit in clause.split()])
+        for label, clause in rules
+    ]
+    zfc = {w["pattern"] for w in m["witnesses"]}
+    candidates = set(m["candidate_patterns"])
+    if not EXTRA_ZFC <= set(conditional) <= candidates - zfc:
+        raise ValueError("Expected conditional-only candidate profiles")
+    groups = defaultdict(list)
+    counts = Counter()
+    for pat in sorted(candidates):
+        label = next((name for name, test in tests if all(pat[i] == bit for i, bit in test)), None)
+        if pat in zfc | EXTRA_ZFC:
+            if pat in EXTRA_ZFC:
+                groups["sec:extra-zfc"].append(conditional[pat])
+            if label:
+                raise ValueError(f"{label} conflicts with ZFC witness {pat}")
+        elif pat in conditional:
+            groups[label].append(conditional[pat])
+        else:
+            counts[label] += 1
+    # Check the figures quoted in the text, including the overlap with earlier exclusions.
+    totals = (len(zfc), len(conditional), len(groups[None]), sum(counts.values()), counts[None],
+              len(groups["cor:dyadic-ch"]), len(groups["thm:sequence-closure"]),
+              counts["thm:sequence-closure"], len(groups["thm:compact-sequentiality"]))
+    if totals != (179, 259, 74, 160, 0, 9, 18, 6, 23):
+        raise ValueError(f"Review the exclusion counts in the frontier chapters: {totals}")
+    order = ["sec:extra-zfc", *dict(tests), None]
+    return {key: groups[key] for key in order if groups[key]}
+
+
 def generate_conditional_appendix(c, m, cond_by_pat, space_names) -> str:
     props = m["properties"]
     rows = []
@@ -762,8 +821,8 @@ def generate_conditional_appendix(c, m, cond_by_pat, space_names) -> str:
     rows.sort(key=lambda r: (r[0], r[1]))
 
     lines = [
-        "% Auto-generated table of all conditional-only Compact Hausdorff witnesses",
-        f"This appendix lists all {len(rows)} candidate profiles not yet realised in $\\ZFC$ that are realised under an explicit additional set-theoretic assumption, grouped by axiom.",
+        "% Auto-generated table of all conditional Compact Hausdorff witnesses",
+        f"This appendix lists all {len(rows)} conditional constructions by axiom. Four profiles also have unconditional witnesses (\\cref{{sec:extra-zfc}}).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{6.3cm} >{\raggedright\arraybackslash}p{4.6cm}@{}}",
@@ -781,6 +840,20 @@ def generate_conditional_appendix(c, m, cond_by_pat, space_names) -> str:
     for i, (_, _, ax_s, rec_s, sig) in enumerate(rows, 1):
         lines.append(f"{i} & {ax_s} & {rec_s} & {sig} \\\\")
     lines += [r"\end{longtable}", r"\endgroup", ""]
+    numbers = {(rec, axs): i for i, (axs, rec, *_) in enumerate(rows, 1)}
+    lines += [
+        r"\section*{Which witnesses have a conditional exclusion?}",
+        r"The first group also has unconditional witnesses. For each other number we list the first applicable",
+        r"exclusion in \cref{tab:strict-independence}. The last group has no matching exclusion.",
+        r"\begingroup\small",
+        r"\begin{description}",
+    ]
+    groups = exclusion_index(m, cond_by_pat)
+    for label in groups:
+        ids = sorted(numbers[key] for key in groups[label])
+        title = rf"\Cref{{{label}}}" if label else "One-sided YES"
+        lines.append(rf"\item[{title} ({len(ids)})] " + ", ".join(map(str, ids)) + ".")
+    lines += [r"\end{description}", r"\endgroup", ""]
     return "\n".join(lines)
 
 

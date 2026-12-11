@@ -1,6 +1,6 @@
 # Roadmap: current state and outstanding work
 
-Maintained 9 December 2026. Read this after [`AGENTS.md`](../AGENTS.md). For monograph-series
+Maintained 11 December 2026. Read this after [`AGENTS.md`](../AGENTS.md). For monograph-series
 strategy and future volume prospectuses, see
 [the monograph series roadmap](monograph-series-roadmap.md).
 
@@ -28,10 +28,10 @@ cardinal functions, an open-problems desk, and two formalised foundational textb
    - **Complete** classification of 30 central properties over arbitrary topological spaces.
    - 104 exclusion theorems leave **1,467** candidate profiles: **1,448** realised in ZFC and **19** conditionally realised under $\mathsf{CH}$ or a normal binary Souslin tree.
    - Supersedes the earlier 28-property incomplete seventh study and includes the canonical CH complete metric biconnected construction (`Spaces/CompleteMetricBiconnected`).
-2. **Volume 2 — *Compact Hausdorff Spaces*** (`monographs/02-compact-hausdorff/`, `v0.11.1`, slice `compact-hausdorff`, `ambient: [compact, t2]`):
+2. **Volume 2 — *Compact Hausdorff Spaces*** (`monographs/02-compact-hausdorff/`, `v0.12.0`, slice `compact-hausdorff`, `ambient: [compact, t2]`):
    - Classifies 28 cardinal, convergence, hereditary, Banach-space (Corson, Eberlein, Rosenthal, Valdivia), Stone-duality ($F$-space, extremally disconnected), and structural properties.
-   - Unconditional ZFC implications leave **598** candidates: **438 (73.2%)** formally resolved (**179** ZFC + **259** conditional), closing all 1,568 size-$\le 2$ combinations, 10 complete structural layers, and every first-countable / Fréchet–Urysohn profile outside the Corson/Eberlein sector.
-   - **154 of the remaining 160 candidates (96.2%)** are formally refuted in Lean 4 by conditional exclusion theorems (139 from pure $\mathrm{Con}(\mathsf{ZFC})$ via $\diamondsuit_{\mathrm{stat}}$ and $\mathsf{OCA}$, plus 15 under $\mathsf{PFA}$ via Dow–Juhász 2023), leaving **6** non-ccc completely normal Efimov profiles doubly open inside Lean 4 (all 6 refuted under $\mathsf{PFA}$ in the literature).
+   - Of **598** candidates, **183** have unconditional witnesses (179 in the generated study and four in `CompactExtraProfiles`). Of the **255** other witnessed profiles, **181** have opposing exclusions and **74** have only the positive direction. Model certificates concern the hypotheses, with topological implications proved separately.
+   - All **160** unwitnessed candidates have conditional exclusions. Of these, 139 use ordinary forcing models and 21 use Model 12 relative to a supercompact cardinal, including six non-ccc completely normal Efimov profiles. The joint hypotheses of Model 12 also give sequentiality of countably tight compacta.
    - See [the v0.9.0 frontier audit](compact-hausdorff-study/frontier-audit-v0.9.0.md) and [the v0.3.0 handoff note](compact-hausdorff-study/handoff-v0.3.0.md) for historical progression.
 3. **Companion Work — *Set Theory by Example*** (`monographs/companions/set-theory-by-example/`, `v0.5.0`):
    - Backed by `lean/TopologyByExample/Forcing/` (49 files, 171,226 lines) and `lean/TopologyByExample/Axioms/` (15 files, 6,507 lines).
@@ -67,7 +67,7 @@ rules, or to 2,093 when the three stated literature comparisons are supplied.
 
 1. **Public visibility & site parity:** Keep the published site, `README.md`, monograph landing pages, Lean library browser, and space groupings aligned with the verified theory (including web companion pages for *Set Theory by Example* and *Cardinal Functions*, interactive axiom/model tables, and direct links from `axioms/` to formal forcing certificates).
 2. **Maturing WIP monographs toward numbered volumes:**
-   - **Volume 2 (*Compact Hausdorff Spaces*):** Close the remaining 6 doubly open non-ccc completely normal Efimov profiles under $\mathsf{PFA}$ (or formalise literature obstructions) and polish toward `v1.0.0`.
+   - **Volume 2 (*Compact Hausdorff Spaces*):** Resolve the 74 profiles with conditional constructions only and the 160 with conditional exclusions only. See the disjoint witness index in the conditional appendix of v0.12.0.
    - **Volume 3 (*Continua*, `ambient: [compact, connected, t2]`):** Build directly on Volume 2's compact Hausdorff machinery (see [monograph-series-roadmap.md](monograph-series-roadmap.md#3-volume-3-prospectus-continua-metric-and-non-metric)).
    - **WIP monographs (*Cardinal Functions*, *Non-Hausdorff & Domain Theory*, *Polish Spaces*, *Homeomorphism Groups*):** Drive down unresolved frontiers via reusable operator transfers, textbook theorem harvesting (`tools/lean_index.py harvest`), and targeted ZFC/conditional constructions; promote *Cardinal Functions* and *Non-Hausdorff & Domain Theory* as they cross maturity milestones.
 3. **Open Problems desk & forcing extensions:** Continue accepting and producing kernel-verified solutions in `lean/TopologyByExample/OpenProblems/Solutions/` + `data/open-problems/solutions/`, expanding `TopologyByExample/Forcing/` to fill remaining simultaneous-satisfiability cells in *Set Theory by Example* (73 / 330 remaining) and support Type C independence proofs.
