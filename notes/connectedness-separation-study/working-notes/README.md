@@ -11,6 +11,10 @@ splitting result for the remaining Polish question. The
 and identifies an alternative in which a free ultrafilter determines
 connectedness.
 
+The [conditional two-core construction](two-core-colouring.md) reduces a
+possible example to a colouring problem on a countable set of functions.
+The final section rules out some choices of the test family.
+
 The [formal proof index](formal-proof-index.md) identifies the completed
 Lean proofs and distinguishes them from arguments retained only in prose.
 The [archive index](archive-index.md) gives the contents of 36 intermediate
