@@ -377,7 +377,7 @@ def test_frontier_skips_canonical_partial_profile_witnesses() -> None:
     }) not in queries
 
 
-def test_monograph_rows_helpers_and_ambient_inclusion() -> None:
+def test_monograph_rows_helpers_and_ambient_inclusion(tmp_path: Path) -> None:
     """Verify math-preserving lowercasing, quantified conjunct parenthesization, and idempotent coverage."""
     from topology_by_example.content import load_content
     from topology_by_example.expand_open_problems import (
@@ -398,10 +398,14 @@ def test_monograph_rows_helpers_and_ambient_inclusion() -> None:
     )
     assert "(∀ S : Set (Set X)," in prop_str
 
-    # All open rows in compact-hausdorff are now covered by unsolved problems in FrontierMined.lean
+    # Test the coverage of the admitted batch with its original unsolved status.
+    # Later resolutions deliberately make rows eligible for further questions.
+    solutions = tmp_path / "solutions"
+    solutions.mkdir()
     res = mine_monograph_rows(
         content,
         studies=("compact-hausdorff",),
+        solutions_path=solutions,
         include_partial_matches=False,
     )
     assert res["by_study"]["compact-hausdorff"]["uncovered_rows"] == 0
