@@ -52,6 +52,7 @@ public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.CdhOrbits
+public import TopologyByExample.Theorems.CdhStabilizers
 public import TopologyByExample.Theorems.ChainFullNormality
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
@@ -441,6 +442,9 @@ assert_standard_axioms TopologyByExample.CauchySequenceCompletion.completion_spe
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.RigidSpace X] [TopologicalSpace.SeparableSpace X] :
     Subsingleton X :=
     TopologyByExample.cdh_rigid_separable_subsingleton
+-- cdh-second-countable-finite-stabiliser: Pointwise stabilisers of finite sets in second-countable CDH spaces
+noncomputable example := @TopologyByExample.HomeoGroups.mk_pointwiseStabilizer_of_secondCountable
+assert_standard_axioms TopologyByExample.HomeoGroups.mk_pointwiseStabilizer_of_secondCountable
 -- ch-implies-splitting-number-aleph-one: The continuum hypothesis implies $\mathfrak{s} = \aleph_1$
 noncomputable example := @TopologyByExample.CardinalCharacteristics.splittingNumber_eq_aleph_one_of_ch
 assert_standard_axioms TopologyByExample.CardinalCharacteristics.splittingNumber_eq_aleph_one_of_ch

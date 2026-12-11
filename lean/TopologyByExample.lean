@@ -711,6 +711,7 @@ public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.CdhOrbits
 public import TopologyByExample.Theorems.CdhSigmaCompactLocallyCompact
+public import TopologyByExample.Theorems.CdhStabilizers
 public import TopologyByExample.Theorems.CechPospisil
 public import TopologyByExample.Theorems.ChainFullNormality
 public import TopologyByExample.Theorems.ChartCardinality
