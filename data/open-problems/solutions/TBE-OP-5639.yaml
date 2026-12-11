@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5639
+resolution: proved
+date: "2026-12-11"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5639.proved
+notes: "Finite dimensionality follows from the covering-dimension bound one in the same solution module."
