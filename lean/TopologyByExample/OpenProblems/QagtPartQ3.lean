@@ -26,7 +26,8 @@ applied digital-topology or algorithmic-complexity questions, and non-pure-topol
 * **Chatyrko** (`qagt-v40n1-p1-chatyrko`): Arhangel'skii's dimension `Dind`, `Ind_m`, and `Ind`.
 * **Hart & van Mill** (`qagt-v40n1-p11-hart`): conjugacy classes in `Aut(ℕ*)` under CH.
 * **Arhangel'skii & van Mill** (`qagt-v40n2-p107-arhangel-skii`): groupwise and weakly groupwise
-  embedded subspaces of Hilbert and Tychonoff cubes `I^τ`.
+  embedded subspaces of Hilbert and Tychonoff cubes `I^τ`, with a follow-up on closed nowhere
+  dense subspaces of the Hilbert cube.
 * **Banakh & Protasov** (`qagt-v40n2-p67-banakh`): set-theoretic asymptology, coarse cardinal
   invariants `∆`, `Σ`, `∆̂`, `Σ̂`, Higson coronas, `T`-points, `m`-thin partitions, and coarse
   groups.
@@ -59,7 +60,8 @@ Every auxiliary predicate is declared as an `abbrev` so that every `def` in this
 corresponds one-to-one with a curated open problem in the metadata catalogue.
 
 This file was written by Antigravity (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+David R. MacIver, who reviews it and is responsible for it. The nowhere-dense follow-up was added
+by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -2817,5 +2819,14 @@ def GeorgiouAlexandroffT0LargeIndGeTwoExactKernelCard : Prop :=
       IsAlexandroffSpace X ∧ T0Space X ∧ ExactLargeInd m X ∧
       #{F : Set X | IsClosed F ∧ LargeIndAtClosedLe m X F ∧
         ¬ LargeIndAtClosedLe (m - 1) X F} = (n : Cardinal.{0})
+
+/-! ### Follow-up: nowhere dense closed subspaces of the Hilbert cube -/
+
+/-- Closed nowhere dense subspaces of the Hilbert cube are groupwise embedded
+[qagt-v40n2-p107-arhangel-skii, Question 4.2 restricted to sets with empty interior, p. 5;
+Type A (ZFC)]. Is every closed subset `X` of the Hilbert cube `[0, 1]^ℕ` with empty interior
+groupwise embedded in `[0, 1]^ℕ`? -/
+def ArhangelskiiVanMillHilbertCubeNowhereDenseClosedGroupwise : Prop :=
+  ∀ X : Set (ℕ → Set.Icc (0 : ℝ) 1), IsClosed X → interior X = ∅ → IsGroupwiseEmbedded X
 
 end TopologyByExample.OpenProblems.QagtPartQ3
