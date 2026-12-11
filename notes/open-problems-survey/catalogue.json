@@ -5001,8 +5001,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 7 (Pavlov), Question 1, p. 52",
-      "axioms_or_forcing_note": "Open in ZFC (also posed for Tychonoff spaces by Comfort and Garcia-Ferreira).",
-      "status_notes": "Major open problem in resolvability theory. Infinite Hausdorff connected irresolvable spaces exist, whereas regularity remains open.",
+      "axioms_or_forcing_note": "ZFC. The space must be regular and T₁.",
+      "status_notes": "Comfort and García-Ferreira also asked for a Tychonoff example.",
       "rank": 75,
       "id": "TBE-OP-0075"
     },
