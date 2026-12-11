@@ -31,6 +31,9 @@ for all such cuts at once and for their pairwise intersections.
 The [countable rank argument](two-core-rank.md) iterates this on
 closed subsets and obtains one choice of core across the stages
 of a candidate of least rank.
+The [affine cut obstruction](two-core-affine.md) rules out bounded
+finite endpoint words and some unbounded ones in a proposed
+infinite-subspace construction for the two-piece case.
 
 The [attempted two-core construction](two-core-colouring.md) fails for
 every choice of its tests. Its last section gives a disconnecting
