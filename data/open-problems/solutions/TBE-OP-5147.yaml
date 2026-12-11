@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5147
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5147.disproved
+notes: 'We prove in ZFC (`countable_of_noetherian_of_dSpace_of_firstCountable`) that every Noetherian,
+  first-countable T0 d-space is countable: a minimal uncountable closed set `F` (by Noetherian DCC) lets
+  us build a strictly increasing `ω₁`-chain in `SpecLE`, whose d-space specialization LUB in `closure
+  (range f)` contradicts first countability via uncountable cofinality of `ω₁`. Not checked by a human.
+  Not claimed as new.'

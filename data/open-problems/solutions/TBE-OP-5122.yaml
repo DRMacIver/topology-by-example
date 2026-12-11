@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5122
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5122.proved
+notes: Witnessed by `TbeOp4888.Copies HofmannLawsonSpace`, which is T1 (hence T0 and a d-space), core-compact,
+  not locally compact (via the open quotient map to `HofmannLawsonSpace`), and uncountable (surjects onto
+  uncountable `HofmannLawsonSpace`). Not checked by a human. Not claimed as new.
