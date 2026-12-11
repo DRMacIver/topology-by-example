@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3545
+resolution: disproved
+date: "2026-12-11"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DiscreteCpStability.op3545
+notes: >-
+  Adjoining any closed subspace to the discrete natural numbers leaves a countably infinite discrete space, giving l-stability.
+  The pointwise function space is Baire, whereas the function space after taking
+  the product with a convergent sequence is meagre in itself. The discrete witness
+  is identified in the catalogue review in pull request 389.
