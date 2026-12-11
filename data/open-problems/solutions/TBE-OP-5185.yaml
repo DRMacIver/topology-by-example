@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5185
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5185.proved
+notes: Yes. Take the product of the Alexandroff duplicate of the Cantor set with the Cantor space. The
+  product is compact, first countable and zero-dimensional. The duplicate is not perfectly normal, since
+  a Lindelöf perfectly normal space has the countable chain condition, and the Cantor space has a nontrivial
+  convergent sequence, so by Katětov's theorem on completely normal products the product is not completely
+  normal. Not checked by a human. Not claimed as new.

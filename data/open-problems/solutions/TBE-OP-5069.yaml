@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5069
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5069.proved
+notes: Yes. Take the sum of the upper (right order) topology on the integers and an isolated point. Every
+  homeomorphism fixes the isolated point, since the connected integer summand cannot be mapped into it,
+  and the orbits are open. Strong local homogeneity of the sum would pass to the integer summand, a T₀
+  space with abelian homeomorphism group that is not discrete, which is impossible. Not checked by a human.
+  Not claimed as new.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5383
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5383.proved
+notes: 'Yes. Take the product of the Hilbert cube with the natural numbers, countably many disjoint Hilbert
+  cubes. It is Polish, bihomogeneous and not connected. It admits no topological group structure: the
+  identity component of a topological group is a subgroup, here a Hilbert cube, and a nontrivial topological
+  group lacks the fixed-point property since translations move every point, whereas the Hilbert cube has
+  it. Not checked by a human. Not claimed as new.'

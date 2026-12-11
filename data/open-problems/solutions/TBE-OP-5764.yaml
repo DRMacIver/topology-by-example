@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5764
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5764.proved
+notes: Yes. Take the function equal to min(t, 1−t) at parameter t along the loop and t along the stem,
+  and 0 at the branch point. It is continuous and takes each value at most three times. A continuous real
+  function with countable fibres on a completely regular Hausdorff space makes the preimage of the rationals
+  a countable dispersion set. Not checked by a human. Not claimed as new.

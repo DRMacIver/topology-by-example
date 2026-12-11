@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5672
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5672.proved
+notes: Yes. The space is sober, being T₁ with every irreducible set a single point, since the copy of
+  [0,∞) is an open Hausdorff subspace and each point at infinity has a neighbourhood missing the other.
+  Every sober space is well-filtered. Not checked by a human. Not claimed as new.

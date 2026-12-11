@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5780
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5780.disproved
+notes: 'No. Take the basic neighbourhood U of the column limit made of that limit and all lattice points.
+  An open set V containing the column limit contains a whole column N. Cover U by the neighbourhood of
+  the column limit made of the columns after N together with the singletons of all lattice points: every
+  finite subfamily misses some point of column N, so V is not way below U. Not checked by a human. Not
+  claimed as new.'

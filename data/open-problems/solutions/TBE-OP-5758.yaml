@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5758
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5758.proved
+notes: Yes. The space is the one-point compactification of the complement, in the product of the split
+  interval and the pseudo-arc, of the fibre over the origin of the pseudo-arc. The split interval is a
+  separable linearly ordered space, hence hereditarily separable; its product with the second countable
+  pseudo-arc is hereditarily separable, and so are the subspace and its one-point compactification. Not
+  checked by a human. Not claimed as new.

@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5528
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5528.disproved
+notes: 'No. A strongly locally homogeneous space has open homeomorphism orbits, but Arens space does not:
+  its limit point is not isolated, each of its neighbourhoods contains isolated points, and homeomorphisms
+  preserve isolated points. Not checked by a human. Not claimed as new.'

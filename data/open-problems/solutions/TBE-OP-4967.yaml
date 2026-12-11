@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4967
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4967.proved
+notes: Yes. The product of the figure eight and real projective three-space is a compact connected CW-complex
+  that is not aspherical, since the higher homotopy of real projective three-space survives in the product,
+  and is not an H-space, since the figure eight factor is not one. Not checked by a human. Not claimed
+  as new.

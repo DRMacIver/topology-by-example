@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5256
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5256.proved
+notes: 'Yes. Take the sum of the cone over the lexicographic square, the butterfly space and the Sierpiński
+  space. Each is T₀, normal, locally connected and σ-compact, and a finite sum inherits these. Each forbidden
+  property fails in some summand and passes from a sum to its summands: the Sierpiński space is not Hausdorff,
+  the cone is neither locally path connected nor separable, and the butterfly space is not weakly locally
+  compact. A sum of two nonempty spaces is not path connected. Not checked by a human. Not claimed as
+  new.'

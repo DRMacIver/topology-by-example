@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5053
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5053.disproved
+notes: 'No such space exists: a compact T₀ space with open homeomorphism orbits is T₁. Each orbit is open
+  and also closed (its complement is a union of orbits), so it contains a closed point, as every nonempty
+  closed subset of a compact T₀ space does. Homeomorphisms carry closed points to closed points, so every
+  point of the orbit is closed. Not checked by a human. Not claimed as new.'

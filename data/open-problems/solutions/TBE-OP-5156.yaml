@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5156
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5156.proved
+notes: Yes. Take the product of the sequentially compact Tychonoff corkscrew with the unit interval. Regularity
+  and sequential compactness (hence countable compactness) pass to the product, and complete regularity
+  of the product would pass back to the corkscrew, which is not completely regular. The unit interval
+  is a connected nondegenerate factor, so the product is not totally disconnected. Not checked by a human.
+  Not claimed as new.

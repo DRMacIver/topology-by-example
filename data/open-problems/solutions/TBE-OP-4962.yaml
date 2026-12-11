@@ -1,0 +1,11 @@
+problem_id: TBE-OP-4962
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4962.proved
+notes: Yes. The product of the figure eight and real projective three-space is a compact connected CW-complex
+  that is not an H-space, because the figure eight factor is not one, and it has dimension above one,
+  because real projective three-space is a factor. Not checked by a human. Not claimed as new.

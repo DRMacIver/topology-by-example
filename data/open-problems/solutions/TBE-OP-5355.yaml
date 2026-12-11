@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5355
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5355.proved
+notes: Yes. Take the sum of the open extensions of Bernstein's connected set in the plane and of the butterfly
+  space, where the open extension adjoins one point whose only neighbourhood is the whole space. Both
+  base spaces are first countable, separable, locally connected and T₀, and the open extension preserves
+  these while adding compactness and normality. Bernstein's set is not locally path connected and the
+  butterfly space is not second countable. The sum is not path connected. Not checked by a human. Not
+  claimed as new.

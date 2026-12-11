@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5787
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5787.disproved
+notes: No. The uncountable bouquet is the wedge of ω₁ circles with the weak topology, in which a set is
+  closed when its trace on every petal is closed. Every set of midpoints of petals meets each petal in
+  at most one point, so it is closed. The midpoints form an uncountable closed discrete set, which cannot
+  exist in a Lindelöf space. Not checked by a human. Not claimed as new.

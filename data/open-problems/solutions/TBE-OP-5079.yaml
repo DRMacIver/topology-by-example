@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5079
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5079.proved
+notes: Yes. Take the product of a three-point discrete space and the Sierpiński space. Permutations of
+  the discrete factor are homeomorphisms, so the group contains the nonabelian group S₃ and a fixed-point-free
+  rotation. The homeomorphism group of a finite T₀ space is a topological group in the compact-open topology,
+  and the Sierpiński space is not T₁. Not checked by a human. Not claimed as new.

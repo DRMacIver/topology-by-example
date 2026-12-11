@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5570
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5570.disproved
+notes: No. Translating one row of the grid by one step moves only one point of the half grid out of it,
+  so it is a homeomorphism. Its k-th iterate sends a fixed grid point k steps along the row, so it has
+  infinite order and the homeomorphism group is not torsion. Not checked by a human. Not claimed as new.

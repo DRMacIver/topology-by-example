@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5576
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5576.proved
+notes: Yes. The space is T₁ and scattered. In a T₁ space an irreducible set with two points is dense in
+  itself, so in a scattered T₁ space every irreducible closed set is a single point, the closure of itself.
+  Not checked by a human. Not claimed as new.

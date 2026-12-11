@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5607
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5607.proved
+notes: Yes. Take the function equal to min(t, 1−t) at parameter t along each of the two loops, and 0 at
+  the wedge point. It is continuous and takes each value at most four times. A continuous real function
+  with countable fibres on a completely regular Hausdorff space makes the preimage of the rationals a
+  countable dispersion set. Not checked by a human. Not claimed as new.

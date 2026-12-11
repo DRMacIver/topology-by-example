@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5670
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5670.disproved
+notes: No; in fact the space is not even homogeneous. The two points at infinity cannot be separated by
+  disjoint neighbourhoods, whereas a point of [0,∞) can be separated from every other point, since the
+  coordinate map to [0,∞] is continuous. A homeomorphism preserves this property, so it cannot send a
+  point at infinity to 0. Not checked by a human. Not claimed as new.

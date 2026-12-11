@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5631
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5631.proved
+notes: 'Yes. The Hilbert cube is locally bumpable: each point can be moved to every point of a small neighbourhood
+  by homeomorphisms supported in any prescribed neighbourhood. It is connected and Hausdorff, and removing
+  a point leaves it connected. So one homeomorphism moves the first point into place and another, supported
+  away from the first point, moves the second. Not checked by a human. Not claimed as new.'
