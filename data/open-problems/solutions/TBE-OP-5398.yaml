@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5398
+resolution: proved
+date: "2026-12-11"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5398.proved
+notes: "Rational translations lift to homeomorphisms of the connected, totally path-disconnected oscillatory graph: at corresponding poles, the singular sine terms differ only by their weights. Translation by one is fixed-point free."
