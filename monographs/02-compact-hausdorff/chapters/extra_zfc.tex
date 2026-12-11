@@ -1,13 +1,13 @@
-\section{Four further unconditional witnesses}
+\section{Seven further unconditional witnesses}
 \label{sec:extra-zfc}
 
-Four profiles in \cref{app:conditional} admit a second construction in
+Seven profiles in \cref{app:conditional} admit a second construction in
 $\ZFC$. We keep both constructions so that the numbering of the conditional
 examples stays fixed. The Lean module \texttt{CompactExtraProfiles} proves
 the following lower bound using the same $28$ coordinates as the table.
 
 \begin{theorem}
-At least $183$ distinct candidate profiles are realised in $\ZFC$.
+At least $186$ distinct candidate profiles are realised in $\ZFC$.
 \end{theorem}
 
 \begin{proof}
@@ -49,7 +49,71 @@ family only at the indicated pair. Fixing the Cantor coordinate gives the
 same obstruction in the product. These five properties determine a unique
 candidate.
 
+The last three examples use the binary tree $T$ of
+\cref{con:todorcevic-c1-corson}. Fill the jumps between its initial segments
+by taking the following subspace $K$ of $[0,1]^T$:
+\[
+  \operatorname{supp}(x)\text{ is a chain},\qquad
+  s<t\text{ and }x_t>0 \implies x_s=1.
+\]
+These are closed conditions. Every chain is countable, so $K$ is Corson.
+The vertices $V$ are the indicators of all downward closed chains, including
+the empty one. They contain a closed copy of $Y(A)$, so $K$ is not Eberlein.
+At each $t$, the points satisfying $0<x_t<1$ form an open interval joining
+the indicators of $\{s:s<t\}$ and $\{s:s\le t\}$. These disjoint intervals
+exhaust $K\setminus V$ and show that $K$ fails $\mathrm{ccc}$.
+
+To check connectedness, suppose a clopen set misses the empty chain.
+If nonempty it contains a vertex, since it contains an entire closed edge
+whenever it meets its interior. A basic neighbourhood at a nonempty vertex
+contains the principal chain at the largest of its finitely many required
+nodes. There must be a required node since the empty chain is excluded.
+Choose such a principal chain minimal along its well-ordered predecessors.
+Its strict initial segment lies on the same edge and hence in the clopen
+set, contradicting minimality by the same neighbourhood argument.
+
+Each point is determined by countably many coordinates. Inside an open edge
+one coordinate suffices. For vertices, specify all members of the chain
+and exclude the root for the empty chain, both children for a chain with
+a last member, or the least upper bound for a bounded path without a last
+member. Such a bound exists by the path analysis in
+\cref{con:todorcevic-c1-corson}. An unbounded path admits no further node.
+Thus every singleton is a $G_\delta$, giving first countability by compactness.
+
+For hereditary paracompactness first retract $V$ onto $Y(A)$. The remaining
+vertices are isolated in $V$. Send the empty chain to a fixed path and each
+principal chain ending at $(s,w)$ to the path obtained by appending zeros
+indefinitely to $w$ with $s$ fixed. Each coordinate $(s,u)$ changes at only
+finitely many vertices, since $w$ must be a prefix of $u$. This proves
+continuity. In any open subspace of $V$, refine an open cover on the paths
+by a locally finite family. Pull the refinement back by the retraction and
+intersect each member with its original covering set. Local finiteness
+holds at the paths by continuity, and at each isolated point by point
+finiteness. The remaining uncovered vertices form a closed discrete set
+of isolated points, so adding their singletons finishes the refinement.
+
+Now take an open subspace $W$ of $K$. Refine a cover on $W\cap V$ as
+above. Round each coordinate at $1/2$ to obtain a map $K\to V$ continuous
+at the vertices and taking at most two values along each edge. Take interiors
+of inverse images of the refining sets and intersect with the original cover
+members. This is locally finite by the two properties of rounding and covers
+$W\cap V$. For each open edge meeting the uncovered remainder refine the
+cover on the corresponding closed edge intersected with $W$, a metrizable
+space, then restrict to the open edge. At a vertex a basic neighbourhood
+inside the part already covered involves only finitely many coordinates.
+An edge varying any other coordinate that meets this neighbourhood lies
+entirely inside it. Thus only finitely many edges needing refinement enter
+the neighbourhood, and local finiteness on each closed edge suffices.
+Every open subspace is paracompact, giving hereditary paracompactness.
+
+The space $K$ and its wedges with the compact uncountable and
+supercontinuum stars give respectively the first-countable, small
+non-first-countable, and large profiles in the connected, hereditarily
+paracompact, non-$\mathrm{ccc}$ Corson non-Eberlein family.
+The Lean module \texttt{CorsonTree} proves the construction, and the
+candidate table determines all remaining coordinates.
+
 With the first coordinate in the least significant bit, the respective
-words are $16488$, $16456$, $16448$ and $1064940$. Direct comparison with
+words are $16488$, $16456$, $16448$, $1064940$, $201539468$, $201539340$ and $201539328$. Direct comparison with
 the $179$ earlier words proves distinctness.
 \end{proof}
