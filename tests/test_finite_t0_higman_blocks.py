@@ -111,3 +111,29 @@ def test_block46_matches_lean_block_code():
     mask = lambda xs: sum(1 << x for x in xs)
     assert mask(sets["U"]) == 70368743194593
     assert mask(sets["V"]) == 70094936801310
+
+
+@pytest.fixture(scope="module")
+def aspherical():
+    return hb.aspherical_data()
+
+
+def test_aspherical_model_is_the_pinned_higman_model(aspherical, higman):
+    assert aspherical["codes"]["higmanBlocks"].rows == higman[1].rows
+
+
+def test_aspherical_pieces(aspherical):
+    c = aspherical["codes"]
+    assert [len(c[k].rows) for k in ("hop", "xa", "blockOp", "circle6", "wedge")] == [
+        161, 86, 46, 6, 11]
+    e = aspherical["embs"]
+    # the pieces cover, and meet exactly in the gluing subspaces
+    full = (1 << 86) - 1
+    assert e["blockXA0"].mask | e["blockXA1"].mask == full
+    assert e["blockXA0"].mask & e["blockXA1"].mask == e["circleXA"].mask
+    assert e["xaHopA"].mask | e["xaHopB"].mask == (1 << 161) - 1
+    assert e["xaHopA"].mask & e["xaHopB"].mask == e["wedgeHop"].mask
+
+
+def test_aspherical_lean_is_fresh():
+    assert hb.main(["--aspherical-lean", "--check"]) == 0
