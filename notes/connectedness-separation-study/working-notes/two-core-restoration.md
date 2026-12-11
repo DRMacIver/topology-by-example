@@ -2,6 +2,8 @@
 
 This is an informal reduction of the [two-core question](research-account.md#what-remains-plausible-and-what-would-count-as-progress).
 It does not settle existence. It has not been formalized in Lean.
+The subsequent [diagonal argument](two-core-diagonal.md) excludes
+alternative 2 below.
 
 Call a nontrivial Polish biconnected space without a dispersion point a
 candidate. A core here means a closed countable set with totally disconnected
@@ -171,10 +173,9 @@ $(A\cap V_i)\cup(B\cap U_i)$, entirely of colour $i$. Thus even these
 colourings that split every single-core separator leave monochromatic
 mixed separators of both colours.
 
-Neither alternative of the reduction has been excluded. The first
-provides separators rather than disjoint connected subsets. In the second
-the ultrafilter is forced by the topology, but its regularity remains
-unresolved.
+The first alternative remains. It provides disjoint separators. The
+problem of constructing disjoint nondegenerate connected subsets from
+them remains unresolved.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

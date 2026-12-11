@@ -1,7 +1,7 @@
 # A sufficient colouring criterion for a Polish example
 
 This is a conditional construction for the [two-core question](research-account.md#what-remains-plausible-and-what-would-count-as-progress).
-The constancy assertion below is **unproved**. The reduction is an informal
+The constancy assertion below is **false**, as shown in the final section. The reduction is an informal
 argument, not a verified example. It uses the
 [thin strip seed](../conjecture-5-countable-carriers.md#1-seed-data),
 including its [boundary deletion property](archive/n-light-fibers.md#7-boundary-port-deletion-in-the-thin-split-baire-implementation).
@@ -252,51 +252,55 @@ colouring satisfying every listed restriction and every fan equality.
 Thus even a countable union of compact families of tests cannot force
 constancy.
 
-## Equivalent formulation using one continuous map
+## Why the continuous-map shortcut fails
 
-The whole sufficient condition is equivalent to this question. Can we
-choose $\mathcal U,P$ as above and a continuous surjection
-$q:\mathbb N^{\mathbb N}\to K\setminus P$ such that condition 1 and the
-following rule force constancy for each allowed $J$?
+An earlier version incorrectly claimed an equivalence with requiring
+local constancy under changes near the images of compact sets by a
+continuous map from Baire space onto $K\setminus P$. The argument took
+closures of tail disagreement sets in the product of parameter space
+and $K$. The test hypothesis keeps $x$ fixed and gives no such joint
+control. For example take $p\in P$, $f=0$, and let $g_i$ be the
+parameter-independent indicator of the cylinder agreeing with $p$
+up to but excluding bit $i$, then differing at bit $i$. These cylinders
+are pairwise disjoint, so this is an allowed test, yet $p$ belongs to
+the closure of every tail of the disagreement sets.
 
-> For every $f\in G$ and compact $L\subset\mathbb N^{\mathbb N}$ there
-> is a clopen neighbourhood $M$ of $q(L)$ in $K$ such that $c(g)=c(f)$
-> whenever $g$ agrees with $f$ off $M$.
+## A colouring for every allowed family of tests
 
-Given the map, use the compact perturbation tests described above with
-$L_t=q(\prod_j\{0,\ldots,t(j)\})$. This is a continuous compact-valued
-map. In fact a finite clopen partition of $K$ pulls back to a clopen
-partition of Baire space. Cover the given compact box by finitely many
-cylinders refining it. Fixing the finitely many initial bounds involved
-preserves the list of cylinders hit and their coverage. Every compact
-set is contained in one of the boxes. A failure of the rule on a box
-allows an opposite-coloured choice at every cylinder length in the test
-for $f$, violating condition 2. Include the relay tests as before.
-
-Conversely suppose the original tests suffice. For each test form the
-closed relation on parameter space times $K$
+In fact the original condition fails too. Give $P$ a finer second-countable
+topology by adding to its usual base the following sets as a subbase.
+For each test, each basic parameter cylinder $V$, and each integer $m$, use
 $$
-R=\bigcap_m\overline{\bigcup_{i\ge m}
-\{(t,x):g_i(t)(x)\ne f(x)\}}.
+W(V,m)=\{x\in P:\ \forall s\in V\ \forall i\ge m,\ g_i(s)(x)=f(x)\}.
 $$
-No section $R_t$ meets $P$ by local uniformity. Enlarge $P$ to the
-complement of the union of the second projections of all these relations.
-This is still dense and cofinal and lies in $Q$, hence in $\mathcal U$
-by the first obstruction. The topological sum of the relations is
-nonempty (the relay tests fail at $\varnothing$), zero-dimensional and
-Polish. It is a retract of Baire space after a closed embedding.
-Indeed code the test index, the parameter and the binary sequence by
-interleaving coordinates, and retract each minimal exterior cylinder
-to a point of the closed set in its parent cylinder. Compose the retraction
-with the second projection to get $q$.
+There are only countably many of these sets. At each fixed parameter
+$t$ the sets with $t\in V$ cover $P$ by the test hypothesis.
+Thus on any compact subset of the refined space, convergence at $t$
+is uniform in $x$, by a finite subcover.
 
-For a fixed test and $t$, the copy of $\{t\}\times R_t$ is compact in
-the domain of $q$. Apply the rule to obtain $M$ containing $R_t$.
-Eventually $g_i(t)$ agrees with $f$ off $M$, since otherwise disagreement
-points along a subsequence would accumulate in the compact complement
-of $M$, giving a point of $R_t$ there. Thus the rule implies condition 2
-for every original test. This proves the equivalence, allowing a change
-of the chosen base. It does not give a map with the required property.
+Apply the [diagonal lemma](two-core-diagonal.md) to this refined space
+with $S_x=x$. The convergent sequence together with its limit is compact
+and has finite intersection. Adjoin one member of $P$ avoiding that
+finite intersection, possible by freeness and cofinality. The resulting
+compact family $L\subseteq P$ has empty intersection.
 
-This note was written by Codex (OpenAI's AI model) working under the direction
-of David R. MacIver, who reviews it and is responsible for it.
+Choose any $a$ and put $c(g)=1$ exactly when $g$ is identically $a$ on
+$L$. This is nonconstant on constant functions. For every $n\ne a$
+there is an $x\in L$ missing $n$, so every member of $H_n$ takes value
+$n$ there and has colour zero. This gives condition 1 for $J=\{a\}$.
+The uniform convergence just proved gives condition 2. This refutes
+the requested constancy for every choice of data.
+
+In the proposed space this obstruction can also be read directly.
+Off $a_a$ the condition that all $e_x$ for $x\in L$ take value $a$
+is meant only on the labelled part, since some evaluations can be
+undefined on other apices. Give every remaining apex colour zero.
+On test pieces the condition is locally constant even on the zero slice,
+by the finite subcover (intersect the finitely many parameter cylinders).
+At labelled fan apices all sufficiently late shells have their apex
+colour uniformly, by compactness of $L$ and $\varnothing\notin L$.
+At a surviving $a_n$ use one $x\in L$ missing $n$, which gives colour
+zero on all sufficiently late shells uniformly in the incident fan.
+Selected shell ports have the same uniform neighbourhoods as in the
+metric argument above. Thus the punctured space actually disconnects,
+including for the double using the same colouring in both copies.

@@ -7,13 +7,14 @@ of a separable counterexample remains unresolved in this investigation.
 
 The [two-core separator argument](two-core-separators.md) gives an informal
 splitting result for the remaining Polish question. The
-[restoration argument](two-core-restoration.md) applies it to both cores
-and identifies an alternative in which a free ultrafilter determines
-connectedness.
+[restoration argument](two-core-restoration.md) applies it to both cores.
+The [diagonal argument](two-core-diagonal.md) excludes exact ultrafilter
+restoration, leaving a co-countable candidate with infinitely many
+pairwise disjoint separators inside each inherited core.
 
-The [conditional two-core construction](two-core-colouring.md) reduces a
-possible example to a colouring problem on a countable set of functions.
-The final section rules out some choices of the test family.
+The [attempted two-core construction](two-core-colouring.md) fails for
+every choice of its tests. Its last section gives a disconnecting
+colouring using the same diagonal argument.
 
 The [formal proof index](formal-proof-index.md) identifies the completed
 Lean proofs and distinguishes them from arguments retained only in prose.
