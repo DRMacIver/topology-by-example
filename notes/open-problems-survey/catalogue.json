@@ -28136,9 +28136,9 @@
         "D. Peng"
       ],
       "source_id": "qagt-v42n2-p75-dikranjan",
-      "locator": "QAGT Vol. 42, No. 2 (2024), pp. 75-112",
+      "locator": "QAGT Vol. 42, No. 2 (2024), Theorem 3.9 and p. 87",
       "axioms_or_forcing_note": "The ZFC statement follows from perfect minimality of sequentially complete minimal groups.",
-      "status_notes": "Settled by Dikranjan and Megrelishvili, Minimality conditions in topological groups, Theorem 3.20. See also Dikranjan and Uspenskij, Countably compact groups having minimal infinite powers, Lemma 2.7.",
+      "status_notes": "Settled by Dikranjan and Megrelishvili, Minimality conditions in topological groups, Theorem 3.20. See also Dikranjan and Uspenskij, Countably compact groups having minimal infinite powers, Lemma 2.7. The 2024 source explicitly states the finite-power consequence. Its Question 3.10 concerns the countably infinite power.",
       "rank": 898,
       "id": "TBE-OP-0898"
     },
