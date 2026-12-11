@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4956
+resolution: proved
+date: "2026-12-11"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CountableSupportExtension.op4956
+notes: >-
+  Adjoin a countable dense subgroup to the Σ-product of two-point groups indexed by ℕ × ℝ.
+  Countably many translates preserve countable extent. Every continuous real-valued function
+  factors through a countable coordinate projection, and a diagonal argument keeps the group
+  proper. The coordinate open cover associated to an omitted point has no countable subcover.
