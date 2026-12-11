@@ -275,7 +275,17 @@ class OpenProblemsCatalogue:
             points = sum(p.importance_score for p, _ in items)
             tiers = collections.Counter(p.tier for p, _ in items)
             github = next((s.github for _, s in items if s.github), "")
-            agents = tuple(sorted({s.agent_label for _, s in items if s.agent or s.model}))
+            agents = tuple(
+                sorted(
+                    {
+                        part.strip()
+                        for _, s in items
+                        if s.agent or s.model
+                        for part in s.agent_label.split("/")
+                        if part.strip()
+                    }
+                )
+            )
             latest = max((s.date for _, s in items), default="")
             raw_rows.append(
                 LeaderboardRow(
