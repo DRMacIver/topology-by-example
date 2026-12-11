@@ -790,6 +790,7 @@ def exclusion_index(m, conditional):
         # Published models without forcing certificates must come last.
         ("prop:dow-radial", "separable radial ~countable-tightness"),
         ("prop:dow-tall", "completely-normal countable-tightness ~hereditarily-paracompact"),
+        ("thm:t5-radial", "completely-normal ~radial"),
     ]
     props = m["properties"]
     tests = [
@@ -818,8 +819,9 @@ def exclusion_index(m, conditional):
     totals = (len(zfc), len(conditional), len(groups[None]), sum(counts.values()), counts[None],
               len(groups["cor:dyadic-ch"]), len(groups["thm:sequence-closure"]),
               counts["thm:sequence-closure"], len(groups["thm:compact-sequentiality"]),
-              len(groups["prop:dow-radial"]), len(groups["prop:dow-tall"]))
-    if totals != (179, 259, 50, 160, 0, 9, 18, 6, 23, 4, 17):
+              len(groups["prop:dow-radial"]), len(groups["prop:dow-tall"]),
+              len(groups["thm:t5-radial"]))
+    if totals != (179, 259, 39, 160, 0, 9, 18, 6, 23, 4, 17, 11):
         raise ValueError(f"Review the exclusion counts in the frontier chapters: {totals}")
     order = ["sec:extra-zfc", *dict(tests), None]
     return {key: groups[key] for key in order if groups[key]}
@@ -859,7 +861,7 @@ def generate_conditional_appendix(c, m, cond_by_pat, space_names) -> str:
     lines += [
         r"\section*{Which witnesses have a conditional exclusion?}",
         r"The first group also has unconditional witnesses. For each other number we list the first applicable",
-        r"exclusion in \cref{tab:strict-independence}, followed by two groups using published models.",
+        r"exclusion in \cref{tab:strict-independence}, followed by three groups using published models.",
         r"The last group has no matching exclusion.",
         r"\begingroup\small",
         r"\begin{description}",
@@ -868,7 +870,7 @@ def generate_conditional_appendix(c, m, cond_by_pat, space_names) -> str:
     for label in groups:
         ids = sorted(numbers[key] for key in groups[label])
         title = rf"\Cref{{{label}}}" if label else "One-sided YES"
-        if label in {"prop:dow-radial", "prop:dow-tall"}:
+        if label in {"prop:dow-radial", "prop:dow-tall", "thm:t5-radial"}:
             title += " (published model)"
         lines.append(rf"\item[{title} ({len(ids)})] " + ", ".join(map(str, ids)) + ".")
     lines += [r"\end{description}", r"\endgroup", ""]
