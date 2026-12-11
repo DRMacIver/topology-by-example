@@ -1768,7 +1768,7 @@ def OxfordMatveev7NormalClosedDiscreteStarLindelofBound : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     NormalSpace X → T1Space X →
     ∀ K : Set X, IsClosed K → IsDiscrete K →
-      (2 : Cardinal.{0}) ^ #K ≤ (topCharacter X) ^ (starLindelofNumber X)
+      (2 : Cardinal.{0}) ^ #K ≤ (max ℵ₀ (topCharacter X)) ^ (max ℵ₀ (starLindelofNumber X))
 
 /-- Moore's Problem 1 on `2^{ℵ₀} < 2^{ℵ₁}` and nontrivial autohomeomorphisms of `ℕ*`
 [pearl-2003-topology-proceedings-problems, Oxford 2000 (Moore), Problem 1, p. 159;

@@ -228,6 +228,13 @@ theorem boundary_notMem_transversal : thinInclusion (data.boundaryPort 0) ∉ tr
     exact data.port_mem_row (0, 0)
   exact section_notMem_row c 0 hp
 
+/-- A boundary point outside the transversal. -/
+def pointOutsideTransversal : Space := thinInclusion (data.boundaryPort 0)
+
+/-- The chosen boundary point lies outside the transversal. -/
+theorem pointOutsideTransversal_notMem : pointOutsideTransversal ∉ transversal :=
+  boundary_notMem_transversal
+
 /-- The compact clopen transversal is a proper subset. -/
 theorem transversal_ne_univ : transversal ≠ univ := by
   intro h

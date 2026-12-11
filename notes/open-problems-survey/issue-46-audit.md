@@ -1,0 +1,77 @@
+# Issue 46 formalisation audit
+
+The audit started from main at `20de1aa7` on 11 December 2026. It covers the reports in
+[issue 46](https://github.com/DRMacIver/topology-by-example/issues/46)
+and uses the [detailed sweep](https://gist.github.com/lucaswiman/7cddb0af5e203b8481d90363225a8226)
+to identify shared definitions and sibling problems. The catalogue records individual changes
+with the audit date.
+
+## Repairs already on main
+
+The pilot's Ramsey property, nonempty members of point-discrete families, the order of
+refinements for `(m,n)`-C spaces, the Borel cover families, the density-zero P-set, and
+1-softness already had repairs. The sweep's corrections to Sokolov spaces, the timing of
+the proximal game, strong Choquet strategies, SOCA, finite Borel order, width of continua,
+and the separation assumption on orbit spaces were also present.
+
+The batches merged in
+[#155](https://github.com/DRMacIver/topology-by-example/pull/155),
+[#180](https://github.com/DRMacIver/topology-by-example/pull/180),
+[#194](https://github.com/DRMacIver/topology-by-example/pull/194) and
+[#199](https://github.com/DRMacIver/topology-by-example/pull/199)
+contain further fixes. In particular, #199 covers locally minimal groups, the missing
+comparability in Johnstone's dcpo, the cardinal arithmetic premise in TBE-OP-4756,
+punctured compacta (0826, 0828, 1077), the nontrivial Boolean-algebra premise in 0115,
+and determined groups in 2009.
+
+## Repairs in this audit
+
+- TBE-OP-2122 now asks about ordered pairs, as in Watson's definition. The earlier Lean
+  proof still establishes van Mill's theorem for unordered pairs. Its open-problem solution
+  record was removed.
+- The published dispersion-point space is the concrete quotient of the seed product. The
+  quotient contains a verified closed copy of the Rubin–Schori–Walsh–Pol space. The four
+  questions 5627–5630 now refer to that construction.
+- The proof for TBE-OP-1927 now explicitly verifies narrowness on both sides. The proofs
+  credited to 1900, 2318, 2321 and 2767 use bounded test functions on the countable subspace,
+  as required by Mykhaylyuk's theorem and Tkachuk's problems.
+- TBE-OP-1184 tests chains of cylinders on the common compact cross-section in Nyikos's
+  question, with a compact submanifold with boundary as the bag. TBE-OP-3289 uses
+  jointly continuous left actions in the universal property of the LUC compactification.
+- Other shared definitions repaired here include K₀, weak initial compactness conditions
+  based on total filters, Rudin sets, countable g-tightness, weak tightness, cs*-networks,
+  Scott-domain representability, exponentiability of approach spaces, goldspectral spaces,
+  the covering property E**ω, and families of uniform paths.
+
+## Source wording and follow-ups
+
+- The printed formulations of TBE-OP-0203, 1114, 2412, 3221, 3545, 3550, 3780, 4088,
+  and 4257 account for the reported degeneracies. The catalogue annotations give the exact
+  point of comparison where the source was checked. Lin explicitly chooses compact lifts
+  for sequence-covering maps in the chapter containing TBE-OP-3832.
+- TBE-OP-1707 matches the decomposition in the printed question. The one-point
+  compactification example makes the literal statement false. The surrounding discussion
+  suggests a restriction involving a Borel universal, with the intended restriction still
+  to be determined.
+- Solecki's printed definition for TBE-OP-1997 has the dense non-meagre orbit premise
+  reported in the issue. The same passage cites locally compact groups as examples, which
+  conflicts with the translation action on a one-point compactification. Resolving the
+  discrepancy requires checking Hjorth's original definition.
+- TBE-OP-1763 now tests Zapletal's section-generated candidate. The source asks more
+  generally for a description of an ideal giving the forcing product. The coding of
+  universally Baire ideals in the repaired orthogonality questions 0997 and 1762 still
+  uses the library's Borel-generated ideal hypothesis.
+- TBE-OP-1258 interprets the Handbook's “non-pathological” factors as non-discrete factors
+  and asks for paracompactness, as in the printed passage.
+- TBE-OP-0024, 1759 and 2165 need a choice-free interpretation of their determinacy
+  hypotheses. TBE-OP-1562 and 1563 need an encoding of the Definable Ideal Axiom or a suitable
+  model of the stated large-cardinal context.
+- Further source or definition work remains for TBE-OP-0875 (distortion for the isometry
+  action), 2995 (the spectrum of chain lengths), 3393 (the Ramsey forcing axiom), 3445
+  (the higher-cardinal Efimov hypothesis), 3481 (the generalized σ-reaping number),
+  4102 and 4436 (the non-additive interpretation), and 4701 (transfinite L-Ind).
+  The full linked sweep contains additional reports that still need individual disposition.
+  This audit does not close issue 46.
+
+This note was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.

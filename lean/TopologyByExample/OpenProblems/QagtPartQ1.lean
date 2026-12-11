@@ -911,8 +911,8 @@ complement of any countable union of proper closed subsets in `𝒞` remains con
 abbrev IsStrongCantorManifoldFor (𝒞 : ∀ (Y : Type), TopologicalSpace Y → Prop)
     (X : Type) [TopologicalSpace X] : Prop :=
   CompactSpace X ∧ T2Space X ∧
-    ∀ F : ℕ → Set X, (∀ n, IsClosed (F n) ∧ F n ≠ univ ∧ 𝒞 ↥(F n) inferInstance) →
-      IsConnected (⋃ n, F n)ᶜ
+    ¬ ∃ F : ℕ → Set X, (∀ n, IsClosed (F n) ∧ F n ≠ univ) ∧ (⋃ n, F n) = univ ∧
+      𝒞 ↥(⋃ i, ⋃ j, ⋃ (_ : i ≠ j), F i ∩ F j) inferInstance
 
 /-- A space `X` has *at most countably many connected components* (`X ∈ 𝒦(ℵ₀)`). -/
 abbrev HasAtMostCountablyManyComponents (X : Type) [TopologicalSpace X] : Prop :=
@@ -2196,12 +2196,12 @@ def TallGchLindelofPSpaceAlephTwoHasLindelofAlephOne : Prop :=
 of cardinality `ℵ₂` have a subspace `Y` of cardinality `ℵ₁` admitting a coarser regular `T₁`
 Lindelöf topology? -/
 def TallLindelofAlephTwoHasWeakerLindelofSubspaceAlephOne : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
+  ∀ (X : Type) [t : TopologicalSpace X],
     RegularSpace X → T1Space X → LindelofSpace X →
     #X = (Cardinal.aleph 2 : Cardinal.{0}) →
     ∃ (Y : Set X) (t' : TopologicalSpace ↥Y),
       #Y = (Cardinal.aleph 1 : Cardinal.{0}) ∧
-      (inferInstance : TopologicalSpace ↥Y) ≤ t' ∧
+      (@instTopologicalSpaceSubtype X _ t) ≤ t' ∧
       @RegularSpace ↥Y t' ∧ @T1Space ↥Y t' ∧ @LindelofSpace ↥Y t'
 
 /-- Lindelöf subspace of size `ℵ₁` in every uncountable countably tight compactum in ZFC
@@ -2460,7 +2460,7 @@ space that is not a `C`-space contain a compact Alexandroff `C`-manifold? -/
 def TodorovValovNonCMetricCompactumContainsAlexandroffCManifold : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     CompactSpace X → MetrizableSpace X → ¬ IsCSpace X →
-    ∃ M : Set X, IsClosed M ∧ M.Nonempty ∧
+    ∃ M : Set X, IsClosed M ∧ Nontrivial ↥M ∧
       IsAlexandroffManifoldFor (fun Y tY => @IsCSpace Y tY) ↥M
 
 /-- Compact Alexandroff `WID`-manifold inside every strongly infinite-dimensional metric compactum
@@ -2469,7 +2469,7 @@ infinite-dimensional compact metrizable space contain a compact Alexandroff `WID
 def TodorovValovSidMetricCompactumContainsAlexandroffWidManifold : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     CompactSpace X → MetrizableSpace X → ¬ IsWeaklyInfiniteDimensional X →
-    ∃ M : Set X, IsClosed M ∧ M.Nonempty ∧
+    ∃ M : Set X, IsClosed M ∧ Nontrivial ↥M ∧
       IsAlexandroffManifoldFor (fun Y tY => @IsWeaklyInfiniteDimensional Y tY) ↥M
 
 /-- Joining massive sets in homogeneous continua avoiding `k`-dimensional `F_σ` subsets

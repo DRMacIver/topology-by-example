@@ -466,8 +466,8 @@ Ch. 4, Problem 9, p. 26; Type A (ZFC)]. In a regular `T₁` weakly first-countab
 every weak base (as a family of sets) a `k`-network? -/
 def LiuTanakaWeakBaseIsKNetwork : Prop :=
   ∀ (X : Type) [TopologicalSpace X], RegularSpace X → T1Space X →
-    ∀ ℬ : X → Set (Set X), IsWeakBase ℬ → (∀ x, (ℬ x).Countable) →
-      IsKNetwork (⋃ x, ℬ x)
+    (∃ ℬ : X → Set (Set X), IsWeakBase ℬ ∧ ∀ x, (ℬ x).Countable) →
+    ∀ ℬ : X → Set (Set X), IsWeakBase ℬ → IsKNetwork (⋃ x, ℬ x)
 
 /-- Open-and-closed images of compact weakly first-countable spaces
 [pearl-2007-open-problems-ii, Ch. 4, Problem 10, p. 26; Type A (ZFC)]. Is every Hausdorff

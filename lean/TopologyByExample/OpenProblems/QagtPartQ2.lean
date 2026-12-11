@@ -862,15 +862,20 @@ abbrev IsConnectedDim (n : ℕ) {Y : Type u} [TopologicalSpace Y] (S : Set Y) : 
 abbrev IsAsphericalSet {Y : Type u} [TopologicalSpace Y] (S : Set Y) : Prop :=
   ∀ n : ℕ, IsConnectedDim n S
 
-/-- A family `𝒮` of subsets of `Y` is `equi-LC^n`. -/
-abbrev IsEquiLCn (n : ℕ) {Y : Type u} [TopologicalSpace Y] (𝒮 : Set (Set Y)) : Prop :=
+/-- The equi-LC condition at points of a specified subset of the ambient space. -/
+abbrev IsEquiLCnOn (n : ℕ) {Y : Type u} [TopologicalSpace Y] (𝒮 : Set (Set Y))
+    (A : Set Y) : Prop :=
   (∀ S ∈ 𝒮, S.Nonempty) ∧
-  ∀ (y : Y) (U : Set Y), IsOpen U → y ∈ U →
+  ∀ y ∈ A, ∀ U : Set Y, IsOpen U → y ∈ U →
     ∃ V : Set Y, IsOpen V ∧ y ∈ V ∧ V ⊆ U ∧
       ∀ S ∈ 𝒮, ∀ k ≤ n, ∀ g : EuclideanSphere k → Y,
         Continuous g → (∀ p, g p ∈ V ∩ S) →
         ∃ h : EuclideanBall (k + 1) → Y, Continuous h ∧ (∀ p, h p ∈ U ∩ S) ∧
           ∀ p : EuclideanSphere k, h p.val = g p
+
+/-- A family `𝒮` of subsets of `Y` is `equi-LC^n`. -/
+abbrev IsEquiLCn (n : ℕ) {Y : Type u} [TopologicalSpace Y] (𝒮 : Set (Set Y)) : Prop :=
+  IsEquiLCnOn n 𝒮 univ
 
 /-- A family `𝒮` of subsets of a metric space `Y` is uniformly `equi-LC^n`. -/
 abbrev IsUniformlyEquiLCn (n : ℕ) {Y : Type u} [MetricSpace Y] (𝒮 : Set (Set Y)) : Prop :=
@@ -2545,7 +2550,7 @@ def ArhangelskiiHomogeneousCompactRetractOfCosetSpace : Prop :=
 such that `X × Y` is a compact coset space? -/
 def ArhangelskiiHomogeneousCompactProductIsCosetSpace : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
-    CompactSpace X → T2Space X → IsHomogeneousSpace X →
+    Nonempty X → CompactSpace X → T2Space X → IsHomogeneousSpace X →
     ∃ (Y : Type) (_ : TopologicalSpace Y),
       Nonempty Y ∧ CompactSpace Y ∧ T2Space Y ∧ IsCompactCosetSpace (X × Y)
 
@@ -2844,7 +2849,7 @@ def GutevMichaelEquiLCnAnrSelectionNeighborhoodExtension : Prop :=
     ParacompactSpace X → T2Space X → IsCompletelyMetrizableSpace Y → IsAnrMetric Y →
     ∀ (Z : Set X) (Φ : X → Set Y), RelDimLe (n + 1) Z →
       IsLowerSemicontinuousMulti Φ → (∀ x, (Φ x).Nonempty ∧ IsClosed (Φ x)) →
-      (∀ x, x ∉ Z → Φ x = univ) → IsEquiLCn n (Φ '' Z) → HasSnep Φ
+      (∀ x, x ∉ Z → Φ x = univ) → IsEquiLCnOn n (Φ '' Z) (⋃₀ (Φ '' Z)) → HasSnep Φ
 
 /-- Michael's weak deformation retract selection theorem with relative dimension
 [qagt-v38n1-p1-gutev, Question 20, p. 28; Type A (ZFC)]. Does Theorem 5.11 remain valid when

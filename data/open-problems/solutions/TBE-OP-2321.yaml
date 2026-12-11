@@ -9,9 +9,8 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.WeakPoints.disproved
 notes: >-
   No. The weak P-points in the natural number remainder form an infinite
   pseudocompact space. The proof establishes pseudocompactness using the
-  row-filter OK ultrafilter in the repository. The full-domain catalogue
-  assertion now fails by the unbounded function on a discrete copy of the
-  natural numbers. V. Mykhaylyuk, Continuous extension of functions from
-  countable sets, arXiv:1604.06178, Corollary 2.4(c), proved the negative
-  answer even for bounded input functions. That bounded-domain assertion is also formalized
-  in BoundedExtender.not_bounded_extenders_weak_points.
+  row-filter OK ultrafilter in the repository. Mykhaylyuk's obstruction for
+  infinite Hausdorff pseudocompact spaces then rules out a continuous
+  extender on bounded input functions for some countable set. See
+  Continuous extension of functions from countable sets, Corollary 2.4(c),
+  arXiv:1604.06178.

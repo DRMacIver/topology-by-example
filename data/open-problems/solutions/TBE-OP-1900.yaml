@@ -8,7 +8,7 @@ model: Claude Opus / Gemini 4 Neon
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2318.proved_continuousExtender
 notes: >
   Yes: if X is a pseudocompact Tychonoff space such that every countable subset A of X admits a
-  continuous extender C_p(A) -> C_p(X), then X is finite. Follows directly from the non-linear
+  continuous extender C*_p(A) -> C_p(X), then X is finite. Follows directly from the non-linear
   main lemma in TbeOp2318 formalizing V. Mykhaylyuk, 'Continuous extension of functions from
   countable sets', arXiv:1604.06178 (2016), Theorem 2.3 and Corollary 2.4(b). Not claimed as
   new.
