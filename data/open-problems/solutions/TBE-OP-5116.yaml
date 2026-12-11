@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5116
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5116.proved
+notes: Witnessed by `RP2 × RP2` where `RP2 = RealProjectiveCoLine.RP2` (in `Deep1HomeoProjectiveCoLine.lean`).
+  It is T1 and bihomogeneous; classifying maximal proper irreducible closed subsets as horizontal/vertical
+  line cylinders proves every autohomeomorphism splits or swaps coordinates, yielding the homeomorphism
+  fixed-point property while obstructing strong 2-homogeneity. Not checked by a human. Not claimed as
+  new.

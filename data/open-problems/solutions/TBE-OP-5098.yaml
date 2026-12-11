@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5098
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5098.proved
+notes: Witnessed by `RationalOpenLongRay.Space = (ω_1 ×_lex [0, 1)_ℚ) \ {(⊥, 0)}` with the order topology.
+  It is disconnected (by an irrational cut), homogeneous (by Cantor back-and-forth fixing a tail), and
+  has the homeomorphism fixed-point property via a closure ordinal `λ < ω_1` fixed by every autohomeomorphism.
+  Not checked by a human. Not claimed as new.

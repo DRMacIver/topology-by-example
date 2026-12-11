@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5050
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5050.proved
+notes: 'Witnessed by `RealProjectiveCoLine.RP2`, the real projective plane with the co-line topology (in
+  `Deep1HomeoProjectiveCoLine.lean`). It is T1, bihomogeneous via `PGL_3(ℝ)`, and has the homeomorphism
+  fixed-point property via the Fundamental Theorem of Projective Geometry and cubic eigenvalues, while
+  failing countable dense homogeneity because the parabola `{[n : n^2 : 1]}` has no three collinear points
+  whereas adding three collinear points gives a countable dense set with collinear triples. Not checked
+  by a human. Not claimed as new.'
