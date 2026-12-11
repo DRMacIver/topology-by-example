@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.OpenProblems.Solutions.PseudoArcExtension.countablePower_fixedPointProperty
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/398"
 notes: >-
   For an arc-like metric continuum, let f be a continuous self-map of its
   countable power. Given an interval surjection p, Hilbert cube coincidence

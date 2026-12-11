@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.OpenProblems.Solutions.PseudoArcExtension.polish_witness
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/398"
 notes: >-
   The pseudo-arc is totally path disconnected and bihomogeneous. Countable
   dense homogeneity would imply local connectedness. Since intersecting

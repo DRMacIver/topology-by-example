@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.OpenProblems.Solutions.PseudoArcExtension.countablePower_bihomogeneous
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/398"
 notes: >-
   Choose a pseudo-arc homeomorphism interchanging the two entries in each
   coordinate. Their product interchanges the given pair of sequences.

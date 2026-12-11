@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.OpenProblems.Solutions.PseudoArcExtension.pseudoArc_bihomogeneous
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/398"
 notes: >-
   For two distinct points in one composant, take the smallest subcontinuum
   containing them. They lie in different composants there. Interchange them
