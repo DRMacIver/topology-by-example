@@ -6,6 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
 public import TopologyByExample.Theorems.CompactHausdorffBatch13NSVOCA
 public import TopologyByExample.Theorems.SeparationQuotient
 
@@ -19,7 +20,8 @@ the closed-point subspace is Hausdorff, so TBE-OP-4870 is equivalent to its
 restriction to Hausdorff spaces.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
-Lucas Wiman (lucaswiman).
+Lucas Wiman (lucaswiman). Codex (OpenAI's AI model) added the catalogue equivalence
+under the direction of David R. MacIver, who reviews it and is responsible for it.
 -/
 
 @[expose] public section
@@ -98,6 +100,22 @@ theorem op4870_iff_hausdorff :
       seqCompactSpace_of_quotient X)
   · rintro ⟨X, _, hN, hC, _, hn⟩
     exact ⟨X, _, hN, hC, hn⟩
+
+/-- The Hausdorff restriction is precisely the compact Hausdorff question 1343. -/
+theorem op4870_iff_1343 :
+    OtherPropsFrontier17T5AndCompactAndNotSeqCompact ↔ ChZfcBoundary05NotSeqCompactAndT5 := by
+  rw [op4870_iff_hausdorff]
+  constructor
+  · rintro ⟨X, t, hn, hc, ht, hs⟩
+    exact ⟨X, t, hc, ht, hs, hn⟩
+  · rintro ⟨X, t, hc, ht, hs, hn⟩
+    exact ⟨X, t, hn, hc, ht, hs⟩
+
+/-- Fedorchuk's compactum witnesses the Hausdorff formulation under diamond. -/
+theorem op1343_of_diamond (h : OrdinalCombinatorics.Diamond) :
+    ChZfcBoundary05NotSeqCompactAndT5 :=
+  ⟨Fedorchuk.Space h, inferInstance, inferInstance, inferInstance,
+    Fedorchuk.not_seqCompactSpace h, inferInstance⟩
 
 /-- TBE-OP-4870 fails under OCA and the Moore–Mrówka property. -/
 theorem not_op4870_of_oca_and_mooreMrowka
