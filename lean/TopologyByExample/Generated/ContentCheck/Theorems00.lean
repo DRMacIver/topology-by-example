@@ -51,6 +51,7 @@ public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.CdhOrbits
 public import TopologyByExample.Theorems.ChainFullNormality
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
@@ -1998,6 +1999,14 @@ example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [T0Space X
 -- second-factor-embeds-in-product: A space embeds in its product with a space as a vertical slice
 noncomputable example := @isEmbedding_prodMkRight
 assert_standard_axioms isEmbedding_prodMkRight
+-- separable-cdh-countable-homeo-implies-countable: Separable countable dense homogeneous spaces with countable homeomorphism group are countable
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.CountableHomeomorphismGroup X] :
+    Countable X :=
+    TopologyByExample.HomeoGroups.separable_cdh_countableHomeo_countable
+-- separable-cdh-uniquely-homogeneous-implies-discrete: Separable uniquely homogeneous countable dense homogeneous spaces are discrete
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] :
+    DiscreteTopology X :=
+    TopologyByExample.HomeoGroups.separable_cdh_uniquelyHomogeneous_discrete
 -- sequential-countably-compact-implies-sequentially-compact: Sequential countably compact spaces are sequentially compact
 example (X : Type u) [TopologicalSpace X] [SequentialSpace X] [CountablyCompactSpace X] :
     SeqCompactSpace X :=

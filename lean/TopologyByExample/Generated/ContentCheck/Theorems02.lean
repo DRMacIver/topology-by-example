@@ -66,6 +66,7 @@ public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.CdhOrbits
 public import TopologyByExample.Theorems.CechPospisil
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ClosedCountablyCompactCover
@@ -427,6 +428,12 @@ example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continu
 -- ccc-dense-subspace: Dense subspaces inherit the countable chain condition
 noncomputable example := @TopologyByExample.ccc_of_isDenseInducing
 assert_standard_axioms TopologyByExample.ccc_of_isDenseInducing
+-- cdh-countable-open-discrete: Countable open subspaces of second-countable countable dense homogeneous spaces are discrete
+noncomputable example := @TopologyByExample.CdhOrbits.discrete_of_countable_open
+assert_standard_axioms TopologyByExample.CdhOrbits.discrete_of_countable_open
+-- cdh-orbit-decomposition: Orbit decomposition of second-countable countable dense homogeneous spaces
+noncomputable example := @TopologyByExample.CdhOrbits.decomposition
+assert_standard_axioms TopologyByExample.CdhOrbits.decomposition
 -- cech-pospisil: The Čech–Pospíšil lower-character theorem
 noncomputable example := @TopologyByExample.CardinalFunctions.two_power_le_cardinal_of_le_localCharacter
 assert_standard_axioms TopologyByExample.CardinalFunctions.two_power_le_cardinal_of_le_localCharacter
