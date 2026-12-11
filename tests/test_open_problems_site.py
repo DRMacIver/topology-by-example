@@ -315,6 +315,24 @@ def test_leaderboard_aggregation_and_filtering(tmp_path):
     assert SolutionRecord("P2", "proved", "2026-12-08", "Ada", "Foo.bar", agent="Human only", model="").agent_label == "Human only"
     assert SolutionRecord("P3", "proved", "2026-12-08", "Ada", "Foo.bar").agent_label == "Unspecified"
 
+    # Contributor leaderboard splits slash-separated multi-model entries and deduplicates them.
+    (sol_path / "TBE-OP-0001.yaml").write_text(
+        """problem_id: TBE-OP-0001
+resolution: proved
+date: "2026-12-09"
+contributor: "Ada Lovelace"
+github: "ada"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus / GPT-5"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.toy_efimov"
+""",
+        encoding="utf-8",
+    )
+    cat2 = load_open_problems_catalogue(cat_path, sol_path)
+    board2 = cat2.contributor_leaderboard()
+    assert board2[0].agents == ("Claude Fable 5.2", "Claude Opus", "GPT-5")
+    (sol_path / "TBE-OP-0001.yaml").unlink()
+
     open_pool = filter_problems(cat, status="open")
     assert [p.id for p in open_pool] == ["TBE-OP-0001", "TBE-OP-0002"]
 
