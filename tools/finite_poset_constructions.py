@@ -1176,9 +1176,56 @@ def sat_fixed_point_free_map(order: Order, up: Order, seconds: float | None = No
 
     A point comparable with its image starts a monotone sequence of iterates,
     which stops at a fixed point, so images are sought among incomparable points.
-    With `seconds`, the solver is interrupted after that long and TimeoutError
-    is raised.
+    With `seconds`, the search runs in a forked child process, which is killed
+    after that long, and TimeoutError is raised. (CaDiCaL cannot be interrupted
+    from Python: its `interrupt` raises NotImplementedError, so a timer thread
+    would leave the limit unenforced.)
     """
+    if seconds is not None:
+        return _in_child(_sat_fixed_point_free_map, (order, up), seconds)
+    return _sat_fixed_point_free_map(order, up)
+
+
+def _in_child(function, args: tuple, seconds: float) -> bool:
+    """`function(*args)` (a bool) in a forked child; TimeoutError after `seconds`."""
+    import os
+    import select
+    import signal
+
+    read, write = os.pipe()
+    pid = os.fork()
+    if pid == 0:  # the child
+        os.close(read)
+        code = 1
+        try:
+            os.write(write, b"1" if function(*args) else b"0")
+            code = 0
+        finally:
+            os._exit(code)
+    os.close(write)
+    ready, answer = [], b""
+    try:
+        ready, _, _ = select.select([read], [], [], max(seconds, 0.0))
+        if ready:
+            answer = os.read(read, 1)
+    finally:
+        # On a timeout, an interruption (KeyboardInterrupt) or a failed child, kill the child
+        # first, so that waiting for it cannot block until the search ends by itself.
+        if answer not in (b"0", b"1"):
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        os.close(read)
+        os.waitpid(pid, 0)
+    if not ready:
+        raise TimeoutError("SAT search for a fixed-point-free map interrupted")
+    if answer not in (b"0", b"1"):
+        raise RuntimeError("SAT search for a fixed-point-free map failed in the child process")
+    return answer == b"1"
+
+
+def _sat_fixed_point_free_map(order: Order, up: Order) -> bool:
     from pysat.card import CardEnc, EncType
     from pysat.solvers import Solver
 
@@ -1200,19 +1247,7 @@ def sat_fixed_point_free_map(order: Order, up: Order, seconds: float | None = No
             for w in bits(order[x] ^ (1 << x)):  # w < x forces f(w) <= f(x)
                 for y in domains[w]:
                     sat.add_clause([-var[w, y]] + [var[x, z] for z in domains[x] if order[z] >> y & 1])
-        if seconds is None:
-            return sat.solve()
-        import threading
-
-        timer = threading.Timer(seconds, sat.interrupt)
-        timer.start()
-        try:
-            result = sat.solve_limited(expect_interrupt=True)
-        finally:
-            timer.cancel()
-        if result is None:
-            raise TimeoutError("SAT search for a fixed-point-free map interrupted")
-        return result
+        return sat.solve()
 
 
 def full_row(term, order: Order | None = None, computed: dict | None = None) -> dict:
