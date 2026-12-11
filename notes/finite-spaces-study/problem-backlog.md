@@ -43,5 +43,33 @@ Every worker and agent round on this programme appends here: the question, where
    question is answered in arXiv:1307.1722. Status: known / computed.
    Source: `notes/finite-spaces-study/fpp-models.md`.
 
+6. **Six small two-relator presentations: aspherical or not, torsion-free or not.**
+   ⟨a,b | BAbaabA, aBabAAb⟩ (sample 4aba8e28); ⟨a,b,c | abACBc, CCCabaB⟩ (0a9d5d5e);
+   ⟨a,b,c | CBACAB, CaCA⟩ (2f2da69a); ⟨a,b,c | bCBCb, ACBACb⟩ (39e5de8d);
+   ⟨a,b,c | ccACCbAb, AbbA⟩ (082b4bbc); ⟨a,b,c | CaabbaaCB, bbcabbbac⟩ (917c0b5b). (Capitals are
+   inverses.) All infinite and nonabelian. Tried: Tietze, small cancellation (whole and per
+   block), an HNN rule, Nielsen search, Todd–Coxeter, permutation representations, Knuth–Bendix
+   torsion search. Status: open here; probably decidable with standard tools (automatic
+   structures, local indicability). Source: `work/finite-poset-study/PEND-aspherical-results.json`.
+
+7. **Least finite space that is connected, not aspherical, with nonabelian torsion-free π₁.**
+   Current bests 23–26 points. Natural candidates: P ∨ S² for a one-relator complex P, or a
+   presentation complex with a relator in the normal closure of the others. Status: open
+   (minimality).
+
+8. **Certifying non-asphericity when π₁ is torsion-free.** The automation has only "a relator was
+   dropped" and "free π₁ with higher homology". A general check would exhibit a nonzero identity
+   among relations (kernel of the Fox-derivative matrix over ℤG), computing in ℤG with a confluent
+   rewriting system. Status: open as tooling; the theory is standard.
+
+9. **Identify small deficiency-0 two-generator groups with torsion.** E.g. ⟨a,b | bbABabA, abAABa⟩
+   has (aB²)⁵ = 1 with aB² ≠ 1; relatives from the 57–69-point samples (8bd3e718, 784bab43) have
+   elements of order 2, 3, 5. Torsion settled here (Knuth–Bendix plus a permutation
+   representation); the groups themselves are not identified. Status: likely known.
+
+10. **Is 29 points minimal for an aspherical model of (S¹ ∨ S¹) × S¹ with no fixed-point
+    property?** (row 00000011000001000000100100100101; two independent 29-point witnesses).
+    Status: open (minimality).
+
 This note was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
