@@ -18,7 +18,9 @@ local reducer table through `adopt`.
 At the recorded checkpoint, 659 distinct candidates have complete computed rows. The
 remaining candidate, `22851dff`, is a connected acyclic 93-point space. Its
 two-generator, two-relator presentation has trivial abelianization, and the group
-remains undetermined. An independently checked row can still have proof obligations
+remains undetermined. `FiniteT0ReductionGroupPerfectCandidate` checks the trivial
+abelianization on the recipe using the original relators and generator commutators.
+An independently checked row can still have proof obligations
 in Lean.
 
 ## Examples resolved in this round
@@ -61,8 +63,9 @@ in Lean.
   checks these coordinates, including non-asphericity, on the exact 93-point code.
 - Coset enumeration on the exact recipe presentations of `2a661c50` and `7208ded4`
   completed with one element. These candidates are connected and acyclic, so the
-  trivial fundamental group gives asphericity by the Hurewicz theorem. The concrete
-  order-one computations still need Lean certificates.
+  trivial fundamental group gives asphericity by the Hurewicz theorem. Lean checks
+  both results on the exact codes, including the edge presentations and integral
+  acyclicity certificates.
 - Six presentations shared by 34 candidates have two factors meeting on a cyclic
   subgroup. A shared generator has finite order on both sides. Relator derivations
   prove its finite power is trivial, and aligned copies of the finite regular actions
@@ -91,6 +94,7 @@ more generators, it cannot be aspherical. The bound is particularly effective at
 | Fixed-point-free maps | `FiniteT0ReductionFixedPointSAT` proves that the one-image, incomparable-image and cover constraints are satisfiable exactly when the poset fails the fixed-point property. This is the constraint system before SAT auxiliary variables. Individual solver answers still need certificates. |
 | Relator product | `FiniteT0ReductionRelatorProduct` checks equality of normal closures under multiplication by a conjugate of another relator or its inverse. The homotopy of presentation complexes and the sphere-summand inference remain proof obligations. |
 | Homology and Euler obstructions | `FiniteT0ReductionAsphericalHomology` compares regular universal covers via group homology. It proves the homology obstruction and equality of Euler numbers for finite T₀ aspherical models with the same fundamental group. Individual comparisons still need the fundamental-group isomorphism and the known model's properties. |
+| Aspherical gluing | `FiniteT0ReductionAsphericalGluing` combines the union and wedge criteria with the formalized Hurewicz theorem. It applies when the constituent spaces and attaching maps satisfy the gluing hypotheses. |
 | Infinitude from finite-cover data | `FiniteT0ReductionGroupCover` verifies permutation actions with integral weights for eight historical presentation-level decisions. The witness generator can be justified by checking its output. |
 | Historical Baumslag–Gersten case | `FiniteT0ReductionGroupGersten` proves two generators fail to commute and one has infinite order on the exact historical presentation. The general one-relator test and the bridge back to the sampled poset remain obligations. |
 | Virtual cyclicity | `FiniteT0ReductionGroupVirtuallyCyclic` proves the structural torsion criterion. The finite-index premise still needs its own certificate where this rule fires. |
