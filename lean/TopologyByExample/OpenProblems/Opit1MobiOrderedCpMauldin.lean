@@ -38,7 +38,9 @@ Topology* (J. van Mill and G. M. Reed, eds., North-Holland, 1990) across Chapter
 * **Section 4 (Ch. 32, Mauldin)**: Equivalence classes and finiteness of topologically equivalent
   Bernoulli product measures on the Cantor space, Borel and `G_δ` two-point sets in the plane,
   extendability of zero-dimensional partial two-point sets, and partitioning comeager-fiber Borel
-  subsets of `[0, 1]²` into pairwise disjoint graphs of Borel isomorphisms.
+  subsets of `[0, 1]²` into pairwise disjoint graphs of Borel isomorphisms; and, as a follow-up
+  from Mauldin and Schlee's survey of Borel selections, Borel parametrizations by Borel
+  isomorphisms of Borel sets whose fibres are dense `G_δ` sets.
 
 Resolved 1990–2026 landmarks (Koszmider 2004 on `C(K) ≄ C(K) × ℝ` and `l`-equivalence with `X⁺`;
 Krupski–Marciszewski 2016 on non-compact metrizable `C_p(X) ≇ C_p(X)²`; Leiderman–Levin–Pestov
@@ -53,7 +55,8 @@ Every auxiliary helper predicate is declared as an `abbrev`, so every `def` in t
 corresponds one-to-one with a curated open problem.
 
 This file was written by Antigravity (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+David R. MacIver, who reviews it and is responsible for it. The dense-`G_δ` follow-up was added by
+Claude (Anthropic's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -1067,5 +1070,23 @@ def MauldinComeagerBorelSquareFilledByBorelIsoGraphs : Prop :=
       (∀ i, IsBorelIso (f i)) ∧
       (∀ i j, i ≠ j → ∀ x : Set.Icc (0 : ℝ) 1, f i x ≠ f j x) ∧
       B = ⋃ i : ι, {p : Set.Icc (0 : ℝ) 1 × Set.Icc (0 : ℝ) 1 | f i p.1 = p.2}
+
+/-- Borel parametrization by Borel isomorphisms of Borel sets with dense `G_δ` fibres
+[mauldin-schlee-1989-borel-selections, §8, Problem 4, p. 21; Type A (ZFC)]. Let `X` and `Y` be
+nonempty compact perfect metrizable spaces and let `B ⊆ X × Y` be a Borel set every vertical and
+every horizontal fibre of which is a dense `G_δ`. Is there a Borel map `φ : X × [0, 1] → Y` such
+that, for each `x`, the map `t ↦ φ (x, t)` is a bijection of `[0, 1]` onto the fibre of `B` over
+`x`, and, for each `t`, the map `x ↦ φ (x, t)` is a Borel isomorphism of `X` onto `Y`? -/
+def MauldinSchleeDenseGδFibresBorelParametrizationByBorelIsos : Prop :=
+  ∀ (X Y : Type) [TopologicalSpace X] [CompactSpace X] [MetrizableSpace X] [PerfectSpace X]
+    [Nonempty X] [TopologicalSpace Y] [CompactSpace Y] [MetrizableSpace Y] [PerfectSpace Y]
+    [Nonempty Y] (B : Set (X × Y)),
+    IsBorelSet B →
+    (∀ x : X, IsGδ {y : Y | (x, y) ∈ B} ∧ Dense {y : Y | (x, y) ∈ B}) →
+    (∀ y : Y, IsGδ {x : X | (x, y) ∈ B} ∧ Dense {x : X | (x, y) ∈ B}) →
+    ∃ φ : X × Set.Icc (0 : ℝ) 1 → Y,
+      (∀ U : Set Y, IsOpen U → IsBorelSet (φ ⁻¹' U)) ∧
+      (∀ x : X, Set.BijOn (fun t ↦ φ (x, t)) Set.univ {y : Y | (x, y) ∈ B}) ∧
+      ∀ t : Set.Icc (0 : ℝ) 1, ∃ f : X ≃ Y, IsBorelIso f ∧ ∀ x : X, f x = φ (x, t)
 
 end TopologyByExample.OpenProblems.Opit1MobiOrderedCpMauldin
