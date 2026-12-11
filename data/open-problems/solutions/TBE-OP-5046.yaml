@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5046
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5046.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the sum of the upper (right order) topologies on ω₁ and on the integers. The summands
+  are not homeomorphic (the first is compact), so homeomorphisms preserve them and the space is not homogeneous,
+  hence not strongly 2-homogeneous. The first summand has no countable dense subset, so countable dense
+  homogeneity holds vacuously. Inversion is discontinuous in the compact-open topology on the integer
+  summand's homeomorphisms, and this passes to the sum. Not checked by a human. Not claimed as new.

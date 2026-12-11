@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5114
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5114.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: 'No such space exists: a compact homogeneous T₀ space is T₁. In a compact T₀ space every nonempty
+  closed set contains a closed point, so the space has a closed point. Homeomorphisms map closed points
+  to closed points and act transitively, so every point is closed. Not checked by a human. Not claimed
+  as new.'

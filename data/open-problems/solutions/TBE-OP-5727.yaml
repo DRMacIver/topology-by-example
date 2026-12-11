@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5727
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5727.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: No. The base of the attachment, the comb space times [0,1], embeds in it as a closed subspace and
+  contains the base segment of the comb times [0,1], a square. The plane maps continuously and injectively
+  into that square, and the plane has no countable dispersion set; a continuous injection pulls a countable
+  dispersion set back, so none of these spaces has one. Not checked by a human. Not claimed as new.

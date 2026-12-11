@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5229
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5229.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the product of the Alexandroff duplicate of the Cantor set with the two-point indiscrete
+  space. The product is compact, first countable and zero-dimensional. The duplicate is not perfectly
+  normal and perfect normality of the product would pass to it, and the two points over a point of the
+  duplicate are topologically indistinguishable, so the product is not T₀. Not checked by a human. Not
+  claimed as new.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5755
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5755.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: No. The generic point is the only point lying in every nonempty open set, so every homeomorphism
+  fixes it and its orbit is a singleton. That singleton is not open, since a nonempty open set has finite
+  complement and there are infinitely many closed points. Not checked by a human. Not claimed as new.

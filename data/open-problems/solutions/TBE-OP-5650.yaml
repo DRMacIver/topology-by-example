@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5650
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5650.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Every nontrivial closed interval of the long line is order-isomorphic to [0,1]. Gluing the
+  identity outside [a,b] with order isomorphisms of the two subintervals gives an order automorphism moving
+  one point to another and fixing everything outside (a,b). Doing this twice carries any increasing pair
+  to any increasing pair, and the reversal exchanging the two halves of the long line handles pairs in
+  opposite orders. Not checked by a human. Not claimed as new.

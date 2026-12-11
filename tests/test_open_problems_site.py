@@ -308,7 +308,30 @@ def test_leaderboard_aggregation_and_filtering(tmp_path):
 
     agents = cat.agent_leaderboard()
     assert len(agents) == 2
-    assert {a.agent for a in agents} == {"Claude Code / Claude Opus", "Codex / GPT-5"}
+    assert {a.agent for a in agents} == {"Claude Opus", "GPT-5"}
+
+    from topology_by_example.open_problems import SolutionRecord
+    assert SolutionRecord("P1", "proved", "2026-12-08", "Ada", "Foo.bar", agent="Claude Code", model="Claude Opus").agent_label == "Claude Opus"
+    assert SolutionRecord("P2", "proved", "2026-12-08", "Ada", "Foo.bar", agent="Human only", model="").agent_label == "Human only"
+    assert SolutionRecord("P3", "proved", "2026-12-08", "Ada", "Foo.bar").agent_label == "Unspecified"
+
+    # Contributor leaderboard splits slash-separated multi-model entries and deduplicates them.
+    (sol_path / "TBE-OP-0001.yaml").write_text(
+        """problem_id: TBE-OP-0001
+resolution: proved
+date: "2026-12-09"
+contributor: "Ada Lovelace"
+github: "ada"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus / GPT-5"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.toy_efimov"
+""",
+        encoding="utf-8",
+    )
+    cat2 = load_open_problems_catalogue(cat_path, sol_path)
+    board2 = cat2.contributor_leaderboard()
+    assert board2[0].agents == ("Claude Fable 5.2", "Claude Opus", "GPT-5")
+    (sol_path / "TBE-OP-0001.yaml").unlink()
 
     open_pool = filter_problems(cat, status="open")
     assert [p.id for p in open_pool] == ["TBE-OP-0001", "TBE-OP-0002"]
@@ -393,7 +416,8 @@ def test_open_problems_site_fixture_build(tmp_path):
     assert "Pre-resolution catalogue note:" in p3
     assert "<strong>Status notes:</strong>" not in p3
     assert "Ada Lovelace" in p3
-    assert "Claude Code / Claude Opus" in p3
+    assert "Claude Opus" in p3
+    assert "Claude Code / Claude Opus" not in p3
     assert "sharpness" in p3.lower()
 
     # Open Type C problem shows forcing policy, current Status notes label, and Lean statement block.
@@ -426,7 +450,8 @@ def test_open_problems_site_fixture_build(tmp_path):
     lb = (out_dir / "problems" / "leaderboard.html").read_text(encoding="utf-8")
     assert "Ada Lovelace" in lb
     assert "158" in lb
-    assert "Claude Code / Claude Opus" in lb
+    assert "Claude Opus" in lb
+    assert "Claude Code / Claude Opus" not in lb
     assert 'href="../problems/resolved/index.html"' in lb
     assert "toy_sharpness_disproved" not in lb
     assert "TBE-OP-0003" not in lb
@@ -632,14 +657,14 @@ def test_site_js_open_problems_helpers():
     const picked = s.pickWeightedProblem(list.slice(0, 2), "flagship", () => 0.01);
     if (!picked || picked.i !== "TBE-OP-0001") throw new Error("weighted pick failed");
     const rlist = [
-      {{i:"TBE-OP-0003", t:"Sharpness", dt:"2026-12-08", res:"disproved", rl:"Disproved", c:"Ada Lovelace", gh:"ada", a:"Claude Code / Claude Opus", ld:"Foo.disproved"}},
-      {{i:"TBE-OP-0004", t:"Conditional", dt:"2026-12-07", res:"literature_resolution", rl:"Literature formalization", c:"Grace Hopper", gh:"grace", a:"Codex / GPT-5", ld:"Bar.proved"}}
+      {{i:"TBE-OP-0003", t:"Sharpness", dt:"2026-12-08", res:"disproved", rl:"Disproved", c:"Ada Lovelace", gh:"ada", a:"Claude Opus", ld:"Foo.disproved"}},
+      {{i:"TBE-OP-0004", t:"Conditional", dt:"2026-12-07", res:"literature_resolution", rl:"Literature formalization", c:"Grace Hopper", gh:"grace", a:"GPT-5", ld:"Bar.proved"}}
     ];
     const rf1 = s.filterResolvedLog(rlist, {{contributor:"Ada Lovelace"}});
     if (rf1.length !== 1 || rf1[0].i !== "TBE-OP-0003") throw new Error("resolved contrib filter failed");
     const rf2 = s.filterResolvedLog(rlist, {{resolution:"literature_resolution"}});
     if (rf2.length !== 1 || rf2[0].i !== "TBE-OP-0004") throw new Error("resolved type filter failed");
-    const rf3 = s.filterResolvedLog(rlist, {{agent:"Codex / GPT-5", q:"Bar.proved"}});
+    const rf3 = s.filterResolvedLog(rlist, {{agent:"GPT-5", q:"Bar.proved"}});
     if (rf3.length !== 1 || rf3[0].i !== "TBE-OP-0004") throw new Error("resolved agent/query filter failed");
     const p1 = JSON.stringify(s.paginationItems(1, 5));
     if (p1 !== "[1,2,3,4,5]") throw new Error("paginationItems small failed: " + p1);

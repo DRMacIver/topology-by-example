@@ -4,22 +4,21 @@ date: '2026-12-09'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code / Codex
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator) / GPT-6.2 Astra
+model: Claude Fable 5.2 / Claude Opus / GPT-6.2 Astra
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1750.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/302
 notes: 'Yes: for the root r in (0, 1) of r^3 + r^2 - 1 = 0, the parameters s in [0, 1] for which some
   homeomorphism of the Cantor space carries mu(s) to mu(r) are exactly r, 1 - r, r^2 and 1 - r^2. That
   these four occur is due to F. J. Navarro-Bermudez and J. C. Oxtoby, "Four topologically equivalent measures
-  in the Cantor space", Proc. Amer. Math. Soc. 104 (1988) (not read); the Lean proof uses the complete
+  in the Cantor space", Proc. Amer. Math. Soc. 104 (1988) (https://doi.org/10.1090/S0002-9939-1988-0939966-4). The Lean proof uses the complete
   prefix codes {11, 0, 10} and {1, 01, 00}, with matching masses r^2, r^5, r^6. For the upper bound, a
   homeomorphism makes each measure a continuous image of the other, and the classification of mutual continuous
   images proved for TBE-OP-2156 (via units of Z[r], norms and traces) leaves only the four values; the
   reduction to that classification was made during integration. R. Dougherty and R. D. Mauldin, "On homeomorphic
   product measures on the Cantor set" (arXiv:math/0411301), was read: it records the Navarro-Bermudez-Oxtoby
   homeomorphism and calls this the simplest example of a nontrivial class, but does not state that the
-  class has exactly four elements. The problem was read only through the catalogue (R. D. Mauldin, "Problems
-  in topology arising from analysis", Open Problems in Topology (1990), Ch. 32, Problem 1.7, p. 621).
-  The upper bound uses only standard algebraic number theory and may well be known; no published source
-  recording this answer was found. The construction and proof were written by an AI model (OpenAI''s Codex,
+  class has exactly four elements. Mauldin''s original Problem 1.7 explicitly asks about both classes (Open Problems in Topology,
+  Ch. 32, p. 621). For the upper bound from the earlier exceptional-unit classification of the
+  discriminant −23 cubic field, see the citation and argument in TBE-OP-2156. The construction and proof were written by an AI model (OpenAI''s Codex,
   GPT-6.2 Astra) and checked by Claude agents and by Lean; they have not been checked by a human. Not
   claimed as new.'

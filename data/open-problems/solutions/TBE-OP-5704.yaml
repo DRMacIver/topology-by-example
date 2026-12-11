@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5704
+resolution: disproved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5704.disproved
+notes: >-
+  A homeomorphism supported in a principal upper set fixes its least point. Strong local
+  homogeneity therefore forbids distinct comparable points, whereas rational intervals can
+  be strictly nested.

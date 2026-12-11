@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5104
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5104.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: 'Yes. Take the sum of the rigid open dendrite and a two-point discrete space. Homeomorphisms preserve
+  the rigid connected summand, so the group is that of the two-point space: finite, hence torsion, and
+  nontrivial. Every homeomorphism fixes the dendrite pointwise, and the open dendrite is not compact.
+  Not checked by a human. Not claimed as new.'

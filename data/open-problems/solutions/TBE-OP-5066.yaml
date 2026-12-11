@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5066
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5066.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the sum of the cofinite topology on the natural numbers and an isolated point. Every
+  homeomorphism fixes the isolated point. Every permutation of a cofinite space supported in an open set
+  is a homeomorphism, so the sum is strongly locally homogeneous. The space is countable and not discrete,
+  so removing a non-isolated point leaves a countable dense set not equivalent to the whole space. Not
+  checked by a human. Not claimed as new.

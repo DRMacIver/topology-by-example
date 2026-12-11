@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5744
+resolution: disproved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ScatteredIntervalProperties.not_weakly_locally_compact
+notes: Every neighborhood at a successor level projects onto a neighborhood in the interval. A compact
+  subset of a scattered space cannot project continuously onto a set containing an interval neighborhood.
+  The proof uses the minimal compact surjection lemma in Mathlib.

@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5496
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SumSweep.op5496
+notes: The sum of Cantor space and complete Erdős space separates the two local compactness behaviours.

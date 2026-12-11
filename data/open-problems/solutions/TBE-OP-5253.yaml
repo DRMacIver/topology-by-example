@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5253
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OtherReuse.op5253
+notes: Use the scattered ordinal interval with the earlier ScatteredIntervalProperties results.

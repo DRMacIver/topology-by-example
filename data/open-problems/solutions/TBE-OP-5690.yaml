@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5690
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5690.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: 'Yes. The graph is the union of two zero-dimensional subspaces: the countable set of its points
+  over the rationals, and the set of its points over the irrationals. At an irrational the oscillating
+  function is continuous, so a slab of the graph between two nearby rational abscissae is a small clopen
+  neighbourhood in the second subspace. Hence it is a union of two zero-dimensional subspaces, which gives
+  countable dimension. Not checked by a human. Not claimed as new.'

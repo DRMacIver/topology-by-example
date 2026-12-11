@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5415
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5415.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: 'Yes. Take the product of the Hilbert cube with the natural numbers, countably many disjoint Hilbert
+  cubes. It is Polish, bihomogeneous (a product of bihomogeneous spaces) and not compact. It admits no
+  topological group structure: the identity component of a topological group is a subgroup, here a Hilbert
+  cube, and a nontrivial topological group lacks the fixed-point property whereas the Hilbert cube has
+  it. Not checked by a human. Not claimed as new.'

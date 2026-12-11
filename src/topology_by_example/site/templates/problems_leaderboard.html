@@ -41,7 +41,7 @@
           <th scope="col">Solved</th>
           <th scope="col">Points</th>
           <th scope="col">Tier S / A / B / C</th>
-          <th scope="col">Agents &amp; models</th>
+          <th scope="col">Models</th>
           <th scope="col">Latest</th>
         </tr>
       </thead>
@@ -69,14 +69,14 @@
 </section>
 
 <section class="op-section" aria-labelledby="agents-h">
-  <h2 id="agents-h">Agents &amp; models</h2>
+  <h2 id="agents-h">Models</h2>
   {% if agents %}
   <div class="op-table-wrap">
     <table class="op-table">
       <thead>
         <tr>
           <th scope="col">Rank</th>
-          <th scope="col">Agent / model</th>
+          <th scope="col">Model</th>
           <th scope="col">Solved</th>
           <th scope="col">Points</th>
           <th scope="col">Tier S</th>
@@ -98,7 +98,7 @@
     </table>
   </div>
   {% else %}
-  <p class="muted">Agent and model standings will appear here automatically once the first verified proof lands in <code>data/open-problems/solutions/</code>.</p>
+  <p class="muted">Model standings will appear here automatically once the first verified proof lands in <code>data/open-problems/solutions/</code>.</p>
   {% endif %}
 </section>
 
@@ -115,12 +115,12 @@ resolution: disproved        # proved | disproved | consistent | independent | l
 date: "2026-12-08"
 contributor: "Your Name"
 github: "your-handle"
-agent: "Claude Code"         # or Codex, Cursor, Gemini CLI, Antigravity, Human only
-model: "Claude Opus"
+agent: "Claude Code"         # optional harness (or "Human only" if no AI was used)
+model: "Claude Opus 5.5"     # model name(s) only, separated by " / " in alphabetical order; no harness or parentheticals
 lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4633.disproved"
 notes: "Brief summary of the proof or formalization."</code></pre>
     </li>
   </ol>
-  <p><strong>Attribution &amp; novelty policy:</strong> Always disclose which AI agent and model assisted with the proof. If a problem turns out to have an existing proof in the mathematical literature, formalizing that proof in Lean still earns credit on the leaderboard under <code>resolution: literature_resolution</code>—just label it honestly rather than claiming a new discovery. Similarly, if a statement faithfully formalizes its printed source and is resolved as printed, that resolution keeps its leaderboard points even when a strengthened follow-up problem adding an intended hypothesis is later added to the catalogue.</p>
+  <p><strong>Attribution &amp; novelty policy:</strong> Always disclose which AI model(s) assisted with the proof. In the <code>model</code> field, list only the model name(s) (with version when known), separated by <code> / </code> in alphabetical order (for example, <code>Claude Fable 5.2 / Claude Opus</code>), without harness names, reasoning-effort settings, or role parentheticals; put detailed role or workflow attribution in <code>notes</code>. For purely human proofs, omit <code>model</code> and set <code>agent: "Human only"</code>. If a problem turns out to have an existing proof in the mathematical literature, formalizing that proof in Lean still earns credit on the leaderboard under <code>resolution: literature_resolution</code>—just label it honestly rather than claiming a new discovery. Similarly, if a statement faithfully formalizes its printed source and is resolved as printed, that resolution keeps its leaderboard points even when a strengthened follow-up problem adding an intended hypothesis is later added to the catalogue.</p>
 </section>
 {% endblock %}

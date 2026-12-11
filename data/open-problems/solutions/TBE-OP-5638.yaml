@@ -1,9 +1,9 @@
 problem_id: TBE-OP-5638
 resolution: proved
-date: "2026-12-11"
-contributor: Evgenii Pavlov
-github: ep599
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
 agent: Codex
 model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5638.proved
-notes: "The points with two irrational coordinates form a zero-dimensional subspace. The remaining points form a countable union of relatively closed zero-dimensional coordinate lines. The two-subspace dimension addition theorem gives the upper bound one."
+lean_declaration: TopologyByExample.OpenProblems.Solutions.FixedPointWedges.op5638
+notes: Apply Lucas Wiman’s dimension bounds in Sweep29FIrrationalPlane.

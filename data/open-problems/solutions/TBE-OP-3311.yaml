@@ -4,7 +4,7 @@ date: '2026-12-08'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3311.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/81
 notes: 'No. The direct sums of countably many copies of Z/2 and of Z/3, with the discrete topology, are

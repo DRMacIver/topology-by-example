@@ -1,10 +1,10 @@
 problem_id: TBE-OP-0920
-resolution: disproved
+resolution: literature_resolution
 date: '2026-12-09'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code / Codex
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator) / GPT-6.2 Astra
+model: Claude Fable 5.2 / Claude Opus / GPT-6.2 Astra
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0920.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/306
 notes: 'No, for arbitrary compatible metrics: there is a metric on the circle whose semispan exceeds its
@@ -19,6 +19,7 @@ notes: 'No, for arbitrary compatible metrics: there is a metric on the circle wh
   is not induced by an embedding in the plane; the formal statement and the catalogue quantify over all
   compatible metrics, and the question for planar curves with the Euclidean metric, which the later literature
   on spans of simple closed curves studies, is not addressed. The printed problem (Houston Problem Book,
-  Problem 201) was not read. No published source recording this answer was found, and it may well be known.
-  The proof was written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and
+  Problem 201) was not read. Hoehn and Karassev, "Equivalent metrics and the spans of graphs", Colloq. Math. 114
+  (2009), 135–153, Example 6.3 (https://doi.org/10.4064/cm114-1-11), already gives this strict
+  inequality. Their Theorem 3.2 also prescribes distances on closed relations. The proof was written by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and
   by Lean. Not checked by a human. Not claimed as new.'

@@ -1,9 +1,9 @@
 problem_id: TBE-OP-5639
 resolution: proved
-date: "2026-12-11"
-contributor: Evgenii Pavlov
-github: ep599
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
 agent: Codex
 model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5639.proved
-notes: "Finite dimensionality follows from the covering-dimension bound one in the same solution module."
+lean_declaration: TopologyByExample.OpenProblems.Solutions.FixedPointWedges.op5639
+notes: Apply Lucas Wiman’s dimension bounds in Sweep29FIrrationalPlane.

@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5459
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DispersionSweep.op5459
+notes: Square a nontrivial Polish space with a dispersion point. The square is punctiform and any countable set misses a whole connected fibre.

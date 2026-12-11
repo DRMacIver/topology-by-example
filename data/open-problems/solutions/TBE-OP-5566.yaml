@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5566
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5566.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. The compact complement topology on the reals is coarser than the Euclidean topology, and every
+  Euclidean-closed set is compact in it. Given an open set U around x, its complement is Euclidean compact
+  and misses x, so a Euclidean open set O containing it has compact closure missing x. The complement
+  of O is then a compact neighbourhood of x inside U. Not checked by a human. Not claimed as new.

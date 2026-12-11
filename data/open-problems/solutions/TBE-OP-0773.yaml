@@ -4,7 +4,7 @@ date: '2026-12-08'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0773.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/93
 notes: 'Yes: if X, Y ⊆ ℝ are meagre-additive in ℝ, then X × Y is meagre-additive in ℝ × ℝ (Tsaban''s Problem

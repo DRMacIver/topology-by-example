@@ -4,7 +4,7 @@ date: '2026-12-11'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5616.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
 notes: Points of the open upper half-plane have neighbourhoods whose closures fit inside any given neighbourhood,

@@ -4,7 +4,7 @@ date: '2026-12-11'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5663.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/352
 notes: The homeomorphism group is uncountable by TBE-OP-5662, so not finite. Not checked by a human. Not

@@ -4,7 +4,7 @@ date: '2026-12-09'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code / Codex
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator) / GPT-6.2 Astra
+model: Claude Fable 5.2 / Claude Opus / GPT-6.2 Astra
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3457.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/284
 notes: 'Yes: if X is Tychonoff and C_p(X) is an LΣ(≤ n)-space for some n ∈ ℕ, then X has a countable network

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-5718
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5718.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. The real projective plane is strongly locally homogeneous, connected and Hausdorff. Removing
+  the image of the north pole leaves the sphere minus two antipodal points, which stereographic projection
+  identifies with the plane minus a point, a connected set. In a strongly locally homogeneous space the
+  homeomorphisms supported in a connected open set act transitively on it, so one moves the first point
+  into place and then the second by a homeomorphism supported away from the first. Not checked by a human.
+  Not claimed as new.

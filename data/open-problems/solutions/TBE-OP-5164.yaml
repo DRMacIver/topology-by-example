@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5164
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5164.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the sum of Moore's L-space (hereditarily Lindelöf, perfectly normal, not separable) with
+  the discrete space of natural numbers. A finite sum of Lindelöf, respectively perfectly normal, spaces
+  has that property. Separability and compactness of the sum would pass to its summands, and the natural
+  numbers are not compact. Not checked by a human. Not claimed as new.

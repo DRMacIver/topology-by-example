@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5089
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5089.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the sum of the cofinite topology on the natural numbers and an isolated point. Homeomorphisms
+  preserve the connected summand, so the space is not homogeneous. Every permutation of a cofinite space
+  supported in an open set is a homeomorphism, so the sum is strongly locally homogeneous. The space is
+  countable and not discrete, so it is not countable dense homogeneous. Not checked by a human. Not claimed
+  as new.

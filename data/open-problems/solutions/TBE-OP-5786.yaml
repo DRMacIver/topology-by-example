@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5786
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5786.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: 'Yes. The cube is a product of copies of the unit interval, each of which is path connected and
+  locally path connected, being a convex subset of the reals. A product of such spaces is locally path
+  connected: a basic open box restricts only finitely many coordinates, and the path components of the
+  restricted factors give a path connected box inside it. Not checked by a human. Not claimed as new.'
