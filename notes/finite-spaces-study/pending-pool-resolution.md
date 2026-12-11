@@ -72,12 +72,13 @@ finiteness, and torsion-freeness remain undetermined, along with the space's asp
   beat deletions give seven distinct cores. Computed Tietze certificates identify each
   core's fundamental group with Higman's group. All seven have Euler characteristic three,
   and Lean proves that a finite aspherical model for that group must have Euler
-  characteristic one. `FiniteT0ReductionHigmanCore816a` checks the group and Euler
-  obstruction on one exact 296-point core. SAT establishes the fixed-point property
-  on these cores. Failed-image propagation also refutes a fixed-point-free map on core `02d4159672`.
-  A dependency slice reduced the trace from 5,066 to 4,815 probes, and the reduced trace
-  independently empties domain 277. The fixed-point certificates and the six other
-  Tietze certificates still need Lean replay.
+  characteristic one. `FiniteT0ReductionHigmanCore816a` and `FiniteT0ReductionHigmanCore02d`
+  check the group and Euler obstruction on two exact 296-point cores. SAT establishes
+  the fixed-point property on these cores. Failed-image propagation also refutes a
+  fixed-point-free map on core `02d4159672`. A dependency slice reduced the trace from
+  5,066 to 4,815 probes. `FiniteT0ReductionPendingFPPWtw02d` checks the compressed
+  trace in Lean and proves the fixed-point property on the same exact code.
+  The six other fixed-point certificates and five other Tietze certificates still need Lean replay.
 - The 65-point sample `e2fa22ca` has nonabelian fundamental group of order 203.
   The 77-point sample `3742e6af` has infinite nonabelian fundamental group, witnessed
   by a nonzero period in the integral weights of its sixteen-point action. Lean checks
@@ -128,7 +129,7 @@ more generators, it cannot be aspherical. The bound is particularly effective at
 | Free abelian subgroup obstruction | `FiniteT0ReductionTorusObstruction` rules out asphericity when the specialization dimension is below the rank of a free abelian subgroup. `FiniteT0ReductionGroupHexagonalSpace` applies it to the exact 65-point sample. |
 | Fixed-point decisions on specific posets | `FiniteT0ReductionPendingFPP` proves three positive cases by propagation and two negative cases by explicit fixed-point-free maps. `FiniteT0ReductionPendingFPPPruned84` and `FiniteT0ReductionPendingFPPPruned93` prove the property on exact historical samples `917c0b5b` and `96396463`, using 393 and 416 failed-image probes respectively. `FiniteT0ReductionPendingFPPPruned138` and `FiniteT0ReductionPendingFPPPruned142` prove it on `c8361925` and `65f118e6`, using 2,814 and 897 probes respectively. |
 | Sequential SAT counter | `FiniteT0ReductionPendingFPPSeqCounter` proves the auxiliary clauses are satisfiable exactly when one image is selected. |
-| Refutations for fixed-point searches | `FiniteT0ReductionFixedPointLRAT` proves that any fixed-point-free monotone map induces an assignment satisfying the sequential CNF. `FiniteT0ReductionRup` checks selected input clauses and consecutive ranges of reverse-unit-propagation steps. The large 296-point trace for `02d4159672` still contains 149,066 derivations after dependency trimming and uses RAT steps. |
+| Refutations for fixed-point searches | `FiniteT0ReductionFixedPointLRAT` proves that any fixed-point-free monotone map induces an assignment satisfying the sequential CNF. `FiniteT0ReductionRup` checks selected input clauses and consecutive ranges of reverse-unit-propagation steps. The large 296-point trace for `02d4159672` still contains 149,066 derivations after dependency trimming and uses RAT steps. The alternative failed-image certificate proves the result without a SAT trace. |
 | Pruning the fixed-point search domains | `FiniteT0ReductionFixedPointPruning` proves that arc propagation and exclusion of an image whose forced assignment produces an empty domain both preserve all fixed-point-free monotone maps. It deduces the fixed-point property when any resulting domain is empty. |
 | Cover contractions | `FiniteT0ReductionQuillen` and `FiniteT0ReductionQuillenCertificates` prove the fibre criterion for lower ideals or upper filters, with a checked 29-to-28-point contraction in `FiniteT0ReductionQuillenExample`. |
 | Triviality from rewriting | `FiniteT0ReductionPendingTrivial` replays normal-closure derivations for six historically pending recipe presentations. |
