@@ -7,10 +7,12 @@ module
 
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.RepresentationTheory.Coinvariants
+public import Mathlib.RepresentationTheory.Rep.Iso
 public import Mathlib.CategoryTheory.Abelian.Projective.Resolution
 public import Mathlib.RingTheory.Noetherian.Orzech
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.Homotopy.Lifting
+public import TopologyByExample.Slices.FiniteT0.Aspherical.PartialResolution
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 
 /-!
@@ -288,9 +290,8 @@ private theorem deckAug_single (s : DeckSimplex E 0) (r : R) :
   rw [Finsupp.lsum_single]
   rfl
 
-private def deckToSingle : deckComplex (E := E) R ⟶
-    (ChainComplex.single₀ (Rep.{u} R G)).obj (Rep.trivial R G (ULift.{u} R)) :=
-  ((deckComplex (E := E) R).toSingle₀Equiv _).symm ⟨deckAug R, by
+private theorem deckAug_comp :
+    (deckComplex (G := G) (E := E) R).d 1 0 ≫ deckAug R = 0 := by
     rw [deckComplex_d_succ]
     apply Rep.hom_ext
     apply Representation.IntertwiningMap.ext
@@ -299,7 +300,15 @@ private def deckToSingle : deckComplex (E := E) R ⟶
     rw [concreteBoundary_single, Fin.sum_univ_two, map_add, map_smul, map_smul]
     rw [deckAug_single R (s.comp (stdFaceMap 0)) r,
       deckAug_single R (s.comp (stdFaceMap 1)) r]
-    simp⟩
+    simp
+
+private def deckToSingle : deckComplex (E := E) R ⟶
+    (ChainComplex.single₀ (Rep.{u} R G)).obj (Rep.trivial R G (ULift.{u} R)) :=
+  ((deckComplex (E := E) R).toSingle₀Equiv _).symm ⟨deckAug R, deckAug_comp R⟩
+
+private theorem deckToSingle_f_zero :
+    (deckToSingle (G := G) (E := E) R).f 0 = deckAug R :=
+  ChainComplex.toSingle₀Equiv_symm_apply_f_zero _ _
 
 private def deckCoinvariantIsoAt (n : ℕ) :
     (Rep.coinvariantsFunctor R G).obj (deckRep R E n) ≅
@@ -346,67 +355,85 @@ private def deckCoinvariantComplexIso :
     rfl)
 
 
-private theorem deckToSingle_quasiIso [PathConnectedSpace E] [IsNoetherianRing R]
-    (hacyclic : ∀ n, IsZero (SingularHomology R E (n + 1))) :
-    QuasiIso (deckToSingle (G := G) (E := E) R) := by
+private theorem deckToSingle_quasiIsoAtZero [PathConnectedSpace E] [IsNoetherianRing R] :
+    QuasiIsoAt (deckToSingle (G := G) (E := E) R) 0 := by
   let F := forget₂ (Rep.{u} R G) (ModuleCat.{u} R)
   let K := (F.mapHomologicalComplex (ComplexShape.down ℕ)).obj (deckComplex (E := E) R)
   let L := (ChainComplex.single₀ (ModuleCat.{u} R)).obj (ModuleCat.of R (ULift.{u} R))
   let e := HomologicalComplex.singleMapHomologicalComplex F (ComplexShape.down ℕ) 0
   let π : K ⟶ L := (F.mapHomologicalComplex _).map (deckToSingle (G := G) (E := E) R) ≫ e.hom.app _
-  have hπ : QuasiIso π := by
-    constructor
-    intro n
+  have hπ : QuasiIsoAt π 0 := by
     rw [quasiIsoAt_iff_isIso_homologyMap]
-    cases n with
-    | zero =>
-      let e₀ := HomologicalComplex.homologyMapIso (deckComplexForgetIso (G := G) (E := E) R) 0
-      let h₀ : K.homology 0 ≃ₗ[R] ULift.{u} R :=
-        e₀.toLinearEquiv.trans
-          (((singularHomologyIsoConcrete R E 0).symm.toLinearEquiv.trans
-            (pathConnectedSingularHomologyZeroEquiv R)).trans ULift.moduleEquiv.symm)
-      let j := HomologicalComplex.singleObjHomologySelfIso (ComplexShape.down ℕ) 0
-        (ModuleCat.of R (ULift.{u} R))
-      have hs : Function.Surjective (HomologicalComplex.homologyMap π 0 ≫ j.hom) := by
-        intro r
-        obtain ⟨x⟩ := (inferInstance : Nonempty E)
-        let s : DeckSimplex E 0 := ContinuousMap.const _ x
-        refine ⟨K.homologyπ 0 ((ChainComplex.cycles₀Iso K).inv (Finsupp.single s r.down)), ?_⟩
-        have hcomp : (ChainComplex.cycles₀Iso K).inv ≫ K.homologyπ 0 ≫
-            HomologicalComplex.homologyMap π 0 ≫ j.hom = π.f 0 := by
-          rw [HomologicalComplex.homologyπ_naturality_assoc,
-            HomologicalComplex.homologyπ_singleObjHomologySelfIso_hom,
-            HomologicalComplex.singleObjCyclesSelfIso_hom, HomologicalComplex.cyclesMap_i_assoc]
-          simp only [ChainComplex.single₀ObjXSelf, Iso.refl_hom]
-          rw [← Category.assoc, HomologicalComplex.iCyclesIso_inv_hom_id, Category.id_comp,
-            Category.comp_id]
-        change ((ChainComplex.cycles₀Iso K).inv ≫ K.homologyπ 0 ≫
-            HomologicalComplex.homologyMap π 0 ≫ j.hom) (Finsupp.single s r.down) = r
-        rw [hcomp]
-        change (deckAug (G := G) R).hom (Finsupp.single s r.down) = r
-        exact deckAug_single R s r.down
-      let f : ULift.{u} R →ₗ[R] ULift.{u} R :=
-        (HomologicalComplex.homologyMap π 0 ≫ j.hom).hom ∘ₗ h₀.symm.toLinearMap
-      have hsurj : Function.Surjective f := hs.comp h₀.symm.surjective
-      have hinj := IsNoetherian.injective_of_surjective_endomorphism f hsurj
-      have hmono : Function.Injective (HomologicalComplex.homologyMap π 0 ≫ j.hom) := by
-        intro a b hab
-        apply h₀.injective
-        apply hinj
-        simpa [f] using hab
-      have : IsIso (HomologicalComplex.homologyMap π 0 ≫ j.hom) :=
-        (ConcreteCategory.isIso_iff_bijective _).2 ⟨hmono, hs⟩
-      exact IsIso.of_isIso_comp_right (HomologicalComplex.homologyMap π 0) j.hom
-    | succ n =>
-      have hK : IsZero (K.homology (n + 1)) :=
-        (hacyclic n).of_iso
-          (HomologicalComplex.homologyMapIso (deckComplexForgetIso (G := G) (E := E) R) (n + 1) ≪≫
-            (singularHomologyIsoConcrete R E (n + 1)).symm)
-      have hL : IsZero (L.homology (n + 1)) :=
-        HomologicalComplex.isZero_single_obj_homology _ _ _ _ (Nat.succ_ne_zero n)
-      exact hK.isIso hL _
-  rw [← HomologicalComplex.quasiIso_map_iff_of_preservesHomology _ F]
-  exact quasiIso_of_comp_right (hφφ' := hπ)
+    let e₀ := HomologicalComplex.homologyMapIso (deckComplexForgetIso (G := G) (E := E) R) 0
+    let h₀ : K.homology 0 ≃ₗ[R] ULift.{u} R :=
+      e₀.toLinearEquiv.trans
+        (((singularHomologyIsoConcrete R E 0).symm.toLinearEquiv.trans
+          (pathConnectedSingularHomologyZeroEquiv R)).trans ULift.moduleEquiv.symm)
+    let j := HomologicalComplex.singleObjHomologySelfIso (ComplexShape.down ℕ) 0
+      (ModuleCat.of R (ULift.{u} R))
+    have hs : Function.Surjective (HomologicalComplex.homologyMap π 0 ≫ j.hom) := by
+      intro r
+      obtain ⟨x⟩ := (inferInstance : Nonempty E)
+      let s : DeckSimplex E 0 := ContinuousMap.const _ x
+      refine ⟨K.homologyπ 0 ((ChainComplex.cycles₀Iso K).inv (Finsupp.single s r.down)), ?_⟩
+      have hcomp : (ChainComplex.cycles₀Iso K).inv ≫ K.homologyπ 0 ≫
+          HomologicalComplex.homologyMap π 0 ≫ j.hom = π.f 0 := by
+        rw [HomologicalComplex.homologyπ_naturality_assoc,
+          HomologicalComplex.homologyπ_singleObjHomologySelfIso_hom,
+          HomologicalComplex.singleObjCyclesSelfIso_hom, HomologicalComplex.cyclesMap_i_assoc]
+        simp only [ChainComplex.single₀ObjXSelf, Iso.refl_hom]
+        rw [← Category.assoc, HomologicalComplex.iCyclesIso_inv_hom_id, Category.id_comp,
+          Category.comp_id]
+      change ((ChainComplex.cycles₀Iso K).inv ≫ K.homologyπ 0 ≫
+          HomologicalComplex.homologyMap π 0 ≫ j.hom) (Finsupp.single s r.down) = r
+      rw [hcomp]
+      change (deckAug (G := G) R).hom (Finsupp.single s r.down) = r
+      exact deckAug_single R s r.down
+    let f : ULift.{u} R →ₗ[R] ULift.{u} R :=
+      (HomologicalComplex.homologyMap π 0 ≫ j.hom).hom ∘ₗ h₀.symm.toLinearMap
+    have hsurj : Function.Surjective f := hs.comp h₀.symm.surjective
+    have hinj := IsNoetherian.injective_of_surjective_endomorphism f hsurj
+    have hmono : Function.Injective (HomologicalComplex.homologyMap π 0 ≫ j.hom) := by
+      intro a b hab
+      apply h₀.injective
+      apply hinj
+      simpa [f] using hab
+    have : IsIso (HomologicalComplex.homologyMap π 0 ≫ j.hom) :=
+      (ConcreteCategory.isIso_iff_bijective _).2 ⟨hmono, hs⟩
+    exact IsIso.of_isIso_comp_right (HomologicalComplex.homologyMap π 0) j.hom
+  rw [← HomologicalComplex.quasiIsoAt_map_iff_of_preservesHomology _ F]
+  exact quasiIsoAt_of_comp_right _ _ 0 (hφφ' := hπ)
+
+private theorem deckToSingle_quasiIsoAtSucc (n : ℕ)
+    (hE : IsZero (SingularHomology R E (n + 1))) :
+    QuasiIsoAt (deckToSingle (G := G) (E := E) R) (n + 1) := by
+  let F := forget₂ (Rep.{u} R G) (ModuleCat.{u} R)
+  rw [← HomologicalComplex.quasiIsoAt_map_iff_of_preservesHomology _ F]
+  rw [quasiIsoAt_iff_isIso_homologyMap]
+  have hK := hE.of_iso
+    (HomologicalComplex.homologyMapIso (deckComplexForgetIso (G := G) (E := E) R) (n + 1) ≪≫
+      (singularHomologyIsoConcrete R E (n + 1)).symm)
+  let e := HomologicalComplex.singleMapHomologicalComplex F (ComplexShape.down ℕ) 0
+  let N := Rep.trivial R G (ULift.{u} R)
+  have hL₀ := HomologicalComplex.isZero_single_obj_homology (ComplexShape.down ℕ) 0
+    (F.obj N) (n + 1) (Nat.succ_ne_zero n)
+  have hL := hL₀.of_iso (HomologicalComplex.homologyMapIso (e.app N) (n + 1))
+  exact hK.isIso hL _
+
+private theorem deckToSingle_quasiIso [PathConnectedSpace E] [IsNoetherianRing R]
+    (hacyclic : ∀ n, IsZero (SingularHomology R E (n + 1))) :
+    QuasiIso (deckToSingle (G := G) (E := E) R) :=
+  ⟨fun | 0 => deckToSingle_quasiIsoAtZero R
+       | n + 1 => deckToSingle_quasiIsoAtSucc R n (hacyclic n)⟩
+
+include hp in
+private theorem deckComplex_projective (n : ℕ) :
+    Projective ((deckComplex (G := G) (E := E) R).X n) := by
+  let l := (deckProject_surjective hp n).hasRightInverse.choose
+  have hl : Function.RightInverse l (deckProject hp n) :=
+    (deckProject_surjective hp n).hasRightInverse.choose_spec
+  exact deckPermutation_projective R (deckProject hp n) l (deckProject_invariant hp n)
+    fun s ↦ deckProject_orbit hp n (l (deckProject hp n s)) s (hl _)
 
 /-- The acyclic total space gives a projective resolution of the trivial representation. -/
 def deckResolution [PathConnectedSpace E] [IsNoetherianRing R]
@@ -415,12 +442,7 @@ def deckResolution [PathConnectedSpace E] [IsNoetherianRing R]
   complex := deckComplex R
   π := deckToSingle R
   quasiIso := deckToSingle_quasiIso R hacyclic
-  projective n := by
-    let l := (deckProject_surjective hp n).hasRightInverse.choose
-    have hl : Function.RightInverse l (deckProject hp n) :=
-      (deckProject_surjective hp n).hasRightInverse.choose_spec
-    exact deckPermutation_projective R (deckProject hp n) l (deckProject_invariant hp n)
-      fun s ↦ deckProject_orbit hp n (l (deckProject hp n s)) s (hl _)
+  projective := deckComplex_projective hp R
 
 /-- The singular homology of a regular quotient of an acyclic space is the homology of the
 coinvariants of any projective resolution of the trivial representation. -/
@@ -433,6 +455,37 @@ def singularHomologyIsoCoinvariantsOfCover [PathConnectedSpace E] [IsNoetherianR
     (HomologicalComplex.homologyMapIso (deckCoinvariantComplexIso hp R) n).symm ≪≫
     isoOfQuasiIsoAt ((Rep.coinvariantsFunctor R G).mapHomotopyEquiv
       ((deckResolution hp R hacyclic).homotopyEquiv P)).hom n
+
+include hp in
+/-- If the total space has zero first homology, the quotient's second homology maps onto
+the second homology of the coinvariants of a projective resolution. -/
+theorem exists_epi_secondHomologyCoinvariantsOfCover
+    [PathConnectedSpace E] [IsNoetherianRing R] (hE : IsZero (SingularHomology R E 1))
+    (P : ProjectiveResolution (Rep.trivial R G (ULift.{u} R))) :
+    ∃ f : SingularHomology R X 2 ⟶
+        (((Rep.coinvariantsFunctor R G).mapHomologicalComplex _).obj P.complex).homology 2,
+      Epi f := by
+  let K := deckComplex (G := G) (E := E) R
+  let aug := deckAug (G := G) (E := E) R
+  have comp : K.d 1 0 ≫ aug = 0 := deckAug_comp R
+  have haug := deckToSingle_quasiIsoAtZero (G := G) (E := E) R
+  rw [ChainComplex.quasiIsoAt₀_iff, ShortComplex.quasiIso_iff_of_zeros'] at haug
+  · have h₀ : (ShortComplex.mk _ _ comp).Exact ∧ Epi aug := by
+      simpa only [HomologicalComplex.shortComplexFunctor', deckToSingle_f_zero,
+        ChainComplex.single₀ObjXSelf, K, aug] using haug
+    have := h₀.2
+    have hz : K.ExactAt 1 :=
+      (quasiIsoAt_iff_exactAt' _ _ (ChainComplex.exactAt_succ_single_obj _ 0)).mp
+        (deckToSingle_quasiIsoAtSucc R 0 hE)
+    have : EnoughProjectives (Rep.{u} R G) :=
+      Rep.equivalenceModuleMonoidAlgebra.enoughProjectives_iff.2
+        ModuleCat.enoughProjectives.{u}
+    obtain ⟨f, hf⟩ := exists_epi_secondHomology_of_partial_resolution
+      (Rep.coinvariantsFunctor R G) K (deckComplex_projective hp R) aug comp h₀.1 hz P
+    let e := singularHomologyIsoConcrete R X 2 ≪≫
+      (HomologicalComplex.homologyMapIso (deckCoinvariantComplexIso hp R) 2).symm
+    exact ⟨e.hom ≫ f, inferInstance⟩
+  all_goals rfl
 
 end Cover
 

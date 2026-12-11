@@ -60,7 +60,7 @@ David R. MacIver, who reviews it and is responsible for it.
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from fractions import Fraction
 from itertools import permutations, product
 import random
@@ -130,11 +130,9 @@ def weak_core(order: R.Order) -> R.Order:
     return R.canonical(R.restrict(order, R.weak_core_mask(beat, order, up, linear=True))).down
 
 
-def edge_presentations(order: R.Order, roots: int = 5) -> list[R.Tietze]:
-    """Tietze-simplified edge-path presentations of the weak core for a few spanning-tree roots
-    (each presents π₁ of the space, which must be connected)."""
+def edge_presentations(core: R.Order, roots: int = 5) -> list[R.Tietze]:
+    """Tietze-simplified edge-path presentations of a connected weak core."""
     import finite_t0_pi1_certificates as pc
-    core = weak_core(order)
     n = len(core)
     picks = [0] + sorted({n - 1, n // 2, n // 3, (2 * n) // 3} - {0})
     out = []
@@ -729,21 +727,20 @@ def analyse_presentation(gens: int, rels: list[Word], f: Facts, label: str,
     consequences(f)
 
 
-def settle(data: dict, seconds: float = 20.0) -> Result:
+def settle(data: dict, seconds: float = 20.0,
+           model_mismatch: Callable[[int], str | None] | None = None) -> Result:
     """Coordinates of the space settled by the rules above, each with its reason.
 
-    π₁ facts come from any presentation of π₁ (recipe or edge path). Asphericity of the space
-    is set True only through the recipe (weak equivalence with its presentation complex P,
-    after Tietze simplification with no dropped relator, when P is shown aspherical by the
-    one-relator or weight-test rule); False through torsion, finite nontrivial π₁, a simply
-    connected non-acyclic space, or a dropped relator (P ≃ P' ∨ S²)."""
+    π₁ facts come from any presentation of π₁ (recipe or edge path). The model also gives
+    asphericity when its presentation complex is homotopy equivalent to the space, or
+    disproves asphericity when the space's homology or Euler characteristic disagrees."""
     order = order_of(data)
     f = Facts()
     rec = recipe_presentation(data)
     known = data.get("established") or {}
     acyclic = known["acyclic"][0] if "acyclic" in known else None
+    core = weak_core(order)
     if acyclic is None:
-        core = weak_core(order)
         acyclic = len(R.integral_homology(core, (1 << len(core)) - 1)) == 1
     if rec is not None:
         g, rels = rec
@@ -765,10 +762,22 @@ def settle(data: dict, seconds: float = 20.0) -> Result:
             f.set(ASPH, False, "Tietze dropped a relator: P ≃ P' ∨ S², and H₂ of the universal "
                                "cover is nonzero")
     if any(f.get(c) is None for c in (AB, FIN, TF, SC)) or rec is None:
-        for i, tz in enumerate(edge_presentations(order, roots=2)):
+        core_height = R.height(core)
+        for i, tz in enumerate(edge_presentations(core, roots=2)):
             label = f"edge-path presentation, root {i} ({tz.gens} generators, {len(tz.rels)} relators)"
             if tz.gens > 8:
                 break    # too large for the searches here
+            if f.get(ASPH) is None and ASPH not in known:
+                is_space = core_height <= 2 and tz.dropped == 0
+                mismatch = model_mismatch(1 - tz.gens + len(tz.rels)) if model_mismatch else None
+                if (is_space or mismatch) and rule_weight_test(tz.gens, tz.rels, f, label):
+                    for c, value, why in R.sc_group_facts(tz.gens, tz.rels, f.get(SC)):
+                        f.set(c, value, f"{label}: {why}")
+                    if is_space:
+                        f.set(ASPH, True, f"{label}: Gersten's weight test on the order complex")
+                    elif mismatch:
+                        f.set(ASPH, False, f"{label}: Gersten's weight test on a 2-dimensional "
+                              f"K(π₁,1); {mismatch}")
             analyse_presentation(tz.gens, tz.rels, f, label, seconds / 2)
             if all(f.get(c) is not None for c in (AB, FIN, TF, SC)):
                 break

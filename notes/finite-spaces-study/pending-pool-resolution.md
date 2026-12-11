@@ -15,10 +15,11 @@ whose full row is available. In that case the journal retains the parent, move a
 used by the transfer. Independently re-evaluated computational improvements go into the
 local reducer table through `adopt`.
 
-At the recorded checkpoint, 524 distinct candidates have complete computed rows. The
-remaining 136 include three for which the replay had yielded no evaluation before its
-time limit. Asphericity is the most frequent missing coordinate. An independently
-checked row can still have proof obligations in Lean.
+At the recorded checkpoint, 659 distinct candidates have complete computed rows. The
+remaining candidate, `22851dff`, is a connected acyclic 93-point space. Its
+two-generator, two-relator presentation has trivial abelianization, and the group
+remains undetermined. An independently checked row can still have proof obligations
+in Lean.
 
 ## Examples resolved in this round
 
@@ -50,12 +51,37 @@ checked row can still have proof obligations in Lean.
   and Lean proves that a finite aspherical model for that group must have Euler
   characteristic one. SAT establishes the fixed-point property on these cores. The
   concrete Tietze and SAT certificates still need Lean replay.
+- The 65-point sample `e2fa22ca` has nonabelian fundamental group of order 203.
+  The 77-point sample `3742e6af` has infinite nonabelian fundamental group, witnessed
+  by a nonzero period in the integral weights of its sixteen-point action. Lean checks
+  both conclusions on the exact sample codes.
+- The 93-point sample `96396463` has infinite nonabelian fundamental group with torsion.
+  An integral period in a 24-point action proves infinitude, while a relator derivation
+  proves that a generator moved by the action has a trivial fortieth power. Lean
+  checks these coordinates, including non-asphericity, on the exact 93-point code.
+- Coset enumeration on the exact recipe presentations of `2a661c50` and `7208ded4`
+  completed with one element. These candidates are connected and acyclic, so the
+  trivial fundamental group gives asphericity by the Hurewicz theorem. The concrete
+  order-one computations still need Lean certificates.
+- Six presentations shared by 34 candidates have two factors meeting on a cyclic
+  subgroup. A shared generator has finite order on both sides. Relator derivations
+  prove its finite power is trivial, and aligned copies of the finite regular actions
+  show the generator is nontrivial in the whole group.
+- The reducer independently re-evaluated and accepted 17 further shorter witnesses.
+  Examples include reductions from 182 to 116 points, 354 to 316 points, and 114 to 91 points.
 
 For a higher-dimensional candidate, an aspherical presentation model for its fundamental group
 can still disprove asphericity by a different Euler characteristic or by nonvanishing homology
 above degree two. Torsion in integral degree two also gives nonzero degree-three homology
 over a prime field. The Lean comparison works over either coefficient ring once the
 aspherical model and fundamental-group identification have been supplied.
+
+The Hopf surjection bounds second group homology even if the two-dimensional presentation
+complex has unknown asphericity. For a presentation with `g` generators and `r` relators,
+its second integral homology is free of rank `r - g + b₁`. Its fundamental group's second
+homology is a quotient of that group. If the tested space has second homology requiring
+more generators, it cannot be aspherical. The bound is particularly effective at rank zero.
+[Davis and Kirk, Lecture Notes in Algebraic Topology, Theorem F.1.4][hopf]
 
 ## Lean coverage at this checkpoint
 
@@ -74,12 +100,17 @@ aspherical model and fundamental-group identification have been supplied.
 | Sequential SAT counter | `FiniteT0ReductionPendingFPPSeqCounter` proves the auxiliary clauses are satisfiable exactly when one image is selected. |
 | Cover contractions | `FiniteT0ReductionQuillen` and `FiniteT0ReductionQuillenCertificates` prove the fibre criterion for lower ideals or upper filters, with a checked 29-to-28-point contraction in `FiniteT0ReductionQuillenExample`. |
 | Triviality from rewriting | `FiniteT0ReductionPendingTrivial` replays normal-closure derivations for six historically pending recipe presentations. |
+| Second group homology | `PartialResolution` and `DeckHomology` prove the epimorphism, and `FiniteT0ReductionAsphericalHomology` applies it to two spaces with the same fundamental group when one is aspherical. The numerical presentation bound additionally uses the cellular chain complex of a presentation. |
+| Weight test | `FiniteT0ReductionWeightCurvature` proves the corner-weight Euler inequality. The reduction of spherical diagrams and the passage from diagrammatic reducibility to asphericity remain to be checked. |
+| Automorphisms | `FiniteT0ReductionPendingAutomorphisms` checks noncommutation, nonrigidity and the fixed-point coordinates for four exact codes. A uniquely determined degree profile certifies positive fixed-point decisions. |
+| Torsion in amalgam presentations | `FiniteT0ReductionPendingAmalgamTorsion` checks a power derivation and a permutation action for each of six presentations. |
 
 The next proof work includes small-cancellation and one-relator asphericity, geometric
 presentation changes, and the links from replay evidence to specific Lean declarations.
 Computationally resolved rows remain distinct from kernel-checked row certificates.
 
 [hatcher]: https://pi.math.cornell.edu/~hatcher/AT/ATchapters.html
+[hopf]: https://people.math.osu.edu/davis.12/davisbook.pdf
 
 ---
 
