@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1772
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1772.ch_hurewicz_onto_cantor
+notes: >-
+  Yes, assuming CH. P. Szewczak, T. Weiss and L. Zdomskyy, Small Hurewicz and Menger sets
+  which have large continuous images, arXiv:2406.12609v2, Theorem 2.1(1), (3), (4), prove
+  this under cov(N) = b = c. Our proof specializes to CH. It enumerates open covers
+  directly and uses Borel–Cantelli on their vertical sections to obtain the Hurewicz
+  property. The first projection maps onto Cantor space, and the construction omits a point
+  of each uncountable closed subset of the Cantor square.
