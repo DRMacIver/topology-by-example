@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5044
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OrbitReuse.op5044
+notes: Use a countable sum of copies of the cofinite natural numbers. The product is bihomogeneous but non-Hausdorff.

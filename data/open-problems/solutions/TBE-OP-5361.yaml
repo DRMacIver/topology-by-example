@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5361
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PolishReuse.op5361
+notes: The rigid nowhere locally compact Polish space maps continuously onto Baire space. Its disconnection precludes contractibility and the fixed-point property.
