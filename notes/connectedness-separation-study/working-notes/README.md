@@ -13,6 +13,9 @@ restoration, leaving a co-countable candidate with infinitely many
 pairwise disjoint separators inside each inherited core. The
 [trace argument](two-core-traces.md) colours the cores simultaneously
 and gives open exhaustions on both sides of a cut missing a colour.
+The [local refinement argument](two-core-local.md) gives disjoint closures
+inside prescribed disjoint clopens after at most one deletion per core.
+It reduces the simultaneous separator conclusion to at most two deletions.
 
 The [attempted two-core construction](two-core-colouring.md) fails for
 every choice of its tests. Its last section gives a disconnecting
