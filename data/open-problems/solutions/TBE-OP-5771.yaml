@@ -1,9 +1,12 @@
 problem_id: TBE-OP-5771
 resolution: disproved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
+contributor: Evgenii Pavlov
+github: ep599
 agent: Codex
 model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.FixedPointWedges.op5771
-notes: Use the noncompact locally compact sine curve chain of TBE-OP-4919. It has the fixed-point property but is not path connected.
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5771.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/372
+notes: >-
+  A contractible chain would be path connected, contradicting the existing projection
+  obstruction in TopologistsSineCurveChain.not_pathPreconnectedSpace.
