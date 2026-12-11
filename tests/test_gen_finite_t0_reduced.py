@@ -40,3 +40,20 @@ def test_full_certificates_current():
     assert len(orders) == 106
     assert all(0 <= word < 2**32 for word in orders)
     assert gen.OUTPUT.read_text() == text
+
+
+def test_circle_components_and_point_components_are_disjoint():
+    assert gen.pieces((1,), circles=True) is None
+    square_with_point = (1, 2, 4, 13, 21)
+    assert gen.pieces(square_with_point) is None
+    assert gen.pieces(square_with_point, circles=True) == [
+        "⟨29, [], 29, circle4Code, [0, 2, 3, 4], circleData⟩",
+        "⟨2, [], 2, pointCode, [1], pointData⟩",
+    ]
+
+
+def test_circle_certificates_current():
+    _, points = gen.generate()
+    assert len(gen.CIRCLE_ROWS) == 47
+    assert gen.CIRCLE_ROWS.keys().isdisjoint(points)
+    assert gen.CIRCLE_OUTPUT.read_text() == gen.generate_circles(len(points))
