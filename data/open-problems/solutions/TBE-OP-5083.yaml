@@ -1,9 +1,14 @@
 problem_id: TBE-OP-5083
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OrbitReuse.op5083
-notes: The Hilbert cube combines strong two-point homogeneity with the fixed-point property.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5083.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove `HomeomorphismGroupsRowMUA3x070NotCountableHomeomorphismGroupAndStrongly2HH2D3268`. The
+  witness is the real projective plane `RealProjectivePlane`. It has the fixed-point property (hence the
+  homeomorphism fixed-point property), is strongly 2-homogeneous via `PGL(3, ℝ)`, and is an infinite compact
+  Hausdorff homogeneous space, hence has an uncountable homeomorphism group. Not checked by a human. Not
+  claimed as new.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5641
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5641.disproved
+notes: 'Choosing one ordinary point `⟨⟨⟨r, 0, Niemytzki.axisPt 0⟩⟩⟩` per corkscrew index `r : ℝ` gives
+  a continuum-sized subset of `KModifiedHewittCorkscrew.Base` all of whose subsets are closed in `Base`.
+  Because `KModifiedHewittCorkscrew.Space` carries a finer topology (`continuous_toBase`), all subsets
+  of this set remain closed in `Space`, obstructing countable compactness. This is. Not checked by a human.
+  Not claimed as new.'

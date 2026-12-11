@@ -1,9 +1,15 @@
 problem_id: TBE-OP-5419
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.PolishReuse.op5419
-notes: Take the product of the plane and the comb. The plane forces dimension above one and the comb obstructs local connectedness.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5419.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove `PolishSpacesRowMUA4x067ConnectedAndNotLocallyConnectedAndNotDimAtMostOneAH98DBEE` (in
+  `FrontierMined`). The witness is `ClosedPointWedge CombSpace (I × I)`, the one-point union of the compact
+  planar comb space with the closed unit square. It is compact metrizable (hence Polish), connected, not
+  locally connected (the comb space is not), has the fixed-point property (wedge of two spaces with the
+  fixed-point property), is finite-dimensional (hence countable-dimensional), and has covering dimension
+  greater than one (it contains `I × I`). Not checked by a human. Not claimed as new.

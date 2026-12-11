@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5243
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5243.proved
+notes: We prove the row using `(LineWithOrigins Bool × (ℕ → ℝ)) × LexicographicSquare`. All three factors
+  are T1, connected, and first countable; `LineWithOrigins Bool × (ℕ → ℝ)` is second countable hence Lindelöf,
+  and multiplying by the compact `LexicographicSquare` preserves Lindelöfness. The first factor is not
+  T2 (hence not Urysohn), the second is not σ-compact, and the third is neither separable nor path connected.
+  Not checked by a human. Not claimed as new.

@@ -1,9 +1,15 @@
 problem_id: TBE-OP-5437
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.HedgehogSweep.op5437
-notes: Use the countable metric hedgehog and the previous solutions of TBE-OP-5579 to 5581. Its fixed-point property and local connectedness preclude local compactness.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5437.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove `PolishSpacesRowMUA3x085ContractibleAndFixedPointPropertyAndNotCompact` (in `FrontierMined`).
+  The witness is `Spaces.CountableMetricHedgehog.Hedgehog`, the countable metric hedgehog in `ℓ¹`. It
+  is Polish, locally connected, non-compact, not locally compact (every ball around the origin contains
+  a discrete sequence on distinct spines), contractible (by radial scaling to the origin) and hence path
+  connected, has the fixed-point property, and has a countable dispersion set (the origin together with
+  all rational points on the spines). Not checked by a human. Not claimed as new.

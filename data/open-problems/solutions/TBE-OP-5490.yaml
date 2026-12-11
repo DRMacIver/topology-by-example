@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5490
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5490.proved
+notes: We prove `FrontierMined.PolishSpacesRowMUA4x139LocallyConnectedAndNotHomogeneousAndCountableDenseH6C4CC2`
+  using `ℤ ⊕ ℝ`. The lexicographic sum order `Sum.Lex ℤ ℝ` induces the disjoint-sum topology, so it is
+  linearly orderable; it is locally connected Polish, not homogeneous (having both isolated and non-isolated
+  points), and countable dense homogeneous. Not checked by a human. Not claimed as new.

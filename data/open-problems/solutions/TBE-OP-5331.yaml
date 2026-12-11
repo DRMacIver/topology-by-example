@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5331
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5331.proved
+notes: We prove the row using `ClosedPointWedge Helly.Space TopologistsSineCurveChain.Space`. Both summands
+  are Hausdorff, connected, first countable, separable, and weakly locally compact; `Helly.Space` is not
+  perfectly normal, while `TopologistsSineCurveChain.Space` is not compact and not locally connected (hence
+  not locally path connected). Not checked by a human. Not claimed as new.

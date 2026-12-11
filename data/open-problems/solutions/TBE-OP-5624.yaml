@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5624
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5624.disproved
+notes: '`HewittStarIndiscreteLoop.proj` maps continuously and surjectively onto `HewittStarIndiscreteLoop.BaseSpace`,
+  which is a `HewittBaseCondensation.Condensed` space and therefore not countably compact (having an infinite
+  closed discrete set with one ordinary point per real-indexed corkscrew copy). Hence `HewittStarIndiscreteLoop`
+  is not countably compact and thus not sequentially compact. This is. Not checked by a human. Not claimed
+  as new.'

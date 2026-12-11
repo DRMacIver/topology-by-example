@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5047
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5047.proved
+notes: 'We prove `HomeomorphismGroupsRowMUA3x034NotFinitelyManyOrbitsAndNotHomeomorphismFixHE148E5`. The
+  witness is `SigmaCofinite.Sp := Σ n : ℕ, CofiniteTopology (IterPow n)`. It has infinitely many orbits,
+  admits a fixed-point-free involution on every summand, and is not Hausdorff (hence not metrizable).
+  Not checked by a human. Not claimed as new.'

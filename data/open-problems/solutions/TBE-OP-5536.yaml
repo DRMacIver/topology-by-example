@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5536
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5536.disproved
+notes: In `Balogh.Space = Balogh.Layers d`, every bottom-layer singleton `{⟨a, 0⟩}` is open because the
+  openness condition only constrains points of positive height. Since `Balogh.Index = Set ℕ` is uncountable,
+  these singletons form an uncountable family of pairwise disjoint nonempty open sets, so `Balogh.Space`
+  is not separable. This is. Not checked by a human. Not claimed as new.

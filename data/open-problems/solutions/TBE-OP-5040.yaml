@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5040
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5040.proved
+notes: 'We prove `HomeomorphismGroupsRowMUA2x027NotFinitelyManyOrbitsAndStronglyLocallyHomogeneous`. The
+  witness is `SigmaCofinite.Sp := Σ n : ℕ, CofiniteTopology (IterPow n)`. It has infinitely many orbits
+  (the pairwise non-equipotent summands) and is strongly locally homogeneous because every bijection within
+  a summand is a homeomorphism. Not checked by a human. Not claimed as new.'

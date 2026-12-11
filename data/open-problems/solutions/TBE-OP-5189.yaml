@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5189
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5189.proved
+notes: We prove the row using `ConnectedEberleinComb.Space`. It is a compact (hence Lindelöf and completely
+  regular), first-countable, non-separable, hereditarily paracompact Hausdorff (hence completely normal)
+  space, and it is path connected via its continuous base and vertical hairs. Not checked by a human.
+  Not claimed as new.

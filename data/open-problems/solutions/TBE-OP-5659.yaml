@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5659
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5659.proved
+notes: 'In `MichaelLine`, every rational translation `x ↦ x + q` (`q : ℚ`) preserves both Euclidean open
+  sets and the set of irrationals, so all rationals lie in one orbit. Every irrational point is clopen
+  (isolated in a Hausdorff space), so swapping any two irrationals while fixing all other points is an
+  autohomeomorphism, placing all irrationals in a second orbit. Since `ℕ → ℕ` is homogeneous (coordinatewise
+  transpositions send `fun _ ↦ 0` to any `f : ℕ → ℕ`), the product `MichaelLine × (ℕ → ℕ)` has at most
+  two homeomorphism orbits. Not checked by a human. Not claimed as new.'

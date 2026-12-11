@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5560
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5560.disproved
+notes: Following the argument of `Collapse.sigmaCompactSpace_of_compactSpace`, if `Collapse A` is σ-compact
+  for a closed σ-compact subset `A` of a pseudometric space `X`, then each closed set `F n = {x | 1 /
+  (n + 1) ≤ infDist x A}` avoids `A`, maps to a closed (hence σ-compact) subset of `Collapse A`, and is
+  therefore σ-compact via the open embedding on `Aᶜ`. Taking the countable union with `A` would make `BernsteinPlane.carrier`
+  σ-compact, contradicting `BernsteinPlane.not_sigmaCompactSpace`. This is. Not checked by a human. Not
+  claimed as new.

@@ -1,9 +1,14 @@
 problem_id: TBE-OP-5474
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.HedgehogSweep.op5474
-notes: Use the countable metric hedgehog and the previous solutions of TBE-OP-5579 to 5581. Its fixed-point property and local connectedness preclude local compactness.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5474.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove `FrontierMined.PolishSpacesRowMUA5x123LocallyConnectedAndContractibleAndNotRigidAndNotEmH59C79F`
+  using `Sweep30F2Witnesses.Triod`, the compact T-shaped subspace of `ℝ × ℝ`. It is Polish, contractible,
+  locally connected, has covering dimension at most one, is not rigid (via vertical reflection), and does
+  not embed in `ℝ` by the intermediate value theorem on its three arms. Not checked by a human. Not claimed
+  as new.

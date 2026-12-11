@@ -1,0 +1,15 @@
+problem_id: TBE-OP-5075
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5075.proved
+notes: 'We prove `HomeomorphismGroupsRowMUA3x062Strongly2HomogeneousAndNotAdmitsTopologicalH64B678`: there
+  exists a disconnected strongly 2-homogeneous `T₀` space admitting no topological group structure. Witness:
+  the Sorgenfrey line `SorgenfreyLine`. It is first-countable, Hausdorff, and not metrizable, so by Birkhoff-Kakutani
+  it admits no topological group structure. The half-open interval `[0, 1)` is a nontrivial proper clopen
+  subset, so it is not connected. Translations `x ↦ x + (b - a)` are homeomorphisms (since addition is
+  continuous), making `SorgenfreyLine` homogeneous; being zero-dimensional and Hausdorff, it is strongly
+  2-homogeneous by clopen swap. Standard construction. Not checked by a human. Not claimed as new.'

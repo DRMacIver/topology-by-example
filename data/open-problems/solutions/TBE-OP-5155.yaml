@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5155
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5155.proved
+notes: We prove the row using `TopologistsSineCurveChain.Space × Prop`. The chain of topologist's sine
+  curves is metrizable (hence normal), connected, not path connected, not compact (hence not sequentially
+  compact), and locally compact; multiplying by the Sierpiński space `Prop` preserves connectedness, normality,
+  non-path-connectedness, non-sequential compactness, and weak local compactness while destroying regularity.
+  Not checked by a human. Not claimed as new.

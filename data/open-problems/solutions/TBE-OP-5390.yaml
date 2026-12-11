@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5390
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5390.proved
+notes: We prove `PolishSpacesRowMUA3x037NotHasCountableDispersionSetAndCountableDenseHomogH0E7278` (in
+  `FrontierMined`). The witness is `IrrationalCoordinatePlane`, the plane with `ℚ × ℚ` removed. It is
+  Polish, has covering dimension at most one (union of two zero-dimensional subspaces), has no countable
+  dispersion set, and is countable dense homogeneous (proved by a two-color back-and-forth homeomorphism
+  of `ℝ²` preserving `ℚ × ℚ`). Not checked by a human. Not claimed as new.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5208
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5208.proved
+notes: We prove the row using `(LeftRay × Prop) × IndiscreteBool`. The left ray topology on `ω₁` is normal,
+  connected, separable, not Lindelöf, and weakly locally compact, and has `⊥ ⤳ Order.succ ⊥` with `⊥ ∉
+  closure {Order.succ ⊥}`; multiplying by the Sierpiński space `Prop` destroys complete normality while
+  preserving normality and the other properties, and multiplying by `IndiscreteBool` destroys T₀ while
+  preserving the remaining properties. Not checked by a human. Not claimed as new.

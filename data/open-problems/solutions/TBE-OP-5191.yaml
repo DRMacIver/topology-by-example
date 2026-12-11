@@ -1,9 +1,14 @@
 problem_id: TBE-OP-5191
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OtherReuse.op5191
-notes: Apply the modified Helly space results, including the local path connectedness proof in Sweep29CHelly.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5191.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove the row using `Helly.Space ⊕ CompactUncountableStar`. Both summands are regular, locally
+  arc connected (hence locally path connected), and sequentially compact (`Helly.Space` is compact first
+  countable; `CompactUncountableStar` is Eberlein compact, hence Fréchet–Urysohn, hence sequentially compact);
+  `Helly.Space` is not completely normal and `CompactUncountableStar` is not first countable. Not checked
+  by a human. Not claimed as new.

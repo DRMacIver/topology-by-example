@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5596
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5596.disproved
+notes: '`SolomonVariant.Space` embeds as a closed subspace of `SolomonVariantDouble.Space` via `DoubleGraph.isClosedEmbedding_lower`.
+  Since `SolomonVariant.Space` is not countably compact (TBE-OP-5753), neither is `SolomonVariantDouble.Space`.
+  This is. Not checked by a human. Not claimed as new.'

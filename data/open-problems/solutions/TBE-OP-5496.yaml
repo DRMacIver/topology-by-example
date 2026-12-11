@@ -1,9 +1,14 @@
 problem_id: TBE-OP-5496
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.SumSweep.op5496
-notes: The sum of Cantor space and complete Erdős space separates the two local compactness behaviours.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5496.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove `FrontierMined.PolishSpacesRowMUA4x145TotallySeparatedAndNotHasIsolatedPointAndNotHomogeH471DCD`
+  using `(ℕ → Bool) ⊕ CompleteErdos`. Both summands are totally separated Polish spaces with no isolated
+  points; `ℕ → Bool` is zero-dimensional while `CompleteErdos` is not, breaking homogeneity, and `CompleteErdos`
+  does not embed in `ℝ`, so the second-countable sum is not linearly orderable. Not checked by a human.
+  Not claimed as new.

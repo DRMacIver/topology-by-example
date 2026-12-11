@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5143
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5143.proved
+notes: 'The statement asks for a countable non-compact $T_0$ $C$-space that is not a $B$-space. The answer
+  is yes: the rationals with the upper topology `Topology.WithUpper ℚ` are countable and $T_0$, form a
+  $C$-space (every `x` in an open set lies in `Ioi y ⊆ Ici y` for some smaller `y` in the set), are not
+  a $B$-space (no principal upper set `Ici y` is open), and are not compact (the open rays `Ioi q` have
+  no finite subcover). Not checked by a human. Not claimed as new.'

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5470
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5470.proved
+notes: We prove `FrontierMined.PolishSpacesRowMUA5x119NotLocallyConnectedAndNotTotallyDisconnectedAndNotH9EBDC3`
+  using `ℝ ⊕ (ℕ → Bool)`. Both summands are `σ`-compact Polish and embed in `ℝ`; `ℝ` is neither compact
+  nor totally disconnected, and the Cantor set `ℕ → Bool` is not locally connected. Not checked by a human.
+  Not claimed as new.

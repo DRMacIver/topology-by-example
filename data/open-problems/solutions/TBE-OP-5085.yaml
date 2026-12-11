@@ -1,9 +1,14 @@
 problem_id: TBE-OP-5085
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OrbitReuse.op5085
-notes: Take the real line times the cofinite natural numbers. A homeomorphism fixing a horizontal section preserves the vertical fibres.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5085.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove `HomeomorphismGroupsRowMUA3x072BihomogeneousAndNotStronglyLocallyHomogeneoHF8B5A3`. The
+  witness is `ℝ × CofiniteTopology ℕ` (`RealCofinite.Sp`). It is bihomogeneous, not Hausdorff (hence admits
+  no topological group structure), and not strongly locally homogeneous (any homeomorphism supported outside
+  `ℝ × {0}` fixes `(0, 0)` and hence preserves the fiber `{0} × ℕ`). Not checked by a human. Not claimed
+  as new.

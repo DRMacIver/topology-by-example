@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5175
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5175.proved
+notes: We prove the row using `RightOrderOmegaOneTail (CofiniteTopology ℝ)`. The cofinite real line is
+  compact, separable, and not first countable. Attaching a right-order `ω₁` tail yields an ultraconnected
+  (hence normal and connected), separable, weakly locally compact space that is neither Lindelöf nor first
+  countable. Not checked by a human. Not claimed as new.

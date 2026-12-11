@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5543
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5543.disproved
+notes: '`BridgeProfiles.BingH` is `BiconnectedBridgeTree BingExampleH.Space`. Since `BingExampleH.point`
+  injects `ℝ` into `BingExampleH.Space`, the seed is uncountable, so the strict descendant subtrees of
+  distinct base points form uncountably many pairwise disjoint nonempty open sets. This is. Not checked
+  by a human. Not claimed as new.'

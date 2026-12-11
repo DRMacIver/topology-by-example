@@ -1,9 +1,14 @@
 problem_id: TBE-OP-5149
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OtherReuse.op5149
-notes: Use the Scott topology of the right-order rational interval and its failure to have a compact open basis.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5149.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: 'The statement asks for a countable Baire $T_0$ $C$-space that is not a $B$-space. The answer is
+  yes: take the closed extension `ClosedExtension (Topology.WithUpper ℚ)`, which adjoins a top point lying
+  in every nonempty open set. By the library''s closed-extension transfer theorems it is Baire, countable,
+  $T_0$, and a $C$-space, while remaining not a $B$-space. A short argument from the library''s closed-extension
+  transfers. Not checked by a human. Not claimed as new.'

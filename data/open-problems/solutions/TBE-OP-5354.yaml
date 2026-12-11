@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5354
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5354.proved
+notes: We prove the row using `ClosedPointWedge (ClosedPointWedge LexicographicSquare TopologistsSineCurveChain.Space)
+  Prop`. All three summands are `T₀`, connected, first countable, and weakly locally compact; `LexicographicSquare`
+  fails CCC (hence is not separable), `TopologistsSineCurveChain.Space` is not compact, not locally connected,
+  and not path connected, and the Sierpiński space `Prop` is not `T₁`. Not checked by a human. Not claimed
+  as new.

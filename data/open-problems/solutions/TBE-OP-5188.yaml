@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5188
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5188.proved
+notes: We prove the row using `ConnectedEberleinComb.Space`. It is a compact (hence Lindelöf and regular),
+  first-countable, hereditarily paracompact Hausdorff (hence completely normal) space. It is path connected
+  via its continuous horizontal base `[0, 1]` and vertical hairs `{t} × [0, 1]`, and it is not perfectly
+  normal because a compact perfectly normal space is hereditarily Lindelöf and hence satisfies the countable
+  chain condition. Not checked by a human. Not claimed as new.

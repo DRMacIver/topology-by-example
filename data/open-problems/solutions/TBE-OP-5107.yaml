@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5107
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5107.proved
+notes: 'We prove `HomeomorphismGroupsRowMUA3x094NotFinitelyManyOrbitsAndT1AndNotT2`. The witness is `SigmaCofinite.Sp
+  := Σ n : ℕ, CofiniteTopology (IterPow n)`, which is `T₁`, not Hausdorff (its `0`-th summand is `CofiniteTopology
+  ℕ`), and has infinitely many homeomorphism orbits. Not checked by a human. Not claimed as new.'

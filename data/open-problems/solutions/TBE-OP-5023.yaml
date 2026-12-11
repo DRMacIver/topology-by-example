@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5023
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5023.proved
+notes: 'We prove `HomeomorphismGroupsRowMUA2x010NotFinitelyManyOrbitsAndOpenOrbits`. The witness is `SigmaCofinite.Sp
+  := Σ n : ℕ, CofiniteTopology (IterPow n)`. By Cantor''s theorem the connected summands have pairwise
+  distinct cardinalities, so every autohomeomorphism preserves each summand. Hence the orbits are the
+  summands, which are infinitely many and open. Not checked by a human. Not claimed as new.'

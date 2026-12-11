@@ -1,9 +1,13 @@
 problem_id: TBE-OP-5028
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OrbitReuse.op5028
-notes: Apply the strong local homogeneity of the open long ray from TBE-OP-5689.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5028.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove `HomeomorphismGroupsRowMUA3x015StronglyLocallyHomogeneousAndT2AndNotMetrizable`. The witness
+  is the continuum power of the real line `RealsContinuumPower := unitInterval → ℝ`. It is Hausdorff,
+  fails to be first-countable and hence is not metrizable, and is strongly locally homogeneous by `RealPowerStrongLocalHomogeneity.stronglyLocallyHomogeneousSpace_pi_real`.
+  Not checked by a human. Not claimed as new.

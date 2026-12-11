@@ -1,0 +1,15 @@
+problem_id: TBE-OP-5176
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5176.proved
+notes: '`TBE-OP-5176` asks for a regular, non-normal, connected, first countable, weakly locally compact
+  space. We prove the row using `Sweep30E1.PruferHalf`, the Prüfer half-plane manifold obtained by blowing
+  up each boundary point `(a, 0)` of the upper half-plane into a line of slopes (a classical example;
+  not claimed as new). It is covered by open embeddings of `ℝ × [0, ∞)` (hence first countable and weakly
+  locally compact), Hausdorff (hence regular), connected, and separable, while containing `{bdy a 0 |
+  a : ℝ}` as a closed discrete subset of cardinality `𝔠`, so it is not normal by Jones''s lemma. Not checked
+  by a human. Not claimed as new.'

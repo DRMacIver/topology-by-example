@@ -1,9 +1,13 @@
 problem_id: TBE-OP-5686
 resolution: disproved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.TailSweep.op5686
-notes: The base of the ordinal tail extension is open and dense, so separability is equivalent to separability of the base.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5686.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: '`OmegaOneTailLongCircle` is `RightOrderOmegaOneTail (OnePoint OpenLongRay)`. Both `RightOrderOmegaOneTail.inl`
+  and `OnePoint.coe` are open embeddings, so separability of `OmegaOneTailLongCircle` would imply separability
+  of `OpenLongRay`. However, any countable subset of `OpenLongRay` is bounded above in `LongRay`, leaving
+  a nonempty open ray `Ioi b` disjoint from it. This is. Not checked by a human. Not claimed as new.'

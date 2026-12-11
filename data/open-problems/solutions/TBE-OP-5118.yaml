@@ -1,9 +1,13 @@
 problem_id: TBE-OP-5118
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OrbitReuse.op5118
-notes: The Hilbert cube combines strong two-point homogeneity with the fixed-point property.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5118.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove `HomeomorphismGroupsRowMUA3x105NotAbelianHomeomorphismGroupAndStrongly2HomHE677D2`. The
+  witness is the real projective plane `RealProjectivePlane`, which has the homeomorphism fixed-point
+  property, is strongly 2-homogeneous, and has a non-abelian homeomorphism group. Not checked by a human.
+  Not claimed as new.

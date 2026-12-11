@@ -1,9 +1,16 @@
 problem_id: TBE-OP-5412
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.PolishReuse.op5412
-notes: Use the rigid compact comb attachment with the dimension and dispersion bounds from Sweep29CComb.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5412.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove `PolishSpacesRowMUA3x060NotLocallyConnectedAndRigidAndWeaklyInfiniteDimensional` (in `FrontierMined`).
+  The witness is `Spaces.RigidNowhereLocallyCompactPolish.Space`, the punctured product of Baire space
+  with the rigid dendrite. It is Polish, rigid, nowhere locally compact (hence not locally compact), disconnected
+  (hence neither contractible nor having the fixed-point property), not locally connected (each connected
+  component lies inside a vertical fiber with empty interior), and weakly infinite-dimensional (it embeds
+  in `(ℕ → ℕ) × RigidDendrite`, which is countable-dimensional). Not checked by a human. Not claimed as
+  new.

@@ -1,9 +1,15 @@
 problem_id: TBE-OP-5026
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OrbitReuse.op5026
-notes: Use a countable sum of copies of the cofinite natural numbers. The product is bihomogeneous but non-Hausdorff.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5026.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove `HomeomorphismGroupsRowMUA3x013BihomogeneousAndNotStrongly2HomogeneousAndNH07069E`. The
+  witness is the disjoint sum `CofiniteTopology ℕ ⊕ CofiniteTopology ℕ`. Each summand is strongly 2-homogeneous,
+  hence bihomogeneous, so the self-sum is bihomogeneous. Because each summand is connected and nontrivial,
+  no homeomorphism maps two points in the same summand to points in different summands, so strong 2-homogeneity
+  fails. The space is not Hausdorff, hence admits no topological group structure. Not checked by a human.
+  Not claimed as new.

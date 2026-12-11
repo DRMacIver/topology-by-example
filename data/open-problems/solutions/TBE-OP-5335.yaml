@@ -1,9 +1,13 @@
 problem_id: TBE-OP-5335
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OtherReuse.op5335
-notes: Take the product of the Alexandroff duplicate of Cantor space with the two-limit lattice.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5335.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove the row using `ArensSquare ⊕ AlexandroffDuplicateCantor.Space`. Both summands are first
+  countable, σ-compact (`ArensSquare` is countable; `AlexandroffDuplicateCantor.Space` is compact), and
+  totally disconnected; `ArensSquare` is not Urysohn (`T₂.₅`) and `AlexandroffDuplicateCantor.Space` fails
+  CCC hence is not separable. Not checked by a human. Not claimed as new.

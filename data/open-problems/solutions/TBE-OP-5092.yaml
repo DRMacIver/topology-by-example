@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5092
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5092.proved
+notes: We prove `HomeomorphismGroupsRowMUA4x079BihomogeneousAndNotAdmitsTopologicalGroupStH92BAF0`. The
+  witness is `RealProjectivePlane × ℕ` (with `ℕ` discrete). It is metrizable, non-compact, and bihomogeneous.
+  It admits no topological group structure because the connected component of the identity would be a
+  topological group homeomorphic to `RealProjectivePlane`, contradicting that `RealProjectivePlane` admits
+  no topological group structure. Not checked by a human. Not claimed as new.

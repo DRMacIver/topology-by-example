@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5284
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5284.proved
+notes: We prove the row using `ClosedPointWedge (ClosedPointWedge LongRay PseudoArcConstruction.Space)
+  Prop`. All three summands are `T₀`, connected, first countable, and weakly locally compact; `LongRay`
+  is neither Lindelöf nor separable, `PseudoArcConstruction.Space` is neither locally connected nor path
+  connected, and the Sierpiński space `Prop` is not `T₁`. Not checked by a human. Not claimed as new.
