@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5724
+resolution: disproved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5724.disproved
+notes: >-
+  Compact-open inversion would reverse pointwise specialization to the identity.
+  Translation by one in the upper real-line factor specializes pointwise to the identity,
+  and the reverse specialization fails.
