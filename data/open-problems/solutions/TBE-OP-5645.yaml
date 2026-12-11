@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5645
+resolution: disproved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5645.disproved
+notes: >-
+  A net of increasing piecewise-linear homeomorphisms converges to the identity.
+  Each inverse sends a point of a fixed convergent sequence into the deleted sequence,
+  showing that compact-open inversion is discontinuous at the identity.
