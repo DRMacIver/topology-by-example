@@ -2416,3 +2416,11 @@
     homeomorphism-group and dimension properties of the compact-connected-cw-complexes study have
     no pi-Base cross-id recorded here, so a full column-by-column comparison against pi-Base is not
     defined for this slice.
+- slice: weak-separation
+  source: pi-base
+  kind: columns
+  subject: weak-separation
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: The KC square property and coherence have no pi-Base cross-id recorded
+    here, so the full fifteen-property projection cannot be compared with pi-Base.
