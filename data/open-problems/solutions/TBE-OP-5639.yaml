@@ -1,10 +1,11 @@
 problem_id: TBE-OP-5639
 resolution: proved
-date: "2026-12-11"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5639.proved
-pr_url: https://github.com/DRMacIver/topology-by-example/pull/365
-notes: "Finite dimensionality follows from the covering-dimension bound one in the same solution module."
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.FixedPointWedges.op5639
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: >-
+  Wiman deduced finite dimensionality from the dimension bound in #358. Pavlov supplied the same consequence of an independent dimension proof in #365.
