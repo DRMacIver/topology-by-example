@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5584
+resolution: proved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5584.proved
+notes: >-
+  Homeomorphisms permute coordinate hyperplanes. Their compact complements make the
+  preimage of each hyperplane locally constant in the compact-open topology. This
+  criterion gives continuity of composition and inversion.
