@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5382
+resolution: proved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PseudoArcExtension.polish_witness
+notes: >-
+  The pseudo-arc is totally path disconnected and bihomogeneous. Countable
+  dense homogeneity would imply local connectedness. Since intersecting
+  subcontinua are nested, local connectedness would force the pseudo-arc
+  to be a singleton.

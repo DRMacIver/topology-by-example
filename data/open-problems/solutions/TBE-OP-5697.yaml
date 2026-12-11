@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5697
+resolution: proved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PseudoArcExtension.pseudoArc_bihomogeneous
+notes: >-
+  For two distinct points in one composant, take the smallest subcontinuum
+  containing them. They lie in different composants there. Interchange them
+  inside this subcontinuum and extend the homeomorphism to the pseudo-arc
+  by matching successively finer chains with prescribed traces.

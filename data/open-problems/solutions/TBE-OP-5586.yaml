@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5586
+resolution: proved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PseudoArcExtension.countablePower_bihomogeneous
+notes: >-
+  Choose a pseudo-arc homeomorphism interchanging the two entries in each
+  coordinate. Their product interchanges the given pair of sequences.
