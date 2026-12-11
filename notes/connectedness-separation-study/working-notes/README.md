@@ -16,6 +16,9 @@ and gives open exhaustions on both sides of a cut missing a colour.
 The [local refinement argument](two-core-local.md) gives disjoint closures
 inside prescribed disjoint clopens after at most one deletion per core.
 It reduces the simultaneous separator conclusion to at most two deletions.
+The [opposite-core argument](two-core-crosses.md) gives either disjoint
+refinements across the two complements or a closed candidate covered
+by two totally disconnected sets whose clopen pieces always meet.
 
 The [attempted two-core construction](two-core-colouring.md) fails for
 every choice of its tests. Its last section gives a disconnecting
