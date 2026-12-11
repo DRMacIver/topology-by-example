@@ -9,7 +9,8 @@ public import TopologyByExample.Slices.FiniteT0.Audit
 public import TopologyByExample.Wip.FiniteT0FullCode
 public import TopologyByExample.Wip.FiniteT0FullUpperBoundEasy
 public import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionRules
-public import TopologyByExample.Wip.FiniteT0FullHurewiczStatement
+public import TopologyByExample.Wip.FiniteT0FullFixedPointSimplyConnected
+public import TopologyByExample.Wip.HurewiczAcyclicProof
 
 /-!
 # The exclusion rules of the 32-coordinate upper bound, as clauses on rows
@@ -19,16 +20,18 @@ An exclusion rule over the finite T₀ properties is read as a clause over the 3
 realised by a finite T₀ space satisfies the clause of a sound rule
 (`ExclusionRule.satisfies_clause32`).
 
-`provedRules32` collects the unconditional rules: those of the finite T₀ audit
-(`provedRules`, `projectedClauseRules`), the easy homotopy rules (`FullUpperBoundEasy.easyRules`)
-and the rules from Hatcher's Proposition 2.45 (`asphericalTorsionRules`). The Hurewicz rule
-(`hurewiczRule`) is kept apart: it holds given `FiniteHurewiczAcyclic`. `ruleExport` serializes
-both groups for `tools/gen_finite_t0_upper_bound_full.py`.
+`provedRules32` collects the rules of the upper bound, all unconditional: those of the finite
+T₀ audit (`provedRules`, `projectedClauseRules`), the easy homotopy rules
+(`FullUpperBoundEasy.easyRules`), the rules from Hatcher's Proposition 2.45
+(`asphericalTorsionRules`), the rule that a finite T₀ space of dimension at most one with the
+fixed-point property is simply connected (`dimAtMostOneFixedPointSimplyConnected`), and the
+Hurewicz rule (`hurewiczRule`), whose input is discharged by `finiteHurewiczAcyclic`.
+`ruleExport` serializes them for `tools/gen_finite_t0_upper_bound_full.py`.
 
 ## Main results
 
 * `ExclusionRule.satisfies_clause32`
-* `provedClauses_sound`, `hurewiczClause_sound`
+* `provedClauses_sound`
 * `coveredBy_sound`: a clause containing a sound clause is satisfied by every realised row.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
@@ -84,25 +87,18 @@ theorem ExclusionRule.satisfies_clause32 {input : Prop} (R : ExclusionRule.{0} i
 /-- The unconditional rules of the 32-coordinate upper bound. -/
 def provedRules32 : List (ExclusionRule.{0} True) :=
   provedRules.{0} ++ projectedClauseRules ++ FullUpperBoundEasy.easyRules.{0} ++
-    asphericalTorsionRules.{0}
+    asphericalTorsionRules.{0} ++
+    [dimAtMostOneFixedPointSimplyConnected.{0}, hurewiczRule.{0}.discharge finiteHurewiczAcyclic]
 
 /-- The clauses of the unconditional rules. -/
 def provedClauses : List (List (Slices.Sparse.Literal 32)) :=
   provedRules32.map ExclusionRule.clause32
-
-/-- The clause of the Hurewicz rule: acyclic and simply connected imply aspherical. -/
-def hurewiczClause : List (Slices.Sparse.Literal 32) :=
-  hurewiczRule.{0}.clause32
 
 theorem provedClauses_sound : ∀ c ∈ provedClauses, ∀ r ∈ realisedRows,
     Slices.Sparse.Satisfies c r := by
   intro c hc r hr
   obtain ⟨R, -, rfl⟩ := List.mem_map.mp hc
   exact R.satisfies_clause32 trivial hr
-
-theorem hurewiczClause_sound (h : FiniteHurewiczAcyclic.{0}) : ∀ r ∈ realisedRows,
-    Slices.Sparse.Satisfies hurewiczClause r :=
-  fun _ hr ↦ hurewiczRule.satisfies_clause32 h hr
 
 /-- `cl` contains one of the clauses of `L`, checked by evaluation. -/
 def coveredBy (L : List (List (Slices.Sparse.Literal 32)))
@@ -121,13 +117,10 @@ theorem coveredBy_sound {L : List (List (Slices.Sparse.Literal 32))}
   exact ⟨l, of_decide_eq_true (List.all_eq_true.mp hsub l hl), hlr⟩
 
 assert_standard_axioms provedClauses_sound
-assert_standard_axioms hurewiczClause_sound
 
-/-- The rules of the 32-coordinate upper bound, serialized like `auditExport`: the unconditional
-rules, and the Hurewicz rule with its input. -/
+/-- The rules of the 32-coordinate upper bound, serialized like `auditExport`. -/
 def ruleExport : Lean.Json :=
   Lean.Json.mkObj [("format", Lean.toJson ("finite-t0-lean-clauses-v1" : String)),
-    ("groups", Lean.toJson [exportGroup [] provedRules32,
-      exportGroup ["FiniteHurewiczAcyclic"] [hurewiczRule.{0}]])]
+    ("groups", Lean.toJson [exportGroup [] provedRules32])]
 
 end TopologyByExample.FinitePoset

@@ -140,9 +140,16 @@ rules of `lean-exclusions-symmetry.json`); there are 2,320 of them, and the enum
 | + wedges of two factors on perfect and circle blocks (1,656 terms) | 939 | 1,381 |
 | + decorations (`finite_poset_decorate.py`, three passes, 912 witnesses) | 1,851 | 469 |
 | + the six acyclic rows with π₁ Higman's group ([unsettled-acyclic-rows.md](unsettled-acyclic-rows.md)) | 1,857 | 463 |
+| C1 proved (below): 60 unwitnessed rows excluded, 2,260 candidate rows | 1,857 | 403 |
 
 So the unwitnessed rows fall from 2,092 to 463, and the witnessed rows rise from 228 to 1,857. Ten minimal
-unresolved combinations of width at most 3 remain (eleven before the decorations).
+unresolved combinations of width at most 3 remained (eleven before the decorations). Conjecture C1, now
+proved, excludes 60 of the 463 unwitnessed rows and no witnessed row, so 2,260 candidate rows remain, 403 of
+them unwitnessed, with six minimal unresolved combinations of width at most 3 (the four of the form
+dim ≤ 1 ∧ fixed-point property ∧ ¬simply connected, or with nonabelian or infinite π₁ or nontrivial H₁,
+are gone). Every rule of the theory is now proved in Lean, and the 2,260 rows are a proved upper bound
+(`ncard_realisedRows_le` in `Wip/FiniteT0FullUpperBoundFinal.lean`; see the
+[ledger](full32-ledger.md)).
 
 The `dual` operator (the opposite order) is cheap and productive: it has the same order complex, hence
 the same homotopy type, but different order-sensitive coordinates (normality, semiregularity, extremal
@@ -154,7 +161,8 @@ with at most seven points and on 321 stored witness/dual pairs). One pass over e
 Every witness is consistent with the theory. The minimal gaps over 32 coordinates (gap diagnosis with
 `--properties full`) number 1,861 at the end (against 1,742 before the term search, and 2,613 midway): as short gaps are witnessed they split into more, longer ones. Of them 1,791 are classified `decorate` (a witness of the same core-invariant profile exists, so a decoration should close it) and 70 `new-core`; by width, 11 have three literals, 176 four, 461 five, 719 six, 324 seven, 169 eight and 1 nine. After the decorations (and the six rows with π₁ Higman's group) there are 206 minimal gaps: 163
 `decorate` and 43 `new-core`; by width, 10 have three literals, 41 four, 116 five, 17 six, 4 seven, 10
-eight, 5 nine and 3 ten.
+eight, 5 nine and 3 ten. With C1 proved there are 199: 163 `decorate` and 36 `new-core`; by width, 6 have
+three literals, 38 four, 116 five, 17 six, 4 seven, 10 eight, 5 nine and 3 ten.
 
 `tools/finite_poset_gap_diagnosis.py` takes `--properties full`. The nine coordinates are classified as
 core-invariant (beat-point removal is a strong deformation retraction preserving path components, and
@@ -307,7 +315,7 @@ rows excluded, the leading candidates are:
 | ¬homeomorphism-FPP ∧ H-space ∧ ¬aspherical ∧ nonabelian π₁ | 104 | empirical, decoration |
 | aspherical ∧ ¬torsion-free homology ∧ trivial H₁ | 78 | refuted only by a Kan–Thurston space with the homology of M(Z/2,2); no finite model built |
 | aspherical ∧ nonabelian (or infinite) π₁ ∧ trivial H₁ ∧ χ = 0 | 72 | refuted only by Kan–Thurston types |
-| dim ≤ 1 ∧ fixed-point property ∧ ¬simply connected (also with nonabelian or infinite π₁, or nontrivial H₁) | 60 each in the earlier pass | conjecture C1 below |
+| dim ≤ 1 ∧ fixed-point property ∧ ¬simply connected (also with nonabelian or infinite π₁, or nontrivial H₁) | 60 each in the earlier pass | C1 below, now proved |
 | aspherical ∧ rationally acyclic ∧ ¬acyclic (and variants) | 12 | refuted only by a Kan–Thurston type with the homology of RP² |
 | ¬aspherical ∧ torsion-free π₁ ∧ acyclic | 6 | refuted later by finite models with π₁ Higman's group ([unsettled-acyclic-rows.md](unsettled-acyclic-rows.md)) |
 
@@ -320,9 +328,11 @@ literature-only Kan–Thurston blocks), and 2 have no catalogue type (the acycli
 above, since witnessed by models with π₁ Higman's group). Apart from the facts in the provenance table, none is in the Lean export; every other clause is
 a conjecture or a missing witness.
 
-**Conjecture C1 (empirical).** A finite T₀ space of dimension at most one with the fixed-point property is
-simply connected (equivalently, for a graph-like poset, a tree). We have not looked for a proof or a
-reference; the known fact that finite trees have the fixed-point property is the converse direction.
+**C1 (proved).** A finite T₀ space of dimension at most one with the fixed-point property is
+simply connected (equivalently, for a graph-like poset, a tree). First observed empirically here, it is now
+proved in Lean (`dimAtMostOneFixedPointSimplyConnected` in
+`Wip/FiniteT0FullFixedPointSimplyConnected.lean`). The known fact that finite trees have the fixed-point
+property is the converse direction.
 
 **Conjecture C2 (empirical).** A wedge at maximal points of spaces with the fixed-point property has the
 fixed-point property; every such wedge we evaluated did.
@@ -333,12 +343,12 @@ points and send each component into another); this is a short argument, not a ne
 ## Remaining gap classes and the term-search plan
 
 After the decoration passes and the six rows of [unsettled-acyclic-rows.md](unsettled-acyclic-rows.md),
-the 463 unwitnessed rows split as follows (`full32_classes.py`; before the decorations the classes held
-1,145, 148, 46, 30 and 12 rows).
+and with C1 proved, the 403 unwitnessed rows split as follows (`full32_classes.py`; before the decorations
+the classes held 1,145, 148, 46, 30 and 12 rows, and before C1 the decoration class held 233).
 
 | Class | Rows | What would close it | Plan |
 |---|---:|---|---|
-| Decoration: a witness with the same homotopy and fixed-point projection exists | 233 | changing semiregularity, rigidity, the automorphism group, dimension ≤ 1 or the homeomorphism fixed-point property while keeping the core | `finite_poset_decorate.py` (section above) closed 912 of 1,145. What remains needs fixed-point-free homeomorphisms of connected models (118), FPP spaces of dimension at most one that are not simply connected (60, conjecturally impossible), or symmetric component models (55). |
+| Decoration: a witness with the same homotopy and fixed-point projection exists | 173 | changing semiregularity, rigidity, the automorphism group, dimension ≤ 1 or the homeomorphism fixed-point property while keeping the core | `finite_poset_decorate.py` (section above) closed 912 of 1,145. What remains needs fixed-point-free homeomorphisms of connected models (118) or symmetric component models (55). The 60 FPP rows of dimension at most one that are not simply connected are excluded by C1. |
 | Aspherical with nonabelian π₁ and perfect, torsion or rationally acyclic homology | 148 | finite aspherical complexes with prescribed homology (Kan–Thurston, Baumslag–Dyer–Heller) | the theory cannot exclude them and the literature says they exist; finite models are large. A Higman-type acyclic aspherical model (97 points, asphericity unchecked) is in hand; models with torsion homology need further groups. Low yield per effort. |
 | Perfect nontrivial π₁ combinations | 40 | wedges and unions of P(2I), Higman with S¹, S², S³, M(Z/2,2) | the dedicated wedge search over these blocks (`--blocks/--factors`) cut this class from 118; the rest are mostly disconnected (unions with a perfect component) and need unions of the new witnesses. |
 | Fixed-point models of non-rationally-acyclic types with trivial H₁ or abelian π₁ | 30 | FPP models of S³-like or P(2I)-like spaces | need FPP versions of the perfect blocks (cone-free models with no fixed-point-free self-map), unknown. |
@@ -399,6 +409,14 @@ uv run tools/finite_poset_frontier.py $W/deco-collected-final.json \
 uv run tools/finite_poset_gap_diagnosis.py --properties full --frontier $W/deco-frontier-final.json \
   --catalogue $W/search-9.json --known $W/deco-collected-final.json --format json \
   -o $W/deco-gap-diagnosis-final.json
+# With C1 and the unconditional Hurewicz rule (parcel M1). M1-rule-export.json is `ruleExport` of
+# Wip/FiniteT0FullUpperBoundRules.lean; M1-lean-rules.json joins its group to lean-exclusions-symmetry.json.
+uv run tools/finite_poset_frontier.py $W/deco-collected-final.json \
+  --lean-rules $W/M1-lean-rules.json --frontier-width 3 -o $W/M1-frontier.json
+uv run tools/finite_poset_gap_diagnosis.py --properties full --frontier $W/M1-frontier.json \
+  --catalogue $W/search-9.json --known $W/deco-collected-final.json --format json \
+  -o $W/M1-gap-diagnosis.json
+uv run tools/gen_finite_t0_upper_bound_full.py --final --frontier $W/M1-frontier.json [--check]
 ```
 
 The term-search pool sizes and times: 945 terms in about 2 minutes, 1,161 in 3 minutes, 1,672 (two FPP

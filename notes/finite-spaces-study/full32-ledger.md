@@ -7,6 +7,25 @@ exactly N rows are realised. For the setting see
 [the extension note](full-property-extension.md). Numbers are as of 10 December 2026. The
 witnessed-row counts move while the decoration search runs: the scripts recompute them.
 
+**Status, 11 December 2026: every rule is proved, and the target is 2,260 rows.** Hatcher's
+Prop. 2.45 and its corollaries (`asphericalTorsionRules`), the Hurewicz-type rule
+(`TopologyByExample.hurewiczAcyclic`, `finiteHurewiczAcyclic` and
+`FinitePoset.hurewiczRule_sound`, in `Wip/HurewiczAcyclicProof.lean`) and conjecture C1, that a
+finite T₀ space of dimension at most one with the fixed-point property is simply connected
+(`FinitePoset.dimAtMostOneFixedPointSimplyConnected`, in
+`Wip/FiniteT0FullFixedPointSimplyConnected.lean`), are proved in Lean. C1 was not in the theory
+below: it excludes 60 of the 2,320 rows, all of them connected and unwitnessed (they are the 60
+"FPP, dim ≤ 1, not simply connected" decoration rows), and no witnessed row. All the rules of the
+upper bound are now unconditional (`provedRules32` in `Wip/FiniteT0FullUpperBoundRules.lean`,
+113 rules), and 83 clauses each containing the clause of one of them cut out exactly the 2,260
+remaining rows. So `FullUpperBound.ncard_realisedRows_le : realisedRows.ncard ≤ 2260`
+(`Wip/FiniteT0FullUpperBoundFinal.lean`) holds with no hypothesis, checked by `decide +kernel`; it
+replaces the earlier bounds 2,320 (given Hurewicz) and 2,344 (unconditional). Of the 2,260 rows
+1,857 are witnessed and 403 are not; the frontier has 6 minimal unresolved combinations of width at
+most 3 (10 before C1). Sections 1 to 3 describe the theory as it stood before C1, with 2,320 rows.
+The allowed rows and the frontier are in `work/finite-poset-study/M1-allowed-rows.json` and
+`M1-frontier.json`.
+
 The scratch scripts and their JSON output are under `work/finite-poset-study/full32-ledger/`, which is
 not tracked. `theory.py` builds the candidate theory of `tools/finite_poset_frontier.py` clause by
 clause, guarding each clause with its own activation literal, so that allowed rows can be counted
@@ -35,13 +54,13 @@ added if it alone is dropped from the full theory) and its status.
 
 | Python rule (family) | Rows it alone excludes | Status |
 |---|---:|---|
-| Aspherical ⇒ torsion-free π₁ (Hatcher, Prop. 2.45, through McCord's finite simplicial model) | 372 | hard (parcel E) |
+| Aspherical ⇒ torsion-free π₁ (Hatcher, Prop. 2.45, through McCord's finite simplicial model) | 372 | proved (`asphericalTorsionRules`) |
 | Finite and torsion-free π₁ ⇒ abelian π₁, trivial H₁ | 120 + 80 | easy: a finite torsion-free group is trivial, then the existing `hurewiczH1` |
 | Aspherical ∧ abelian π₁ ⇒ torsion-free homology | 66 | needs 2.45 (π₁ ≅ ℤʳ) and an integral version of the torus comparison: medium once 2.45 is proved |
 | Connected ∧ aspherical ∧ abelian ∧ infinite π₁ ⇒ χ = 0 | 32 | medium: from the proved `rationalTorusBettiProfiles_of_aspherical_abelian`, once the torus rank is shown to be positive (it equals the rank of H₁ ⊗ ℚ) |
 | Aspherical ∧ finite π₁ ∧ nonempty ⇒ χ ≠ 0 (and, connected: ⇒ acyclic) | 20 | corollary of 2.45, applied componentwise: each component is simply connected and aspherical, hence acyclic by the proved Lean rule |
 | Normal (resp. extremally disconnected) ⇒ each component is contractible ⇒ aspherical, finite π₁ | 20 (resp. 10) | easy: least (greatest) element in each component |
-| Simply connected ∧ acyclic ⇒ aspherical (Hurewicz–Whitehead type) | 12 | hard (parcel J): the Hurewicz theorem (Hatcher Thm 4.32) |
+| Simply connected ∧ acyclic ⇒ aspherical (Hurewicz–Whitehead type) | 12 | proved (`hurewiczAcyclic`), from the Hurewicz theorem (Hatcher Thm 4.32) |
 | Stong: connected H-space ⇒ contractible (through the hidden coordinate *contractible*) | 0 alone | proved in Lean (`contractibleSpace_of_admitsHSpaceStructure`); needs a wrapper |
 
 All other clauses with a nonzero unique release are already proved: the canonical theorems
@@ -229,15 +248,17 @@ the clause alone is dropped from the 93-clause set):
 
 *Hard*
 
-6. **Prop. 2.45**: aspherical ⇒ torsion-free π₁ [387] (for finite T₀ spaces, through the order
-   complex).
-7. Corollaries of 2.45:
+6. **Prop. 2.45** (proved, `asphericalTorsionRules`): aspherical ⇒ torsion-free π₁ [387] (for
+   finite T₀ spaces, through the order complex).
+7. Corollaries of 2.45 (proved, `asphericalTorsionRules`):
    * aspherical ∧ abelian ⇒ torsion-free homology [71] (with π₁ ≅ ℤʳ, an integral torus comparison);
    * aspherical ∧ finite π₁ ∧ nonempty ⇒ χ ≠ 0 [20];
    * connected ∧ aspherical ∧ finite π₁ ⇒ acyclic [33] (both componentwise, from the proved rule that
      simply connected aspherical spaces are acyclic).
-8. **Hurewicz type**: simply connected ∧ acyclic ⇒ aspherical [24 in the 93-clause set; 12 in the full
-   theory].
+8. **Hurewicz type** (proved, `hurewiczAcyclic`): simply connected ∧ acyclic ⇒ aspherical [24 in the
+   93-clause set; 12 in the full theory].
+9. **C1** (proved, `dimAtMostOneFixedPointSimplyConnected`; not in the theory of sections 1 and 2):
+   dimension ≤ 1 ∧ fixed-point property ⇒ simply connected [60 rows of the 2,320].
 
 **Witness atoms** (section 3), by level:
 
