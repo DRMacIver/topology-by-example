@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5512
+resolution: proved
+date: "2026-12-11"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5512.proved
+notes: "The witness is the wedge of the Hilbert cube, the closed sine curve and the complete rational-branching tree, which inherits the fixed-point property from its summands. The closed cube forces covering dimension greater than one, while the sine-curve retract prevents path connectivity."
