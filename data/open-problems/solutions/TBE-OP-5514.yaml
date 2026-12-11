@@ -1,9 +1,10 @@
 problem_id: TBE-OP-5514
 resolution: proved
-date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
+date: "2026-12-11"
+contributor: Evgenii Pavlov
+github: ep599
 agent: Codex
 model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.DispersionSweep.op5514
-notes: Square a nontrivial Polish space with a dispersion point. The square is punctiform and any countable set misses a whole connected fibre.
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5514.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/373
+notes: "The graph square is connected and punctiform, and every countable set misses an entire connected nontrivial slice."
