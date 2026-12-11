@@ -52780,7 +52780,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Monograph Vol. 1 Open Question 2",
       "axioms_or_forcing_note": "ZFC open; witnessed under ST (compact Suslin interval) and CH (Filippov's blown-up disk)",
-      "status_notes": "Open in ZFC; witnessed conditionally under ST and CH in Volume 1.",
+      "status_notes": "Open in ZFC; witnessed conditionally under ST and CH in Volume 1. TBE-OP-1781, 5012 and 5226 are equivalent by passing to the separation quotient and then to a clopen component, as verified in TopologyByExample.OpenProblems.Solutions.CompactComponents.",
       "rank": 1781,
       "id": "TBE-OP-1781"
     },
@@ -131714,7 +131714,7 @@
       "source_id": "juhasz-1980-cardinal",
       "locator": "Compact Hausdorff Study cardinal-invariant polytope frontier",
       "axioms_or_forcing_note": "Cardinal-invariant polytope frontier over Compact Hausdorff spaces",
-      "status_notes": "Open / set-theoretically sensitive frontier question in the Compact Hausdorff cardinal-invariant polytope.",
+      "status_notes": "TBE-OP-4634 and TBE-OP-4997 are equivalent by TopologyByExample.OpenProblems.Solutions.CompactCharacter.op4997_iff_4634. Collapsing a closed non-Gδ set produces a point of uncountable character. Both hold under diamond and fail under MA(ℵ₁). The internal independence proof remains outstanding.",
       "rank": 4609,
       "id": "TBE-OP-4634"
     },
@@ -136584,8 +136584,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff Study v0.3.0 minimal unresolved size-3 triple #31",
-      "axioms_or_forcing_note": "Unresolved in ZFC and in current Axiom Poset (covers 14 unresolved study candidates)",
-      "status_notes": "Completely unresolved at Compact Hausdorff v0.3.0 (covers 14 candidate profiles); may admit either a ZFC/conditional construction or a ZFC/axiom exclusion.",
+      "axioms_or_forcing_note": "Witnessed under CH by the Nyikos–Bella compactum (covers 14 study candidates).",
+      "status_notes": "TBE-OP-1776 and 4820–4822 are equivalent. On radial spaces countable tightness, sequentiality and the Fréchet–Urysohn property coincide. The equivalences and the CH example are verified in TopologyByExample.OpenProblems.Solutions.RadialQuestions.",
       "rank": 4783,
       "id": "TBE-OP-4820"
     },
@@ -136611,8 +136611,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff Study v0.3.0 minimal unresolved size-3 triple #32",
-      "axioms_or_forcing_note": "Unresolved in ZFC and in current Axiom Poset (covers 14 unresolved study candidates)",
-      "status_notes": "Completely unresolved at Compact Hausdorff v0.3.0 (covers 14 candidate profiles); may admit either a ZFC/conditional construction or a ZFC/axiom exclusion.",
+      "axioms_or_forcing_note": "Witnessed under CH by the Nyikos–Bella compactum (covers 14 study candidates).",
+      "status_notes": "TBE-OP-1776 and 4820–4822 are equivalent. On radial spaces countable tightness, sequentiality and the Fréchet–Urysohn property coincide. The equivalences and the CH example are verified in TopologyByExample.OpenProblems.Solutions.RadialQuestions.",
       "rank": 4784,
       "id": "TBE-OP-4821"
     },
@@ -136638,8 +136638,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff Study v0.3.0 minimal unresolved size-3 triple #33",
-      "axioms_or_forcing_note": "Unresolved in ZFC and in current Axiom Poset (covers 14 unresolved study candidates)",
-      "status_notes": "Completely unresolved at Compact Hausdorff v0.3.0 (covers 14 candidate profiles); may admit either a ZFC/conditional construction or a ZFC/axiom exclusion.",
+      "axioms_or_forcing_note": "Witnessed under CH by the Nyikos–Bella compactum (covers 14 study candidates).",
+      "status_notes": "TBE-OP-1776 and 4820–4822 are equivalent. On radial spaces countable tightness, sequentiality and the Fréchet–Urysohn property coincide. The equivalences and the CH example are verified in TopologyByExample.OpenProblems.Solutions.RadialQuestions.",
       "rank": 4785,
       "id": "TBE-OP-4822"
     },
@@ -137044,8 +137044,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff Study v0.3.0 minimal unresolved size-3 triple #40",
-      "axioms_or_forcing_note": "Unresolved in ZFC and in current Axiom Poset (covers 8 unresolved study candidates)",
-      "status_notes": "Completely unresolved at Compact Hausdorff v0.3.0 (covers 8 candidate profiles); may admit either a ZFC/conditional construction or a ZFC/axiom exclusion. Literature check 2026-12-09: reported independent of ZFC by A. Dow, 'On compact separable radial spaces', Canad. Math. Bull. 40(4) (1997) 422-432, DOI 10.4153/CMB-1997-050-0. Prop. 1 (p. 423), Cor. 1 (p. 424), Thm 1 (pp. 424-425), Thm 3 (pp. 431-432); full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "Witnessed under CH by the Nyikos–Bella compactum (covers 8 study candidates).",
+      "status_notes": "TBE-OP-4841–4843 are equivalent. On radial spaces countable tightness, sequentiality and the Fréchet–Urysohn property coincide. The equivalences and the CH example are verified in TopologyByExample.OpenProblems.Solutions.RadialQuestions. Literature check 2026-12-09: reported independent of ZFC by A. Dow, 'On compact separable radial spaces', Canad. Math. Bull. 40(4) (1997) 422-432, DOI 10.4153/CMB-1997-050-0. Prop. 1 (p. 423), Cor. 1 (p. 424), Thm 1 (pp. 424-425), Thm 3 (pp. 431-432); full text audited; not yet formalised here.",
       "rank": 4800,
       "id": "TBE-OP-4841"
     },
@@ -137071,8 +137071,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff Study v0.3.0 minimal unresolved size-3 triple #41",
-      "axioms_or_forcing_note": "Unresolved in ZFC and in current Axiom Poset (covers 8 unresolved study candidates)",
-      "status_notes": "Completely unresolved at Compact Hausdorff v0.3.0 (covers 8 candidate profiles); may admit either a ZFC/conditional construction or a ZFC/axiom exclusion.",
+      "axioms_or_forcing_note": "Witnessed under CH by the Nyikos–Bella compactum (covers 8 study candidates).",
+      "status_notes": "TBE-OP-4841–4843 are equivalent. On radial spaces countable tightness, sequentiality and the Fréchet–Urysohn property coincide. The equivalences and the CH example are verified in TopologyByExample.OpenProblems.Solutions.RadialQuestions. See TBE-OP-4841 for the literature audit of the separable case.",
       "rank": 4801,
       "id": "TBE-OP-4842"
     },
@@ -137098,8 +137098,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff Study v0.3.0 minimal unresolved size-3 triple #42",
-      "axioms_or_forcing_note": "Unresolved in ZFC and in current Axiom Poset (covers 8 unresolved study candidates)",
-      "status_notes": "Completely unresolved at Compact Hausdorff v0.3.0 (covers 8 candidate profiles); may admit either a ZFC/conditional construction or a ZFC/axiom exclusion.",
+      "axioms_or_forcing_note": "Witnessed under CH by the Nyikos–Bella compactum (covers 8 study candidates).",
+      "status_notes": "TBE-OP-4841–4843 are equivalent. On radial spaces countable tightness, sequentiality and the Fréchet–Urysohn property coincide. The equivalences and the CH example are verified in TopologyByExample.OpenProblems.Solutions.RadialQuestions. See TBE-OP-4841 for the literature audit of the separable case.",
       "rank": 4802,
       "id": "TBE-OP-4843"
     },
@@ -137665,8 +137665,8 @@
       ],
       "source_id": "steen-seebach-2e",
       "locator": "WIP Other Properties study minimal size-3 triple #17",
-      "axioms_or_forcing_note": "Unresolved in ZFC and current conditional recipes (covers 68 rows)",
-      "status_notes": "Completely unresolved in WIP Other Properties study; may be a missing classical theorem, construction, or set-theoretic boundary.",
+      "axioms_or_forcing_note": "Witnessed under diamond. Excluded by OCA together with the Moore–Mrówka property (covers 68 study rows).",
+      "status_notes": "Equivalent to TBE-OP-1343 by TopologyByExample.OpenProblems.Conditional.OtherProperties.op4870_iff_1343. See that entry for the literature audit. The internal independence proof remains outstanding.",
       "rank": 4823,
       "id": "TBE-OP-4870"
     },
@@ -141135,7 +141135,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff spaces minimal unrealised assignment (size 2, 11 open rows)",
       "axioms_or_forcing_note": "Witnessed conditionally under: bounding-number-aleph-one, ch, diamond; ZFC status open.",
-      "status_notes": "Minimal unrealised assignment (size 2) covering 11 uncovered open row(s) of the Compact Hausdorff spaces monograph.",
+      "status_notes": "TBE-OP-4634 and TBE-OP-4997 are equivalent by TopologyByExample.OpenProblems.Solutions.CompactCharacter.op4997_iff_4634. Collapsing a closed non-Gδ set produces a point of uncountable character. Both hold under diamond and fail under MA(ℵ₁). The internal independence proof remains outstanding.",
       "rank": 4950,
       "id": "TBE-OP-4997"
     },
@@ -141161,8 +141161,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff spaces minimal unrealised assignment (size 3, 6 open rows)",
-      "axioms_or_forcing_note": "Witnessed conditionally under: diamond; ZFC status open.",
-      "status_notes": "Minimal unrealised assignment (size 3) covering 6 uncovered open row(s) of the Compact Hausdorff spaces monograph.",
+      "axioms_or_forcing_note": "ZFC. The Higson compactification of the discrete ray witnesses both TBE-OP-4998 and TBE-OP-5006.",
+      "status_notes": "Verified by TopologyByExample.OpenProblems.Solutions.SlowRay.op4998. The countable dense ray gives both separability and the countable chain condition.",
       "rank": 4951,
       "id": "TBE-OP-4998"
     },
@@ -141377,8 +141377,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff spaces minimal unrealised assignment (size 3, 2 open rows)",
-      "axioms_or_forcing_note": "Witnessed conditionally under: diamond; ZFC status open.",
-      "status_notes": "Minimal unrealised assignment (size 3) covering 2 uncovered open row(s) of the Compact Hausdorff spaces monograph.",
+      "axioms_or_forcing_note": "ZFC. The Higson compactification of the discrete ray witnesses both TBE-OP-4998 and TBE-OP-5006.",
+      "status_notes": "Verified by TopologyByExample.OpenProblems.Solutions.SlowRay.op5006. The countable dense ray gives both separability and the countable chain condition.",
       "rank": 4959,
       "id": "TBE-OP-5006"
     },
@@ -141540,7 +141540,7 @@
       "source_id": "steen-seebach-2e",
       "locator": "Connectedness under separation and covering conditions minimal unrealised assignment (size 5, 1 open rows)",
       "axioms_or_forcing_note": "Witnessed conditionally under: binary-souslin-tree, ch; ZFC status open.",
-      "status_notes": "Minimal unrealised assignment (size 5) covering 1 uncovered open row(s) of the Connectedness under separation and covering conditions monograph.",
+      "status_notes": "Minimal unrealised assignment (size 5) covering 1 uncovered open row(s) of the Connectedness under separation and covering conditions monograph. TBE-OP-1781, 5012 and 5226 are equivalent by passing to the separation quotient and then to a clopen component, as verified in TopologyByExample.OpenProblems.Solutions.CompactComponents.",
       "rank": 4965,
       "id": "TBE-OP-5012"
     },
@@ -147318,7 +147318,7 @@
       "source_id": "steen-seebach-2e",
       "locator": "Other properties: countability, compactness, separation, and connectedness minimal unrealised assignment (size 4, 8 open rows)",
       "axioms_or_forcing_note": "Witnessed conditionally under: binary-souslin-tree; ZFC status open.",
-      "status_notes": "Minimal unrealised assignment (size 4) covering 8 uncovered open row(s) of the Other properties: countability, compactness, separation, and connectedness monograph.",
+      "status_notes": "Minimal unrealised assignment (size 4) covering 8 uncovered open row(s) of the Other properties: countability, compactness, separation, and connectedness monograph. TBE-OP-1781, 5012 and 5226 are equivalent by passing to the separation quotient and then to a clopen component, as verified in TopologyByExample.OpenProblems.Solutions.CompactComponents.",
       "rank": 5179,
       "id": "TBE-OP-5226"
     },
