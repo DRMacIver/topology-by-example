@@ -72,6 +72,7 @@ public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.CdhOrbits
+public import TopologyByExample.Theorems.CdhStabilizers
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
 public import TopologyByExample.Theorems.ClosedDiscreteNaturals
@@ -441,6 +442,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continu
 -- cdh-countable-stabilizer: A countable point stabiliser forces countability in a separable countable dense homogeneous space
 noncomputable example := @TopologyByExample.HomeoGroups.countable_of_countable_stabilizer
 assert_standard_axioms TopologyByExample.HomeoGroups.countable_of_countable_stabilizer
+-- cdh-finite-stabiliser-lower-bound: A lower bound on pointwise stabilisers of finite sets in separable CDH spaces
+noncomputable example := @TopologyByExample.HomeoGroups.power_aleph0_le_pointwiseStabilizer
+assert_standard_axioms TopologyByExample.HomeoGroups.power_aleph0_le_pointwiseStabilizer
 -- ch-compact-t2-card-at-most-c-implies-sequentially-compact: Under CH, compact Hausdorff spaces of cardinality at most continuum are sequentially compact
 noncomputable example := @TopologyByExample.CompactHausdorff.ch_compact_t2_cardAtMostContinuum_sequentiallyCompact
 assert_standard_axioms TopologyByExample.CompactHausdorff.ch_compact_t2_cardAtMostContinuum_sequentiallyCompact
