@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5572
+resolution: literature_resolution
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "Gemini 4 Neon / GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ErdosHomogeneity.op5572
+notes: >-
+  A uniform back-and-forth on Boolean coordinate cylinders matches any two countable dense
+  subsets. The finite-level homeomorphism transfers the result to the reciprocal-coordinate
+  model. Compare Kawamura, Oversteegen and Tymchatyn, Fund. Math. 150 (1996), Theorem 12, for
+  the endpoint model.
