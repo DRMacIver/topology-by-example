@@ -505,12 +505,14 @@ def test_f2_betti_agrees_with_integral_homology(name):
 def test_f2_and_euler_filters_only_set_sound_values():
     # On every small poset, what the cheap steps establish agrees with the full evaluation.
     rng = random.Random(7)
+    ev = R.Evaluator([], {}, R.CoreIndex())
     for _ in range(60):
         down = random_poset(rng.randint(3, 9), 0.4, rng)
-        ev = R.Evaluator(R.load_allowed(), {}, R.CoreIndex(), R.Settings())
-        ev.steps = [s for s in ev.steps if s[0] in ("order", "euler", "homology-f2")]
-        sp = ev.evaluate(down)
-        truth = evaluate(down)
+        sp = R.Space(R.canonical(down))
+        ev.step_order(sp)
+        ev.step_euler(sp)
+        ev.step_homology_f2(sp)
+        truth = evaluate(sp.down)
         for c, (v, _) in sp.est.items():
             assert truth[c] == v, (c, down)
 
