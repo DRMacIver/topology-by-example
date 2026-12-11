@@ -57,8 +57,10 @@ in Lean.
   beat deletions give seven distinct cores. Computed Tietze certificates identify each
   core's fundamental group with Higman's group. All seven have Euler characteristic three,
   and Lean proves that a finite aspherical model for that group must have Euler
-  characteristic one. SAT establishes the fixed-point property on these cores. The
-  concrete Tietze and SAT certificates still need Lean replay.
+  characteristic one. `FiniteT0ReductionHigmanCore816a` checks the group and Euler
+  obstruction on one exact 296-point core. SAT establishes the fixed-point property
+  on these cores. The SAT certificates and the six other Tietze certificates still
+  need Lean replay.
 - The 65-point sample `e2fa22ca` has nonabelian fundamental group of order 203.
   The 77-point sample `3742e6af` has infinite nonabelian fundamental group, witnessed
   by a nonzero period in the integral weights of its sixteen-point action. Lean checks
