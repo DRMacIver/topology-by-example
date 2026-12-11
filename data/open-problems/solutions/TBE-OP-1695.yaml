@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1695
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0532.not_countably_compact_universal
+notes: >-
+  No. The ZFC example is countably compact as a consequence of omega-boundedness. It refutes
+  the proposed universal assertion in every model of ZFC. Aurichi, Topology Appl. 156 (2009),
+  775–782, doi:10.1016/j.topol.2008.09.015. Our proof uses a graph compactification along the
+  lines of Juhász, van Mill and Weiss, Israel J. Math. 194 (2013), 745–766, Thms. 3.4 and
+  4.1–4.3, doi:10.1007/s11856-012-0062-8.
