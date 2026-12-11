@@ -52,7 +52,7 @@ theorem isQuotientCoveringMap_comp_mulEquiv {E X G H : Type*}
 
 /-- Aspherical spaces with regular universal covers and isomorphic fundamental groups have
 isomorphic singular homology. -/
-def singularHomologyIso_of_aspherical_of_fundamentalGroupMulEquiv
+def singularHomologyIsoOfAsphericalOfFundamentalGroupMulEquiv
     {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     [AsphericalSpace X] [AsphericalSpace Y]
     {x : X} {y : Y} (DX : FinitePoset.RegularUniversalCover x)
@@ -76,11 +76,12 @@ theorem not_asphericalSpace_of_homology_disagrees
     {x : X} {y : Y} (DX : FinitePoset.RegularUniversalCover x)
     (DY : FinitePoset.RegularUniversalCover y)
     (e : FundamentalGroup X x ≃* FundamentalGroup Y y)
-    {n : ℕ} (hX : ¬ IsZero (SingularHomology ℤ X n))
-    (hY : IsZero (SingularHomology ℤ Y n)) : ¬ AsphericalSpace X := by
+    {R : Type} [CommRing R] [IsNoetherianRing R]
+    {n : ℕ} (hX : ¬ IsZero (SingularHomology R X n))
+    (hY : IsZero (SingularHomology R Y n)) : ¬ AsphericalSpace X := by
   intro h
   let _ := h
-  exact hX (hY.of_iso (singularHomologyIso_of_aspherical_of_fundamentalGroupMulEquiv DX DY e ℤ n))
+  exact hX (hY.of_iso (singularHomologyIsoOfAsphericalOfFundamentalGroupMulEquiv DX DY e R n))
 
 /-- Aspherical finite spaces with isomorphic fundamental groups have the same Euler number. -/
 theorem eulerNumber_eq_of_aspherical_of_fundamentalGroupMulEquiv
@@ -95,10 +96,10 @@ theorem eulerNumber_eq_of_aspherical_of_fundamentalGroupMulEquiv
   unfold FiniteT0.ratEulerSum
   apply Finset.sum_congr rfl
   intro n _
-  let eH := singularHomologyIso_of_aspherical_of_fundamentalGroupMulEquiv DX DY e ℚ n
+  let eH := singularHomologyIsoOfAsphericalOfFundamentalGroupMulEquiv DX DY e ℚ n
   rw [eH.toLinearEquiv.finrank_eq]
 
-assert_standard_axioms singularHomologyIso_of_aspherical_of_fundamentalGroupMulEquiv
+assert_standard_axioms singularHomologyIsoOfAsphericalOfFundamentalGroupMulEquiv
 assert_standard_axioms eulerNumber_eq_of_aspherical_of_fundamentalGroupMulEquiv
 
 end TopologyByExample

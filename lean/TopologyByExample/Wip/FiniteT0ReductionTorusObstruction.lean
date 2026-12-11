@@ -49,12 +49,14 @@ theorem not_asphericalSpace_of_freeAbelianSubgroup
     { toFun := fun h ↦ (ULift.up (e h), ())
       invFun := fun p ↦ e.symm p.1.down
       left_inv := fun h ↦ e.symm_apply_apply h
-      right_inv := fun ⟨p, u⟩ ↦ Prod.ext (ULift.ext (e.apply_symm_apply p.down)) (Subsingleton.elim _ _)
+      right_inv := fun ⟨p, _⟩ ↦
+        Prod.ext (ULift.ext (e.apply_symm_apply p.down)) (Subsingleton.elim _ _)
       map_mul' := fun a b ↦ Prod.ext (ULift.ext (map_mul e a b)) (Subsingleton.elim _ _) }
   let eH := FiniteT0.singularHomologyIsoProductOfCirclesOfFiniteDeckFactor
     (isQuotientCoveringMap_subgroup D.isQuotientCoveringMap H)
     (singularHomology_isZero_succ_of_simplyConnected_aspherical D.asphericalSpace ℚ) r et r
-  let eT := eH.toLinearEquiv.trans (singularHomologyULiftEquiv ℚ (FiniteT0.ProductOfCircles r) r).symm
+  let eT := eH.toLinearEquiv.trans
+    (singularHomologyULiftEquiv ℚ (FiniteT0.ProductOfCircles r) r).symm
   have hrank := eT.finrank_eq
   rw [Module.finrank_zero_of_subsingleton] at hrank
   change 0 = FiniteT0.rationalBetti (FiniteT0.ProductOfCircles r) r at hrank

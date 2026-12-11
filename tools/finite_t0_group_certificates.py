@@ -25,6 +25,7 @@ import argparse
 import heapq
 import itertools
 import sys
+from collections import defaultdict, deque
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -402,6 +403,96 @@ def coset_table(kb: KnuthBendix) -> CosetTable:
             row.append((index[nf], fs))
         edges.append(row)
     return CosetTable(nfs, edges)
+
+
+def certify_coset_table(pres: Pres, transitions: list[list[int]]) -> tuple[Derivation, CosetTable] | None:
+    """Extract an upper-bound certificate from a proposed right multiplication table.
+
+    Use spanning-tree words as representatives. At every vertex, each relator traces a
+    loop. If every edge of that loop except one occurrence has a proof, the conjugated
+    relator supplies the remaining edge equation. Return None when this propagation is
+    incomplete. The candidate table itself supplies no equality proofs.
+    """
+    size = len(transitions)
+    width = 2 * pres.gens
+    if not size or any(len(row) != width or any(not 0 <= j < size for j in row)
+                       for row in transitions):
+        return None
+    if any(transitions[j][letter ^ 1] != i for i, row in enumerate(transitions)
+           for letter, j in enumerate(row)):
+        return None
+
+    def forward(i: int, letter: int) -> tuple[int, int]:
+        if letter % 2:
+            return transitions[i][letter], letter ^ 1
+        return i, letter
+
+    reps = {0: ()}
+    vertices = [0]
+    proofs: dict[tuple[int, int], list[Factor]] = {}
+    for i in vertices:
+        for letter, j in enumerate(transitions[i]):
+            if j not in reps:
+                reps[j] = reps[i] + (letter,)
+                vertices.append(j)
+                proofs[forward(i, letter)] = []
+    if len(reps) != size:
+        return None
+
+    derivation = Derivation(pres)
+    loops = []
+    uses = defaultdict(list)
+    for start in range(size):
+        for relator_index, relator in enumerate(pres.rels):
+            at = start
+            route = []
+            for letter in relator:
+                route.append((forward(at, letter), bool(letter % 2)))
+                at = transitions[at][letter]
+            if at != start:
+                return None
+            missing = {e for e, _ in route if e not in proofs}
+            if missing:
+                for e in missing:
+                    uses[e].append(len(loops))
+                loops.append((start, relator_index, route, missing))
+
+    queue = deque(i for i, (_, _, _, missing) in enumerate(loops) if len(missing) == 1)
+    while queue:
+        start, relator_index, route, missing = loops[queue.popleft()]
+        if len(missing) != 1:
+            continue
+        (edge,) = missing
+        positions = [i for i, (e, _) in enumerate(route) if e == edge]
+        if len(positions) != 1:
+            continue
+        (position,) = positions
+        factors = [inverse_factors(proofs[e]) if negative else proofs[e]
+                   for i, (e, negative) in enumerate(route) if i != position]
+        left = [f for fs in factors[:position] for f in fs]
+        right = [f for fs in factors[position:] for f in fs]
+        proof = inverse_factors(left) + [(reps[start], relator_index, False)] + inverse_factors(right)
+        if route[position][1]:
+            proof = inverse_factors(proof)
+        i, letter = edge
+        j = transitions[i][letter]
+        word = free_reduce(reps[i] + (letter,) + inv_word(reps[j]))
+        index = derivation.add_lemma(word, proof)
+        proofs[edge] = [((), index, False)]
+        for use in uses[edge]:
+            remaining = loops[use][3]
+            remaining.discard(edge)
+            if len(remaining) == 1:
+                queue.append(use)
+
+    if len(proofs) != size * pres.gens:
+        return None
+    table = CosetTable([reps[i] for i in range(size)], [
+        [(row[letter], proofs[i, letter]) for letter in range(0, width, 2)]
+        for i, row in enumerate(transitions)
+    ])
+    assert check_derivation(derivation) and check_coset_table(derivation, table)
+    return derivation, table
 
 
 def check_coset_table(d: Derivation, t: CosetTable) -> bool:

@@ -49,6 +49,19 @@ def test_coset_tables_have_the_right_order_and_check(p, order):
     assert gc.transitivity_tree(r) is not None
 
 
+def test_coset_table_proof_extraction_from_transitions():
+    _, table = table_and_derivation(S3)
+    rep = gc.regular_rep(table, S3.gens)
+    transitions = [[rep.act(letter ^ 1, i) for letter in range(2 * S3.gens)]
+                   for i in range(rep.deg)]
+    d, proof = gc.certify_coset_table(S3, transitions)
+    assert len(proof.reps) == 6
+    assert gc.check_derivation(d) and gc.check_coset_table(d, proof)
+
+    # A one-vertex quotient of an infinite group gives no proof of an upper bound.
+    assert gc.certify_coset_table(gc.Pres(1, []), [[0, 0]]) is None
+
+
 def test_corrupted_certificates_are_rejected():
     d, t = table_and_derivation(S3)
     # change one edge target

@@ -30,6 +30,17 @@ def FixedPointFreeAssignment {α : Type*} [PartialOrder α] (assigned : α → �
   (∀ x y, assigned x y = true → ¬x ≤ y ∧ ¬y ≤ x) ∧
   (∀ x x', x ⋖ x' → ∀ y, assigned x y = true → ∃ y', y ≤ y' ∧ assigned x' y' = true)
 
+/-- The reverse cover support clauses are consequences of the original constraints. -/
+theorem FixedPointFreeAssignment.cover_support_reverse {α : Type*} [PartialOrder α]
+    {assigned : α → α → Bool} (h : FixedPointFreeAssignment assigned)
+    {x x' : α} (hx : x ⋖ x') {z : α} (hz : assigned x' z = true) :
+    ∃ y, y ≤ z ∧ assigned x y = true := by
+  obtain ⟨y, hy, _⟩ := h.1 x
+  obtain ⟨z', hz', hassigned⟩ := h.2.2 x x' hx y hy
+  obtain ⟨v, _, hv⟩ := h.1 x'
+  have he : z' = z := (hv z' hassigned).trans (hv z hz).symm
+  exact ⟨y, he ▸ hz', hy⟩
+
 /-- The reducer's constraints are satisfiable exactly when the poset fails the fixed-point
 property. -/
 theorem exists_fixedPointFreeAssignment_iff {α : Type*} [PartialOrder α] [Finite α]

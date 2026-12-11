@@ -420,6 +420,10 @@ def test_aspherical_model_obstructions_use_euler_and_high_homology():
     wrong_homology.reject_aspherical_model(0, "torus")
     assert wrong_homology.facts[R.ASPH][0] is False
 
+    torsion_in_degree_two = R.Profile(chi=0, hom=((1, ()), (2, ()), (1, (2,))))
+    torsion_in_degree_two.reject_aspherical_model(0, "torus")
+    assert torsion_in_degree_two.facts[R.ASPH][0] is False
+
     matching = R.Profile(chi=0, hom=((1, ()), (2, ()), (1, ())))
     matching.reject_aspherical_model(0, "torus")
     assert R.ASPH not in matching.facts

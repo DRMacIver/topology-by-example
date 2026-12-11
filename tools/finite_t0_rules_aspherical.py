@@ -29,6 +29,8 @@ presentation complex gives them (`finite_t0_reduce.sc_group_facts`).
    * C(6), C(4)–T(4) or C(3)–T(6) (`finite_t0_reduce.small_cancellation`, whose hypotheses
      include no proper powers and no repeated relators): P aspherical (Huebschmann 1979, Thm 4,
      as cited in arXiv:2112.01912; not checked against the source), hence torsion-free;
+   * HNN extensions and cyclic amalgams with a circle, when both attaching loops inject on
+     fundamental groups, are aspherical by the graph-of-spaces theorem (Hatcher, Theorem 1B.11);
    * otherwise the reducer's `analyse_factor` (Todd–Coxeter, permutation representations,
      torsion powers, Knuth–Bendix) may find torsion: not torsion-free, not aspherical.
 4. Assembly: a free product is torsion-free iff every factor is (Lyndon–Schupp IV.1.6, not
@@ -238,6 +240,50 @@ def hnn_facts(gens: int, rels: list[Word], seconds: float = 3.0, depth: int = 0)
     return {}
 
 
+def cyclic_amalgam_facts(gens: int, rels: list[Word], seconds: float, depth: int) -> dict[str, Fact]:
+    """Recognize attachment of an aspherical one-generator space along an injective circle.
+
+    If a generator occurs exclusively in a relator of the form `t^k w`, the presentation
+    complex glues the complex of the remaining presentation to a circle by a cylinder,
+    with the ends going around `w` and the degree-`k` loop on the circle. When the base
+    complex is aspherical and `w` represents a nontrivial element, both edge maps
+    are π₁-injective, by torsion-freeness of the base group and k ≠ 0.
+    """
+    if depth > 2:
+        return {}
+    for t in range(gens):
+        containing = [i for i, r in enumerate(rels) if any(x >> 1 == t for x in r)]
+        if len(containing) != 1:
+            continue
+        i = containing[0]
+        relator = rels[i]
+        positions = [j for j, x in enumerate(relator) if x >> 1 == t]
+        if len(positions) < 2 or len({relator[j] for j in positions}) != 1:
+            continue
+        # Rotate to start at the generator block, which may straddle the word boundary.
+        starts = [j for j in positions if relator[j - 1] >> 1 != t]
+        if len(starts) != 1:
+            continue
+        j = starts[0]
+        rotated = relator[j:] + relator[:j]
+        word = rotated[len(positions):]
+
+        def rename(w: Word) -> Word:
+            return tuple(x - 2 * ((x >> 1) > t) for x in w)
+
+        base = [rename(r) for j, r in enumerate(rels) if j != i]
+        facts = presentation_facts(gens - 1, base, seconds, extra=False, depth=depth + 1,
+                                   mechanical=False, nielsen=0)
+        if facts.get(ASPH, (None,))[0] is not True:
+            continue
+        why_nontrivial = nontrivial(rename(word), gens - 1, base)
+        if why_nontrivial is None:
+            continue
+        why = f"cyclic amalgam on generator {t}: {why_nontrivial}; Hatcher, Theorem 1B.11"
+        return {ASPH: (True, why), TF: (True, f"aspherical 2-complex ({HATCHER}): {why}")}
+    return {}
+
+
 def block_facts(gens: int, rels: list[Word], seconds: float = 3.0, depth: int = 0,
                 mechanical: bool = True) -> dict[str, Fact]:
     """Asphericity of P(block) and torsion-freeness of its group; every generator occurs."""
@@ -261,6 +307,9 @@ def block_facts(gens: int, rels: list[Word], seconds: float = 3.0, depth: int = 
     hnn = hnn_facts(gens, rels, seconds, depth)
     if hnn:
         return hnn
+    amalgam = cyclic_amalgam_facts(gens, rels, seconds, depth)
+    if amalgam:
+        return amalgam
     if not mechanical:
         return out
     facts = R.analyse_factor(gens, rels, None, seconds)
@@ -306,8 +355,9 @@ def presentation_facts(gens: int, rels: Sequence[Sequence[int]], seconds: float 
         i = tfs.index(False)
         out[TF] = (False, f"{per[i][TF][1]} in a free factor ({note})")
     elif all(t is True for t in tfs):
-        out[TF] = (True, "free product of torsion-free groups (Lyndon–Schupp IV.1.6; not checked "
-                         f"against the source; {note})" if per else f"free group ({note})")
+        factors = "; ".join(f[TF][1] for f in per)
+        out[TF] = (True, f"free product of torsion-free groups ({note}; {factors})"
+                         if per else f"free group ({note})")
     if tz.dropped > 0:
         out[ASPH] = (False, f"P ≃ P′ ∨ S² ({note}): S² is a retract, π₂ ≠ 0")
     elif out.get(TF, (None,))[0] is False:
@@ -315,9 +365,10 @@ def presentation_facts(gens: int, rels: Sequence[Sequence[int]], seconds: float 
     elif any(a is False for a in asphs):
         out[ASPH] = (False, f"a wedge summand is not aspherical and is a retract ({note})")
     elif all(a is True for a in asphs):
-        out[ASPH] = (True, f"a wedge of aspherical complexes and circles is aspherical ({note}; "
-                           "Hatcher §1.B, not checked against the source)")
-    if nielsen and depth == 0 and gens <= 3 and sum(map(len, rels)) <= 60 and \
+        factors = "; ".join(f[ASPH][1] for f in per)
+        out[ASPH] = (True, f"a wedge of aspherical complexes and circles is aspherical "
+                           f"(Hatcher §1.B; {note}; {factors})")
+    if nielsen and depth == 0 and gens <= 4 and sum(map(len, rels)) <= 60 and \
             (ASPH not in out or TF not in out):
         found = nielsen_search(gens, rels, nielsen)
         if found is not None:
@@ -389,6 +440,16 @@ def nielsen_search(gens: int, rels: Sequence[Word], budget: int = 2000):
                 path = moves + [mv]
                 got = presentation_facts(gens, image, extra=False, depth=1, mechanical=False,
                                          nielsen=0)
+                if ASPH not in got or TF not in got:
+                    tz = R.tietze_simplify(gens, image)
+                    shorter = R.shorten_by_relator_products(tz)
+                    if shorter != tz:
+                        reduced = presentation_facts(shorter.gens, shorter.rels, extra=False,
+                                                     depth=1, mechanical=False, nielsen=0)
+                        if shorter.dropped:
+                            reduced[ASPH] = (False, "a sphere summand after removing a redundant relator")
+                        for c, (v, why) in reduced.items():
+                            got.setdefault(c, (v, f"after shortening by relator products: {why}"))
                 if ASPH in got or TF in got:
                     return path, [list(r) for r in image], got
                 nxt.append((image, path))

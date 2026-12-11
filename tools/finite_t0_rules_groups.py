@@ -986,6 +986,8 @@ def settle(profile: dict, *, deep: bool = True, tc_limit: int = 200000, seconds:
         # of height ≤ 2 and no relator dropped (the reducer's Lyndon rule).
         pres.append(("tietze", g2, [tuple(w) for w in r2], bool(profile.get("tietze_is_space"))))
     for label, gens, rels, is_space in pres:
+        obstruction = profile.get("tietze_obstruction") if label == "tietze" else None
+        model = None
         if len(rels) == 1:
             one_relator_rules(out, gens, rels[0], label, is_space)
         elif not rels:
@@ -996,20 +998,21 @@ def settle(profile: dict, *, deep: bool = True, tc_limit: int = 200000, seconds:
             if is_space:
                 out.set(ASPH, True, f"R1 presentation complex is a graph ({label})")
         if len(rels) == 1 and proper_power(rels[0]) is None:
-            aspherical_complex_rules(out, gens, rels, f"R7 Lyndon ({label})", is_space)
+            model = f"R7 Lyndon ({label})"
         else:
             sc = red.small_cancellation(gens, rels) if rels else None
             if sc is not None:
-                aspherical_complex_rules(out, gens, rels, f"R8 small cancellation {sc} ({label}; "
-                                         "Huebschmann 1979, not checked against the source)",
-                                         is_space)
-            elif rels and is_space:
+                model = (f"R8 small cancellation {sc} ({label}; "
+                         "Huebschmann 1979, not checked against the source)")
+            elif rels and (is_space or obstruction):
                 wt = weight_test(gens, rels)
                 if wt is not None:
-                    aspherical_complex_rules(out, gens, rels, f"R9 Gersten weight test ({label}; "
-                                             "Gersten 1987, not checked against the source)",
-                                             is_space)
+                    model = f"R9 Gersten weight test ({label}; Gersten 1987, not checked against the source)"
                     diag["weight-test"] = True
+        if model is not None:
+            aspherical_complex_rules(out, gens, rels, model, is_space)
+            if obstruction:
+                out.set(ASPH, False, f"2-dimensional K(π₁,1) ({model}): {obstruction}")
     for label, gens, rels, is_space in pres:
         if all(out.get(c) is not None for c in COORDS):
             break

@@ -141,6 +141,18 @@ def test_weight_test_never_on_finite_nontrivial():
     assert hits >= 1
 
 
+def test_weight_test_can_certify_an_obstruction_from_another_model():
+    relators = [[4, 2, 5, 3, 4], [5, 0, 0, 4, 1],
+                [2, 6, 6, 3, 7, 7, 2], [6, 6, 0, 7, 7, 1, 6, 6]]
+    obstruction = "integral homology above degree 2"
+    known = {rg.SC: False, rg.AB: False, rg.FIN: False, rg.TF: True}
+    facts = rg.settle({"tietze": (4, relators), "tietze_is_space": False,
+                       "tietze_obstruction": obstruction, "known": known})
+    assert facts[rg.ASPH][0] is False
+    assert "weight test" in facts[rg.ASPH][1]
+    assert obstruction in facts[rg.ASPH][1]
+
+
 def test_recipe_route_torus_and_mismatch():
     import finite_poset_constructions as fc
     rels = [[1, 2, -1, -2]]

@@ -41,8 +41,9 @@ theorem exists_mem_compatibleRows {known : List (Slices.Sparse.Literal 32)} {r :
   simp
 
 /-- The allowed-row table certifies a value common to all compatible rows. -/
-theorem coordinate_eq_of_all_compatibleRows {known : List (Slices.Sparse.Literal 32)} {r : Slices.Row 32}
-    (hr : r ∈ realisedRows) (hknown : agreesWith known r = true) (i : Fin 32) (value : Bool)
+theorem coordinate_eq_of_all_compatibleRows {known : List (Slices.Sparse.Literal 32)}
+    {r : Slices.Row 32} (hr : r ∈ realisedRows) (hknown : agreesWith known r = true)
+    (i : Fin 32) (value : Bool)
     (hall : (compatibleRows known).all (fun j ↦ allowedRows j i == value) = true) :
     r i = value := by
   obtain ⟨j, hj, rfl⟩ := exists_mem_compatibleRows hr hknown

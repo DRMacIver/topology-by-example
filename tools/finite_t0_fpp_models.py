@@ -62,8 +62,8 @@ from finite_poset_search import PROPERTIES, Order, bits, covers, evaluate, upper
 # ---------------------------------------------------------------- the fixed-point test
 
 
-def fast_fixed_point_free_map(down: Order, up: Order, seconds: float | None = None) -> bool:
-    """Whether an order-preserving self-map without a fixed point exists, by SAT.
+def fixed_point_free_clauses(sat, down: Order, up: Order) -> bool:
+    """Add fixed-point-free map constraints, or return False if propagation emptied a domain.
 
     If x and f(x) are comparable, the iterates of x under f form a monotone sequence, which
     stops at a fixed point; so a fixed-point-free map sends every point to an incomparable
@@ -71,28 +71,37 @@ def fast_fixed_point_free_map(down: Order, up: Order, seconds: float | None = No
     image; and for each covering pair w ⋖ x, f(w) = y forces f(x) ≥ y.
     """
     from pysat.card import CardEnc, EncType
-    from pysat.solvers import Solver
+    from finite_t0_certificates import Poset, Stats, incomparable_domains, propagate
 
-    n = len(down)
-    whole = (1 << n) - 1
-    domain = [whole ^ (down[x] | up[x]) for x in range(n)]
-    if any(d == 0 for d in domain):
+    poset = Poset(down)
+    domain = propagate(poset, incomparable_domains(poset), False, Stats(), stop=lambda ds: 0 in ds)
+    if 0 in domain:
         return False
     var: dict[tuple[int, int], int] = {}
-    for x in range(n):
-        for y in bits(domain[x]):
+    for x, choices in enumerate(domain):
+        for y in bits(choices):
             var[x, y] = len(var) + 1
     top = len(var)
+    for x, choices in enumerate(domain):
+        encoding = CardEnc.equals(lits=[var[x, y] for y in bits(choices)], bound=1,
+                                  top_id=top, encoding=EncType.seqcounter)
+        top = max(top, encoding.nv)
+        sat.append_formula(encoding.clauses)
+    for w, x in poset.edges:
+        for y in bits(domain[w]):
+            sat.add_clause([-var[w, y]] + [var[x, z] for z in bits(domain[x] & up[y])])
+        for z in bits(domain[x]):
+            sat.add_clause([-var[x, z]] + [var[w, y] for y in bits(domain[w] & down[z])])
+    return True
+
+
+def fast_fixed_point_free_map(down: Order, up: Order, seconds: float | None = None) -> bool:
+    """Whether an order-preserving self-map without a fixed point exists, by SAT."""
+    from pysat.solvers import Solver
+
     with Solver(name="cadical153") as sat:
-        for x in range(n):
-            encoding = CardEnc.equals(lits=[var[x, y] for y in bits(domain[x])], bound=1,
-                                      top_id=top, encoding=EncType.seqcounter)
-            top = max(top, encoding.nv)
-            for clause in encoding.clauses:
-                sat.add_clause(clause)
-        for w, x in covers(down):
-            for y in bits(domain[w]):
-                sat.add_clause([-var[w, y]] + [var[x, z] for z in bits(domain[x] & up[y])])
+        if not fixed_point_free_clauses(sat, down, up):
+            return False
         if seconds is None:
             return sat.solve()
         import threading

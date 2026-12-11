@@ -1608,15 +1608,22 @@ class Profile:
     pres: tuple | None = None        # (Tietze result, dimension of the complex used)
     collapsed: set[int] | None = None
 
+    def aspherical_model_mismatch(self, chi: int) -> str | None:
+        """An obstruction to a two-dimensional aspherical model for this component."""
+        if self.chi != chi:
+            return "Euler characteristic differs"
+        if self.hom is not None:
+            if len(self.hom) > 3:
+                return "integral homology above degree 2"
+            if len(self.hom) > 2 and self.hom[2][1]:
+                return "torsion in H₂ (homology above degree 2 over a prime field)"
+        return None
+
     def reject_aspherical_model(self, chi: int, rule: str) -> None:
         """Reject asphericity if the component disagrees with a 2D K(π₁, 1)."""
-        if self.chi != chi:
-            reason = "Euler characteristic differs"
-        elif self.hom is not None and len(self.hom) > 3:
-            reason = "homology above degree 2"
-        else:
-            return
-        self.facts.setdefault(ASPH, (False, f"tier2:2-dimensional K(π₁,1) ({rule}): {reason}"))
+        reason = self.aspherical_model_mismatch(chi)
+        if reason is not None:
+            self.facts.setdefault(ASPH, (False, f"tier2:2-dimensional K(π₁,1) ({rule}): {reason}"))
 
 
 COMP_COORDS = HOMOLOGY_COORDS + PI1_COORDS + (ASPH, "contractible")
@@ -1743,29 +1750,12 @@ def rule_budgets(settings: Settings):
 def budgeted_fixed_point_free_map(down: Order, up: Order, conflicts: int) -> bool | None:
     """`finite_t0_fpp_models.fast_fixed_point_free_map` (the same encoding) with a CaDiCaL
     conflict budget instead of a timer: True / False, or None when the budget runs out."""
-    from pysat.card import CardEnc, EncType
     from pysat.solvers import Solver
+    from finite_t0_fpp_models import fixed_point_free_clauses
 
-    n = len(down)
-    whole = (1 << n) - 1
-    domain = [whole ^ (down[x] | up[x]) for x in range(n)]
-    if any(d == 0 for d in domain):
-        return False
-    var: dict[tuple[int, int], int] = {}
-    for x in range(n):
-        for y in bits(domain[x]):
-            var[x, y] = len(var) + 1
-    top = len(var)
     with Solver(name="cadical153") as sat:
-        for x in range(n):
-            enc = CardEnc.equals(lits=[var[x, y] for y in bits(domain[x])], bound=1, top_id=top,
-                                 encoding=EncType.seqcounter)
-            top = max(top, enc.nv)
-            for clause in enc.clauses:
-                sat.add_clause(clause)
-        for w, x in covers_of(down):
-            for y in bits(domain[w]):
-                sat.add_clause([-var[w, y]] + [var[x, z] for z in bits(domain[x] & up[y])])
+        if not fixed_point_free_clauses(sat, down, up):
+            return False
         sat.conf_budget(conflicts)
         return sat.solve_limited()
 
@@ -2546,16 +2536,20 @@ class Evaluator:
         with rule_budgets(s), cpu_budget(s.rule_cpu):
             if name == "rules-groups":
                 import finite_t0_rules_groups as G
+                obstruction = None
                 if pr.pres is not None:
                     tz, h = pr.pres
                     tietze = (tz.gens, [tuple(w) for w in tz.rels])
                     is_space = h <= 2 and tz.dropped == 0
+                    if not is_space and ASPH not in known:
+                        obstruction = pr.aspherical_model_mismatch(1 - tz.gens + len(tz.rels))
                 else:
                     got = G.tietze_of(down)
                     tietze = None if got is None else (got[0], [tuple(w) for w in got[1]])
                     is_space = bool(got and got[2])
                 profile = {"down": down, "digest": digest, "known": dict(known),
-                           "tietze": tietze, "tietze_is_space": is_space}
+                           "tietze": tietze, "tietze_is_space": is_space,
+                           "tietze_obstruction": obstruction}
                 if origin is not None:
                     profile["origin"] = origin
                 facts = G.settle(profile, tc_limit=s.rule_tc_limit, seconds=s.rule_seconds)
@@ -2564,9 +2558,23 @@ class Evaluator:
                 return facts, flagged
             if name == "rules-aspherical":
                 import finite_t0_rules_aspherical as A
-                facts = A.rules(down, origin=origin, digest=digest,
-                                seconds=s.rule_seconds / 5 if s.rule_seconds else 0.0)
-                return facts, []
+                seconds = s.rule_seconds / 5
+                facts = {}
+                if pr.pres is not None:
+                    tz, h = pr.pres
+                    if tz.gens <= 4 and sum(map(len, tz.rels)) <= 60:
+                        facts = A.presentation_facts(tz.gens, tz.rels, seconds, mechanical=False)
+                        if h > 2 or tz.dropped:
+                            model = facts.pop(ASPH, None)
+                            reason = pr.aspherical_model_mismatch(1 - tz.gens + len(tz.rels))
+                            if reason and model is not None and model[0]:
+                                facts[ASPH] = (False, f"2-dimensional K(π₁,1): {reason}; {model[1]}")
+                if all(c in known or c in facts for c in PI1_COORDS + (ASPH,)):
+                    return facts, []
+                additional = A.rules(down, origin=origin, digest=digest, seconds=seconds)
+                clashes = [(c, value, why, facts[c][0]) for c, (value, why) in additional.items()
+                           if c in facts and facts[c][0] != value]
+                return additional | facts, clashes
             if name == "rules-finite":
                 import finite_t0_rules_finite as F
                 data = {"order": down,

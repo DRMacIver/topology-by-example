@@ -66,6 +66,21 @@ def test_aspherical_gives_extra_coordinates():
     assert got["finite-fundamental-group"][0] is False
 
 
+def test_cyclic_amalgam_after_nielsen_move():
+    # A Nielsen move exposes the amalgam of the Klein-bottle group and Z in sample 2f2da69a.
+    got = A.presentation_facts(3, [w("CBACAB"), w("CaCA")], mechanical=False)
+    assert got[ASPH][0] and "cyclic amalgam" in got[ASPH][1]
+    assert got[TF][0]
+
+
+def test_nielsen_move_then_relator_product_detects_a_sphere_summand():
+    rels = [w("AbCbCbCA"), w("AAbCabCAbC")]
+    got = A.presentation_facts(3, rels, mechanical=False)
+    assert got[ASPH][0] is False
+    assert "shortening by relator products" in got[ASPH][1]
+    assert got[TF][0] is True
+
+
 # ---------------------------------------------------------------- posets
 
 def test_poset_rules_on_finite_models():
