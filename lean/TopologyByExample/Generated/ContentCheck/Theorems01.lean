@@ -71,6 +71,8 @@ public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.CdhOrbits
+public import TopologyByExample.Theorems.CdhStabilizers
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
 public import TopologyByExample.Theorems.ClosedDiscreteNaturals
@@ -443,6 +445,12 @@ example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continu
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.CompactHausdorff.cardinalityLessThanContinuum_le h1
+-- cdh-countable-stabilizer: A countable point stabiliser forces countability in a separable countable dense homogeneous space
+noncomputable example := @TopologyByExample.HomeoGroups.countable_of_countable_stabilizer
+assert_standard_axioms TopologyByExample.HomeoGroups.countable_of_countable_stabilizer
+-- cdh-finite-stabiliser-lower-bound: A lower bound on pointwise stabilisers of finite sets in separable CDH spaces
+noncomputable example := @TopologyByExample.HomeoGroups.power_aleph0_le_pointwiseStabilizer
+assert_standard_axioms TopologyByExample.HomeoGroups.power_aleph0_le_pointwiseStabilizer
 -- ch-compact-t2-card-at-most-c-implies-sequentially-compact: Under CH, compact Hausdorff spaces of cardinality at most continuum are sequentially compact
 noncomputable example := @TopologyByExample.CompactHausdorff.ch_compact_t2_cardAtMostContinuum_sequentiallyCompact
 assert_standard_axioms TopologyByExample.CompactHausdorff.ch_compact_t2_cardAtMostContinuum_sequentiallyCompact
@@ -685,6 +693,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∀ S : Set (Set X), (∀ s ∈ 
 -- countable-complement-open-sets-obstruct-biconnectedness: Countable complements of open sets obstruct biconnectedness on an uncountable space
 noncomputable example := @TopologyByExample.not_biconnected_of_countable_complements
 assert_standard_axioms TopologyByExample.not_biconnected_of_countable_complements
+-- countable-homeo-finitely-many-orbits-implies-countable: Spaces with countable homeomorphism group and finitely many orbits are countable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableHomeomorphismGroup X] [TopologyByExample.FinitelyManyOrbitsSpace X] :
+    Countable X :=
+    TopologyByExample.HomeoGroups.countableHomeo_finitelyManyOrbits_countable
 -- countable-implies-countable-dispersion-set: Countable spaces have countable dispersion sets
 example (X : Type u) [TopologicalSpace X] [Countable X] :
     TopologyByExample.HasCountableDispersionSet X :=
@@ -1911,6 +1923,10 @@ assert_standard_axioms TopologyByExample.UltrafilterProperties.isSelective_iff_f
 -- selective-ultrafilter-p-point: Selective ultrafilters are P-points of the remainder
 noncomputable example := @TopologyByExample.UltrafilterProperties.IsSelective.isPPoint
 assert_standard_axioms TopologyByExample.UltrafilterProperties.IsSelective.isPPoint
+-- separable-cdh-abelian-implies-countable: Separable countable dense homogeneous spaces with abelian homeomorphism group are countable
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] :
+    Countable X :=
+    TopologyByExample.HomeoGroups.separable_cdh_abelian_countable
 -- separable-fully-t4-implies-lindelof: Separable fully T₄ spaces are Lindelöf
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.FullyT4Space X] :
     LindelofSpace X :=
@@ -2048,6 +2064,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologicalSpace.IsCompletelyMetrizableSpace (X ⊕ Y)) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace X) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace Y) :=
     TopologyByExample.isCompletelyMetrizableSpace_sum_iff
+-- sum-countable-cdh-discrete: Countable summands of second-countable countable dense homogeneous spaces are discrete
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((SecondCountableTopology X) → (SecondCountableTopology Y) → (TopologyByExample.CountableDenseHomogeneousSpace (X ⊕ Y)) → (Countable X) → (DiscreteTopology X)) ∧ ((SecondCountableTopology X) → (SecondCountableTopology Y) → (TopologyByExample.CountableDenseHomogeneousSpace (X ⊕ Y)) → (Countable Y) → (DiscreteTopology Y)) :=
+    ⟨fun _ _ _ ↦ (TopologyByExample.CdhOrbits.sum_discrete (Y := X) (Z := Y)).1, fun _ _ _ ↦ (TopologyByExample.CdhOrbits.sum_discrete (Y := X) (Z := Y)).2⟩
 -- sum-countable: A disjoint sum is countable iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (Countable (X ⊕ Y)) ↔ (Countable X) ∧ (Countable Y) :=

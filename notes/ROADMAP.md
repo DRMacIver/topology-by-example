@@ -12,12 +12,12 @@ cardinal functions, an open-problems desk, and two formalised foundational textb
 
 | Component | Current verified scale |
 | --- | --- |
-| Canonical spaces | **598** rows (559 individual spaces + 12 parameterised families covering 39 rows) |
-| Canonical properties | **133** (58 main, 75 supporting) |
-| Canonical theorems | **2,005** (all Lean-verified) |
-| Operators / axioms / consistency regimes | **11** operators / **21** set-theoretic axioms / **15** certified joint-consistency regimes |
-| Monographs | **8** (2 numbered volumes, 1 companion work, 5 WIP monographs) |
-| Pinned source differences | **84** (Steen & Seebach 2e and π-Base) |
+| Canonical spaces | **655** rows (616 individual spaces + 12 parameterised families covering 39 rows) |
+| Canonical properties | **148** (68 main, 80 supporting) |
+| Canonical theorems | **2,175** (all Lean-verified) |
+| Operators / axioms / consistency regimes | **13** operators / **21** set-theoretic axioms / **15** certified joint-consistency regimes |
+| Monographs | **10** (2 numbered volumes, 1 companion work, 7 WIP monographs) |
+| Pinned source differences | **86** (Steen & Seebach 2e and π-Base) |
 | Open problems desk | **4,830** formalized Lean 4 problems across 10 domains (**208** verified solutions) |
 | Lean 4 library (`TopologyByExample`) | **2,291** files, **~1.82M** lines (`Forcing/`: 171k, `Cardinals/`: 12.6k, `OpenProblems/`: 183k, `Slices/`: 762k, `Spaces/`: 237k, `Theorems/`: 237k) |
 | Tier-2 formalised textbooks (`lean/Textbooks/`) | **Engelking** (87 files, 159k lines, 8,636 decls) + **Halbeisen** (67 files, 96k lines, 3,318 decls), 0 `sorry`/axioms |
@@ -41,7 +41,8 @@ cardinal functions, an open-problems desk, and two formalised foundational textb
    - ***Cardinal Functions of Topological Spaces*** (`cardinal-invariants`, `v0.1.0`, `lean/TopologyByExample/Cardinals/`): 15 classical cardinal functions under the $\aleph_0$-floor convention, Hasse web, Pospíšil / Arhangel'skiĭ / Hajnal–Juhász theorems, tropical operator calculus, and the Classic Six classification on infinite Hausdorff spaces (2,862 ZFC-valid weak orders, 703 under $\mathsf{CH}$, 306 under $\mathsf{GCH}$; **174** ZFC witnesses, **677** gap witnesses under $\aleph_\omega \le \mathfrak{c}$, and **677** machine-checked strict ZFC-independence pairs).
    - ***Non-Hausdorff Topology and Domain Theory*** (`non-hausdorff-domain-theory`, `v0.1.0`, `ambient: [t0]`): 23 properties of $T_0$ spaces, 62 exclusions, **1,117 / 1,897 (58.9%)** witnessed in ZFC with **0** unresolved pairs and 6 complete layers (Hausdorff, Alexandroff, algebraic domains, continuous domains, spectral spaces, stably compact spaces), plus formalisations of Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's ABC, Day–Kelly, Nachbin–Hochster patch duality, and Kleene's fixed-point theorem.
    - ***Polish Spaces*** (`polish-spaces`, `v0.3.0`, `ambient: [completely-metrizable, separable]`): 31 properties, **3,420** candidates, **191** ZFC witnesses across all 6 dimension strata (closing discrete, scattered, and zero-dimensional strata), formalising Herrlich, Brouwer, Alexandroff–Urysohn, Hurewicz–Tumarkin, Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's Hilbert cube homogeneity, Bing's pseudo-arc homogeneity, Rubin–Schori–Walsh, and Pol's compactum.
-   - ***Homeomorphism Groups*** (`homeomorphism-groups`, `v0.1.0`, `ambient: [t0]`): 23 properties of $\mathrm{Homeo}(X)$, **5,506** candidates, **57** ZFC witnesses, formalising Arens's compact-open group theorems, Ford's strong local homogeneity, and the separable $T_1$ CDH-torsion discreteness theorem.
+   - ***Homeomorphism Groups*** (`homeomorphism-groups`, `v0.4.0`, `ambient: [t0]`): 23 properties of $\mathrm{Homeo}(X)$, **4,655** candidates, **62** ZFC witnesses, formalising Arens's compact-open group theorems, Ford's strong local homogeneity, and orbit and stabiliser obstructions for CDH spaces.
+   - ***[Weak Separation and Compact Subsets](../monographs/wip/weak-separation/)*** (`weak-separation`, `v0.1.0`) covers 15 properties of arbitrary spaces. There are **166 / 264** ZFC witnesses and **98** unresolved profiles. All 420 signed pairs are decided. The 31 remaining triples are listed in the draft.
    - ***Other Properties*** (`other-properties`, `v0.1.1`): 26-property merge of the six earlier smaller studies (**3,073** ZFC + **51** conditional out of **5,233** candidates).
 
 ### Finite spaces study

@@ -7,8 +7,8 @@ Topology*, with every published result proved in [Lean 4](https://lean-lang.org)
 [Mathlib](https://github.com/leanprover-community/mathlib4).
 
 What began as a formalised counterexample catalogue has grown into a multi-volume mathematical
-library and research programme spanning **598 topological spaces**, **133 properties**, **2,005
-theorems**, **8 Lean-backed LaTeX monographs**, a **171,000-line countable-transitive-model
+library and research programme spanning **655 topological spaces**, **148 properties**, **2,175
+theorems**, **10 Lean-backed LaTeX monographs**, a **171,000-line countable-transitive-model
 forcing and independence library** (15 models of ZFC, including Gödel's $L$, Laver, and
 Baumgartner's $\mathsf{PFA}$ model), a **cardinal-functions classification library**, a public
 **4,830-problem formalized open-problems desk** (208 verified solutions), and **two full
@@ -105,9 +105,12 @@ deployment to the site (`monographs/README.md`):
     Herrlich's orderability, Brouwer & Alexandroff–Urysohn characterisations, Hurewicz–Tumarkin,
     Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's homogeneity of the Hilbert cube, Bing's
     homogeneity of the pseudo-arc, Rubin–Schori–Walsh, and Pol's compactum.
-  - ***Homeomorphism Groups*** (`homeomorphism-groups`, v0.1.0): 23 properties of
+  - ***Homeomorphism Groups*** (`homeomorphism-groups`, v0.4.0): 23 properties of
     $\mathrm{Homeo}(X)$ for $T_0$ spaces (Arens's compact-open group theorems, Ford's strong
-    local homogeneity, CDH-torsion discreteness, 57 ZFC witnesses).
+    local homogeneity, CDH orbit and stabiliser obstructions, 62 ZFC witnesses among 4,655 candidates).
+  - ***[Weak Separation and Compact Subsets](monographs/wip/weak-separation/)*** (v0.1.0)
+    studies 15 properties of arbitrary spaces. All 420 signed pairs are decided.
+    Of 264 candidate profiles, 166 have ZFC constructions and 98 remain unresolved.
   - ***Other Properties*** (`other-properties`, v0.1.1): 26-property consolidation of the six
     earlier foundational studies (3,073 ZFC + 51 conditional out of 5,233 candidates).
 
@@ -116,10 +119,10 @@ deployment to the site (`monographs/README.md`):
 `content/` holds our canonical definitions, space studies, theorems, axioms, operators, and
 monograph-backed classifications (schema in [`content/README.md`](content/README.md)):
 
-- **598 spaces** (559 individual spaces + 12 parameterised families covering 39 rows), **133
-  properties** (58 main, 75 supporting), **2,005 theorems**, **11 constructions/operators**,
+- **655 spaces** (616 individual spaces + 12 parameterised families covering 39 rows), **148
+  properties** (68 main, 80 supporting), **2,175 theorems**, **13 constructions/operators**,
   **21 set-theoretic axioms** (with 15 formally certified joint-consistency regimes), **10
-  in-depth grid/monograph open questions**, and **84 pinned source differences** against Steen &
+  in-depth grid/monograph open questions**, and **86 pinned source differences** against Steen &
   Seebach and π-Base.
 - Every theorem and asserted value carries a verification status (`claimed`, `proved`, or `lean`);
   the published site shows **only Lean-verified results**. Derived values are never stored; the
