@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-  "input_sha256": "0860d0b19fbacf06b8324db507dbbd456ea59338556683ef621867e839efdbcd",
+  "input_sha256": "2638ddf62b6ad55d6ae32fc9be0f37ab122bad05595bfdf598461f5f636c651b",
   "properties": [
     "connected",
     "path-connected",
