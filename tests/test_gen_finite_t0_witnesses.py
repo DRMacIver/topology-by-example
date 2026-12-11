@@ -76,3 +76,16 @@ def test_small_witness_text():
 @pytest.mark.integration
 def test_generated_files_are_up_to_date():
     assert gen.main(["--check"]) == 0
+
+
+def test_noncommuting_generators_with_central_first_symmetry():
+    # The two isolated points can be swapped independently of the three leaves.
+    p = gen.cert.Poset((1, 2, 4, 12, 20, 36))
+    first = gen.moving_aut(p)
+    assert first == (1, 0, 2, 3, 4, 5)
+    assert gen.targeted_noncommuting(p, first) is None
+    g, k = gen.noncommuting_generators(p)
+    assert gen.cert.is_automorphism(p, g)
+    assert gen.cert.is_automorphism(p, k)
+    assert any(g[k[i]] != k[g[i]] for i in range(p.n))
+    assert gen.noncommuting_generators(gen.cert.Poset((1, 2, 7, 11))) is None

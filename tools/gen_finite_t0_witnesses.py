@@ -602,6 +602,31 @@ def noncommuting_pair(p: cert.Poset, auts: list[Order]) -> tuple[Order, Order] |
     return None
 
 
+def noncommuting_generators(p: cert.Poset) -> tuple[Order, Order] | None:
+    """Try coset representatives down the chain fixing successive points.
+
+    For each possible image of x under the subgroup fixing all earlier points,
+    choose one representative. Together with the next stabilizer these generate
+    that subgroup. Testing pairs as we go avoids enumerating the entire group,
+    and works even when the first moving automorphism is central.
+    """
+    domains = cert.degree_domains(p)
+    generators = []
+    for x in range(p.n):
+        for v in bits(domains[x] & ~(1 << x)):
+            d = domains.copy()
+            d[x] = 1 << v
+            g = find_aut(p, d)
+            if g is None:
+                continue
+            for k in generators:
+                if any(g[k[i]] != k[g[i]] for i in range(p.n)):
+                    return g, k
+            generators.append(g)
+        domains[x] = 1 << x
+    return None
+
+
 def targeted_noncommuting(p: cert.Poset, g: Order) -> Order | None:
     """An automorphism `k` with `k(g(x)) != g(k(x))` for some `x`."""
     start = cert.degree_domains(p)
@@ -746,7 +771,7 @@ class Generator:
         self.cores.append(core)
         return core, kept
 
-    def emit(self, index: int, w: Witness) -> Emitted:
+    def emit(self, index: int, w: Witness, *, direct_maps: bool = False) -> Emitted:
         n = f"w{index:03d}"
         p = cert.Poset(w.downs)
         ups = ups_of(w.downs)
@@ -829,11 +854,13 @@ class Generator:
             prove("hfpp", "HomeomorphismFixedPointProperty", False,
                   ["Code.not_hfpp_of_n_eq_zero rfl"])
         else:
-            try:
-                tokens, accepted, _ = cert.aut_certificate(p, max_nodes=20000)
-                auts: list[Order] | None = [tuple(a) for a in accepted]
-            except cert.Budget:
-                tokens = accepted = auts = None
+            auts: list[Order] | None = None
+            if rigid or abel or not direct_maps:
+                try:
+                    tokens, accepted, _ = cert.aut_certificate(p, max_nodes=20000)
+                    auts = [tuple(a) for a in accepted]
+                except cert.Budget:
+                    pass
             ident = tuple(range(w.n))
             tree = rigid or abel
             if tree:
@@ -868,6 +895,8 @@ class Generator:
             else:
                 if auts is not None:
                     pair = noncommuting_pair(p, auts)
+                elif direct_maps:
+                    pair = noncommuting_generators(p)
                 else:
                     k = targeted_noncommuting(p, maps["Moving"])
                     pair = (maps["Moving"], k) if k is not None else None

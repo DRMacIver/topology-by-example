@@ -257,6 +257,11 @@ def {name}Data : ComponentHomotopyData {name}Code :=
 
 
 def pieces(down: Order, cores: list[Order]) -> list[str]:
+    return named_pieces(down, [(f"graph{i}", c) for i, c in enumerate(cores)])
+
+
+def named_pieces(down: Order, cores: list[tuple[str, Order]]) -> list[str]:
+    """Record the embedding of each named core in the original order."""
     result = []
     for mask, trace, kept, sub in reduced.components(down):
         if len(kept) == 1:
@@ -264,11 +269,11 @@ def pieces(down: Order, cores: list[Order]) -> list[str]:
         elif sub == reduced.CIRCLE:
             code, proof = "circle4Code", "ReducedCircleComponents.circleData"
         else:
-            for i, core in enumerate(cores):
+            for name, core in cores:
                 iso = projected.isomorphism(core, sub)
                 if iso is not None:
                     kept = [kept[j] for j in iso]
-                    code, proof = f"graph{i}Code", f"graph{i}Data"
+                    code, proof = f"{name}Code", f"{name}Data"
                     break
             else:
                 raise ValueError(f"missing graph core {sub}")
