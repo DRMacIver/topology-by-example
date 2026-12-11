@@ -15,7 +15,7 @@ Subsequent volumes and drafts therefore target **focused categories of spaces** 
    - *Cardinal Functions of Topological Spaces* (`v0.1.0`) — 15 cardinal functions, Pospíšil/Arhangel'skiĭ/Hajnal–Juhász inequalities, tropical witness calculus, and the Classic Six classification (174 ZFC + 677 gap witnesses, 677 strict ZFC-independence pairs).
    - *Non-Hausdorff Topology and Domain Theory* (`v0.1.0`, `ambient: [t0]`) — 23 properties (1,117/1,897 witnessed in ZFC, 0 unresolved pairs, 6 complete layers; Hofmann–Mislove, Hofmann–Lawson, Nachbin–Hochster, Kleene).
    - *Polish Spaces* (`v0.3.0`, `ambient: [completely-metrizable, separable]`) — 31 properties (191/3,420 witnessed across all 6 dimension strata; Herrlich, Brouwer, Alexandroff–Urysohn, Milnor's hairy ball, Keller, Bing, Rubin–Schori–Walsh, Pol).
-   - *Homeomorphism Groups* (`v0.1.0`, `ambient: [t0]`) — 23 properties of $\mathrm{Homeo}(X)$ (57/5,506 witnessed; Arens, Ford, CDH-torsion discreteness).
+   - *Homeomorphism Groups* (`v0.3.0`, `ambient: [t0]`) — 23 properties of $\mathrm{Homeo}(X)$ (62/4,655 witnessed, with Arens, Ford and CDH orbit obstructions).
    - *Other Properties* (`v0.1.1`) — unnumbered 26-property union of the six earlier smaller collections, expected to be split or superseded rather than graduating directly to a numbered volume.
 5. **Volume 3 (next numbered target):** *Continua* (`ambient: [compact, connected, t2]`), building directly on Volume 2's compact Hausdorff machinery.
 6. **Later / deferred volumes:**
@@ -110,4 +110,4 @@ The long-term aim is not merely to catalogue known counterexamples, but to use t
 
 ---
 
-This note was written by Antigravity (Google's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.
+This note was written by Antigravity (Google's AI model) and updated by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.

@@ -22,7 +22,7 @@ verified). By Thornton's theorem \cite{thornton-1972}, every finite group is iso
 autohomeomorphism group of a finite $\Tzero$ space (poset). Closing all $20$ finite $\Tzero$
 candidates---in particular, settling finite connected non-$\Tone$ posets with non-abelian $\Homeo$
 and $\neg\mathrm{HFPP}$, or verifying further obstructions on $\mathrm{OpO}$ and $\mathrm{SLH}$
-for finite posets---is an immediate, self-contained target for Version~0.2.0.
+for finite posets---is an immediate, self-contained target for a later version.
 
 \subsection{de Groot's Representation Theorem and Countable/Abelian/Torsion Homeomorphism Groups}
 
@@ -31,9 +31,11 @@ $\Homeo(X)$ for a connected, locally connected, complete metrizable (indeed one-
 metric) space $X$---and for every finite or countable group, even a compact metrizable continuum
 built from Cook-type rigid building blocks \cite{cook-1967}. Formalising a countable-group
 construction (such as a compact metrizable space with $\Homeo(X) \cong \Z$, or an infinite torsion
-group $\bigoplus_{\omega} \Z/2\Z$ realised on a connected metrizable space) would populate large
-regions of the $\mathrm{CntH} \land \neg\mathrm{FinH}$ and $\neg\mathrm{CntH} \land \mathrm{TorH}$
-sectors, where our current library has only non-$\Tone$ and finite-group witnesses.
+group $\bigoplus_{\omega} \Z/2\Z$ realised on a connected metrizable space) would test
+the $\mathrm{CntH} \land \neg\mathrm{FinH}$ sector. Its three verified examples all fail
+$\Tone$. In a separable space with countably infinite homeomorphism group, the stabiliser
+obstruction in \Cref{chap:exclusions} rules out $\mathrm{CDH}$, since discreteness
+would force finiteness.
 
 \subsection{Uniquely Homogeneous Hausdorff Spaces}
 
@@ -41,11 +43,12 @@ In our current verified atlas, the only infinite uniquely homogeneous space is t
 right-order integers $\Z_{\mathrm{ro}}$. Whether nontrivial uniquely homogeneous \emph{Hausdorff}
 or \emph{metrizable} spaces exist---spaces whose homeomorphism group acts sharply transitively on
 points---is a subtle classical question in topological dynamics and transformation groups. By
-\Cref{thm:cmp-t2-cnth}, no infinite compact Hausdorff uniquely homogeneous space can be countable,
-and in any abelian topological group without elements of order $2$ (or with nontrivial continuous
-automorphisms), inversion $g \mapsto g^{-1}$ destroys unique homogeneity. Constructing a rigid
+\Cref{thm:cmp-t2-cnth}, no infinite compact Hausdorff uniquely homogeneous space can be countable.
+A nonidentity topological group automorphism fixes the identity and rules out unique
+homogeneity. In an abelian group, inversion is such an automorphism whenever some
+element has order greater than two or infinite order. Constructing a rigid
 topological group (or proving sharp obstructions in the compact/metrizable setting) governs the
-$621$ unresolved $\mathrm{UHom}$ candidates.
+$543$ unresolved $\mathrm{UHom}$ candidates.
 
 \subsection{Homogeneous Non-Bihomogeneous Continua and Higher Homogeneity}
 

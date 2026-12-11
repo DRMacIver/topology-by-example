@@ -148,6 +148,50 @@ contradicting $\mathrm{TorH}$. Since compact metrizable spaces are separable and
 corollary follows.
 \end{proof}
 
+\begin{theorem}[Orbits of countable dense homogeneous spaces]
+In a second-countable $\mathrm{CDH}$ space there are at most countably many orbits.
+Each is a clopen homogeneous $\mathrm{CDH}$ subspace. Every countable open subspace is discrete.
+\end{theorem}
+
+\begin{proof}
+If an orbit $O$ had empty interior, its complement would contain a countable set $D$ dense
+in the whole space, by second countability. For $x\in O$ no homeomorphism could take $D$
+onto $D\cup\{x\}$. Thus $O$ has interior, and translating this interior covers $O$.
+The orbits are open, so each has open complement and meets a fixed countable dense set.
+
+Homeomorphisms carrying one point of $O$ to another restrict to homeomorphisms of $O$.
+To match two countable dense subsets of $O$, adjoin to both the same countable dense
+subset of its complement. A homeomorphism matching the enlarged sets preserves $O$
+and hence matches the original sets.
+
+If $x$ lies in a countable open set $U$, the translates of $U$ cover its orbit.
+Countably many suffice by second countability, so the orbit is countable.
+By \Cref{thm:cdh-obstructions} it is discrete, and since it is open, $x$ is isolated.
+For example, $\Q\sqcup\N^{\N}$ fails $\mathrm{CDH}$ because of its open rational summand.
+\end{proof}
+
+\begin{theorem}[Small stabilisers and commutativity]
+A separable $\mathrm{CDH}$ space $X$ is discrete if some point has countable stabiliser
+or if $\Homeo(X)$ is abelian.
+\end{theorem}
+
+\begin{proof}
+Fix a countable dense set $D$. If $x$ has countable stabiliser, there are only countably
+many $h$ with $h(x)\in D$, since the maps taking $x$ to any given point form a coset
+of its stabiliser whenever such maps exist. For each $y\in X$, some $h$ carries
+$D\cup\{x,y\}$ onto $D$. The countably many sets $h^{-1}(D)$ therefore cover $X$.
+
+If $\Homeo(X)$ is abelian, fix $f\in\Homeo(X)$ and put $E=\bigcup_{n\geq 0}f^n(D)$.
+Choose $g$ carrying the countable dense set $E$ onto $D$. Then
+$f(D)=g(f(E))\subseteq D$. Taking $f$ to carry $D$ onto $D\cup\{y\}$ gives $y\in D$
+for every $y\in X$. In both cases $X$ is countable, so \Cref{thm:cdh-obstructions} applies.
+\end{proof}
+
+In particular, unique homogeneity gives trivial stabilisers. A countable homeomorphism
+group with finitely many orbits gives countability even without assuming separability,
+since each orbit is countable. Under $\mathrm{CDH}$ this forces discreteness and hence
+finiteness, since an infinite discrete space has uncountably many permutations.
+
 \section{Subsingleton and Finite Collapses}
 
 Under the ambient $\Tzero$ hypothesis, every finite $\Tone$ space is discrete (hence Hausdorff,
