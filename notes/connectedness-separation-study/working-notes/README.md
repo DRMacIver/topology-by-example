@@ -19,6 +19,9 @@ It reduces the simultaneous separator conclusion to at most two deletions.
 The [opposite-core argument](two-core-crosses.md) gives either disjoint
 refinements across the two complements or a closed candidate covered
 by two totally disconnected sets whose clopen pieces always meet.
+The [two-core descent](two-core-descent.md) applies in both cases and
+produces a subcandidate covered by countably many closed totally
+disconnected sets meeting pairwise in one inherited core.
 
 The [attempted two-core construction](two-core-colouring.md) fails for
 every choice of its tests. Its last section gives a disconnecting
