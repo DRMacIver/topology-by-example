@@ -36,9 +36,11 @@ The candidate still fits five allowed rows. The current witnesses for those rows
 The coset enumeration and representation searches have produced neither a completed
 enumeration over the trivial subgroup nor a nontrivial image. Multiple ACE schedules
 reached 120 million coset allocations. In 48 trials on twelve two-generator subgroups,
-32 found index one and the rest exhausted the allocation or time budget. The group's
-triviality, commutativity, finiteness, and torsion-freeness remain undetermined, along
-with the space's asphericity.
+32 found index one and the rest exhausted the allocation or time budget. A permutation
+search propagated both relators for every conjugacy type of the first generator in degrees
+8 through 15 and found no noncommuting images. A search restricted to transitive actions
+also found none in degrees 16 through 18. The group's triviality, commutativity,
+finiteness, and torsion-freeness remain undetermined, along with the space's asphericity.
 
 ## Examples resolved in this round
 
@@ -70,8 +72,10 @@ with the space's asphericity.
   and Lean proves that a finite aspherical model for that group must have Euler
   characteristic one. `FiniteT0ReductionHigmanCore816a` checks the group and Euler
   obstruction on one exact 296-point core. SAT establishes the fixed-point property
-  on these cores. The SAT certificates and the six other Tietze certificates still
-  need Lean replay.
+  on these cores. Failed-image propagation also refutes a fixed-point-free map on core `02d4159672`.
+  A dependency slice reduced the trace from 5,066 to 4,815 probes, and the reduced trace
+  independently empties domain 277. The fixed-point certificates and the six other
+  Tietze certificates still need Lean replay.
 - The 65-point sample `e2fa22ca` has nonabelian fundamental group of order 203.
   The 77-point sample `3742e6af` has infinite nonabelian fundamental group, witnessed
   by a nonzero period in the integral weights of its sixteen-point action. Lean checks
@@ -120,7 +124,7 @@ more generators, it cannot be aspherical. The bound is particularly effective at
 | Virtual cyclicity | `FiniteT0ReductionGroupVirtuallyCyclic` proves the structural torsion criterion. `FiniteT0ReductionCyclicCosetTable` checks the finite-index premise, computes the exact index when supplied with a matching transitive action, and relates the index and generator order to the group order. `FiniteT0ReductionPendingDihedral` checks index two, infinitude, torsion, and failure of asphericity on the exact 37-point historical sample `6d1493be`. `FiniteT0ReductionPendingCyclicIndex` and `FiniteT0ReductionPendingCyclicIndex128` check the index and torsion argument for the historical presentations `c1dac3dc` and `5be7b4b2`. Their companion `Space` modules check the identifications with the exact 65- and 73-point posets and deduce failure of asphericity. |
 | Simplicial collapses | `FiniteT0ReductionCollapse` proves homotopy equivalence for a finite collapse sequence. The graph endpoint and the two examples from the earlier pilot are checked in `FiniteT0ReductionCollapseGraph` and `FiniteT0ReductionCollapseExamples`. |
 | Free abelian subgroup obstruction | `FiniteT0ReductionTorusObstruction` rules out asphericity when the specialization dimension is below the rank of a free abelian subgroup. `FiniteT0ReductionGroupHexagonalSpace` applies it to the exact 65-point sample. |
-| Fixed-point decisions on specific posets | `FiniteT0ReductionPendingFPP` proves three positive cases by propagation and two negative cases by explicit fixed-point-free maps. `FiniteT0ReductionPendingFPPPruned84` and `FiniteT0ReductionPendingFPPPruned93` prove the property on exact historical samples `917c0b5b` and `96396463`, using 393 and 416 failed-image probes respectively. |
+| Fixed-point decisions on specific posets | `FiniteT0ReductionPendingFPP` proves three positive cases by propagation and two negative cases by explicit fixed-point-free maps. `FiniteT0ReductionPendingFPPPruned84` and `FiniteT0ReductionPendingFPPPruned93` prove the property on exact historical samples `917c0b5b` and `96396463`, using 393 and 416 failed-image probes respectively. `FiniteT0ReductionPendingFPPPruned138` and `FiniteT0ReductionPendingFPPPruned142` prove it on `c8361925` and `65f118e6`, using 2,814 and 897 probes respectively. |
 | Sequential SAT counter | `FiniteT0ReductionPendingFPPSeqCounter` proves the auxiliary clauses are satisfiable exactly when one image is selected. |
 | Refutations for fixed-point searches | `FiniteT0ReductionFixedPointLRAT` proves that any fixed-point-free monotone map induces an assignment satisfying the sequential CNF. `FiniteT0ReductionRup` checks selected input clauses and consecutive ranges of reverse-unit-propagation steps. The large 296-point trace for `02d4159672` still contains 149,066 derivations after dependency trimming and uses RAT steps. |
 | Pruning the fixed-point search domains | `FiniteT0ReductionFixedPointPruning` proves that arc propagation and exclusion of an image whose forced assignment produces an empty domain both preserve all fixed-point-free monotone maps. It deduces the fixed-point property when any resulting domain is empty. |
