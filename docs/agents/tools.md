@@ -6,6 +6,21 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this befo
 
 Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
 
+- `solution_witness_search.py --all-pairs --deeper 90 --exclude-ids FILE` checks every ordered
+  pair of profiles (including self-pairs) under sum, product and wedge, and every
+  implemented unary operator on each profile. The fingerprint contains signed property facts and
+  side conditions. The second layer extends selected intermediates only. `--probe-instances`
+  uses the built Lean library to fill missing nonempty and nontrivial instances in memory.
+  With `--check-signatures`, Lean also checks each mined auxiliary lemma at its proposed canonical
+  type, allowing unqualified type names that would otherwise be skipped.
+  `near_misses` lists one or two unknown facts that would suffice for one or more targets.
+  `independence_leads` identifies named cells with opposite verified branches. For each such
+  lead, check a forcing certificate and the exact equivalence in Lean. Neither output establishes
+  a catalogue resolution by itself. The exclusions file has one pending problem ID per line.
+- `problem_implications.py --verify --exclude-file FILE` compares Type A literature statements,
+  checking candidate implications, incompatible pairs and exhaustive alternatives in Lean.
+  It tries recorded solution declarations with the required polarity. Use `--verify --lean` for
+  the checked Lean examples. With no verification flag it reports syntactic candidates only.
 - `literature_index.py find --query 'property,~other property' [--text TERM]
   [--source ID] [--direct] [--format json]`: retrieve unformalised textbook
   reference leads across all π-Base properties. `check --complete` validates
