@@ -364,7 +364,10 @@ def test_simplicial_collapse_resolves_a_three_dimensional_weak_core():
     _, weak, _, _ = ev.core_data(profile.canon)
     core = R.restrict(profile.canon.down, weak)
     assert R.height(core) == 3
-    assert R.collapse_to_graph(order_complex((1 << len(core)) - 1, core)) == 16
+    simplices = order_complex((1 << len(core)) - 1, core)
+    graph = R.simplicial_collapse(simplices)
+    assert max(map(int.bit_count, graph)) == 2
+    assert len(simplices) - len(graph) == 32
     ev.profile_pi1(profile)
     assert profile.facts[R.ASPH][0] is True
     assert "elementary collapses" in profile.facts[R.ASPH][1]
@@ -372,7 +375,54 @@ def test_simplicial_collapse_resolves_a_three_dimensional_weak_core():
     assert profile.facts["torsion-free-fundamental-group"][0] is True
 
     sphere = R.from_covers(6, [(x, y) for x in range(4) for y in range(2, 6) if x // 2 < y // 2])
-    assert R.collapse_to_graph(order_complex((1 << len(sphere)) - 1, sphere)) is None
+    boundary = order_complex((1 << len(sphere)) - 1, sphere)
+    assert R.simplicial_collapse(boundary) == boundary
+
+
+def test_two_dimensional_collapse_enables_asphericity_check():
+    down = R.from_covers(27, [
+        (0, 5), (3, 5), (0, 6), (3, 6), (0, 7), (4, 7), (0, 8), (4, 8), (1, 9),
+        (4, 9), (2, 10), (4, 10), (3, 11), (4, 11), (3, 12), (4, 12), (1, 13),
+        (2, 13), (2, 14), (3, 14), (1, 15), (4, 15), (2, 16), (3, 16), (5, 17),
+        (8, 17), (10, 17), (14, 17), (5, 18), (7, 18), (10, 18), (16, 18), (9, 19),
+        (11, 19), (13, 19), (16, 19), (6, 20), (7, 20), (13, 20), (15, 20), (16, 20),
+        (6, 21), (8, 21), (11, 21), (13, 21), (14, 21), (15, 21), (1, 22), (16, 22),
+        (2, 23), (15, 23), (22, 24), (23, 24), (9, 25), (12, 25), (22, 25),
+        (12, 26), (14, 26), (23, 26),
+    ])
+    ev = R.Evaluator([], {}, R.CoreIndex())
+    profile = ev.profile(down)
+    _, weak, _, _ = ev.core_data(profile.canon)
+    assert R.height(R.restrict(profile.canon.down, weak)) == 3
+    ev.profile_pi1(profile)
+    assert profile.pres[1] == 2
+    assert profile.pres[0].dropped == 0
+    ev.profile_small_cancellation(profile)
+    assert profile.facts[R.ASPH][0] is True
+    assert "collapsed to dimension 2" in profile.facts[R.ASPH][1]
+
+
+def test_relator_product_exposes_a_sphere_summand():
+    # In the presence of abAB, the second loop is freely homotopic to cBC.
+    a, A, b, B, c, C = range(6)
+    original = R.tietze_simplify(3, [(a, b, A, B), (A, b, a, B, c, B, C)])
+    assert original.dropped == 0
+    shortened = R.shorten_by_relator_products(original)
+    assert shortened.gens == 2 and not shortened.rels and shortened.dropped == 1
+
+
+def test_aspherical_model_obstructions_use_euler_and_high_homology():
+    wrong_euler = R.Profile(chi=1)
+    wrong_euler.reject_aspherical_model(0, "torus")
+    assert wrong_euler.facts[R.ASPH][0] is False
+
+    wrong_homology = R.Profile(chi=0, hom=((1, ()), (2, ()), (0, ()), (1, ()), (1, ())))
+    wrong_homology.reject_aspherical_model(0, "torus")
+    assert wrong_homology.facts[R.ASPH][0] is False
+
+    matching = R.Profile(chi=0, hom=((1, ()), (2, ()), (1, ())))
+    matching.reject_aspherical_model(0, "torus")
+    assert R.ASPH not in matching.facts
 
 
 def test_tietze_keeps_euler_characteristic():

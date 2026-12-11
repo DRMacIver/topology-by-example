@@ -366,8 +366,8 @@ def chain_count(down: Order) -> int:
     return sum(c)
 
 
-def collapse_to_graph(simplices: set[int]) -> int | None:
-    """Count elementary collapses to a graph, or return None if this search gets stuck.
+def simplicial_collapse(simplices: set[int]) -> set[int]:
+    """Greedily remove free faces and their sole immediate cofaces, keeping all vertices.
 
     The nonempty simplices are bit masks. A face with exactly one immediate coface has
     no larger coface, since a larger coface would give at least two immediate ones.
@@ -379,7 +379,6 @@ def collapse_to_graph(simplices: set[int]) -> int | None:
         for vertex in bits(simplex):
             cofaces[simplex ^ (1 << vertex)].add(simplex)
     queue = sorted(face for face in remaining if face.bit_count() > 1 and len(cofaces[face]) == 1)
-    count = 0
     for face in queue:
         if face not in remaining or len(cofaces[face]) != 1:
             continue
@@ -391,8 +390,28 @@ def collapse_to_graph(simplices: set[int]) -> int | None:
                 cofaces[boundary_face].remove(simplex)
                 if boundary_face.bit_count() > 1 and len(cofaces[boundary_face]) == 1:
                     queue.append(boundary_face)
-        count += 1
-    return None if any(s.bit_count() > 2 for s in remaining) else count
+    return remaining
+
+
+def edge_pres_of_complex(simplices: set[int], n: int, root: int):
+    """Edge-path presentation of a connected simplicial complex on all n vertices."""
+    import finite_t0_group_certificates as gc
+    from finite_t0_pi1_certificates import bfs_tree
+
+    edges = sorted(tuple(bits(s)) for s in simplices if s.bit_count() == 2)
+    index = {edge: 2 * i for i, edge in enumerate(edges)}
+    lower = [1 << i for i in range(n)]
+    for a, b in edges:
+        lower[b] |= 1 << a
+    # bfs_tree uses only adjacency; the lower masks here record edges of the 1-skeleton.
+    tree = bfs_tree(tuple(lower), root)
+    triangles = sorted(tuple(bits(s)) for s in simplices if s.bit_count() == 3)
+    rels = [(index[a, b], index[b, c], index[a, c] ^ 1) for a, b, c in triangles]
+    for v in range(n):
+        if v != root:
+            a, b = sorted((v, tree.parent[v]))
+            rels.append((index[a, b],))
+    return gc.Pres(len(edges), rels)
 
 
 def f2_betti(simplices: Iterable[int]) -> list[int]:
@@ -1428,6 +1447,39 @@ def sc_group_facts(gens: int, rels: Sequence[Word], trivial: bool | None = None
     return out
 
 
+def shorten_by_relator_products(presentation: Tietze) -> Tietze:
+    """Shorten a small presentation by homotopy-preserving relator products.
+
+    Replacing a relator by a product with a cyclic conjugate of another relator or its
+    inverse changes its loop by a nullhomotopic loop after attaching the other cell.
+    The attaching maps are free-homotopic in that subcomplex, so attaching the last
+    cell gives homotopy equivalent complexes (Hatcher, Proposition 0.18).
+    """
+    result = presentation
+    for _ in range(4):
+        if not 2 <= len(result.rels) <= 4 or sum(map(len, result.rels)) > 48:
+            break
+        rotations = [symmetrise([r]) for r in result.rels]
+        best = None
+        for i, forms in enumerate(rotations):
+            for j, others in enumerate(rotations):
+                if j == i:
+                    continue
+                for left in forms:
+                    for right in others:
+                        product = cyclic_reduce(left + right)
+                        saved = len(left) - len(product)
+                        if saved > 0 and (best is None or saved > best[0]):
+                            best = (saved, i, product)
+        if best is None:
+            break
+        _, i, new = best
+        updated = tietze_simplify(result.gens, [*result.rels[:i], new, *result.rels[i + 1:]])
+        result = Tietze(updated.gens, updated.rels, result.dropped + updated.dropped,
+                        result.eliminated + updated.eliminated)
+    return result
+
+
 # ---------------------------------------------------------------- facts and the index
 
 Fact = tuple  # (value: bool, evidence: str)
@@ -1553,7 +1605,18 @@ class Profile:
     canon: Canon | None = None
     done: set = field(default_factory=set)
     checks: dict[str, list[str]] = field(default_factory=lambda: defaultdict(list))
-    pres: tuple | None = None        # (Tietze result, weak-core height), kept by `profile_pi1`
+    pres: tuple | None = None        # (Tietze result, dimension of the complex used)
+    collapsed: set[int] | None = None
+
+    def reject_aspherical_model(self, chi: int, rule: str) -> None:
+        """Reject asphericity if the component disagrees with a 2D K(π₁, 1)."""
+        if self.chi != chi:
+            reason = "Euler characteristic differs"
+        elif self.hom is not None and len(self.hom) > 3:
+            reason = "homology above degree 2"
+        else:
+            return
+        self.facts.setdefault(ASPH, (False, f"tier2:2-dimensional K(π₁,1) ({rule}): {reason}"))
 
 
 COMP_COORDS = HOMOLOGY_COORDS + PI1_COORDS + (ASPH, "contractible")
@@ -2008,14 +2071,21 @@ class Evaluator:
         core = canonical(restrict(down, weak)).down
         h = height(core)
         before = set(pr.facts)
-        collapses = None
+        collapses = 0
+        collapsed = None
         if h > 1 and chain_count(core) <= 20_000:
-            collapses = collapse_to_graph(order_complex((1 << len(core)) - 1, core))
-            self.fire("simplicial-collapse-to-graph", collapses is not None)
-        if h <= 1 or collapses is not None:
+            simplices = order_complex((1 << len(core)) - 1, core)
+            remaining = simplicial_collapse(simplices)
+            dimension = max(s.bit_count() for s in remaining) - 1
+            if dimension < h and dimension <= 2:
+                collapses = (len(simplices) - len(remaining)) // 2
+                collapsed = remaining
+                h = dimension
+            self.fire("simplicial-collapse-to-graph", h <= 1)
+        if h <= 1:
             # The order complex is homotopy equivalent to a connected graph.
             rank = 1 - pr.chi
-            ev = ("tier2:graph (core height <= 1)" if h <= 1 else
+            ev = ("tier2:graph (core height <= 1)" if not collapses else
                   f"tier2:graph ({collapses} elementary collapses of the weak core's order complex)")
             for c, v in (("simply-connected", rank == 0), ("abelian-fundamental-group", rank <= 1),
                          ("finite-fundamental-group", rank == 0),
@@ -2024,9 +2094,13 @@ class Evaluator:
             self.fire("graph", True)
             self.profile_rules(pr)
             return
-        pres = pc.edge_pres(core, pc.bfs_tree(core))
+        pres = (pc.edge_pres(core, pc.bfs_tree(core)) if collapsed is None else
+                edge_pres_of_complex(collapsed, len(core), 0))
         tz = tietze_simplify(pres.gens, pres.rels)
         pr.pres = (tz, h)
+        pr.collapsed = collapsed
+        if collapsed is not None:
+            pr.checks[ASPH].append(f"order complex collapsed to dimension {h} in {collapses} steps")
         pr.checks["pi1"].append(f"tietze: {tz.gens} generators, {len(tz.rels)} relators, "
                                 f"{tz.dropped} dropped, height {h}")
         # Library targets of finite_t0_pi1_certificates (matching up to renaming).
@@ -2043,7 +2117,8 @@ class Evaluator:
                 if root == 0:
                     t2 = tz
                 else:
-                    p2 = pc.edge_pres(core, pc.bfs_tree(core, root))
+                    p2 = (pc.edge_pres(core, pc.bfs_tree(core, root)) if collapsed is None else
+                          edge_pres_of_complex(collapsed, n_core, root))
                     t2 = tietze_simplify(p2.gens, p2.rels)
                 if t2.gens > 4:
                     continue
@@ -2080,20 +2155,31 @@ class Evaluator:
                     pr.checks[c].append("group analysis: undecided")
         # Asphericity.
         if ASPH not in pr.facts:
-            if h <= 2 and tz.dropped > 0:
+            short = shorten_by_relator_products(tz) if h <= 2 and not tz.dropped else tz
+            why = " after shortening by relator products" if short != tz else ""
+            if h <= 2 and short.dropped > 0:
                 # K ≃ P ∨ (S²)^d with d > 0: π₂ ≠ 0 (S² is a retract).
-                pr.facts[ASPH] = (False, "tier2:2-dimensional, Tietze dropped a relator (S² summand)")
+                pr.facts[ASPH] = (False, "tier2:2-dimensional, Tietze dropped a relator"
+                                  f"{why} (S² summand)")
                 self.fire("s2-summand", True)
-            elif h <= 2 and not tz.rels:
-                pr.facts[ASPH] = (True, "tier2:2-dimensional, presentation collapses to a graph")
+            elif h <= 2 and not short.rels:
+                pr.facts[ASPH] = (True, f"tier2:2-dimensional, presentation collapses to a graph{why}")
                 self.fire("collapse-to-graph", True)
-            elif h <= 2 and len(tz.rels) == 1 and proper_power(tz.rels[0]) is None:
-                pr.facts[ASPH] = (True, "tier2:Lyndon (one relator, not a proper power; "
+            elif h <= 2 and len(short.rels) == 1 and proper_power(short.rels[0]) is None:
+                pr.facts[ASPH] = (True, f"tier2:Lyndon (one relator{why}, not a proper power; "
                                         "Lyndon–Schupp III.11, not checked against the source)")
                 self.fire("lyndon", True)
-            elif not tz.rels and pr.higher:
-                pr.facts[ASPH] = (False, "tier2:free π₁ and nonzero higher homology")
-                self.fire("free-higher", True)
+            if h <= 2 and not short.rels and short != tz:
+                for c, value in zip(PI1_COORDS, (short.gens == 0, short.gens <= 1,
+                                                 short.gens == 0, True)):
+                    pr.facts.setdefault(c, (value, f"tier2:free presentation{why}"))
+        if ASPH not in pr.facts and not tz.rels and pr.higher:
+            pr.facts[ASPH] = (False, "tier2:free π₁ and nonzero higher homology")
+            self.fire("free-higher", True)
+        if ASPH not in pr.facts and len(tz.rels) == 1 and proper_power(tz.rels[0]) is None:
+            pr.reject_aspherical_model(2 - tz.gens, "Lyndon's one-relator theorem")
+        if ASPH not in pr.facts and matched is not None and matched[0] == "higmanPres":
+            pr.reject_aspherical_model(1, "Higman's presentation complex")
         self.profile_rules(pr)
         if ASPH not in pr.facts:
             pr.checks[ASPH].append(f"no rule applies (height {h}, {tz.gens} generators, "
@@ -2287,10 +2373,9 @@ class Evaluator:
         C(6), C(4)–T(4) or C(3)–T(6) with no proper powers and no repeated relators
         (`small_cancellation`), its presentation complex P is aspherical, so P is a K(π₁, 1) of
         dimension two and `sc_group_facts` applies. Asphericity of the *space* is concluded only
-        on the 2-skeleton route: the weak core has height at most 2 and Tietze dropped no
-        relator, so the order complex of the weak core is homotopy equivalent to P (collapse a
-        spanning tree; Tietze eliminations are homotopy equivalences; the same argument as the
-        Lyndon rule of `profile_pi1`)."""
+        when the order complex of the weak core has dimension at most 2, possibly after
+        elementary collapses, and Tietze dropped no relator. Collapsing a spanning tree and
+        applying the Tietze eliminations then give a homotopy equivalence with P."""
         if "small-cancellation" in pr.done or all(c in pr.facts for c in PI1_COORDS + (ASPH,)):
             return
         pr.done.add("small-cancellation")
@@ -2302,7 +2387,7 @@ class Evaluator:
         beat = beat_core_mask((1 << len(down)) - 1, down, up, linear=True)
         weak = weak_core_mask(beat, down, up, linear=True)
         core = canonical(restrict(down, weak)).down
-        h = height(core)
+        h = pr.pres[1] if pr.collapsed is not None else height(core)
         if h <= 1:
             return    # a graph: `profile_pi1` settles everything
         # The Tietze result depends on the spanning tree; every root gives a presentation of π₁
@@ -2314,7 +2399,8 @@ class Evaluator:
             if i == 0 and pr.pres is not None:
                 t = pr.pres[0]
             else:
-                pres = pc.edge_pres(core, pc.bfs_tree(core, root))
+                pres = (pc.edge_pres(core, pc.bfs_tree(core, root)) if pr.collapsed is None else
+                        edge_pres_of_complex(pr.collapsed, n_core, root))
                 t = tietze_simplify(pres.gens, pres.rels)
             got = small_cancellation(t.gens, t.rels)
             if got is not None:
@@ -2331,9 +2417,12 @@ class Evaluator:
             pr.facts.setdefault(c, (v, f"tier2:small-cancellation {sc} ({why}; Huebschmann 1979, "
                                        "not checked against the source)"))
         if h <= 2 and tz.dropped == 0:
-            pr.facts.setdefault(ASPH, (True, f"tier2:small-cancellation {sc} (2-dimensional weak core, "
-                                             "no relator dropped: the order complex is ≃ the "
-                                             "aspherical presentation complex)"))
+            complex_desc = ("order complex collapsed to dimension 2" if pr.collapsed is not None
+                            else "2-dimensional order complex")
+            pr.facts.setdefault(ASPH, (True, f"tier2:small-cancellation {sc} ({complex_desc}, "
+                                             "no relator dropped)"))
+        elif ASPH not in pr.facts:
+            pr.reject_aspherical_model(1 - tz.gens + len(tz.rels), f"small cancellation {sc}")
         self.profile_rules(pr)
         self.fire("small-cancellation", pr.facts != before)
 
