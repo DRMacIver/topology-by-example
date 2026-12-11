@@ -1003,7 +1003,7 @@ def resolve_pending(args) -> None:
         down = fc.relabel(R.from_covers(e["n"], e["covers"]))
         t0 = time.time()
         try:
-            sp = ev.evaluate(down, origin="resolve")
+            sp = ev.evaluate(down, origin="resolve", sample_origin=R.origin_of_item(e))
             status = sp.status
         except R.Timeout:
             status, sp = "timeout", None
@@ -1017,7 +1017,8 @@ def resolve_pending(args) -> None:
                 best_key[r] = sp.key
         elif sp is not None and status == "pending":
             resolved["still_pending"][e["digest"]] = {
-                "n": sp.n, "unknown": sp.unknown(PROPERTIES),
+                "n": sp.n, "covers": e["covers"], "origin": e["origin"],
+                "unknown": sp.unknown(PROPERTIES),
                 "rows": [R.row_string(r) for r in ev.alive(sp)],
                 "checks": {c: list(sp.checks.get(c, [])) for c in sp.unknown(PROPERTIES)}}
         resolved["done"].append(e["digest"])

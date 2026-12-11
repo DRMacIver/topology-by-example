@@ -15,6 +15,10 @@ whose full row is available. In that case the journal retains the parent, move a
 used by the transfer. Independently re-evaluated computational improvements go into the
 local reducer table through `adopt`.
 
+The Codex worktree's active queues retain only the remaining candidate. The original
+queue files are archived under `work/finite-poset-study/goal/queues-before-reconciliation/`,
+and `resolution-summary.json` records the full computed rows and the remaining coordinates.
+
 At the recorded checkpoint, 659 distinct candidates have complete computed rows. The
 remaining candidate, `22851dff`, is a connected acyclic 93-point space. Its
 two-generator, two-relator presentation has trivial abelianization, and the group
@@ -45,10 +49,10 @@ in Lean.
   Klein-bottle complex along an infinite cyclic subgroup. A Nielsen change exposes the
   two injective attaching maps. The replay resolves asphericity and torsion-freeness.
   Lean checks the presentation's isomorphism with the amalgam and its torsion-freeness.
-- The 69-point sample `2137f244` has a group of order 2160. The computed upper bound comes
-  from 4320 representative transitions with derivations, and the lower bound comes from a
-  transitive permutation action. The Python certificate checker accepts both. The first
-  attempt to check the concrete Lean certificate exceeded available memory.
+- The 69-point sample `2137f244` has a fundamental group that is the direct product of
+  the binary icosahedral group and a cyclic group of order eighteen. Lean checks the
+  changes of generators, order 2160, and the resulting failure of asphericity on the
+  exact space.
 - All fifteen candidates built from the Higman model have complete computed rows. Checked
   beat deletions give seven distinct cores. Computed Tietze certificates identify each
   core's fundamental group with Higman's group. All seven have Euler characteristic three,
