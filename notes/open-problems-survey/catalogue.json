@@ -4772,8 +4772,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 27, Problem 3, p. 234",
-      "axioms_or_forcing_note": "ZFC (consistent examples exist under CH, diamond, and b = omega_1 variants; ZFC existence is open)",
-      "status_notes": "Open in ZFC as of 2026. Also Problem 50 of van-mill-reed-1990-open-problems (Ch. 4, p. 55). Consistent separable Dowker spaces exist under CH (Juhasz-Kunen-Rudin 1976), clubsuit, and various small-cardinal hypotheses, but no ZFC construction is known.",
+      "axioms_or_forcing_note": "ZFC. The question asks for a separable example without any additional set-theoretic hypothesis.",
+      "status_notes": "Also Problem 50 of van-mill-reed-1990-open-problems (Ch. 4, p. 55). Under CH, Juhász, Kunen and Rudin constructed a hereditarily separable Dowker space (Canad. J. Math. 28 (1976), 998–1005, §2).",
       "rank": 67,
       "id": "TBE-OP-0067"
     },
