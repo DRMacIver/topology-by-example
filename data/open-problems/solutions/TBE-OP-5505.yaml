@@ -1,9 +1,9 @@
 problem_id: TBE-OP-5505
 resolution: proved
-date: "2026-12-11"
-contributor: Evgenii Pavlov
-github: ep599
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
 agent: Codex
 model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5505.proved
-notes: "The witness is the wedge of the Hilbert cube, the closed sine curve and the complete rational-branching tree, which inherits the fixed-point property from its summands. The sine curve prevents contractibility, the cube forces dimension greater than one, and points with and without compact neighbourhoods belong to different orbits."
+lean_declaration: TopologyByExample.OpenProblems.Solutions.FixedPointWedges.op5505
+notes: Wedge the sine curve chain, the Hilbert cube and the countable metric hedgehog. Each summand has the fixed-point property and contributes a separate obstruction.

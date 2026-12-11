@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5085
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OrbitReuse.op5085
+notes: Take the real line times the cofinite natural numbers. A homeomorphism fixing a horizontal section preserves the vertical fibres.

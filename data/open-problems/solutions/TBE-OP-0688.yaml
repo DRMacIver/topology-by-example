@@ -18,5 +18,8 @@ notes: 'No: the Sorgenfrey line S is not a closed subspace of any topological gr
   embedding, Lindelof Hausdorff topological group). The argument and the Lean proof were written by an
   AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. No published source
   recording this answer was found (the 2008 Arhangel''skii-Tkachenko monograph still lists the question
-  as open); the argument is short and may well be known or folklore. Not checked by a human. Not claimed
+  as open). Arhangel''skii, "Some problems and lines of investigation in general topology",
+  Comment. Math. Univ. Carolin. 29 (1988), p. 621, Problem 24 (https://dml.cz/handle/10338.dmlcz/106678),
+  records that he posed the question in 1978. Problem 23 asks the more general closed-embedding
+  question for Lindelof spaces. The argument may be known or folklore. Not checked by a human. Not claimed
   as new.'

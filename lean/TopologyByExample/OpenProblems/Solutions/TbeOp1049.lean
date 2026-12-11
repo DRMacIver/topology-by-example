@@ -27,6 +27,10 @@ discrete; the paths `b(i, s) → c(j + 2i, s) → a(j, s) → a(i, s)` show that
 two of them is everything, so their meet is indiscrete. For `2 ≤ n < 10` a single discrete
 topology suffices.
 
+For sufficiently large sizes, Brown and Watson, *Mutually complementary partial orders*,
+Discrete Math. 113 (1993), 27–39, give a lower bound of order n/log n and an upper
+bound of 0.486n.
+
 The construction and the proof were found and formalized by an AI model (OpenAI's Codex,
 GPT-6.2 Astra) and checked by Claude agents and by Lean. No published source recording this
 answer was found; the result is not claimed as new and may well be known.

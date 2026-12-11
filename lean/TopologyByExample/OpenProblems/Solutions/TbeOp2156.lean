@@ -22,6 +22,9 @@ with `P(0), P(1), Q(0), Q(1) ∈ {0, 1}`, so `s` and `1 - s` are units of `ℤ[r
 and `1 - r = r⁵` are units. Using the two nonreal conjugates of `r`, both units have norm `1`;
 a bound on the trace of `s` and a reduction modulo `5` leave only the four listed values.
 
+Niklasch's *Family Portraits of Exceptional Units* (1995), §3, gives another route to the
+upper bound through the twelve exceptional units of the cubic field of discriminant −23.
+
 The proof was written by an AI model (OpenAI's Codex, GPT-6.2 Astra) and checked by Claude
 agents and by Lean.
 

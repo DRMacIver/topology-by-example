@@ -31,11 +31,11 @@ the diagonal point at the origin, and it is nonempty for large `n`, because the 
 interior of `V`. So `V` is not connected.
 
 The example and argument were proposed by an AI model (OpenAI's Codex, GPT-6.2 Astra) asked for
-help on this problem, and checked by the agents and by Lean. A. Illanes, *Small connected
-neighborhoods containing the diagonal of a product*, Topology Appl. 230 (2017), 506–516, is
-reported to characterize the chainable continua whose diagonal has arbitrarily small connected
-neighbourhoods; that paper was not read. The result is not claimed to be new, and it has not been
-checked by a human.
+help on this problem, and checked by the agents and by Lean. Illanes, *Small connected
+neighborhoods containing the diagonal of a product*, Topology Appl. 230 (2017), 506–516,
+refutes Bellamy's Conjecture 8 and characterizes which chainable continua have arbitrarily small
+connected neighbourhoods of the diagonal (Corollary 3.2). The argument uses the double sine curve
+described above. It has not been checked by a human.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 Lucas Wiman (lucaswiman).

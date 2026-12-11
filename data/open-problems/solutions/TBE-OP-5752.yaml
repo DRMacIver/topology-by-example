@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5752
+resolution: disproved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OtherReuse.op5752
+notes: Use the injection from subsets of the naturals to compact subsets of the rationals given by subsequences with their limit.

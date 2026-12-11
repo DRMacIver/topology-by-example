@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from itertools import zip_longest
 from pathlib import Path
 import sys
 
@@ -43,7 +44,8 @@ def parse_property_list(text):
 
 
 def search(content, properties, recipes=(), *, auxiliary_properties=(), rounds=3,
-           max_nodes=2000, progress=None):
+           max_nodes=2000, progress=None, seed_ids=None, operator_ids=None,
+           min_status="lean", balance=False):
     """Keep the first witness for each signed partial signature and condition set.
 
 Unknown, true and false are distinct. Full rows (including unselected properties)
@@ -53,7 +55,9 @@ coordinates so representatives that differ on key background properties (for
 instance ``has-closed-point``, ``compact``, or ``hyperconnected``) are both kept
 for downstream operator expansion. Seeds may already be deep constructions;
 rounds count expansion steps from seeds, not expression depth. Only unconditional
-canonical results are used.
+inputs are used. The optional filters restrict starting spaces and operators.
+Exploratory callers can lower min_status for hypothetical rows. With balance,
+interleave operators and reserve an equal share of remaining capacity per round.
 """
     if rounds < 0 or max_nodes < 1:
         raise ValueError("rounds must be nonnegative and max_nodes positive")
@@ -67,7 +71,7 @@ canonical results are used.
     bits = _Bits(content)
     mask = sum(3 << (2 * bits.prop[p]) for p in retention_properties)
     mask |= sum(1 << b for b in bits.cond.values())
-    evaluator = _CandidateEvaluator(content, (), "lean", bits)
+    evaluator = _CandidateEvaluator(content, (), min_status, bits)
     kept = {}
     capped = False
     evaluations = 0
@@ -75,7 +79,7 @@ canonical results are used.
     def retain(expr, row, level):
         if row.contradictions:
             raise ValueError(f"contradictory construction: {row.subject}")
-        state = bits.of(content, row.subject, row, "lean")
+        state = bits.of(content, row.subject, row, min_status)
         key = state & mask
         if key in kept:
             return False
@@ -83,7 +87,7 @@ canonical results are used.
         return True
 
     seeds = []
-    for sid in sorted(content.spaces):
+    for sid in sorted(content.spaces if seed_ids is None else seed_ids):
         try:
             validate_unconditional_recipe(content, sid)
         except ConditionalRecipe:
@@ -99,7 +103,8 @@ canonical results are used.
         if len(kept) >= max_nodes:
             capped = True
             break
-    ops = sorted((o for o in content.operators.values() if not o.stub and o.arity in (1, 2)),
+    ops = sorted((o for o in content.operators.values() if not o.stub and o.arity in (1, 2)
+                  and (operator_ids is None or o.id in operator_ids)),
                  key=lambda o: o.id)
     sym = {o.id: o.arity == 2 and symmetric_operator(content, o.id) for o in ops}
     levels = []
@@ -108,7 +113,13 @@ canonical results are used.
             break
         frontier = [n for n in kept.values() if n.depth == level - 1]
         older = [n for n in kept.values() if n.depth < level - 1]
-        candidates, _ = _ordered_candidates(ops, sym, frontier, older)
+        limit = max_nodes
+        if balance:
+            streams = [_ordered_candidates([op], sym, frontier, older)[0] for op in ops]
+            candidates = (item for group in zip_longest(*streams) for item in group if item)
+            limit = len(kept) + max(1, (max_nodes - len(kept)) // (rounds - level + 1))
+        else:
+            candidates, _ = _ordered_candidates(ops, sym, frontier, older)
         added = 0
         for op, args in candidates:
             evaluations += 1
@@ -117,14 +128,16 @@ canonical results are used.
                 continue
             expr = (op, tuple(a.expr for a in args))
             row = _apply(content, op, args, ())
-            if state is not None and bits.of(content, row.subject, row, "lean") != state:
+            if state is not None and bits.of(content, row.subject, row, min_status) != state:
                 raise RuntimeError(f"compiled and full evaluation disagree: {row.subject}")
             added += retain(expr, row, level)
-            if len(kept) >= max_nodes:
-                capped = True
+            if len(kept) >= limit:
+                capped = len(kept) >= max_nodes
                 break
         info = {"round": level, "added": added, "retained": len(kept),
                 "evaluations": evaluations}
+        if balance:
+            info["limit_reached"] = len(kept) >= limit
         levels.append(info)
         if progress:
             progress(info)

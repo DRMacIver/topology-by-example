@@ -29,8 +29,9 @@ over the arc obtained by cutting the circle at `0`, and an arc has span zero (`n
 The metric is not induced by an embedding in the plane; the formal statement and the catalogue
 quantify over all compatible metrics. The question for planar curves with the Euclidean metric,
 which the later literature on spans of simple closed curves studies, is not addressed here. The
-printed problem was not read. No published source recording this answer was found. It is not
-claimed as new.
+printed problem was not read. Hoehn and Karassev, *Equivalent metrics and the spans of
+graphs*, Colloq. Math. 114 (2009), Example 6.3, give the same strict inequality. Their
+Theorem 3.2 also prescribes distances on closed relations.
 
 This file was written by OpenAI's Codex (GPT-6.2 Astra) and revised by Claude (Anthropic's AI
 model), working under the direction of Lucas Wiman (lucaswiman); the proof was checked by Claude
