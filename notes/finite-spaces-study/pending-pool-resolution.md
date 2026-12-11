@@ -29,6 +29,13 @@ the exact space's fundamental group and that the space is integrally acyclic.
 An independently checked row can still have proof obligations
 in Lean.
 
+The candidate still fits five allowed rows. The current witnesses for those rows have
+149, 145, 70, 98 and 10 points. Three of the five would improve on existing witnesses.
+The coset enumeration and representation searches have produced neither a completed
+enumeration nor a nontrivial image. Multiple ACE schedules reached 120 million coset
+allocations. These searches leave the group's triviality, commutativity, finiteness,
+and torsion-freeness undetermined, along with the space's asphericity.
+
 ## Examples resolved in this round
 
 - The alternative 27-point candidate `749cf4fa210b` collapses to a two-dimensional
@@ -103,6 +110,7 @@ more generators, it cannot be aspherical. The bound is particularly effective at
 | Relator product | `FiniteT0ReductionRelatorProduct` checks equality of normal closures under multiplication by a conjugate of another relator or its inverse. The homotopy of presentation complexes and the sphere-summand inference remain proof obligations. |
 | Homology and Euler obstructions | `FiniteT0ReductionAsphericalHomology` compares regular universal covers via group homology. It proves the homology obstruction and equality of Euler numbers for finite T₀ aspherical models with the same fundamental group. Individual comparisons still need the fundamental-group isomorphism and the known model's properties. |
 | Aspherical gluing | `FiniteT0ReductionAsphericalGluing` combines the union and wedge criteria with the formalized Hurewicz theorem. It applies when the constituent spaces and attaching maps satisfy the gluing hypotheses. |
+| HNN torsion-freeness | `FiniteT0ReductionHNNTorsion` proves by cyclic reduction and Britton's lemma that an HNN extension of a torsion-free group is torsion-free. Its application to a concrete presentation needs the HNN identification. |
 | Infinitude from finite-cover data | `FiniteT0ReductionGroupCover` verifies permutation actions with integral weights for eight historical presentation-level decisions. The witness generator can be justified by checking its output. |
 | Historical Baumslag–Gersten case | `FiniteT0ReductionGroupGersten` proves two generators fail to commute and one has infinite order on the exact historical presentation. The general one-relator test and the bridge back to the sampled poset remain obligations. |
 | Virtual cyclicity | `FiniteT0ReductionGroupVirtuallyCyclic` proves the structural torsion criterion. The finite-index premise still needs its own certificate where this rule fires. |
@@ -113,8 +121,8 @@ more generators, it cannot be aspherical. The bound is particularly effective at
 | LRAT refutations for fixed-point searches | `FiniteT0ReductionFixedPointLRAT` proves that the map induced by a fixed-point-free monotone map satisfies the sequential CNF. An LRAT refutation certifies the fixed-point property when the domain pruning preserves all such maps. The initial incomparability domains are checked directly. |
 | Cover contractions | `FiniteT0ReductionQuillen` and `FiniteT0ReductionQuillenCertificates` prove the fibre criterion for lower ideals or upper filters, with a checked 29-to-28-point contraction in `FiniteT0ReductionQuillenExample`. |
 | Triviality from rewriting | `FiniteT0ReductionPendingTrivial` replays normal-closure derivations for six historically pending recipe presentations. |
-| Second group homology | `PartialResolution` and `DeckHomology` prove the epimorphism, and `FiniteT0ReductionAsphericalHomology` applies it to two spaces with the same fundamental group when one is aspherical. The numerical presentation bound additionally uses the cellular chain complex of a presentation. |
-| Weight test | `FiniteT0ReductionWeightCurvature` proves the corner-weight Euler inequality. The reduction of spherical diagrams and the passage from diagrammatic reducibility to asphericity remain to be checked. |
+| Second group homology | `PartialResolution` and `DeckHomology` prove the epimorphism, and `FiniteT0ReductionAsphericalHomology` applies it to two spaces with the same fundamental group when one is aspherical. The rank calculation from a presentation differential is checked over a field. The cellular comparison still has to identify the differential with the actual homology. |
+| Weight test | `FiniteT0ReductionWeightCurvature` proves the corner-weight Euler inequality and its uniform face and vertex degree form. The reduction of spherical diagrams and the passage from diagrammatic reducibility to asphericity remain to be checked. |
 | Automorphisms | `FiniteT0ReductionPendingAutomorphisms` checks noncommutation, nonrigidity and the fixed-point coordinates for four exact codes. A uniquely determined degree profile certifies positive fixed-point decisions. |
 | Torsion in amalgam presentations | `FiniteT0ReductionPendingAmalgamTorsion` checks a power derivation and a permutation action for each of six presentations. |
 

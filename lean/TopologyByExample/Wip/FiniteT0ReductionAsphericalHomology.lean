@@ -137,6 +137,32 @@ theorem exists_epi_secondHomology_of_aspherical_of_fundamentalGroupMulEquiv
 
 assert_standard_axioms exists_epi_secondHomology_of_aspherical_of_fundamentalGroupMulEquiv
 
+/-- In a two-dimensional cellular chain complex with one vertex, the first and second
+homology are the quotient by the range and the kernel of the second boundary map. This
+identity computes the kernel dimension from the cell counts and the quotient dimension. -/
+theorem finrank_ker_add_finrank_eq_of_presentationDifferential
+    {k U V : Type*} [Field k] [AddCommGroup U] [AddCommGroup V]
+    [Module k U] [Module k V] [Module.Finite k U] [Module.Finite k V]
+    (d : U →ₗ[k] V) :
+    Module.finrank k d.ker + Module.finrank k V =
+      Module.finrank k U + Module.finrank k (V ⧸ d.range) := by
+  have hU := d.finrank_range_add_finrank_ker
+  have hV := d.range.finrank_quotient_add_finrank
+  omega
+
+/-- A quotient of the second cycles has dimension at most the bound from a presentation
+differential. The inequality uses addition to keep the cell-count formula in natural numbers. -/
+theorem finrank_add_finrank_le_of_presentationDifferential
+    {k U V H : Type*} [Field k] [AddCommGroup U] [AddCommGroup V] [AddCommGroup H]
+    [Module k U] [Module k V] [Module k H] [Module.Finite k U] [Module.Finite k V]
+    (d : U →ₗ[k] V) (f : d.ker →ₗ[k] H) (hf : Function.Surjective f) :
+    Module.finrank k H + Module.finrank k V ≤
+      Module.finrank k U + Module.finrank k (V ⧸ d.range) := by
+  rw [← finrank_ker_add_finrank_eq_of_presentationDifferential d]
+  exact Nat.add_le_add_right (LinearMap.finrank_le_finrank_of_surjective hf) _
+
+assert_standard_axioms finrank_add_finrank_le_of_presentationDifferential
+
 /-- Nonzero second homology obstructs asphericity when another space with the same fundamental
 group has zero second homology. The comparison space need not be aspherical. -/
 theorem not_asphericalSpace_of_secondHomology_ne_zero

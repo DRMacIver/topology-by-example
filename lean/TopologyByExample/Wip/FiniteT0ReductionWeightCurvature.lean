@@ -53,4 +53,31 @@ theorem euler_nonpos_of_corner_weights
 
 assert_standard_axioms euler_nonpos_of_corner_weights
 
+/-- Uniform face and vertex degree bounds force nonpositive Euler characteristic when
+the same angle can be assigned to every corner. The three degree pairs in small
+cancellation are `(6, 3)`, `(4, 4)` and `(3, 6)`. -/
+theorem euler_nonpos_of_uniform_degree_bounds
+    {V E F C : Type*} [Fintype V] [Fintype E] [Fintype F] [Fintype C]
+    [DecidableEq V] [DecidableEq F] (vertex : C → V) (face : C → F)
+    (p q : ℕ) (angle : ℚ) (ha₀ : 0 ≤ angle) (ha₁ : angle ≤ 1)
+    (hq : 2 ≤ (q : ℚ) * angle) (hp : 2 ≤ (p : ℚ) * (1 - angle))
+    (hC : Fintype.card C = 2 * Fintype.card E)
+    (hV : ∀ v : V, q ≤ (Finset.univ.filter fun c ↦ vertex c = v).card)
+    (hF : ∀ f : F, p ≤ (Finset.univ.filter fun c ↦ face c = f).card) :
+    (Fintype.card V : ℚ) - Fintype.card E + Fintype.card F ≤ 0 := by
+  refine euler_nonpos_of_corner_weights vertex face (fun _ ↦ angle) hC ?_ ?_
+  · intro v
+    have hv : (q : ℚ) ≤ ((Finset.univ.filter fun c ↦ vertex c = v).card : ℚ) := by
+      exact_mod_cast hV v
+    simpa only [Finset.sum_const, nsmul_eq_mul] using
+      hq.trans (mul_le_mul_of_nonneg_right hv ha₀)
+  · intro f
+    have hf : (p : ℚ) ≤ ((Finset.univ.filter fun c ↦ face c = f).card : ℚ) := by
+      exact_mod_cast hF f
+    have h := hp.trans (mul_le_mul_of_nonneg_right hf (sub_nonneg.mpr ha₁))
+    simp only [Finset.sum_const, nsmul_eq_mul]
+    linarith only [h]
+
+assert_standard_axioms euler_nonpos_of_uniform_degree_bounds
+
 end TopologyByExample
