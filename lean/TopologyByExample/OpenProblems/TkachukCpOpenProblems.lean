@@ -170,24 +170,23 @@ abbrev IsSubmetaLindelof (Z : Type u) [TopologicalSpace Z] : Prop :=
       (∀ n, (∀ V ∈ 𝒱 n, IsOpen V ∧ ∃ U ∈ 𝒰, V ⊆ U) ∧ ⋃₀ (𝒱 n) = univ) ∧
       ∀ z : Z, ∃ n : ℕ, {V ∈ 𝒱 n | z ∈ V}.Countable
 
-/-- A map `φ : C_p(A) → C_p(X)` is a *continuous extension operator* if it is continuous and
-extends every `f ∈ C_p(A)` back to `X`. -/
-abbrev IsContinuousExtender {X : Type u} [TopologicalSpace X] {A : Set X}
-    (φ : CpSpace A → CpSpace X) : Prop :=
-  Continuous φ ∧ ∀ (f : CpSpace A) (a : A), (φ f).val a.val = f.val a
+/-- The bounded continuous real functions with the topology of pointwise convergence. -/
+abbrev boundedCpSet (A : Type u) [TopologicalSpace A] : Set (CpSpace A) :=
+  {f | ∃ M : ℝ, ∀ a, |f.val a| ≤ M}
 
-/-- A continuous extension operator `φ : C_p(A) → C_p(X)` is *linear* if it preserves pointwise
-addition and real scalar multiplication. -/
+/-- A continuous extension operator extends each bounded continuous function on `A` to `X`. -/
+abbrev IsContinuousExtender {X : Type u} [TopologicalSpace X] {A : Set X}
+    (φ : boundedCpSet A → CpSpace X) : Prop :=
+  Continuous φ ∧ ∀ (f : boundedCpSet A) (a : A), (φ f).val a.val = f.val.val a
+
+/-- A linear continuous extension operator respects addition and scalar multiplication. -/
 abbrev IsLinearContinuousExtender {X : Type u} [TopologicalSpace X] {A : Set X}
-    (φ : CpSpace A → CpSpace X) : Prop :=
+    (φ : boundedCpSet A → CpSpace X) : Prop :=
   IsContinuousExtender φ ∧
-  (∀ f g : CpSpace A, ∀ x : X,
-    (φ ⟨fun a => f.val a + g.val a, f.property.add g.property⟩).val x =
-    (φ f).val x + (φ g).val x) ∧
-  (∀ (c : ℝ) (f : CpSpace A) (x : X),
-    (φ ⟨fun a => c * f.val a,
-      (continuous_const : Continuous fun _ : A => c).mul f.property⟩).val x =
-    c * (φ f).val x)
+  (∀ f g h : boundedCpSet A, (∀ a, h.val.val a = f.val.val a + g.val.val a) →
+    ∀ x : X, (φ h).val x = (φ f).val x + (φ g).val x) ∧
+  (∀ (c : ℝ) (f h : boundedCpSet A), (∀ a, h.val.val a = c * f.val.val a) →
+    ∀ x : X, (φ h).val x = c * (φ f).val x)
 
 /-- A family `𝒜 = ⋃ n, 𝒜 n` of subsets of `Z` is *weakly `σ`-point-finite* (Tkachuk) if for
 every `z ∈ Z`, every member of `𝒜` belongs to some layer `𝒜 n` that is point-finite at `z`. -/
@@ -1064,21 +1063,21 @@ def CpRealcompactImpliesDenseCountablyTightSubspace : Prop :=
 /-- Finiteness of pseudocompact spaces with continuous extenders from all countable subsets
 [tkachuk-2011-cp-theory-vol1, Vol. 1, Open Problem 4.10.3 (continuous extender), p. 462; Type A
 (ZFC)]. If X is a pseudocompact Tychonoff space such that every countable subset A of X admits a
-continuous extension operator phi : C_p(A) -> C_p(X), must X be finite? -/
+continuous extension operator phi : C*_p(A) -> C_p(X), must X be finite? -/
 def PseudocompactCountableContinuousExtenderImpliesFinite : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     T35Space X → PseudocompactSpace X →
-    (∀ A : Set X, A.Countable → ∃ φ : CpSpace A → CpSpace X, IsContinuousExtender φ) →
+    (∀ A : Set X, A.Countable → ∃ φ : boundedCpSet A → CpSpace X, IsContinuousExtender φ) →
     Finite X
 
 /-- Finiteness of pseudocompact spaces with linear continuous extenders from all countable subsets
 [tkachuk-2011-cp-theory-vol1, Vol. 1, Open Problem 4.10.3 (linear continuous extender), p. 462;
 Type A (ZFC)]. If X is a pseudocompact Tychonoff space such that every countable subset A of X
-admits a linear continuous extension operator phi : C_p(A) -> C_p(X), must X be finite? -/
+admits a linear continuous extension operator phi : C*_p(A) -> C_p(X), must X be finite? -/
 def PseudocompactCountableLinearExtenderImpliesFinite : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     T35Space X → PseudocompactSpace X →
-    (∀ A : Set X, A.Countable → ∃ φ : CpSpace A → CpSpace X, IsLinearContinuousExtender φ) →
+    (∀ A : Set X, A.Countable → ∃ φ : boundedCpSet A → CpSpace X, IsLinearContinuousExtender φ) →
     Finite X
 
 /-- Countable paracompactness of normal subspaces of C_p(X) for compact X
@@ -1149,18 +1148,18 @@ def CpCpBetaNatRemainderHasDenseCountablyTightSubspace : Prop :=
 /-- Continuous extenders from countable subsets of the weak P-points of N*
 [tkachuk-2011-cp-theory-vol1, Vol. 1, Open Problem 4.10.11 (continuous extender), p. 463; Type A
 (ZFC)]. Let W be the subspace of all weak P-points of N* = beta N \ N. Does every countable subset
-A of W admit a continuous extension operator phi : C_p(A) -> C_p(W)? -/
+A of W admit a continuous extension operator phi : C*_p(A) -> C_p(W)? -/
 def WeakPPointsBetaNatRemainderCountableContinuousExtender : Prop :=
   let W : Set BetaNatRemainder := {x : BetaNatRemainder | IsWeakPPoint x}
-  ∀ A : Set ↥W, A.Countable → ∃ φ : CpSpace A → CpSpace ↥W, IsContinuousExtender φ
+  ∀ A : Set ↥W, A.Countable → ∃ φ : boundedCpSet A → CpSpace ↥W, IsContinuousExtender φ
 
 /-- Linear continuous extenders from countable subsets of the weak P-points of N*
 [tkachuk-2011-cp-theory-vol1, Vol. 1, Open Problem 4.10.11 (linear continuous extender), p. 463;
 Type A (ZFC)]. Let W be the subspace of all weak P-points of N* = beta N \ N. Does every countable
-subset A of W admit a linear continuous extension operator phi : C_p(A) -> C_p(W)? -/
+subset A of W admit a linear continuous extension operator phi : C*_p(A) -> C_p(W)? -/
 def WeakPPointsBetaNatRemainderCountableLinearExtender : Prop :=
   let W : Set BetaNatRemainder := {x : BetaNatRemainder | IsWeakPPoint x}
-  ∀ A : Set ↥W, A.Countable → ∃ φ : CpSpace A → CpSpace ↥W, IsLinearContinuousExtender φ
+  ∀ A : Set ↥W, A.Countable → ∃ φ : boundedCpSet A → CpSpace ↥W, IsLinearContinuousExtender φ
 
 /-- Projective Baireness of C_p(beta N, {0, 1}) [tkachuk-2011-cp-theory-vol1, Vol. 1, Open Problem
 4.10.12, p. 463; Type A (ZFC)]. Is the space C_p(beta N, {0, 1}) projectively Baire (i.e., does
@@ -1302,7 +1301,7 @@ Hurewicz spaces? -/
 def SecondCountableCpWhyburnImpliesFinitePowersHurewicz : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     T35Space X → SecondCountableTopology X → IsWhyburnSpace (CpSpace X) →
-    ∀ n : ℕ, IsHurewiczSpace (Fin n → X)
+    ∀ n : ℕ, IsMengerSpace (Fin n → X)
 
 /-- Countable power stability of the Whyburn property in C_p(X) [tkachuk-2014-cp-theory-vol2, Vol.
 2, Open Problem 4.2.6, p. 542; Type A (ZFC)]. If C_p(X) is a Whyburn space for a Tychonoff space

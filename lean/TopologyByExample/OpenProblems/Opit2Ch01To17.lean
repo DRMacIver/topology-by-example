@@ -101,15 +101,15 @@ abbrev IsAronszajnOrder (X : Type) (o : LinearOrder X) : Prop :=
     ∀ a b : S, a.val < b.val → o.lt (f a) (f b)
 
 /-- A space `X` is *Scott-domain-representable* if it is homeomorphic to the maximal-element
-subspace (with the relative Scott topology) of a bounded-complete algebraic dcpo. -/
+subspace (with the relative Scott topology) of a bounded-complete continuous dcpo. -/
 abbrev IsScottDomainRepresentable (X : Type u) [TopologicalSpace X] : Prop :=
   ∃ (D : Type u) (po : PartialOrder D),
     let isDir (S : Set D) : Prop :=
       S.Nonempty ∧ ∀ a ∈ S, ∀ b ∈ S, ∃ c ∈ S, po.le a c ∧ po.le b c
     let hasSup (S : Set D) (s : D) : Prop :=
       (∀ a ∈ S, po.le a s) ∧ ∀ u : D, (∀ a ∈ S, po.le a u) → po.le s u
-    let isCompactEl (k : D) : Prop :=
-      ∀ S : Set D, ∀ s : D, isDir S → hasSup S s → po.le k s → ∃ a ∈ S, po.le k a
+    let wayBelow (k d : D) : Prop :=
+      ∀ S : Set D, ∀ s : D, isDir S → hasSup S s → po.le d s → ∃ a ∈ S, po.le k a
     let tScott : TopologicalSpace D :=
       { IsOpen := fun U =>
           (∀ a ∈ U, ∀ b : D, po.le a b → b ∈ U) ∧
@@ -130,8 +130,7 @@ abbrev IsScottDomainRepresentable (X : Type u) [TopologicalSpace X] : Prop :=
             ⟨a, haS, U, hU, haU⟩⟩ }
     (∀ S : Set D, isDir S → ∃ s : D, hasSup S s) ∧
     (∀ S : Set D, (∃ u : D, ∀ a ∈ S, po.le a u) → ∃ s : D, hasSup S s) ∧
-    (∀ d : D, isDir {k : D | isCompactEl k ∧ po.le k d} ∧
-      hasSup {k : D | isCompactEl k ∧ po.le k d} d) ∧
+    (∀ d : D, isDir {k : D | wayBelow k d} ∧ hasSup {k : D | wayBelow k d} d) ∧
     Nonempty (@Homeomorph X {d : D // ∀ e : D, po.le d e → e = d} _
       (@instTopologicalSpaceSubtype D _ tScott))
 
@@ -232,7 +231,7 @@ abbrev IsMichaelQSpace (X : Type u) [TopologicalSpace X] : Prop :=
 open `U ∋ x` has an infinite subsequence inside some `A ∈ P` with `A ⊆ U`. -/
 abbrev IsCsStarNetwork {X : Type u} [TopologicalSpace X] (P : Set (Set X)) : Prop :=
   ∀ (s : ℕ → X) (x : X) (U : Set X), Tendsto s atTop (𝓝 x) → IsOpen U → x ∈ U →
-    ∃ A ∈ P, A ⊆ U ∧ {n : ℕ | s n ∈ A}.Infinite
+    ∃ A ∈ P, x ∈ A ∧ A ⊆ U ∧ {n : ℕ | s n ∈ A}.Infinite
 
 /-- The sequential fan topology `S_κ` on `Option (κ × ℕ)`. -/
 abbrev seqFanTopology (κ : Type u) : TopologicalSpace (Option (κ × ℕ)) :=
@@ -290,7 +289,7 @@ abbrev IsDeterminingCover {X : Type u} [TopologicalSpace X] (ℱ : Set (Set X)) 
 /-- A space `X` is an *`A`-space* (Michael). -/
 abbrev IsASpace (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ (x : X) (A : ℕ → Set X), Antitone A → (∀ n, x ∈ closure (A n \ {x})) →
-    ∃ B : ℕ → Set X, (∀ n, B n ⊆ A n) ∧ ¬ IsClosed (⋃ n, B n)
+    ∃ B : ℕ → Set X, (∀ n, IsClosed (B n) ∧ B n ⊆ A n) ∧ ¬ IsClosed (⋃ n, B n)
 
 /-- A space `X` is *`k_ω`* if it has a countable determining cover by compact subsets. -/
 abbrev IsKOmegaSpace (X : Type u) [TopologicalSpace X] : Prop :=
@@ -468,6 +467,10 @@ abbrev OneWinsG1Seq {α : Type u} (𝒜 : ℕ → Set (Set α)) (ℬ : Set (Set 
   ∃ σ : ∀ n : ℕ, (Fin n → α) → Set α,
     (∀ (n : ℕ) (h : Fin n → α), σ n h ∈ 𝒜 n) ∧
     ∀ t : ℕ → α, (∀ n : ℕ, t n ∈ σ n (fun i => t i.val)) → range t ∉ ℬ
+
+/-- Open covers for the Rothberger game, including the empty cover of the empty space. -/
+abbrev rothbergerGameCovers (X : Type) [TopologicalSpace X] : Set (Set (Set X)) :=
+  {𝒰 | (∀ U ∈ 𝒰, IsOpen U) ∧ ⋃₀ 𝒰 = univ}
 
 /-- Player TWO has a winning strategy in the transfinite game `G₁^γ(𝒜, ℬ)` of ordinal length
 `γ`. -/
@@ -875,7 +878,7 @@ with countable levels (points whose sets of predecessors are order-isomorphic fo
 no uncountable chains. -/
 def BennettLutzerCccAronszajnTreeContainsSouslinTree : Prop :=
   ∀ (T : Type) (po : PartialOrder T) (o : LinearOrder T),
-    #T = ℵ₁ →
+    IsAronszajnOrder T o →
     (∀ t : T, WellFounded (fun a b : {s : T // po.lt s t} => po.lt a.val b.val)) →
     (∀ t : T, {s : T | po.lt s t}.Countable) →
     (∀ a b : T, po.le a b → ∀ c : T, po.le c b → po.le a c ∨ po.le c a) →
@@ -1360,7 +1363,7 @@ def OhtaYamazakiPGammaPointFiniteAsPiZEmbedding : Prop :=
   ∀ γ : Cardinal.{0}, ℵ₀ ≤ γ →
     ∃ 𝒵 : (∀ (Y : Type) [TopologicalSpace Y], Prop),
       ∀ (X : Type) [TopologicalSpace X] (A : Set X),
-        T35Space X → IsClosed A →
+        T35Space X → IsClosed A → A.Nonempty →
         (IsPGammaPointFinEmbedded A γ ↔
           ∀ (Y : Type) [TopologicalSpace Y], T35Space Y → 𝒵 Y →
             IsCStarEmbedded (A ×ˢ (univ : Set Y)))
@@ -1410,7 +1413,7 @@ Question 18, p. 40; Type A (ZFC)]. Must every subset `A` of a Tychonoff space `X
 `π_P`-embedded (for all paracompact `M`-spaces) be `P(locally finite)`-embedded? -/
 def YamazakiPiParacompactMEmbeddedImpliesPLocallyFinite : Prop :=
   ∀ (X : Type) [TopologicalSpace X] (A : Set X),
-    T35Space X →
+    T35Space X → A.Nonempty →
     (∀ (P : Type) [TopologicalSpace P], IsParacompactMSpace P →
       IsCStarEmbedded (A ×ˢ (univ : Set P))) →
     ∀ γ : Cardinal.{0}, IsPGammaLocFinEmbedded A γ
@@ -1576,8 +1579,9 @@ Question 5, p. 49; Type A (ZFC)]. Does there exist a regular connected topology 
 than the usual Euclidean topology that is maximal connected (no strictly finer connected
 topology exists)? -/
 def PavlovRegularMaximalConnectedRefinementOfReals : Prop :=
+  let euclidean : TopologicalSpace ℝ := inferInstance
   ∃ t : TopologicalSpace ℝ,
-    t ≤ (inferInstance : TopologicalSpace ℝ) ∧
+    t ≤ euclidean ∧
     @RegularSpace ℝ t ∧ @ConnectedSpace ℝ t ∧
     ∀ t' : TopologicalSpace ℝ, t' ≤ t → @ConnectedSpace ℝ t' → t' = t
 
@@ -1593,8 +1597,9 @@ def PavlovInfiniteMaximalRegularConnectedSpace : Prop :=
 Question 7, p. 49; Type A (ZFC)]. Does there exist a regular connected topology on `ℝ` finer
 than the usual Euclidean topology that admits no strictly finer regular connected topology? -/
 def PavlovMaximalRegularConnectedRefinementOfReals : Prop :=
+  let euclidean : TopologicalSpace ℝ := inferInstance
   ∃ t : TopologicalSpace ℝ,
-    t ≤ (inferInstance : TopologicalSpace ℝ) ∧
+    t ≤ euclidean ∧
     @RegularSpace ℝ t ∧ @ConnectedSpace ℝ t ∧
     ∀ t' : TopologicalSpace ℝ, t' ≤ t → @RegularSpace ℝ t' → @ConnectedSpace ℝ t' → t' = t
 
@@ -1875,8 +1880,8 @@ strictly between `(ω + 1) ∪ {ω₁}` and `ω ∪ {α ≤ ω₁ | α limit}`? 
 def ScheepersRothbergerSpectrumRealsIntermediate : Prop :=
   let inSpec (γ : Ordinal.{0}) : Prop :=
     ∃ Y : Set ℝ, IsRothbergerSpace Y ∧
-      TwoWinsG1Ord γ (openCovers Y) (openCovers Y) ∧
-      ∀ β < γ, ¬ TwoWinsG1Ord β (openCovers Y) (openCovers Y)
+      TwoWinsG1Ord γ (rothbergerGameCovers Y) (rothbergerGameCovers Y) ∧
+      ∀ β < γ, ¬ TwoWinsG1Ord β (rothbergerGameCovers Y) (rothbergerGameCovers Y)
   (∀ γ, (γ ≤ Ordinal.omega0 ∨ γ = Ordinal.omega 1) → inSpec γ) ∧
   (∃ γ, inSpec γ ∧ ¬ (γ ≤ Ordinal.omega0 ∨ γ = Ordinal.omega 1)) ∧
   (∀ γ, inSpec γ → γ < Ordinal.omega0 ∨ (γ ≤ Ordinal.omega 1 ∧ γ ≠ 0 ∧ ∀ β < γ, β + 1 < γ)) ∧
@@ -1889,8 +1894,8 @@ def ScheepersRothbergerSpectrumOmegaOnePlusOne : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ∀ γ : Ordinal.{0},
       (∃ Y : Set X, IsRothbergerSpace Y ∧
-        TwoWinsG1Ord γ (openCovers Y) (openCovers Y) ∧
-        ∀ β < γ, ¬ TwoWinsG1Ord β (openCovers Y) (openCovers Y)) ↔
+        TwoWinsG1Ord γ (rothbergerGameCovers Y) (rothbergerGameCovers Y) ∧
+        ∀ β < γ, ¬ TwoWinsG1Ord β (rothbergerGameCovers Y) (rothbergerGameCovers Y)) ↔
       γ ≤ Ordinal.omega 1
 
 /-- CH determination of the `S₁(Ω, Ω)`-spectrum of `ℝ` [pearl-2007-open-problems-ii, Ch. 8,
@@ -2241,7 +2246,7 @@ that is a countable union of closed metrizable subspaces a D-space? -/
 def ArhangelskiiCountablyMetacompactSigmaMetrizableIsDSpace : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     RegularSpace X → T1Space X → CountablyMetacompactSpace X →
-    (∃ F : ℕ → Set X, (∀ n, IsClosed (F n) ∧ MetrizableSpace (F n)) ∧ ⋃ n, F n = univ) →
+    (∃ F : ℕ → Set X, (∀ n, MetrizableSpace (F n)) ∧ ⋃ n, F n = univ) →
     IsDSpace X
 
 /-! ## Chapter 14: Farah — The Fourth Head of `βℕ` -/

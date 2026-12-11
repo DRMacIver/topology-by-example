@@ -218,16 +218,11 @@ subspaces of `X` each homeomorphic to a topological group. -/
 abbrev IsWeaklyGroupwiseEmbedded {X : Type} [TopologicalSpace X] (Y : Set X) : Prop :=
   ∃ Z : ℕ → Set X, Y ⊆ ⋃ n, Z n ∧ ∀ n, ∃ (_ : Group (Z n)), IsTopologicalGroup (Z n)
 
-/-- A closed subset `X ⊆ I^ι` is a *`Z_ι`-set* in the Tychonoff cube `I^ι` if every continuous
-self-map of `I^ι` can be uniformly approximated on finitely many coordinates by maps missing
-`X`. -/
+/-- A closed subset of the cube of weight `#ι` is a `Z_τ`-set if it contains no nonempty
+intersection of fewer than `#ι` open sets (Arhangel’skii–van Mill, §2.2). -/
 abbrev IsZTauSetInCube {ι : Type} (X : Set (ι → Set.Icc (0 : ℝ) 1)) : Prop :=
-  IsClosed X ∧
-    ∀ (g : (ι → Set.Icc (0 : ℝ) 1) → (ι → Set.Icc (0 : ℝ) 1)), Continuous g →
-      ∀ (F : Finset ι) (ε : ℝ), 0 < ε →
-        ∃ f : (ι → Set.Icc (0 : ℝ) 1) → (ι → Set.Icc (0 : ℝ) 1),
-          Continuous f ∧ Disjoint (range f) X ∧
-          ∀ x, ∀ i ∈ F, |(f x i).val - (g x i).val| < ε
+  IsClosed X ∧ ∀ U : Set (Set (ι → Set.Icc (0 : ℝ) 1)), #U < #ι →
+    (∀ V ∈ U, IsOpen V) → (⋂₀ U).Nonempty → ¬ ⋂₀ U ⊆ X
 
 /-- A subset `N ⊆ ℝ` has Lebesgue outer measure zero. -/
 abbrev IsLebesgueNullReal (N : Set ℝ) : Prop :=
@@ -346,7 +341,9 @@ noncomputable abbrev downUpCellCard : Cardinal.{0} :=
 /-- Two coarse structures on `ℕ` are *`δ`-equivalent* if they have the same separated pairs of
 subsets. -/
 abbrev AreDeltaEquivCoarseNat (ℰ₁ ℰ₂ : Set (Set (ℕ × ℕ))) : Prop :=
-  ∀ A B : Set ℕ, (∀ E ∈ ℰ₁, IsESeparatedNat E A B) ↔ (∀ E ∈ ℰ₂, IsESeparatedNat E A B)
+  let closePairs (ℰ : Set (Set (ℕ × ℕ))) (A B : Set ℕ) : Prop :=
+    ∃ E ∈ ℰ, (∀ a ∈ A, ∃ b ∈ B, (b, a) ∈ E) ∧ (∀ b ∈ B, ∃ a ∈ A, (a, b) ∈ E)
+  ∀ A B : Set ℕ, closePairs ℰ₁ A B ↔ closePairs ℰ₂ A B
 
 /-- A coarse structure on `ℕ` is *metrizable* if it has a countable base of entourages. -/
 abbrev IsMetrizableCoarseNat (ℰ : Set (Set (ℕ × ℕ))) : Prop :=
@@ -559,6 +556,21 @@ abbrev IsProjectiveTopNat (t : TopologicalSpace ℕ) : Prop :=
     (∀ A ∈ 𝒞, Aᶜ ∈ 𝒞) →
     (∀ A ∈ 𝒞, ∀ φ : (ℕ → ℕ) → (ℕ → ℕ), Continuous φ → φ '' A ∈ 𝒞) →
     E ∈ 𝒞
+
+/-- The Definable Ideal Axiom of Hrušák and Shibakov. At each point of a countably infinite
+projective space, every ideal admits a countable sequence-capturing family or a countable
+almost π-network of positive sets. -/
+def DefinableIdealAxiom : Prop :=
+  ∀ (t : TopologicalSpace ℕ), IsProjectiveTopNat t →
+    ∀ I : Set (Set ℕ), ∅ ∈ I →
+      (∀ A ∈ I, ∀ B ⊆ A, B ∈ I) →
+      (∀ A ∈ I, ∀ B ∈ I, A ∪ B ∈ I) →
+      ∀ x : ℕ,
+        (∃ S : Set (Set ℕ), S.Countable ∧ S ⊆ I ∧
+          ∀ c : ℕ → ℕ, Injective c → Tendsto c atTop (@nhds ℕ t x) →
+            ∃ A ∈ S, (range c ∩ A).Infinite) ∨
+        (∃ H : Set (Set ℕ), H.Countable ∧ (∀ A ∈ H, A ∉ I) ∧
+          ∀ U : Set ℕ, @IsOpen ℕ t U → x ∈ U → ∃ A ∈ H, A \ U ∈ I)
 
 /-- The space `C_p(X, [0, 1])` with the pointwise topology. -/
 abbrev CpUnitInterval (X : Type) [TopologicalSpace X] : Type :=
@@ -1652,7 +1664,7 @@ def HrusakShibakovCompactSeqOrderGtOneInPseudocompactSeqGroup : Prop :=
 DIA), is every projective countable remotely sequential Hausdorff topological group either
 first-countable or `k_ω`? -/
 def HrusakShibakovProjectiveRemotelySeqGroupC1OrKOmega : Prop :=
-  ∀ (_ : Group ℕ) (t : TopologicalSpace ℕ),
+  DefinableIdealAxiom → ∀ (_ : Group ℕ) (t : TopologicalSpace ℕ),
     @IsTopologicalGroup ℕ t _ → @T2Space ℕ t → IsProjectiveTopNat t →
     @IsRemotelySequentialSpace ℕ t →
     @FirstCountableTopology ℕ t ∨ @IsKOmegaSpace ℕ t
@@ -1662,7 +1674,7 @@ def HrusakShibakovProjectiveRemotelySeqGroupC1OrKOmega : Prop :=
 DIA), is every projective countable strongly groomed Hausdorff topological group either
 first-countable or such that its sequential coreflection is `k_ω`? -/
 def HrusakShibakovProjectiveStronglyGroomedGroupCoreflection : Prop :=
-  ∀ (_ : Group ℕ) (t : TopologicalSpace ℕ),
+  DefinableIdealAxiom → ∀ (_ : Group ℕ) (t : TopologicalSpace ℕ),
     @IsTopologicalGroup ℕ t _ → @T2Space ℕ t → IsProjectiveTopNat t →
     @IsStronglyGroomedSpace ℕ t →
     @FirstCountableTopology ℕ t ∨ @IsKOmegaSpace ℕ (@seqCoreflectionTop ℕ t)
@@ -1913,7 +1925,7 @@ def TkachukUncountableLindelofCpImpliesCpIDiscretelySelective : Prop :=
 [qagt-v41n2-p75-tkachuk, Problem 37, p. 28; Type A (ZFC)]. If `Y ⊆ X` and `C_p(Y, [0, 1])` is
 discretely selective, must `C_p(X, [0, 1])` be discretely selective? -/
 def TkachukCpIDiscretelySelectiveUpwardSubspace : Prop :=
-  ∀ (X : Type) [TopologicalSpace X] (Y : Set X), T35Space X →
+  ∀ (X : Type) [TopologicalSpace X] (Y : Set X), T35Space X → Y.Nonempty →
     IsDiscretelySelective (CpUnitInterval Y) → IsDiscretelySelective (CpUnitInterval X)
 
 /-- Discrete shrinking property for non-metrizable locally convex spaces [qagt-v41n2-p75-tkachuk,

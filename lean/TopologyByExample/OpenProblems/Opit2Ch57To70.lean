@@ -173,9 +173,10 @@ abbrev IsCSpace (X : Type) [TopologicalSpace X] : Prop :=
 expansions `O i F ⊇ F` covers `X`. -/
 abbrev IsEssentialClosedSystems {X : Type} [TopologicalSpace X] {ι : Type}
     (Φ : ι → Set (Set X)) : Prop :=
-  ¬ ∃ O : ι → Set X → Set X,
-    (∀ i, (∀ F ∈ Φ i, IsOpen (O i F) ∧ F ⊆ O i F) ∧ (Φ i).PairwiseDisjoint (O i)) ∧
-    ⋃ i, ⋃ F ∈ Φ i, O i F = univ
+  (∃ i, (Φ i).Nonempty) ∧
+    ¬ ∃ O : ι → Set X → Set X,
+      (∀ i, (∀ F ∈ Φ i, IsOpen (O i F) ∧ F ⊆ O i F) ∧ (Φ i).PairwiseDisjoint (O i)) ∧
+      ⋃ i, ⋃ F ∈ Φ i, O i F = univ
 
 /-- Fedorchuk's `w-C`-space: collectionwise normal `T₁` space in which every sequence of discrete
 closed families is inessential. -/
@@ -502,12 +503,13 @@ the closure of its closed points. -/
 abbrev IsJacSpectralSpace (X : Type) [TopologicalSpace X] : Prop :=
   IsSpectralSpace X ∧ ∀ F : Set X, IsClosed F → F = closure {x ∈ F | IsClosed ({x} : Set X)}
 
-/-- A *Goldman spectral* (`goldspectral`) space (Echi): a spectral space in which every closed
-subset is the closure of its locally closed points. -/
+/-- A *goldspectral* space is compact, has locally closed points, and has a basis of compact
+open sets closed under binary intersections (Echi–Marzougui–Salhi, OPIT II, p. 670). -/
 abbrev IsGoldSpectralSpace (X : Type) [TopologicalSpace X] : Prop :=
-  IsSpectralSpace X ∧
-    ∀ F : Set X, IsClosed F →
-      F = closure {x ∈ F | ∃ U : Set X, IsOpen U ∧ closure ({x} : Set X) ∩ U = {x}}
+  CompactSpace X ∧
+    (∀ x : X, ∃ U : Set X, IsOpen U ∧ closure ({x} : Set X) ∩ U = {x}) ∧
+    ∃ B : Set (Set X), IsTopologicalBasis B ∧ (∀ U ∈ B, IsOpen U ∧ IsCompact U) ∧
+      ∀ U ∈ B, ∀ V ∈ B, U ∩ V ∈ B
 
 /-- An *open universal* for `X` parameterized by `Y`: an open subset `U ⊆ Y × X` whose slices
 sweep out all open subsets of `X`. -/
@@ -1932,7 +1934,7 @@ def GalwaySingleMeasurableCardinalNonCwhMcp : Prop :=
     ℵ₀ < #κ ∧ (∀ x : κ, U ≠ pure x) ∧
     ∀ A : ℕ → Set κ, (∀ n, A n ∈ U) → (⋂ n, A n) ∈ U) →
   ∃ (X : Type) (_ : TopologicalSpace X),
-    T1Space X ∧ IsMonotonicallyCountablyParacompact X ∧ ¬ IsCollectionwiseHausdorff X
+    T2Space X ∧ IsMonotonicallyCountablyParacompact X ∧ ¬ IsCollectionwiseHausdorff X
 
 /-- Does `nMCP` imply `MCP`? [pearl-2007-open-problems-ii, Ch. 63, Question 3.2, p. 685;
 Type A (ZFC)]. Is every `T₁` nowhere-dense monotonically countably paracompact space monotonically
@@ -1996,7 +1998,8 @@ Question 3, p. 694; Type A (ZFC)]. Is every quasi-uniformity on a set `X` equal 
 def KunziEveryQuasiUniformityInfOfAntiAtoms : Prop :=
   ∀ (X : Type) (𝒬 : Filter (X × X)), IsQuasiUniformity 𝒬 →
     ∃ 𝒜 : Set (Filter (X × X)), (∀ ℛ ∈ 𝒜, IsAntiAtomQuasiUniformity ℛ) ∧
-      ∀ U : Set (X × X), U ∈ 𝒬 ↔ ∀ ℛ ∈ 𝒜, U ∈ ℛ
+      (∀ ℛ ∈ 𝒜, ℛ ≤ 𝒬) ∧
+      ∀ 𝒮 : Filter (X × X), IsQuasiUniformity 𝒮 → (∀ ℛ ∈ 𝒜, ℛ ≤ 𝒮) → 𝒬 ≤ 𝒮
 
 /-- Maximal quasi-uniformity omitting a preorder is an anti-atom [pearl-2007-open-problems-ii,
 Ch. 64, Question 4, p. 694; Type A (ZFC)]. For every preorder `T` on a set `X`, must every
@@ -2080,10 +2083,10 @@ Polish space possessing the `m-DD^{n, n}`-property equal to `n + ⌈(m + 1) / 2�
 def NorthBayMinimalDimPolishParametricDisjointDisks : Prop :=
   ∀ m n : ℕ,
     (∃ (X : Type) (_ : TopologicalSpace X),
-      PolishSpace X ∧ HasParametricDisjointDisks m n n X ∧
+      Nonempty X ∧ PolishSpace X ∧ HasParametricDisjointDisks m n n X ∧
       CoveringDimLe (n + (m + 2) / 2) X) ∧
     ∀ (X : Type) [TopologicalSpace X],
-      PolishSpace X → HasParametricDisjointDisks m n n X →
+      Nonempty X → PolishSpace X → HasParametricDisjointDisks m n n X →
       ¬ CoveringDimLe (n + (m + 2) / 2 - 1) X
 
 /-- Codimension-one manifold factors and `1-DD^{1, 1}` [pearl-2007-open-problems-ii, Ch. 65,
@@ -2351,7 +2354,7 @@ convex subset `K` of a Hausdorff locally convex topological vector space, does `
 def MoscowConvexCompactWeightEqualsExtremePointsWeight : Prop :=
   ∀ (V : Type) [AddCommGroup V] [Module ℝ V] [TopologicalSpace V],
     IsLocallyConvexRealTVS V → ∀ K : Set V, IsCompact K → IsConvexSet K →
-      topWeight ↥K = topWeight ↥(extremePoints K)
+      max ℵ₀ (topWeight ↥K) = max ℵ₀ (topWeight ↥(extremePoints K))
 
 /-- Weight equals hereditary Lindelöf degree for compact convex sets [pearl-2007-open-problems-ii,
 Ch. 66, Question 3.1(b), p. 721; Type A (ZFC)]. For every infinite compact convex subset `K` of a

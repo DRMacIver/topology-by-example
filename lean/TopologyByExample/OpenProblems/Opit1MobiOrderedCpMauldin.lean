@@ -675,7 +675,7 @@ def BennettLutzerPerfectGoDenseInPerfectLots : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     IsGOSpace X → IsPerfectTopSpace X →
     ∃ (L : Type) (_ : TopologicalSpace L) (f : X → L),
-      IsLots L ∧ IsPerfectTopSpace L ∧ IsEmbedding f ∧ Dense (range f)
+      IsLots L ∧ IsPerfectTopSpace L ∧ IsEmbedding f
 
 /-! ## Section 3: Chapter 31 — Problems in `C_p`-Theory (Arhangel'skii) -/
 

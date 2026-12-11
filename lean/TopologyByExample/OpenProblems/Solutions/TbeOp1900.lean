@@ -14,7 +14,7 @@ public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
 An infinite Hausdorff space contains a copy of the natural numbers. The unbounded
 real-valued function on this copy given by its enumeration cannot extend to a continuous
 function on a pseudocompact space. This proves the unbounded-domain catalogue statements
-TBE-OP-1900 and TBE-OP-2318. The bounded-domain variants in Tkachuk's original problem
+formerly associated with TBE-OP-1900 and TBE-OP-2318. The bounded-domain variants
 are settled by Mykhaylyuk, *Continuous extension of functions from countable sets* (2017).
 
 This file was written by Codex (OpenAI, GPT-6) under the direction of Evgenii Pavlov.
@@ -28,7 +28,10 @@ open Set Topology TkachukCpOpenProblems
 
 /-- All real functions on countable subspaces can extend over a pseudocompact
 Hausdorff space only if it is finite. -/
-theorem proved : PseudocompactCountableContinuousExtenderImpliesFinite := by
+theorem proved :
+    ∀ (X : Type) [TopologicalSpace X], T35Space X → PseudocompactSpace X →
+      (∀ A : Set X, A.Countable → ∃ φ : CpSpace A → CpSpace X,
+        Continuous φ ∧ ∀ (f : CpSpace A) (a : A), (φ f).val a.val = f.val a) → Finite X := by
   intro X _ hX hPC hExt
   classical
   by_contra hfin
@@ -44,13 +47,5 @@ theorem proved : PseudocompactCountableContinuousExtenderImpliesFinite := by
   have hle := hb (mem_range_self (f := (φ f).val) (e n).val)
   rw [heq] at hle
   exact hn.not_ge (by simpa [f] using hle)
-
-/-- The same obstruction applies to linear continuous extenders. -/
-theorem proved_linear : PseudocompactCountableLinearExtenderImpliesFinite := by
-  intro X _ hX hPC hExt
-  apply proved X hX hPC
-  intro A hA
-  obtain ⟨φ, hφ⟩ := hExt A hA
-  exact ⟨φ, hφ.1⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp1900

@@ -475,30 +475,29 @@ abbrev IsPseudoUnstablePoint {X : Type} [TopologicalSpace X] (y : X) : Prop :=
     IsMetricContinuum C ∧ Continuous F ∧ (∀ x, F (x, a) = x) ∧
     ∀ (x : X) (c : C), c ≠ a → F (x, c) ≠ y
 
-/-- A metric continuum `(X, d)` is *uniformly pathwise connected* (Kuperberg) if there is a uniform
-family of paths joining every pair of points. -/
-abbrev IsUniformlyPathwiseConnected (X : Type) [MetricSpace X] : Prop :=
-  ∃ P : Set (C(unitInterval, X)),
-    (∀ x y : X, ∃ p ∈ P, p 0 = x ∧ p 1 = y) ∧
-    ∀ ε : ℝ, 0 < ε → ∃ n : ℕ, 0 < n ∧ ∀ p ∈ P,
-      ∃ t : Fin (n + 1) → unitInterval,
-        t ⟨0, Nat.zero_lt_succ n⟩ = 0 ∧ t ⟨n, Nat.lt_succ_self n⟩ = 1 ∧ StrictMono t ∧
-        ∀ i : Fin n, ∀ s₁ s₂ : unitInterval,
-          t i.castSucc ≤ s₁ → s₁ ≤ t i.succ → t i.castSucc ≤ s₂ → s₂ ≤ t i.succ →
-          dist (p s₁) (p s₂) < ε
+/-- A path family is uniform if one subdivision length works for every member at each scale. -/
+abbrev IsUniformPathFamily {X : Type} [MetricSpace X] (P : Set (C(unitInterval, X))) : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ n : ℕ, 0 < n ∧ ∀ p ∈ P,
+    ∃ t : Fin (n + 1) → unitInterval,
+      t ⟨0, Nat.zero_lt_succ n⟩ = 0 ∧ t ⟨n, Nat.lt_succ_self n⟩ = 1 ∧ StrictMono t ∧
+      ∀ i : Fin n, ∀ s₁ s₂ : unitInterval,
+        t i.castSucc ≤ s₁ → s₁ ≤ t i.succ → t i.castSucc ≤ s₂ → s₂ ≤ t i.succ →
+        dist (p s₁) (p s₂) < ε
 
-/-- A metric continuum `(X, d)` is *uniformly arcwise connected* (Kuperberg) if there is a uniform
-family of embedded arcs joining every pair of distinct points. -/
+/-- For each pair of endpoints, there is a uniform family of paths between them whose images
+cover the space (Kuperberg). -/
+abbrev IsUniformlyPathwiseConnected (X : Type) [MetricSpace X] : Prop :=
+  ∀ x y : X, ∃ P : Set (C(unitInterval, X)), IsUniformPathFamily P ∧
+    (∀ p ∈ P, p 0 = x ∧ p 1 = y) ∧
+    ∀ z : X, ∃ p ∈ P, z ∈ range p
+
+/-- For each pair of distinct endpoints, there is a uniform family of arcs between them whose
+images cover every arc between those endpoints (Kuperberg). -/
 abbrev IsUniformlyArcwiseConnected (X : Type) [MetricSpace X] : Prop :=
-  ∃ P : Set (C(unitInterval, X)),
-    (∀ p ∈ P, IsEmbedding (p : unitInterval → X)) ∧
-    (∀ x y : X, x ≠ y → ∃ p ∈ P, p 0 = x ∧ p 1 = y) ∧
-    ∀ ε : ℝ, 0 < ε → ∃ n : ℕ, 0 < n ∧ ∀ p ∈ P,
-      ∃ t : Fin (n + 1) → unitInterval,
-        t ⟨0, Nat.zero_lt_succ n⟩ = 0 ∧ t ⟨n, Nat.lt_succ_self n⟩ = 1 ∧ StrictMono t ∧
-        ∀ i : Fin n, ∀ s₁ s₂ : unitInterval,
-          t i.castSucc ≤ s₁ → s₁ ≤ t i.succ → t i.castSucc ≤ s₂ → s₂ ≤ t i.succ →
-          dist (p s₁) (p s₂) < ε
+  ∀ x y : X, x ≠ y → ∃ P : Set (C(unitInterval, X)), IsUniformPathFamily P ∧
+    (∀ p ∈ P, IsEmbedding (p : unitInterval → X) ∧ p 0 = x ∧ p 1 = y) ∧
+    ∀ q : C(unitInterval, X), IsEmbedding (q : unitInterval → X) → q 0 = x → q 1 = y →
+      ∀ z ∈ range q, ∃ p ∈ P, z ∈ range p
 
 /-- Witness form of span `σ(X) ≥ ε` for a connected metric space `X`. -/
 abbrev HasSpanGe (X : Type) [MetricSpace X] (ε : ℝ) : Prop :=
@@ -673,8 +672,8 @@ topology `τ₂` on `X` such that every `τ₁`-open neighborhood of `p` contain
 neighborhood of `p` whose `τ₂`-closure lies inside the original neighborhood. -/
 abbrev IsRegularlySubmetrizable (X : Type u) [t₁ : TopologicalSpace X] : Prop :=
   ∃ t₂ : TopologicalSpace X, t₁ ≤ t₂ ∧ @MetrizableSpace X t₂ ∧
-    ∀ (p : X) (O : Set X), IsOpen O → p ∈ O →
-      ∃ D : Set X, IsOpen D ∧ p ∈ D ∧ @closure X t₂ D ⊆ O
+    ∀ (p : X) (O : Set X), t₁.IsOpen O → p ∈ O →
+      ∃ D : Set X, t₁.IsOpen D ∧ p ∈ D ∧ @closure X t₂ D ⊆ O
 
 /-- A space `X` has a *`σ`-locally countable base*. -/
 abbrev HasSigmaLocallyCountableBase (X : Type u) [TopologicalSpace X] : Prop :=
@@ -1117,9 +1116,9 @@ separating points of `C` cannot be partitioned into countably many closed proper
 must every connected subset of `X` be arcwise connected? -/
 def TymchatynLocalSeparatingPointsNotCountableClosedUnion : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsMetricContinuum X →
-    (∀ C : Set X, IsCompact C → IsConnected C →
+    (∀ C : Set X, IsCompact C → IsConnected C → Nontrivial ↥C →
       let L : Set ↥C := {p : ↥C | IsLocalSeparatingPoint p}
-      ∀ F : ℕ → Set ↥C, (∀ n, IsClosed (F n) ∧ F n ≠ univ) →
+      ∀ F : ℕ → Set ↥C, (∀ n, IsClosed (F n) ∧ (F n).Nonempty ∧ F n ≠ L) →
         Pairwise (fun m n => Disjoint (F m) (F n)) → ⋃ n, F n ≠ L) →
     ∀ S : Set X, IsConnected S → ArcConnectedSpace ↥S
 
@@ -1128,7 +1127,7 @@ def TymchatynLocalSeparatingPointsNotCountableClosedUnion : Prop :=
 separating points of `C` is connected, must every connected subset of `X` be arcwise connected? -/
 def TymchatynConnectedLocalSeparatingPointsArcwiseConnected : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsMetricContinuum X →
-    (∀ C : Set X, IsCompact C → IsConnected C →
+    (∀ C : Set X, IsCompact C → IsConnected C → Nontrivial ↥C →
       IsConnected {p : ↥C | IsLocalSeparatingPoint p}) →
     ∀ S : Set X, IsConnected S → ArcConnectedSpace ↥S
 
@@ -1791,7 +1790,7 @@ disconnected, hereditarily strongly infinite-dimensional `G_δ` subspace? -/
 def LelekStronglyInfDimPolishContainsTotallyDisconnectedHsidGDelta : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     PolishSpace X → ¬ IsWeaklyInfiniteDimensional X →
-    ∃ G : Set X, IsGδ G ∧ TotallyDisconnectedSpace ↥G ∧ IsHereditarilyStronglyInfDim ↥G
+    ∃ G : Set X, G.Nonempty ∧ IsGδ G ∧ TotallyDisconnectedSpace ↥G ∧ IsHereditarilyStronglyInfDim ↥G
 
 /-- Krasinkiewicz's Problem 190 [cook-ingram-kuperberg-lelek-minc-1995-continua, Houston Problem
 190, p. 393; Type A (ZFC)]. If `A ⊆ ℝ^n` (`n ≥ 3`) has `dim(A) ≤ n - 2`, can any two points of `ℝ^n

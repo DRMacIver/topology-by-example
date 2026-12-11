@@ -248,7 +248,7 @@ def TallGchNormalMooreParaLindelof : Prop :=
 consistent that every `ℵ₁`-collectionwise normal Moore space is metrizable? -/
 def TallAlephOneCwnMooreMetrizable : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsMooreSpace X →
-    (∀ (ι : Type) (F : ι → Set X), #ι ≤ (ℵ₁ : Cardinal.{0}) →
+    (∀ (ι : Type) (F : ι → Set X), #ι = (ℵ₁ : Cardinal.{0}) →
       (∀ i, IsClosed (F i)) → OpenProblems.IsDiscreteFamily F →
       ∃ U : ι → Set X, (∀ i, IsOpen (U i) ∧ F i ⊆ U i) ∧
         Pairwise (fun i j => Disjoint (U i) (U j))) →
@@ -564,8 +564,8 @@ def WatsonInjectiveContinuumCountablyParacompactFcExtentLeCellularity : Prop :=
   (∀ κ μ : Cardinal.{0}, (ℵ₀ : Cardinal.{0}) ≤ κ → (ℵ₀ : Cardinal.{0}) ≤ μ →
     (2 : Cardinal.{0}) ^ κ = (2 : Cardinal.{0}) ^ μ → κ = μ) →
   ∀ (X : Type) [TopologicalSpace X],
-    T1Space X → FirstCountableTopology X → CountablyParacompactSpace X →
-    topExtent X ≤ topCellularity X
+    T2Space X → FirstCountableTopology X → CountablyParacompactSpace X →
+    max ℵ₀ (topExtent X) ≤ max ℵ₀ (topCellularity X)
 
 /-- Does `◇*` imply `ℵ₁`-CWH for countably paracompact first-countable spaces?
 [van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 29, p. 47; Type B (Conditional)]. -/
@@ -576,7 +576,7 @@ def WatsonDiamondStarCountablyParacompactFcAlephOneCwh : Prop :=
       ∃ C : Set TopologyByExample.OmegaOne, IsClosed C ∧ (∀ α, ∃ β ∈ C, α ≤ β) ∧
         ∀ α ∈ C, X ∩ Iio α ∈ A α) →
   ∀ (X : Type) [TopologicalSpace X],
-    T1Space X → FirstCountableTopology X → CountablyParacompactSpace X →
+    T2Space X → FirstCountableTopology X → CountablyParacompactSpace X →
     ∀ D : Set X, IsClosed D → IsDiscrete D → #D ≤ (ℵ₁ : Cardinal.{0}) →
       ∃ U : D → Set X, (∀ x : D, IsOpen (U x) ∧ x.val ∈ U x) ∧
         Pairwise (fun x y => Disjoint (U x) (U y))
@@ -715,13 +715,14 @@ def WatsonConnectedCompactCdhSlh : Prop :=
       ∀ U ∈ ℬ, ∀ x ∈ U, ∀ y ∈ U,
         ∃ h : X ≃ₜ X, h x = y ∧ ∀ z ∉ U, h z = z
 
-/-- 2-homogeneity of connected Hausdorff CDH spaces [van-mill-reed-1990-open-problems, Ch. 4
-(Watson), Problem 68, p. 58; Type A (ZFC)]. Is every connected Hausdorff CDH space 2-homogeneous? -/
+/-- Strong 2-homogeneity of connected Hausdorff CDH spaces [van-mill-reed-1990-open-problems,
+Ch. 4 (Watson), Problem 68, p. 60]. Can a homeomorphism carry any ordered pair of distinct points
+to any other such pair? -/
 def WatsonConnectedCdhTwoHomogeneous : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     T2Space X → ConnectedSpace X → IsCountablyDenseHomogeneous X →
     ∀ a₁ a₂ b₁ b₂ : X, a₁ ≠ a₂ → b₁ ≠ b₂ →
-      ∃ h : X ≃ₜ X, h '' ({a₁, a₂} : Set X) = ({b₁, b₂} : Set X)
+      ∃ h : X ≃ₜ X, h a₁ = b₁ ∧ h a₂ = b₂
 
 /-- Dimension transfer for `BA(ℝ^m, ℵ₁)` (`m, n ≥ 2`) [van-mill-reed-1990-open-problems, Ch. 4
 (Watson), Problem 69, p. 58; Type A (ZFC)]. Does `BA(ℝ^m, ℵ₁)` imply `BA(ℝ^n, ℵ₁)` whenever `m, n ≥
@@ -1015,12 +1016,13 @@ first-countable regular `T₁` space contains an uncountable cometrizable subspa
 def GruenhageFirstCountableCometrizableSubspace : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     ¬ Countable X → FirstCountableTopology X → RegularSpace X → T1Space X →
-    ∃ (Y : Set X) (tm : TopologicalSpace Y),
-      @MetrizableSpace Y tm ∧
-      (∀ U : Set Y, @IsOpen Y tm U → IsOpen U) ∧
-      (∀ (y : Y) (U : Set Y), IsOpen U → y ∈ U →
-        ∃ V : Set Y, IsOpen V ∧ y ∈ V ∧ @IsClosed Y tm V ∧ V ⊆ U) ∧
-      ¬ Y.Countable
+    ∃ Y : Set X,
+      let subspace : TopologicalSpace Y := inferInstance
+      ∃ tm : TopologicalSpace Y,
+        @MetrizableSpace Y tm ∧ subspace ≤ tm ∧
+        (∀ (y : Y) (U : Set Y), subspace.IsOpen U → y ∈ U →
+          ∃ V : Set Y, V ∈ @nhds Y subspace y ∧ @IsClosed Y tm V ∧ V ⊆ U) ∧
+        ¬ Y.Countable
 
 /-- Statement `(β)` for hereditarily separable, hereditarily Lindelöf spaces
 [van-mill-reed-1990-open-problems, Ch. 6 (Gruenhage), §1, pp. 88-89; Type C (Consistency)]. Is it
@@ -1282,8 +1284,8 @@ uniform ultrafilters extend `ℱ`? -/
 def HartVanMillCountablyCompleteFilterUltrafilterCount : Prop :=
   ∀ (κ μ : Type) (ℱ : Filter μ),
     Infinite κ →
-    (¬ ∃ U : Ultrafilter κ, (∀ x : κ, U ≠ pure x) ∧
-      ∀ (ι : Type) (A : ι → Set κ), #ι < #κ → (∀ i, A i ∈ U) → (⋂ i, A i) ∈ U) →
+    (¬ (ℵ₀ < #κ ∧ ∃ U : Ultrafilter κ, (∀ x : κ, U ≠ pure x) ∧
+      ∀ (ι : Type) (A : ι → Set κ), #ι < #κ → (∀ i, A i ∈ U) → (⋂ i, A i) ∈ U)) →
     #μ = Order.succ #κ →
     ℱ ≠ ⊥ →
     (∀ A ∈ ℱ, #A = #μ) →

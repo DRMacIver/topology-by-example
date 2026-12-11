@@ -11,11 +11,10 @@ import Mathlib.SetTheory.Cardinal.Ordinal
 import Mathlib.Topology.Connected.Basic
 
 /-!
-# TBE-OP-2122: every connected Hausdorff CDH space is 2-homogeneous
+# Every connected Hausdorff CDH space is 2-homogeneous
 
-Formalizes a ZFC proof of Watson's Problem 68 from *Open Problems in Topology* (1990),
-following J. van Mill, *On countably dense homogeneous spaces* (2013), specialized to
-2-homogeneity:
+Formalizes J. van Mill's theorem from *On countably dense homogeneous spaces* (2013)
+for unordered pairs:
 
 1. **CDH implies wCDH**: for any finite `F` and countable dense `D, E ⊆ Fᶜ`, a transfinite
    recursion of length `ω₁` with a countable-fiber pressing-down argument produces a
@@ -935,9 +934,13 @@ end AtMostTwoComponents
 
 /-! ### Step 5: 2-homogeneity and main theorem -/
 
-/-- Verified resolution of TBE-OP-2122 (Watson's Problem 68): every connected Hausdorff
-countably dense homogeneous space is 2-homogeneous. -/
-public theorem proved : WatsonConnectedCdhTwoHomogeneous := by
+/-- Every connected Hausdorff countably dense homogeneous space is 2-homogeneous on unordered
+pairs. -/
+public theorem proved :
+    ∀ (X : Type) [TopologicalSpace X],
+      T2Space X → ConnectedSpace X → IsCountablyDenseHomogeneous X →
+      ∀ a₁ a₂ b₁ b₂ : X, a₁ ≠ a₂ → b₁ ≠ b₂ →
+        ∃ h : X ≃ₜ X, h '' ({a₁, a₂} : Set X) = ({b₁, b₂} : Set X) := by
   intro X _ hT2 hConn hCDH a₁ a₂ b₁ b₂ ha hb
   classical
   have : Nontrivial X := ⟨⟨a₁, a₂, ha⟩⟩

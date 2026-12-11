@@ -8,11 +8,12 @@ module
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import TopologyByExample.OpenProblems.DefinitionsExt
+public import TopologyByExample.Forcing.Soundness
 
 /-!
 # Open Problems from Porter–Woods, Monk, Todorčević, Kunen, Halbeisen, Miller, Blass, and Zapletal
 
-This module formalizes 129 genuine, surviving open problems across ten major reference works in
+This module formalizes 126 genuine, surviving open problems across ten major reference works in
 general topology, Boolean algebras, descriptive set theory, combinatorial set theory, cardinal
 characteristics of the continuum, and idealized forcing:
 
@@ -623,22 +624,31 @@ def PropertyKImpliesBoundingGtAlephOne : Prop :=
   (∀ (P : Type) [Preorder P], SetTheory.CCC P → HasPropertyK P) →
   ℵ₁ < boundingNumber
 
-/-- Consistency of Todorčević's Ramsey Forcing Axiom (`RFA`)
-[todorcevic-1989-partition, Ch. 7, p. 73; Type C (Consistency)].
-Is it consistent with ZFC that for every symmetric partition `c : X → X → Bool` whose finite
-`true`-homogeneous subsets (ordered by reverse inclusion) satisfy the ccc, every collection of
-at most `ℵ₁` dense sets in that poset is met by a filter? -/
+open TopologyByExample.Forcing in
+open ZFFormula in
+/-- Existence of an uncountable homogeneous subset. The free variables are the set,
+the relation giving color one on distinct pairs, and `ω`, in that order. -/
+def rfaWitness : ZFFormula :=
+  let edge := ZFFormula.mem 0 5
+  let homogeneous (color : Bool) :=
+    ball 0 (ball 1 ((ZFFormula.not (.eq 1 0)).imp
+      (.ex ((isPair 2 1 0).and (if color then edge else .not edge)))))
+  .ex ((subset 0 1).and ((ZFFormula.not (hasInjectionF 0 3)).and
+    ((homogeneous true).or (homogeneous false))))
+
+open TopologyByExample.Forcing in
+/-- The principle whose consistency Todorčević asks about (Chapter 7, pp. 58–59).
+An uncountable homogeneous set for a ground-model partition of pairs already exists
+whenever a set forcing can add one. The forcing premise allows either color. -/
 def RamseyForcingAxiomConsistent : Prop :=
-  ∀ (X : Type) (c : X → X → Bool), (∀ x y, c x y = c y x) →
-    let P := {F : Finset X // ∀ x ∈ F, ∀ y ∈ F, x ≠ y → c x y = true}
-    let le (p q : P) : Prop := q.val ⊆ p.val
-    (∀ A : Set P, (∀ p ∈ A, ∀ q ∈ A, p ≠ q → ¬ ∃ r : P, le r p ∧ le r q) → A.Countable) →
-    ∀ 𝒟 : Set (Set P), #𝒟 ≤ ℵ₁ →
-      (∀ D ∈ 𝒟, ∀ p : P, ∃ d ∈ D, le d p) →
-      ∃ G : Set P, G.Nonempty ∧
-        (∀ p ∈ G, ∀ q ∈ G, ∃ r ∈ G, le r p ∧ le r q) ∧
-        (∀ p ∈ G, ∀ q : P, le p q → q ∈ G) ∧
-        ∀ D ∈ 𝒟, (G ∩ D).Nonempty
+  let V : Set ZFSet.{0} := univ
+  ∀ (X E : ZFSet.{0}),
+    ¬ IsCountableIn V X →
+    (∀ x ∈ X, ∀ y ∈ X, ZFSet.pair x y ∈ E ↔ ZFSet.pair y x ∈ E) →
+    (∃ (P : ForcingPoset V) (p : ZFSet.{0}),
+      Forces P rfaWitness p
+        (envOfList [check P.one X, check P.one E, check P.one ZFSet.omega])) →
+    Realize V rfaWitness (envOfList [X, E, ZFSet.omega])
 
 /-- Consistency of no S-spaces `(S)` with `𝔠 > ℵ₂` (Todorčević)
 [todorcevic-1989-partition, Ch. 7–8, pp. 82–83; Type C (Consistency)].
@@ -1268,7 +1278,7 @@ def NonMeagreAndDominatingEqContinuumImpliesKLusinSet : Prop :=
   nonMeagre = 𝔠 → dominatingNumber = 𝔠 →
     ∃ X : Set (ℕ → ℕ), #X = 𝔠 ∧
       ∀ K : ℕ → Set (ℕ → ℕ), (∀ n, IsCompact (K n)) →
-        #((X ∩ ⋃ n, K n : Set (ℕ → ℕ))) < 𝔠
+        (X ∩ ⋃ n, K n).Countable
 
 /-- `Δ¹₂`-Ramsey implies `Σ¹₂`-Ramsey (Halbeisen)
 [halbeisen-2025-combinatorial-set-theory, Ch. 26, Related Result 184, p. 564; Type B (Conditional)].
@@ -1568,10 +1578,10 @@ number `𝔳` (for predictors on `ℕ → ℕ`)? -/
 def BinaryPredictionNumberEqualsPredictionNumber : Prop :=
   let predNumber : Cardinal.{0} :=
     sInf {κ : Cardinal.{0} | ∃ P : Set (List ℕ → ℕ), #P = κ ∧
-      ∀ f : ℕ → ℕ, ∃ π ∈ P, ∀ N : ℕ, ∃ n ≥ N, π ((List.range n).map f) = f n}
+      ∀ f : ℕ → ℕ, ∃ π ∈ P, ∀ᶠ n in atTop, π ((List.range n).map f) = f n}
   let predTwo : Cardinal.{0} :=
     sInf {κ : Cardinal.{0} | ∃ P : Set (List Bool → Bool), #P = κ ∧
-      ∀ f : ℕ → Bool, ∃ π ∈ P, ∀ N : ℕ, ∃ n ≥ N, π ((List.range n).map f) = f n}
+      ∀ f : ℕ → Bool, ∃ π ∈ P, ∀ᶠ n in atTop, π ((List.range n).map f) = f n}
   predTwo = predNumber
 
 /-- Finite-set evasion number equals `non(ℳ)` (Blass)
@@ -1586,26 +1596,6 @@ def FiniteEvasionNumberEqualsNonMeagre : Prop :=
   eFin = nonMeagre
 
 /-! ### 10. Zapletal (2008): Forcing Idealized -/
-
-/-- Equivalence of `AD` and `AD⁺` under `ZF + DC` (Woodin / Zapletal)
-[zapletal-2008-forcing-idealized, Ch. 1, §1.4.4, p. 15; Type B (Conditional)].
-Does the Axiom of Determinacy (`AD`: every subset of `ℕ → ℕ` is determined in the Gale–Stewart
-game) imply `AD⁺` (in particular, ordinal determinacy for every continuous preimage of a set of
-reals on `ℕ → I` for every ordinal `I` that is a surjective image of `ℕ → ℕ`)? -/
-def AxiomOfDeterminacyEquivADPlus : Prop :=
-  let isDet (A : Set (ℕ → ℕ)) : Prop :=
-    (∃ σ : List ℕ → ℕ, ∀ x : ℕ → ℕ,
-      (∀ n, x (2 * n) = σ ((List.range (2 * n)).map x)) → x ∈ A) ∨
-    (∃ τ : List ℕ → ℕ, ∀ x : ℕ → ℕ,
-      (∀ n, x (2 * n + 1) = τ ((List.range (2 * n + 1)).map x)) → x ∉ A)
-  (∀ A : Set (ℕ → ℕ), isDet A) →
-  ∀ (I : Type) [LinearOrder I] [WellFoundedLT I] [TopologicalSpace I],
-    DiscreteTopology I → (∃ surj : (ℕ → ℕ) → I, Surjective surj) →
-    ∀ (π : (ℕ → I) → (ℕ → ℕ)) (A : Set (ℕ → ℕ)), Continuous π →
-      (∃ σ : List I → I, ∀ x : ℕ → I,
-        (∀ n, x (2 * n) = σ ((List.range (2 * n)).map x)) → π x ∈ A) ∨
-      (∃ τ : List I → I, ∀ x : ℕ → I,
-        (∀ n, x (2 * n + 1) = τ ((List.range (2 * n + 1)).map x)) → π x ∉ A)
 
 /-- Product of two proper Borel-generated idealized forcings is proper (Zapletal)
 [zapletal-2008-forcing-idealized, Question 5.2.1, p. 246; Type A (ZFC)].
@@ -1628,11 +1618,8 @@ def ProductOfTwoProperBorelIdealForcingsIsProper : Prop :=
             ∃ q : P, le q p ∧ ∀ D ∈ 𝒟, Sum.inr D ∈ M →
               ∀ r : P, le r q → ∃ d ∈ D, Sum.inl d ∈ M ∧ ∃ w : P, le w r ∧ le w d
 
-/-- Rectangular product ideal equals forcing product for proper Borel ideals (Zapletal)
-[zapletal-2008-forcing-idealized, Question 5.2.2, p. 246; Type A (ZFC)].
-For Borel-generated `σ`-ideals `I, J` on Polish spaces `X, Y` with `P_I, P_J` proper, if `K` is
-the `σ`-ideal on `X × Y` generated by `{A ×ˢ univ : A ∈ I} ∪ {univ ×ˢ B : B ∈ J}`, must the
-rectangles `B₁ ×ˢ B₂` (`B₁ ∈ P_I, B₂ ∈ P_J`) be dense in `P_K` (so `P_I × P_J ≃ P_K`)? -/
+/-- A specific candidate for Zapletal's side-by-side product problem (Question 5.2.2,
+p. 240). Are positive rectangles dense modulo the ideal from Definition 5.2.4? -/
 def ProductIdealCrossProductEqualsFubiniForProperIdeals : Prop :=
   ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y]
     (I : Set (Set X)) (J : Set (Set Y)),
@@ -1640,9 +1627,9 @@ def ProductIdealCrossProductEqualsFubiniForProperIdeals : Prop :=
     IsBorelSigmaIdeal I → IsBorelSigmaIdeal J →
     IsProperIdealForcing X I → IsProperIdealForcing Y J →
     let K : Set (Set (X × Y)) :=
-      {S | ∃ (A : ℕ → Set X) (B : ℕ → Set Y),
-        (∀ n, A n ∈ I) ∧ (∀ n, B n ∈ J) ∧
-        S ⊆ (⋃ n, A n ×ˢ univ) ∪ (⋃ n, univ ×ˢ B n)}
+      {S | ∃ D : ℕ → Set (X × Y),
+        (∀ n, IsBorelSet (D n) ∧ ((∀ x, {y | (x, y) ∈ D n} ∈ J) ∨
+          (∀ y, {x | (x, y) ∈ D n} ∈ I))) ∧ S ⊆ ⋃ n, D n}
     ∀ C : Set (X × Y), IsBorelSet C → C ∉ K →
       ∃ (B₁ : Set X) (B₂ : Set Y), IsBorelSet B₁ ∧ B₁ ∉ I ∧ IsBorelSet B₂ ∧ B₂ ∉ J ∧
         (B₁ ×ˢ B₂) \ C ∈ K
@@ -1693,35 +1680,39 @@ def TwoDimHausdorffMeasureIdealForcingInhomogeneous : Prop :=
       Bijective φ → (∀ p q, IdealLe p q ↔ IdealLe (φ p) (φ q)) →
       ¬ ∃ w : IdealPoset R3 I, IdealLe w (φ B₁) ∧ IdealLe w B₂
 
-/-- Borel orthogonality equals universally Baire orthogonality for proper ideals (Zapletal)
-[zapletal-2008-forcing-idealized, Question 7.2.1, p. 309; Type A (ZFC)].
-For Borel-generated `σ`-ideals `I, J` on a Polish space `X` with `P_I, P_J` proper, if `X` can
-be partitioned into a universally Baire set `A ∈ I` and its complement `Aᶜ ∈ J`, must there
-exist a Borel set `B ∈ I` with `Bᶜ ∈ J`? -/
-def OrthogonalityEquivUniversallyBaireOrthogonalityForProperIdeals : Prop :=
-  ∀ (X : Type) [TopologicalSpace X] (I J : Set (Set X)),
-    IsPolishSpace X → IsBorelSigmaIdeal I → IsBorelSigmaIdeal J →
-    IsProperIdealForcing X I → IsProperIdealForcing X J →
-    (∃ A : Set X, IsUniversallyBaire A ∧ A ∈ I ∧ Aᶜ ∈ J) →
-    ∃ B : Set X, IsBorelSet B ∧ B ∈ I ∧ Bᶜ ∈ J
+/-- Orthogonality witnessed by rectangles and separating sets in a given class
+(Zapletal, Definition 3.2.3). -/
+abbrev HasIdealOrthogonality {X Y : Type} (I : Set (Set X)) (J : Set (Set Y))
+    (leftClass : Set X → Prop) (rightClass : Set Y → Prop)
+    (productClass : Set (X × Y) → Prop) : Prop :=
+  ∃ (B : Set X) (C : Set Y) (D : Set (X × Y)), B ∉ I ∧ C ∉ J ∧
+    leftClass B ∧ rightClass C ∧ productClass D ∧ D ⊆ B ×ˢ C ∧
+    (∀ x ∈ B, {y ∈ C | (x, y) ∈ D} ∈ J) ∧
+    ∀ y ∈ C, {x ∈ B | (x, y) ∉ D} ∈ I
 
-/-- Borel vs. universally Baire orthogonality to the `E₀`-ideal (Zapletal)
-[zapletal-2008-forcing-idealized, Question 7.2.1, p. 309; Type A (ZFC)].
-For a Borel-generated `σ`-ideal `I` on `2^ℕ` with `P_I` proper, if `2^ℕ` is partitioned into a
-universally Baire set in `I` and a set in the `E₀`-ideal `I_{E₀}` (sets covered by countably
-many Borel sets on which `E₀` is smooth), must there be a Borel partition with the same
-property? -/
+/-- Zapletal, Question 7.2.1 (p. 303). Can Borel and universally Baire orthogonality differ
+for two ideals whose associated forcing notions are proper? -/
+def OrthogonalityEquivUniversallyBaireOrthogonalityForProperIdeals : Prop :=
+  ∃ (X Y : Type) (_ : TopologicalSpace X) (_ : TopologicalSpace Y)
+    (I : Set (Set X)) (J : Set (Set Y)),
+    IsPolishSpace X ∧ IsPolishSpace Y ∧ IsBorelSigmaIdeal I ∧ IsBorelSigmaIdeal J ∧
+    IsProperIdealForcing X I ∧ IsProperIdealForcing Y J ∧
+    HasIdealOrthogonality I J IsUniversallyBaire IsUniversallyBaire IsUniversallyBaire ∧
+    ¬ HasIdealOrthogonality I J IsBorelSet IsBorelSet IsBorelSet
+
+/-- Zapletal, Question 7.2.1 (p. 303), for the special case of the `E₀`-ideal. -/
 def OrthogonalityToEZeroEquivUniversallyBaireOrthogonality : Prop :=
-  let C := ℕ → Bool
-  let E0 (x y : C) : Prop := {n : ℕ | x n ≠ y n}.Finite
-  let isSmoothBorel (B : Set C) : Prop :=
-    IsBorelSet B ∧ ∃ f : C → C, (∀ U : Set C, IsOpen U → IsBorelSet (f ⁻¹' U)) ∧
+  let Y := ℕ → Bool
+  let E0 (x y : Y) : Prop := {n : ℕ | x n ≠ y n}.Finite
+  let isSmoothBorel (B : Set Y) : Prop :=
+    IsBorelSet B ∧ ∃ f : Y → Y, (∀ U : Set Y, IsOpen U → IsBorelSet (f ⁻¹' U)) ∧
       ∀ x ∈ B, ∀ y ∈ B, E0 x y ↔ f x = f y
-  let IE0 : Set (Set C) :=
-    {S | ∃ f : ℕ → Set C, (∀ n, isSmoothBorel (f n)) ∧ S ⊆ ⋃ n, f n}
-  ∀ I : Set (Set C), IsBorelSigmaIdeal I → IsProperIdealForcing C I →
-    (∃ A : Set C, IsUniversallyBaire A ∧ A ∈ I ∧ Aᶜ ∈ IE0) →
-    ∃ B : Set C, IsBorelSet B ∧ B ∈ I ∧ Bᶜ ∈ IE0
+  let IE0 : Set (Set Y) :=
+    {S | ∃ f : ℕ → Set Y, (∀ n, isSmoothBorel (f n)) ∧ S ⊆ ⋃ n, f n}
+  ∃ (X : Type) (_ : TopologicalSpace X) (I : Set (Set X)),
+    IsPolishSpace X ∧ IsBorelSigmaIdeal I ∧ IsProperIdealForcing X I ∧
+    HasIdealOrthogonality I IE0 IsUniversallyBaire IsUniversallyBaire IsUniversallyBaire ∧
+    ¬ HasIdealOrthogonality I IE0 IsBorelSet IsBorelSet IsBorelSet
 
 /-- Under `CH`, existence of a proper definable ideal preserving Ramsey ultrafilters but not all
 P-points (Zapletal) [zapletal-2008-forcing-idealized, Question 7.2.2, p. 310;
@@ -1804,25 +1795,6 @@ def CccSigmaIdealPositiveBorelContainsPositiveClosedModIdeal : Prop :=
     ∀ B : Set X, IsBorelSet B → B ∉ I →
       ∃ F : Set X, IsClosed F ∧ F ∉ I ∧ F \ B ∈ I
 
-/-- Under `AD`, bounded Borel-class `I`-dichotomy extends from Borel sets to all sets (Zapletal)
-[zapletal-2008-forcing-idealized, Question 7.2.7, p. 310; Type B (Conditional)].
-Under `AD`, if `I` is a `σ`-ideal on a Polish space `X` and `n : ℕ` is a finite Borel level such
-that every `I`-positive Borel set contains an `I`-positive `Π⁰_{n+1}` subset, must every
-`I`-positive subset of `X` contain an `I`-positive `Π⁰_{n+1}` subset? -/
-def ADBoundedBorelClassDichotomyExtendsToAllSets : Prop :=
-  let isDet (A : Set (ℕ → ℕ)) : Prop :=
-    (∃ σ : List ℕ → ℕ, ∀ x : ℕ → ℕ,
-      (∀ n, x (2 * n) = σ ((List.range (2 * n)).map x)) → x ∈ A) ∨
-    (∃ τ : List ℕ → ℕ, ∀ x : ℕ → ℕ,
-      (∀ n, x (2 * n + 1) = τ ((List.range (2 * n + 1)).map x)) → x ∉ A)
-  (∀ A : Set (ℕ → ℕ), isDet A) →
-  ∀ (X : Type) [TopologicalSpace X] (I : Set (Set X)) (n : ℕ),
-    IsPolishSpace X → IsSigmaIdealOn I →
-    (∀ B : Set X, IsBorelSet B → B ∉ I →
-      ∃ C : Set X, Cᶜ ∈ BorelLevelNat n ∧ C ⊆ B ∧ C ∉ I) →
-    ∀ A : Set X, A ∉ I →
-      ∃ C : Set X, Cᶜ ∈ BorelLevelNat n ∧ C ⊆ A ∧ C ∉ I
-
 /-- Universally Baire porosity `σ`-ideal is generated by a universally Baire porosity (Zapletal)
 [zapletal-2008-forcing-idealized, Question 7.3.1, p. 310; Type A (ZFC)].
 If `I` is a `σ`-ideal on a Polish space `X` generated by an abstract porosity relation (where a
@@ -1858,29 +1830,6 @@ def MetricPorosityIdealOnUnitIntervalPreservesLebesgueMeasure : Prop :=
   let I : Set (Set (Icc (0 : ℝ) 1)) :=
     {S | ∃ f : ℕ → Set ℝ, (∀ n, isPorous (f n)) ∧ Subtype.val '' S ⊆ ⋃ n, f n}
   PreservesLebesgueMeasureIdeal (Icc (0 : ℝ) 1) I
-
-/-- Under `ZF + DC + AD⁺`, subadditive outer regular capacities are continuous along well-ordered
-unions (Zapletal) [zapletal-2008-forcing-idealized, Question 7.3.4, p. 311; Type B (Conditional)].
-Under `AD`, is every subadditive outer regular capacity `c : P(X) → ℝ` on a Polish space `X`
-continuous along increasing well-ordered chains of subsets of `X`? -/
-def ADPlusSubadditiveOuterRegularCapacityContinuousWellorderedUnions : Prop :=
-  let isDet (A : Set (ℕ → ℕ)) : Prop :=
-    (∃ σ : List ℕ → ℕ, ∀ x : ℕ → ℕ,
-      (∀ n, x (2 * n) = σ ((List.range (2 * n)).map x)) → x ∈ A) ∨
-    (∃ τ : List ℕ → ℕ, ∀ x : ℕ → ℕ,
-      (∀ n, x (2 * n + 1) = τ ((List.range (2 * n + 1)).map x)) → x ∉ A)
-  (∀ A : Set (ℕ → ℕ), isDet A) →
-  ∀ (X : Type) [TopologicalSpace X] (c : Set X → ℝ),
-    IsPolishSpace X →
-    (∀ A, 0 ≤ c A) → c ∅ = 0 →
-    (∀ A B, A ⊆ B → c A ≤ c B) →
-    (∀ A B, c (A ∪ B) ≤ c A + c B) →
-    (∀ A : Set X, ∀ ε : ℝ, 0 < ε → ∃ U : Set X, IsOpen U ∧ A ⊆ U ∧ c U < c A + ε) →
-    (∀ f : ℕ → Set X, (∀ n, f n ⊆ f (n + 1)) →
-      ∀ r : ℝ, r < c (⋃ n, f n) → ∃ n, r < c (f n)) →
-    ∀ (I : Type) [LinearOrder I] [WellFoundedLT I] (g : I → Set X),
-      (∀ i j : I, i ≤ j → g i ⊆ g j) →
-      ∀ r : ℝ, r < c (⋃ i, g i) → ∃ i : I, r < c (g i)
 
 /-- The *Newtonian capacity* of a compact subset `K ⊆ ℝ³` (in `ℝ≥0∞`): the supremum of total mass
 `μ(ℝ³)` over all Borel measures `μ` supported on `K` (`μ Kᶜ = 0`) whose Newtonian energy
@@ -1968,7 +1917,7 @@ by sets `{x : ℕ → ℕ | ∃ n, x n = g n}` as `g` ranges over `ℕ → ℕ`)
 def EventuallyDifferentForcingIllfoundedIterationNontrivial : Prop :=
   let X := ℕ → ℕ
   let I : Set (Set X) :=
-    {S | ∃ g : ℕ → X, S ⊆ ⋃ k, {x : X | ∃ n, x n = g k n}}
+    {S | ∃ g : ℕ → X, S ⊆ ⋃ k, {x : X | ∀ N : ℕ, ∃ n ≥ N, x n = g k n}}
   ¬ ∃ H : ℕ → Set (ℕ → X),
     (∀ l, IsBorelSet (H l)) ∧
     (∀ l (x x' : ℕ → X), (∀ u, l < u → x' u = x u) → x' l = x l →
