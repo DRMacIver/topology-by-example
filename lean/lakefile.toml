@@ -31,3 +31,7 @@ name = "TopologyByExample"
 # Build the root library plus every module under OpenProblems/Solutions/ automatically,
 # so concurrent open-problem PRs never conflict on a shared import aggregator.
 globs = ["TopologyByExample", "TopologyByExample.OpenProblems.Solutions.+"]
+
+# The imported fixed-point proof is built only as a dependency of TbeOp0074.
+[[lean_lib]]
+name = "OAI"

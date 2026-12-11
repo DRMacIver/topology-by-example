@@ -147,6 +147,18 @@ their text is not reproduced.
   of David R. MacIver, following Lucas Wiman's (`lucaswiman`) identification of the formalization;
   the upstream author has not reviewed it.
 
+- **OpenAI, *Fixed Points of Nonexpansive Maps in Reflexive Banach Spaces*** (Copyright (c)
+  2026 OpenAI, Apache-2.0; <https://github.com/openai/math>, commit
+  `231fff3d84657fd4e36282e32c099d048bbe6b68`): the 86 Lean files reachable from
+  [`OAI.Analysis.Nonexpansive.Main`](https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Analysis/Nonexpansive),
+  including that file, adapted for TBE-OP-0074. OpenAI is the author of the original
+  mathematical proof and Lean formalization. Codex ported it under the direction of
+  Evgenii Pavlov, updating module visibility, imports, helper hypotheses, and proofs for
+  the catalogue's Lean and Mathlib versions. The files keep OpenAI's copyright in their
+  headers (`Copyright (c) 2026 OpenAI, Evgenii Pavlov`) and each identifies the adaptation.
+  The [port description](lean/OAI/README.md) records the
+  upstream commit, license, changes and verification command. Only Lean code is adapted.
+
 Any code adapted from other Apache-2.0 projects will be listed here, with its
 source and a statement of the changes made.
 
