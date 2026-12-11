@@ -71,12 +71,14 @@ and determined groups in 2009.
   uses the library's Borel-generated ideal hypothesis.
 - TBE-OP-1258 interprets the Handbook's “non-pathological” factors as non-discrete factors
   and asks for paracompactness, as in the printed passage.
-- TBE-OP-0024, 1759 and 2165 still need a choice-free model. The current
-  transitive-model abstraction includes an internal well-ordering axiom. Zapletal's
-  definition for 0024 also requires ∞-Borel codes. Question 7.2.7 (1759) uses a
-  countable ordinal bound and prints an alternative about a small subset, which is
-  trivial literally because the empty set is small. Question 7.3.4 (2165) asks
-  for a counterexample under ZF + DC + AD⁺.
+- TBE-OP-0024, TBE-OP-1759 and TBE-OP-2165 were withdrawn from the active
+  catalogue pending a choice-free model. The current transitive-model abstraction
+  includes an internal well-ordering axiom. The IDs record Zapletal's questions on
+  AD implying AD⁺ (§1.4.4), the bounded Borel-class dichotomy (Question 7.2.7),
+  and the existence of a capacity that fails continuity under increasing
+  well-ordered unions (Question 7.3.4). Zapletal's definition of AD⁺ requires
+  ∞-Borel codes. Question 7.2.7 uses a countable ordinal bound and prints a
+  small-subset alternative satisfied by the empty set.
 - Further source or definition work remains for TBE-OP-0875 (distortion for the isometry
   action), 2995 (the spectrum of chain lengths), 3445
   (the higher-cardinal Efimov hypothesis), 3481 (the generalized σ-reaping number),
