@@ -9,6 +9,17 @@ group, where the Markov and Zariski topologies agree. The subgroup retains its u
 closed nonalgebraic subset, settling 2012 negatively. The same cardinal calculation gives an
 example of size ℵ₁ under CH. Problem 2395 asks for one in ZFC.
 
+## A countable Hausdorff space without a T₁-complement
+
+Problem 1298 asks whether every Hausdorff topology has a T₁-complement. On the rationals,
+refine the usual topology to a crowded Hausdorff topology in which every discrete subset
+is closed. In a putative complement, a decreasing sequence of infinite closed sets has infinite
+intersection. Countability then gives a minimal infinite closed set. That set must be discrete in
+the original topology and hence closed in both. The only infinite common closed set is the whole
+space, which contradicts crowdedness. This formalizes the negative result of Tkachenko, Tkachuk,
+Wilson and Yaschenko with an explicit countable minimization argument.
+[Lean proof](../../lean/TopologyByExample/OpenProblems/Solutions/TbeOp1298.lean) · [Theorem 3.6](https://doi.org/10.1090/S0002-9939-99-04984-9)
+
 ## Simple four-ods
 
 The positive approximation and negative obstruction in the four-od questions have different
@@ -23,6 +34,11 @@ At n = 3 the marked graph has a hub and four arms of eight vertices each. Lean r
 combinatorial cover into the infinite triod when δ ≤ 1/3. A bound on how far an eight-step walk can
 travel reduces the unbounded target to a finite enumeration checked by the kernel.
 [Marked four-od obstruction](../../lean/TopologyByExample/OpenProblems/Solutions/IngramWordThree.lean) · [Primary paper, §7](https://arxiv.org/html/2506.11979v1#S7)
+
+For a connected family of correctly marked eight-edge walks, the parity argument also proves
+that old vertices with the same image have the same original mark. Applying this to every
+successive subdivision still requires a bridge from its geometric covers to the walk hypotheses.
+[Collision theorem](../../lean/TopologyByExample/OpenProblems/Solutions/IngramExpansionParity.lean)
 
 To settle 3324 one still needs bonding maps, the arc description of nondegenerate proper
 subcontinua, and a proof that arbitrarily fine triod approximations would induce a forbidden
