@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5667
+resolution: proved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5667.proved
+notes: >-
+  Open sets meeting either added point in the modified Fort space have finite complement.
+  Otherwise any compact subset of the open set is finite. Hence compact-open tests of
+  homeomorphisms impose only finitely many point or inverse-point conditions.
