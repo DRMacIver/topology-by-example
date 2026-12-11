@@ -2,11 +2,12 @@
 \label{ch:open-problems-lineage}
 
 \begin{summarybox}[Chapter Roadmap]
-Of the $598$ candidates, $183$ have unconditional witnesses and $181$ have
-both a conditional witness and a conditional exclusion. The other $234$
-divide into $74$ with a witness only and $160$ with an exclusion only.
+Using only the models certified in Lean, of the $598$ candidates, $186$ have unconditional witnesses and $181$ have
+both a conditional witness and a conditional exclusion. The other $231$
+divide into $71$ with a witness only and $160$ with an exclusion only.
 The latter count uses Model~12 relative to a supercompact cardinal.
-No candidate lacks both kinds of evidence. We trace these questions in
+Two published models supply exclusions for another $21$ witnesses
+(\cref{prop:dow-radial,prop:dow-tall}). We trace these questions in
 seven sections:
 \begin{enumerate}
   \item \textbf{\Cref{sec:anatomy-160}:} the five-tier epistemic stratification
@@ -14,7 +15,7 @@ seven sections:
     versus large-cardinal boundary, and the exclusion anatomy of all $160$
     unresolved rows (\cref{tab:anatomy-160}).
   \item \textbf{\Cref{sec:onesided-yes-frontier}:} the one-sided YES frontier
-    ($74$ conditional witnesses without formal exclusions).
+    ($71$ conditional witnesses without formal exclusions).
   \item \textbf{\Cref{sec:lineage-efimov}:} Efimov's problem~(1969) and its
     structured subfrontiers (Triples~1, 2, 4, and~5).
   \item \textbf{\Cref{sec:lineage-moore-mrowka}:} the Moore--Mr\'owka
@@ -53,23 +54,23 @@ proofs, as explained in \cref{ch:exclusions-frontier}.
 
 \begin{table}[htbp]
 \centering
-\caption{Evidence for the $598$ candidate profiles. Model~12 uses a supercompact cardinal.}
+\caption{Evidence for the $598$ candidate profiles using the certified models. Model~12 uses a supercompact cardinal.}
 \label{tab:epistemic-598}
 \small
 \begin{tabular}{@{}llrr@{}}
 \toprule
 Tier & Evidence & Profiles & Share \\
 \midrule
-I. Unconditional & Witness in $\ZFC$ & $183$ & $30.6\%$ \\
+I. Unconditional & Witness in $\ZFC$ & $186$ & $31.1\%$ \\
 II. Two-sided & Conditional witness and exclusion & $181$ & $30.3\%$ \\
-III. One-sided YES & Conditional witness only & $74$ & $12.4\%$ \\
+III. One-sided YES & Conditional witness only & $71$ & $11.9\%$ \\
 IV. One-sided NO & Conditional exclusion only & $160$ & $26.8\%$ \\
 V. Doubly open & Neither direction covered & $0$ & $0.0\%$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The first two tiers account for $364/598$ profiles, or $60.9\%$.
+The first two tiers account for $367/598$ profiles, or $61.4\%$.
 For a profile in Tier~III the missing step is either an unconditional
 construction or a consistent obstruction. For one in Tier~IV it is either
 a consistent construction or an unconditional obstruction.
@@ -118,36 +119,56 @@ $\Tfive \implies \mathrm{SeqC}$ (\cref{thm:sequence-closure}) & Model~12 & $66$ 
 \end{table}
 
 % ============================================================================
-\section{The One-Sided YES Frontier: Conditionally Realised Profiles Open Between \texorpdfstring{$\ZFC$}{ZFC} and Independence}
+\section{The One-Sided YES Frontier: Conditional Witnesses Beyond the Certified Exclusions}
 \label{sec:onesided-yes-frontier}
 % ============================================================================
 
-The $74$ witnesses in Tier~III are indexed in \cref{app:conditional}.
-They fall into four groups.
-    \begin{itemize}
-      \item \emph{$12$ large non-$\Tfive$ Efimov profiles
-        ($\neg\mathrm{Conv} \land \neg\beta\N \land |X| > \cont \land
-        \neg\Tfive$):} all $12$ realised under $\Diam$, sitting squarely on
-        Efimov's overarching $\ZFC$ question (does any Efimov space exist in
-        $\ZFC$, or is ``no Efimov space'' consistent?);
-      \item \emph{$15$ non-Efimov large non-$\mathrm{SeqC}$ profiles
-        ($|X| > \cont \land \neg\mathrm{SeqC} \land \neg\Tfive$ with
-        $\mathrm{Conv}$ or $\beta\N$):} realised via products/sums with
-        $\{0, 1\}^{\omega_1}$ (under $\mathfrak{s}=\aleph_1$) or $\Diam$
-        spaces;
-      \item \emph{$27$ non-countably-tight sequentially compact profiles,}
-        notably the Nyikos--Bella separable radial non-tight compacta
-        ($\mathrm{Sep} \land \mathrm{Rad} \land \neg(t\le\omega)$, built under
-        $\CH$, where $\ZFC$ existence versus independence is a well-known open
-        problem~\cite{nyikos-1992}), and Ostaszewski sums with long lines and
-        $\omega_1 + 1$;
-      \item \emph{$20$ sequential countably tight $\mathrm{SeqC}$ profiles
-        ($15$ small $\Tfive$ built from Mr\'owka $Q$-set spaces under
-        $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$, $\CH$,
-        $\mathfrak{b}=\aleph_1$, or $\Diam$, plus $5$ large $w > \cont$ $\Tfive$):} where $\ZFC$
-        constructions versus independence remain open for the specific
-        property combinations realised by our conditional witnesses.
-    \end{itemize}
+Of the $71$ witnesses in Tier~III, $21$ have opposing exclusions in the
+literature. The Lean module \texttt{CompactModelReductions} verifies the
+implications below from explicit hypotheses. The model constructions
+themselves are external to the forcing library.
+
+\begin{proposition}[Dow's radial model]
+\label{prop:dow-radial}
+In a model in which every compact separable radial Hausdorff space is
+Fr\'echet--Urysohn, such a space has countable tightness.
+\end{proposition}
+\begin{proof}
+A sequence witnessing adherence has countable range.
+\end{proof}
+Dow~\cite{dow-1997-radial} constructed such a model. This supplies the
+negative direction for the four separable radial profiles of uncountable
+tightness realised under $\CH$ by the Nyikos--Bella example, its sums with
+the Cantor set and the circle, and its connected variant. The hypothesis
+requires separability. The corresponding three non-separable
+$\mathrm{ccc}$ profiles are outside its scope.
+
+\begin{proposition}[The Dow--Tall model]
+\label{prop:dow-tall}
+Suppose every locally compact hereditarily normal Hausdorff space without
+a copy of $\omega_1$ is hereditarily paracompact. Then every countably
+tight completely normal compact Hausdorff space is hereditarily paracompact.
+\end{proposition}
+\begin{proof}
+If $e\colon\omega_1\to X$ were an embedding, each point in the closure
+of its range would be in the closure of a countable subset of that range.
+Its preimage is bounded, so this subset lies in the image of a compact
+initial interval. That image is closed in $X$. Thus the range is closed,
+making $\omega_1$ compact, a contradiction. The hypothesis now applies.
+\end{proof}
+Dow and Tall~\cite[Theorem~2.4]{dow-tall-2018} obtain the hypothesis
+in a model of the form $\mathsf{PFA}(S)[S]$. All $17$ sequential profiles
+in Tier~III satisfy $\Tfive\land\neg\mathrm{hPar}$. Sequentiality gives
+countable tightness, so the proposition excludes them all, including
+the four with weight above $\cont$.
+
+Counting the two published exclusions separately from the forcing
+certificates gives $202$ profiles with two-sided evidence and $50$
+conditional witnesses still lacking an exclusion. These $50$ consist of
+$12$ large Efimov profiles, $15$ other large profiles failing sequential
+compactness, and $23$ sequentially compact profiles of uncountable
+tightness. The disjoint index in \cref{app:conditional} identifies the
+constructions in each exclusion group.
 
 The five sections that follow trace the historical origins, landmark partial
 results, forcing-axiom boundaries, and exact candidate footprints of every
@@ -238,7 +259,7 @@ that remain open:
     $\ZFC$-impossible) remains open~\cite{dow-fremlin-2007,hart-van-mill-2025}.
   \item \emph{Completely normal non-countably-tight Efimov compacta
     (Triple~4):} $\neg(t\le\omega) \land \neg\mathrm{Conv} \land \Tfive$ ($21$
-    unresolved candidates). All $21$ belong to Tier~IV. Of these,
+    unresolved candidates). All $21$ belong to Tier~IV. Nine small candidates are excluded
     under $\mathfrak{t} = \cont$ and $2^{\aleph_1} > \cont$; $3$ large
     separable candidates are refuted in Lean~4 under pure $\mathsf{OCA}$ and
     $2^{\aleph_1} > \cont$; $3$ large non-separable $\mathrm{ccc}$ candidates

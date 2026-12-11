@@ -330,10 +330,18 @@ def generate_meta() -> str:
     ])
 
 
-# Little-endian study words proved in CompactExtraProfiles.ray_profiles and
-# CompactExtraProfiles.product_profile. Keep the original conditional recipes
-# in the appendix so the construction references and numbering remain stable.
-EXTRA_ZFC = {format(w, "028b")[::-1] for w in (16448, 16456, 16488, 1064940)}
+# Little-endian study words proved by CompactExtraProfiles. Append these after
+# the original recipes so that existing construction numbers remain stable.
+EXTRA_RECIPES = {
+    16488: r"$H$ $\oplus$ identified-pair quotient of $\beta\N$",
+    16456: r"No.~180 $\oplus$ Lebesgue measure algebra Stone space",
+    16448: r"No.~180 $\oplus$ Stone space of the measure algebra on $2^{2^{\cont}}$",
+    1064940: r"Double arrow square $\times$ Cantor space",
+    201539468: r"Filled Corson tree $K$",
+    201539340: r"$K$ $\vee$ compact uncountable star",
+    201539328: r"$K$ $\vee$ compact supercontinuum star",
+}
+EXTRA_ZFC = {format(w, "028b")[::-1] for w in EXTRA_RECIPES}
 
 
 def generate_summary_tables(c, m, cond_by_pat) -> str:
@@ -735,8 +743,8 @@ def generate_zfc_appendix(c, m, space_names) -> str:
     rows.sort(key=lambda item: (0 if "(" not in item[0] else 1, item[0]))
 
     lines = [
-        "% Auto-generated table of the original ZFC Compact Hausdorff witnesses",
-        f"This table lists the {len(rows)} distinct profiles realised in $\\ZFC$ by Lean-verified compact Hausdorff spaces and operator constructions, ordered with base spaces first followed by compound recipes.",
+        "% Auto-generated table of the ZFC Compact Hausdorff witnesses",
+        f"This table lists the {len(rows) + len(EXTRA_ZFC)} distinct profiles realised in $\\ZFC$ by Lean-verified compact Hausdorff spaces and operator constructions, with the final seven constructions explained in \\cref{{sec:extra-zfc}}.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{7.4cm} >{\raggedright\arraybackslash}p{6.2cm}@{}}",
@@ -754,6 +762,9 @@ def generate_zfc_appendix(c, m, space_names) -> str:
     for i, (rec, _, sig) in enumerate(rows, 1):
         rec_s = format_expr_tex(parse_expr(rec), space_names)
         lines.append(f"{i} & {rec_s} & {sig} \\\\")
+    for i, (word, recipe) in enumerate(EXTRA_RECIPES.items(), len(rows) + 1):
+        sig = summarize_profile(props, format(word, "028b")[::-1])
+        lines.append(f"{i} & {recipe} & {sig} \\\\")
     lines += [r"\end{longtable}", r"\endgroup", ""]
     return "\n".join(lines)
 
@@ -776,6 +787,9 @@ def exclusion_index(m, conditional):
         ("thm:sequence-closure", "countable-tightness ~sequentially-compact"),
         ("thm:sequence-closure", "completely-normal ~sequentially-compact"),
         ("thm:compact-sequentiality", "countable-tightness ~sequential"),
+        # Published models without forcing certificates must come last.
+        ("prop:dow-radial", "separable radial ~countable-tightness"),
+        ("prop:dow-tall", "completely-normal countable-tightness ~hereditarily-paracompact"),
     ]
     props = m["properties"]
     tests = [
@@ -803,8 +817,9 @@ def exclusion_index(m, conditional):
     # Check the figures quoted in the text, including the overlap with earlier exclusions.
     totals = (len(zfc), len(conditional), len(groups[None]), sum(counts.values()), counts[None],
               len(groups["cor:dyadic-ch"]), len(groups["thm:sequence-closure"]),
-              counts["thm:sequence-closure"], len(groups["thm:compact-sequentiality"]))
-    if totals != (179, 259, 74, 160, 0, 9, 18, 6, 23):
+              counts["thm:sequence-closure"], len(groups["thm:compact-sequentiality"]),
+              len(groups["prop:dow-radial"]), len(groups["prop:dow-tall"]))
+    if totals != (179, 259, 50, 160, 0, 9, 18, 6, 23, 4, 17):
         raise ValueError(f"Review the exclusion counts in the frontier chapters: {totals}")
     order = ["sec:extra-zfc", *dict(tests), None]
     return {key: groups[key] for key in order if groups[key]}
@@ -822,7 +837,7 @@ def generate_conditional_appendix(c, m, cond_by_pat, space_names) -> str:
 
     lines = [
         "% Auto-generated table of all conditional Compact Hausdorff witnesses",
-        f"This appendix lists all {len(rows)} conditional constructions by axiom. Four profiles also have unconditional witnesses (\\cref{{sec:extra-zfc}}).",
+        f"This appendix lists all {len(rows)} conditional constructions by axiom. Seven profiles also have unconditional witnesses (\\cref{{sec:extra-zfc}}).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{6.3cm} >{\raggedright\arraybackslash}p{4.6cm}@{}}",
@@ -844,7 +859,8 @@ def generate_conditional_appendix(c, m, cond_by_pat, space_names) -> str:
     lines += [
         r"\section*{Which witnesses have a conditional exclusion?}",
         r"The first group also has unconditional witnesses. For each other number we list the first applicable",
-        r"exclusion in \cref{tab:strict-independence}. The last group has no matching exclusion.",
+        r"exclusion in \cref{tab:strict-independence}, followed by two groups using published models.",
+        r"The last group has no matching exclusion.",
         r"\begingroup\small",
         r"\begin{description}",
     ]
@@ -852,6 +868,8 @@ def generate_conditional_appendix(c, m, cond_by_pat, space_names) -> str:
     for label in groups:
         ids = sorted(numbers[key] for key in groups[label])
         title = rf"\Cref{{{label}}}" if label else "One-sided YES"
+        if label in {"prop:dow-radial", "prop:dow-tall"}:
+            title += " (published model)"
         lines.append(rf"\item[{title} ({len(ids)})] " + ", ".join(map(str, ids)) + ".")
     lines += [r"\end{description}", r"\endgroup", ""]
     return "\n".join(lines)
@@ -879,7 +897,7 @@ def generate_spaces_appendix(c, m, cond_by_pat, space_names) -> str:
     )
     lines = [
         "% Auto-generated base-space inventory",
-        f"This appendix lists all {len(all_spaces)} base spaces appearing in the {len(m['witnesses'])} $\\ZFC$ witnesses ({len(zfc_spaces)} $\\ZFC$ base spaces) and {len(cond_by_pat)} conditional-only witnesses ({len(extra_only)} additional spaces appearing only in conditional recipes: {n_cond_ax} requiring axioms beyond $\\ZFC$ and {partner_phrase} in conditional constructions), together with their canonical Lean~4 declarations.",
+        f"This appendix lists all {len(all_spaces)} base spaces appearing in the {len(m['witnesses'])} $\\ZFC$ witnesses ({len(zfc_spaces)} $\\ZFC$ base spaces) and {len(cond_by_pat)} conditional constructions ({len(extra_only)} additional spaces appearing only in conditional recipes: {n_cond_ax} requiring axioms beyond $\\ZFC$ and {partner_phrase} in conditional constructions), together with their canonical Lean~4 declarations.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{5.8cm}@{}}",
