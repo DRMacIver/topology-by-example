@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5064
+resolution: proved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5064.proved
+notes: >-
+  Saturate the rational-coordinate grid in the plane under countably many supported
+  homeomorphisms. Limits of supported motions give strong local homogeneity, and compact
+  rectangle frontiers control inversion. The saturation is meagre and contains a closed
+  copy of the line, which obstructs countable dense homogeneity.
