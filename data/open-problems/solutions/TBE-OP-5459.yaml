@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5459
+resolution: proved
+date: "2026-12-11"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5459.proved
+notes: "Disjoint horizontal intervals give disjoint connected nontrivial pieces of the connected punctiform oscillatory graph."

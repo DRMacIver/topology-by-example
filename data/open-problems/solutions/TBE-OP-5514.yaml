@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5514
+resolution: proved
+date: "2026-12-11"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5514.proved
+notes: "The graph square is connected and punctiform, and every countable set misses an entire connected nontrivial slice."
