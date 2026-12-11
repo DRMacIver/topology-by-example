@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5105
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5105.proved
+notes: Witnessed by the pseudo-arc `PseudoArcConstruction.Space`, which is compact Hausdorff, homogeneous,
+  and has the fixed-point property (hence HFPP), and fails strong local homogeneity by a general theorem
+  for nondegenerate indecomposable continua using dense proper composants. Not checked by a human. Not
+  claimed as new.

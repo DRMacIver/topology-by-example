@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5099
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5099.proved
+notes: Witnessed by `SigmaHilbertCube.SigmaCube`, the Σ-product of `ℕ → Bool` copies of the Hilbert cube.
+  It is a dense proper subspace of the compact Hausdorff product (hence non-compact and Hausdorff), bihomogeneous
+  coordinatewise from the Hilbert cube, and has the fixed-point property (hence HFPP) via an invariant
+  countably-supported subcube homeomorphic to the Hilbert cube. Not checked by a human. Not claimed as
+  new.

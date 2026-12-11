@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5061
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5061.proved
+notes: Witnessed by the generalized Cantor cube `UltrafilterCantorCube.Cube = I → Bool` indexed by members
+  of a fixed non-principal ultrafilter on `ℕ` (cardinality `c`, hence separable). It is compact Hausdorff
+  (hence compact-open homeomorphism group by Arens's theorem) and strongly locally homogeneous via clopen
+  cylinder involutions, but not countable dense homogeneous using a Fichtenholz-Kantorovich countable
+  dense set and an ultrafilter-masked modification with no nontrivial convergent sequence to `const true`.
+  Not checked by a human. Not claimed as new.

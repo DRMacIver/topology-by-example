@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5111
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5111.proved
+notes: Witnessed by `CoIdealGrid` on `ℕ × ℕ` with the co-ideal topology for subsets meeting finitely many
+  columns infinitely often. It is T1, hyperconnected (so it admits no topological group structure), countable
+  non-discrete (not countable dense homogeneous), strongly 2-homogeneous via finite transpositions, and
+  has only finite compact sets so compact-open inversion is discontinuous at the identity via a 3-cycle.
+  Not checked by a human. Not claimed as new.
