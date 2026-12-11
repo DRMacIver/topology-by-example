@@ -6,7 +6,10 @@ questions. The broader conjecture has a CH counterexample. The existence
 of a separable counterexample remains unresolved in this investigation.
 
 The [two-core separator argument](two-core-separators.md) gives an informal
-splitting result for the remaining Polish question.
+splitting result for the remaining Polish question. The
+[restoration argument](two-core-restoration.md) applies it to both cores
+and identifies an alternative in which a free ultrafilter determines
+connectedness.
 
 The [formal proof index](formal-proof-index.md) identifies the completed
 Lean proofs and distinguishes them from arguments retained only in prose.
