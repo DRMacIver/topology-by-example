@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5685
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TailSweep.op5685
+notes: Every bounded initial segment including its last ordinal is a compact open neighbourhood.

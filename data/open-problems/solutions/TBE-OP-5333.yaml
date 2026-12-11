@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5333
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.BouquetTail.op5333
+notes: Adjoin a right-order ordinal tail to the countable bouquet of circles, preserving failure of first countability on the open base.
