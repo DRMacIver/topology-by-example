@@ -1,9 +1,10 @@
 problem_id: TBE-OP-5440
 resolution: proved
-date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
+date: "2026-12-11"
+contributor: Evgenii Pavlov
+github: ep599
 agent: Codex
 model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.SumSweep.op5440
-notes: An isolated summand distinguishes points in the sum of the clopen transversal seed and a singleton.
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5440.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/371
+notes: "The compact-transversal Cantor strip is totally disconnected, fails total separation, and has two points that no homeomorphism can interchange."

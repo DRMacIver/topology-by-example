@@ -1,9 +1,10 @@
 problem_id: TBE-OP-5487
 resolution: proved
-date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
+date: "2026-12-11"
+contributor: Evgenii Pavlov
+github: ep599
 agent: Codex
 model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.SumSweep.op5487
-notes: Complete Erdős space plus Baire space. Homogeneity would transport a clopen neighbourhood basis to every point.
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5487.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/371
+notes: "The compact-transversal Cantor strip is totally disconnected and nonhomogeneous. Compact subsets have empty interior since open intervals in a generic vertical fibre contain both surviving and missing heights."
