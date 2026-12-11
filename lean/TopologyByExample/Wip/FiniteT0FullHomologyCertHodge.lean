@@ -18,7 +18,9 @@ describes, over any commutative ring `R`:
   homotopy);
 * for each cell `a` of a block, a chain `cycle L a.z` and a cochain `cochain a.φ L`.
 
-`Cert.ok` checks, on the bases, the identities
+`Cert.Sound` states, on the bases, the identities below. `Cert.ok` checks them
+(`Cert.sound_of_ok`); so does the faster `FCert.ok` of
+`TopologyByExample.Wip.FiniteT0FullHomologyCertFast`, through `FCert.sound`:
 
 * `σ = ∂ h σ + h ∂ σ + Σ_a φ_a(σ) z_a` for every chain `σ`, the sum over the cells at the level of
   `σ` (`identity_succ`, `identity_zero`);
@@ -237,6 +239,82 @@ theorem fsum_eq_zero_of_isZero {s : List (ℕ × ℤ)} (h : isZero s = true) : f
 
 end Fsum
 
+/-! ### The checked identities, as propositions -/
+
+/-- A formal sum of masks that vanishes in every abelian group, wherever its masks are sent. -/
+def ZeroSum (s : List (ℕ × ℤ)) : Prop :=
+  ∀ (M : Type) [AddCommGroup M] (G : ℕ → M), fsum G s = 0
+
+theorem zeroSum_of_isZero {s : List (ℕ × ℤ)} (h : isZero s = true) : ZeroSum s :=
+  fun _ _ G ↦ fsum_eq_zero_of_isZero G h
+
+/-- The identity at the tuple `t` with `L` labels, and the validity of the tuples of `H t`. -/
+def RowSound (c : Code) (H : ℕ → ℕ → List (List ℕ × ℤ)) (cls : List Cell) (L : ℕ)
+    (t : List ℕ) : Prop :=
+  validSum c (L + 1) (H L (tmask t)) = true ∧ ZeroSum (rowTerms H cls L t)
+
+/-- `∂ z = v w`, the tuples of `z` being valid with `L` labels. -/
+def ChainSound (c : Code) (z : List (List ℕ × ℤ)) (v : ℤ) (w : List (List ℕ × ℤ)) (L : ℕ) :
+    Prop :=
+  validSum c L z = true ∧ ZeroSum (lapp (bdTerms z) (scale (-v) (masks w)))
+
+/-- `φ ∘ ∂ = v ψ` on the tuples with `L + 1` labels. -/
+def CochainSound (c : Code) (φ : ℕ → ℤ) (v : ℤ) (ψ : ℕ → ℤ) (L : ℕ) : Prop :=
+  ∀ ρ ∈ levelTuples c (L + 1), pairing φ (faces ρ) = v * ψ (tmask ρ)
+
+/-- The relations of a block (see `Block.ok`). -/
+def Block.Sound (c : Code) : Block → Prop
+  | .free L a => ChainSound c a.z 0 [] L ∧ CochainSound c a.φ 0 (fun _ ↦ 0) L ∧
+      pairing a.φ (masks a.z) = 1
+  | .pair L v a b => v ≠ 0 ∧ ChainSound c a.z 0 [] L ∧ ChainSound c b.z v a.z (L + 1) ∧
+      CochainSound c a.φ v b.φ L ∧ CochainSound c b.φ 0 (fun _ ↦ 0) (L + 1) ∧
+      pairing a.φ (masks a.z) = 1
+
+/-- The cells at level `L`. -/
+def cls (C : Cert) (L : ℕ) : List Cell := lbind (Block.cellsAt L) C.blocks
+
+/-- **A sound certificate**: the chains have fewer than `T` points, the identity holds at every
+chain, and the blocks satisfy their relations. `Cert.ok` checks exactly this
+(`Cert.sound_of_ok`); other checkers may establish it by other computations. -/
+structure Cert.Sound (c : Code) (C : Cert) (T : ℕ) : Prop where
+  top : ∀ t ∈ allTuples c, t.length < T
+  rows : ∀ L < T, ∀ t ∈ levelTuples c L, RowSound c C.H (cls C L) L t
+  blocks : ∀ B ∈ C.blocks, Block.Sound c B
+
+theorem chainSound_of_chainOK {z w : List (List ℕ × ℤ)} {v : ℤ} {L : ℕ}
+    (h : chainOK c z v w L = true) : ChainSound c z v w L := by
+  rw [chainOK, Bool.and_eq_true] at h
+  exact ⟨h.1, zeroSum_of_isZero h.2⟩
+
+theorem cochainSound_of_cochainOK {φ ψ : ℕ → ℤ} {v : ℤ} {L : ℕ}
+    (h : cochainOK c φ v ψ L = true) : CochainSound c φ v ψ L := by
+  simp only [cochainOK, lall_eq, List.all_eq_true, isz_iff, sub_eq_zero] at h
+  exact h
+
+theorem Block.sound_of_ok {B : Block} (h : B.ok c = true) : B.Sound c := by
+  cases B with
+  | free L a =>
+    simp only [Block.ok, Bool.and_eq_true, isz_iff, sub_eq_zero] at h
+    exact ⟨chainSound_of_chainOK h.1.1, cochainSound_of_cochainOK h.1.2, h.2⟩
+  | pair L v a b =>
+    simp only [Block.ok, Bool.and_eq_true, Bool.not_eq_true', isz_iff, sub_eq_zero] at h
+    refine ⟨fun hv ↦ ?_, chainSound_of_chainOK h.1.1.1.1.2, chainSound_of_chainOK h.1.1.1.2,
+      cochainSound_of_cochainOK h.1.1.2, cochainSound_of_cochainOK h.1.2, h.2⟩
+    have := h.1.1.1.1.1
+    rw [hv] at this
+    exact absurd this (by decide)
+
+/-- `Cert.ok` establishes soundness. -/
+theorem Cert.sound_of_ok {C : Cert} {T : ℕ} (h : Cert.ok c C T = true) : C.Sound c T := by
+  simp only [Cert.ok, topOK, lall_eq, Bool.and_eq_true, List.all_eq_true, llen_eq,
+    Nat.blt_eq, List.mem_range] at h
+  refine ⟨h.1.1, fun L hL t ht ↦ ?_, fun B hB ↦ Block.sound_of_ok (h.2 B hB)⟩
+  have := h.1.2 L hL
+  simp only [identityOK, lall_eq, List.all_eq_true] at this
+  have hrow := this t ht
+  rw [rowOK, Bool.and_eq_true] at hrow
+  exact ⟨hrow.1, zeroSum_of_isZero hrow.2⟩
+
 theorem vecM_eq_single {L m : ℕ} (hch : IsChain (· ≤ ·) (c.maskSet m : Set c.Space))
     (hcard : (c.maskSet m).card = L) :
     vecM R c L m = Finsupp.single ⟨c.maskSet m, hch, hcard⟩ 1 :=
@@ -395,29 +473,20 @@ theorem cochain_cycle (φ : ℕ → ℤ) {L : ℕ} {z : List (List ℕ × ℤ)} 
 
 /-- The identity checked at one tuple, as an identity of chains. -/
 theorem row_identity (C : Cert) {L : ℕ} (cls : List Cell) {t : List ℕ}
-    (hrow : rowOK c C.H cls L t = true) :
+    (hrow : RowSound c C.H cls L t) :
     vecM R c L (tmask t) = den R c L (bdTerms (C.H L (tmask t))) +
       fsum (fun m ↦ den R c L (masks (C.H (L - 1) m))) (faces t) +
       (cls.map fun a ↦ a.φ (tmask t) • cycle R L a.z).sum := by
-  rw [rowOK, Bool.and_eq_true] at hrow
-  have h := fsum_eq_zero_of_isZero (vecM R c L) hrow.2
+  have h := hrow.2 _ (vecM R c L)
   rw [fsum_rowTerms] at h
   simp only [den, cycle]
   rw [← sub_eq_zero, ← h]
   abel
 
-/-- The cells at level `L`. -/
-def cls (C : Cert) (L : ℕ) : List Cell := lbind (Block.cellsAt L) C.blocks
-
 theorem exists_levelTuple {L : ℕ} (σ : Chain c.Space L) :
     ∃ t, Tup c L t ∧ t ∈ levelTuples c L ∧ c.maskSet (tmask t) = σ.carrier := by
   obtain ⟨t, hg, hlt, hlen, hσ⟩ := exists_tuple σ
   exact ⟨t, ⟨hg, hlt, hlen⟩, mem_levelTuples.mpr ⟨mem_allTuples hg hlt, hlen⟩, hσ⟩
-
-theorem rowOK_of_identityOK {C : Cert} {L : ℕ} (h : identityOK c C.H C.blocks L = true)
-    {t : List ℕ} (ht : t ∈ levelTuples c L) : rowOK c C.H (cls C L) L t = true := by
-  simp only [identityOK, lall_eq, List.all_eq_true] at h
-  exact h t ht
 
 theorem cellTerm_single (L : ℕ) (a : Cell) {t : List ℕ} (ht : Tup c L t) (σ : Chain c.Space L)
     (hσ : c.maskSet (tmask t) = σ.carrier) :
@@ -439,14 +508,14 @@ theorem cells_single (C : Cert) {L : ℕ} {t : List ℕ} (ht : Tup c L t) (σ : 
   exact congrArg List.sum (List.map_congr_left fun a _ ↦ cellTerm_single L a ht σ hσ)
 
 /-- **The identity at levels `k + 1`**: `id = ∂ h + h ∂ + Σ_a φ_a(·) z_a`. -/
-theorem identity_succ (C : Cert) {k : ℕ} (h : identityOK c C.H C.blocks (k + 1) = true) :
+theorem identity_succ (C : Cert) {k : ℕ}
+    (h : ∀ t ∈ levelTuples c (k + 1), RowSound c C.H (cls C (k + 1)) (k + 1) t) :
     boundary R c.Space (k + 1) ∘ₗ hMap R C (k + 1) + hMap R C k ∘ₗ boundary R c.Space k +
       ((cls C (k + 1)).map (cellTerm R (k + 1))).sum = LinearMap.id := by
   refine Finsupp.lhom_ext' fun σ ↦ LinearMap.ext_ring ?_
   obtain ⟨t, ht, htl, hσ⟩ := exists_levelTuple σ
-  have hrow := rowOK_of_identityOK h htl
+  have hrow := h t htl
   have hid := row_identity (R := R) C (cls C (k + 1)) hrow
-  rw [rowOK, Bool.and_eq_true] at hrow
   rw [Nat.add_sub_cancel] at hid
   simp only [LinearMap.add_apply, LinearMap.coe_comp, Function.comp_apply,
     Finsupp.lsingle_apply, LinearMap.id_coe, id_eq]
@@ -455,13 +524,12 @@ theorem identity_succ (C : Cert) {k : ℕ} (h : identityOK c C.H C.blocks (k + 1
   exact hid.symm
 
 /-- **The identity at level `0`**: `id = ∂ h + Σ_a φ_a(·) z_a`. -/
-theorem identity_zero (C : Cert) (h : identityOK c C.H C.blocks 0 = true) :
+theorem identity_zero (C : Cert) (h : ∀ t ∈ levelTuples c 0, RowSound c C.H (cls C 0) 0 t) :
     boundary R c.Space 0 ∘ₗ hMap R C 0 + ((cls C 0).map (cellTerm R 0)).sum = LinearMap.id := by
   refine Finsupp.lhom_ext' fun σ ↦ LinearMap.ext_ring ?_
   obtain ⟨t, ht, htl, hσ⟩ := exists_levelTuple σ
-  have hrow := rowOK_of_identityOK h htl
+  have hrow := h t htl
   have hid := row_identity (R := R) C (cls C 0) hrow
-  rw [rowOK, Bool.and_eq_true] at hrow
   have ht0 : t = [] := List.eq_nil_of_length_eq_zero ht.length
   rw [ht0, faces_nil, fsum_nil, add_zero, ← ht0] at hid
   simp only [LinearMap.add_apply, LinearMap.coe_comp, Function.comp_apply,
@@ -471,11 +539,10 @@ theorem identity_zero (C : Cert) (h : identityOK c C.H C.blocks 0 = true) :
 
 /-! ### The relations of the blocks -/
 
-theorem cochain_comp_boundary {φ ψ : ℕ → ℤ} {v : ℤ} {M : ℕ} (h : cochainOK c φ v ψ M = true) :
+theorem cochain_comp_boundary {φ ψ : ℕ → ℤ} {v : ℤ} {M : ℕ} (h : CochainSound c φ v ψ M) :
     cochain R φ M ∘ₗ boundary R c.Space M = (v : R) • cochain R ψ (M + 1) := by
   refine Finsupp.lhom_ext' fun σ ↦ LinearMap.ext_ring ?_
   obtain ⟨t, ht, htl, hσ⟩ := exists_levelTuple σ
-  simp only [cochainOK, lall_eq, List.all_eq_true, isz_iff, sub_eq_zero] at h
   simp only [LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply,
     LinearMap.smul_apply]
   rw [← vecM_tuple σ ht hσ, cochain_boundary_vecM φ ht, cochain_vecM ψ ht, h t htl]
@@ -483,10 +550,9 @@ theorem cochain_comp_boundary {φ ψ : ℕ → ℤ} {v : ℤ} {M : ℕ} (h : coc
   rfl
 
 theorem boundary_cycle {z w : List (List ℕ × ℤ)} {v : ℤ} {L : ℕ}
-    (h : chainOK c z v w (L + 1) = true) :
+    (h : ChainSound c z v w (L + 1)) :
     boundary R c.Space L (cycle R (L + 1) z) = (v : R) • cycle R L w := by
-  rw [chainOK, Bool.and_eq_true] at h
-  have h0 := fsum_eq_zero_of_isZero (vecM R c L) h.2
+  have h0 := h.2 _ (vecM R c L)
   rw [lapp_eq, fsum_append, fsum_scale] at h0
   change den R c L (bdTerms z) + _ = 0 at h0
   rw [den_bdTerms h.1, neg_smul, add_neg_eq_zero] at h0

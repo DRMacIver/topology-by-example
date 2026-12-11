@@ -1550,12 +1550,12 @@ def main() -> None:
         parser.error("--known requires --frontier")
     if args.term_search:
         if args.union_from:
-            witnesses = json.loads(args.union_from.read_text())["witnesses"]
+            reported = json.loads(args.union_from.read_text())["witnesses"]
             if args.decorate_all:
                 pool = [(f"{w['name']}|{d}", DECORATIONS[d](w["recipe"]))
-                        for w in witnesses if "recipe" in w for d in args.union_decorations.split(",")]
+                        for w in reported if "recipe" in w for d in args.union_decorations.split(",")]
             else:
-                pool = list(union_terms(union_representatives(witnesses),
+                pool = list(union_terms(union_representatives(reported),
                                         decorations=args.union_decorations.split(",")))
         else:
             factors = args.factors.split(";") if args.factors else (

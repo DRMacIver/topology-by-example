@@ -92,3 +92,47 @@ def test_lean_certificate_text(tools):
     text = H.lean_certificate("Circle", CIRCLE, "The four-point circle.")
     assert "def cert : Cert := certOf code hData blockData" in text
     assert all(len(line) <= 100 for line in text.splitlines())
+
+
+@pytest.mark.parametrize("name, values", [
+    ("point", (True, True, True, True)),
+    ("two points", (False, False, True, True)),
+    ("circle", (False, False, True, False)),
+    ("projective plane", (False, True, False, False)),
+])
+def test_fast_certificate_replay(tools, name, values):
+    H, C = tools
+    down = {"point": POINT, "two points": TWO_POINTS, "circle": CIRCLE,
+            "projective plane": C.face_poset(C.PROJECTIVE_PLANE)}[name]
+    fc = H.FastCertificate(down)
+    fc.replay()
+    hv = fc.homology()
+    assert (hv["acyclic"], hv["rationally_acyclic"], hv["torsion_free"],
+            hv["trivial_h1"]) == values
+
+
+def test_fast_replay_catches_corruption(tools):
+    H, _ = tools
+    fc = H.FastCertificate(CIRCLE)
+    fc.levels[1]["hent"] ^= 1 << 16  # change a coefficient of the homotopy
+    with pytest.raises(AssertionError):
+        fc.replay()
+
+
+def test_lean_nat_limbs(tools):
+    H, _ = tools
+    x = (5 << 600) | 3
+    text = H.lean_nat(x)
+    limbs = [int(w.strip().rstrip(",]"), 16) for w in text.splitlines()[1:]]
+    assert text.startswith("ofLimbs [")
+    assert sum(limb << (256 * k) for k, limb in enumerate(limbs)) == x
+
+
+def test_fast_module_text(tools):
+    H, C = tools
+    text, _ = H.fast_module("ProjectivePlane", C.face_poset(C.PROJECTIVE_PLANE),
+                             "Fast homology certificate: the projective plane",
+                             "the face poset of the six-vertex projective plane", chunk=40)
+    assert "theorem agrees : (⟨false, true, false, false⟩ : HomologyValues).Agrees" in text
+    assert "FCert.rowsOK_join" in text  # rows split into chunks
+    assert all(len(line) <= 100 for line in text.splitlines())

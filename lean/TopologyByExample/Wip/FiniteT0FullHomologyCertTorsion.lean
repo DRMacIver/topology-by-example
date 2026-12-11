@@ -90,7 +90,7 @@ theorem torsionFreeHomologySpace_of_chain
     exact ⟨b, Subtype.ext ((toCycles_val m b).trans hb)⟩
 
 /-- **Torsion-free homology from a certificate**: every pair has coefficient `±1`. -/
-theorem torsionFreeHomologySpace_of_cert {C : Cert} {T : ℕ} (h : Cert.ok c C T = true)
+theorem torsionFreeHomologySpace_of_cert {C : Cert} {T : ℕ} (h : C.Sound c T)
     (hunit : ∀ L v a b, Block.pair L v a b ∈ C.blocks → v = 1 ∨ v = -1) :
     TorsionFreeHomologySpace c.Space :=
   torsionFreeHomologySpace_of_chain fun m x hx k hk hkx ↦
@@ -99,7 +99,7 @@ theorem torsionFreeHomologySpace_of_cert {C : Cert} {T : ℕ} (h : Cert.ok c C T
 
 /-- **Torsion from a certificate**: a pair `∂ b = v a` at a level `k + 2` with `v ≠ ±1`, `v ≠ 0`,
 gives a nonzero torsion class in `H_{k+1}`. -/
-theorem not_torsionFreeHomologySpace_of_cert {C : Cert} {T : ℕ} (h : Cert.ok c C T = true)
+theorem not_torsionFreeHomologySpace_of_cert {C : Cert} {T : ℕ} (h : C.Sound c T)
     {k : ℕ} {v : ℤ} {a b : Cell} (hB : Block.pair (k + 2) v a b ∈ C.blocks)
     (hv : ¬(v = 1 ∨ v = -1)) : ¬TorsionFreeHomologySpace c.Space := fun htf ↦ by
   obtain ⟨hz, hzb, hunit⟩ := not_mem_range_of_pair (R := ℤ) h hB
@@ -117,7 +117,7 @@ theorem not_torsionFreeHomologySpace_of_cert {C : Cert} {T : ℕ} (h : Cert.ok c
     obtain ⟨y, hy⟩ := this
     have := hunit ⟨y, (toCycles_val k y).symm.trans (congrArg Subtype.val hy)⟩
     exact hv (by simpa [Int.isUnit_iff] using this)
-  have hv0 : v ≠ 0 := (Block.ok_pair ((List.all_eq_true.mp (blocks_ok h)) _ hB)).1
+  have hv0 : v ≠ 0 := (Block.sound_pair (h.blocks _ hB)).1
   refine hx0 (htf.out (k + 1) x v.natAbs (Int.natAbs_ne_zero.mpr hv0) ?_)
   have hmk : v.natAbs • w ∈ LinearMap.range (K.sc' (k + 2) (k + 1) k).moduleCatToCycles := by
     rcases Int.natAbs_eq v with hv' | hv'

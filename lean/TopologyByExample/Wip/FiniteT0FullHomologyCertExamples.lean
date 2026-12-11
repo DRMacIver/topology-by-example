@@ -34,12 +34,14 @@ theorem circle_code : Circle.code = pseudocircleCode := rfl
 
 theorem circle_ok : Circle.cert.ok Circle.code Circle.top = true := by decide +kernel
 
+theorem circle_sound : Circle.cert.Sound Circle.code Circle.top := Cert.sound_of_ok circle_ok
+
 theorem circle_not_rationallyAcyclic : ¬RationallyAcyclicSpace Circle.code.Space := by
   obtain ⟨L, a, ha⟩ := exists_free (C := Circle.cert) (by decide +kernel)
-  exact not_rationallyAcyclicSpace_of_free circle_ok ha
+  exact not_rationallyAcyclicSpace_of_free circle_sound ha
 
 theorem circle_not_subsingleton_H₁ : ¬Subsingleton (SingularHomology ℤ Circle.code.Space 1) :=
-  not_subsingleton_singularHomology_one circle_ok
+  not_subsingleton_singularHomology_one circle_sound
     (exists_bad (C := Circle.cert) (L := 2) (by decide +kernel))
 
 theorem circle_not_acyclic : ¬AcyclicSpace Circle.code.Space := fun h ↦
@@ -50,12 +52,12 @@ theorem circle_torsionFree_one (x : ChainSpace ℤ Circle.code.Space 2)
     (hx : boundary ℤ _ 1 x = 0) {n : ℤ} (hn : n ≠ 0)
     (hnx : n • x ∈ LinearMap.range (boundary ℤ _ 2)) :
     x ∈ LinearMap.range (boundary ℤ _ 2) :=
-  mem_range_of_smul_mem_range circle_ok (fun v a b hB ↦ by
+  mem_range_of_smul_mem_range circle_sound (fun v a b hB ↦ by
     rcases units (C := Circle.cert) (by decide +kernel) 2 v a b hB with rfl | rfl <;> simp)
     x hx hn hnx
 
 theorem circle_torsionFreeHomology : TorsionFreeHomologySpace Circle.code.Space :=
-  torsionFreeHomologySpace_of_cert circle_ok (units (by decide +kernel))
+  torsionFreeHomologySpace_of_cert circle_sound (units (by decide +kernel))
 
 /-! ### The projective plane -/
 
@@ -63,13 +65,17 @@ theorem projectivePlane_ok :
     ProjectivePlane.cert.ok ProjectivePlane.code ProjectivePlane.top = true := by
   decide +kernel
 
+theorem projectivePlane_sound :
+    ProjectivePlane.cert.Sound ProjectivePlane.code ProjectivePlane.top :=
+  Cert.sound_of_ok projectivePlane_ok
+
 theorem projectivePlane_rationallyAcyclic :
     RationallyAcyclicSpace ProjectivePlane.code.Space :=
-  rationallyAcyclicSpace_of_cert projectivePlane_ok (no_free (by decide +kernel))
+  rationallyAcyclicSpace_of_cert projectivePlane_sound (no_free (by decide +kernel))
 
 theorem projectivePlane_not_subsingleton_H₁ :
     ¬Subsingleton (SingularHomology ℤ ProjectivePlane.code.Space 1) :=
-  not_subsingleton_singularHomology_one projectivePlane_ok
+  not_subsingleton_singularHomology_one projectivePlane_sound
     (exists_bad (C := ProjectivePlane.cert) (L := 2) (by decide +kernel))
 
 theorem projectivePlane_not_acyclic : ¬AcyclicSpace ProjectivePlane.code.Space := fun h ↦
@@ -93,7 +99,7 @@ theorem projectivePlane_two_torsion :
     simp only [pairWith, Bool.and_eq_true, Bool.or_eq_true, isz_iff, sub_eq_zero] at hf
     obtain ⟨hM, hv⟩ := hf
     obtain rfl := Nat.eq_of_beq_eq_true hM
-    obtain ⟨hz, hzb, hunit⟩ := not_mem_range_of_pair (R := ℤ) projectivePlane_ok hB
+    obtain ⟨hz, hzb, hunit⟩ := not_mem_range_of_pair (R := ℤ) projectivePlane_sound hB
     refine ⟨cycle ℤ 2 a.z, hz, fun hm ↦ ?_, ?_⟩
     · have := hunit hm
       rcases hv with rfl | h <;> simp_all [Int.isUnit_iff]
@@ -114,7 +120,7 @@ theorem projectivePlane_not_torsionFreeHomology :
   | pair M v a b =>
     simp only [pairWith, Bool.and_eq_true, Bool.or_eq_true, isz_iff, sub_eq_zero] at hf
     obtain rfl := Nat.eq_of_beq_eq_true hf.1
-    exact not_torsionFreeHomologySpace_of_cert (k := 0) projectivePlane_ok hB (by omega)
+    exact not_torsionFreeHomologySpace_of_cert (k := 0) projectivePlane_sound hB (by omega)
 
 assert_standard_axioms circle_torsionFreeHomology
 assert_standard_axioms projectivePlane_not_torsionFreeHomology
