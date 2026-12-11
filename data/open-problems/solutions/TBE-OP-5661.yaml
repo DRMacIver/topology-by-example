@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5661
+resolution: proved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5661.proved
+notes: >-
+  In a scattered T₁ P-space each compact set is finite and each homeomorphism orbit is
+  relatively discrete. These facts identify the compact-open topology of its homeomorphism
+  group with the topology of pointwise agreement. Apply this to Misra’s E₀.
