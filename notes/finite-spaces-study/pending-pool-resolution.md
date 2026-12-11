@@ -36,8 +36,9 @@ The candidate still fits five allowed rows. The current witnesses for those rows
 The coset enumeration and representation searches have produced neither a completed
 enumeration over the trivial subgroup nor a nontrivial image. Multiple ACE schedules
 reached 120 million coset allocations. In 48 trials on twelve two-generator subgroups,
-32 found index one and the rest exhausted the allocation or time budget. These searches leave the group's triviality, commutativity, finiteness,
-and torsion-freeness undetermined, along with the space's asphericity.
+32 found index one and the rest exhausted the allocation or time budget. The group's
+triviality, commutativity, finiteness, and torsion-freeness remain undetermined, along
+with the space's asphericity.
 
 ## Examples resolved in this round
 
@@ -116,7 +117,7 @@ more generators, it cannot be aspherical. The bound is particularly effective at
 | HNN torsion-freeness | `FiniteT0ReductionHNNTorsion` proves by cyclic reduction and Britton's lemma that an HNN extension of a torsion-free group is torsion-free. Its application to a concrete presentation needs the HNN identification. |
 | Infinitude from finite-cover data | `FiniteT0ReductionGroupCover` verifies permutation actions with integral weights for eight historical presentation-level decisions. The witness generator can be justified by checking its output. |
 | Historical Baumslag–Gersten case | `FiniteT0ReductionGroupGersten` proves two generators fail to commute and one has infinite order on the exact historical presentation. The general one-relator test and the bridge back to the sampled poset remain obligations. |
-| Virtual cyclicity | `FiniteT0ReductionGroupVirtuallyCyclic` proves the structural torsion criterion. `FiniteT0ReductionCyclicCosetTable` checks the finite-index premise, computes the exact index when supplied with a matching transitive action, and relates the index and generator order to the group order. `FiniteT0ReductionPendingDihedral` checks index two, infinitude, torsion, and failure of asphericity on the exact 37-point historical sample `6d1493be`. Other historical applications still need their own certificates. |
+| Virtual cyclicity | `FiniteT0ReductionGroupVirtuallyCyclic` proves the structural torsion criterion. `FiniteT0ReductionCyclicCosetTable` checks the finite-index premise, computes the exact index when supplied with a matching transitive action, and relates the index and generator order to the group order. `FiniteT0ReductionPendingDihedral` checks index two, infinitude, torsion, and failure of asphericity on the exact 37-point historical sample `6d1493be`. `FiniteT0ReductionPendingCyclicIndex` and `FiniteT0ReductionPendingCyclicIndex128` check the index and torsion argument for the historical presentations `c1dac3dc` and `5be7b4b2`. Their companion `Space` modules check the identifications with the exact 65- and 73-point posets and deduce failure of asphericity. |
 | Simplicial collapses | `FiniteT0ReductionCollapse` proves homotopy equivalence for a finite collapse sequence. The graph endpoint and the two examples from the earlier pilot are checked in `FiniteT0ReductionCollapseGraph` and `FiniteT0ReductionCollapseExamples`. |
 | Free abelian subgroup obstruction | `FiniteT0ReductionTorusObstruction` rules out asphericity when the specialization dimension is below the rank of a free abelian subgroup. `FiniteT0ReductionGroupHexagonalSpace` applies it to the exact 65-point sample. |
 | Fixed-point decisions on specific posets | `FiniteT0ReductionPendingFPP` proves three positive cases by propagation and two negative cases by explicit fixed-point-free maps. |
