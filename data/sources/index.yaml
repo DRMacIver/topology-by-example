@@ -23,6 +23,42 @@
 # Null fields are to be filled in from the title pages of the copies in
 # references/; do not guess them.
 
+- id: miller-1937-biconnected
+  kind: reference
+  authors: [Edwin W. Miller]
+  title: Concerning biconnected sets
+  year: 1937
+  journal: Fundamenta Mathematicae
+  volume: 29
+  pages: 123–133
+  doi: 10.4064/fm-29-1-123-135
+
+- id: lipham-2016-dissertation
+  kind: reference
+  authors: [David Sumner Lipham]
+  title: Compactifications of indecomposable topological spaces
+  year: 2016
+  publisher: Auburn University
+  url: https://auetd.auburn.edu/handle/10415/5638
+
+- id: dijkstra-lipham-2021
+  kind: reference
+  authors: [Jan J. Dijkstra, David Sumner Lipham]
+  title: On cohesive almost zero-dimensional spaces
+  year: 2021
+  journal: Canadian Mathematical Bulletin
+  volume: 64
+  number: 2
+  pages: 429–441
+  doi: 10.4153/S0008439520000545
+
+- id: banakh-vovk-wojcik-2009
+  kind: reference
+  authors: [Taras Banakh, Myroslava Vovk, Michał Ryszard Wójcik]
+  title: Connected, not separably connected complete metric spaces
+  year: 2009
+  url: https://arxiv.org/abs/0903.4768
+
 - id: steen-seebach-2e
   kind: charts
   authors:

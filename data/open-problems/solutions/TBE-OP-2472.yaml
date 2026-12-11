@@ -1,5 +1,5 @@
 problem_id: TBE-OP-2472
-resolution: disproved
+resolution: literature_resolution
 date: '2026-12-09'
 contributor: lucaswiman
 github: lucaswiman
@@ -16,6 +16,8 @@ notes: 'No, for arbitrary compatible metrics: there is a metric on the simple tr
   both projections onto. The metric is not induced by the planar embedding of the triod; the formal statement
   and the catalogue quantify over all compatible metrics, as do the neighbouring parts of the problem
   on connected metric spaces. The printed problem (Houston Problem Book, Problem 83, part 4) was not read.
-  No published source recording this answer was found, and it may well be known. The proof was written
+  Hoehn and Karassev, "Equivalent metrics and the spans of graphs", Colloq. Math. 114
+  (2009), 135–153, Example 6.5 (https://doi.org/10.4064/cm114-1-11), already gives this strict
+  inequality. Their Theorem 3.2 also prescribes distances on closed relations. The proof was written
   by an AI model (OpenAI''s Codex, GPT-6.2 Astra) and checked by Claude agents and by Lean. Not checked
   by a human. Not claimed as new.'

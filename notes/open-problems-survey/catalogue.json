@@ -28137,8 +28137,8 @@
       ],
       "source_id": "qagt-v42n2-p75-dikranjan",
       "locator": "QAGT Vol. 42, No. 2 (2024), pp. 75-112",
-      "axioms_or_forcing_note": "While Doitchinov showed finite products of general minimal groups need not be minimal, squares of countably compact minimal groups remain open in general.",
-      "status_notes": "Open; highlighted in Dikranjan-He-Peng (2024).",
+      "axioms_or_forcing_note": "The ZFC statement follows from perfect minimality of sequentially complete minimal groups.",
+      "status_notes": "Settled by Dikranjan and Megrelishvili, Minimality conditions in topological groups, Theorem 3.20. See also Dikranjan and Uspenskij, Countably compact groups having minimal infinite powers, Lemma 2.7.",
       "rank": 898,
       "id": "TBE-OP-0898"
     },
@@ -28752,8 +28752,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 201, p. 394",
-      "axioms_or_forcing_note": "ZFC open problem; known affirmatively for convex planar curves (Tkaczyńska) and certain classes, open for general metric simple closed curves.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Counterexamples exist in ZFC for compatible metrics on the circle.",
+      "status_notes": "Negative for arbitrary compatible metrics by Hoehn and Karassev, Equivalent metrics and the spans of graphs (2009), Example 6.3.",
       "rank": 920,
       "id": "TBE-OP-0920"
     },
@@ -36701,8 +36701,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 30 (Bellamy), Conjecture 8, p. 260",
-      "axioms_or_forcing_note": "ZFC (verified for arcs, Knaster continua, and the pseudo-arc; fails for solenoids)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "Refuted in ZFC, even for connected neighbourhoods that need not be open.",
+      "status_notes": "Illanes refuted Bellamy’s Conjecture 8 in Small connected neighborhoods containing the diagonal of a product (2017). Corollary 3.2 characterizes the chainable continua with the connected-neighbourhood property.",
       "rank": 1205,
       "id": "TBE-OP-1205"
     },
@@ -72178,8 +72178,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 83 (part 4), p. 380; see also Problem 201 comment, p. 394",
-      "axioms_or_forcing_note": "ZFC open problem on spans of metric simple triods.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Counterexamples exist in ZFC for compatible metrics on a simple triod.",
+      "status_notes": "Negative for arbitrary compatible metrics by Hoehn and Karassev, Equivalent metrics and the spans of graphs (2009), Example 6.5.",
       "rank": 2472,
       "id": "TBE-OP-2472"
     },
