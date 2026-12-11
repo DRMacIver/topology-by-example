@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5508
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5508.solution
+notes: Witnessed by `HighDimTDSum = Sigma n, FinRSW (n + 1)` in `Deep1PolishHighDimTD.lean` (countable
+  disjoint sum of finite-cube Rubin-Schori-Walsh spaces). Proved Polish, totally disconnected (hence empty
+  countable dispersion set), weakly infinite-dimensional, and not finite-dimensional via Eilenberg-Otto
+  on `FinRSW (n + 1)`. Not checked by a human. Not claimed as new.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5386
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5386.solution
+notes: Witnessed by Kinoshita's (1953) compactum `K = D union C union S` in `R^3` (base disk, outer cylinder,
+  and vertical spiral wall). Proved compact Polish, contractible via an explicit two-stage homotopy, and
+  failing the fixed-point property via a continuous self-map `g o h` checked exhaustively on D, C, and
+  S. Not checked by a human. Not claimed as new.
