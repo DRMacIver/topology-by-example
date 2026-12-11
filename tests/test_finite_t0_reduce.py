@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+import signal
 import sys
 import time
 from pathlib import Path
@@ -336,6 +337,31 @@ def test_group_automations():
     assert f.torsion_free is False and f.finite is False
 
 
+def test_simplicial_collapse_resolves_a_three_dimensional_weak_core():
+    from finite_poset_search import order_complex
+
+    down = R.from_covers(18, [
+        (3, 6), (0, 7), (4, 7), (1, 8), (5, 8), (0, 9), (1, 9), (2, 9), (3, 9),
+        (4, 10), (5, 10), (2, 11), (6, 11), (3, 12), (10, 12), (6, 13), (9, 13),
+        (7, 14), (8, 14), (2, 15), (10, 15), (3, 16), (15, 16), (7, 17), (8, 17),
+        (9, 17), (15, 17),
+    ])
+    ev = R.Evaluator([], {}, R.CoreIndex())
+    profile = ev.profile(down)
+    _, weak, _, _ = ev.core_data(profile.canon)
+    core = R.restrict(profile.canon.down, weak)
+    assert R.height(core) == 3
+    assert R.collapse_to_graph(order_complex((1 << len(core)) - 1, core)) == 16
+    ev.profile_pi1(profile)
+    assert profile.facts[R.ASPH][0] is True
+    assert "elementary collapses" in profile.facts[R.ASPH][1]
+    assert profile.facts["abelian-fundamental-group"][0] is False
+    assert profile.facts["torsion-free-fundamental-group"][0] is True
+
+    sphere = R.from_covers(6, [(x, y) for x in range(4) for y in range(2, 6) if x // 2 < y // 2])
+    assert R.collapse_to_graph(order_complex((1 << len(sphere)) - 1, sphere)) is None
+
+
 def test_tietze_keeps_euler_characteristic():
     import finite_t0_pi1_certificates as pc
     for term in ("circle-4", {"op": "suspension", "of": "circle-4"},
@@ -358,6 +384,16 @@ def test_sat_timeout_is_enforced():
     assert time.time() - start < 3
     assert _in_child(lambda: True, (), 5) is True
     assert _in_child(lambda: False, (), 5) is False
+
+
+def test_nested_rule_cpu_budget_preserves_outer_deadline():
+    with R.cpu_budget(60):
+        timer = signal.ITIMER_VIRTUAL
+        with R.cpu_budget(5):
+            assert 0 < signal.getitimer(timer)[0] <= 5.1
+        assert 30 < signal.getitimer(timer)[0] <= 60.1
+        with R.cpu_budget(90):
+            assert 30 < signal.getitimer(timer)[0] <= 60.1
 
 
 def test_time_limit():
@@ -434,3 +470,111 @@ def test_recipe_decoration_drop_preserves_carried_coordinates():
         if R.PRESERVED[move]:
             after = evaluate(R.canonical(R.build_recipe(t)).down)
             assert all(before[c] == after[c] for c in R.PRESERVED[move]), move
+
+
+# ---------------------------------------------------------------- the rule modules (tier 2)
+
+def _rule_evaluator(**kw):
+    return R.Evaluator(ALLOWED, {}, R.CoreIndex(),
+                       R.Settings(sat_short=1.0, sat_long=1.0, aut_long=5.0, **kw), {})
+
+
+@needs_allowed
+def test_rule_steps_are_registered_cheapest_first():
+    names = [s[0] for s in _rule_evaluator().steps]
+    i = names.index("fpp-sat-short")
+    assert names[i + 1:i + 1 + len(R.RULE_STEPS)] == list(R.RULE_STEPS)
+    assert names.index("automorphisms-long") > i + len(R.RULE_STEPS)
+    assert not set(R.RULE_STEPS) & {s[0] for s in _rule_evaluator(rules=False).steps}
+
+
+# ⟨a, b | b⁻¹a⁻¹ba⁻²b⁻¹aba⟩ (sampler letters ±(i + 1)): the reducer alone leaves "abelian π₁"
+# undecided on the beat core of its presentation complex; R13 (two generators, one relator)
+# decides it from the digest-checked recipe.
+ONE_RELATOR = [[-2, -1, 2, -1, -1, -2, 1, 2, 1]]
+
+
+@needs_allowed
+def test_rule_steps_run_and_settle_with_the_recipe():
+    import finite_t0_random as T
+    down = T.beat_core(fc.presentation_complex(2, ONE_RELATOR))
+    origin = {"generator": "presentation", "index": 0, "seed": 1, "candidate": "beat-core",
+              "params": {"gens": 2, "relators": ONE_RELATOR}}
+    sp = _rule_evaluator(rules=False).evaluate(down)
+    assert sp.status == "pending" and sp.unknown(PROPERTIES) == ["abelian-fundamental-group"]
+    ev = _rule_evaluator()
+    sp = ev.evaluate(down, sample_origin=origin)
+    assert sp.status == "realises"
+    value, why = sp.est["abelian-fundamental-group"]
+    assert value is False and why.startswith("tier2:rules-groups") and "R13" in why
+    assert ev.stats["checks"]["rules-groups"][1] >= 1
+    assert not ev.contradictions
+    # A recipe that does not rebuild this poset is not used.
+    wrong = {**origin, "params": {"gens": 2, "relators": [[1, 2, -1, -2]]}}
+    sp = _rule_evaluator().evaluate(down, sample_origin=wrong)
+    assert "abelian-fundamental-group" not in sp.est or \
+        "R13" not in sp.est["abelian-fundamental-group"][1] or "recipe" not in \
+        sp.est["abelian-fundamental-group"][1]
+
+
+@needs_allowed
+def test_rule_steps_never_override_established_values(monkeypatch):
+    torus = fc.product_posets(fc.CIRCLE_4, fc.CIRCLE_4)
+
+    def prepared(**kw):
+        ev = _rule_evaluator(**kw)
+        sp = ev.space(torus)
+        pr = ev.profile(sp.down, sp.canon)
+        ev.profile_homology(pr)
+        pr.done.add("pi1")
+        for c in R.PI1_COORDS + (R.ASPH,):
+            pr.facts.pop(c, None)
+            sp.est.pop(c, None)
+        sp.est["abelian-fundamental-group"] = (True, "established:test")
+        return ev, sp, pr
+
+    wrong = ({"abelian-fundamental-group": (False, "wrong"), R.ASPH: (True, "fine")}, [])
+    monkeypatch.setattr(R.Evaluator, "call_rule_module", lambda self, *a: wrong)
+    ev, sp, pr = prepared()
+    ev.step_rules(sp, "rules-groups")
+    assert sp.est["abelian-fundamental-group"] == (True, "established:test")
+    assert R.ASPH not in pr.facts and R.ASPH not in sp.est     # the whole result is discarded
+    assert ev.contradictions[-1]["kind"] == "rule" and ev.stats["rule-contradictions"] == 1
+    ev, sp, pr = prepared(strict_rules=True)
+    with pytest.raises(R.RuleContradiction):
+        ev.step_rules(sp, "rules-groups")
+    # A consistent result is used, with its provenance.
+    good = ({"abelian-fundamental-group": (True, "agrees"), R.ASPH: (True, "fine")}, [])
+    monkeypatch.setattr(R.Evaluator, "call_rule_module", lambda self, *a: good)
+    ev, sp, pr = prepared()
+    ev.step_rules(sp, "rules-groups")
+    assert sp.est[R.ASPH] == (True, "tier2:rules-groups: fine")
+    assert sp.est["abelian-fundamental-group"] == (True, "established:test")
+    assert not ev.contradictions
+
+
+@needs_allowed
+def test_adopt_accepts_only_smaller_fully_established_witnesses():
+    circle = fc.CIRCLE_4
+    ev = _rule_evaluator()
+    sp = ev.evaluate(circle)
+    assert sp.status == "realises"
+    r = sp.row()
+    best: dict = {}
+    index = R.CoreIndex()
+    items = [("a#0", {"n": 4, "covers": R.covers_of(circle), "row": R.row_string(r)}),
+             ("a#1", {"n": 4, "covers": R.covers_of(circle)}),                  # a duplicate
+             ("a#2", {"n": 4, "covers": R.covers_of(circle), "row": "1" * 32})]  # a wrong claim
+    ev = R.Evaluator(ALLOWED, {}, index, R.Settings(sat_short=1.0, sat_long=1.0), {})
+    rep = R.adopt_items(items, ev, best, index)
+    assert [a["source"] for a in rep["accepted"]] == ["a#0"]
+    assert best[r]["digest"] == sp.digest and best[r]["provenance"]["pass"] == "adopt"
+    reasons = {x["source"]: x["reason"] for x in rep["rejected"]}
+    assert reasons["a#1"].startswith("not smaller")
+    assert reasons["a#2"] in ("row mismatch", "not smaller than the best of any consistent row")
+    # The origin is kept on the record and restored with it.
+    origin = {"generator": "presentation", "index": 0, "seed": 1, "candidate": "raw",
+              "params": {"gens": 1, "relators": []}}
+    sp2 = ev.space(fc.CIRCLE_4)
+    sp2.sample_origin = origin
+    assert R.space_of_record(R.record_of(sp2, {})).sample_origin == origin

@@ -47,9 +47,9 @@ so the group rules (torsion-freeness) apply. When W has height at most 2 its ord
 asphericity is decided by the presentation rules too.
 
 **Spaces with a recipe** (`recipe_rules`). The sampler (`finite_t0_random.py`) records the
-generator, seed, index and parameters of each sample. `rebuild` replays `draw` and checks that
-the parameters match and that the candidate (the beat core, weak core or the raw sample) has
-the given canonical digest, so the candidate is weakly equivalent to the built poset. Then:
+generator, seed, index and parameters of each sample. The rules rebuild the presentation model
+from its relators or replay the combination draw, checking the recorded parameters. The chosen
+candidate (the beat core, weak core or raw sample) must have the given canonical digest. Then:
 
 * `presentation`: the poset is `finite_poset_constructions.presentation_complex`, a finite model
   of P (its order complex is homotopy equivalent to P: McCord, Barmak's non-Hausdorff mapping
@@ -458,7 +458,7 @@ def replay(origin: dict, mix: dict | None = None):
     pieces a list of (piece name, piece poset, generator params or None)."""
     import finite_t0_random as T
 
-    mix = mix or _mix_at(origin["index"])
+    mix = mix or origin.get("mix") or _mix_at(origin["index"])
     gens_orig = dict(T.GENERATORS)
     piece_orig = T.small_piece
     calls: list = []
@@ -466,6 +466,8 @@ def replay(origin: dict, mix: dict | None = None):
 
     def wrap(name):
         def g(rng, max_points=200):
+            if name == "combo":
+                pieces.clear()
             down, params = gens_orig[name](rng, max_points)
             calls.append((name, params))
             return down, params
@@ -482,7 +484,8 @@ def replay(origin: dict, mix: dict | None = None):
     T.GENERATORS.update({k: wrap(k) for k in gens_orig})
     T.small_piece = small_piece
     try:
-        name, down, params, _ = T.draw(origin["index"], origin["seed"], mix)
+        name, down, params, _ = T.draw(origin["index"], origin["seed"], mix,
+                                       origin.get("min_points", 10), origin.get("max_points", 200))
     finally:
         T.GENERATORS.update(gens_orig)
         T.small_piece = piece_orig
@@ -542,7 +545,13 @@ def recipe_rules(down: Order, origin: dict, digest: str | None = None,
     import finite_poset_constructions as fc
     import finite_t0_random as T
 
-    name, built, params, pieces = replay(origin, mix)
+    if origin.get("generator") == "presentation":
+        name, params, pieces = "presentation", origin["params"], []
+        built = fc.presentation_complex(params["gens"], params["relators"])
+    elif origin.get("generator") == "combo":
+        name, built, params, pieces = replay(origin, mix)
+    else:
+        return {}
     if params != origin.get("params"):
         return {}
     cand = _cores(built).get(origin.get("candidate", "beat-core"))

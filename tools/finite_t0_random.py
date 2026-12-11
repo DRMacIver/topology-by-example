@@ -57,6 +57,8 @@ import sys
 import time
 
 sys.path.insert(0, str(Path(__file__).parent))
+if __name__ == "__main__":
+    sys.modules.setdefault("finite_t0_random", sys.modules[__name__])
 
 import finite_poset_constructions as fc  # noqa: E402
 import finite_t0_reduce as R  # noqa: E402
@@ -548,11 +550,12 @@ class Sampler:
         self.stats: dict = getattr(self, "stats", {})
         self.ev = R.Evaluator(self.allowed, self.best_key, self.index, sampling_settings(), self.stats)
 
-    def evaluate(self, down: Order, full: bool = False) -> tuple[R.Space | None, R.Evaluator]:
+    def evaluate(self, down: Order, full: bool = False,
+                 sample_origin: dict | None = None) -> tuple[R.Space | None, R.Evaluator]:
         ev = self.ev if not full else R.Evaluator(self.allowed, {}, self.index, sampling_settings(), {})
         signal.setitimer(signal.ITIMER_VIRTUAL, self.cpu_budget * (3 if full else 1))
         try:
-            sp = ev.evaluate(down, origin="random")
+            sp = ev.evaluate(down, origin="random", sample_origin=sample_origin)
         except (SampleTimeout, R.Timeout):
             if not full:
                 self.reset()
@@ -586,10 +589,13 @@ class Sampler:
         if not (min_points <= len(down) <= max_points):
             res["status"] = "size-rejected"
             return res
+        origin = {"generator": name, "index": index, "seed": seed, "params": params,
+                  "mix": mix, "min_points": min_points, "max_points": max_points}
         for kind, cand in self.candidates(down, rng):
             if len(cand) == 0:
                 continue
-            sp, ev = self.evaluate(cand)
+            candidate_origin = {**origin, "candidate": kind}
+            sp, ev = self.evaluate(cand, sample_origin=candidate_origin)
             status = sp.status if sp is not None else "timeout"
             res["cands"].append({"kind": kind, "n": len(cand), "status": status})
             if sp is None:
@@ -616,11 +622,10 @@ class Sampler:
                     "established": {c: list(v) for c, v in sp.est.items()},
                     "unknown": unknown,
                     "checks": {c: list(sp.checks.get(c, [])) for c in unknown},
-                    "origin": {"generator": name, "index": index, "seed": seed, "candidate": kind,
-                               "params": params}})
+                    "origin": candidate_origin})
         if rng.random() < self.full_fraction:
             core = beat_core(down)
-            sp, _ = self.evaluate(core, full=True)
+            sp, _ = self.evaluate(core, full=True, sample_origin={**origin, "candidate": "beat-core"})
             if sp is not None:
                 info = {"n": sp.n, "status": sp.status}
                 if sp.status == "realises":

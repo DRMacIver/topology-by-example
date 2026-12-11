@@ -25,10 +25,18 @@ than that row's current best ("spray"). The design is the owner's; the note is
   are consistent with the values so far and whose best is larger than the candidate are kept,
   and evaluation stops when none is left. Tier 1: order coordinates, Euler characteristic,
   H-space, core isomorphism with an established space, sparse homology, automorphisms, the
-  cheap fixed-point rules, a short SAT run. Tier 2: π₁ (edge-path presentation, Tietze
+  cheap fixed-point rules, a short SAT run. Tier 2: π₁ (simplicial collapses to a graph,
+  edge-path presentation, Tietze
   simplification, `finite_t0_pi1_certificates.targets()` matching, then the group automations
-  of `analyse_group`), longer automorphism and SAT runs, the propagation search. Tier 3: a
-  candidate with an unknown coordinate goes to the pending pool and is never accepted.
+  of `analyse_group`), the three rule modules (`RULE_STEPS`: `finite_t0_rules_groups`,
+  `finite_t0_rules_aspherical`, `finite_t0_rules_finite`, cheapest first, each only while a
+  π₁ or asphericity coordinate is undecided; their results are checked against every
+  established value and discarded on a disagreement, see `Evaluator.step_rules`), longer
+  automorphism and SAT runs, the propagation search. Tier 3: a candidate with an unknown
+  coordinate goes to the pending pool and is never accepted.
+* **Adopting outside witnesses** (`adopt`): posets from other tools (the random sampler's hits,
+  the rule rounds' settled candidates) are re-evaluated from scratch by this evaluator and
+  merged only when realised, matching their claimed row and smaller; `run` must be stopped.
 * **Upper bound.** Optionally (on by default, `--no-theory` turns it off) a coordinate is also
   established when every allowed row consistent with the values so far agrees on it: every
   finite T₀ space realises an allowed row (`ncard_realisedRows_le`, Lean). Its evidence is
@@ -40,6 +48,7 @@ Usage, from the repository root (`W=work/finite-poset-study`):
     uv run tools/finite_t0_reduce.py run --jobs 8 [--rows R ...] [--group xbxc] [--max-points N]
         [--seconds-per-row S] [--rounds K]
     uv run tools/finite_t0_reduce.py table              # the size table, before and after
+    uv run tools/finite_t0_reduce.py adopt FILE ... [--report R] [--dry-run]   # run stopped
 
 State lives in `$W/reduced-witnesses.json`, `$W/reduction-pending.json` and
 `$W/RED-progress.json` (atomic writes; an interruption loses at most the rows in flight), the
@@ -66,6 +75,10 @@ import time
 
 sys.path.insert(0, str(Path(__file__).parent))
 sys.setrecursionlimit(max(sys.getrecursionlimit(), 100_000))
+if __name__ == "__main__":
+    # The rule modules (`finite_t0_rules_*`) import this file as `finite_t0_reduce`; run as a
+    # script, make that the same module object, so that its classes (Timeout, ...) are shared.
+    sys.modules.setdefault("finite_t0_reduce", sys.modules[__name__])
 
 from finite_poset_search import (  # noqa: E402
     PROPERTIES, Order, automorphism_properties, bits, connected_components, decoration_values,
@@ -350,6 +363,35 @@ def chain_count(down: Order) -> int:
     for x in order:
         c[x] = 1 + sum(c[y] for y in bits(down[x] ^ (1 << x)))
     return sum(c)
+
+
+def collapse_to_graph(simplices: set[int]) -> int | None:
+    """Count elementary collapses to a graph, or return None if this search gets stuck.
+
+    The nonempty simplices are bit masks. A face with exactly one immediate coface has
+    no larger coface, since a larger coface would give at least two immediate ones.
+    Removing the pair gives a simplicial collapse. Keep every vertex.
+    """
+    remaining = simplices.copy()
+    cofaces: dict[int, set[int]] = defaultdict(set)
+    for simplex in remaining:
+        for vertex in bits(simplex):
+            cofaces[simplex ^ (1 << vertex)].add(simplex)
+    queue = sorted(face for face in remaining if face.bit_count() > 1 and len(cofaces[face]) == 1)
+    count = 0
+    for face in queue:
+        if face not in remaining or len(cofaces[face]) != 1:
+            continue
+        (coface,) = cofaces[face]
+        for simplex in (face, coface):
+            remaining.remove(simplex)
+            for vertex in bits(simplex):
+                boundary_face = simplex ^ (1 << vertex)
+                cofaces[boundary_face].remove(simplex)
+                if boundary_face.bit_count() > 1 and len(cofaces[boundary_face]) == 1:
+                    queue.append(boundary_face)
+        count += 1
+    return None if any(s.bit_count() > 2 for s in remaining) else count
 
 
 def f2_betti(simplices: Iterable[int]) -> list[int]:
@@ -1295,7 +1337,7 @@ def max_piece_ratio(R: list[Word], mp: dict[Word, int] | None = None) -> float:
 
 
 def condition_t(R: list[Word], q: int) -> bool:
-    """T(q) in the (stronger) form above, by bitset propagation over the cancellation graph."""
+    """T(q) in the stronger form, by bitset propagation over the cancellation graph."""
     index = {r: i for i, r in enumerate(R)}
     n = len(R)
     by_first: dict[int, int] = defaultdict(int)
@@ -1455,6 +1497,10 @@ class Space:
     _up: Order | None = None
     _comps: list[int] | None = None
     recipe: object = None        # a finite_poset_constructions term building this poset, if known
+    # The random sampler's record of how this very poset was drawn (`finite_t0_random`:
+    # generator, seed, index, candidate, params). Only the rule modules' recipe routes use it,
+    # and they check by canonical digest that the recipe rebuilds this poset.
+    sample_origin: dict | None = None
 
     @property
     def down(self) -> Order:
@@ -1522,6 +1568,148 @@ class Settings:
     propagation_nodes: int = 3000
     propagation_max_points: int = 200
     theory: bool = True
+    # The tier-2 rule modules (`RULE_STEPS`). Wall-clock budget per module call (0: none), count
+    # budgets (cosets, Knuth–Bendix rules), and a CPU-time guard against hangs (0: none).
+    rules: bool = True
+    rule_seconds: float = 5.0
+    rule_tc_limit: int = 20_000
+    rule_kb_rules: int = 400
+    rule_cpu: float = 90.0
+    rule_max_core: int = 600     # skip a component whose weak core has more points
+    # SAT for a fixed-point-free map with a conflict budget instead of a time limit (0: off).
+    sat_conflicts: int = 0
+    strict_rules: bool = False   # raise `RuleContradiction` instead of logging and discarding
+
+
+def deterministic_settings(**kw) -> Settings:
+    """Count-based budgets only (no wall-clock limit decides an outcome): Todd–Coxeter coset
+    counts, Knuth–Bendix rule counts, SAT conflict budgets, the propagation node budget. The
+    automorphism search runs unbounded (it is used on small cores here). The CPU guard of the
+    rule modules is kept as a hang guard only."""
+    base = dict(sat_short=0.0, sat_long=0.0, aut_short=0.0, aut_long=0.0, group_seconds=0.0,
+                rule_seconds=0.0, sat_conflicts=20_000, rule_cpu=300.0)
+    base.update(kw)
+    return Settings(**base)
+
+
+class RuleContradiction(Exception):
+    """A rule module disagreed with an established coordinate (`Settings.strict_rules`)."""
+
+
+class RuleBudget(BaseException):
+    """The CPU guard of a rule-module call ran out (a BaseException, so that no `except
+    Exception` inside the module swallows it)."""
+
+
+@contextmanager
+def cpu_budget(seconds: float | None):
+    """Raise `RuleBudget` after `seconds` of CPU time (ITIMER_VIRTUAL, independent of the
+    SIGALRM timer of `time_limit`, which the rule modules use inside)."""
+    if not seconds or seconds <= 0:
+        yield
+        return
+
+    remaining, interval = signal.getitimer(signal.ITIMER_VIRTUAL)
+    if remaining and remaining <= seconds:
+        yield
+        return
+
+    def handler(signum, frame):
+        raise RuleBudget()
+
+    start = time.process_time()
+    old = signal.signal(signal.SIGVTALRM, handler)
+    signal.setitimer(signal.ITIMER_VIRTUAL, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_VIRTUAL, 0)
+        signal.signal(signal.SIGVTALRM, old)
+        if remaining:
+            signal.setitimer(signal.ITIMER_VIRTUAL,
+                             max(1e-6, remaining - (time.process_time() - start)), interval)
+
+
+def _capped(f, **adjust):
+    """`f` with some arguments (by name, defaults included) passed through `adjust[name]`."""
+    import inspect
+    sig = inspect.signature(f)
+
+    def g(*args, **kwargs):
+        b = sig.bind(*args, **kwargs)
+        b.apply_defaults()
+        for name, fn in adjust.items():
+            b.arguments[name] = fn(b.arguments[name])
+        return f(*b.args, **b.kwargs)
+    g.__wrapped__ = f
+    return g
+
+
+@contextmanager
+def rule_budgets(settings: Settings):
+    """Impose the reducer's count budgets (and, with `rule_seconds` = 0, no wall clock) on the
+    internal searches of the rule modules that take no budget argument, for the duration of a
+    call: the trivial-subgroup coset enumeration and the Knuth–Bendix systems of
+    `finite_t0_rules_finite`, the torsion search of `finite_t0_rules_aspherical` and the
+    cyclic-subgroup coset enumerations (R12) of `finite_t0_rules_groups`. Only the
+    budgets change; every hypothesis check of the modules is untouched."""
+    import finite_t0_rules_aspherical as A
+    import finite_t0_rules_finite as F
+    import finite_t0_rules_groups as G
+    tc, kb = settings.rule_tc_limit, settings.rule_kb_rules
+    no_clock = (lambda s: 0.0) if not settings.rule_seconds else (lambda s: s)
+    patches = [
+        (F, "coset_enumeration", dict(limit=lambda v: min(v, tc), seconds=no_clock)),
+        (F, "kb_system", dict(max_rules=lambda v: min(v, kb), seconds=no_clock)),
+        (A, "torsion_search", dict(max_rules=lambda v: min(v, kb), seconds=no_clock)),
+        (G, "cyclic_subgroup_rules", dict(limit=lambda v: min(v, tc))),
+    ]
+    saved = []
+    for mod, name, adjust in patches:
+        orig = getattr(mod, name)
+        saved.append((mod, name, orig))
+        setattr(mod, name, _capped(orig, **adjust))
+    try:
+        yield
+    finally:
+        for mod, name, orig in reversed(saved):
+            setattr(mod, name, orig)
+
+
+def budgeted_fixed_point_free_map(down: Order, up: Order, conflicts: int) -> bool | None:
+    """`finite_t0_fpp_models.fast_fixed_point_free_map` (the same encoding) with a CaDiCaL
+    conflict budget instead of a timer: True / False, or None when the budget runs out."""
+    from pysat.card import CardEnc, EncType
+    from pysat.solvers import Solver
+
+    n = len(down)
+    whole = (1 << n) - 1
+    domain = [whole ^ (down[x] | up[x]) for x in range(n)]
+    if any(d == 0 for d in domain):
+        return False
+    var: dict[tuple[int, int], int] = {}
+    for x in range(n):
+        for y in bits(domain[x]):
+            var[x, y] = len(var) + 1
+    top = len(var)
+    with Solver(name="cadical153") as sat:
+        for x in range(n):
+            enc = CardEnc.equals(lits=[var[x, y] for y in bits(domain[x])], bound=1, top_id=top,
+                                 encoding=EncType.seqcounter)
+            top = max(top, enc.nv)
+            for clause in enc.clauses:
+                sat.add_clause(clause)
+        for w, x in covers_of(down):
+            for y in bits(domain[w]):
+                sat.add_clause([-var[w, y]] + [var[x, z] for z in bits(domain[x] & up[y])])
+        sat.conf_budget(conflicts)
+        return sat.solve_limited()
+
+
+# The tier-2 rule modules, cheapest first (median cost on the sampler's pending pool: groups
+# 0.1 s, aspherical about 0.5 s, finite 0.6 s with a long tail). Each settles π₁ and asphericity
+# coordinates of a connected component; see `Evaluator.step_rules`.
+RULE_STEPS = ("rules-groups", "rules-aspherical", "rules-finite")
 
 
 class Evaluator:
@@ -1552,6 +1740,10 @@ class Evaluator:
             ("automorphisms", 1, self.step_automorphisms_short, AUT_COORDS),
             ("fpp-rules", 1, self.step_fpp_rules, (FPP,)),
             ("fpp-sat-short", 1, self.step_sat_short, (FPP,)),
+        ] + [
+            (name, 2, (lambda sp, name=name: self.step_rules(sp, name)), PI1_COORDS + (ASPH,))
+            for name in (RULE_STEPS if self.settings.rules else ())
+        ] + [
             ("automorphisms-long", 2, self.step_automorphisms_long, AUT_COORDS),
             ("fpp-sat-long", 2, self.step_sat_long, (FPP,)),
             ("fpp-propagation", 2, self.step_propagation, (FPP,)),
@@ -1616,8 +1808,9 @@ class Evaluator:
         return sp
 
     def evaluate(self, down: Order, carried: dict[str, Fact] | None = None, origin: str = "",
-                 canon: Canon | None = None) -> Space:
-        """Evaluate a candidate; `sp.status` says what happened."""
+                 canon: Canon | None = None, sample_origin: dict | None = None) -> Space:
+        """Evaluate a candidate; `sp.status` says what happened. `sample_origin` is the random
+        sampler's record of how this poset was drawn, when it is one (see `Space`)."""
         if canon is None:
             canon = canonical(down)
         sp = self.cache.get(canon.digest)
@@ -1629,6 +1822,11 @@ class Evaluator:
         else:
             self.stats["cache-hits"] = self.stats.get("cache-hits", 0) + 1
         new_info = False
+        if sample_origin is not None and sp.sample_origin is None:
+            sp.sample_origin = sample_origin
+            if not fresh:
+                sp.steps.difference_update(RULE_STEPS)
+                new_info = True
         for c, fact in (carried or {}).items():
             if c not in sp.est:
                 sp.est[c] = fact
@@ -1801,6 +1999,7 @@ class Evaluator:
             return
         pr.done.add("pi1")
         import finite_t0_pi1_certificates as pc
+        from finite_poset_search import order_complex
         down = pr.canon.down
         up = upper_sets(down)
         beat = beat_core_mask((1 << len(down)) - 1, down, up, linear=True)
@@ -1808,10 +2007,15 @@ class Evaluator:
         core = canonical(restrict(down, weak)).down
         h = height(core)
         before = set(pr.facts)
-        if h <= 1:
-            # The order complex is a graph: π₁ free of rank 1 − χ, and aspherical.
+        collapses = None
+        if h > 1 and chain_count(core) <= 20_000:
+            collapses = collapse_to_graph(order_complex((1 << len(core)) - 1, core))
+            self.fire("collapse-to-graph", collapses is not None)
+        if h <= 1 or collapses is not None:
+            # The order complex is homotopy equivalent to a connected graph.
             rank = 1 - pr.chi
-            ev = "tier2:graph (core height <= 1)"
+            ev = ("tier2:graph (core height <= 1)" if h <= 1 else
+                  f"tier2:graph ({collapses} elementary collapses of the weak core's order complex)")
             for c, v in (("simply-connected", rank == 0), ("abelian-fundamental-group", rank <= 1),
                          ("finite-fundamental-group", rank == 0),
                          ("torsion-free-fundamental-group", True), (ASPH, True)):
@@ -2007,6 +2211,18 @@ class Evaluator:
         import pysat.solvers  # noqa: F401
         core = restrict(sp.down, beat_core_mask((1 << sp.n) - 1, sp.down, sp.up, linear=True))
         start = time.time()
+        if self.settings.sat_conflicts:
+            budget = self.settings.sat_conflicts * (10 if label == "sat-long" else 1)
+            free_map = budgeted_fixed_point_free_map(core, upper_sets(core), budget)
+            if free_map is None:
+                sp.checks[FPP].append(f"{label}: conflict budget {budget} on the "
+                                      f"{len(core)}-point core")
+                self.fire(label, False)
+                return
+            ev = (f"computed:{label}" if label == "sat-short" else f"tier2:{label}") + \
+                f" ({len(core)}-point core, conflict budget {budget})"
+            self.fire(label, self.setf(sp, FPP, not free_map, ev))
+            return
         try:
             free_map = _in_child(fast_fixed_point_free_map, (core, upper_sets(core)), seconds)
         except TimeoutError:
@@ -2130,6 +2346,145 @@ class Evaluator:
             except Timeout:
                 pr.checks["pi1"].append("small cancellation: timeout")
         self.assemble(sp, profiles, "components")
+
+    # ------------------------------------------------------------ tier 2: the rule modules
+
+    def step_rules(self, sp: Space, name: str) -> None:
+        """One rule module (`RULE_STEPS`) on every component whose π₁ or asphericity
+        coordinates are still undecided. The modules are used exactly as documented in them:
+
+        * `finite_t0_rules_groups.settle` (R1–R13): group facts from presentations of π₁ (the
+          Tietze-simplified edge-path presentation, and the recipe presentation of a
+          `presentation` sample whose rebuild is digest-checked); asphericity of the space only
+          through R1 (the digest-checked recipe) or the 2-skeleton route (weak core of height
+          ≤ 2, no relator dropped: `tietze_is_space`).
+        * `finite_t0_rules_aspherical.rules`: the recipe replay (digest-checked) first, then the
+          poset alone; asphericity from the poset only when the weak core has height ≤ 2.
+        * `finite_t0_rules_finite.settle`: group facts from the recipe or edge-path
+          presentations; asphericity True only through the digest-checked recipe.
+
+        The sample origin is passed only for a connected space that carries one (`Space`).
+        Every value a module returns is checked against the coordinates already established for
+        the component (and, for a connected space, for the space); on any disagreement the
+        module's whole result is discarded and the disagreement logged (`contradictions`, the
+        `rule-contradictions` count, standard error), or raised with `strict_rules`."""
+        if sp.n == 0:
+            return
+        profiles = self.comp_profiles(sp)
+        single = len(profiles) == 1
+        settled = False
+        for pr in profiles:
+            if pr.facts.get("contractible", (False,))[0] or \
+                    all(c in pr.facts for c in PI1_COORDS + (ASPH,)):
+                continue
+            origin = sp.sample_origin if single else None
+            tag = name + ("+origin" if origin else "")
+            if tag in pr.done:
+                continue
+            pr.done.add(tag)
+            try:
+                self.profile_homology(pr)
+                self.profile_pi1(pr)
+            except Timeout:
+                pass
+            known = {c: v for c, (v, _) in pr.facts.items() if c in COMP_COORDS}
+            if single:
+                for c in PI1_COORDS + (ASPH,) + HOMOLOGY_COORDS:
+                    if c in sp.est and c not in known:
+                        known[c] = sp.est[c][0]
+            _, weak, _, _ = self.core_data(pr.canon)
+            if weak.bit_count() > self.settings.rule_max_core:
+                pr.checks[ASPH].append(f"{name}: skipped (weak core of {weak.bit_count()} points)")
+                continue
+            start = time.process_time()
+            try:
+                got, flagged = self.call_rule_module(name, pr, origin, sp.digest if single else
+                                                     pr.canon.digest, known)
+            except RuleBudget:
+                pr.checks[ASPH].append(f"{name}: CPU guard {self.settings.rule_cpu:g}s")
+                self.fire(name + ":cpu-guard", True)
+                continue
+            except Timeout:
+                pr.checks[ASPH].append(f"{name}: timeout")
+                continue
+            except AssertionError as e:      # a module's own internal contradiction check
+                got, flagged = {}, [("internal", None, repr(e)[:300], None)]
+            except Exception as e:          # a module failure gives nothing
+                pr.checks[ASPH].append(f"{name}: failed ({type(e).__name__}: {str(e)[:120]})")
+                continue
+            finally:
+                t = self.stats.setdefault("rule-cpu", {})
+                t[name] = round(t.get(name, 0.0) + time.process_time() - start, 3)
+            got = {c: (bool(v[0]), str(v[1])) for c, v in got.items()
+                   if c in PI1_COORDS + (ASPH,) and v is not None and v[0] is not None}
+            clashes = flagged + [(c, v, why, known[c]) for c, (v, why) in got.items()
+                                 if c in known and known[c] != v]
+            if clashes:
+                entry = {"kind": "rule", "rule": name, "digest": sp.digest, "n": sp.n,
+                         "component": pr.canon.digest, "origin": bool(origin),
+                         "clashes": [[c, v, why, have] for c, v, why, have in clashes]}
+                self.contradictions.append(entry)
+                self.stats["rule-contradictions"] = self.stats.get("rule-contradictions", 0) + 1
+                print(f"RULE CONTRADICTION ({name}, discarded): {json.dumps(entry)[:600]}",
+                      file=sys.stderr, flush=True)
+                if self.settings.strict_rules:
+                    raise RuleContradiction(entry)
+                continue
+            for c, (v, why) in got.items():
+                if c not in pr.facts:
+                    pr.facts[c] = (v, f"tier2:{name}: {why}")
+                    settled = True
+            for c in PI1_COORDS + (ASPH,):
+                if c not in pr.facts:
+                    pr.checks[c].append(f"{name}: undecided")
+            self.profile_rules(pr)
+        before = len(sp.est)
+        self.assemble(sp, profiles, "components")
+        for pr in profiles:
+            for c, msgs in pr.checks.items():
+                for m in msgs:
+                    if m not in sp.checks[c]:
+                        sp.checks[c].append(m)
+        self.fire(name, settled or len(sp.est) > before)
+
+    def call_rule_module(self, name: str, pr: Profile, origin: dict | None, digest: str,
+                         known: dict[str, bool]) -> tuple[dict, list]:
+        """Run one rule module on a connected component: ({coordinate: (value, reason)}, the
+        module's own reported disagreements with `known`)."""
+        s = self.settings
+        down = pr.canon.down
+        with rule_budgets(s), cpu_budget(s.rule_cpu):
+            if name == "rules-groups":
+                import finite_t0_rules_groups as G
+                if pr.pres is not None:
+                    tz, h = pr.pres
+                    tietze = (tz.gens, [tuple(w) for w in tz.rels])
+                    is_space = h <= 2 and tz.dropped == 0
+                else:
+                    got = G.tietze_of(down)
+                    tietze = None if got is None else (got[0], [tuple(w) for w in got[1]])
+                    is_space = bool(got and got[2])
+                profile = {"down": down, "digest": digest, "known": dict(known),
+                           "tietze": tietze, "tietze_is_space": is_space}
+                if origin is not None:
+                    profile["origin"] = origin
+                facts = G.settle(profile, tc_limit=s.rule_tc_limit, seconds=s.rule_seconds)
+                flagged = [(c, v, why, known.get(c)) for c, v, why in
+                           G.settle.last_diag.get("contradictions", [])]
+                return facts, flagged
+            if name == "rules-aspherical":
+                import finite_t0_rules_aspherical as A
+                facts = A.rules(down, origin=origin, digest=digest,
+                                seconds=s.rule_seconds / 5 if s.rule_seconds else 0.0)
+                return facts, []
+            if name == "rules-finite":
+                import finite_t0_rules_finite as F
+                data = {"order": down,
+                        "established": {c: [v, "established"] for c, v in known.items()}}
+                if origin is not None:
+                    data["origin"] = origin
+                return F.settle(data, seconds=s.rule_seconds), []
+        raise ValueError(name)
 
 
 # ---------------------------------------------------------------- passes
@@ -2301,6 +2656,7 @@ def record_of(sp: Space, provenance: dict) -> dict:
         "evidence": {c: sp.est[c][1] for c in PROPERTIES},
         "provenance": provenance,
         **({"recipe": sp.recipe} if sp.recipe is not None else {}),
+        **({"sampler_origin": sp.sample_origin} if sp.sample_origin is not None else {}),
     }
 
 
@@ -2308,7 +2664,7 @@ def space_of_record(rec: dict) -> Space:
     down = down_of_encoding(rec["n"], rec["encoding"])
     canon = Canon(down, tuple(tuple(p) for p in rec["encoding"]), rec.get("exact", True), rec["digest"])
     return Space(canon, {c: (rec["values"][c], rec["evidence"][c]) for c in PROPERTIES},
-                 status="realises", recipe=rec.get("recipe"))
+                 status="realises", recipe=rec.get("recipe"), sample_origin=rec.get("sampler_origin"))
 
 
 def record_key(rec: dict) -> tuple:
@@ -2526,6 +2882,8 @@ class RowReducer:
         got = self.ev.cache.setdefault(sp.digest, sp)
         if rec.get("recipe") is not None:
             got.recipe = rec["recipe"]
+        if rec.get("sampler_origin") is not None:
+            got.sample_origin = rec["sampler_origin"]
         return got
 
     def run(self) -> dict:
@@ -2764,6 +3122,7 @@ def run(args) -> None:
     done_key = f"done:{tag}"
     progress.setdefault(done_key, [])
     log_file = LOG.open("a")
+    LOCK.write_text(f"{os.getpid()}\n")
 
     def log(event: dict) -> None:
         event.setdefault("time", time.time())
@@ -2857,6 +3216,174 @@ def run(args) -> None:
         raise SystemExit(130)
     finally:
         log_file.close()
+        if running_pid() == os.getpid():
+            LOCK.unlink(missing_ok=True)
+
+
+# ---------------------------------------------------------------- adopting outside witnesses
+
+LOCK = STUDY / "RED-run.lock"
+
+
+def running_pid() -> int | None:
+    """The pid of a live `run` (from its lock file), or None."""
+    try:
+        pid = int(LOCK.read_text().split()[0])
+        os.kill(pid, 0)
+    except (OSError, ValueError, IndexError):
+        return None
+    return pid
+
+
+def incoming_posets(path: Path) -> Iterator[tuple[str, dict]]:
+    """The posets of a file, as (source, item): a JSON list of items; a dict with `witnesses`
+    (the format of reduced-witnesses.json); or a dict with `improvements`, row -> list of
+    records (RAND-hits.json, RAND-resolved.json). An item has `n` and `covers` (pairs
+    [lower, upper]) or a canonical `encoding` (pairs (upper, lower)); optionally the `row` it
+    claims and the sampler's origin (`sampler_origin`, or an `origin` / `provenance` with
+    generator, index and params)."""
+    data = json.loads(Path(path).read_text())
+    items: list[dict] = []
+    if isinstance(data, list):
+        items = data
+    elif isinstance(data.get("witnesses"), list):
+        items = data["witnesses"]
+    elif isinstance(data.get("improvements"), dict):
+        for row, recs in data["improvements"].items():
+            items.extend({**rec, "row": rec.get("row", row)} for rec in recs)
+    for i, item in enumerate(items):
+        yield f"{Path(path).name}#{i}", item
+
+
+def poset_of_item(item: dict) -> Order | None:
+    if item.get("n") is None:
+        return None
+    n = int(item["n"])
+    if item.get("covers") is not None:
+        return from_covers(n, [tuple(p) for p in item["covers"]])
+    if item.get("encoding") is not None:
+        return from_covers(n, [(lo, hi) for hi, lo in item["encoding"]])
+    return None
+
+
+def origin_of_item(item: dict) -> dict | None:
+    for key in ("sampler_origin", "origin", "provenance"):
+        o = item.get(key)
+        if isinstance(o, dict) and {"generator", "index", "params"} <= set(o):
+            return o
+    return None
+
+
+SIZE_BANDS = ((0, 50), (51, 100), (101, 200), (201, 500), (501, 1000), (1001, 10**6))
+
+
+def size_table(before: dict[str, int], after: dict[str, int]) -> list[str]:
+    """Before/after lines: total, largest, rows with fewer points, size bands."""
+    lines = [f"total points: before {sum(before.values()):,}, after {sum(after.values()):,}",
+             f"largest witness: before {max(before.values()):,}, after {max(after.values()):,}",
+             f"rows with fewer points: {sum(1 for r in after if after[r] < before[r])}"]
+    for lo, hi in SIZE_BANDS:
+        lines.append(f"  witnesses with {lo}-{hi} points: before "
+                     f"{sum(1 for v in before.values() if lo <= v <= hi)}, after "
+                     f"{sum(1 for v in after.values() if lo <= v <= hi)}")
+    return lines
+
+
+def adopt_items(items: Iterable[tuple[str, dict]], ev: Evaluator, best: dict[int, dict],
+                index: CoreIndex, log: Callable[[dict], None] = lambda e: None) -> dict:
+    """Re-evaluate outside witnesses with `ev` (the registered evaluator, no carried values) and
+    accept each one that is established on all 32 coordinates, realises the row it claims (if
+    it claims one) and is smaller than that row's best in the shortlex order. `ev.best_key`
+    and `best` are updated in place. Returns {"accepted": [...], "rejected": [...]}."""
+    report: dict = {"accepted": [], "rejected": []}
+
+    def reject(source, reason, **kw):
+        report["rejected"].append({"source": source, "reason": reason, **kw})
+
+    for source, item in items:
+        down = poset_of_item(item)
+        if down is None or not is_poset(down):
+            reject(source, "no poset")
+            continue
+        claimed = item.get("row")
+        try:
+            sp = ev.evaluate(down, None, origin=f"adopt:{source}", sample_origin=origin_of_item(item))
+        except Timeout:
+            reject(source, "timeout", n=len(down))
+            continue
+        info = {"n": sp.n, "digest": sp.digest, "claimed_row": claimed}
+        if sp.status == "contradiction":
+            reject(source, "contradiction", **info)
+            print(f"ADOPT CONTRADICTION: {source} {sp.digest}", file=sys.stderr, flush=True)
+            continue
+        if sp.status == "pruned":
+            reject(source, "not smaller than the best of any consistent row", **info)
+            continue
+        if sp.status != "realises":
+            unknown = sp.unknown(PROPERTIES)
+            reject(source, "undecided", unknown=unknown,
+                   checks={c: list(sp.checks.get(c, []))[-4:] for c in unknown}, **info)
+            continue
+        r = sp.row()
+        if claimed is not None and string_row(claimed) != r:
+            reject(source, "row mismatch", row=row_string(r), **info)
+            print(f"ADOPT ROW MISMATCH: {source} claims {claimed}, evaluates to {row_string(r)}",
+                  file=sys.stderr, flush=True)
+            continue
+        if not ev.best_key.get(r, NO_WITNESS) > sp.key:
+            reject(source, "not smaller than the current best", row=row_string(r), **info)
+            continue
+        old = best.get(r)
+        rec = record_of(sp, {"pass": "adopt", "source": source, "time": time.time(),
+                             "claimed_provenance": item.get("provenance")})
+        rec["initial"] = (old or {}).get("initial")
+        best[r] = rec
+        ev.best_key[r] = sp.key
+        beat_d, weak_d = core_digests(sp.down)
+        index.add(beat_d, weak_d, rec["values"], f"reduced:{sp.digest[:12]}")
+        report["accepted"].append({"source": source, "row": row_string(r), "n": sp.n,
+                                   "old_n": old["n"] if old else None, "digest": sp.digest})
+        log({"event": "adopt", "row": row_string(r), "n": sp.n,
+             "old_n": old["n"] if old else None, "digest": sp.digest, "source": source})
+    return report
+
+
+def adopt(args) -> None:
+    pid = running_pid()
+    if pid is not None and not args.force:
+        raise SystemExit(f"the reducer is running (pid {pid}); stop it (SIGTERM) first")
+    out, pending, progress, index = load_state()
+    allowed = load_allowed()
+    best = {string_row(rec["row"]): rec for rec in out["witnesses"]}
+    before = {row_string(r): rec["n"] for r, rec in best.items()}
+    best_key = {r: record_key(rec) for r, rec in best.items()}
+    settings = Settings(sat_short=args.sat_short, sat_long=args.sat_long,
+                        group_seconds=args.group_seconds)
+    stats: dict = {}
+    ev = Evaluator(allowed, best_key, index, settings, stats)
+    reports = {}
+    with LOG.open("a") as log_file:
+        def log(event: dict) -> None:
+            if args.dry_run:          # nothing is merged: nothing goes to the event log
+                return
+            event.setdefault("time", time.time())
+            log_file.write(json.dumps(event) + "\n")
+            log_file.flush()
+        for path in args.files:
+            reports[str(path)] = rep = adopt_items(incoming_posets(Path(path)), ev, best, index, log)
+            print(f"{path}: {len(rep['accepted'])} accepted, {len(rep['rejected'])} rejected "
+                  f"({dict(Counter(x['reason'] for x in rep['rejected']))})", flush=True)
+    if not args.dry_run:
+        out["witnesses"] = [best[r] for r in sorted(best)]
+        write_json(OUT, out)
+        write_json(STUDY / "RED-index.json", index.to_json())
+    after = {row_string(r): rec["n"] for r, rec in best.items()}
+    lines = size_table(before, after)
+    print("\n".join(lines))
+    if args.report:
+        write_json(Path(args.report), {"files": reports, "table": lines, "stats": stats,
+                                       "contradictions": ev.contradictions,
+                                       "dry_run": bool(args.dry_run)})
 
 
 # ---------------------------------------------------------------- the size table
@@ -2955,11 +3482,21 @@ def main() -> None:
     p.add_argument("--no-theory", action="store_true")
     t = sub.add_parser("table")
     t.add_argument("--chains", action="store_true")
+    a = sub.add_parser("adopt", help="re-evaluate outside witnesses and merge the smaller ones")
+    a.add_argument("files", nargs="+")
+    a.add_argument("--report", default=None, help="write the accepted/rejected report here")
+    a.add_argument("--dry-run", action="store_true")
+    a.add_argument("--force", action="store_true", help="even if a run's lock file is live")
+    a.add_argument("--sat-short", type=float, default=2.0)
+    a.add_argument("--sat-long", type=float, default=60.0)
+    a.add_argument("--group-seconds", type=float, default=10.0)
     args = parser.parse_args()
     if args.command == "prepare":
         prepare()
     elif args.command == "run":
         run(args)
+    elif args.command == "adopt":
+        adopt(args)
     else:
         table(args)
 
