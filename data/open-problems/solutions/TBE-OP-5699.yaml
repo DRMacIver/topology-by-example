@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5699
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5699.disproved
+notes: Disproved because strong local homogeneity on a compact metrizable continuum implies countable
+  dense homogeneity (`StronglyLocallyHomogeneousCdh`), which by Ungar's theorem would force local connectedness,
+  contradicting `PseudoArcConstruction.not_locallyConnectedSpace`. Not checked by a human. Not claimed
+  as new.
