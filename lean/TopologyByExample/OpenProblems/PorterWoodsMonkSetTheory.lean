@@ -8,6 +8,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import TopologyByExample.OpenProblems.DefinitionsExt
+public import TopologyByExample.Forcing.Soundness
 
 /-!
 # Open Problems from Porter–Woods, Monk, Todorčević, Kunen, Halbeisen, Miller, Blass, and Zapletal
@@ -623,22 +624,31 @@ def PropertyKImpliesBoundingGtAlephOne : Prop :=
   (∀ (P : Type) [Preorder P], SetTheory.CCC P → HasPropertyK P) →
   ℵ₁ < boundingNumber
 
-/-- Consistency of Todorčević's Ramsey Forcing Axiom (`RFA`)
-[todorcevic-1989-partition, Ch. 7, p. 73; Type C (Consistency)].
-Is it consistent with ZFC that for every symmetric partition `c : X → X → Bool` whose finite
-`true`-homogeneous subsets (ordered by reverse inclusion) satisfy the ccc, every collection of
-at most `ℵ₁` dense sets in that poset is met by a filter? -/
+open TopologyByExample.Forcing in
+open ZFFormula in
+/-- Existence of an uncountable homogeneous subset. The free variables are the set,
+the relation giving color one on distinct pairs, and `ω`, in that order. -/
+def rfaWitness : ZFFormula :=
+  let edge := ZFFormula.mem 0 5
+  let homogeneous (color : Bool) :=
+    ball 0 (ball 1 ((ZFFormula.not (.eq 1 0)).imp
+      (.ex ((isPair 2 1 0).and (if color then edge else .not edge)))))
+  .ex ((subset 0 1).and ((ZFFormula.not (hasInjectionF 0 3)).and
+    ((homogeneous true).or (homogeneous false))))
+
+open TopologyByExample.Forcing in
+/-- The principle whose consistency Todorčević asks about (Chapter 7, pp. 58–59).
+An uncountable homogeneous set for a ground-model partition of pairs already exists
+whenever a set forcing can add one. The forcing premise allows either color. -/
 def RamseyForcingAxiomConsistent : Prop :=
-  ∀ (X : Type) (c : X → X → Bool), (∀ x y, c x y = c y x) →
-    let P := {F : Finset X // ∀ x ∈ F, ∀ y ∈ F, x ≠ y → c x y = true}
-    let le (p q : P) : Prop := q.val ⊆ p.val
-    (∀ A : Set P, (∀ p ∈ A, ∀ q ∈ A, p ≠ q → ¬ ∃ r : P, le r p ∧ le r q) → A.Countable) →
-    ∀ 𝒟 : Set (Set P), #𝒟 ≤ ℵ₁ →
-      (∀ D ∈ 𝒟, ∀ p : P, ∃ d ∈ D, le d p) →
-      ∃ G : Set P, G.Nonempty ∧
-        (∀ p ∈ G, ∀ q ∈ G, ∃ r ∈ G, le r p ∧ le r q) ∧
-        (∀ p ∈ G, ∀ q : P, le p q → q ∈ G) ∧
-        ∀ D ∈ 𝒟, (G ∩ D).Nonempty
+  let V : Set ZFSet.{0} := univ
+  ∀ (X E : ZFSet.{0}),
+    ¬ IsCountableIn V X →
+    (∀ x ∈ X, ∀ y ∈ X, ZFSet.pair x y ∈ E ↔ ZFSet.pair y x ∈ E) →
+    (∃ (P : ForcingPoset V) (p : ZFSet.{0}),
+      Forces P rfaWitness p
+        (envOfList [check P.one X, check P.one E, check P.one ZFSet.omega])) →
+    Realize V rfaWitness (envOfList [X, E, ZFSet.omega])
 
 /-- Consistency of no S-spaces `(S)` with `𝔠 > ℵ₂` (Todorčević)
 [todorcevic-1989-partition, Ch. 7–8, pp. 82–83; Type C (Consistency)].

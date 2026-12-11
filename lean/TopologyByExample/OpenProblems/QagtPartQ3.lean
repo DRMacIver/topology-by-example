@@ -557,6 +557,21 @@ abbrev IsProjectiveTopNat (t : TopologicalSpace ℕ) : Prop :=
     (∀ A ∈ 𝒞, ∀ φ : (ℕ → ℕ) → (ℕ → ℕ), Continuous φ → φ '' A ∈ 𝒞) →
     E ∈ 𝒞
 
+/-- The Definable Ideal Axiom of Hrušák and Shibakov. At each point of a countably infinite
+projective space, every ideal admits a countable sequence-capturing family or a countable
+almost π-network of positive sets. -/
+def DefinableIdealAxiom : Prop :=
+  ∀ (t : TopologicalSpace ℕ), IsProjectiveTopNat t →
+    ∀ I : Set (Set ℕ), ∅ ∈ I →
+      (∀ A ∈ I, ∀ B ⊆ A, B ∈ I) →
+      (∀ A ∈ I, ∀ B ∈ I, A ∪ B ∈ I) →
+      ∀ x : ℕ,
+        (∃ S : Set (Set ℕ), S.Countable ∧ S ⊆ I ∧
+          ∀ c : ℕ → ℕ, Injective c → Tendsto c atTop (@nhds ℕ t x) →
+            ∃ A ∈ S, (range c ∩ A).Infinite) ∨
+        (∃ H : Set (Set ℕ), H.Countable ∧ (∀ A ∈ H, A ∉ I) ∧
+          ∀ U : Set ℕ, @IsOpen ℕ t U → x ∈ U → ∃ A ∈ H, A \ U ∈ I)
+
 /-- The space `C_p(X, [0, 1])` with the pointwise topology. -/
 abbrev CpUnitInterval (X : Type) [TopologicalSpace X] : Type :=
   {f : X → Set.Icc (0 : ℝ) 1 // Continuous f}
@@ -1649,7 +1664,7 @@ def HrusakShibakovCompactSeqOrderGtOneInPseudocompactSeqGroup : Prop :=
 DIA), is every projective countable remotely sequential Hausdorff topological group either
 first-countable or `k_ω`? -/
 def HrusakShibakovProjectiveRemotelySeqGroupC1OrKOmega : Prop :=
-  ∀ (_ : Group ℕ) (t : TopologicalSpace ℕ),
+  DefinableIdealAxiom → ∀ (_ : Group ℕ) (t : TopologicalSpace ℕ),
     @IsTopologicalGroup ℕ t _ → @T2Space ℕ t → IsProjectiveTopNat t →
     @IsRemotelySequentialSpace ℕ t →
     @FirstCountableTopology ℕ t ∨ @IsKOmegaSpace ℕ t
@@ -1659,7 +1674,7 @@ def HrusakShibakovProjectiveRemotelySeqGroupC1OrKOmega : Prop :=
 DIA), is every projective countable strongly groomed Hausdorff topological group either
 first-countable or such that its sequential coreflection is `k_ω`? -/
 def HrusakShibakovProjectiveStronglyGroomedGroupCoreflection : Prop :=
-  ∀ (_ : Group ℕ) (t : TopologicalSpace ℕ),
+  DefinableIdealAxiom → ∀ (_ : Group ℕ) (t : TopologicalSpace ℕ),
     @IsTopologicalGroup ℕ t _ → @T2Space ℕ t → IsProjectiveTopNat t →
     @IsStronglyGroomedSpace ℕ t →
     @FirstCountableTopology ℕ t ∨ @IsKOmegaSpace ℕ (@seqCoreflectionTop ℕ t)

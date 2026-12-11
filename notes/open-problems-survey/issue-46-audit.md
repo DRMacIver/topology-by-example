@@ -38,6 +38,14 @@ and determined groups in 2009.
 - TBE-OP-1184 tests chains of cylinders on the common compact cross-section in Nyikos's
   question, with a compact submanifold with boundary as the bag. TBE-OP-3289 uses
   jointly continuous left actions in the universal property of the LUC compactification.
+- TBE-OP-1562 and 1563 now assume the Definable Ideal Axiom stated by Hrušák and
+  Shibakov. Their later paper uses a stronger principle for Theorem 14, which gives
+  the strongly groomed conclusion under large cardinals. The DIA implication is
+  the formulation used here. [Hrušák and Shibakov (2026)](https://doi.org/10.1017/jsl.2026.10184)
+- TBE-OP-3393 now uses the forcing relation for an uncountable homogeneous set of
+  either color, as in Todorčević's statement on pp. 58–59. The consistency question
+  concerns that reflection principle. The existing consistency results for the
+  finite-clique restriction of Martin’s axiom are retained under their own statement.
 - Other shared definitions repaired here include K₀, weak initial compactness conditions
   based on total filters, Rudin sets, countable g-tightness, weak tightness, cs*-networks,
   Scott-domain representability, exponentiability of approach spaces, goldspectral spaces,
@@ -63,13 +71,18 @@ and determined groups in 2009.
   uses the library's Borel-generated ideal hypothesis.
 - TBE-OP-1258 interprets the Handbook's “non-pathological” factors as non-discrete factors
   and asks for paracompactness, as in the printed passage.
-- TBE-OP-0024, 1759 and 2165 need a choice-free interpretation of their determinacy
-  hypotheses. TBE-OP-1562 and 1563 need an encoding of the Definable Ideal Axiom or a suitable
-  model of the stated large-cardinal context.
+- TBE-OP-0024, 1759 and 2165 still need a choice-free model. The current
+  transitive-model abstraction includes an internal well-ordering axiom. Zapletal's
+  definition for 0024 also requires ∞-Borel codes. Question 7.2.7 (1759) uses a
+  countable ordinal bound and prints an alternative about a small subset, which is
+  trivial literally because the empty set is small. Question 7.3.4 (2165) asks
+  for a counterexample under ZF + DC + AD⁺.
 - Further source or definition work remains for TBE-OP-0875 (distortion for the isometry
-  action), 2995 (the spectrum of chain lengths), 3393 (the Ramsey forcing axiom), 3445
+  action), 2995 (the spectrum of chain lengths), 3445
   (the higher-cardinal Efimov hypothesis), 3481 (the generalized σ-reaping number),
   4102 and 4436 (the non-additive interpretation), and 4701 (transfinite L-Ind).
+  Halbeisen discusses generalized reaping in Related Result 72 without posing the
+  catalogue’s σ-reaping equality.
   The full linked sweep contains additional reports that still need individual disposition.
   This audit does not close issue 46.
 
