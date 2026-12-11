@@ -28,6 +28,9 @@ Polish subcandidate uncountably. It also controls the intersections
 of countable cuts through a common perfect set.
 The [global diagonal](two-core-global.md) gives countably many witnesses
 for all such cuts at once and for their pairwise intersections.
+The [countable rank argument](two-core-rank.md) iterates this on
+closed subsets and obtains one choice of core across the stages
+of a candidate of least rank.
 
 The [attempted two-core construction](two-core-colouring.md) fails for
 every choice of its tests. Its last section gives a disconnecting
