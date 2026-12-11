@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5297
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5297.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the sum of two copies of the deleted rational Bernstein–Niemytzki corkscrew, which is
+  regular, first countable and not completely regular. Regularity and first countability pass to a finite
+  sum, complete regularity passes back to a summand, and a sum of two nonempty spaces is never connected.
+  Not checked by a human. Not claimed as new.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5567
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5567.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: 'Yes. The space is the grid of isolated points on the naturals times the integers with two added
+  points, an apex and a point at infinity. There are exactly three orbits: the apex, the point at infinity
+  and the grid. Exchanging two grid points moves only finitely many points of the half grid out of it,
+  so it is a homeomorphism, and every grid point lies in the orbit of one fixed grid point. Not checked
+  by a human. Not claimed as new.'

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5070
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5070.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the sum of the upper (right order) topology on the integers and an isolated point. Homeomorphisms
+  preserve the connected summand and so fix the isolated point, giving two open orbits and a non-homogeneous
+  space. The integer summand is not T₁, so the space is not metrizable. Not checked by a human. Not claimed
+  as new.

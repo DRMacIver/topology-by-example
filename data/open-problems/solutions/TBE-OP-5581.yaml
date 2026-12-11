@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5581
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5581.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. The ℓ¹ norm restricted to the hedgehog is continuous and takes each value at most once on
+  each of the countably many spines. A continuous real function with countable fibres on a completely
+  regular Hausdorff space makes the preimage of the rationals a countable dispersion set, since a connected
+  set avoiding it maps onto a single irrational and so lies in one countable fibre. Not checked by a human.
+  Not claimed as new.

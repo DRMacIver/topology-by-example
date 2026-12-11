@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5339
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5339.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the sum of the continuum cube [0,1] to the power [0,1] and the Franklin–Rajagopalan space.
+  The cube is compact, Hausdorff, separable, connected and not sequentially compact. The Franklin–Rajagopalan
+  space is Hausdorff, normal, separable and sequentially compact but not compact. The sum is T₁, normal,
+  separable and countably compact, but disconnected, hence not path connected, and neither compact nor
+  sequentially compact. Not checked by a human. Not claimed as new.

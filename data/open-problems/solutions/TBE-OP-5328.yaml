@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5328
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5328.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: 'Yes. Take the sum of the initial Franklin–Rajagopalan space, Bernstein''s connected set in the
+  plane and the Sierpiński square. Each is T₀, normal, first countable and separable, and a finite sum
+  inherits these. Each forbidden property fails in some summand: the Sierpiński square is neither T₁ nor
+  completely normal, the Franklin–Rajagopalan space is neither locally connected nor Lindelöf, and Bernstein''s
+  set is not weakly locally compact. The sum is disconnected. Not checked by a human. Not claimed as new.'

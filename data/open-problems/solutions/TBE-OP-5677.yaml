@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5677
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5677.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: No. The nested rectangles space is the union of the lines x = ±1 with boundaries of rectangles
+  centred at the origin, and it is symmetric under the reflection (x, y) to (−x, y). That reflection restricts
+  to a homeomorphism of the space moving the point (1, 0) to (−1, 0). Not checked by a human. Not claimed
+  as new.

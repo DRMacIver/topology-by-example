@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5150
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5150.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take two copies of the natural numbers, where a set meeting the second copy is open exactly
+  when its traces on both copies belong to a fixed free ultrafilter. The first copy is a dense set of
+  isolated points, so the space is Baire, and compact sets are finite, hence closed. The second copy is
+  closed and irreducible but, by T₁, is not the closure of a point, so the space is not sober. Not checked
+  by a human. Not claimed as new.

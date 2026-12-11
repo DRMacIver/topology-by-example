@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5033
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5033.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the sum of the upper (right order) topology on the integers and an isolated point. The
+  orbits are the integer summand and the isolated point, both open. Strong local homogeneity of the sum
+  would pass to the integer summand, a T₀ space with abelian homeomorphism group that is not discrete,
+  which is impossible. Not checked by a human. Not claimed as new.

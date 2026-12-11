@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5679
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5679.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Since countable sets of countable ordinals are bounded, there is an increasing sequence tₙ
+  such that a homeomorphism h and its inverse map [0, tₙ] below tₙ₊₁. Let μ be its supremum. Then h and
+  its inverse map [0, μ) into itself, and by continuity the inverse of h at μ is at most μ; if it were
+  less than μ then μ would be less than μ, so h fixes μ. Not checked by a human. Not claimed as new.

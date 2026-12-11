@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5021
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5021.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the sum of the upper (right order) topologies on the integers and on the natural numbers.
+  The summands are not homeomorphic (the second is compact, the first is not), so homeomorphisms preserve
+  them, and the rigid infinite second summand gives infinitely many orbits. Inversion is discontinuous
+  in the compact-open topology on the homeomorphisms of the integer summand, and this passes to the sum.
+  Not checked by a human. Not claimed as new.

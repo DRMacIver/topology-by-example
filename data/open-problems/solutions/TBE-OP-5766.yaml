@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5766
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5766.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. The telophase space is the unit interval with its right endpoint doubled. Exchanging the two
+  copies of the right endpoint is a homeomorphism, and for x strictly between 0 and 1 the power map t
+  to t^a with a = log(1/2)/log x fixes 0 and 1 and sends x to 1/2, inducing a homeomorphism. So every
+  point lies in the orbit of 0, of the midpoint, or of the first right endpoint. Not checked by a human.
+  Not claimed as new.

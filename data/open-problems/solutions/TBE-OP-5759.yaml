@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5759
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5759.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. The space is the quotient of the product of the split interval and the pseudo-arc collapsing
+  the fibre over the origin of the pseudo-arc. The split interval is separable and the pseudo-arc is a
+  compact metric space, so the product is separable, and so is its continuous image under the quotient
+  map. Not checked by a human. Not claimed as new.

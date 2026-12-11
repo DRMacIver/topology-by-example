@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5585
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5585.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: 'No. Every bijection of the natural numbers is a homeomorphism of the cofinite topology. Take a
+  fixed-point-free bijection (exchanging 2k and 2k+1) and apply it in every coordinate: this gives a homeomorphism
+  of the countable power with no fixed point. Not checked by a human. Not claimed as new.'

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5500
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5500.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the product of the disjoint union of the cubes [0,1] to the power n (n at least 1) with
+  Baire space. It is Polish and countable-dimensional, being a product of countable-dimensional spaces.
+  It is not finite-dimensional since it contains closed copies of every cube, and it is nowhere locally
+  compact because Baire space is. Not checked by a human. Not claimed as new.

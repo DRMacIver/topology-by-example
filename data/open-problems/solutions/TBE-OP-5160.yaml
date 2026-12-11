@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5160
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5160.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the product of the compact uncountable star (compact, Hausdorff, locally arc connected,
+  and not separable since it fails the countable chain condition) with the real line. The product is Lindelöf,
+  locally path connected and T₁. A dense countable set would project to one in the star, and sequential
+  compactness of the product would make the real line sequentially compact. Not checked by a human. Not
+  claimed as new.

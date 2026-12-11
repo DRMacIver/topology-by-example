@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5144
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5144.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take two copies of the natural numbers, where a set is open when it lies in the first copy
+  or has finite complement. The space is countable and T₁, and the first copy is a dense set of isolated
+  points, so it is Baire. The tails of the second copy are compact, form a filtered family and have empty
+  intersection, so the space is not well-filtered. Not checked by a human. Not claimed as new.

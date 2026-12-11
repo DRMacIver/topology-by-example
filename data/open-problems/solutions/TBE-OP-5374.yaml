@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5374
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5374.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the plane with the rational pairs removed, that is, the points with at least one irrational
+  coordinate. It is a dense G_δ subset of the plane, hence Polish, and it is locally arc connected. It
+  contains vertical segments and has no countable dispersion set, and it has covering dimension at most
+  one, being the union of two zero-dimensional sets. Not checked by a human. Not claimed as new.

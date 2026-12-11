@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5184
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5184.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the product of the deleted rational Bernstein–Niemytzki corkscrew (regular, separable,
+  not completely regular) with the sequential fan (countable, zero-dimensional, not first countable).
+  Regularity and separability pass to the product, while complete regularity and first countability of
+  the product would pass to the factors. Not checked by a human. Not claimed as new.

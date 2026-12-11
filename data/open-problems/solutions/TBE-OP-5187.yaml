@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5187
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5187.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the product of the Alexandroff duplicate of the Cantor set (compact Hausdorff, first
+  countable, zero-dimensional, not separable since it fails the countable chain condition) with the discrete
+  natural numbers. The product is Lindelöf, first countable and totally disconnected. A dense countable
+  set would project to one in the duplicate, and compactness of the product would make the natural numbers
+  compact. Not checked by a human. Not claimed as new.

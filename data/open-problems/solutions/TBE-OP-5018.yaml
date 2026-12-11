@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5018
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5018.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. The witness is a T₀ space made of an apex, a chain of markers whose neighbourhoods are the
+  tails above them, and isolated leaves. Its homeomorphism group has exponent dividing 6, while composition
+  is not continuous in the compact-open topology. T₀ holds because each leaf is isolated and a tail above
+  a marker excludes smaller markers and the apex. Not checked by a human. Not claimed as new.

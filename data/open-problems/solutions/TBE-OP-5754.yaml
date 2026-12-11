@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5754
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5754.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: No. The generic point is the only point lying in every nonempty open set, so every homeomorphism
+  fixes it, and it cannot be moved to a closed point. Not checked by a human. Not claimed as new.

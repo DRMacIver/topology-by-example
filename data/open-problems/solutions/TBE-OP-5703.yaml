@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5703
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5703.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: No. The space consists of the nonempty bounded open intervals with rational endpoints, ordered
+  by inclusion, with the upper-set topology. Shifting an interval one unit to the right is an order automorphism,
+  hence a homeomorphism, and it moves every interval. Not checked by a human. Not claimed as new.
