@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5633
+resolution: disproved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5633.disproved
+notes: >-
+  Moving the height on one vertical tooth at a time gives a sequence of homeomorphisms
+  converging compact-open to the identity. Every inverse sends a point of a fixed
+  convergent sequence at height 5/2 up to height 21/8.
