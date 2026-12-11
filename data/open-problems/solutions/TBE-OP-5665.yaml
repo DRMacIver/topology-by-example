@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5665
+resolution: disproved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5665.disproved
+notes: >-
+  Strong local homogeneity gives open orbits, forcing the scattered space to be discrete.
+  Misra's E₀ fails the Urysohn separation axiom, so it is nondiscrete.

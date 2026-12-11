@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5591
+resolution: disproved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5591.disproved
+notes: >-
+  In a scattered space with open orbits every point is isolated. The product is scattered,
+  and its one-point compactification factor is nondiscrete.
