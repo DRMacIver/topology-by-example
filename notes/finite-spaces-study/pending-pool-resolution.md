@@ -19,7 +19,9 @@ At the recorded checkpoint, 659 distinct candidates have complete computed rows.
 remaining candidate, `22851dff`, is a connected acyclic 93-point space. Its
 two-generator, two-relator presentation has trivial abelianization, and the group
 remains undetermined. `FiniteT0ReductionGroupPerfectCandidate` checks the trivial
-abelianization on the recipe using the original relators and generator commutators.
+abelianization on the recipe using the original relators and generator commutators,
+and `FiniteT0ReductionGroupPerfectCandidateSpace` checks that the recipe presents
+the exact space's fundamental group and that the space is integrally acyclic.
 An independently checked row can still have proof obligations
 in Lean.
 
@@ -102,6 +104,7 @@ more generators, it cannot be aspherical. The bound is particularly effective at
 | Free abelian subgroup obstruction | `FiniteT0ReductionTorusObstruction` rules out asphericity when the specialization dimension is below the rank of a free abelian subgroup. `FiniteT0ReductionGroupHexagonalSpace` applies it to the exact 65-point sample. |
 | Fixed-point decisions on specific posets | `FiniteT0ReductionPendingFPP` proves three positive cases by propagation and two negative cases by explicit fixed-point-free maps. |
 | Sequential SAT counter | `FiniteT0ReductionPendingFPPSeqCounter` proves the auxiliary clauses are satisfiable exactly when one image is selected. |
+| LRAT refutations for fixed-point searches | `FiniteT0ReductionFixedPointLRAT` proves that the map induced by a fixed-point-free monotone map satisfies the sequential CNF. An LRAT refutation certifies the fixed-point property when the domain pruning preserves all such maps. The initial incomparability domains are checked directly. |
 | Cover contractions | `FiniteT0ReductionQuillen` and `FiniteT0ReductionQuillenCertificates` prove the fibre criterion for lower ideals or upper filters, with a checked 29-to-28-point contraction in `FiniteT0ReductionQuillenExample`. |
 | Triviality from rewriting | `FiniteT0ReductionPendingTrivial` replays normal-closure derivations for six historically pending recipe presentations. |
 | Second group homology | `PartialResolution` and `DeckHomology` prove the epimorphism, and `FiniteT0ReductionAsphericalHomology` applies it to two spaces with the same fundamental group when one is aspherical. The numerical presentation bound additionally uses the cellular chain complex of a presentation. |
