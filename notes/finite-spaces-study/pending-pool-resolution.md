@@ -18,6 +18,8 @@ local reducer table through `adopt`.
 The Codex worktree's active queues retain only the remaining candidate. The original
 queue files are archived under `work/finite-poset-study/goal/queues-before-reconciliation/`,
 and `resolution-summary.json` records the full computed rows and the remaining coordinates.
+The completed rows added 435 beat cores and 340 weak cores to the reducer's index.
+The new entries agree with all existing index facts for the same cores.
 
 At the recorded checkpoint, 659 distinct candidates have complete computed rows. The
 remaining candidate, `22851dff`, is a connected acyclic 93-point space. Its
@@ -109,7 +111,7 @@ more generators, it cannot be aspherical. The bound is particularly effective at
 | Fixed-point-free maps | `FiniteT0ReductionFixedPointSAT` proves that the one-image, incomparable-image and cover constraints are satisfiable exactly when the poset fails the fixed-point property. This is the constraint system before SAT auxiliary variables. Individual solver answers still need certificates. |
 | Relator product | `FiniteT0ReductionRelatorProduct` checks equality of normal closures under multiplication by a conjugate of another relator or its inverse. The homotopy of presentation complexes and the sphere-summand inference remain proof obligations. |
 | Homology and Euler obstructions | `FiniteT0ReductionAsphericalHomology` compares regular universal covers via group homology. It proves the homology obstruction and equality of Euler numbers for finite T₀ aspherical models with the same fundamental group. Individual comparisons still need the fundamental-group isomorphism and the known model's properties. |
-| Aspherical gluing | `FiniteT0ReductionAsphericalGluing` combines the union and wedge criteria with the formalized Hurewicz theorem. It applies when the constituent spaces and attaching maps satisfy the gluing hypotheses. |
+| Aspherical gluing | `FiniteT0ReductionAsphericalGluing` combines the union and wedge criteria with the formalized Hurewicz theorem. It also proves that a directed open cover by aspherical spaces gives an aspherical space. |
 | HNN torsion-freeness | `FiniteT0ReductionHNNTorsion` proves by cyclic reduction and Britton's lemma that an HNN extension of a torsion-free group is torsion-free. Its application to a concrete presentation needs the HNN identification. |
 | Infinitude from finite-cover data | `FiniteT0ReductionGroupCover` verifies permutation actions with integral weights for eight historical presentation-level decisions. The witness generator can be justified by checking its output. |
 | Historical Baumslag–Gersten case | `FiniteT0ReductionGroupGersten` proves two generators fail to commute and one has infinite order on the exact historical presentation. The general one-relator test and the bridge back to the sampled poset remain obligations. |

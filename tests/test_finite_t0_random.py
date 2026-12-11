@@ -3,8 +3,10 @@ small-cancellation checks added to `tools/finite_t0_reduce.py`."""
 
 from __future__ import annotations
 
+import json
 import random
 import sys
+from argparse import Namespace
 from pathlib import Path
 
 import pytest
@@ -92,6 +94,37 @@ def test_presentation_sizes():
         assert len(down) == 4 * sum(map(len, rels)) + 1 + 3 * params["gens"] + len(rels)
         for r in rels:
             assert all(r[i] != -r[i + 1] for i in range(len(r) - 1)) and r[0] != -r[-1]
+
+
+def test_pending_replay_preserves_poset_and_sampler_origin(tmp_path, monkeypatch):
+    params = {"gens": 1, "relators": [[1, 1, 1]]}
+    down = fc.presentation_complex(params["gens"], params["relators"])
+    item = {
+        "digest": R.canonical(down).digest,
+        "n": len(down),
+        "covers": [list(edge) for edge in R.covers_of(down)],
+        "unknown": [R.ASPH],
+        "origin": {"generator": "presentation", "index": 0, "params": params},
+    }
+    pending = tmp_path / "pending.json"
+    resolved = tmp_path / "resolved.json"
+    T.write_json(pending, {"rows": {R.row_string(0): [item]}})
+    monkeypatch.setattr(T, "PENDING", pending)
+    monkeypatch.setattr(T, "RESOLVED", resolved)
+    monkeypatch.setattr(T, "load_best", lambda: ({}, {}))
+    monkeypatch.setattr(T, "load_index", R.CoreIndex)
+    monkeypatch.setattr(R, "load_allowed", lambda: [0])
+
+    def leave_pending(self, sp):
+        assert sp.sample_origin == item["origin"]
+        sp.status = "pending"
+
+    monkeypatch.setattr(R.Evaluator, "run", leave_pending)
+    T.resolve_pending(Namespace(sat=1, group=1, minutes=1))
+
+    replay = json.loads(resolved.read_text())["still_pending"][item["digest"]]
+    assert replay["covers"] == item["covers"]
+    assert replay["origin"] == item["origin"]
 
 
 def test_small_operators():
