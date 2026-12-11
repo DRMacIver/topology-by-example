@@ -22,6 +22,10 @@ by two totally disconnected sets whose clopen pieces always meet.
 The [two-core descent](two-core-descent.md) applies in both cases and
 produces a subcandidate covered by countably many closed totally
 disconnected sets meeting pairwise in one inherited core.
+The [quasicomponent argument](two-core-kernel.md) distinguishes a
+simultaneous clopen partition from a quasicomponent meeting every
+Polish subcandidate uncountably. It also controls the intersections
+of countable cuts through a common perfect set.
 
 The [attempted two-core construction](two-core-colouring.md) fails for
 every choice of its tests. Its last section gives a disconnecting
