@@ -5,6 +5,9 @@ examples, unsuccessful constructions, corrected arguments, and remaining
 questions. The broader conjecture has a CH counterexample. The existence
 of a separable counterexample remains unresolved in this investigation.
 
+The [two-core separator argument](two-core-separators.md) gives an informal
+splitting result for the remaining Polish question.
+
 The [formal proof index](formal-proof-index.md) identifies the completed
 Lean proofs and distinguishes them from arguments retained only in prose.
 The [archive index](archive-index.md) gives the contents of 36 intermediate
