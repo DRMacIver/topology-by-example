@@ -31,7 +31,8 @@ open TopologyByExample.Forcing TransitiveModel
 variable {M : Set ZFSet.{0}} [TransitiveModel M]
 variable {X T A : ZFSet.{0}}
 
-/-- A family with strict lower bounds cannot have open intersection. -/
+/-- Under MA(ℵ₁), a family of at most ℵ₁ opens in a perfectly normal compact space
+with strict lower bounds in the family for countable subfamilies cannot have open intersection. -/
 theorem no_open_intersection (hx : X ∈ M) (ht : T ∈ M) (hb : BaseIn M X T)
     (hk : CompactIn M X T false) (hma : MartinAxiomAleph1In M)
     (ha : A ∈ M) (hao : A ⊆ T) (hi : HasInjectionIn M A (aleph1In M))

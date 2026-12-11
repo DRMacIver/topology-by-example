@@ -28,7 +28,7 @@ open TopologyByExample.Forcing TransitiveModel
 variable {M : Set ZFSet.{0}} [TransitiveModel M]
 variable {X T A : ZFSet.{0}}
 
-/-- An open lower bound properly contained in each member of the family. -/
+/-- Every internally countable subfamily has a strict lower bound in the family. -/
 def DescendingIn (M : Set ZFSet.{0}) (A : ZFSet.{0}) : Prop :=
   ∀ C ∈ M, C ⊆ A → IsCountableIn M C →
     ∃ V ∈ A, ∀ U ∈ C, V ⊆ U ∧ ∃ p ∈ U, p ∉ V

@@ -13,8 +13,9 @@ public import TopologyByExample.OpenProblems.Solutions.PerfectNormal.Subfamily
 # Intersections of dense opens under Martin's axiom
 
 Countable shrunk covers of the prescribed opens generate a small poset of finite intersections.
-The Lindelöf property of open subspaces gives the countable chain condition. Compactness then
-gives a common point of the relative closures of the conditions in the filter.
+The Lindelöf property of open subspaces gives the countable chain condition. Compactness
+gives a point in the closed subspace which belongs to the ambient closure of every
+condition in the filter.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Lucas Wiman.
 -/

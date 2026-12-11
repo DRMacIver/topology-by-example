@@ -11,11 +11,12 @@ public import TopologyByExample.Forcing.Examples.NSVGammaNModel
 /-!
 # Intersections of directed families of opens
 
-In a perfectly normal compact space, a family of open sets with a lower
-bound for each countable subfamily has open intersection. For a common
-point, cover the largest open missing it by countably many opens whose
-closures still miss it. The finite subfamilies suffice to test whether a
-neighbourhood is contained in the intersection.
+Consider an internal family of open sets in a perfectly normal compact space.
+Suppose each internally countable subfamily has a strict lower bound in the
+family under inclusion. Then the intersection is open. For a common point,
+cover the largest open missing it by countably many opens whose closures
+still miss it. The finite subfamilies suffice to find a neighbourhood
+contained in the intersection.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Lucas Wiman.
 -/

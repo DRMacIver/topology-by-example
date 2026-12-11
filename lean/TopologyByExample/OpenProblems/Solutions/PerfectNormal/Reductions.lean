@@ -18,8 +18,8 @@ TBE-OP-4826, 4829, 4945 and 5001 reduce to the compact nonseparability question.
 TBE-OP-4827 and 4828 ask for nonseparability under countable or sequential compactness.
 
 The equivalences are in the ambient universe. The last section makes each faithfulness
-proof explicit. The companion independence module applies `IndependentOfZFC.congr`
-to the eight noncompactness questions.
+proof explicit. The companion modules `Independence` and `Nonseparable` use
+`IndependentOfZFC.congr` to transfer the three certificates to the other eleven questions.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Lucas Wiman.
 -/
