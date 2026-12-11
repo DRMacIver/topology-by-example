@@ -277,7 +277,7 @@ def check_batch(root, imports, examples):
         with tempfile.TemporaryDirectory() as scratch:
             lean_file = Path(scratch) / "ProblemImplications.lean"
             lean_file.write_text(source)
-            return subprocess.run(["lake", "env", "lean", "--json", str(lean_file)],
+            return subprocess.run(["lake", "env", "lean", "--json", "-DmaxErrors=0", str(lean_file)],
                                   cwd=root / "lean", capture_output=True, text=True)
 
     source, owner = render(imports, examples)
