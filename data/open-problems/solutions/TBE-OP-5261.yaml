@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5261
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5261.proved
+notes: Proves `FrontierMined.OtherPropertiesRowMUA6x135T1AndNotUrysohnAndNotConnectedAndLocallyConnectHA86D58`
+  using the disjoint union `CofiniteTopology ℕ ⊕ SigmaUnitInterval`. Not checked by a human. Not claimed
+  as new.

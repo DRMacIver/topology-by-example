@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5712
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5712.disproved
+notes: '`Spaces.RealLayeredSpace.X` carries the upper-set topology of a partial order in which `⟨0, 0⟩
+  < ⟨0, 1⟩`. Hence `⟨0, 1⟩` specializes to `⟨0, 0⟩`, so the space is not $T_1$ and therefore not metrizable.
+  This is. Not checked by a human. Not claimed as new.'

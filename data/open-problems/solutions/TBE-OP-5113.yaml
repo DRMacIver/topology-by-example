@@ -1,9 +1,21 @@
 problem_id: TBE-OP-5113
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OrbitReuse.op5113
-notes: Use the countable power of the real line with its compact-open obstruction.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5113.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: 'We prove `HomeomorphismGroupsRowMUA4x100NotCompactOpenHomeoGroupAndNotUniquelyHomogH848AE1`: there
+  exists a connected, metrizable `T₀` space that is not uniquely homogeneous and whose homeomorphism group
+  is not a topological group in the compact-open topology. Witness: the geometric cone in `ℝ × ℝ` over
+  the embedded copy `B = {i + 1 | i : ℕ} ∪ {i + 1 + 1 / (k + 2) | i, k : ℕ}` of `ℕ × OnePoint ℕ`, i.e.
+  `Sp = {(0, 0)} ∪ {(t * x, t) | t ∈ (0, 1], x ∈ B}`. As a subspace of `ℝ × ℝ` it is metrizable and `T₀`;
+  it is star-shaped from `(0, 0)`, hence path-connected and connected. Lifting the `shift n` homeomorphisms
+  of `ℕ × OnePoint ℕ` radially yields autohomeomorphisms `shift n` of `Sp` fixing `(0, 0)`. Since `shift
+  0 ≠ id` also fixes `(0, 0)`, `Sp` is not uniquely homogeneous. Finally `shift n → id` in the compact-open
+  topology, while `(shift n)⁻¹` maps the point `(1 + 1 / (n + 2), 1)` of the compact set `{(x, 1) | x
+  ∈ B ∩ [1, 2]}` to `(n + 5 / 2, 1)`, outside the open neighborhood `{(u, t) | t > 1 / 2 ∧ u < 2 * t}`,
+  so inversion is discontinuous. Adaptation of `TopologyByExample.SpaceProperties.NatProdOpcHomeo`. Not
+  checked by a human. Not claimed as new.'

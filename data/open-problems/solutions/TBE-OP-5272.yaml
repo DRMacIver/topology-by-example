@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5272
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5272.proved
+notes: We prove the row using `ClosedPointWedge (ClosedPointWedge LongRay PseudoArcConstruction.Space)
+  ContinuumCube`. All three summands are normal, connected, and countably compact; `LongRay` is not Lindelöf,
+  `PseudoArcConstruction.Space` is neither locally connected nor path connected, and `ContinuumCube` is
+  not sequentially compact. Not checked by a human. Not claimed as new.

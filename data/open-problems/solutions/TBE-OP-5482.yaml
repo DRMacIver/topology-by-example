@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5482
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5482.proved
+notes: We prove `FrontierMined.PolishSpacesRowMUA3x131PathConnectedAndNotLocallyConnectedAndNowhereLocalH6E32C1`
+  using `(ℕ → ℝ) × CombSpace`. Both factors are path-connected Polish spaces; `ℕ → ℝ` is nowhere locally
+  compact, while `CombSpace` is not locally connected. Not checked by a human. Not claimed as new.

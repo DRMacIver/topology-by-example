@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5416
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5416.proved
+notes: We prove `PolishSpacesRowMUA3x064TotallyPathDisconnectedAndFixedPointPropertyAndNotHA0F084` (in
+  `FrontierMined`). The witness is `ClosedPointWedge PA PA`, the one-point union of two copies of the
+  pseudo-arc. It is compact metrizable (hence Polish), connected, totally path-disconnected, has the fixed-point
+  property (wedge of two spaces with the fixed-point property), is not biconnected (it contains two disjoint
+  nondegenerate continua), and is not homogeneous (hence not bihomogeneous), because the wedge point is
+  a cut point whereas no other point disconnects the space. Not checked by a human. Not claimed as new.

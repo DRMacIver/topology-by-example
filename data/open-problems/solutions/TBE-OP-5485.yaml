@@ -1,9 +1,13 @@
 problem_id: TBE-OP-5485
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.PolishReuse.op5485
-notes: Take the circle times the countable power of the real line. The circle obstructs contractibility and the second factor forces large dimension.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5485.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove `FrontierMined.PolishSpacesRowMUA4x134ConnectedAndNotContractibleAndNowhereLocallyCompacH26C540`
+  using `Circle × (ℕ → ℝ)`. Both factors are connected Polish spaces; `Circle` is non-contractible, while
+  `ℕ → ℝ` is nowhere locally compact and not weakly infinite-dimensional (hence not countable-dimensional).
+  Not checked by a human. Not claimed as new.

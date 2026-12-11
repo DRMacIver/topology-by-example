@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5227
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5227.proved
+notes: 'We prove the row using `T2NotUrysohnSeqCompact.Pt`. It is sequentially compact (hence countably
+  compact), Hausdorff, and not Urysohn (hence not totally separated). We show it is totally disconnected:
+  every base point `(α, q)` admits clopen neighbourhoods of the form `[0, α] × U` separating it from any
+  other point, while the two poles are separated by their disjoint open parity neighbourhoods. Not checked
+  by a human. Not claimed as new.'

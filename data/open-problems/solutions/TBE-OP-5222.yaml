@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5222
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5222.proved
+notes: We prove the row using `Sweep30E1.KPlane`, the two-dimensional K-topology on `ℝ × ℝ`. It is Urysohn
+  (`T₂.₅`), locally connected, second countable (with countable basis consisting of Euclidean basic open
+  sets and their differences with `K`), and not regular at `(0, 0)`. Not checked by a human. Not claimed
+  as new.

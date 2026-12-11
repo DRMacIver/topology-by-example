@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5276
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5276.proved
+notes: We prove the row using `ClosedPointWedge (ClosedPointWedge LongRay PseudoArcConstruction.Space)
+  (OpenExtension ContinuumCube)`. All three summands are normal and connected; `LongRay` is neither Lindelöf
+  nor separable, `PseudoArcConstruction.Space` is not path connected, and `OpenExtension ContinuumCube`
+  is not regular, not completely normal, and not first countable. Not checked by a human. Not claimed
+  as new.

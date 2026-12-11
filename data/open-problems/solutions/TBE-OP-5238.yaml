@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5238
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5238.proved
+notes: We prove the row using `WedgeAt AlexandroffSquare (ClosedTopologistsSineCurve × ℝ)`. Both factors
+  are T1, normal, connected, and weakly locally compact. The Alexandroff square is neither first countable
+  nor locally connected, while `ClosedTopologistsSineCurve × ℝ` is neither path connected nor countably
+  compact. Not checked by a human. Not claimed as new.

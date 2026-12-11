@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5263
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5263.proved
+notes: We prove the row using `ClosedPointWedge CompactUncountableStar TopologistsSineCurveChain.Space`.
+  Both summands are Hausdorff, completely normal, connected, and weakly locally compact; `CompactUncountableStar`
+  is not first countable, while `TopologistsSineCurveChain.Space` is neither compact nor locally connected.
+  Not checked by a human. Not claimed as new.

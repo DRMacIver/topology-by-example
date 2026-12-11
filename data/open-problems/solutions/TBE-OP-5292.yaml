@@ -1,9 +1,11 @@
 problem_id: TBE-OP-5292
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OtherReuse.op5292
-notes: Apply the modified Helly space results, including the local path connectedness proof in Sweep29CHelly.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5292.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: Proves `FrontierMined.OtherPropertiesRowMUA5x170CompletelyRegularAndLocallyConnectedAndNotFirstH473236`
+  using `HellyModDoubleArrow.Space`. Not checked by a human. Not claimed as new.

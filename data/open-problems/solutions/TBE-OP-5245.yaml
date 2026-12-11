@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5245
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5245.proved
+notes: We prove the row using `OnePoint OpenLongRay ⊕ (Butterfly × Prop)`. Both summands are T0, normal,
+  locally connected, and σ-compact. The first summand is neither separable nor locally path connected,
+  while the second is neither T1 nor weakly locally compact; the disjoint sum of two nonempty spaces is
+  not connected. Not checked by a human. Not claimed as new.

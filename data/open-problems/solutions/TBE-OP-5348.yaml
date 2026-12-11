@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5348
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5348.proved
+notes: Proves `FrontierMined.OtherPropertiesRowMUA9x236NotT0AndNormalAndPathConnectedAndLocallyConnectH325D8E`
+  using `PointBlowUp` of `PointedTail (ClosedPointWedge (OpenExtension (CofiniteTopology ℕ)) ContinuumCube)
+  x₀ LeftRay`. Not checked by a human. Not claimed as new.

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-5234
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5234.proved
+notes: 'We prove the row using `SigmaProdI ⊕ CofiniteTopology ℝ`, where `SigmaProdI` is the `Σ`-product
+  `{f : OmegaOne → [0, 1] // {α | f α ≠ 0}.Countable}` inside `[0, 1]^{ω₁}`. Every basic cylinder box
+  in `SigmaProdI` is convex (hence path connected), every sequence has countable combined support and
+  thus a convergent subsequence, and no compact subset has nonempty interior (its closure in `[0, 1]^{ω₁}`
+  would contain a function of uncountable support). Taking the disjoint sum with the sequentially compact,
+  locally connected, `T₁` non-`T₂` space `CofiniteTopology ℝ` yields all properties of the row. Not checked
+  by a human. Not claimed as new.'

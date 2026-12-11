@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5753
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5753.disproved
+notes: '`IsolatedLevels.proj SolomonVariant.reservoir` is a continuous surjection from `SolomonVariant.Space`
+  onto `SolomonScattered`. If `SolomonVariant.Space` were countably compact, then `SolomonScattered` would
+  be countably compact and hence countably metacompact, contradicting `SolomonScattered.not_countablyMetacompactSpace`.
+  This is. Not checked by a human. Not claimed as new.'

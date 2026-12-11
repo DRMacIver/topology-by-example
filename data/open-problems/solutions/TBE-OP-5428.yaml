@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5428
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5428.proved
+notes: We prove `PolishSpacesRowMUA4x076PathConnectedAndNotBiconnectedAndNotContractibleAndRigid` (in
+  `FrontierMined`). The witness is `RigidTorus`, the rigid dendrite-attachment space over the two-torus
+  `S¹ × S¹`. It is compact metrizable (hence Polish), rigid, path connected, not contractible (the torus
+  is a retract of `RigidTorus` and `S¹` is not contractible), and not biconnected (it contains the nondegenerate
+  continuum `S¹ × S¹` without a dispersion point). Not checked by a human. Not claimed as new.

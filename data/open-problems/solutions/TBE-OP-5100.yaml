@@ -1,9 +1,19 @@
 problem_id: TBE-OP-5100
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OrbitReuse.op5100
-notes: Apply the strong two-point homogeneity of the long line from TBE-OP-5650.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5100.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: 'We prove `HomeomorphismGroupsRowMUA4x087CompactOpenHomeoGroupAndStrongly2HomogeneouHAB93C1`: there
+  exists a non-compact `T₀` space that admits no topological group structure, is strongly 2-homogeneous,
+  and has a compact-open topological homeomorphism group. Witness: the long line `LongLine`. It is non-compact,
+  first-countable, Hausdorff, and not perfectly normal (hence not metrizable), so by Birkhoff-Kakutani
+  it admits no topological group structure. It is locally compact, locally connected (open intervals form
+  a connected open basis), and Hausdorff, so `Homeo(LongLine)` is a topological group in the compact-open
+  topology by Arens''s theorem. For strong 2-homogeneity, an order-reversing involution handles orientation
+  reversal, and any order-preserving pair `x₁ < x₂`, `y₁ < y₂` embeds inside a compact interval `[c, d]
+  ≃ₜ [0, 1]` where a 3-piece piecewise-linear homeomorphism fixing `c` and `d` extends by the identity
+  outside `[c, d]`. Standard construction. Not checked by a human. Not claimed as new.'

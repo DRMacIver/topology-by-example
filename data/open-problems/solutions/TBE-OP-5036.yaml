@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5036
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5036.proved
+notes: We prove `HomeomorphismGroupsRowMUA3x023CountableHomeomorphismGroupAndT1AndNotMetrizable`. The
+  witness is the one-point cofinite extension `CofiniteExt.Sp` of `RigidDendrite`, which is rigid (hence
+  has a countable homeomorphism group), `T₁`, and not `T₂` (hence not metrizable). Not checked by a human.
+  Not claimed as new.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5246
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5246.proved
+notes: We prove the row using `TopologistsSineCurveChain.Space × Prop`. The chain of topologist's sine
+  curves is metrizable (hence T₁ and normal), connected, nontrivial, not path connected, separable, Lindelöf
+  and noncompact (hence not countably compact), and locally compact; multiplying by `Prop` destroys complete
+  normality while preserving these properties. Not checked by a human. Not claimed as new.

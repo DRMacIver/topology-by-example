@@ -1,9 +1,13 @@
 problem_id: TBE-OP-5101
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OrbitReuse.op5101
-notes: Use the real direct sum with its failure of the compact-open condition.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5101.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove `HomeomorphismGroupsRowMUA3x088NotCompactOpenHomeoGroupAndT2AndNotMetrizable`. The witness
+  is `RealsContinuumPower ⊕ ℚ`. It is Hausdorff, fails to be metrizable because its left summand is not
+  first-countable, and fails `CompactOpenHomeoGroup` by reflection to its right summand `ℚ`. Not checked
+  by a human. Not claimed as new.

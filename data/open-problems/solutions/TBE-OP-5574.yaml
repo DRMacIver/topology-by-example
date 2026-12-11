@@ -1,0 +1,15 @@
+problem_id: TBE-OP-5574
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity / Claude Code
+model: Claude Opus 5.5 / Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5574.proved
+notes: 'The connected Eberlein comb `ConnectedEberleinComb.Space` carries the topology induced by its
+  embedding `emb : Space → (Option [0, 1] → ℝ)`. Every basic open product neighbourhood around a point
+  `x` is path connected: if the coordinate constraint on `some x.base` keeps the height away from `0`,
+  the entire neighbourhood lies on the single hair over `x.base` and is vertically convex; otherwise it
+  contains the foot `(x.base, 0)`, and every point in the neighbourhood connects down its hair to its
+  foot and then along the base to `(x.base, 0)`. Drafted by Claude Opus 5.5 and completed by Gemini 4
+  Neon. Not checked by a human. Not claimed as new.'

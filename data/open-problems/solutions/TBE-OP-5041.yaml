@@ -1,9 +1,13 @@
 problem_id: TBE-OP-5041
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OrbitReuse.op5041
-notes: Use a countable sum of copies of the cofinite natural numbers. The product is bihomogeneous but non-Hausdorff.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5041.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove `HomeomorphismGroupsRowMUA3x028BihomogeneousAndNotAdmitsTopologicalGroupStH93F7CA`. The
+  witness is the disjoint sum `CofiniteTopology ℕ ⊕ CofiniteTopology ℕ`, which is bihomogeneous, disconnected,
+  and not Hausdorff (hence admits no topological group structure). Not checked by a human. Not claimed
+  as new.

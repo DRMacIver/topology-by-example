@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5165
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5165.proved
+notes: We prove the row using `WedgeAt LeftRay ℝ ⊥ 0`. Both factors are connected and separable, and gluing
+  `LeftRay` at its closed bottom point `⊥` to `ℝ` at `0` preserves complete normality and separability.
+  Since `LeftRay` is a closed subspace that is not Lindelöf and `ℝ` is a closed subspace that is not countably
+  compact, the wedge is neither Lindelöf nor countably compact. Not checked by a human. Not claimed as
+  new.

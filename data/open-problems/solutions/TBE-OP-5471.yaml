@@ -1,9 +1,14 @@
 problem_id: TBE-OP-5471
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.DispersionSweep.op5471
-notes: Use the collapse from Lucas Wiman’s TBE-OP-4922 solution, retaining the embedding of the Rubin–Schori–Walsh space to exclude countable dimension.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5471.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: 'We prove `FrontierMined.PolishSpacesRowMUA2x120HasDispersionPointAndNotFiniteDimensional` following
+  `TopologyByExample.Spaces.HighDimDispersionPolishSpace`: collapsing `T × RSWSpace` to a point inside
+  `ClopenTransversalSeed.Space × RSWSpace` (where `T` is a compact clopen transversal) yields a Polish
+  space with a dispersion point containing a closed copy of `RSWSpace`, hence not finite-dimensional.
+  Not checked by a human. Not claimed as new.'

@@ -1,9 +1,14 @@
 problem_id: TBE-OP-5507
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.PolishReuse.op5507
-notes: Use the rigid compact comb attachment with the dimension and dispersion bounds from Sweep29CComb.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5507.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove `FrontierMined.PolishSpacesRowMUA3x156NotLocallyConnectedAndRigidAndCountableDimensional`
+  using `RigidCompactCombAttachment.Space`, which is a rigid attachment on `CombSpace × I`. It is already
+  proved rigid, Polish, and not locally connected; since `CombSpace × I` embeds in `ℝ³` it is countable-dimensional,
+  and attaching a countable family of 1-dimensional dendrites preserves countable-dimensionality. Not
+  checked by a human. Not claimed as new.

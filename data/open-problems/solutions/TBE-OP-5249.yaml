@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5249
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5249.proved
+notes: We prove the row using `AttachOpenPoint LongLexicographicRay ⊥`. The long lexicographic ray is
+  completely normal, connected, countably compact, noncompact, and totally path disconnected. Attaching
+  an open point specialising to `⊥` destroys complete regularity while preserving all the other properties.
+  Not checked by a human. Not claimed as new.

@@ -1,9 +1,14 @@
 problem_id: TBE-OP-5337
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.TailSweep.op5337
-notes: Use the right-order ordinal tail over the Bernstein connected set. Every sequence converges to a sufficiently high tail point.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5337.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove the row using `RightOrderOmegaOneTail BernsteinPlane.carrier`. The `ω₁` right-order tail
+  extension is always ultraconnected (hence normal and path connected), sequentially compact, weakly locally
+  compact, and non-compact, and preserves and reflects local connectedness, local path connectedness,
+  and separability; the Bernstein connected set is separable, locally connected, and not locally path
+  connected. Not checked by a human. Not claimed as new.

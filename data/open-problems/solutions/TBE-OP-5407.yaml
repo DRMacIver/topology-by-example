@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5407
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5407.proved
+notes: We prove `PolishSpacesRowMUA4x055NotConnectedAndTotallyPathDisconnectedAndNotPunctiH0513E4` (in
+  `FrontierMined`). The witness is `SineInsertionConstruction.Space ⊕ Bool`, the disjoint sum of the arcless
+  hereditarily decomposable continuum with a two-point discrete space. It is compact metrizable (hence
+  Polish), disconnected (hence lacking the fixed-point property), totally path-disconnected, not punctiform
+  (the left summand is a nondegenerate continuum), and has a countable dispersion set. Not checked by
+  a human. Not claimed as new.

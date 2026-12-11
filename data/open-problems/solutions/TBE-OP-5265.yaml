@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5265
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5265.proved
+notes: Proves `FrontierMined.OtherPropertiesRowMUA5x143RegularAndNotNormalAndLocallyConnectedAndSeparaHF53372`
+  using `ContinuumCubePunctured` (the continuum cube `[0, 1]^{[0, 1]}` with the zero function removed).
+  Not checked by a human. Not claimed as new.

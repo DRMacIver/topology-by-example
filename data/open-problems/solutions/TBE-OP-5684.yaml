@@ -1,9 +1,12 @@
 problem_id: TBE-OP-5684
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.TailSweep.op5684
-notes: The base of the ordinal tail extension is open and dense, so separability is equivalent to separability of the base.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5684.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: '`OmegaOneTailComb` is `RightOrderOmegaOneTail CombSpace`. Since `CombSpace` is nonempty and second
+  countable (as a subspace of `ℝ × ℝ`), it is separable, and hence `OmegaOneTailComb` is separable via
+  `rightOrderOmegaOneTail_separableSpace`. This is. Not checked by a human. Not claimed as new.'

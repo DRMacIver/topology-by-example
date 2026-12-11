@@ -1,9 +1,13 @@
 problem_id: TBE-OP-5253
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OtherReuse.op5253
-notes: Use the scattered ordinal interval with the earlier ScatteredIntervalProperties results.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5253.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove the row using `LongLexicographicRay × Prop`. The long lexicographic ray is normal, connected,
+  not path connected, ω-bounded noncompact (hence not separable), and sequentially compact; multiplying
+  by the Sierpiński space `Prop` destroys regularity while preserving these properties. Not checked by
+  a human. Not claimed as new.

@@ -1,9 +1,13 @@
 problem_id: TBE-OP-5495
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.DispersionSweep.op5495
-notes: Use the collapse from Lucas Wiman’s TBE-OP-4922 solution, retaining the embedding of the Rubin–Schori–Walsh space to exclude countable dimension.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5495.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove `FrontierMined.PolishSpacesRowMUA4x144NotTotallySeparatedAndPunctiformAndHasCountableDisHE69F99`
+  using `CompleteErdosInfinity ⊕ RSWSpace`. Both summands are punctiform Polish spaces with countable
+  dispersion sets; `CompleteErdosInfinity` is nontrivial connected (hence not totally separated), and
+  `RSWSpace` is not countable-dimensional. Not checked by a human. Not claimed as new.

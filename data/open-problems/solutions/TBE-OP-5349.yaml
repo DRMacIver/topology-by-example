@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5349
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5349.proved
+notes: We prove the row using `ClosedPointWedge (ClosedPointWedge ℝ ModifiedTelophase) LexicographicSquare`.
+  All three summands are `T₁`, connected, first countable, and σ-compact; `ℝ` is not countably compact,
+  `ModifiedTelophase` is not Hausdorff, not locally connected, and not path connected, and `LexicographicSquare`
+  fails CCC (hence is not separable). Not checked by a human. Not claimed as new.

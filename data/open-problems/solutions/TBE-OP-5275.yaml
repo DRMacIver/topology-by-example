@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5275
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5275.proved
+notes: We prove the row using `ClosedPointWedge RadialMetric SplitIntervalPseudoArc.Space`. Both summands
+  are `T₀`, first countable, perfectly normal, and connected; `RadialMetric` has a closed discrete subset
+  of cardinality at least continuum (hence is not Lindelöf, and being metrizable is not separable), while
+  `SplitIntervalPseudoArc.Space` is neither metrizable nor path connected. Not checked by a human. Not
+  claimed as new.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5146
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5146.proved
+notes: 'The statement asks for a countable $T_0$ $C$-space that is neither a $B$-space nor coherent. The
+  answer is yes: take the product of `Topology.WithUpper ℚ` and `NonCoherentAlexandrovSpace`. Both factors
+  are countable $T_0$ $C$-spaces, so their product is a countable $T_0$ $C$-space; the first factor is
+  not a $B$-space and the second factor is not coherent, and both properties reflect to factors. A short
+  argument from the library''s product transfers. Not checked by a human. Not claimed as new.'

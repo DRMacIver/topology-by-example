@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5055
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5055.proved
+notes: We prove `HomeomorphismGroupsRowMUA3x042NotCompactOpenHomeoGroupAndNotHomeomorphismHB3F264`. The
+  witness is `P ⊕ P`, where `P := CompactT1NonCompactOpenHomeoSpace.Point`. It is compact and `T₁`, its
+  homeomorphism group is not compact-open topological (by reflection to the left summand), and swapping
+  the two summands is a fixed-point-free autohomeomorphism. Not checked by a human. Not claimed as new.

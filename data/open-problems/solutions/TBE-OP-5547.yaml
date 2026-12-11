@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5547
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5547.disproved
+notes: '`BridgeProfiles.OrdinalSeed` is `BiconnectedBridgeTree OmegaOne`, which is not countably compact
+  (TBE-OP-5546) and therefore not sequentially compact. This is. Not checked by a human. Not claimed as
+  new.'

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5461
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5461.proved
+notes: We prove `FrontierMined.PolishSpacesRowMUA4x110LocallyConnectedAndCompactAndNotFiniteDimensionalAH18F385`
+  using `Sweep30F2Witnesses.BouquetOfCubes`, the shrinking bouquet of finite-dimensional cubes `[0, 1]^(n
+  + 1)` inside the Hilbert cube. It is compact Polish, locally connected, countable-dimensional (a countable
+  union of finite-dimensional cubes), and not finite-dimensional (containing closed copies of `[0, 1]^(n
+  + 1)` for every `n`). Not checked by a human. Not claimed as new.

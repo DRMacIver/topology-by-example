@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5504
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5504.proved
+notes: We prove `FrontierMined.PolishSpacesRowMUA4x153ConnectedAndNotSigmaCompactAndNotNowhereLocallyComHF374A1`
+  using `ClosedPointWedge unitInterval CompleteErdosInfinity`. Both summands are connected countable-dimensional
+  Polish spaces; `I` is nontrivial and locally compact (preventing nowhere local compactness), while `CompleteErdosInfinity`
+  is not `σ`-compact. Not checked by a human. Not claimed as new.

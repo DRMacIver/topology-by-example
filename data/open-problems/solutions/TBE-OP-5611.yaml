@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5611
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5611.disproved
+notes: The complement in `ℝ` of the subset giving fourteen closure–complement sets contains the point
+  `3` as an isolated point (the open intervals `(2, 3)` and `(3, 4)` are removed), while every point above
+  `8` lies in a whole interval of the complement and so is not isolated. A homeomorphism carries isolated
+  points to isolated points, so no homeomorphism maps `3` to `10`. Not checked by a human. Not claimed
+  as new.

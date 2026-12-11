@@ -1,9 +1,14 @@
 problem_id: TBE-OP-5333
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.BouquetTail.op5333
-notes: Adjoin a right-order ordinal tail to the countable bouquet of circles, preserving failure of first countability on the open base.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5333.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove the row using `RightOrderOmegaOneTail CountableBouquet`. The `ω₁` right-order tail extension
+  is always countably compact and not Lindelöf, and preserves and reflects `T₀`, complete normality, first
+  countability, local path connectedness, and separability; the countable bouquet of circles is perfectly
+  normal (hence completely normal and `T₀`), separable, locally arc connected (hence locally path connected),
+  and not first countable. Not checked by a human. Not claimed as new.

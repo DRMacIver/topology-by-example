@@ -1,9 +1,13 @@
 problem_id: TBE-OP-5258
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OtherReuse.op5258
-notes: Use the right-order tail of the Bernstein connected set with the separability and compactness lemmas of TailSweep.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5258.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove the row using `RightOrderOmegaOneTail BernsteinPlane.carrier`. The `ω₁` right-order tail
+  extension is always path connected and not Lindelöf, and preserves and reflects complete normality,
+  separability, and local path connectedness; the Bernstein connected set is metrizable (hence completely
+  normal), separable, and not locally path connected. Not checked by a human. Not claimed as new.

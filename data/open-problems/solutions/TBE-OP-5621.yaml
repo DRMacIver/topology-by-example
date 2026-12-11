@@ -1,0 +1,15 @@
+problem_id: TBE-OP-5621
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5621.disproved
+notes: 'Fix an ordinary point `x₀ = ⟨p₀⟩` in `HewittBernsteinTPD.Space`. Infinitely many distinct corkscrew
+  copies have their `.pos` end attached to `p₀` and index distinct from `p₀.index`. Given any countable
+  neighbourhood base `B n` of `x₀`, we can pick an ordinary point `z n ∈ B n` inside the `n`-th attached
+  copy (using `DoubleJones.tendsto_pos`). Since the `z n` have pairwise distinct indices different from
+  `p₀.index`, the set `{z n | n : ℕ}` is closed by `HewittBernsteinTPD.isClosed_of_injOn_index`, so its
+  complement is an open neighbourhood of `x₀` containing no `B n`. This is. Not checked by a human. Not
+  claimed as new.'

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5192
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5192.proved
+notes: We prove the row using `AlexandroffSquare × TopologistsSineCurveChain.Space`. Both factors are
+  connected and weakly locally compact; `AlexandroffSquare` is compact, not locally connected, and fails
+  the countable chain condition (hence is not separable); `TopologistsSineCurveChain.Space` is Lindelöf
+  (being second countable), not compact, and not path connected. Not checked by a human. Not claimed as
+  new.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5593
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5593.proved
+notes: 'We prove `FrontierMined.PartialMatchDoubleArrowHasBihomogeneous`: any two points of the double
+  arrow space can be interchanged by a self-homeomorphism. The double arrow is strongly 2-homogeneous
+  (any ordered pair of distinct points can be carried to any other by a self-homeomorphism; see `Sweep30HDoubleArrow.stronglyTwoHomogeneousSpace`).
+  Applying this to the pairs `(x, y)` and `(y, x)` interchanges two distinct points `x` and `y`; for `x
+  = y` the identity does. Not checked by a human. Not claimed as new.'

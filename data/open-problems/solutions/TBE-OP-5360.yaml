@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5360
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5360.proved
+notes: We prove `PolishSpacesRowMUA3x005NotPunctiformAndHasCountableDispersionSetAndNowherHA347E9` (in
+  `FrontierMined`). The witness is `OpenProblemFrontierSpaces.CompleteQBranchingTree`, the complete `ℚ`-branching
+  metric tree. It is Polish, nowhere locally compact, not punctiform (it contains the root edge `[0, 1]`),
+  and has a countable dispersion set (removing all rational points along all finite edges leaves a zero-dimensional
+  space). Not checked by a human. Not claimed as new.

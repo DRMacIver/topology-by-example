@@ -1,0 +1,17 @@
+problem_id: TBE-OP-5456
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5456.proved
+notes: 'We prove `FrontierMined.PolishSpacesRowMUA3x105LocallyConnectedAndHasCountableDispersionSetAndNotHD1C4D4`
+  using `BranchingTree.Space` (from `Spaces/CompleteQBranchingTree`). It is already proved Polish and
+  non-`σ`-compact. We prove: 1. It has a countable dispersion set `D = {point w r | w : Word, r ∈ (ℚ +
+  √2) ∩ [0, 1]}`: since all branch attachments occur at rational positions, no point of `Space` can branch
+  at an irrational edge position `q + √2`, so `D` separates any two distinct points. 2. It is locally
+  connected: for any skeleton point `p₀` and `ρ > 0`, every skeleton point in `Metric.ball p₀ ρ` is joined
+  to `p₀` by finitely many edge segments inside `Metric.ball p₀ ρ`; since `skeleton` is dense, `Metric.ball
+  p₀ ρ` is connected, giving a basis of connected open neighborhoods at every point of `Space`. Not checked
+  by a human. Not claimed as new.'

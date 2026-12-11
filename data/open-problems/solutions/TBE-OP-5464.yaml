@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5464
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5464.proved
+notes: We prove `FrontierMined.PolishSpacesRowMUA4x113LocallyConnectedAndNotContractibleAndFixedPointProH52C819`
+  using `ClosedPointWedge RealProjectivePlane RealProjectivePlane`. `ℝP²` is compact, locally connected,
+  Polish, non-contractible, and has the fixed-point property and no cut points, so the wedge of two copies
+  is locally connected, non-contractible, has the fixed-point property, and is not homogeneous (the wedge
+  point is a cut point while other points are not). Not checked by a human. Not claimed as new.

@@ -1,9 +1,14 @@
 problem_id: TBE-OP-5161
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OtherReuse.op5161
-notes: Use the right-order tail of the Bernstein connected set with the separability and compactness lemmas of TailSweep.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5161.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove the row using `RightOrderOmegaOneTail BernsteinPlane.carrier`. The Bernstein plane `BernsteinPlane.carrier`
+  is a nonempty separable metrizable (hence completely normal) connected space that is totally path disconnected
+  and nontrivial, hence not locally path connected. Attaching a right-order `ω₁` tail preserves complete
+  normality, connectedness, separability, and failure of local path connectedness, while destroying the
+  Lindelöf property. Not checked by a human. Not claimed as new.

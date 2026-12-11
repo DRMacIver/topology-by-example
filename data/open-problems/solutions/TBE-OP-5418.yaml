@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5418
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5418.proved
+notes: We prove `PolishSpacesRowMUA3x066TotallyPathDisconnectedAndNotFiniteDimensionalAndWH7F8D1A` (in
+  `FrontierMined`). The witness is `SigmaPA`, the countable disjoint union of the finite powers `PA^(n
+  + 1)` (`n ∈ ℕ`). It is Polish, totally path-disconnected, weakly infinite-dimensional (it is countable-dimensional),
+  and not finite-dimensional (the `n`-th summand does not have covering dimension `≤ n`). Not checked
+  by a human. Not claimed as new.

@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5649
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5649.disproved
+notes: '`KnasterOmegaOneBouquet` is `KnasterDowkerBouquet OmegaOne`. Since `OmegaOne` is nonempty and
+  $T_1$, `KnasterKuratowskiFan` embeds as a closed subspace, so `KnasterOmegaOneBouquet` is not countably
+  compact and hence not sequentially compact. This is. Not checked by a human. Not claimed as new.'

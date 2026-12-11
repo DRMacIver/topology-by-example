@@ -1,9 +1,14 @@
 problem_id: TBE-OP-5130
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.OtherReuse.op5130
-notes: Use the Scott topology of the right-order rational interval and its failure to have a compact open basis.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5130.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: 'The statement asks for a countable first-countable $T_0$ space carrying the Scott topology of
+  its specialisation order that does not have a basis of compact open sets. The answer is yes: the rationals
+  with the upper topology `Topology.WithUpper ℚ` are countable, $T_0$, first countable, and carry the
+  Scott topology of `≤`, while no nonempty open set is compact because every open set is covered by its
+  strictly smaller open rays with no finite subcover. Not checked by a human. Not claimed as new.'

@@ -1,9 +1,13 @@
 problem_id: TBE-OP-5501
 resolution: proved
 date: '2026-12-11'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.SumSweep.op5501
-notes: Complete Erdős space plus Baire space. Homogeneity would transport a clopen neighbourhood basis to every point.
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5501.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove `FrontierMined.PolishSpacesRowMUA3x150TotallySeparatedAndNowhereLocallyCompactAndNotBihoH31F8DB`
+  using `(ℕ → ℕ) ⊕ CompleteErdos`. Both summands are totally separated nowhere locally compact Polish
+  spaces; since `ℕ → ℕ` is zero-dimensional and `CompleteErdos` is not, their disjoint union is not homogeneous
+  (hence not bihomogeneous). Not checked by a human. Not claimed as new.

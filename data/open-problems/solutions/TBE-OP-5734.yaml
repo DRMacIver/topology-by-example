@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5734
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5734.proved
+notes: 'The space `TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.Space` is a subspace of the
+  product `(ℕ → ℕ) × RigidDendrite`. Since `RigidDendrite` is Polish and has covering dimension at most
+  `1`, it is countable-dimensional, so it is a countable union of zero-dimensional subspaces `Z n`. The
+  product of Baire space `ℕ → ℕ` with each `Z n` is zero-dimensional, and hence each preimage `{x : Space
+  | x.val.2 ∈ Z n}` is zero-dimensional. Thus `Space` is countable-dimensional; being Polish (hence second-countable
+  and completely normal), it is weakly infinite-dimensional. Not checked by a human. Not claimed as new.'

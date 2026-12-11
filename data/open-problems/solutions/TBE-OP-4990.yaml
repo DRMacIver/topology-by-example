@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4990
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4990.proved
+notes: 'The statement asks for a compact connected CW-complex with infinite fundamental group that is
+  neither aspherical nor homogeneous. The answer is yes: attach an arc by one endpoint to the compact
+  connected Lie group $S^1 \times S^3$. The result is a compact connected CW-complex homotopy equivalent
+  to $S^1 \times S^3$, so its fundamental group is $\mathbb{Z}$ and its third homotopy group is nontrivial;
+  and it is not homogeneous, because removing the attaching point disconnects it while removing the free
+  end of the arc does not (removing a point from $S^1 \times S^3$ leaves a connected set). A short argument
+  from the library''s facts about attached arcs. Not checked by a human. Not claimed as new.'
