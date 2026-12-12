@@ -3,28 +3,28 @@
   "generated": "2026-12-12",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 6035,
-  "total_modules": 36,
+  "total_problems": 6115,
+  "total_modules": 37,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 93,
       "A": 863,
-      "B": 3834,
+      "B": 3914,
       "C": 1245
     },
     "by_logical_type": {
       "Type C (Consistency)": 576,
-      "Type A (ZFC)": 5329,
+      "Type A (ZFC)": 5409,
       "Type B (Conditional)": 130
     },
     "by_provenance": {
       "literature": 4772,
       "literature-and-frontier": 81,
-      "frontier-mined": 1182
+      "frontier-mined": 1262
     },
     "by_wave": {
-      "Core": 1894,
+      "Core": 1974,
       "Wave 4 (Recent Progress/EGT/HSTT)": 626,
       "Wave 1 (OPIT I & II)": 1148,
       "Wave 3 (Monographs)": 1012,
@@ -61,7 +61,7 @@
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
-        "count": 731
+        "count": 811
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
@@ -252,6 +252,11 @@
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.HomeomorphismProfiles",
         "count": 69
+      },
+      "DomainProfiles": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+        "count": 80
       }
     }
   },
@@ -170538,6 +170543,2166 @@
       "status_notes": "Difficulty estimate: Hard. Swaps of overlapping clopen pieces can obstruct commutativity. Taking separate homogeneous summands would make all the orbits open, contrary to the specification. The separable T₁ obstruction for countable dense homogeneity and torsion forces a nonseparable example, so the countable dense condition would be vacuous. A singleton orbit would give the fixed points. The conjunction isolates the indicated profile in the homeomorphism group study. Checked recorded implications, solution statements, named examples and unary and binary constructions. Literature search: limited to the study’s frontier chapter and a search for results on periodic actions and degrees of homogeneity. No claim of novelty.",
       "rank": 6038,
       "id": "TBE-OP-6085"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000000100010001000",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 34,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, non-Scott, non-d-space, noncompact, countable, not first-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not $T_D$, is core-compact, is not compact, is not locally compact, is coherent, is countable, is not first countable, is not a Baire space, is not a $d$-space, does not have the Scott topology, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000000100010001000",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6039,
+      "id": "TBE-OP-6086"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000000100010001001",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 55,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, non-Scott, non-d-space, noncompact, countable, not first-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not $T_D$, is core-compact, is not compact, is not locally compact, is coherent, is countable, is not first countable, is a Baire space, is not a $d$-space, does not have the Scott topology, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000000100010001001",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. In a countable Baire space some singleton must have closure with nonempty interior. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6040,
+      "id": "TBE-OP-6087"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000000100010001110",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 76,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, non-Scott, non-d-space, noncompact, countable, second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not $T_D$, is core-compact, is not compact, is not locally compact, is coherent, is countable, is second countable, is not a Baire space, is not a $d$-space, does not have the Scott topology, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000000100010001110",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6041,
+      "id": "TBE-OP-6088"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000000100010001111",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 97,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, non-Scott, non-d-space, noncompact, countable, second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not $T_D$, is core-compact, is not compact, is not locally compact, is coherent, is countable, is second countable, is a Baire space, is not a $d$-space, does not have the Scott topology, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000000100010001111",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. In a countable Baire space some singleton must have closure with nonempty interior. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6042,
+      "id": "TBE-OP-6089"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000000110010001000",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 118,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, non-Scott, non-d-space, compact, countable, not first-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not $T_D$, is core-compact, is compact, is not locally compact, is coherent, is countable, is not first countable, is not a Baire space, is not a $d$-space, does not have the Scott topology, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000000110010001000",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6043,
+      "id": "TBE-OP-6090"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000000110010001001",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 139,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, non-Scott, non-d-space, compact, countable, not first-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not $T_D$, is core-compact, is compact, is not locally compact, is coherent, is countable, is not first countable, is a Baire space, is not a $d$-space, does not have the Scott topology, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000000110010001001",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. In a countable Baire space some singleton must have closure with nonempty interior. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6044,
+      "id": "TBE-OP-6091"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000000110010001110",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 160,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, non-Scott, non-d-space, compact, countable, second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not $T_D$, is core-compact, is compact, is not locally compact, is coherent, is countable, is second countable, is not a Baire space, is not a $d$-space, does not have the Scott topology, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000000110010001110",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6045,
+      "id": "TBE-OP-6092"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000000110010001111",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 181,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, non-Scott, non-d-space, compact, countable, second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not $T_D$, is core-compact, is compact, is not locally compact, is coherent, is countable, is second countable, is a Baire space, is not a $d$-space, does not have the Scott topology, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000000110010001111",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. In a countable Baire space some singleton must have closure with nonempty interior. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6046,
+      "id": "TBE-OP-6093"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000100100010000000",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 202,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, Scott, non-d-space, noncompact, uncountable, not first-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not a $d$-space, has the Scott topology, is core-compact, is not compact, is not locally compact, is coherent, is not first countable, is not a Baire space, is not $T_D$, is not countable, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000100100010000000",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. A missing directed supremum is needed for a Scott space to fail the d-space condition. Chains with their upper topology have compact principal upper sets, which give compact neighbourhoods wherever a strictly smaller point is available in the open set. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6047,
+      "id": "TBE-OP-6094"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000100100010000001",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 223,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, Scott, non-d-space, noncompact, uncountable, not first-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not a $d$-space, has the Scott topology, is core-compact, is not compact, is not locally compact, is coherent, is not first countable, is a Baire space, is not $T_D$, is not countable, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000100100010000001",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. A missing directed supremum is needed for a Scott space to fail the d-space condition. Chains with their upper topology have compact principal upper sets, which give compact neighbourhoods wherever a strictly smaller point is available in the open set. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6048,
+      "id": "TBE-OP-6095"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000100100010000100",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 244,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, Scott, non-d-space, noncompact, uncountable, first but not second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not a $d$-space, has the Scott topology, is core-compact, is not compact, is not locally compact, is coherent, is first countable, is not second countable, is not a Baire space, is not $T_D$, and is not countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000100100010000100",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. A missing directed supremum is needed for a Scott space to fail the d-space condition. Chains with their upper topology have compact principal upper sets, which give compact neighbourhoods wherever a strictly smaller point is available in the open set. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6049,
+      "id": "TBE-OP-6096"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000100100010000101",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 265,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, Scott, non-d-space, noncompact, uncountable, first but not second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not a $d$-space, has the Scott topology, is core-compact, is not compact, is not locally compact, is coherent, is first countable, is not second countable, is a Baire space, is not $T_D$, and is not countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000100100010000101",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. A missing directed supremum is needed for a Scott space to fail the d-space condition. Chains with their upper topology have compact principal upper sets, which give compact neighbourhoods wherever a strictly smaller point is available in the open set. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6050,
+      "id": "TBE-OP-6097"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000100100010000110",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 286,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, Scott, non-d-space, noncompact, uncountable, second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not a $d$-space, has the Scott topology, is core-compact, is not compact, is not locally compact, is coherent, is second countable, is not a Baire space, is not $T_D$, is not countable, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000100100010000110",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. A missing directed supremum is needed for a Scott space to fail the d-space condition. Chains with their upper topology have compact principal upper sets, which give compact neighbourhoods wherever a strictly smaller point is available in the open set. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6051,
+      "id": "TBE-OP-6098"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000100100010000111",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 307,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, Scott, non-d-space, noncompact, uncountable, second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not a $d$-space, has the Scott topology, is core-compact, is not compact, is not locally compact, is coherent, is second countable, is a Baire space, is not $T_D$, is not countable, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000100100010000111",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. A missing directed supremum is needed for a Scott space to fail the d-space condition. Chains with their upper topology have compact principal upper sets, which give compact neighbourhoods wherever a strictly smaller point is available in the open set. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6052,
+      "id": "TBE-OP-6099"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000100110010000000",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 328,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, Scott, non-d-space, compact, uncountable, not first-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not a $d$-space, has the Scott topology, is core-compact, is compact, is not locally compact, is coherent, is not first countable, is not a Baire space, is not $T_D$, is not countable, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000100110010000000",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. A missing directed supremum is needed for a Scott space to fail the d-space condition. Chains with their upper topology have compact principal upper sets, which give compact neighbourhoods wherever a strictly smaller point is available in the open set. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6053,
+      "id": "TBE-OP-6100"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000100110010000001",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 348,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, Scott, non-d-space, compact, uncountable, not first-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not a $d$-space, has the Scott topology, is core-compact, is compact, is not locally compact, is coherent, is not first countable, is a Baire space, is not $T_D$, is not countable, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000100110010000001",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. A missing directed supremum is needed for a Scott space to fail the d-space condition. Chains with their upper topology have compact principal upper sets, which give compact neighbourhoods wherever a strictly smaller point is available in the open set. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6054,
+      "id": "TBE-OP-6101"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000100110010000100",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 369,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, Scott, non-d-space, compact, uncountable, first but not second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not a $d$-space, has the Scott topology, is core-compact, is compact, is not locally compact, is coherent, is first countable, is not second countable, is not a Baire space, is not $T_D$, and is not countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000100110010000100",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. A missing directed supremum is needed for a Scott space to fail the d-space condition. Chains with their upper topology have compact principal upper sets, which give compact neighbourhoods wherever a strictly smaller point is available in the open set. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6055,
+      "id": "TBE-OP-6102"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000100110010000101",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 390,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, Scott, non-d-space, compact, uncountable, first but not second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not a $d$-space, has the Scott topology, is core-compact, is compact, is not locally compact, is coherent, is first countable, is not second countable, is a Baire space, is not $T_D$, and is not countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000100110010000101",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. A missing directed supremum is needed for a Scott space to fail the d-space condition. Chains with their upper topology have compact principal upper sets, which give compact neighbourhoods wherever a strictly smaller point is available in the open set. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6056,
+      "id": "TBE-OP-6103"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000100110010000110",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 411,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, Scott, non-d-space, compact, uncountable, second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not a $d$-space, has the Scott topology, is core-compact, is compact, is not locally compact, is coherent, is second countable, is not a Baire space, is not $T_D$, is not countable, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000100110010000110",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. A missing directed supremum is needed for a Scott space to fail the d-space condition. Chains with their upper topology have compact principal upper sets, which give compact neighbourhoods wherever a strictly smaller point is available in the open set. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6057,
+      "id": "TBE-OP-6104"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00000000100110010000111",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 431,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, Scott, non-d-space, compact, uncountable, second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not a $d$-space, has the Scott topology, is core-compact, is compact, is not locally compact, is coherent, is second countable, is a Baire space, is not $T_D$, is not countable, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00000000100110010000111",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. A missing directed supremum is needed for a Scott space to fail the d-space condition. Chains with their upper topology have compact principal upper sets, which give compact neighbourhoods wherever a strictly smaller point is available in the open set. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6058,
+      "id": "TBE-OP-6105"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000000100010000000",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 452,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, non-Scott, d-space, noncompact, uncountable, not first-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not $T_D$, is a $d$-space, does not have the Scott topology, is core-compact, is not compact, is not locally compact, is coherent, is not first countable, is not a Baire space, is not countable, is not second countable, and is not well-filtered?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000000100010000000",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. Countable coherent core-compact d-spaces are locally compact. The first-countable case also admits a compact-neighbourhood argument, leaving examples with uncountable character to consider. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6059,
+      "id": "TBE-OP-6106"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000000100010000001",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 474,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, non-Scott, d-space, noncompact, uncountable, not first-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not $T_D$, is a $d$-space, does not have the Scott topology, is core-compact, is not compact, is not locally compact, is coherent, is not first countable, is a Baire space, is not countable, is not second countable, and is not well-filtered?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000000100010000001",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. Countable coherent core-compact d-spaces are locally compact. The first-countable case also admits a compact-neighbourhood argument, leaving examples with uncountable character to consider. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6060,
+      "id": "TBE-OP-6107"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000000110010000000",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 496,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, non-Scott, d-space, compact, uncountable, not first-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not $T_D$, is a $d$-space, does not have the Scott topology, is core-compact, is compact, is not locally compact, is coherent, is not first countable, is not a Baire space, is not countable, is not second countable, and is not well-filtered?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000000110010000000",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. Countable coherent core-compact d-spaces are locally compact. The first-countable case also admits a compact-neighbourhood argument, leaving examples with uncountable character to consider. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6061,
+      "id": "TBE-OP-6108"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000000110010000001",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 518,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, non-Scott, d-space, compact, uncountable, not first-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is not $T_D$, is a $d$-space, does not have the Scott topology, is core-compact, is compact, is not locally compact, is coherent, is not first countable, is a Baire space, is not countable, is not second countable, and is not well-filtered?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000000110010000001",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. Countable coherent core-compact d-spaces are locally compact. The first-countable case also admits a compact-neighbourhood argument, leaving examples with uncountable character to consider. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6062,
+      "id": "TBE-OP-6109"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100000010000100",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 540,
+      "wave": "Core",
+      "title": "First-countable coherent Scott dcpos failing well-filteredness and core compactness, noncompact, uncountable, first but not second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, is not well-filtered, has the Scott topology, is not core-compact, is not compact, is coherent, is first countable, is not second countable, is not a Baire space, is not $T_D$, and is not countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100000010000100",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. The dominating scale construction gives first-countable Scott dcpos failing well-filteredness. Its compact saturated sets can have noncompact intersection, which obstructs coherence. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6063,
+      "id": "TBE-OP-6110"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100000010000101",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 561,
+      "wave": "Core",
+      "title": "First-countable coherent Scott dcpos failing well-filteredness and core compactness, noncompact, uncountable, first but not second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, is not well-filtered, has the Scott topology, is not core-compact, is not compact, is coherent, is first countable, is not second countable, is a Baire space, is not $T_D$, and is not countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100000010000101",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. The dominating scale construction gives first-countable Scott dcpos failing well-filteredness. Its compact saturated sets can have noncompact intersection, which obstructs coherence. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6064,
+      "id": "TBE-OP-6111"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100000010000110",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 582,
+      "wave": "Core",
+      "title": "First-countable coherent Scott dcpos failing well-filteredness and core compactness, noncompact, uncountable, second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, is not well-filtered, has the Scott topology, is not core-compact, is not compact, is coherent, is second countable, is not a Baire space, is not $T_D$, is not countable, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100000010000110",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. The dominating scale construction gives first-countable Scott dcpos failing well-filteredness. Its compact saturated sets can have noncompact intersection, which obstructs coherence. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6065,
+      "id": "TBE-OP-6112"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100000010000111",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 603,
+      "wave": "Core",
+      "title": "First-countable coherent Scott dcpos failing well-filteredness and core compactness, noncompact, uncountable, second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, is not well-filtered, has the Scott topology, is not core-compact, is not compact, is coherent, is second countable, is a Baire space, is not $T_D$, is not countable, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100000010000111",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. The dominating scale construction gives first-countable Scott dcpos failing well-filteredness. Its compact saturated sets can have noncompact intersection, which obstructs coherence. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6066,
+      "id": "TBE-OP-6113"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100010010000100",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 624,
+      "wave": "Core",
+      "title": "First-countable coherent Scott dcpos failing well-filteredness and core compactness, compact, uncountable, first but not second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, is not well-filtered, has the Scott topology, is not core-compact, is compact, is coherent, is first countable, is not second countable, is not a Baire space, is not $T_D$, and is not countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100010010000100",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. The dominating scale construction gives first-countable Scott dcpos failing well-filteredness. Its compact saturated sets can have noncompact intersection, which obstructs coherence. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6067,
+      "id": "TBE-OP-6114"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100010010000101",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 645,
+      "wave": "Core",
+      "title": "First-countable coherent Scott dcpos failing well-filteredness and core compactness, compact, uncountable, first but not second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, is not well-filtered, has the Scott topology, is not core-compact, is compact, is coherent, is first countable, is not second countable, is a Baire space, is not $T_D$, and is not countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100010010000101",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. The dominating scale construction gives first-countable Scott dcpos failing well-filteredness. Its compact saturated sets can have noncompact intersection, which obstructs coherence. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6068,
+      "id": "TBE-OP-6115"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100010010000110",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 666,
+      "wave": "Core",
+      "title": "First-countable coherent Scott dcpos failing well-filteredness and core compactness, compact, uncountable, second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, is not well-filtered, has the Scott topology, is not core-compact, is compact, is coherent, is second countable, is not a Baire space, is not $T_D$, is not countable, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100010010000110",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. The dominating scale construction gives first-countable Scott dcpos failing well-filteredness. Its compact saturated sets can have noncompact intersection, which obstructs coherence. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6069,
+      "id": "TBE-OP-6116"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100010010000111",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 686,
+      "wave": "Core",
+      "title": "First-countable coherent Scott dcpos failing well-filteredness and core compactness, compact, uncountable, second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, is not well-filtered, has the Scott topology, is not core-compact, is compact, is coherent, is second countable, is a Baire space, is not $T_D$, is not countable, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100010010000111",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. The dominating scale construction gives first-countable Scott dcpos failing well-filteredness. Its compact saturated sets can have noncompact intersection, which obstructs coherence. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6070,
+      "id": "TBE-OP-6117"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100100010000000",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 707,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, Scott, d-space, noncompact, uncountable, not first-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, has the Scott topology, is core-compact, is not compact, is not locally compact, is coherent, is not first countable, is not a Baire space, is not $T_D$, is not countable, is not second countable, and is not well-filtered?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100100010000000",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. Countable coherent core-compact d-spaces are locally compact. The first-countable case also admits a compact-neighbourhood argument, leaving examples with uncountable character to consider. In a Scott space one must additionally check inaccessibility by directed suprema for every proposed basic open set. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6071,
+      "id": "TBE-OP-6118"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100100010000001",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 729,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, Scott, d-space, noncompact, uncountable, not first-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, has the Scott topology, is core-compact, is not compact, is not locally compact, is coherent, is not first countable, is a Baire space, is not $T_D$, is not countable, is not second countable, and is not well-filtered?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100100010000001",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. Countable coherent core-compact d-spaces are locally compact. The first-countable case also admits a compact-neighbourhood argument, leaving examples with uncountable character to consider. In a Scott space one must additionally check inaccessibility by directed suprema for every proposed basic open set. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6072,
+      "id": "TBE-OP-6119"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100101000000100",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 751,
+      "wave": "Core",
+      "title": "Locally compact first-countable nonsober Scott dcpos, incoherent, noncompact, uncountable, first but not second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, has the Scott topology, is not compact, is locally compact, is not coherent, is first countable, is not a Baire space, is not $T_D$, is not countable, is not second countable, is not well-filtered, and is not sober?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100101000000100",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. The second-countable sobriety theorem for Scott dcpos forces a larger base. This refines TBE-OP-5124 and He’s Problem 4.6 (arXiv:2612.04077). Proposition 4.5 there shows why the locally compact nonsober example fails first countability. A counterexample must also exhibit two compact saturated sets whose intersection fails compactness. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6073,
+      "id": "TBE-OP-6120"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100101000000101",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 773,
+      "wave": "Core",
+      "title": "Locally compact first-countable nonsober Scott dcpos, incoherent, noncompact, uncountable, first but not second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, is not well-filtered, has the Scott topology, is not compact, is locally compact, is not coherent, is first countable, is a Baire space, is not $T_D$, is not countable, is not second countable, and is not sober?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100101000000101",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. The second-countable sobriety theorem for Scott dcpos forces a larger base. This refines TBE-OP-5124 and He’s Problem 4.6 (arXiv:2612.04077). Proposition 4.5 there shows why the locally compact nonsober example fails first countability. A counterexample must also exhibit two compact saturated sets whose intersection fails compactness. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6074,
+      "id": "TBE-OP-6121"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100101010000100",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 795,
+      "wave": "Core",
+      "title": "Locally compact first-countable nonsober Scott dcpos, coherent, noncompact, uncountable, first but not second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, has the Scott topology, is not compact, is locally compact, is coherent, is first countable, is not a Baire space, is not $T_D$, is not countable, is not second countable, is not well-filtered, and is not sober?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100101010000100",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. The second-countable sobriety theorem for Scott dcpos forces a larger base. This refines TBE-OP-5124 and He’s Problem 4.6 (arXiv:2612.04077). Proposition 4.5 there shows why the locally compact nonsober example fails first countability. Coherence would also require all intersections of two compact saturated sets to stay compact. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6075,
+      "id": "TBE-OP-6122"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100101010000101",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 817,
+      "wave": "Core",
+      "title": "Locally compact first-countable nonsober Scott dcpos, coherent, noncompact, uncountable, first but not second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, is not well-filtered, has the Scott topology, is not compact, is locally compact, is coherent, is first countable, is a Baire space, is not $T_D$, is not countable, is not second countable, and is not sober?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100101010000101",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. The second-countable sobriety theorem for Scott dcpos forces a larger base. This refines TBE-OP-5124 and He’s Problem 4.6 (arXiv:2612.04077). Proposition 4.5 there shows why the locally compact nonsober example fails first countability. Coherence would also require all intersections of two compact saturated sets to stay compact. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6076,
+      "id": "TBE-OP-6123"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100110010000000",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 839,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, Scott, d-space, compact, uncountable, not first-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, has the Scott topology, is core-compact, is compact, is not locally compact, is coherent, is not first countable, is not a Baire space, is not $T_D$, is not countable, is not second countable, and is not well-filtered?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100110010000000",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. Countable coherent core-compact d-spaces are locally compact. The first-countable case also admits a compact-neighbourhood argument, leaving examples with uncountable character to consider. In a Scott space one must additionally check inaccessibility by directed suprema for every proposed basic open set. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6077,
+      "id": "TBE-OP-6124"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100110010000001",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 861,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, non-Tᴅ, Scott, d-space, compact, uncountable, not first-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, has the Scott topology, is core-compact, is compact, is not locally compact, is coherent, is not first countable, is a Baire space, is not $T_D$, is not countable, is not second countable, and is not well-filtered?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100110010000001",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. Countable coherent core-compact d-spaces are locally compact. The first-countable case also admits a compact-neighbourhood argument, leaving examples with uncountable character to consider. In a Scott space one must additionally check inaccessibility by directed suprema for every proposed basic open set. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6078,
+      "id": "TBE-OP-6125"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100111000000100",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 883,
+      "wave": "Core",
+      "title": "Locally compact first-countable nonsober Scott dcpos, incoherent, compact, uncountable, first but not second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, has the Scott topology, is compact, is locally compact, is not coherent, is first countable, is not a Baire space, is not $T_D$, is not countable, is not second countable, is not well-filtered, and is not sober?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100111000000100",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. The second-countable sobriety theorem for Scott dcpos forces a larger base. This refines TBE-OP-5124 and He’s Problem 4.6 (arXiv:2612.04077). Proposition 4.5 there shows why the locally compact nonsober example fails first countability. A counterexample must also exhibit two compact saturated sets whose intersection fails compactness. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6079,
+      "id": "TBE-OP-6126"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100111000000101",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 905,
+      "wave": "Core",
+      "title": "Locally compact first-countable nonsober Scott dcpos, incoherent, compact, uncountable, first but not second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, is not well-filtered, has the Scott topology, is compact, is locally compact, is not coherent, is first countable, is a Baire space, is not $T_D$, is not countable, is not second countable, and is not sober?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100111000000101",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. The second-countable sobriety theorem for Scott dcpos forces a larger base. This refines TBE-OP-5124 and He’s Problem 4.6 (arXiv:2612.04077). Proposition 4.5 there shows why the locally compact nonsober example fails first countability. A counterexample must also exhibit two compact saturated sets whose intersection fails compactness. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6080,
+      "id": "TBE-OP-6127"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100111010000100",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 927,
+      "wave": "Core",
+      "title": "Locally compact first-countable nonsober Scott dcpos, coherent, compact, uncountable, first but not second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, has the Scott topology, is compact, is locally compact, is coherent, is first countable, is not a Baire space, is not $T_D$, is not countable, is not second countable, is not well-filtered, and is not sober?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100111010000100",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. The second-countable sobriety theorem for Scott dcpos forces a larger base. This refines TBE-OP-5124 and He’s Problem 4.6 (arXiv:2612.04077). Proposition 4.5 there shows why the locally compact nonsober example fails first countability. Coherence would also require all intersections of two compact saturated sets to stay compact. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6081,
+      "id": "TBE-OP-6128"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile00001000100111010000101",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 949,
+      "wave": "Core",
+      "title": "Locally compact first-countable nonsober Scott dcpos, coherent, compact, uncountable, first but not second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is a $d$-space, is not well-filtered, has the Scott topology, is compact, is locally compact, is coherent, is first countable, is a Baire space, is not $T_D$, is not countable, is not second countable, and is not sober?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 00001000100111010000101",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. The second-countable sobriety theorem for Scott dcpos forces a larger base. This refines TBE-OP-5124 and He’s Problem 4.6 (arXiv:2612.04077). Proposition 4.5 there shows why the locally compact nonsober example fails first countability. Coherence would also require all intersections of two compact saturated sets to stay compact. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6082,
+      "id": "TBE-OP-6129"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000100010000000",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 971,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, noncompact, uncountable, not first-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is core-compact, is not compact, is not locally compact, is coherent, is not countable, is not first countable, is not a Baire space, does not have the Scott topology, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000100010000000",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6083,
+      "id": "TBE-OP-6130"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000100010000001",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 992,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, noncompact, uncountable, not first-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is core-compact, is not compact, is not locally compact, is coherent, is not countable, is not first countable, is a Baire space, does not have the Scott topology, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000100010000001",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6084,
+      "id": "TBE-OP-6131"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000100010000100",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1013,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, noncompact, uncountable, first but not second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is core-compact, is not compact, is not locally compact, is coherent, is first countable, is not second countable, is not a Baire space, does not have the Scott topology, and is not countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000100010000100",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6085,
+      "id": "TBE-OP-6132"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000100010000101",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1034,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, noncompact, uncountable, first but not second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is core-compact, is not compact, is not locally compact, is coherent, is first countable, is not second countable, is a Baire space, does not have the Scott topology, and is not countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000100010000101",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6086,
+      "id": "TBE-OP-6133"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000100010000110",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1055,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, noncompact, uncountable, second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is core-compact, is not compact, is not locally compact, is coherent, is not countable, is second countable, is not a Baire space, does not have the Scott topology, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000100010000110",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6087,
+      "id": "TBE-OP-6134"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000100010000111",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1076,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, noncompact, uncountable, second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is core-compact, is not compact, is not locally compact, is coherent, is not countable, is second countable, is a Baire space, does not have the Scott topology, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000100010000111",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6088,
+      "id": "TBE-OP-6135"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000100010001000",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1097,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, noncompact, countable, not first-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is core-compact, is not compact, is not locally compact, is coherent, is countable, is not first countable, is not a Baire space, is not a $d$-space, does not have the Scott topology, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000100010001000",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6089,
+      "id": "TBE-OP-6136"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000100010001001",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1118,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, noncompact, countable, not first-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is core-compact, is not compact, is not locally compact, is coherent, is countable, is not first countable, is a Baire space, is not a $d$-space, does not have the Scott topology, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000100010001001",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. In a countable Baire space some singleton must have closure with nonempty interior. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6090,
+      "id": "TBE-OP-6137"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000100010001110",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1139,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, noncompact, countable, second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is core-compact, is not compact, is not locally compact, is coherent, is countable, is second countable, is not a Baire space, is not a $d$-space, does not have the Scott topology, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000100010001110",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6091,
+      "id": "TBE-OP-6138"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000100010001111",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1160,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, noncompact, countable, second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is core-compact, is not compact, is not locally compact, is coherent, is countable, is second countable, is a Baire space, is not a $d$-space, does not have the Scott topology, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000100010001111",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. In a countable Baire space some singleton must have closure with nonempty interior. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6092,
+      "id": "TBE-OP-6139"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000101010001000",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1181,
+      "wave": "Core",
+      "title": "Coherent locally compact Tᴅ spaces without a compact-open basis, noncompact, countable, not first-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is not compact, is locally compact, does not have a basis of compact open sets, is coherent, is countable, is not first countable, is not a Baire space, does not have the Scott topology, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000101010001000",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The upper topology of the rational interval has compact neighbourhoods but points inside the interval are not locally closed. Replacing it by an Alexandrov topology would give a compact-open basis. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6093,
+      "id": "TBE-OP-6140"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000101010001001",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1202,
+      "wave": "Core",
+      "title": "Coherent locally compact Tᴅ spaces without a compact-open basis, noncompact, countable, not first-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is not compact, is locally compact, does not have a basis of compact open sets, is coherent, is countable, is not first countable, is a Baire space, does not have the Scott topology, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000101010001001",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The upper topology of the rational interval has compact neighbourhoods but points inside the interval are not locally closed. Replacing it by an Alexandrov topology would give a compact-open basis. In a countable Baire space some singleton must have closure with nonempty interior. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6094,
+      "id": "TBE-OP-6141"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000101010001110",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1223,
+      "wave": "Core",
+      "title": "Coherent locally compact Tᴅ spaces without a compact-open basis, noncompact, countable, second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is not compact, is locally compact, does not have a basis of compact open sets, is coherent, is countable, is second countable, is not a Baire space, does not have the Scott topology, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000101010001110",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The upper topology of the rational interval has compact neighbourhoods but points inside the interval are not locally closed. Replacing it by an Alexandrov topology would give a compact-open basis. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6095,
+      "id": "TBE-OP-6142"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000101010001111",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1244,
+      "wave": "Core",
+      "title": "Coherent locally compact Tᴅ spaces without a compact-open basis, noncompact, countable, second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is not compact, is locally compact, does not have a basis of compact open sets, is coherent, is countable, is second countable, is a Baire space, does not have the Scott topology, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000101010001111",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The upper topology of the rational interval has compact neighbourhoods but points inside the interval are not locally closed. Replacing it by an Alexandrov topology would give a compact-open basis. In a countable Baire space some singleton must have closure with nonempty interior. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6096,
+      "id": "TBE-OP-6143"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000110010000000",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1265,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, compact, uncountable, not first-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is core-compact, is compact, is not locally compact, is coherent, is not countable, is not first countable, is not a Baire space, does not have the Scott topology, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000110010000000",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6097,
+      "id": "TBE-OP-6144"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000110010000001",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1286,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, compact, uncountable, not first-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is core-compact, is compact, is not locally compact, is coherent, is not countable, is not first countable, is a Baire space, does not have the Scott topology, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000110010000001",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6098,
+      "id": "TBE-OP-6145"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000110010000100",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1307,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, compact, uncountable, first but not second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is core-compact, is compact, is not locally compact, is coherent, is first countable, is not second countable, is not a Baire space, does not have the Scott topology, and is not countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000110010000100",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6099,
+      "id": "TBE-OP-6146"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000110010000101",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1328,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, compact, uncountable, first but not second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is core-compact, is compact, is not locally compact, is coherent, is first countable, is not second countable, is a Baire space, does not have the Scott topology, and is not countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000110010000101",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6100,
+      "id": "TBE-OP-6147"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000110010000110",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1349,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, compact, uncountable, second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is core-compact, is compact, is not locally compact, is coherent, is not countable, is second countable, is not a Baire space, does not have the Scott topology, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000110010000110",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6101,
+      "id": "TBE-OP-6148"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000110010000111",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1369,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, compact, uncountable, second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is core-compact, is compact, is not locally compact, is coherent, is not countable, is second countable, is a Baire space, does not have the Scott topology, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000110010000111",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6102,
+      "id": "TBE-OP-6149"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000110010001000",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1390,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, compact, countable, not first-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is core-compact, is compact, is not locally compact, is coherent, is countable, is not first countable, is not a Baire space, is not a $d$-space, does not have the Scott topology, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000110010001000",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6103,
+      "id": "TBE-OP-6150"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000110010001001",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1411,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, compact, countable, not first-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is core-compact, is compact, is not locally compact, is coherent, is countable, is not first countable, is a Baire space, is not a $d$-space, does not have the Scott topology, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000110010001001",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. In a countable Baire space some singleton must have closure with nonempty interior. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6104,
+      "id": "TBE-OP-6151"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000110010001110",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1432,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, compact, countable, second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is core-compact, is compact, is not locally compact, is coherent, is countable, is second countable, is not a Baire space, is not a $d$-space, does not have the Scott topology, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000110010001110",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6105,
+      "id": "TBE-OP-6152"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000110010001111",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1452,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, non-d-space, compact, countable, second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is core-compact, is compact, is not locally compact, is coherent, is countable, is second countable, is a Baire space, is not a $d$-space, does not have the Scott topology, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000110010001111",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The coded cylinder construction separates core compactness from local compactness, but two compact saturated sets can intersect in a noncompact set. Passing to a disjoint sum preserves that obstruction. In a countable Baire space some singleton must have closure with nonempty interior. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6106,
+      "id": "TBE-OP-6153"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000111010001000",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1473,
+      "wave": "Core",
+      "title": "Coherent locally compact Tᴅ spaces without a compact-open basis, compact, countable, not first-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is compact, is locally compact, does not have a basis of compact open sets, is coherent, is countable, is not first countable, is not a Baire space, does not have the Scott topology, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000111010001000",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The upper topology of the rational interval has compact neighbourhoods but points inside the interval are not locally closed. Replacing it by an Alexandrov topology would give a compact-open basis. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6107,
+      "id": "TBE-OP-6154"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000111010001001",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1494,
+      "wave": "Core",
+      "title": "Coherent locally compact Tᴅ spaces without a compact-open basis, compact, countable, not first-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is compact, is locally compact, does not have a basis of compact open sets, is coherent, is countable, is not first countable, is a Baire space, does not have the Scott topology, and is not second countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000111010001001",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The upper topology of the rational interval has compact neighbourhoods but points inside the interval are not locally closed. Replacing it by an Alexandrov topology would give a compact-open basis. In a countable Baire space some singleton must have closure with nonempty interior. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6108,
+      "id": "TBE-OP-6155"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000111010001110",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1515,
+      "wave": "Core",
+      "title": "Coherent locally compact Tᴅ spaces without a compact-open basis, compact, countable, second-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is compact, is locally compact, does not have a basis of compact open sets, is coherent, is countable, is second countable, is not a Baire space, does not have the Scott topology, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000111010001110",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The upper topology of the rational interval has compact neighbourhoods but points inside the interval are not locally closed. Replacing it by an Alexandrov topology would give a compact-open basis. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6109,
+      "id": "TBE-OP-6156"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10000000000111010001111",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1536,
+      "wave": "Core",
+      "title": "Coherent locally compact Tᴅ spaces without a compact-open basis, compact, countable, second-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not a $d$-space, is compact, is locally compact, does not have a basis of compact open sets, is coherent, is countable, is second countable, is a Baire space, does not have the Scott topology, and is first countable?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10000000000111010001111",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Hard. The upper topology of the rational interval has compact neighbourhoods but points inside the interval are not locally closed. Replacing it by an Alexandrov topology would give a compact-open basis. In a countable Baire space some singleton must have closure with nonempty interior. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6110,
+      "id": "TBE-OP-6157"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10001000000100010000000",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1557,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, d-space, noncompact, uncountable, not first-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not T₁, is a $d$-space, is core-compact, is not compact, is not locally compact, is coherent, is not first countable, is not a Baire space, does not have the Scott topology, is not countable, is not second countable, and is not well-filtered?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10001000000100010000000",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. Countable coherent core-compact d-spaces are locally compact. The first-countable case also admits a compact-neighbourhood argument, leaving examples with uncountable character to consider. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6111,
+      "id": "TBE-OP-6158"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10001000000100010000001",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1580,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, d-space, noncompact, uncountable, not first-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not T₁, is a $d$-space, is core-compact, is not compact, is not locally compact, is coherent, is not first countable, is a Baire space, does not have the Scott topology, is not countable, is not second countable, and is not well-filtered?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10001000000100010000001",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. Countable coherent core-compact d-spaces are locally compact. The first-countable case also admits a compact-neighbourhood argument, leaving examples with uncountable character to consider. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6112,
+      "id": "TBE-OP-6159"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10001000000110010000000",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1603,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, d-space, compact, uncountable, not first-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not T₁, is a $d$-space, is core-compact, is compact, is not locally compact, is coherent, is not first countable, is not a Baire space, does not have the Scott topology, is not countable, is not second countable, and is not well-filtered?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10001000000110010000000",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. Countable coherent core-compact d-spaces are locally compact. The first-countable case also admits a compact-neighbourhood argument, leaving examples with uncountable character to consider. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6113,
+      "id": "TBE-OP-6160"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile10001000000110010000001",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1626,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, Tᴅ, non-Scott, d-space, compact, uncountable, not first-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is $T_D$, is not T₁, is a $d$-space, is core-compact, is compact, is not locally compact, is coherent, is not first countable, is a Baire space, does not have the Scott topology, is not countable, is not second countable, and is not well-filtered?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 10001000000110010000001",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. Countable coherent core-compact d-spaces are locally compact. The first-countable case also admits a compact-neighbourhood argument, leaving examples with uncountable character to consider. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6114,
+      "id": "TBE-OP-6161"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile11001000000100010000000",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1649,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, T₁, non-Scott, d-space, noncompact, uncountable, not first-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is T₁, is core-compact, is not compact, is not locally compact, is coherent, is not first countable, is not a Baire space, is $T_D$, is a $d$-space, does not have the Scott topology, is not countable, is not second countable, and is not well-filtered?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 11001000000100010000000",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. Countable coherent core-compact d-spaces are locally compact. The first-countable case also admits a compact-neighbourhood argument, leaving examples with uncountable character to consider. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6115,
+      "id": "TBE-OP-6162"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile11001000000100010000001",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1672,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, T₁, non-Scott, d-space, noncompact, uncountable, not first-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is T₁, is core-compact, is not compact, is not locally compact, is coherent, is a Baire space, is $T_D$, is a $d$-space, does not have the Scott topology, is not countable, is not first countable, is not second countable, and is not well-filtered?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 11001000000100010000001",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. Countable coherent core-compact d-spaces are locally compact. The first-countable case also admits a compact-neighbourhood argument, leaving examples with uncountable character to consider. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6116,
+      "id": "TBE-OP-6163"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile11001000000110010000000",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1695,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, T₁, non-Scott, d-space, compact, uncountable, not first-countable, non-Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is T₁, is core-compact, is compact, is not locally compact, is coherent, is not first countable, is not a Baire space, is $T_D$, is a $d$-space, does not have the Scott topology, is not countable, is not second countable, and is not well-filtered?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 11001000000110010000000",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. Countable coherent core-compact d-spaces are locally compact. The first-countable case also admits a compact-neighbourhood argument, leaving examples with uncountable character to consider. A dense set of isolated points would force the Baire property. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6117,
+      "id": "TBE-OP-6164"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.DomainProfiles.DomainProfile11001000000110010000001",
+      "lean_module": "TopologyByExample.OpenProblems.DomainProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/DomainProfiles.lean",
+      "lean_line": 1718,
+      "wave": "Core",
+      "title": "Coherent core-compact spaces without local compactness, T₁, non-Scott, d-space, compact, uncountable, not first-countable, Baire",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Does there exist a $T_0$ space that is T₁, is core-compact, is compact, is not locally compact, is coherent, is a Baire space, is $T_D$, is a $d$-space, does not have the Scott topology, is not countable, is not first countable, is not second countable, and is not well-filtered?",
+      "standing_assumptions": [
+        "T₀ space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Non-Hausdorff Domain Theory, profile 11001000000110010000001",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Difficulty estimate: Very hard. Countable coherent core-compact d-spaces are locally compact. The first-countable case also admits a compact-neighbourhood argument, leaving examples with uncountable character to consider. Checked recorded implications, catalogue statements, named spaces, unary and binary constructions and finite sums. Literature search limited to the domain study and recent work on coherence, local compactness and Scott sobriety. No claim of novelty.",
+      "rank": 6118,
+      "id": "TBE-OP-6165"
     }
   ]
 }
