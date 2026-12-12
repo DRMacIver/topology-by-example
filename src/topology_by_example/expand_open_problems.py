@@ -529,7 +529,9 @@ class ExistingOpenProblemsIndex:
                 if m_sh:
                     self.existing_sharpness_keys.add(m_sh.group(1))
 
-        for short_name, body in _parse_frontier_lean_defs(frontier_lean_path):
+        definitions = _parse_frontier_lean_defs(frontier_lean_path)
+        definitions.extend(_parse_frontier_lean_defs(frontier_lean_path.with_name("CompactProfiles.lean")))
+        for short_name, body in definitions:
             self.existing_short_names.add(short_name)
             q = _extract_query_from_lean_body(content, body, prop_head_to_id)
             if q is not None:
