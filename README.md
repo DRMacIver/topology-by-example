@@ -7,7 +7,7 @@ Topology*, with every published result proved in [Lean 4](https://lean-lang.org)
 [Mathlib](https://github.com/leanprover-community/mathlib4).
 
 What began as a formalised counterexample catalogue has grown into a multi-volume mathematical
-library and research programme spanning **655 topological spaces**, **148 properties**, **2,175
+library and research programme spanning **673 topological spaces**, **148 properties**, **2,182
 theorems**, **10 Lean-backed LaTeX monographs**, a **171,000-line countable-transitive-model
 forcing and independence library** (15 models of ZFC, including Gödel's $L$, Laver, and
 Baumgartner's $\mathsf{PFA}$ model), a **cardinal-functions classification library**, a public
@@ -108,9 +108,10 @@ deployment to the site (`monographs/README.md`):
   - ***Homeomorphism Groups*** (`homeomorphism-groups`, v0.4.0): 23 properties of
     $\mathrm{Homeo}(X)$ for $T_0$ spaces (Arens's compact-open group theorems, Ford's strong
     local homogeneity, CDH orbit and stabiliser obstructions, 62 ZFC witnesses among 4,655 candidates).
-  - ***[Weak Separation and Compact Subsets](monographs/wip/weak-separation/)*** (v0.1.0)
+  - ***[Weak Separation and Compact Subsets](monographs/wip/weak-separation/)*** (v0.2.0)
     studies 15 properties of arbitrary spaces. All 420 signed pairs are decided.
-    Of 264 candidate profiles, 166 have ZFC constructions and 98 remain unresolved.
+    Of 249 candidate profiles, 218 have ZFC constructions. Diamond supplies all 31 others,
+    ten of which are excluded under PFA together with $\mathfrak t=\mathfrak c$.
   - ***Other Properties*** (`other-properties`, v0.1.1): 26-property consolidation of the six
     earlier foundational studies (3,073 ZFC + 51 conditional out of 5,233 candidates).
 
@@ -119,8 +120,8 @@ deployment to the site (`monographs/README.md`):
 `content/` holds our canonical definitions, space studies, theorems, axioms, operators, and
 monograph-backed classifications (schema in [`content/README.md`](content/README.md)):
 
-- **655 spaces** (616 individual spaces + 12 parameterised families covering 39 rows), **148
-  properties** (68 main, 80 supporting), **2,175 theorems**, **13 constructions/operators**,
+- **673 spaces** (634 individual spaces + 12 parameterised families covering 39 rows), **148
+  properties** (68 main, 80 supporting), **2,182 theorems**, **13 constructions/operators**,
   **21 set-theoretic axioms** (with 15 formally certified joint-consistency regimes), **10
   in-depth grid/monograph open questions**, and **86 pinned source differences** against Steen &
   Seebach and π-Base.

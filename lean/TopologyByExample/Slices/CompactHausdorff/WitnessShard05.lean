@@ -629,13 +629,13 @@ private theorem fact178 : ¬(PerfectlyNormalSpace (sp8)) :=
 private theorem fact179 : T2Space (sp8) :=
   propLogic47 _ _ _ fact33 Shared03.fact345 (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (TopologyByExample.ConcentricCircles)) (Y := (Circle × Circle)))
 private theorem fact180 : ¬(CompletelyNormalSpace (sp8)) :=
-  propLogic168 _ _ _ _ _ _ _ _ _ fact73 Shared03.fact344 Shared03.fact337 Shared03.fact321 («conditional_rule.product-first-countable-not-completely-normal» (X := (TopologyByExample.ConcentricCircles)) (Y := (Circle × Circle)))
+  propLogic169 _ _ _ _ _ _ _ _ _ fact73 Shared03.fact344 Shared03.fact337 Shared03.fact321 («conditional_rule.product-first-countable-not-completely-normal» (X := (TopologyByExample.ConcentricCircles)) (Y := (Circle × Circle)))
 private theorem fact181 : ¬(TopologyByExample.HereditarilyParacompactSpace (sp8)) :=
   propLogic8 _ _ _ fact179 fact180 (fun _ _ ↦ «conditional_rule.hereditarily-paracompact-t2-implies-completely-normal» (X := (sp8)))
 private theorem fact182 : ¬(TopologyByExample.HereditarilySeparableSpace (sp8)) :=
   have _h430 : Nonempty TopologyByExample.ConcentricCircles := condition37
   have _h431 : Nonempty (Circle × Circle) := condition162
-  propLogic164 _ _ _ fact77 («conditional_rule.product-hereditarily-separable-factors» (X := (TopologyByExample.ConcentricCircles)) (Y := (Circle × Circle)))
+  propLogic165 _ _ _ fact77 («conditional_rule.product-hereditarily-separable-factors» (X := (TopologyByExample.ConcentricCircles)) (Y := (Circle × Circle)))
 private theorem fact183 : ¬(TopologyByExample.ScatteredSpace (sp8)) :=
   have _h434 : Nonempty TopologyByExample.ConcentricCircles := condition37
   have _h435 : Nonempty (Circle × Circle) := condition162
@@ -650,11 +650,11 @@ private theorem fact185 : ¬(ExtremallyDisconnected (sp8)) :=
 private theorem fact186 : ¬(TopologyByExample.FSpace (sp8)) :=
   have _h445 : Nonempty TopologyByExample.ConcentricCircles := condition37
   have _h446 : Nonempty (Circle × Circle) := condition162
-  propLogic164 _ _ _ fact90 («conditional_rule.product-f-space-factors» (X := (TopologyByExample.ConcentricCircles)) (Y := (Circle × Circle)))
+  propLogic165 _ _ _ fact90 («conditional_rule.product-f-space-factors» (X := (TopologyByExample.ConcentricCircles)) (Y := (Circle × Circle)))
 private theorem fact187 : ¬(∃ o : LinearOrder (sp8), @OrderTopology (sp8) _ o.toPreorder) :=
   have _h449 : Nonempty TopologyByExample.ConcentricCircles := condition37
   have _h450 : Nonempty (Circle × Circle) := condition162
-  propLogic169 _ _ _ _ _ fact32 fact34 («conditional_rule.product-linearly-orderable-compact-factors» (X := (TopologyByExample.ConcentricCircles)) (Y := (Circle × Circle)))
+  propLogic170 _ _ _ _ _ fact32 fact34 («conditional_rule.product-linearly-orderable-compact-factors» (X := (TopologyByExample.ConcentricCircles)) (Y := (Circle × Circle)))
 private theorem fact188 : ¬(TopologyByExample.DyadicSpace (sp8)) :=
   have _h453 : Nonempty TopologyByExample.ConcentricCircles := condition37
   have _h454 : Nonempty (Circle × Circle) := condition162
@@ -867,35 +867,35 @@ private theorem fact288 : ¬(TopologicalSpace.SeparableSpace (sp1)) :=
 private theorem fact289 : ¬(Countable (sp1)) :=
   propLogic4 _ _ fact288 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (sp1)))
 private theorem fact290 : ¬(Cardinal.mk (sp1) ≤ Cardinal.continuum) :=
-  propLogic149 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact105 («conditional_rule.wedge-cardinality-at-most-c» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic150 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact105 («conditional_rule.wedge-cardinality-at-most-c» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact291 : ¬(TopologyByExample.WeightAtMostContinuum (sp1)) :=
   propLogic119 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact104 («conditional_rule.wedge-weight-at-most-c» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact292 : ¬(TopologicalSpace.MetrizableSpace (sp1)) :=
   propLogic119 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact133 («conditional_rule.wedge-metrizable» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact293 : ¬(∀ S : Set (Set (sp1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
-  propLogic149 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact114 («conditional_rule.wedge-countable-chain-condition» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic150 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact114 («conditional_rule.wedge-countable-chain-condition» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact294 : ¬(FirstCountableTopology (sp1)) :=
-  propLogic149 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact126 («conditional_rule.wedge-first-countable» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic150 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact126 («conditional_rule.wedge-first-countable» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact295 : FrechetUrysohnSpace (sp1) :=
-  propLogic153 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact110 Shared02.fact159 («conditional_rule.wedge-frechet-urysohn» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic154 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact110 Shared02.fact159 («conditional_rule.wedge-frechet-urysohn» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact296 : SequentialSpace (sp1) :=
-  propLogic150 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact115 Shared02.fact160 («conditional_rule.wedge-sequential» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic151 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact115 Shared02.fact160 («conditional_rule.wedge-sequential» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact297 : TopologyByExample.CountablyTightSpace (sp1) :=
-  propLogic153 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact116 Shared02.fact161 («conditional_rule.wedge-countable-tightness» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic154 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact116 Shared02.fact161 («conditional_rule.wedge-countable-tightness» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact298 : TopologyByExample.RadialSpace (sp1) :=
-  propLogic150 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact111 Shared02.fact181 («conditional_rule.wedge-radial» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic151 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact111 Shared02.fact181 («conditional_rule.wedge-radial» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact299 : SeqCompactSpace (sp1) :=
-  propLogic150 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact138 Shared02.fact183 («conditional_rule.wedge-sequentially-compact» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic151 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact138 Shared02.fact183 («conditional_rule.wedge-sequentially-compact» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact300 : TopologyByExample.HasNontrivialConvergentSequence (sp1) :=
-  propLogic170 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact129 («conditional_rule.wedge-has-nontrivial-convergent-sequence» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic171 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact129 («conditional_rule.wedge-has-nontrivial-convergent-sequence» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact301 : ¬(TopologyByExample.ContainsBetaNat (sp1)) :=
-  propLogic152 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact109 Shared02.fact150 («conditional_rule.wedge-contains-beta-nat» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic153 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact109 Shared02.fact150 («conditional_rule.wedge-contains-beta-nat» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact302 : ¬(PerfectlyNormalSpace (sp1)) :=
   propLogic119 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact135 («conditional_rule.wedge-perfectly-normal» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact303 : ¬(TopologyByExample.HereditarilyParacompactSpace (sp1)) :=
   propLogic106 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared02.fact176 («conditional_rule.wedge-hereditarily-paracompact» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact304 : ¬(CompletelyNormalSpace (sp1)) :=
-  propLogic171 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared02.fact147 («conditional_rule.wedge-completely-normal» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic172 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared02.fact147 («conditional_rule.wedge-completely-normal» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact305 : ¬(TopologyByExample.HereditarilySeparableSpace (sp1)) :=
   propLogic119 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact130 («conditional_rule.wedge-hereditarily-separable» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact306 : ¬(TopologyByExample.ScatteredSpace (sp1)) :=
@@ -903,13 +903,13 @@ private theorem fact306 : ¬(TopologyByExample.ScatteredSpace (sp1)) :=
 private theorem fact307 : ¬(ZeroDimensionalSpace (sp1)) :=
   propLogic119 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact136 («conditional_rule.wedge-zero-dimensional» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact308 : T2Space (sp1) :=
-  propLogic150 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact103 Shared02.fact166 («conditional_rule.wedge-t2» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic151 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact103 Shared02.fact166 («conditional_rule.wedge-t2» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact309 : ¬(TotallySeparatedSpace (sp1)) :=
   propLogic119 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact140 («conditional_rule.wedge-totally-separated» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact310 : ¬(ExtremallyDisconnected (sp1)) :=
   propLogic14 _ _ _ fact308 fact309 (fun _ _ ↦ «conditional_rule.extremally-disconnected-t2-implies-totally-separated» (X := (sp1)))
 private theorem fact311 : ¬(TopologyByExample.FSpace (sp1)) :=
-  propLogic172 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact124 («conditional_rule.wedge-f-space-reflection» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic173 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact124 («conditional_rule.wedge-f-space-reflection» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact312 : ¬(∃ o : LinearOrder (sp1), @OrderTopology (sp1) _ o.toPreorder) := by
@@ -925,13 +925,13 @@ private theorem fact312 : ¬(∃ o : LinearOrder (sp1), @OrderTopology (sp1) _ o
 private theorem fact313 : ¬(TopologyByExample.DyadicSpace (sp1)) :=
   propLogic3 _ _ fact293 (fun _ ↦ «conditional_rule.dyadic-implies-ccc» (X := (sp1)))
 private theorem fact314 : ¬(TopologyByExample.EberleinCompactSpace (sp1)) :=
-  propLogic171 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared02.fact165 («conditional_rule.wedge-eberlein-compact» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic172 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared02.fact165 («conditional_rule.wedge-eberlein-compact» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact315 : ¬(TopologyByExample.CorsonCompactSpace (sp1)) :=
-  propLogic171 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared02.fact154 («conditional_rule.wedge-corson-compact» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic172 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared02.fact154 («conditional_rule.wedge-corson-compact» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact316 : PreconnectedSpace (sp1) :=
-  propLogic153 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact108 Shared02.fact149 («conditional_rule.wedge-connected» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic154 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact108 Shared02.fact149 («conditional_rule.wedge-connected» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact317 : CompactSpace (sp1) :=
-  propLogic153 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact102 Shared02.fact146 («conditional_rule.wedge-compact» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic154 _ _ _ _ _ Shared01.fact128 Shared02.fact174 Shared01.fact102 Shared02.fact146 («conditional_rule.wedge-compact» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.Helly.Space)))
 private theorem fact318 : T1Space TopologyByExample.CompactUncountableStar :=
   propLogic0 _ _ fact200 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.CompactUncountableStar)))
 private theorem fact319 : TopologyByExample.HasClosedPoint TopologyByExample.CompactUncountableStar :=
@@ -948,50 +948,50 @@ private theorem fact323 : ¬(TopologicalSpace.SeparableSpace (sp2)) :=
 private theorem fact324 : ¬(Countable (sp2)) :=
   propLogic4 _ _ fact323 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (sp2)))
 private theorem fact325 : Cardinal.mk (sp2) ≤ Cardinal.continuum :=
-  propLogic153 _ _ _ _ _ fact319 Shared03.fact167 fact197 Shared03.fact147 («conditional_rule.wedge-cardinality-at-most-c» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
+  propLogic154 _ _ _ _ _ fact319 Shared03.fact167 fact197 Shared03.fact147 («conditional_rule.wedge-cardinality-at-most-c» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem fact326 : TopologyByExample.WeightAtMostContinuum (sp2) :=
-  propLogic150 _ _ _ _ _ fact319 Shared03.fact167 fact201 Shared03.fact184 («conditional_rule.wedge-weight-at-most-c» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
+  propLogic151 _ _ _ _ _ fact319 Shared03.fact167 fact201 Shared03.fact184 («conditional_rule.wedge-weight-at-most-c» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem fact327 : ¬(TopologicalSpace.MetrizableSpace (sp2)) :=
   propLogic119 _ _ _ _ _ fact319 Shared03.fact167 fact204 («conditional_rule.wedge-metrizable» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem fact328 : ¬(∀ S : Set (Set (sp2)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
-  propLogic149 _ _ _ _ _ fact319 Shared03.fact167 fact206 («conditional_rule.wedge-countable-chain-condition» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
+  propLogic150 _ _ _ _ _ fact319 Shared03.fact167 fact206 («conditional_rule.wedge-countable-chain-condition» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem fact329 : ¬(FirstCountableTopology (sp2)) :=
-  propLogic149 _ _ _ _ _ fact319 Shared03.fact167 fact210 («conditional_rule.wedge-first-countable» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
+  propLogic150 _ _ _ _ _ fact319 Shared03.fact167 fact210 («conditional_rule.wedge-first-countable» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem fact330 : FrechetUrysohnSpace (sp2) :=
-  propLogic153 _ _ _ _ _ fact319 Shared03.fact167 fact213 Shared03.fact158 («conditional_rule.wedge-frechet-urysohn» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
+  propLogic154 _ _ _ _ _ fact319 Shared03.fact167 fact213 Shared03.fact158 («conditional_rule.wedge-frechet-urysohn» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem fact331 : SequentialSpace (sp2) :=
-  propLogic150 _ _ _ _ _ fact319 Shared03.fact167 fact215 Shared03.fact159 («conditional_rule.wedge-sequential» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
+  propLogic151 _ _ _ _ _ fact319 Shared03.fact167 fact215 Shared03.fact159 («conditional_rule.wedge-sequential» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem fact332 : TopologyByExample.CountablyTightSpace (sp2) :=
-  propLogic153 _ _ _ _ _ fact319 Shared03.fact167 fact217 Shared03.fact160 («conditional_rule.wedge-countable-tightness» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
+  propLogic154 _ _ _ _ _ fact319 Shared03.fact167 fact217 Shared03.fact160 («conditional_rule.wedge-countable-tightness» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem fact333 : TopologyByExample.RadialSpace (sp2) :=
-  propLogic150 _ _ _ _ _ fact319 Shared03.fact167 fact219 Shared03.fact179 («conditional_rule.wedge-radial» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
+  propLogic151 _ _ _ _ _ fact319 Shared03.fact167 fact219 Shared03.fact179 («conditional_rule.wedge-radial» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem fact334 : SeqCompactSpace (sp2) :=
-  propLogic150 _ _ _ _ _ fact319 Shared03.fact167 fact222 Shared03.fact183 («conditional_rule.wedge-sequentially-compact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
-private theorem fact335 : ¬(DiscreteTopology TopologyByExample.CompactUncountableStar) :=
-  propLogic4 _ _ fact204 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.CompactUncountableStar)))
-private theorem fact336 : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CompactUncountableStar) :=
-  propLogic19 _ _ _ fact213 fact335 (fun _ _ ↦ «conditional_rule.sequentially-discrete-frechet-urysohn-implies-discrete» (X := (TopologyByExample.CompactUncountableStar)))
-private theorem fact337 : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CompactUncountableStar :=
-  propLogic29 _ _ _ fact318 fact336 (fun _ h2 ↦ «conditional_rule.not-has-nontrivial-convergent-sequence-t1-implies-sequentially-discrete» (X := (TopologyByExample.CompactUncountableStar)) (h2 := h2))
-private theorem fact338 : TopologyByExample.HasNontrivialConvergentSequence (sp2) :=
-  propLogic170 _ _ _ _ _ fact319 Shared03.fact167 fact337 («conditional_rule.wedge-has-nontrivial-convergent-sequence» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
-private theorem fact339 : ¬(TopologyByExample.ContainsBetaNat (sp2)) :=
-  propLogic152 _ _ _ _ _ fact319 Shared03.fact167 fact226 Shared03.fact153 («conditional_rule.wedge-contains-beta-nat» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
-private theorem fact340 : ¬(PerfectlyNormalSpace (sp2)) :=
+  propLogic151 _ _ _ _ _ fact319 Shared03.fact167 fact222 Shared03.fact183 («conditional_rule.wedge-sequentially-compact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
+private theorem fact335 : ¬(AlexandrovDiscrete TopologyByExample.CompactUncountableStar) :=
+  propLogic4 _ _ fact210 (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (TopologyByExample.CompactUncountableStar)))
+private theorem fact336 : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CompactUncountableStar :=
+  propLogic174 _ _ _ fact215 fact335 (fun _ h2 ↦ «conditional_rule.sequential-no-injective-convergent-sequence-implies-alexandrov» (X := (TopologyByExample.CompactUncountableStar)) (h2 := h2))
+private theorem fact337 : TopologyByExample.HasNontrivialConvergentSequence (sp2) :=
+  propLogic171 _ _ _ _ _ fact319 Shared03.fact167 fact336 («conditional_rule.wedge-has-nontrivial-convergent-sequence» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
+private theorem fact338 : ¬(TopologyByExample.ContainsBetaNat (sp2)) :=
+  propLogic153 _ _ _ _ _ fact319 Shared03.fact167 fact226 Shared03.fact153 («conditional_rule.wedge-contains-beta-nat» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
+private theorem fact339 : ¬(PerfectlyNormalSpace (sp2)) :=
   propLogic119 _ _ _ _ _ fact319 Shared03.fact167 fact203 («conditional_rule.wedge-perfectly-normal» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
-private theorem fact341 : TopologyByExample.HereditarilyParacompactSpace (sp2) :=
-  propLogic150 _ _ _ _ _ fact319 Shared03.fact167 fact212 Shared03.fact169 («conditional_rule.wedge-hereditarily-paracompact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
-private theorem fact342 : CompletelyNormalSpace (sp2) :=
-  propLogic153 _ _ _ _ _ fact319 Shared03.fact167 fact225 Shared03.fact151 («conditional_rule.wedge-completely-normal» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
-private theorem fact343 : ¬(TopologyByExample.HereditarilySeparableSpace (sp2)) :=
+private theorem fact340 : TopologyByExample.HereditarilyParacompactSpace (sp2) :=
+  propLogic151 _ _ _ _ _ fact319 Shared03.fact167 fact212 Shared03.fact169 («conditional_rule.wedge-hereditarily-paracompact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
+private theorem fact341 : CompletelyNormalSpace (sp2) :=
+  propLogic154 _ _ _ _ _ fact319 Shared03.fact167 fact225 Shared03.fact151 («conditional_rule.wedge-completely-normal» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
+private theorem fact342 : ¬(TopologyByExample.HereditarilySeparableSpace (sp2)) :=
   propLogic119 _ _ _ _ _ fact319 Shared03.fact167 fact231 («conditional_rule.wedge-hereditarily-separable» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
-private theorem fact344 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompactUncountableStar := TopologyByExample.CompactUncountableStar.locallyArcConnectedSpace
+private theorem fact343 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompactUncountableStar := TopologyByExample.CompactUncountableStar.locallyArcConnectedSpace
+private theorem fact344 : ¬(DiscreteTopology TopologyByExample.CompactUncountableStar) :=
+  propLogic4 _ _ fact204 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.CompactUncountableStar)))
 private theorem fact345 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CompactUncountableStar) :=
-  propLogic33 _ _ _ fact344 fact335 (fun _ _ ↦ «conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := (TopologyByExample.CompactUncountableStar)))
+  propLogic33 _ _ _ fact343 fact344 (fun _ _ ↦ «conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := (TopologyByExample.CompactUncountableStar)))
 private theorem fact346 : ¬(TopologyByExample.ScatteredSpace (sp2)) :=
   propLogic119 _ _ _ _ _ fact319 Shared03.fact167 fact345 («conditional_rule.wedge-scattered» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem fact347 : LocallyPathConnectedSpace TopologyByExample.CompactUncountableStar :=
-  propLogic1 _ _ fact344 (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (TopologyByExample.CompactUncountableStar)))
+  propLogic1 _ _ fact343 (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (TopologyByExample.CompactUncountableStar)))
 private theorem fact348 : LocallyConnectedSpace TopologyByExample.CompactUncountableStar :=
   propLogic0 _ _ fact347 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.CompactUncountableStar)))
 private theorem fact349 : ¬(ZeroDimensionalSpace TopologyByExample.CompactUncountableStar) :=
@@ -999,14 +999,14 @@ private theorem fact349 : ¬(ZeroDimensionalSpace TopologyByExample.CompactUncou
 private theorem fact350 : ¬(ZeroDimensionalSpace (sp2)) :=
   propLogic119 _ _ _ _ _ fact319 Shared03.fact167 fact349 («conditional_rule.wedge-zero-dimensional» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem fact351 : T2Space (sp2) :=
-  propLogic150 _ _ _ _ _ fact319 Shared03.fact167 fact200 Shared03.fact164 («conditional_rule.wedge-t2» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
+  propLogic151 _ _ _ _ _ fact319 Shared03.fact167 fact200 Shared03.fact164 («conditional_rule.wedge-t2» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem fact352 : TopologyByExample.ArcConnectedSpace TopologyByExample.CompactUncountableStar := TopologyByExample.CompactUncountableStar.arcConnectedSpace
 private theorem fact353 : TopologyByExample.PathPreconnectedSpace TopologyByExample.CompactUncountableStar :=
   propLogic1 _ _ fact352 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.CompactUncountableStar)))
 private theorem fact354 : PreconnectedSpace TopologyByExample.CompactUncountableStar :=
   propLogic0 _ _ fact353 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.CompactUncountableStar)))
 private theorem fact355 : ¬(TotallyDisconnectedSpace TopologyByExample.CompactUncountableStar) :=
-  propLogic11 _ _ _ fact354 fact335 (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.CompactUncountableStar)))
+  propLogic11 _ _ _ fact354 fact344 (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.CompactUncountableStar)))
 private theorem fact356 : ¬(TotallySeparatedSpace TopologyByExample.CompactUncountableStar) :=
   propLogic3 _ _ fact355 (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.CompactUncountableStar)))
 private theorem fact357 : ¬(TotallySeparatedSpace (sp2)) :=
@@ -1018,7 +1018,7 @@ private theorem fact359 : ¬(Finite TopologyByExample.CompactUncountableStar) :=
 private theorem fact360 : ¬(TopologyByExample.FSpace TopologyByExample.CompactUncountableStar) :=
   propLogic6 _ _ _ _ _ fact199 fact200 fact359 fact226 (fun _ _ _ h4 ↦ «conditional_rule.f-space-compact-t2-infinite-implies-contains-beta-nat» (X := (TopologyByExample.CompactUncountableStar)) (h4 := h4))
 private theorem fact361 : ¬(TopologyByExample.FSpace (sp2)) :=
-  propLogic172 _ _ _ _ _ fact319 Shared03.fact167 fact360 («conditional_rule.wedge-f-space-reflection» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
+  propLogic173 _ _ _ _ _ fact319 Shared03.fact167 fact360 («conditional_rule.wedge-f-space-reflection» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact362 : ¬(∃ o : LinearOrder (sp2), @OrderTopology (sp2) _ o.toPreorder) := by
@@ -1035,13 +1035,13 @@ private theorem fact362 : ¬(∃ o : LinearOrder (sp2), @OrderTopology (sp2) _ o
 private theorem fact363 : ¬(TopologyByExample.DyadicSpace (sp2)) :=
   propLogic3 _ _ fact328 (fun _ ↦ «conditional_rule.dyadic-implies-ccc» (X := (sp2)))
 private theorem fact364 : ¬(TopologyByExample.EberleinCompactSpace (sp2)) :=
-  propLogic171 _ _ _ _ _ fact319 Shared03.fact167 Shared03.fact163 («conditional_rule.wedge-eberlein-compact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
+  propLogic172 _ _ _ _ _ fact319 Shared03.fact167 Shared03.fact163 («conditional_rule.wedge-eberlein-compact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem fact365 : ¬(TopologyByExample.CorsonCompactSpace (sp2)) :=
-  propLogic171 _ _ _ _ _ fact319 Shared03.fact167 Shared03.fact156 («conditional_rule.wedge-corson-compact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
+  propLogic172 _ _ _ _ _ fact319 Shared03.fact167 Shared03.fact156 («conditional_rule.wedge-corson-compact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem fact366 : PreconnectedSpace (sp2) :=
-  propLogic153 _ _ _ _ _ fact319 Shared03.fact167 fact354 Shared03.fact152 («conditional_rule.wedge-connected» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
+  propLogic154 _ _ _ _ _ fact319 Shared03.fact167 fact354 Shared03.fact152 («conditional_rule.wedge-connected» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem fact367 : CompactSpace (sp2) :=
-  propLogic153 _ _ _ _ _ fact319 Shared03.fact167 fact199 Shared03.fact149 («conditional_rule.wedge-compact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
+  propLogic154 _ _ _ _ _ fact319 Shared03.fact167 fact199 Shared03.fact149 («conditional_rule.wedge-compact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem fact368 : ¬(SecondCountableTopology TopologyByExample.ConcentricCircles) :=
   propLogic4 _ _ fact49 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.ConcentricCircles)))
 private theorem fact369 : ¬(SecondCountableTopology (sp7)) :=
@@ -1244,11 +1244,11 @@ theorem existsRow140 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X
 -- 0011000011111100110000000001: wedge(compact-uncountable-star, lexicographic-square)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness156 : (¬(Finite (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(Countable (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (Cardinal.mk (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(TopologicalSpace.SeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(∀ S : Set (Set (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (FrechetUrysohnSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) ∧ (SequentialSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) ∧ (TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) ∧ (TopologyByExample.RadialSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) ∧ (SeqCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) ∧ (¬(TopologyByExample.ContainsBetaNat (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) ∧ (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(ExtremallyDisconnected (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(TopologyByExample.FSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(∃ o : LinearOrder (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)), @OrderTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) := ⟨fact322, fact324, fact325, fact326, fact327, fact323, fact328, fact329, fact330, fact331, fact332, fact333, fact334, fact338, fact339, fact340, fact341, fact342, fact343, fact346, fact350, fact358, fact361, fact362, fact363, fact364, fact365, fact366⟩
+theorem witness156 : (¬(Finite (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(Countable (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (Cardinal.mk (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(TopologicalSpace.SeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(∀ S : Set (Set (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (FrechetUrysohnSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) ∧ (SequentialSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) ∧ (TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) ∧ (TopologyByExample.RadialSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) ∧ (SeqCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) ∧ (¬(TopologyByExample.ContainsBetaNat (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) ∧ (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(ExtremallyDisconnected (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(TopologyByExample.FSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(∃ o : LinearOrder (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)), @OrderTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)))) ∧ (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare))) := ⟨fact322, fact324, fact325, fact326, fact327, fact323, fact328, fact329, fact330, fact331, fact332, fact333, fact334, fact337, fact338, fact339, fact340, fact341, fact342, fact346, fact350, fact358, fact361, fact362, fact363, fact364, fact365, fact366⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises156 : Core.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.LexicographicSquare)) = (fun i ↦ (134430476 : Nat).testBit i.val) :=
-  Core.mk_realises 134430476 (dec_false fact322) (dec_false fact324) (dec_true fact325) (dec_true fact326) (dec_false fact327) (dec_false fact323) (dec_false fact328) (dec_false fact329) (dec_true fact330) (dec_true fact331) (dec_true fact332) (dec_true fact333) (dec_true fact334) (dec_true fact338) (dec_false fact339) (dec_false fact340) (dec_true fact341) (dec_true fact342) (dec_false fact343) (dec_false fact346) (dec_false fact350) (dec_false fact358) (dec_false fact361) (dec_false fact362) (dec_false fact363) (dec_false fact364) (dec_false fact365) (dec_true fact366)
+  Core.mk_realises 134430476 (dec_false fact322) (dec_false fact324) (dec_true fact325) (dec_true fact326) (dec_false fact327) (dec_false fact323) (dec_false fact328) (dec_false fact329) (dec_true fact330) (dec_true fact331) (dec_true fact332) (dec_true fact333) (dec_true fact334) (dec_true fact337) (dec_false fact338) (dec_false fact339) (dec_true fact340) (dec_true fact341) (dec_false fact342) (dec_false fact346) (dec_false fact350) (dec_false fact358) (dec_false fact361) (dec_false fact362) (dec_false fact363) (dec_false fact364) (dec_false fact365) (dec_true fact366)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow156 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (134430476 : Nat).testBit i.val) :=
@@ -1268,11 +1268,11 @@ theorem existsRow172 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X
 -- 0011000011111100110000000111: compact-uncountable-star
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness174 : (¬(Finite TopologyByExample.CompactUncountableStar)) ∧ (¬(Countable TopologyByExample.CompactUncountableStar)) ∧ (Cardinal.mk TopologyByExample.CompactUncountableStar ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum TopologyByExample.CompactUncountableStar) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUncountableStar)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.CompactUncountableStar)) ∧ (¬(∀ S : Set (Set TopologyByExample.CompactUncountableStar), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology TopologyByExample.CompactUncountableStar)) ∧ (FrechetUrysohnSpace TopologyByExample.CompactUncountableStar) ∧ (SequentialSpace TopologyByExample.CompactUncountableStar) ∧ (TopologyByExample.CountablyTightSpace TopologyByExample.CompactUncountableStar) ∧ (TopologyByExample.RadialSpace TopologyByExample.CompactUncountableStar) ∧ (SeqCompactSpace TopologyByExample.CompactUncountableStar) ∧ (TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CompactUncountableStar) ∧ (¬(TopologyByExample.ContainsBetaNat TopologyByExample.CompactUncountableStar)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.CompactUncountableStar)) ∧ (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.CompactUncountableStar) ∧ (CompletelyNormalSpace TopologyByExample.CompactUncountableStar) ∧ (¬(TopologyByExample.HereditarilySeparableSpace TopologyByExample.CompactUncountableStar)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.CompactUncountableStar)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.CompactUncountableStar)) ∧ (¬(ExtremallyDisconnected TopologyByExample.CompactUncountableStar)) ∧ (¬(TopologyByExample.FSpace TopologyByExample.CompactUncountableStar)) ∧ (¬(∃ o : LinearOrder TopologyByExample.CompactUncountableStar, @OrderTopology TopologyByExample.CompactUncountableStar _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace TopologyByExample.CompactUncountableStar)) ∧ (TopologyByExample.EberleinCompactSpace TopologyByExample.CompactUncountableStar) ∧ (TopologyByExample.CorsonCompactSpace TopologyByExample.CompactUncountableStar) ∧ (PreconnectedSpace TopologyByExample.CompactUncountableStar) := ⟨fact359, fact401, fact197, fact201, fact204, fact207, fact206, fact210, fact213, fact215, fact217, fact219, fact222, fact337, fact226, fact203, fact212, fact225, fact231, fact345, fact349, fact403, fact360, fact404, fact238, fact240, fact242, fact354⟩
+theorem witness174 : (¬(Finite TopologyByExample.CompactUncountableStar)) ∧ (¬(Countable TopologyByExample.CompactUncountableStar)) ∧ (Cardinal.mk TopologyByExample.CompactUncountableStar ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum TopologyByExample.CompactUncountableStar) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUncountableStar)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.CompactUncountableStar)) ∧ (¬(∀ S : Set (Set TopologyByExample.CompactUncountableStar), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology TopologyByExample.CompactUncountableStar)) ∧ (FrechetUrysohnSpace TopologyByExample.CompactUncountableStar) ∧ (SequentialSpace TopologyByExample.CompactUncountableStar) ∧ (TopologyByExample.CountablyTightSpace TopologyByExample.CompactUncountableStar) ∧ (TopologyByExample.RadialSpace TopologyByExample.CompactUncountableStar) ∧ (SeqCompactSpace TopologyByExample.CompactUncountableStar) ∧ (TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CompactUncountableStar) ∧ (¬(TopologyByExample.ContainsBetaNat TopologyByExample.CompactUncountableStar)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.CompactUncountableStar)) ∧ (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.CompactUncountableStar) ∧ (CompletelyNormalSpace TopologyByExample.CompactUncountableStar) ∧ (¬(TopologyByExample.HereditarilySeparableSpace TopologyByExample.CompactUncountableStar)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.CompactUncountableStar)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.CompactUncountableStar)) ∧ (¬(ExtremallyDisconnected TopologyByExample.CompactUncountableStar)) ∧ (¬(TopologyByExample.FSpace TopologyByExample.CompactUncountableStar)) ∧ (¬(∃ o : LinearOrder TopologyByExample.CompactUncountableStar, @OrderTopology TopologyByExample.CompactUncountableStar _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace TopologyByExample.CompactUncountableStar)) ∧ (TopologyByExample.EberleinCompactSpace TopologyByExample.CompactUncountableStar) ∧ (TopologyByExample.CorsonCompactSpace TopologyByExample.CompactUncountableStar) ∧ (PreconnectedSpace TopologyByExample.CompactUncountableStar) := ⟨fact359, fact401, fact197, fact201, fact204, fact207, fact206, fact210, fact213, fact215, fact217, fact219, fact222, fact336, fact226, fact203, fact212, fact225, fact231, fact345, fact349, fact403, fact360, fact404, fact238, fact240, fact242, fact354⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises174 : Core.studyRow (TopologyByExample.CompactUncountableStar) = (fun i ↦ (235093772 : Nat).testBit i.val) :=
-  Core.mk_realises 235093772 (dec_false fact359) (dec_false fact401) (dec_true fact197) (dec_true fact201) (dec_false fact204) (dec_false fact207) (dec_false fact206) (dec_false fact210) (dec_true fact213) (dec_true fact215) (dec_true fact217) (dec_true fact219) (dec_true fact222) (dec_true fact337) (dec_false fact226) (dec_false fact203) (dec_true fact212) (dec_true fact225) (dec_false fact231) (dec_false fact345) (dec_false fact349) (dec_false fact403) (dec_false fact360) (dec_false fact404) (dec_false fact238) (dec_true fact240) (dec_true fact242) (dec_true fact354)
+  Core.mk_realises 235093772 (dec_false fact359) (dec_false fact401) (dec_true fact197) (dec_true fact201) (dec_false fact204) (dec_false fact207) (dec_false fact206) (dec_false fact210) (dec_true fact213) (dec_true fact215) (dec_true fact217) (dec_true fact219) (dec_true fact222) (dec_true fact336) (dec_false fact226) (dec_false fact203) (dec_true fact212) (dec_true fact225) (dec_false fact231) (dec_false fact345) (dec_false fact349) (dec_false fact403) (dec_false fact360) (dec_false fact404) (dec_false fact238) (dec_true fact240) (dec_true fact242) (dec_true fact354)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow174 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (235093772 : Nat).testBit i.val) :=

@@ -78,10 +78,12 @@ public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.OpcRationalsSquare
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+public import TopologyByExample.Spaces.OrdinalFan
 public import TopologyByExample.Spaces.OverlappingInterval
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PrimeIdealTopology
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
+public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.RationalsPower
 public import TopologyByExample.Spaces.RealDirectSum
 public import TopologyByExample.Spaces.RealExtensions
@@ -163,6 +165,7 @@ public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -1094,6 +1097,20 @@ example : Countable (OnePoint ℚ × OnePoint ℚ) :=
 -- opc-rationals-square: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace (OnePoint ℚ × OnePoint ℚ)) :=
     TopologyByExample.OpcRationalsSquare.not_semiregularSpace
+-- ordinal-fan
+noncomputable example : TopologicalSpace TopologyByExample.OrdinalFan := inferInstance
+-- ordinal-fan: countably-compact = true
+example : CountablyCompactSpace TopologyByExample.OrdinalFan :=
+    TopologyByExample.OrdinalFan.instCountablyCompactSpace
+-- ordinal-fan: frechet-urysohn = true
+example : FrechetUrysohnSpace TopologyByExample.OrdinalFan :=
+    TopologyByExample.OrdinalFan.instFrechetUrysohnSpace
+-- ordinal-fan: kc-square = true
+example : TopologyByExample.KCSquare TopologyByExample.OrdinalFan :=
+    TopologyByExample.OrdinalFan.instKCSquare
+-- ordinal-fan: t2 = false
+example : ¬(T2Space TopologyByExample.OrdinalFan) :=
+    TopologyByExample.OrdinalFan.not_t2Space
 -- ostaszewski-compactification
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact required_pos_diamond) := inferInstance
 -- ostaszewski-compactification: cardinality-at-most-c = true

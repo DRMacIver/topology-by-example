@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Prelude
+public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
@@ -264,6 +265,7 @@ public import TopologyByExample.Theorems.UniformConeTransfers
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.WeakConvergence
 public import TopologyByExample.Theorems.WeakConvergenceSum
+public import TopologyByExample.Theorems.WeakSeparationPFA
 public import TopologyByExample.Theorems.WeakSeparationSum
 public import TopologyByExample.Theorems.WellOrder
 public import TopologyByExample.Theorems.WithTopology
@@ -1448,6 +1450,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((WeaklyLocallyCompactSpace (TopologyByExample.PathlessCone X)) → (CompactSpace X)) :=
     fun h ↦ by let := h; exact TopologyByExample.PathlessCone.compactSpace_of_weaklyLocallyCompactSpace
+-- pfa-tower-sequential: Countably tight locally compact Hausdorff spaces are sequential under PFA and the tower hypothesis
+example (a1 : TopologyByExample.SetTheory.PFA) (a2 : TopologyByExample.towerNumber = Cardinal.continuum) (X : Type u) [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X] [TopologyByExample.CountablyTightSpace X] :
+    SequentialSpace X :=
+    TopologyByExample.CompactHausdorff.sequential_of_pfa_tower_t2_weaklyLocallyCompact a1 a2
 -- plane-open-separation-continuum: A continuum outside two disjoint plane opens
 noncomputable example := @TopologyByExample.PlaneRectangle.exists_compact_connected_outside
 assert_standard_axioms TopologyByExample.PlaneRectangle.exists_compact_connected_outside

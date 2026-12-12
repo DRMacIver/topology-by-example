@@ -108,31 +108,31 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The clauses of the encoded Boolean theory, indexed in certificate order. -/
 @[expose]
-noncomputable def clauses (i : Fin 1005) : List (Literal 150) := (if i.val < 502 then (if i.val < 251 then (if i.val < 125 then (if i.val < 62 then (if i.val < 31 then (if i.val < 15 then (if i.val < 7 then (if i.val < 3 then (if i.val < 1 then [(⟨2, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] else (if i.val < 2 then [(⟨2, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, true)] else [(⟨2, of_decide_eq_true rfl⟩, false), (⟨105, of_decide_eq_true rfl⟩, true)])) else (if i.val < 5 then (if i.val < 4 then [(⟨2, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, true)] else [(⟨2, of_decide_eq_true rfl⟩, false), (⟨138, of_decide_eq_true rfl⟩, true)]) else (if i.val < 6 then [(⟨3, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨3, of_decide_eq_true rfl⟩, false), (⟨66, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 11 then (if i.val < 9 then (if i.val < 8 then [(⟨3, of_decide_eq_true rfl⟩, false), (⟨61, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨3, of_decide_eq_true rfl⟩, false), (⟨12, of_decide_eq_true rfl⟩, true)]) else (if i.val < 10 then [(⟨4, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, true)] else [(⟨4, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)])) else (if i.val < 13 then (if i.val < 12 then [(⟨4, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] else [(⟨4, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)]) else (if i.val < 14 then [(⟨4, of_decide_eq_true rfl⟩, false), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 23 then (if i.val < 19 then (if i.val < 17 then (if i.val < 16 then [(⟨4, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨5, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)]) else (if i.val < 18 then [(⟨5, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)] else [(⟨5, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, true)])) else (if i.val < 21 then (if i.val < 20 then [(⟨5, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, false)] else [(⟨5, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, false)]) else (if i.val < 22 then [(⟨5, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, true)] else [(⟨5, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, true), (⟨50, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 27 then (if i.val < 25 then (if i.val < 24 then [(⟨6, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨6, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, true)]) else (if i.val < 26 then [(⟨6, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else [(⟨6, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨80, of_decide_eq_true rfl⟩, true)])) else (if i.val < 29 then (if i.val < 28 then [(⟨130, of_decide_eq_true rfl⟩, false), (⟨6, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, true)] else [(⟨6, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, true)]) else (if i.val < 30 then [(⟨6, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨7, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 46 then (if i.val < 38 then (if i.val < 34 then (if i.val < 32 then [(⟨7, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else (if i.val < 33 then [(⟨7, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)])) else (if i.val < 36 then (if i.val < 35 then [(⟨9, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, true)] else [(⟨9, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, true)]) else (if i.val < 37 then [(⟨10, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨10, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, true), (⟨127, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 42 then (if i.val < 40 then (if i.val < 39 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)]) else (if i.val < 41 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)])) else (if i.val < 44 then (if i.val < 43 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨109, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨109, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)]) else (if i.val < 45 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true), (⟨25, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true), (⟨56, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 54 then (if i.val < 50 then (if i.val < 48 then (if i.val < 47 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)]) else (if i.val < 49 then [(⟨131, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)])) else (if i.val < 52 then (if i.val < 51 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)]) else (if i.val < 53 then [(⟨12, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, true)] else [(⟨12, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 58 then (if i.val < 56 then (if i.val < 55 then [(⟨13, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, true)] else [(⟨13, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, false), (⟨110, of_decide_eq_true rfl⟩, true)]) else (if i.val < 57 then [(⟨13, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, true)] else [(⟨13, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)])) else (if i.val < 60 then (if i.val < 59 then [(⟨15, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] else [(⟨15, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, true), (⟨16, of_decide_eq_true rfl⟩, true)]) else (if i.val < 61 then [(⟨16, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] else [(⟨16, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 93 then (if i.val < 77 then (if i.val < 69 then (if i.val < 65 then (if i.val < 63 then [(⟨16, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, false)] else (if i.val < 64 then [(⟨17, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] else [(⟨17, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)])) else (if i.val < 67 then (if i.val < 66 then [(⟨33, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨18, of_decide_eq_true rfl⟩, false), (⟨35, of_decide_eq_true rfl⟩, false)]) else (if i.val < 68 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 73 then (if i.val < 71 then (if i.val < 70 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)]) else (if i.val < 72 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)])) else (if i.val < 75 then (if i.val < 74 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)]) else (if i.val < 76 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 85 then (if i.val < 81 then (if i.val < 79 then (if i.val < 78 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true)]) else (if i.val < 80 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, true)])) else (if i.val < 83 then (if i.val < 82 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨23, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)]) else (if i.val < 84 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, false), (⟨46, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 89 then (if i.val < 87 then (if i.val < 86 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨20, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)]) else (if i.val < 88 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)])) else (if i.val < 91 then (if i.val < 90 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨67, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)]) else (if i.val < 92 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨28, of_decide_eq_true rfl⟩, true), (⟨145, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 109 then (if i.val < 101 then (if i.val < 97 then (if i.val < 95 then (if i.val < 94 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, false), (⟨115, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, true)]) else (if i.val < 96 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)])) else (if i.val < 99 then (if i.val < 98 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, true)]) else (if i.val < 100 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 105 then (if i.val < 103 then (if i.val < 102 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)]) else (if i.val < 104 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨104, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)])) else (if i.val < 107 then (if i.val < 106 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, true)]) else (if i.val < 108 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨139, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨33, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)])))) else (if i.val < 117 then (if i.val < 113 then (if i.val < 111 then (if i.val < 110 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨3, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨108, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]) else (if i.val < 112 then [(⟨23, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨23, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)])) else (if i.val < 115 then (if i.val < 114 then [(⟨24, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, true)] else [(⟨24, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, true)]) else (if i.val < 116 then [(⟨24, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] else [(⟨24, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 121 then (if i.val < 119 then (if i.val < 118 then [(⟨25, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨25, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)]) else (if i.val < 120 then [(⟨25, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)] else [(⟨26, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨50, of_decide_eq_true rfl⟩, true)])) else (if i.val < 123 then (if i.val < 122 then [(⟨26, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, true)] else [(⟨26, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)]) else (if i.val < 124 then [(⟨26, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)]))))))) else (if i.val < 188 then (if i.val < 156 then (if i.val < 140 then (if i.val < 132 then (if i.val < 128 then (if i.val < 126 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨61, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else (if i.val < 127 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)])) else (if i.val < 130 then (if i.val < 129 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨61, of_decide_eq_true rfl⟩, true)]) else (if i.val < 131 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 136 then (if i.val < 134 then (if i.val < 133 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)]) else (if i.val < 135 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)])) else (if i.val < 138 then (if i.val < 137 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, true)]) else (if i.val < 139 then [(⟨24, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨12, of_decide_eq_true rfl⟩, true)] else [(⟨24, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 148 then (if i.val < 144 then (if i.val < 142 then (if i.val < 141 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)]) else (if i.val < 143 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)])) else (if i.val < 146 then (if i.val < 145 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)]) else (if i.val < 147 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, true), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 152 then (if i.val < 150 then (if i.val < 149 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)]) else (if i.val < 151 then [(⟨28, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, false)] else [(⟨28, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, false)])) else (if i.val < 154 then (if i.val < 153 then [(⟨28, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, false)] else [(⟨28, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, false)]) else (if i.val < 155 then [(⟨29, of_decide_eq_true rfl⟩, false), (⟨2, of_decide_eq_true rfl⟩, true)] else [(⟨29, of_decide_eq_true rfl⟩, false), (⟨8, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 172 then (if i.val < 164 then (if i.val < 160 then (if i.val < 158 then (if i.val < 157 then [(⟨29, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)] else [(⟨29, of_decide_eq_true rfl⟩, false), (⟨105, of_decide_eq_true rfl⟩, true)]) else (if i.val < 159 then [(⟨29, of_decide_eq_true rfl⟩, false), (⟨121, of_decide_eq_true rfl⟩, true)] else [(⟨31, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)])) else (if i.val < 162 then (if i.val < 161 then [(⟨31, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨31, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, true)]) else (if i.val < 163 then [(⟨31, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] else [(⟨31, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 168 then (if i.val < 166 then (if i.val < 165 then [(⟨31, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, true)] else [(⟨31, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)]) else (if i.val < 167 then [(⟨31, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)])) else (if i.val < 170 then (if i.val < 169 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)]) else (if i.val < 171 then [(⟨32, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else [(⟨32, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 180 then (if i.val < 176 then (if i.val < 174 then (if i.val < 173 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)] else [(⟨112, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, true)]) else (if i.val < 175 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)])) else (if i.val < 178 then (if i.val < 177 then [(⟨36, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, true)]) else (if i.val < 179 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 184 then (if i.val < 182 then (if i.val < 181 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)]) else (if i.val < 183 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, true)])) else (if i.val < 186 then (if i.val < 185 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)]) else (if i.val < 187 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true), (⟨33, of_decide_eq_true rfl⟩, false)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 219 then (if i.val < 203 then (if i.val < 195 then (if i.val < 191 then (if i.val < 189 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)] else (if i.val < 190 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)])) else (if i.val < 193 then (if i.val < 192 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true)]) else (if i.val < 194 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 199 then (if i.val < 197 then (if i.val < 196 then [(⟨39, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨39, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true)]) else (if i.val < 198 then [(⟨39, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] else [(⟨39, of_decide_eq_true rfl⟩, false), (⟨101, of_decide_eq_true rfl⟩, true)])) else (if i.val < 201 then (if i.val < 200 then [(⟨39, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] else [(⟨39, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, true)]) else (if i.val < 202 then [(⟨39, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)] else [(⟨41, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 211 then (if i.val < 207 then (if i.val < 205 then (if i.val < 204 then [(⟨41, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, false), (⟨61, of_decide_eq_true rfl⟩, true)]) else (if i.val < 206 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨49, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨49, of_decide_eq_true rfl⟩, false), (⟨121, of_decide_eq_true rfl⟩, false)])) else (if i.val < 209 then (if i.val < 208 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨49, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨3, of_decide_eq_true rfl⟩, true)]) else (if i.val < 210 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨121, of_decide_eq_true rfl⟩, false)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨8, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 215 then (if i.val < 213 then (if i.val < 212 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨132, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true), (⟨127, of_decide_eq_true rfl⟩, true), (⟨61, of_decide_eq_true rfl⟩, false)]) else (if i.val < 214 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨138, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨29, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, false), (⟨66, of_decide_eq_true rfl⟩, true)])) else (if i.val < 217 then (if i.val < 216 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, true)]) else (if i.val < 218 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨57, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 235 then (if i.val < 227 then (if i.val < 223 then (if i.val < 221 then (if i.val < 220 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)]) else (if i.val < 222 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)])) else (if i.val < 225 then (if i.val < 224 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨108, of_decide_eq_true rfl⟩, false)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)]) else (if i.val < 226 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true), (⟨61, of_decide_eq_true rfl⟩, false)]))) else (if i.val < 231 then (if i.val < 229 then (if i.val < 228 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨125, of_decide_eq_true rfl⟩, true)]) else (if i.val < 230 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)])) else (if i.val < 233 then (if i.val < 232 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)]) else (if i.val < 234 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨57, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨132, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 243 then (if i.val < 239 then (if i.val < 237 then (if i.val < 236 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, false), (⟨138, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨121, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨138, of_decide_eq_true rfl⟩, true)]) else (if i.val < 238 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, false), (⟨132, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨121, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)])) else (if i.val < 241 then (if i.val < 240 then [(⟨43, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] else [(⟨44, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, true)]) else (if i.val < 242 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 247 then (if i.val < 245 then (if i.val < 244 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)]) else (if i.val < 246 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨35, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)])) else (if i.val < 249 then (if i.val < 248 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)]) else (if i.val < 250 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true)])))))))) else (if i.val < 376 then (if i.val < 313 then (if i.val < 282 then (if i.val < 266 then (if i.val < 258 then (if i.val < 254 then (if i.val < 252 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨50, of_decide_eq_true rfl⟩, true)] else (if i.val < 253 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, true)])) else (if i.val < 256 then (if i.val < 255 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)]) else (if i.val < 257 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 262 then (if i.val < 260 then (if i.val < 259 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, true)]) else (if i.val < 261 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨125, of_decide_eq_true rfl⟩, true)])) else (if i.val < 264 then (if i.val < 263 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨123, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true)]) else (if i.val < 265 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 274 then (if i.val < 270 then (if i.val < 268 then (if i.val < 267 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)]) else (if i.val < 269 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)])) else (if i.val < 272 then (if i.val < 271 then [(⟨69, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)] else [(⟨69, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)]) else (if i.val < 273 then [(⟨69, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)] else [(⟨69, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 278 then (if i.val < 276 then (if i.val < 275 then [(⟨69, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨69, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true), (⟨79, of_decide_eq_true rfl⟩, true)]) else (if i.val < 277 then [(⟨46, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] else [(⟨46, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)])) else (if i.val < 280 then (if i.val < 279 then [(⟨46, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] else [(⟨46, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)]) else (if i.val < 281 then [(⟨46, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨46, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 297 then (if i.val < 289 then (if i.val < 285 then (if i.val < 283 then [(⟨46, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true), (⟨71, of_decide_eq_true rfl⟩, true)] else (if i.val < 284 then [(⟨46, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, true), (⟨28, of_decide_eq_true rfl⟩, true)] else [(⟨46, of_decide_eq_true rfl⟩, false), (⟨104, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)])) else (if i.val < 287 then (if i.val < 286 then [(⟨46, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else [(⟨46, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)]) else (if i.val < 288 then [(⟨47, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] else [(⟨47, of_decide_eq_true rfl⟩, false), (⟨31, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 293 then (if i.val < 291 then (if i.val < 290 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true), (⟨33, of_decide_eq_true rfl⟩, true)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true), (⟨3, of_decide_eq_true rfl⟩, true)]) else (if i.val < 292 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true), (⟨84, of_decide_eq_true rfl⟩, true)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true), (⟨86, of_decide_eq_true rfl⟩, true)])) else (if i.val < 295 then (if i.val < 294 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true), (⟨87, of_decide_eq_true rfl⟩, true)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true), (⟨22, of_decide_eq_true rfl⟩, false)]) else (if i.val < 296 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, true)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 305 then (if i.val < 301 then (if i.val < 299 then (if i.val < 298 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)]) else (if i.val < 300 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, true), (⟨108, of_decide_eq_true rfl⟩, false)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)])) else (if i.val < 303 then (if i.val < 302 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)]) else (if i.val < 304 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)] else [(⟨50, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 309 then (if i.val < 307 then (if i.val < 306 then [(⟨50, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)] else [(⟨50, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)]) else (if i.val < 308 then [(⟨50, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, true)] else [(⟨50, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨137, of_decide_eq_true rfl⟩, true)])) else (if i.val < 311 then (if i.val < 310 then [(⟨51, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true), (⟨28, of_decide_eq_true rfl⟩, true)] else [(⟨51, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false)]) else (if i.val < 312 then [(⟨52, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, true)] else [(⟨53, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 344 then (if i.val < 328 then (if i.val < 320 then (if i.val < 316 then (if i.val < 314 then [(⟨54, of_decide_eq_true rfl⟩, false), (⟨57, of_decide_eq_true rfl⟩, true)] else (if i.val < 315 then [(⟨55, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨55, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, true)])) else (if i.val < 318 then (if i.val < 317 then [(⟨55, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, true)] else [(⟨55, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]) else (if i.val < 319 then [(⟨55, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 324 then (if i.val < 322 then (if i.val < 321 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨6, of_decide_eq_true rfl⟩, true)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)]) else (if i.val < 323 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)])) else (if i.val < 326 then (if i.val < 325 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)]) else (if i.val < 327 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 336 then (if i.val < 332 then (if i.val < 330 then (if i.val < 329 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, true)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false)]) else (if i.val < 331 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨110, of_decide_eq_true rfl⟩, true)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)])) else (if i.val < 334 then (if i.val < 333 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, true)]) else (if i.val < 335 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, true)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 340 then (if i.val < 338 then (if i.val < 337 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨46, of_decide_eq_true rfl⟩, true)]) else (if i.val < 339 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, true)] else [(⟨59, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)])) else (if i.val < 342 then (if i.val < 341 then [(⟨60, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, true)] else [(⟨60, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)]) else (if i.val < 343 then [(⟨60, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, true)] else [(⟨60, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 360 then (if i.val < 352 then (if i.val < 348 then (if i.val < 346 then (if i.val < 345 then [(⟨129, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, true)] else [(⟨61, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)]) else (if i.val < 347 then [(⟨61, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] else [(⟨61, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, true)])) else (if i.val < 350 then (if i.val < 349 then [(⟨62, of_decide_eq_true rfl⟩, false), (⟨104, of_decide_eq_true rfl⟩, true)] else [(⟨62, of_decide_eq_true rfl⟩, false), (⟨115, of_decide_eq_true rfl⟩, true)]) else (if i.val < 351 then [(⟨63, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, true)] else [(⟨63, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 356 then (if i.val < 354 then (if i.val < 353 then [(⟨64, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true)] else [(⟨64, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)]) else (if i.val < 355 then [(⟨64, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨63, of_decide_eq_true rfl⟩, true)] else [(⟨65, of_decide_eq_true rfl⟩, false), (⟨142, of_decide_eq_true rfl⟩, true)])) else (if i.val < 358 then (if i.val < 357 then [(⟨69, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)] else [(⟨70, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false)]) else (if i.val < 359 then [(⟨131, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)] else [(⟨131, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 368 then (if i.val < 364 then (if i.val < 362 then (if i.val < 361 then [(⟨72, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨72, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)]) else (if i.val < 363 then [(⟨72, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)] else [(⟨72, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true)])) else (if i.val < 366 then (if i.val < 365 then [(⟨72, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)] else [(⟨72, of_decide_eq_true rfl⟩, false), (⟨139, of_decide_eq_true rfl⟩, true)]) else (if i.val < 367 then [(⟨73, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)] else [(⟨73, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 372 then (if i.val < 370 then (if i.val < 369 then [(⟨73, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, true)] else [(⟨73, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)]) else (if i.val < 371 then [(⟨74, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)] else [(⟨74, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)])) else (if i.val < 374 then (if i.val < 373 then [(⟨74, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)] else [(⟨75, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, true)]) else (if i.val < 375 then [(⟨75, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)] else [(⟨77, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, true)]))))))) else (if i.val < 439 then (if i.val < 407 then (if i.val < 391 then (if i.val < 383 then (if i.val < 379 then (if i.val < 377 then [(⟨77, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else (if i.val < 378 then [(⟨77, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨77, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)])) else (if i.val < 381 then (if i.val < 380 then [(⟨77, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨77, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)]) else (if i.val < 382 then [(⟨77, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)] else [(⟨77, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true), (⟨94, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 387 then (if i.val < 385 then (if i.val < 384 then [(⟨77, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨77, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]) else (if i.val < 386 then [(⟨77, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] else [(⟨78, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, false), (⟨72, of_decide_eq_true rfl⟩, true)])) else (if i.val < 389 then (if i.val < 388 then [(⟨78, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)] else [(⟨78, of_decide_eq_true rfl⟩, false), (⟨50, of_decide_eq_true rfl⟩, true)]) else (if i.val < 390 then [(⟨78, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨78, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 399 then (if i.val < 395 then (if i.val < 393 then (if i.val < 392 then [(⟨78, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)] else [(⟨78, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)]) else (if i.val < 394 then [(⟨78, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨78, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)])) else (if i.val < 397 then (if i.val < 396 then [(⟨78, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)] else [(⟨78, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)]) else (if i.val < 398 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 403 then (if i.val < 401 then (if i.val < 400 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true)]) else (if i.val < 402 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, true)])) else (if i.val < 405 then (if i.val < 404 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)]) else (if i.val < 406 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨123, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 423 then (if i.val < 415 then (if i.val < 411 then (if i.val < 409 then (if i.val < 408 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨125, of_decide_eq_true rfl⟩, true)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨139, of_decide_eq_true rfl⟩, true)]) else (if i.val < 410 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)])) else (if i.val < 413 then (if i.val < 412 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨67, of_decide_eq_true rfl⟩, false)]) else (if i.val < 414 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 419 then (if i.val < 417 then (if i.val < 416 then [(⟨70, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, true)] else [(⟨114, of_decide_eq_true rfl⟩, false), (⟨18, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, false)]) else (if i.val < 418 then [(⟨114, of_decide_eq_true rfl⟩, false), (⟨18, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false)] else [(⟨80, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)])) else (if i.val < 421 then (if i.val < 420 then [(⟨80, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, true)] else [(⟨80, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, true)]) else (if i.val < 422 then [(⟨80, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, true)] else [(⟨81, of_decide_eq_true rfl⟩, false), (⟨80, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 431 then (if i.val < 427 then (if i.val < 425 then (if i.val < 424 then [(⟨86, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨33, of_decide_eq_true rfl⟩, true)] else [(⟨86, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨3, of_decide_eq_true rfl⟩, true)]) else (if i.val < 426 then [(⟨86, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨108, of_decide_eq_true rfl⟩, false)] else [(⟨82, of_decide_eq_true rfl⟩, false), (⟨35, of_decide_eq_true rfl⟩, true)])) else (if i.val < 429 then (if i.val < 428 then [(⟨83, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨83, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)]) else (if i.val < 430 then [(⟨83, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨83, of_decide_eq_true rfl⟩, false), (⟨35, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 435 then (if i.val < 433 then (if i.val < 432 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)] else [(⟨83, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)]) else (if i.val < 434 then [(⟨83, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)])) else (if i.val < 437 then (if i.val < 436 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)]) else (if i.val < 438 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 470 then (if i.val < 454 then (if i.val < 446 then (if i.val < 442 then (if i.val < 440 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)] else (if i.val < 441 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨104, of_decide_eq_true rfl⟩, true)])) else (if i.val < 444 then (if i.val < 443 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)]) else (if i.val < 445 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)] else [(⟨85, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 450 then (if i.val < 448 then (if i.val < 447 then [(⟨85, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨85, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]) else (if i.val < 449 then [(⟨86, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, true)] else [(⟨86, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true)])) else (if i.val < 452 then (if i.val < 451 then [(⟨86, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)] else [(⟨86, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)]) else (if i.val < 453 then [(⟨86, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, true)] else [(⟨24, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 462 then (if i.val < 458 then (if i.val < 456 then (if i.val < 455 then [(⟨87, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨77, of_decide_eq_true rfl⟩, true)] else [(⟨87, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)]) else (if i.val < 457 then [(⟨87, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨87, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)])) else (if i.val < 460 then (if i.val < 459 then [(⟨87, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)] else [(⟨87, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)]) else (if i.val < 461 then [(⟨87, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)] else [(⟨88, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 466 then (if i.val < 464 then (if i.val < 463 then [(⟨89, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)]) else (if i.val < 465 then [(⟨90, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨90, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true)])) else (if i.val < 468 then (if i.val < 467 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] else [(⟨91, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, true)]) else (if i.val < 469 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨91, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 486 then (if i.val < 478 then (if i.val < 474 then (if i.val < 472 then (if i.val < 471 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, true)] else [(⟨91, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, true)]) else (if i.val < 473 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)] else [(⟨91, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)])) else (if i.val < 476 then (if i.val < 475 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨91, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)]) else (if i.val < 477 then [(⟨24, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨24, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)]))) else (if i.val < 482 then (if i.val < 480 then (if i.val < 479 then [(⟨24, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨92, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)]) else (if i.val < 481 then [(⟨129, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, true)] else [(⟨92, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, true)])) else (if i.val < 484 then (if i.val < 483 then [(⟨92, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, true)] else [(⟨92, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)]) else (if i.val < 485 then [(⟨92, of_decide_eq_true rfl⟩, false), (⟨80, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 494 then (if i.val < 490 then (if i.val < 488 then (if i.val < 487 then [(⟨92, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else [(⟨92, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)]) else (if i.val < 489 then [(⟨92, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)])) else (if i.val < 492 then (if i.val < 491 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)]) else (if i.val < 493 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨61, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)]))) else (if i.val < 498 then (if i.val < 496 then (if i.val < 495 then [(⟨111, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] else [(⟨93, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)]) else (if i.val < 497 then [(⟨93, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true)] else [(⟨93, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)])) else (if i.val < 500 then (if i.val < 499 then [(⟨93, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨93, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, true)]) else (if i.val < 501 then [(⟨93, of_decide_eq_true rfl⟩, false), (⟨101, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] else [(⟨93, of_decide_eq_true rfl⟩, false), (⟨103, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)]))))))))) else (if i.val < 753 then (if i.val < 627 then (if i.val < 564 then (if i.val < 533 then (if i.val < 517 then (if i.val < 509 then (if i.val < 505 then (if i.val < 503 then [(⟨93, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, false), (⟨139, of_decide_eq_true rfl⟩, true)] else (if i.val < 504 then [(⟨130, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, true), (⟨117, of_decide_eq_true rfl⟩, true)] else [(⟨24, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true), (⟨84, of_decide_eq_true rfl⟩, true)])) else (if i.val < 507 then (if i.val < 506 then [(⟨114, of_decide_eq_true rfl⟩, true), (⟨33, of_decide_eq_true rfl⟩, true)] else [(⟨130, of_decide_eq_true rfl⟩, true), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨25, of_decide_eq_true rfl⟩, true)]) else (if i.val < 508 then [(⟨130, of_decide_eq_true rfl⟩, true), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨130, of_decide_eq_true rfl⟩, true), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨87, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 513 then (if i.val < 511 then (if i.val < 510 then [(⟨130, of_decide_eq_true rfl⟩, true), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨87, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨130, of_decide_eq_true rfl⟩, true), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨99, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)]) else (if i.val < 512 then [(⟨130, of_decide_eq_true rfl⟩, true), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨99, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨95, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)])) else (if i.val < 515 then (if i.val < 514 then [(⟨96, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)] else [(⟨96, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)]) else (if i.val < 516 then [(⟨96, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨78, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 525 then (if i.val < 521 then (if i.val < 519 then (if i.val < 518 then [(⟨97, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨97, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]) else (if i.val < 520 then [(⟨97, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨97, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)])) else (if i.val < 523 then (if i.val < 522 then [(⟨97, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, false), (⟨137, of_decide_eq_true rfl⟩, true)] else [(⟨97, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)]) else (if i.val < 524 then [(⟨97, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, true)] else [(⟨97, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 529 then (if i.val < 527 then (if i.val < 526 then [(⟨97, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, true)] else [(⟨97, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨6, of_decide_eq_true rfl⟩, true)]) else (if i.val < 528 then [(⟨97, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨98, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)])) else (if i.val < 531 then (if i.val < 530 then [(⟨98, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨98, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true)]) else (if i.val < 532 then [(⟨98, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)] else [(⟨98, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 548 then (if i.val < 540 then (if i.val < 536 then (if i.val < 534 then [(⟨98, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else (if i.val < 535 then [(⟨98, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)] else [(⟨98, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)])) else (if i.val < 538 then (if i.val < 537 then [(⟨99, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, false), (⟨132, of_decide_eq_true rfl⟩, false), (⟨121, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨99, of_decide_eq_true rfl⟩, false), (⟨66, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, true)]) else (if i.val < 539 then [(⟨99, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] else [(⟨99, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 544 then (if i.val < 542 then (if i.val < 541 then [(⟨99, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true), (⟨139, of_decide_eq_true rfl⟩, true)] else [(⟨99, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true), (⟨139, of_decide_eq_true rfl⟩, true)]) else (if i.val < 543 then [(⟨100, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)] else [(⟨100, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true)])) else (if i.val < 546 then (if i.val < 545 then [(⟨100, of_decide_eq_true rfl⟩, false), (⟨103, of_decide_eq_true rfl⟩, true)] else [(⟨24, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)]) else (if i.val < 547 then [(⟨24, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true), (⟨61, of_decide_eq_true rfl⟩, false)] else [(⟨26, of_decide_eq_true rfl⟩, false), (⟨101, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 556 then (if i.val < 552 then (if i.val < 550 then (if i.val < 549 then [(⟨102, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)] else [(⟨103, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)]) else (if i.val < 551 then [(⟨104, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)] else [(⟨104, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, true)])) else (if i.val < 554 then (if i.val < 553 then [(⟨105, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] else [(⟨105, of_decide_eq_true rfl⟩, false), (⟨49, of_decide_eq_true rfl⟩, false)]) else (if i.val < 555 then [(⟨105, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, false), (⟨2, of_decide_eq_true rfl⟩, true)] else [(⟨106, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 560 then (if i.val < 558 then (if i.val < 557 then [(⟨106, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] else [(⟨106, of_decide_eq_true rfl⟩, false), (⟨101, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)]) else (if i.val < 559 then [(⟨107, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)] else [(⟨107, of_decide_eq_true rfl⟩, false), (⟨103, of_decide_eq_true rfl⟩, true)])) else (if i.val < 562 then (if i.val < 561 then [(⟨107, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, true)] else [(⟨107, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)]) else (if i.val < 563 then [(⟨107, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨107, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 595 then (if i.val < 579 then (if i.val < 571 then (if i.val < 567 then (if i.val < 565 then [(⟨107, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)] else (if i.val < 566 then [(⟨107, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] else [(⟨107, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true)])) else (if i.val < 569 then (if i.val < 568 then [(⟨107, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)] else [(⟨107, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)]) else (if i.val < 570 then [(⟨107, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] else [(⟨107, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 575 then (if i.val < 573 then (if i.val < 572 then [(⟨107, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] else [(⟨107, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)]) else (if i.val < 574 then [(⟨107, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, true)] else [(⟨108, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, true)])) else (if i.val < 577 then (if i.val < 576 then [(⟨108, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)] else [(⟨108, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)]) else (if i.val < 578 then [(⟨108, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] else [(⟨108, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, true), (⟨3, of_decide_eq_true rfl⟩, false)])))) else (if i.val < 587 then (if i.val < 583 then (if i.val < 581 then (if i.val < 580 then [(⟨108, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, true), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨109, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)]) else (if i.val < 582 then [(⟨109, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, true)] else [(⟨109, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)])) else (if i.val < 585 then (if i.val < 584 then [(⟨109, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)] else [(⟨109, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)]) else (if i.val < 586 then [(⟨109, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨29, of_decide_eq_true rfl⟩, false)] else [(⟨109, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨69, of_decide_eq_true rfl⟩, false)]))) else (if i.val < 591 then (if i.val < 589 then (if i.val < 588 then [(⟨109, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨61, of_decide_eq_true rfl⟩, false)] else [(⟨109, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨3, of_decide_eq_true rfl⟩, false)]) else (if i.val < 590 then [(⟨109, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨94, of_decide_eq_true rfl⟩, true)] else [(⟨109, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨127, of_decide_eq_true rfl⟩, true)])) else (if i.val < 593 then (if i.val < 592 then [(⟨112, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨112, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)]) else (if i.val < 594 then [(⟨112, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, true)] else [(⟨109, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 611 then (if i.val < 603 then (if i.val < 599 then (if i.val < 597 then (if i.val < 596 then [(⟨109, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨109, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)]) else (if i.val < 598 then [(⟨109, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] else [(⟨112, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)])) else (if i.val < 601 then (if i.val < 600 then [(⟨112, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] else [(⟨112, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)]) else (if i.val < 602 then [(⟨112, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)] else [(⟨112, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 607 then (if i.val < 605 then (if i.val < 604 then [(⟨112, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)] else [(⟨112, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, true)]) else (if i.val < 606 then [(⟨112, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, true)] else [(⟨112, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)])) else (if i.val < 609 then (if i.val < 608 then [(⟨112, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] else [(⟨112, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)]) else (if i.val < 610 then [(⟨112, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, true), (⟨16, of_decide_eq_true rfl⟩, true)] else [(⟨114, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 619 then (if i.val < 615 then (if i.val < 613 then (if i.val < 612 then [(⟨114, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else [(⟨114, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)]) else (if i.val < 614 then [(⟨114, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨114, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)])) else (if i.val < 617 then (if i.val < 616 then [(⟨114, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)] else [(⟨114, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)]) else (if i.val < 618 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)] else [(⟨114, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 623 then (if i.val < 621 then (if i.val < 620 then [(⟨114, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, true)] else [(⟨114, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]) else (if i.val < 622 then [(⟨114, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] else [(⟨115, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)])) else (if i.val < 625 then (if i.val < 624 then [(⟨115, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, true)] else [(⟨115, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]) else (if i.val < 626 then [(⟨115, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, false), (⟨80, of_decide_eq_true rfl⟩, true)] else [(⟨116, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)]))))))) else (if i.val < 690 then (if i.val < 658 then (if i.val < 642 then (if i.val < 634 then (if i.val < 630 then (if i.val < 628 then [(⟨116, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true), (⟨71, of_decide_eq_true rfl⟩, true)] else (if i.val < 629 then [(⟨117, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨117, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false)])) else (if i.val < 632 then (if i.val < 631 then [(⟨117, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)] else [(⟨117, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, true)]) else (if i.val < 633 then [(⟨117, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨118, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 638 then (if i.val < 636 then (if i.val < 635 then [(⟨118, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, true)] else [(⟨118, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)]) else (if i.val < 637 then [(⟨118, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] else [(⟨118, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)])) else (if i.val < 640 then (if i.val < 639 then [(⟨131, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, false)] else [(⟨131, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨61, of_decide_eq_true rfl⟩, false)]) else (if i.val < 641 then [(⟨131, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, false)] else [(⟨131, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false)])))) else (if i.val < 650 then (if i.val < 646 then (if i.val < 644 then (if i.val < 643 then [(⟨131, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨118, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)]) else (if i.val < 645 then [(⟨118, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨118, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨119, of_decide_eq_true rfl⟩, true)])) else (if i.val < 648 then (if i.val < 647 then [(⟨119, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, true)] else [(⟨119, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true)]) else (if i.val < 649 then [(⟨120, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] else [(⟨121, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 654 then (if i.val < 652 then (if i.val < 651 then [(⟨121, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] else [(⟨121, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, true)]) else (if i.val < 653 then [(⟨121, of_decide_eq_true rfl⟩, false), (⟨57, of_decide_eq_true rfl⟩, true)] else [(⟨121, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)])) else (if i.val < 656 then (if i.val < 655 then [(⟨121, of_decide_eq_true rfl⟩, false), (⟨132, of_decide_eq_true rfl⟩, true)] else [(⟨121, of_decide_eq_true rfl⟩, false), (⟨138, of_decide_eq_true rfl⟩, true)]) else (if i.val < 657 then [(⟨125, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨125, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 674 then (if i.val < 666 then (if i.val < 662 then (if i.val < 660 then (if i.val < 659 then [(⟨125, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true), (⟨99, of_decide_eq_true rfl⟩, true)] else [(⟨125, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]) else (if i.val < 661 then [(⟨122, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] else [(⟨122, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)])) else (if i.val < 664 then (if i.val < 663 then [(⟨122, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, true)] else [(⟨123, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]) else (if i.val < 665 then [(⟨123, of_decide_eq_true rfl⟩, false), (⟨12, of_decide_eq_true rfl⟩, true)] else [(⟨123, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true), (⟨137, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 670 then (if i.val < 668 then (if i.val < 667 then [(⟨123, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true), (⟨136, of_decide_eq_true rfl⟩, true)] else [(⟨123, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]) else (if i.val < 669 then [(⟨124, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)] else [(⟨124, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)])) else (if i.val < 672 then (if i.val < 671 then [(⟨124, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] else [(⟨124, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)]) else (if i.val < 673 then [(⟨124, of_decide_eq_true rfl⟩, false), (⟨101, of_decide_eq_true rfl⟩, true)] else [(⟨126, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 682 then (if i.val < 678 then (if i.val < 676 then (if i.val < 675 then [(⟨126, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] else [(⟨126, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)]) else (if i.val < 677 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨2, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, true)])) else (if i.val < 680 then (if i.val < 679 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨66, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true)]) else (if i.val < 681 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 686 then (if i.val < 684 then (if i.val < 683 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)]) else (if i.val < 685 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨8, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)])) else (if i.val < 688 then (if i.val < 687 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, true)]) else (if i.val < 689 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 721 then (if i.val < 705 then (if i.val < 697 then (if i.val < 693 then (if i.val < 691 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)] else (if i.val < 692 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, true)])) else (if i.val < 695 then (if i.val < 694 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)]) else (if i.val < 696 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨123, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 701 then (if i.val < 699 then (if i.val < 698 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨125, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨132, of_decide_eq_true rfl⟩, true)]) else (if i.val < 700 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, true)])) else (if i.val < 703 then (if i.val < 702 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨138, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, true)]) else (if i.val < 704 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true), (⟨49, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨105, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 713 then (if i.val < 709 then (if i.val < 707 then (if i.val < 706 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨121, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)] else [(⟨128, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)]) else (if i.val < 708 then [(⟨128, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] else [(⟨128, of_decide_eq_true rfl⟩, false), (⟨110, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)])) else (if i.val < 711 then (if i.val < 710 then [(⟨129, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)]) else (if i.val < 712 then [(⟨129, of_decide_eq_true rfl⟩, false), (⟨12, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 717 then (if i.val < 715 then (if i.val < 714 then [(⟨129, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, true)]) else (if i.val < 716 then [(⟨129, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨142, of_decide_eq_true rfl⟩, true)] else [(⟨130, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)])) else (if i.val < 719 then (if i.val < 718 then [(⟨130, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)] else [(⟨130, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)]) else (if i.val < 720 then [(⟨130, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, true)] else [(⟨130, of_decide_eq_true rfl⟩, false), (⟨103, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 737 then (if i.val < 729 then (if i.val < 725 then (if i.val < 723 then (if i.val < 722 then [(⟨130, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)] else [(⟨130, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)]) else (if i.val < 724 then [(⟨130, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] else [(⟨130, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true)])) else (if i.val < 727 then (if i.val < 726 then [(⟨130, of_decide_eq_true rfl⟩, false), (⟨67, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨130, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)]) else (if i.val < 728 then [(⟨131, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, true)] else [(⟨131, of_decide_eq_true rfl⟩, false), (⟨80, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 733 then (if i.val < 731 then (if i.val < 730 then [(⟨131, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, true)] else [(⟨131, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)]) else (if i.val < 732 then [(⟨131, of_decide_eq_true rfl⟩, false), (⟨104, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] else [(⟨131, of_decide_eq_true rfl⟩, false), (⟨115, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)])) else (if i.val < 735 then (if i.val < 734 then [(⟨131, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)] else [(⟨131, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, true)]) else (if i.val < 736 then [(⟨135, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)] else [(⟨135, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 745 then (if i.val < 741 then (if i.val < 739 then (if i.val < 738 then [(⟨135, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, true)] else [(⟨135, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)]) else (if i.val < 740 then [(⟨135, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)] else [(⟨136, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)])) else (if i.val < 743 then (if i.val < 742 then [(⟨136, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨136, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)]) else (if i.val < 744 then [(⟨137, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)] else [(⟨137, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 749 then (if i.val < 747 then (if i.val < 746 then [(⟨137, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] else [(⟨137, of_decide_eq_true rfl⟩, false), (⟨142, of_decide_eq_true rfl⟩, true)]) else (if i.val < 748 then [(⟨139, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨25, of_decide_eq_true rfl⟩, true)] else [(⟨139, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨56, of_decide_eq_true rfl⟩, true)])) else (if i.val < 751 then (if i.val < 750 then [(⟨139, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] else [(⟨139, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)]) else (if i.val < 752 then [(⟨139, of_decide_eq_true rfl⟩, false), (⟨67, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨139, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)])))))))) else (if i.val < 879 then (if i.val < 816 then (if i.val < 784 then (if i.val < 768 then (if i.val < 760 then (if i.val < 756 then (if i.val < 754 then [(⟨139, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)] else (if i.val < 755 then [(⟨139, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)] else [(⟨139, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)])) else (if i.val < 758 then (if i.val < 757 then [(⟨139, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] else [(⟨139, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)]) else (if i.val < 759 then [(⟨139, of_decide_eq_true rfl⟩, false), (⟨103, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)] else [(⟨140, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 764 then (if i.val < 762 then (if i.val < 761 then [(⟨141, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨141, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)]) else (if i.val < 763 then [(⟨142, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] else [(⟨144, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)])) else (if i.val < 766 then (if i.val < 765 then [(⟨144, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)]) else (if i.val < 767 then [(⟨146, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 776 then (if i.val < 772 then (if i.val < 770 then (if i.val < 769 then [(⟨129, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, true)]) else (if i.val < 771 then [(⟨147, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨147, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)])) else (if i.val < 774 then (if i.val < 773 then [(⟨147, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, true)] else [(⟨83, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, true)]) else (if i.val < 775 then [(⟨147, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, true)] else [(⟨147, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 780 then (if i.val < 778 then (if i.val < 777 then [(⟨147, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)] else [(⟨147, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨137, of_decide_eq_true rfl⟩, true)]) else (if i.val < 779 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, true)])) else (if i.val < 782 then (if i.val < 781 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, false)]) else (if i.val < 783 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨6, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 800 then (if i.val < 792 then (if i.val < 788 then (if i.val < 786 then (if i.val < 785 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨8, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, true)]) else (if i.val < 787 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)])) else (if i.val < 790 then (if i.val < 789 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨12, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, true)]) else (if i.val < 791 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 796 then (if i.val < 794 then (if i.val < 793 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, false)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, true)]) else (if i.val < 795 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨18, of_decide_eq_true rfl⟩, false)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, true)])) else (if i.val < 798 then (if i.val < 797 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)]) else (if i.val < 799 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 808 then (if i.val < 804 then (if i.val < 802 then (if i.val < 801 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)]) else (if i.val < 803 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨28, of_decide_eq_true rfl⟩, false)])) else (if i.val < 806 then (if i.val < 805 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨31, of_decide_eq_true rfl⟩, true)]) else (if i.val < 807 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 812 then (if i.val < 810 then (if i.val < 809 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨35, of_decide_eq_true rfl⟩, true)]) else (if i.val < 811 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, true)])) else (if i.val < 814 then (if i.val < 813 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)]) else (if i.val < 815 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 847 then (if i.val < 831 then (if i.val < 823 then (if i.val < 819 then (if i.val < 817 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨42, of_decide_eq_true rfl⟩, true)] else (if i.val < 818 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, true)])) else (if i.val < 821 then (if i.val < 820 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨46, of_decide_eq_true rfl⟩, true)]) else (if i.val < 822 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 827 then (if i.val < 825 then (if i.val < 824 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨50, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)]) else (if i.val < 826 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, true)])) else (if i.val < 829 then (if i.val < 828 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)]) else (if i.val < 830 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨57, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 839 then (if i.val < 835 then (if i.val < 833 then (if i.val < 832 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)]) else (if i.val < 834 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, true)])) else (if i.val < 837 then (if i.val < 836 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨63, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, true)]) else (if i.val < 838 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 843 then (if i.val < 841 then (if i.val < 840 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨72, of_decide_eq_true rfl⟩, true)]) else (if i.val < 842 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, true)])) else (if i.val < 845 then (if i.val < 844 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)]) else (if i.val < 846 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 863 then (if i.val < 855 then (if i.val < 851 then (if i.val < 849 then (if i.val < 848 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨80, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, true)]) else (if i.val < 850 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)])) else (if i.val < 853 then (if i.val < 852 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)]) else (if i.val < 854 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 859 then (if i.val < 857 then (if i.val < 856 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, true)]) else (if i.val < 858 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)])) else (if i.val < 861 then (if i.val < 860 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)]) else (if i.val < 862 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨97, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 871 then (if i.val < 867 then (if i.val < 865 then (if i.val < 864 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)]) else (if i.val < 866 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨101, of_decide_eq_true rfl⟩, true)])) else (if i.val < 869 then (if i.val < 868 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨103, of_decide_eq_true rfl⟩, true)]) else (if i.val < 870 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨104, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 875 then (if i.val < 873 then (if i.val < 872 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, true)]) else (if i.val < 874 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨110, of_decide_eq_true rfl⟩, true)])) else (if i.val < 877 then (if i.val < 876 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, true)]) else (if i.val < 878 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨115, of_decide_eq_true rfl⟩, true)]))))))) else (if i.val < 942 then (if i.val < 910 then (if i.val < 894 then (if i.val < 886 then (if i.val < 882 then (if i.val < 880 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)] else (if i.val < 881 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, true)])) else (if i.val < 884 then (if i.val < 883 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨119, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, true)]) else (if i.val < 885 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨123, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 890 then (if i.val < 888 then (if i.val < 887 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨125, of_decide_eq_true rfl⟩, true)]) else (if i.val < 889 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)])) else (if i.val < 892 then (if i.val < 891 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)]) else (if i.val < 893 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨132, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 902 then (if i.val < 898 then (if i.val < 896 then (if i.val < 895 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, true)]) else (if i.val < 897 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)])) else (if i.val < 900 then (if i.val < 899 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨137, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨138, of_decide_eq_true rfl⟩, true)]) else (if i.val < 901 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨139, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 906 then (if i.val < 904 then (if i.val < 903 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨142, of_decide_eq_true rfl⟩, true)]) else (if i.val < 905 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true)])) else (if i.val < 908 then (if i.val < 907 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, true)]) else (if i.val < 909 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)] else [(⟨60, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 926 then (if i.val < 918 then (if i.val < 914 then (if i.val < 912 then (if i.val < 911 then [(⟨112, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨114, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 913 then [(⟨83, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨91, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)])) else (if i.val < 916 then (if i.val < 915 then [(⟨131, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 917 then [(⟨118, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨39, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 922 then (if i.val < 920 then (if i.val < 919 then [(⟨116, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨144, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 921 then [(⟨129, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨130, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)])) else (if i.val < 924 then (if i.val < 923 then [(⟨142, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨107, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 925 then [(⟨26, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨93, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 934 then (if i.val < 930 then (if i.val < 928 then (if i.val < 927 then [(⟨25, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨100, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 929 then [(⟨27, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨99, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)])) else (if i.val < 932 then (if i.val < 931 then [(⟨87, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨88, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 933 then [(⟨135, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨137, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 938 then (if i.val < 936 then (if i.val < 935 then [(⟨147, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨82, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 937 then [(⟨32, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)])) else (if i.val < 940 then (if i.val < 939 then [(⟨65, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨113, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 941 then [(⟨101, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨89, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 973 then (if i.val < 957 then (if i.val < 949 then (if i.val < 945 then (if i.val < 943 then [(⟨119, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else (if i.val < 944 then [(⟨98, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨41, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)])) else (if i.val < 947 then (if i.val < 946 then [(⟨78, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨139, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 948 then [(⟨124, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨136, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 953 then (if i.val < 951 then (if i.val < 950 then [(⟨50, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨109, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 952 then [(⟨24, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨111, of_decide_eq_true rfl⟩, false), (⟨148, of_decide_eq_true rfl⟩, true)])) else (if i.val < 955 then (if i.val < 954 then [(⟨4, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨72, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 956 then [(⟨6, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨5, of_decide_eq_true rfl⟩, false), (⟨148, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 965 then (if i.val < 961 then (if i.val < 959 then (if i.val < 958 then [(⟨60, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨112, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 960 then [(⟨114, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨83, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)])) else (if i.val < 963 then (if i.val < 962 then [(⟨91, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨131, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 964 then [(⟨22, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨118, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 969 then (if i.val < 967 then (if i.val < 966 then [(⟨39, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨116, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 968 then [(⟨144, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)])) else (if i.val < 971 then (if i.val < 970 then [(⟨130, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨142, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 972 then [(⟨107, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨26, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 989 then (if i.val < 981 then (if i.val < 977 then (if i.val < 975 then (if i.val < 974 then [(⟨93, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨25, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 976 then [(⟨100, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)])) else (if i.val < 979 then (if i.val < 978 then [(⟨99, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨87, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 980 then [(⟨88, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨135, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 985 then (if i.val < 983 then (if i.val < 982 then [(⟨137, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨147, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 984 then [(⟨82, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨32, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)])) else (if i.val < 987 then (if i.val < 986 then [(⟨45, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨65, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 988 then [(⟨113, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨101, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 997 then (if i.val < 993 then (if i.val < 991 then (if i.val < 990 then [(⟨89, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨119, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 992 then [(⟨98, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨41, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)])) else (if i.val < 995 then (if i.val < 994 then [(⟨78, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨139, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 996 then [(⟨124, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨136, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 1001 then (if i.val < 999 then (if i.val < 998 then [(⟨50, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨109, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 1000 then [(⟨24, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨4, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)])) else (if i.val < 1003 then (if i.val < 1002 then [(⟨72, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨6, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 1004 then [(⟨5, of_decide_eq_true rfl⟩, false), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, true)]))))))))))
+noncomputable def clauses (i : Fin 1009) : List (Literal 150) := (if i.val < 504 then (if i.val < 252 then (if i.val < 126 then (if i.val < 63 then (if i.val < 31 then (if i.val < 15 then (if i.val < 7 then (if i.val < 3 then (if i.val < 1 then [(⟨2, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] else (if i.val < 2 then [(⟨2, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, true)] else [(⟨2, of_decide_eq_true rfl⟩, false), (⟨105, of_decide_eq_true rfl⟩, true)])) else (if i.val < 5 then (if i.val < 4 then [(⟨2, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, true)] else [(⟨2, of_decide_eq_true rfl⟩, false), (⟨138, of_decide_eq_true rfl⟩, true)]) else (if i.val < 6 then [(⟨3, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨3, of_decide_eq_true rfl⟩, false), (⟨66, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 11 then (if i.val < 9 then (if i.val < 8 then [(⟨3, of_decide_eq_true rfl⟩, false), (⟨61, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨3, of_decide_eq_true rfl⟩, false), (⟨12, of_decide_eq_true rfl⟩, true)]) else (if i.val < 10 then [(⟨4, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, true)] else [(⟨4, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)])) else (if i.val < 13 then (if i.val < 12 then [(⟨4, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] else [(⟨4, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)]) else (if i.val < 14 then [(⟨4, of_decide_eq_true rfl⟩, false), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 23 then (if i.val < 19 then (if i.val < 17 then (if i.val < 16 then [(⟨4, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨5, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)]) else (if i.val < 18 then [(⟨5, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)] else [(⟨5, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, true)])) else (if i.val < 21 then (if i.val < 20 then [(⟨5, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, false)] else [(⟨5, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, false)]) else (if i.val < 22 then [(⟨5, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, true)] else [(⟨5, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, true), (⟨50, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 27 then (if i.val < 25 then (if i.val < 24 then [(⟨6, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨6, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, true)]) else (if i.val < 26 then [(⟨6, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false)] else [(⟨6, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)])) else (if i.val < 29 then (if i.val < 28 then [(⟨6, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else [(⟨6, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨80, of_decide_eq_true rfl⟩, true)]) else (if i.val < 30 then [(⟨130, of_decide_eq_true rfl⟩, false), (⟨6, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, true)] else [(⟨6, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 47 then (if i.val < 39 then (if i.val < 35 then (if i.val < 33 then (if i.val < 32 then [(⟨6, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨6, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)]) else (if i.val < 34 then [(⟨7, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)] else [(⟨7, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)])) else (if i.val < 37 then (if i.val < 36 then [(⟨7, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)]) else (if i.val < 38 then [(⟨9, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, true)] else [(⟨9, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 43 then (if i.val < 41 then (if i.val < 40 then [(⟨10, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨10, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, true), (⟨127, of_decide_eq_true rfl⟩, true)]) else (if i.val < 42 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)])) else (if i.val < 45 then (if i.val < 44 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)]) else (if i.val < 46 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨109, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨109, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 55 then (if i.val < 51 then (if i.val < 49 then (if i.val < 48 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true), (⟨25, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true), (⟨56, of_decide_eq_true rfl⟩, true)]) else (if i.val < 50 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)])) else (if i.val < 53 then (if i.val < 52 then [(⟨131, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)]) else (if i.val < 54 then [(⟨11, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨11, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 59 then (if i.val < 57 then (if i.val < 56 then [(⟨12, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, true)] else [(⟨12, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)]) else (if i.val < 58 then [(⟨13, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, true)] else [(⟨13, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, false), (⟨110, of_decide_eq_true rfl⟩, true)])) else (if i.val < 61 then (if i.val < 60 then [(⟨13, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, true)] else [(⟨13, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)]) else (if i.val < 62 then [(⟨15, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] else [(⟨15, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, true), (⟨16, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 94 then (if i.val < 78 then (if i.val < 70 then (if i.val < 66 then (if i.val < 64 then [(⟨16, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] else (if i.val < 65 then [(⟨16, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] else [(⟨16, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, false)])) else (if i.val < 68 then (if i.val < 67 then [(⟨17, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] else [(⟨17, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)]) else (if i.val < 69 then [(⟨33, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨18, of_decide_eq_true rfl⟩, false), (⟨35, of_decide_eq_true rfl⟩, false)]))) else (if i.val < 74 then (if i.val < 72 then (if i.val < 71 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)]) else (if i.val < 73 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)])) else (if i.val < 76 then (if i.val < 75 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)]) else (if i.val < 77 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 86 then (if i.val < 82 then (if i.val < 80 then (if i.val < 79 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)]) else (if i.val < 81 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true)])) else (if i.val < 84 then (if i.val < 83 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, true)]) else (if i.val < 85 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨23, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)]))) else (if i.val < 90 then (if i.val < 88 then (if i.val < 87 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, false), (⟨46, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, true)]) else (if i.val < 89 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨20, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)])) else (if i.val < 92 then (if i.val < 91 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)]) else (if i.val < 93 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨67, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 110 then (if i.val < 102 then (if i.val < 98 then (if i.val < 96 then (if i.val < 95 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨28, of_decide_eq_true rfl⟩, true), (⟨145, of_decide_eq_true rfl⟩, true)]) else (if i.val < 97 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, false), (⟨115, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, true)])) else (if i.val < 100 then (if i.val < 99 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)]) else (if i.val < 101 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 106 then (if i.val < 104 then (if i.val < 103 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)]) else (if i.val < 105 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)])) else (if i.val < 108 then (if i.val < 107 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨104, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)]) else (if i.val < 109 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 118 then (if i.val < 114 then (if i.val < 112 then (if i.val < 111 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨139, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨33, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)]) else (if i.val < 113 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨3, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨22, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨108, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)])) else (if i.val < 116 then (if i.val < 115 then [(⟨23, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨23, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)]) else (if i.val < 117 then [(⟨24, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, true)] else [(⟨24, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 122 then (if i.val < 120 then (if i.val < 119 then [(⟨24, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] else [(⟨24, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)]) else (if i.val < 121 then [(⟨25, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨25, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)])) else (if i.val < 124 then (if i.val < 123 then [(⟨25, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)] else [(⟨26, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨50, of_decide_eq_true rfl⟩, true)]) else (if i.val < 125 then [(⟨26, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, true)] else [(⟨26, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)]))))))) else (if i.val < 189 then (if i.val < 157 then (if i.val < 141 then (if i.val < 133 then (if i.val < 129 then (if i.val < 127 then [(⟨26, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, true)] else (if i.val < 128 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨61, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)])) else (if i.val < 131 then (if i.val < 130 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)]) else (if i.val < 132 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨61, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 137 then (if i.val < 135 then (if i.val < 134 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)]) else (if i.val < 136 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)])) else (if i.val < 139 then (if i.val < 138 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)]) else (if i.val < 140 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 149 then (if i.val < 145 then (if i.val < 143 then (if i.val < 142 then [(⟨24, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨12, of_decide_eq_true rfl⟩, true)] else [(⟨24, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)]) else (if i.val < 144 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)])) else (if i.val < 147 then (if i.val < 146 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)]) else (if i.val < 148 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 153 then (if i.val < 151 then (if i.val < 150 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, true), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]) else (if i.val < 152 then [(⟨27, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)])) else (if i.val < 155 then (if i.val < 154 then [(⟨28, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, false)] else [(⟨28, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, false)]) else (if i.val < 156 then [(⟨28, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, false)] else [(⟨28, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, false)]))))) else (if i.val < 173 then (if i.val < 165 then (if i.val < 161 then (if i.val < 159 then (if i.val < 158 then [(⟨29, of_decide_eq_true rfl⟩, false), (⟨2, of_decide_eq_true rfl⟩, true)] else [(⟨29, of_decide_eq_true rfl⟩, false), (⟨8, of_decide_eq_true rfl⟩, true)]) else (if i.val < 160 then [(⟨29, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)] else [(⟨29, of_decide_eq_true rfl⟩, false), (⟨105, of_decide_eq_true rfl⟩, true)])) else (if i.val < 163 then (if i.val < 162 then [(⟨29, of_decide_eq_true rfl⟩, false), (⟨121, of_decide_eq_true rfl⟩, true)] else [(⟨31, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)]) else (if i.val < 164 then [(⟨31, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨31, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 169 then (if i.val < 167 then (if i.val < 166 then [(⟨31, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] else [(⟨31, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)]) else (if i.val < 168 then [(⟨31, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, true)] else [(⟨31, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)])) else (if i.val < 171 then (if i.val < 170 then [(⟨31, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)]) else (if i.val < 172 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 181 then (if i.val < 177 then (if i.val < 175 then (if i.val < 174 then [(⟨32, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else [(⟨32, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)]) else (if i.val < 176 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)] else [(⟨112, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, true)])) else (if i.val < 179 then (if i.val < 178 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)]) else (if i.val < 180 then [(⟨36, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 185 then (if i.val < 183 then (if i.val < 182 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)]) else (if i.val < 184 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)])) else (if i.val < 187 then (if i.val < 186 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, true)]) else (if i.val < 188 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 220 then (if i.val < 204 then (if i.val < 196 then (if i.val < 192 then (if i.val < 190 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true), (⟨33, of_decide_eq_true rfl⟩, false)] else (if i.val < 191 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)])) else (if i.val < 194 then (if i.val < 193 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)]) else (if i.val < 195 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 200 then (if i.val < 198 then (if i.val < 197 then [(⟨38, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, true)] else [(⟨38, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)]) else (if i.val < 199 then [(⟨39, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨39, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true)])) else (if i.val < 202 then (if i.val < 201 then [(⟨39, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] else [(⟨39, of_decide_eq_true rfl⟩, false), (⟨101, of_decide_eq_true rfl⟩, true)]) else (if i.val < 203 then [(⟨39, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] else [(⟨39, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 212 then (if i.val < 208 then (if i.val < 206 then (if i.val < 205 then [(⟨39, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)] else [(⟨41, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)]) else (if i.val < 207 then [(⟨41, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, false), (⟨61, of_decide_eq_true rfl⟩, true)])) else (if i.val < 210 then (if i.val < 209 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨49, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨49, of_decide_eq_true rfl⟩, false), (⟨121, of_decide_eq_true rfl⟩, false)]) else (if i.val < 211 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨49, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨3, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 216 then (if i.val < 214 then (if i.val < 213 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨121, of_decide_eq_true rfl⟩, false)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨8, of_decide_eq_true rfl⟩, true)]) else (if i.val < 215 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨132, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true), (⟨127, of_decide_eq_true rfl⟩, true), (⟨61, of_decide_eq_true rfl⟩, false)])) else (if i.val < 218 then (if i.val < 217 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨138, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨29, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, false), (⟨66, of_decide_eq_true rfl⟩, true)]) else (if i.val < 219 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 236 then (if i.val < 228 then (if i.val < 224 then (if i.val < 222 then (if i.val < 221 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨57, of_decide_eq_true rfl⟩, true)]) else (if i.val < 223 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)])) else (if i.val < 226 then (if i.val < 225 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)]) else (if i.val < 227 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨108, of_decide_eq_true rfl⟩, false)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 232 then (if i.val < 230 then (if i.val < 229 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true), (⟨61, of_decide_eq_true rfl⟩, false)]) else (if i.val < 231 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨125, of_decide_eq_true rfl⟩, true)])) else (if i.val < 234 then (if i.val < 233 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)]) else (if i.val < 235 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 244 then (if i.val < 240 then (if i.val < 238 then (if i.val < 237 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨57, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨132, of_decide_eq_true rfl⟩, true)]) else (if i.val < 239 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, false), (⟨138, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨121, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨138, of_decide_eq_true rfl⟩, true)])) else (if i.val < 242 then (if i.val < 241 then [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, false), (⟨132, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨121, of_decide_eq_true rfl⟩, true)] else [(⟨42, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)]) else (if i.val < 243 then [(⟨43, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] else [(⟨44, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 248 then (if i.val < 246 then (if i.val < 245 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, true)]) else (if i.val < 247 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)])) else (if i.val < 250 then (if i.val < 249 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨35, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)]) else (if i.val < 251 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)])))))))) else (if i.val < 378 then (if i.val < 315 then (if i.val < 283 then (if i.val < 267 then (if i.val < 259 then (if i.val < 255 then (if i.val < 253 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)] else (if i.val < 254 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨50, of_decide_eq_true rfl⟩, true)])) else (if i.val < 257 then (if i.val < 256 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, true)]) else (if i.val < 258 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 263 then (if i.val < 261 then (if i.val < 260 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)]) else (if i.val < 262 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, true)])) else (if i.val < 265 then (if i.val < 264 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨125, of_decide_eq_true rfl⟩, true)]) else (if i.val < 266 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨123, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 275 then (if i.val < 271 then (if i.val < 269 then (if i.val < 268 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)]) else (if i.val < 270 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)])) else (if i.val < 273 then (if i.val < 272 then [(⟨45, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, true)] else [(⟨45, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)]) else (if i.val < 274 then [(⟨69, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)] else [(⟨69, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 279 then (if i.val < 277 then (if i.val < 276 then [(⟨69, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)] else [(⟨69, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)]) else (if i.val < 278 then [(⟨69, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨69, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true), (⟨79, of_decide_eq_true rfl⟩, true)])) else (if i.val < 281 then (if i.val < 280 then [(⟨46, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] else [(⟨46, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)]) else (if i.val < 282 then [(⟨46, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] else [(⟨46, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 299 then (if i.val < 291 then (if i.val < 287 then (if i.val < 285 then (if i.val < 284 then [(⟨46, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨46, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)]) else (if i.val < 286 then [(⟨46, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true), (⟨71, of_decide_eq_true rfl⟩, true)] else [(⟨46, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, true), (⟨28, of_decide_eq_true rfl⟩, true)])) else (if i.val < 289 then (if i.val < 288 then [(⟨46, of_decide_eq_true rfl⟩, false), (⟨104, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] else [(⟨46, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)]) else (if i.val < 290 then [(⟨46, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)] else [(⟨47, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 295 then (if i.val < 293 then (if i.val < 292 then [(⟨47, of_decide_eq_true rfl⟩, false), (⟨31, of_decide_eq_true rfl⟩, true)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true), (⟨33, of_decide_eq_true rfl⟩, true)]) else (if i.val < 294 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true), (⟨3, of_decide_eq_true rfl⟩, true)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true), (⟨84, of_decide_eq_true rfl⟩, true)])) else (if i.val < 297 then (if i.val < 296 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true), (⟨86, of_decide_eq_true rfl⟩, true)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true), (⟨87, of_decide_eq_true rfl⟩, true)]) else (if i.val < 298 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true), (⟨22, of_decide_eq_true rfl⟩, false)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 307 then (if i.val < 303 then (if i.val < 301 then (if i.val < 300 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, true)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)]) else (if i.val < 302 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, true), (⟨108, of_decide_eq_true rfl⟩, false)])) else (if i.val < 305 then (if i.val < 304 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)]) else (if i.val < 306 then [(⟨48, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] else [(⟨48, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 311 then (if i.val < 309 then (if i.val < 308 then [(⟨50, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true)] else [(⟨50, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)]) else (if i.val < 310 then [(⟨50, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)] else [(⟨50, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, true)])) else (if i.val < 313 then (if i.val < 312 then [(⟨50, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨137, of_decide_eq_true rfl⟩, true)] else [(⟨51, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true), (⟨28, of_decide_eq_true rfl⟩, true)]) else (if i.val < 314 then [(⟨51, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false)] else [(⟨52, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 346 then (if i.val < 330 then (if i.val < 322 then (if i.val < 318 then (if i.val < 316 then [(⟨53, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, true)] else (if i.val < 317 then [(⟨54, of_decide_eq_true rfl⟩, false), (⟨57, of_decide_eq_true rfl⟩, true)] else [(⟨55, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)])) else (if i.val < 320 then (if i.val < 319 then [(⟨55, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, true)] else [(⟨55, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, true)]) else (if i.val < 321 then [(⟨55, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨55, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 326 then (if i.val < 324 then (if i.val < 323 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨6, of_decide_eq_true rfl⟩, true)]) else (if i.val < 325 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)])) else (if i.val < 328 then (if i.val < 327 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)]) else (if i.val < 329 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 338 then (if i.val < 334 then (if i.val < 332 then (if i.val < 331 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, true)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, true)]) else (if i.val < 333 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨110, of_decide_eq_true rfl⟩, true)])) else (if i.val < 336 then (if i.val < 335 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]) else (if i.val < 337 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, true)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 342 then (if i.val < 340 then (if i.val < 339 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, true)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)]) else (if i.val < 341 then [(⟨56, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨46, of_decide_eq_true rfl⟩, true)] else [(⟨56, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, true)])) else (if i.val < 344 then (if i.val < 343 then [(⟨59, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨60, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, true)]) else (if i.val < 345 then [(⟨60, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] else [(⟨60, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 362 then (if i.val < 354 then (if i.val < 350 then (if i.val < 348 then (if i.val < 347 then [(⟨60, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, true)]) else (if i.val < 349 then [(⟨61, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨61, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)])) else (if i.val < 352 then (if i.val < 351 then [(⟨61, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, true)] else [(⟨62, of_decide_eq_true rfl⟩, false), (⟨104, of_decide_eq_true rfl⟩, true)]) else (if i.val < 353 then [(⟨62, of_decide_eq_true rfl⟩, false), (⟨115, of_decide_eq_true rfl⟩, true)] else [(⟨63, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 358 then (if i.val < 356 then (if i.val < 355 then [(⟨63, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)] else [(⟨64, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true)]) else (if i.val < 357 then [(⟨64, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)] else [(⟨64, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨63, of_decide_eq_true rfl⟩, true)])) else (if i.val < 360 then (if i.val < 359 then [(⟨65, of_decide_eq_true rfl⟩, false), (⟨142, of_decide_eq_true rfl⟩, true)] else [(⟨69, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)]) else (if i.val < 361 then [(⟨70, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false)] else [(⟨131, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 370 then (if i.val < 366 then (if i.val < 364 then (if i.val < 363 then [(⟨131, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] else [(⟨72, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)]) else (if i.val < 365 then [(⟨72, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨72, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)])) else (if i.val < 368 then (if i.val < 367 then [(⟨72, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true)] else [(⟨72, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)]) else (if i.val < 369 then [(⟨72, of_decide_eq_true rfl⟩, false), (⟨139, of_decide_eq_true rfl⟩, true)] else [(⟨73, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 374 then (if i.val < 372 then (if i.val < 371 then [(⟨73, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)] else [(⟨73, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, true)]) else (if i.val < 373 then [(⟨73, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else [(⟨74, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)])) else (if i.val < 376 then (if i.val < 375 then [(⟨74, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨74, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)]) else (if i.val < 377 then [(⟨75, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, true)] else [(⟨75, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)]))))))) else (if i.val < 441 then (if i.val < 409 then (if i.val < 393 then (if i.val < 385 then (if i.val < 381 then (if i.val < 379 then [(⟨77, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, true)] else (if i.val < 380 then [(⟨77, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else [(⟨77, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)])) else (if i.val < 383 then (if i.val < 382 then [(⟨77, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨77, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]) else (if i.val < 384 then [(⟨77, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)] else [(⟨77, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 389 then (if i.val < 387 then (if i.val < 386 then [(⟨77, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true), (⟨94, of_decide_eq_true rfl⟩, true)] else [(⟨77, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)]) else (if i.val < 388 then [(⟨77, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨77, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)])) else (if i.val < 391 then (if i.val < 390 then [(⟨78, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, false), (⟨72, of_decide_eq_true rfl⟩, true)] else [(⟨78, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)]) else (if i.val < 392 then [(⟨78, of_decide_eq_true rfl⟩, false), (⟨50, of_decide_eq_true rfl⟩, true)] else [(⟨78, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 401 then (if i.val < 397 then (if i.val < 395 then (if i.val < 394 then [(⟨78, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)] else [(⟨78, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)]) else (if i.val < 396 then [(⟨78, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)] else [(⟨78, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)])) else (if i.val < 399 then (if i.val < 398 then [(⟨78, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)] else [(⟨78, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)]) else (if i.val < 400 then [(⟨78, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 405 then (if i.val < 403 then (if i.val < 402 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)]) else (if i.val < 404 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)])) else (if i.val < 407 then (if i.val < 406 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, true)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)]) else (if i.val < 408 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 425 then (if i.val < 417 then (if i.val < 413 then (if i.val < 411 then (if i.val < 410 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨123, of_decide_eq_true rfl⟩, true)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨125, of_decide_eq_true rfl⟩, true)]) else (if i.val < 412 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨139, of_decide_eq_true rfl⟩, true)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)])) else (if i.val < 415 then (if i.val < 414 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)]) else (if i.val < 416 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true), (⟨67, of_decide_eq_true rfl⟩, false)] else [(⟨79, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 421 then (if i.val < 419 then (if i.val < 418 then [(⟨79, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨70, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, true)]) else (if i.val < 420 then [(⟨114, of_decide_eq_true rfl⟩, false), (⟨18, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, false)] else [(⟨114, of_decide_eq_true rfl⟩, false), (⟨18, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false)])) else (if i.val < 423 then (if i.val < 422 then [(⟨80, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)] else [(⟨80, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, true)]) else (if i.val < 424 then [(⟨80, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, true)] else [(⟨80, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 433 then (if i.val < 429 then (if i.val < 427 then (if i.val < 426 then [(⟨81, of_decide_eq_true rfl⟩, false), (⟨80, of_decide_eq_true rfl⟩, true)] else [(⟨86, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨33, of_decide_eq_true rfl⟩, true)]) else (if i.val < 428 then [(⟨86, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨3, of_decide_eq_true rfl⟩, true)] else [(⟨86, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨108, of_decide_eq_true rfl⟩, false)])) else (if i.val < 431 then (if i.val < 430 then [(⟨82, of_decide_eq_true rfl⟩, false), (⟨35, of_decide_eq_true rfl⟩, true)] else [(⟨83, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)]) else (if i.val < 432 then [(⟨83, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)] else [(⟨83, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 437 then (if i.val < 435 then (if i.val < 434 then [(⟨83, of_decide_eq_true rfl⟩, false), (⟨35, of_decide_eq_true rfl⟩, true)] else [(⟨91, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)]) else (if i.val < 436 then [(⟨83, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)] else [(⟨83, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, true)])) else (if i.val < 439 then (if i.val < 438 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)]) else (if i.val < 440 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 472 then (if i.val < 456 then (if i.val < 448 then (if i.val < 444 then (if i.val < 442 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] else (if i.val < 443 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)])) else (if i.val < 446 then (if i.val < 445 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨104, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)]) else (if i.val < 447 then [(⟨84, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)] else [(⟨84, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 452 then (if i.val < 450 then (if i.val < 449 then [(⟨85, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)] else [(⟨85, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]) else (if i.val < 451 then [(⟨85, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨86, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, true)])) else (if i.val < 454 then (if i.val < 453 then [(⟨86, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true)] else [(⟨86, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)]) else (if i.val < 455 then [(⟨86, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] else [(⟨86, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 464 then (if i.val < 460 then (if i.val < 458 then (if i.val < 457 then [(⟨24, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨87, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨77, of_decide_eq_true rfl⟩, true)]) else (if i.val < 459 then [(⟨87, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] else [(⟨87, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)])) else (if i.val < 462 then (if i.val < 461 then [(⟨87, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)] else [(⟨87, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)]) else (if i.val < 463 then [(⟨87, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨87, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 468 then (if i.val < 466 then (if i.val < 465 then [(⟨88, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)] else [(⟨89, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true)]) else (if i.val < 467 then [(⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)] else [(⟨90, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)])) else (if i.val < 470 then (if i.val < 469 then [(⟨90, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true)] else [(⟨91, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)]) else (if i.val < 471 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, true)] else [(⟨91, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 488 then (if i.val < 480 then (if i.val < 476 then (if i.val < 474 then (if i.val < 473 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)] else [(⟨91, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, true)]) else (if i.val < 475 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, true)] else [(⟨91, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)])) else (if i.val < 478 then (if i.val < 477 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] else [(⟨91, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)]) else (if i.val < 479 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)] else [(⟨24, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)]))) else (if i.val < 484 then (if i.val < 482 then (if i.val < 481 then [(⟨24, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨24, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]) else (if i.val < 483 then [(⟨92, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, true)])) else (if i.val < 486 then (if i.val < 485 then [(⟨92, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, true)] else [(⟨92, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, true)]) else (if i.val < 487 then [(⟨92, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨92, of_decide_eq_true rfl⟩, false), (⟨80, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 496 then (if i.val < 492 then (if i.val < 490 then (if i.val < 489 then [(⟨129, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else [(⟨92, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)]) else (if i.val < 491 then [(⟨92, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨92, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)])) else (if i.val < 494 then (if i.val < 493 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)]) else (if i.val < 495 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨61, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)]))) else (if i.val < 500 then (if i.val < 498 then (if i.val < 497 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨111, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)]) else (if i.val < 499 then [(⟨93, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] else [(⟨93, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true)])) else (if i.val < 502 then (if i.val < 501 then [(⟨93, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)] else [(⟨93, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)]) else (if i.val < 503 then [(⟨93, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, true)] else [(⟨93, of_decide_eq_true rfl⟩, false), (⟨101, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)]))))))))) else (if i.val < 756 then (if i.val < 630 then (if i.val < 567 then (if i.val < 535 then (if i.val < 519 then (if i.val < 511 then (if i.val < 507 then (if i.val < 505 then [(⟨93, of_decide_eq_true rfl⟩, false), (⟨103, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] else (if i.val < 506 then [(⟨93, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, false), (⟨139, of_decide_eq_true rfl⟩, true)] else [(⟨130, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, true), (⟨117, of_decide_eq_true rfl⟩, true)])) else (if i.val < 509 then (if i.val < 508 then [(⟨24, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true), (⟨84, of_decide_eq_true rfl⟩, true)] else [(⟨114, of_decide_eq_true rfl⟩, true), (⟨33, of_decide_eq_true rfl⟩, true)]) else (if i.val < 510 then [(⟨130, of_decide_eq_true rfl⟩, true), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨25, of_decide_eq_true rfl⟩, true)] else [(⟨130, of_decide_eq_true rfl⟩, true), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨56, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 515 then (if i.val < 513 then (if i.val < 512 then [(⟨130, of_decide_eq_true rfl⟩, true), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨87, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)] else [(⟨130, of_decide_eq_true rfl⟩, true), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨87, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)]) else (if i.val < 514 then [(⟨130, of_decide_eq_true rfl⟩, true), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨99, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)] else [(⟨130, of_decide_eq_true rfl⟩, true), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨99, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)])) else (if i.val < 517 then (if i.val < 516 then [(⟨95, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] else [(⟨96, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)]) else (if i.val < 518 then [(⟨96, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)] else [(⟨96, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 527 then (if i.val < 523 then (if i.val < 521 then (if i.val < 520 then [(⟨78, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)] else [(⟨97, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)]) else (if i.val < 522 then [(⟨97, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨97, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)])) else (if i.val < 525 then (if i.val < 524 then [(⟨97, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨97, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, false), (⟨137, of_decide_eq_true rfl⟩, true)]) else (if i.val < 526 then [(⟨97, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)] else [(⟨97, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 531 then (if i.val < 529 then (if i.val < 528 then [(⟨97, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)] else [(⟨97, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, true)]) else (if i.val < 530 then [(⟨97, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨6, of_decide_eq_true rfl⟩, true)] else [(⟨97, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)])) else (if i.val < 533 then (if i.val < 532 then [(⟨98, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)] else [(⟨98, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)]) else (if i.val < 534 then [(⟨98, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true)] else [(⟨98, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 551 then (if i.val < 543 then (if i.val < 539 then (if i.val < 537 then (if i.val < 536 then [(⟨98, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)] else [(⟨98, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)]) else (if i.val < 538 then [(⟨98, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)] else [(⟨98, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)])) else (if i.val < 541 then (if i.val < 540 then [(⟨99, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, false), (⟨132, of_decide_eq_true rfl⟩, false), (⟨121, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)] else [(⟨99, of_decide_eq_true rfl⟩, false), (⟨66, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, true)]) else (if i.val < 542 then [(⟨99, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] else [(⟨99, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 547 then (if i.val < 545 then (if i.val < 544 then [(⟨99, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true), (⟨139, of_decide_eq_true rfl⟩, true)] else [(⟨99, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true), (⟨139, of_decide_eq_true rfl⟩, true)]) else (if i.val < 546 then [(⟨100, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)] else [(⟨100, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true)])) else (if i.val < 549 then (if i.val < 548 then [(⟨100, of_decide_eq_true rfl⟩, false), (⟨103, of_decide_eq_true rfl⟩, true)] else [(⟨24, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)]) else (if i.val < 550 then [(⟨24, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true), (⟨61, of_decide_eq_true rfl⟩, false)] else [(⟨26, of_decide_eq_true rfl⟩, false), (⟨101, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 559 then (if i.val < 555 then (if i.val < 553 then (if i.val < 552 then [(⟨102, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)] else [(⟨103, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)]) else (if i.val < 554 then [(⟨104, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)] else [(⟨104, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, true)])) else (if i.val < 557 then (if i.val < 556 then [(⟨105, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] else [(⟨105, of_decide_eq_true rfl⟩, false), (⟨49, of_decide_eq_true rfl⟩, false)]) else (if i.val < 558 then [(⟨105, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, false), (⟨2, of_decide_eq_true rfl⟩, true)] else [(⟨106, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 563 then (if i.val < 561 then (if i.val < 560 then [(⟨106, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] else [(⟨106, of_decide_eq_true rfl⟩, false), (⟨101, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)]) else (if i.val < 562 then [(⟨107, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)] else [(⟨107, of_decide_eq_true rfl⟩, false), (⟨103, of_decide_eq_true rfl⟩, true)])) else (if i.val < 565 then (if i.val < 564 then [(⟨107, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, true)] else [(⟨107, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)]) else (if i.val < 566 then [(⟨107, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)] else [(⟨107, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 598 then (if i.val < 582 then (if i.val < 574 then (if i.val < 570 then (if i.val < 568 then [(⟨107, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)] else (if i.val < 569 then [(⟨107, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] else [(⟨107, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true)])) else (if i.val < 572 then (if i.val < 571 then [(⟨107, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)] else [(⟨107, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)]) else (if i.val < 573 then [(⟨107, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] else [(⟨107, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 578 then (if i.val < 576 then (if i.val < 575 then [(⟨107, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] else [(⟨107, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)]) else (if i.val < 577 then [(⟨107, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, true)] else [(⟨108, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, true)])) else (if i.val < 580 then (if i.val < 579 then [(⟨108, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)] else [(⟨108, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)]) else (if i.val < 581 then [(⟨108, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] else [(⟨108, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, true), (⟨3, of_decide_eq_true rfl⟩, false)])))) else (if i.val < 590 then (if i.val < 586 then (if i.val < 584 then (if i.val < 583 then [(⟨108, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, true), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨109, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)]) else (if i.val < 585 then [(⟨109, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, true)] else [(⟨109, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)])) else (if i.val < 588 then (if i.val < 587 then [(⟨109, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)] else [(⟨109, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)]) else (if i.val < 589 then [(⟨109, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨29, of_decide_eq_true rfl⟩, false)] else [(⟨109, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨69, of_decide_eq_true rfl⟩, false)]))) else (if i.val < 594 then (if i.val < 592 then (if i.val < 591 then [(⟨109, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨61, of_decide_eq_true rfl⟩, false)] else [(⟨109, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨3, of_decide_eq_true rfl⟩, false)]) else (if i.val < 593 then [(⟨109, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨94, of_decide_eq_true rfl⟩, true)] else [(⟨109, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨127, of_decide_eq_true rfl⟩, true)])) else (if i.val < 596 then (if i.val < 595 then [(⟨112, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨112, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)]) else (if i.val < 597 then [(⟨112, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, true)] else [(⟨109, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 614 then (if i.val < 606 then (if i.val < 602 then (if i.val < 600 then (if i.val < 599 then [(⟨109, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨109, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)]) else (if i.val < 601 then [(⟨109, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] else [(⟨112, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)])) else (if i.val < 604 then (if i.val < 603 then [(⟨112, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] else [(⟨112, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)]) else (if i.val < 605 then [(⟨112, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)] else [(⟨112, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 610 then (if i.val < 608 then (if i.val < 607 then [(⟨112, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)] else [(⟨112, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, true)]) else (if i.val < 609 then [(⟨112, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, true)] else [(⟨112, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)])) else (if i.val < 612 then (if i.val < 611 then [(⟨112, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] else [(⟨112, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)]) else (if i.val < 613 then [(⟨112, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, true), (⟨16, of_decide_eq_true rfl⟩, true)] else [(⟨114, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 622 then (if i.val < 618 then (if i.val < 616 then (if i.val < 615 then [(⟨114, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else [(⟨114, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)]) else (if i.val < 617 then [(⟨114, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨114, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)])) else (if i.val < 620 then (if i.val < 619 then [(⟨114, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)] else [(⟨114, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)]) else (if i.val < 621 then [(⟨91, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)] else [(⟨114, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 626 then (if i.val < 624 then (if i.val < 623 then [(⟨114, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, true)] else [(⟨114, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]) else (if i.val < 625 then [(⟨114, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] else [(⟨115, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)])) else (if i.val < 628 then (if i.val < 627 then [(⟨115, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, true)] else [(⟨115, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, true), (⟨4, of_decide_eq_true rfl⟩, true)]) else (if i.val < 629 then [(⟨115, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨115, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, false), (⟨80, of_decide_eq_true rfl⟩, true)]))))))) else (if i.val < 693 then (if i.val < 661 then (if i.val < 645 then (if i.val < 637 then (if i.val < 633 then (if i.val < 631 then [(⟨116, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] else (if i.val < 632 then [(⟨116, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true), (⟨71, of_decide_eq_true rfl⟩, true)] else [(⟨117, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)])) else (if i.val < 635 then (if i.val < 634 then [(⟨117, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false)] else [(⟨117, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)]) else (if i.val < 636 then [(⟨117, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, true)] else [(⟨117, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 641 then (if i.val < 639 then (if i.val < 638 then [(⟨118, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)] else [(⟨118, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, true)]) else (if i.val < 640 then [(⟨118, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)] else [(⟨118, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)])) else (if i.val < 643 then (if i.val < 642 then [(⟨118, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] else [(⟨131, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, false)]) else (if i.val < 644 then [(⟨131, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨61, of_decide_eq_true rfl⟩, false)] else [(⟨131, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, false)])))) else (if i.val < 653 then (if i.val < 649 then (if i.val < 647 then (if i.val < 646 then [(⟨131, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false)] else [(⟨131, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)]) else (if i.val < 648 then [(⟨118, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)] else [(⟨118, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)])) else (if i.val < 651 then (if i.val < 650 then [(⟨118, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨119, of_decide_eq_true rfl⟩, true)] else [(⟨119, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, true)]) else (if i.val < 652 then [(⟨119, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true)] else [(⟨120, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 657 then (if i.val < 655 then (if i.val < 654 then [(⟨121, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, true)] else [(⟨121, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)]) else (if i.val < 656 then [(⟨121, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, true)] else [(⟨121, of_decide_eq_true rfl⟩, false), (⟨57, of_decide_eq_true rfl⟩, true)])) else (if i.val < 659 then (if i.val < 658 then [(⟨121, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)] else [(⟨121, of_decide_eq_true rfl⟩, false), (⟨132, of_decide_eq_true rfl⟩, true)]) else (if i.val < 660 then [(⟨121, of_decide_eq_true rfl⟩, false), (⟨138, of_decide_eq_true rfl⟩, true)] else [(⟨125, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 677 then (if i.val < 669 then (if i.val < 665 then (if i.val < 663 then (if i.val < 662 then [(⟨125, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)] else [(⟨125, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true), (⟨99, of_decide_eq_true rfl⟩, true)]) else (if i.val < 664 then [(⟨125, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨122, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)])) else (if i.val < 667 then (if i.val < 666 then [(⟨122, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] else [(⟨122, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, true)]) else (if i.val < 668 then [(⟨123, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨123, of_decide_eq_true rfl⟩, false), (⟨12, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 673 then (if i.val < 671 then (if i.val < 670 then [(⟨123, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true), (⟨137, of_decide_eq_true rfl⟩, true)] else [(⟨123, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true), (⟨136, of_decide_eq_true rfl⟩, true)]) else (if i.val < 672 then [(⟨123, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] else [(⟨124, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)])) else (if i.val < 675 then (if i.val < 674 then [(⟨124, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨124, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)]) else (if i.val < 676 then [(⟨124, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)] else [(⟨124, of_decide_eq_true rfl⟩, false), (⟨101, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 685 then (if i.val < 681 then (if i.val < 679 then (if i.val < 678 then [(⟨126, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, true)] else [(⟨126, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)]) else (if i.val < 680 then [(⟨126, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨2, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)])) else (if i.val < 683 then (if i.val < 682 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨66, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)]) else (if i.val < 684 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 689 then (if i.val < 687 then (if i.val < 686 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, true)]) else (if i.val < 688 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨8, of_decide_eq_true rfl⟩, true)])) else (if i.val < 691 then (if i.val < 690 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)]) else (if i.val < 692 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 724 then (if i.val < 708 then (if i.val < 700 then (if i.val < 696 then (if i.val < 694 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, true)] else (if i.val < 695 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)])) else (if i.val < 698 then (if i.val < 697 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)]) else (if i.val < 699 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 704 then (if i.val < 702 then (if i.val < 701 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨123, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨125, of_decide_eq_true rfl⟩, true)]) else (if i.val < 703 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨132, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, true)])) else (if i.val < 706 then (if i.val < 705 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨138, of_decide_eq_true rfl⟩, true)]) else (if i.val < 707 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true), (⟨49, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 716 then (if i.val < 712 then (if i.val < 710 then (if i.val < 709 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨105, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨121, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)]) else (if i.val < 711 then [(⟨128, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)] else [(⟨128, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)])) else (if i.val < 714 then (if i.val < 713 then [(⟨128, of_decide_eq_true rfl⟩, false), (⟨110, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)]) else (if i.val < 715 then [(⟨129, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, false), (⟨12, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 720 then (if i.val < 718 then (if i.val < 717 then [(⟨129, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true)]) else (if i.val < 719 then [(⟨129, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨142, of_decide_eq_true rfl⟩, true)])) else (if i.val < 722 then (if i.val < 721 then [(⟨130, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)] else [(⟨130, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)]) else (if i.val < 723 then [(⟨130, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)] else [(⟨130, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 740 then (if i.val < 732 then (if i.val < 728 then (if i.val < 726 then (if i.val < 725 then [(⟨130, of_decide_eq_true rfl⟩, false), (⟨103, of_decide_eq_true rfl⟩, true)] else [(⟨130, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)]) else (if i.val < 727 then [(⟨130, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] else [(⟨130, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)])) else (if i.val < 730 then (if i.val < 729 then [(⟨130, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true)] else [(⟨130, of_decide_eq_true rfl⟩, false), (⟨67, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, false)]) else (if i.val < 731 then [(⟨130, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] else [(⟨131, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 736 then (if i.val < 734 then (if i.val < 733 then [(⟨131, of_decide_eq_true rfl⟩, false), (⟨80, of_decide_eq_true rfl⟩, true)] else [(⟨131, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, true)]) else (if i.val < 735 then [(⟨131, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)] else [(⟨131, of_decide_eq_true rfl⟩, false), (⟨104, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)])) else (if i.val < 738 then (if i.val < 737 then [(⟨131, of_decide_eq_true rfl⟩, false), (⟨115, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] else [(⟨131, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)]) else (if i.val < 739 then [(⟨131, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, true)] else [(⟨135, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 748 then (if i.val < 744 then (if i.val < 742 then (if i.val < 741 then [(⟨135, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)] else [(⟨135, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, true)]) else (if i.val < 743 then [(⟨135, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)] else [(⟨135, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)])) else (if i.val < 746 then (if i.val < 745 then [(⟨136, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)] else [(⟨136, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]) else (if i.val < 747 then [(⟨136, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] else [(⟨137, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 752 then (if i.val < 750 then (if i.val < 749 then [(⟨137, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] else [(⟨137, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)]) else (if i.val < 751 then [(⟨137, of_decide_eq_true rfl⟩, false), (⟨142, of_decide_eq_true rfl⟩, true)] else [(⟨139, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨25, of_decide_eq_true rfl⟩, true)])) else (if i.val < 754 then (if i.val < 753 then [(⟨139, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨56, of_decide_eq_true rfl⟩, true)] else [(⟨139, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)]) else (if i.val < 755 then [(⟨139, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨139, of_decide_eq_true rfl⟩, false), (⟨67, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)])))))))) else (if i.val < 882 then (if i.val < 819 then (if i.val < 787 then (if i.val < 771 then (if i.val < 763 then (if i.val < 759 then (if i.val < 757 then [(⟨139, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] else (if i.val < 758 then [(⟨139, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)] else [(⟨139, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)])) else (if i.val < 761 then (if i.val < 760 then [(⟨139, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] else [(⟨139, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)]) else (if i.val < 762 then [(⟨139, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] else [(⟨139, of_decide_eq_true rfl⟩, false), (⟨103, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 767 then (if i.val < 765 then (if i.val < 764 then [(⟨140, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)] else [(⟨141, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)]) else (if i.val < 766 then [(⟨141, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)] else [(⟨142, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)])) else (if i.val < 769 then (if i.val < 768 then [(⟨144, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] else [(⟨144, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)]) else (if i.val < 770 then [(⟨129, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] else [(⟨146, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 779 then (if i.val < 775 then (if i.val < 773 then (if i.val < 772 then [(⟨129, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, true)]) else (if i.val < 774 then [(⟨129, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, true)] else [(⟨147, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)])) else (if i.val < 777 then (if i.val < 776 then [(⟨147, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] else [(⟨147, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, true)]) else (if i.val < 778 then [(⟨83, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, true)] else [(⟨147, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 783 then (if i.val < 781 then (if i.val < 780 then [(⟨147, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)] else [(⟨147, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)]) else (if i.val < 782 then [(⟨147, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨137, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, true)])) else (if i.val < 785 then (if i.val < 784 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)]) else (if i.val < 786 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, false)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨6, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 803 then (if i.val < 795 then (if i.val < 791 then (if i.val < 789 then (if i.val < 788 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨8, of_decide_eq_true rfl⟩, true)]) else (if i.val < 790 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, true)])) else (if i.val < 793 then (if i.val < 792 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨12, of_decide_eq_true rfl⟩, true)]) else (if i.val < 794 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 799 then (if i.val < 797 then (if i.val < 796 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, false)]) else (if i.val < 798 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨18, of_decide_eq_true rfl⟩, false)])) else (if i.val < 801 then (if i.val < 800 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, true)]) else (if i.val < 802 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 811 then (if i.val < 807 then (if i.val < 805 then (if i.val < 804 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)]) else (if i.val < 806 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)])) else (if i.val < 809 then (if i.val < 808 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨28, of_decide_eq_true rfl⟩, false)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, true)]) else (if i.val < 810 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨31, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 815 then (if i.val < 813 then (if i.val < 812 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, true)]) else (if i.val < 814 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨35, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, true)])) else (if i.val < 817 then (if i.val < 816 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)]) else (if i.val < 818 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 850 then (if i.val < 834 then (if i.val < 826 then (if i.val < 822 then (if i.val < 820 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true)] else (if i.val < 821 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨42, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, true)])) else (if i.val < 824 then (if i.val < 823 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)]) else (if i.val < 825 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨46, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 830 then (if i.val < 828 then (if i.val < 827 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨50, of_decide_eq_true rfl⟩, true)]) else (if i.val < 829 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, true)])) else (if i.val < 832 then (if i.val < 831 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, true)]) else (if i.val < 833 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 842 then (if i.val < 838 then (if i.val < 836 then (if i.val < 835 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨57, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, true)]) else (if i.val < 837 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)])) else (if i.val < 840 then (if i.val < 839 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨63, of_decide_eq_true rfl⟩, true)]) else (if i.val < 841 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 846 then (if i.val < 844 then (if i.val < 843 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false)]) else (if i.val < 845 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨72, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)])) else (if i.val < 848 then (if i.val < 847 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)]) else (if i.val < 849 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 866 then (if i.val < 858 then (if i.val < 854 then (if i.val < 852 then (if i.val < 851 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨80, of_decide_eq_true rfl⟩, true)]) else (if i.val < 853 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)])) else (if i.val < 856 then (if i.val < 855 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)]) else (if i.val < 857 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 862 then (if i.val < 860 then (if i.val < 859 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)]) else (if i.val < 861 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)])) else (if i.val < 864 then (if i.val < 863 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, true)]) else (if i.val < 865 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 874 then (if i.val < 870 then (if i.val < 868 then (if i.val < 867 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨97, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)]) else (if i.val < 869 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)])) else (if i.val < 872 then (if i.val < 871 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨101, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, true)]) else (if i.val < 873 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨103, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨104, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 878 then (if i.val < 876 then (if i.val < 875 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, true)]) else (if i.val < 877 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, true)])) else (if i.val < 880 then (if i.val < 879 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨110, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)]) else (if i.val < 881 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)]))))))) else (if i.val < 945 then (if i.val < 913 then (if i.val < 897 then (if i.val < 889 then (if i.val < 885 then (if i.val < 883 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨115, of_decide_eq_true rfl⟩, true)] else (if i.val < 884 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, true)])) else (if i.val < 887 then (if i.val < 886 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨119, of_decide_eq_true rfl⟩, true)]) else (if i.val < 888 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 893 then (if i.val < 891 then (if i.val < 890 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨123, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)]) else (if i.val < 892 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨125, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)])) else (if i.val < 895 then (if i.val < 894 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)]) else (if i.val < 896 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 905 then (if i.val < 901 then (if i.val < 899 then (if i.val < 898 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨132, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, true)]) else (if i.val < 900 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)])) else (if i.val < 903 then (if i.val < 902 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨137, of_decide_eq_true rfl⟩, true)]) else (if i.val < 904 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨138, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨139, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 909 then (if i.val < 907 then (if i.val < 906 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, true)]) else (if i.val < 908 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨142, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, true)])) else (if i.val < 911 then (if i.val < 910 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, true)]) else (if i.val < 912 then [(⟨127, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, true)] else [(⟨127, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 929 then (if i.val < 921 then (if i.val < 917 then (if i.val < 915 then (if i.val < 914 then [(⟨60, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨112, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 916 then [(⟨114, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨83, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)])) else (if i.val < 919 then (if i.val < 918 then [(⟨91, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨131, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 920 then [(⟨22, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨118, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 925 then (if i.val < 923 then (if i.val < 922 then [(⟨39, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨116, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 924 then [(⟨144, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)])) else (if i.val < 927 then (if i.val < 926 then [(⟨130, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨142, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 928 then [(⟨107, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨26, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 937 then (if i.val < 933 then (if i.val < 931 then (if i.val < 930 then [(⟨93, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨25, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 932 then [(⟨100, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)])) else (if i.val < 935 then (if i.val < 934 then [(⟨99, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨87, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 936 then [(⟨88, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨135, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 941 then (if i.val < 939 then (if i.val < 938 then [(⟨137, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨147, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 940 then [(⟨82, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨32, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)])) else (if i.val < 943 then (if i.val < 942 then [(⟨45, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨65, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 944 then [(⟨113, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨101, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)])))))) else (if i.val < 977 then (if i.val < 961 then (if i.val < 953 then (if i.val < 949 then (if i.val < 947 then (if i.val < 946 then [(⟨89, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨119, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 948 then [(⟨98, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨41, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)])) else (if i.val < 951 then (if i.val < 950 then [(⟨78, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨139, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 952 then [(⟨124, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨136, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 957 then (if i.val < 955 then (if i.val < 954 then [(⟨50, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨109, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 956 then [(⟨24, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨111, of_decide_eq_true rfl⟩, false), (⟨148, of_decide_eq_true rfl⟩, true)])) else (if i.val < 959 then (if i.val < 958 then [(⟨4, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨72, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)]) else (if i.val < 960 then [(⟨6, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] else [(⟨5, of_decide_eq_true rfl⟩, false), (⟨148, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 969 then (if i.val < 965 then (if i.val < 963 then (if i.val < 962 then [(⟨60, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨112, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 964 then [(⟨114, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨83, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)])) else (if i.val < 967 then (if i.val < 966 then [(⟨91, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨131, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 968 then [(⟨22, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨118, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 973 then (if i.val < 971 then (if i.val < 970 then [(⟨39, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨116, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 972 then [(⟨144, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)])) else (if i.val < 975 then (if i.val < 974 then [(⟨130, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨142, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 976 then [(⟨107, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨26, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]))))) else (if i.val < 993 then (if i.val < 985 then (if i.val < 981 then (if i.val < 979 then (if i.val < 978 then [(⟨93, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨25, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 980 then [(⟨100, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨27, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)])) else (if i.val < 983 then (if i.val < 982 then [(⟨99, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨87, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 984 then [(⟨88, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨135, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 989 then (if i.val < 987 then (if i.val < 986 then [(⟨137, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨147, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 988 then [(⟨82, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨32, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)])) else (if i.val < 991 then (if i.val < 990 then [(⟨45, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨65, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 992 then [(⟨113, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨101, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)])))) else (if i.val < 1001 then (if i.val < 997 then (if i.val < 995 then (if i.val < 994 then [(⟨89, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨119, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 996 then [(⟨98, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨41, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)])) else (if i.val < 999 then (if i.val < 998 then [(⟨78, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨139, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 1000 then [(⟨124, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨136, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]))) else (if i.val < 1005 then (if i.val < 1003 then (if i.val < 1002 then [(⟨50, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨109, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 1004 then [(⟨24, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨4, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)])) else (if i.val < 1007 then (if i.val < 1006 then [(⟨72, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨6, of_decide_eq_true rfl⟩, true), (⟨149, of_decide_eq_true rfl⟩, true)]) else (if i.val < 1008 then [(⟨5, of_decide_eq_true rfl⟩, false), (⟨149, of_decide_eq_true rfl⟩, true)] else [(⟨129, of_decide_eq_true rfl⟩, true)]))))))))))
 /-- The coverage subtree at node 2; `checked2` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert2 : Certificate 150 1768 1005 := (.reject ⟨1004, of_decide_eq_true rfl⟩)
+noncomputable def cert2 : Certificate 150 1768 1009 := (.reject ⟨1008, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked2 : Certificate.checkMask projection candidates clauses 0 680564733841876926926749214863536422912 cert2 = true := by
   decide +kernel
 /-- The coverage subtree at node 13; `checked13` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert13 : Certificate 150 1768 1005 := (.reject ⟨915, of_decide_eq_true rfl⟩)
+noncomputable def cert13 : Certificate 150 1768 1009 := (.reject ⟨919, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked13 : Certificate.checkMask projection candidates clauses 680564733841876926926749214863536422912 356812093317673435686167844173274616594169856 cert13 = true := by
   decide +kernel
 /-- The coverage subtree at node 15; `checked15` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert15 : Certificate 150 1768 1005 := (.reject ⟨963, of_decide_eq_true rfl⟩)
+noncomputable def cert15 : Certificate 150 1768 1009 := (.reject ⟨967, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked15 : Certificate.checkMask projection candidates clauses 356812603741223812141498419111588647632109568 713624016494163405950739336535648400689856512 cert15 = true := by
   decide +kernel
 /-- The coverage subtree at node 47; `checked47` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert47 : Certificate 150 1768 1005 := (.split ⟨4, of_decide_eq_true rfl⟩
+noncomputable def cert47 : Certificate 150 1768 1009 := (.split ⟨4, of_decide_eq_true rfl⟩
 (.split ⟨86, of_decide_eq_true rfl⟩
 (.split ⟨13, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
@@ -197,76 +197,76 @@ noncomputable def cert47 : Certificate 150 1768 1005 := (.split ⟨4, of_decide_
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.accept ⟨1232, of_decide_eq_true rfl⟩)
 (.accept ⟨1272, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨648, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨652, of_decide_eq_true rfl⟩))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
-(.split ⟨128, of_decide_eq_true rfl⟩
-(.split ⟨19, of_decide_eq_true rfl⟩
+(.split ⟨71, of_decide_eq_true rfl⟩
+(.reject ⟨627, of_decide_eq_true rfl⟩)
 (.split ⟨6, of_decide_eq_true rfl⟩
+(.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨2, of_decide_eq_true rfl⟩)
-(.accept ⟨42, of_decide_eq_true rfl⟩))
+(.accept ⟨12, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨42, of_decide_eq_true rfl⟩)
+(.accept ⟨52, of_decide_eq_true rfl⟩)))
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨240, of_decide_eq_true rfl⟩)
-(.accept ⟨280, of_decide_eq_true rfl⟩)))
+(.accept ⟨250, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨280, of_decide_eq_true rfl⟩)
+(.accept ⟨290, of_decide_eq_true rfl⟩))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨478, of_decide_eq_true rfl⟩)
-(.accept ⟨518, of_decide_eq_true rfl⟩))
+(.accept ⟨488, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨518, of_decide_eq_true rfl⟩)
+(.accept ⟨528, of_decide_eq_true rfl⟩)))
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨646, of_decide_eq_true rfl⟩)
-(.accept ⟨686, of_decide_eq_true rfl⟩))))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨12, of_decide_eq_true rfl⟩)
-(.accept ⟨52, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨250, of_decide_eq_true rfl⟩)
-(.accept ⟨290, of_decide_eq_true rfl⟩)))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨488, of_decide_eq_true rfl⟩)
-(.accept ⟨528, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨656, of_decide_eq_true rfl⟩)
+(.accept ⟨656, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨686, of_decide_eq_true rfl⟩)
 (.accept ⟨696, of_decide_eq_true rfl⟩)))))
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨43, of_decide_eq_true rfl⟩
+(.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
 (.accept ⟨1016, of_decide_eq_true rfl⟩)
-(.accept ⟨1056, of_decide_eq_true rfl⟩))
+(.accept ⟨1026, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1056, of_decide_eq_true rfl⟩)
+(.accept ⟨1066, of_decide_eq_true rfl⟩)))
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1224, of_decide_eq_true rfl⟩)
-(.accept ⟨1264, of_decide_eq_true rfl⟩)))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨1026, of_decide_eq_true rfl⟩)
-(.accept ⟨1066, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨1234, of_decide_eq_true rfl⟩)
+(.accept ⟨1234, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1264, of_decide_eq_true rfl⟩)
 (.accept ⟨1274, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨25, of_decide_eq_true rfl⟩)))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨120, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
@@ -321,75 +321,75 @@ noncomputable def cert47 : Certificate 150 1768 1005 := (.split ⟨4, of_decide_
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.accept ⟨1233, of_decide_eq_true rfl⟩)
 (.accept ⟨1273, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨648, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨652, of_decide_eq_true rfl⟩))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
-(.split ⟨128, of_decide_eq_true rfl⟩
-(.split ⟨19, of_decide_eq_true rfl⟩
+(.split ⟨71, of_decide_eq_true rfl⟩
+(.reject ⟨627, of_decide_eq_true rfl⟩)
 (.split ⟨6, of_decide_eq_true rfl⟩
+(.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨3, of_decide_eq_true rfl⟩)
-(.accept ⟨43, of_decide_eq_true rfl⟩))
+(.accept ⟨13, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨43, of_decide_eq_true rfl⟩)
+(.accept ⟨53, of_decide_eq_true rfl⟩)))
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨241, of_decide_eq_true rfl⟩)
-(.accept ⟨281, of_decide_eq_true rfl⟩)))
+(.accept ⟨251, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨281, of_decide_eq_true rfl⟩)
+(.accept ⟨291, of_decide_eq_true rfl⟩))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨479, of_decide_eq_true rfl⟩)
-(.accept ⟨519, of_decide_eq_true rfl⟩))
+(.accept ⟨489, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨519, of_decide_eq_true rfl⟩)
+(.accept ⟨529, of_decide_eq_true rfl⟩)))
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨647, of_decide_eq_true rfl⟩)
-(.accept ⟨687, of_decide_eq_true rfl⟩))))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨13, of_decide_eq_true rfl⟩)
-(.accept ⟨53, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨251, of_decide_eq_true rfl⟩)
-(.accept ⟨291, of_decide_eq_true rfl⟩)))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨489, of_decide_eq_true rfl⟩)
-(.accept ⟨529, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨657, of_decide_eq_true rfl⟩)
+(.accept ⟨657, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨687, of_decide_eq_true rfl⟩)
 (.accept ⟨697, of_decide_eq_true rfl⟩)))))
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨43, of_decide_eq_true rfl⟩
+(.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
 (.accept ⟨1017, of_decide_eq_true rfl⟩)
-(.accept ⟨1057, of_decide_eq_true rfl⟩))
+(.accept ⟨1027, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1057, of_decide_eq_true rfl⟩)
+(.accept ⟨1067, of_decide_eq_true rfl⟩)))
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1225, of_decide_eq_true rfl⟩)
-(.accept ⟨1265, of_decide_eq_true rfl⟩)))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨1027, of_decide_eq_true rfl⟩)
-(.accept ⟨1067, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨1235, of_decide_eq_true rfl⟩)
+(.accept ⟨1235, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1265, of_decide_eq_true rfl⟩)
 (.accept ⟨1275, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))))))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨25, of_decide_eq_true rfl⟩)))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))))))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
-(.reject ⟨769, of_decide_eq_true rfl⟩)
+(.reject ⟨773, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨120, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
@@ -424,12 +424,12 @@ noncomputable def cert47 : Certificate 150 1768 1005 := (.split ⟨4, of_decide_
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.accept ⟨1392, of_decide_eq_true rfl⟩)
 (.accept ⟨1414, of_decide_eq_true rfl⟩)))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.split ⟨6, of_decide_eq_true rfl⟩
@@ -458,67 +458,68 @@ noncomputable def cert47 : Certificate 150 1768 1005 := (.split ⟨4, of_decide_
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.accept ⟨1393, of_decide_eq_true rfl⟩)
 (.accept ⟨1415, of_decide_eq_true rfl⟩)))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))))
-(.reject ⟨648, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))))
+(.reject ⟨652, of_decide_eq_true rfl⟩))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨344, of_decide_eq_true rfl⟩)
+(.reject ⟨347, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
+(.split ⟨71, of_decide_eq_true rfl⟩
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.split ⟨109, of_decide_eq_true rfl⟩
 (.split ⟨5, of_decide_eq_true rfl⟩
 (.split ⟨52, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
+(.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨846, of_decide_eq_true rfl⟩)
-(.accept ⟨916, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.accept ⟨856, of_decide_eq_true rfl⟩)
+(.accept ⟨856, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨916, of_decide_eq_true rfl⟩)
 (.accept ⟨926, of_decide_eq_true rfl⟩)))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1406, of_decide_eq_true rfl⟩)
 (.accept ⟨1416, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
+(.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨847, of_decide_eq_true rfl⟩)
-(.accept ⟨917, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.accept ⟨857, of_decide_eq_true rfl⟩)
+(.accept ⟨857, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨917, of_decide_eq_true rfl⟩)
 (.accept ⟨927, of_decide_eq_true rfl⟩)))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1407, of_decide_eq_true rfl⟩)
 (.accept ⟨1417, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))))))
-(.reject ⟨766, of_decide_eq_true rfl⟩)))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
-(.reject ⟨57, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))))
+(.reject ⟨25, of_decide_eq_true rfl⟩)))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))))))
+(.reject ⟨770, of_decide_eq_true rfl⟩)))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
+(.reject ⟨60, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨144, of_decide_eq_true rfl⟩
-(.reject ⟨449, of_decide_eq_true rfl⟩)
+(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨13, of_decide_eq_true rfl⟩
@@ -530,247 +531,235 @@ noncomputable def cert47 : Certificate 150 1768 1005 := (.split ⟨4, of_decide_
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨120, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
+(.split ⟨43, of_decide_eq_true rfl⟩
+(.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
 (.accept ⟨60, of_decide_eq_true rfl⟩)
-(.accept ⟨80, of_decide_eq_true rfl⟩))
+(.accept ⟨70, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨80, of_decide_eq_true rfl⟩)
+(.accept ⟨90, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨298, of_decide_eq_true rfl⟩)
-(.accept ⟨318, of_decide_eq_true rfl⟩)))
+(.accept ⟨308, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨318, of_decide_eq_true rfl⟩)
+(.accept ⟨328, of_decide_eq_true rfl⟩))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨536, of_decide_eq_true rfl⟩)
-(.accept ⟨556, of_decide_eq_true rfl⟩))
+(.accept ⟨546, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨556, of_decide_eq_true rfl⟩)
+(.accept ⟨566, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨704, of_decide_eq_true rfl⟩)
-(.accept ⟨724, of_decide_eq_true rfl⟩))))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨70, of_decide_eq_true rfl⟩)
-(.accept ⟨90, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨308, of_decide_eq_true rfl⟩)
-(.accept ⟨328, of_decide_eq_true rfl⟩)))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨546, of_decide_eq_true rfl⟩)
-(.accept ⟨566, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨714, of_decide_eq_true rfl⟩)
+(.accept ⟨714, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨724, of_decide_eq_true rfl⟩)
 (.accept ⟨734, of_decide_eq_true rfl⟩)))))
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1074, of_decide_eq_true rfl⟩)
-(.accept ⟨1094, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1282, of_decide_eq_true rfl⟩)
-(.accept ⟨1302, of_decide_eq_true rfl⟩)))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1084, of_decide_eq_true rfl⟩)
-(.accept ⟨1104, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1292, of_decide_eq_true rfl⟩)
-(.accept ⟨1312, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨648, of_decide_eq_true rfl⟩))
-(.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
-(.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
-(.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
-(.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
-(.split ⟨28, of_decide_eq_true rfl⟩
-(.split ⟨128, of_decide_eq_true rfl⟩
+(.accept ⟨1084, of_decide_eq_true rfl⟩))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
+(.accept ⟨1094, of_decide_eq_true rfl⟩)
+(.accept ⟨1104, of_decide_eq_true rfl⟩)))
+(.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1282, of_decide_eq_true rfl⟩)
+(.accept ⟨1292, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1302, of_decide_eq_true rfl⟩)
+(.accept ⟨1312, of_decide_eq_true rfl⟩))))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨652, of_decide_eq_true rfl⟩))
+(.split ⟨62, of_decide_eq_true rfl⟩
+(.reject ⟨343, of_decide_eq_true rfl⟩)
+(.split ⟨104, of_decide_eq_true rfl⟩
+(.reject ⟨351, of_decide_eq_true rfl⟩)
+(.split ⟨115, of_decide_eq_true rfl⟩
+(.reject ⟨352, of_decide_eq_true rfl⟩)
+(.split ⟨37, of_decide_eq_true rfl⟩
+(.reject ⟨626, of_decide_eq_true rfl⟩)
+(.split ⟨28, of_decide_eq_true rfl⟩
+(.split ⟨71, of_decide_eq_true rfl⟩
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨62, of_decide_eq_true rfl⟩)
-(.accept ⟨82, of_decide_eq_true rfl⟩))
+(.accept ⟨72, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨82, of_decide_eq_true rfl⟩)
+(.accept ⟨92, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨300, of_decide_eq_true rfl⟩)
-(.accept ⟨320, of_decide_eq_true rfl⟩)))
+(.accept ⟨310, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨320, of_decide_eq_true rfl⟩)
+(.accept ⟨330, of_decide_eq_true rfl⟩))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨538, of_decide_eq_true rfl⟩)
-(.accept ⟨558, of_decide_eq_true rfl⟩))
+(.accept ⟨548, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨558, of_decide_eq_true rfl⟩)
+(.accept ⟨568, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨706, of_decide_eq_true rfl⟩)
-(.accept ⟨726, of_decide_eq_true rfl⟩))))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨72, of_decide_eq_true rfl⟩)
-(.accept ⟨92, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨310, of_decide_eq_true rfl⟩)
-(.accept ⟨330, of_decide_eq_true rfl⟩)))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨548, of_decide_eq_true rfl⟩)
-(.accept ⟨568, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨716, of_decide_eq_true rfl⟩)
+(.accept ⟨716, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨726, of_decide_eq_true rfl⟩)
 (.accept ⟨736, of_decide_eq_true rfl⟩)))))
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨43, of_decide_eq_true rfl⟩
+(.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
 (.accept ⟨1076, of_decide_eq_true rfl⟩)
-(.accept ⟨1096, of_decide_eq_true rfl⟩))
+(.accept ⟨1086, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1096, of_decide_eq_true rfl⟩)
+(.accept ⟨1106, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1284, of_decide_eq_true rfl⟩)
-(.accept ⟨1304, of_decide_eq_true rfl⟩)))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1086, of_decide_eq_true rfl⟩)
-(.accept ⟨1106, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1294, of_decide_eq_true rfl⟩)
+(.accept ⟨1294, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1304, of_decide_eq_true rfl⟩)
 (.accept ⟨1314, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨120, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
+(.split ⟨43, of_decide_eq_true rfl⟩
+(.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
 (.accept ⟨61, of_decide_eq_true rfl⟩)
-(.accept ⟨81, of_decide_eq_true rfl⟩))
+(.accept ⟨71, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨81, of_decide_eq_true rfl⟩)
+(.accept ⟨91, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨299, of_decide_eq_true rfl⟩)
-(.accept ⟨319, of_decide_eq_true rfl⟩)))
+(.accept ⟨309, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨319, of_decide_eq_true rfl⟩)
+(.accept ⟨329, of_decide_eq_true rfl⟩))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨537, of_decide_eq_true rfl⟩)
-(.accept ⟨557, of_decide_eq_true rfl⟩))
+(.accept ⟨547, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨557, of_decide_eq_true rfl⟩)
+(.accept ⟨567, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨705, of_decide_eq_true rfl⟩)
-(.accept ⟨725, of_decide_eq_true rfl⟩))))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨71, of_decide_eq_true rfl⟩)
-(.accept ⟨91, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨309, of_decide_eq_true rfl⟩)
-(.accept ⟨329, of_decide_eq_true rfl⟩)))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨547, of_decide_eq_true rfl⟩)
-(.accept ⟨567, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨715, of_decide_eq_true rfl⟩)
+(.accept ⟨715, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨725, of_decide_eq_true rfl⟩)
 (.accept ⟨735, of_decide_eq_true rfl⟩)))))
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1075, of_decide_eq_true rfl⟩)
-(.accept ⟨1095, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1283, of_decide_eq_true rfl⟩)
-(.accept ⟨1303, of_decide_eq_true rfl⟩)))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1085, of_decide_eq_true rfl⟩)
-(.accept ⟨1105, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1293, of_decide_eq_true rfl⟩)
-(.accept ⟨1313, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨648, of_decide_eq_true rfl⟩))
-(.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
-(.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
-(.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
-(.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
-(.split ⟨28, of_decide_eq_true rfl⟩
-(.split ⟨128, of_decide_eq_true rfl⟩
+(.accept ⟨1085, of_decide_eq_true rfl⟩))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
+(.accept ⟨1095, of_decide_eq_true rfl⟩)
+(.accept ⟨1105, of_decide_eq_true rfl⟩)))
+(.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1283, of_decide_eq_true rfl⟩)
+(.accept ⟨1293, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1303, of_decide_eq_true rfl⟩)
+(.accept ⟨1313, of_decide_eq_true rfl⟩))))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨652, of_decide_eq_true rfl⟩))
+(.split ⟨62, of_decide_eq_true rfl⟩
+(.reject ⟨343, of_decide_eq_true rfl⟩)
+(.split ⟨104, of_decide_eq_true rfl⟩
+(.reject ⟨351, of_decide_eq_true rfl⟩)
+(.split ⟨115, of_decide_eq_true rfl⟩
+(.reject ⟨352, of_decide_eq_true rfl⟩)
+(.split ⟨37, of_decide_eq_true rfl⟩
+(.reject ⟨626, of_decide_eq_true rfl⟩)
+(.split ⟨28, of_decide_eq_true rfl⟩
+(.split ⟨71, of_decide_eq_true rfl⟩
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨63, of_decide_eq_true rfl⟩)
-(.accept ⟨83, of_decide_eq_true rfl⟩))
+(.accept ⟨73, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨83, of_decide_eq_true rfl⟩)
+(.accept ⟨93, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨301, of_decide_eq_true rfl⟩)
-(.accept ⟨321, of_decide_eq_true rfl⟩)))
+(.accept ⟨311, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨321, of_decide_eq_true rfl⟩)
+(.accept ⟨331, of_decide_eq_true rfl⟩))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨539, of_decide_eq_true rfl⟩)
-(.accept ⟨559, of_decide_eq_true rfl⟩))
+(.accept ⟨549, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨559, of_decide_eq_true rfl⟩)
+(.accept ⟨569, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨707, of_decide_eq_true rfl⟩)
-(.accept ⟨727, of_decide_eq_true rfl⟩))))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨73, of_decide_eq_true rfl⟩)
-(.accept ⟨93, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨311, of_decide_eq_true rfl⟩)
-(.accept ⟨331, of_decide_eq_true rfl⟩)))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨549, of_decide_eq_true rfl⟩)
-(.accept ⟨569, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨717, of_decide_eq_true rfl⟩)
+(.accept ⟨717, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨727, of_decide_eq_true rfl⟩)
 (.accept ⟨737, of_decide_eq_true rfl⟩)))))
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨43, of_decide_eq_true rfl⟩
+(.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
 (.accept ⟨1077, of_decide_eq_true rfl⟩)
-(.accept ⟨1097, of_decide_eq_true rfl⟩))
+(.accept ⟨1087, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1097, of_decide_eq_true rfl⟩)
+(.accept ⟨1107, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1285, of_decide_eq_true rfl⟩)
-(.accept ⟨1305, of_decide_eq_true rfl⟩)))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1087, of_decide_eq_true rfl⟩)
-(.accept ⟨1107, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1295, of_decide_eq_true rfl⟩)
+(.accept ⟨1295, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1305, of_decide_eq_true rfl⟩)
 (.accept ⟨1315, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))))))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))))))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
@@ -781,228 +770,214 @@ noncomputable def cert47 : Certificate 150 1768 1005 := (.split ⟨4, of_decide_
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨120, of_decide_eq_true rfl⟩
-(.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨168, of_decide_eq_true rfl⟩)
-(.accept ⟨406, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.accept ⟨176, of_decide_eq_true rfl⟩)
-(.accept ⟨414, of_decide_eq_true rfl⟩)))
-(.reject ⟨648, of_decide_eq_true rfl⟩))
-(.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
-(.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
-(.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
-(.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
-(.split ⟨28, of_decide_eq_true rfl⟩
+(.accept ⟨176, of_decide_eq_true rfl⟩))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
+(.accept ⟨406, of_decide_eq_true rfl⟩)
+(.accept ⟨414, of_decide_eq_true rfl⟩)))
+(.reject ⟨652, of_decide_eq_true rfl⟩))
+(.split ⟨62, of_decide_eq_true rfl⟩
+(.reject ⟨343, of_decide_eq_true rfl⟩)
+(.split ⟨104, of_decide_eq_true rfl⟩
+(.reject ⟨351, of_decide_eq_true rfl⟩)
+(.split ⟨115, of_decide_eq_true rfl⟩
+(.reject ⟨352, of_decide_eq_true rfl⟩)
+(.split ⟨37, of_decide_eq_true rfl⟩
+(.reject ⟨626, of_decide_eq_true rfl⟩)
+(.split ⟨28, of_decide_eq_true rfl⟩
+(.split ⟨71, of_decide_eq_true rfl⟩
+(.reject ⟨627, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨170, of_decide_eq_true rfl⟩)
-(.accept ⟨408, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.accept ⟨178, of_decide_eq_true rfl⟩)
-(.accept ⟨416, of_decide_eq_true rfl⟩)))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨54, of_decide_eq_true rfl⟩))
+(.accept ⟨178, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨408, of_decide_eq_true rfl⟩)
+(.accept ⟨416, of_decide_eq_true rfl⟩))))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))))
+(.reject ⟨57, of_decide_eq_true rfl⟩))
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨120, of_decide_eq_true rfl⟩
-(.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨200, of_decide_eq_true rfl⟩)
-(.accept ⟨438, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.accept ⟨208, of_decide_eq_true rfl⟩)
-(.accept ⟨446, of_decide_eq_true rfl⟩)))
-(.reject ⟨648, of_decide_eq_true rfl⟩))
-(.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
-(.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
-(.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
-(.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
-(.split ⟨28, of_decide_eq_true rfl⟩
+(.accept ⟨208, of_decide_eq_true rfl⟩))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
+(.accept ⟨438, of_decide_eq_true rfl⟩)
+(.accept ⟨446, of_decide_eq_true rfl⟩)))
+(.reject ⟨652, of_decide_eq_true rfl⟩))
+(.split ⟨62, of_decide_eq_true rfl⟩
+(.reject ⟨343, of_decide_eq_true rfl⟩)
+(.split ⟨104, of_decide_eq_true rfl⟩
+(.reject ⟨351, of_decide_eq_true rfl⟩)
+(.split ⟨115, of_decide_eq_true rfl⟩
+(.reject ⟨352, of_decide_eq_true rfl⟩)
+(.split ⟨37, of_decide_eq_true rfl⟩
+(.reject ⟨626, of_decide_eq_true rfl⟩)
+(.split ⟨28, of_decide_eq_true rfl⟩
+(.split ⟨71, of_decide_eq_true rfl⟩
+(.reject ⟨627, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨202, of_decide_eq_true rfl⟩)
-(.accept ⟨440, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.accept ⟨210, of_decide_eq_true rfl⟩)
-(.accept ⟨448, of_decide_eq_true rfl⟩)))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.accept ⟨210, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨440, of_decide_eq_true rfl⟩)
+(.accept ⟨448, of_decide_eq_true rfl⟩))))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))))))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨120, of_decide_eq_true rfl⟩
-(.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨169, of_decide_eq_true rfl⟩)
-(.accept ⟨407, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.accept ⟨177, of_decide_eq_true rfl⟩)
-(.accept ⟨415, of_decide_eq_true rfl⟩)))
-(.reject ⟨648, of_decide_eq_true rfl⟩))
-(.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
-(.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
-(.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
-(.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
-(.split ⟨28, of_decide_eq_true rfl⟩
+(.accept ⟨177, of_decide_eq_true rfl⟩))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
+(.accept ⟨407, of_decide_eq_true rfl⟩)
+(.accept ⟨415, of_decide_eq_true rfl⟩)))
+(.reject ⟨652, of_decide_eq_true rfl⟩))
+(.split ⟨62, of_decide_eq_true rfl⟩
+(.reject ⟨343, of_decide_eq_true rfl⟩)
+(.split ⟨104, of_decide_eq_true rfl⟩
+(.reject ⟨351, of_decide_eq_true rfl⟩)
+(.split ⟨115, of_decide_eq_true rfl⟩
+(.reject ⟨352, of_decide_eq_true rfl⟩)
+(.split ⟨37, of_decide_eq_true rfl⟩
+(.reject ⟨626, of_decide_eq_true rfl⟩)
+(.split ⟨28, of_decide_eq_true rfl⟩
+(.split ⟨71, of_decide_eq_true rfl⟩
+(.reject ⟨627, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨171, of_decide_eq_true rfl⟩)
-(.accept ⟨409, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.accept ⟨179, of_decide_eq_true rfl⟩)
-(.accept ⟨417, of_decide_eq_true rfl⟩)))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨54, of_decide_eq_true rfl⟩))
+(.accept ⟨179, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨409, of_decide_eq_true rfl⟩)
+(.accept ⟨417, of_decide_eq_true rfl⟩))))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))))
+(.reject ⟨57, of_decide_eq_true rfl⟩))
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨120, of_decide_eq_true rfl⟩
-(.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨201, of_decide_eq_true rfl⟩)
-(.accept ⟨439, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.accept ⟨209, of_decide_eq_true rfl⟩)
-(.accept ⟨447, of_decide_eq_true rfl⟩)))
-(.reject ⟨648, of_decide_eq_true rfl⟩))
-(.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
-(.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
-(.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
-(.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
-(.split ⟨28, of_decide_eq_true rfl⟩
+(.accept ⟨209, of_decide_eq_true rfl⟩))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
+(.accept ⟨439, of_decide_eq_true rfl⟩)
+(.accept ⟨447, of_decide_eq_true rfl⟩)))
+(.reject ⟨652, of_decide_eq_true rfl⟩))
+(.split ⟨62, of_decide_eq_true rfl⟩
+(.reject ⟨343, of_decide_eq_true rfl⟩)
+(.split ⟨104, of_decide_eq_true rfl⟩
+(.reject ⟨351, of_decide_eq_true rfl⟩)
+(.split ⟨115, of_decide_eq_true rfl⟩
+(.reject ⟨352, of_decide_eq_true rfl⟩)
+(.split ⟨37, of_decide_eq_true rfl⟩
+(.reject ⟨626, of_decide_eq_true rfl⟩)
+(.split ⟨28, of_decide_eq_true rfl⟩
+(.split ⟨71, of_decide_eq_true rfl⟩
+(.reject ⟨627, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨203, of_decide_eq_true rfl⟩)
-(.accept ⟨441, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.accept ⟨211, of_decide_eq_true rfl⟩)
-(.accept ⟨449, of_decide_eq_true rfl⟩)))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))))))))
-(.reject ⟨706, of_decide_eq_true rfl⟩))
-(.reject ⟨56, of_decide_eq_true rfl⟩)))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.accept ⟨211, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨441, of_decide_eq_true rfl⟩)
+(.accept ⟨449, of_decide_eq_true rfl⟩))))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))))))))
+(.reject ⟨710, of_decide_eq_true rfl⟩))
+(.reject ⟨59, of_decide_eq_true rfl⟩)))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨767, of_decide_eq_true rfl⟩)
+(.reject ⟨771, of_decide_eq_true rfl⟩)
 (.split ⟨43, of_decide_eq_true rfl⟩
-(.reject ⟨769, of_decide_eq_true rfl⟩)
+(.reject ⟨773, of_decide_eq_true rfl⟩)
 (.split ⟨13, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨120, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
+(.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
 (.accept ⟨884, of_decide_eq_true rfl⟩)
-(.accept ⟨890, of_decide_eq_true rfl⟩))
+(.accept ⟨887, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨890, of_decide_eq_true rfl⟩)
+(.accept ⟨894, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨954, of_decide_eq_true rfl⟩)
-(.accept ⟨960, of_decide_eq_true rfl⟩)))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨887, of_decide_eq_true rfl⟩)
-(.accept ⟨894, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨957, of_decide_eq_true rfl⟩)
+(.accept ⟨957, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨960, of_decide_eq_true rfl⟩)
 (.accept ⟨964, of_decide_eq_true rfl⟩))))
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1444, of_decide_eq_true rfl⟩)
-(.accept ⟨1450, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1447, of_decide_eq_true rfl⟩)
-(.accept ⟨1454, of_decide_eq_true rfl⟩)))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨648, of_decide_eq_true rfl⟩))
-(.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
-(.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
-(.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
-(.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
-(.split ⟨28, of_decide_eq_true rfl⟩
-(.split ⟨128, of_decide_eq_true rfl⟩
+(.accept ⟨1447, of_decide_eq_true rfl⟩))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
+(.accept ⟨1450, of_decide_eq_true rfl⟩)
+(.accept ⟨1454, of_decide_eq_true rfl⟩)))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨652, of_decide_eq_true rfl⟩))
+(.split ⟨62, of_decide_eq_true rfl⟩
+(.reject ⟨343, of_decide_eq_true rfl⟩)
+(.split ⟨104, of_decide_eq_true rfl⟩
+(.reject ⟨351, of_decide_eq_true rfl⟩)
+(.split ⟨115, of_decide_eq_true rfl⟩
+(.reject ⟨352, of_decide_eq_true rfl⟩)
+(.split ⟨37, of_decide_eq_true rfl⟩
+(.reject ⟨626, of_decide_eq_true rfl⟩)
+(.split ⟨28, of_decide_eq_true rfl⟩
+(.split ⟨71, of_decide_eq_true rfl⟩
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨885, of_decide_eq_true rfl⟩)
-(.accept ⟨891, of_decide_eq_true rfl⟩))
+(.accept ⟨888, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨891, of_decide_eq_true rfl⟩)
+(.accept ⟨895, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨955, of_decide_eq_true rfl⟩)
-(.accept ⟨961, of_decide_eq_true rfl⟩)))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨888, of_decide_eq_true rfl⟩)
-(.accept ⟨895, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨958, of_decide_eq_true rfl⟩)
+(.accept ⟨958, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨961, of_decide_eq_true rfl⟩)
 (.accept ⟨965, of_decide_eq_true rfl⟩))))
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
 (.accept ⟨1445, of_decide_eq_true rfl⟩)
-(.accept ⟨1451, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1448, of_decide_eq_true rfl⟩)
+(.accept ⟨1448, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1451, of_decide_eq_true rfl⟩)
 (.accept ⟨1455, of_decide_eq_true rfl⟩)))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.reject ⟨55, of_decide_eq_true rfl⟩)
+(.reject ⟨58, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
@@ -1011,43 +986,48 @@ noncomputable def cert47 : Certificate 150 1768 1005 := (.split ⟨4, of_decide_
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨984, of_decide_eq_true rfl⟩)
 (.accept ⟨987, of_decide_eq_true rfl⟩))
-(.reject ⟨648, of_decide_eq_true rfl⟩))
+(.reject ⟨652, of_decide_eq_true rfl⟩))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
+(.split ⟨71, of_decide_eq_true rfl⟩
+(.reject ⟨627, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨985, of_decide_eq_true rfl⟩)
-(.accept ⟨988, of_decide_eq_true rfl⟩))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨54, of_decide_eq_true rfl⟩))
+(.accept ⟨988, of_decide_eq_true rfl⟩)))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))))
+(.reject ⟨57, of_decide_eq_true rfl⟩))
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨120, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨996, of_decide_eq_true rfl⟩)
 (.accept ⟨1000, of_decide_eq_true rfl⟩))
-(.reject ⟨648, of_decide_eq_true rfl⟩))
+(.reject ⟨652, of_decide_eq_true rfl⟩))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
+(.split ⟨71, of_decide_eq_true rfl⟩
+(.reject ⟨627, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨997, of_decide_eq_true rfl⟩)
-(.accept ⟨1001, of_decide_eq_true rfl⟩))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))))))
-(.reject ⟨706, of_decide_eq_true rfl⟩))))))))))))
+(.accept ⟨1001, of_decide_eq_true rfl⟩)))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))))))
+(.reject ⟨710, of_decide_eq_true rfl⟩)))))))))
+(.reject ⟨32, of_decide_eq_true rfl⟩)))))
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.reject ⟨9, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
@@ -1061,23 +1041,23 @@ noncomputable def cert47 : Certificate 150 1768 1005 := (.split ⟨4, of_decide_
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.reject ⟨14, of_decide_eq_true rfl⟩)
 (.split ⟨13, of_decide_eq_true rfl⟩
-(.reject ⟨34, of_decide_eq_true rfl⟩)
+(.reject ⟨37, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨144, of_decide_eq_true rfl⟩
-(.reject ⟨449, of_decide_eq_true rfl⟩)
+(.reject ⟨452, of_decide_eq_true rfl⟩)
 (.split ⟨87, of_decide_eq_true rfl⟩
-(.reject ⟨461, of_decide_eq_true rfl⟩)
+(.reject ⟨464, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
@@ -1095,11 +1075,11 @@ noncomputable def cert47 : Certificate 150 1768 1005 := (.split ⟨4, of_decide_
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨1186, of_decide_eq_true rfl⟩)
 (.accept ⟨1206, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
@@ -1109,62 +1089,62 @@ noncomputable def cert47 : Certificate 150 1768 1005 := (.split ⟨4, of_decide_
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨1187, of_decide_eq_true rfl⟩)
 (.accept ⟨1207, of_decide_eq_true rfl⟩)))))
-(.reject ⟨56, of_decide_eq_true rfl⟩))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨59, of_decide_eq_true rfl⟩))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨344, of_decide_eq_true rfl⟩)
+(.reject ⟨347, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨43, of_decide_eq_true rfl⟩
-(.reject ⟨769, of_decide_eq_true rfl⟩)
+(.reject ⟨773, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.reject ⟨55, of_decide_eq_true rfl⟩)
+(.reject ⟨58, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1472, of_decide_eq_true rfl⟩)
 (.accept ⟨1474, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))))))))))))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))))))))))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked47 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 185684186869154846127925417199379947007774728 cert47 = true := by
   decide +kernel
 /-- The coverage subtree at node 48; `checked48` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert48 : Certificate 150 1768 1005 := (.split ⟨7, of_decide_eq_true rfl⟩
+noncomputable def cert48 : Certificate 150 1768 1009 := (.split ⟨7, of_decide_eq_true rfl⟩
 (.split ⟨13, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨4, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨17, of_decide_eq_true rfl⟩
-(.reject ⟨177, of_decide_eq_true rfl⟩)
+(.reject ⟨180, of_decide_eq_true rfl⟩)
 (.split ⟨16, of_decide_eq_true rfl⟩
 (.split ⟨14, of_decide_eq_true rfl⟩
-(.reject ⟨63, of_decide_eq_true rfl⟩)
+(.reject ⟨66, of_decide_eq_true rfl⟩)
 (.split ⟨15, of_decide_eq_true rfl⟩
-(.reject ⟨64, of_decide_eq_true rfl⟩)
+(.reject ⟨67, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨68, of_decide_eq_true rfl⟩
-(.reject ⟨178, of_decide_eq_true rfl⟩)
-(.split ⟨73, of_decide_eq_true rfl⟩
-(.reject ⟨179, of_decide_eq_true rfl⟩)
-(.split ⟨75, of_decide_eq_true rfl⟩
-(.reject ⟨180, of_decide_eq_true rfl⟩)
-(.split ⟨83, of_decide_eq_true rfl⟩
 (.reject ⟨181, of_decide_eq_true rfl⟩)
-(.split ⟨114, of_decide_eq_true rfl⟩
+(.split ⟨73, of_decide_eq_true rfl⟩
 (.reject ⟨182, of_decide_eq_true rfl⟩)
-(.split ⟨118, of_decide_eq_true rfl⟩
+(.split ⟨75, of_decide_eq_true rfl⟩
 (.reject ⟨183, of_decide_eq_true rfl⟩)
+(.split ⟨83, of_decide_eq_true rfl⟩
+(.reject ⟨184, of_decide_eq_true rfl⟩)
+(.split ⟨114, of_decide_eq_true rfl⟩
+(.reject ⟨185, of_decide_eq_true rfl⟩)
+(.split ⟨118, of_decide_eq_true rfl⟩
+(.reject ⟨186, of_decide_eq_true rfl⟩)
 (.split ⟨33, of_decide_eq_true rfl⟩
 (.split ⟨32, of_decide_eq_true rfl⟩
-(.reject ⟨366, of_decide_eq_true rfl⟩)
+(.reject ⟨369, of_decide_eq_true rfl⟩)
 (.split ⟨120, of_decide_eq_true rfl⟩
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨373, of_decide_eq_true rfl⟩)
+(.reject ⟨376, of_decide_eq_true rfl⟩)
 (.split ⟨39, of_decide_eq_true rfl⟩
 (.split ⟨35, of_decide_eq_true rfl⟩
-(.reject ⟨430, of_decide_eq_true rfl⟩)
+(.reject ⟨433, of_decide_eq_true rfl⟩)
 (.split ⟨18, of_decide_eq_true rfl⟩
 (.split ⟨85, of_decide_eq_true rfl⟩
 (.split ⟨95, of_decide_eq_true rfl⟩
@@ -1229,12 +1209,12 @@ noncomputable def cert48 : Certificate 150 1768 1005 := (.split ⟨7, of_decide_
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.accept ⟨1238, of_decide_eq_true rfl⟩)
 (.accept ⟨1278, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.split ⟨6, of_decide_eq_true rfl⟩
@@ -1287,11 +1267,11 @@ noncomputable def cert48 : Certificate 150 1768 1005 := (.split ⟨7, of_decide_
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.accept ⟨1239, of_decide_eq_true rfl⟩)
 (.accept ⟨1279, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
-(.reject ⟨769, of_decide_eq_true rfl⟩)
+(.reject ⟨773, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.split ⟨109, of_decide_eq_true rfl⟩
 (.split ⟨5, of_decide_eq_true rfl⟩
@@ -1324,12 +1304,12 @@ noncomputable def cert48 : Certificate 150 1768 1005 := (.split ⟨7, of_decide_
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.accept ⟨1394, of_decide_eq_true rfl⟩)
 (.accept ⟨1420, of_decide_eq_true rfl⟩)))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.split ⟨6, of_decide_eq_true rfl⟩
@@ -1358,215 +1338,212 @@ noncomputable def cert48 : Certificate 150 1768 1005 := (.split ⟨7, of_decide_
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.accept ⟨1395, of_decide_eq_true rfl⟩)
 (.accept ⟨1421, of_decide_eq_true rfl⟩)))
-(.reject ⟨708, of_decide_eq_true rfl⟩))))))
-(.reject ⟨766, of_decide_eq_true rfl⟩)))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))))))
+(.reject ⟨770, of_decide_eq_true rfl⟩)))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨144, of_decide_eq_true rfl⟩
-(.reject ⟨449, of_decide_eq_true rfl⟩)
+(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨119, of_decide_eq_true rfl⟩
-(.reject ⟨645, of_decide_eq_true rfl⟩)
+(.reject ⟨649, of_decide_eq_true rfl⟩)
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.split ⟨109, of_decide_eq_true rfl⟩
 (.split ⟨5, of_decide_eq_true rfl⟩
 (.split ⟨52, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
+(.split ⟨43, of_decide_eq_true rfl⟩
+(.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
 (.accept ⟨66, of_decide_eq_true rfl⟩)
-(.accept ⟨86, of_decide_eq_true rfl⟩))
+(.accept ⟨76, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨86, of_decide_eq_true rfl⟩)
+(.accept ⟨96, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨304, of_decide_eq_true rfl⟩)
-(.accept ⟨324, of_decide_eq_true rfl⟩)))
+(.accept ⟨314, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨324, of_decide_eq_true rfl⟩)
+(.accept ⟨334, of_decide_eq_true rfl⟩))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨542, of_decide_eq_true rfl⟩)
-(.accept ⟨562, of_decide_eq_true rfl⟩))
+(.accept ⟨552, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨562, of_decide_eq_true rfl⟩)
+(.accept ⟨572, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨710, of_decide_eq_true rfl⟩)
-(.accept ⟨730, of_decide_eq_true rfl⟩))))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨76, of_decide_eq_true rfl⟩)
-(.accept ⟨96, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨314, of_decide_eq_true rfl⟩)
-(.accept ⟨334, of_decide_eq_true rfl⟩)))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨552, of_decide_eq_true rfl⟩)
-(.accept ⟨572, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨720, of_decide_eq_true rfl⟩)
+(.accept ⟨720, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨730, of_decide_eq_true rfl⟩)
 (.accept ⟨740, of_decide_eq_true rfl⟩)))))
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1080, of_decide_eq_true rfl⟩)
-(.accept ⟨1100, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1288, of_decide_eq_true rfl⟩)
-(.accept ⟨1308, of_decide_eq_true rfl⟩)))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1090, of_decide_eq_true rfl⟩)
-(.accept ⟨1110, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1298, of_decide_eq_true rfl⟩)
-(.accept ⟨1318, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
-(.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
-(.split ⟨128, of_decide_eq_true rfl⟩
+(.accept ⟨1090, of_decide_eq_true rfl⟩))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
+(.accept ⟨1100, of_decide_eq_true rfl⟩)
+(.accept ⟨1110, of_decide_eq_true rfl⟩)))
+(.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1288, of_decide_eq_true rfl⟩)
+(.accept ⟨1298, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1308, of_decide_eq_true rfl⟩)
+(.accept ⟨1318, of_decide_eq_true rfl⟩))))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨21, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
+(.split ⟨111, of_decide_eq_true rfl⟩
+(.reject ⟨39, of_decide_eq_true rfl⟩)
+(.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨67, of_decide_eq_true rfl⟩)
-(.accept ⟨87, of_decide_eq_true rfl⟩))
+(.accept ⟨77, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨87, of_decide_eq_true rfl⟩)
+(.accept ⟨97, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨305, of_decide_eq_true rfl⟩)
-(.accept ⟨325, of_decide_eq_true rfl⟩)))
+(.accept ⟨315, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨325, of_decide_eq_true rfl⟩)
+(.accept ⟨335, of_decide_eq_true rfl⟩))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨543, of_decide_eq_true rfl⟩)
-(.accept ⟨563, of_decide_eq_true rfl⟩))
+(.accept ⟨553, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨563, of_decide_eq_true rfl⟩)
+(.accept ⟨573, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨711, of_decide_eq_true rfl⟩)
-(.accept ⟨731, of_decide_eq_true rfl⟩))))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨77, of_decide_eq_true rfl⟩)
-(.accept ⟨97, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨315, of_decide_eq_true rfl⟩)
-(.accept ⟨335, of_decide_eq_true rfl⟩)))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨553, of_decide_eq_true rfl⟩)
-(.accept ⟨573, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨721, of_decide_eq_true rfl⟩)
+(.accept ⟨721, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨731, of_decide_eq_true rfl⟩)
 (.accept ⟨741, of_decide_eq_true rfl⟩)))))
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨43, of_decide_eq_true rfl⟩
+(.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
 (.accept ⟨1081, of_decide_eq_true rfl⟩)
-(.accept ⟨1101, of_decide_eq_true rfl⟩))
+(.accept ⟨1091, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1101, of_decide_eq_true rfl⟩)
+(.accept ⟨1111, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1289, of_decide_eq_true rfl⟩)
-(.accept ⟨1309, of_decide_eq_true rfl⟩)))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1091, of_decide_eq_true rfl⟩)
-(.accept ⟨1111, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1299, of_decide_eq_true rfl⟩)
+(.accept ⟨1299, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1309, of_decide_eq_true rfl⟩)
 (.accept ⟨1319, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))))
-(.reject ⟨662, of_decide_eq_true rfl⟩)))))
-(.reject ⟨194, of_decide_eq_true rfl⟩)))
-(.reject ⟨626, of_decide_eq_true rfl⟩))
-(.reject ⟨512, of_decide_eq_true rfl⟩))
-(.reject ⟨446, of_decide_eq_true rfl⟩))
-(.reject ⟨66, of_decide_eq_true rfl⟩)))
-(.reject ⟨427, of_decide_eq_true rfl⟩)))
-(.reject ⟨171, of_decide_eq_true rfl⟩)))
-(.reject ⟨186, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨150, of_decide_eq_true rfl⟩))))
-(.reject ⟨62, of_decide_eq_true rfl⟩)))
-(.reject ⟨174, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))))
+(.reject ⟨666, of_decide_eq_true rfl⟩)))
+(.reject ⟨32, of_decide_eq_true rfl⟩))))
+(.reject ⟨197, of_decide_eq_true rfl⟩)))
+(.reject ⟨630, of_decide_eq_true rfl⟩))
+(.reject ⟨515, of_decide_eq_true rfl⟩))
+(.reject ⟨449, of_decide_eq_true rfl⟩))
+(.reject ⟨69, of_decide_eq_true rfl⟩)))
+(.reject ⟨430, of_decide_eq_true rfl⟩)))
+(.reject ⟨174, of_decide_eq_true rfl⟩)))
+(.reject ⟨189, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨153, of_decide_eq_true rfl⟩))))
+(.reject ⟨65, of_decide_eq_true rfl⟩)))
+(.reject ⟨177, of_decide_eq_true rfl⟩))
 (.reject ⟨9, of_decide_eq_true rfl⟩))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
-(.reject ⟨169, of_decide_eq_true rfl⟩))
-(.reject ⟨167, of_decide_eq_true rfl⟩))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
+(.reject ⟨172, of_decide_eq_true rfl⟩))
+(.reject ⟨170, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked48 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336490701389824 185684186869154846127925417199379672129867784 cert48 = true := by
   decide +kernel
 /-- The coverage subtree at node 46; `checked46` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert46 : Certificate 150 1768 1005 := .split ⟨38, of_decide_eq_true rfl⟩ cert47 cert48
+noncomputable def cert46 : Certificate 150 1768 1009 := .split ⟨38, of_decide_eq_true rfl⟩ cert47 cert48
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked46 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 185684186869154846127925417199379672129867784 cert46 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 185684186869154846127925417199379672129867784 1070436450094203752670641403836336490701389824 185684186869154846127925417199379947007774728 ⟨38, of_decide_eq_true rfl⟩ cert47 cert48 (by decide +kernel) checked47 checked48
 /-- The coverage subtree at node 49; `checked49` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert49 : Certificate 150 1768 1005 := (.reject ⟨298, of_decide_eq_true rfl⟩)
+noncomputable def cert49 : Certificate 150 1768 1009 := (.reject ⟨301, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked49 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836617690800193536 185684186869154846127925417199098197153157128 cert49 = true := by
   decide +kernel
 /-- The coverage subtree at node 45; `checked45` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert45 : Certificate 150 1768 1005 := .split ⟨48, of_decide_eq_true rfl⟩ cert46 cert49
+noncomputable def cert45 : Certificate 150 1768 1009 := .split ⟨48, of_decide_eq_true rfl⟩ cert46 cert49
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked45 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 185684186869154846127925417199098197153157128 cert45 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 185684186869154846127925417199098197153157128 1070436450094203752670641403836617690800193536 185684186869154846127925417199379672129867784 ⟨48, of_decide_eq_true rfl⟩ cert46 cert49 (by decide +kernel) checked46 checked49
 /-- The coverage subtree at node 50; `checked50` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert50 : Certificate 150 1768 1005 := (.split ⟨60, of_decide_eq_true rfl⟩
-(.reject ⟨599, of_decide_eq_true rfl⟩)
+noncomputable def cert50 : Certificate 150 1768 1009 := (.split ⟨60, of_decide_eq_true rfl⟩
+(.reject ⟨602, of_decide_eq_true rfl⟩)
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨73, of_decide_eq_true rfl⟩
-(.reject ⟨600, of_decide_eq_true rfl⟩)
+(.reject ⟨603, of_decide_eq_true rfl⟩)
 (.split ⟨32, of_decide_eq_true rfl⟩
-(.reject ⟨366, of_decide_eq_true rfl⟩)
+(.reject ⟨369, of_decide_eq_true rfl⟩)
 (.split ⟨83, of_decide_eq_true rfl⟩
-(.reject ⟨367, of_decide_eq_true rfl⟩)
+(.reject ⟨370, of_decide_eq_true rfl⟩)
 (.split ⟨39, of_decide_eq_true rfl⟩
 (.split ⟨35, of_decide_eq_true rfl⟩
-(.reject ⟨430, of_decide_eq_true rfl⟩)
+(.reject ⟨433, of_decide_eq_true rfl⟩)
 (.split ⟨18, of_decide_eq_true rfl⟩
 (.split ⟨95, of_decide_eq_true rfl⟩
 (.split ⟨75, of_decide_eq_true rfl⟩
-(.reject ⟨601, of_decide_eq_true rfl⟩)
+(.reject ⟨604, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨373, of_decide_eq_true rfl⟩)
+(.reject ⟨376, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨114, of_decide_eq_true rfl⟩
-(.reject ⟨374, of_decide_eq_true rfl⟩)
+(.reject ⟨377, of_decide_eq_true rfl⟩)
 (.split ⟨120, of_decide_eq_true rfl⟩
-(.reject ⟨604, of_decide_eq_true rfl⟩)
-(.split ⟨145, of_decide_eq_true rfl⟩
-(.reject ⟨605, of_decide_eq_true rfl⟩)
-(.split ⟨14, of_decide_eq_true rfl⟩
 (.reject ⟨607, of_decide_eq_true rfl⟩)
-(.split ⟨15, of_decide_eq_true rfl⟩
+(.split ⟨145, of_decide_eq_true rfl⟩
 (.reject ⟨608, of_decide_eq_true rfl⟩)
+(.split ⟨14, of_decide_eq_true rfl⟩
+(.reject ⟨610, of_decide_eq_true rfl⟩)
+(.split ⟨15, of_decide_eq_true rfl⟩
+(.reject ⟨611, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
 (.split ⟨38, of_decide_eq_true rfl⟩
 (.split ⟨5, of_decide_eq_true rfl⟩
 (.split ⟨109, of_decide_eq_true rfl⟩
 (.split ⟨52, of_decide_eq_true rfl⟩
 (.split ⟨4, of_decide_eq_true rfl⟩
+(.split ⟨71, of_decide_eq_true rfl⟩
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨86, of_decide_eq_true rfl⟩
 (.split ⟨13, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
@@ -1575,165 +1552,152 @@ noncomputable def cert50 : Certificate 150 1768 1005 := (.split ⟨60, of_decide
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
+(.split ⟨43, of_decide_eq_true rfl⟩
+(.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
 (.accept ⟨4, of_decide_eq_true rfl⟩)
-(.accept ⟨44, of_decide_eq_true rfl⟩))
+(.accept ⟨14, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨44, of_decide_eq_true rfl⟩)
+(.accept ⟨54, of_decide_eq_true rfl⟩)))
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨242, of_decide_eq_true rfl⟩)
-(.accept ⟨282, of_decide_eq_true rfl⟩)))
+(.accept ⟨252, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨282, of_decide_eq_true rfl⟩)
+(.accept ⟨292, of_decide_eq_true rfl⟩))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨480, of_decide_eq_true rfl⟩)
-(.accept ⟨520, of_decide_eq_true rfl⟩))
+(.accept ⟨490, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨520, of_decide_eq_true rfl⟩)
+(.accept ⟨530, of_decide_eq_true rfl⟩)))
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨648, of_decide_eq_true rfl⟩)
-(.accept ⟨688, of_decide_eq_true rfl⟩))))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨14, of_decide_eq_true rfl⟩)
-(.accept ⟨54, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨252, of_decide_eq_true rfl⟩)
-(.accept ⟨292, of_decide_eq_true rfl⟩)))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨490, of_decide_eq_true rfl⟩)
-(.accept ⟨530, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨658, of_decide_eq_true rfl⟩)
+(.accept ⟨658, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨688, of_decide_eq_true rfl⟩)
 (.accept ⟨698, of_decide_eq_true rfl⟩)))))
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1018, of_decide_eq_true rfl⟩)
-(.accept ⟨1058, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨1226, of_decide_eq_true rfl⟩)
-(.accept ⟨1266, of_decide_eq_true rfl⟩)))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨1028, of_decide_eq_true rfl⟩)
-(.accept ⟨1068, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨1236, of_decide_eq_true rfl⟩)
-(.accept ⟨1276, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
-(.split ⟨128, of_decide_eq_true rfl⟩
+(.accept ⟨1028, of_decide_eq_true rfl⟩))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
+(.accept ⟨1058, of_decide_eq_true rfl⟩)
+(.accept ⟨1068, of_decide_eq_true rfl⟩)))
+(.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1226, of_decide_eq_true rfl⟩)
+(.accept ⟨1236, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1266, of_decide_eq_true rfl⟩)
+(.accept ⟨1276, of_decide_eq_true rfl⟩))))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.split ⟨111, of_decide_eq_true rfl⟩
+(.reject ⟨39, of_decide_eq_true rfl⟩)
+(.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨5, of_decide_eq_true rfl⟩)
-(.accept ⟨45, of_decide_eq_true rfl⟩))
+(.accept ⟨15, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨45, of_decide_eq_true rfl⟩)
+(.accept ⟨55, of_decide_eq_true rfl⟩)))
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨243, of_decide_eq_true rfl⟩)
-(.accept ⟨283, of_decide_eq_true rfl⟩)))
+(.accept ⟨253, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨283, of_decide_eq_true rfl⟩)
+(.accept ⟨293, of_decide_eq_true rfl⟩))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨481, of_decide_eq_true rfl⟩)
-(.accept ⟨521, of_decide_eq_true rfl⟩))
+(.accept ⟨491, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨521, of_decide_eq_true rfl⟩)
+(.accept ⟨531, of_decide_eq_true rfl⟩)))
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨649, of_decide_eq_true rfl⟩)
-(.accept ⟨689, of_decide_eq_true rfl⟩))))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨15, of_decide_eq_true rfl⟩)
-(.accept ⟨55, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨253, of_decide_eq_true rfl⟩)
-(.accept ⟨293, of_decide_eq_true rfl⟩)))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨491, of_decide_eq_true rfl⟩)
-(.accept ⟨531, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨659, of_decide_eq_true rfl⟩)
+(.accept ⟨659, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨689, of_decide_eq_true rfl⟩)
 (.accept ⟨699, of_decide_eq_true rfl⟩)))))
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨43, of_decide_eq_true rfl⟩
+(.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
 (.accept ⟨1019, of_decide_eq_true rfl⟩)
-(.accept ⟨1059, of_decide_eq_true rfl⟩))
+(.accept ⟨1029, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1059, of_decide_eq_true rfl⟩)
+(.accept ⟨1069, of_decide_eq_true rfl⟩)))
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1227, of_decide_eq_true rfl⟩)
-(.accept ⟨1267, of_decide_eq_true rfl⟩)))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨1029, of_decide_eq_true rfl⟩)
-(.accept ⟨1069, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨1237, of_decide_eq_true rfl⟩)
+(.accept ⟨1237, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1267, of_decide_eq_true rfl⟩)
 (.accept ⟨1277, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨344, of_decide_eq_true rfl⟩)
+(.reject ⟨347, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
-(.reject ⟨769, of_decide_eq_true rfl⟩)
+(.reject ⟨773, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
+(.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨848, of_decide_eq_true rfl⟩)
-(.accept ⟨918, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.accept ⟨858, of_decide_eq_true rfl⟩)
+(.accept ⟨858, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨918, of_decide_eq_true rfl⟩)
 (.accept ⟨928, of_decide_eq_true rfl⟩)))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1408, of_decide_eq_true rfl⟩)
 (.accept ⟨1418, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
+(.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨849, of_decide_eq_true rfl⟩)
-(.accept ⟨919, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.accept ⟨859, of_decide_eq_true rfl⟩)
+(.accept ⟨859, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨919, of_decide_eq_true rfl⟩)
 (.accept ⟨929, of_decide_eq_true rfl⟩)))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1409, of_decide_eq_true rfl⟩)
 (.accept ⟨1419, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩))))))
-(.reject ⟨660, of_decide_eq_true rfl⟩))))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
-(.reject ⟨57, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))))))
+(.reject ⟨664, of_decide_eq_true rfl⟩))))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
+(.reject ⟨60, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨144, of_decide_eq_true rfl⟩
-(.reject ⟨449, of_decide_eq_true rfl⟩)
+(.reject ⟨452, of_decide_eq_true rfl⟩)
 (.split ⟨118, of_decide_eq_true rfl⟩
-(.reject ⟨433, of_decide_eq_true rfl⟩)
-(.split ⟨6, of_decide_eq_true rfl⟩
+(.reject ⟨436, of_decide_eq_true rfl⟩)
 (.split ⟨119, of_decide_eq_true rfl⟩
-(.reject ⟨645, of_decide_eq_true rfl⟩)
+(.reject ⟨649, of_decide_eq_true rfl⟩)
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨13, of_decide_eq_true rfl⟩
@@ -1787,9 +1751,9 @@ noncomputable def cert50 : Certificate 150 1768 1005 := (.split ⟨60, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1306, of_decide_eq_true rfl⟩)
 (.accept ⟨1316, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
@@ -1838,8 +1802,8 @@ noncomputable def cert50 : Certificate 150 1768 1005 := (.split ⟨60, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1307, of_decide_eq_true rfl⟩)
 (.accept ⟨1317, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
@@ -1852,9 +1816,9 @@ noncomputable def cert50 : Certificate 150 1768 1005 := (.split ⟨60, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨410, of_decide_eq_true rfl⟩)
 (.accept ⟨418, of_decide_eq_true rfl⟩)))
-(.reject ⟨54, of_decide_eq_true rfl⟩))
+(.reject ⟨57, of_decide_eq_true rfl⟩))
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨204, of_decide_eq_true rfl⟩)
@@ -1863,7 +1827,7 @@ noncomputable def cert50 : Certificate 150 1768 1005 := (.split ⟨60, of_decide
 (.accept ⟨442, of_decide_eq_true rfl⟩)
 (.accept ⟨450, of_decide_eq_true rfl⟩)))))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
@@ -1873,9 +1837,9 @@ noncomputable def cert50 : Certificate 150 1768 1005 := (.split ⟨60, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨411, of_decide_eq_true rfl⟩)
 (.accept ⟨419, of_decide_eq_true rfl⟩)))
-(.reject ⟨54, of_decide_eq_true rfl⟩))
+(.reject ⟨57, of_decide_eq_true rfl⟩))
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨205, of_decide_eq_true rfl⟩)
@@ -1883,17 +1847,17 @@ noncomputable def cert50 : Certificate 150 1768 1005 := (.split ⟨60, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨443, of_decide_eq_true rfl⟩)
 (.accept ⟨451, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨706, of_decide_eq_true rfl⟩))
-(.reject ⟨56, of_decide_eq_true rfl⟩)))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨710, of_decide_eq_true rfl⟩))
+(.reject ⟨59, of_decide_eq_true rfl⟩)))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨344, of_decide_eq_true rfl⟩)
+(.reject ⟨347, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨43, of_decide_eq_true rfl⟩
-(.reject ⟨769, of_decide_eq_true rfl⟩)
+(.reject ⟨773, of_decide_eq_true rfl⟩)
 (.split ⟨13, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
@@ -1920,36 +1884,36 @@ noncomputable def cert50 : Certificate 150 1768 1005 := (.split ⟨60, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1452, of_decide_eq_true rfl⟩)
 (.accept ⟨1456, of_decide_eq_true rfl⟩)))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.reject ⟨55, of_decide_eq_true rfl⟩)
+(.reject ⟨58, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨986, of_decide_eq_true rfl⟩)
 (.accept ⟨989, of_decide_eq_true rfl⟩))
-(.reject ⟨54, of_decide_eq_true rfl⟩))
+(.reject ⟨57, of_decide_eq_true rfl⟩))
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨998, of_decide_eq_true rfl⟩)
 (.accept ⟨1002, of_decide_eq_true rfl⟩))))
-(.reject ⟨706, of_decide_eq_true rfl⟩))))))))))
-(.reject ⟨25, of_decide_eq_true rfl⟩))))))
-(.reject ⟨710, of_decide_eq_true rfl⟩))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨369, of_decide_eq_true rfl⟩))
+(.reject ⟨710, of_decide_eq_true rfl⟩))))))))))))))
+(.reject ⟨25, of_decide_eq_true rfl⟩)))
+(.reject ⟨714, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨372, of_decide_eq_true rfl⟩))
 (.reject ⟨16, of_decide_eq_true rfl⟩))
 (.split ⟨7, of_decide_eq_true rfl⟩
 (.split ⟨17, of_decide_eq_true rfl⟩
-(.reject ⟨177, of_decide_eq_true rfl⟩)
+(.reject ⟨180, of_decide_eq_true rfl⟩)
 (.split ⟨16, of_decide_eq_true rfl⟩
 (.split ⟨68, of_decide_eq_true rfl⟩
-(.reject ⟨178, of_decide_eq_true rfl⟩)
+(.reject ⟨181, of_decide_eq_true rfl⟩)
 (.split ⟨118, of_decide_eq_true rfl⟩
-(.reject ⟨183, of_decide_eq_true rfl⟩)
+(.reject ⟨186, of_decide_eq_true rfl⟩)
 (.split ⟨33, of_decide_eq_true rfl⟩
 (.split ⟨85, of_decide_eq_true rfl⟩
 (.split ⟨86, of_decide_eq_true rfl⟩
@@ -1957,6 +1921,9 @@ noncomputable def cert50 : Certificate 150 1768 1005 := (.split ⟨60, of_decide
 (.split ⟨13, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨71, of_decide_eq_true rfl⟩
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
@@ -1964,175 +1931,167 @@ noncomputable def cert50 : Certificate 150 1768 1005 := (.split ⟨60, of_decide
 (.split ⟨5, of_decide_eq_true rfl⟩
 (.split ⟨52, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
+(.split ⟨43, of_decide_eq_true rfl⟩
+(.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
 (.accept ⟨8, of_decide_eq_true rfl⟩)
-(.accept ⟨48, of_decide_eq_true rfl⟩))
+(.accept ⟨18, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨48, of_decide_eq_true rfl⟩)
+(.accept ⟨58, of_decide_eq_true rfl⟩)))
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨246, of_decide_eq_true rfl⟩)
-(.accept ⟨286, of_decide_eq_true rfl⟩)))
+(.accept ⟨256, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨286, of_decide_eq_true rfl⟩)
+(.accept ⟨296, of_decide_eq_true rfl⟩))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨484, of_decide_eq_true rfl⟩)
-(.accept ⟨524, of_decide_eq_true rfl⟩))
+(.accept ⟨494, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨524, of_decide_eq_true rfl⟩)
+(.accept ⟨534, of_decide_eq_true rfl⟩)))
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨652, of_decide_eq_true rfl⟩)
-(.accept ⟨692, of_decide_eq_true rfl⟩))))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨18, of_decide_eq_true rfl⟩)
-(.accept ⟨58, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨256, of_decide_eq_true rfl⟩)
-(.accept ⟨296, of_decide_eq_true rfl⟩)))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨494, of_decide_eq_true rfl⟩)
-(.accept ⟨534, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨662, of_decide_eq_true rfl⟩)
+(.accept ⟨662, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨692, of_decide_eq_true rfl⟩)
 (.accept ⟨702, of_decide_eq_true rfl⟩)))))
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1022, of_decide_eq_true rfl⟩)
-(.accept ⟨1062, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨1230, of_decide_eq_true rfl⟩)
-(.accept ⟨1270, of_decide_eq_true rfl⟩)))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨1032, of_decide_eq_true rfl⟩)
-(.accept ⟨1072, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨1240, of_decide_eq_true rfl⟩)
-(.accept ⟨1280, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
-(.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
-(.split ⟨128, of_decide_eq_true rfl⟩
+(.accept ⟨1032, of_decide_eq_true rfl⟩))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
+(.accept ⟨1062, of_decide_eq_true rfl⟩)
+(.accept ⟨1072, of_decide_eq_true rfl⟩)))
+(.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1230, of_decide_eq_true rfl⟩)
+(.accept ⟨1240, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1270, of_decide_eq_true rfl⟩)
+(.accept ⟨1280, of_decide_eq_true rfl⟩))))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨21, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
+(.split ⟨111, of_decide_eq_true rfl⟩
+(.reject ⟨39, of_decide_eq_true rfl⟩)
+(.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨9, of_decide_eq_true rfl⟩)
-(.accept ⟨49, of_decide_eq_true rfl⟩))
+(.accept ⟨19, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨49, of_decide_eq_true rfl⟩)
+(.accept ⟨59, of_decide_eq_true rfl⟩)))
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨247, of_decide_eq_true rfl⟩)
-(.accept ⟨287, of_decide_eq_true rfl⟩)))
+(.accept ⟨257, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨287, of_decide_eq_true rfl⟩)
+(.accept ⟨297, of_decide_eq_true rfl⟩))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨485, of_decide_eq_true rfl⟩)
-(.accept ⟨525, of_decide_eq_true rfl⟩))
+(.accept ⟨495, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨525, of_decide_eq_true rfl⟩)
+(.accept ⟨535, of_decide_eq_true rfl⟩)))
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨653, of_decide_eq_true rfl⟩)
-(.accept ⟨693, of_decide_eq_true rfl⟩))))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨19, of_decide_eq_true rfl⟩)
-(.accept ⟨59, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨257, of_decide_eq_true rfl⟩)
-(.accept ⟨297, of_decide_eq_true rfl⟩)))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨495, of_decide_eq_true rfl⟩)
-(.accept ⟨535, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨663, of_decide_eq_true rfl⟩)
+(.accept ⟨663, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨693, of_decide_eq_true rfl⟩)
 (.accept ⟨703, of_decide_eq_true rfl⟩)))))
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨43, of_decide_eq_true rfl⟩
+(.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
 (.accept ⟨1023, of_decide_eq_true rfl⟩)
-(.accept ⟨1063, of_decide_eq_true rfl⟩))
+(.accept ⟨1033, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1063, of_decide_eq_true rfl⟩)
+(.accept ⟨1073, of_decide_eq_true rfl⟩)))
 (.split ⟨30, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1231, of_decide_eq_true rfl⟩)
-(.accept ⟨1271, of_decide_eq_true rfl⟩)))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨1033, of_decide_eq_true rfl⟩)
-(.accept ⟨1073, of_decide_eq_true rfl⟩))
-(.split ⟨30, of_decide_eq_true rfl⟩
-(.accept ⟨1241, of_decide_eq_true rfl⟩)
+(.accept ⟨1241, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1271, of_decide_eq_true rfl⟩)
 (.accept ⟨1281, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨344, of_decide_eq_true rfl⟩)
+(.reject ⟨347, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
-(.reject ⟨769, of_decide_eq_true rfl⟩)
+(.reject ⟨773, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.split ⟨109, of_decide_eq_true rfl⟩
 (.split ⟨5, of_decide_eq_true rfl⟩
 (.split ⟨52, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
+(.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨852, of_decide_eq_true rfl⟩)
-(.accept ⟨922, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.accept ⟨862, of_decide_eq_true rfl⟩)
+(.accept ⟨862, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨922, of_decide_eq_true rfl⟩)
 (.accept ⟨932, of_decide_eq_true rfl⟩)))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1412, of_decide_eq_true rfl⟩)
 (.accept ⟨1422, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
+(.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨853, of_decide_eq_true rfl⟩)
-(.accept ⟨923, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.accept ⟨863, of_decide_eq_true rfl⟩)
+(.accept ⟨863, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨923, of_decide_eq_true rfl⟩)
 (.accept ⟨933, of_decide_eq_true rfl⟩)))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1413, of_decide_eq_true rfl⟩)
 (.accept ⟨1423, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩))))))
-(.reject ⟨660, of_decide_eq_true rfl⟩))))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
-(.reject ⟨57, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))))))
+(.reject ⟨664, of_decide_eq_true rfl⟩))))
+(.reject ⟨25, of_decide_eq_true rfl⟩)))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
+(.reject ⟨60, of_decide_eq_true rfl⟩))
 (.reject ⟨11, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨144, of_decide_eq_true rfl⟩
-(.reject ⟨449, of_decide_eq_true rfl⟩)
+(.reject ⟨452, of_decide_eq_true rfl⟩)
 (.split ⟨119, of_decide_eq_true rfl⟩
-(.reject ⟨645, of_decide_eq_true rfl⟩)
+(.reject ⟨649, of_decide_eq_true rfl⟩)
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨4, of_decide_eq_true rfl⟩
+(.split ⟨6, of_decide_eq_true rfl⟩
+(.split ⟨71, of_decide_eq_true rfl⟩
+(.reject ⟨627, of_decide_eq_true rfl⟩)
 (.split ⟨13, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
@@ -2140,117 +2099,109 @@ noncomputable def cert50 : Certificate 150 1768 1005 := (.split ⟨60, of_decide
 (.split ⟨5, of_decide_eq_true rfl⟩
 (.split ⟨52, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
+(.split ⟨43, of_decide_eq_true rfl⟩
+(.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
 (.accept ⟨68, of_decide_eq_true rfl⟩)
-(.accept ⟨88, of_decide_eq_true rfl⟩))
+(.accept ⟨78, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨88, of_decide_eq_true rfl⟩)
+(.accept ⟨98, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨306, of_decide_eq_true rfl⟩)
-(.accept ⟨326, of_decide_eq_true rfl⟩)))
+(.accept ⟨316, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨326, of_decide_eq_true rfl⟩)
+(.accept ⟨336, of_decide_eq_true rfl⟩))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨544, of_decide_eq_true rfl⟩)
-(.accept ⟨564, of_decide_eq_true rfl⟩))
+(.accept ⟨554, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨564, of_decide_eq_true rfl⟩)
+(.accept ⟨574, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨712, of_decide_eq_true rfl⟩)
-(.accept ⟨732, of_decide_eq_true rfl⟩))))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨78, of_decide_eq_true rfl⟩)
-(.accept ⟨98, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨316, of_decide_eq_true rfl⟩)
-(.accept ⟨336, of_decide_eq_true rfl⟩)))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨554, of_decide_eq_true rfl⟩)
-(.accept ⟨574, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨722, of_decide_eq_true rfl⟩)
+(.accept ⟨722, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨732, of_decide_eq_true rfl⟩)
 (.accept ⟨742, of_decide_eq_true rfl⟩)))))
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1082, of_decide_eq_true rfl⟩)
-(.accept ⟨1102, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1290, of_decide_eq_true rfl⟩)
-(.accept ⟨1310, of_decide_eq_true rfl⟩)))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1092, of_decide_eq_true rfl⟩)
-(.accept ⟨1112, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1300, of_decide_eq_true rfl⟩)
-(.accept ⟨1320, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
-(.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
-(.split ⟨128, of_decide_eq_true rfl⟩
+(.accept ⟨1092, of_decide_eq_true rfl⟩))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
+(.accept ⟨1102, of_decide_eq_true rfl⟩)
+(.accept ⟨1112, of_decide_eq_true rfl⟩)))
+(.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1290, of_decide_eq_true rfl⟩)
+(.accept ⟨1300, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1310, of_decide_eq_true rfl⟩)
+(.accept ⟨1320, of_decide_eq_true rfl⟩))))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨21, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
+(.split ⟨111, of_decide_eq_true rfl⟩
+(.reject ⟨39, of_decide_eq_true rfl⟩)
+(.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨69, of_decide_eq_true rfl⟩)
-(.accept ⟨89, of_decide_eq_true rfl⟩))
+(.accept ⟨79, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨89, of_decide_eq_true rfl⟩)
+(.accept ⟨99, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨307, of_decide_eq_true rfl⟩)
-(.accept ⟨327, of_decide_eq_true rfl⟩)))
+(.accept ⟨317, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨327, of_decide_eq_true rfl⟩)
+(.accept ⟨337, of_decide_eq_true rfl⟩))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨545, of_decide_eq_true rfl⟩)
-(.accept ⟨565, of_decide_eq_true rfl⟩))
+(.accept ⟨555, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨565, of_decide_eq_true rfl⟩)
+(.accept ⟨575, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨713, of_decide_eq_true rfl⟩)
-(.accept ⟨733, of_decide_eq_true rfl⟩))))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨79, of_decide_eq_true rfl⟩)
-(.accept ⟨99, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨317, of_decide_eq_true rfl⟩)
-(.accept ⟨337, of_decide_eq_true rfl⟩)))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨555, of_decide_eq_true rfl⟩)
-(.accept ⟨575, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨723, of_decide_eq_true rfl⟩)
+(.accept ⟨723, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨733, of_decide_eq_true rfl⟩)
 (.accept ⟨743, of_decide_eq_true rfl⟩)))))
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨43, of_decide_eq_true rfl⟩
+(.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
 (.accept ⟨1083, of_decide_eq_true rfl⟩)
-(.accept ⟨1103, of_decide_eq_true rfl⟩))
+(.accept ⟨1093, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1103, of_decide_eq_true rfl⟩)
+(.accept ⟨1113, of_decide_eq_true rfl⟩)))
 (.split ⟨20, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1291, of_decide_eq_true rfl⟩)
-(.accept ⟨1311, of_decide_eq_true rfl⟩)))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨43, of_decide_eq_true rfl⟩
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1093, of_decide_eq_true rfl⟩)
-(.accept ⟨1113, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.accept ⟨1301, of_decide_eq_true rfl⟩)
+(.accept ⟨1301, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨1311, of_decide_eq_true rfl⟩)
 (.accept ⟨1321, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
@@ -2259,57 +2210,50 @@ noncomputable def cert50 : Certificate 150 1768 1005 := (.split ⟨60, of_decide
 (.split ⟨52, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨174, of_decide_eq_true rfl⟩)
-(.accept ⟨412, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.accept ⟨182, of_decide_eq_true rfl⟩)
-(.accept ⟨420, of_decide_eq_true rfl⟩)))
-(.reject ⟨54, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.accept ⟨182, of_decide_eq_true rfl⟩))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
+(.accept ⟨412, of_decide_eq_true rfl⟩)
+(.accept ⟨420, of_decide_eq_true rfl⟩)))
+(.reject ⟨57, of_decide_eq_true rfl⟩))
+(.split ⟨20, of_decide_eq_true rfl⟩
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨206, of_decide_eq_true rfl⟩)
-(.accept ⟨444, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.accept ⟨214, of_decide_eq_true rfl⟩)
+(.accept ⟨214, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨444, of_decide_eq_true rfl⟩)
 (.accept ⟨452, of_decide_eq_true rfl⟩)))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨175, of_decide_eq_true rfl⟩)
-(.accept ⟨413, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.accept ⟨183, of_decide_eq_true rfl⟩)
-(.accept ⟨421, of_decide_eq_true rfl⟩)))
-(.reject ⟨54, of_decide_eq_true rfl⟩))
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.accept ⟨183, of_decide_eq_true rfl⟩))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
+(.accept ⟨413, of_decide_eq_true rfl⟩)
+(.accept ⟨421, of_decide_eq_true rfl⟩)))
+(.reject ⟨57, of_decide_eq_true rfl⟩))
+(.split ⟨20, of_decide_eq_true rfl⟩
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨207, of_decide_eq_true rfl⟩)
-(.accept ⟨445, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.accept ⟨215, of_decide_eq_true rfl⟩)
+(.accept ⟨215, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨445, of_decide_eq_true rfl⟩)
 (.accept ⟨453, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨706, of_decide_eq_true rfl⟩))
-(.reject ⟨56, of_decide_eq_true rfl⟩)))
+(.reject ⟨710, of_decide_eq_true rfl⟩))
+(.reject ⟨59, of_decide_eq_true rfl⟩))))
+(.reject ⟨32, of_decide_eq_true rfl⟩))
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.reject ⟨9, of_decide_eq_true rfl⟩)
 (.split ⟨88, of_decide_eq_true rfl⟩
@@ -2319,12 +2263,12 @@ noncomputable def cert50 : Certificate 150 1768 1005 := (.split ⟨60, of_decide
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.reject ⟨14, of_decide_eq_true rfl⟩)
 (.split ⟨13, of_decide_eq_true rfl⟩
-(.reject ⟨34, of_decide_eq_true rfl⟩)
+(.reject ⟨37, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨87, of_decide_eq_true rfl⟩
-(.reject ⟨461, of_decide_eq_true rfl⟩)
+(.reject ⟨464, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.split ⟨109, of_decide_eq_true rfl⟩
 (.split ⟨5, of_decide_eq_true rfl⟩
@@ -2338,11 +2282,11 @@ noncomputable def cert50 : Certificate 150 1768 1005 := (.split ⟨60, of_decide
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨1188, of_decide_eq_true rfl⟩)
 (.accept ⟨1208, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
@@ -2352,46 +2296,48 @@ noncomputable def cert50 : Certificate 150 1768 1005 := (.split ⟨60, of_decide
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨1189, of_decide_eq_true rfl⟩)
 (.accept ⟨1209, of_decide_eq_true rfl⟩))))))
-(.reject ⟨56, of_decide_eq_true rfl⟩)))))))))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨59, of_decide_eq_true rfl⟩)))))))))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨193, of_decide_eq_true rfl⟩)
+(.reject ⟨196, of_decide_eq_true rfl⟩)
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨344, of_decide_eq_true rfl⟩)
+(.reject ⟨347, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨43, of_decide_eq_true rfl⟩
-(.reject ⟨769, of_decide_eq_true rfl⟩)
+(.reject ⟨773, of_decide_eq_true rfl⟩)
 (.split ⟨4, of_decide_eq_true rfl⟩
+(.split ⟨6, of_decide_eq_true rfl⟩
+(.split ⟨71, of_decide_eq_true rfl⟩
+(.reject ⟨627, of_decide_eq_true rfl⟩)
 (.split ⟨13, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
+(.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨893, of_decide_eq_true rfl⟩)
-(.accept ⟨963, of_decide_eq_true rfl⟩))
-(.reject ⟨24, of_decide_eq_true rfl⟩))
-(.split ⟨110, of_decide_eq_true rfl⟩
-(.accept ⟨897, of_decide_eq_true rfl⟩)
+(.accept ⟨897, of_decide_eq_true rfl⟩))
+(.split ⟨19, of_decide_eq_true rfl⟩
+(.accept ⟨963, of_decide_eq_true rfl⟩)
 (.accept ⟨967, of_decide_eq_true rfl⟩)))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1453, of_decide_eq_true rfl⟩)
 (.accept ⟨1457, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
 (.split ⟨9, of_decide_eq_true rfl⟩
-(.reject ⟨54, of_decide_eq_true rfl⟩)
+(.reject ⟨57, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.reject ⟨55, of_decide_eq_true rfl⟩)
+(.reject ⟨58, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨999, of_decide_eq_true rfl⟩)
 (.accept ⟨1003, of_decide_eq_true rfl⟩))
-(.reject ⟨706, of_decide_eq_true rfl⟩)))))
+(.reject ⟨710, of_decide_eq_true rfl⟩))))))
+(.reject ⟨32, of_decide_eq_true rfl⟩))
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.reject ⟨9, of_decide_eq_true rfl⟩)
 (.split ⟨88, of_decide_eq_true rfl⟩
@@ -2401,443 +2347,443 @@ noncomputable def cert50 : Certificate 150 1768 1005 := (.split ⟨60, of_decide
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.reject ⟨14, of_decide_eq_true rfl⟩)
 (.split ⟨13, of_decide_eq_true rfl⟩
-(.reject ⟨34, of_decide_eq_true rfl⟩)
+(.reject ⟨37, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.reject ⟨55, of_decide_eq_true rfl⟩)
+(.reject ⟨58, of_decide_eq_true rfl⟩)
 (.split ⟨87, of_decide_eq_true rfl⟩
-(.reject ⟨461, of_decide_eq_true rfl⟩)
+(.reject ⟨464, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1473, of_decide_eq_true rfl⟩)
 (.accept ⟨1475, of_decide_eq_true rfl⟩))))))))))))))))))))
-(.reject ⟨446, of_decide_eq_true rfl⟩))
-(.reject ⟨186, of_decide_eq_true rfl⟩))))
-(.reject ⟨62, of_decide_eq_true rfl⟩)))
-(.reject ⟨167, of_decide_eq_true rfl⟩)))
-(.reject ⟨626, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))
-(.reject ⟨512, of_decide_eq_true rfl⟩))
-(.reject ⟨66, of_decide_eq_true rfl⟩)))
-(.reject ⟨427, of_decide_eq_true rfl⟩)))))))))
+(.reject ⟨449, of_decide_eq_true rfl⟩))
+(.reject ⟨189, of_decide_eq_true rfl⟩))))
+(.reject ⟨65, of_decide_eq_true rfl⟩)))
+(.reject ⟨170, of_decide_eq_true rfl⟩)))
+(.reject ⟨630, of_decide_eq_true rfl⟩)))))))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))
+(.reject ⟨515, of_decide_eq_true rfl⟩))
+(.reject ⟨69, of_decide_eq_true rfl⟩)))
+(.reject ⟨430, of_decide_eq_true rfl⟩)))))))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked50 : Certificate.checkMask projection candidates clauses 1070436450099396049529176231464866712152702976 185684186863962549269390589570567700823937032 cert50 = true := by
   decide +kernel
 /-- The coverage subtree at node 44; `checked44` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert44 : Certificate 150 1768 1005 := .split ⟨112, of_decide_eq_true rfl⟩ cert45 cert50
+noncomputable def cert44 : Certificate 150 1768 1009 := .split ⟨112, of_decide_eq_true rfl⟩ cert45 cert50
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked44 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 185684186863962549269390589570567700823937032 cert44 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 185684186863962549269390589570567700823937032 1070436450099396049529176231464866712152702976 185684186869154846127925417199098197153157128 ⟨112, of_decide_eq_true rfl⟩ cert45 cert50 (by decide +kernel) checked45 checked50
 /-- The coverage subtree at node 51; `checked51` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert51 : Certificate 150 1768 1005 := (.reject ⟨771, of_decide_eq_true rfl⟩)
+noncomputable def cert51 : Certificate 150 1768 1009 := (.reject ⟨775, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked51 : Certificate.checkMask projection candidates clauses 1248842411682448737802927150017523107871326208 7278225275717564137104843389380808776093704 cert51 = true := by
   decide +kernel
 /-- The coverage subtree at node 43; `checked43` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert43 : Certificate 150 1768 1005 := .split ⟨147, of_decide_eq_true rfl⟩ cert44 cert51
+noncomputable def cert43 : Certificate 150 1768 1009 := .split ⟨147, of_decide_eq_true rfl⟩ cert44 cert51
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked43 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 7278225275717564137104843389380808776093704 cert43 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 7278225275717564137104843389380808776093704 1248842411682448737802927150017523107871326208 185684186863962549269390589570567700823937032 ⟨147, of_decide_eq_true rfl⟩ cert44 cert51 (by decide +kernel) checked44 checked51
 /-- The coverage subtree at node 52; `checked52` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert52 : Certificate 150 1768 1005 := (.reject ⟨675, of_decide_eq_true rfl⟩)
+noncomputable def cert52 : Certificate 150 1768 1009 := (.reject ⟨679, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked52 : Certificate.checkMask projection candidates clauses 1070436535164795482905257269679988073765535744 7278140205125833902488977545728950834040840 cert52 = true := by
   decide +kernel
 /-- The coverage subtree at node 42; `checked42` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert42 : Certificate 150 1768 1005 := .split ⟨126, of_decide_eq_true rfl⟩ cert43 cert52
+noncomputable def cert42 : Certificate 150 1768 1009 := .split ⟨126, of_decide_eq_true rfl⟩ cert43 cert52
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked42 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 7278140205125833902488977545728950834040840 cert42 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 7278140205125833902488977545728950834040840 1070436535164795482905257269679988073765535744 7278225275717564137104843389380808776093704 ⟨126, of_decide_eq_true rfl⟩ cert43 cert52 (by decide +kernel) checked43 checked52
 /-- The coverage subtree at node 53; `checked53` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert53 : Certificate 150 1768 1005 := (.reject ⟨355, of_decide_eq_true rfl⟩)
+noncomputable def cert53 : Certificate 150 1768 1009 := (.reject ⟨358, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked53 : Certificate.checkMask projection candidates clauses 1070436450094203752670641440729824363242586112 7278140205125833902488940652240803414937608 cert53 = true := by
   decide +kernel
 /-- The coverage subtree at node 41; `checked41` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert41 : Certificate 150 1768 1005 := .split ⟨65, of_decide_eq_true rfl⟩ cert42 cert53
+noncomputable def cert41 : Certificate 150 1768 1009 := .split ⟨65, of_decide_eq_true rfl⟩ cert42 cert53
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked41 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 7278140205125833902488940652240803414937608 cert41 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 7278140205125833902488940652240803414937608 1070436450094203752670641440729824363242586112 7278140205125833902488977545728950834040840 ⟨65, of_decide_eq_true rfl⟩ cert42 cert53 (by decide +kernel) checked42 checked53
 /-- The coverage subtree at node 54; `checked54` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert54 : Certificate 150 1768 1005 := (.reject ⟨762, of_decide_eq_true rfl⟩)
+noncomputable def cert54 : Certificate 150 1768 1009 := (.reject ⟨766, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked54 : Certificate.checkMask projection candidates clauses 1076011636393836408456025333404498306199977984 1702953905493178117105011084078713038442504 cert54 = true := by
   decide +kernel
 /-- The coverage subtree at node 40; `checked40` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert40 : Certificate 150 1768 1005 := .split ⟨142, of_decide_eq_true rfl⟩ cert41 cert54
+noncomputable def cert40 : Certificate 150 1768 1009 := .split ⟨142, of_decide_eq_true rfl⟩ cert41 cert54
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked40 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 1702953905493178117105011084078713038442504 cert40 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 1702953905493178117105011084078713038442504 1076011636393836408456025333404498306199977984 7278140205125833902488940652240803414937608 ⟨142, of_decide_eq_true rfl⟩ cert41 cert54 (by decide +kernel) checked41 checked54
 /-- The coverage subtree at node 55; `checked55` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert55 : Certificate 150 1768 1005 := (.reject ⟨422, of_decide_eq_true rfl⟩)
+noncomputable def cert55 : Certificate 150 1768 1009 := (.reject ⟨425, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked55 : Certificate.checkMask projection candidates clauses 1070436450094203752673059255475565474172895232 1702953905493178114687159444849454689030152 cert55 = true := by
   decide +kernel
 /-- The coverage subtree at node 39; `checked39` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert39 : Certificate 150 1768 1005 := .split ⟨81, of_decide_eq_true rfl⟩ cert40 cert55
+noncomputable def cert39 : Certificate 150 1768 1009 := .split ⟨81, of_decide_eq_true rfl⟩ cert40 cert55
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked39 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 1702953905493178114687159444849454689030152 cert39 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 1702953905493178114687159444849454689030152 1070436450094203752673059255475565474172895232 1702953905493178117105011084078713038442504 ⟨81, of_decide_eq_true rfl⟩ cert40 cert55 (by decide +kernel) checked40 checked55
 /-- The coverage subtree at node 56; `checked56` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert56 : Certificate 150 1768 1005 := (.reject ⟨420, of_decide_eq_true rfl⟩)
+noncomputable def cert56 : Certificate 150 1768 1009 := (.reject ⟨423, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked56 : Certificate.checkMask projection candidates clauses 1070436450094203752671850329655950844998189056 1702953905493178113478233625234825514323976 cert56 = true := by
   decide +kernel
 /-- The coverage subtree at node 38; `checked38` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert38 : Certificate 150 1768 1005 := .split ⟨80, of_decide_eq_true rfl⟩ cert39 cert56
+noncomputable def cert38 : Certificate 150 1768 1009 := .split ⟨80, of_decide_eq_true rfl⟩ cert39 cert56
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked38 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 1702953905493178113478233625234825514323976 cert38 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 1702953905493178113478233625234825514323976 1070436450094203752671850329655950844998189056 1702953905493178114687159444849454689030152 ⟨80, of_decide_eq_true rfl⟩ cert39 cert56 (by decide +kernel) checked39 checked56
 /-- The coverage subtree at node 57; `checked57` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert57 : Certificate 150 1768 1005 := (.reject ⟨759, of_decide_eq_true rfl⟩)
+noncomputable def cert57 : Certificate 150 1768 1009 := (.reject ⟨763, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked57 : Certificate.checkMask projection candidates clauses 1071830246669111916616987386228376738417606656 309157330585014167132251233194302920200200 cert57 = true := by
   decide +kernel
 /-- The coverage subtree at node 37; `checked37` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert37 : Certificate 150 1768 1005 := .split ⟨140, of_decide_eq_true rfl⟩ cert38 cert57
+noncomputable def cert37 : Certificate 150 1768 1009 := .split ⟨140, of_decide_eq_true rfl⟩ cert38 cert57
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked37 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 309157330585014167132251233194302920200200 cert37 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 309157330585014167132251233194302920200200 1071830246669111916616987386228376738417606656 1702953905493178113478233625234825514323976 ⟨140, of_decide_eq_true rfl⟩ cert38 cert57 (by decide +kernel) checked38 checked57
 /-- The coverage subtree at node 58; `checked58` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert58 : Certificate 150 1768 1005 := (.reject ⟨744, of_decide_eq_true rfl⟩)
+noncomputable def cert58 : Certificate 150 1768 1009 := (.reject ⟨748, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked58 : Certificate.checkMask projection candidates clauses 1070610674666067273163934651635341281147748352 134932758721493673839003434189237595934728 cert58 = true := by
   decide +kernel
 /-- The coverage subtree at node 36; `checked36` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert36 : Certificate 150 1768 1005 := .split ⟨137, of_decide_eq_true rfl⟩ cert37 cert58
+noncomputable def cert36 : Certificate 150 1768 1009 := .split ⟨137, of_decide_eq_true rfl⟩ cert37 cert58
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked36 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 134932758721493673839003434189237595934728 cert36 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 134932758721493673839003434189237595934728 1070610674666067273163934651635341281147748352 309157330585014167132251233194302920200200 ⟨137, of_decide_eq_true rfl⟩ cert37 cert58 (by decide +kernel) checked37 checked58
 /-- The coverage subtree at node 59; `checked59` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert59 : Certificate 150 1768 1005 := (.reject ⟨630, of_decide_eq_true rfl⟩)
+noncomputable def cert59 : Certificate 150 1768 1009 := (.reject ⟨634, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked59 : Certificate.checkMask projection candidates clauses 1070436450260357252143755887949312098358525952 134932592567994200724519321213355060891656 cert59 = true := by
   decide +kernel
 /-- The coverage subtree at node 35; `checked35` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert35 : Certificate 150 1768 1005 := .split ⟨117, of_decide_eq_true rfl⟩ cert36 cert59
+noncomputable def cert35 : Certificate 150 1768 1009 := .split ⟨117, of_decide_eq_true rfl⟩ cert36 cert59
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked35 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 134932592567994200724519321213355060891656 cert35 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 134932592567994200724519321213355060891656 1070436450260357252143755887949312098358525952 134932758721493673839003434189237595934728 ⟨117, of_decide_eq_true rfl⟩ cert36 cert59 (by decide +kernel) checked36 checked59
 /-- The coverage subtree at node 60; `checked60` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert60 : Certificate 150 1768 1005 := (.reject ⟨548, of_decide_eq_true rfl⟩)
+noncomputable def cert60 : Certificate 150 1768 1009 := (.reject ⟨551, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked60 : Certificate.checkMask projection candidates clauses 1070436450094208823273042316753942202636304384 134932592562923598323606403607368248070152 cert60 = true := by
   decide +kernel
 /-- The coverage subtree at node 34; `checked34` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert34 : Certificate 150 1768 1005 := .split ⟨102, of_decide_eq_true rfl⟩ cert35 cert60
+noncomputable def cert34 : Certificate 150 1768 1009 := .split ⟨102, of_decide_eq_true rfl⟩ cert35 cert60
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked34 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 134932592562923598323606403607368248070152 cert34 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 134932592562923598323606403607368248070152 1070436450094208823273042316753942202636304384 134932592567994200724519321213355060891656 ⟨102, of_decide_eq_true rfl⟩ cert35 cert60 (by decide +kernel) checked35 checked60
 /-- The coverage subtree at node 61; `checked61` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert61 : Certificate 150 1768 1005 := (.reject ⟨740, of_decide_eq_true rfl⟩)
+noncomputable def cert61 : Certificate 150 1768 1009 := (.reject ⟨744, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked61 : Certificate.checkMask projection candidates clauses 1070523562380135512917288027735838748485615616 47820306631163351676982504104835585937416 cert61 = true := by
   decide +kernel
 /-- The coverage subtree at node 33; `checked33` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert33 : Certificate 150 1768 1005 := .split ⟨136, of_decide_eq_true rfl⟩ cert34 cert61
+noncomputable def cert33 : Certificate 150 1768 1009 := .split ⟨136, of_decide_eq_true rfl⟩ cert34 cert61
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked33 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 47820306631163351676982504104835585937416 cert33 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 47820306631163351676982504104835585937416 1070523562380135512917288027735838748485615616 134932592562923598323606403607368248070152 ⟨136, of_decide_eq_true rfl⟩ cert34 cert61 (by decide +kernel) checked34 checked61
 /-- The coverage subtree at node 62; `checked62` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert62 : Certificate 150 1768 1005 := (.reject ⟨738, of_decide_eq_true rfl⟩)
+noncomputable def cert62 : Certificate 150 1768 1009 := (.reject ⟨742, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked62 : Certificate.checkMask projection candidates clauses 1070480006237169632793964715786087482154549248 4264163665283228353670554353569254871048 cert62 = true := by
   decide +kernel
 /-- The coverage subtree at node 32; `checked32` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert32 : Certificate 150 1768 1005 := .split ⟨135, of_decide_eq_true rfl⟩ cert33 cert62
+noncomputable def cert32 : Certificate 150 1768 1009 := .split ⟨135, of_decide_eq_true rfl⟩ cert33 cert62
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked32 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 4264163665283228353670554353569254871048 cert32 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 4264163665283228353670554353569254871048 1070480006237169632793964715786087482154549248 47820306631163351676982504104835585937416 ⟨135, of_decide_eq_true rfl⟩ cert33 cert62 (by decide +kernel) checked33 checked62
 /-- The coverage subtree at node 63; `checked63` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert63 : Certificate 150 1768 1005 := (.reject ⟨442, of_decide_eq_true rfl⟩)
+noncomputable def cert63 : Certificate 150 1768 1009 := (.reject ⟨445, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked63 : Certificate.checkMask projection candidates clauses 1070436450094203752689984216950170282618781696 4264163665283209010857440519502459572232 cert63 = true := by
   decide +kernel
 /-- The coverage subtree at node 31; `checked31` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert31 : Certificate 150 1768 1005 := .split ⟨84, of_decide_eq_true rfl⟩ cert32 cert63
+noncomputable def cert31 : Certificate 150 1768 1009 := .split ⟨84, of_decide_eq_true rfl⟩ cert32 cert63
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked31 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 4264163665283209010857440519502459572232 cert31 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 4264163665283209010857440519502459572232 1070436450094203752689984216950170282618781696 4264163665283228353670554353569254871048 ⟨84, of_decide_eq_true rfl⟩ cert32 cert63 (by decide +kernel) checked32 checked63
 /-- The coverage subtree at node 64; `checked64` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert64 : Certificate 150 1768 1005 := (.reject ⟨231, of_decide_eq_true rfl⟩)
+noncomputable def cert64 : Certificate 150 1768 1009 := (.reject ⟨234, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked64 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836340613869993984 4264163665283209010857440515104413061128 cert64 = true := by
   decide +kernel
 /-- The coverage subtree at node 30; `checked30` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert30 : Certificate 150 1768 1005 := .split ⟨42, of_decide_eq_true rfl⟩ cert31 cert64
+noncomputable def cert30 : Certificate 150 1768 1009 := .split ⟨42, of_decide_eq_true rfl⟩ cert31 cert64
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked30 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 4264163665283209010857440515104413061128 cert30 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 4264163665283209010857440515104413061128 1070436450094203752670641403836340613869993984 4264163665283209010857440519502459572232 ⟨42, of_decide_eq_true rfl⟩ cert31 cert64 (by decide +kernel) checked31 checked64
 /-- The coverage subtree at node 65; `checked65` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert65 : Certificate 150 1768 1005 := (.reject ⟨730, of_decide_eq_true rfl⟩)
+noncomputable def cert65 : Certificate 150 1768 1009 := (.reject ⟨734, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked65 : Certificate.checkMask projection candidates clauses 1070439172353139120178349110833195669969174528 1541904729915701303150443655650267369480 cert65 = true := by
   decide +kernel
 /-- The coverage subtree at node 29; `checked29` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert29 : Certificate 150 1768 1005 := .split ⟨131, of_decide_eq_true rfl⟩ cert30 cert65
+noncomputable def cert29 : Certificate 150 1768 1009 := .split ⟨131, of_decide_eq_true rfl⟩ cert30 cert65
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked29 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 1541904729915701303150443655650267369480 cert29 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 1541904729915701303150443655650267369480 1070439172353139120178349110833195669969174528 4264163665283209010857440515104413061128 ⟨131, of_decide_eq_true rfl⟩ cert30 cert65 (by decide +kernel) checked30 checked65
 /-- The coverage subtree at node 66; `checked66` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert66 : Certificate 150 1768 1005 := (.reject ⟨664, of_decide_eq_true rfl⟩)
+noncomputable def cert66 : Certificate 150 1768 1009 := (.reject ⟨668, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked66 : Certificate.checkMask projection candidates clauses 1070436460728027718949968387066792698066239488 1531270905949421976167213199168024612872 cert66 = true := by
   decide +kernel
 /-- The coverage subtree at node 28; `checked28` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert28 : Certificate 150 1768 1005 := .split ⟨123, of_decide_eq_true rfl⟩ cert29 cert66
+noncomputable def cert28 : Certificate 150 1768 1009 := .split ⟨123, of_decide_eq_true rfl⟩ cert29 cert66
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked28 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 1531270905949421976167213199168024612872 cert28 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 1531270905949421976167213199168024612872 1070436460728027718949968387066792698066239488 1541904729915701303150443655650267369480 ⟨123, of_decide_eq_true rfl⟩ cert29 cert66 (by decide +kernel) checked29 checked66
 /-- The coverage subtree at node 67; `checked67` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert67 : Certificate 150 1768 1005 := (.reject ⟨8, of_decide_eq_true rfl⟩)
+noncomputable def cert67 : Certificate 150 1768 1009 := (.reject ⟨8, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked67 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482888 1531270905949421976167213199168024612864 cert67 = true := by
   decide +kernel
 /-- The coverage subtree at node 27; `checked27` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert27 : Certificate 150 1768 1005 := .split ⟨3, of_decide_eq_true rfl⟩ cert28 cert67
+noncomputable def cert27 : Certificate 150 1768 1009 := .split ⟨3, of_decide_eq_true rfl⟩ cert28 cert67
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked27 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 1531270905949421976167213199168024612864 cert27 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 1531270905949421976167213199168024612864 1070436450094203752670641403836336215823482888 1531270905949421976167213199168024612872 ⟨3, of_decide_eq_true rfl⟩ cert28 cert67 (by decide +kernel) checked28 checked67
 /-- The coverage subtree at node 68; `checked68` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert68 : Certificate 150 1768 1005 := (.reject ⟨711, of_decide_eq_true rfl⟩)
+noncomputable def cert68 : Certificate 150 1768 1009 := (.reject ⟨715, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked68 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823486976 1531270905949421976167213199168024608768 cert68 = true := by
   decide +kernel
 /-- The coverage subtree at node 26; `checked26` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert26 : Certificate 150 1768 1005 := .split ⟨12, of_decide_eq_true rfl⟩ cert27 cert68
+noncomputable def cert26 : Certificate 150 1768 1009 := .split ⟨12, of_decide_eq_true rfl⟩ cert27 cert68
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked26 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 1531270905949421976167213199168024608768 cert26 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 1531270905949421976167213199168024608768 1070436450094203752670641403836336215823486976 1531270905949421976167213199168024612864 ⟨12, of_decide_eq_true rfl⟩ cert27 cert68 (by decide +kernel) checked27 checked68
 /-- The coverage subtree at node 69; `checked69` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert69 : Certificate 150 1768 1005 := (.reject ⟨555, of_decide_eq_true rfl⟩)
+noncomputable def cert69 : Certificate 150 1768 1009 := (.reject ⟨558, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked69 : Certificate.checkMask projection candidates clauses 1070436450094284882309056010518032004828626944 1531270824819783561560531503379019464704 cert69 = true := by
   decide +kernel
 /-- The coverage subtree at node 25; `checked25` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert25 : Certificate 150 1768 1005 := .split ⟨106, of_decide_eq_true rfl⟩ cert26 cert69
+noncomputable def cert25 : Certificate 150 1768 1009 := .split ⟨106, of_decide_eq_true rfl⟩ cert26 cert69
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked25 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 1531270824819783561560531503379019464704 cert25 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 1531270824819783561560531503379019464704 1070436450094284882309056010518032004828626944 1531270905949421976167213199168024608768 ⟨106, of_decide_eq_true rfl⟩ cert26 cert69 (by decide +kernel) checked26 checked69
 /-- The coverage subtree at node 70; `checked70` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert70 : Certificate 150 1768 1005 := (.reject ⟨121, of_decide_eq_true rfl⟩)
+noncomputable def cert70 : Certificate 150 1768 1009 := (.reject ⟨124, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked70 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215890591744 1531270824819783561560531503378952355840 cert70 = true := by
   decide +kernel
 /-- The coverage subtree at node 24; `checked24` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert24 : Certificate 150 1768 1005 := .split ⟨26, of_decide_eq_true rfl⟩ cert25 cert70
+noncomputable def cert24 : Certificate 150 1768 1009 := .split ⟨26, of_decide_eq_true rfl⟩ cert25 cert70
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked24 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 1531270824819783561560531503378952355840 cert24 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 1531270824819783561560531503378952355840 1070436450094203752670641403836336215890591744 1531270824819783561560531503379019464704 ⟨26, of_decide_eq_true rfl⟩ cert25 cert70 (by decide +kernel) checked25 checked70
 /-- The coverage subtree at node 71; `checked71` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert71 : Certificate 150 1768 1005 := (.reject ⟨559, of_decide_eq_true rfl⟩)
+noncomputable def cert71 : Certificate 150 1768 1009 := (.reject ⟨562, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked71 : Certificate.checkMask projection candidates clauses 1070436450094366011947470617199727793833771008 1531270662560506732347168111800942067712 cert71 = true := by
   decide +kernel
 /-- The coverage subtree at node 23; `checked23` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert23 : Certificate 150 1768 1005 := .split ⟨107, of_decide_eq_true rfl⟩ cert24 cert71
+noncomputable def cert23 : Certificate 150 1768 1009 := .split ⟨107, of_decide_eq_true rfl⟩ cert24 cert71
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked23 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 1531270662560506732347168111800942067712 cert23 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 1531270662560506732347168111800942067712 1070436450094366011947470617199727793833771008 1531270824819783561560531503378952355840 ⟨107, of_decide_eq_true rfl⟩ cert24 cert71 (by decide +kernel) checked24 checked71
 /-- The coverage subtree at node 72; `checked72` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert72 : Certificate 150 1768 1005 := (.reject ⟨249, of_decide_eq_true rfl⟩)
+noncomputable def cert72 : Certificate 150 1768 1009 := (.reject ⟨252, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked72 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836371400195571712 1531270662560506732347168076616569978880 cert72 = true := by
   decide +kernel
 /-- The coverage subtree at node 22; `checked22` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert22 : Certificate 150 1768 1005 := .split ⟨45, of_decide_eq_true rfl⟩ cert23 cert72
+noncomputable def cert22 : Certificate 150 1768 1009 := .split ⟨45, of_decide_eq_true rfl⟩ cert23 cert72
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked22 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 1531270662560506732347168076616569978880 cert22 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 1531270662560506732347168076616569978880 1070436450094203752670641403836371400195571712 1531270662560506732347168111800942067712 ⟨45, of_decide_eq_true rfl⟩ cert23 cert72 (by decide +kernel) checked23 checked72
 /-- The coverage subtree at node 73; `checked73` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert73 : Certificate 150 1768 1005 := (.reject ⟨115, of_decide_eq_true rfl⟩)
+noncomputable def cert73 : Certificate 150 1768 1009 := (.reject ⟨118, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked73 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215840260096 1531270662560506732347168076616553201664 cert73 = true := by
   decide +kernel
 /-- The coverage subtree at node 21; `checked21` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert21 : Certificate 150 1768 1005 := .split ⟨24, of_decide_eq_true rfl⟩ cert22 cert73
+noncomputable def cert21 : Certificate 150 1768 1009 := .split ⟨24, of_decide_eq_true rfl⟩ cert22 cert73
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked21 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 1531270662560506732347168076616553201664 cert21 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 1531270662560506732347168076616553201664 1070436450094203752670641403836336215840260096 1531270662560506732347168076616569978880 ⟨24, of_decide_eq_true rfl⟩ cert22 cert73 (by decide +kernel) checked22 checked73
 /-- The coverage subtree at node 74; `checked74` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert74 : Certificate 150 1768 1005 := (.reject ⟨469, of_decide_eq_true rfl⟩)
+noncomputable def cert74 : Certificate 150 1768 1009 := (.reject ⟨472, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked74 : Certificate.checkMask projection candidates clauses 1070436450094203755146521482407096765621731328 1531270662558030852268597316066754953216 cert74 = true := by
   decide +kernel
 /-- The coverage subtree at node 20; `checked20` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert20 : Certificate 150 1768 1005 := .split ⟨91, of_decide_eq_true rfl⟩ cert21 cert74
+noncomputable def cert20 : Certificate 150 1768 1009 := .split ⟨91, of_decide_eq_true rfl⟩ cert21 cert74
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked20 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 1531270662558030852268597316066754953216 cert20 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 1531270662558030852268597316066754953216 1070436450094203755146521482407096765621731328 1531270662560506732347168076616553201664 ⟨91, of_decide_eq_true rfl⟩ cert21 cert74 (by decide +kernel) checked21 checked74
 /-- The coverage subtree at node 75; `checked75` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert75 : Certificate 150 1768 1005 := (.reject ⟨544, of_decide_eq_true rfl⟩)
+noncomputable def cert75 : Certificate 150 1768 1009 := (.reject ⟨547, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked75 : Certificate.checkMask projection candidates clauses 1070436450094205020321241632065737712526688256 1531270661290380252040367914570051747840 cert75 = true := by
   decide +kernel
 /-- The coverage subtree at node 19; `checked19` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert19 : Certificate 150 1768 1005 := .split ⟨100, of_decide_eq_true rfl⟩ cert20 cert75
+noncomputable def cert19 : Certificate 150 1768 1009 := .split ⟨100, of_decide_eq_true rfl⟩ cert20 cert75
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked19 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 1531270661290380252040367914570051747840 cert19 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 1531270661290380252040367914570051747840 1070436450094205020321241632065737712526688256 1531270662558030852268597316066754953216 ⟨100, of_decide_eq_true rfl⟩ cert20 cert75 (by decide +kernel) checked20 checked75
 /-- The coverage subtree at node 76; `checked76` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert76 : Certificate 150 1768 1005 := (.reject ⟨549, of_decide_eq_true rfl⟩)
+noncomputable def cert76 : Certificate 150 1768 1009 := (.reject ⟨552, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked76 : Certificate.checkMask projection candidates clauses 1070436450094213893875443229671548189449125888 1531270651149175450214532702596426104832 cert76 = true := by
   decide +kernel
 /-- The coverage subtree at node 18; `checked18` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert18 : Certificate 150 1768 1005 := .split ⟨103, of_decide_eq_true rfl⟩ cert19 cert76
+noncomputable def cert18 : Certificate 150 1768 1009 := .split ⟨103, of_decide_eq_true rfl⟩ cert19 cert76
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked18 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 1531270651149175450214532702596426104832 cert18 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 1531270651149175450214532702596426104832 1070436450094213893875443229671548189449125888 1531270661290380252040367914570051747840 ⟨103, of_decide_eq_true rfl⟩ cert19 cert76 (by decide +kernel) checked19 checked76
 /-- The coverage subtree at node 77; `checked77` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert77 : Certificate 150 1768 1005 := (.reject ⟨351, of_decide_eq_true rfl⟩)
+noncomputable def cert77 : Certificate 150 1768 1009 := (.reject ⟨354, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked77 : Certificate.checkMask projection candidates clauses 1070436450094203752670641413059708252678258688 1531270651149175450205309330559571329024 cert77 = true := by
   decide +kernel
 /-- The coverage subtree at node 17; `checked17` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert17 : Certificate 150 1768 1005 := .split ⟨63, of_decide_eq_true rfl⟩ cert18 cert77
+noncomputable def cert17 : Certificate 150 1768 1009 := .split ⟨63, of_decide_eq_true rfl⟩ cert18 cert77
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked17 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 1531270651149175450205309330559571329024 cert17 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 1531270651149175450205309330559571329024 1070436450094203752670641413059708252678258688 1531270651149175450214532702596426104832 ⟨63, of_decide_eq_true rfl⟩ cert18 cert77 (by decide +kernel) checked18 checked77
 /-- The coverage subtree at node 79; `checked79` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert79 : Certificate 150 1768 1005 := (.reject ⟨719, of_decide_eq_true rfl⟩)
+noncomputable def cert79 : Certificate 150 1768 1009 := (.reject ⟨723, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked79 : Certificate.checkMask projection candidates clauses 1070437811223671436424495257334765942896328704 170141183465421596351810909628591505408 cert79 = true := by
   decide +kernel
 /-- The coverage subtree at node 81; `checked81` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert81 : Certificate 150 1768 1005 := (.reject ⟨720, of_decide_eq_true rfl⟩)
+noncomputable def cert81 : Certificate 150 1768 1009 := (.reject ⟨724, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked81 : Certificate.checkMask projection candidates clauses 1070437811223671436424495257334774738989350912 170141193606626398177646112806124126208 cert81 = true := by
   decide +kernel
 /-- The coverage subtree at node 83; `checked83` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert83 : Certificate 150 1768 1005 := (.reject ⟨721, of_decide_eq_true rfl⟩)
+noncomputable def cert83 : Certificate 150 1768 1009 := (.reject ⟨725, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked83 : Certificate.checkMask projection candidates clauses 1070437811223681577629297083169986712614993920 510423550386360059815185508264266694656 cert83 = true := by
   decide +kernel
 /-- The coverage subtree at node 85; `checked85` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert85 : Certificate 150 1768 1005 := (.reject ⟨725, of_decide_eq_true rfl⟩)
+noncomputable def cert85 : Certificate 150 1768 1009 := (.reject ⟨729, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked85 : Certificate.checkMask projection candidates clauses 1070438151506048498567760546544594144383205376 170141183465421596499384853422174896128 cert85 = true := by
   decide +kernel
 /-- The coverage subtree at node 89; `checked89` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide_eq_true rfl⟩
+noncomputable def cert89 : Certificate 150 1768 1009 := (.split ⟨42, of_decide_eq_true rfl⟩
 (.split ⟨84, of_decide_eq_true rfl⟩
 (.split ⟨45, of_decide_eq_true rfl⟩
 (.split ⟨4, of_decide_eq_true rfl⟩
@@ -2884,7 +2830,7 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1521, of_decide_eq_true rfl⟩)
 (.accept ⟨1531, of_decide_eq_true rfl⟩)))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
@@ -2893,11 +2839,11 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1661, of_decide_eq_true rfl⟩)
 (.accept ⟨1671, of_decide_eq_true rfl⟩)))
-(.reject ⟨766, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨770, of_decide_eq_true rfl⟩)))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
@@ -2907,7 +2853,7 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1522, of_decide_eq_true rfl⟩)
 (.accept ⟨1532, of_decide_eq_true rfl⟩)))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
@@ -2916,21 +2862,21 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1662, of_decide_eq_true rfl⟩)
 (.accept ⟨1672, of_decide_eq_true rfl⟩)))
-(.reject ⟨766, of_decide_eq_true rfl⟩)))))
-(.reject ⟨648, of_decide_eq_true rfl⟩))
+(.reject ⟨770, of_decide_eq_true rfl⟩)))))
+(.reject ⟨652, of_decide_eq_true rfl⟩))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨140, of_decide_eq_true rfl⟩
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
-(.split ⟨117, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨503, of_decide_eq_true rfl⟩)
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨117, of_decide_eq_true rfl⟩
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
@@ -2943,10 +2889,10 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1523, of_decide_eq_true rfl⟩)
 (.accept ⟨1533, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1484, of_decide_eq_true rfl⟩)
@@ -2954,9 +2900,9 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1524, of_decide_eq_true rfl⟩)
 (.accept ⟨1534, of_decide_eq_true rfl⟩)))))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨344, of_decide_eq_true rfl⟩)
+(.reject ⟨347, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.split ⟨109, of_decide_eq_true rfl⟩
@@ -2964,22 +2910,22 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1663, of_decide_eq_true rfl⟩)
 (.accept ⟨1673, of_decide_eq_true rfl⟩))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1664, of_decide_eq_true rfl⟩)
 (.accept ⟨1674, of_decide_eq_true rfl⟩))))
-(.reject ⟨660, of_decide_eq_true rfl⟩)))))
-(.reject ⟨624, of_decide_eq_true rfl⟩))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))
-(.reject ⟨343, of_decide_eq_true rfl⟩))))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨664, of_decide_eq_true rfl⟩))))
+(.reject ⟨628, of_decide_eq_true rfl⟩)))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))
+(.reject ⟨346, of_decide_eq_true rfl⟩))))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨144, of_decide_eq_true rfl⟩
-(.reject ⟨449, of_decide_eq_true rfl⟩)
+(.reject ⟨452, of_decide_eq_true rfl⟩)
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
@@ -2994,10 +2940,10 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1561, of_decide_eq_true rfl⟩)
 (.accept ⟨1571, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1542, of_decide_eq_true rfl⟩)
@@ -3005,20 +2951,20 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1562, of_decide_eq_true rfl⟩)
 (.accept ⟨1572, of_decide_eq_true rfl⟩)))))
-(.reject ⟨648, of_decide_eq_true rfl⟩))
+(.reject ⟨652, of_decide_eq_true rfl⟩))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨140, of_decide_eq_true rfl⟩
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
-(.split ⟨117, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨503, of_decide_eq_true rfl⟩)
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨117, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.split ⟨109, of_decide_eq_true rfl⟩
 (.split ⟨52, of_decide_eq_true rfl⟩
@@ -3029,65 +2975,65 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1563, of_decide_eq_true rfl⟩)
 (.accept ⟨1573, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1544, of_decide_eq_true rfl⟩)
 (.accept ⟨1554, of_decide_eq_true rfl⟩))
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1564, of_decide_eq_true rfl⟩)
-(.accept ⟨1574, of_decide_eq_true rfl⟩))))))
-(.reject ⟨624, of_decide_eq_true rfl⟩))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))
-(.reject ⟨343, of_decide_eq_true rfl⟩))))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.accept ⟨1574, of_decide_eq_true rfl⟩)))))
+(.reject ⟨628, of_decide_eq_true rfl⟩)))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))
+(.reject ⟨346, of_decide_eq_true rfl⟩))))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨767, of_decide_eq_true rfl⟩)
+(.reject ⟨771, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨120, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.accept ⟨1701, of_decide_eq_true rfl⟩)
 (.accept ⟨1704, of_decide_eq_true rfl⟩))
-(.reject ⟨648, of_decide_eq_true rfl⟩))
+(.reject ⟨652, of_decide_eq_true rfl⟩))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨140, of_decide_eq_true rfl⟩
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
-(.split ⟨117, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨503, of_decide_eq_true rfl⟩)
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨117, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.accept ⟨1702, of_decide_eq_true rfl⟩)
-(.accept ⟨1705, of_decide_eq_true rfl⟩)))
-(.reject ⟨624, of_decide_eq_true rfl⟩))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))
-(.reject ⟨343, of_decide_eq_true rfl⟩)))))
-(.reject ⟨726, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨526, of_decide_eq_true rfl⟩))
-(.reject ⟨422, of_decide_eq_true rfl⟩))
-(.reject ⟨26, of_decide_eq_true rfl⟩))
+(.accept ⟨1705, of_decide_eq_true rfl⟩))
+(.reject ⟨628, of_decide_eq_true rfl⟩)))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))
+(.reject ⟨346, of_decide_eq_true rfl⟩)))))
+(.reject ⟨730, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨529, of_decide_eq_true rfl⟩))
+(.reject ⟨425, of_decide_eq_true rfl⟩))
+(.reject ⟨28, of_decide_eq_true rfl⟩))
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.reject ⟨419, of_decide_eq_true rfl⟩)
+(.reject ⟨422, of_decide_eq_true rfl⟩)
 (.split ⟨140, of_decide_eq_true rfl⟩
-(.reject ⟨420, of_decide_eq_true rfl⟩)
+(.reject ⟨423, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨146, of_decide_eq_true rfl⟩
-(.reject ⟨421, of_decide_eq_true rfl⟩)
+(.reject ⟨424, of_decide_eq_true rfl⟩)
 (.split ⟨120, of_decide_eq_true rfl⟩
 (.split ⟨86, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
@@ -3097,63 +3043,63 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.accept ⟨1715, of_decide_eq_true rfl⟩)
 (.accept ⟨1723, of_decide_eq_true rfl⟩))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.accept ⟨1716, of_decide_eq_true rfl⟩)
 (.accept ⟨1724, of_decide_eq_true rfl⟩))))
-(.reject ⟨766, of_decide_eq_true rfl⟩))
-(.reject ⟨726, of_decide_eq_true rfl⟩))
-(.reject ⟨648, of_decide_eq_true rfl⟩)))
-(.reject ⟨343, of_decide_eq_true rfl⟩))))
-(.reject ⟨418, of_decide_eq_true rfl⟩)))
-(.reject ⟨298, of_decide_eq_true rfl⟩))
+(.reject ⟨770, of_decide_eq_true rfl⟩))
+(.reject ⟨730, of_decide_eq_true rfl⟩))
+(.reject ⟨652, of_decide_eq_true rfl⟩)))
+(.reject ⟨346, of_decide_eq_true rfl⟩))))
+(.reject ⟨421, of_decide_eq_true rfl⟩)))
+(.reject ⟨301, of_decide_eq_true rfl⟩))
 (.split ⟨109, of_decide_eq_true rfl⟩
 (.split ⟨52, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
-(.reject ⟨599, of_decide_eq_true rfl⟩)
+(.reject ⟨602, of_decide_eq_true rfl⟩)
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨140, of_decide_eq_true rfl⟩
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨80, of_decide_eq_true rfl⟩
 (.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨81, of_decide_eq_true rfl⟩
 (.split ⟨97, of_decide_eq_true rfl⟩
 (.split ⟨73, of_decide_eq_true rfl⟩
-(.reject ⟨600, of_decide_eq_true rfl⟩)
+(.reject ⟨603, of_decide_eq_true rfl⟩)
 (.split ⟨32, of_decide_eq_true rfl⟩
-(.reject ⟨366, of_decide_eq_true rfl⟩)
+(.reject ⟨369, of_decide_eq_true rfl⟩)
 (.split ⟨83, of_decide_eq_true rfl⟩
-(.reject ⟨367, of_decide_eq_true rfl⟩)
+(.reject ⟨370, of_decide_eq_true rfl⟩)
 (.split ⟨39, of_decide_eq_true rfl⟩
 (.split ⟨35, of_decide_eq_true rfl⟩
-(.reject ⟨430, of_decide_eq_true rfl⟩)
+(.reject ⟨433, of_decide_eq_true rfl⟩)
 (.split ⟨18, of_decide_eq_true rfl⟩
 (.split ⟨95, of_decide_eq_true rfl⟩
 (.split ⟨75, of_decide_eq_true rfl⟩
-(.reject ⟨601, of_decide_eq_true rfl⟩)
+(.reject ⟨604, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨373, of_decide_eq_true rfl⟩)
+(.reject ⟨376, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨114, of_decide_eq_true rfl⟩
-(.reject ⟨374, of_decide_eq_true rfl⟩)
+(.reject ⟨377, of_decide_eq_true rfl⟩)
 (.split ⟨120, of_decide_eq_true rfl⟩
-(.reject ⟨604, of_decide_eq_true rfl⟩)
-(.split ⟨145, of_decide_eq_true rfl⟩
-(.reject ⟨605, of_decide_eq_true rfl⟩)
-(.split ⟨14, of_decide_eq_true rfl⟩
 (.reject ⟨607, of_decide_eq_true rfl⟩)
-(.split ⟨15, of_decide_eq_true rfl⟩
+(.split ⟨145, of_decide_eq_true rfl⟩
 (.reject ⟨608, of_decide_eq_true rfl⟩)
-(.split ⟨117, of_decide_eq_true rfl⟩
+(.split ⟨14, of_decide_eq_true rfl⟩
+(.reject ⟨610, of_decide_eq_true rfl⟩)
+(.split ⟨15, of_decide_eq_true rfl⟩
+(.reject ⟨611, of_decide_eq_true rfl⟩)
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨503, of_decide_eq_true rfl⟩)
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨117, of_decide_eq_true rfl⟩
 (.split ⟨116, of_decide_eq_true rfl⟩
 (.split ⟨82, of_decide_eq_true rfl⟩
 (.split ⟨86, of_decide_eq_true rfl⟩
@@ -3169,7 +3115,7 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.accept ⟨1525, of_decide_eq_true rfl⟩)
 (.accept ⟨1535, of_decide_eq_true rfl⟩)))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1486, of_decide_eq_true rfl⟩)
@@ -3177,29 +3123,29 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1526, of_decide_eq_true rfl⟩)
 (.accept ⟨1536, of_decide_eq_true rfl⟩)))))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨344, of_decide_eq_true rfl⟩)
+(.reject ⟨347, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1665, of_decide_eq_true rfl⟩)
 (.accept ⟨1675, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1666, of_decide_eq_true rfl⟩)
 (.accept ⟨1676, of_decide_eq_true rfl⟩))))
-(.reject ⟨660, of_decide_eq_true rfl⟩))))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨664, of_decide_eq_true rfl⟩))))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨144, of_decide_eq_true rfl⟩
-(.reject ⟨449, of_decide_eq_true rfl⟩)
+(.reject ⟨452, of_decide_eq_true rfl⟩)
 (.split ⟨118, of_decide_eq_true rfl⟩
-(.reject ⟨433, of_decide_eq_true rfl⟩)
+(.reject ⟨436, of_decide_eq_true rfl⟩)
 (.split ⟨119, of_decide_eq_true rfl⟩
-(.reject ⟨645, of_decide_eq_true rfl⟩)
+(.reject ⟨649, of_decide_eq_true rfl⟩)
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
@@ -3211,7 +3157,7 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.accept ⟨1565, of_decide_eq_true rfl⟩)
 (.accept ⟨1575, of_decide_eq_true rfl⟩)))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1546, of_decide_eq_true rfl⟩)
@@ -3219,70 +3165,70 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1566, of_decide_eq_true rfl⟩)
 (.accept ⟨1576, of_decide_eq_true rfl⟩)))))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨344, of_decide_eq_true rfl⟩)
+(.reject ⟨347, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.accept ⟨1703, of_decide_eq_true rfl⟩)
 (.accept ⟨1706, of_decide_eq_true rfl⟩))
-(.reject ⟨726, of_decide_eq_true rfl⟩)))))))))))
-(.reject ⟨723, of_decide_eq_true rfl⟩))
-(.reject ⟨626, of_decide_eq_true rfl⟩)))
-(.reject ⟨624, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))
-(.reject ⟨512, of_decide_eq_true rfl⟩))
-(.reject ⟨66, of_decide_eq_true rfl⟩)))
-(.reject ⟨427, of_decide_eq_true rfl⟩)))))
-(.reject ⟨520, of_decide_eq_true rfl⟩))
-(.reject ⟨422, of_decide_eq_true rfl⟩))
-(.reject ⟨26, of_decide_eq_true rfl⟩))
-(.reject ⟨420, of_decide_eq_true rfl⟩))))
-(.reject ⟨343, of_decide_eq_true rfl⟩))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨592, of_decide_eq_true rfl⟩)))
+(.reject ⟨730, of_decide_eq_true rfl⟩)))))))))))
+(.reject ⟨727, of_decide_eq_true rfl⟩))
+(.reject ⟨630, of_decide_eq_true rfl⟩))
+(.reject ⟨628, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))
+(.reject ⟨515, of_decide_eq_true rfl⟩))
+(.reject ⟨69, of_decide_eq_true rfl⟩)))
+(.reject ⟨430, of_decide_eq_true rfl⟩)))))
+(.reject ⟨523, of_decide_eq_true rfl⟩))
+(.reject ⟨425, of_decide_eq_true rfl⟩))
+(.reject ⟨28, of_decide_eq_true rfl⟩))
+(.reject ⟨423, of_decide_eq_true rfl⟩))))
+(.reject ⟨346, of_decide_eq_true rfl⟩))))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨595, of_decide_eq_true rfl⟩)))
 (.split ⟨7, of_decide_eq_true rfl⟩
 (.split ⟨17, of_decide_eq_true rfl⟩
-(.reject ⟨177, of_decide_eq_true rfl⟩)
+(.reject ⟨180, of_decide_eq_true rfl⟩)
 (.split ⟨16, of_decide_eq_true rfl⟩
 (.split ⟨14, of_decide_eq_true rfl⟩
-(.reject ⟨63, of_decide_eq_true rfl⟩)
+(.reject ⟨66, of_decide_eq_true rfl⟩)
 (.split ⟨15, of_decide_eq_true rfl⟩
-(.reject ⟨64, of_decide_eq_true rfl⟩)
+(.reject ⟨67, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨68, of_decide_eq_true rfl⟩
-(.reject ⟨178, of_decide_eq_true rfl⟩)
-(.split ⟨73, of_decide_eq_true rfl⟩
-(.reject ⟨179, of_decide_eq_true rfl⟩)
-(.split ⟨75, of_decide_eq_true rfl⟩
-(.reject ⟨180, of_decide_eq_true rfl⟩)
-(.split ⟨83, of_decide_eq_true rfl⟩
 (.reject ⟨181, of_decide_eq_true rfl⟩)
-(.split ⟨114, of_decide_eq_true rfl⟩
+(.split ⟨73, of_decide_eq_true rfl⟩
 (.reject ⟨182, of_decide_eq_true rfl⟩)
-(.split ⟨118, of_decide_eq_true rfl⟩
+(.split ⟨75, of_decide_eq_true rfl⟩
 (.reject ⟨183, of_decide_eq_true rfl⟩)
+(.split ⟨83, of_decide_eq_true rfl⟩
+(.reject ⟨184, of_decide_eq_true rfl⟩)
+(.split ⟨114, of_decide_eq_true rfl⟩
+(.reject ⟨185, of_decide_eq_true rfl⟩)
+(.split ⟨118, of_decide_eq_true rfl⟩
+(.reject ⟨186, of_decide_eq_true rfl⟩)
 (.split ⟨33, of_decide_eq_true rfl⟩
 (.split ⟨90, of_decide_eq_true rfl⟩
-(.reject ⟨188, of_decide_eq_true rfl⟩)
+(.reject ⟨191, of_decide_eq_true rfl⟩)
 (.split ⟨136, of_decide_eq_true rfl⟩
-(.reject ⟨189, of_decide_eq_true rfl⟩)
+(.reject ⟨192, of_decide_eq_true rfl⟩)
 (.split ⟨48, of_decide_eq_true rfl⟩
 (.split ⟨32, of_decide_eq_true rfl⟩
-(.reject ⟨366, of_decide_eq_true rfl⟩)
+(.reject ⟨369, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨373, of_decide_eq_true rfl⟩)
+(.reject ⟨376, of_decide_eq_true rfl⟩)
 (.split ⟨39, of_decide_eq_true rfl⟩
 (.split ⟨35, of_decide_eq_true rfl⟩
-(.reject ⟨430, of_decide_eq_true rfl⟩)
+(.reject ⟨433, of_decide_eq_true rfl⟩)
 (.split ⟨18, of_decide_eq_true rfl⟩
 (.split ⟨85, of_decide_eq_true rfl⟩
 (.split ⟨40, of_decide_eq_true rfl⟩
-(.reject ⟨465, of_decide_eq_true rfl⟩)
+(.reject ⟨468, of_decide_eq_true rfl⟩)
 (.split ⟨95, of_decide_eq_true rfl⟩
 (.split ⟨97, of_decide_eq_true rfl⟩
 (.split ⟨116, of_decide_eq_true rfl⟩
@@ -3311,7 +3257,7 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1527, of_decide_eq_true rfl⟩)
 (.accept ⟨1537, of_decide_eq_true rfl⟩)))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
@@ -3320,13 +3266,13 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1667, of_decide_eq_true rfl⟩)
 (.accept ⟨1677, of_decide_eq_true rfl⟩)))
-(.reject ⟨766, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨770, of_decide_eq_true rfl⟩)))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨70, of_decide_eq_true rfl⟩
-(.reject ⟨192, of_decide_eq_true rfl⟩)
+(.reject ⟨195, of_decide_eq_true rfl⟩)
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨2, of_decide_eq_true rfl⟩
 (.split ⟨11, of_decide_eq_true rfl⟩
@@ -3349,7 +3295,7 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1528, of_decide_eq_true rfl⟩)
 (.accept ⟨1538, of_decide_eq_true rfl⟩)))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
@@ -3358,38 +3304,38 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1668, of_decide_eq_true rfl⟩)
 (.accept ⟨1678, of_decide_eq_true rfl⟩)))
-(.reject ⟨766, of_decide_eq_true rfl⟩)))
-(.reject ⟨761, of_decide_eq_true rfl⟩))
-(.reject ⟨670, of_decide_eq_true rfl⟩))
-(.reject ⟨664, of_decide_eq_true rfl⟩))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨390, of_decide_eq_true rfl⟩))
-(.reject ⟨53, of_decide_eq_true rfl⟩))
-(.reject ⟨379, of_decide_eq_true rfl⟩))
-(.reject ⟨357, of_decide_eq_true rfl⟩))
-(.reject ⟨346, of_decide_eq_true rfl⟩))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨39, of_decide_eq_true rfl⟩))
+(.reject ⟨770, of_decide_eq_true rfl⟩)))
+(.reject ⟨765, of_decide_eq_true rfl⟩))
+(.reject ⟨674, of_decide_eq_true rfl⟩))
+(.reject ⟨668, of_decide_eq_true rfl⟩))
+(.reject ⟨555, of_decide_eq_true rfl⟩))
+(.reject ⟨393, of_decide_eq_true rfl⟩))
+(.reject ⟨56, of_decide_eq_true rfl⟩))
+(.reject ⟨382, of_decide_eq_true rfl⟩))
+(.reject ⟨360, of_decide_eq_true rfl⟩))
+(.reject ⟨349, of_decide_eq_true rfl⟩))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨42, of_decide_eq_true rfl⟩))
 (.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨145, of_decide_eq_true rfl⟩)))))
-(.reject ⟨171, of_decide_eq_true rfl⟩))
-(.reject ⟨599, of_decide_eq_true rfl⟩))
+(.reject ⟨148, of_decide_eq_true rfl⟩)))))
+(.reject ⟨174, of_decide_eq_true rfl⟩))
+(.reject ⟨602, of_decide_eq_true rfl⟩))
 (.split ⟨112, of_decide_eq_true rfl⟩
-(.reject ⟨174, of_decide_eq_true rfl⟩)
+(.reject ⟨177, of_decide_eq_true rfl⟩)
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨140, of_decide_eq_true rfl⟩
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨120, of_decide_eq_true rfl⟩
-(.reject ⟨604, of_decide_eq_true rfl⟩)
+(.reject ⟨607, of_decide_eq_true rfl⟩)
 (.split ⟨145, of_decide_eq_true rfl⟩
-(.reject ⟨605, of_decide_eq_true rfl⟩)
-(.split ⟨117, of_decide_eq_true rfl⟩
+(.reject ⟨608, of_decide_eq_true rfl⟩)
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨503, of_decide_eq_true rfl⟩)
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨117, of_decide_eq_true rfl⟩
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
@@ -3402,12 +3348,12 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1529, of_decide_eq_true rfl⟩)
 (.accept ⟨1539, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨70, of_decide_eq_true rfl⟩
-(.reject ⟨192, of_decide_eq_true rfl⟩)
+(.reject ⟨195, of_decide_eq_true rfl⟩)
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨2, of_decide_eq_true rfl⟩
 (.split ⟨11, of_decide_eq_true rfl⟩
@@ -3428,22 +3374,22 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1530, of_decide_eq_true rfl⟩)
 (.accept ⟨1540, of_decide_eq_true rfl⟩)))
-(.reject ⟨761, of_decide_eq_true rfl⟩))
-(.reject ⟨670, of_decide_eq_true rfl⟩))
-(.reject ⟨664, of_decide_eq_true rfl⟩))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨390, of_decide_eq_true rfl⟩))
-(.reject ⟨53, of_decide_eq_true rfl⟩))
-(.reject ⟨379, of_decide_eq_true rfl⟩))
-(.reject ⟨357, of_decide_eq_true rfl⟩))
-(.reject ⟨346, of_decide_eq_true rfl⟩))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨39, of_decide_eq_true rfl⟩))
+(.reject ⟨765, of_decide_eq_true rfl⟩))
+(.reject ⟨674, of_decide_eq_true rfl⟩))
+(.reject ⟨668, of_decide_eq_true rfl⟩))
+(.reject ⟨555, of_decide_eq_true rfl⟩))
+(.reject ⟨393, of_decide_eq_true rfl⟩))
+(.reject ⟨56, of_decide_eq_true rfl⟩))
+(.reject ⟨382, of_decide_eq_true rfl⟩))
+(.reject ⟨360, of_decide_eq_true rfl⟩))
+(.reject ⟨349, of_decide_eq_true rfl⟩))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨42, of_decide_eq_true rfl⟩))
 (.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨145, of_decide_eq_true rfl⟩)))))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨148, of_decide_eq_true rfl⟩)))))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨344, of_decide_eq_true rfl⟩)
+(.reject ⟨347, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.split ⟨109, of_decide_eq_true rfl⟩
@@ -3451,12 +3397,12 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1669, of_decide_eq_true rfl⟩)
 (.accept ⟨1679, of_decide_eq_true rfl⟩))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨70, of_decide_eq_true rfl⟩
-(.reject ⟨192, of_decide_eq_true rfl⟩)
+(.reject ⟨195, of_decide_eq_true rfl⟩)
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨2, of_decide_eq_true rfl⟩
 (.split ⟨11, of_decide_eq_true rfl⟩
@@ -3473,31 +3419,31 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1670, of_decide_eq_true rfl⟩)
 (.accept ⟨1680, of_decide_eq_true rfl⟩))
-(.reject ⟨761, of_decide_eq_true rfl⟩))
-(.reject ⟨670, of_decide_eq_true rfl⟩))
-(.reject ⟨664, of_decide_eq_true rfl⟩))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨390, of_decide_eq_true rfl⟩))
-(.reject ⟨53, of_decide_eq_true rfl⟩))
-(.reject ⟨379, of_decide_eq_true rfl⟩))
-(.reject ⟨357, of_decide_eq_true rfl⟩))
-(.reject ⟨346, of_decide_eq_true rfl⟩))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨39, of_decide_eq_true rfl⟩))
+(.reject ⟨765, of_decide_eq_true rfl⟩))
+(.reject ⟨674, of_decide_eq_true rfl⟩))
+(.reject ⟨668, of_decide_eq_true rfl⟩))
+(.reject ⟨555, of_decide_eq_true rfl⟩))
+(.reject ⟨393, of_decide_eq_true rfl⟩))
+(.reject ⟨56, of_decide_eq_true rfl⟩))
+(.reject ⟨382, of_decide_eq_true rfl⟩))
+(.reject ⟨360, of_decide_eq_true rfl⟩))
+(.reject ⟨349, of_decide_eq_true rfl⟩))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨42, of_decide_eq_true rfl⟩))
 (.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨145, of_decide_eq_true rfl⟩)))))
-(.reject ⟨660, of_decide_eq_true rfl⟩)))))
-(.reject ⟨624, of_decide_eq_true rfl⟩))))))
-(.reject ⟨343, of_decide_eq_true rfl⟩)))))
-(.reject ⟨422, of_decide_eq_true rfl⟩))
-(.reject ⟨26, of_decide_eq_true rfl⟩))
+(.reject ⟨148, of_decide_eq_true rfl⟩)))))
+(.reject ⟨664, of_decide_eq_true rfl⟩))))
+(.reject ⟨628, of_decide_eq_true rfl⟩)))))))
+(.reject ⟨346, of_decide_eq_true rfl⟩)))))
+(.reject ⟨425, of_decide_eq_true rfl⟩))
+(.reject ⟨28, of_decide_eq_true rfl⟩))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.reject ⟨419, of_decide_eq_true rfl⟩)
+(.reject ⟨422, of_decide_eq_true rfl⟩)
 (.split ⟨140, of_decide_eq_true rfl⟩
-(.reject ⟨420, of_decide_eq_true rfl⟩)
+(.reject ⟨423, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨146, of_decide_eq_true rfl⟩
-(.reject ⟨421, of_decide_eq_true rfl⟩)
+(.reject ⟨424, of_decide_eq_true rfl⟩)
 (.split ⟨112, of_decide_eq_true rfl⟩
 (.split ⟨120, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
@@ -3507,12 +3453,12 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.accept ⟨1717, of_decide_eq_true rfl⟩)
 (.accept ⟨1725, of_decide_eq_true rfl⟩))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨70, of_decide_eq_true rfl⟩
-(.reject ⟨192, of_decide_eq_true rfl⟩)
+(.reject ⟨195, of_decide_eq_true rfl⟩)
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨2, of_decide_eq_true rfl⟩
 (.split ⟨11, of_decide_eq_true rfl⟩
@@ -3529,31 +3475,31 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.accept ⟨1718, of_decide_eq_true rfl⟩)
 (.accept ⟨1726, of_decide_eq_true rfl⟩))
-(.reject ⟨761, of_decide_eq_true rfl⟩))
-(.reject ⟨670, of_decide_eq_true rfl⟩))
-(.reject ⟨664, of_decide_eq_true rfl⟩))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨390, of_decide_eq_true rfl⟩))
-(.reject ⟨53, of_decide_eq_true rfl⟩))
-(.reject ⟨379, of_decide_eq_true rfl⟩))
-(.reject ⟨357, of_decide_eq_true rfl⟩))
-(.reject ⟨346, of_decide_eq_true rfl⟩))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨39, of_decide_eq_true rfl⟩))
+(.reject ⟨765, of_decide_eq_true rfl⟩))
+(.reject ⟨674, of_decide_eq_true rfl⟩))
+(.reject ⟨668, of_decide_eq_true rfl⟩))
+(.reject ⟨555, of_decide_eq_true rfl⟩))
+(.reject ⟨393, of_decide_eq_true rfl⟩))
+(.reject ⟨56, of_decide_eq_true rfl⟩))
+(.reject ⟨382, of_decide_eq_true rfl⟩))
+(.reject ⟨360, of_decide_eq_true rfl⟩))
+(.reject ⟨349, of_decide_eq_true rfl⟩))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨42, of_decide_eq_true rfl⟩))
 (.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨145, of_decide_eq_true rfl⟩)))))
-(.reject ⟨766, of_decide_eq_true rfl⟩))
-(.reject ⟨171, of_decide_eq_true rfl⟩))
-(.reject ⟨599, of_decide_eq_true rfl⟩)))
-(.reject ⟨343, of_decide_eq_true rfl⟩)))))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨148, of_decide_eq_true rfl⟩)))))
+(.reject ⟨770, of_decide_eq_true rfl⟩))
+(.reject ⟨174, of_decide_eq_true rfl⟩))
+(.reject ⟨602, of_decide_eq_true rfl⟩)))
+(.reject ⟨346, of_decide_eq_true rfl⟩)))))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨144, of_decide_eq_true rfl⟩
-(.reject ⟨449, of_decide_eq_true rfl⟩)
+(.reject ⟨452, of_decide_eq_true rfl⟩)
 (.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨119, of_decide_eq_true rfl⟩
-(.reject ⟨645, of_decide_eq_true rfl⟩)
+(.reject ⟨649, of_decide_eq_true rfl⟩)
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨80, of_decide_eq_true rfl⟩
 (.split ⟨81, of_decide_eq_true rfl⟩
@@ -3571,12 +3517,12 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1567, of_decide_eq_true rfl⟩)
 (.accept ⟨1577, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨70, of_decide_eq_true rfl⟩
-(.reject ⟨192, of_decide_eq_true rfl⟩)
+(.reject ⟨195, of_decide_eq_true rfl⟩)
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨2, of_decide_eq_true rfl⟩
 (.split ⟨11, of_decide_eq_true rfl⟩
@@ -3597,37 +3543,37 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1568, of_decide_eq_true rfl⟩)
 (.accept ⟨1578, of_decide_eq_true rfl⟩)))
-(.reject ⟨761, of_decide_eq_true rfl⟩))
-(.reject ⟨670, of_decide_eq_true rfl⟩))
-(.reject ⟨664, of_decide_eq_true rfl⟩))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨390, of_decide_eq_true rfl⟩))
-(.reject ⟨53, of_decide_eq_true rfl⟩))
-(.reject ⟨379, of_decide_eq_true rfl⟩))
-(.reject ⟨357, of_decide_eq_true rfl⟩))
-(.reject ⟨346, of_decide_eq_true rfl⟩))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨39, of_decide_eq_true rfl⟩))
+(.reject ⟨765, of_decide_eq_true rfl⟩))
+(.reject ⟨674, of_decide_eq_true rfl⟩))
+(.reject ⟨668, of_decide_eq_true rfl⟩))
+(.reject ⟨555, of_decide_eq_true rfl⟩))
+(.reject ⟨393, of_decide_eq_true rfl⟩))
+(.reject ⟨56, of_decide_eq_true rfl⟩))
+(.reject ⟨382, of_decide_eq_true rfl⟩))
+(.reject ⟨360, of_decide_eq_true rfl⟩))
+(.reject ⟨349, of_decide_eq_true rfl⟩))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨42, of_decide_eq_true rfl⟩))
 (.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨145, of_decide_eq_true rfl⟩)))))
-(.reject ⟨171, of_decide_eq_true rfl⟩))
-(.reject ⟨599, of_decide_eq_true rfl⟩))
+(.reject ⟨148, of_decide_eq_true rfl⟩)))))
+(.reject ⟨174, of_decide_eq_true rfl⟩))
+(.reject ⟨602, of_decide_eq_true rfl⟩))
 (.split ⟨112, of_decide_eq_true rfl⟩
-(.reject ⟨174, of_decide_eq_true rfl⟩)
+(.reject ⟨177, of_decide_eq_true rfl⟩)
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨140, of_decide_eq_true rfl⟩
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨120, of_decide_eq_true rfl⟩
-(.reject ⟨604, of_decide_eq_true rfl⟩)
+(.reject ⟨607, of_decide_eq_true rfl⟩)
 (.split ⟨145, of_decide_eq_true rfl⟩
-(.reject ⟨605, of_decide_eq_true rfl⟩)
-(.split ⟨117, of_decide_eq_true rfl⟩
+(.reject ⟨608, of_decide_eq_true rfl⟩)
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨503, of_decide_eq_true rfl⟩)
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨117, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.split ⟨109, of_decide_eq_true rfl⟩
 (.split ⟨52, of_decide_eq_true rfl⟩
@@ -3638,12 +3584,12 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1569, of_decide_eq_true rfl⟩)
 (.accept ⟨1579, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨70, of_decide_eq_true rfl⟩
-(.reject ⟨192, of_decide_eq_true rfl⟩)
+(.reject ⟨195, of_decide_eq_true rfl⟩)
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨2, of_decide_eq_true rfl⟩
 (.split ⟨11, of_decide_eq_true rfl⟩
@@ -3664,47 +3610,47 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1570, of_decide_eq_true rfl⟩)
 (.accept ⟨1580, of_decide_eq_true rfl⟩)))
-(.reject ⟨761, of_decide_eq_true rfl⟩))
-(.reject ⟨670, of_decide_eq_true rfl⟩))
-(.reject ⟨664, of_decide_eq_true rfl⟩))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨390, of_decide_eq_true rfl⟩))
-(.reject ⟨53, of_decide_eq_true rfl⟩))
-(.reject ⟨379, of_decide_eq_true rfl⟩))
-(.reject ⟨357, of_decide_eq_true rfl⟩))
-(.reject ⟨346, of_decide_eq_true rfl⟩))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨39, of_decide_eq_true rfl⟩))
+(.reject ⟨765, of_decide_eq_true rfl⟩))
+(.reject ⟨674, of_decide_eq_true rfl⟩))
+(.reject ⟨668, of_decide_eq_true rfl⟩))
+(.reject ⟨555, of_decide_eq_true rfl⟩))
+(.reject ⟨393, of_decide_eq_true rfl⟩))
+(.reject ⟨56, of_decide_eq_true rfl⟩))
+(.reject ⟨382, of_decide_eq_true rfl⟩))
+(.reject ⟨360, of_decide_eq_true rfl⟩))
+(.reject ⟨349, of_decide_eq_true rfl⟩))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨42, of_decide_eq_true rfl⟩))
 (.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨145, of_decide_eq_true rfl⟩))))))
-(.reject ⟨624, of_decide_eq_true rfl⟩))))))
-(.reject ⟨343, of_decide_eq_true rfl⟩)))))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
-(.reject ⟨422, of_decide_eq_true rfl⟩))
-(.reject ⟨421, of_decide_eq_true rfl⟩))
+(.reject ⟨148, of_decide_eq_true rfl⟩)))))
+(.reject ⟨628, of_decide_eq_true rfl⟩)))))))
+(.reject ⟨346, of_decide_eq_true rfl⟩)))))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
+(.reject ⟨425, of_decide_eq_true rfl⟩))
+(.reject ⟨424, of_decide_eq_true rfl⟩))
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨193, of_decide_eq_true rfl⟩)
+(.reject ⟨196, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
-(.reject ⟨194, of_decide_eq_true rfl⟩)
+(.reject ⟨197, of_decide_eq_true rfl⟩)
 (.split ⟨112, of_decide_eq_true rfl⟩
-(.reject ⟨174, of_decide_eq_true rfl⟩)
+(.reject ⟨177, of_decide_eq_true rfl⟩)
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨140, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨344, of_decide_eq_true rfl⟩)
+(.reject ⟨347, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨80, of_decide_eq_true rfl⟩
 (.split ⟨81, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨70, of_decide_eq_true rfl⟩
-(.reject ⟨192, of_decide_eq_true rfl⟩)
+(.reject ⟨195, of_decide_eq_true rfl⟩)
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨2, of_decide_eq_true rfl⟩
 (.split ⟨11, of_decide_eq_true rfl⟩
@@ -3716,93 +3662,93 @@ noncomputable def cert89 : Certificate 150 1768 1005 := (.split ⟨42, of_decide
 (.split ⟨78, of_decide_eq_true rfl⟩
 (.split ⟨105, of_decide_eq_true rfl⟩
 (.split ⟨120, of_decide_eq_true rfl⟩
-(.reject ⟨604, of_decide_eq_true rfl⟩)
+(.reject ⟨607, of_decide_eq_true rfl⟩)
 (.split ⟨145, of_decide_eq_true rfl⟩
-(.reject ⟨605, of_decide_eq_true rfl⟩)
-(.split ⟨117, of_decide_eq_true rfl⟩
+(.reject ⟨608, of_decide_eq_true rfl⟩)
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨503, of_decide_eq_true rfl⟩)
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨117, of_decide_eq_true rfl⟩
 (.split ⟨123, of_decide_eq_true rfl⟩
 (.split ⟨124, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1707, of_decide_eq_true rfl⟩)
-(.reject ⟨726, of_decide_eq_true rfl⟩))
-(.reject ⟨670, of_decide_eq_true rfl⟩))
-(.reject ⟨664, of_decide_eq_true rfl⟩)))
-(.reject ⟨624, of_decide_eq_true rfl⟩))))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨390, of_decide_eq_true rfl⟩))
-(.reject ⟨53, of_decide_eq_true rfl⟩))
-(.reject ⟨379, of_decide_eq_true rfl⟩))
-(.reject ⟨357, of_decide_eq_true rfl⟩))
-(.reject ⟨346, of_decide_eq_true rfl⟩))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨39, of_decide_eq_true rfl⟩))
+(.reject ⟨730, of_decide_eq_true rfl⟩))
+(.reject ⟨674, of_decide_eq_true rfl⟩))
+(.reject ⟨668, of_decide_eq_true rfl⟩))
+(.reject ⟨628, of_decide_eq_true rfl⟩)))))
+(.reject ⟨555, of_decide_eq_true rfl⟩))
+(.reject ⟨393, of_decide_eq_true rfl⟩))
+(.reject ⟨56, of_decide_eq_true rfl⟩))
+(.reject ⟨382, of_decide_eq_true rfl⟩))
+(.reject ⟨360, of_decide_eq_true rfl⟩))
+(.reject ⟨349, of_decide_eq_true rfl⟩))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨42, of_decide_eq_true rfl⟩))
 (.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨145, of_decide_eq_true rfl⟩)))))
-(.reject ⟨422, of_decide_eq_true rfl⟩))
-(.reject ⟨418, of_decide_eq_true rfl⟩)))))
-(.reject ⟨343, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨29, of_decide_eq_true rfl⟩)))))
-(.reject ⟨653, of_decide_eq_true rfl⟩))
-(.reject ⟨156, of_decide_eq_true rfl⟩))
-(.reject ⟨742, of_decide_eq_true rfl⟩))
-(.reject ⟨741, of_decide_eq_true rfl⟩))
-(.reject ⟨723, of_decide_eq_true rfl⟩))
-(.reject ⟨626, of_decide_eq_true rfl⟩))
-(.reject ⟨518, of_decide_eq_true rfl⟩))
-(.reject ⟨512, of_decide_eq_true rfl⟩)))
-(.reject ⟨446, of_decide_eq_true rfl⟩))
-(.reject ⟨66, of_decide_eq_true rfl⟩)))
-(.reject ⟨427, of_decide_eq_true rfl⟩))))
-(.reject ⟨303, of_decide_eq_true rfl⟩))))
-(.reject ⟨186, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨150, of_decide_eq_true rfl⟩))))
-(.reject ⟨62, of_decide_eq_true rfl⟩)))
-(.reject ⟨167, of_decide_eq_true rfl⟩)))
-(.reject ⟨771, of_decide_eq_true rfl⟩))
-(.reject ⟨715, of_decide_eq_true rfl⟩))
-(.reject ⟨675, of_decide_eq_true rfl⟩))
-(.reject ⟨542, of_decide_eq_true rfl⟩))
-(.reject ⟨350, of_decide_eq_true rfl⟩))
+(.reject ⟨148, of_decide_eq_true rfl⟩)))))
+(.reject ⟨425, of_decide_eq_true rfl⟩))
+(.reject ⟨421, of_decide_eq_true rfl⟩)))))
+(.reject ⟨346, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨31, of_decide_eq_true rfl⟩)))))
+(.reject ⟨657, of_decide_eq_true rfl⟩))
+(.reject ⟨159, of_decide_eq_true rfl⟩))
+(.reject ⟨746, of_decide_eq_true rfl⟩))
+(.reject ⟨745, of_decide_eq_true rfl⟩))
+(.reject ⟨727, of_decide_eq_true rfl⟩))
+(.reject ⟨630, of_decide_eq_true rfl⟩))
+(.reject ⟨521, of_decide_eq_true rfl⟩))
+(.reject ⟨515, of_decide_eq_true rfl⟩)))
+(.reject ⟨449, of_decide_eq_true rfl⟩))
+(.reject ⟨69, of_decide_eq_true rfl⟩)))
+(.reject ⟨430, of_decide_eq_true rfl⟩))))
+(.reject ⟨306, of_decide_eq_true rfl⟩))))
+(.reject ⟨189, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨153, of_decide_eq_true rfl⟩))))
+(.reject ⟨65, of_decide_eq_true rfl⟩)))
+(.reject ⟨170, of_decide_eq_true rfl⟩)))
+(.reject ⟨775, of_decide_eq_true rfl⟩))
+(.reject ⟨719, of_decide_eq_true rfl⟩))
+(.reject ⟨679, of_decide_eq_true rfl⟩))
+(.reject ⟨545, of_decide_eq_true rfl⟩))
 (.reject ⟨353, of_decide_eq_true rfl⟩))
+(.reject ⟨356, of_decide_eq_true rfl⟩))
 (.reject ⟨17, of_decide_eq_true rfl⟩))
+(.reject ⟨121, of_decide_eq_true rfl⟩))
+(.reject ⟨504, of_decide_eq_true rfl⟩))
+(.reject ⟨125, of_decide_eq_true rfl⟩))
+(.reject ⟨358, of_decide_eq_true rfl⟩))
+(.reject ⟨766, of_decide_eq_true rfl⟩))
+(.reject ⟨748, of_decide_eq_true rfl⟩))
+(.reject ⟨713, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
+(.reject ⟨710, of_decide_eq_true rfl⟩))
+(.reject ⟨559, of_decide_eq_true rfl⟩))
 (.reject ⟨118, of_decide_eq_true rfl⟩))
-(.reject ⟨501, of_decide_eq_true rfl⟩))
-(.reject ⟨122, of_decide_eq_true rfl⟩))
-(.reject ⟨355, of_decide_eq_true rfl⟩))
-(.reject ⟨762, of_decide_eq_true rfl⟩))
-(.reject ⟨744, of_decide_eq_true rfl⟩))
-(.reject ⟨709, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
-(.reject ⟨706, of_decide_eq_true rfl⟩))
-(.reject ⟨556, of_decide_eq_true rfl⟩))
-(.reject ⟨115, of_decide_eq_true rfl⟩))
-(.reject ⟨473, of_decide_eq_true rfl⟩))
+(.reject ⟨476, of_decide_eq_true rfl⟩))
 (.reject ⟨15, of_decide_eq_true rfl⟩))
-(.reject ⟨254, of_decide_eq_true rfl⟩))
-(.reject ⟨442, of_decide_eq_true rfl⟩))
-(.reject ⟨231, of_decide_eq_true rfl⟩))
+(.reject ⟨257, of_decide_eq_true rfl⟩))
+(.reject ⟨445, of_decide_eq_true rfl⟩))
+(.reject ⟨234, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked89 : Certificate.checkMask projection candidates clauses 1070438151506048498567760694118546734059618304 699790687572914902481772370263417586450432 cert89 = true := by
   decide +kernel
 /-- The coverage subtree at node 90; `checked90` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert90 : Certificate 150 1768 1005 := (.split ⟨78, of_decide_eq_true rfl⟩
+noncomputable def cert90 : Certificate 150 1768 1009 := (.split ⟨78, of_decide_eq_true rfl⟩
 (.split ⟨81, of_decide_eq_true rfl⟩
-(.reject ⟨727, of_decide_eq_true rfl⟩)
+(.reject ⟨731, of_decide_eq_true rfl⟩)
 (.split ⟨80, of_decide_eq_true rfl⟩
-(.reject ⟨422, of_decide_eq_true rfl⟩)
+(.reject ⟨425, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.reject ⟨419, of_decide_eq_true rfl⟩)
+(.reject ⟨422, of_decide_eq_true rfl⟩)
 (.split ⟨140, of_decide_eq_true rfl⟩
-(.reject ⟨420, of_decide_eq_true rfl⟩)
+(.reject ⟨423, of_decide_eq_true rfl⟩)
 (.split ⟨146, of_decide_eq_true rfl⟩
-(.reject ⟨421, of_decide_eq_true rfl⟩)
+(.reject ⟨424, of_decide_eq_true rfl⟩)
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨729, of_decide_eq_true rfl⟩)
+(.reject ⟨733, of_decide_eq_true rfl⟩)
 (.split ⟨38, of_decide_eq_true rfl⟩
 (.split ⟨112, of_decide_eq_true rfl⟩
 (.split ⟨48, of_decide_eq_true rfl⟩
@@ -3822,42 +3768,42 @@ noncomputable def cert90 : Certificate 150 1768 1005 := (.split ⟨78, of_decide
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.accept ⟨1731, of_decide_eq_true rfl⟩)
 (.accept ⟨1732, of_decide_eq_true rfl⟩))
-(.reject ⟨648, of_decide_eq_true rfl⟩))
-(.reject ⟨115, of_decide_eq_true rfl⟩))
-(.reject ⟨466, of_decide_eq_true rfl⟩))
+(.reject ⟨652, of_decide_eq_true rfl⟩))
+(.reject ⟨118, of_decide_eq_true rfl⟩))
+(.reject ⟨469, of_decide_eq_true rfl⟩))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨97, of_decide_eq_true rfl⟩
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
-(.split ⟨117, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨50, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨503, of_decide_eq_true rfl⟩)
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨6, of_decide_eq_true rfl⟩
+(.split ⟨117, of_decide_eq_true rfl⟩
+(.split ⟨50, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.accept ⟨1733, of_decide_eq_true rfl⟩)
-(.accept ⟨1734, of_decide_eq_true rfl⟩)))
-(.reject ⟨307, of_decide_eq_true rfl⟩))
-(.reject ⟨28, of_decide_eq_true rfl⟩))
-(.reject ⟨624, of_decide_eq_true rfl⟩))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))
-(.reject ⟨520, of_decide_eq_true rfl⟩))))))
-(.reject ⟨660, of_decide_eq_true rfl⟩))
+(.accept ⟨1734, of_decide_eq_true rfl⟩))
+(.reject ⟨310, of_decide_eq_true rfl⟩))
+(.reject ⟨628, of_decide_eq_true rfl⟩))
+(.reject ⟨25, of_decide_eq_true rfl⟩)))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))
+(.reject ⟨523, of_decide_eq_true rfl⟩))))))
+(.reject ⟨664, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨144, of_decide_eq_true rfl⟩
-(.reject ⟨449, of_decide_eq_true rfl⟩)
+(.reject ⟨452, of_decide_eq_true rfl⟩)
 (.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨97, of_decide_eq_true rfl⟩
 (.split ⟨135, of_decide_eq_true rfl⟩
 (.split ⟨102, of_decide_eq_true rfl⟩
@@ -3867,41 +3813,41 @@ noncomputable def cert90 : Certificate 150 1768 1005 := (.split ⟨78, of_decide
 (.split ⟨5, of_decide_eq_true rfl⟩
 (.split ⟨52, of_decide_eq_true rfl⟩
 (.split ⟨107, of_decide_eq_true rfl⟩
-(.reject ⟨734, of_decide_eq_true rfl⟩)
+(.reject ⟨738, of_decide_eq_true rfl⟩)
 (.split ⟨113, of_decide_eq_true rfl⟩
-(.reject ⟨560, of_decide_eq_true rfl⟩)
+(.reject ⟨563, of_decide_eq_true rfl⟩)
 (.split ⟨50, of_decide_eq_true rfl⟩
 (.split ⟨26, of_decide_eq_true rfl⟩
-(.reject ⟨571, of_decide_eq_true rfl⟩)
+(.reject ⟨574, of_decide_eq_true rfl⟩)
 (.split ⟨65, of_decide_eq_true rfl⟩
-(.reject ⟨122, of_decide_eq_true rfl⟩)
+(.reject ⟨125, of_decide_eq_true rfl⟩)
 (.split ⟨142, of_decide_eq_true rfl⟩
-(.reject ⟨355, of_decide_eq_true rfl⟩)
+(.reject ⟨358, of_decide_eq_true rfl⟩)
 (.split ⟨89, of_decide_eq_true rfl⟩
-(.reject ⟨573, of_decide_eq_true rfl⟩)
+(.reject ⟨576, of_decide_eq_true rfl⟩)
 (.split ⟨124, of_decide_eq_true rfl⟩
 (.split ⟨137, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.accept ⟨1751, of_decide_eq_true rfl⟩)
 (.accept ⟨1752, of_decide_eq_true rfl⟩))
-(.reject ⟨745, of_decide_eq_true rfl⟩))
-(.reject ⟨668, of_decide_eq_true rfl⟩))))))
-(.reject ⟨306, of_decide_eq_true rfl⟩))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨749, of_decide_eq_true rfl⟩))
+(.reject ⟨672, of_decide_eq_true rfl⟩))))))
+(.reject ⟨309, of_decide_eq_true rfl⟩))))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨594, of_decide_eq_true rfl⟩))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨48, of_decide_eq_true rfl⟩))
-(.reject ⟨451, of_decide_eq_true rfl⟩))
-(.reject ⟨733, of_decide_eq_true rfl⟩))
-(.reject ⟨526, of_decide_eq_true rfl⟩))))
-(.reject ⟨29, of_decide_eq_true rfl⟩)))))
-(.reject ⟨708, of_decide_eq_true rfl⟩))
-(.reject ⟨706, of_decide_eq_true rfl⟩))
-(.reject ⟨35, of_decide_eq_true rfl⟩))
-(.reject ⟨418, of_decide_eq_true rfl⟩))
+(.reject ⟨597, of_decide_eq_true rfl⟩))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨51, of_decide_eq_true rfl⟩))
+(.reject ⟨454, of_decide_eq_true rfl⟩))
+(.reject ⟨737, of_decide_eq_true rfl⟩))
+(.reject ⟨529, of_decide_eq_true rfl⟩))))
+(.reject ⟨31, of_decide_eq_true rfl⟩)))))
+(.reject ⟨712, of_decide_eq_true rfl⟩))
+(.reject ⟨710, of_decide_eq_true rfl⟩))
+(.reject ⟨38, of_decide_eq_true rfl⟩))
+(.reject ⟨421, of_decide_eq_true rfl⟩))
 (.reject ⟨15, of_decide_eq_true rfl⟩))
-(.reject ⟨264, of_decide_eq_true rfl⟩))
+(.reject ⟨267, of_decide_eq_true rfl⟩))
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨2, of_decide_eq_true rfl⟩
 (.split ⟨11, of_decide_eq_true rfl⟩
@@ -3914,27 +3860,27 @@ noncomputable def cert90 : Certificate 150 1768 1005 := (.split ⟨78, of_decide
 (.split ⟨121, of_decide_eq_true rfl⟩
 (.split ⟨124, of_decide_eq_true rfl⟩
 (.split ⟨26, of_decide_eq_true rfl⟩
-(.reject ⟨771, of_decide_eq_true rfl⟩)
+(.reject ⟨775, of_decide_eq_true rfl⟩)
 (.split ⟨107, of_decide_eq_true rfl⟩
-(.reject ⟨121, of_decide_eq_true rfl⟩)
+(.reject ⟨124, of_decide_eq_true rfl⟩)
 (.split ⟨65, of_decide_eq_true rfl⟩
-(.reject ⟨122, of_decide_eq_true rfl⟩)
+(.reject ⟨125, of_decide_eq_true rfl⟩)
 (.split ⟨142, of_decide_eq_true rfl⟩
-(.reject ⟨355, of_decide_eq_true rfl⟩)
+(.reject ⟨358, of_decide_eq_true rfl⟩)
 (.split ⟨113, of_decide_eq_true rfl⟩
-(.reject ⟨560, of_decide_eq_true rfl⟩)
+(.reject ⟨563, of_decide_eq_true rfl⟩)
 (.split ⟨34, of_decide_eq_true rfl⟩
-(.reject ⟨772, of_decide_eq_true rfl⟩)
+(.reject ⟨776, of_decide_eq_true rfl⟩)
 (.split ⟨137, of_decide_eq_true rfl⟩
-(.reject ⟨777, of_decide_eq_true rfl⟩)
+(.reject ⟨781, of_decide_eq_true rfl⟩)
 (.split ⟨135, of_decide_eq_true rfl⟩
-(.reject ⟨745, of_decide_eq_true rfl⟩)
+(.reject ⟨749, of_decide_eq_true rfl⟩)
 (.split ⟨68, of_decide_eq_true rfl⟩
-(.reject ⟨735, of_decide_eq_true rfl⟩)
+(.reject ⟨739, of_decide_eq_true rfl⟩)
 (.split ⟨102, of_decide_eq_true rfl⟩
-(.reject ⟨737, of_decide_eq_true rfl⟩)
+(.reject ⟨741, of_decide_eq_true rfl⟩)
 (.split ⟨136, of_decide_eq_true rfl⟩
-(.reject ⟨548, of_decide_eq_true rfl⟩)
+(.reject ⟨551, of_decide_eq_true rfl⟩)
 (.split ⟨86, of_decide_eq_true rfl⟩
 (.split ⟨4, of_decide_eq_true rfl⟩
 (.split ⟨13, of_decide_eq_true rfl⟩
@@ -3957,65 +3903,65 @@ noncomputable def cert90 : Certificate 150 1768 1005 := (.split ⟨78, of_decide
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.accept ⟨1741, of_decide_eq_true rfl⟩)
 (.accept ⟨1742, of_decide_eq_true rfl⟩))
-(.reject ⟨568, of_decide_eq_true rfl⟩))
-(.reject ⟨115, of_decide_eq_true rfl⟩))
-(.reject ⟨466, of_decide_eq_true rfl⟩))
+(.reject ⟨571, of_decide_eq_true rfl⟩))
+(.reject ⟨118, of_decide_eq_true rfl⟩))
+(.reject ⟨469, of_decide_eq_true rfl⟩))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨97, of_decide_eq_true rfl⟩
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
-(.split ⟨117, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨50, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨503, of_decide_eq_true rfl⟩)
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨51, of_decide_eq_true rfl⟩
+(.split ⟨50, of_decide_eq_true rfl⟩
+(.split ⟨117, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.accept ⟨1743, of_decide_eq_true rfl⟩)
 (.accept ⟨1744, of_decide_eq_true rfl⟩))
-(.reject ⟨310, of_decide_eq_true rfl⟩)))
-(.reject ⟨307, of_decide_eq_true rfl⟩))
-(.reject ⟨28, of_decide_eq_true rfl⟩))
-(.reject ⟨624, of_decide_eq_true rfl⟩))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))
-(.reject ⟨520, of_decide_eq_true rfl⟩))))))
-(.reject ⟨708, of_decide_eq_true rfl⟩))
-(.reject ⟨660, of_decide_eq_true rfl⟩))
-(.reject ⟨647, of_decide_eq_true rfl⟩))
-(.reject ⟨462, of_decide_eq_true rfl⟩))
-(.reject ⟨572, of_decide_eq_true rfl⟩))
-(.reject ⟨445, of_decide_eq_true rfl⟩))
-(.reject ⟨461, of_decide_eq_true rfl⟩))
-(.reject ⟨256, of_decide_eq_true rfl⟩))
-(.reject ⟨229, of_decide_eq_true rfl⟩))
-(.reject ⟨457, of_decide_eq_true rfl⟩))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
-(.reject ⟨57, of_decide_eq_true rfl⟩))
+(.reject ⟨628, of_decide_eq_true rfl⟩))
+(.reject ⟨308, of_decide_eq_true rfl⟩))
+(.reject ⟨313, of_decide_eq_true rfl⟩))
+(.reject ⟨25, of_decide_eq_true rfl⟩)))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))
+(.reject ⟨523, of_decide_eq_true rfl⟩))))))
+(.reject ⟨712, of_decide_eq_true rfl⟩))
+(.reject ⟨664, of_decide_eq_true rfl⟩))
+(.reject ⟨651, of_decide_eq_true rfl⟩))
+(.reject ⟨465, of_decide_eq_true rfl⟩))
+(.reject ⟨575, of_decide_eq_true rfl⟩))
+(.reject ⟨448, of_decide_eq_true rfl⟩))
+(.reject ⟨464, of_decide_eq_true rfl⟩))
+(.reject ⟨259, of_decide_eq_true rfl⟩))
+(.reject ⟨232, of_decide_eq_true rfl⟩))
+(.reject ⟨460, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
+(.reject ⟨60, of_decide_eq_true rfl⟩))
 (.reject ⟨11, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨144, of_decide_eq_true rfl⟩
-(.reject ⟨449, of_decide_eq_true rfl⟩)
-(.split ⟨10, of_decide_eq_true rfl⟩
 (.reject ⟨452, of_decide_eq_true rfl⟩)
+(.split ⟨10, of_decide_eq_true rfl⟩
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨89, of_decide_eq_true rfl⟩
-(.reject ⟨573, of_decide_eq_true rfl⟩)
+(.reject ⟨576, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨774, of_decide_eq_true rfl⟩)
+(.reject ⟨778, of_decide_eq_true rfl⟩)
 (.split ⟨4, of_decide_eq_true rfl⟩
+(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨87, of_decide_eq_true rfl⟩
 (.split ⟨42, of_decide_eq_true rfl⟩
 (.split ⟨45, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨88, of_decide_eq_true rfl⟩
 (.split ⟨85, of_decide_eq_true rfl⟩
 (.split ⟨97, of_decide_eq_true rfl⟩
@@ -4025,16 +3971,16 @@ noncomputable def cert90 : Certificate 150 1768 1005 := (.split ⟨78, of_decide
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.accept ⟨1754, of_decide_eq_true rfl⟩)
 (.accept ⟨1755, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
-(.reject ⟨706, of_decide_eq_true rfl⟩))
-(.reject ⟨526, of_decide_eq_true rfl⟩))
-(.reject ⟨445, of_decide_eq_true rfl⟩))
-(.reject ⟨461, of_decide_eq_true rfl⟩))
-(.reject ⟨29, of_decide_eq_true rfl⟩))
-(.reject ⟨256, of_decide_eq_true rfl⟩))
-(.reject ⟨229, of_decide_eq_true rfl⟩))
-(.reject ⟨457, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
+(.reject ⟨710, of_decide_eq_true rfl⟩))
+(.reject ⟨529, of_decide_eq_true rfl⟩))
+(.reject ⟨448, of_decide_eq_true rfl⟩))
+(.reject ⟨464, of_decide_eq_true rfl⟩))
+(.reject ⟨259, of_decide_eq_true rfl⟩))
+(.reject ⟨232, of_decide_eq_true rfl⟩))
+(.reject ⟨460, of_decide_eq_true rfl⟩))
+(.reject ⟨32, of_decide_eq_true rfl⟩))
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.reject ⟨9, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
@@ -4047,68 +3993,68 @@ noncomputable def cert90 : Certificate 150 1768 1005 := (.split ⟨78, of_decide
 (.reject ⟨15, of_decide_eq_true rfl⟩)
 (.split ⟨5, of_decide_eq_true rfl⟩
 (.split ⟨13, of_decide_eq_true rfl⟩
-(.reject ⟨34, of_decide_eq_true rfl⟩)
+(.reject ⟨37, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.reject ⟨55, of_decide_eq_true rfl⟩)
+(.reject ⟨58, of_decide_eq_true rfl⟩)
 (.accept ⟨1765, of_decide_eq_true rfl⟩)))
 (.reject ⟨19, of_decide_eq_true rfl⟩))))))))))))))))))))))))))
-(.reject ⟨670, of_decide_eq_true rfl⟩))
-(.reject ⟨650, of_decide_eq_true rfl⟩))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨30, of_decide_eq_true rfl⟩))
-(.reject ⟨538, of_decide_eq_true rfl⟩))
-(.reject ⟨346, of_decide_eq_true rfl⟩))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨154, of_decide_eq_true rfl⟩))
-(.reject ⟨39, of_decide_eq_true rfl⟩))
+(.reject ⟨674, of_decide_eq_true rfl⟩))
+(.reject ⟨654, of_decide_eq_true rfl⟩))
+(.reject ⟨555, of_decide_eq_true rfl⟩))
+(.reject ⟨33, of_decide_eq_true rfl⟩))
+(.reject ⟨541, of_decide_eq_true rfl⟩))
+(.reject ⟨349, of_decide_eq_true rfl⟩))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨157, of_decide_eq_true rfl⟩))
+(.reject ⟨42, of_decide_eq_true rfl⟩))
 (.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨149, of_decide_eq_true rfl⟩)))
-(.reject ⟨298, of_decide_eq_true rfl⟩))
+(.reject ⟨152, of_decide_eq_true rfl⟩)))
+(.reject ⟨301, of_decide_eq_true rfl⟩))
 (.split ⟨109, of_decide_eq_true rfl⟩
 (.split ⟨5, of_decide_eq_true rfl⟩
 (.split ⟨45, of_decide_eq_true rfl⟩
 (.split ⟨4, of_decide_eq_true rfl⟩
 (.split ⟨52, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
-(.reject ⟨599, of_decide_eq_true rfl⟩)
+(.reject ⟨602, of_decide_eq_true rfl⟩)
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨97, of_decide_eq_true rfl⟩
 (.split ⟨73, of_decide_eq_true rfl⟩
-(.reject ⟨600, of_decide_eq_true rfl⟩)
+(.reject ⟨603, of_decide_eq_true rfl⟩)
 (.split ⟨32, of_decide_eq_true rfl⟩
-(.reject ⟨366, of_decide_eq_true rfl⟩)
+(.reject ⟨369, of_decide_eq_true rfl⟩)
 (.split ⟨83, of_decide_eq_true rfl⟩
-(.reject ⟨367, of_decide_eq_true rfl⟩)
+(.reject ⟨370, of_decide_eq_true rfl⟩)
 (.split ⟨39, of_decide_eq_true rfl⟩
 (.split ⟨35, of_decide_eq_true rfl⟩
-(.reject ⟨430, of_decide_eq_true rfl⟩)
+(.reject ⟨433, of_decide_eq_true rfl⟩)
 (.split ⟨18, of_decide_eq_true rfl⟩
 (.split ⟨95, of_decide_eq_true rfl⟩
 (.split ⟨75, of_decide_eq_true rfl⟩
-(.reject ⟨601, of_decide_eq_true rfl⟩)
+(.reject ⟨604, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨373, of_decide_eq_true rfl⟩)
+(.reject ⟨376, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨114, of_decide_eq_true rfl⟩
-(.reject ⟨374, of_decide_eq_true rfl⟩)
+(.reject ⟨377, of_decide_eq_true rfl⟩)
 (.split ⟨120, of_decide_eq_true rfl⟩
-(.reject ⟨604, of_decide_eq_true rfl⟩)
-(.split ⟨145, of_decide_eq_true rfl⟩
-(.reject ⟨605, of_decide_eq_true rfl⟩)
-(.split ⟨14, of_decide_eq_true rfl⟩
 (.reject ⟨607, of_decide_eq_true rfl⟩)
-(.split ⟨15, of_decide_eq_true rfl⟩
+(.split ⟨145, of_decide_eq_true rfl⟩
 (.reject ⟨608, of_decide_eq_true rfl⟩)
-(.split ⟨117, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨50, of_decide_eq_true rfl⟩
+(.split ⟨14, of_decide_eq_true rfl⟩
+(.reject ⟨610, of_decide_eq_true rfl⟩)
+(.split ⟨15, of_decide_eq_true rfl⟩
+(.reject ⟨611, of_decide_eq_true rfl⟩)
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨503, of_decide_eq_true rfl⟩)
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨6, of_decide_eq_true rfl⟩
+(.split ⟨117, of_decide_eq_true rfl⟩
+(.split ⟨50, of_decide_eq_true rfl⟩
 (.split ⟨116, of_decide_eq_true rfl⟩
 (.split ⟨13, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
@@ -4121,17 +4067,17 @@ noncomputable def cert90 : Certificate 150 1768 1005 := (.split ⟨78, of_decide
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.accept ⟨1735, of_decide_eq_true rfl⟩)
 (.accept ⟨1736, of_decide_eq_true rfl⟩))
-(.reject ⟨660, of_decide_eq_true rfl⟩))
+(.reject ⟨664, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨144, of_decide_eq_true rfl⟩
-(.reject ⟨449, of_decide_eq_true rfl⟩)
-(.split ⟨118, of_decide_eq_true rfl⟩
-(.reject ⟨433, of_decide_eq_true rfl⟩)
-(.split ⟨10, of_decide_eq_true rfl⟩
 (.reject ⟨452, of_decide_eq_true rfl⟩)
+(.split ⟨118, of_decide_eq_true rfl⟩
+(.reject ⟨436, of_decide_eq_true rfl⟩)
+(.split ⟨10, of_decide_eq_true rfl⟩
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.accept ⟨1753, of_decide_eq_true rfl⟩))))))
-(.reject ⟨418, of_decide_eq_true rfl⟩))
+(.reject ⟨421, of_decide_eq_true rfl⟩))
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨2, of_decide_eq_true rfl⟩
 (.split ⟨11, of_decide_eq_true rfl⟩
@@ -4148,65 +4094,65 @@ noncomputable def cert90 : Certificate 150 1768 1005 := (.split ⟨78, of_decide
 (.split ⟨121, of_decide_eq_true rfl⟩
 (.split ⟨124, of_decide_eq_true rfl⟩
 (.split ⟨26, of_decide_eq_true rfl⟩
-(.reject ⟨771, of_decide_eq_true rfl⟩)
+(.reject ⟨775, of_decide_eq_true rfl⟩)
 (.split ⟨51, of_decide_eq_true rfl⟩
 (.split ⟨107, of_decide_eq_true rfl⟩
-(.reject ⟨121, of_decide_eq_true rfl⟩)
+(.reject ⟨124, of_decide_eq_true rfl⟩)
 (.split ⟨65, of_decide_eq_true rfl⟩
-(.reject ⟨122, of_decide_eq_true rfl⟩)
+(.reject ⟨125, of_decide_eq_true rfl⟩)
 (.split ⟨106, of_decide_eq_true rfl⟩
-(.reject ⟨123, of_decide_eq_true rfl⟩)
+(.reject ⟨126, of_decide_eq_true rfl⟩)
 (.split ⟨142, of_decide_eq_true rfl⟩
-(.reject ⟨355, of_decide_eq_true rfl⟩)
+(.reject ⟨358, of_decide_eq_true rfl⟩)
 (.split ⟨74, of_decide_eq_true rfl⟩
-(.reject ⟨368, of_decide_eq_true rfl⟩)
-(.split ⟨98, of_decide_eq_true rfl⟩
 (.reject ⟨371, of_decide_eq_true rfl⟩)
+(.split ⟨98, of_decide_eq_true rfl⟩
+(.reject ⟨374, of_decide_eq_true rfl⟩)
 (.split ⟨25, of_decide_eq_true rfl⟩
-(.reject ⟨372, of_decide_eq_true rfl⟩)
+(.reject ⟨375, of_decide_eq_true rfl⟩)
 (.split ⟨93, of_decide_eq_true rfl⟩
-(.reject ⟨118, of_decide_eq_true rfl⟩)
+(.reject ⟨121, of_decide_eq_true rfl⟩)
 (.split ⟨100, of_decide_eq_true rfl⟩
-(.reject ⟨370, of_decide_eq_true rfl⟩)
+(.reject ⟨373, of_decide_eq_true rfl⟩)
 (.split ⟨64, of_decide_eq_true rfl⟩
-(.reject ⟨499, of_decide_eq_true rfl⟩)
+(.reject ⟨502, of_decide_eq_true rfl⟩)
 (.split ⟨41, of_decide_eq_true rfl⟩
-(.reject ⟨352, of_decide_eq_true rfl⟩)
+(.reject ⟨355, of_decide_eq_true rfl⟩)
 (.split ⟨40, of_decide_eq_true rfl⟩
-(.reject ⟨203, of_decide_eq_true rfl⟩)
+(.reject ⟨206, of_decide_eq_true rfl⟩)
 (.split ⟨63, of_decide_eq_true rfl⟩
-(.reject ⟨354, of_decide_eq_true rfl⟩)
+(.reject ⟨357, of_decide_eq_true rfl⟩)
 (.split ⟨90, of_decide_eq_true rfl⟩
-(.reject ⟨428, of_decide_eq_true rfl⟩)
+(.reject ⟨431, of_decide_eq_true rfl⟩)
 (.split ⟨101, of_decide_eq_true rfl⟩
 (.split ⟨113, of_decide_eq_true rfl⟩
-(.reject ⟨560, of_decide_eq_true rfl⟩)
+(.reject ⟨563, of_decide_eq_true rfl⟩)
 (.split ⟨91, of_decide_eq_true rfl⟩
-(.reject ⟨568, of_decide_eq_true rfl⟩)
+(.reject ⟨571, of_decide_eq_true rfl⟩)
 (.split ⟨126, of_decide_eq_true rfl⟩
-(.reject ⟨472, of_decide_eq_true rfl⟩)
+(.reject ⟨475, of_decide_eq_true rfl⟩)
 (.split ⟨34, of_decide_eq_true rfl⟩
-(.reject ⟨772, of_decide_eq_true rfl⟩)
-(.split ⟨143, of_decide_eq_true rfl⟩
-(.reject ⟨173, of_decide_eq_true rfl⟩)
-(.split ⟨44, of_decide_eq_true rfl⟩
-(.reject ⟨773, of_decide_eq_true rfl⟩)
-(.split ⟨53, of_decide_eq_true rfl⟩
-(.reject ⟨240, of_decide_eq_true rfl⟩)
-(.split ⟨48, of_decide_eq_true rfl⟩
-(.reject ⟨775, of_decide_eq_true rfl⟩)
-(.split ⟨68, of_decide_eq_true rfl⟩
-(.reject ⟨297, of_decide_eq_true rfl⟩)
-(.split ⟨84, of_decide_eq_true rfl⟩
 (.reject ⟨776, of_decide_eq_true rfl⟩)
-(.split ⟨137, of_decide_eq_true rfl⟩
+(.split ⟨143, of_decide_eq_true rfl⟩
+(.reject ⟨176, of_decide_eq_true rfl⟩)
+(.split ⟨44, of_decide_eq_true rfl⟩
 (.reject ⟨777, of_decide_eq_true rfl⟩)
+(.split ⟨53, of_decide_eq_true rfl⟩
+(.reject ⟨243, of_decide_eq_true rfl⟩)
+(.split ⟨48, of_decide_eq_true rfl⟩
+(.reject ⟨779, of_decide_eq_true rfl⟩)
+(.split ⟨68, of_decide_eq_true rfl⟩
+(.reject ⟨300, of_decide_eq_true rfl⟩)
+(.split ⟨84, of_decide_eq_true rfl⟩
+(.reject ⟨780, of_decide_eq_true rfl⟩)
+(.split ⟨137, of_decide_eq_true rfl⟩
+(.reject ⟨781, of_decide_eq_true rfl⟩)
 (.split ⟨135, of_decide_eq_true rfl⟩
-(.reject ⟨745, of_decide_eq_true rfl⟩)
+(.reject ⟨749, of_decide_eq_true rfl⟩)
 (.split ⟨102, of_decide_eq_true rfl⟩
-(.reject ⟨737, of_decide_eq_true rfl⟩)
+(.reject ⟨741, of_decide_eq_true rfl⟩)
 (.split ⟨136, of_decide_eq_true rfl⟩
-(.reject ⟨548, of_decide_eq_true rfl⟩)
+(.reject ⟨551, of_decide_eq_true rfl⟩)
 (.split ⟨86, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨144, of_decide_eq_true rfl⟩
@@ -4216,106 +4162,106 @@ noncomputable def cert90 : Certificate 150 1768 1005 := (.split ⟨78, of_decide
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.accept ⟨1745, of_decide_eq_true rfl⟩)
 (.accept ⟨1746, of_decide_eq_true rfl⟩))
-(.reject ⟨660, of_decide_eq_true rfl⟩))
-(.reject ⟨647, of_decide_eq_true rfl⟩))
-(.reject ⟨462, of_decide_eq_true rfl⟩))
-(.reject ⟨572, of_decide_eq_true rfl⟩))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨664, of_decide_eq_true rfl⟩))
+(.reject ⟨651, of_decide_eq_true rfl⟩))
+(.reject ⟨465, of_decide_eq_true rfl⟩))
+(.reject ⟨575, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨144, of_decide_eq_true rfl⟩
-(.reject ⟨449, of_decide_eq_true rfl⟩)
-(.split ⟨118, of_decide_eq_true rfl⟩
-(.reject ⟨433, of_decide_eq_true rfl⟩)
-(.split ⟨10, of_decide_eq_true rfl⟩
 (.reject ⟨452, of_decide_eq_true rfl⟩)
+(.split ⟨118, of_decide_eq_true rfl⟩
+(.reject ⟨436, of_decide_eq_true rfl⟩)
+(.split ⟨10, of_decide_eq_true rfl⟩
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨24, of_decide_eq_true rfl⟩
-(.reject ⟨475, of_decide_eq_true rfl⟩)
+(.reject ⟨478, of_decide_eq_true rfl⟩)
 (.split ⟨89, of_decide_eq_true rfl⟩
-(.reject ⟨573, of_decide_eq_true rfl⟩)
+(.reject ⟨576, of_decide_eq_true rfl⟩)
 (.split ⟨94, of_decide_eq_true rfl⟩
 (.split ⟨119, of_decide_eq_true rfl⟩
-(.reject ⟨645, of_decide_eq_true rfl⟩)
+(.reject ⟨649, of_decide_eq_true rfl⟩)
 (.split ⟨108, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨774, of_decide_eq_true rfl⟩)
+(.reject ⟨778, of_decide_eq_true rfl⟩)
 (.accept ⟨1756, of_decide_eq_true rfl⟩))
-(.reject ⟨770, of_decide_eq_true rfl⟩)))
-(.reject ⟨642, of_decide_eq_true rfl⟩))))))))))))))))))))))))
-(.reject ⟨500, of_decide_eq_true rfl⟩))))))))))))))))
-(.reject ⟨120, of_decide_eq_true rfl⟩)))
-(.reject ⟨670, of_decide_eq_true rfl⟩))
-(.reject ⟨650, of_decide_eq_true rfl⟩))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨30, of_decide_eq_true rfl⟩))
-(.reject ⟨538, of_decide_eq_true rfl⟩))
-(.reject ⟨445, of_decide_eq_true rfl⟩))
-(.reject ⟨461, of_decide_eq_true rfl⟩))
-(.reject ⟨229, of_decide_eq_true rfl⟩))
-(.reject ⟨457, of_decide_eq_true rfl⟩))
-(.reject ⟨346, of_decide_eq_true rfl⟩))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨154, of_decide_eq_true rfl⟩))
-(.reject ⟨39, of_decide_eq_true rfl⟩))
+(.reject ⟨774, of_decide_eq_true rfl⟩)))
+(.reject ⟨646, of_decide_eq_true rfl⟩))))))))))))))))))))))))
+(.reject ⟨503, of_decide_eq_true rfl⟩))))))))))))))))
+(.reject ⟨123, of_decide_eq_true rfl⟩)))
+(.reject ⟨674, of_decide_eq_true rfl⟩))
+(.reject ⟨654, of_decide_eq_true rfl⟩))
+(.reject ⟨555, of_decide_eq_true rfl⟩))
+(.reject ⟨33, of_decide_eq_true rfl⟩))
+(.reject ⟨541, of_decide_eq_true rfl⟩))
+(.reject ⟨448, of_decide_eq_true rfl⟩))
+(.reject ⟨464, of_decide_eq_true rfl⟩))
+(.reject ⟨232, of_decide_eq_true rfl⟩))
+(.reject ⟨460, of_decide_eq_true rfl⟩))
+(.reject ⟨349, of_decide_eq_true rfl⟩))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨157, of_decide_eq_true rfl⟩))
+(.reject ⟨42, of_decide_eq_true rfl⟩))
 (.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨149, of_decide_eq_true rfl⟩)))
-(.reject ⟨723, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
-(.reject ⟨706, of_decide_eq_true rfl⟩))
-(.reject ⟨626, of_decide_eq_true rfl⟩)))
-(.reject ⟨307, of_decide_eq_true rfl⟩))
-(.reject ⟨28, of_decide_eq_true rfl⟩))
-(.reject ⟨624, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))
-(.reject ⟨512, of_decide_eq_true rfl⟩))
-(.reject ⟨66, of_decide_eq_true rfl⟩)))
-(.reject ⟨427, of_decide_eq_true rfl⟩)))))
-(.reject ⟨520, of_decide_eq_true rfl⟩))))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨152, of_decide_eq_true rfl⟩)))
+(.reject ⟨727, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
+(.reject ⟨710, of_decide_eq_true rfl⟩))
+(.reject ⟨630, of_decide_eq_true rfl⟩))
+(.reject ⟨310, of_decide_eq_true rfl⟩))
+(.reject ⟨628, of_decide_eq_true rfl⟩))
+(.reject ⟨25, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))
+(.reject ⟨515, of_decide_eq_true rfl⟩))
+(.reject ⟨69, of_decide_eq_true rfl⟩)))
+(.reject ⟨430, of_decide_eq_true rfl⟩)))))
+(.reject ⟨523, of_decide_eq_true rfl⟩))))))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨15, of_decide_eq_true rfl⟩))
-(.reject ⟨259, of_decide_eq_true rfl⟩))
+(.reject ⟨262, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨592, of_decide_eq_true rfl⟩)))
+(.reject ⟨595, of_decide_eq_true rfl⟩)))
 (.split ⟨7, of_decide_eq_true rfl⟩
 (.split ⟨17, of_decide_eq_true rfl⟩
-(.reject ⟨177, of_decide_eq_true rfl⟩)
+(.reject ⟨180, of_decide_eq_true rfl⟩)
 (.split ⟨16, of_decide_eq_true rfl⟩
 (.split ⟨14, of_decide_eq_true rfl⟩
-(.reject ⟨63, of_decide_eq_true rfl⟩)
+(.reject ⟨66, of_decide_eq_true rfl⟩)
 (.split ⟨15, of_decide_eq_true rfl⟩
-(.reject ⟨64, of_decide_eq_true rfl⟩)
+(.reject ⟨67, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨68, of_decide_eq_true rfl⟩
-(.reject ⟨178, of_decide_eq_true rfl⟩)
-(.split ⟨73, of_decide_eq_true rfl⟩
-(.reject ⟨179, of_decide_eq_true rfl⟩)
-(.split ⟨75, of_decide_eq_true rfl⟩
-(.reject ⟨180, of_decide_eq_true rfl⟩)
-(.split ⟨83, of_decide_eq_true rfl⟩
 (.reject ⟨181, of_decide_eq_true rfl⟩)
-(.split ⟨114, of_decide_eq_true rfl⟩
+(.split ⟨73, of_decide_eq_true rfl⟩
 (.reject ⟨182, of_decide_eq_true rfl⟩)
-(.split ⟨118, of_decide_eq_true rfl⟩
+(.split ⟨75, of_decide_eq_true rfl⟩
 (.reject ⟨183, of_decide_eq_true rfl⟩)
+(.split ⟨83, of_decide_eq_true rfl⟩
+(.reject ⟨184, of_decide_eq_true rfl⟩)
+(.split ⟨114, of_decide_eq_true rfl⟩
+(.reject ⟨185, of_decide_eq_true rfl⟩)
+(.split ⟨118, of_decide_eq_true rfl⟩
+(.reject ⟨186, of_decide_eq_true rfl⟩)
 (.split ⟨90, of_decide_eq_true rfl⟩
-(.reject ⟨188, of_decide_eq_true rfl⟩)
+(.reject ⟨191, of_decide_eq_true rfl⟩)
 (.split ⟨136, of_decide_eq_true rfl⟩
-(.reject ⟨189, of_decide_eq_true rfl⟩)
+(.reject ⟨192, of_decide_eq_true rfl⟩)
 (.split ⟨99, of_decide_eq_true rfl⟩
 (.split ⟨29, of_decide_eq_true rfl⟩
 (.split ⟨32, of_decide_eq_true rfl⟩
-(.reject ⟨366, of_decide_eq_true rfl⟩)
+(.reject ⟨369, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨373, of_decide_eq_true rfl⟩)
+(.reject ⟨376, of_decide_eq_true rfl⟩)
 (.split ⟨39, of_decide_eq_true rfl⟩
 (.split ⟨35, of_decide_eq_true rfl⟩
-(.reject ⟨430, of_decide_eq_true rfl⟩)
+(.reject ⟨433, of_decide_eq_true rfl⟩)
 (.split ⟨18, of_decide_eq_true rfl⟩
 (.split ⟨40, of_decide_eq_true rfl⟩
-(.reject ⟨465, of_decide_eq_true rfl⟩)
+(.reject ⟨468, of_decide_eq_true rfl⟩)
 (.split ⟨95, of_decide_eq_true rfl⟩
 (.split ⟨116, of_decide_eq_true rfl⟩
 (.split ⟨121, of_decide_eq_true rfl⟩
@@ -4359,16 +4305,16 @@ noncomputable def cert90 : Certificate 150 1768 1005 := (.split ⟨78, of_decide
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨112, of_decide_eq_true rfl⟩
 (.accept ⟨1737, of_decide_eq_true rfl⟩)
-(.reject ⟨599, of_decide_eq_true rfl⟩))
+(.reject ⟨602, of_decide_eq_true rfl⟩))
 (.split ⟨112, of_decide_eq_true rfl⟩
-(.reject ⟨174, of_decide_eq_true rfl⟩)
+(.reject ⟨177, of_decide_eq_true rfl⟩)
 (.accept ⟨1739, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨70, of_decide_eq_true rfl⟩
-(.reject ⟨192, of_decide_eq_true rfl⟩)
+(.reject ⟨195, of_decide_eq_true rfl⟩)
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨2, of_decide_eq_true rfl⟩
 (.split ⟨11, of_decide_eq_true rfl⟩
@@ -4386,49 +4332,49 @@ noncomputable def cert90 : Certificate 150 1768 1005 := (.split ⟨78, of_decide
 (.split ⟨120, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.accept ⟨1738, of_decide_eq_true rfl⟩)
+(.reject ⟨177, of_decide_eq_true rfl⟩))
 (.reject ⟨174, of_decide_eq_true rfl⟩))
-(.reject ⟨171, of_decide_eq_true rfl⟩))
 (.split ⟨60, of_decide_eq_true rfl⟩
-(.reject ⟨599, of_decide_eq_true rfl⟩)
+(.reject ⟨602, of_decide_eq_true rfl⟩)
 (.accept ⟨1740, of_decide_eq_true rfl⟩)))
-(.reject ⟨761, of_decide_eq_true rfl⟩))
-(.reject ⟨670, of_decide_eq_true rfl⟩))
-(.reject ⟨664, of_decide_eq_true rfl⟩))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨8, of_decide_eq_true rfl⟩))
-(.reject ⟨53, of_decide_eq_true rfl⟩))
-(.reject ⟨379, of_decide_eq_true rfl⟩))
-(.reject ⟨357, of_decide_eq_true rfl⟩))
-(.reject ⟨346, of_decide_eq_true rfl⟩))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨39, of_decide_eq_true rfl⟩))
-(.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨145, of_decide_eq_true rfl⟩)))))
-(.reject ⟨647, of_decide_eq_true rfl⟩))
-(.reject ⟨462, of_decide_eq_true rfl⟩))
-(.reject ⟨734, of_decide_eq_true rfl⟩))
+(.reject ⟨765, of_decide_eq_true rfl⟩))
+(.reject ⟨674, of_decide_eq_true rfl⟩))
+(.reject ⟨668, of_decide_eq_true rfl⟩))
 (.reject ⟨555, of_decide_eq_true rfl⟩))
-(.reject ⟨542, of_decide_eq_true rfl⟩))
-(.reject ⟨429, of_decide_eq_true rfl⟩))
-(.reject ⟨534, of_decide_eq_true rfl⟩))
-(.reject ⟨518, of_decide_eq_true rfl⟩))
-(.reject ⟨115, of_decide_eq_true rfl⟩))
-(.reject ⟨467, of_decide_eq_true rfl⟩))
-(.reject ⟨440, of_decide_eq_true rfl⟩))
-(.reject ⟨368, of_decide_eq_true rfl⟩))
-(.reject ⟨372, of_decide_eq_true rfl⟩))
-(.reject ⟨350, of_decide_eq_true rfl⟩))
-(.reject ⟨353, of_decide_eq_true rfl⟩))
-(.reject ⟨17, of_decide_eq_true rfl⟩))
+(.reject ⟨8, of_decide_eq_true rfl⟩))
+(.reject ⟨56, of_decide_eq_true rfl⟩))
+(.reject ⟨382, of_decide_eq_true rfl⟩))
+(.reject ⟨360, of_decide_eq_true rfl⟩))
+(.reject ⟨349, of_decide_eq_true rfl⟩))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨42, of_decide_eq_true rfl⟩))
+(.reject ⟨0, of_decide_eq_true rfl⟩))
+(.reject ⟨148, of_decide_eq_true rfl⟩)))))
+(.reject ⟨651, of_decide_eq_true rfl⟩))
+(.reject ⟨465, of_decide_eq_true rfl⟩))
+(.reject ⟨738, of_decide_eq_true rfl⟩))
+(.reject ⟨558, of_decide_eq_true rfl⟩))
+(.reject ⟨545, of_decide_eq_true rfl⟩))
+(.reject ⟨432, of_decide_eq_true rfl⟩))
+(.reject ⟨537, of_decide_eq_true rfl⟩))
+(.reject ⟨521, of_decide_eq_true rfl⟩))
 (.reject ⟨118, of_decide_eq_true rfl⟩))
-(.reject ⟨501, of_decide_eq_true rfl⟩))
-(.reject ⟨230, of_decide_eq_true rfl⟩))
-(.reject ⟨358, of_decide_eq_true rfl⟩))
-(.reject ⟨446, of_decide_eq_true rfl⟩))
-(.reject ⟨303, of_decide_eq_true rfl⟩))
-(.reject ⟨186, of_decide_eq_true rfl⟩))
-(.reject ⟨264, of_decide_eq_true rfl⟩))
-(.reject ⟨172, of_decide_eq_true rfl⟩))
+(.reject ⟨470, of_decide_eq_true rfl⟩))
+(.reject ⟨443, of_decide_eq_true rfl⟩))
+(.reject ⟨371, of_decide_eq_true rfl⟩))
+(.reject ⟨375, of_decide_eq_true rfl⟩))
+(.reject ⟨353, of_decide_eq_true rfl⟩))
+(.reject ⟨356, of_decide_eq_true rfl⟩))
+(.reject ⟨17, of_decide_eq_true rfl⟩))
+(.reject ⟨121, of_decide_eq_true rfl⟩))
+(.reject ⟨504, of_decide_eq_true rfl⟩))
+(.reject ⟨233, of_decide_eq_true rfl⟩))
+(.reject ⟨361, of_decide_eq_true rfl⟩))
+(.reject ⟨449, of_decide_eq_true rfl⟩))
+(.reject ⟨306, of_decide_eq_true rfl⟩))
+(.reject ⟨189, of_decide_eq_true rfl⟩))
+(.reject ⟨267, of_decide_eq_true rfl⟩))
+(.reject ⟨175, of_decide_eq_true rfl⟩))
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨2, of_decide_eq_true rfl⟩
 (.split ⟨11, of_decide_eq_true rfl⟩
@@ -4444,53 +4390,53 @@ noncomputable def cert90 : Certificate 150 1768 1005 := (.split ⟨78, of_decide
 (.split ⟨105, of_decide_eq_true rfl⟩
 (.split ⟨124, of_decide_eq_true rfl⟩
 (.split ⟨26, of_decide_eq_true rfl⟩
-(.reject ⟨771, of_decide_eq_true rfl⟩)
+(.reject ⟨775, of_decide_eq_true rfl⟩)
 (.split ⟨107, of_decide_eq_true rfl⟩
-(.reject ⟨121, of_decide_eq_true rfl⟩)
+(.reject ⟨124, of_decide_eq_true rfl⟩)
 (.split ⟨65, of_decide_eq_true rfl⟩
-(.reject ⟨122, of_decide_eq_true rfl⟩)
+(.reject ⟨125, of_decide_eq_true rfl⟩)
 (.split ⟨106, of_decide_eq_true rfl⟩
-(.reject ⟨123, of_decide_eq_true rfl⟩)
+(.reject ⟨126, of_decide_eq_true rfl⟩)
 (.split ⟨126, of_decide_eq_true rfl⟩
-(.reject ⟨175, of_decide_eq_true rfl⟩)
+(.reject ⟨178, of_decide_eq_true rfl⟩)
 (.split ⟨142, of_decide_eq_true rfl⟩
-(.reject ⟨355, of_decide_eq_true rfl⟩)
+(.reject ⟨358, of_decide_eq_true rfl⟩)
 (.split ⟨74, of_decide_eq_true rfl⟩
-(.reject ⟨368, of_decide_eq_true rfl⟩)
-(.split ⟨98, of_decide_eq_true rfl⟩
 (.reject ⟨371, of_decide_eq_true rfl⟩)
+(.split ⟨98, of_decide_eq_true rfl⟩
+(.reject ⟨374, of_decide_eq_true rfl⟩)
 (.split ⟨25, of_decide_eq_true rfl⟩
-(.reject ⟨372, of_decide_eq_true rfl⟩)
+(.reject ⟨375, of_decide_eq_true rfl⟩)
 (.split ⟨93, of_decide_eq_true rfl⟩
-(.reject ⟨118, of_decide_eq_true rfl⟩)
+(.reject ⟨121, of_decide_eq_true rfl⟩)
 (.split ⟨100, of_decide_eq_true rfl⟩
-(.reject ⟨191, of_decide_eq_true rfl⟩)
+(.reject ⟨194, of_decide_eq_true rfl⟩)
 (.split ⟨41, of_decide_eq_true rfl⟩
-(.reject ⟨496, of_decide_eq_true rfl⟩)
-(.split ⟨64, of_decide_eq_true rfl⟩
 (.reject ⟨499, of_decide_eq_true rfl⟩)
+(.split ⟨64, of_decide_eq_true rfl⟩
+(.reject ⟨502, of_decide_eq_true rfl⟩)
 (.split ⟨63, of_decide_eq_true rfl⟩
-(.reject ⟨354, of_decide_eq_true rfl⟩)
+(.reject ⟨357, of_decide_eq_true rfl⟩)
 (.split ⟨101, of_decide_eq_true rfl⟩
 (.split ⟨113, of_decide_eq_true rfl⟩
-(.reject ⟨560, of_decide_eq_true rfl⟩)
+(.reject ⟨563, of_decide_eq_true rfl⟩)
 (.split ⟨144, of_decide_eq_true rfl⟩
 (.split ⟨89, of_decide_eq_true rfl⟩
 (.split ⟨145, of_decide_eq_true rfl⟩
-(.reject ⟨619, of_decide_eq_true rfl⟩)
+(.reject ⟨622, of_decide_eq_true rfl⟩)
 (.split ⟨44, of_decide_eq_true rfl⟩
-(.reject ⟨634, of_decide_eq_true rfl⟩)
+(.reject ⟨638, of_decide_eq_true rfl⟩)
 (.split ⟨53, of_decide_eq_true rfl⟩
-(.reject ⟨240, of_decide_eq_true rfl⟩)
+(.reject ⟨243, of_decide_eq_true rfl⟩)
 (.split ⟨119, of_decide_eq_true rfl⟩
 (.split ⟨34, of_decide_eq_true rfl⟩
-(.reject ⟨772, of_decide_eq_true rfl⟩)
+(.reject ⟨776, of_decide_eq_true rfl⟩)
 (.split ⟨137, of_decide_eq_true rfl⟩
-(.reject ⟨777, of_decide_eq_true rfl⟩)
+(.reject ⟨781, of_decide_eq_true rfl⟩)
 (.split ⟨135, of_decide_eq_true rfl⟩
-(.reject ⟨745, of_decide_eq_true rfl⟩)
+(.reject ⟨749, of_decide_eq_true rfl⟩)
 (.split ⟨102, of_decide_eq_true rfl⟩
-(.reject ⟨737, of_decide_eq_true rfl⟩)
+(.reject ⟨741, of_decide_eq_true rfl⟩)
 (.split ⟨112, of_decide_eq_true rfl⟩
 (.split ⟨120, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
@@ -4501,168 +4447,168 @@ noncomputable def cert90 : Certificate 150 1768 1005 := (.split ⟨78, of_decide
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.accept ⟨1747, of_decide_eq_true rfl⟩)
 (.accept ⟨1748, of_decide_eq_true rfl⟩))
-(.reject ⟨115, of_decide_eq_true rfl⟩))
-(.reject ⟨466, of_decide_eq_true rfl⟩))
-(.reject ⟨434, of_decide_eq_true rfl⟩))
-(.reject ⟨298, of_decide_eq_true rfl⟩))
+(.reject ⟨118, of_decide_eq_true rfl⟩))
+(.reject ⟨469, of_decide_eq_true rfl⟩))
+(.reject ⟨437, of_decide_eq_true rfl⟩))
+(.reject ⟨301, of_decide_eq_true rfl⟩))
+(.reject ⟨177, of_decide_eq_true rfl⟩))
 (.reject ⟨174, of_decide_eq_true rfl⟩))
-(.reject ⟨171, of_decide_eq_true rfl⟩))
 (.split ⟨143, of_decide_eq_true rfl⟩
-(.reject ⟨173, of_decide_eq_true rfl⟩)
+(.reject ⟨176, of_decide_eq_true rfl⟩)
 (.split ⟨91, of_decide_eq_true rfl⟩
-(.reject ⟨569, of_decide_eq_true rfl⟩)
+(.reject ⟨572, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
-(.reject ⟨466, of_decide_eq_true rfl⟩)
+(.reject ⟨469, of_decide_eq_true rfl⟩)
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨120, of_decide_eq_true rfl⟩
-(.reject ⟨471, of_decide_eq_true rfl⟩)
-(.split ⟨117, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
-(.split ⟨50, of_decide_eq_true rfl⟩
-(.split ⟨51, of_decide_eq_true rfl⟩
+(.reject ⟨474, of_decide_eq_true rfl⟩)
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨503, of_decide_eq_true rfl⟩)
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨6, of_decide_eq_true rfl⟩
+(.split ⟨51, of_decide_eq_true rfl⟩
+(.split ⟨50, of_decide_eq_true rfl⟩
+(.split ⟨117, of_decide_eq_true rfl⟩
 (.split ⟨48, of_decide_eq_true rfl⟩
-(.reject ⟨775, of_decide_eq_true rfl⟩)
+(.reject ⟨779, of_decide_eq_true rfl⟩)
 (.split ⟨84, of_decide_eq_true rfl⟩
-(.reject ⟨776, of_decide_eq_true rfl⟩)
+(.reject ⟨780, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.accept ⟨1749, of_decide_eq_true rfl⟩)
-(.accept ⟨1750, of_decide_eq_true rfl⟩)))))
-(.reject ⟨120, of_decide_eq_true rfl⟩))
-(.reject ⟨307, of_decide_eq_true rfl⟩))
-(.reject ⟨28, of_decide_eq_true rfl⟩))
-(.reject ⟨624, of_decide_eq_true rfl⟩))))))))))))))
-(.reject ⟨647, of_decide_eq_true rfl⟩)))))
-(.reject ⟨462, of_decide_eq_true rfl⟩))
-(.reject ⟨572, of_decide_eq_true rfl⟩)))
-(.reject ⟨500, of_decide_eq_true rfl⟩))))))))))))))))
-(.reject ⟨670, of_decide_eq_true rfl⟩))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨518, of_decide_eq_true rfl⟩))
-(.reject ⟨358, of_decide_eq_true rfl⟩))
-(.reject ⟨446, of_decide_eq_true rfl⟩))
-(.reject ⟨186, of_decide_eq_true rfl⟩))
-(.reject ⟨256, of_decide_eq_true rfl⟩))
-(.reject ⟨229, of_decide_eq_true rfl⟩))
-(.reject ⟨457, of_decide_eq_true rfl⟩))
-(.reject ⟨346, of_decide_eq_true rfl⟩))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨39, of_decide_eq_true rfl⟩))
+(.accept ⟨1750, of_decide_eq_true rfl⟩))))
+(.reject ⟨628, of_decide_eq_true rfl⟩))
+(.reject ⟨308, of_decide_eq_true rfl⟩))
+(.reject ⟨313, of_decide_eq_true rfl⟩))
+(.reject ⟨25, of_decide_eq_true rfl⟩)))))))))))))))
+(.reject ⟨651, of_decide_eq_true rfl⟩)))))
+(.reject ⟨465, of_decide_eq_true rfl⟩))
+(.reject ⟨575, of_decide_eq_true rfl⟩)))
+(.reject ⟨503, of_decide_eq_true rfl⟩))))))))))))))))
+(.reject ⟨674, of_decide_eq_true rfl⟩))
+(.reject ⟨555, of_decide_eq_true rfl⟩))
+(.reject ⟨521, of_decide_eq_true rfl⟩))
+(.reject ⟨361, of_decide_eq_true rfl⟩))
+(.reject ⟨449, of_decide_eq_true rfl⟩))
+(.reject ⟨189, of_decide_eq_true rfl⟩))
+(.reject ⟨259, of_decide_eq_true rfl⟩))
+(.reject ⟨232, of_decide_eq_true rfl⟩))
+(.reject ⟨460, of_decide_eq_true rfl⟩))
+(.reject ⟨349, of_decide_eq_true rfl⟩))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨42, of_decide_eq_true rfl⟩))
 (.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨149, of_decide_eq_true rfl⟩)))
-(.reject ⟨708, of_decide_eq_true rfl⟩))
-(.reject ⟨660, of_decide_eq_true rfl⟩))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
-(.reject ⟨57, of_decide_eq_true rfl⟩))
+(.reject ⟨152, of_decide_eq_true rfl⟩)))
+(.reject ⟨712, of_decide_eq_true rfl⟩))
+(.reject ⟨664, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
+(.reject ⟨60, of_decide_eq_true rfl⟩))
 (.reject ⟨11, of_decide_eq_true rfl⟩))
 (.split ⟨112, of_decide_eq_true rfl⟩
-(.reject ⟨184, of_decide_eq_true rfl⟩)
+(.reject ⟨187, of_decide_eq_true rfl⟩)
 (.split ⟨147, of_decide_eq_true rfl⟩
-(.reject ⟨185, of_decide_eq_true rfl⟩)
+(.reject ⟨188, of_decide_eq_true rfl⟩)
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨2, of_decide_eq_true rfl⟩
 (.split ⟨11, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨193, of_decide_eq_true rfl⟩)
+(.reject ⟨196, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
-(.reject ⟨194, of_decide_eq_true rfl⟩)
+(.reject ⟨197, of_decide_eq_true rfl⟩)
 (.split ⟨69, of_decide_eq_true rfl⟩
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨61, of_decide_eq_true rfl⟩
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨144, of_decide_eq_true rfl⟩
-(.reject ⟨449, of_decide_eq_true rfl⟩)
-(.split ⟨10, of_decide_eq_true rfl⟩
 (.reject ⟨452, of_decide_eq_true rfl⟩)
+(.split ⟨10, of_decide_eq_true rfl⟩
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨70, of_decide_eq_true rfl⟩
-(.reject ⟨192, of_decide_eq_true rfl⟩)
+(.reject ⟨195, of_decide_eq_true rfl⟩)
 (.split ⟨94, of_decide_eq_true rfl⟩
 (.split ⟨105, of_decide_eq_true rfl⟩
 (.split ⟨120, of_decide_eq_true rfl⟩
-(.reject ⟨604, of_decide_eq_true rfl⟩)
+(.reject ⟨607, of_decide_eq_true rfl⟩)
 (.split ⟨145, of_decide_eq_true rfl⟩
-(.reject ⟨605, of_decide_eq_true rfl⟩)
+(.reject ⟨608, of_decide_eq_true rfl⟩)
 (.split ⟨119, of_decide_eq_true rfl⟩
-(.reject ⟨645, of_decide_eq_true rfl⟩)
+(.reject ⟨649, of_decide_eq_true rfl⟩)
 (.split ⟨124, of_decide_eq_true rfl⟩
 (.split ⟨107, of_decide_eq_true rfl⟩
-(.reject ⟨734, of_decide_eq_true rfl⟩)
+(.reject ⟨738, of_decide_eq_true rfl⟩)
 (.split ⟨74, of_decide_eq_true rfl⟩
-(.reject ⟨368, of_decide_eq_true rfl⟩)
-(.split ⟨98, of_decide_eq_true rfl⟩
 (.reject ⟨371, of_decide_eq_true rfl⟩)
+(.split ⟨98, of_decide_eq_true rfl⟩
+(.reject ⟨374, of_decide_eq_true rfl⟩)
 (.split ⟨25, of_decide_eq_true rfl⟩
-(.reject ⟨372, of_decide_eq_true rfl⟩)
+(.reject ⟨375, of_decide_eq_true rfl⟩)
 (.split ⟨93, of_decide_eq_true rfl⟩
-(.reject ⟨118, of_decide_eq_true rfl⟩)
+(.reject ⟨121, of_decide_eq_true rfl⟩)
 (.split ⟨100, of_decide_eq_true rfl⟩
-(.reject ⟨191, of_decide_eq_true rfl⟩)
+(.reject ⟨194, of_decide_eq_true rfl⟩)
 (.split ⟨41, of_decide_eq_true rfl⟩
-(.reject ⟨496, of_decide_eq_true rfl⟩)
-(.split ⟨64, of_decide_eq_true rfl⟩
 (.reject ⟨499, of_decide_eq_true rfl⟩)
+(.split ⟨64, of_decide_eq_true rfl⟩
+(.reject ⟨502, of_decide_eq_true rfl⟩)
 (.split ⟨63, of_decide_eq_true rfl⟩
-(.reject ⟨354, of_decide_eq_true rfl⟩)
+(.reject ⟨357, of_decide_eq_true rfl⟩)
 (.split ⟨101, of_decide_eq_true rfl⟩
 (.split ⟨26, of_decide_eq_true rfl⟩
-(.reject ⟨501, of_decide_eq_true rfl⟩)
+(.reject ⟨504, of_decide_eq_true rfl⟩)
 (.split ⟨65, of_decide_eq_true rfl⟩
-(.reject ⟨122, of_decide_eq_true rfl⟩)
+(.reject ⟨125, of_decide_eq_true rfl⟩)
 (.split ⟨106, of_decide_eq_true rfl⟩
-(.reject ⟨123, of_decide_eq_true rfl⟩)
+(.reject ⟨126, of_decide_eq_true rfl⟩)
 (.split ⟨126, of_decide_eq_true rfl⟩
-(.reject ⟨175, of_decide_eq_true rfl⟩)
+(.reject ⟨178, of_decide_eq_true rfl⟩)
 (.split ⟨142, of_decide_eq_true rfl⟩
-(.reject ⟨355, of_decide_eq_true rfl⟩)
+(.reject ⟨358, of_decide_eq_true rfl⟩)
 (.split ⟨113, of_decide_eq_true rfl⟩
-(.reject ⟨560, of_decide_eq_true rfl⟩)
+(.reject ⟨563, of_decide_eq_true rfl⟩)
 (.split ⟨91, of_decide_eq_true rfl⟩
-(.reject ⟨568, of_decide_eq_true rfl⟩)
+(.reject ⟨571, of_decide_eq_true rfl⟩)
 (.split ⟨24, of_decide_eq_true rfl⟩
-(.reject ⟨475, of_decide_eq_true rfl⟩)
+(.reject ⟨478, of_decide_eq_true rfl⟩)
 (.split ⟨109, of_decide_eq_true rfl⟩
-(.reject ⟨113, of_decide_eq_true rfl⟩)
+(.reject ⟨116, of_decide_eq_true rfl⟩)
 (.split ⟨89, of_decide_eq_true rfl⟩
-(.reject ⟨573, of_decide_eq_true rfl⟩)
+(.reject ⟨576, of_decide_eq_true rfl⟩)
 (.split ⟨135, of_decide_eq_true rfl⟩
-(.reject ⟨594, of_decide_eq_true rfl⟩)
+(.reject ⟨597, of_decide_eq_true rfl⟩)
 (.split ⟨108, of_decide_eq_true rfl⟩
 (.split ⟨44, of_decide_eq_true rfl⟩
-(.reject ⟨634, of_decide_eq_true rfl⟩)
+(.reject ⟨638, of_decide_eq_true rfl⟩)
 (.split ⟨53, of_decide_eq_true rfl⟩
-(.reject ⟨240, of_decide_eq_true rfl⟩)
+(.reject ⟨243, of_decide_eq_true rfl⟩)
 (.split ⟨34, of_decide_eq_true rfl⟩
-(.reject ⟨312, of_decide_eq_true rfl⟩)
+(.reject ⟨315, of_decide_eq_true rfl⟩)
 (.split ⟨143, of_decide_eq_true rfl⟩
-(.reject ⟨173, of_decide_eq_true rfl⟩)
+(.reject ⟨176, of_decide_eq_true rfl⟩)
 (.split ⟨102, of_decide_eq_true rfl⟩
-(.reject ⟨737, of_decide_eq_true rfl⟩)
+(.reject ⟨741, of_decide_eq_true rfl⟩)
 (.split ⟨48, of_decide_eq_true rfl⟩
-(.reject ⟨775, of_decide_eq_true rfl⟩)
+(.reject ⟨779, of_decide_eq_true rfl⟩)
 (.split ⟨84, of_decide_eq_true rfl⟩
-(.reject ⟨776, of_decide_eq_true rfl⟩)
+(.reject ⟨780, of_decide_eq_true rfl⟩)
 (.split ⟨137, of_decide_eq_true rfl⟩
-(.reject ⟨777, of_decide_eq_true rfl⟩)
+(.reject ⟨781, of_decide_eq_true rfl⟩)
 (.split ⟨4, of_decide_eq_true rfl⟩
+(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨87, of_decide_eq_true rfl⟩
 (.split ⟨42, of_decide_eq_true rfl⟩
 (.split ⟨45, of_decide_eq_true rfl⟩
-(.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨33, of_decide_eq_true rfl⟩
 (.split ⟨77, of_decide_eq_true rfl⟩
 (.split ⟨12, of_decide_eq_true rfl⟩
@@ -4670,34 +4616,34 @@ noncomputable def cert90 : Certificate 150 1768 1005 := (.split ⟨78, of_decide
 (.split ⟨85, of_decide_eq_true rfl⟩
 (.split ⟨88, of_decide_eq_true rfl⟩
 (.split ⟨97, of_decide_eq_true rfl⟩
-(.split ⟨117, of_decide_eq_true rfl⟩
-(.split ⟨50, of_decide_eq_true rfl⟩
-(.split ⟨51, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨503, of_decide_eq_true rfl⟩)
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨51, of_decide_eq_true rfl⟩
+(.split ⟨50, of_decide_eq_true rfl⟩
+(.split ⟨117, of_decide_eq_true rfl⟩
 (.split ⟨123, of_decide_eq_true rfl⟩
 (.split ⟨13, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨1757, of_decide_eq_true rfl⟩)
-(.reject ⟨708, of_decide_eq_true rfl⟩))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
-(.reject ⟨706, of_decide_eq_true rfl⟩))
-(.reject ⟨664, of_decide_eq_true rfl⟩)))
-(.reject ⟨120, of_decide_eq_true rfl⟩))
-(.reject ⟨307, of_decide_eq_true rfl⟩))
-(.reject ⟨624, of_decide_eq_true rfl⟩))
-(.reject ⟨518, of_decide_eq_true rfl⟩))
-(.reject ⟨358, of_decide_eq_true rfl⟩))
-(.reject ⟨446, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
+(.reject ⟨710, of_decide_eq_true rfl⟩))
+(.reject ⟨668, of_decide_eq_true rfl⟩))
+(.reject ⟨628, of_decide_eq_true rfl⟩))
+(.reject ⟨308, of_decide_eq_true rfl⟩))
+(.reject ⟨313, of_decide_eq_true rfl⟩)))
+(.reject ⟨521, of_decide_eq_true rfl⟩))
+(.reject ⟨361, of_decide_eq_true rfl⟩))
+(.reject ⟨449, of_decide_eq_true rfl⟩))
 (.reject ⟨8, of_decide_eq_true rfl⟩))
-(.reject ⟨53, of_decide_eq_true rfl⟩))
-(.reject ⟨379, of_decide_eq_true rfl⟩))
-(.reject ⟨186, of_decide_eq_true rfl⟩))
-(.reject ⟨29, of_decide_eq_true rfl⟩))
-(.reject ⟨256, of_decide_eq_true rfl⟩))
-(.reject ⟨229, of_decide_eq_true rfl⟩))
-(.reject ⟨457, of_decide_eq_true rfl⟩))
+(.reject ⟨56, of_decide_eq_true rfl⟩))
+(.reject ⟨382, of_decide_eq_true rfl⟩))
+(.reject ⟨189, of_decide_eq_true rfl⟩))
+(.reject ⟨259, of_decide_eq_true rfl⟩))
+(.reject ⟨232, of_decide_eq_true rfl⟩))
+(.reject ⟨460, of_decide_eq_true rfl⟩))
+(.reject ⟨32, of_decide_eq_true rfl⟩))
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.reject ⟨9, of_decide_eq_true rfl⟩)
 (.split ⟨88, of_decide_eq_true rfl⟩
@@ -4708,348 +4654,348 @@ noncomputable def cert90 : Certificate 150 1768 1005 := (.split ⟨78, of_decide
 (.reject ⟨15, of_decide_eq_true rfl⟩)
 (.split ⟨5, of_decide_eq_true rfl⟩
 (.split ⟨13, of_decide_eq_true rfl⟩
-(.reject ⟨34, of_decide_eq_true rfl⟩)
+(.reject ⟨37, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.reject ⟨55, of_decide_eq_true rfl⟩)
+(.reject ⟨58, of_decide_eq_true rfl⟩)
 (.accept ⟨1766, of_decide_eq_true rfl⟩)))
 (.reject ⟨19, of_decide_eq_true rfl⟩)))))))))))))))
-(.reject ⟨596, of_decide_eq_true rfl⟩)))))))))))))
-(.reject ⟨500, of_decide_eq_true rfl⟩)))))))))))
-(.reject ⟨670, of_decide_eq_true rfl⟩)))))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨357, of_decide_eq_true rfl⟩)))))))))
-(.reject ⟨346, of_decide_eq_true rfl⟩)))
-(.reject ⟨270, of_decide_eq_true rfl⟩))))
-(.reject ⟨39, of_decide_eq_true rfl⟩))
+(.reject ⟨599, of_decide_eq_true rfl⟩)))))))))))))
+(.reject ⟨503, of_decide_eq_true rfl⟩)))))))))))
+(.reject ⟨674, of_decide_eq_true rfl⟩)))))
+(.reject ⟨555, of_decide_eq_true rfl⟩))
+(.reject ⟨360, of_decide_eq_true rfl⟩)))))))))
+(.reject ⟨349, of_decide_eq_true rfl⟩)))
+(.reject ⟨273, of_decide_eq_true rfl⟩))))
+(.reject ⟨42, of_decide_eq_true rfl⟩))
 (.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨149, of_decide_eq_true rfl⟩)))))
-(.reject ⟨723, of_decide_eq_true rfl⟩))
-(.reject ⟨653, of_decide_eq_true rfl⟩))
-(.reject ⟨626, of_decide_eq_true rfl⟩))
-(.reject ⟨512, of_decide_eq_true rfl⟩)))
-(.reject ⟨66, of_decide_eq_true rfl⟩)))
-(.reject ⟨427, of_decide_eq_true rfl⟩))))
-(.reject ⟨156, of_decide_eq_true rfl⟩))
-(.reject ⟨359, of_decide_eq_true rfl⟩))))))))))
-(.reject ⟨150, of_decide_eq_true rfl⟩))))
-(.reject ⟨62, of_decide_eq_true rfl⟩)))
-(.reject ⟨167, of_decide_eq_true rfl⟩)))))))))
-(.reject ⟨396, of_decide_eq_true rfl⟩))
+(.reject ⟨152, of_decide_eq_true rfl⟩)))))
+(.reject ⟨727, of_decide_eq_true rfl⟩))
+(.reject ⟨657, of_decide_eq_true rfl⟩))
+(.reject ⟨630, of_decide_eq_true rfl⟩))
+(.reject ⟨515, of_decide_eq_true rfl⟩)))
+(.reject ⟨69, of_decide_eq_true rfl⟩)))
+(.reject ⟨430, of_decide_eq_true rfl⟩))))
+(.reject ⟨159, of_decide_eq_true rfl⟩))
+(.reject ⟨362, of_decide_eq_true rfl⟩))))))))))
+(.reject ⟨153, of_decide_eq_true rfl⟩))))
+(.reject ⟨65, of_decide_eq_true rfl⟩)))
+(.reject ⟨170, of_decide_eq_true rfl⟩)))))))))
+(.reject ⟨399, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked90 : Certificate.checkMask projection candidates clauses 1070440873764983866075468401115406188205309952 697068428637547394774065373403963440758784 cert90 = true := by
   decide +kernel
 /-- The coverage subtree at node 88; `checked88` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert88 : Certificate 150 1768 1005 := .split ⟨131, of_decide_eq_true rfl⟩ cert89 cert90
+noncomputable def cert88 : Certificate 150 1768 1009 := .split ⟨131, of_decide_eq_true rfl⟩ cert89 cert90
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked88 : Certificate.checkMask projection candidates clauses 1070438151506048498567760694118546734059618304 697068428637547394774065373403963440758784 cert88 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070438151506048498567760694118546734059618304 697068428637547394774065373403963440758784 1070440873764983866075468401115406188205309952 699790687572914902481772370263417586450432 ⟨131, of_decide_eq_true rfl⟩ cert89 cert90 (by decide +kernel) checked89 checked90
 /-- The coverage subtree at node 91; `checked91` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert91 : Certificate 150 1768 1005 := (.reject ⟨365, of_decide_eq_true rfl⟩)
+noncomputable def cert91 : Certificate 150 1768 1009 := (.reject ⟨368, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked91 : Certificate.checkMask projection candidates clauses 1070438151506048498567765416485029603704832000 697068428637547394769343006921093795545088 cert91 = true := by
   decide +kernel
 /-- The coverage subtree at node 87; `checked87` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert87 : Certificate 150 1768 1005 := .split ⟨72, of_decide_eq_true rfl⟩ cert88 cert91
+noncomputable def cert87 : Certificate 150 1768 1009 := .split ⟨72, of_decide_eq_true rfl⟩ cert88 cert91
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked87 : Certificate.checkMask projection candidates clauses 1070438151506048498567760694118546734059618304 697068428637547394769343006921093795545088 cert87 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070438151506048498567760694118546734059618304 697068428637547394769343006921093795545088 1070438151506048498567765416485029603704832000 697068428637547394774065373403963440758784 ⟨72, of_decide_eq_true rfl⟩ cert88 cert91 (by decide +kernel) checked88 checked91
 /-- The coverage subtree at node 92; `checked92` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert92 : Certificate 150 1768 1005 := (.reject ⟨751, of_decide_eq_true rfl⟩)
+noncomputable def cert92 : Certificate 150 1768 1009 := (.reject ⟨755, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked92 : Certificate.checkMask projection candidates clauses 1071135049793502580540933685314566995356680192 170141183465421596351810900832498483200 cert92 = true := by
   decide +kernel
 /-- The coverage subtree at node 86; `checked86` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert86 : Certificate 150 1768 1005 := .split ⟨139, of_decide_eq_true rfl⟩ cert87 cert92
+noncomputable def cert86 : Certificate 150 1768 1009 := .split ⟨139, of_decide_eq_true rfl⟩ cert87 cert92
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked86 : Certificate.checkMask projection candidates clauses 1070438151506048498567760694118546734059618304 170141183465421596351810900832498483200 cert86 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070438151506048498567760694118546734059618304 170141183465421596351810900832498483200 1071135049793502580540933685314566995356680192 697068428637547394769343006921093795545088 ⟨139, of_decide_eq_true rfl⟩ cert87 cert92 (by decide +kernel) checked87 checked92
 /-- The coverage subtree at node 84; `checked84` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert84 : Certificate 150 1768 1005 := .split ⟨67, of_decide_eq_true rfl⟩ cert85 cert86
+noncomputable def cert84 : Certificate 150 1768 1009 := .split ⟨67, of_decide_eq_true rfl⟩ cert85 cert86
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked84 : Certificate.checkMask projection candidates clauses 1070438151506048498567760546544594144383205376 170141183465421596351810900832498483200 cert84 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070438151506048498567760546544594144383205376 170141183465421596351810900832498483200 1070438151506048498567760694118546734059618304 170141183465421596499384853422174896128 ⟨67, of_decide_eq_true rfl⟩ cert85 cert86 (by decide +kernel) checked85 checked86
 /-- The coverage subtree at node 82; `checked82` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert82 : Certificate 150 1768 1005 := .split ⟨128, of_decide_eq_true rfl⟩ cert83 cert84
+noncomputable def cert82 : Certificate 150 1768 1009 := .split ⟨128, of_decide_eq_true rfl⟩ cert83 cert84
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked82 : Certificate.checkMask projection candidates clauses 1070437811223681577629297083169986712614993920 170141183465421596351810900832498483200 cert82 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070437811223681577629297083169986712614993920 170141183465421596351810900832498483200 1070438151506048498567760546544594144383205376 510423550386360059815185508264266694656 ⟨128, of_decide_eq_true rfl⟩ cert83 cert84 (by decide +kernel) checked83 checked84
 /-- The coverage subtree at node 80; `checked80` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert80 : Certificate 150 1768 1005 := .split ⟨103, of_decide_eq_true rfl⟩ cert81 cert82
+noncomputable def cert80 : Certificate 150 1768 1009 := .split ⟨103, of_decide_eq_true rfl⟩ cert81 cert82
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked80 : Certificate.checkMask projection candidates clauses 1070437811223671436424495257334774738989350912 170141183465421596351810900832498483200 cert80 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070437811223671436424495257334774738989350912 170141183465421596351810900832498483200 1070437811223681577629297083169986712614993920 170141193606626398177646112806124126208 ⟨103, of_decide_eq_true rfl⟩ cert81 cert82 (by decide +kernel) checked81 checked82
 /-- The coverage subtree at node 78; `checked78` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert78 : Certificate 150 1768 1005 := .split ⟨43, of_decide_eq_true rfl⟩ cert79 cert80
+noncomputable def cert78 : Certificate 150 1768 1009 := .split ⟨43, of_decide_eq_true rfl⟩ cert79 cert80
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked78 : Certificate.checkMask projection candidates clauses 1070437811223671436424495257334765942896328704 170141183465421596351810900832498483200 cert78 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070437811223671436424495257334765942896328704 170141183465421596351810900832498483200 1070437811223671436424495257334774738989350912 170141183465421596351810909628591505408 ⟨43, of_decide_eq_true rfl⟩ cert79 cert80 (by decide +kernel) checked79 checked80
 /-- The coverage subtree at node 16; `checked16` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert16 : Certificate 150 1768 1005 := .split ⟨130, of_decide_eq_true rfl⟩ cert17 cert78
+noncomputable def cert16 : Certificate 150 1768 1009 := .split ⟨130, of_decide_eq_true rfl⟩ cert17 cert78
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked16 : Certificate.checkMask projection candidates clauses 1070436450094203752670641403836336215823482880 170141183465421596351810900832498483200 cert16 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1070436450094203752670641403836336215823482880 170141183465421596351810900832498483200 1070437811223671436424495257334765942896328704 1531270651149175450205309330559571329024 ⟨130, of_decide_eq_true rfl⟩ cert17 cert78 (by decide +kernel) checked17 checked78
 /-- The coverage subtree at node 14; `checked14` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert14 : Certificate 150 1768 1005 := .split ⟨149, of_decide_eq_true rfl⟩ cert15 cert16
+noncomputable def cert14 : Certificate 150 1768 1009 := .split ⟨149, of_decide_eq_true rfl⟩ cert15 cert16
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked14 : Certificate.checkMask projection candidates clauses 356812603741223812141498419111588647632109568 170141183465421596351810900832498483200 cert14 = true := by
   exact Certificate.checkMask_split projection candidates clauses 356812603741223812141498419111588647632109568 170141183465421596351810900832498483200 1070436450094203752670641403836336215823482880 713624016494163405950739336535648400689856512 ⟨149, of_decide_eq_true rfl⟩ cert15 cert16 (by decide +kernel) checked15 checked16
 /-- The coverage subtree at node 12; `checked12` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert12 : Certificate 150 1768 1005 := .split ⟨148, of_decide_eq_true rfl⟩ cert13 cert14
+noncomputable def cert12 : Certificate 150 1768 1009 := .split ⟨148, of_decide_eq_true rfl⟩ cert13 cert14
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked12 : Certificate.checkMask projection candidates clauses 680564733841876926926749214863536422912 170141183465421596351810900832498483200 cert12 = true := by
   exact Certificate.checkMask_split projection candidates clauses 680564733841876926926749214863536422912 170141183465421596351810900832498483200 356812603741223812141498419111588647632109568 356812093317673435686167844173274616594169856 ⟨148, of_decide_eq_true rfl⟩ cert13 cert14 (by decide +kernel) checked13 checked14
 /-- The coverage subtree at node 93; `checked93` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert93 : Certificate 150 1768 1005 := (.reject ⟨691, of_decide_eq_true rfl⟩)
+noncomputable def cert93 : Certificate 150 1768 1009 := (.reject ⟨695, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked93 : Certificate.checkMask projection candidates clauses 850705917302346158658436518579420528640 4952364620123597116614377472 cert93 = true := by
   decide +kernel
 /-- The coverage subtree at node 11; `checked11` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert11 : Certificate 150 1768 1005 := .split ⟨127, of_decide_eq_true rfl⟩ cert12 cert93
+noncomputable def cert11 : Certificate 150 1768 1009 := .split ⟨127, of_decide_eq_true rfl⟩ cert12 cert93
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked11 : Certificate.checkMask projection candidates clauses 680564733841876926926749214863536422912 4952364620123597116614377472 cert11 = true := by
   exact Certificate.checkMask_split projection candidates clauses 680564733841876926926749214863536422912 4952364620123597116614377472 850705917302346158658436518579420528640 170141183465421596351810900832498483200 ⟨127, of_decide_eq_true rfl⟩ cert12 cert93 (by decide +kernel) checked12 checked93
 /-- The coverage subtree at node 94; `checked94` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert94 : Certificate 150 1768 1005 := (.reject ⟨483, of_decide_eq_true rfl⟩)
+noncomputable def cert94 : Certificate 150 1768 1009 := (.reject ⟨486, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked94 : Certificate.checkMask projection candidates clauses 680564733846828687083890735963132919808 604462982076017017880576 cert94 = true := by
   decide +kernel
 /-- The coverage subtree at node 10; `checked10` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert10 : Certificate 150 1768 1005 := .split ⟨92, of_decide_eq_true rfl⟩ cert11 cert94
+noncomputable def cert10 : Certificate 150 1768 1009 := .split ⟨92, of_decide_eq_true rfl⟩ cert11 cert94
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked10 : Certificate.checkMask projection candidates clauses 680564733841876926926749214863536422912 604462982076017017880576 cert10 = true := by
   exact Certificate.checkMask_split projection candidates clauses 680564733841876926926749214863536422912 604462982076017017880576 680564733846828687083890735963132919808 4952364620123597116614377472 ⟨92, of_decide_eq_true rfl⟩ cert11 cert94 (by decide +kernel) checked11 checked94
 /-- The coverage subtree at node 95; `checked95` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert95 : Certificate 150 1768 1005 := (.reject ⟨399, of_decide_eq_true rfl⟩)
+noncomputable def cert95 : Certificate 150 1768 1009 := (.reject ⟨402, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked95 : Certificate.checkMask projection candidates clauses 680564733841877531389659022178123776000 72268702430527488 cert95 = true := by
   decide +kernel
 /-- The coverage subtree at node 9; `checked9` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert9 : Certificate 150 1768 1005 := .split ⟨79, of_decide_eq_true rfl⟩ cert10 cert95
+noncomputable def cert9 : Certificate 150 1768 1009 := .split ⟨79, of_decide_eq_true rfl⟩ cert10 cert95
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked9 : Certificate.checkMask projection candidates clauses 680564733841876926926749214863536422912 72268702430527488 cert9 = true := by
   exact Certificate.checkMask_split projection candidates clauses 680564733841876926926749214863536422912 72268702430527488 680564733841877531389659022178123776000 604462982076017017880576 ⟨79, of_decide_eq_true rfl⟩ cert10 cert95 (by decide +kernel) checked10 checked95
 /-- The coverage subtree at node 96; `checked96` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert96 : Certificate 150 1768 1005 := (.reject ⟨322, of_decide_eq_true rfl⟩)
+noncomputable def cert96 : Certificate 150 1768 1009 := (.reject ⟨325, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked96 : Certificate.checkMask projection candidates clauses 680564733841876926926821272457574350848 211108392599552 cert96 = true := by
   decide +kernel
 /-- The coverage subtree at node 8; `checked8` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert8 : Certificate 150 1768 1005 := .split ⟨56, of_decide_eq_true rfl⟩ cert9 cert96
+noncomputable def cert8 : Certificate 150 1768 1009 := .split ⟨56, of_decide_eq_true rfl⟩ cert9 cert96
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked8 : Certificate.checkMask projection candidates clauses 680564733841876926926749214863536422912 211108392599552 cert8 = true := by
   exact Certificate.checkMask_split projection candidates clauses 680564733841876926926749214863536422912 211108392599552 680564733841876926926821272457574350848 72268702430527488 ⟨56, of_decide_eq_true rfl⟩ cert9 cert96 (by decide +kernel) checked9 checked96
 /-- The coverage subtree at node 97; `checked97` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert97 : Certificate 150 1768 1005 := (.reject ⟨288, of_decide_eq_true rfl⟩)
+noncomputable def cert97 : Certificate 150 1768 1009 := (.reject ⟨291, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked97 : Certificate.checkMask projection candidates clauses 680564733841876926926749355601024778240 70370904244224 cert97 = true := by
   decide +kernel
 /-- The coverage subtree at node 7; `checked7` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert7 : Certificate 150 1768 1005 := .split ⟨47, of_decide_eq_true rfl⟩ cert8 cert97
+noncomputable def cert7 : Certificate 150 1768 1009 := .split ⟨47, of_decide_eq_true rfl⟩ cert8 cert97
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked7 : Certificate.checkMask projection candidates clauses 680564733841876926926749214863536422912 70370904244224 cert7 = true := by
   exact Certificate.checkMask_split projection candidates clauses 680564733841876926926749214863536422912 70370904244224 680564733841876926926749355601024778240 211108392599552 ⟨47, of_decide_eq_true rfl⟩ cert8 cert97 (by decide +kernel) checked8 checked97
 /-- The coverage subtree at node 98; `checked98` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert98 : Certificate 150 1768 1005 := (.reject ⟨280, of_decide_eq_true rfl⟩)
+noncomputable def cert98 : Certificate 150 1768 1009 := (.reject ⟨283, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked98 : Certificate.checkMask projection candidates clauses 680564733841876926926749285232280600576 2160066560 cert98 = true := by
   decide +kernel
 /-- The coverage subtree at node 6; `checked6` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert6 : Certificate 150 1768 1005 := .split ⟨46, of_decide_eq_true rfl⟩ cert7 cert98
+noncomputable def cert6 : Certificate 150 1768 1009 := .split ⟨46, of_decide_eq_true rfl⟩ cert7 cert98
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked6 : Certificate.checkMask projection candidates clauses 680564733841876926926749214863536422912 2160066560 cert6 = true := by
   exact Certificate.checkMask_split projection candidates clauses 680564733841876926926749214863536422912 2160066560 680564733841876926926749285232280600576 70370904244224 ⟨46, of_decide_eq_true rfl⟩ cert7 cert98 (by decide +kernel) checked7 checked98
 /-- The coverage subtree at node 99; `checked99` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert99 : Certificate 150 1768 1005 := (.reject ⟨160, of_decide_eq_true rfl⟩)
+noncomputable def cert99 : Certificate 150 1768 1009 := (.reject ⟨163, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked99 : Certificate.checkMask projection candidates clauses 680564733841876926926749214865683906560 12582912 cert99 = true := by
   decide +kernel
 /-- The coverage subtree at node 5; `checked5` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert5 : Certificate 150 1768 1005 := .split ⟨31, of_decide_eq_true rfl⟩ cert6 cert99
+noncomputable def cert5 : Certificate 150 1768 1009 := .split ⟨31, of_decide_eq_true rfl⟩ cert6 cert99
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked5 : Certificate.checkMask projection candidates clauses 680564733841876926926749214863536422912 12582912 cert5 = true := by
   exact Certificate.checkMask_split projection candidates clauses 680564733841876926926749214863536422912 12582912 680564733841876926926749214865683906560 2160066560 ⟨31, of_decide_eq_true rfl⟩ cert6 cert99 (by decide +kernel) checked6 checked99
 /-- The coverage subtree at node 100; `checked100` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert100 : Certificate 150 1768 1005 := (.reject ⟨111, of_decide_eq_true rfl⟩)
+noncomputable def cert100 : Certificate 150 1768 1009 := (.reject ⟨114, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked100 : Certificate.checkMask projection candidates clauses 680564733841876926926749214863544811520 4194304 cert100 = true := by
   decide +kernel
 /-- The coverage subtree at node 4; `checked4` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert4 : Certificate 150 1768 1005 := .split ⟨23, of_decide_eq_true rfl⟩ cert5 cert100
+noncomputable def cert4 : Certificate 150 1768 1009 := .split ⟨23, of_decide_eq_true rfl⟩ cert5 cert100
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked4 : Certificate.checkMask projection candidates clauses 680564733841876926926749214863536422912 4194304 cert4 = true := by
   exact Certificate.checkMask_split projection candidates clauses 680564733841876926926749214863536422912 4194304 680564733841876926926749214863544811520 12582912 ⟨23, of_decide_eq_true rfl⟩ cert5 cert100 (by decide +kernel) checked5 checked100
 /-- The coverage subtree at node 102; `checked102` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert102 : Certificate 150 1768 1005 := (.reject ⟨74, of_decide_eq_true rfl⟩)
+noncomputable def cert102 : Certificate 150 1768 1009 := (.reject ⟨77, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked102 : Certificate.checkMask projection candidates clauses 680564733841876926926749214863540617216 549755813888 cert102 = true := by
   decide +kernel
 /-- The coverage subtree at node 104; `checked104` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert104 : Certificate 150 1768 1005 := (.reject ⟨75, of_decide_eq_true rfl⟩)
+noncomputable def cert104 : Certificate 150 1768 1009 := (.reject ⟨78, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked104 : Certificate.checkMask projection candidates clauses 680564733841876926926749215413296431104 618970019642690137449562112 cert104 = true := by
   decide +kernel
 /-- The coverage subtree at node 106; `checked106` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert106 : Certificate 150 1768 1005 := (.reject ⟨76, of_decide_eq_true rfl⟩)
+noncomputable def cert106 : Certificate 150 1768 1009 := (.reject ⟨79, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked106 : Certificate.checkMask projection candidates clauses 680564733842495896946391905550745993216 316912650057057350374175801344 cert106 = true := by
   decide +kernel
 /-- The coverage subtree at node 108; `checked108` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert108 : Certificate 150 1768 1005 := (.reject ⟨77, of_decide_eq_true rfl⟩)
+noncomputable def cert108 : Certificate 150 1768 1009 := (.reject ⟨80, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked108 : Certificate.checkMask projection candidates clauses 680564734159408547003449255924921794560 332306998946228968225951765070086144 cert108 = true := by
   decide +kernel
 /-- The coverage subtree at node 110; `checked110` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert110 : Certificate 150 1768 1005 := (.reject ⟨78, of_decide_eq_true rfl⟩)
+noncomputable def cert110 : Certificate 150 1768 1009 := (.reject ⟨81, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked110 : Certificate.checkMask projection candidates clauses 680897041158354775971675207689991880704 22300745198530623141535718272648361505980416 cert110 = true := by
   decide +kernel
 /-- The coverage subtree at node 112; `checked112` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert112 : Certificate 150 1768 1005 := (.reject ⟨196, of_decide_eq_true rfl⟩)
+noncomputable def cert112 : Certificate 150 1768 1009 := (.reject ⟨199, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked112 : Certificate.checkMask projection candidates clauses 22301426095571781496311689947856051497861120 2199023255552 cert112 = true := by
   decide +kernel
 /-- The coverage subtree at node 114; `checked114` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert114 : Certificate 150 1768 1005 := (.reject ⟨197, of_decide_eq_true rfl⟩)
+noncomputable def cert114 : Certificate 150 1768 1009 := (.reject ⟨200, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked114 : Certificate.checkMask projection candidates clauses 22301426095571781496311689947858250521116672 4835703278458516698824704 cert114 = true := by
   decide +kernel
 /-- The coverage subtree at node 116; `checked116` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert116 : Certificate 150 1768 1005 := (.reject ⟨198, of_decide_eq_true rfl⟩)
+noncomputable def cert116 : Certificate 150 1768 1009 := (.reject ⟨201, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked116 : Certificate.checkMask projection candidates clauses 22301426095571781501147393226316767219941376 2535301200456458802993406410752 cert116 = true := by
   decide +kernel
 /-- The coverage subtree at node 118; `checked118` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert118 : Certificate 150 1768 1005 := (.reject ⟨203, of_decide_eq_true rfl⟩)
+noncomputable def cert118 : Certificate 150 1768 1009 := (.reject ⟨206, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked118 : Certificate.checkMask projection candidates clauses 22301426095574316802347849685119760626352128 1099511627776 cert118 = true := by
   decide +kernel
 /-- The coverage subtree at node 120; `checked120` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert120 : Certificate 150 1768 1005 := (.reject ⟨426, of_decide_eq_true rfl⟩)
+noncomputable def cert120 : Certificate 150 1768 1009 := (.reject ⟨429, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked120 : Certificate.checkMask projection candidates clauses 22301426095574316802347849685120860137979904 34359738368 cert120 = true := by
   decide +kernel
 /-- The coverage subtree at node 123; `checked123` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert123 : Certificate 150 1768 1005 := (.reject ⟨531, of_decide_eq_true rfl⟩)
+noncomputable def cert123 : Certificate 150 1768 1009 := (.reject ⟨534, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked123 : Certificate.checkMask projection candidates clauses 22301426095574316802347849685120894497718272 1237940039285380274899386368 cert123 = true := by
   decide +kernel
 /-- The coverage subtree at node 125; `checked125` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert125 : Certificate 150 1768 1005 := (.reject ⟨633, of_decide_eq_true rfl⟩)
+noncomputable def cert125 : Certificate 150 1768 1009 := (.reject ⟨637, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked125 : Certificate.checkMask projection candidates clauses 22301426095574318040287888970501169396842496 9671406556917033397911552 cert125 = true := by
   decide +kernel
 /-- The coverage subtree at node 127; `checked127` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert127 : Certificate 150 1768 1005 := (.reject ⟨645, of_decide_eq_true rfl⟩)
+noncomputable def cert127 : Certificate 150 1768 1009 := (.reject ⟨649, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked127 : Certificate.checkMask projection candidates clauses 22301426095574318049959295527418202794491904 664613997892457936451903530140434432 cert127 = true := by
   decide +kernel
 /-- The coverage subtree at node 152; `checked152` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert152 : Certificate 150 1768 1005 := (.reject ⟨913, of_decide_eq_true rfl⟩)
+noncomputable def cert152 : Certificate 150 1768 1009 := (.reject ⟨917, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked152 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 540970273107185081300578783611281729648853000 cert152 = true := by
   decide +kernel
 /-- The coverage subtree at node 154; `checked154` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert154 : Certificate 150 1768 1005 := (.reject ⟨89, of_decide_eq_true rfl⟩)
+noncomputable def cert154 : Certificate 150 1768 1009 := (.reject ⟨92, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked154 : Certificate.checkMask projection candidates clauses 379113349936678286206988724341695517030350848 184158349930695111036007438822860535229579272 cert154 = true := by
   decide +kernel
 /-- The coverage subtree at node 156; `checked156` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert156 : Certificate 150 1768 1005 := (.reject ⟨961, of_decide_eq_true rfl⟩)
+noncomputable def cert156 : Certificate 150 1768 1009 := (.reject ⟨965, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked156 : Certificate.checkMask projection candidates clauses 379113349936678286206988871915648106706763776 897782196283675051565150275973655513744539656 cert156 = true := by
   decide +kernel
 /-- The coverage subtree at node 176; `checked176` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide_eq_true rfl⟩
+noncomputable def cert176 : Certificate 150 1768 1009 := (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
@@ -5093,15 +5039,15 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.accept ⟨744, of_decide_eq_true rfl⟩)
 (.accept ⟨754, of_decide_eq_true rfl⟩)))))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
@@ -5136,7 +5082,7 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨746, of_decide_eq_true rfl⟩)
 (.accept ⟨756, of_decide_eq_true rfl⟩))))))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
@@ -5155,15 +5101,15 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.accept ⟨1322, of_decide_eq_true rfl⟩)
 (.accept ⟨1332, of_decide_eq_true rfl⟩))))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
@@ -5182,11 +5128,11 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1324, of_decide_eq_true rfl⟩)
 (.accept ⟨1334, of_decide_eq_true rfl⟩)))))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
@@ -5221,15 +5167,15 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.accept ⟨784, of_decide_eq_true rfl⟩)
 (.accept ⟨794, of_decide_eq_true rfl⟩)))))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
@@ -5264,7 +5210,7 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨786, of_decide_eq_true rfl⟩)
 (.accept ⟨796, of_decide_eq_true rfl⟩))))))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
@@ -5283,15 +5229,15 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.accept ⟨1362, of_decide_eq_true rfl⟩)
 (.accept ⟨1372, of_decide_eq_true rfl⟩))))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
@@ -5310,16 +5256,16 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1364, of_decide_eq_true rfl⟩)
 (.accept ⟨1374, of_decide_eq_true rfl⟩)))))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.reject ⟨481, of_decide_eq_true rfl⟩)
+(.reject ⟨484, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨482, of_decide_eq_true rfl⟩)
+(.reject ⟨485, of_decide_eq_true rfl⟩)
 (.split ⟨86, of_decide_eq_true rfl⟩
-(.reject ⟨86, of_decide_eq_true rfl⟩)
+(.reject ⟨89, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
@@ -5330,15 +5276,15 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.accept ⟨636, of_decide_eq_true rfl⟩)
 (.accept ⟨804, of_decide_eq_true rfl⟩)))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
@@ -5349,27 +5295,27 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨638, of_decide_eq_true rfl⟩)
 (.accept ⟨806, of_decide_eq_true rfl⟩))))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.accept ⟨1174, of_decide_eq_true rfl⟩)
 (.accept ⟨1382, of_decide_eq_true rfl⟩))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.accept ⟨1176, of_decide_eq_true rfl⟩)
-(.reject ⟨488, of_decide_eq_true rfl⟩))))))
-(.reject ⟨708, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨491, of_decide_eq_true rfl⟩))))))
+(.reject ⟨712, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨86, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
@@ -5407,15 +5353,15 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.accept ⟨745, of_decide_eq_true rfl⟩)
 (.accept ⟨755, of_decide_eq_true rfl⟩)))))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
@@ -5450,7 +5396,7 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨747, of_decide_eq_true rfl⟩)
 (.accept ⟨757, of_decide_eq_true rfl⟩))))))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
@@ -5469,15 +5415,15 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.accept ⟨1323, of_decide_eq_true rfl⟩)
 (.accept ⟨1333, of_decide_eq_true rfl⟩))))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
@@ -5496,11 +5442,11 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1325, of_decide_eq_true rfl⟩)
 (.accept ⟨1335, of_decide_eq_true rfl⟩)))))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
@@ -5535,15 +5481,15 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.accept ⟨785, of_decide_eq_true rfl⟩)
 (.accept ⟨795, of_decide_eq_true rfl⟩)))))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
@@ -5578,7 +5524,7 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨787, of_decide_eq_true rfl⟩)
 (.accept ⟨797, of_decide_eq_true rfl⟩))))))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
@@ -5597,15 +5543,15 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.accept ⟨1363, of_decide_eq_true rfl⟩)
 (.accept ⟨1373, of_decide_eq_true rfl⟩))))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
@@ -5624,16 +5570,16 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1365, of_decide_eq_true rfl⟩)
 (.accept ⟨1375, of_decide_eq_true rfl⟩)))))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.reject ⟨481, of_decide_eq_true rfl⟩)
+(.reject ⟨484, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨482, of_decide_eq_true rfl⟩)
+(.reject ⟨485, of_decide_eq_true rfl⟩)
 (.split ⟨86, of_decide_eq_true rfl⟩
-(.reject ⟨86, of_decide_eq_true rfl⟩)
+(.reject ⟨89, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
@@ -5644,15 +5590,15 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.accept ⟨637, of_decide_eq_true rfl⟩)
 (.accept ⟨805, of_decide_eq_true rfl⟩)))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
@@ -5663,25 +5609,25 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨639, of_decide_eq_true rfl⟩)
 (.accept ⟨807, of_decide_eq_true rfl⟩))))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.accept ⟨1175, of_decide_eq_true rfl⟩)
 (.accept ⟨1383, of_decide_eq_true rfl⟩))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.accept ⟨1177, of_decide_eq_true rfl⟩)
-(.reject ⟨488, of_decide_eq_true rfl⟩))))))
-(.reject ⟨708, of_decide_eq_true rfl⟩))))))))))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨491, of_decide_eq_true rfl⟩))))))
+(.reject ⟨712, of_decide_eq_true rfl⟩))))))))))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨43, of_decide_eq_true rfl⟩
-(.reject ⟨769, of_decide_eq_true rfl⟩)
+(.reject ⟨773, of_decide_eq_true rfl⟩)
 (.split ⟨86, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨92, of_decide_eq_true rfl⟩
@@ -5715,19 +5661,19 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1424, of_decide_eq_true rfl⟩)
 (.accept ⟨1434, of_decide_eq_true rfl⟩)))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨344, of_decide_eq_true rfl⟩)
+(.reject ⟨347, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
@@ -5743,13 +5689,13 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1426, of_decide_eq_true rfl⟩)
 (.accept ⟨1436, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩))))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))))))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
@@ -5775,19 +5721,19 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1425, of_decide_eq_true rfl⟩)
 (.accept ⟨1435, of_decide_eq_true rfl⟩)))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨344, of_decide_eq_true rfl⟩)
+(.reject ⟨347, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
@@ -5803,19 +5749,19 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1427, of_decide_eq_true rfl⟩)
 (.accept ⟨1437, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩))))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))))))))
-(.reject ⟨766, of_decide_eq_true rfl⟩))
-(.reject ⟨482, of_decide_eq_true rfl⟩))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))))))))
+(.reject ⟨770, of_decide_eq_true rfl⟩))
+(.reject ⟨485, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨767, of_decide_eq_true rfl⟩)
+(.reject ⟨771, of_decide_eq_true rfl⟩)
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
@@ -5835,15 +5781,15 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.accept ⟨974, of_decide_eq_true rfl⟩)
 (.accept ⟨978, of_decide_eq_true rfl⟩))))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
@@ -5862,7 +5808,7 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨975, of_decide_eq_true rfl⟩)
 (.accept ⟨979, of_decide_eq_true rfl⟩)))))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
@@ -5873,15 +5819,15 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.accept ⟨1464, of_decide_eq_true rfl⟩)
 (.accept ⟨1468, of_decide_eq_true rfl⟩)))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
@@ -5892,30 +5838,30 @@ noncomputable def cert176 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1465, of_decide_eq_true rfl⟩)
 (.accept ⟨1469, of_decide_eq_true rfl⟩))))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.reject ⟨481, of_decide_eq_true rfl⟩)
+(.reject ⟨484, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨482, of_decide_eq_true rfl⟩)
+(.reject ⟨485, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨912, of_decide_eq_true rfl⟩)
 (.accept ⟨982, of_decide_eq_true rfl⟩))
-(.reject ⟨487, of_decide_eq_true rfl⟩))
-(.reject ⟨486, of_decide_eq_true rfl⟩))))))))))))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
+(.reject ⟨490, of_decide_eq_true rfl⟩))
+(.reject ⟨489, of_decide_eq_true rfl⟩))))))))))))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked176 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 185684188198382836961081132961665907687698520 cert176 = true := by
   decide +kernel
 /-- The coverage subtree at node 177; `checked177` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert177 : Certificate 150 1768 1005 := (.split ⟨86, of_decide_eq_true rfl⟩
-(.reject ⟨57, of_decide_eq_true rfl⟩)
+noncomputable def cert177 : Certificate 150 1768 1009 := (.split ⟨86, of_decide_eq_true rfl⟩
+(.reject ⟨60, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
@@ -5936,15 +5882,15 @@ noncomputable def cert177 : Certificate 150 1768 1005 := (.split ⟨86, of_decid
 (.accept ⟨422, of_decide_eq_true rfl⟩)
 (.accept ⟨430, of_decide_eq_true rfl⟩)))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
@@ -5955,12 +5901,12 @@ noncomputable def cert177 : Certificate 150 1768 1005 := (.split ⟨86, of_decid
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨424, of_decide_eq_true rfl⟩)
 (.accept ⟨432, of_decide_eq_true rfl⟩))))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
@@ -5970,15 +5916,15 @@ noncomputable def cert177 : Certificate 150 1768 1005 := (.split ⟨86, of_decid
 (.accept ⟨423, of_decide_eq_true rfl⟩)
 (.accept ⟨431, of_decide_eq_true rfl⟩)))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
@@ -5989,11 +5935,11 @@ noncomputable def cert177 : Certificate 150 1768 1005 := (.split ⟨86, of_decid
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨425, of_decide_eq_true rfl⟩)
 (.accept ⟨433, of_decide_eq_true rfl⟩))))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))))
-(.reject ⟨480, of_decide_eq_true rfl⟩))
-(.reject ⟨54, of_decide_eq_true rfl⟩))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))))
+(.reject ⟨483, of_decide_eq_true rfl⟩))
+(.reject ⟨57, of_decide_eq_true rfl⟩))
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.split ⟨109, of_decide_eq_true rfl⟩
 (.split ⟨5, of_decide_eq_true rfl⟩
@@ -6005,23 +5951,23 @@ noncomputable def cert177 : Certificate 150 1768 1005 := (.split ⟨86, of_decid
 (.accept ⟨216, of_decide_eq_true rfl⟩)
 (.accept ⟨454, of_decide_eq_true rfl⟩))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨218, of_decide_eq_true rfl⟩)
 (.accept ⟨456, of_decide_eq_true rfl⟩)))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨481, of_decide_eq_true rfl⟩))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨484, of_decide_eq_true rfl⟩))
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨92, of_decide_eq_true rfl⟩
@@ -6031,15 +5977,15 @@ noncomputable def cert177 : Certificate 150 1768 1005 := (.split ⟨86, of_decid
 (.accept ⟨462, of_decide_eq_true rfl⟩)
 (.accept ⟨470, of_decide_eq_true rfl⟩)))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
@@ -6050,12 +5996,12 @@ noncomputable def cert177 : Certificate 150 1768 1005 := (.split ⟨86, of_decid
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.accept ⟨464, of_decide_eq_true rfl⟩)
 (.accept ⟨472, of_decide_eq_true rfl⟩))))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))))))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
@@ -6063,23 +6009,23 @@ noncomputable def cert177 : Certificate 150 1768 1005 := (.split ⟨86, of_decid
 (.accept ⟨217, of_decide_eq_true rfl⟩)
 (.accept ⟨455, of_decide_eq_true rfl⟩))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨219, of_decide_eq_true rfl⟩)
 (.accept ⟨457, of_decide_eq_true rfl⟩)))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨481, of_decide_eq_true rfl⟩))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨484, of_decide_eq_true rfl⟩))
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨92, of_decide_eq_true rfl⟩
@@ -6089,15 +6035,15 @@ noncomputable def cert177 : Certificate 150 1768 1005 := (.split ⟨86, of_decid
 (.accept ⟨463, of_decide_eq_true rfl⟩)
 (.accept ⟨471, of_decide_eq_true rfl⟩)))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
@@ -6108,19 +6054,19 @@ noncomputable def cert177 : Certificate 150 1768 1005 := (.split ⟨86, of_decid
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.accept ⟨465, of_decide_eq_true rfl⟩)
 (.accept ⟨473, of_decide_eq_true rfl⟩))))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))))))))))
-(.reject ⟨56, of_decide_eq_true rfl⟩))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))))))))))
+(.reject ⟨59, of_decide_eq_true rfl⟩))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨767, of_decide_eq_true rfl⟩)
+(.reject ⟨771, of_decide_eq_true rfl⟩)
 (.split ⟨43, of_decide_eq_true rfl⟩
-(.reject ⟨769, of_decide_eq_true rfl⟩)
+(.reject ⟨773, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.reject ⟨55, of_decide_eq_true rfl⟩)
+(.reject ⟨58, of_decide_eq_true rfl⟩)
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
@@ -6129,70 +6075,70 @@ noncomputable def cert177 : Certificate 150 1768 1005 := (.split ⟨86, of_decid
 (.accept ⟨990, of_decide_eq_true rfl⟩)
 (.accept ⟨993, of_decide_eq_true rfl⟩))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨991, of_decide_eq_true rfl⟩)
 (.accept ⟨994, of_decide_eq_true rfl⟩)))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨54, of_decide_eq_true rfl⟩))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨57, of_decide_eq_true rfl⟩))
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1004, of_decide_eq_true rfl⟩)
 (.accept ⟨1008, of_decide_eq_true rfl⟩))
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.reject ⟨627, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1005, of_decide_eq_true rfl⟩)
 (.accept ⟨1009, of_decide_eq_true rfl⟩)))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))))
 (.split ⟨9, of_decide_eq_true rfl⟩
-(.reject ⟨480, of_decide_eq_true rfl⟩)
+(.reject ⟨483, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.reject ⟨481, of_decide_eq_true rfl⟩)
+(.reject ⟨484, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.accept ⟨1012, of_decide_eq_true rfl⟩)
-(.reject ⟨486, of_decide_eq_true rfl⟩))))))))))))
-(.reject ⟨706, of_decide_eq_true rfl⟩))))
+(.reject ⟨489, of_decide_eq_true rfl⟩))))))))))))
+(.reject ⟨710, of_decide_eq_true rfl⟩))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked177 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898145280 185684188198382836961081132961665907687690328 cert177 = true := by
   decide +kernel
 /-- The coverage subtree at node 175; `checked175` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert175 : Certificate 150 1768 1005 := .split ⟨13, of_decide_eq_true rfl⟩ cert176 cert177
+noncomputable def cert175 : Certificate 150 1768 1009 := .split ⟨13, of_decide_eq_true rfl⟩ cert176 cert177
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked175 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 185684188198382836961081132961665907687690328 cert175 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1092737196289658226736131856640395674898137088 185684188198382836961081132961665907687690328 1092737196289658226736131856640395674898145280 185684188198382836961081132961665907687698520 ⟨13, of_decide_eq_true rfl⟩ cert176 cert177 (by decide +kernel) checked176 checked177
 /-- The coverage subtree at node 178; `checked178` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert178 : Certificate 150 1768 1005 := (.split ⟨9, of_decide_eq_true rfl⟩
+noncomputable def cert178 : Certificate 150 1768 1009 := (.split ⟨9, of_decide_eq_true rfl⟩
 (.reject ⟨9, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.reject ⟨10, of_decide_eq_true rfl⟩)
@@ -6205,26 +6151,26 @@ noncomputable def cert178 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.reject ⟨14, of_decide_eq_true rfl⟩)
 (.split ⟨13, of_decide_eq_true rfl⟩
-(.reject ⟨34, of_decide_eq_true rfl⟩)
+(.reject ⟨37, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨87, of_decide_eq_true rfl⟩
-(.reject ⟨461, of_decide_eq_true rfl⟩)
+(.reject ⟨464, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.reject ⟨631, of_decide_eq_true rfl⟩)
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨146, of_decide_eq_true rfl⟩
@@ -6237,7 +6183,7 @@ noncomputable def cert178 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨1190, of_decide_eq_true rfl⟩)
 (.accept ⟨1210, of_decide_eq_true rfl⟩))
-(.reject ⟨481, of_decide_eq_true rfl⟩))
+(.reject ⟨484, of_decide_eq_true rfl⟩))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.accept ⟨1194, of_decide_eq_true rfl⟩)
@@ -6245,17 +6191,17 @@ noncomputable def cert178 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.accept ⟨1214, of_decide_eq_true rfl⟩)
 (.accept ⟨1218, of_decide_eq_true rfl⟩))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨1191, of_decide_eq_true rfl⟩)
 (.accept ⟨1211, of_decide_eq_true rfl⟩))
-(.reject ⟨481, of_decide_eq_true rfl⟩))
+(.reject ⟨484, of_decide_eq_true rfl⟩))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.accept ⟨1195, of_decide_eq_true rfl⟩)
@@ -6263,86 +6209,86 @@ noncomputable def cert178 : Certificate 150 1768 1005 := (.split ⟨9, of_decide
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.accept ⟨1215, of_decide_eq_true rfl⟩)
 (.accept ⟨1219, of_decide_eq_true rfl⟩))))))
-(.reject ⟨344, of_decide_eq_true rfl⟩))
-(.reject ⟨56, of_decide_eq_true rfl⟩))
+(.reject ⟨347, of_decide_eq_true rfl⟩))
+(.reject ⟨59, of_decide_eq_true rfl⟩))
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨146, of_decide_eq_true rfl⟩
-(.reject ⟨662, of_decide_eq_true rfl⟩)
+(.reject ⟨666, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨43, of_decide_eq_true rfl⟩
-(.reject ⟨769, of_decide_eq_true rfl⟩)
+(.reject ⟨773, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.reject ⟨55, of_decide_eq_true rfl⟩)
+(.reject ⟨58, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1476, of_decide_eq_true rfl⟩)
 (.accept ⟨1478, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨486, of_decide_eq_true rfl⟩))))
-(.reject ⟨152, of_decide_eq_true rfl⟩)))))))))))))))))
+(.reject ⟨489, of_decide_eq_true rfl⟩))))
+(.reject ⟨155, of_decide_eq_true rfl⟩)))))))))))))))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked178 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137104 185684188198382836961081132961665907687690312 cert178 = true := by
   decide +kernel
 /-- The coverage subtree at node 174; `checked174` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert174 : Certificate 150 1768 1005 := .split ⟨4, of_decide_eq_true rfl⟩ cert175 cert178
+noncomputable def cert174 : Certificate 150 1768 1009 := .split ⟨4, of_decide_eq_true rfl⟩ cert175 cert178
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked174 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 185684188198382836961081132961665907687690312 cert174 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1092737196289658226736131856640395674898137088 185684188198382836961081132961665907687690312 1092737196289658226736131856640395674898137104 185684188198382836961081132961665907687690328 ⟨4, of_decide_eq_true rfl⟩ cert175 cert178 (by decide +kernel) checked175 checked178
 /-- The coverage subtree at node 179; `checked179` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert179 : Certificate 150 1768 1005 := (.reject ⟨201, of_decide_eq_true rfl⟩)
+noncomputable def cert179 : Certificate 150 1768 1009 := (.reject ⟨204, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked179 : Certificate.checkMask projection candidates clauses 1092737197618886222521047729544202735178481664 185684186869154841176165260057858847407345736 cert179 = true := by
   decide +kernel
 /-- The coverage subtree at node 173; `checked173` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert173 : Certificate 150 1768 1005 := .split ⟨120, of_decide_eq_true rfl⟩ cert174 cert179
+noncomputable def cert173 : Certificate 150 1768 1009 := .split ⟨120, of_decide_eq_true rfl⟩ cert174 cert179
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked173 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 185684186869154841176165260057858847407345736 cert173 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1092737196289658226736131856640395674898137088 185684186869154841176165260057858847407345736 1092737197618886222521047729544202735178481664 185684188198382836961081132961665907687690312 ⟨120, of_decide_eq_true rfl⟩ cert174 cert179 (by decide +kernel) checked174 checked179
 /-- The coverage subtree at node 180; `checked180` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert180 : Certificate 150 1768 1005 := (.split ⟨92, of_decide_eq_true rfl⟩
+noncomputable def cert180 : Certificate 150 1768 1009 := (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨109, of_decide_eq_true rfl⟩
 (.split ⟨5, of_decide_eq_true rfl⟩
 (.split ⟨52, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
-(.reject ⟨599, of_decide_eq_true rfl⟩)
+(.reject ⟨602, of_decide_eq_true rfl⟩)
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨73, of_decide_eq_true rfl⟩
-(.reject ⟨600, of_decide_eq_true rfl⟩)
+(.reject ⟨603, of_decide_eq_true rfl⟩)
 (.split ⟨32, of_decide_eq_true rfl⟩
-(.reject ⟨366, of_decide_eq_true rfl⟩)
+(.reject ⟨369, of_decide_eq_true rfl⟩)
 (.split ⟨75, of_decide_eq_true rfl⟩
-(.reject ⟨601, of_decide_eq_true rfl⟩)
+(.reject ⟨604, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨373, of_decide_eq_true rfl⟩)
+(.reject ⟨376, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨114, of_decide_eq_true rfl⟩
-(.reject ⟨374, of_decide_eq_true rfl⟩)
+(.reject ⟨377, of_decide_eq_true rfl⟩)
 (.split ⟨120, of_decide_eq_true rfl⟩
-(.reject ⟨604, of_decide_eq_true rfl⟩)
-(.split ⟨145, of_decide_eq_true rfl⟩
-(.reject ⟨605, of_decide_eq_true rfl⟩)
-(.split ⟨14, of_decide_eq_true rfl⟩
 (.reject ⟨607, of_decide_eq_true rfl⟩)
-(.split ⟨15, of_decide_eq_true rfl⟩
+(.split ⟨145, of_decide_eq_true rfl⟩
 (.reject ⟨608, of_decide_eq_true rfl⟩)
+(.split ⟨14, of_decide_eq_true rfl⟩
+(.reject ⟨610, of_decide_eq_true rfl⟩)
+(.split ⟨15, of_decide_eq_true rfl⟩
+(.reject ⟨611, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.reject ⟨631, of_decide_eq_true rfl⟩)
 (.split ⟨4, of_decide_eq_true rfl⟩
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
@@ -6399,10 +6345,10 @@ noncomputable def cert180 : Certificate 150 1768 1005 := (.split ⟨92, of_decid
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1326, of_decide_eq_true rfl⟩)
 (.accept ⟨1336, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
@@ -6451,9 +6397,9 @@ noncomputable def cert180 : Certificate 150 1768 1005 := (.split ⟨92, of_decid
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1366, of_decide_eq_true rfl⟩)
 (.accept ⟨1376, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨86, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
@@ -6504,10 +6450,10 @@ noncomputable def cert180 : Certificate 150 1768 1005 := (.split ⟨92, of_decid
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1327, of_decide_eq_true rfl⟩)
 (.accept ⟨1337, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
@@ -6556,13 +6502,13 @@ noncomputable def cert180 : Certificate 150 1768 1005 := (.split ⟨92, of_decid
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1367, of_decide_eq_true rfl⟩)
 (.accept ⟨1377, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))))))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨86, of_decide_eq_true rfl⟩
-(.reject ⟨57, of_decide_eq_true rfl⟩)
+(.reject ⟨60, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
@@ -6574,9 +6520,9 @@ noncomputable def cert180 : Certificate 150 1768 1005 := (.split ⟨92, of_decid
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨426, of_decide_eq_true rfl⟩)
 (.accept ⟨434, of_decide_eq_true rfl⟩)))
-(.reject ⟨54, of_decide_eq_true rfl⟩))
+(.reject ⟨57, of_decide_eq_true rfl⟩))
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨220, of_decide_eq_true rfl⟩)
@@ -6585,7 +6531,7 @@ noncomputable def cert180 : Certificate 150 1768 1005 := (.split ⟨92, of_decid
 (.accept ⟨458, of_decide_eq_true rfl⟩)
 (.accept ⟨466, of_decide_eq_true rfl⟩)))))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
@@ -6595,9 +6541,9 @@ noncomputable def cert180 : Certificate 150 1768 1005 := (.split ⟨92, of_decid
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨427, of_decide_eq_true rfl⟩)
 (.accept ⟨435, of_decide_eq_true rfl⟩)))
-(.reject ⟨54, of_decide_eq_true rfl⟩))
+(.reject ⟨57, of_decide_eq_true rfl⟩))
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨221, of_decide_eq_true rfl⟩)
@@ -6605,13 +6551,13 @@ noncomputable def cert180 : Certificate 150 1768 1005 := (.split ⟨92, of_decid
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨459, of_decide_eq_true rfl⟩)
 (.accept ⟨467, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨706, of_decide_eq_true rfl⟩))))
-(.reject ⟨56, of_decide_eq_true rfl⟩)))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨710, of_decide_eq_true rfl⟩))))
+(.reject ⟨59, of_decide_eq_true rfl⟩)))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨344, of_decide_eq_true rfl⟩)
+(.reject ⟨347, of_decide_eq_true rfl⟩)
 (.split ⟨43, of_decide_eq_true rfl⟩
-(.reject ⟨769, of_decide_eq_true rfl⟩)
+(.reject ⟨773, of_decide_eq_true rfl⟩)
 (.split ⟨86, of_decide_eq_true rfl⟩
 (.split ⟨13, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
@@ -6630,9 +6576,9 @@ noncomputable def cert180 : Certificate 150 1768 1005 := (.split ⟨92, of_decid
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1428, of_decide_eq_true rfl⟩)
 (.accept ⟨1438, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
@@ -6645,17 +6591,17 @@ noncomputable def cert180 : Certificate 150 1768 1005 := (.split ⟨92, of_decid
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1429, of_decide_eq_true rfl⟩)
 (.accept ⟨1439, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))))
-(.reject ⟨660, of_decide_eq_true rfl⟩))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
-(.reject ⟨57, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))))
+(.reject ⟨664, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
+(.reject ⟨60, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨13, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
@@ -6682,69 +6628,69 @@ noncomputable def cert180 : Certificate 150 1768 1005 := (.split ⟨92, of_decid
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1466, of_decide_eq_true rfl⟩)
 (.accept ⟨1470, of_decide_eq_true rfl⟩)))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.reject ⟨55, of_decide_eq_true rfl⟩)
+(.reject ⟨58, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨992, of_decide_eq_true rfl⟩)
 (.accept ⟨995, of_decide_eq_true rfl⟩))
-(.reject ⟨54, of_decide_eq_true rfl⟩))
+(.reject ⟨57, of_decide_eq_true rfl⟩))
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1006, of_decide_eq_true rfl⟩)
 (.accept ⟨1010, of_decide_eq_true rfl⟩))))
-(.reject ⟨706, of_decide_eq_true rfl⟩)))))))))))
-(.reject ⟨710, of_decide_eq_true rfl⟩)))))))))
-(.reject ⟨152, of_decide_eq_true rfl⟩))))))))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨710, of_decide_eq_true rfl⟩)))))))))))
+(.reject ⟨714, of_decide_eq_true rfl⟩)))))))))
+(.reject ⟨155, of_decide_eq_true rfl⟩))))))))))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨592, of_decide_eq_true rfl⟩))
-(.reject ⟨485, of_decide_eq_true rfl⟩))
+(.reject ⟨595, of_decide_eq_true rfl⟩))
+(.reject ⟨488, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked180 : Certificate.checkMask projection candidates clauses 1092737196294850523594666684268926171227357184 185684186863962544317630432429328351078125640 cert180 = true := by
   decide +kernel
 /-- The coverage subtree at node 172; `checked172` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert172 : Certificate 150 1768 1005 := .split ⟨112, of_decide_eq_true rfl⟩ cert173 cert180
+noncomputable def cert172 : Certificate 150 1768 1009 := .split ⟨112, of_decide_eq_true rfl⟩ cert173 cert180
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked172 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 185684186863962544317630432429328351078125640 cert172 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1092737196289658226736131856640395674898137088 185684186863962544317630432429328351078125640 1092737196294850523594666684268926171227357184 185684186869154841176165260057858847407345736 ⟨112, of_decide_eq_true rfl⟩ cert173 cert180 (by decide +kernel) checked173 checked180
 /-- The coverage subtree at node 181; `checked181` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨68, of_decide_eq_true rfl⟩)
+noncomputable def cert181 : Certificate 150 1768 1009 := (.split ⟨116, of_decide_eq_true rfl⟩
+(.reject ⟨71, of_decide_eq_true rfl⟩)
 (.split ⟨7, of_decide_eq_true rfl⟩
 (.split ⟨17, of_decide_eq_true rfl⟩
-(.reject ⟨177, of_decide_eq_true rfl⟩)
+(.reject ⟨180, of_decide_eq_true rfl⟩)
 (.split ⟨16, of_decide_eq_true rfl⟩
 (.split ⟨14, of_decide_eq_true rfl⟩
-(.reject ⟨63, of_decide_eq_true rfl⟩)
+(.reject ⟨66, of_decide_eq_true rfl⟩)
 (.split ⟨15, of_decide_eq_true rfl⟩
-(.reject ⟨64, of_decide_eq_true rfl⟩)
+(.reject ⟨67, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨68, of_decide_eq_true rfl⟩
-(.reject ⟨178, of_decide_eq_true rfl⟩)
+(.reject ⟨181, of_decide_eq_true rfl⟩)
 (.split ⟨73, of_decide_eq_true rfl⟩
-(.reject ⟨179, of_decide_eq_true rfl⟩)
-(.split ⟨75, of_decide_eq_true rfl⟩
-(.reject ⟨180, of_decide_eq_true rfl⟩)
-(.split ⟨114, of_decide_eq_true rfl⟩
 (.reject ⟨182, of_decide_eq_true rfl⟩)
+(.split ⟨75, of_decide_eq_true rfl⟩
+(.reject ⟨183, of_decide_eq_true rfl⟩)
+(.split ⟨114, of_decide_eq_true rfl⟩
+(.reject ⟨185, of_decide_eq_true rfl⟩)
 (.split ⟨33, of_decide_eq_true rfl⟩
 (.split ⟨32, of_decide_eq_true rfl⟩
-(.reject ⟨366, of_decide_eq_true rfl⟩)
+(.reject ⟨369, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨373, of_decide_eq_true rfl⟩)
+(.reject ⟨376, of_decide_eq_true rfl⟩)
 (.split ⟨85, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.reject ⟨631, of_decide_eq_true rfl⟩)
 (.split ⟨4, of_decide_eq_true rfl⟩
 (.split ⟨112, of_decide_eq_true rfl⟩
 (.split ⟨13, of_decide_eq_true rfl⟩
@@ -6808,12 +6754,12 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1328, of_decide_eq_true rfl⟩)
 (.accept ⟨1338, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
@@ -6862,11 +6808,11 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1329, of_decide_eq_true rfl⟩)
 (.accept ⟨1339, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
-(.reject ⟨769, of_decide_eq_true rfl⟩)
+(.reject ⟨773, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.split ⟨109, of_decide_eq_true rfl⟩
 (.split ⟨5, of_decide_eq_true rfl⟩
@@ -6895,12 +6841,12 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1430, of_decide_eq_true rfl⟩)
 (.accept ⟨1440, of_decide_eq_true rfl⟩)))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
@@ -6925,13 +6871,13 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1431, of_decide_eq_true rfl⟩)
 (.accept ⟨1441, of_decide_eq_true rfl⟩)))
-(.reject ⟨708, of_decide_eq_true rfl⟩))))))
-(.reject ⟨766, of_decide_eq_true rfl⟩)))
-(.reject ⟨482, of_decide_eq_true rfl⟩))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))))))
+(.reject ⟨770, of_decide_eq_true rfl⟩)))
+(.reject ⟨485, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.split ⟨109, of_decide_eq_true rfl⟩
@@ -6986,11 +6932,11 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1368, of_decide_eq_true rfl⟩)
 (.accept ⟨1378, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.reject ⟨481, of_decide_eq_true rfl⟩)
+(.reject ⟨484, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨482, of_decide_eq_true rfl⟩)
+(.reject ⟨485, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
@@ -7003,12 +6949,12 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.accept ⟨1178, of_decide_eq_true rfl⟩)
 (.accept ⟨1384, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩))))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))))))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
@@ -7058,11 +7004,11 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1369, of_decide_eq_true rfl⟩)
 (.accept ⟨1379, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.reject ⟨481, of_decide_eq_true rfl⟩)
+(.reject ⟨484, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨482, of_decide_eq_true rfl⟩)
+(.reject ⟨485, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
@@ -7075,25 +7021,25 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.accept ⟨1179, of_decide_eq_true rfl⟩)
 (.accept ⟨1385, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨662, of_decide_eq_true rfl⟩)))
-(.reject ⟨194, of_decide_eq_true rfl⟩)))
+(.reject ⟨712, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨666, of_decide_eq_true rfl⟩)))
+(.reject ⟨197, of_decide_eq_true rfl⟩)))
+(.reject ⟨177, of_decide_eq_true rfl⟩))
 (.reject ⟨174, of_decide_eq_true rfl⟩))
-(.reject ⟨171, of_decide_eq_true rfl⟩))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
-(.reject ⟨169, of_decide_eq_true rfl⟩))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
+(.reject ⟨172, of_decide_eq_true rfl⟩))
 (.split ⟨60, of_decide_eq_true rfl⟩
-(.reject ⟨599, of_decide_eq_true rfl⟩)
+(.reject ⟨602, of_decide_eq_true rfl⟩)
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨120, of_decide_eq_true rfl⟩
-(.reject ⟨604, of_decide_eq_true rfl⟩)
+(.reject ⟨607, of_decide_eq_true rfl⟩)
 (.split ⟨145, of_decide_eq_true rfl⟩
-(.reject ⟨605, of_decide_eq_true rfl⟩)
+(.reject ⟨608, of_decide_eq_true rfl⟩)
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨13, of_decide_eq_true rfl⟩
@@ -7153,11 +7099,11 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1330, of_decide_eq_true rfl⟩)
 (.accept ⟨1340, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨482, of_decide_eq_true rfl⟩))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨485, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
@@ -7207,11 +7153,11 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1370, of_decide_eq_true rfl⟩)
 (.accept ⟨1380, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.reject ⟨481, of_decide_eq_true rfl⟩)
+(.reject ⟨484, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨482, of_decide_eq_true rfl⟩)
+(.reject ⟨485, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
@@ -7224,12 +7170,12 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.accept ⟨1180, of_decide_eq_true rfl⟩)
 (.accept ⟨1386, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨86, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨92, of_decide_eq_true rfl⟩
@@ -7281,11 +7227,11 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1331, of_decide_eq_true rfl⟩)
 (.accept ⟨1341, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨482, of_decide_eq_true rfl⟩))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨485, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
@@ -7335,11 +7281,11 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1371, of_decide_eq_true rfl⟩)
 (.accept ⟨1381, of_decide_eq_true rfl⟩))))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.reject ⟨481, of_decide_eq_true rfl⟩)
+(.reject ⟨484, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨482, of_decide_eq_true rfl⟩)
+(.reject ⟨485, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
@@ -7352,13 +7298,13 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.accept ⟨1181, of_decide_eq_true rfl⟩)
 (.accept ⟨1387, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩))))))))))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))))))))))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
 (.split ⟨43, of_decide_eq_true rfl⟩
 (.split ⟨86, of_decide_eq_true rfl⟩
-(.reject ⟨57, of_decide_eq_true rfl⟩)
+(.reject ⟨60, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
@@ -7374,11 +7320,11 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨428, of_decide_eq_true rfl⟩)
 (.accept ⟨436, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨191, of_decide_eq_true rfl⟩)
@@ -7386,10 +7332,10 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨429, of_decide_eq_true rfl⟩)
 (.accept ⟨437, of_decide_eq_true rfl⟩)))))
-(.reject ⟨480, of_decide_eq_true rfl⟩))
-(.reject ⟨54, of_decide_eq_true rfl⟩))
+(.reject ⟨483, of_decide_eq_true rfl⟩))
+(.reject ⟨57, of_decide_eq_true rfl⟩))
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.split ⟨109, of_decide_eq_true rfl⟩
 (.split ⟨5, of_decide_eq_true rfl⟩
@@ -7399,7 +7345,7 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨222, of_decide_eq_true rfl⟩)
 (.accept ⟨460, of_decide_eq_true rfl⟩))
-(.reject ⟨481, of_decide_eq_true rfl⟩))
+(.reject ⟨484, of_decide_eq_true rfl⟩))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.accept ⟨230, of_decide_eq_true rfl⟩)
@@ -7407,17 +7353,17 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.accept ⟨468, of_decide_eq_true rfl⟩)
 (.accept ⟨474, of_decide_eq_true rfl⟩))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨223, of_decide_eq_true rfl⟩)
 (.accept ⟨461, of_decide_eq_true rfl⟩))
-(.reject ⟨481, of_decide_eq_true rfl⟩))
+(.reject ⟨484, of_decide_eq_true rfl⟩))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.accept ⟨231, of_decide_eq_true rfl⟩)
@@ -7425,13 +7371,13 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.accept ⟨469, of_decide_eq_true rfl⟩)
 (.accept ⟨475, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨706, of_decide_eq_true rfl⟩))))
-(.reject ⟨56, of_decide_eq_true rfl⟩)))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨710, of_decide_eq_true rfl⟩))))
+(.reject ⟨59, of_decide_eq_true rfl⟩)))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨344, of_decide_eq_true rfl⟩)
+(.reject ⟨347, of_decide_eq_true rfl⟩)
 (.split ⟨43, of_decide_eq_true rfl⟩
-(.reject ⟨769, of_decide_eq_true rfl⟩)
+(.reject ⟨773, of_decide_eq_true rfl⟩)
 (.split ⟨86, of_decide_eq_true rfl⟩
 (.split ⟨13, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
@@ -7454,12 +7400,12 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1432, of_decide_eq_true rfl⟩)
 (.accept ⟨1442, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
@@ -7472,20 +7418,20 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1433, of_decide_eq_true rfl⟩)
 (.accept ⟨1443, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩)))))
-(.reject ⟨660, of_decide_eq_true rfl⟩))
-(.reject ⟨482, of_decide_eq_true rfl⟩))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
-(.reject ⟨57, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩)))))
+(.reject ⟨664, of_decide_eq_true rfl⟩))
+(.reject ⟨485, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
+(.reject ⟨60, of_decide_eq_true rfl⟩))
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨193, of_decide_eq_true rfl⟩)
+(.reject ⟨196, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨13, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
@@ -7494,7 +7440,7 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨907, of_decide_eq_true rfl⟩)
 (.accept ⟨977, of_decide_eq_true rfl⟩))
-(.reject ⟨481, of_decide_eq_true rfl⟩))
+(.reject ⟨484, of_decide_eq_true rfl⟩))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.accept ⟨911, of_decide_eq_true rfl⟩)
@@ -7507,22 +7453,22 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1467, of_decide_eq_true rfl⟩)
 (.accept ⟨1471, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩))
-(.reject ⟨487, of_decide_eq_true rfl⟩)))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))
+(.reject ⟨490, of_decide_eq_true rfl⟩)))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
 (.split ⟨9, of_decide_eq_true rfl⟩
-(.reject ⟨54, of_decide_eq_true rfl⟩)
+(.reject ⟨57, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.reject ⟨55, of_decide_eq_true rfl⟩)
+(.reject ⟨58, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.accept ⟨1007, of_decide_eq_true rfl⟩)
-(.reject ⟨481, of_decide_eq_true rfl⟩))
+(.reject ⟨484, of_decide_eq_true rfl⟩))
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.accept ⟨1011, of_decide_eq_true rfl⟩)
 (.accept ⟨1013, of_decide_eq_true rfl⟩)))
-(.reject ⟨706, of_decide_eq_true rfl⟩))))))))))))))))))))
+(.reject ⟨710, of_decide_eq_true rfl⟩))))))))))))))))))))
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.reject ⟨9, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
@@ -7536,25 +7482,25 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.reject ⟨14, of_decide_eq_true rfl⟩)
 (.split ⟨13, of_decide_eq_true rfl⟩
-(.reject ⟨34, of_decide_eq_true rfl⟩)
+(.reject ⟨37, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨112, of_decide_eq_true rfl⟩
-(.reject ⟨169, of_decide_eq_true rfl⟩)
+(.reject ⟨172, of_decide_eq_true rfl⟩)
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨87, of_decide_eq_true rfl⟩
-(.reject ⟨461, of_decide_eq_true rfl⟩)
+(.reject ⟨464, of_decide_eq_true rfl⟩)
 (.split ⟨120, of_decide_eq_true rfl⟩
-(.reject ⟨604, of_decide_eq_true rfl⟩)
+(.reject ⟨607, of_decide_eq_true rfl⟩)
 (.split ⟨145, of_decide_eq_true rfl⟩
-(.reject ⟨605, of_decide_eq_true rfl⟩)
+(.reject ⟨608, of_decide_eq_true rfl⟩)
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
@@ -7567,7 +7513,7 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨1192, of_decide_eq_true rfl⟩)
 (.accept ⟨1212, of_decide_eq_true rfl⟩))
-(.reject ⟨481, of_decide_eq_true rfl⟩))
+(.reject ⟨484, of_decide_eq_true rfl⟩))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.accept ⟨1196, of_decide_eq_true rfl⟩)
@@ -7575,17 +7521,17 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.accept ⟨1216, of_decide_eq_true rfl⟩)
 (.accept ⟨1220, of_decide_eq_true rfl⟩))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨1193, of_decide_eq_true rfl⟩)
 (.accept ⟨1213, of_decide_eq_true rfl⟩))
-(.reject ⟨481, of_decide_eq_true rfl⟩))
+(.reject ⟨484, of_decide_eq_true rfl⟩))
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.accept ⟨1197, of_decide_eq_true rfl⟩)
@@ -7593,57 +7539,57 @@ noncomputable def cert181 : Certificate 150 1768 1005 := (.split ⟨116, of_deci
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.accept ⟨1217, of_decide_eq_true rfl⟩)
 (.accept ⟨1221, of_decide_eq_true rfl⟩))))))
-(.reject ⟨56, of_decide_eq_true rfl⟩))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨59, of_decide_eq_true rfl⟩))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨344, of_decide_eq_true rfl⟩)
+(.reject ⟨347, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
-(.reject ⟨769, of_decide_eq_true rfl⟩)
+(.reject ⟨773, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.reject ⟨55, of_decide_eq_true rfl⟩)
+(.reject ⟨58, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1477, of_decide_eq_true rfl⟩)
 (.accept ⟨1479, of_decide_eq_true rfl⟩))))
-(.reject ⟨487, of_decide_eq_true rfl⟩))))))))))))))))))))))))
-(.reject ⟨446, of_decide_eq_true rfl⟩))))
-(.reject ⟨186, of_decide_eq_true rfl⟩))))))
-(.reject ⟨150, of_decide_eq_true rfl⟩))))
-(.reject ⟨62, of_decide_eq_true rfl⟩)))
-(.reject ⟨167, of_decide_eq_true rfl⟩)))
+(.reject ⟨490, of_decide_eq_true rfl⟩))))))))))))))))))))))))
+(.reject ⟨449, of_decide_eq_true rfl⟩))))
+(.reject ⟨189, of_decide_eq_true rfl⟩))))))
+(.reject ⟨153, of_decide_eq_true rfl⟩))))
+(.reject ⟨65, of_decide_eq_true rfl⟩)))
+(.reject ⟨170, of_decide_eq_true rfl⟩)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked181 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395949776044032 185684186863962544317630432429328076200218696 cert181 = true := by
   decide +kernel
 /-- The coverage subtree at node 171; `checked171` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert171 : Certificate 150 1768 1005 := .split ⟨38, of_decide_eq_true rfl⟩ cert172 cert181
+noncomputable def cert171 : Certificate 150 1768 1009 := .split ⟨38, of_decide_eq_true rfl⟩ cert172 cert181
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked171 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 185684186863962544317630432429328076200218696 cert171 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1092737196289658226736131856640395674898137088 185684186863962544317630432429328076200218696 1092737196289658226736131856640395949776044032 185684186863962544317630432429328351078125640 ⟨38, of_decide_eq_true rfl⟩ cert172 cert181 (by decide +kernel) checked172 checked181
 /-- The coverage subtree at node 182; `checked182` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert182 : Certificate 150 1768 1005 := (.reject ⟨23, of_decide_eq_true rfl⟩)
+noncomputable def cert182 : Certificate 150 1768 1009 := (.reject ⟨23, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked182 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137152 185684186863962544317630432429328076200218632 cert182 = true := by
   decide +kernel
 /-- The coverage subtree at node 170; `checked170` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert170 : Certificate 150 1768 1005 := .split ⟨6, of_decide_eq_true rfl⟩ cert171 cert182
+noncomputable def cert170 : Certificate 150 1768 1009 := .split ⟨6, of_decide_eq_true rfl⟩ cert171 cert182
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked170 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 185684186863962544317630432429328076200218632 cert170 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1092737196289658226736131856640395674898137088 185684186863962544317630432429328076200218632 1092737196289658226736131856640395674898137152 185684186863962544317630432429328076200218696 ⟨6, of_decide_eq_true rfl⟩ cert171 cert182 (by decide +kernel) checked171 checked182
 /-- The coverage subtree at node 183; `checked183` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert183 : Certificate 150 1768 1005 := (.split ⟨4, of_decide_eq_true rfl⟩
-(.reject ⟨319, of_decide_eq_true rfl⟩)
+noncomputable def cert183 : Certificate 150 1768 1009 := (.split ⟨4, of_decide_eq_true rfl⟩
+(.reject ⟨322, of_decide_eq_true rfl⟩)
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.reject ⟨9, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
@@ -7657,279 +7603,279 @@ noncomputable def cert183 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨128, of_decide_eq_true rfl⟩
 (.reject ⟨14, of_decide_eq_true rfl⟩)
 (.split ⟨13, of_decide_eq_true rfl⟩
-(.reject ⟨34, of_decide_eq_true rfl⟩)
+(.reject ⟨37, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨35, of_decide_eq_true rfl⟩)
+(.reject ⟨38, of_decide_eq_true rfl⟩)
 (.split ⟨6, of_decide_eq_true rfl⟩
-(.reject ⟨320, of_decide_eq_true rfl⟩)
+(.reject ⟨323, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.reject ⟨24, of_decide_eq_true rfl⟩)
+(.split ⟨71, of_decide_eq_true rfl⟩
 (.split ⟨38, of_decide_eq_true rfl⟩
-(.reject ⟨25, of_decide_eq_true rfl⟩)
+(.reject ⟨27, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨68, of_decide_eq_true rfl⟩)
+(.reject ⟨71, of_decide_eq_true rfl⟩)
 (.split ⟨7, of_decide_eq_true rfl⟩
 (.split ⟨112, of_decide_eq_true rfl⟩
-(.reject ⟨169, of_decide_eq_true rfl⟩)
+(.reject ⟨172, of_decide_eq_true rfl⟩)
 (.split ⟨17, of_decide_eq_true rfl⟩
-(.reject ⟨177, of_decide_eq_true rfl⟩)
+(.reject ⟨180, of_decide_eq_true rfl⟩)
 (.split ⟨16, of_decide_eq_true rfl⟩
 (.split ⟨14, of_decide_eq_true rfl⟩
-(.reject ⟨63, of_decide_eq_true rfl⟩)
+(.reject ⟨66, of_decide_eq_true rfl⟩)
 (.split ⟨15, of_decide_eq_true rfl⟩
-(.reject ⟨64, of_decide_eq_true rfl⟩)
+(.reject ⟨67, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨68, of_decide_eq_true rfl⟩
-(.reject ⟨178, of_decide_eq_true rfl⟩)
+(.reject ⟨181, of_decide_eq_true rfl⟩)
 (.split ⟨73, of_decide_eq_true rfl⟩
-(.reject ⟨179, of_decide_eq_true rfl⟩)
-(.split ⟨75, of_decide_eq_true rfl⟩
-(.reject ⟨180, of_decide_eq_true rfl⟩)
-(.split ⟨114, of_decide_eq_true rfl⟩
 (.reject ⟨182, of_decide_eq_true rfl⟩)
+(.split ⟨75, of_decide_eq_true rfl⟩
+(.reject ⟨183, of_decide_eq_true rfl⟩)
+(.split ⟨114, of_decide_eq_true rfl⟩
+(.reject ⟨185, of_decide_eq_true rfl⟩)
 (.split ⟨33, of_decide_eq_true rfl⟩
 (.split ⟨21, of_decide_eq_true rfl⟩
-(.reject ⟨321, of_decide_eq_true rfl⟩)
-(.split ⟨51, of_decide_eq_true rfl⟩
 (.reject ⟨324, of_decide_eq_true rfl⟩)
-(.split ⟨55, of_decide_eq_true rfl⟩
-(.reject ⟨325, of_decide_eq_true rfl⟩)
-(.split ⟨36, of_decide_eq_true rfl⟩
-(.reject ⟨315, of_decide_eq_true rfl⟩)
-(.split ⟨134, of_decide_eq_true rfl⟩
-(.reject ⟨316, of_decide_eq_true rfl⟩)
-(.split ⟨59, of_decide_eq_true rfl⟩
-(.reject ⟨326, of_decide_eq_true rfl⟩)
-(.split ⟨74, of_decide_eq_true rfl⟩
+(.split ⟨51, of_decide_eq_true rfl⟩
 (.reject ⟨327, of_decide_eq_true rfl⟩)
-(.split ⟨92, of_decide_eq_true rfl⟩
+(.split ⟨55, of_decide_eq_true rfl⟩
 (.reject ⟨328, of_decide_eq_true rfl⟩)
-(.split ⟨71, of_decide_eq_true rfl⟩
-(.split ⟨110, of_decide_eq_true rfl⟩
+(.split ⟨36, of_decide_eq_true rfl⟩
+(.reject ⟨318, of_decide_eq_true rfl⟩)
+(.split ⟨134, of_decide_eq_true rfl⟩
+(.reject ⟨319, of_decide_eq_true rfl⟩)
+(.split ⟨59, of_decide_eq_true rfl⟩
+(.reject ⟨329, of_decide_eq_true rfl⟩)
+(.split ⟨74, of_decide_eq_true rfl⟩
 (.reject ⟨330, of_decide_eq_true rfl⟩)
+(.split ⟨92, of_decide_eq_true rfl⟩
+(.reject ⟨331, of_decide_eq_true rfl⟩)
+(.split ⟨110, of_decide_eq_true rfl⟩
+(.reject ⟨333, of_decide_eq_true rfl⟩)
 (.split ⟨77, of_decide_eq_true rfl⟩
 (.split ⟨52, of_decide_eq_true rfl⟩
-(.reject ⟨333, of_decide_eq_true rfl⟩)
+(.reject ⟨336, of_decide_eq_true rfl⟩)
 (.split ⟨109, of_decide_eq_true rfl⟩
-(.reject ⟨311, of_decide_eq_true rfl⟩)
+(.reject ⟨314, of_decide_eq_true rfl⟩)
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨335, of_decide_eq_true rfl⟩)
+(.reject ⟨338, of_decide_eq_true rfl⟩)
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨32, of_decide_eq_true rfl⟩
-(.reject ⟨366, of_decide_eq_true rfl⟩)
+(.reject ⟨369, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨373, of_decide_eq_true rfl⟩)
+(.reject ⟨376, of_decide_eq_true rfl⟩)
 (.split ⟨85, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨87, of_decide_eq_true rfl⟩
-(.reject ⟨461, of_decide_eq_true rfl⟩)
+(.reject ⟨464, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨581, of_decide_eq_true rfl⟩)
+(.reject ⟨584, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨70, of_decide_eq_true rfl⟩
-(.reject ⟨590, of_decide_eq_true rfl⟩)
+(.reject ⟨593, of_decide_eq_true rfl⟩)
 (.split ⟨94, of_decide_eq_true rfl⟩
 (.split ⟨120, of_decide_eq_true rfl⟩
-(.reject ⟨604, of_decide_eq_true rfl⟩)
+(.reject ⟨607, of_decide_eq_true rfl⟩)
 (.split ⟨145, of_decide_eq_true rfl⟩
-(.reject ⟨605, of_decide_eq_true rfl⟩)
+(.reject ⟨608, of_decide_eq_true rfl⟩)
 (.split ⟨146, of_decide_eq_true rfl⟩
-(.reject ⟨662, of_decide_eq_true rfl⟩)
+(.reject ⟨666, of_decide_eq_true rfl⟩)
 (.split ⟨141, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
-(.reject ⟨769, of_decide_eq_true rfl⟩)
+(.reject ⟨773, of_decide_eq_true rfl⟩)
 (.accept ⟨1480, of_decide_eq_true rfl⟩))
-(.reject ⟨761, of_decide_eq_true rfl⟩)))))
-(.reject ⟨357, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨446, of_decide_eq_true rfl⟩))))))))))
-(.reject ⟨332, of_decide_eq_true rfl⟩)))
-(.reject ⟨329, of_decide_eq_true rfl⟩))))))))))
-(.reject ⟨186, of_decide_eq_true rfl⟩))))))
-(.reject ⟨150, of_decide_eq_true rfl⟩))))
-(.reject ⟨62, of_decide_eq_true rfl⟩))))
-(.reject ⟨167, of_decide_eq_true rfl⟩)))))))))))))))
+(.reject ⟨765, of_decide_eq_true rfl⟩)))))
+(.reject ⟨360, of_decide_eq_true rfl⟩)))))))
+(.reject ⟨449, of_decide_eq_true rfl⟩))))))))))
+(.reject ⟨335, of_decide_eq_true rfl⟩)))))))))))
+(.reject ⟨189, of_decide_eq_true rfl⟩))))))
+(.reject ⟨153, of_decide_eq_true rfl⟩))))
+(.reject ⟨65, of_decide_eq_true rfl⟩))))
+(.reject ⟨170, of_decide_eq_true rfl⟩))))
+(.reject ⟨25, of_decide_eq_true rfl⟩)))))))))))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked183 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856712453268936065024 185684186863962544317630432357270482162290696 cert183 = true := by
   decide +kernel
 /-- The coverage subtree at node 169; `checked169` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert169 : Certificate 150 1768 1005 := .split ⟨56, of_decide_eq_true rfl⟩ cert170 cert183
+noncomputable def cert169 : Certificate 150 1768 1009 := .split ⟨56, of_decide_eq_true rfl⟩ cert170 cert183
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked169 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 185684186863962544317630432357270482162290696 cert169 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1092737196289658226736131856640395674898137088 185684186863962544317630432357270482162290696 1092737196289658226736131856712453268936065024 185684186863962544317630432429328076200218632 ⟨56, of_decide_eq_true rfl⟩ cert170 cert183 (by decide +kernel) checked170 checked183
 /-- The coverage subtree at node 184; `checked184` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert184 : Certificate 150 1768 1005 := (.reject ⟨420, of_decide_eq_true rfl⟩)
+noncomputable def cert184 : Certificate 150 1768 1009 := (.reject ⟨423, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked184 : Certificate.checkMask projection candidates clauses 1092737196289658226737340782460010304072843264 185684186863962544316421506537655852987584520 cert184 = true := by
   decide +kernel
 /-- The coverage subtree at node 168; `checked168` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert168 : Certificate 150 1768 1005 := .split ⟨80, of_decide_eq_true rfl⟩ cert169 cert184
+noncomputable def cert168 : Certificate 150 1768 1009 := .split ⟨80, of_decide_eq_true rfl⟩ cert169 cert184
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked168 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 185684186863962544316421506537655852987584520 cert168 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1092737196289658226736131856640395674898137088 185684186863962544316421506537655852987584520 1092737196289658226737340782460010304072843264 185684186863962544317630432357270482162290696 ⟨80, of_decide_eq_true rfl⟩ cert169 cert184 (by decide +kernel) checked169 checked184
 /-- The coverage subtree at node 185; `checked185` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert185 : Certificate 150 1768 1005 := (.reject ⟨759, of_decide_eq_true rfl⟩)
+noncomputable def cert185 : Certificate 150 1768 1009 := (.reject ⟨763, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked185 : Certificate.checkMask projection candidates clauses 1094130992864566390682477839032436197492260864 184290390289054380370075524145615330393460744 cert185 = true := by
   decide +kernel
 /-- The coverage subtree at node 167; `checked167` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert167 : Certificate 150 1768 1005 := .split ⟨140, of_decide_eq_true rfl⟩ cert168 cert185
+noncomputable def cert167 : Certificate 150 1768 1009 := .split ⟨140, of_decide_eq_true rfl⟩ cert168 cert185
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked167 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 184290390289054380370075524145615330393460744 cert167 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1092737196289658226736131856640395674898137088 184290390289054380370075524145615330393460744 1094130992864566390682477839032436197492260864 185684186863962544316421506537655852987584520 ⟨140, of_decide_eq_true rfl⟩ cert168 cert185 (by decide +kernel) checked168 checked185
 /-- The coverage subtree at node 186; `checked186` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert186 : Certificate 150 1768 1005 := (.reject ⟨630, of_decide_eq_true rfl⟩)
+noncomputable def cert186 : Certificate 150 1768 1009 := (.reject ⟨634, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked186 : Certificate.checkMask projection candidates clauses 1092737196455811726209246340753371557433180160 184290390122900880896961040032639447858417672 cert186 = true := by
   decide +kernel
 /-- The coverage subtree at node 166; `checked166` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert166 : Certificate 150 1768 1005 := .split ⟨117, of_decide_eq_true rfl⟩ cert167 cert186
+noncomputable def cert166 : Certificate 150 1768 1009 := .split ⟨117, of_decide_eq_true rfl⟩ cert167 cert186
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked166 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 184290390122900880896961040032639447858417672 cert166 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1092737196289658226736131856640395674898137088 184290390122900880896961040032639447858417672 1092737196455811726209246340753371557433180160 184290390289054380370075524145615330393460744 ⟨117, of_decide_eq_true rfl⟩ cert167 cert186 (by decide +kernel) checked167 checked186
 /-- The coverage subtree at node 187; `checked187` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert187 : Certificate 150 1768 1005 := (.reject ⟨740, of_decide_eq_true rfl⟩)
+noncomputable def cert187 : Certificate 150 1768 1009 := (.reject ⟨744, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked187 : Certificate.checkMask projection candidates clauses 1092824308575589986982778480539898207560269824 184203277836969120650314416133136915196284936 cert187 = true := by
   decide +kernel
 /-- The coverage subtree at node 165; `checked165` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert165 : Certificate 150 1768 1005 := .split ⟨136, of_decide_eq_true rfl⟩ cert166 cert187
+noncomputable def cert165 : Certificate 150 1768 1009 := .split ⟨136, of_decide_eq_true rfl⟩ cert166 cert187
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked165 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 184203277836969120650314416133136915196284936 cert165 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1092737196289658226736131856640395674898137088 184203277836969120650314416133136915196284936 1092824308575589986982778480539898207560269824 184290390122900880896961040032639447858417672 ⟨136, of_decide_eq_true rfl⟩ cert166 cert187 (by decide +kernel) checked166 checked187
 /-- The coverage subtree at node 188; `checked188` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert188 : Certificate 150 1768 1005 := (.reject ⟨87, of_decide_eq_true rfl⟩)
+noncomputable def cert188 : Certificate 150 1768 1009 := (.reject ⟨90, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked188 : Certificate.checkMask projection candidates clauses 1092737196289663297338532769558001661710958592 184203277836964050047913503215530928383463432 cert188 = true := by
   decide +kernel
 /-- The coverage subtree at node 164; `checked164` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert164 : Certificate 150 1768 1005 := .split ⟨102, of_decide_eq_true rfl⟩ cert165 cert188
+noncomputable def cert164 : Certificate 150 1768 1009 := .split ⟨102, of_decide_eq_true rfl⟩ cert165 cert188
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked164 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 184203277836964050047913503215530928383463432 cert164 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1092737196289658226736131856640395674898137088 184203277836964050047913503215530928383463432 1092737196289663297338532769558001661710958592 184203277836969120650314416133136915196284936 ⟨102, of_decide_eq_true rfl⟩ cert165 cert188 (by decide +kernel) checked165 checked188
 /-- The coverage subtree at node 189; `checked189` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert189 : Certificate 150 1768 1005 := (.reject ⟨738, of_decide_eq_true rfl⟩)
+noncomputable def cert189 : Certificate 150 1768 1009 := (.reject ⟨742, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked189 : Certificate.checkMask projection candidates clauses 1092780752432624106859455168590146941229203456 184159721693998169924590191265779662052397064 cert189 = true := by
   decide +kernel
 /-- The coverage subtree at node 163; `checked163` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert163 : Certificate 150 1768 1005 := .split ⟨135, of_decide_eq_true rfl⟩ cert164 cert189
+noncomputable def cert163 : Certificate 150 1768 1009 := .split ⟨135, of_decide_eq_true rfl⟩ cert164 cert189
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked163 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 184159721693998169924590191265779662052397064 cert163 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1092737196289658226736131856640395674898137088 184159721693998169924590191265779662052397064 1092780752432624106859455168590146941229203456 184203277836964050047913503215530928383463432 ⟨135, of_decide_eq_true rfl⟩ cert164 cert189 (by decide +kernel) checked164 checked189
 /-- The coverage subtree at node 190; `checked190` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert190 : Certificate 150 1768 1005 := (.reject ⟨664, of_decide_eq_true rfl⟩)
+noncomputable def cert190 : Certificate 150 1768 1009 := (.reject ⟨668, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked190 : Certificate.checkMask projection candidates clauses 1092737206923482193015458839870852157140893696 184159711060174203645263208035323179809640456 cert190 = true := by
   decide +kernel
 /-- The coverage subtree at node 162; `checked162` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert162 : Certificate 150 1768 1005 := .split ⟨123, of_decide_eq_true rfl⟩ cert163 cert190
+noncomputable def cert162 : Certificate 150 1768 1009 := .split ⟨123, of_decide_eq_true rfl⟩ cert163 cert190
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked162 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 184159711060174203645263208035323179809640456 cert162 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1092737196289658226736131856640395674898137088 184159711060174203645263208035323179809640456 1092737206923482193015458839870852157140893696 184159721693998169924590191265779662052397064 ⟨123, of_decide_eq_true rfl⟩ cert163 cert190 (by decide +kernel) checked163 checked190
 /-- The coverage subtree at node 191; `checked191` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert191 : Certificate 150 1768 1005 := (.reject ⟨711, of_decide_eq_true rfl⟩)
+noncomputable def cert191 : Certificate 150 1768 1009 := (.reject ⟨715, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked191 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898141184 184159711060174203645263208035323179809636360 cert191 = true := by
   decide +kernel
 /-- The coverage subtree at node 161; `checked161` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert161 : Certificate 150 1768 1005 := .split ⟨12, of_decide_eq_true rfl⟩ cert162 cert191
+noncomputable def cert161 : Certificate 150 1768 1009 := .split ⟨12, of_decide_eq_true rfl⟩ cert162 cert191
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked161 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 184159711060174203645263208035323179809636360 cert161 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1092737196289658226736131856640395674898137088 184159711060174203645263208035323179809636360 1092737196289658226736131856640395674898141184 184159711060174203645263208035323179809640456 ⟨12, of_decide_eq_true rfl⟩ cert162 cert191 (by decide +kernel) checked162 checked191
 /-- The coverage subtree at node 192; `checked192` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert192 : Certificate 150 1768 1005 := (.reject ⟨544, of_decide_eq_true rfl⟩)
+noncomputable def cert192 : Certificate 150 1768 1009 := (.reject ⟨547, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked192 : Certificate.checkMask projection candidates clauses 1092737196289659494386732084869797171601342464 184159711060172935994662979805921683106430984 cert192 = true := by
   decide +kernel
 /-- The coverage subtree at node 160; `checked160` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert160 : Certificate 150 1768 1005 := .split ⟨100, of_decide_eq_true rfl⟩ cert161 cert192
+noncomputable def cert160 : Certificate 150 1768 1009 := .split ⟨100, of_decide_eq_true rfl⟩ cert161 cert192
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked160 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 184159711060172935994662979805921683106430984 cert160 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1092737196289658226736131856640395674898137088 184159711060172935994662979805921683106430984 1092737196289659494386732084869797171601342464 184159711060174203645263208035323179809636360 ⟨100, of_decide_eq_true rfl⟩ cert161 cert192 (by decide +kernel) checked161 checked192
 /-- The coverage subtree at node 193; `checked193` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert193 : Certificate 150 1768 1005 := (.reject ⟨549, of_decide_eq_true rfl⟩)
+noncomputable def cert193 : Certificate 150 1768 1009 := (.reject ⟨552, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked193 : Certificate.checkMask projection candidates clauses 1092737196289668367940933682475607648523780096 184159711060162794789861153970709709480787976 cert193 = true := by
   decide +kernel
 /-- The coverage subtree at node 159; `checked159` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert159 : Certificate 150 1768 1005 := .split ⟨103, of_decide_eq_true rfl⟩ cert160 cert193
+noncomputable def cert159 : Certificate 150 1768 1009 := .split ⟨103, of_decide_eq_true rfl⟩ cert160 cert193
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked159 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 184159711060162794789861153970709709480787976 cert159 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1092737196289658226736131856640395674898137088 184159711060162794789861153970709709480787976 1092737196289668367940933682475607648523780096 184159711060172935994662979805921683106430984 ⟨103, of_decide_eq_true rfl⟩ cert160 cert193 (by decide +kernel) checked160 checked193
 /-- The coverage subtree at node 194; `checked194` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert194 : Certificate 150 1768 1005 := (.reject ⟨351, of_decide_eq_true rfl⟩)
+noncomputable def cert194 : Certificate 150 1768 1009 := (.reject ⟨354, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked194 : Certificate.checkMask projection candidates clauses 1092737196289658226736131865863767711752912896 184159711060162794789861144747337672626012168 cert194 = true := by
   decide +kernel
 /-- The coverage subtree at node 158; `checked158` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert158 : Certificate 150 1768 1005 := .split ⟨63, of_decide_eq_true rfl⟩ cert159 cert194
+noncomputable def cert158 : Certificate 150 1768 1009 := .split ⟨63, of_decide_eq_true rfl⟩ cert159 cert194
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked158 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 184159711060162794789861144747337672626012168 cert158 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1092737196289658226736131856640395674898137088 184159711060162794789861144747337672626012168 1092737196289658226736131865863767711752912896 184159711060162794789861153970709709480787976 ⟨63, of_decide_eq_true rfl⟩ cert159 cert194 (by decide +kernel) checked159 checked194
 /-- The coverage subtree at node 195; `checked195` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide_eq_true rfl⟩
+noncomputable def cert195 : Certificate 150 1768 1009 := (.split ⟨4, of_decide_eq_true rfl⟩
 (.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨56, of_decide_eq_true rfl⟩
 (.split ⟨97, of_decide_eq_true rfl⟩
 (.split ⟨43, of_decide_eq_true rfl⟩
-(.reject ⟨719, of_decide_eq_true rfl⟩)
+(.reject ⟨723, of_decide_eq_true rfl⟩)
 (.split ⟨103, of_decide_eq_true rfl⟩
-(.reject ⟨720, of_decide_eq_true rfl⟩)
+(.reject ⟨724, of_decide_eq_true rfl⟩)
 (.split ⟨93, of_decide_eq_true rfl⟩
 (.split ⟨25, of_decide_eq_true rfl⟩
 (.split ⟨5, of_decide_eq_true rfl⟩
@@ -7938,7 +7884,7 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨72, of_decide_eq_true rfl⟩
 (.split ⟨100, of_decide_eq_true rfl⟩
 (.split ⟨128, of_decide_eq_true rfl⟩
-(.reject ⟨721, of_decide_eq_true rfl⟩)
+(.reject ⟨725, of_decide_eq_true rfl⟩)
 (.split ⟨13, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
@@ -7963,7 +7909,7 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1581, of_decide_eq_true rfl⟩)
 (.accept ⟨1591, of_decide_eq_true rfl⟩)))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
@@ -7972,11 +7918,11 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1681, of_decide_eq_true rfl⟩)
 (.accept ⟨1691, of_decide_eq_true rfl⟩)))
-(.reject ⟨766, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨770, of_decide_eq_true rfl⟩)))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
@@ -7986,7 +7932,7 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1582, of_decide_eq_true rfl⟩)
 (.accept ⟨1592, of_decide_eq_true rfl⟩)))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
@@ -7995,11 +7941,11 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1682, of_decide_eq_true rfl⟩)
 (.accept ⟨1692, of_decide_eq_true rfl⟩)))
-(.reject ⟨766, of_decide_eq_true rfl⟩)))))
-(.reject ⟨482, of_decide_eq_true rfl⟩))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨770, of_decide_eq_true rfl⟩)))))
+(.reject ⟨485, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
@@ -8014,14 +7960,14 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.accept ⟨1621, of_decide_eq_true rfl⟩)
 (.accept ⟨1631, of_decide_eq_true rfl⟩)))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.reject ⟨481, of_decide_eq_true rfl⟩)
+(.reject ⟨484, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨482, of_decide_eq_true rfl⟩)
+(.reject ⟨485, of_decide_eq_true rfl⟩)
 (.accept ⟨1641, of_decide_eq_true rfl⟩))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
@@ -8031,44 +7977,44 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.accept ⟨1622, of_decide_eq_true rfl⟩)
 (.accept ⟨1632, of_decide_eq_true rfl⟩)))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.reject ⟨481, of_decide_eq_true rfl⟩)
+(.reject ⟨484, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨482, of_decide_eq_true rfl⟩)
+(.reject ⟨485, of_decide_eq_true rfl⟩)
 (.accept ⟨1642, of_decide_eq_true rfl⟩))))))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨767, of_decide_eq_true rfl⟩)
+(.reject ⟨771, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.accept ⟨1708, of_decide_eq_true rfl⟩)
 (.accept ⟨1711, of_decide_eq_true rfl⟩)))
-(.reject ⟨481, of_decide_eq_true rfl⟩))
-(.reject ⟨726, of_decide_eq_true rfl⟩)))))))
+(.reject ⟨484, of_decide_eq_true rfl⟩))
+(.reject ⟨730, of_decide_eq_true rfl⟩)))))))
 (.split ⟨15, of_decide_eq_true rfl⟩
-(.reject ⟨72, of_decide_eq_true rfl⟩)
+(.reject ⟨75, of_decide_eq_true rfl⟩)
 (.split ⟨14, of_decide_eq_true rfl⟩
-(.reject ⟨58, of_decide_eq_true rfl⟩)
+(.reject ⟨61, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨140, of_decide_eq_true rfl⟩
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨623, of_decide_eq_true rfl⟩)
-(.split ⟨117, of_decide_eq_true rfl⟩
+(.reject ⟨626, of_decide_eq_true rfl⟩)
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨503, of_decide_eq_true rfl⟩)
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨117, of_decide_eq_true rfl⟩
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
@@ -8083,9 +8029,9 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1583, of_decide_eq_true rfl⟩)
 (.accept ⟨1593, of_decide_eq_true rfl⟩)))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1603, of_decide_eq_true rfl⟩)
@@ -8093,10 +8039,10 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1623, of_decide_eq_true rfl⟩)
 (.accept ⟨1633, of_decide_eq_true rfl⟩)))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨86, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
@@ -8106,9 +8052,9 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1584, of_decide_eq_true rfl⟩)
 (.accept ⟨1594, of_decide_eq_true rfl⟩)))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1604, of_decide_eq_true rfl⟩)
@@ -8116,9 +8062,9 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1624, of_decide_eq_true rfl⟩)
 (.accept ⟨1634, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨344, of_decide_eq_true rfl⟩)
+(.reject ⟨347, of_decide_eq_true rfl⟩)
 (.split ⟨86, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
@@ -8128,38 +8074,38 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1683, of_decide_eq_true rfl⟩)
 (.accept ⟨1693, of_decide_eq_true rfl⟩))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1684, of_decide_eq_true rfl⟩)
 (.accept ⟨1694, of_decide_eq_true rfl⟩))))
-(.reject ⟨660, of_decide_eq_true rfl⟩))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨664, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.accept ⟨1709, of_decide_eq_true rfl⟩)
 (.accept ⟨1712, of_decide_eq_true rfl⟩))
-(.reject ⟨726, of_decide_eq_true rfl⟩)))))))))
-(.reject ⟨624, of_decide_eq_true rfl⟩))))
-(.reject ⟨488, of_decide_eq_true rfl⟩))))
-(.reject ⟨343, of_decide_eq_true rfl⟩)))
-(.reject ⟨150, of_decide_eq_true rfl⟩)))))
+(.reject ⟨730, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨628, of_decide_eq_true rfl⟩)))))
+(.reject ⟨491, of_decide_eq_true rfl⟩))))
+(.reject ⟨346, of_decide_eq_true rfl⟩)))
+(.reject ⟨153, of_decide_eq_true rfl⟩)))))
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.reject ⟨419, of_decide_eq_true rfl⟩)
+(.reject ⟨422, of_decide_eq_true rfl⟩)
 (.split ⟨140, of_decide_eq_true rfl⟩
-(.reject ⟨420, of_decide_eq_true rfl⟩)
+(.reject ⟨423, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.split ⟨146, of_decide_eq_true rfl⟩
-(.reject ⟨421, of_decide_eq_true rfl⟩)
+(.reject ⟨424, of_decide_eq_true rfl⟩)
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨86, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
@@ -8169,56 +8115,56 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.accept ⟨1719, of_decide_eq_true rfl⟩)
 (.accept ⟨1727, of_decide_eq_true rfl⟩))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.accept ⟨1720, of_decide_eq_true rfl⟩)
 (.accept ⟨1728, of_decide_eq_true rfl⟩))))
-(.reject ⟨766, of_decide_eq_true rfl⟩))
-(.reject ⟨726, of_decide_eq_true rfl⟩))
-(.reject ⟨482, of_decide_eq_true rfl⟩)))
-(.reject ⟨343, of_decide_eq_true rfl⟩))))
-(.reject ⟨418, of_decide_eq_true rfl⟩)))
-(.reject ⟨201, of_decide_eq_true rfl⟩))
+(.reject ⟨770, of_decide_eq_true rfl⟩))
+(.reject ⟨730, of_decide_eq_true rfl⟩))
+(.reject ⟨485, of_decide_eq_true rfl⟩)))
+(.reject ⟨346, of_decide_eq_true rfl⟩))))
+(.reject ⟨421, of_decide_eq_true rfl⟩)))
+(.reject ⟨204, of_decide_eq_true rfl⟩))
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨109, of_decide_eq_true rfl⟩
 (.split ⟨52, of_decide_eq_true rfl⟩
 (.split ⟨60, of_decide_eq_true rfl⟩
-(.reject ⟨599, of_decide_eq_true rfl⟩)
+(.reject ⟨602, of_decide_eq_true rfl⟩)
 (.split ⟨15, of_decide_eq_true rfl⟩
-(.reject ⟨72, of_decide_eq_true rfl⟩)
+(.reject ⟨75, of_decide_eq_true rfl⟩)
 (.split ⟨14, of_decide_eq_true rfl⟩
-(.reject ⟨58, of_decide_eq_true rfl⟩)
+(.reject ⟨61, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨140, of_decide_eq_true rfl⟩
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨80, of_decide_eq_true rfl⟩
 (.split ⟨73, of_decide_eq_true rfl⟩
-(.reject ⟨600, of_decide_eq_true rfl⟩)
+(.reject ⟨603, of_decide_eq_true rfl⟩)
 (.split ⟨32, of_decide_eq_true rfl⟩
-(.reject ⟨366, of_decide_eq_true rfl⟩)
+(.reject ⟨369, of_decide_eq_true rfl⟩)
 (.split ⟨75, of_decide_eq_true rfl⟩
-(.reject ⟨601, of_decide_eq_true rfl⟩)
-(.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨373, of_decide_eq_true rfl⟩)
-(.split ⟨114, of_decide_eq_true rfl⟩
-(.reject ⟨374, of_decide_eq_true rfl⟩)
-(.split ⟨120, of_decide_eq_true rfl⟩
 (.reject ⟨604, of_decide_eq_true rfl⟩)
+(.split ⟨37, of_decide_eq_true rfl⟩
+(.reject ⟨376, of_decide_eq_true rfl⟩)
+(.split ⟨114, of_decide_eq_true rfl⟩
+(.reject ⟨377, of_decide_eq_true rfl⟩)
+(.split ⟨120, of_decide_eq_true rfl⟩
+(.reject ⟨607, of_decide_eq_true rfl⟩)
 (.split ⟨145, of_decide_eq_true rfl⟩
-(.reject ⟨605, of_decide_eq_true rfl⟩)
+(.reject ⟨608, of_decide_eq_true rfl⟩)
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨622, of_decide_eq_true rfl⟩)
-(.split ⟨117, of_decide_eq_true rfl⟩
+(.reject ⟨625, of_decide_eq_true rfl⟩)
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨503, of_decide_eq_true rfl⟩)
+(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.split ⟨117, of_decide_eq_true rfl⟩
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
@@ -8231,9 +8177,9 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1585, of_decide_eq_true rfl⟩)
 (.accept ⟨1595, of_decide_eq_true rfl⟩)))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1605, of_decide_eq_true rfl⟩)
@@ -8242,7 +8188,7 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.accept ⟨1625, of_decide_eq_true rfl⟩)
 (.accept ⟨1635, of_decide_eq_true rfl⟩)))))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨86, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
@@ -8252,9 +8198,9 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1586, of_decide_eq_true rfl⟩)
 (.accept ⟨1596, of_decide_eq_true rfl⟩)))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1606, of_decide_eq_true rfl⟩)
@@ -8262,9 +8208,9 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1626, of_decide_eq_true rfl⟩)
 (.accept ⟨1636, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨344, of_decide_eq_true rfl⟩)
+(.reject ⟨347, of_decide_eq_true rfl⟩)
 (.split ⟨86, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
@@ -8273,59 +8219,59 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.accept ⟨1685, of_decide_eq_true rfl⟩)
 (.accept ⟨1695, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1686, of_decide_eq_true rfl⟩)
 (.accept ⟨1696, of_decide_eq_true rfl⟩))))
-(.reject ⟨660, of_decide_eq_true rfl⟩))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨664, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.accept ⟨1710, of_decide_eq_true rfl⟩)
 (.accept ⟨1713, of_decide_eq_true rfl⟩))
-(.reject ⟨726, of_decide_eq_true rfl⟩)))))))))
-(.reject ⟨624, of_decide_eq_true rfl⟩))))))))))
-(.reject ⟨420, of_decide_eq_true rfl⟩))))
-(.reject ⟨343, of_decide_eq_true rfl⟩)))
-(.reject ⟨150, of_decide_eq_true rfl⟩)))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨592, of_decide_eq_true rfl⟩))
-(.reject ⟨485, of_decide_eq_true rfl⟩)))
+(.reject ⟨730, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨628, of_decide_eq_true rfl⟩)))))))))))
+(.reject ⟨423, of_decide_eq_true rfl⟩))))
+(.reject ⟨346, of_decide_eq_true rfl⟩)))
+(.reject ⟨153, of_decide_eq_true rfl⟩)))))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨595, of_decide_eq_true rfl⟩))
+(.reject ⟨488, of_decide_eq_true rfl⟩)))
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨68, of_decide_eq_true rfl⟩)
+(.reject ⟨71, of_decide_eq_true rfl⟩)
 (.split ⟨7, of_decide_eq_true rfl⟩
 (.split ⟨17, of_decide_eq_true rfl⟩
-(.reject ⟨177, of_decide_eq_true rfl⟩)
+(.reject ⟨180, of_decide_eq_true rfl⟩)
 (.split ⟨16, of_decide_eq_true rfl⟩
 (.split ⟨14, of_decide_eq_true rfl⟩
-(.reject ⟨63, of_decide_eq_true rfl⟩)
+(.reject ⟨66, of_decide_eq_true rfl⟩)
 (.split ⟨15, of_decide_eq_true rfl⟩
-(.reject ⟨64, of_decide_eq_true rfl⟩)
+(.reject ⟨67, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨68, of_decide_eq_true rfl⟩
-(.reject ⟨178, of_decide_eq_true rfl⟩)
+(.reject ⟨181, of_decide_eq_true rfl⟩)
 (.split ⟨73, of_decide_eq_true rfl⟩
-(.reject ⟨179, of_decide_eq_true rfl⟩)
-(.split ⟨75, of_decide_eq_true rfl⟩
-(.reject ⟨180, of_decide_eq_true rfl⟩)
-(.split ⟨114, of_decide_eq_true rfl⟩
 (.reject ⟨182, of_decide_eq_true rfl⟩)
+(.split ⟨75, of_decide_eq_true rfl⟩
+(.reject ⟨183, of_decide_eq_true rfl⟩)
+(.split ⟨114, of_decide_eq_true rfl⟩
+(.reject ⟨185, of_decide_eq_true rfl⟩)
 (.split ⟨33, of_decide_eq_true rfl⟩
 (.split ⟨136, of_decide_eq_true rfl⟩
-(.reject ⟨189, of_decide_eq_true rfl⟩)
+(.reject ⟨192, of_decide_eq_true rfl⟩)
 (.split ⟨32, of_decide_eq_true rfl⟩
-(.reject ⟨366, of_decide_eq_true rfl⟩)
+(.reject ⟨369, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨373, of_decide_eq_true rfl⟩)
+(.reject ⟨376, of_decide_eq_true rfl⟩)
 (.split ⟨85, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨627, of_decide_eq_true rfl⟩)
+(.reject ⟨631, of_decide_eq_true rfl⟩)
 (.split ⟨117, of_decide_eq_true rfl⟩
 (.split ⟨88, of_decide_eq_true rfl⟩
 (.split ⟨99, of_decide_eq_true rfl⟩
@@ -8350,7 +8296,7 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1587, of_decide_eq_true rfl⟩)
 (.accept ⟨1597, of_decide_eq_true rfl⟩)))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
@@ -8359,13 +8305,13 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1687, of_decide_eq_true rfl⟩)
 (.accept ⟨1697, of_decide_eq_true rfl⟩)))
-(.reject ⟨766, of_decide_eq_true rfl⟩)))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨770, of_decide_eq_true rfl⟩)))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨70, of_decide_eq_true rfl⟩
-(.reject ⟨192, of_decide_eq_true rfl⟩)
+(.reject ⟨195, of_decide_eq_true rfl⟩)
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨2, of_decide_eq_true rfl⟩
 (.split ⟨11, of_decide_eq_true rfl⟩
@@ -8388,7 +8334,7 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1588, of_decide_eq_true rfl⟩)
 (.accept ⟨1598, of_decide_eq_true rfl⟩)))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
@@ -8397,26 +8343,26 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1688, of_decide_eq_true rfl⟩)
 (.accept ⟨1698, of_decide_eq_true rfl⟩)))
-(.reject ⟨766, of_decide_eq_true rfl⟩)))
-(.reject ⟨761, of_decide_eq_true rfl⟩))
-(.reject ⟨670, of_decide_eq_true rfl⟩))
-(.reject ⟨664, of_decide_eq_true rfl⟩))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨390, of_decide_eq_true rfl⟩))
-(.reject ⟨53, of_decide_eq_true rfl⟩))
-(.reject ⟨379, of_decide_eq_true rfl⟩))
-(.reject ⟨357, of_decide_eq_true rfl⟩))
-(.reject ⟨346, of_decide_eq_true rfl⟩))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨39, of_decide_eq_true rfl⟩))
+(.reject ⟨770, of_decide_eq_true rfl⟩)))
+(.reject ⟨765, of_decide_eq_true rfl⟩))
+(.reject ⟨674, of_decide_eq_true rfl⟩))
+(.reject ⟨668, of_decide_eq_true rfl⟩))
+(.reject ⟨555, of_decide_eq_true rfl⟩))
+(.reject ⟨393, of_decide_eq_true rfl⟩))
+(.reject ⟨56, of_decide_eq_true rfl⟩))
+(.reject ⟨382, of_decide_eq_true rfl⟩))
+(.reject ⟨360, of_decide_eq_true rfl⟩))
+(.reject ⟨349, of_decide_eq_true rfl⟩))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨42, of_decide_eq_true rfl⟩))
 (.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨145, of_decide_eq_true rfl⟩)))))
+(.reject ⟨148, of_decide_eq_true rfl⟩)))))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.reject ⟨419, of_decide_eq_true rfl⟩)
+(.reject ⟨422, of_decide_eq_true rfl⟩)
 (.split ⟨140, of_decide_eq_true rfl⟩
-(.reject ⟨420, of_decide_eq_true rfl⟩)
+(.reject ⟨423, of_decide_eq_true rfl⟩)
 (.split ⟨146, of_decide_eq_true rfl⟩
-(.reject ⟨421, of_decide_eq_true rfl⟩)
+(.reject ⟨424, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.split ⟨109, of_decide_eq_true rfl⟩
@@ -8424,12 +8370,12 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.accept ⟨1721, of_decide_eq_true rfl⟩)
 (.accept ⟨1729, of_decide_eq_true rfl⟩))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨70, of_decide_eq_true rfl⟩
-(.reject ⟨192, of_decide_eq_true rfl⟩)
+(.reject ⟨195, of_decide_eq_true rfl⟩)
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨2, of_decide_eq_true rfl⟩
 (.split ⟨11, of_decide_eq_true rfl⟩
@@ -8446,26 +8392,26 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.accept ⟨1722, of_decide_eq_true rfl⟩)
 (.accept ⟨1730, of_decide_eq_true rfl⟩))
-(.reject ⟨761, of_decide_eq_true rfl⟩))
-(.reject ⟨670, of_decide_eq_true rfl⟩))
-(.reject ⟨664, of_decide_eq_true rfl⟩))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨390, of_decide_eq_true rfl⟩))
-(.reject ⟨53, of_decide_eq_true rfl⟩))
-(.reject ⟨379, of_decide_eq_true rfl⟩))
-(.reject ⟨357, of_decide_eq_true rfl⟩))
-(.reject ⟨346, of_decide_eq_true rfl⟩))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨39, of_decide_eq_true rfl⟩))
+(.reject ⟨765, of_decide_eq_true rfl⟩))
+(.reject ⟨674, of_decide_eq_true rfl⟩))
+(.reject ⟨668, of_decide_eq_true rfl⟩))
+(.reject ⟨555, of_decide_eq_true rfl⟩))
+(.reject ⟨393, of_decide_eq_true rfl⟩))
+(.reject ⟨56, of_decide_eq_true rfl⟩))
+(.reject ⟨382, of_decide_eq_true rfl⟩))
+(.reject ⟨360, of_decide_eq_true rfl⟩))
+(.reject ⟨349, of_decide_eq_true rfl⟩))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨42, of_decide_eq_true rfl⟩))
 (.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨145, of_decide_eq_true rfl⟩)))))
-(.reject ⟨766, of_decide_eq_true rfl⟩))))))
-(.reject ⟨482, of_decide_eq_true rfl⟩))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨148, of_decide_eq_true rfl⟩)))))
+(.reject ⟨770, of_decide_eq_true rfl⟩))))))
+(.reject ⟨485, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨80, of_decide_eq_true rfl⟩
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
 (.split ⟨109, of_decide_eq_true rfl⟩
@@ -8479,17 +8425,17 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.accept ⟨1627, of_decide_eq_true rfl⟩)
 (.accept ⟨1637, of_decide_eq_true rfl⟩)))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.reject ⟨481, of_decide_eq_true rfl⟩)
+(.reject ⟨484, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨482, of_decide_eq_true rfl⟩)
+(.reject ⟨485, of_decide_eq_true rfl⟩)
 (.accept ⟨1643, of_decide_eq_true rfl⟩))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨70, of_decide_eq_true rfl⟩
-(.reject ⟨192, of_decide_eq_true rfl⟩)
+(.reject ⟨195, of_decide_eq_true rfl⟩)
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨2, of_decide_eq_true rfl⟩
 (.split ⟨11, of_decide_eq_true rfl⟩
@@ -8510,39 +8456,39 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1628, of_decide_eq_true rfl⟩)
 (.accept ⟨1638, of_decide_eq_true rfl⟩)))
-(.reject ⟨761, of_decide_eq_true rfl⟩))
-(.reject ⟨670, of_decide_eq_true rfl⟩))
-(.reject ⟨664, of_decide_eq_true rfl⟩))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨390, of_decide_eq_true rfl⟩))
-(.reject ⟨53, of_decide_eq_true rfl⟩))
-(.reject ⟨379, of_decide_eq_true rfl⟩))
-(.reject ⟨357, of_decide_eq_true rfl⟩))
-(.reject ⟨346, of_decide_eq_true rfl⟩))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨39, of_decide_eq_true rfl⟩))
+(.reject ⟨765, of_decide_eq_true rfl⟩))
+(.reject ⟨674, of_decide_eq_true rfl⟩))
+(.reject ⟨668, of_decide_eq_true rfl⟩))
+(.reject ⟨555, of_decide_eq_true rfl⟩))
+(.reject ⟨393, of_decide_eq_true rfl⟩))
+(.reject ⟨56, of_decide_eq_true rfl⟩))
+(.reject ⟨382, of_decide_eq_true rfl⟩))
+(.reject ⟨360, of_decide_eq_true rfl⟩))
+(.reject ⟨349, of_decide_eq_true rfl⟩))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨42, of_decide_eq_true rfl⟩))
 (.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨145, of_decide_eq_true rfl⟩)))
-(.reject ⟨190, of_decide_eq_true rfl⟩))))
-(.reject ⟨662, of_decide_eq_true rfl⟩)))
-(.reject ⟨421, of_decide_eq_true rfl⟩))
-(.reject ⟨194, of_decide_eq_true rfl⟩)))
+(.reject ⟨148, of_decide_eq_true rfl⟩)))
+(.reject ⟨193, of_decide_eq_true rfl⟩))))
+(.reject ⟨666, of_decide_eq_true rfl⟩)))
+(.reject ⟨424, of_decide_eq_true rfl⟩))
+(.reject ⟨197, of_decide_eq_true rfl⟩)))
+(.reject ⟨177, of_decide_eq_true rfl⟩))
 (.reject ⟨174, of_decide_eq_true rfl⟩))
-(.reject ⟨171, of_decide_eq_true rfl⟩))
 (.split ⟨60, of_decide_eq_true rfl⟩
-(.reject ⟨599, of_decide_eq_true rfl⟩)
+(.reject ⟨602, of_decide_eq_true rfl⟩)
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨140, of_decide_eq_true rfl⟩
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨80, of_decide_eq_true rfl⟩
 (.split ⟨120, of_decide_eq_true rfl⟩
-(.reject ⟨604, of_decide_eq_true rfl⟩)
+(.reject ⟨607, of_decide_eq_true rfl⟩)
 (.split ⟨145, of_decide_eq_true rfl⟩
-(.reject ⟨605, of_decide_eq_true rfl⟩)
+(.reject ⟨608, of_decide_eq_true rfl⟩)
 (.split ⟨146, of_decide_eq_true rfl⟩
 (.split ⟨122, of_decide_eq_true rfl⟩
 (.split ⟨10, of_decide_eq_true rfl⟩
@@ -8558,10 +8504,10 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1589, of_decide_eq_true rfl⟩)
 (.accept ⟨1599, of_decide_eq_true rfl⟩)))
-(.reject ⟨482, of_decide_eq_true rfl⟩))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨485, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
@@ -8571,17 +8517,17 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.accept ⟨1629, of_decide_eq_true rfl⟩)
 (.accept ⟨1639, of_decide_eq_true rfl⟩)))
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.reject ⟨481, of_decide_eq_true rfl⟩)
+(.reject ⟨484, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨482, of_decide_eq_true rfl⟩)
+(.reject ⟨485, of_decide_eq_true rfl⟩)
 (.accept ⟨1644, of_decide_eq_true rfl⟩))))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨70, of_decide_eq_true rfl⟩
-(.reject ⟨192, of_decide_eq_true rfl⟩)
+(.reject ⟨195, of_decide_eq_true rfl⟩)
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨2, of_decide_eq_true rfl⟩
 (.split ⟨11, of_decide_eq_true rfl⟩
@@ -8604,9 +8550,9 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1590, of_decide_eq_true rfl⟩)
 (.accept ⟨1600, of_decide_eq_true rfl⟩)))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨20, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1610, of_decide_eq_true rfl⟩)
@@ -8614,23 +8560,23 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1630, of_decide_eq_true rfl⟩)
 (.accept ⟨1640, of_decide_eq_true rfl⟩)))))
-(.reject ⟨761, of_decide_eq_true rfl⟩))
-(.reject ⟨670, of_decide_eq_true rfl⟩))
-(.reject ⟨664, of_decide_eq_true rfl⟩))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨390, of_decide_eq_true rfl⟩))
-(.reject ⟨53, of_decide_eq_true rfl⟩))
-(.reject ⟨379, of_decide_eq_true rfl⟩))
-(.reject ⟨357, of_decide_eq_true rfl⟩))
-(.reject ⟨346, of_decide_eq_true rfl⟩))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨39, of_decide_eq_true rfl⟩))
+(.reject ⟨765, of_decide_eq_true rfl⟩))
+(.reject ⟨674, of_decide_eq_true rfl⟩))
+(.reject ⟨668, of_decide_eq_true rfl⟩))
+(.reject ⟨555, of_decide_eq_true rfl⟩))
+(.reject ⟨393, of_decide_eq_true rfl⟩))
+(.reject ⟨56, of_decide_eq_true rfl⟩))
+(.reject ⟨382, of_decide_eq_true rfl⟩))
+(.reject ⟨360, of_decide_eq_true rfl⟩))
+(.reject ⟨349, of_decide_eq_true rfl⟩))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨42, of_decide_eq_true rfl⟩))
 (.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨145, of_decide_eq_true rfl⟩)))
-(.reject ⟨190, of_decide_eq_true rfl⟩))))
-(.reject ⟨662, of_decide_eq_true rfl⟩))
+(.reject ⟨148, of_decide_eq_true rfl⟩)))
+(.reject ⟨193, of_decide_eq_true rfl⟩))))
+(.reject ⟨666, of_decide_eq_true rfl⟩))
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨344, of_decide_eq_true rfl⟩)
+(.reject ⟨347, of_decide_eq_true rfl⟩)
 (.split ⟨92, of_decide_eq_true rfl⟩
 (.split ⟨86, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
@@ -8641,12 +8587,12 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1689, of_decide_eq_true rfl⟩)
 (.accept ⟨1699, of_decide_eq_true rfl⟩))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨581, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨584, of_decide_eq_true rfl⟩))
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨70, of_decide_eq_true rfl⟩
-(.reject ⟨192, of_decide_eq_true rfl⟩)
+(.reject ⟨195, of_decide_eq_true rfl⟩)
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨2, of_decide_eq_true rfl⟩
 (.split ⟨11, of_decide_eq_true rfl⟩
@@ -8663,31 +8609,31 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1690, of_decide_eq_true rfl⟩)
 (.accept ⟨1700, of_decide_eq_true rfl⟩))
-(.reject ⟨761, of_decide_eq_true rfl⟩))
-(.reject ⟨670, of_decide_eq_true rfl⟩))
-(.reject ⟨664, of_decide_eq_true rfl⟩))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨390, of_decide_eq_true rfl⟩))
-(.reject ⟨53, of_decide_eq_true rfl⟩))
-(.reject ⟨379, of_decide_eq_true rfl⟩))
-(.reject ⟨357, of_decide_eq_true rfl⟩))
-(.reject ⟨346, of_decide_eq_true rfl⟩))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨39, of_decide_eq_true rfl⟩))
+(.reject ⟨765, of_decide_eq_true rfl⟩))
+(.reject ⟨674, of_decide_eq_true rfl⟩))
+(.reject ⟨668, of_decide_eq_true rfl⟩))
+(.reject ⟨555, of_decide_eq_true rfl⟩))
+(.reject ⟨393, of_decide_eq_true rfl⟩))
+(.reject ⟨56, of_decide_eq_true rfl⟩))
+(.reject ⟨382, of_decide_eq_true rfl⟩))
+(.reject ⟨360, of_decide_eq_true rfl⟩))
+(.reject ⟨349, of_decide_eq_true rfl⟩))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨42, of_decide_eq_true rfl⟩))
 (.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨145, of_decide_eq_true rfl⟩)))))
-(.reject ⟨660, of_decide_eq_true rfl⟩))
-(.reject ⟨86, of_decide_eq_true rfl⟩))
+(.reject ⟨148, of_decide_eq_true rfl⟩)))))
+(.reject ⟨664, of_decide_eq_true rfl⟩))
+(.reject ⟨89, of_decide_eq_true rfl⟩))
 (.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨193, of_decide_eq_true rfl⟩)
+(.reject ⟨196, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨452, of_decide_eq_true rfl⟩)
+(.reject ⟨455, of_decide_eq_true rfl⟩)
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨36, of_decide_eq_true rfl⟩)
+(.reject ⟨39, of_decide_eq_true rfl⟩)
 (.split ⟨70, of_decide_eq_true rfl⟩
-(.reject ⟨192, of_decide_eq_true rfl⟩)
+(.reject ⟨195, of_decide_eq_true rfl⟩)
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨2, of_decide_eq_true rfl⟩
 (.split ⟨11, of_decide_eq_true rfl⟩
@@ -8702,46 +8648,46 @@ noncomputable def cert195 : Certificate 150 1768 1005 := (.split ⟨4, of_decide
 (.split ⟨124, of_decide_eq_true rfl⟩
 (.split ⟨19, of_decide_eq_true rfl⟩
 (.accept ⟨1714, of_decide_eq_true rfl⟩)
-(.reject ⟨726, of_decide_eq_true rfl⟩))
-(.reject ⟨670, of_decide_eq_true rfl⟩))
-(.reject ⟨664, of_decide_eq_true rfl⟩))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨390, of_decide_eq_true rfl⟩))
-(.reject ⟨53, of_decide_eq_true rfl⟩))
-(.reject ⟨379, of_decide_eq_true rfl⟩))
-(.reject ⟨357, of_decide_eq_true rfl⟩))
-(.reject ⟨346, of_decide_eq_true rfl⟩))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨39, of_decide_eq_true rfl⟩))
+(.reject ⟨730, of_decide_eq_true rfl⟩))
+(.reject ⟨674, of_decide_eq_true rfl⟩))
+(.reject ⟨668, of_decide_eq_true rfl⟩))
+(.reject ⟨555, of_decide_eq_true rfl⟩))
+(.reject ⟨393, of_decide_eq_true rfl⟩))
+(.reject ⟨56, of_decide_eq_true rfl⟩))
+(.reject ⟨382, of_decide_eq_true rfl⟩))
+(.reject ⟨360, of_decide_eq_true rfl⟩))
+(.reject ⟨349, of_decide_eq_true rfl⟩))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨42, of_decide_eq_true rfl⟩))
 (.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨145, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨487, of_decide_eq_true rfl⟩))))))
-(.reject ⟨420, of_decide_eq_true rfl⟩))))
-(.reject ⟨343, of_decide_eq_true rfl⟩)))))
-(.reject ⟨653, of_decide_eq_true rfl⟩))
-(.reject ⟨156, of_decide_eq_true rfl⟩))
-(.reject ⟨742, of_decide_eq_true rfl⟩))
-(.reject ⟨741, of_decide_eq_true rfl⟩))
-(.reject ⟨629, of_decide_eq_true rfl⟩)))
-(.reject ⟨446, of_decide_eq_true rfl⟩)))))
-(.reject ⟨186, of_decide_eq_true rfl⟩))))))
-(.reject ⟨150, of_decide_eq_true rfl⟩))))
-(.reject ⟨62, of_decide_eq_true rfl⟩)))
-(.reject ⟨167, of_decide_eq_true rfl⟩))))
-(.reject ⟨753, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
-(.reject ⟨706, of_decide_eq_true rfl⟩)))
-(.reject ⟨542, of_decide_eq_true rfl⟩))
-(.reject ⟨362, of_decide_eq_true rfl⟩))
-(.reject ⟨350, of_decide_eq_true rfl⟩))
+(.reject ⟨148, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨490, of_decide_eq_true rfl⟩))))))
+(.reject ⟨423, of_decide_eq_true rfl⟩))))
+(.reject ⟨346, of_decide_eq_true rfl⟩)))))
+(.reject ⟨657, of_decide_eq_true rfl⟩))
+(.reject ⟨159, of_decide_eq_true rfl⟩))
+(.reject ⟨746, of_decide_eq_true rfl⟩))
+(.reject ⟨745, of_decide_eq_true rfl⟩))
+(.reject ⟨633, of_decide_eq_true rfl⟩)))
+(.reject ⟨449, of_decide_eq_true rfl⟩)))))
+(.reject ⟨189, of_decide_eq_true rfl⟩))))))
+(.reject ⟨153, of_decide_eq_true rfl⟩))))
+(.reject ⟨65, of_decide_eq_true rfl⟩)))
+(.reject ⟨170, of_decide_eq_true rfl⟩))))
+(.reject ⟨757, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
+(.reject ⟨710, of_decide_eq_true rfl⟩)))
+(.reject ⟨545, of_decide_eq_true rfl⟩))
+(.reject ⟨365, of_decide_eq_true rfl⟩))
 (.reject ⟨353, of_decide_eq_true rfl⟩))
+(.reject ⟨356, of_decide_eq_true rfl⟩))
 (.reject ⟨17, of_decide_eq_true rfl⟩))
-(.reject ⟨118, of_decide_eq_true rfl⟩))
-(.reject ⟨501, of_decide_eq_true rfl⟩))))
-(.reject ⟨519, of_decide_eq_true rfl⟩))
-(.reject ⟨319, of_decide_eq_true rfl⟩))
-(.reject ⟨27, of_decide_eq_true rfl⟩))
+(.reject ⟨121, of_decide_eq_true rfl⟩))
+(.reject ⟨504, of_decide_eq_true rfl⟩))))
+(.reject ⟨522, of_decide_eq_true rfl⟩))
+(.reject ⟨322, of_decide_eq_true rfl⟩))
+(.reject ⟨29, of_decide_eq_true rfl⟩))
 (.reject ⟨15, of_decide_eq_true rfl⟩))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -8749,388 +8695,388 @@ private theorem checked195 : Certificate.checkMask projection candidates clauses
   decide +kernel
 /-- The coverage subtree at node 157; `checked157` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert157 : Certificate 150 1768 1005 := .split ⟨130, of_decide_eq_true rfl⟩ cert158 cert195
+noncomputable def cert157 : Certificate 150 1768 1009 := .split ⟨130, of_decide_eq_true rfl⟩ cert158 cert195
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked157 : Certificate.checkMask projection candidates clauses 1092737196289658226736131856640395674898137088 184158349930695111036007291248907945553166344 cert157 = true := by
   exact Certificate.checkMask_split projection candidates clauses 1092737196289658226736131856640395674898137088 184158349930695111036007291248907945553166344 1092738557419125910489985710138825401970982912 184159711060162794789861144747337672626012168 ⟨130, of_decide_eq_true rfl⟩ cert158 cert195 (by decide +kernel) checked158 checked195
 /-- The coverage subtree at node 155; `checked155` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert155 : Certificate 150 1768 1005 := .split ⟨149, of_decide_eq_true rfl⟩ cert156 cert157
+noncomputable def cert155 : Certificate 150 1768 1009 := .split ⟨149, of_decide_eq_true rfl⟩ cert156 cert157
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked155 : Certificate.checkMask projection candidates clauses 379113349936678286206988871915648106706763776 184158349930695111036007291248907945553166344 cert155 = true := by
   exact Certificate.checkMask_split projection candidates clauses 379113349936678286206988871915648106706763776 184158349930695111036007291248907945553166344 1092737196289658226736131856640395674898137088 897782196283675051565150275973655513744539656 ⟨149, of_decide_eq_true rfl⟩ cert156 cert157 (by decide +kernel) checked156 checked157
 /-- The coverage subtree at node 153; `checked153` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert153 : Certificate 150 1768 1005 := .split ⟨67, of_decide_eq_true rfl⟩ cert154 cert155
+noncomputable def cert153 : Certificate 150 1768 1009 := .split ⟨67, of_decide_eq_true rfl⟩ cert154 cert155
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked153 : Certificate.checkMask projection candidates clauses 379113349936678286206988724341695517030350848 184158349930695111036007291248907945553166344 cert153 = true := by
   exact Certificate.checkMask_split projection candidates clauses 379113349936678286206988724341695517030350848 184158349930695111036007291248907945553166344 379113349936678286206988871915648106706763776 184158349930695111036007438822860535229579272 ⟨67, of_decide_eq_true rfl⟩ cert154 cert155 (by decide +kernel) checked154 checked155
 /-- The coverage subtree at node 151; `checked151` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert151 : Certificate 150 1768 1005 := .split ⟨148, of_decide_eq_true rfl⟩ cert152 cert153
+noncomputable def cert151 : Certificate 150 1768 1009 := .split ⟨148, of_decide_eq_true rfl⟩ cert152 cert153
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked151 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 184158349930695111036007291248907945553166344 cert151 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 184158349930695111036007291248907945553166344 379113349936678286206988724341695517030350848 540970273107185081300578783611281729648853000 ⟨148, of_decide_eq_true rfl⟩ cert152 cert153 (by decide +kernel) checked152 checked153
 /-- The coverage subtree at node 196; `checked196` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert196 : Certificate 150 1768 1005 := (.reject ⟨771, of_decide_eq_true rfl⟩)
+noncomputable def cert196 : Certificate 150 1768 1009 := (.reject ⟨775, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked196 : Certificate.checkMask projection candidates clauses 200707388348433301074702978160508624982507520 5752388342450125903721545067721053505323016 cert196 = true := by
   decide +kernel
 /-- The coverage subtree at node 150; `checked150` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert150 : Certificate 150 1768 1005 := .split ⟨147, of_decide_eq_true rfl⟩ cert151 cert196
+noncomputable def cert150 : Certificate 150 1768 1009 := .split ⟨147, of_decide_eq_true rfl⟩ cert151 cert196
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked150 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 5752388342450125903721545067721053505323016 cert150 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 5752388342450125903721545067721053505323016 200707388348433301074702978160508624982507520 184158349930695111036007291248907945553166344 ⟨147, of_decide_eq_true rfl⟩ cert151 cert196 (by decide +kernel) checked151 checked196
 /-- The coverage subtree at node 197; `checked197` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert197 : Certificate 150 1768 1005 := (.reject ⟨355, of_decide_eq_true rfl⟩)
+noncomputable def cert197 : Certificate 150 1768 1009 := (.reject ⟨358, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked197 : Certificate.checkMask projection candidates clauses 22301426760188315942417268872809880353767424 5752388342450125903721508174232906086219784 cert197 = true := by
   decide +kernel
 /-- The coverage subtree at node 149; `checked149` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert149 : Certificate 150 1768 1005 := .split ⟨65, of_decide_eq_true rfl⟩ cert150 cert197
+noncomputable def cert149 : Certificate 150 1768 1009 := .split ⟨65, of_decide_eq_true rfl⟩ cert150 cert197
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked149 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 5752388342450125903721508174232906086219784 cert149 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 5752388342450125903721508174232906086219784 22301426760188315942417268872809880353767424 5752388342450125903721545067721053505323016 ⟨65, of_decide_eq_true rfl⟩ cert150 cert197 (by decide +kernel) checked150 checked197
 /-- The coverage subtree at node 198; `checked198` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert198 : Certificate 150 1768 1005 := (.reject ⟨762, of_decide_eq_true rfl⟩)
+noncomputable def cert198 : Certificate 150 1768 1009 := (.reject ⟨766, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked198 : Certificate.checkMask projection candidates clauses 27876613059820971727801161547483823311159296 177202042817470118337578606070815709724680 cert198 = true := by
   decide +kernel
 /-- The coverage subtree at node 148; `checked148` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert148 : Certificate 150 1768 1005 := .split ⟨142, of_decide_eq_true rfl⟩ cert149 cert198
+noncomputable def cert148 : Certificate 150 1768 1009 := .split ⟨142, of_decide_eq_true rfl⟩ cert149 cert198
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked148 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 177202042817470118337578606070815709724680 cert148 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 177202042817470118337578606070815709724680 27876613059820971727801161547483823311159296 5752388342450125903721508174232906086219784 ⟨142, of_decide_eq_true rfl⟩ cert149 cert198 (by decide +kernel) checked149 checked198
 /-- The coverage subtree at node 199; `checked199` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert199 : Certificate 150 1768 1005 := (.reject ⟨744, of_decide_eq_true rfl⟩)
+noncomputable def cert199 : Certificate 150 1768 1009 := (.reject ⟨748, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked199 : Certificate.checkMask projection candidates clauses 22475651332051836435710479778326798258929664 2977470953949625044330807065750385459208 cert199 = true := by
   decide +kernel
 /-- The coverage subtree at node 147; `checked147` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert147 : Certificate 150 1768 1005 := .split ⟨137, of_decide_eq_true rfl⟩ cert148 cert199
+noncomputable def cert147 : Certificate 150 1768 1009 := .split ⟨137, of_decide_eq_true rfl⟩ cert148 cert199
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked147 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 2977470953949625044330807065750385459208 cert147 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 2977470953949625044330807065750385459208 22475651332051836435710479778326798258929664 177202042817470118337578606070815709724680 ⟨137, of_decide_eq_true rfl⟩ cert148 cert199 (by decide +kernel) checked148 checked199
 /-- The coverage subtree at node 200; `checked200` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert200 : Certificate 150 1768 1005 := (.reject ⟨709, of_decide_eq_true rfl⟩)
+noncomputable def cert200 : Certificate 150 1768 1009 := (.reject ⟨713, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked200 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664200 2977470953949625044330807065750385459200 cert200 = true := by
   decide +kernel
 /-- The coverage subtree at node 146; `checked146` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert146 : Certificate 150 1768 1005 := .split ⟨3, of_decide_eq_true rfl⟩ cert147 cert200
+noncomputable def cert146 : Certificate 150 1768 1009 := .split ⟨3, of_decide_eq_true rfl⟩ cert147 cert200
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked146 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 2977470953949625044330807065750385459200 cert146 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 2977470953949625044330807065750385459200 22301426760188315942417231979321732934664200 2977470953949625044330807065750385459208 ⟨3, of_decide_eq_true rfl⟩ cert147 cert200 (by decide +kernel) checked147 checked200
 /-- The coverage subtree at node 201; `checked201` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert201 : Certificate 150 1768 1005 := (.reject ⟨414, of_decide_eq_true rfl⟩)
+noncomputable def cert201 : Certificate 150 1768 1009 := (.reject ⟨417, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked201 : Certificate.checkMask projection candidates clauses 22301426760188315943021694889129047522017280 2977470953949624439867897258435798106112 cert201 = true := by
   decide +kernel
 /-- The coverage subtree at node 145; `checked145` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert145 : Certificate 150 1768 1005 := .split ⟨79, of_decide_eq_true rfl⟩ cert146 cert201
+noncomputable def cert145 : Certificate 150 1768 1009 := .split ⟨79, of_decide_eq_true rfl⟩ cert146 cert201
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked145 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 2977470953949624439867897258435798106112 cert145 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 2977470953949624439867897258435798106112 22301426760188315943021694889129047522017280 2977470953949625044330807065750385459200 ⟨79, of_decide_eq_true rfl⟩ cert146 cert201 (by decide +kernel) checked146 checked201
 /-- The coverage subtree at node 202; `checked202` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert202 : Certificate 150 1768 1005 := (.reject ⟨688, of_decide_eq_true rfl⟩)
+noncomputable def cert202 : Certificate 150 1768 1009 := (.reject ⟨692, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked202 : Certificate.checkMask projection candidates clauses 22301596901371776411648963666625448818769920 2807329770489155208136209954719914000384 cert202 = true := by
   decide +kernel
 /-- The coverage subtree at node 144; `checked144` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert144 : Certificate 150 1768 1005 := .split ⟨127, of_decide_eq_true rfl⟩ cert145 cert202
+noncomputable def cert144 : Certificate 150 1768 1009 := .split ⟨127, of_decide_eq_true rfl⟩ cert145 cert202
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked144 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 2807329770489155208136209954719914000384 cert144 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 2807329770489155208136209954719914000384 22301596901371776411648963666625448818769920 2977470953949624439867897258435798106112 ⟨127, of_decide_eq_true rfl⟩ cert145 cert202 (by decide +kernel) checked145 checked202
 /-- The coverage subtree at node 203; `checked203` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert203 : Certificate 150 1768 1005 := (.reject ⟨674, of_decide_eq_true rfl⟩)
+noncomputable def cert203 : Certificate 150 1768 1009 := (.reject ⟨678, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked203 : Certificate.checkMask projection candidates clauses 22301511830780046177033097822973590876717056 2722259178758920592270366302861971947520 cert203 = true := by
   decide +kernel
 /-- The coverage subtree at node 143; `checked143` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert143 : Certificate 150 1768 1005 := .split ⟨126, of_decide_eq_true rfl⟩ cert144 cert203
+noncomputable def cert143 : Certificate 150 1768 1009 := .split ⟨126, of_decide_eq_true rfl⟩ cert144 cert203
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked143 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 2722259178758920592270366302861971947520 cert143 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 2722259178758920592270366302861971947520 22301511830780046177033097822973590876717056 2807329770489155208136209954719914000384 ⟨126, of_decide_eq_true rfl⟩ cert144 cert203 (by decide +kernel) checked144 checked203
 /-- The coverage subtree at node 204; `checked204` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert204 : Certificate 150 1768 1005 := (.reject ⟨571, of_decide_eq_true rfl⟩)
+noncomputable def cert204 : Certificate 150 1768 1009 := (.reject ⟨574, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked204 : Certificate.checkMask projection candidates clauses 22301426760350575219246445342713310944952320 2722259016499643763057002911283961659392 cert204 = true := by
   decide +kernel
 /-- The coverage subtree at node 142; `checked142` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert142 : Certificate 150 1768 1005 := .split ⟨107, of_decide_eq_true rfl⟩ cert143 cert204
+noncomputable def cert142 : Certificate 150 1768 1009 := .split ⟨107, of_decide_eq_true rfl⟩ cert143 cert204
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked142 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 2722259016499643763057002911283961659392 cert142 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 2722259016499643763057002911283961659392 22301426760350575219246445342713310944952320 2722259178758920592270366302861971947520 ⟨107, of_decide_eq_true rfl⟩ cert143 cert204 (by decide +kernel) checked143 checked204
 /-- The coverage subtree at node 205; `checked205` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert205 : Certificate 150 1768 1005 := (.reject ⟨123, of_decide_eq_true rfl⟩)
+noncomputable def cert205 : Certificate 150 1768 1009 := (.reject ⟨126, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked205 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321733001773056 2722259016499643763057002911283894550528 cert205 = true := by
   decide +kernel
 /-- The coverage subtree at node 141; `checked141` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert141 : Certificate 150 1768 1005 := .split ⟨26, of_decide_eq_true rfl⟩ cert142 cert205
+noncomputable def cert141 : Certificate 150 1768 1009 := .split ⟨26, of_decide_eq_true rfl⟩ cert142 cert205
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked141 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 2722259016499643763057002911283894550528 cert141 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 2722259016499643763057002911283894550528 22301426760188315942417231979321733001773056 2722259016499643763057002911283961659392 ⟨26, of_decide_eq_true rfl⟩ cert142 cert205 (by decide +kernel) checked142 checked205
 /-- The coverage subtree at node 206; `checked206` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert206 : Certificate 150 1768 1005 := (.reject ⟨556, of_decide_eq_true rfl⟩)
+noncomputable def cert206 : Certificate 150 1768 1009 := (.reject ⟨559, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked206 : Certificate.checkMask projection candidates clauses 22301426760269445580831838661017521939808256 2722258935370005348450321215494889406464 cert206 = true := by
   decide +kernel
 /-- The coverage subtree at node 140; `checked140` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert140 : Certificate 150 1768 1005 := .split ⟨106, of_decide_eq_true rfl⟩ cert141 cert206
+noncomputable def cert140 : Certificate 150 1768 1009 := .split ⟨106, of_decide_eq_true rfl⟩ cert141 cert206
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked140 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 2722258935370005348450321215494889406464 cert140 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 2722258935370005348450321215494889406464 22301426760269445580831838661017521939808256 2722259016499643763057002911283894550528 ⟨106, of_decide_eq_true rfl⟩ cert141 cert206 (by decide +kernel) checked141 checked206
 /-- The coverage subtree at node 207; `checked207` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert207 : Certificate 150 1768 1005 := (.reject ⟨112, of_decide_eq_true rfl⟩)
+noncomputable def cert207 : Certificate 150 1768 1009 := (.reject ⟨115, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked207 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732943052800 2722258935370005348450321215494881017856 cert207 = true := by
   decide +kernel
 /-- The coverage subtree at node 139; `checked139` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert139 : Certificate 150 1768 1005 := .split ⟨23, of_decide_eq_true rfl⟩ cert140 cert207
+noncomputable def cert139 : Certificate 150 1768 1009 := .split ⟨23, of_decide_eq_true rfl⟩ cert140 cert207
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked139 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 2722258935370005348450321215494881017856 cert139 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 2722258935370005348450321215494881017856 22301426760188315942417231979321732943052800 2722258935370005348450321215494889406464 ⟨23, of_decide_eq_true rfl⟩ cert140 cert207 (by decide +kernel) checked140 checked207
 /-- The coverage subtree at node 208; `checked208` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert208 : Certificate 150 1768 1005 := (.reject ⟨71, of_decide_eq_true rfl⟩)
+noncomputable def cert208 : Certificate 150 1768 1009 := (.reject ⟨74, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked208 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979603207911374848 2722258935370005348450320934019904307200 cert208 = true := by
   decide +kernel
 /-- The coverage subtree at node 138; `checked138` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert138 : Certificate 150 1768 1005 := .split ⟨48, of_decide_eq_true rfl⟩ cert139 cert208
+noncomputable def cert138 : Certificate 150 1768 1009 := .split ⟨48, of_decide_eq_true rfl⟩ cert139 cert208
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked138 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 2722258935370005348450320934019904307200 cert138 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 2722258935370005348450320934019904307200 22301426760188315942417231979603207911374848 2722258935370005348450321215494881017856 ⟨48, of_decide_eq_true rfl⟩ cert139 cert208 (by decide +kernel) checked139 checked208
 /-- The coverage subtree at node 209; `checked209` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert209 : Certificate 150 1768 1005 := (.reject ⟨442, of_decide_eq_true rfl⟩)
+noncomputable def cert209 : Certificate 150 1768 1009 := (.reject ⟨445, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked209 : Certificate.checkMask projection candidates clauses 22301426760188315961760045093155799729963008 2722258935369986005637207099953109008384 cert209 = true := by
   decide +kernel
 /-- The coverage subtree at node 137; `checked137` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert137 : Certificate 150 1768 1005 := .split ⟨84, of_decide_eq_true rfl⟩ cert138 cert209
+noncomputable def cert137 : Certificate 150 1768 1009 := .split ⟨84, of_decide_eq_true rfl⟩ cert138 cert209
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked137 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 2722258935369986005637207099953109008384 cert137 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 2722258935369986005637207099953109008384 22301426760188315961760045093155799729963008 2722258935370005348450320934019904307200 ⟨84, of_decide_eq_true rfl⟩ cert138 cert209 (by decide +kernel) checked138 checked209
 /-- The coverage subtree at node 210; `checked210` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert210 : Certificate 150 1768 1005 := (.reject ⟨288, of_decide_eq_true rfl⟩)
+noncomputable def cert210 : Certificate 150 1768 1009 := (.reject ⟨291, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked210 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979462470423019520 2722258935369986005637206959215620653056 cert210 = true := by
   decide +kernel
 /-- The coverage subtree at node 136; `checked136` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert136 : Certificate 150 1768 1005 := .split ⟨47, of_decide_eq_true rfl⟩ cert137 cert210
+noncomputable def cert136 : Certificate 150 1768 1009 := .split ⟨47, of_decide_eq_true rfl⟩ cert137 cert210
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked136 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 2722258935369986005637206959215620653056 cert136 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 2722258935369986005637206959215620653056 22301426760188315942417231979462470423019520 2722258935369986005637207099953109008384 ⟨47, of_decide_eq_true rfl⟩ cert137 cert210 (by decide +kernel) checked137 checked210
 /-- The coverage subtree at node 211; `checked211` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert211 : Certificate 150 1768 1005 := (.reject ⟨249, of_decide_eq_true rfl⟩)
+noncomputable def cert211 : Certificate 150 1768 1009 := (.reject ⟨252, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked211 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979356917306753024 2722258935369986005637206924031248564224 cert211 = true := by
   decide +kernel
 /-- The coverage subtree at node 135; `checked135` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert135 : Certificate 150 1768 1005 := .split ⟨45, of_decide_eq_true rfl⟩ cert136 cert211
+noncomputable def cert135 : Certificate 150 1768 1009 := .split ⟨45, of_decide_eq_true rfl⟩ cert136 cert211
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked135 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 2722258935369986005637206924031248564224 cert135 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 2722258935369986005637206924031248564224 22301426760188315942417231979356917306753024 2722258935369986005637206959215620653056 ⟨45, of_decide_eq_true rfl⟩ cert136 cert211 (by decide +kernel) checked136 checked211
 /-- The coverage subtree at node 212; `checked212` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert212 : Certificate 150 1768 1005 := (.reject ⟨115, of_decide_eq_true rfl⟩)
+noncomputable def cert212 : Certificate 150 1768 1009 := (.reject ⟨118, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked212 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732951441408 2722258935369986005637206924031231787008 cert212 = true := by
   decide +kernel
 /-- The coverage subtree at node 134; `checked134` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert134 : Certificate 150 1768 1005 := .split ⟨24, of_decide_eq_true rfl⟩ cert135 cert212
+noncomputable def cert134 : Certificate 150 1768 1009 := .split ⟨24, of_decide_eq_true rfl⟩ cert135 cert212
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked134 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 2722258935369986005637206924031231787008 cert134 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 2722258935369986005637206924031231787008 22301426760188315942417231979321732951441408 2722258935369986005637206924031248564224 ⟨24, of_decide_eq_true rfl⟩ cert135 cert212 (by decide +kernel) checked135 checked212
 /-- The coverage subtree at node 213; `checked213` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert213 : Certificate 150 1768 1005 := (.reject ⟨83, of_decide_eq_true rfl⟩)
+noncomputable def cert213 : Certificate 150 1768 1009 := (.reject ⟨86, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked213 : Certificate.checkMask projection candidates clauses 22301426760188318418297310550082282732912640 2722258935367510125558636163481433538560 cert213 = true := by
   decide +kernel
 /-- The coverage subtree at node 133; `checked133` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert133 : Certificate 150 1768 1005 := .split ⟨91, of_decide_eq_true rfl⟩ cert134 cert213
+noncomputable def cert133 : Certificate 150 1768 1009 := .split ⟨91, of_decide_eq_true rfl⟩ cert134 cert213
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked133 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 2722258935367510125558636163481433538560 cert133 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 2722258935367510125558636163481433538560 22301426760188318418297310550082282732912640 2722258935369986005637206924031231787008 ⟨91, of_decide_eq_true rfl⟩ cert134 cert213 (by decide +kernel) checked134 checked213
 /-- The coverage subtree at node 214; `checked214` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert214 : Certificate 150 1768 1005 := (.reject ⟨281, of_decide_eq_true rfl⟩)
+noncomputable def cert214 : Certificate 150 1768 1009 := (.reject ⟨284, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked214 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979392101678841856 2722258935367510125558636093112689360896 cert214 = true := by
   decide +kernel
 /-- The coverage subtree at node 132; `checked132` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert132 : Certificate 150 1768 1005 := .split ⟨46, of_decide_eq_true rfl⟩ cert133 cert214
+noncomputable def cert132 : Certificate 150 1768 1009 := .split ⟨46, of_decide_eq_true rfl⟩ cert133 cert214
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked132 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 2722258935367510125558636093112689360896 cert132 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 2722258935367510125558636093112689360896 22301426760188315942417231979392101678841856 2722258935367510125558636163481433538560 ⟨46, of_decide_eq_true rfl⟩ cert133 cert214 (by decide +kernel) checked133 checked214
 /-- The coverage subtree at node 215; `checked215` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert215 : Certificate 150 1768 1005 := (.reject ⟨231, of_decide_eq_true rfl⟩)
+noncomputable def cert215 : Certificate 150 1768 1009 := (.reject ⟨234, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked215 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979326130981175296 2722258935367510125558636088714642849792 cert215 = true := by
   decide +kernel
 /-- The coverage subtree at node 131; `checked131` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert131 : Certificate 150 1768 1005 := .split ⟨42, of_decide_eq_true rfl⟩ cert132 cert215
+noncomputable def cert131 : Certificate 150 1768 1009 := .split ⟨42, of_decide_eq_true rfl⟩ cert132 cert215
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked131 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 2722258935367510125558636088714642849792 cert131 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 2722258935367510125558636088714642849792 22301426760188315942417231979326130981175296 2722258935367510125558636093112689360896 ⟨42, of_decide_eq_true rfl⟩ cert132 cert215 (by decide +kernel) checked132 checked215
 /-- The coverage subtree at node 216; `checked216` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert216 : Certificate 150 1768 1005 := (.reject ⟨162, of_decide_eq_true rfl⟩)
+noncomputable def cert216 : Certificate 150 1768 1009 := (.reject ⟨165, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked216 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321735082147840 2722258935367510125558636088712495366144 cert216 = true := by
   decide +kernel
 /-- The coverage subtree at node 130; `checked130` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert130 : Certificate 150 1768 1005 := .split ⟨31, of_decide_eq_true rfl⟩ cert131 cert216
+noncomputable def cert130 : Certificate 150 1768 1009 := .split ⟨31, of_decide_eq_true rfl⟩ cert131 cert216
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked130 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 2722258935367510125558636088712495366144 cert130 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 2722258935367510125558636088712495366144 22301426760188315942417231979321735082147840 2722258935367510125558636088714642849792 ⟨31, of_decide_eq_true rfl⟩ cert131 cert216 (by decide +kernel) checked131 checked216
 /-- The coverage subtree at node 217; `checked217` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert217 : Certificate 150 1768 1005 := (.reject ⟨79, of_decide_eq_true rfl⟩)
+noncomputable def cert217 : Certificate 150 1768 1009 := (.reject ⟨82, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked217 : Certificate.checkMask projection candidates clauses 22301426760188315944835083618550991284076544 2722258935367507707706996859454145953792 cert217 = true := by
   decide +kernel
 /-- The coverage subtree at node 129; `checked129` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert129 : Certificate 150 1768 1005 := .split ⟨81, of_decide_eq_true rfl⟩ cert130 cert217
+noncomputable def cert129 : Certificate 150 1768 1009 := .split ⟨81, of_decide_eq_true rfl⟩ cert130 cert217
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked129 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 2722258935367507707706996859454145953792 cert129 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 2722258935367507707706996859454145953792 22301426760188315944835083618550991284076544 2722258935367510125558636088712495366144 ⟨81, of_decide_eq_true rfl⟩ cert130 cert217 (by decide +kernel) checked130 checked217
 /-- The coverage subtree at node 218; `checked218` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert218 : Certificate 150 1768 1005 := (.split ⟨106, of_decide_eq_true rfl⟩
-(.reject ⟨73, of_decide_eq_true rfl⟩)
+noncomputable def cert218 : Certificate 150 1768 1009 := (.split ⟨106, of_decide_eq_true rfl⟩
+(.reject ⟨76, of_decide_eq_true rfl⟩)
 (.split ⟨21, of_decide_eq_true rfl⟩
-(.reject ⟨100, of_decide_eq_true rfl⟩)
+(.reject ⟨103, of_decide_eq_true rfl⟩)
 (.split ⟨93, of_decide_eq_true rfl⟩
-(.reject ⟨101, of_decide_eq_true rfl⟩)
+(.reject ⟨104, of_decide_eq_true rfl⟩)
 (.split ⟨64, of_decide_eq_true rfl⟩
-(.reject ⟨499, of_decide_eq_true rfl⟩)
+(.reject ⟨502, of_decide_eq_true rfl⟩)
 (.split ⟨26, of_decide_eq_true rfl⟩
-(.reject ⟨555, of_decide_eq_true rfl⟩)
+(.reject ⟨558, of_decide_eq_true rfl⟩)
 (.split ⟨107, of_decide_eq_true rfl⟩
-(.reject ⟨121, of_decide_eq_true rfl⟩)
+(.reject ⟨124, of_decide_eq_true rfl⟩)
 (.split ⟨65, of_decide_eq_true rfl⟩
-(.reject ⟨122, of_decide_eq_true rfl⟩)
+(.reject ⟨125, of_decide_eq_true rfl⟩)
 (.split ⟨10, of_decide_eq_true rfl⟩
-(.reject ⟨200, of_decide_eq_true rfl⟩)
+(.reject ⟨203, of_decide_eq_true rfl⟩)
 (.split ⟨142, of_decide_eq_true rfl⟩
-(.reject ⟨355, of_decide_eq_true rfl⟩)
+(.reject ⟨358, of_decide_eq_true rfl⟩)
 (.split ⟨103, of_decide_eq_true rfl⟩
-(.reject ⟨559, of_decide_eq_true rfl⟩)
+(.reject ⟨562, of_decide_eq_true rfl⟩)
 (.split ⟨130, of_decide_eq_true rfl⟩
-(.reject ⟨549, of_decide_eq_true rfl⟩)
+(.reject ⟨552, of_decide_eq_true rfl⟩)
 (.split ⟨63, of_decide_eq_true rfl⟩
-(.reject ⟨354, of_decide_eq_true rfl⟩)
+(.reject ⟨357, of_decide_eq_true rfl⟩)
 (.split ⟨113, of_decide_eq_true rfl⟩
-(.reject ⟨560, of_decide_eq_true rfl⟩)
+(.reject ⟨563, of_decide_eq_true rfl⟩)
 (.split ⟨86, of_decide_eq_true rfl⟩
-(.reject ⟨572, of_decide_eq_true rfl⟩)
+(.reject ⟨575, of_decide_eq_true rfl⟩)
 (.split ⟨30, of_decide_eq_true rfl⟩
-(.reject ⟨448, of_decide_eq_true rfl⟩)
+(.reject ⟨451, of_decide_eq_true rfl⟩)
 (.split ⟨43, of_decide_eq_true rfl⟩
-(.reject ⟨719, of_decide_eq_true rfl⟩)
+(.reject ⟨723, of_decide_eq_true rfl⟩)
 (.split ⟨128, of_decide_eq_true rfl⟩
-(.reject ⟨721, of_decide_eq_true rfl⟩)
+(.reject ⟨725, of_decide_eq_true rfl⟩)
 (.split ⟨81, of_decide_eq_true rfl⟩
-(.reject ⟨727, of_decide_eq_true rfl⟩)
+(.reject ⟨731, of_decide_eq_true rfl⟩)
 (.split ⟨80, of_decide_eq_true rfl⟩
-(.reject ⟨422, of_decide_eq_true rfl⟩)
+(.reject ⟨425, of_decide_eq_true rfl⟩)
 (.split ⟨19, of_decide_eq_true rfl⟩
-(.reject ⟨419, of_decide_eq_true rfl⟩)
+(.reject ⟨422, of_decide_eq_true rfl⟩)
 (.split ⟨140, of_decide_eq_true rfl⟩
-(.reject ⟨420, of_decide_eq_true rfl⟩)
+(.reject ⟨423, of_decide_eq_true rfl⟩)
 (.split ⟨146, of_decide_eq_true rfl⟩
-(.reject ⟨421, of_decide_eq_true rfl⟩)
+(.reject ⟨424, of_decide_eq_true rfl⟩)
 (.split ⟨122, of_decide_eq_true rfl⟩
-(.reject ⟨729, of_decide_eq_true rfl⟩)
+(.reject ⟨733, of_decide_eq_true rfl⟩)
 (.split ⟨38, of_decide_eq_true rfl⟩
 (.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨45, of_decide_eq_true rfl⟩
@@ -9146,18 +9092,18 @@ noncomputable def cert218 : Certificate 150 1768 1005 := (.split ⟨106, of_deci
 (.split ⟨69, of_decide_eq_true rfl⟩
 (.split ⟨127, of_decide_eq_true rfl⟩
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨37, of_decide_eq_true rfl⟩)
+(.reject ⟨40, of_decide_eq_true rfl⟩)
 (.split ⟨94, of_decide_eq_true rfl⟩
 (.split ⟨13, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.split ⟨139, of_decide_eq_true rfl⟩
 (.split ⟨148, of_decide_eq_true rfl⟩
-(.reject ⟨937, of_decide_eq_true rfl⟩)
+(.reject ⟨941, of_decide_eq_true rfl⟩)
 (.split ⟨67, of_decide_eq_true rfl⟩
-(.reject ⟨89, of_decide_eq_true rfl⟩)
+(.reject ⟨92, of_decide_eq_true rfl⟩)
 (.split ⟨149, of_decide_eq_true rfl⟩
-(.reject ⟨985, of_decide_eq_true rfl⟩)
+(.reject ⟨989, of_decide_eq_true rfl⟩)
 (.split ⟨147, of_decide_eq_true rfl⟩
 (.split ⟨50, of_decide_eq_true rfl⟩
 (.split ⟨20, of_decide_eq_true rfl⟩
@@ -9177,53 +9123,53 @@ noncomputable def cert218 : Certificate 150 1768 1005 := (.split ⟨106, of_deci
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.accept ⟨1758, of_decide_eq_true rfl⟩)
 (.accept ⟨1759, of_decide_eq_true rfl⟩))
-(.reject ⟨674, of_decide_eq_true rfl⟩))
-(.reject ⟨221, of_decide_eq_true rfl⟩))
-(.reject ⟨115, of_decide_eq_true rfl⟩))
-(.reject ⟨471, of_decide_eq_true rfl⟩))
-(.reject ⟨298, of_decide_eq_true rfl⟩))
-(.reject ⟨201, of_decide_eq_true rfl⟩))
+(.reject ⟨678, of_decide_eq_true rfl⟩))
+(.reject ⟨224, of_decide_eq_true rfl⟩))
+(.reject ⟨118, of_decide_eq_true rfl⟩))
+(.reject ⟨474, of_decide_eq_true rfl⟩))
+(.reject ⟨301, of_decide_eq_true rfl⟩))
+(.reject ⟨204, of_decide_eq_true rfl⟩))
 (.split ⟨91, of_decide_eq_true rfl⟩
-(.reject ⟨569, of_decide_eq_true rfl⟩)
+(.reject ⟨572, of_decide_eq_true rfl⟩)
 (.split ⟨46, of_decide_eq_true rfl⟩
-(.reject ⟨83, of_decide_eq_true rfl⟩)
+(.reject ⟨86, of_decide_eq_true rfl⟩)
 (.split ⟨47, of_decide_eq_true rfl⟩
-(.reject ⟨84, of_decide_eq_true rfl⟩)
+(.reject ⟨87, of_decide_eq_true rfl⟩)
 (.split ⟨32, of_decide_eq_true rfl⟩
-(.reject ⟨279, of_decide_eq_true rfl⟩)
+(.reject ⟨282, of_decide_eq_true rfl⟩)
 (.split ⟨51, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨282, of_decide_eq_true rfl⟩)
+(.reject ⟨285, of_decide_eq_true rfl⟩)
 (.split ⟨31, of_decide_eq_true rfl⟩
-(.reject ⟨288, of_decide_eq_true rfl⟩)
+(.reject ⟨291, of_decide_eq_true rfl⟩)
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨161, of_decide_eq_true rfl⟩)
+(.reject ⟨164, of_decide_eq_true rfl⟩)
 (.split ⟨15, of_decide_eq_true rfl⟩
-(.reject ⟨96, of_decide_eq_true rfl⟩)
+(.reject ⟨99, of_decide_eq_true rfl⟩)
 (.split ⟨14, of_decide_eq_true rfl⟩
-(.reject ⟨58, of_decide_eq_true rfl⟩)
+(.reject ⟨61, of_decide_eq_true rfl⟩)
 (.split ⟨145, of_decide_eq_true rfl⟩
-(.reject ⟨91, of_decide_eq_true rfl⟩)
+(.reject ⟨94, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨114, of_decide_eq_true rfl⟩
-(.reject ⟨286, of_decide_eq_true rfl⟩)
+(.reject ⟨289, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
-(.reject ⟨466, of_decide_eq_true rfl⟩)
+(.reject ⟨469, of_decide_eq_true rfl⟩)
 (.accept ⟨1760, of_decide_eq_true rfl⟩)))))
-(.reject ⟨150, of_decide_eq_true rfl⟩))))))))
-(.reject ⟨120, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨745, of_decide_eq_true rfl⟩))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
+(.reject ⟨153, of_decide_eq_true rfl⟩))))))))
+(.reject ⟨123, of_decide_eq_true rfl⟩)))))))
+(.reject ⟨749, of_decide_eq_true rfl⟩))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
 (.reject ⟨21, of_decide_eq_true rfl⟩))
-(.reject ⟨535, of_decide_eq_true rfl⟩))
-(.reject ⟨87, of_decide_eq_true rfl⟩))
-(.reject ⟨497, of_decide_eq_true rfl⟩))
-(.reject ⟨418, of_decide_eq_true rfl⟩))
-(.reject ⟨306, of_decide_eq_true rfl⟩))
+(.reject ⟨538, of_decide_eq_true rfl⟩))
+(.reject ⟨90, of_decide_eq_true rfl⟩))
+(.reject ⟨500, of_decide_eq_true rfl⟩))
+(.reject ⟨421, of_decide_eq_true rfl⟩))
+(.reject ⟨309, of_decide_eq_true rfl⟩))
 (.split ⟨27, of_decide_eq_true rfl⟩
 (.split ⟨2, of_decide_eq_true rfl⟩
 (.split ⟨29, of_decide_eq_true rfl⟩
@@ -9237,23 +9183,23 @@ noncomputable def cert218 : Certificate 150 1768 1005 := (.split ⟨106, of_deci
 (.split ⟨105, of_decide_eq_true rfl⟩
 (.split ⟨121, of_decide_eq_true rfl⟩
 (.split ⟨34, of_decide_eq_true rfl⟩
-(.reject ⟨772, of_decide_eq_true rfl⟩)
+(.reject ⟨776, of_decide_eq_true rfl⟩)
 (.split ⟨44, of_decide_eq_true rfl⟩
-(.reject ⟨773, of_decide_eq_true rfl⟩)
-(.split ⟨53, of_decide_eq_true rfl⟩
-(.reject ⟨240, of_decide_eq_true rfl⟩)
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨774, of_decide_eq_true rfl⟩)
-(.split ⟨137, of_decide_eq_true rfl⟩
 (.reject ⟨777, of_decide_eq_true rfl⟩)
+(.split ⟨53, of_decide_eq_true rfl⟩
+(.reject ⟨243, of_decide_eq_true rfl⟩)
+(.split ⟨20, of_decide_eq_true rfl⟩
+(.reject ⟨778, of_decide_eq_true rfl⟩)
+(.split ⟨137, of_decide_eq_true rfl⟩
+(.reject ⟨781, of_decide_eq_true rfl⟩)
 (.split ⟨135, of_decide_eq_true rfl⟩
-(.reject ⟨745, of_decide_eq_true rfl⟩)
+(.reject ⟨749, of_decide_eq_true rfl⟩)
 (.split ⟨68, of_decide_eq_true rfl⟩
-(.reject ⟨735, of_decide_eq_true rfl⟩)
+(.reject ⟨739, of_decide_eq_true rfl⟩)
 (.split ⟨102, of_decide_eq_true rfl⟩
-(.reject ⟨737, of_decide_eq_true rfl⟩)
+(.reject ⟨741, of_decide_eq_true rfl⟩)
 (.split ⟨136, of_decide_eq_true rfl⟩
-(.reject ⟨548, of_decide_eq_true rfl⟩)
+(.reject ⟨551, of_decide_eq_true rfl⟩)
 (.split ⟨112, of_decide_eq_true rfl⟩
 (.split ⟨120, of_decide_eq_true rfl⟩
 (.split ⟨48, of_decide_eq_true rfl⟩
@@ -9263,166 +9209,166 @@ noncomputable def cert218 : Certificate 150 1768 1005 := (.split ⟨106, of_deci
 (.split ⟨60, of_decide_eq_true rfl⟩
 (.accept ⟨1761, of_decide_eq_true rfl⟩)
 (.accept ⟨1762, of_decide_eq_true rfl⟩))
-(.reject ⟨674, of_decide_eq_true rfl⟩))
-(.reject ⟨115, of_decide_eq_true rfl⟩))
-(.reject ⟨471, of_decide_eq_true rfl⟩))
-(.reject ⟨298, of_decide_eq_true rfl⟩))
-(.reject ⟨201, of_decide_eq_true rfl⟩))
+(.reject ⟨678, of_decide_eq_true rfl⟩))
+(.reject ⟨118, of_decide_eq_true rfl⟩))
+(.reject ⟨474, of_decide_eq_true rfl⟩))
+(.reject ⟨301, of_decide_eq_true rfl⟩))
+(.reject ⟨204, of_decide_eq_true rfl⟩))
 (.split ⟨91, of_decide_eq_true rfl⟩
-(.reject ⟨569, of_decide_eq_true rfl⟩)
+(.reject ⟨572, of_decide_eq_true rfl⟩)
 (.split ⟨46, of_decide_eq_true rfl⟩
-(.reject ⟨83, of_decide_eq_true rfl⟩)
+(.reject ⟨86, of_decide_eq_true rfl⟩)
 (.split ⟨47, of_decide_eq_true rfl⟩
-(.reject ⟨84, of_decide_eq_true rfl⟩)
+(.reject ⟨87, of_decide_eq_true rfl⟩)
 (.split ⟨84, of_decide_eq_true rfl⟩
-(.reject ⟨102, of_decide_eq_true rfl⟩)
+(.reject ⟨105, of_decide_eq_true rfl⟩)
 (.split ⟨23, of_decide_eq_true rfl⟩
-(.reject ⟨82, of_decide_eq_true rfl⟩)
+(.reject ⟨85, of_decide_eq_true rfl⟩)
 (.split ⟨32, of_decide_eq_true rfl⟩
-(.reject ⟨279, of_decide_eq_true rfl⟩)
+(.reject ⟨282, of_decide_eq_true rfl⟩)
 (.split ⟨5, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨282, of_decide_eq_true rfl⟩)
+(.reject ⟨285, of_decide_eq_true rfl⟩)
 (.split ⟨109, of_decide_eq_true rfl⟩
 (.split ⟨31, of_decide_eq_true rfl⟩
-(.reject ⟨288, of_decide_eq_true rfl⟩)
+(.reject ⟨291, of_decide_eq_true rfl⟩)
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨161, of_decide_eq_true rfl⟩)
+(.reject ⟨164, of_decide_eq_true rfl⟩)
 (.split ⟨15, of_decide_eq_true rfl⟩
-(.reject ⟨96, of_decide_eq_true rfl⟩)
+(.reject ⟨99, of_decide_eq_true rfl⟩)
 (.split ⟨14, of_decide_eq_true rfl⟩
-(.reject ⟨58, of_decide_eq_true rfl⟩)
+(.reject ⟨61, of_decide_eq_true rfl⟩)
 (.split ⟨145, of_decide_eq_true rfl⟩
-(.reject ⟨91, of_decide_eq_true rfl⟩)
+(.reject ⟨94, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨114, of_decide_eq_true rfl⟩
-(.reject ⟨286, of_decide_eq_true rfl⟩)
+(.reject ⟨289, of_decide_eq_true rfl⟩)
 (.split ⟨51, of_decide_eq_true rfl⟩
 (.split ⟨50, of_decide_eq_true rfl⟩
 (.split ⟨52, of_decide_eq_true rfl⟩
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨60, of_decide_eq_true rfl⟩
-(.reject ⟨434, of_decide_eq_true rfl⟩)
+(.reject ⟨437, of_decide_eq_true rfl⟩)
 (.accept ⟨1763, of_decide_eq_true rfl⟩))))
-(.reject ⟨311, of_decide_eq_true rfl⟩))
-(.reject ⟨305, of_decide_eq_true rfl⟩))
-(.reject ⟨309, of_decide_eq_true rfl⟩)))
-(.reject ⟨150, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨285, of_decide_eq_true rfl⟩)))
+(.reject ⟨314, of_decide_eq_true rfl⟩))
+(.reject ⟨308, of_decide_eq_true rfl⟩))
+(.reject ⟨312, of_decide_eq_true rfl⟩)))
+(.reject ⟨153, of_decide_eq_true rfl⟩)))))))
+(.reject ⟨288, of_decide_eq_true rfl⟩)))
 (.reject ⟨16, of_decide_eq_true rfl⟩))))))))))))))))))
-(.reject ⟨650, of_decide_eq_true rfl⟩))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨30, of_decide_eq_true rfl⟩))
-(.reject ⟨538, of_decide_eq_true rfl⟩))
-(.reject ⟨445, of_decide_eq_true rfl⟩))
-(.reject ⟨461, of_decide_eq_true rfl⟩))
-(.reject ⟨229, of_decide_eq_true rfl⟩))
-(.reject ⟨457, of_decide_eq_true rfl⟩))
-(.reject ⟨346, of_decide_eq_true rfl⟩))
-(.reject ⟨154, of_decide_eq_true rfl⟩))
+(.reject ⟨654, of_decide_eq_true rfl⟩))
+(.reject ⟨555, of_decide_eq_true rfl⟩))
+(.reject ⟨33, of_decide_eq_true rfl⟩))
+(.reject ⟨541, of_decide_eq_true rfl⟩))
+(.reject ⟨448, of_decide_eq_true rfl⟩))
+(.reject ⟨464, of_decide_eq_true rfl⟩))
+(.reject ⟨232, of_decide_eq_true rfl⟩))
+(.reject ⟨460, of_decide_eq_true rfl⟩))
+(.reject ⟨349, of_decide_eq_true rfl⟩))
+(.reject ⟨157, of_decide_eq_true rfl⟩))
 (.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨149, of_decide_eq_true rfl⟩))))))
-(.reject ⟨755, of_decide_eq_true rfl⟩))
-(.reject ⟨708, of_decide_eq_true rfl⟩))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
-(.reject ⟨706, of_decide_eq_true rfl⟩))
-(.reject ⟨642, of_decide_eq_true rfl⟩)))
-(.reject ⟨685, of_decide_eq_true rfl⟩))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨85, of_decide_eq_true rfl⟩))
-(.reject ⟨668, of_decide_eq_true rfl⟩))
-(.reject ⟨519, of_decide_eq_true rfl⟩))
-(.reject ⟨363, of_decide_eq_true rfl⟩))
-(.reject ⟨394, of_decide_eq_true rfl⟩))
-(.reject ⟨402, of_decide_eq_true rfl⟩))
-(.reject ⟨484, of_decide_eq_true rfl⟩))
-(.reject ⟨319, of_decide_eq_true rfl⟩))
+(.reject ⟨152, of_decide_eq_true rfl⟩))))))
+(.reject ⟨759, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
+(.reject ⟨710, of_decide_eq_true rfl⟩))
+(.reject ⟨646, of_decide_eq_true rfl⟩)))
+(.reject ⟨689, of_decide_eq_true rfl⟩))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨88, of_decide_eq_true rfl⟩))
+(.reject ⟨672, of_decide_eq_true rfl⟩))
+(.reject ⟨522, of_decide_eq_true rfl⟩))
+(.reject ⟨366, of_decide_eq_true rfl⟩))
+(.reject ⟨397, of_decide_eq_true rfl⟩))
+(.reject ⟨405, of_decide_eq_true rfl⟩))
+(.reject ⟨487, of_decide_eq_true rfl⟩))
+(.reject ⟨322, of_decide_eq_true rfl⟩))
 (.reject ⟨15, of_decide_eq_true rfl⟩))
-(.reject ⟨245, of_decide_eq_true rfl⟩))
-(.reject ⟨25, of_decide_eq_true rfl⟩))
+(.reject ⟨248, of_decide_eq_true rfl⟩))
+(.reject ⟨27, of_decide_eq_true rfl⟩))
 (.split ⟨116, of_decide_eq_true rfl⟩
-(.reject ⟨68, of_decide_eq_true rfl⟩)
+(.reject ⟨71, of_decide_eq_true rfl⟩)
 (.split ⟨109, of_decide_eq_true rfl⟩
-(.reject ⟨94, of_decide_eq_true rfl⟩)
+(.reject ⟨97, of_decide_eq_true rfl⟩)
 (.split ⟨28, of_decide_eq_true rfl⟩
 (.split ⟨147, of_decide_eq_true rfl⟩
-(.reject ⟨172, of_decide_eq_true rfl⟩)
-(.split ⟨126, of_decide_eq_true rfl⟩
 (.reject ⟨175, of_decide_eq_true rfl⟩)
+(.split ⟨126, of_decide_eq_true rfl⟩
+(.reject ⟨178, of_decide_eq_true rfl⟩)
 (.split ⟨17, of_decide_eq_true rfl⟩
-(.reject ⟨177, of_decide_eq_true rfl⟩)
+(.reject ⟨180, of_decide_eq_true rfl⟩)
 (.split ⟨16, of_decide_eq_true rfl⟩
 (.split ⟨14, of_decide_eq_true rfl⟩
-(.reject ⟨63, of_decide_eq_true rfl⟩)
+(.reject ⟨66, of_decide_eq_true rfl⟩)
 (.split ⟨15, of_decide_eq_true rfl⟩
-(.reject ⟨64, of_decide_eq_true rfl⟩)
+(.reject ⟨67, of_decide_eq_true rfl⟩)
 (.split ⟨145, of_decide_eq_true rfl⟩
-(.reject ⟨91, of_decide_eq_true rfl⟩)
+(.reject ⟨94, of_decide_eq_true rfl⟩)
 (.split ⟨68, of_decide_eq_true rfl⟩
-(.reject ⟨178, of_decide_eq_true rfl⟩)
+(.reject ⟨181, of_decide_eq_true rfl⟩)
 (.split ⟨73, of_decide_eq_true rfl⟩
-(.reject ⟨179, of_decide_eq_true rfl⟩)
-(.split ⟨75, of_decide_eq_true rfl⟩
-(.reject ⟨180, of_decide_eq_true rfl⟩)
-(.split ⟨114, of_decide_eq_true rfl⟩
 (.reject ⟨182, of_decide_eq_true rfl⟩)
+(.split ⟨75, of_decide_eq_true rfl⟩
+(.reject ⟨183, of_decide_eq_true rfl⟩)
+(.split ⟨114, of_decide_eq_true rfl⟩
+(.reject ⟨185, of_decide_eq_true rfl⟩)
 (.split ⟨112, of_decide_eq_true rfl⟩
-(.reject ⟨184, of_decide_eq_true rfl⟩)
+(.reject ⟨187, of_decide_eq_true rfl⟩)
 (.split ⟨136, of_decide_eq_true rfl⟩
-(.reject ⟨189, of_decide_eq_true rfl⟩)
+(.reject ⟨192, of_decide_eq_true rfl⟩)
 (.split ⟨100, of_decide_eq_true rfl⟩
-(.reject ⟨191, of_decide_eq_true rfl⟩)
-(.split ⟨20, of_decide_eq_true rfl⟩
-(.reject ⟨193, of_decide_eq_true rfl⟩)
-(.split ⟨60, of_decide_eq_true rfl⟩
 (.reject ⟨194, of_decide_eq_true rfl⟩)
+(.split ⟨20, of_decide_eq_true rfl⟩
+(.reject ⟨196, of_decide_eq_true rfl⟩)
+(.split ⟨60, of_decide_eq_true rfl⟩
+(.reject ⟨197, of_decide_eq_true rfl⟩)
 (.split ⟨62, of_decide_eq_true rfl⟩
-(.reject ⟨340, of_decide_eq_true rfl⟩)
+(.reject ⟨343, of_decide_eq_true rfl⟩)
 (.split ⟨104, of_decide_eq_true rfl⟩
-(.reject ⟨348, of_decide_eq_true rfl⟩)
+(.reject ⟨351, of_decide_eq_true rfl⟩)
 (.split ⟨115, of_decide_eq_true rfl⟩
-(.reject ⟨349, of_decide_eq_true rfl⟩)
+(.reject ⟨352, of_decide_eq_true rfl⟩)
 (.split ⟨32, of_decide_eq_true rfl⟩
-(.reject ⟨366, of_decide_eq_true rfl⟩)
+(.reject ⟨369, of_decide_eq_true rfl⟩)
 (.split ⟨74, of_decide_eq_true rfl⟩
-(.reject ⟨368, of_decide_eq_true rfl⟩)
+(.reject ⟨371, of_decide_eq_true rfl⟩)
 (.split ⟨47, of_decide_eq_true rfl⟩
-(.reject ⟨98, of_decide_eq_true rfl⟩)
+(.reject ⟨101, of_decide_eq_true rfl⟩)
 (.split ⟨91, of_decide_eq_true rfl⟩
-(.reject ⟨287, of_decide_eq_true rfl⟩)
+(.reject ⟨290, of_decide_eq_true rfl⟩)
 (.split ⟨46, of_decide_eq_true rfl⟩
-(.reject ⟨83, of_decide_eq_true rfl⟩)
+(.reject ⟨86, of_decide_eq_true rfl⟩)
 (.split ⟨84, of_decide_eq_true rfl⟩
-(.reject ⟨102, of_decide_eq_true rfl⟩)
+(.reject ⟨105, of_decide_eq_true rfl⟩)
 (.split ⟨31, of_decide_eq_true rfl⟩
-(.reject ⟨288, of_decide_eq_true rfl⟩)
+(.reject ⟨291, of_decide_eq_true rfl⟩)
 (.split ⟨25, of_decide_eq_true rfl⟩
-(.reject ⟨372, of_decide_eq_true rfl⟩)
+(.reject ⟨375, of_decide_eq_true rfl⟩)
 (.split ⟨37, of_decide_eq_true rfl⟩
-(.reject ⟨373, of_decide_eq_true rfl⟩)
+(.reject ⟨376, of_decide_eq_true rfl⟩)
 (.split ⟨120, of_decide_eq_true rfl⟩
-(.reject ⟨471, of_decide_eq_true rfl⟩)
+(.reject ⟨474, of_decide_eq_true rfl⟩)
 (.split ⟨24, of_decide_eq_true rfl⟩
-(.reject ⟨475, of_decide_eq_true rfl⟩)
+(.reject ⟨478, of_decide_eq_true rfl⟩)
 (.split ⟨135, of_decide_eq_true rfl⟩
-(.reject ⟨594, of_decide_eq_true rfl⟩)
+(.reject ⟨597, of_decide_eq_true rfl⟩)
 (.split ⟨48, of_decide_eq_true rfl⟩
-(.reject ⟨606, of_decide_eq_true rfl⟩)
+(.reject ⟨609, of_decide_eq_true rfl⟩)
 (.split ⟨34, of_decide_eq_true rfl⟩
-(.reject ⟨295, of_decide_eq_true rfl⟩)
+(.reject ⟨298, of_decide_eq_true rfl⟩)
 (.split ⟨143, of_decide_eq_true rfl⟩
-(.reject ⟨173, of_decide_eq_true rfl⟩)
+(.reject ⟨176, of_decide_eq_true rfl⟩)
 (.split ⟨44, of_decide_eq_true rfl⟩
-(.reject ⟨296, of_decide_eq_true rfl⟩)
+(.reject ⟨299, of_decide_eq_true rfl⟩)
 (.split ⟨53, of_decide_eq_true rfl⟩
-(.reject ⟨240, of_decide_eq_true rfl⟩)
+(.reject ⟨243, of_decide_eq_true rfl⟩)
 (.split ⟨102, of_decide_eq_true rfl⟩
-(.reject ⟨737, of_decide_eq_true rfl⟩)
+(.reject ⟨741, of_decide_eq_true rfl⟩)
 (.split ⟨137, of_decide_eq_true rfl⟩
-(.reject ⟨777, of_decide_eq_true rfl⟩)
+(.reject ⟨781, of_decide_eq_true rfl⟩)
 (.split ⟨56, of_decide_eq_true rfl⟩
 (.split ⟨6, of_decide_eq_true rfl⟩
 (.split ⟨92, of_decide_eq_true rfl⟩
@@ -9435,7 +9381,7 @@ noncomputable def cert218 : Certificate 150 1768 1005 := (.split ⟨106, of_deci
 (.split ⟨33, of_decide_eq_true rfl⟩
 (.split ⟨69, of_decide_eq_true rfl⟩
 (.split ⟨71, of_decide_eq_true rfl⟩
-(.reject ⟨282, of_decide_eq_true rfl⟩)
+(.reject ⟨285, of_decide_eq_true rfl⟩)
 (.split ⟨51, of_decide_eq_true rfl⟩
 (.split ⟨50, of_decide_eq_true rfl⟩
 (.split ⟨61, of_decide_eq_true rfl⟩
@@ -9460,53 +9406,53 @@ noncomputable def cert218 : Certificate 150 1768 1005 := (.split ⟨106, of_deci
 (.split ⟨124, of_decide_eq_true rfl⟩
 (.split ⟨127, of_decide_eq_true rfl⟩
 (.split ⟨111, of_decide_eq_true rfl⟩
-(.reject ⟨37, of_decide_eq_true rfl⟩)
+(.reject ⟨40, of_decide_eq_true rfl⟩)
 (.split ⟨70, of_decide_eq_true rfl⟩
-(.reject ⟨192, of_decide_eq_true rfl⟩)
+(.reject ⟨195, of_decide_eq_true rfl⟩)
 (.split ⟨94, of_decide_eq_true rfl⟩
 (.split ⟨13, of_decide_eq_true rfl⟩
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.split ⟨110, of_decide_eq_true rfl⟩
 (.accept ⟨1764, of_decide_eq_true rfl⟩)
-(.reject ⟨708, of_decide_eq_true rfl⟩))
-(.reject ⟨34, of_decide_eq_true rfl⟩))
-(.reject ⟨706, of_decide_eq_true rfl⟩))
-(.reject ⟨357, of_decide_eq_true rfl⟩))))
-(.reject ⟨683, of_decide_eq_true rfl⟩))
+(.reject ⟨712, of_decide_eq_true rfl⟩))
+(.reject ⟨37, of_decide_eq_true rfl⟩))
+(.reject ⟨710, of_decide_eq_true rfl⟩))
+(.reject ⟨360, of_decide_eq_true rfl⟩))))
+(.reject ⟨687, of_decide_eq_true rfl⟩))
+(.reject ⟨672, of_decide_eq_true rfl⟩))
 (.reject ⟨668, of_decide_eq_true rfl⟩))
-(.reject ⟨664, of_decide_eq_true rfl⟩))
-(.reject ⟨650, of_decide_eq_true rfl⟩))
-(.reject ⟨624, of_decide_eq_true rfl⟩))
-(.reject ⟨595, of_decide_eq_true rfl⟩))
-(.reject ⟨552, of_decide_eq_true rfl⟩))
-(.reject ⟨518, of_decide_eq_true rfl⟩))
-(.reject ⟨30, of_decide_eq_true rfl⟩))
-(.reject ⟨443, of_decide_eq_true rfl⟩))
-(.reject ⟨229, of_decide_eq_true rfl⟩))
-(.reject ⟨116, of_decide_eq_true rfl⟩))
-(.reject ⟨358, of_decide_eq_true rfl⟩))
+(.reject ⟨654, of_decide_eq_true rfl⟩))
+(.reject ⟨628, of_decide_eq_true rfl⟩))
+(.reject ⟨598, of_decide_eq_true rfl⟩))
+(.reject ⟨555, of_decide_eq_true rfl⟩))
+(.reject ⟨521, of_decide_eq_true rfl⟩))
+(.reject ⟨33, of_decide_eq_true rfl⟩))
 (.reject ⟨446, of_decide_eq_true rfl⟩))
-(.reject ⟨398, of_decide_eq_true rfl⟩))
-(.reject ⟨363, of_decide_eq_true rfl⟩))
-(.reject ⟨388, of_decide_eq_true rfl⟩))
+(.reject ⟨232, of_decide_eq_true rfl⟩))
+(.reject ⟨119, of_decide_eq_true rfl⟩))
+(.reject ⟨361, of_decide_eq_true rfl⟩))
+(.reject ⟨449, of_decide_eq_true rfl⟩))
+(.reject ⟨401, of_decide_eq_true rfl⟩))
+(.reject ⟨366, of_decide_eq_true rfl⟩))
+(.reject ⟨391, of_decide_eq_true rfl⟩))
 (.reject ⟨8, of_decide_eq_true rfl⟩))
-(.reject ⟨53, of_decide_eq_true rfl⟩))
-(.reject ⟨384, of_decide_eq_true rfl⟩))
-(.reject ⟨346, of_decide_eq_true rfl⟩))
-(.reject ⟨305, of_decide_eq_true rfl⟩))
-(.reject ⟨309, of_decide_eq_true rfl⟩)))
-(.reject ⟨270, of_decide_eq_true rfl⟩))
-(.reject ⟨186, of_decide_eq_true rfl⟩))
-(.reject ⟨154, of_decide_eq_true rfl⟩))
-(.reject ⟨39, of_decide_eq_true rfl⟩))
+(.reject ⟨56, of_decide_eq_true rfl⟩))
+(.reject ⟨387, of_decide_eq_true rfl⟩))
+(.reject ⟨349, of_decide_eq_true rfl⟩))
+(.reject ⟨308, of_decide_eq_true rfl⟩))
+(.reject ⟨312, of_decide_eq_true rfl⟩)))
+(.reject ⟨273, of_decide_eq_true rfl⟩))
+(.reject ⟨189, of_decide_eq_true rfl⟩))
+(.reject ⟨157, of_decide_eq_true rfl⟩))
+(.reject ⟨42, of_decide_eq_true rfl⟩))
 (.reject ⟨0, of_decide_eq_true rfl⟩))
-(.reject ⟨147, of_decide_eq_true rfl⟩))
+(.reject ⟨150, of_decide_eq_true rfl⟩))
 (.reject ⟨15, of_decide_eq_true rfl⟩))
-(.reject ⟨243, of_decide_eq_true rfl⟩))
-(.reject ⟨190, of_decide_eq_true rfl⟩))
+(.reject ⟨246, of_decide_eq_true rfl⟩))
+(.reject ⟨193, of_decide_eq_true rfl⟩))
 (.reject ⟨23, of_decide_eq_true rfl⟩))
 (.split ⟨4, of_decide_eq_true rfl⟩
-(.reject ⟨319, of_decide_eq_true rfl⟩)
+(.reject ⟨322, of_decide_eq_true rfl⟩)
 (.split ⟨9, of_decide_eq_true rfl⟩
 (.reject ⟨9, of_decide_eq_true rfl⟩)
 (.split ⟨88, of_decide_eq_true rfl⟩
@@ -9517,171 +9463,171 @@ noncomputable def cert218 : Certificate 150 1768 1005 := (.split ⟨106, of_deci
 (.reject ⟨15, of_decide_eq_true rfl⟩)
 (.split ⟨5, of_decide_eq_true rfl⟩
 (.split ⟨13, of_decide_eq_true rfl⟩
-(.reject ⟨34, of_decide_eq_true rfl⟩)
+(.reject ⟨37, of_decide_eq_true rfl⟩)
 (.split ⟨110, of_decide_eq_true rfl⟩
-(.reject ⟨55, of_decide_eq_true rfl⟩)
+(.reject ⟨58, of_decide_eq_true rfl⟩)
 (.split ⟨33, of_decide_eq_true rfl⟩
-(.reject ⟨250, of_decide_eq_true rfl⟩)
+(.reject ⟨253, of_decide_eq_true rfl⟩)
 (.split ⟨50, of_decide_eq_true rfl⟩
-(.reject ⟨251, of_decide_eq_true rfl⟩)
+(.reject ⟨254, of_decide_eq_true rfl⟩)
 (.split ⟨52, of_decide_eq_true rfl⟩
-(.reject ⟨252, of_decide_eq_true rfl⟩)
-(.split ⟨85, of_decide_eq_true rfl⟩
 (.reject ⟨255, of_decide_eq_true rfl⟩)
+(.split ⟨85, of_decide_eq_true rfl⟩
+(.reject ⟨258, of_decide_eq_true rfl⟩)
 (.split ⟨87, of_decide_eq_true rfl⟩
-(.reject ⟨256, of_decide_eq_true rfl⟩)
+(.reject ⟨259, of_decide_eq_true rfl⟩)
 (.split ⟨125, of_decide_eq_true rfl⟩
-(.reject ⟨261, of_decide_eq_true rfl⟩)
+(.reject ⟨264, of_decide_eq_true rfl⟩)
 (.split ⟨123, of_decide_eq_true rfl⟩
-(.reject ⟨262, of_decide_eq_true rfl⟩)
+(.reject ⟨265, of_decide_eq_true rfl⟩)
 (.split ⟨51, of_decide_eq_true rfl⟩
-(.reject ⟨305, of_decide_eq_true rfl⟩)
+(.reject ⟨308, of_decide_eq_true rfl⟩)
 (.split ⟨117, of_decide_eq_true rfl⟩
-(.reject ⟨307, of_decide_eq_true rfl⟩)
+(.reject ⟨310, of_decide_eq_true rfl⟩)
 (.split ⟨71, of_decide_eq_true rfl⟩
 (.split ⟨6, of_decide_eq_true rfl⟩
-(.reject ⟨320, of_decide_eq_true rfl⟩)
+(.reject ⟨323, of_decide_eq_true rfl⟩)
 (.split ⟨55, of_decide_eq_true rfl⟩
-(.reject ⟨325, of_decide_eq_true rfl⟩)
-(.split ⟨36, of_decide_eq_true rfl⟩
-(.reject ⟨315, of_decide_eq_true rfl⟩)
-(.split ⟨134, of_decide_eq_true rfl⟩
-(.reject ⟨316, of_decide_eq_true rfl⟩)
-(.split ⟨59, of_decide_eq_true rfl⟩
-(.reject ⟨326, of_decide_eq_true rfl⟩)
-(.split ⟨92, of_decide_eq_true rfl⟩
 (.reject ⟨328, of_decide_eq_true rfl⟩)
+(.split ⟨36, of_decide_eq_true rfl⟩
+(.reject ⟨318, of_decide_eq_true rfl⟩)
+(.split ⟨134, of_decide_eq_true rfl⟩
+(.reject ⟨319, of_decide_eq_true rfl⟩)
+(.split ⟨59, of_decide_eq_true rfl⟩
+(.reject ⟨329, of_decide_eq_true rfl⟩)
+(.split ⟨92, of_decide_eq_true rfl⟩
+(.reject ⟨331, of_decide_eq_true rfl⟩)
 (.accept ⟨1767, of_decide_eq_true rfl⟩)))))))
-(.reject ⟨310, of_decide_eq_true rfl⟩)))))))))))))
+(.reject ⟨313, of_decide_eq_true rfl⟩)))))))))))))
 (.reject ⟨19, of_decide_eq_true rfl⟩))))))))))))))))))))))))))))))))))))))))))
-(.reject ⟨62, of_decide_eq_true rfl⟩)))))
-(.reject ⟨153, of_decide_eq_true rfl⟩))))))))))))))))))))))))))))
+(.reject ⟨65, of_decide_eq_true rfl⟩)))))
+(.reject ⟨156, of_decide_eq_true rfl⟩))))))))))))))))))))))))))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked218 : Certificate.checkMask projection candidates clauses 22304149019123683450124938976181187080355840 262144 cert218 = true := by
   decide +kernel
 /-- The coverage subtree at node 128; `checked128` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert128 : Certificate 150 1768 1005 := .split ⟨131, of_decide_eq_true rfl⟩ cert129 cert218
+noncomputable def cert128 : Certificate 150 1768 1009 := .split ⟨131, of_decide_eq_true rfl⟩ cert129 cert218
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked128 : Certificate.checkMask projection candidates clauses 22301426760188315942417231979321732934664192 262144 cert128 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426760188315942417231979321732934664192 262144 22304149019123683450124938976181187080355840 2722258935367507707706996859454145953792 ⟨131, of_decide_eq_true rfl⟩ cert129 cert218 (by decide +kernel) checked129 checked218
 /-- The coverage subtree at node 126; `checked126` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert126 : Certificate 150 1768 1005 := .split ⟨119, of_decide_eq_true rfl⟩ cert127 cert128
+noncomputable def cert126 : Certificate 150 1768 1009 := .split ⟨119, of_decide_eq_true rfl⟩ cert127 cert128
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked126 : Certificate.checkMask projection candidates clauses 22301426095574318049959295527418202794491904 262144 cert126 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426095574318049959295527418202794491904 262144 22301426760188315942417231979321732934664192 664613997892457936451903530140434432 ⟨119, of_decide_eq_true rfl⟩ cert127 cert128 (by decide +kernel) checked127 checked128
 /-- The coverage subtree at node 124; `checked124` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert124 : Certificate 150 1768 1005 := .split ⟨83, of_decide_eq_true rfl⟩ cert125 cert126
+noncomputable def cert124 : Certificate 150 1768 1009 := .split ⟨83, of_decide_eq_true rfl⟩ cert125 cert126
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked124 : Certificate.checkMask projection candidates clauses 22301426095574318040287888970501169396842496 262144 cert124 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426095574318040287888970501169396842496 262144 22301426095574318049959295527418202794491904 9671406556917033397911552 ⟨83, of_decide_eq_true rfl⟩ cert125 cert126 (by decide +kernel) checked125 checked126
 /-- The coverage subtree at node 122; `checked122` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert122 : Certificate 150 1768 1005 := .split ⟨90, of_decide_eq_true rfl⟩ cert123 cert124
+noncomputable def cert122 : Certificate 150 1768 1009 := .split ⟨90, of_decide_eq_true rfl⟩ cert123 cert124
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked122 : Certificate.checkMask projection candidates clauses 22301426095574316802347849685120894497718272 262144 cert122 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426095574316802347849685120894497718272 262144 22301426095574318040287888970501169396842496 1237940039285380274899386368 ⟨90, of_decide_eq_true rfl⟩ cert123 cert124 (by decide +kernel) checked123 checked124
 /-- The coverage subtree at node 219; `checked219` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert219 : Certificate 150 1768 1005 := (.reject ⟨66, of_decide_eq_true rfl⟩)
+noncomputable def cert219 : Certificate 150 1768 1009 := (.reject ⟨69, of_decide_eq_true rfl⟩)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked219 : Certificate.checkMask projection candidates clauses 22301426095574316802347849685120894497980416 0 cert219 = true := by
   decide +kernel
 /-- The coverage subtree at node 121; `checked121` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert121 : Certificate 150 1768 1005 := .split ⟨18, of_decide_eq_true rfl⟩ cert122 cert219
+noncomputable def cert121 : Certificate 150 1768 1009 := .split ⟨18, of_decide_eq_true rfl⟩ cert122 cert219
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked121 : Certificate.checkMask projection candidates clauses 22301426095574316802347849685120894497718272 0 cert121 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426095574316802347849685120894497718272 0 22301426095574316802347849685120894497980416 262144 ⟨18, of_decide_eq_true rfl⟩ cert122 cert219 (by decide +kernel) checked122 checked219
 /-- The coverage subtree at node 119; `checked119` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert119 : Certificate 150 1768 1005 := .split ⟨35, of_decide_eq_true rfl⟩ cert120 cert121
+noncomputable def cert119 : Certificate 150 1768 1009 := .split ⟨35, of_decide_eq_true rfl⟩ cert120 cert121
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked119 : Certificate.checkMask projection candidates clauses 22301426095574316802347849685120860137979904 0 cert119 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426095574316802347849685120860137979904 0 22301426095574316802347849685120894497718272 34359738368 ⟨35, of_decide_eq_true rfl⟩ cert120 cert121 (by decide +kernel) checked120 checked121
 /-- The coverage subtree at node 117; `checked117` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert117 : Certificate 150 1768 1005 := .split ⟨40, of_decide_eq_true rfl⟩ cert118 cert119
+noncomputable def cert117 : Certificate 150 1768 1009 := .split ⟨40, of_decide_eq_true rfl⟩ cert118 cert119
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked117 : Certificate.checkMask projection candidates clauses 22301426095574316802347849685119760626352128 0 cert117 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426095574316802347849685119760626352128 0 22301426095574316802347849685120860137979904 1099511627776 ⟨40, of_decide_eq_true rfl⟩ cert118 cert119 (by decide +kernel) checked118 checked119
 /-- The coverage subtree at node 115; `checked115` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert115 : Certificate 150 1768 1005 := .split ⟨101, of_decide_eq_true rfl⟩ cert116 cert117
+noncomputable def cert115 : Certificate 150 1768 1009 := .split ⟨101, of_decide_eq_true rfl⟩ cert116 cert117
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked115 : Certificate.checkMask projection candidates clauses 22301426095571781501147393226316767219941376 0 cert115 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426095571781501147393226316767219941376 0 22301426095574316802347849685119760626352128 2535301200456458802993406410752 ⟨101, of_decide_eq_true rfl⟩ cert116 cert117 (by decide +kernel) checked116 checked117
 /-- The coverage subtree at node 113; `checked113` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert113 : Certificate 150 1768 1005 := .split ⟨82, of_decide_eq_true rfl⟩ cert114 cert115
+noncomputable def cert113 : Certificate 150 1768 1009 := .split ⟨82, of_decide_eq_true rfl⟩ cert114 cert115
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked113 : Certificate.checkMask projection candidates clauses 22301426095571781496311689947858250521116672 0 cert113 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426095571781496311689947858250521116672 0 22301426095571781501147393226316767219941376 4835703278458516698824704 ⟨82, of_decide_eq_true rfl⟩ cert114 cert115 (by decide +kernel) checked114 checked115
 /-- The coverage subtree at node 111; `checked111` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert111 : Certificate 150 1768 1005 := .split ⟨41, of_decide_eq_true rfl⟩ cert112 cert113
+noncomputable def cert111 : Certificate 150 1768 1009 := .split ⟨41, of_decide_eq_true rfl⟩ cert112 cert113
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked111 : Certificate.checkMask projection candidates clauses 22301426095571781496311689947856051497861120 0 cert111 = true := by
   exact Certificate.checkMask_split projection candidates clauses 22301426095571781496311689947856051497861120 0 22301426095571781496311689947858250521116672 2199023255552 ⟨41, of_decide_eq_true rfl⟩ cert112 cert113 (by decide +kernel) checked112 checked113
 /-- The coverage subtree at node 109; `checked109` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert109 : Certificate 150 1768 1005 := .split ⟨144, of_decide_eq_true rfl⟩ cert110 cert111
+noncomputable def cert109 : Certificate 150 1768 1009 := .split ⟨144, of_decide_eq_true rfl⟩ cert110 cert111
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked109 : Certificate.checkMask projection candidates clauses 680897041158354775971675207689991880704 0 cert109 = true := by
   exact Certificate.checkMask_split projection candidates clauses 680897041158354775971675207689991880704 0 22301426095571781496311689947856051497861120 22300745198530623141535718272648361505980416 ⟨144, of_decide_eq_true rfl⟩ cert110 cert111 (by decide +kernel) checked110 checked111
 /-- The coverage subtree at node 107; `checked107` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert107 : Certificate 150 1768 1005 := .split ⟨118, of_decide_eq_true rfl⟩ cert108 cert109
+noncomputable def cert107 : Certificate 150 1768 1009 := .split ⟨118, of_decide_eq_true rfl⟩ cert108 cert109
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked107 : Certificate.checkMask projection candidates clauses 680564734159408547003449255924921794560 0 cert107 = true := by
   exact Certificate.checkMask_split projection candidates clauses 680564734159408547003449255924921794560 0 680897041158354775971675207689991880704 332306998946228968225951765070086144 ⟨118, of_decide_eq_true rfl⟩ cert108 cert109 (by decide +kernel) checked108 checked109
 /-- The coverage subtree at node 105; `checked105` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert105 : Certificate 150 1768 1005 := .split ⟨98, of_decide_eq_true rfl⟩ cert106 cert107
+noncomputable def cert105 : Certificate 150 1768 1009 := .split ⟨98, of_decide_eq_true rfl⟩ cert106 cert107
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked105 : Certificate.checkMask projection candidates clauses 680564733842495896946391905550745993216 0 cert105 = true := by
   exact Certificate.checkMask_split projection candidates clauses 680564733842495896946391905550745993216 0 680564734159408547003449255924921794560 316912650057057350374175801344 ⟨98, of_decide_eq_true rfl⟩ cert106 cert107 (by decide +kernel) checked106 checked107
 /-- The coverage subtree at node 103; `checked103` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert103 : Certificate 150 1768 1005 := .split ⟨89, of_decide_eq_true rfl⟩ cert104 cert105
+noncomputable def cert103 : Certificate 150 1768 1009 := .split ⟨89, of_decide_eq_true rfl⟩ cert104 cert105
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked103 : Certificate.checkMask projection candidates clauses 680564733841876926926749215413296431104 0 cert103 = true := by
   exact Certificate.checkMask_split projection candidates clauses 680564733841876926926749215413296431104 0 680564733842495896946391905550745993216 618970019642690137449562112 ⟨89, of_decide_eq_true rfl⟩ cert104 cert105 (by decide +kernel) checked104 checked105
 /-- The coverage subtree at node 101; `checked101` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert101 : Certificate 150 1768 1005 := .split ⟨39, of_decide_eq_true rfl⟩ cert102 cert103
+noncomputable def cert101 : Certificate 150 1768 1009 := .split ⟨39, of_decide_eq_true rfl⟩ cert102 cert103
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked101 : Certificate.checkMask projection candidates clauses 680564733841876926926749214863540617216 0 cert101 = true := by
   exact Certificate.checkMask_split projection candidates clauses 680564733841876926926749214863540617216 0 680564733841876926926749215413296431104 549755813888 ⟨39, of_decide_eq_true rfl⟩ cert102 cert103 (by decide +kernel) checked102 checked103
 /-- The coverage subtree at node 3; `checked3` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert3 : Certificate 150 1768 1005 := .split ⟨22, of_decide_eq_true rfl⟩ cert4 cert101
+noncomputable def cert3 : Certificate 150 1768 1009 := .split ⟨22, of_decide_eq_true rfl⟩ cert4 cert101
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked3 : Certificate.checkMask projection candidates clauses 680564733841876926926749214863536422912 0 cert3 = true := by
   exact Certificate.checkMask_split projection candidates clauses 680564733841876926926749214863536422912 0 680564733841876926926749214863540617216 4194304 ⟨22, of_decide_eq_true rfl⟩ cert4 cert101 (by decide +kernel) checked4 checked101
 /-- The coverage subtree at node 1; `checked1` gives its partial assignment as masks of
 the coordinates fixed true and of those fixed false. -/
-noncomputable def cert1 : Certificate 150 1768 1005 := .split ⟨129, of_decide_eq_true rfl⟩ cert2 cert3
+noncomputable def cert1 : Certificate 150 1768 1009 := .split ⟨129, of_decide_eq_true rfl⟩ cert2 cert3
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem checked1 : Certificate.checkMask projection candidates clauses 0 0 cert1 = true := by

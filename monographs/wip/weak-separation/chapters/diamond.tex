@@ -1,0 +1,182 @@
+\chapter{Changing the compact sets}\label{forcing}
+
+\section{Compact complements}
+Let $Y$ be a noncompact locally compact Hausdorff space. Give its
+underlying set a second topology whose open sets are the empty set
+and the complements of compact subsets of $Y$. Denote this space by
+$Z$. All its open sets are open in $Y$.
+
+\begin{theorem}\label{co}
+The compact subsets of $Z$ are precisely the closed subsets of $Y$.
+The space $Z$ is compact, locally compact and coherent, and fails KC.
+\end{theorem}
+\begin{proof}
+To cover a closed subset of $Y$ by open sets of $Z$, take one nonempty
+cover member. What remains is closed in a compact subset of $Y$, so
+finitely many more suffice.
+
+Every compact $K$ of $Y$ is closed in $Z$ and retains its topology,
+since its closed subsets are again compact in $Y$. For any compact
+$A$ of $Z$, the intersection $A\cap K$ is therefore compact and closed
+in $Y$. Taking compact neighbourhoods $K$ shows that $A$ is closed
+in $Y$. This proves the assertion about compact sets and gives
+compactness and coherence immediately.
+
+Given $x\notin K$, choose a compact $L$ in $Y$ avoiding $x$ and
+containing $K$ in its interior. This is possible by covering $K$
+by the interiors of compact neighbourhoods missing $x$. The set
+$Y\setminus\operatorname{int}_Y L$ is compact in $Z$ and contains
+the open neighbourhood $Y\setminus L$ of $x$.
+For nonempty $K$ this same set is proper and cannot be compact in
+$Y$, as its union with $L$ is all of $Y$. Thus it is not closed in $Z$.
+\end{proof}
+
+Suppose also that $Y$ is countably compact and sequentially discrete.
+Then $Z$ is sequentially discrete. Otherwise a sequence converging
+to $x$ has a subsequence avoiding $x$. In $Y$ this subsequence has
+a cluster point, so some compact neighbourhood captures infinitely
+many terms. Adjoin $x$ to that compact set. It retains its old topology,
+contradicting sequential discreteness in $Y$.
+
+For a ZFC example take the Stone--\v Cech remainder
+$\beta\N\setminus\N$ and delete a weak P-point, a nonisolated point
+outside the closure of every countable subset of the other points.
+Every countable subset of the puncture has compact closure.
+The compact-complement space thus has uncountable tightness. A proper
+noncompact closed subset of $Y$ is dense in $Z$, yet the closure of
+any countable part stays inside it. This is a coherent US space that
+fails KC.
+
+\section{A quotient before compactification}\label{spine}
+There is a way to keep the same sequence behaviour while making KC
+hold and Hausdorffness fail. Take $Y$ as in the previous paragraph and
+$F=\beta\N$ with a free ultrafilter $p$. Collapse $Y\times\{p\}$
+in $Y\times F$ to a point $a$ and call the quotient $Q$.
+We study its one-point compactification $Q^*$.
+
+Height in $F$ separates $a$ from every other point. Off $a$ the space
+is an open part of the product, so $Q$ is Hausdorff. But $a$ has no
+compact neighbourhood. Choose a countable $D\subseteq F\setminus\{p\}$
+with $p\in\cl D$, here the principal ultrafilters. A compact neighbourhood
+would meet each closed slice at height $d\in D$ in a compact set.
+The projections of these sets cover $Y$, since the preimage contains
+a neighbourhood of each $(y,p)$. This would make the countably compact
+space $Y$ a countable union of compact sets, hence Lindel\"of and compact.
+It follows that $a$ and infinity cannot be separated.
+
+A set in $Q$ having closed trace on every compact subset is closed.
+Indeed, pull it back to $Y\times F$, where one can test closedness on
+compact neighbourhoods, then use the quotient topology. This is the
+property of being \emph{compactly generated}. It gives KC for $Q^*$.
+A compact set missing infinity is closed as before. One containing
+infinity has closed trace on every compact subset of $Q$, since such
+a subset is closed in $Q^*$ and Hausdorff. Thus the whole trace on $Q$
+is closed.
+
+A sequence converging to $a$ is eventually there by sequential
+discreteness of the height coordinate. Elsewhere in $Q$ use the
+product chart. A sequence from $Q$ cannot converge to infinity.
+Lift its terms to the countably compact product $Y\times F$.
+A compact neighbourhood of a cluster point captures infinitely many,
+and its image is compact in $Q$. In this particular example every
+countable subset even lies in a compact subset of $Q$, by projecting
+a lift to $Y$. Thus $Q^*$ is sequentially discrete with uncountable
+tightness.
+
+\section{The same constructions with countable tightness}
+Jensen's diamond principle $\diamondsuit$ supplies a sequence
+$A_\alpha\subseteq\alpha$ for $\alpha<\omega_1$ which guesses every
+$A\subseteq\omega_1$ in the sense that $A\cap\alpha=A_\alpha$
+on a stationary set of ordinals. Under this assumption we use
+Fedorchuk's compactum $F$, an infinite hereditarily separable compact
+Hausdorff space with no nontrivial convergent sequence. The catalogue outlines
+the inverse system defining it. Thus $F$ is sequentially discrete. It is countably tight because a
+countable dense subset of any given set has the same closure.
+
+Delete a nonisolated point $p$ and write $Y=F\setminus\{p\}$. The
+puncture is noncompact and locally compact. It is countably compact.
+Indeed a sequence in $Y$ cannot converge to $p$, so infinitely many
+terms lie in a compact set away from $p$. This also explains why a
+countable set witnessing $p\in\cl Y$ need not supply a convergent sequence.
+
+\begin{itemize}
+\item Doubling $p$ in $F$ gives a compact locally compact space with
+two compact open sheets whose intersection is noncompact. Sequential
+discreteness and countable tightness can be checked in those sheets.
+\item Taking compact complements on $Y$ gives the coherent example of
+\cref{co}. Hereditary separability passes to a coarser topology, so this
+version is countably tight.
+\item Use this $Y,F,p$ in the quotient of \cref{spine}. The proof there
+uses only that $p$ is in the closure of a countable set avoiding it,
+and that the two factors have the indicated compactness, separation
+and sequence properties. In particular $Q^*$ is again KC, non-Hausdorff
+and sequentially discrete. Here countable tightness at infinity needs
+a separate argument.
+\end{itemize}
+
+\begin{proposition}
+The compactified quotient built from Fedorchuk's compactum has
+countable tightness.
+\end{proposition}
+\begin{proof}
+A space is countably tight precisely when every set containing the
+closures of its countable subsets is closed. For the reverse implication
+take the union of those closures for a given set, as in the modification
+of Nov\'ak's space. This criterion shows that countable tightness passes
+to quotient spaces by taking preimages.
+
+The product of two countably tight compact Hausdorff spaces is countably
+tight. Apply this product theorem to $F^2$, then pass to the subspace
+$Y\times F$ and to its quotient $Q$. Let $A\subseteq Q^*$ contain the
+closures of all its countable subsets. Then $S=A\cap Q$ is closed in
+$Q$. If infinity belongs to $A$ this suffices.
+
+Otherwise every closed subset $E$ of $Q$ contained in $S$ and missing
+$a$ is compact. Indeed, its lift is homeomorphic to $E$ and lies in
+$F^2$. Each countable subset of $E$ has compact closure in $Q^*$
+contained in $E$, because its closure misses infinity and $E$ is
+closed in $Q$. The lift of this compact closure is closed in $F^2$.
+By countable tightness the lift of $E$ is closed in $F^2$ as well.
+This proves the assertion.
+
+If $a\notin S$ we can use $E=S$. Otherwise remove a member of an open
+cover containing $a$, leaving such an $E$. Either way $S$ is compact,
+so $A$ is closed in $Q^*$.
+\end{proof}
+
+\section{Opposite answers under forcing axioms}
+Write $\mathfrak t$ for the tower number, the least cardinality of a
+well-ordered strictly decreasing chain modulo finite sets of infinite subsets of $\N$ with
+no infinite pseudointersection. An infinite pseudointersection is an
+infinite set almost contained in every member of the chain.
+For the negative results use the joint assumptions
+\[
+                 \mathsf{PFA}\qquad\text{and}\qquad\mathfrak t=\mathfrak c .
+\]
+Here $\mathsf{PFA}$ is the Proper Forcing Axiom. We retain both hypotheses
+used by the formal proof. The following applications use the sequentiality
+conclusion of Balogh's theorem~\cite{balogh-1989} for countably tight compact Hausdorff
+spaces.
+
+\begin{theorem}
+Under the joint assumptions, a countably tight locally compact Hausdorff
+space is sequential. A countably tight sequentially discrete space with
+KC square is anticompact.
+\end{theorem}
+\begin{proof}
+A sequentially closed set has sequentially closed trace on each compact
+neighbourhood, hence closed trace by the compact Hausdorff theorem.
+This gives the first assertion. For the second, each compact subspace
+is Hausdorff by \cref{thm:square}, and inherits both countable tightness
+and sequential discreteness. Thus it is sequential. Every subset is
+sequentially closed, so the compact subspace is discrete and finite.
+\end{proof}
+
+Diamond holds in the constructible universe~\cite[Lemma 6.5]{jensen-1972-fine-structure}. For the other direction
+we use the joint model obtained by a proper forcing iteration from a
+countable transitive ground model of ZFC with a supercompact
+cardinal~\cite[Theorem 3.1]{baumgartner-1984}. These relative consistency
+assumptions concern the two sets of hypotheses. In particular the
+starred entries of the atlas have opposite answers under those
+hypotheses. An unstarred diamond makes no corresponding assertion
+of independence.

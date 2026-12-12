@@ -12,7 +12,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
+from topology_by_example.content import load_content
 from topology_by_example.monograph_bib import cited_entries
+from topology_by_example.sparse_studies import conditional_refutations, recipe_pattern
 from topology_by_example.yaml_load import safe_load_yaml
 
 LEVELS = {
@@ -37,6 +39,43 @@ def build_all():
         raise ValueError("Update the profile key and projection labels for the changed property order")
     rows = sorted(data["candidate_patterns"])
     recipes = {w["pattern"]: w["recipe"] for w in data["witnesses"]}
+    content = load_content()
+    study = content.slices[meta["slice"]]
+    diamond = {}
+    for record in study.sparse.conditional_recipes:
+        if tuple(record.axioms) != ("diamond",):
+            raise ValueError("Update the atlas key for an additional axiom")
+        word, _ = recipe_pattern(content, study.properties, record.recipe, record.axioms)
+        diamond[format(word, "015b")[::-1]] = record.recipe
+    if set(diamond) != set(rows) - recipes.keys():
+        raise ValueError("The diamond recipes should give exactly the remaining candidates")
+    split = set()
+    for word, proofs in conditional_refutations(content, study).items():
+        if not any(set(t.axioms) == {"pfa", "tower-number-continuum"} for t in proofs):
+            raise ValueError("Unexpected exclusion context")
+        split.add(format(word, "015b")[::-1])
+    if not split <= diamond.keys():
+        raise ValueError("A conditional exclusion contradicts an unconditional witness")
+    frontier = diamond.keys() - split
+
+    def meet(x, y):
+        return format(int(x, 2) & int(y, 2), "015b")
+
+    # Each highlighted profile is necessary if the only operation is taking sums.
+    pool = recipes.keys() | frontier
+    irreducible = {p for p in frontier if not any(
+        meet(x, y) == p for x in pool - {p} for y in pool - {p})}
+    seeds = ["110000101100011", "110001101000011", "110001101100011", "111001100100011"]
+    if irreducible != set(seeds):
+        raise ValueError("Revisit the four generating profiles")
+    covered = set(recipes)
+    gains = []
+    for seed in seeds:
+        previous = len(covered)
+        covered.update({meet(seed, x) for x in covered})
+        gains.append(len(covered) - previous)
+    if covered != pool:
+        raise ValueError("The four profiles no longer generate the whole frontier")
     candidates = Counter(p[:5] for p in rows)
     realised = Counter(p[:5] for p in recipes)
     if not candidates.keys() <= LEVELS.keys() or not recipes.keys() <= set(rows):
@@ -51,7 +90,9 @@ def build_all():
         "MonographYear": date.year,
         "Candidates": len(rows),
         "Realised": len(recipes),
-        "Remaining": len(rows) - len(recipes),
+        "DiamondCount": len(diamond),
+        "SplitCount": len(split),
+        "Remaining": len(frontier),
         "Excluded": f"{2 ** len(data['properties']) - len(rows):,}",
     }
     labels = [
@@ -88,7 +129,8 @@ def build_all():
     atlas = []
     for level, label in LEVELS.items():
         n, k = candidates[level], realised[level]
-        summary.append(rf"\texttt{{{level}}} & {label} & {n} & {k} & {n-k} \\")
+        both = sum(x.startswith(level) for x in split)
+        summary.append(rf"\texttt{{{level}}} & {label} & {n} & {k} & {both} & {n-k-both} \\")
         heading = label.replace("$T_1$", r"\texorpdfstring{$T_1$}{T1}")
         atlas.extend([rf"\section{{{heading}}}", r"\begin{longtable}{@{}llp{.67\linewidth}@{}}",
                       r"\toprule Separation & Other ten & Construction \\ \midrule\endhead",
@@ -96,9 +138,9 @@ def build_all():
         for p in rows:
             if p[:5] != level:
                 continue
-            recipe = recipes.get(p)
-            entry = (r"\texttt{" + recipe.replace("-", r"-\allowbreak{}") + "}"
-                     if recipe else r"\textit{Unresolved}")
+            recipe = recipes[p] if p in recipes else diamond[p]
+            tag = "" if p in recipes else (r"$\diamondsuit^{*}$ " if p in split else r"$\diamondsuit$ ")
+            entry = tag + r"\texttt{" + recipe.replace("-", r"-\allowbreak{}") + "}"
             atlas.append(rf"\texttt{{{level}}} & \texttt{{{p[5:10]}\,{p[10:]}}} & {entry} \\")
         atlas.append(r"\end{longtable}")
     outputs = {
@@ -108,6 +150,10 @@ def build_all():
             source + " & " + ", ".join(targets) + r" \\" + "\n" for source, targets in implications
         ),
         "triples.tex": "\n".join(triples) + "\n",
+        "frontier.tex": "".join(
+            rf"\texttt{{{p[:5]}\,{p[5:10]}\,{p[10:]}}} & {gain} \\" + "\n"
+            for p, gain in zip(seeds, gains)
+        ),
         "atlas.tex": "\n".join(atlas) + "\n",
     }
     entries = cited_entries(HERE.name, HERE, ROOT / "monographs" / "preamble.tex", outputs,
@@ -115,7 +161,11 @@ def build_all():
     bib = []
     for e in entries:
         bib.append("@article{" + e["id"] + ",")
-        bib.append("  author = {" + " and ".join(e["authors"]) + "},")
+        authors = " and ".join(e["authors"]).replace("ö", r'{\"o}')
+        bib.append("  author = {" + authors + "},")
+        if e["id"] == "vaughan-1979":
+            e = dict(e, journal="Proceedings of the American Mathematical Society",
+                     volume=75, pages="339--342", title=e["title"].replace("T2", "$T_2$"))
         for field in ("title", "journal", "year", "volume", "pages"):
             value = str(e[field]).replace("é", r"{\'e}").replace("–", "--")
             bib.append(f"  {field} = {{{{{value}}}}},")

@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.NonHausdorffDomainTheory",
-  "input_sha256": "c0c06436d28e7268e3569938060abc433f5cb8440506c81ab3ab5d9b370534b0",
+  "input_sha256": "10b2648e633f8959fd7624738856b7ae9e4772e126fdcc2c367b734f95907432",
   "properties": [
     "t-d",
     "t1",
@@ -7432,9 +7432,9 @@
     "classify": "TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "251373d717c909d26cd69e7d9b903a4a4c2819a905a55f13b6211690973424ec",
-    "CandidateCoverage.lean": "cf3368a77cae7cb410f71aad9bb00b88fae5ca2e025504d0f31965ae340c8525",
-    "WitnessCore.lean": "6760b4c5706db0b9454536b3c4a8d62c575c59641cfa50857ad0d445dd7aa6c6",
+    "CandidateTable.lean": "d3e0cca04808c64f34a9c6bb7835b8b688a0920ac19af49c4a8fa3313d0d5430",
+    "CandidateCoverage.lean": "e185ddbd03c2dbc5e691fa3bea96ec0836b4539590dbad5056dd1d3ebc0ae7e9",
+    "WitnessCore.lean": "76fc3f5247f92edb23f81aa950e4b845bdd1af77c6ec5a38e84dc75f428f26e8",
     "WitnessShared00.lean": "fde6c45bcd686c1dd7381b77d1a2526f8f61955daa62e946fc2845142a6607aa",
     "WitnessShared01.lean": "7ab6dc1f201190e47988b1e1e97fa4eb9638788041c96b58085496f44ac7c507",
     "WitnessShared02.lean": "d09b6fdb5412a0922ca78292dc4f2797c283ef4e3deb2876e946ffcf6507c7fe",
@@ -7442,17 +7442,17 @@
     "WitnessShard00.lean": "a1410dc8086cdb0bf9e51327e71c5aaf963bca41c7c5200157e9379530ce2a03",
     "WitnessShard01.lean": "88273c36320f28fb51a6e525ca26827fd131a8ea4dbfd9f61c1597ddd618747f",
     "WitnessShard02.lean": "695484feda83cdb5601bb3ed8a40278e58edf45e7ee8c0fa50e0363d957fa02d",
-    "WitnessShard03.lean": "2e0d3d33cbca23060b65c9707caed35483755217c0b692991c98d7f4db706171",
-    "WitnessShard04.lean": "d45e90942f38a348d8fd6c242b453e5832c9f021c27194421d40e329639eef5d",
-    "WitnessShard05.lean": "b2374bdd2b3a8c86ed3a82f7f94b43feabe03ac338443d240343105455e9db9d",
-    "WitnessShard06.lean": "b2d0be350aed209f5249947f98bd57ccbd887e5e34927bcbacfa0ca94a55f742",
+    "WitnessShard03.lean": "5c6ffc995454c310e7766c1c15aa979899da916229ad2e1dcbefc38680740283",
+    "WitnessShard04.lean": "1ba9a9df09d9bc6a2163218dc1e49e134a08872f1cf8569f76d19c9d3d477d2b",
+    "WitnessShard05.lean": "72e2875acca6fcc7e752bf6b7c92c91d9fc3dbfa5bab7018cc8c94f283949152",
+    "WitnessShard06.lean": "e5cd60678468c282890278817d29afeba1d49042efe151244e28d8bce933837e",
     "WitnessShard07.lean": "ec4a69ef229a28ec9b031420faa31cec8d31838ae02e6b35c58dff00256a8fdf",
     "WitnessShard08.lean": "f68fefee06dffc57bd06d78b0df255146d2f99d63736aa784eaba749d97d34f3",
-    "WitnessShard09.lean": "e3292477215f199db8ac327e406fb6795bd6dee64710c3a7c6a9b4d42af368f6",
+    "WitnessShard09.lean": "862826af275542a8b01f425ebb9f964bfc25957c3ced42551f8cca56977a6e55",
     "WitnessShard10.lean": "e43fcc4383595c5aca45b19d92f152af33b990cef12553c5678fda8eb850f718",
-    "WitnessShard11.lean": "fac9bcd53acacc1ee666956ae8eaba68c7ec141c2e50a2a3ba25d3a855b104e3",
-    "WitnessShard12.lean": "6e4129041f23ea5a8bf4b253c6ba4207ab2f832cc702b4463dca8de3c60434df",
-    "WitnessShard13.lean": "f3b227c5c77700f875f83a292214688064f297dbc6218ca2e8a5d521765f6c57",
+    "WitnessShard11.lean": "707003342655a150d3bd9f4c8181bfc776caded4ce0a7537955f29e3f9e8c9f2",
+    "WitnessShard12.lean": "4bb2e9a9e4fa64dd5a4964ffd1f5edc342ad0549fd87e196c6304a088b046fce",
+    "WitnessShard13.lean": "9e8c5c8792058133019ab59ca7bdce0056acf0e9666ba4ec9f99152ff6e06ea7",
     "WitnessShard14.lean": "a28c0e2a1dd8f8d6ae750be98cac323cc09d5eddc41854a28196c9952242dac9",
     "WitnessShard15.lean": "776fba9873963b7d351a4f4c0b97859ca97b993f7cbae80d3c1a0849370079a1",
     "AllWitnessRows.lean": "0fe2f165372fd6143973742d975550c965af0c7d482f6eeed3b407efea1bf2ba",
@@ -7463,6 +7463,6 @@
   ],
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "2f12c72ba402f1e7f62562a01224f4b0e0a8a864251461400356e679c5903e80"
+    "source_sha256": "d4de0e631e764284cda893b0d636aee89a4a1115e43e06fc58d79a23e0347655"
   }
 }

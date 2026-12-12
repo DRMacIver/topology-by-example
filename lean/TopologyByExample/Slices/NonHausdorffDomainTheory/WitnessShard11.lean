@@ -2245,7 +2245,7 @@ private theorem fact950 : ¬(SecondCountableTopology TopologyByExample.Sequentia
 private theorem fact951 : ¬(Finite TopologyByExample.SequentialFan) :=
   propLogic0 _ _ fact950 (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (TopologyByExample.SequentialFan)))
 private theorem fact952 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.SequentialFan) :=
-  propLogic119 _ _ _ _ _ fact915 fact908 fact949 fact951 (fun _ _ _ _ ↦ «conditional_rule.countable-t1-noetherian-baire-implies-finite» (X := (TopologyByExample.SequentialFan)))
+  propLogic120 _ _ _ _ _ fact915 fact908 fact949 fact951 (fun _ _ _ _ ↦ «conditional_rule.countable-t1-noetherian-baire-implies-finite» (X := (TopologyByExample.SequentialFan)))
 private theorem fact953 : ¬(TopologicalSpace.NoetherianSpace (sp60)) :=
   propLogic38 _ _ fact952 («conditional_rule.one-point-compactification-noetherian-reflects» (X := (TopologyByExample.SequentialFan)))
 private theorem fact954 : ¬(TopologicalSpace.NoetherianSpace (sp50)) :=
@@ -3036,7 +3036,7 @@ private theorem fact1319 : PrespectralSpace (sp48) :=
   propLogic2 _ _ fact1309 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (sp48)))
 private theorem fact1320 : TopologyByExample.CoherentSpace (sp48) := TopologyByExample.DomainTheorySeedValues.particularPointUncountable_coherentSpace
 private theorem fact1321 : ¬(TopologicalSpace.NoetherianSpace (sp48)) :=
-  propLogic120 _ _ _ _ fact1295 fact1308 fact1303 (fun _ _ _ ↦ «conditional_rule.noetherian-alexandrov-d-space-implies-finite» (X := (sp48)))
+  propLogic121 _ _ _ _ fact1295 fact1308 fact1303 (fun _ _ _ ↦ «conditional_rule.noetherian-alexandrov-d-space-implies-finite» (X := (sp48)))
 private theorem fact1322 : LocallyConnectedSpace (sp48) :=
   propLogic2 _ _ fact1297 (fun _ ↦ «conditional_rule.open-sets-meet-locally-connected» (X := (sp48)))
 private theorem fact1323 : ¬(TopologyByExample.CountablyMetacompactSpace (sp48)) :=

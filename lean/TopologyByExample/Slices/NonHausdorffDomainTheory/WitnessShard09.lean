@@ -1826,7 +1826,7 @@ private theorem fact745 : CountablyCompactSpace TopologyByExample.OmegaOne :=
 private theorem fact746 : ¬(LindelofSpace TopologyByExample.OmegaOne) :=
   propLogic19 _ _ _ fact745 Shared00.fact228 (fun _ _ ↦ «conditional_rule.lindelof-countably-compact-implies-compact» (X := (TopologyByExample.OmegaOne)))
 private theorem fact747 : ¬(FirstCountableTopology (OnePoint TopologyByExample.OmegaOne)) :=
-  propLogic114 _ _ _ Shared00.fact216 fact746 («conditional_rule.one-point-compactification-not-first-countable» (X := (TopologyByExample.OmegaOne)))
+  propLogic115 _ _ _ Shared00.fact216 fact746 («conditional_rule.one-point-compactification-not-first-countable» (X := (TopologyByExample.OmegaOne)))
 private theorem fact748 : ¬(FirstCountableTopology (sp57)) :=
   have _h1540 : Nonempty (TopologyByExample.LineWithOrigins Bool) := condition717
   propLogic38 _ _ fact747 («conditional_rule.product-first-countable-second-factor» (X := (TopologyByExample.LineWithOrigins Bool)) (Y := (OnePoint TopologyByExample.OmegaOne)))

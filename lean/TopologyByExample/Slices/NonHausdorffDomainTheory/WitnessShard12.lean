@@ -1976,7 +1976,7 @@ private theorem fact812 : TopologyByExample.DSpace (sp63) :=
 private theorem fact813 : TopologyByExample.WellFilteredSpace (sp63) :=
   have _h1679 : Nonempty TopologyByExample.Pseudocircle := condition796
   have _h1680 : Nonempty ℚ := condition97
-  propLogic121 _ _ _ _ _ fact789 Shared02.fact771 («conditional_rule.product-well-filtered-transfers» (X := (TopologyByExample.Pseudocircle)) (Y := (ℚ)))
+  propLogic122 _ _ _ _ _ fact789 Shared02.fact771 («conditional_rule.product-well-filtered-transfers» (X := (TopologyByExample.Pseudocircle)) (Y := (ℚ)))
 private theorem fact814 : TopologyByExample.SoberSpace (sp63) :=
   propLogic24 _ _ _ fact809 Shared02.fact749 (fun _ _ ↦ «conditional_rule.product-sober.forward» (X := (TopologyByExample.Pseudocircle)) (Y := (ℚ)))
 private theorem fact815 : ¬(AlexandrovDiscrete (sp63)) :=
@@ -2014,7 +2014,7 @@ private theorem fact822 : ¬(PrespectralSpace (sp63)) :=
 private theorem fact823 : TopologyByExample.CoherentSpace (sp63) :=
   have _h1717 : Nonempty TopologyByExample.Pseudocircle := condition796
   have _h1718 : Nonempty ℚ := condition97
-  propLogic122 _ _ _ _ _ fact789 Shared02.fact744 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.Pseudocircle)) (Y := (ℚ)))
+  propLogic123 _ _ _ _ _ fact789 Shared02.fact744 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.Pseudocircle)) (Y := (ℚ)))
 private theorem fact824 : ¬(TopologicalSpace.NoetherianSpace (sp63)) :=
   have _h1721 : Nonempty TopologyByExample.Pseudocircle := condition796
   have _h1722 : Nonempty ℚ := condition97

@@ -25,7 +25,7 @@
 \vspace{2cm}
 {\large Fifteen properties of arbitrary topological spaces\par}
 \vspace{.3cm}
-{\sffamily \Realised\ realised profiles \quad / \quad \Remaining\ unresolved\par}
+{\sffamily \Realised\ profiles in ZFC \quad / \quad \Candidates\ under $\diamondsuit$\par}
 \vfill
 {\small Version \MonographVersion\quad\textbullet\quad\MonographDate\par}
 \end{center}
@@ -35,8 +35,8 @@
 \noindent\small This unnumbered draft was written by Codex (OpenAI's AI model)
 under the direction of David R.\ MacIver, who reviews it and is responsible
 for it. The classification and its witnesses are backed by Lean~4 proofs.
-The unresolved cases describe the limits of this classification and carry
-no claim about the state of the literature.
+The atlas distinguishes unconditional constructions from those requiring
+an additional axiom. No claim of novelty is intended.
 
 \medskip
 \noindent Copyright \copyright\ \MonographYear\ David R.\ MacIver.
@@ -46,6 +46,8 @@ Material derived from $\pi$-Base is credited under CC BY 4.0.
 \mainmatter
 \input{chapters/tests}
 \input{chapters/examples}
+\input{chapters/constructions}
+\input{chapters/diamond}
 \input{chapters/classification}
 \appendix
 \chapter{Atlas of profiles}
@@ -53,8 +55,11 @@ Material derived from $\pi$-Base is credited under CC BY 4.0.
 Read the three groups of five digits in the order given in
 \cref{key}. Each name is the identifier of a space in the online catalogue.
 The expression \texttt{sum(A, B)} denotes the disjoint topological sum.
-A missing profile is excluded. An unresolved profile has passed the
-exclusions but has no construction here.
+Every omitted profile is impossible in ZFC. An unmarked construction
+works in ZFC. A $\diamondsuit$ denotes a construction under diamond.
+A star on the diamond records an exclusion under $\mathsf{PFA}$ and
+$\mathfrak t=\mathfrak c$ as well. See \cref{forcing} for the relative
+consistency assumptions.
 \begingroup
 \small
 \raggedright
@@ -62,5 +67,5 @@ exclusions but has no construction here.
 \endgroup
 \backmatter
 \bibliographystyle{plain}
-\bibliography{generated/references}
+\bibliography{generated/references,extra_refs}
 \end{document}

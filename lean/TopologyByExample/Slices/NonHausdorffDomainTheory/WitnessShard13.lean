@@ -731,7 +731,7 @@ private theorem fact223 : TopologyByExample.DSpace (sp57) :=
 private theorem fact224 : TopologyByExample.WellFilteredSpace (sp57) :=
   have _h464 : Nonempty TopologyByExample.MisraSparse.EnumeratedLimit := condition212
   have _h465 : Nonempty Prop := condition213
-  propLogic123 _ _ _ _ _ Shared03.fact186 fact207 («conditional_rule.product-well-filtered-transfers» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)) (Y := (Prop)))
+  propLogic124 _ _ _ _ _ Shared03.fact186 fact207 («conditional_rule.product-well-filtered-transfers» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)) (Y := (Prop)))
 private theorem fact225 : TopologyByExample.SoberSpace (sp57) :=
   propLogic27 _ _ _ Shared03.fact171 fact220 (fun _ _ ↦ «conditional_rule.product-sober.forward» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)) (Y := (Prop)))
 private theorem fact226 : ¬(AlexandrovDiscrete (sp57)) :=
@@ -769,7 +769,7 @@ private theorem fact233 : ¬(PrespectralSpace (sp57)) :=
 private theorem fact234 : TopologyByExample.CoherentSpace (sp57) :=
   have _h502 : Nonempty TopologyByExample.MisraSparse.EnumeratedLimit := condition212
   have _h503 : Nonempty Prop := condition213
-  propLogic124 _ _ _ _ _ Shared03.fact162 fact207 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)) (Y := (Prop)))
+  propLogic125 _ _ _ _ _ Shared03.fact162 fact207 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)) (Y := (Prop)))
 private theorem fact235 : ¬(TopologicalSpace.NoetherianSpace (sp57)) :=
   have _h506 : Nonempty TopologyByExample.MisraSparse.EnumeratedLimit := condition212
   have _h507 : Nonempty Prop := condition213
@@ -1291,7 +1291,7 @@ private theorem fact438 : TopologyByExample.DSpace (sp60) :=
 private theorem fact439 : TopologyByExample.WellFilteredSpace (sp60) :=
   have _h988 : Nonempty TopologyByExample.Tangora := condition262
   have _h989 : Nonempty Prop := condition213
-  propLogic123 _ _ _ _ _ fact412 fact207 («conditional_rule.product-well-filtered-transfers» (X := (TopologyByExample.Tangora)) (Y := (Prop)))
+  propLogic124 _ _ _ _ _ fact412 fact207 («conditional_rule.product-well-filtered-transfers» (X := (TopologyByExample.Tangora)) (Y := (Prop)))
 private theorem fact440 : TopologyByExample.SoberSpace (sp60) :=
   propLogic27 _ _ _ fact256 fact220 (fun _ _ ↦ «conditional_rule.product-sober.forward» (X := (TopologyByExample.Tangora)) (Y := (Prop)))
 private theorem fact441 : ¬(AlexandrovDiscrete (sp60)) :=
@@ -1329,7 +1329,7 @@ private theorem fact448 : ¬(PrespectralSpace (sp60)) :=
 private theorem fact449 : TopologyByExample.CoherentSpace (sp60) :=
   have _h1026 : Nonempty TopologyByExample.Tangora := condition262
   have _h1027 : Nonempty Prop := condition213
-  propLogic124 _ _ _ _ _ fact423 fact207 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.Tangora)) (Y := (Prop)))
+  propLogic125 _ _ _ _ _ fact423 fact207 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.Tangora)) (Y := (Prop)))
 private theorem fact450 : ¬(TopologicalSpace.NoetherianSpace (sp60)) :=
   have _h1030 : Nonempty TopologyByExample.Tangora := condition262
   have _h1031 : Nonempty Prop := condition213
@@ -1534,7 +1534,7 @@ private theorem fact523 : ¬(AlexandrovDiscrete (sp63)) :=
 private theorem fact524 : ¬(TopologyByExample.ScottTopologySpace (sp63)) :=
   have _h1197 : Nonempty ℚ := condition521
   have _h1198 : Nonempty (WithDiscreteTopology ℝ) := condition522
-  propLogic125 _ _ _ _ _ Shared02.fact763 («conditional_rule.product-scott-transfers» (X := (ℚ)) (Y := (WithDiscreteTopology ℝ)))
+  propLogic126 _ _ _ _ _ Shared02.fact763 («conditional_rule.product-scott-transfers» (X := (ℚ)) (Y := (WithDiscreteTopology ℝ)))
 private theorem fact525 : ¬(TopologyByExample.BSpace (sp63)) :=
   have _h1201 : Nonempty ℚ := condition521
   have _h1202 : Nonempty (WithDiscreteTopology ℝ) := condition522
@@ -1550,11 +1550,11 @@ private theorem fact527 : ¬(TopologyByExample.CoreCompactSpace (sp63)) :=
 private theorem fact528 : ¬(CompactSpace (sp63)) :=
   have _h1213 : Nonempty ℚ := condition521
   have _h1214 : Nonempty (WithDiscreteTopology ℝ) := condition522
-  propLogic126 _ _ _ Shared03.fact800 («conditional_rule.product-compact» (X := (ℚ)) (Y := (WithDiscreteTopology ℝ)))
+  propLogic127 _ _ _ Shared03.fact800 («conditional_rule.product-compact» (X := (ℚ)) (Y := (WithDiscreteTopology ℝ)))
 private theorem fact529 : ¬(LocallyCompactSpace (sp63)) :=
   have _h1217 : Nonempty ℚ := condition521
   have _h1218 : Nonempty (WithDiscreteTopology ℝ) := condition522
-  propLogic127 _ _ _ Shared03.fact662 («conditional_rule.product-locally-compact-factors» (X := (ℚ)) (Y := (WithDiscreteTopology ℝ)))
+  propLogic128 _ _ _ Shared03.fact662 («conditional_rule.product-locally-compact-factors» (X := (ℚ)) (Y := (WithDiscreteTopology ℝ)))
 private theorem fact530 : ¬(PrespectralSpace (sp63)) :=
   have _h1221 : Nonempty ℚ := condition521
   have _h1222 : Nonempty (WithDiscreteTopology ℝ) := condition522
@@ -1564,17 +1564,17 @@ private theorem fact531 : TopologyByExample.CoherentSpace (sp63) :=
 private theorem fact532 : ¬(TopologicalSpace.NoetherianSpace (sp63)) :=
   have _h1227 : Nonempty ℚ := condition521
   have _h1228 : Nonempty (WithDiscreteTopology ℝ) := condition522
-  propLogic126 _ _ _ Shared03.fact823 («conditional_rule.product-noetherian» (X := (ℚ)) (Y := (WithDiscreteTopology ℝ)))
+  propLogic127 _ _ _ Shared03.fact823 («conditional_rule.product-noetherian» (X := (ℚ)) (Y := (WithDiscreteTopology ℝ)))
 private theorem fact533 : ZeroDimensionalSpace (sp63) :=
   propLogic25 _ _ _ Shared01.fact928 Shared03.fact826 (fun _ _ ↦ «conditional_rule.product-zero-dimensional.forward» (X := (ℚ)) (Y := (WithDiscreteTopology ℝ)))
 private theorem fact534 : ¬(Finite (sp63)) :=
   have _h1233 : Nonempty ℚ := condition521
   have _h1234 : Nonempty (WithDiscreteTopology ℝ) := condition522
-  propLogic126 _ _ _ Shared03.fact799 («conditional_rule.product-finite» (X := (ℚ)) (Y := (WithDiscreteTopology ℝ)))
+  propLogic127 _ _ _ Shared03.fact799 («conditional_rule.product-finite» (X := (ℚ)) (Y := (WithDiscreteTopology ℝ)))
 private theorem fact535 : ¬(Countable (sp63)) :=
   have _h1237 : Nonempty ℚ := condition521
   have _h1238 : Nonempty (WithDiscreteTopology ℝ) := condition522
-  propLogic126 _ _ _ Shared03.fact812 («conditional_rule.product-countable» (X := (ℚ)) (Y := (WithDiscreteTopology ℝ)))
+  propLogic127 _ _ _ Shared03.fact812 («conditional_rule.product-countable» (X := (ℚ)) (Y := (WithDiscreteTopology ℝ)))
 private theorem fact536 : FirstCountableTopology (sp63) :=
   propLogic25 _ _ _ Shared02.fact756 Shared03.fact815 (fun _ _ ↦ «conditional_rule.product-first-countable» (X := (ℚ)) (Y := (WithDiscreteTopology ℝ)))
 private theorem fact537 : ¬(SecondCountableTopology (sp63)) :=
@@ -1583,7 +1583,7 @@ private theorem fact537 : ¬(SecondCountableTopology (sp63)) :=
 private theorem fact538 : ¬(BaireSpace (sp63)) :=
   have _h1246 : Nonempty ℚ := condition521
   have _h1247 : Nonempty (WithDiscreteTopology ℝ) := condition522
-  propLogic128 _ _ _ _ _ _ _ Shared03.fact663 («conditional_rule.product-baire-transfers» (X := (ℚ)) (Y := (WithDiscreteTopology ℝ)))
+  propLogic129 _ _ _ _ _ _ _ Shared03.fact663 («conditional_rule.product-baire-transfers» (X := (ℚ)) (Y := (WithDiscreteTopology ℝ)))
 private theorem fact539 : T0Space (sp63) :=
   propLogic25 _ _ _ Shared03.fact691 Shared03.fact840 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (ℚ)) (Y := (WithDiscreteTopology ℝ)))
 private theorem fact540 : TopologyByExample.TDSpace (sp37) :=
@@ -2376,7 +2376,7 @@ private theorem fact873 : TopologyByExample.DSpace (sp58) :=
 private theorem fact874 : TopologyByExample.WellFilteredSpace (sp58) :=
   have _h1995 : Nonempty TopologyByExample.ErdosSpace := condition869
   have _h1996 : Nonempty Prop := condition213
-  propLogic123 _ _ _ _ _ Shared01.fact188 fact207 («conditional_rule.product-well-filtered-transfers» (X := (TopologyByExample.ErdosSpace)) (Y := (Prop)))
+  propLogic124 _ _ _ _ _ Shared01.fact188 fact207 («conditional_rule.product-well-filtered-transfers» (X := (TopologyByExample.ErdosSpace)) (Y := (Prop)))
 private theorem fact875 : TopologyByExample.SoberSpace (sp58) :=
   propLogic27 _ _ _ Shared01.fact178 fact220 (fun _ _ ↦ «conditional_rule.product-sober.forward» (X := (TopologyByExample.ErdosSpace)) (Y := (Prop)))
 private theorem fact876 : ¬(AlexandrovDiscrete (sp58)) :=
@@ -2414,7 +2414,7 @@ private theorem fact883 : ¬(PrespectralSpace (sp58)) :=
 private theorem fact884 : TopologyByExample.CoherentSpace (sp58) :=
   have _h2033 : Nonempty TopologyByExample.ErdosSpace := condition869
   have _h2034 : Nonempty Prop := condition213
-  propLogic124 _ _ _ _ _ Shared01.fact176 fact207 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.ErdosSpace)) (Y := (Prop)))
+  propLogic125 _ _ _ _ _ Shared01.fact176 fact207 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.ErdosSpace)) (Y := (Prop)))
 private theorem fact885 : ¬(TopologicalSpace.NoetherianSpace (sp58)) :=
   have _h2037 : Nonempty TopologyByExample.ErdosSpace := condition869
   have _h2038 : Nonempty Prop := condition213
@@ -3611,7 +3611,7 @@ private theorem fact1413 : BaireSpace (sp54) :=
 private theorem fact1414 : T0Space (sp54) :=
   propLogic35 _ _ Shared02.fact471 («conditional_rule.open-extension-t0» (X := (TopologyByExample.Telophase)))
 private theorem fact1415 : TopologyByExample.ScottTopologySpace (sp61) :=
-  propLogic129 _ _ Shared03.fact659 («conditional_rule.smyth-powerdomain-scott» (X := (ℚ)))
+  propLogic111 _ _ Shared03.fact659 («conditional_rule.smyth-powerdomain-scott» (X := (ℚ)))
 private theorem fact1416 : ¬(TopologyByExample.CoreCompactSpace (sp61)) := TopologyByExample.SmythPowerdomain.rat_not_coreCompactSpace
 private theorem fact1417 : ¬(LocallyCompactSpace (sp61)) :=
   propLogic3 _ _ fact1416 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (sp61)))

@@ -732,7 +732,7 @@ private theorem fact236 : ¬(ExtremallyDisconnected (sp5)) :=
 private theorem fact237 : ¬(TopologyByExample.FSpace (sp5)) :=
   have _h529 : Nonempty (ℕ → Bool) := condition115
   have _h530 : Nonempty TopologyByExample.TodorcevicCorsonCompact.Space := condition182
-  propLogic164 _ _ _ Shared01.fact41 («conditional_rule.product-f-space-factors» (X := (ℕ → Bool)) (Y := (TopologyByExample.TodorcevicCorsonCompact.Space)))
+  propLogic165 _ _ _ Shared01.fact41 («conditional_rule.product-f-space-factors» (X := (ℕ → Bool)) (Y := (TopologyByExample.TodorcevicCorsonCompact.Space)))
 private theorem fact238 : ¬(∃ o : LinearOrder (sp5), @OrderTopology (sp5) _ o.toPreorder) :=
   have _h533 : Nonempty (ℕ → Bool) := condition115
   have _h534 : Nonempty TopologyByExample.TodorcevicCorsonCompact.Space := condition182
@@ -774,7 +774,7 @@ private theorem fact252 : ¬(FrechetUrysohnSpace (sp3)) :=
 private theorem fact253 : ¬(SequentialSpace (sp3)) :=
   propLogic49 _ _ fact21 («conditional_rule.uniform-cone-sequential» (X := (TopologyByExample.StoneCechUncountable.Space)))
 private theorem fact254 : ¬(TopologyByExample.CountablyTightSpace (sp3)) :=
-  propLogic167 _ _ _ _ Shared03.fact287 Shared03.fact291 fact24 («conditional_rule.uniform-cone-countable-tightness» (X := (TopologyByExample.StoneCechUncountable.Space)))
+  propLogic168 _ _ _ _ Shared03.fact287 Shared03.fact291 fact24 («conditional_rule.uniform-cone-countable-tightness» (X := (TopologyByExample.StoneCechUncountable.Space)))
 private theorem fact255 : ¬(TopologyByExample.RadialSpace (sp3)) :=
   propLogic50 _ _ fact24 («conditional_rule.uniform-cone-not-radial-non-countably-tight» (X := (TopologyByExample.StoneCechUncountable.Space)))
 private theorem fact256 : ¬(SeqCompactSpace (sp3)) :=

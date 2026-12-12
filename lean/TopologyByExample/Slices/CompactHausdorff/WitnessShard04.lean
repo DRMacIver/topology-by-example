@@ -280,7 +280,7 @@ private theorem fact43 : ¬(TopologyByExample.CountablyTightSpace (sp6)) :=
   have _h103 : Nonempty TopologyByExample.ClosedOrdinalCPlus.Space := condition27
   propLogic81 _ _ _ Shared00.fact54 («conditional_rule.product-countable-tightness-factors» (X := (ℕ → Bool)) (Y := (TopologyByExample.ClosedOrdinalCPlus.Space)))
 private theorem fact44 : ¬(TopologyByExample.RadialSpace (sp6)) :=
-  propLogic163 _ _ _ _ _ _ _ Shared03.fact235 Shared00.fact54 Shared01.fact40 («conditional_rule.product-not-radial-non-countably-tight-convergent-sequence» (X := (ℕ → Bool)) (Y := (TopologyByExample.ClosedOrdinalCPlus.Space)))
+  propLogic164 _ _ _ _ _ _ _ Shared03.fact235 Shared00.fact54 Shared01.fact40 («conditional_rule.product-not-radial-non-countably-tight-convergent-sequence» (X := (ℕ → Bool)) (Y := (TopologyByExample.ClosedOrdinalCPlus.Space)))
 private theorem fact45 : SeqCompactSpace (sp6) :=
   propLogic47 _ _ _ Shared03.fact278 Shared00.fact58 (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (ℕ → Bool)) (Y := (TopologyByExample.ClosedOrdinalCPlus.Space)))
 private theorem fact46 : TopologyByExample.HasNontrivialConvergentSequence (sp6) :=
@@ -320,7 +320,7 @@ private theorem fact57 : ¬(ExtremallyDisconnected (sp6)) :=
 private theorem fact58 : ¬(TopologyByExample.FSpace (sp6)) :=
   have _h144 : Nonempty (ℕ → Bool) := condition32
   have _h145 : Nonempty TopologyByExample.ClosedOrdinalCPlus.Space := condition27
-  propLogic164 _ _ _ Shared01.fact41 («conditional_rule.product-f-space-factors» (X := (ℕ → Bool)) (Y := (TopologyByExample.ClosedOrdinalCPlus.Space)))
+  propLogic165 _ _ _ Shared01.fact41 («conditional_rule.product-f-space-factors» (X := (ℕ → Bool)) (Y := (TopologyByExample.ClosedOrdinalCPlus.Space)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact59 : ¬(∃ o : LinearOrder (sp6), @OrderTopology (sp6) _ o.toPreorder) := by
@@ -435,7 +435,7 @@ private theorem fact92 : ¬(ExtremallyDisconnected (sp5)) :=
 private theorem fact93 : ¬(TopologyByExample.FSpace (sp5)) :=
   have _h244 : Nonempty (ℕ → Bool) := condition32
   have _h245 : Nonempty TopologyByExample.CompactFranklinRajagopalan := condition65
-  propLogic164 _ _ _ Shared01.fact41 («conditional_rule.product-f-space-factors» (X := (ℕ → Bool)) (Y := (TopologyByExample.CompactFranklinRajagopalan)))
+  propLogic165 _ _ _ Shared01.fact41 («conditional_rule.product-f-space-factors» (X := (ℕ → Bool)) (Y := (TopologyByExample.CompactFranklinRajagopalan)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact94 : ¬(∃ o : LinearOrder TopologyByExample.CompactFranklinRajagopalan, @OrderTopology TopologyByExample.CompactFranklinRajagopalan _ o.toPreorder) := by
@@ -685,7 +685,7 @@ private theorem fact200 : ∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.to
       let X : Type _ := ℕ → Bool
       let Y : Type _ := TopologyByExample.ClosedOrdinalCPlus.Space
       exact («conditional_rule.sum-linearly-orderable-compact» (X := X) (Y := Y) : ((CompactSpace (ℕ → Bool)) → (CompactSpace TopologyByExample.ClosedOrdinalCPlus.Space) → (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) → (∃ o : LinearOrder TopologyByExample.ClosedOrdinalCPlus.Space, @OrderTopology TopologyByExample.ClosedOrdinalCPlus.Space _ o.toPreorder) → (∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder)) ∧ ((CompactSpace (ℕ → Bool)) → (CompactSpace TopologyByExample.ClosedOrdinalCPlus.Space) → (∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder) → (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder)) ∧ ((CompactSpace (ℕ → Bool)) → (CompactSpace TopologyByExample.ClosedOrdinalCPlus.Space) → (∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder) → (∃ o : LinearOrder TopologyByExample.ClosedOrdinalCPlus.Space, @OrderTopology TopologyByExample.ClosedOrdinalCPlus.Space _ o.toPreorder)))
-    have h470 : ∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder := propLogic157 (CompactSpace TopologyByExample.ClosedOrdinalCPlus.Space) (CompactSpace (ℕ → Bool)) (∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder) (∃ o : LinearOrder TopologyByExample.ClosedOrdinalCPlus.Space, @OrderTopology TopologyByExample.ClosedOrdinalCPlus.Space _ o.toPreorder) (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) Shared03.fact225 Shared00.fact37 Shared01.fact5 Shared00.fact38 h471
+    have h470 : ∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder := propLogic158 (CompactSpace TopologyByExample.ClosedOrdinalCPlus.Space) (CompactSpace (ℕ → Bool)) (∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder) (∃ o : LinearOrder TopologyByExample.ClosedOrdinalCPlus.Space, @OrderTopology TopologyByExample.ClosedOrdinalCPlus.Space _ o.toPreorder) (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) Shared03.fact225 Shared00.fact37 Shared01.fact5 Shared00.fact38 h471
     exact h470
 private theorem fact201 : ¬(TopologyByExample.DyadicSpace (sp7)) :=
   propLogic91 _ _ _ Shared00.fact55 («conditional_rule.sum-dyadic» (X := (ℕ → Bool)) (Y := (TopologyByExample.ClosedOrdinalCPlus.Space)))
@@ -730,7 +730,7 @@ private theorem fact219 : ¬(FrechetUrysohnSpace (sp4)) :=
 private theorem fact220 : ¬(SequentialSpace (sp4)) :=
   propLogic49 _ _ Shared00.fact63 («conditional_rule.uniform-cone-sequential» (X := (TopologyByExample.ClosedOrdinalCPlus.Space)))
 private theorem fact221 : ¬(TopologyByExample.CountablyTightSpace (sp4)) :=
-  propLogic167 _ _ _ _ Shared00.fact37 Shared00.fact39 Shared00.fact54 («conditional_rule.uniform-cone-countable-tightness» (X := (TopologyByExample.ClosedOrdinalCPlus.Space)))
+  propLogic168 _ _ _ _ Shared00.fact37 Shared00.fact39 Shared00.fact54 («conditional_rule.uniform-cone-countable-tightness» (X := (TopologyByExample.ClosedOrdinalCPlus.Space)))
 private theorem fact222 : ¬(TopologyByExample.RadialSpace (sp4)) :=
   propLogic50 _ _ Shared00.fact54 («conditional_rule.uniform-cone-not-radial-non-countably-tight» (X := (TopologyByExample.ClosedOrdinalCPlus.Space)))
 private theorem fact223 : SeqCompactSpace (sp4) :=
@@ -821,7 +821,7 @@ private theorem fact256 : ¬(SequentialSpace (sp0)) :=
 private theorem fact257 : ¬(FrechetUrysohnSpace (sp0)) :=
   propLogic4 _ _ fact256 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (sp0)))
 private theorem fact258 : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.UniformCone (TopologyByExample.CompactFranklinRajagopalan))) :=
-  propLogic167 _ _ _ _ Shared02.fact31 Shared02.fact63 Shared02.fact41 («conditional_rule.uniform-cone-countable-tightness» (X := (TopologyByExample.CompactFranklinRajagopalan)))
+  propLogic168 _ _ _ _ Shared02.fact31 Shared02.fact63 Shared02.fact41 («conditional_rule.uniform-cone-countable-tightness» (X := (TopologyByExample.CompactFranklinRajagopalan)))
 private theorem fact259 : ¬(TopologyByExample.CountablyTightSpace (sp0)) :=
   have _h604 : Nonempty TopologyByExample.Helly.Space := condition28
   have _h605 : Nonempty (TopologyByExample.UniformCone (TopologyByExample.CompactFranklinRajagopalan)) := condition242

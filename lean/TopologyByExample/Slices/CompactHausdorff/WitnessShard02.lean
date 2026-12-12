@@ -264,7 +264,7 @@ private theorem fact39 : ¬(LocallyConnectedSpace TopologyByExample.BucketHandle
 private theorem fact40 : ¬(DiscreteTopology TopologyByExample.BucketHandle.Space) :=
   propLogic4 _ _ fact39 (fun _ ↦ «conditional_rule.discrete-implies-locally-connected» (X := (TopologyByExample.BucketHandle.Space)))
 private theorem fact41 : ¬(CompletelyNormalSpace (sp6)) :=
-  propLogic162 _ _ _ _ _ _ _ _ _ Shared02.fact46 fact30 fact11 fact40 («conditional_rule.product-first-countable-not-completely-normal» (X := (TopologyByExample.BucketHandle.Space)) (Y := (TopologyByExample.CompactFranklinRajagopalan)))
+  propLogic163 _ _ _ _ _ _ _ _ _ Shared02.fact46 fact30 fact11 fact40 («conditional_rule.product-first-countable-not-completely-normal» (X := (TopologyByExample.BucketHandle.Space)) (Y := (TopologyByExample.CompactFranklinRajagopalan)))
 private theorem fact42 : ¬(TopologyByExample.HereditarilySeparableSpace (sp6)) :=
   have _h90 : Nonempty TopologyByExample.BucketHandle.Space := condition3
   have _h91 : Nonempty TopologyByExample.CompactFranklinRajagopalan := condition4

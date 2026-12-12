@@ -60,17 +60,20 @@ public import TopologyByExample.Spaces.MisraPart02
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
+public import TopologyByExample.Spaces.NoetherianMAD
 public import TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OscillatoryGraph
+public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.ReverseNatExtensionBernstein
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.RoyLattice
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
+public import TopologyByExample.Spaces.SmallFedorchuk
 public import TopologyByExample.Spaces.SplitOriginHewittCorkscrew
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.ThomasPlank
@@ -793,6 +796,26 @@ example : Nonempty TopologyByExample.DispersionTailNat :=
 -- Condition nontrivial of dispersion-tail-nat
 example : Nontrivial TopologyByExample.DispersionTailNat :=
     inferInstance
+-- double-small-fedorchuk
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.DoubleSmallFedorchuk.Space required_pos_diamond) := inferInstance
+-- double-small-fedorchuk: anticompact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.AnticompactSpace (TopologyByExample.DoubleSmallFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.DoubleSmallFedorchuk.anticompactSpace required_pos_diamond
+-- double-small-fedorchuk: countable-tightness = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.DoubleSmallFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.DoubleSmallFedorchuk.countablyTightSpace required_pos_diamond
+-- double-small-fedorchuk: countably-compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CountablyCompactSpace (TopologyByExample.DoubleSmallFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.DoubleSmallFedorchuk.countablyCompactSpace required_pos_diamond
+-- double-small-fedorchuk: finite = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Finite (TopologyByExample.DoubleSmallFedorchuk.Space required_pos_diamond)) :=
+    TopologyByExample.DoubleSmallFedorchuk.not_finite required_pos_diamond
+-- double-small-fedorchuk: t1 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T1Space (TopologyByExample.DoubleSmallFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.DoubleSmallFedorchuk.t1Space required_pos_diamond
+-- double-small-fedorchuk: t2 = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T2Space (TopologyByExample.DoubleSmallFedorchuk.Space required_pos_diamond)) :=
+    TopologyByExample.DoubleSmallFedorchuk.not_t2Space required_pos_diamond
 -- double-ultrafilter
 noncomputable example : TopologicalSpace TopologyByExample.DoubleUltrafilter.Space := inferInstance
 -- double-ultrafilter: coherent = false
@@ -1545,6 +1568,20 @@ assert_standard_axioms TopologyByExample.MisraAllPairs.exists_regularOpen_refine
 -- Condition nonempty of misra-all-pairs-limit
 example : Nonempty TopologyByExample.MisraAllPairs.Limit :=
     inferInstance
+-- noetherian-mad
+noncomputable example : TopologicalSpace TopologyByExample.NoetherianMAD.Space := inferInstance
+-- noetherian-mad: countable = true
+example : Countable TopologyByExample.NoetherianMAD.Space :=
+    TopologyByExample.NoetherianMAD.countable
+-- noetherian-mad: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.NoetherianMAD.Space :=
+    TopologyByExample.NoetherianMAD.noetherianSpace
+-- noetherian-mad: sequential = false
+example : ¬(SequentialSpace TopologyByExample.NoetherianMAD.Space) :=
+    TopologyByExample.NoetherianMAD.not_sequentialSpace
+-- noetherian-mad: t1 = true
+example : T1Space TopologyByExample.NoetherianMAD.Space :=
+    TopologyByExample.NoetherianMAD.t1Space
 -- omega-one-two-copies-alexandrov
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTwoCopiesAlexSpace := inferInstance
 -- omega-one-two-copies-alexandrov: alexandrov = true
@@ -1624,6 +1661,26 @@ example : Nonempty TopologyByExample.OscillatoryGraph.Space :=
 -- Condition nontrivial of oscillatory-punctiform-graph
 example : Nontrivial TopologyByExample.OscillatoryGraph.Space :=
     inferInstance
+-- punctured-fedorchuk
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.PuncturedFedorchuk.Space required_pos_diamond) := inferInstance
+-- punctured-fedorchuk: compact = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompactSpace (TopologyByExample.PuncturedFedorchuk.Space required_pos_diamond)) :=
+    TopologyByExample.PuncturedFedorchuk.not_compactSpace required_pos_diamond
+-- punctured-fedorchuk: countable-tightness = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.PuncturedFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.PuncturedFedorchuk.countablyTightSpace required_pos_diamond
+-- punctured-fedorchuk: countably-compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CountablyCompactSpace (TopologyByExample.PuncturedFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.PuncturedFedorchuk.countablyCompactSpace required_pos_diamond
+-- punctured-fedorchuk: locally-compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyCompactSpace (TopologyByExample.PuncturedFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.PuncturedFedorchuk.locallyCompactSpace required_pos_diamond
+-- punctured-fedorchuk: sequentially-discrete = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.SequentiallyDiscreteSpace (TopologyByExample.PuncturedFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.PuncturedFedorchuk.sequentiallyDiscreteSpace required_pos_diamond
+-- punctured-fedorchuk: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.PuncturedFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.PuncturedFedorchuk.t2Space required_pos_diamond
 -- reverse-nat-extension-bernstein
 noncomputable example : TopologicalSpace TopologyByExample.ReverseNatExtensionBernstein := inferInstance
 -- reverse-nat-extension-bernstein: arc-connected = false

@@ -3214,10 +3214,10 @@ private theorem fact1325 : ¬(TotallyDisconnectedSpace TopologyByExample.HalfDis
 private theorem fact1326 : ¬(TotallyDisconnectedSpace (sp48)) :=
   propLogic78 _ _ _ fact1325 («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.HalfDisc)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1327 : ¬(TopologyByExample.HasDispersionPoint (sp26)) :=
-  propLogic111 _ _ fact1326 («conditional_rule.open-extension-dispersion-point» (X := (sp48)))
+  propLogic112 _ _ fact1326 («conditional_rule.open-extension-dispersion-point» (X := (sp48)))
 private theorem fact1328 : TopologicalSpace.SeparableSpace TopologyByExample.HalfDisc := TopologyByExample.HalfDisc.separableSpace
 private theorem fact1329 : ¬(NormalSpace TopologyByExample.HalfDisc) :=
-  propLogic112 _ _ _ fact1328 fact440 (fun _ h2 ↦ «conditional_rule.jones-lemma-implies-not-normal» (X := (TopologyByExample.HalfDisc)) (h2 := h2))
+  propLogic113 _ _ _ fact1328 fact440 (fun _ h2 ↦ «conditional_rule.jones-lemma-implies-not-normal» (X := (TopologyByExample.HalfDisc)) (h2 := h2))
 private theorem fact1330 : ¬(CompletelyNormalSpace TopologyByExample.HalfDisc) :=
   propLogic0 _ _ fact1329 (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.HalfDisc)))
 private theorem fact1331 : ¬(CompletelyNormalSpace (sp48)) :=
@@ -3225,9 +3225,9 @@ private theorem fact1331 : ¬(CompletelyNormalSpace (sp48)) :=
 private theorem fact1332 : ¬(CompletelyNormalSpace (sp26)) :=
   propLogic41 _ _ fact1331 («conditional_rule.open-extension-completely-normal» (X := (sp48)))
 private theorem fact1333 : ¬(TopologyByExample.BiconnectedSpace (sp26)) :=
-  propLogic113 _ _ _ _ fact636 fact1327 fact1332 (fun h1 _ h3 ↦ «conditional_rule.not-t1-biconnected-not-dispersion-implies-completely-normal» (X := (sp26)) (h1 := h1) (h3 := h3))
+  propLogic114 _ _ _ _ fact636 fact1327 fact1332 (fun h1 _ h3 ↦ «conditional_rule.not-t1-biconnected-not-dispersion-implies-completely-normal» (X := (sp26)) (h1 := h1) (h3 := h3))
 private theorem fact1334 : ¬(TopologyByExample.BiconnectedSpace (sp8)) :=
-  propLogic114 _ _ _ fact1322 fact1333 («conditional_rule.closed-extension-biconnected-reflection» (X := (sp26)))
+  propLogic115 _ _ _ fact1322 fact1333 («conditional_rule.closed-extension-biconnected-reflection» (X := (sp26)))
 private theorem fact1335 : ¬(Subsingleton (sp8)) :=
   propLogic3 _ _ fact1334 (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (sp8)))
 private theorem fact1336 : ¬(T1Space (sp8)) :=
@@ -3937,15 +3937,15 @@ private theorem fact1656 : PreconnectedSpace (sp54) :=
 private theorem fact1657 : ¬(TotallyDisconnectedSpace (sp66)) :=
   propLogic56 _ _ _ Shared01.fact79 («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.HalfDisc)) (Y := (CofiniteTopology ℕ)))
 private theorem fact1658 : ¬(TopologyByExample.HasDispersionPoint (sp54)) :=
-  propLogic111 _ _ fact1657 («conditional_rule.open-extension-dispersion-point» (X := (sp66)))
+  propLogic112 _ _ fact1657 («conditional_rule.open-extension-dispersion-point» (X := (sp66)))
 private theorem fact1659 : ¬(CompletelyNormalSpace (sp66)) :=
   propLogic56 _ _ _ Shared01.fact64 («conditional_rule.sum-completely-normal» (X := (TopologyByExample.HalfDisc)) (Y := (CofiniteTopology ℕ)))
 private theorem fact1660 : ¬(CompletelyNormalSpace (sp54)) :=
   propLogic41 _ _ fact1659 («conditional_rule.open-extension-completely-normal» (X := (sp66)))
 private theorem fact1661 : ¬(TopologyByExample.BiconnectedSpace (sp54)) :=
-  propLogic113 _ _ _ _ fact832 fact1658 fact1660 (fun h1 _ h3 ↦ «conditional_rule.not-t1-biconnected-not-dispersion-implies-completely-normal» (X := (sp54)) (h1 := h1) (h3 := h3))
+  propLogic114 _ _ _ _ fact832 fact1658 fact1660 (fun h1 _ h3 ↦ «conditional_rule.not-t1-biconnected-not-dispersion-implies-completely-normal» (X := (sp54)) (h1 := h1) (h3 := h3))
 private theorem fact1662 : ¬(TopologyByExample.BiconnectedSpace (sp31)) :=
-  propLogic114 _ _ _ fact1656 fact1661 («conditional_rule.closed-extension-biconnected-reflection» (X := (sp54)))
+  propLogic115 _ _ _ fact1656 fact1661 («conditional_rule.closed-extension-biconnected-reflection» (X := (sp54)))
 private theorem fact1663 : ¬(Subsingleton (sp31)) :=
   propLogic3 _ _ fact1662 (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (sp31)))
 private theorem fact1664 : ¬(T1Space (sp31)) :=

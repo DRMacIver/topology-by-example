@@ -278,7 +278,7 @@ private theorem fact37 : ¬(TopologyByExample.CountablyTightSpace (sp3)) :=
   have _h68 : Nonempty (sp7) := condition1
   propLogic81 _ _ _ fact36 («conditional_rule.product-countable-tightness-factors» (X := (ℕ → Bool)) (Y := (sp7)))
 private theorem fact38 : ¬(TopologyByExample.RadialSpace (sp3)) :=
-  propLogic163 _ _ _ _ _ _ _ Shared03.fact235 fact36 Shared01.fact40 («conditional_rule.product-not-radial-non-countably-tight-convergent-sequence» (X := (ℕ → Bool)) (Y := (sp7)))
+  propLogic164 _ _ _ _ _ _ _ Shared03.fact235 fact36 Shared01.fact40 («conditional_rule.product-not-radial-non-countably-tight-convergent-sequence» (X := (ℕ → Bool)) (Y := (sp7)))
 private theorem fact39 : FirstCountableTopology TopologyByExample.LongRay := TopologyByExample.LongRay.instFirstCountableTopology
 private theorem fact40 : SeqCompactSpace (sp7) :=
   propLogic78 _ _ fact39 («conditional_rule.one-point-compactification-first-countable-sequentially-compact» (X := (TopologyByExample.LongRay)))
@@ -336,7 +336,7 @@ private theorem fact60 : ¬(ExtremallyDisconnected (sp3)) :=
 private theorem fact61 : ¬(TopologyByExample.FSpace (sp3)) :=
   have _h125 : Nonempty (ℕ → Bool) := condition0
   have _h126 : Nonempty (sp7) := condition1
-  propLogic164 _ _ _ Shared01.fact41 («conditional_rule.product-f-space-factors» (X := (ℕ → Bool)) (Y := (sp7)))
+  propLogic165 _ _ _ Shared01.fact41 («conditional_rule.product-f-space-factors» (X := (ℕ → Bool)) (Y := (sp7)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact62 : ¬(∃ o : LinearOrder (sp3), @OrderTopology (sp3) _ o.toPreorder) := by
@@ -758,7 +758,7 @@ private theorem fact235 : ∃ o : LinearOrder (sp4), @OrderTopology (sp4) _ o.to
       let X : Type _ := ℕ → Bool
       let Y : Type _ := sp7
       exact («conditional_rule.sum-linearly-orderable-compact» (X := X) (Y := Y) : ((CompactSpace (ℕ → Bool)) → (CompactSpace (sp7)) → (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) → (∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder) → (∃ o : LinearOrder (sp4), @OrderTopology (sp4) _ o.toPreorder)) ∧ ((CompactSpace (ℕ → Bool)) → (CompactSpace (sp7)) → (∃ o : LinearOrder (sp4), @OrderTopology (sp4) _ o.toPreorder) → (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder)) ∧ ((CompactSpace (ℕ → Bool)) → (CompactSpace (sp7)) → (∃ o : LinearOrder (sp4), @OrderTopology (sp4) _ o.toPreorder) → (∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder)))
-    have h475 : ∃ o : LinearOrder (sp4), @OrderTopology (sp4) _ o.toPreorder := propLogic157 (CompactSpace (sp7)) (CompactSpace (ℕ → Bool)) (∃ o : LinearOrder (sp4), @OrderTopology (sp4) _ o.toPreorder) (∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder) (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) Shared03.fact225 fact8 Shared01.fact5 fact35 h476
+    have h475 : ∃ o : LinearOrder (sp4), @OrderTopology (sp4) _ o.toPreorder := propLogic158 (CompactSpace (sp7)) (CompactSpace (ℕ → Bool)) (∃ o : LinearOrder (sp4), @OrderTopology (sp4) _ o.toPreorder) (∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder) (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) Shared03.fact225 fact8 Shared01.fact5 fact35 h476
     exact h475
 private theorem fact236 : ¬(TopologyByExample.DyadicSpace (sp4)) :=
   propLogic91 _ _ _ fact63 («conditional_rule.sum-dyadic» (X := (ℕ → Bool)) (Y := (sp7)))
@@ -887,7 +887,7 @@ private theorem fact286 : ¬(TopologyByExample.CountablyTightSpace (sp5)) :=
   have _h595 : Nonempty (sp7) := condition1
   propLogic99 _ _ _ fact36 («conditional_rule.product-countable-tightness-factors» (X := (Circle)) (Y := (sp7)))
 private theorem fact287 : ¬(TopologyByExample.RadialSpace (sp5)) :=
-  propLogic165 _ _ _ _ _ _ _ Shared03.fact343 fact36 Shared03.fact334 («conditional_rule.product-not-radial-non-countably-tight-convergent-sequence» (X := (Circle)) (Y := (sp7)))
+  propLogic166 _ _ _ _ _ _ _ Shared03.fact343 fact36 Shared03.fact334 («conditional_rule.product-not-radial-non-countably-tight-convergent-sequence» (X := (Circle)) (Y := (sp7)))
 private theorem fact288 : SeqCompactSpace (sp5) :=
   propLogic31 _ _ _ Shared03.fact341 fact40 (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (Circle)) (Y := (sp7)))
 private theorem fact289 : TopologyByExample.HasNontrivialConvergentSequence (sp5) :=
@@ -906,7 +906,7 @@ private theorem fact293 : ¬(TopologyByExample.HereditarilyParacompactSpace (sp5
   have _h614 : Nonempty (sp7) := condition1
   propLogic99 _ _ _ fact47 («conditional_rule.product-hereditarily-paracompact-factors» (X := (Circle)) (Y := (sp7)))
 private theorem fact294 : ¬(CompletelyNormalSpace (sp5)) :=
-  propLogic162 _ _ _ _ _ _ _ _ _ fact16 Shared03.fact343 Shared03.fact303 Shared03.fact319 («conditional_rule.product-first-countable-not-completely-normal» (X := (Circle)) (Y := (sp7)))
+  propLogic163 _ _ _ _ _ _ _ _ _ fact16 Shared03.fact343 Shared03.fact303 Shared03.fact319 («conditional_rule.product-first-countable-not-completely-normal» (X := (Circle)) (Y := (sp7)))
 private theorem fact295 : ¬(TopologyByExample.HereditarilySeparableSpace (sp5)) :=
   have _h619 : Nonempty Circle := condition170
   have _h620 : Nonempty (sp7) := condition1
@@ -948,7 +948,7 @@ private theorem fact305 : TopologyByExample.PathPreconnectedSpace Circle :=
 private theorem fact306 : PreconnectedSpace Circle :=
   propLogic0 _ _ fact305 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (Circle)))
 private theorem fact307 : PreconnectedSpace (sp7) :=
-  propLogic166 _ _ _ fact28 fact55 («conditional_rule.one-point-compactification-connected» (X := (TopologyByExample.LongRay)))
+  propLogic167 _ _ _ fact28 fact55 («conditional_rule.one-point-compactification-connected» (X := (TopologyByExample.LongRay)))
 private theorem fact308 : PreconnectedSpace (sp5) :=
   propLogic31 _ _ _ fact306 fact307 (fun _ _ ↦ «conditional_rule.product-connected.forward» (X := (Circle)) (Y := (sp7)))
 private theorem fact309 : CompactSpace (sp5) :=

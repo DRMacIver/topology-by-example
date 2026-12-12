@@ -75,6 +75,7 @@ public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.NovakScattered
 public import TopologyByExample.Spaces.NovakSpace
 public import TopologyByExample.Spaces.NovakSquare
+public import TopologyByExample.Spaces.NovakTightness
 public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOne
@@ -84,6 +85,7 @@ public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatKhalimskyOmegaOne
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.PowerCardinalities
+public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
@@ -974,6 +976,9 @@ noncomputable example := @TopologyByExample.nonempty_homeomorph_nestedIntervalTo
 assert_standard_axioms TopologyByExample.nonempty_homeomorph_nestedIntervalTopology
 -- novak-space
 noncomputable example : TopologicalSpace TopologyByExample.NovakSpace.Carrier := inferInstance
+-- novak-space: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.NovakSpace.Carrier :=
+    TopologyByExample.NovakSpace.anticompactSpace
 -- novak-space: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.NovakSpace.Carrier ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.NovakSpace.cardinalityAtMostTwoToContinuum
@@ -989,6 +994,9 @@ example : ¬(CompletelyNormalSpace TopologyByExample.NovakSpace.Carrier) :=
 -- novak-space: completely-regular = true
 example : CompletelyRegularSpace TopologyByExample.NovakSpace.Carrier :=
     inferInstance
+-- novak-space: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.NovakSpace.Carrier) :=
+    TopologyByExample.NovakSpace.not_countablyTightSpace
 -- novak-space: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.NovakSpace.Carrier :=
     inferInstance

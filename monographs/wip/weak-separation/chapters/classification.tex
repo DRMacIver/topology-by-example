@@ -1,4 +1,4 @@
-\chapter{A partial classification}
+\chapter{Classifying the profiles}
 \section{Reading a profile}\label{key}
 Each space receives fifteen digits, with 1 for true and 0 for false.
 Read down each column before moving to the next.
@@ -58,21 +58,27 @@ The classification starts with all $2^{15}=32{,}768$ assignments.
 Implications between properties exclude \Excluded\ of them. The table
 splits the remaining \Candidates\ by the first five digits.
 \begin{center}
-\begin{tabular}{llrrr}
+\small\begin{tabular}{@{}llrrrr@{}}
 \toprule
-Digits & Separation level & Candidates & Realised & Unresolved\\
+Digits & Separation level & Total & ZFC & Split & Further\\
 \midrule
 \input{generated/summary}
-& Total & \Candidates & \Realised & \Remaining\\
+& Total & \Candidates & \Realised & \SplitCount & \Remaining\\
 \bottomrule
 \end{tabular}
 \end{center}
 
+The ZFC column counts unconditional examples. The split column counts
+profiles realised under diamond and excluded under the joint assumptions
+of \cref{forcing}. The last column also has constructions under diamond.
+For these we have neither a ZFC construction nor a matching exclusion.
+
 To decide a partial specification, look for profiles extending it in
-\cref{atlas}. A single construction suffices. If no candidate extends
-it, the specification is impossible, since the upper bound is proved
-by covering every space with the listed candidates. Otherwise, if
-only unresolved profiles extend it, the classification gives no decision.
+\cref{atlas}. If there are none, it is impossible. A single unmarked
+example settles existence in ZFC. If there are extensions and all are
+starred, the same two sets of assumptions give opposite answers to the
+partial specification. Otherwise the marked extensions give a positive
+answer under diamond.
 
 \begin{summarybox}[All pairs are decided]
 Choose two distinct properties and prescribe a truth value for each.
@@ -101,19 +107,50 @@ neither coherence nor KC, as the doubled ultrafilter demonstrates.
 The absence of local compactness from the left column says that it
 alone forces none of the other fourteen properties.
 
-\clearpage
 \section{Where three properties make a difference}
-For example, ask for US, coherence and failure of KC together.
-The doubled endpoint gives US without KC, but fails coherence.
-Van Douwen's space gives US and coherence, but is KC. The cofinite
-naturals are coherent and fail KC, but a sequence can have many limits.
-A disjoint sum of these examples cannot supply the missing combination.
-To retain US and coherence, each summand would already have to satisfy
-both, and one would have to fail KC.
-
-The table below lists all \TripleGaps\ prescriptions of three properties
-that survive the exclusions and lack a construction. A plus sign requires
-a property and a minus sign forbids it. These are targets for further
-classification. Some may follow quickly from facts outside the current
-list of implications.
+Only \TripleGaps\ of the signed triples that occur under diamond lack
+ZFC examples in the atlas. A plus sign requires a property and a minus
+sign forbids it.
 \input{generated/triples}
+
+All four share a necessary condition. Can a countably tight,
+sequentially discrete space contain an infinite compact set? A failure
+of KC requires a nonclosed compact set, necessarily infinite in a
+$T_1$ space. A failure of KC square requires a non-Hausdorff compact
+subspace. A failure of coherence likewise needs an infinite compact
+set. Given an infinite compact Hausdorff subspace, we could double a nonisolated
+point in it to obtain a witness for all four triples. In that case
+\cref{forcing} already shows the set-theoretic difficulty. Without
+Hausdorffness the puncture might remain compact, so this last argument
+does not decide all four questions at once.
+
+\section{Four profiles to try next}\label{four}
+There is a short way to describe the \Remaining\ further profiles. Start
+with all the ZFC examples, then adjoin the following four profiles in
+order, closing under finite nonempty sums after each addition.
+The second column counts the additional profiles at that step.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Profile & Gain\\
+\midrule
+\input{generated/frontier}
+\end{tabular}
+\end{center}
+This produces exactly the last column of the summary in addition to
+the ZFC examples. Each of the four is indispensable for this particular
+method. Among all the ZFC and further profiles, no two different from
+the indicated profile have it as their coordinatewise minimum. Grouping
+summands shows that a longer sum cannot help either.
+
+All four require countable tightness and sequential discreteness. The
+first three require local compactness and US without KC. The first
+is countably compact but noncompact. The next two are compact and
+differ only in coherence. The fourth asks for a compact KC space that
+is not Hausdorff. In the constructions of \cref{forcing}, the compact
+Hausdorff building block is precisely where diamond enters. The
+challenge in removing that assumption is that passing to a finer
+topology to lower tightness can destroy compactness. For instance,
+apply the countable tightness modification to $\beta\N$. The new
+topology is strictly finer. Were it compact, the identity to the old
+Hausdorff topology would be a homeomorphism.
