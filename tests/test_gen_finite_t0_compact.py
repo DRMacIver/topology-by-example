@@ -33,7 +33,9 @@ def test_compact_plan():
     extended = gen.closure(previous.keys() | gen.unions.candidates(gen.unions.metrics(previous)).keys())
     assert len(extended - returns) == 10
     assert extended <= p.words()
-    assert len(p.words() - extended) == 72
+    spheres = {3833594880, 3833593856}
+    assert spheres <= p.words() - extended
+    assert len(p.words() - extended - spheres) == 72
     extra = wedges - prev
     assert len(extra) == 94
     assert all((w >> 22) & 511 in (272, 336, 400) for w in extra)
@@ -43,7 +45,7 @@ def test_compact_plan():
     assert sum((w >> 22) & 511 == 498 for w in new) == 6
     assert sum((w >> 22) & 511 in (272, 400, 402) for w in new) == 40
     assert p.words() <= gen.doubles.allowed()
-    assert len(p.direct) <= 205
+    assert len(p.direct) <= 206
     base = gen.sources()
     assert all(base[w] == s for w, s in p.direct.items())
     assert all(gen.doubles.double(x, connected_only=False) == w for w, x in p.copies.items())
@@ -64,7 +66,8 @@ def test_compact_plan():
     text = gen.generate(p, seeds=False)
     parts = re.findall(r"def part\d+ : List ℕ :=\s*\[([\d\s,]+)\]", text)
     assert sorted(int(w) for part in parts for w in part.split(",")) == sorted(p.words())
-    assert {int(w) for w in re.findall(r"\.row(\d+)", text)} == p.direct.keys()
+    assert {int(w) for w in re.findall(r"\.row(\d+)", text)} == p.direct.keys() - gen.STRUCTURAL.keys()
+    assert "withCap HigmanAspherical.double_twins" in text
 
 
 def test_scoped_options_stay_with_their_declarations():

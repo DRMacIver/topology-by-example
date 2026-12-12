@@ -34,6 +34,12 @@ PREFIX = "TopologyByExample.FinitePoset."
 MODULE = "TopologyByExample.Wip.FiniteT0Reduced"
 CHECK = "(by decide +kernel)"
 
+# Structural proofs yield membership directly, without a Code for pair checks.
+# Each original point of the doubled union gets two maximal successors.
+STRUCTURAL = {
+    3833594880: ("FastHigmanRows", "HigmanAspherical.double_twins", 3 * 2 * (2 * 161 * 6 - 6**2)),
+}
+
 
 @dataclass
 class Plan:
@@ -101,6 +107,9 @@ def compose(direct: dict[int, doubles.Source], data: dict[int, tuple[int, int]])
 
 def sources() -> dict[int, doubles.Source]:
     base = torsion.previous_sources()
+    for w, (namespace, _, points) in STRUCTURAL.items():
+        assert w not in base
+        base[w] = doubles.Source(points, w, namespace)
     for i, group in enumerate(torsion.GROUPS):
         for w in group:
             v = torsion.target(w)
@@ -125,6 +134,7 @@ def plan() -> Plan:
     seeds.update(extensions.PATHS)
     seeds.update(torsion.SITES)
     seeds.add(torsion.LEFT)
+    seeds.update(STRUCTURAL)
     mandatory = seeds.copy()
     primary = {w: data[w] for w in sorted(seeds & data.keys())}
     missing = target - closure(seeds | unions.candidates(primary).keys())
@@ -165,13 +175,15 @@ def row(source: doubles.Source) -> str:
 
 def proof(p: Plan, w: int) -> str:
     if w in p.direct:
+        if w in STRUCTURAL:
+            return STRUCTURAL[w][1]
         return row(p.direct[w]) + ".mem"
     if w in p.copies or w in p.twins:
         if w in p.copies:
             op, x = "double_word", p.copies[w]
         else:
             op, x = "Twins.twin_word", p.twins[w]
-        source = row(p.direct[x]) + ".mem" if x in p.direct else f"built{x}"
+        source = proof(p, x) if x in p.direct else f"built{x}"
         return f"({op} (v := {w}) {source}\n      {CHECK})"
     x, y = p.pairs[w]
     return (f"(pair_word (t := {w})\n      {row(p.direct[x])} {row(p.direct[y])}\n"
@@ -453,6 +465,8 @@ David R. MacIver, who reviews this work and is responsible for it.
 
 def table(p: Plan, imports: list[str], body: str = "") -> str:
     return module_text(p, imports + [
+        *(f"public import TopologyByExample.Wip.FiniteT0{ns}"
+          for ns in sorted({ns for ns, _, _ in STRUCTURAL.values()})),
         "public import TopologyByExample.Wip.FiniteT0FastTwins",
         "public import TopologyByExample.Wip.FiniteT0FastKlein",
         "public import TopologyByExample.Wip.FiniteT0FastHigman",
