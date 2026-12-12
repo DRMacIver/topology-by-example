@@ -36,6 +36,11 @@ that can be separated while avoiding any prescribed countable set.
 It gives disjoint countable deletions with the same quasicomponent
 relation on surviving points and disjoint stage closures covering
 the whole space for cuts outside one countable set.
+The [real-function argument](two-core-levels.md) turns more than
+$\aleph_1$ disjoint cuts between fixed points into a continuous
+function separating them with countable fibres outside countably
+many levels. It arranges countably many such functions to vary on
+pairwise disjoint closed sets avoiding the original cores.
 The [affine cut obstruction](two-core-affine.md) rules out bounded
 finite endpoint words and some unbounded ones in a proposed
 infinite-subspace construction for the two-piece case.
