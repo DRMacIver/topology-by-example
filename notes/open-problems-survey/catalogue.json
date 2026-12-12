@@ -25148,7 +25148,7 @@
       "source_id": "qagt-v35n2-p89-a-v",
       "locator": "Problem 6.5, p. 98",
       "axioms_or_forcing_note": "ZFC. Weight-preserving strengthening of Problem 6.4.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Disproved by the obstruction in Arhangel'skii and van Mill, Topological homogeneity (2014), Corollary 5.2. A homogeneous compact space mapping onto βℕ must have weight greater than the continuum.",
       "rank": 791,
       "id": "TBE-OP-0791"
     },
