@@ -1,0 +1,9 @@
+problem_id: TBE-OP-4978
+resolution: disproved
+date: '2026-12-12'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CWFrontier.row4978
+notes: Apply the fixed-point theorem for rationally acyclic complexes to homeomorphisms.

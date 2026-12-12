@@ -1,0 +1,9 @@
+problem_id: TBE-OP-4989
+resolution: disproved
+date: '2026-12-12'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CWFrontier.row4989
+notes: Integral acyclicity implies rational acyclicity, so the fixed-point theorem applies.
