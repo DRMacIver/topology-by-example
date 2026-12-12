@@ -17228,8 +17228,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 35 (Martínez–Martínez), Problem 27, p. 326",
-      "axioms_or_forcing_note": "ZFC (proved by Nadler for smooth dendroids and fans; follows from Knaster's epsilon-retraction problem)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC. The small-retraction hypothesis in the reduction to Knaster's problem follows from TBE-OP-0058.",
+      "status_notes": "For every positive n the hyperspace of nonempty subsets of size at most n of any dendroid has the fixed-point property. The proof uses the small tree retractions of TBE-OP-0058.",
       "rank": 508,
       "id": "TBE-OP-0508"
     },
