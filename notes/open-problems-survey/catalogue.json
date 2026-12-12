@@ -24545,8 +24545,8 @@
       ],
       "source_id": "zapletal-2008-forcing-idealized",
       "locator": "Question 7.4.5(a), p. 312",
-      "axioms_or_forcing_note": "Natural closure question for the class of proper Borel sigma-ideals on a Polish space.",
-      "status_notes": "Surviving open problem.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "On the product of Cantor space with the real line, two Borel-generated σ-ideals can give proper forcings even though the forcing of their nontrivial join is improper. This answers the stated question with no additional definability hypothesis on the ideals.",
       "rank": 769,
       "id": "TBE-OP-0769"
     },
