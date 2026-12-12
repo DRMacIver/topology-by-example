@@ -64619,8 +64619,8 @@
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 1 (Arhangel'skii-van Mill), after Theorem 4.6, p. 18",
-      "axioms_or_forcing_note": "Proved under CH (or existence of a P-point in N*) via Dow-van Mill Theorem 4.6.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The product of ℕ* with a nonempty compact ccc space is not homogeneous. This case follows from Farah’s Theorem 2. The unrestricted factor in TBE-OP-0283 is a separate question.",
       "rank": 2203,
       "id": "TBE-OP-2203"
     },
