@@ -84,9 +84,13 @@ public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
+public import TopologyByExample.Theorems.HurewiczCubeSimplex
+public import TopologyByExample.Theorems.HurewiczSingKan
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KanHomotopyAbelian
+public import TopologyByExample.Theorems.KanHomotopyGroup
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal

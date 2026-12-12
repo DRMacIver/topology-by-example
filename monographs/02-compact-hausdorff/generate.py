@@ -340,6 +340,9 @@ EXTRA_RECIPES = {
     201539468: r"Filled Corson tree $K$",
     201539340: r"$K$ $\vee$ compact uncountable star",
     201539328: r"$K$ $\vee$ compact supercontinuum star",
+    134234216: r"Oscillating cone over $\beta\N/(p\sim q)$",
+    134234184: r"Oscillating cone over $\beta\N/(p\sim q)\oplus S(\mathcal M)$",
+    134234176: r"Oscillating cone over $\beta\N/(p\sim q)\oplus S(\mathcal M_{2^{\cont}})$",
 }
 EXTRA_ZFC = {format(w, "028b")[::-1] for w in EXTRA_RECIPES}
 
@@ -626,7 +629,7 @@ def generate_frontier_table(c, m, cond_by_pat) -> str:
             "% Auto-generated size-3 frontier table (0 remaining size-<=2 frontier pairs)",
             r"\begin{table}[htbp]",
             r"\centering",
-            f"\\caption{{All 1,568 literal combinations of size $\\le 2$ (56 singletons and 1,512 signed pairs) are now 100\\% resolved. Shown below are {shown_phrase} minimal unresolved size-3 frontier triples across the remaining {len(cands) - len(all_w)} unresolved candidates.}}",
+            f"\\caption{{All 1,568 literal combinations of size $\\le 2$ (56 singletons and 1,512 signed pairs) are now 100\\% resolved. These are {shown_phrase} missing triples among the {len(cands) - len(all_w)} candidates without certified witnesses. Published models supply triples 1 and 5.}}",
             r"\label{tab:ch-frontier-size2}",
             r"\scriptsize",
             r"\begin{tabular}{@{}r l r@{}}",
@@ -643,6 +646,38 @@ def generate_frontier_table(c, m, cond_by_pat) -> str:
             r"\end{table}",
             "",
         ]
+        # Match SmallTightProfiles.nine and .three by the distinguishing flags.
+        small = {
+            p for p in set(cands) - all_w
+            if p[2] == p[10] == p[13] == "1" and p[12] == p[17] == "0"
+        }
+        words = {(p[18], p[5], p[6], p[20], p[27]): int(p[::-1], 2) for p in small}
+        rows = [
+            ("000", r"Non-$\mathrm{ccc}$", [9228, 1057804, 134226956]),
+            ("011", r"Separable, not $\mathrm{hSep}$", [9324, 1057900, 134227052]),
+            ("001", r"$\mathrm{ccc}$, nonseparable", [9292, 1057868, 134227020]),
+            ("111", r"$\mathrm{hSep}$", [271468, 1320044, 134489196]),
+        ]
+        covered = [i for i, (_, a, x, b, y, c, z) in enumerate(f3, 1)
+                   if any(p[props.index(a)] == x and p[props.index(b)] == y
+                          and p[props.index(c)] == z for p in small)]
+        if len(small) != 12 or covered != [1, 5]:
+            raise ValueError("Review published small compacta and frontier")
+        lines += [
+            r"\begin{table}[htbp]\centering\small",
+            r"\caption{The twelve additional witnesses of \cref{sec:small-tight}. "
+            r"Each integer codes the full profile with the first property in bit zero. "
+            r"Mixed means disconnected and not zero-dimensional.}",
+            r"\label{tab:small-tight}",
+            r"\begin{tabular}{lrrr}\toprule",
+            r"Density & Mixed & Zero-dimensional & Connected \\\midrule",
+        ]
+        for flags, label, expected in rows:
+            actual = [words[tuple(flags + shape)] for shape in ("00", "10", "01")]
+            if actual != expected:
+                raise ValueError(f"Check SmallTightProfiles for {label}: {actual}")
+            lines.append(label + " & " + " & ".join(map(str, actual)) + r" \\")
+        lines += [r"\bottomrule\end{tabular}\end{table}", ""]
         return "\n".join(lines)
 
     lines = [
@@ -744,7 +779,7 @@ def generate_zfc_appendix(c, m, space_names) -> str:
 
     lines = [
         "% Auto-generated table of the ZFC Compact Hausdorff witnesses",
-        f"This table lists the {len(rows) + len(EXTRA_ZFC)} distinct profiles realised in $\\ZFC$ by Lean-verified compact Hausdorff spaces and operator constructions, with the final seven constructions explained in \\cref{{sec:extra-zfc}}.",
+        f"This table lists the {len(rows) + len(EXTRA_ZFC)} distinct profiles realised in $\\ZFC$ by Lean-verified compact Hausdorff spaces and operator constructions, with the final ten constructions explained in \\cref{{sec:extra-zfc}}.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{7.4cm} >{\raggedright\arraybackslash}p{6.2cm}@{}}",
@@ -790,6 +825,7 @@ def exclusion_index(m, conditional):
         # Published models without forcing certificates must come last.
         ("prop:dow-radial", "separable radial ~countable-tightness"),
         ("prop:dow-tall", "completely-normal countable-tightness ~hereditarily-paracompact"),
+        ("thm:t5-radial", "completely-normal ~radial"),
     ]
     props = m["properties"]
     tests = [
@@ -818,8 +854,9 @@ def exclusion_index(m, conditional):
     totals = (len(zfc), len(conditional), len(groups[None]), sum(counts.values()), counts[None],
               len(groups["cor:dyadic-ch"]), len(groups["thm:sequence-closure"]),
               counts["thm:sequence-closure"], len(groups["thm:compact-sequentiality"]),
-              len(groups["prop:dow-radial"]), len(groups["prop:dow-tall"]))
-    if totals != (179, 259, 50, 160, 0, 9, 18, 6, 23, 4, 17):
+              len(groups["prop:dow-radial"]), len(groups["prop:dow-tall"]),
+              len(groups["thm:t5-radial"]))
+    if totals != (179, 259, 36, 160, 0, 9, 18, 6, 23, 4, 17, 11):
         raise ValueError(f"Review the exclusion counts in the frontier chapters: {totals}")
     order = ["sec:extra-zfc", *dict(tests), None]
     return {key: groups[key] for key in order if groups[key]}
@@ -837,7 +874,7 @@ def generate_conditional_appendix(c, m, cond_by_pat, space_names) -> str:
 
     lines = [
         "% Auto-generated table of all conditional Compact Hausdorff witnesses",
-        f"This appendix lists all {len(rows)} conditional constructions by axiom. Seven profiles also have unconditional witnesses (\\cref{{sec:extra-zfc}}).",
+        f"This appendix lists all {len(rows)} conditional constructions by axiom. Ten profiles also have unconditional witnesses (\\cref{{sec:extra-zfc}}).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{6.3cm} >{\raggedright\arraybackslash}p{4.6cm}@{}}",
@@ -859,7 +896,7 @@ def generate_conditional_appendix(c, m, cond_by_pat, space_names) -> str:
     lines += [
         r"\section*{Which witnesses have a conditional exclusion?}",
         r"The first group also has unconditional witnesses. For each other number we list the first applicable",
-        r"exclusion in \cref{tab:strict-independence}, followed by two groups using published models.",
+        r"exclusion in \cref{tab:strict-independence}, followed by three groups using published models.",
         r"The last group has no matching exclusion.",
         r"\begingroup\small",
         r"\begin{description}",
@@ -868,7 +905,7 @@ def generate_conditional_appendix(c, m, cond_by_pat, space_names) -> str:
     for label in groups:
         ids = sorted(numbers[key] for key in groups[label])
         title = rf"\Cref{{{label}}}" if label else "One-sided YES"
-        if label in {"prop:dow-radial", "prop:dow-tall"}:
+        if label in {"prop:dow-radial", "prop:dow-tall", "thm:t5-radial"}:
             title += " (published model)"
         lines.append(rf"\item[{title} ({len(ids)})] " + ", ".join(map(str, ids)) + ".")
     lines += [r"\end{description}", r"\endgroup", ""]

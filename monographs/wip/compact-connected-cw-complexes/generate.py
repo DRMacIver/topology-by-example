@@ -481,7 +481,7 @@ def generate_frontier_triage(m) -> str:
 
     buckets = [
         (
-            r"1-dimensional finite graphs ($\dim\le 1$)",
+            r"Finite graphs ($\dim\le 1$)",
             r"All eight profiles realised",
             lambda p: p[idx["dim-at-most-one"]] == "1",
         ),
@@ -491,13 +491,13 @@ def generate_frontier_triage(m) -> str:
             lambda p: p[idx["contractible"]] == "1",
         ),
         (
-            r"Simply connected, non-contractible ($\pi_1{=}0 \land \neg\mathrm{Ctr}$)",
-            r"Complex projective spaces and suspensions with torsion homology",
+            r"Simply connected, noncontractible",
+            r"Complex projective spaces and suspensions",
             lambda p: p[idx["simply-connected"]] == "1",
         ),
         (
             r"Non-trivial finite $\pi_1$ ($\mathrm{Fin}\pi_1$)",
-            r"Lens spaces and homology spheres with finite fundamental group",
+            r"Lens spaces and homology spheres",
             lambda p: p[idx["finite-fundamental-group"]] == "1",
         ),
         (
@@ -507,7 +507,7 @@ def generate_frontier_triage(m) -> str:
         ),
         (
             r"H-spaces ($\mathrm{HSp}$)",
-            r"Compact Lie groups and the octonionic multiplication on $S^7$",
+            r"Compact Lie groups and octonionic $S^7$",
             lambda p: p[idx["h-space"]] == "1",
         ),
         (
@@ -516,13 +516,13 @@ def generate_frontier_triage(m) -> str:
             lambda p: p[idx["homogeneous"]] == "1",
         ),
         (
-            r"Finitely many orbits residual ($\mathrm{FinO}$)",
-            r"Non-homogeneous finite $2$- and $3$-complexes with finitely many orbits",
+            r"Other finite orbit counts ($\mathrm{FinO}$)",
+            r"Nonhomogeneous finite $2$- and $3$-complexes",
             lambda p: p[idx["finitely-many-orbits"]] == "1",
         ),
         (
-            r"Infinitely many orbits residual ($\neg\mathrm{FinO}$)",
-            r"Finite CW-complexes with non-PL attaching maps yielding infinitely many orbits",
+            r"Other infinite orbit counts ($\neg\mathrm{FinO}$)",
+            r"Finite complexes with non-PL attaching maps",
             lambda p: True,
         ),
     ]

@@ -184,4 +184,3 @@ theorem figureEight_prod_not_homogeneous [CWComplexSpace X] [CompactSpace X] [No
     (fun h ↦ hb1 ((congrArg Prod.fst hw).symm.trans h))).symm rfl
 
 end TopologyByExample.CWComplexes
-

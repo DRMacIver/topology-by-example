@@ -23,7 +23,21 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Spaces.CWCompactLandmarks
+public import TopologyByExample.Spaces.CWGraphManifoldSticks
+public import TopologyByExample.Spaces.CWGraphProducts
+public import TopologyByExample.Spaces.CWKleinProducts
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWSphereManifolds
+public import TopologyByExample.Spaces.CWSuspendedWild
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWThetaProductsStick
+public import TopologyByExample.Spaces.CWThetaProductsSurface
+public import TopologyByExample.Spaces.CWThetaProductsTubes
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
+public import TopologyByExample.Spaces.CWWildPaired
+public import TopologyByExample.Spaces.CWWildProfiles
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
 public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
@@ -64,6 +78,9 @@ public import TopologyByExample.Theorems.CWCompactTheorems
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexOperators
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CWLefschetz
+public import TopologyByExample.Theorems.CWTorsion
+public import TopologyByExample.Theorems.CWTorus
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityBounds
@@ -74,6 +91,7 @@ public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.CdhOrbits
 public import TopologyByExample.Theorems.CdhStabilizers
 public import TopologyByExample.Theorems.ChartCardinality
+public import TopologyByExample.Theorems.ClopenLocalization
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
 public import TopologyByExample.Theorems.ClosedDiscreteNaturals
 public import TopologyByExample.Theorems.ClosedExtensionObstructions
@@ -171,12 +189,16 @@ public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.HurewiczCubeSimplex
+public import TopologyByExample.Theorems.HurewiczSingKan
 public import TopologyByExample.Theorems.IndecomposableInverseLimits
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteFactorArcs
 public import TopologyByExample.Theorems.InfiniteComponentBoundaryOrder
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KanHomotopyAbelian
+public import TopologyByExample.Theorems.KanHomotopyGroup
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -756,6 +778,13 @@ example (X : Type u) [TopologicalSpace X] [Countable X] [T1Space X] [Topological
 -- countably-metacompact-decreasing-closed-sets: Open supersets of decreasing closed sets in countably metacompact spaces
 noncomputable example := @TopologyByExample.exists_open_supersets_of_countablyMetacompactSpace
 assert_standard_axioms TopologyByExample.exists_open_supersets_of_countablyMetacompactSpace
+-- cw-abelian-aspherical-torus: The torus homotopy type of a compact aspherical CW-complex with abelian fundamental group
+noncomputable example := @TopologyByExample.CWComplexes.cw_abelian_aspherical_torus
+assert_standard_axioms TopologyByExample.CWComplexes.cw_abelian_aspherical_torus
+-- cw-compact-connected-aspherical-implies-torsion-free-pi1: Compact connected aspherical CW-complexes have torsion-free fundamental group
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [PreconnectedSpace X] [TopologyByExample.AsphericalSpace X] :
+    TopologyByExample.TorsionFreeFundamentalGroupSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_connected_aspherical_torsionFree
 -- cw-compact-connected-dim1-homogeneous-implies-euler-zero: Non-subsingleton homogeneous compact connected one-dimensional CW-complexes have vanishing Euler characteristic
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [CompactSpace X] [TopologyByExample.DimAtMostOneSpace X] [TopologyByExample.HomogeneousSpace X] (h6 : ¬(Subsingleton X)) :
     TopologyByExample.EulerCharacteristicZeroSpace X :=
@@ -764,6 +793,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [TopologyByExample.DimAtMostOneSpace X] :
     TopologyByExample.TorsionFreeHomologySpace X :=
     TopologyByExample.CWComplexes.cw_compact_dimAtMostOne_torsionFreeHomology
+-- cw-compact-rationally-acyclic-implies-fixed-point-property: Rationally acyclic compact CW-complexes have the fixed-point property
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [TopologyByExample.RationallyAcyclicSpace X] :
+    TopologyByExample.FixedPointProperty X :=
+    TopologyByExample.CWComplexes.cw_compact_rationallyAcyclic_fixedPointProperty
 -- cw-complex-compact-implies-finite-dimensional: Compact CW-complexes are finite-dimensional
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] :
     TopologyByExample.FiniteDimensionalSpace X :=
@@ -1470,6 +1503,9 @@ example (X : Type u) [TopologicalSpace X] :
 -- open-image-weakly-locally-compact: Weak local compactness passes to open continuous images
 noncomputable example := @IsOpenQuotientMap.weaklyLocallyCompactSpace
 assert_standard_axioms IsOpenQuotientMap.weaklyLocallyCompactSpace
+-- open-orbits-clopen-localisation: Localising a homeomorphism to a clopen neighbourhood
+noncomputable example := @TopologyByExample.HomeoGroups.localize_clopen
+assert_standard_axioms TopologyByExample.HomeoGroups.localize_clopen
 -- p-point-weak-p-point: P-points are weak P-points
 noncomputable example := @TopologyByExample.SpecialPoints.IsPPoint.isWeakPPoint
 assert_standard_axioms TopologyByExample.SpecialPoints.IsPPoint.isWeakPPoint

@@ -178,4 +178,3 @@ theorem prod_euler_iff (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y]
   rw [((hx ℚ).prod (hy ℚ)).zero_iff, (hx ℚ).zero_iff, (hy ℚ).zero_iff, mul_eq_zero]
 
 end TopologyByExample.CWComplexes
-

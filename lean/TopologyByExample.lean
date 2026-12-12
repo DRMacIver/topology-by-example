@@ -111,6 +111,7 @@ public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.SmythPowerdomain.Scott
 public import TopologyByExample.Operators.SmythPowerdomain.Sober
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Operators.UniqueSequentialLimitsPower
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Operators.WedgeBlowUpCovering
@@ -709,6 +710,7 @@ public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.CdhGerms
 public import TopologyByExample.Theorems.CdhOrbits
 public import TopologyByExample.Theorems.CdhSigmaCompactLocallyCompact
 public import TopologyByExample.Theorems.CdhStabilizers
@@ -727,6 +729,7 @@ public import TopologyByExample.Theorems.ClopenFunctionSpaceReflection
 public import TopologyByExample.Theorems.ClopenFunctionSpaceSeed
 public import TopologyByExample.Theorems.ClopenFunctionSpaceTree
 public import TopologyByExample.Theorems.ClopenHomeomorphism
+public import TopologyByExample.Theorems.ClopenLocalization
 public import TopologyByExample.Theorems.ClopenPatterns
 public import TopologyByExample.Theorems.ClopenPiBaseObstruction
 public import TopologyByExample.Theorems.ClopenTransversalSeedPorts

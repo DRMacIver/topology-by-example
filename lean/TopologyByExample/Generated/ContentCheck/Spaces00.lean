@@ -28,8 +28,26 @@ public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BucketHandle
 public import TopologyByExample.Spaces.BucketHandleArcs
 public import TopologyByExample.Spaces.CHBouquetProfiles
+public import TopologyByExample.Spaces.CWCylinderExamples
+public import TopologyByExample.Spaces.CWGraphManifoldSticks
+public import TopologyByExample.Spaces.CWGraphProducts
+public import TopologyByExample.Spaces.CWKleinAttachments
+public import TopologyByExample.Spaces.CWKleinProducts
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWSphereManifolds
+public import TopologyByExample.Spaces.CWSuspendedWild
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWThetaProductsStick
+public import TopologyByExample.Spaces.CWThetaProductsSurface
+public import TopologyByExample.Spaces.CWThetaProductsTubes
 public import TopologyByExample.Spaces.CWWedgeLandmarks
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
+public import TopologyByExample.Spaces.CWWildPaired
+public import TopologyByExample.Spaces.CWWildProfiles
+public import TopologyByExample.Spaces.Circle
+public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosureComplementChart
 public import TopologyByExample.Spaces.ClosureComplementComplement
 public import TopologyByExample.Spaces.ClosureComplementOriginal
@@ -76,6 +94,7 @@ public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.OpcRationalsSquare
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OverlappingInterval
@@ -98,10 +117,12 @@ public import TopologyByExample.Spaces.SolomonVariantDouble
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SpecialLuzinSpace
+public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.UnitInterval
+public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -160,9 +181,13 @@ public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.HurewiczCubeSimplex
+public import TopologyByExample.Theorems.HurewiczSingKan
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KanHomotopyAbelian
+public import TopologyByExample.Theorems.KanHomotopyGroup
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -561,6 +586,11 @@ example : Nonempty TopologyByExample.BucketHandle.Space :=
 -- Condition nontrivial of bucket-handle
 example : Nontrivial TopologyByExample.BucketHandle.Space :=
     inferInstance
+-- circle-sphere-cylinder
+noncomputable example : TopologicalSpace ((Circle × TopologyByExample.EuclSphere 2) × unitInterval) := inferInstance
+-- circle-sphere-cylinder: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace ((Circle × TopologyByExample.EuclSphere 2) × unitInterval)) :=
+    TopologyByExample.Cylinders.sphereCircle
 -- compact-suslin-interval
 noncomputable example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologicalSpace (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) := inferInstance
 -- compact-suslin-interval: compact = true
@@ -923,6 +953,44 @@ noncomputable example := @TopologyByExample.KirchSpace.isPreconnected_prog
 assert_standard_axioms TopologyByExample.KirchSpace.isPreconnected_prog
 -- Condition nonempty of kirch-space
 example : Nonempty TopologyByExample.KirchSpace :=
+    inferInstance
+-- klein-bottle-stick
+noncomputable example : TopologicalSpace TopologyByExample.KleinBottle.Stick := inferInstance
+-- klein-bottle-stick: aspherical = true
+example : TopologyByExample.AsphericalSpace TopologyByExample.KleinBottle.Stick :=
+    TopologyByExample.KleinBottle.Stick.asph
+-- klein-bottle-stick: compact = true
+example : CompactSpace TopologyByExample.KleinBottle.Stick :=
+    TopologyByExample.KleinBottle.Stick.compact
+-- klein-bottle-stick: connected = true
+example : PreconnectedSpace TopologyByExample.KleinBottle.Stick :=
+    TopologyByExample.KleinBottle.Stick.connected
+-- klein-bottle-stick: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.KleinBottle.Stick :=
+    TopologyByExample.KleinBottle.Stick.cw
+-- klein-bottle-stick: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.KleinBottle.Stick :=
+    TopologyByExample.KleinBottle.Stick.eulerZero
+-- klein-bottle-stick: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.KleinBottle.Stick :=
+    TopologyByExample.KleinBottle.Stick.orbits
+-- klein-bottle-stick: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.KleinBottle.Stick) :=
+    TopologyByExample.KleinBottle.Stick.fpp
+-- klein-bottle-stick: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.KleinBottle.Stick :=
+    TopologyByExample.KleinBottle.Stick.hfpp
+-- klein-bottle-stick: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.KleinBottle.Stick) :=
+    TopologyByExample.KleinBottle.Stick.not_homogeneous
+-- klein-bottle-stick: torsion-free-homology = false
+example : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.KleinBottle.Stick) :=
+    TopologyByExample.KleinBottle.Stick.homology
+-- klein-bottle-stick: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.KleinBottle.Stick) :=
+    TopologyByExample.KleinBottle.Stick.first
+-- Condition nonempty of klein-bottle-stick
+example : Nonempty TopologyByExample.KleinBottle.Stick :=
     inferInstance
 -- kulesza-space
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace := inferInstance
@@ -1791,6 +1859,34 @@ example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Tadpo
 -- Condition nonempty of tadpole
 example : Nonempty TopologyByExample.Tadpole :=
     inferInstance
+-- tailed-figure-eight
+noncomputable example : TopologicalSpace TopologyByExample.TailedFigureEight := inferInstance
+-- tailed-figure-eight: abelian-fundamental-group = false
+example : ¬(TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.TailedFigureEight) :=
+    TopologyByExample.TailedFigureEight.not_abelianFundamentalGroupSpace
+-- tailed-figure-eight: compact = true
+example : CompactSpace TopologyByExample.TailedFigureEight :=
+    TopologyByExample.TailedFigureEight.compactSpace
+-- tailed-figure-eight: connected = true
+example : PreconnectedSpace TopologyByExample.TailedFigureEight :=
+    TopologyByExample.TailedFigureEight.preconnectedSpace
+-- tailed-figure-eight: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.TailedFigureEight :=
+    TopologyByExample.TailedFigureEight.cwComplexSpace
+-- tailed-figure-eight: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace TopologyByExample.TailedFigureEight :=
+    TopologyByExample.TailedFigureEight.dimAtMostOneSpace
+-- tailed-figure-eight: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.TailedFigureEight :=
+    TopologyByExample.TailedFigureEight.homeomorphismFixedPointProperty
+-- Condition nonempty of tailed-figure-eight
+example : Nonempty TopologyByExample.TailedFigureEight :=
+    inferInstance
+-- three-sphere-cylinder
+noncomputable example : TopologicalSpace (TopologyByExample.ThreeSphere × unitInterval) := inferInstance
+-- three-sphere-cylinder: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace (TopologyByExample.ThreeSphere × unitInterval)) :=
+    TopologyByExample.Cylinders.threeSphere
 -- two-open-rigid-dendrites
 noncomputable example : TopologicalSpace (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite) := inferInstance
 -- two-open-rigid-dendrites: abelian-homeomorphism-group = true

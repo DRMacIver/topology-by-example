@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-  "input_sha256": "ae54309b7848fba5935c5953b95dcc27e9cae9fa78382e3fb0255a83f0bea8ac",
+  "input_sha256": "2b6cb719cada533d6b52fd7b5956163379e717f175549d4cc330e77fe3d8a356",
   "properties": [
     "rigid",
     "finite-homeomorphism-group",
@@ -5045,7 +5045,7 @@
   ],
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "90166341f076a58130efa0659a430a8b308ffba09e1ff9e20dc616f8e92ac452"
+    "source_sha256": "932914243b25c710242ef1653d1429fc2aedacd46073ee896be3117633bced0b"
   },
   "import_plan": {
     "format": 1,

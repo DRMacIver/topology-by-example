@@ -24,11 +24,28 @@ public import TopologyByExample.Spaces.AlteredLongRay
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CWCompactLandmarks
+public import TopologyByExample.Spaces.CWGraphManifoldSticks
+public import TopologyByExample.Spaces.CWGraphProducts
+public import TopologyByExample.Spaces.CWKleinAttachments
+public import TopologyByExample.Spaces.CWKleinProducts
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWSphereManifolds
+public import TopologyByExample.Spaces.CWSuspendedWild
 public import TopologyByExample.Spaces.CWTheta
+public import TopologyByExample.Spaces.CWThetaProducts
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWThetaProductsStick
+public import TopologyByExample.Spaces.CWThetaProductsSurface
+public import TopologyByExample.Spaces.CWThetaProductsTubes
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
+public import TopologyByExample.Spaces.CWWildPaired
+public import TopologyByExample.Spaces.CWWildProfiles
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosureComplementClosure
+public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
@@ -72,14 +89,17 @@ public import TopologyByExample.Spaces.SolomonCovering
 public import TopologyByExample.Spaces.SolomonFamilies
 public import TopologyByExample.Spaces.SolomonMaximality
 public import TopologyByExample.Spaces.SolomonScattered
+public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StrongParallelLine
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SwingleProfiles
+public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
 public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.UniformCorkscrewCone
+public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.UniversalDendrite
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AlexandrovSpaces
@@ -129,10 +149,14 @@ public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.HurewiczCubeSimplex
+public import TopologyByExample.Theorems.HurewiczSingKan
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteCardinality
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KanHomotopyAbelian
+public import TopologyByExample.Theorems.KanHomotopyGroup
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -479,6 +503,47 @@ example : Nonempty TopologyByExample.BridgeProfiles.Corkscrew :=
 -- Condition nontrivial of bridge-tree-corkscrew
 example : Nontrivial TopologyByExample.BridgeProfiles.Corkscrew :=
     inferInstance
+-- circle-cross-real-projective-plane-oscillating-wedge
+noncomputable example : TopologicalSpace TopologyByExample.Wild.WTubeP := inferInstance
+-- circle-cross-real-projective-plane-oscillating-wedge: abelian-fundamental-group = true
+example : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.Wild.WTubeP :=
+    TopologyByExample.Wild.WTubeP.abelian
+-- circle-cross-real-projective-plane-oscillating-wedge: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.Wild.WTubeP) :=
+    TopologyByExample.Wild.WTubeP.asph
+-- circle-cross-real-projective-plane-oscillating-wedge: compact = true
+example : CompactSpace TopologyByExample.Wild.WTubeP :=
+    TopologyByExample.Wild.WTubeP.compact
+-- circle-cross-real-projective-plane-oscillating-wedge: connected = true
+example : PreconnectedSpace TopologyByExample.Wild.WTubeP :=
+    TopologyByExample.Wild.WTubeP.connected
+-- circle-cross-real-projective-plane-oscillating-wedge: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.Wild.WTubeP :=
+    TopologyByExample.Wild.WTubeP.cw
+-- circle-cross-real-projective-plane-oscillating-wedge: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.Wild.WTubeP :=
+    TopologyByExample.Wild.WTubeP.euler
+-- circle-cross-real-projective-plane-oscillating-wedge: finite-fundamental-group = false
+example : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.Wild.WTubeP) :=
+    TopologyByExample.Wild.WTubeP.finite
+-- circle-cross-real-projective-plane-oscillating-wedge: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Wild.WTubeP) :=
+    TopologyByExample.Wild.WTubeP.orbits
+-- circle-cross-real-projective-plane-oscillating-wedge: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.Wild.WTubeP) :=
+    TopologyByExample.Wild.WTubeP.fpp
+-- circle-cross-real-projective-plane-oscillating-wedge: h-space = false
+example : ¬(TopologyByExample.AdmitsHSpaceStructure TopologyByExample.Wild.WTubeP) :=
+    TopologyByExample.Wild.WTubeP.hspace
+-- circle-cross-real-projective-plane-oscillating-wedge: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Wild.WTubeP :=
+    TopologyByExample.Wild.WTubeP.hfpp
+-- circle-cross-real-projective-plane-oscillating-wedge: torsion-free-fundamental-group = false
+example : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.Wild.WTubeP) :=
+    TopologyByExample.Wild.WTubeP.torsion
+-- Condition nonempty of circle-cross-real-projective-plane-oscillating-wedge
+example : Nonempty TopologyByExample.Wild.WTubeP :=
+    inferInstance
 -- circle-cross-rp3
 noncomputable example : TopologicalSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := inferInstance
 -- circle-cross-rp3: euler-characteristic-zero = true
@@ -487,6 +552,94 @@ example : TopologyByExample.EulerCharacteristicZeroSpace (Circle × TopologyByEx
 -- circle-cross-rp3: rationally-acyclic = false
 example : ¬(TopologyByExample.RationallyAcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) :=
     TopologyByExample.circleCrossRP3_not_rationallyAcyclic
+-- circle-cross-rp3-oscillating-wedge
+noncomputable example : TopologicalSpace TopologyByExample.Wild.WTubeP3 := inferInstance
+-- circle-cross-rp3-oscillating-wedge: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.Wild.WTubeP3) :=
+    TopologyByExample.Wild.WTubeP3.asph
+-- circle-cross-rp3-oscillating-wedge: compact = true
+example : CompactSpace TopologyByExample.Wild.WTubeP3 :=
+    TopologyByExample.Wild.WTubeP3.compact
+-- circle-cross-rp3-oscillating-wedge: connected = true
+example : PreconnectedSpace TopologyByExample.Wild.WTubeP3 :=
+    TopologyByExample.Wild.WTubeP3.connected
+-- circle-cross-rp3-oscillating-wedge: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.Wild.WTubeP3 :=
+    TopologyByExample.Wild.WTubeP3.cw
+-- circle-cross-rp3-oscillating-wedge: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.Wild.WTubeP3 :=
+    TopologyByExample.Wild.WTubeP3.euler
+-- circle-cross-rp3-oscillating-wedge: finite-fundamental-group = false
+example : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.Wild.WTubeP3) :=
+    TopologyByExample.Wild.WTubeP3.finite
+-- circle-cross-rp3-oscillating-wedge: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Wild.WTubeP3) :=
+    TopologyByExample.Wild.WTubeP3.orbits
+-- circle-cross-rp3-oscillating-wedge: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.Wild.WTubeP3) :=
+    TopologyByExample.Wild.WTubeP3.fpp
+-- circle-cross-rp3-oscillating-wedge: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.Wild.WTubeP3 :=
+    TopologyByExample.Wild.WTubeP3.hspace
+-- circle-cross-rp3-oscillating-wedge: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Wild.WTubeP3 :=
+    TopologyByExample.Wild.WTubeP3.hfpp
+-- circle-cross-rp3-oscillating-wedge: torsion-free-fundamental-group = false
+example : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.Wild.WTubeP3) :=
+    TopologyByExample.Wild.WTubeP3.torsion
+-- Condition nonempty of circle-cross-rp3-oscillating-wedge
+example : Nonempty TopologyByExample.Wild.WTubeP3 :=
+    inferInstance
+-- circle-cross-sphere-stick
+noncomputable example : TopologicalSpace TopologyByExample.CircleSphereStick := inferInstance
+-- circle-cross-sphere-stick: abelian-fundamental-group = true
+example : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.CircleSphereStick :=
+    TopologyByExample.CircleSphereStick.abelian
+-- circle-cross-sphere-stick: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.CircleSphereStick) :=
+    TopologyByExample.CircleSphereStick.notAspherical
+-- circle-cross-sphere-stick: compact = true
+example : CompactSpace TopologyByExample.CircleSphereStick :=
+    TopologyByExample.CircleSphereStick.compact
+-- circle-cross-sphere-stick: connected = true
+example : PreconnectedSpace TopologyByExample.CircleSphereStick :=
+    TopologyByExample.CircleSphereStick.connected
+-- circle-cross-sphere-stick: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.CircleSphereStick :=
+    TopologyByExample.CircleSphereStick.cw
+-- circle-cross-sphere-stick: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.CircleSphereStick) :=
+    TopologyByExample.CircleSphereStick.dimension
+-- circle-cross-sphere-stick: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.CircleSphereStick :=
+    TopologyByExample.CircleSphereStick.euler
+-- circle-cross-sphere-stick: finite-fundamental-group = false
+example : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.CircleSphereStick) :=
+    TopologyByExample.CircleSphereStick.infiniteGroup
+-- circle-cross-sphere-stick: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.CircleSphereStick :=
+    TopologyByExample.CircleSphereStick.finitelyManyOrbits
+-- circle-cross-sphere-stick: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.CircleSphereStick) :=
+    TopologyByExample.CircleSphereStick.noFpp
+-- circle-cross-sphere-stick: h-space = false
+example : ¬(TopologyByExample.AdmitsHSpaceStructure TopologyByExample.CircleSphereStick) :=
+    TopologyByExample.CircleSphereStick.noHSpace
+-- circle-cross-sphere-stick: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.CircleSphereStick :=
+    TopologyByExample.CircleSphereStick.hfpp
+-- circle-cross-sphere-stick: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CircleSphereStick) :=
+    TopologyByExample.CircleSphereStick.nonhomogeneous
+-- circle-cross-sphere-stick: torsion-free-fundamental-group = true
+example : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.CircleSphereStick :=
+    TopologyByExample.CircleSphereStick.torsionFreeGroup
+-- circle-cross-sphere-stick: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.CircleSphereStick :=
+    TopologyByExample.CircleSphereStick.torsionFree
+-- Condition nonempty of circle-cross-sphere-stick
+example : Nonempty TopologyByExample.CircleSphereStick :=
+    inferInstance
 -- closure-fourteen-set-example
 noncomputable example : TopologicalSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace := inferInstance
 -- closure-fourteen-set-example: cardinality-c = true
@@ -1250,6 +1403,41 @@ assert_standard_axioms TopologyByExample.KTopology.continuousAt_toReal_symm
 -- Result k-topology/compact-sets-avoiding-zero: Euclidean compact sets not containing $0$ are compact
 noncomputable example := @TopologyByExample.KTopology.isCompact_image_toReal_symm
 assert_standard_axioms TopologyByExample.KTopology.isCompact_image_toReal_symm
+-- klein-bottle-oscillating-wedge
+noncomputable example : TopologicalSpace TopologyByExample.KleinBottle.Single := inferInstance
+-- klein-bottle-oscillating-wedge: aspherical = true
+example : TopologyByExample.AsphericalSpace TopologyByExample.KleinBottle.Single :=
+    TopologyByExample.KleinBottle.Single.asph
+-- klein-bottle-oscillating-wedge: compact = true
+example : CompactSpace TopologyByExample.KleinBottle.Single :=
+    TopologyByExample.KleinBottle.Single.compact
+-- klein-bottle-oscillating-wedge: connected = true
+example : PreconnectedSpace TopologyByExample.KleinBottle.Single :=
+    TopologyByExample.KleinBottle.Single.connected
+-- klein-bottle-oscillating-wedge: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.KleinBottle.Single :=
+    TopologyByExample.KleinBottle.Single.cw
+-- klein-bottle-oscillating-wedge: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.KleinBottle.Single :=
+    TopologyByExample.KleinBottle.Single.eulerZero
+-- klein-bottle-oscillating-wedge: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.KleinBottle.Single) :=
+    TopologyByExample.KleinBottle.Single.orbits
+-- klein-bottle-oscillating-wedge: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.KleinBottle.Single) :=
+    TopologyByExample.KleinBottle.Single.fpp
+-- klein-bottle-oscillating-wedge: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.KleinBottle.Single :=
+    TopologyByExample.KleinBottle.Single.hfpp
+-- klein-bottle-oscillating-wedge: torsion-free-homology = false
+example : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.KleinBottle.Single) :=
+    TopologyByExample.KleinBottle.Single.homology
+-- klein-bottle-oscillating-wedge: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.KleinBottle.Single) :=
+    TopologyByExample.KleinBottle.Single.first
+-- Condition nonempty of klein-bottle-oscillating-wedge
+example : Nonempty TopologyByExample.KleinBottle.Single :=
+    inferInstance
 -- knaster-deleted-plank-bouquet
 noncomputable example : TopologicalSpace TopologyByExample.KnasterDeletedPlankBouquet := inferInstance
 -- knaster-deleted-plank-bouquet: completely-regular = true
@@ -1887,6 +2075,41 @@ example : T0Space TopologyByExample.Spaces.RealLayeredSpace.X :=
 -- real-layered-space: uniquely-homogeneous = true
 example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.RealLayeredSpace.X :=
     TopologyByExample.Spaces.RealLayeredSpace.unique
+-- real-projective-three-space-paired-cylinders
+noncomputable example : TopologicalSpace TopologyByExample.Wild.PRP3 := inferInstance
+-- real-projective-three-space-paired-cylinders: abelian-fundamental-group = true
+example : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.Wild.PRP3 :=
+    TopologyByExample.Wild.PRP3.abelian
+-- real-projective-three-space-paired-cylinders: compact = true
+example : CompactSpace TopologyByExample.Wild.PRP3 :=
+    TopologyByExample.Wild.PRP3.compact
+-- real-projective-three-space-paired-cylinders: connected = true
+example : PreconnectedSpace TopologyByExample.Wild.PRP3 :=
+    TopologyByExample.Wild.PRP3.connected
+-- real-projective-three-space-paired-cylinders: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.Wild.PRP3 :=
+    TopologyByExample.Wild.PRP3.cw
+-- real-projective-three-space-paired-cylinders: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.Wild.PRP3 :=
+    TopologyByExample.Wild.PRP3.euler
+-- real-projective-three-space-paired-cylinders: finite-fundamental-group = true
+example : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.Wild.PRP3 :=
+    TopologyByExample.Wild.PRP3.finite
+-- real-projective-three-space-paired-cylinders: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Wild.PRP3) :=
+    TopologyByExample.Wild.PRP3.orbits
+-- real-projective-three-space-paired-cylinders: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.Wild.PRP3 :=
+    TopologyByExample.Wild.PRP3.hspace
+-- real-projective-three-space-paired-cylinders: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Wild.PRP3) :=
+    TopologyByExample.Wild.PRP3.hfpp
+-- real-projective-three-space-paired-cylinders: simply-connected = false
+example : ¬(SimplyConnectedSpace TopologyByExample.Wild.PRP3) :=
+    TopologyByExample.Wild.PRP3.simply
+-- Condition nonempty of real-projective-three-space-paired-cylinders
+example : Nonempty TopologyByExample.Wild.PRP3 :=
+    inferInstance
 -- solomon-scattered
 noncomputable example : TopologicalSpace TopologyByExample.SolomonScattered := inferInstance
 -- solomon-scattered: completely-regular = true
@@ -2062,6 +2285,55 @@ example : Nonempty TopologyByExample.SwingleArensGlobal :=
 -- Condition nontrivial of swingle-arens-global
 example : Nontrivial TopologyByExample.SwingleArensGlobal :=
     TopologyByExample.SwingleArensGlobal.nontrivial
+-- theta-cylinder
+noncomputable example : TopologicalSpace (TopologyByExample.ThetaGraph × unitInterval) := inferInstance
+-- theta-cylinder: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace (TopologyByExample.ThetaGraph × unitInterval)) :=
+    TopologyByExample.CWComplexes.theta_interval_not_dimAtMostOne
+-- theta-cylinder: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace (TopologyByExample.ThetaGraph × unitInterval)) :=
+    TopologyByExample.CWComplexes.theta_interval_not_homogeneous
+-- theta-cylinder-oscillating-wedge
+noncomputable example : TopologicalSpace TopologyByExample.Wild.WTheta := inferInstance
+-- theta-cylinder-oscillating-wedge: abelian-fundamental-group = false
+example : ¬(TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.Wild.WTheta) :=
+    TopologyByExample.Wild.WTheta.abelian
+-- theta-cylinder-oscillating-wedge: aspherical = true
+example : TopologyByExample.AsphericalSpace TopologyByExample.Wild.WTheta :=
+    TopologyByExample.Wild.WTheta.asph
+-- theta-cylinder-oscillating-wedge: compact = true
+example : CompactSpace TopologyByExample.Wild.WTheta :=
+    TopologyByExample.Wild.WTheta.compact
+-- theta-cylinder-oscillating-wedge: connected = true
+example : PreconnectedSpace TopologyByExample.Wild.WTheta :=
+    TopologyByExample.Wild.WTheta.connected
+-- theta-cylinder-oscillating-wedge: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.Wild.WTheta :=
+    TopologyByExample.Wild.WTheta.cw
+-- theta-cylinder-oscillating-wedge: euler-characteristic-zero = false
+example : ¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.Wild.WTheta) :=
+    TopologyByExample.Wild.WTheta.euler
+-- theta-cylinder-oscillating-wedge: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Wild.WTheta) :=
+    TopologyByExample.Wild.WTheta.orbits
+-- theta-cylinder-oscillating-wedge: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.Wild.WTheta) :=
+    TopologyByExample.Wild.WTheta.fpp
+-- theta-cylinder-oscillating-wedge: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Wild.WTheta :=
+    TopologyByExample.Wild.WTheta.hfpp
+-- theta-cylinder-oscillating-wedge: torsion-free-fundamental-group = true
+example : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.Wild.WTheta :=
+    TopologyByExample.Wild.WTheta.torsion
+-- theta-cylinder-oscillating-wedge: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.Wild.WTheta :=
+    TopologyByExample.Wild.WTheta.hom
+-- theta-cylinder-oscillating-wedge: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Wild.WTheta) :=
+    TopologyByExample.Wild.WTheta.first
+-- Condition nonempty of theta-cylinder-oscillating-wedge
+example : Nonempty TopologyByExample.Wild.WTheta :=
+    inferInstance
 -- theta-graph
 noncomputable example : TopologicalSpace TopologyByExample.ThetaGraph := inferInstance
 -- theta-graph: abelian-fundamental-group = false

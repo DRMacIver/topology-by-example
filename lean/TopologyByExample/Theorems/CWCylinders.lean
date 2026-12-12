@@ -152,4 +152,3 @@ theorem cylinder_not_homogeneous [CWComplexSpace X] [CompactSpace X] [Nonempty X
   exact ht (le_antisymm ((le_max_left _ _).trans he.le) (unitInterval.nonneg t))
 
 end TopologyByExample.CWComplexes
-

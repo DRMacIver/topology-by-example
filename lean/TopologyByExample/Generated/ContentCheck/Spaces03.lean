@@ -26,6 +26,23 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.CHBouquetProfiles
+public import TopologyByExample.Spaces.CWGraphManifoldSticks
+public import TopologyByExample.Spaces.CWGraphProducts
+public import TopologyByExample.Spaces.CWKleinProducts
+public import TopologyByExample.Spaces.CWSphereManifolds
+public import TopologyByExample.Spaces.CWSuspendedWild
+public import TopologyByExample.Spaces.CWTheta
+public import TopologyByExample.Spaces.CWThetaProducts
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWThetaProductsStick
+public import TopologyByExample.Spaces.CWThetaProductsSurface
+public import TopologyByExample.Spaces.CWThetaProductsTubes
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
+public import TopologyByExample.Spaces.CWWildPaired
+public import TopologyByExample.Spaces.CWWildProfiles
+public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactCantorBiconnected
@@ -74,6 +91,7 @@ public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
+public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RoyLattice
 public import TopologyByExample.Spaces.RudinPart01
@@ -87,6 +105,7 @@ public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasCorkscrew
 public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.UltrafilterAttachment
+public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
@@ -136,12 +155,16 @@ public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.HurewiczCubeSimplex
+public import TopologyByExample.Theorems.HurewiczSingKan
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteCardinality
 public import TopologyByExample.Theorems.IndiscreteFactorArcs
 public import TopologyByExample.Theorems.IntervalGaps
 public import TopologyByExample.Theorems.IrrationalSlopeBiconnected
+public import TopologyByExample.Theorems.KanHomotopyAbelian
+public import TopologyByExample.Theorems.KanHomotopyGroup
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -1527,6 +1550,50 @@ example : Nonempty TopologyByExample.RudinRealcompactification.Space :=
 -- Condition nontrivial of rudin-realcompactification
 example : Nontrivial TopologyByExample.RudinRealcompactification.Space :=
     inferInstance
+-- sphere-stick
+noncomputable example : TopologicalSpace TopologyByExample.SphereStick := inferInstance
+-- sphere-stick: compact = true
+example : CompactSpace TopologyByExample.SphereStick :=
+    TopologyByExample.SphereStick.compact
+-- sphere-stick: connected = true
+example : PreconnectedSpace TopologyByExample.SphereStick :=
+    TopologyByExample.SphereStick.connected
+-- sphere-stick: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.SphereStick :=
+    TopologyByExample.SphereStick.cw
+-- sphere-stick: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.SphereStick) :=
+    TopologyByExample.SphereStick.dimension
+-- sphere-stick: euler-characteristic-zero = false
+example : ¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.SphereStick) :=
+    TopologyByExample.SphereStick.euler
+-- sphere-stick: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.SphereStick :=
+    TopologyByExample.SphereStick.finitelyManyOrbits
+-- sphere-stick: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.SphereStick) :=
+    TopologyByExample.SphereStick.noFpp
+-- sphere-stick: h-space = false
+example : ¬(TopologyByExample.AdmitsHSpaceStructure TopologyByExample.SphereStick) :=
+    TopologyByExample.SphereStick.noHSpace
+-- sphere-stick: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.SphereStick :=
+    TopologyByExample.SphereStick.hfpp
+-- sphere-stick: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.SphereStick) :=
+    TopologyByExample.SphereStick.nonhomogeneous
+-- sphere-stick: rationally-acyclic = false
+example : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.SphereStick) :=
+    TopologyByExample.SphereStick.notRational
+-- sphere-stick: simply-connected = true
+example : SimplyConnectedSpace TopologyByExample.SphereStick :=
+    TopologyByExample.SphereStick.simply
+-- sphere-stick: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.SphereStick :=
+    TopologyByExample.SphereStick.torsionFree
+-- Condition nonempty of sphere-stick
+example : Nonempty TopologyByExample.SphereStick :=
+    inferInstance
 -- telophase
 noncomputable example : TopologicalSpace TopologyByExample.Telophase := inferInstance
 -- telophase: arc-connected = false
@@ -1580,6 +1647,20 @@ assert_standard_axioms TopologyByExample.Telophase.isCompact_compl_endpoint_and_
 -- Condition nonempty of telophase
 example : Nonempty TopologyByExample.Telophase :=
     inferInstance
+-- theta-cylinder-cross-rp2
+noncomputable example : TopologicalSpace ((TopologyByExample.ThetaGraph × unitInterval) × TopologyByExample.RealProjectivePlane) := inferInstance
+-- theta-cylinder-cross-rp2: euler-characteristic-zero = false
+example : ¬(TopologyByExample.EulerCharacteristicZeroSpace ((TopologyByExample.ThetaGraph × unitInterval) × TopologyByExample.RealProjectivePlane)) :=
+    TopologyByExample.GraphProducts.RealProjectivePlane.euler
+-- theta-cylinder-cross-rp2: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace ((TopologyByExample.ThetaGraph × unitInterval) × TopologyByExample.RealProjectivePlane)) :=
+    TopologyByExample.GraphProducts.RealProjectivePlane.nonhomogeneous
+-- theta-cylinder-cross-rp2: torsion-free-homology = false
+example : ¬(TopologyByExample.TorsionFreeHomologySpace ((TopologyByExample.ThetaGraph × unitInterval) × TopologyByExample.RealProjectivePlane)) :=
+    TopologyByExample.GraphProducts.RealProjectivePlane.homology
+-- theta-cylinder-cross-rp2: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace ((TopologyByExample.ThetaGraph × unitInterval) × TopologyByExample.RealProjectivePlane)) :=
+    TopologyByExample.GraphProducts.RealProjectivePlane.firstHomology
 -- thomas-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.ThomasCorkscrew.Space := inferInstance
 -- thomas-corkscrew: cardinality-c = true

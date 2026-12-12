@@ -265,4 +265,3 @@ theorem torsionFree [PathConnectedSpace Y] [h : TorsionFreeHomologySpace Y] (k :
   exact Prod.ext (h.out n _ r hr (congrArg Prod.fst hp)) (he n _ r hr (congrArg Prod.snd hp))
 
 end TopologyByExample.CWComplexes.SphereProd
-

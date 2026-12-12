@@ -25,7 +25,22 @@ public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingPart02
+public import TopologyByExample.Spaces.CWCylinderExamples
+public import TopologyByExample.Spaces.CWGraphManifoldSticks
+public import TopologyByExample.Spaces.CWGraphProducts
+public import TopologyByExample.Spaces.CWKleinProducts
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWSphereManifolds
+public import TopologyByExample.Spaces.CWSuspendedWild
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWThetaProductsStick
+public import TopologyByExample.Spaces.CWThetaProductsSurface
+public import TopologyByExample.Spaces.CWThetaProductsTubes
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
+public import TopologyByExample.Spaces.CWWildPaired
+public import TopologyByExample.Spaces.CWWildProfiles
 public import TopologyByExample.Spaces.ClopenDispersionTree
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
@@ -149,9 +164,13 @@ public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.HurewiczCubeSimplex
+public import TopologyByExample.Theorems.HurewiczSingKan
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KanHomotopyAbelian
+public import TopologyByExample.Theorems.KanHomotopyGroup
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -1356,6 +1375,11 @@ example : Nonempty TopologyByExample.ReverseNatExtensionCantor :=
 -- Condition nontrivial of reverse-nat-extension-cantor
 example : Nontrivial TopologyByExample.ReverseNatExtensionCantor :=
     TopologyByExample.ReverseNatExtensionCantor.nontrivial
+-- rp3-cylinder
+noncomputable example : TopologicalSpace (TopologyByExample.RealProjectiveThreeSpace × unitInterval) := inferInstance
+-- rp3-cylinder: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace (TopologyByExample.RealProjectiveThreeSpace × unitInterval)) :=
+    TopologyByExample.Cylinders.realProjectiveThreeSpace
 -- rudin-arc-space
 noncomputable example : TopologicalSpace TopologyByExample.RudinArcSpace := inferInstance
 -- rudin-arc-space: completely-normal = false
@@ -1452,6 +1476,85 @@ assert_standard_axioms TopologyByExample.SimplifiedArensSquare.eq_of_continuous
 -- Condition nonempty of simplified-arens-square
 example : Nonempty TopologyByExample.SimplifiedArensSquare :=
     ⟨TopologyByExample.SimplifiedArensSquare.left⟩
+-- sphere-cross-rp3-stick
+noncomputable example : TopologicalSpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick := inferInstance
+-- sphere-cross-rp3-stick: abelian-fundamental-group = true
+example : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick :=
+    TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.abelian
+-- sphere-cross-rp3-stick: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick) :=
+    TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.asph
+-- sphere-cross-rp3-stick: compact = true
+example : CompactSpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick :=
+    TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.compact
+-- sphere-cross-rp3-stick: connected = true
+example : PreconnectedSpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick :=
+    TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.connected
+-- sphere-cross-rp3-stick: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick :=
+    TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.cw
+-- sphere-cross-rp3-stick: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick :=
+    TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.euler
+-- sphere-cross-rp3-stick: finite-fundamental-group = true
+example : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick :=
+    TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.finiteGroup
+-- sphere-cross-rp3-stick: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick :=
+    TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.orbits
+-- sphere-cross-rp3-stick: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick) :=
+    TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.noFpp
+-- sphere-cross-rp3-stick: h-space = false
+example : ¬(TopologyByExample.AdmitsHSpaceStructure TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick) :=
+    TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.hspace
+-- sphere-cross-rp3-stick: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick :=
+    TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.hfpp
+-- sphere-cross-rp3-stick: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick) :=
+    TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.nonhomogeneous
+-- sphere-cross-rp3-stick: torsion-free-fundamental-group = false
+example : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick) :=
+    TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.torsion
+-- Condition nonempty of sphere-cross-rp3-stick
+example : Nonempty TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick :=
+    inferInstance
+-- sphere-paired-cylinders
+noncomputable example : TopologicalSpace TopologyByExample.Wild.PSphere := inferInstance
+-- sphere-paired-cylinders: compact = true
+example : CompactSpace TopologyByExample.Wild.PSphere :=
+    TopologyByExample.Wild.PSphere.compact
+-- sphere-paired-cylinders: connected = true
+example : PreconnectedSpace TopologyByExample.Wild.PSphere :=
+    TopologyByExample.Wild.PSphere.connected
+-- sphere-paired-cylinders: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.Wild.PSphere :=
+    TopologyByExample.Wild.PSphere.cw
+-- sphere-paired-cylinders: euler-characteristic-zero = false
+example : ¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.Wild.PSphere) :=
+    TopologyByExample.Wild.PSphere.euler
+-- sphere-paired-cylinders: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Wild.PSphere) :=
+    TopologyByExample.Wild.PSphere.orbits
+-- sphere-paired-cylinders: h-space = false
+example : ¬(TopologyByExample.AdmitsHSpaceStructure TopologyByExample.Wild.PSphere) :=
+    TopologyByExample.Wild.PSphere.hspace
+-- sphere-paired-cylinders: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Wild.PSphere) :=
+    TopologyByExample.Wild.PSphere.hfpp
+-- sphere-paired-cylinders: rationally-acyclic = false
+example : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.Wild.PSphere) :=
+    TopologyByExample.Wild.PSphere.rat
+-- sphere-paired-cylinders: simply-connected = true
+example : SimplyConnectedSpace TopologyByExample.Wild.PSphere :=
+    TopologyByExample.Wild.PSphere.simply
+-- sphere-paired-cylinders: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.Wild.PSphere :=
+    TopologyByExample.Wild.PSphere.hom
+-- Condition nonempty of sphere-paired-cylinders
+example : Nonempty TopologyByExample.Wild.PSphere :=
+    inferInstance
 -- split-interval-pseudo-arc
 noncomputable example : TopologicalSpace TopologyByExample.SplitIntervalPseudoArc.Space := inferInstance
 -- split-interval-pseudo-arc: compact = true
@@ -1516,6 +1619,53 @@ example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.E
 -- Condition nontrivial of suslin-double-arrow
 example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Nontrivial (TopologyByExample.SuslinDoubleArrow.ConditionalSpace required_pos_binary_2d_souslin_2d_tree) :=
     TopologyByExample.SuslinDoubleArrow.Conditional.nontrivial
+-- theta-cylinder-cross-rp2-stick
+noncomputable example : TopologicalSpace TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick := inferInstance
+-- theta-cylinder-cross-rp2-stick: abelian-fundamental-group = false
+example : ¬(TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick) :=
+    TopologyByExample.GraphManifoldSticks.RealProjectivePlane.nonabelian
+-- theta-cylinder-cross-rp2-stick: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick) :=
+    TopologyByExample.GraphManifoldSticks.RealProjectivePlane.asph
+-- theta-cylinder-cross-rp2-stick: compact = true
+example : CompactSpace TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick :=
+    TopologyByExample.GraphManifoldSticks.RealProjectivePlane.compact
+-- theta-cylinder-cross-rp2-stick: connected = true
+example : PreconnectedSpace TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick :=
+    TopologyByExample.GraphManifoldSticks.RealProjectivePlane.connected
+-- theta-cylinder-cross-rp2-stick: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick :=
+    TopologyByExample.GraphManifoldSticks.RealProjectivePlane.cw
+-- theta-cylinder-cross-rp2-stick: euler-characteristic-zero = false
+example : ¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick) :=
+    TopologyByExample.GraphManifoldSticks.RealProjectivePlane.euler
+-- theta-cylinder-cross-rp2-stick: finite-fundamental-group = false
+example : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick) :=
+    TopologyByExample.GraphManifoldSticks.RealProjectivePlane.infiniteGroup
+-- theta-cylinder-cross-rp2-stick: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick :=
+    TopologyByExample.GraphManifoldSticks.RealProjectivePlane.orbits
+-- theta-cylinder-cross-rp2-stick: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick) :=
+    TopologyByExample.GraphManifoldSticks.RealProjectivePlane.noFpp
+-- theta-cylinder-cross-rp2-stick: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick :=
+    TopologyByExample.GraphManifoldSticks.RealProjectivePlane.hfpp
+-- theta-cylinder-cross-rp2-stick: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick) :=
+    TopologyByExample.GraphManifoldSticks.RealProjectivePlane.nonhomogeneous
+-- theta-cylinder-cross-rp2-stick: torsion-free-fundamental-group = false
+example : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick) :=
+    TopologyByExample.GraphManifoldSticks.RealProjectivePlane.torsion
+-- theta-cylinder-cross-rp2-stick: torsion-free-homology = false
+example : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick) :=
+    TopologyByExample.GraphManifoldSticks.RealProjectivePlane.homology
+-- theta-cylinder-cross-rp2-stick: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick) :=
+    TopologyByExample.GraphManifoldSticks.RealProjectivePlane.first
+-- Condition nonempty of theta-cylinder-cross-rp2-stick
+example : Nonempty TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick :=
+    inferInstance
 -- thomas-plank
 noncomputable example : TopologicalSpace TopologyByExample.ThomasPlank := inferInstance
 -- thomas-plank: cardinality-c = true
@@ -1606,6 +1756,44 @@ example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.Car
 -- Condition nontrivial of todorcevic-strong-s-cone
 example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Nontrivial TopologyByExample.TodorcevicStrongSCone.Space :=
     TopologyByExample.TodorcevicStrongSCone.nontrivial
+-- torus-paired-cylinders
+noncomputable example : TopologicalSpace TopologyByExample.Wild.PTorus := inferInstance
+-- torus-paired-cylinders: aspherical = true
+example : TopologyByExample.AsphericalSpace TopologyByExample.Wild.PTorus :=
+    TopologyByExample.Wild.PTorus.asph
+-- torus-paired-cylinders: compact = true
+example : CompactSpace TopologyByExample.Wild.PTorus :=
+    TopologyByExample.Wild.PTorus.compact
+-- torus-paired-cylinders: connected = true
+example : PreconnectedSpace TopologyByExample.Wild.PTorus :=
+    TopologyByExample.Wild.PTorus.connected
+-- torus-paired-cylinders: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.Wild.PTorus :=
+    TopologyByExample.Wild.PTorus.cw
+-- torus-paired-cylinders: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.Wild.PTorus :=
+    TopologyByExample.Wild.PTorus.euler
+-- torus-paired-cylinders: finite-fundamental-group = false
+example : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.Wild.PTorus) :=
+    TopologyByExample.Wild.PTorus.finite
+-- torus-paired-cylinders: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Wild.PTorus) :=
+    TopologyByExample.Wild.PTorus.orbits
+-- torus-paired-cylinders: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.Wild.PTorus :=
+    TopologyByExample.Wild.PTorus.hspace
+-- torus-paired-cylinders: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Wild.PTorus) :=
+    TopologyByExample.Wild.PTorus.hfpp
+-- torus-paired-cylinders: torsion-free-fundamental-group = true
+example : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.Wild.PTorus :=
+    TopologyByExample.Wild.PTorus.torsion
+-- torus-paired-cylinders: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.Wild.PTorus :=
+    TopologyByExample.Wild.PTorus.hom
+-- Condition nonempty of torus-paired-cylinders
+example : Nonempty TopologyByExample.Wild.PTorus :=
+    inferInstance
 -- two-closed-rays-and-two-intervals
 noncomputable example : TopologicalSpace (TopologyByExample.ClosedRealRaySums.Space ⊕ unitInterval) := inferInstance
 -- two-closed-rays-and-two-intervals: countable-dense-homogeneous = false

@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.CompactConnectedCWComplexes",
-  "input_sha256": "fef0571ebd2600fff3af4e8e56e62f3aaccf1d6837e60da9104468ee7e675d12",
+  "input_sha256": "2b6cb719cada533d6b52fd7b5956163379e717f175549d4cc330e77fe3d8a356",
   "properties": [
     "contractible",
     "simply-connected",

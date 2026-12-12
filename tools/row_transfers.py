@@ -12,7 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from solution_witness_search import targets
+from solution_witness_search import catalogue_targets
 from topology_by_example.content import load_content
 from topology_by_example.frontier import Theory
 from topology_by_example.yaml_load import safe_load_yaml
@@ -21,8 +21,7 @@ from topology_by_example.yaml_load import safe_load_yaml
 def row_catalogue(content):
     catalogue = ROOT / "notes/open-problems-survey/catalogue.json"
     directory = ROOT / "data/open-problems/solutions"
-    source = ROOT / "lean/TopologyByExample/OpenProblems/FrontierMined.lean"
-    rows, _, _ = targets(content, json.loads(catalogue.read_text())["problems"], source.read_text())
+    rows, _, _ = catalogue_targets(content, json.loads(catalogue.read_text())["problems"])
     records = {pid: safe_load_yaml(path.read_text())["resolution"] for pid in rows
                if (path := directory / f"{pid}.yaml").exists()}
     return rows, records

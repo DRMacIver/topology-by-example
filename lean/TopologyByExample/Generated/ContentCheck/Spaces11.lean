@@ -24,8 +24,23 @@ public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CHBouquetProfiles
+public import TopologyByExample.Spaces.CWGraphManifoldSticks
+public import TopologyByExample.Spaces.CWGraphProducts
+public import TopologyByExample.Spaces.CWKleinProducts
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWSphereManifolds
 public import TopologyByExample.Spaces.CWStar
+public import TopologyByExample.Spaces.CWSuspendedWild
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWThetaProductsStick
+public import TopologyByExample.Spaces.CWThetaProductsSurface
+public import TopologyByExample.Spaces.CWThetaProductsTubes
+public import TopologyByExample.Spaces.CWWedgeLandmarks
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
+public import TopologyByExample.Spaces.CWWildPaired
+public import TopologyByExample.Spaces.CWWildProfiles
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
@@ -132,9 +147,13 @@ public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.HurewiczCubeSimplex
+public import TopologyByExample.Theorems.HurewiczSingKan
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KanHomotopyAbelian
+public import TopologyByExample.Theorems.KanHomotopyGroup
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -599,6 +618,47 @@ example : Nonempty TopologyByExample.Balogh.Bernstein :=
 -- Condition nontrivial of balogh-bernstein-space
 example : Nontrivial TopologyByExample.Balogh.Bernstein :=
     inferInstance
+-- circle-cross-sphere-paired-cylinders
+noncomputable example : TopologicalSpace TopologyByExample.Wild.PTube := inferInstance
+-- circle-cross-sphere-paired-cylinders: abelian-fundamental-group = true
+example : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.Wild.PTube :=
+    TopologyByExample.Wild.PTube.abelian
+-- circle-cross-sphere-paired-cylinders: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.Wild.PTube) :=
+    TopologyByExample.Wild.PTube.asph
+-- circle-cross-sphere-paired-cylinders: compact = true
+example : CompactSpace TopologyByExample.Wild.PTube :=
+    TopologyByExample.Wild.PTube.compact
+-- circle-cross-sphere-paired-cylinders: connected = true
+example : PreconnectedSpace TopologyByExample.Wild.PTube :=
+    TopologyByExample.Wild.PTube.connected
+-- circle-cross-sphere-paired-cylinders: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.Wild.PTube :=
+    TopologyByExample.Wild.PTube.cw
+-- circle-cross-sphere-paired-cylinders: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.Wild.PTube :=
+    TopologyByExample.Wild.PTube.euler
+-- circle-cross-sphere-paired-cylinders: finite-fundamental-group = false
+example : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.Wild.PTube) :=
+    TopologyByExample.Wild.PTube.finite
+-- circle-cross-sphere-paired-cylinders: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Wild.PTube) :=
+    TopologyByExample.Wild.PTube.orbits
+-- circle-cross-sphere-paired-cylinders: h-space = false
+example : ¬(TopologyByExample.AdmitsHSpaceStructure TopologyByExample.Wild.PTube) :=
+    TopologyByExample.Wild.PTube.hspace
+-- circle-cross-sphere-paired-cylinders: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Wild.PTube) :=
+    TopologyByExample.Wild.PTube.hfpp
+-- circle-cross-sphere-paired-cylinders: torsion-free-fundamental-group = true
+example : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.Wild.PTube :=
+    TopologyByExample.Wild.PTube.torsion
+-- circle-cross-sphere-paired-cylinders: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.Wild.PTube :=
+    TopologyByExample.Wild.PTube.hom
+-- Condition nonempty of circle-cross-sphere-paired-cylinders
+example : Nonempty TopologyByExample.Wild.PTube :=
+    inferInstance
 -- circle-two-origins
 noncomputable example : TopologicalSpace TopologyByExample.CircleTwoOrigins := inferInstance
 -- circle-two-origins: arc-connected = true
@@ -915,6 +975,20 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of fedorchuk-stalk-dup-part
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.FedorchukStalkDupPart.Space required_pos_diamond) :=
     TopologyByExample.FedorchukStalkDupPart.nontrivial
+-- figure-eight-cross-rp3
+noncomputable example : TopologicalSpace (TopologyByExample.FigureEight × TopologyByExample.RealProjectiveThreeSpace) := inferInstance
+-- figure-eight-cross-rp3: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace (TopologyByExample.FigureEight × TopologyByExample.RealProjectiveThreeSpace) :=
+    TopologyByExample.GraphProducts.RealProjectiveThreeSpace.euler
+-- figure-eight-cross-rp3: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace (TopologyByExample.FigureEight × TopologyByExample.RealProjectiveThreeSpace)) :=
+    TopologyByExample.GraphProducts.RealProjectiveThreeSpace.nonhomogeneous
+-- figure-eight-cross-rp3: torsion-free-homology = false
+example : ¬(TopologyByExample.TorsionFreeHomologySpace (TopologyByExample.FigureEight × TopologyByExample.RealProjectiveThreeSpace)) :=
+    TopologyByExample.GraphProducts.RealProjectiveThreeSpace.homology
+-- figure-eight-cross-rp3: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace (TopologyByExample.FigureEight × TopologyByExample.RealProjectiveThreeSpace)) :=
+    TopologyByExample.GraphProducts.RealProjectiveThreeSpace.firstHomology
 -- fort-uncountable
 noncomputable example : TopologicalSpace (OnePoint (WithDiscreteTopology ℝ)) := inferInstance
 -- member fort-uncountable of fort-spaces: hypothesis uncountable; witness X := WithDiscreteTopology ℝ

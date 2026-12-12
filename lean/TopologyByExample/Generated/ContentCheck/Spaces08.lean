@@ -25,6 +25,27 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CHScatteredQuotients
 public import TopologyByExample.Spaces.CWCompactLandmarks
+public import TopologyByExample.Spaces.CWGraphManifoldSticks
+public import TopologyByExample.Spaces.CWGraphProducts
+public import TopologyByExample.Spaces.CWKlein
+public import TopologyByExample.Spaces.CWKleinCells
+public import TopologyByExample.Spaces.CWKleinCover
+public import TopologyByExample.Spaces.CWKleinHomology
+public import TopologyByExample.Spaces.CWKleinMotion
+public import TopologyByExample.Spaces.CWKleinProducts
+public import TopologyByExample.Spaces.CWSphereManifolds
+public import TopologyByExample.Spaces.CWSuspendedWild
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWThetaProductsStick
+public import TopologyByExample.Spaces.CWThetaProductsSurface
+public import TopologyByExample.Spaces.CWThetaProductsTubes
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
+public import TopologyByExample.Spaces.CWWildPaired
+public import TopologyByExample.Spaces.CWWildProfiles
+public import TopologyByExample.Spaces.Circle
+public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
@@ -61,12 +82,14 @@ public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.PostOfficeMetric
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.RayExtensionRudinArc
+public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.RealsContinuumPower
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
@@ -79,6 +102,7 @@ public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
+public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
@@ -120,9 +144,13 @@ public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.HurewiczCubeSimplex
+public import TopologyByExample.Theorems.HurewiczSingKan
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KanHomotopyAbelian
+public import TopologyByExample.Theorems.KanHomotopyGroup
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -364,6 +392,58 @@ example : Nonempty TopologyByExample.CantorCubeContinuum.Space :=
 -- Condition nontrivial of cantor-cube-continuum
 example : Nontrivial TopologyByExample.CantorCubeContinuum.Space :=
     TopologyByExample.CantorCubeContinuum.nontrivial
+-- circle-cross-real-projective-plane
+noncomputable example : TopologicalSpace (Circle × TopologyByExample.RealProjectivePlane) := inferInstance
+-- circle-cross-real-projective-plane: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace (Circle × TopologyByExample.RealProjectivePlane) :=
+    TopologyByExample.CircleRP2Stick.eulerProduct
+-- circle-cross-real-projective-plane-stick
+noncomputable example : TopologicalSpace TopologyByExample.CircleRP2Stick := inferInstance
+-- circle-cross-real-projective-plane-stick: abelian-fundamental-group = true
+example : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.CircleRP2Stick :=
+    TopologyByExample.CircleRP2Stick.abelian
+-- circle-cross-real-projective-plane-stick: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.CircleRP2Stick) :=
+    TopologyByExample.CircleRP2Stick.notAspherical
+-- circle-cross-real-projective-plane-stick: compact = true
+example : CompactSpace TopologyByExample.CircleRP2Stick :=
+    TopologyByExample.CircleRP2Stick.compact
+-- circle-cross-real-projective-plane-stick: connected = true
+example : PreconnectedSpace TopologyByExample.CircleRP2Stick :=
+    TopologyByExample.CircleRP2Stick.connected
+-- circle-cross-real-projective-plane-stick: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.CircleRP2Stick :=
+    TopologyByExample.CircleRP2Stick.cw
+-- circle-cross-real-projective-plane-stick: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.CircleRP2Stick) :=
+    TopologyByExample.CircleRP2Stick.dimension
+-- circle-cross-real-projective-plane-stick: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.CircleRP2Stick :=
+    TopologyByExample.CircleRP2Stick.euler
+-- circle-cross-real-projective-plane-stick: finite-fundamental-group = false
+example : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.CircleRP2Stick) :=
+    TopologyByExample.CircleRP2Stick.infiniteGroup
+-- circle-cross-real-projective-plane-stick: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.CircleRP2Stick :=
+    TopologyByExample.CircleRP2Stick.finitelyManyOrbits
+-- circle-cross-real-projective-plane-stick: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.CircleRP2Stick) :=
+    TopologyByExample.CircleRP2Stick.noFpp
+-- circle-cross-real-projective-plane-stick: h-space = false
+example : ¬(TopologyByExample.AdmitsHSpaceStructure TopologyByExample.CircleRP2Stick) :=
+    TopologyByExample.CircleRP2Stick.noHSpace
+-- circle-cross-real-projective-plane-stick: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.CircleRP2Stick :=
+    TopologyByExample.CircleRP2Stick.hfpp
+-- circle-cross-real-projective-plane-stick: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CircleRP2Stick) :=
+    TopologyByExample.CircleRP2Stick.nonhomogeneous
+-- circle-cross-real-projective-plane-stick: torsion-free-fundamental-group = false
+example : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.CircleRP2Stick) :=
+    TopologyByExample.CircleRP2Stick.groupTorsion
+-- Condition nonempty of circle-cross-real-projective-plane-stick
+example : Nonempty TopologyByExample.CircleRP2Stick :=
+    inferInstance
 -- complete-erdos-dispersion-space
 noncomputable example : TopologicalSpace TopologyByExample.CompleteErdosInfinity := inferInstance
 -- complete-erdos-dispersion-space: cardinality-c = true
@@ -631,6 +711,44 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of ivanov-conn-square
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.IvanovConnSquare.Space required_pos_diamond) :=
     TopologyByExample.IvanovConnSquare.nontrivial
+-- klein-bottle
+noncomputable example : TopologicalSpace TopologyByExample.KleinBottle := inferInstance
+-- klein-bottle: aspherical = true
+example : TopologyByExample.AsphericalSpace TopologyByExample.KleinBottle :=
+    TopologyByExample.KleinBottle.aspherical
+-- klein-bottle: compact = true
+example : CompactSpace TopologyByExample.KleinBottle :=
+    TopologyByExample.KleinBottle.compact
+-- klein-bottle: connected = true
+example : PreconnectedSpace TopologyByExample.KleinBottle :=
+    TopologyByExample.KleinBottle.connected
+-- klein-bottle: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.KleinBottle :=
+    TopologyByExample.KleinBottle.cwComplexSpace
+-- klein-bottle: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.KleinBottle :=
+    TopologyByExample.KleinBottle.euler
+-- klein-bottle: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.KleinBottle) :=
+    TopologyByExample.KleinBottle.not_hfpp
+-- klein-bottle: homogeneous = true
+example : TopologyByExample.HomogeneousSpace TopologyByExample.KleinBottle :=
+    TopologyByExample.KleinBottle.homogeneous
+-- klein-bottle: torsion-free-homology = false
+example : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.KleinBottle) :=
+    TopologyByExample.KleinBottle.not_torsionFreeHomology
+-- klein-bottle: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.KleinBottle) :=
+    TopologyByExample.KleinBottle.not_trivialFirstHomology
+-- Result klein-bottle/fundamental-group: The group of the planar covering
+noncomputable example := @TopologyByExample.KleinBottle.fundamental_group
+assert_standard_axioms TopologyByExample.KleinBottle.fundamental_group
+-- Condition nonempty of klein-bottle
+example : Nonempty TopologyByExample.KleinBottle :=
+    TopologyByExample.KleinBottle.nonempty
+-- Condition nontrivial of klein-bottle
+example : Nontrivial TopologyByExample.KleinBottle :=
+    TopologyByExample.KleinBottle.nontrivial
 -- measure-fedorchuk-cone
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.MeasureFedorchukCone.Space required_pos_diamond) := inferInstance
 -- measure-fedorchuk-cone: cardinality-at-most-c = false

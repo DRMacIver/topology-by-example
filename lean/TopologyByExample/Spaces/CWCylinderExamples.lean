@@ -92,4 +92,3 @@ theorem realProjectiveThreeSpaceCircle :
   exact cylinder_not_homogeneous
 
 end TopologyByExample.Cylinders
-

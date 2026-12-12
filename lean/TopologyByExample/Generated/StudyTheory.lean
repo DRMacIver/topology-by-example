@@ -19,8 +19,12 @@ import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
 import TopologyByExample.Spaces.CWCompactLandmarks
+import TopologyByExample.Spaces.CWGraphManifoldSticks
 import TopologyByExample.Spaces.CWGraphProducts
+import TopologyByExample.Spaces.CWKleinProducts
 import TopologyByExample.Spaces.CWManifoldLandmarks
+import TopologyByExample.Spaces.CWSphereManifolds
+import TopologyByExample.Spaces.CWSuspendedWild
 import TopologyByExample.Spaces.CWThetaProductsCircle
 import TopologyByExample.Spaces.CWThetaProductsStick
 import TopologyByExample.Spaces.CWThetaProductsSurface
