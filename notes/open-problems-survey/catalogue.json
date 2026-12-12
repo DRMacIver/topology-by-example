@@ -23310,8 +23310,8 @@
       ],
       "source_id": "cao-2016-wijsman-open-problems",
       "locator": "Problem 2.2",
-      "axioms_or_forcing_note": "ZFC problem; proved for normed linear spaces by Holá–Novotný (2013).",
-      "status_notes": "Flagship open problem in hyperspace theory (Cao 2016).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The Wijsman hyperspace of a metric space is normal if and only if it is metrizable.",
       "rank": 725,
       "id": "TBE-OP-0725"
     },
@@ -25667,8 +25667,8 @@
       ],
       "source_id": "qagt-v35n1-p49-cao",
       "locator": "Problems 2.1 & 2.2, p. 51",
-      "axioms_or_forcing_note": "ZFC. Holds for normed spaces (Hola-Novotny), locally separable spaces of regular weight (Hernandez-Gutierrez-Szeptycki), and hereditary normality (Cao-Junnila).",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Normality of the Wijsman hyperspace forces the underlying metric space to be separable.",
       "rank": 809,
       "id": "TBE-OP-0809"
     },
@@ -54318,8 +54318,8 @@
       ],
       "source_id": "qagt-v35n1-p49-cao",
       "locator": "Question 2.5, p. 52",
-      "axioms_or_forcing_note": "ZFC. Solved for regular uncountable cardinalities (Hernandez-Gutierrez-Szeptycki); singular weight remains open.",
-      "status_notes": "Open as of 2026. Also listed in cao-2016-wijsman-open-problems (Question 2.5).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The Wijsman hyperspace of a nonseparable uniformly discrete metric space is nonnormal. The same holds without uniform discreteness.",
       "rank": 1834,
       "id": "TBE-OP-1834"
     },
