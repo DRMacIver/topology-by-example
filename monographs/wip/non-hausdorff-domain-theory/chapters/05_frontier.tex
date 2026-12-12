@@ -88,18 +88,31 @@ slice of the $\WF \land \neg\Sob$ stratum.
 
 \subsection{Core-Compact Non-Locally-Compact Variations (\texorpdfstring{$\Core \land \neg\LCmp$}{Core and not LCmp})}
 
-Our Hofmann--Lawson space (\cref{sec:sp-hofmann-lawson}) settles the pairwise
-frontier for $\Core \land \neg\LCmp$ and, via $\OpExt{-}$, $\ClExt{-}$, and
-disjoint sums, generates a whole family of core-compact non-locally-compact
-profiles. However, the Hofmann--Lawson space is uncountable, coherent,
-second-countable, and fails $\Dsp$ and $\TD$. Constructing additional
-core-compact non-locally-compact spaces---for example, a \emph{countable}
-core-compact non-locally-compact space (if one exists; note that every
-countable $C$-space is locally compact, while $\Core \land \neg\LCmp$ must
-also fail $\WF$!), a non-coherent variant, a $d$-space variant, or a
-non-first-countable variant (for instance replacing $[0, 1]$ by $\omega_1 + 1$
-in the Hofmann--Lawson construction)---will substantially expand coverage of
-the $\Core \land \neg\LCmp$ stratum.
+The countable case admits a $T_1$ example. Its points are triples $(q,i,j)$
+with rational height $q$ and natural numbers $i,j$. A basic open set consists
+of the points below a real cutoff, with finitely many points and finitely
+many closed branches removed. Each branch consists of two sequences whose
+heights approach the same real number, one from below and one from above
+or at that number. Distinct branches have finite intersection.
+
+The upper sequence ensures that lowering the cutoff gives a way-below
+neighbourhood. A cover member containing a point above the lower cutoff
+leaves only finitely many exceptional branches and points below it. For
+an exceptional branch whose limiting height is below the original cutoff,
+an upper point survives the original deletions unless the entire branch
+was deleted. A basic neighbourhood of that point covers all but finitely
+many points of the branch. The remaining branches have only finitely
+many points below the lower cutoff.
+
+The lower sequence obstructs compactness. The construction assigns to
+each bounded-above set containing a basic open set a branch meeting it
+precisely in that sequence. This intersection is closed in the set, yet
+no finite family of lower rays with cutoffs strictly below the limiting
+height covers the sequence. Every compact set is bounded above by the
+open cover of all lower rays. Thus every compact set has empty interior.
+
+The proof is recorded as the solution to TBE-OP-4885. Further questions
+concern the local character and coherence of countable examples.
 
 \subsection{Non-Continuous Scott Spaces and Non-\texorpdfstring{$d$}{d}-Space \texorpdfstring{$C$}{C}-Spaces}
 
