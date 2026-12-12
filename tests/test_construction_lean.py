@@ -247,3 +247,33 @@ def test_unused_induced_rules_are_not_reconstructed(toy, monkeypatch):
     assert 'construction_induced' not in source
     empty, _ = render_witnesses(toy, [])
     assert 'construction_induced' not in empty
+
+
+def test_discovered_rules_and_named_facts_are_scoped_to_one_replay(toy):
+    from topology_by_example.reconstruction import Rule
+
+    del toy.spaces['s001'].values['beta']
+    edge = Rule('toy', (('alpha', True),), ('beta', False), 'Toy.other h0', ('Toy.Other',))
+    request = [witness(assignment=(('beta', False),))]
+    source, _ = render_witnesses(toy, request, checked_rules=[edge],
+                                 cell_modules={('s001', 'alpha'): 'Toy.Solved',
+                                               ('s011', 'alpha'): 'Toy.Unused'})
+    assert 'import Toy.Solved' in source
+    assert 'import Toy.Other' in source
+    assert 'Toy.Unused' not in source
+    assert 'DiscoveryRule0 _ inferInstance' in source
+    assert 'discovery.0' not in toy.theorems
+    with pytest.raises(ValueError):
+        render_witnesses(toy, request)
+
+
+def test_order_topology_uses_the_quantified_order_on_concrete_carriers(toy):
+    pid = 'complete-linearly-orderable'
+    original = '∃ o : CompleteLinearOrder X, letI := o; OrderTopology X'
+    toy.properties[pid] = replace(toy.properties['alpha'], id=pid, lean=original)
+    values = toy.spaces['s001'].values
+    values[pid] = replace(values['alpha'], property=pid)
+    source, _ = render_witnesses(toy, [witness(assignment=((pid, True),))])
+    assert '@OrderTopology Toy.s001 inferInstance o.toLinearOrder.toPartialOrder.toPreorder' in source
+    assert 'first | exact Toy.s001_alpha | exact ⟨inferInstance, inferInstance⟩' in source
+    assert toy.properties[pid].lean == original

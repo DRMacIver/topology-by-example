@@ -1,0 +1,15 @@
+id: weak-separation
+series: Topology by Example
+status: wip
+title: Weak Separation and Compact Subsets
+subtitle: What sequences and compact sets can tell us about separation
+version: "0.2.0"
+date: "2026-12-12"
+slice: weak-separation
+summary: >-
+  A compact space may have unique sequential limits even when some compact
+  subsets fail to be closed. A second example loses closedness only on
+  taking its square. Among 249 possible profiles of fifteen properties,
+  218 have examples in ZFC and diamond supplies the remaining 31.
+  Ten of these are excluded under the Proper Forcing Axiom together with
+  equality of the tower number and the continuum.

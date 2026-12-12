@@ -53,6 +53,11 @@ def test_written_bytes_match_hashes(tmp_path):
     module.write_bundle({"Example.lean": source}, manifest, tmp_path)
     written = (tmp_path / "Example.lean").read_bytes()
     assert written == source.encode("utf-8")
+    import os
+    path = tmp_path / "Example.lean"
+    os.utime(path, (1, 1))
+    module.write_bundle({"Example.lean": source}, manifest, tmp_path)
+    assert path.stat().st_mtime == 1
     assert hashlib.sha256(written).hexdigest() == digest
     assert json.loads((tmp_path / "manifest.json").read_bytes()) == manifest
 

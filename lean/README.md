@@ -2019,6 +2019,12 @@ metacompact separation ladder.
 requiring the removed set to be closed or nonempty, and proves its basic
 implications and homeomorphism invariance. `Theorems/PolishBiconnectedDispersion`
 proves that every Polish biconnected space has this property.
+`Theorems/InfiniteRemoval` thins any prescribed infinite set to a countably
+infinite deletion preserving preconnectedness under finite-deletion stability,
+second countability and complete normality. For a nontrivial Polish biconnected
+space without a dispersion point the remainder retains all these properties.
+`Theorems/PolishGraph` proves a coordinatewise criterion for Polish graphs
+and a transfer theorem for total disconnectedness on Gδ sets.
 
 `Spaces/OscillatoryGraph` constructs the connected Polish punctiform graph of
 an explicit sum of rational-pole sine functions. `Spaces/ClopenTransversalSeed`

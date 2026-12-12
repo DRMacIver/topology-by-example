@@ -29,6 +29,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.CHBouquetProfiles
 public import TopologyByExample.Spaces.CofiniteChains
+public import TopologyByExample.Spaces.CoherentFan
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactCantorBiconnected
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
@@ -220,6 +221,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
@@ -547,6 +549,26 @@ example : Nonempty TopologyByExample.CofiniteRealChain :=
 -- Condition nontrivial of cofinite-real-chain
 example : Nontrivial TopologyByExample.CofiniteRealChain :=
     inferInstance
+-- coherent-fan
+noncomputable example : TopologicalSpace TopologyByExample.CoherentFan := inferInstance
+-- coherent-fan: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.CoherentFan :=
+    TopologyByExample.CoherentFan.instCoherentSpace
+-- coherent-fan: compact = true
+example : CompactSpace TopologyByExample.CoherentFan :=
+    TopologyByExample.CoherentFan.instCompactSpace
+-- coherent-fan: first-countable = true
+example : FirstCountableTopology TopologyByExample.CoherentFan :=
+    TopologyByExample.CoherentFan.instFirstCountableTopology
+-- coherent-fan: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.CoherentFan) :=
+    TopologyByExample.CoherentFan.not_locallyCompactSpace
+-- coherent-fan: t1 = true
+example : T1Space TopologyByExample.CoherentFan :=
+    TopologyByExample.CoherentFan.instT1Space
+-- coherent-fan: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.CoherentFan) :=
+    TopologyByExample.CoherentFan.not_uniqueSequentialLimitsSpace
 -- complete-q-branching-tree
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.CompleteQBranchingTree := inferInstance
 -- complete-q-branching-tree: completely-metrizable = true

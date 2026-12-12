@@ -311,3 +311,11 @@ def test_space_cli_shows_independent_and_open_cells(capsys):
     lines = {ln.split()[0]: ln.split()[1:] for ln in capsys.readouterr().out.splitlines() if ln.startswith("  ")}
     assert lines["first-countable"][0] == "independent"
     assert lines["completely-normal"] == ["unknown", "(problem", "franklin-rajagopalan-complete-normality)"]
+
+
+def test_polish_existential_witness_replays_alongside_named_example(content):
+    from topology_by_example.sparse_studies import check_solution
+
+    study = content.slices['polish-spaces']
+    pattern = '0010000000001000110100100111111'
+    check_solution(content, 'TBE-OP-5490', study.properties, pattern, study.ambient)

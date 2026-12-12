@@ -1,0 +1,72 @@
+\documentclass[10pt,oneside,openany]{memoir}
+\input{generated/meta}
+\input{../../preamble}
+\begin{document}
+\frontmatter
+\begin{titlingpage}
+\thispagestyle{empty}
+\vspace*{2cm}
+\begin{center}
+{\sffamily\large\color{amber} Topology by Example \quad / \quad Work in Progress}
+
+\vspace{1.6cm}
+{\Huge\bfseries Weak Separation\\[.2cm] and Compact Subsets\par}
+\vspace{.8cm}
+{\Large\itshape \MonographSubtitle\par}
+\vspace{2.2cm}
+\begin{tikzpicture}[every node/.style={font=\large\sffamily,text=linknavy}]
+\foreach \x/\name in {0/Hausdorff,3.4/KC square,6.4/KC,8.7/US,11/{$T_1$}}{
+  \node at (\x,0) {\name};
+}
+\foreach \a/\b in {1.3/2.1,4.7/5.9,6.95/8.15,9.3/10.55}
+  \draw[-{Stealth},thick,accentteal] (\a,0)--(\b,0);
+\end{tikzpicture}
+
+\vspace{2cm}
+{\large Fifteen properties of arbitrary topological spaces\par}
+\vspace{.3cm}
+{\sffamily \Realised\ profiles in ZFC \quad / \quad \Candidates\ under $\diamondsuit$\par}
+\vfill
+{\small Version \MonographVersion\quad\textbullet\quad\MonographDate\par}
+\end{center}
+\end{titlingpage}
+\settocdepth{section}
+\tableofcontents*
+\vfill
+\noindent\small This unnumbered draft was written by Codex (OpenAI's AI model)
+under the direction of David R.\ MacIver, who reviews it and is responsible
+for it. The classification and its witnesses are backed by Lean~4 proofs.
+The atlas distinguishes unconditional constructions from those requiring
+an additional axiom. No claim of novelty is intended.
+
+\medskip
+\noindent Copyright \copyright\ \MonographYear\ David R.\ MacIver.
+Prose licensed under CC BY 4.0. Code licensed under Apache 2.0.
+Material derived from $\pi$-Base is credited under CC BY 4.0.
+\normalsize
+\mainmatter
+\input{chapters/tests}
+\input{chapters/examples}
+\input{chapters/constructions}
+\input{chapters/diamond}
+\input{chapters/classification}
+\appendix
+\chapter{Atlas of profiles}
+\label{atlas}
+Read the three groups of five digits in the order given in
+\cref{key}. Each name is the identifier of a space in the online catalogue.
+The expression \texttt{sum(A, B)} denotes the disjoint topological sum.
+Every omitted profile is impossible in ZFC. An unmarked construction
+works in ZFC. A $\diamondsuit$ denotes a construction under diamond.
+A star on the diamond records an exclusion under $\mathsf{PFA}$ and
+$\mathfrak t=\mathfrak c$ as well. See \cref{forcing} for the relative
+consistency assumptions.
+\begingroup
+\small
+\raggedright
+\input{generated/atlas}
+\endgroup
+\backmatter
+\bibliographystyle{plain}
+\bibliography{generated/references,extra_refs}
+\end{document}

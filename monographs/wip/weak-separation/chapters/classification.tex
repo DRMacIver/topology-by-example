@@ -1,0 +1,186 @@
+\chapter{Classifying the profiles}
+\section{Reading a profile}\label{key}
+Each space receives fifteen digits, with 1 for true and 0 for false.
+Read down each column before moving to the next.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Separation & Compactness & Convergence\\
+\midrule
+$T_1$ & Compact & Sequential\\
+US & Countably compact & Fr\'echet--Urysohn\\
+KC & Anticompact & First countable\\
+KC square & Locally compact & Sequentially discrete\\
+Hausdorff & Coherent & Countable tightness\\
+\bottomrule
+\end{tabular}
+\end{center}
+Compactness requires a finite subcover of every open cover.
+Countable compactness restricts this test to countable open covers.
+Local compactness means that each point has a base of compact
+neighbourhoods. The distinction between a base and a single compact
+neighbourhood matters outside the Hausdorff setting.
+
+\begin{summarybox}[Two profiles that differ in just one place]
+The doubled endpoint has profile
+$\mathtt{11000\ 11010\ 00000}$. The doubled free ultrafilter has profile
+$\mathtt{11000\ 11010\ 00010}$. Only sequential discreteness changes.
+In the ordinal example the finite ordinals converge to $\omega$.
+In the ultrafilter example every convergent sequence is eventually constant.
+\end{summarybox}
+
+\section{Combining examples}
+Every property in the table holds in $X\sqcup Y$ precisely when it holds
+in both summands. The compactness tests split over the two clopen pieces.
+In particular a compact set is a union of two compact parts. Saturation
+can be checked on each summand by restricting open sets, or extending
+them by the entire other summand. This gives coherence in both directions.
+For KC square apply \cref{thm:square} to the two compact parts.
+Local questions reduce to a single open summand. Closures restrict to
+closures there, and a convergent sequence eventually stays there, so
+sequential closedness too can be tested separately.
+
+Consequently one takes the smaller digit in each position. For instance,
+summing Van Douwen's space with the Euclidean plane gives
+\[
+\begin{array}{r@{\quad}ccc}
+  \text{Van Douwen} & \mathtt{11100}&\mathtt{11001}&\mathtt{11001}\\
+  \text{Plane}      & \mathtt{11111}&\mathtt{00011}&\mathtt{11101}\\
+  \hline
+  \text{Sum}        & \mathtt{11100}&\mathtt{00001}&\mathtt{11001}
+\end{array}
+\]
+The sum retains KC and the Fr\'echet--Urysohn property but loses even
+countable compactness. Failure of KC in the square persists.
+
+\section{What the bounds say}
+The classification starts with all $2^{15}=32{,}768$ assignments.
+Implications between properties exclude \Excluded\ of them. The table
+splits the remaining \Candidates\ by the first five digits.
+\begin{center}
+\small\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Digits & Separation level & Total & ZFC & Split & Further\\
+\midrule
+\input{generated/summary}
+& Total & \Candidates & \Realised & \SplitCount & \Remaining\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The ZFC column counts unconditional examples. The split column counts
+profiles realised under diamond and excluded under the joint assumptions
+of \cref{forcing}. The last column also has constructions under diamond.
+For these we have neither a ZFC construction nor a matching exclusion.
+
+To decide a partial specification, look for profiles extending it in
+\cref{atlas}. If there are none, it is impossible. A single unmarked
+example settles existence in ZFC. If there are extensions and all are
+starred, the same two sets of assumptions give opposite answers to the
+partial specification. Otherwise the marked extensions give a positive
+answer under diamond.
+
+\begin{summarybox}[All pairs are decided]
+Choose two distinct properties and prescribe a truth value for each.
+There are $4\binom{15}{2}=420$ such prescriptions. Projecting the
+candidate table and the constructions onto each pair yields identical
+sets. In total \PairYes\ prescriptions have examples and \PairNo\ are
+impossible.
+\end{summarybox}
+
+Each excluded pair requires one property and forbids another.
+The table gives the full list, including consequences of transitivity.
+Each entry in the right column is forced separately.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{.62\linewidth}@{}}
+\toprule
+Assumption & Consequences among the other properties\\
+\midrule
+\input{generated/implications}
+\end{tabular}
+\end{center}
+
+For instance, sequential discreteness forces US and $T_1$. It forces
+neither coherence nor KC, as the doubled ultrafilter demonstrates.
+The absence of local compactness from the left column says that it
+alone forces none of the other fourteen properties.
+
+\section{Where three properties make a difference}
+Only \TripleGaps\ of the signed triples that occur under diamond lack
+ZFC examples in the atlas. A plus sign requires a property and a minus
+sign forbids it.
+\input{generated/triples}
+
+All four share a necessary condition. Can a countably tight,
+sequentially discrete space contain an infinite compact set? A failure
+of KC requires a nonclosed compact set, necessarily infinite in a
+$T_1$ space. A failure of KC square requires a non-Hausdorff compact
+subspace. A failure of coherence likewise needs an infinite compact
+set. Given an infinite compact Hausdorff subspace, we could double a nonisolated
+point in it to obtain a witness for all four triples. In that case
+\cref{forcing} already shows the set-theoretic difficulty. Without
+Hausdorffness the puncture might remain compact, so this last argument
+does not decide all four questions at once.
+
+\section{Four profiles to try next}\label{four}
+There is a short way to describe the \Remaining\ further profiles. Start
+with all the ZFC examples, then adjoin the following four profiles in
+order, closing under finite nonempty sums after each addition.
+The second column counts the additional profiles at that step.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Profile & Gain\\
+\midrule
+\input{generated/frontier}
+\end{tabular}
+\end{center}
+This produces exactly the last column of the summary in addition to
+the ZFC examples. Each of the four is indispensable for this particular
+method. Among all the ZFC and further profiles, no two different from
+the indicated profile have it as their coordinatewise minimum. Grouping
+summands shows that a longer sum cannot help either.
+
+All four require countable tightness and sequential discreteness. The
+first three require local compactness and US without KC. The first
+is countably compact but noncompact. The next two are compact and
+differ only in coherence. The fourth asks for a compact KC space that
+is not Hausdorff. In the constructions of \cref{forcing}, the compact
+Hausdorff building block is precisely where diamond enters. The
+challenge in removing that assumption is that passing to a finer
+topology to lower tightness can destroy compactness. For instance,
+apply the countable tightness modification to $\beta\N$. The new
+topology is strictly finer. Were it compact, the identity to the old
+Hausdorff topology would be a homeomorphism.
+
+\begin{proposition}
+Every countably compact space of cardinality less than $\mathfrak t$
+is sequentially compact.
+\end{proposition}
+\begin{proof}
+Suppose a sequence has no convergent subsequence. Well order the
+points of the space. At each point choose an infinite set of indices
+almost contained in each earlier choice, with infinitely many indices
+removed from each of those choices. Require the new terms to miss
+some neighbourhood of the current point.
+
+Indeed the earlier sets have an infinite pseudointersection by the
+definition of $\mathfrak t$. At the first step take all the indices.
+Along this pseudointersection the sequence does not converge to the
+current point, so infinitely many terms miss some neighbourhood of it.
+Take the indices of these terms and discard every other one. This
+ensures strict decrease modulo finite sets.
+
+Finally take an infinite pseudointersection of the whole family.
+The resulting subsequence visits some neighbourhood of each point
+only finitely often. This contradicts countable compactness.
+\end{proof}
+
+Consequently every infinite compact subspace of any of the four
+examples sought above has at least $\mathfrak t$ points. Otherwise
+it would be both sequentially compact and sequentially discrete,
+hence finite. In particular, when $\mathfrak t=\mathfrak c$ even
+a non-Hausdorff compact subspace of this kind must have at least
+continuum many points.

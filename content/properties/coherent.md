@@ -1,7 +1,6 @@
 ---
 name: Coherent
 aliases: []
-role: secondary
 lean: TopologyByExample.CoherentSpace X
 lean_invariant: TopologyByExample.Homeomorph.coherentSpace_iff
 forms:

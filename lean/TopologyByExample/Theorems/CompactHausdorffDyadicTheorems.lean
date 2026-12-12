@@ -616,7 +616,7 @@ theorem not_scattered_cantorCube_omegaOne : ¬ ScatteredSpace (OmegaOne → Bool
   simp [y] at h
 
 /-- Countable tightness pulls back along a topological embedding. -/
-private theorem countablyTight_of_isEmbedding {Y : Type v} {X : Type u}
+theorem countablyTight_of_isEmbedding {Y : Type v} {X : Type u}
     [TopologicalSpace Y] [TopologicalSpace X] [hct : CountablyTightSpace X]
     {e : Y → X} (he : IsEmbedding e) : CountablyTightSpace Y := ⟨fun A y hy ↦ by
   have hy' : e y ∈ closure (e '' A) :=
@@ -638,7 +638,7 @@ private theorem countablyTight_of_isEmbedding {Y : Type v} {X : Type u}
     exact hmem⟩
 
 /-- Complete normality pulls back along a topological embedding. -/
-private theorem completelyNormal_of_isEmbedding {Y : Type v} {X : Type u}
+theorem completelyNormal_of_isEmbedding {Y : Type v} {X : Type u}
     [TopologicalSpace Y] [TopologicalSpace X] [hcn : CompletelyNormalSpace X]
     {e : Y → X} (he : IsEmbedding e) : CompletelyNormalSpace Y := ⟨fun s t hst hts ↦ by
   have h1 : Disjoint (closure (e '' s)) (e '' t) := by
@@ -664,7 +664,7 @@ private theorem completelyNormal_of_isEmbedding {Y : Type v} {X : Type u}
       he.continuous.continuousAt (mem_nhdsSet_iff_forall.1 hV (e a) (mem_image_of_mem e ha))⟩
 
 /-- Radiality pulls back along a topological embedding. -/
-private theorem radial_of_isEmbedding {Y : Type v} {X : Type u}
+theorem radial_of_isEmbedding {Y : Type v} {X : Type u}
     [TopologicalSpace Y] [TopologicalSpace X] [hr : RadialSpace X]
     {e : Y → X} (he : IsEmbedding e) : RadialSpace Y :=
   RadialSpace.of_net.{v, u} fun A y hy ↦ by
@@ -681,7 +681,7 @@ private theorem radial_of_isEmbedding {Y : Type v} {X : Type u}
     exact ⟨S, hSne, hSlin, hSwf, g, hgA, hgtend⟩
 
 /-- Scatteredness pulls back along a topological embedding. -/
-private theorem scattered_of_isEmbedding {Y : Type v} {X : Type u}
+theorem scattered_of_isEmbedding {Y : Type v} {X : Type u}
     [TopologicalSpace Y] [TopologicalSpace X] [hs : ScatteredSpace X]
     {e : Y → X} (he : IsEmbedding e) : ScatteredSpace Y :=
   scatteredSpace_iff_exists_isolated.2 fun A hAne ↦ by
