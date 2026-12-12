@@ -7,6 +7,9 @@ Polish existence](two-core-equivalence.md), the
 The [infinite removal theorem](two-core-infinite-removal.md) strengthens
 the [cofinite trace obstruction](two-core-cofinite.md). Every infinite set
 has an infinite subset whose deletion leaves a Polish candidate.
+The [weighted version](two-core-weighted-removal.md) handles $F_\sigma$
+P-ideals, including the case of a different surviving subcandidate
+for each small deletion.
 See also the [working synthesis](two-core-synthesis.md),
 including the colouring audit, the [shift construction](two-core-shift.md),
 its [extension to Polish carriers](two-core-carrier-shift.md) and
