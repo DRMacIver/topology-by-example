@@ -35,59 +35,6 @@ open FiniteT0 UpperBound PerfectWedge CWComplexes
     v.torsionFreeFundamentalGroup, v.acyclic, v.rationallyAcyclic, v.torsionFreeHomology,
     v.trivialFirstHomology, eu]
 
-/-- The first maximal point in the given enumeration. -/
-@[expose] def firstMax (p : Model) [Nonempty p.carrier] : {x : p.carrier // IsMax x} :=
-  letI := p.maxDec
-  let xs := p.points.filter fun x ↦ decide (IsMax x)
-  let ys := xs.attachWith IsMax (fun _ h ↦ of_decide_eq_true (List.mem_filter.mp h).2)
-  ys.head (by
-    obtain ⟨x⟩ := ‹Nonempty p.carrier›
-    obtain ⟨y, _, hy⟩ := Finite.exists_le_maximal (p := fun _ ↦ True) (a := x) trivial
-    have hm : IsMax y := fun _ h ↦ hy.2 trivial h
-    exact List.ne_nil_of_mem (show (⟨y, hm⟩ : {x // IsMax x}) ∈ ys from
-      (List.mem_attachWith _ _).mpr (List.mem_filter.mpr ⟨p.complete _, decide_eq_true hm⟩)))
-
-/-- Enumerate both axes, skipping the common point on the second axis. -/
-@[expose] def joined (a b : Model) (x : a.carrier) (y : b.carrier) : Model :=
-  letI : DecidableEq b.carrier := fun u v ↦
-    decidable_of_iff (b.label u = b.label v) b.label.injective.eq_iff
-  let l : a.carrier → axes x y := fun z ↦ ⟨(z, y), Or.inl rfl⟩
-  let r : b.carrier → axes x y := fun z ↦ ⟨(x, z), Or.inr rfl⟩
-  let part : axes x y ↪ a.carrier ⊕ b.carrier :=
-    ⟨fun z ↦ if z.val.2 = y then Sum.inl z.val.1 else Sum.inr z.val.2, by
-      apply Function.LeftInverse.injective (g := Sum.elim l r)
-      rintro ⟨⟨u, v⟩, h⟩
-      change v = y ∨ u = x at h
-      by_cases hv : v = y
-      · subst v
-        simp [l]
-      · obtain rfl := h.resolve_left hv
-        simp [hv, r]⟩
-  { carrier := axes x y
-    width := a.width + b.width
-    label := part.trans ((a.label.sumMap b.label).trans finSumFinEquiv.toEmbedding)
-    points := a.points.map l ++ (b.points.filter fun z ↦ decide (z ≠ y)).map r
-    nodup := by
-      have hl : Function.Injective l := fun _ _ h ↦ congrArg (fun z ↦ z.val.1) h
-      have hr : Function.Injective r := fun _ _ h ↦ congrArg (fun z ↦ z.val.2) h
-      refine List.nodup_append.mpr ⟨a.nodup.map hl, (b.nodup.filter _).map hr, ?_⟩
-      intro z hz w hz' hzw
-      subst w
-      obtain ⟨u, _, rfl⟩ := List.mem_map.mp hz
-      obtain ⟨v, hv, eq⟩ := List.mem_map.mp hz'
-      exact (of_decide_eq_true (List.mem_filter.mp hv).2) (congrArg (fun z ↦ z.val.2) eq)
-    complete := by
-      rintro ⟨⟨u, v⟩, h⟩
-      change v = y ∨ u = x at h
-      by_cases hv : v = y
-      · subst v
-        exact List.mem_append_left _ (List.mem_map_of_mem (f := l) (a.complete u))
-      · obtain rfl := h.resolve_left hv
-        exact List.mem_append_right _ (List.mem_map_of_mem (f := r)
-          (List.mem_filter.mpr ⟨b.complete v, decide_eq_true hv⟩))
-    compareLE := fun z w ↦
-      decidable_of_iff (z.val.1 ≤ w.val.1 ∧ z.val.2 ≤ w.val.2) Iff.rfl }
-
 /-- Mark all points with distinct labels and make the result semiregular. -/
 @[expose] def breakSymmetry (p : Model) : Model := Rigidify.semi p (Equiv.refl _)
 

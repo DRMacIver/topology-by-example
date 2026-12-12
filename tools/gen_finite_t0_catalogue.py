@@ -30,8 +30,10 @@ def recipes(p: compact.Plan) -> dict[int, str]:
             entries[w] = term + "Model"
         elif module == "FastHigmanRows":
             entries[w] = "HigmanAspherical.doubleTwinsModel"
-        elif module == "FastFreeCross":
-            entries[w] = term[1:-1].replace(".witness ", ".witnessModel ")
+        elif module in {"FastFreeCross", "FastPerfectRows", "FastKleinRows", "FastTorsionRows"}:
+            assert term.startswith("(") and term.endswith(")")
+            name, args = term[1:-1].split(" ", 1)
+            entries[w] = f"{name}Model {args}"
         elif module == "FastAttachmentRows":
             if term == "attachedWedge":
                 right = compact.row(p.direct[compact.ATTACHMENT_SUMMAND])
@@ -67,7 +69,48 @@ def recipes(p: compact.Plan) -> dict[int, str]:
                     args = f"{str(circle).lower()} {str(bool(w & 128)).lower()}"
                     entries[w] = f"SphereProduct.certified {args} row{x} {compact.CHECK}"
         if len(entries) == before:
+            assert entries.keys() == compact.doubles.allowed()
             return entries
+
+
+COVERAGE = """/-- The exact coordinate vector of the model at each position. -/
+def profileAt (i : Fin models.length) : Slices.Row 32 := wordRow32 (models.get i).1
+
+/-- Instantiate just one witness, retaining its exact type. -/
+def witnessAt (i : Fin models.length) : Certified (models.get i).1 := (models.get i).2 ()
+
+theorem agrees (i : Fin models.length) (j : Fin 32) :
+    (coordinate j).holds (witnessAt i).model.carrier ↔ profileAt i j = true :=
+  (witnessAt i).correct j
+
+private theorem profiles_injective (l : List (Σ w, Unit → Certified w))
+    (hd : (l.map Sigma.fst).Nodup)
+    (hb : (l.map Sigma.fst).all (fun w ↦ Nat.blt w (2 ^ 32)) = true) :
+    Function.Injective (fun i : Fin l.length ↦ wordRow32 (l.get i).1) := by
+  apply Slices.Sparse.bitRows_injective (fun i : Fin l.length ↦ (l.get i).1)
+  · intro i
+    exact Nat.blt_eq.mp (List.all_eq_true.mp hb _ (List.mem_map_of_mem (List.get_mem l i)))
+  · intro i j eq
+    have h := List.nodup_iff_injective_get.mp hd
+    have e := h (a₁ := ⟨i.val, by simp⟩) (a₂ := ⟨j.val, by simp⟩) (by
+      simpa only [List.get_eq_getElem, List.getElem_map] using eq)
+    exact Fin.ext (congrArg (@Fin.val (l.map Sigma.fst).length) e)
+
+theorem unique_profile : Function.Injective profileAt :=
+  profiles_injective models distinct (by decide +kernel)
+
+/-- Every realised profile occurs, and the model at its position has that profile. -/
+theorem exhaustive : Set.range profileAt = realisedRows := by
+  refine Set.eq_of_subset_of_ncard_le ?_ ?_ (Set.toFinite _)
+  · rintro _ ⟨i, rfl⟩
+    exact (witnessAt i).mem
+  · rw [Set.ncard_range_of_injective unique_profile, Nat.card_fin, count]
+    exact FullUpperBound.ncard_realisedRows_le
+
+assert_standard_axioms agrees
+assert_standard_axioms unique_profile
+assert_standard_axioms exhaustive
+"""
 
 
 def generate(p: compact.Plan) -> str:
@@ -121,7 +164,7 @@ set_option Elab.async true
                   "theorem sound (e : Σ w, Unit → Certified w) : wordRow32 e.1 ∈ realisedRows :=",
                   "  (e.2 ()).mem", "",
                   "assert_standard_axioms count", "assert_standard_axioms distinct",
-                  "assert_standard_axioms models", "",
+                  "assert_standard_axioms models", "", COVERAGE,
                   "end TopologyByExample.FinitePoset.Catalogue", ""])
     return "\n".join(lines)
 

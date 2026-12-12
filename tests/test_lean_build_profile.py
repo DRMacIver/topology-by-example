@@ -30,7 +30,7 @@ def test_full_table_reuses_clauses_without_importing_every_projected_witness():
 
 def test_table_build_is_cold_only_for_the_table(tmp_path):
     lean = tmp_path / "lean"
-    table = "TopologyByExample.Wip.FiniteT0Compact"
+    table = "TopologyByExample.Wip.FiniteT0Catalogue"
     helper = "TopologyByExample.Wip.Helper"
     slice_module = "TopologyByExample.Slices.FiniteT0.Code"
     base = "TopologyByExample.Base"
@@ -54,6 +54,7 @@ def test_table_build_is_cold_only_for_the_table(tmp_path):
         (lean / file).touch()
     cold, warm = profile.table_inputs(lean)
     assert cold == {table, helper, slice_module} and warm == {base}
+    assert profile.table_changed(lean, ["tools/gen_finite_t0_catalogue.py"])
     assert profile.table_changed(lean, ["lean/TopologyByExample/Wip/Helper.lean"])
     assert not profile.table_changed(lean, ["lean/TopologyByExample/Wip/Unrelated.lean"])
     target = tmp_path / "scratch"
@@ -61,7 +62,7 @@ def test_table_build_is_cold_only_for_the_table(tmp_path):
     profile.stage_table(lean, target, cold, warm)
     assert (target / ".lake/packages").samefile(lean / ".lake/packages")
     assert {p.stem for p in (target / "TopologyByExample").rglob("*.lean")} == {
-        "FiniteT0Compact", "Helper", "Code", "Base"}
+        "FiniteT0Catalogue", "Helper", "Code", "Base"}
     assert sorted(p.name for p in (target / ".lake/build").rglob("*") if p.is_file()) == [
         "Base.c", "Base.olean"]
     assert len(list((lean / ".lake/build").rglob("*.olean"))) == len(sources)

@@ -25,33 +25,49 @@ namespace TopologyByExample.FinitePoset.PerfectWedge
 
 open Pi1Cert.Examples FiniteT0 SphereProduct
 
-private theorem klein : Piece kleinQuotientCode.Space false 0 false := by
+theorem klein : Piece kleinQuotientCode.Space false 0 false := by
   refine ⟨kleinQuotient_pathConnectedSpace, FastKlein.kleinQuotientData.agrees, ?_, ?_⟩
   · rw [Code.eulerNumber_space]
     decide +kernel
   · rw [← Code.checkDimAtMostOne_eq_true_iff]
     decide +kernel
 
-private theorem freeKlein : Free false 0 false := by
+/-- Flip the low bit in the sixteen-point model. -/
+@[expose] def freeKlein : Free false 0 false := by
   let flip (x : kleinQuotientCode.Space) : kleinQuotientCode.Space :=
     ⟨x.val ^^^ 1, (show ∀ i : kleinQuotientCode.Space,
       i.val ^^^ 1 < kleinQuotientCode.n by decide +kernel) x⟩
   have twice : ∀ x, flip (flip x) = x := by decide +kernel
-  refine ⟨kleinQuotientCode.Space, inferInstance, inferInstance, inferInstance, inferInstance,
+  let p := Model.ofCode kleinQuotientCode
+  have : Nonempty p.carrier := klein.connected.nonempty
+  refine ⟨p, FixedWedge.firstMax p,
     ⟨flip, flip, twice, twice⟩, klein, ?_, ?_, twice⟩
   · change ∀ x y, flip x ≤ flip y ↔ x ≤ y
     decide +kernel
   · change ∀ x, flip x ≠ x
     decide +kernel
 
-theorem kleinRow (ab : Bool) :
-    wordRow32 (if ab then 75506816 else 75506688) ∈ realisedRows := by
+/-- The exchanged copies use the same order as the original. -/
+@[expose] def kleinSide : Side false 0 false :=
+  ⟨freeKlein.model, freeKlein.anchor, klein.connected, klein.homotopy.aspherical.mpr rfl,
+    klein.homotopy.trivialFirstHomology, klein.homotopy.torsionFreeHomology, klein.number⟩
+
+/-- Mark the paired Klein bottle order. -/
+@[expose] def kleinRowModel (ab : Bool) :
+    Certified (if ab then 75506816 else 75506688) := by
+  let a := freeKlein.attachPair kleinSide
+  refine ⟨a.connectedModel ab, ?_⟩
+  unfold Model.Realises
   have eq : profile (values false false) false ab true =
       wordRow32 (if ab then 75506816 else 75506688) := by
     funext i
     cases ab <;> fin_cases i <;> rfl
   rw [← eq]
-  exact (freeKlein.attachPair klein).connected_mem ab
+  exact a.connected_agrees ab
+
+theorem kleinRow (ab : Bool) :
+    wordRow32 (if ab then 75506816 else 75506688) ∈ realisedRows :=
+  (kleinRowModel ab).mem
 
 assert_standard_axioms kleinRow
 

@@ -41,11 +41,12 @@ CHECK = "(by decide +kernel)"
 # union consists of two cylinders intersecting in a torus. Orbit marking
 # at most doubles its size at each bit and at four additional decorations.
 FREE_UNION = 2 * (161**2 + 4) * 4 - 4**2
-PAIRED = 3 * FREE_UNION - 2
-# At most three Higman attachments, then at most two pairs of
-# homology spheres to bring the Euler characteristic back to zero.
-TORSION_ZERO = 5 * (FREE_UNION - 1) + 2 * (4 * 16 + 3 * (161 + 4) - 1) + 1
-TORSION_NEGATIVE = TORSION_ZERO + 2 * (FREE_UNION - 1)
+HIGMAN_CROSS = 2 * 161 * 6 - 6**2
+PAIRED = FREE_UNION + 2 * (HIGMAN_CROSS - 1)
+# Attach a pair of rationally acyclic degree-two cylinders at exchanged points.
+DEGREE_SIZE = 8 * 161 + 16 + 32 + 161 + 4
+TORSION_ZERO = FREE_UNION + 2 * (DEGREE_SIZE - 1)
+TORSION_NEGATIVE = PAIRED + 2 * (DEGREE_SIZE - 1)
 
 
 def symmetry_cost(n: int, abelian: bool) -> int:
@@ -85,7 +86,6 @@ ATTACHMENT_SUMMAND = 1465398464
 # Each of the N + 3 rounds subdivides two edges, adding four points.
 TORUS_SIZE = 2 * 161 * 4 + 16
 FIXED_TORUS = TORUS_SIZE + 4 * (TORUS_SIZE + 3)
-DEGREE_SIZE = 8 * 161 + 16 + 32 + 161 + 4
 STRUCTURAL = {
     18359488: ("FastFixedAbelian", "FixedAbelian.nonzero", symmetry_cost(28, True)),
     2165843136: ("FastFixedAbelian", "FixedAbelian.zero", symmetry_cost(39, True)),
@@ -132,7 +132,7 @@ STRUCTURAL = {
     3833603072: ("FastFreeCross", "(HigmanAspherical.FreeSeam.witness false)", symmetry_cost(FREE_UNION, False)),
     3833603200: ("FastFreeCross", "(HigmanAspherical.FreeSeam.witness true)",
                  symmetry_cost(FREE_UNION, True)),
-    3833594880: ("FastHigmanRows", "HigmanAspherical.double_twins", 3 * 2 * (2 * 161 * 6 - 6**2)),
+    3833594880: ("FastHigmanRows", "HigmanAspherical.double_twins", 3 * 2 * HIGMAN_CROSS),
 }
 
 

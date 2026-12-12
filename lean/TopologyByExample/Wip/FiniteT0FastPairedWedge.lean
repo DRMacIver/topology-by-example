@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Wip.FiniteT0Concrete
 public import TopologyByExample.Wip.FiniteT0FastPerfectWedge
 public import TopologyByExample.Wip.FiniteT0FullAsphericalCertProduct
 public import TopologyByExample.Slices.FiniteT0.ConstructionsSemiregular
@@ -100,38 +101,135 @@ theorem axes_data [PathConnectedSpace X] [PathConnectedSpace Y] {x : X} {y : Y}
   · have hxu : x ≤ u := (le_of_eq (Eq.symm k)).trans hv.1
     exact (mz ((le_antisymm hu.2 ((hx (hxu.trans hu.2)).trans hxu)) ▸ hu.1)).elim
 
-private theorem attach (a : Piece X l m perfect) (b : Piece Y r n perfect) {x : X} {y : Y}
-    (hx : IsMax x) (hy : IsMax y) : Piece (axes x y) (l && r) (m + n - 1) perfect := by
+end TopologyByExample.FinitePoset.PerfectWedge
+
+namespace TopologyByExample.FinitePoset.FixedWedge
+
+open PerfectWedge
+
+/-- The first maximal point in the given enumeration. -/
+@[expose] def firstMax (p : Model) [Nonempty p.carrier] : {x : p.carrier // IsMax x} :=
+  letI := p.maxDec
+  let xs := p.points.filter fun x ↦ decide (IsMax x)
+  let ys := xs.attachWith IsMax (fun _ h ↦ of_decide_eq_true (List.mem_filter.mp h).2)
+  ys.head (by
+    obtain ⟨x⟩ := ‹Nonempty p.carrier›
+    obtain ⟨y, _, hy⟩ := Finite.exists_le_maximal (p := fun _ ↦ True) (a := x) trivial
+    have hm : IsMax y := fun _ h ↦ hy.2 trivial h
+    exact List.ne_nil_of_mem (show (⟨y, hm⟩ : {x // IsMax x}) ∈ ys from
+      (List.mem_attachWith _ _).mpr (List.mem_filter.mpr ⟨p.complete _, decide_eq_true hm⟩)))
+
+/-- Enumerate both axes, skipping the common point on the second axis. -/
+@[expose] def joined (a b : Model) (x : a.carrier) (y : b.carrier) : Model :=
+  letI : DecidableEq b.carrier := fun u v ↦
+    decidable_of_iff (b.label u = b.label v) b.label.injective.eq_iff
+  let l : a.carrier → axes x y := fun z ↦ ⟨(z, y), Or.inl rfl⟩
+  let r : b.carrier → axes x y := fun z ↦ ⟨(x, z), Or.inr rfl⟩
+  let part : axes x y ↪ a.carrier ⊕ b.carrier :=
+    ⟨fun z ↦ if z.val.2 = y then Sum.inl z.val.1 else Sum.inr z.val.2, by
+      apply Function.LeftInverse.injective (g := Sum.elim l r)
+      rintro ⟨⟨u, v⟩, h⟩
+      change v = y ∨ u = x at h
+      by_cases hv : v = y
+      · subst v
+        simp [l]
+      · obtain rfl := h.resolve_left hv
+        simp [hv, r]⟩
+  { carrier := axes x y
+    width := a.width + b.width
+    label := part.trans ((a.label.sumMap b.label).trans finSumFinEquiv.toEmbedding)
+    points := a.points.map l ++ (b.points.filter fun z ↦ decide (z ≠ y)).map r
+    nodup := by
+      have hl : Function.Injective l := fun _ _ h ↦ congrArg (fun z ↦ z.val.1) h
+      have hr : Function.Injective r := fun _ _ h ↦ congrArg (fun z ↦ z.val.2) h
+      refine List.nodup_append.mpr ⟨a.nodup.map hl, (b.nodup.filter _).map hr, ?_⟩
+      intro z hz w hz' hzw
+      subst w
+      obtain ⟨u, _, rfl⟩ := List.mem_map.mp hz
+      obtain ⟨v, hv, eq⟩ := List.mem_map.mp hz'
+      exact (of_decide_eq_true (List.mem_filter.mp hv).2) (congrArg (fun z ↦ z.val.2) eq)
+    complete := by
+      rintro ⟨⟨u, v⟩, h⟩
+      change v = y ∨ u = x at h
+      by_cases hv : v = y
+      · subst v
+        exact List.mem_append_left _ (List.mem_map_of_mem (f := l) (a.complete u))
+      · obtain rfl := h.resolve_left hv
+        exact List.mem_append_right _ (List.mem_map_of_mem (f := r)
+          (List.mem_filter.mpr ⟨b.complete v, decide_eq_true hv⟩))
+    compareLE := fun z w ↦
+      decidable_of_iff (z.val.1 ≤ w.val.1 ∧ z.val.2 ≤ w.val.2) Iff.rfl }
+
+end TopologyByExample.FinitePoset.FixedWedge
+
+namespace TopologyByExample.FinitePoset.PerfectWedge
+
+open FiniteT0
+
+/-- Data needed on the attached copies. They may be rationally acyclic. -/
+structure Side (r : Bool) (n : ℤ) (perfect : Bool) where
+  /-- The enumerated summand. -/
+  model : Model
+  /-- The point where each copy is attached. -/
+  anchor : {x : model.carrier // IsMax x}
+  /-- The summand is connected. -/
+  connected : PathConnectedSpace model.carrier
+  /-- The summand is aspherical. -/
+  aspherical : AsphericalSpace model.carrier
+  /-- First homology of the summand. -/
+  first : TrivialFirstHomologySpace model.carrier ↔ perfect = true
+  /-- Torsion in integral homology of the summand. -/
+  torsion : TorsionFreeHomologySpace model.carrier ↔ r = true
+  /-- Euler characteristic of the summand. -/
+  number : eulerNumber model.carrier = n
+
+/-- An enumerated space with the indicated invariants and a free involution. -/
+structure Free (tf : Bool) (χ : ℤ) (perfect : Bool := true) where
+  /-- The underlying order. -/
+  model : Model
+  /-- One of the two exchanged attachment points. -/
+  anchor : {x : model.carrier // IsMax x}
+  /-- The symmetry. -/
+  turn : Equiv.Perm model.carrier
+  /-- The properties of the underlying order. -/
+  piece : Piece model.carrier tf χ perfect
+  /-- The symmetry acts by order automorphisms. -/
+  order : PreservesOrder turn
+  /-- The symmetry acts freely. -/
+  moves : ∀ z, turn z ≠ z
+  /-- Applying the symmetry twice fixes every point. -/
+  twice : ∀ z, turn (turn z) = z
+
+variable {l r perfect : Bool} {m n : ℤ}
+
+theorem attach {X : Type} [PartialOrder X] [TopologicalSpace X] [Topology.IsUpperSet X]
+    [Finite X] (a : Piece X l m perfect) (b : Side r n perfect) {x : X}
+    (hx : IsMax x) : Piece (axes x b.anchor.val) (l && r) (m + n - 1) perfect := by
   have := a.connected
   have := b.connected
   have := t0Space_of_isUpperSet (α := X)
-  have := t0Space_of_isUpperSet (α := Y)
-  obtain ⟨ht, hd, A, B, p, h, ⟨f⟩, ⟨g⟩⟩ := axes_data hx hy a.wide
-  exact ⟨ht, agrees h f g a.homotopy b.homotopy, by rw [euler h f g, a.number, b.number], hd⟩
+  obtain ⟨ht, hd, A, B, p, h, ⟨f⟩, ⟨g⟩⟩ := axes_data hx b.anchor.property a.wide
+  refine ⟨ht, ?_, by rw [euler h f g, a.number, b.number], hd⟩
+  simpa using agreesRight h f g a.homotopy b.aspherical b.first b.torsion
 
-/-- Existence of a space with the indicated invariants and a free involution. -/
-@[expose] def Free (tf : Bool) (χ : ℤ) (perfect : Bool := true) : Prop :=
-  ∃ (Z : Type) (_ : PartialOrder Z) (_ : TopologicalSpace Z) (_ : Topology.IsUpperSet Z)
-    (_ : Finite Z) (e : Equiv.Perm Z), Piece Z tf χ perfect ∧ PreservesOrder e ∧
-    (∀ z, e z ≠ z) ∧ ∀ z, e (e z) = z
-
-theorem Free.attachPair (a : Free l m perfect) (b : Piece Y r n perfect) :
+/-- Attach two copies at exchanged maximal points and exchange the copies. -/
+@[expose] def Free.attachPair (a : Free l m perfect) (b : Side r n perfect) :
     Free (l && r) (m + 2 * (n - 1)) perfect := by
-  obtain ⟨Z, _, _, _, _, e, c, ho, hf, ht⟩ := a
-  have := c.connected
-  have := b.connected
-  obtain ⟨x, -, hmax⟩ := Finite.exists_le_maximal (p := fun _ : Z ↦ True)
-    (a := Classical.arbitrary Z) trivial
-  obtain ⟨y, -, kmax⟩ := Finite.exists_le_maximal (p := fun _ : Y ↦ True)
-    (a := Classical.arbitrary Y) trivial
-  have hx : IsMax x := fun _ h ↦ hmax.2 trivial h
-  have hy : IsMax y := fun _ h ↦ kmax.2 trivial h
+  let e := a.turn
+  have c := a.piece
+  have ho : PreservesOrder e := a.order
+  have hf : ∀ z, e z ≠ z := a.moves
+  have ht : ∀ z, e (e z) = z := a.twice
+  let x := a.anchor.val
+  let y := b.anchor.val
+  have hx : IsMax x := a.anchor.property
+  have hy : IsMax y := b.anchor.property
   let q : axes x y := ⟨(e x, y), Or.inl rfl⟩
   have hq : IsMax q := fun _ h ↦
     (((Decoration.isMax_apply_iff_of_preservesOrder ho x).mpr hx).prodMk hy) h
   let T := axes q y
   have d : Piece T (l && r) (m + 2 * (n - 1)) perfect := by
-    have hh := attach (attach c b hx hy) b hq hy
+    have hh := attach (attach c b hx) b hq
     rw [show (l && r && r) = (l && r) by cases l <;> cases r <;> rfl,
       show m + n - 1 + n - 1 = m + 2 * (n - 1) by ring] at hh
     exact hh
@@ -151,8 +249,11 @@ theorem Free.attachPair (a : Free l m perfect) (b : Piece Y r n perfect) :
       exact Or.inr (Subtype.ext (Prod.ext (congrArg e h) hz))⟩
   have twice (z : T) : turn (turn z) = z :=
     Subtype.ext (Prod.ext (Subtype.ext (Prod.ext (ht _) rfl)) rfl)
-  refine ⟨T, inferInstance, inferInstance, inferInstance, inferInstance,
-    ⟨turn, turn, twice, twice⟩, d, ?_, ?_, twice⟩
+  let z : T := ⟨(q, y), Or.inl rfl⟩
+  have hz : IsMax z := fun _ h ↦ ⟨hq h.1, hy h.2⟩
+  let p := FixedWedge.joined a.model b.model x y
+  let u := FixedWedge.joined p b.model q y
+  refine ⟨u, ⟨z, hz⟩, ⟨turn, turn, twice, twice⟩, d, ?_, ?_, twice⟩
   · intro u v
     exact ⟨fun h ↦ ⟨⟨(ho _ _).mp h.1.1, h.2⟩, h.1.2⟩,
       fun h ↦ ⟨⟨(ho _ _).mpr h.1.1, h.2⟩, h.1.2⟩⟩

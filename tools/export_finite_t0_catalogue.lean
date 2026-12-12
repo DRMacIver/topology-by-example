@@ -9,10 +9,14 @@ import TopologyByExample.Wip.FiniteT0Catalogue
 # Export concrete finite T₀ witnesses
 
 From `lean/`, run `lake env lean --run ../tools/export_finite_t0_catalogue.lean`
-to list profiles and cardinalities as JSON lines. Supply a decimal profile word
-to include its principal down-sets, or `--sizes WORD ...` to compute just the
-sizes of the requested witnesses. Bit position `i` in a profile word refers
-to coordinate `i`. Character `i` of string `j` in `down` is one if point `i`
+to list the profiles, coordinate vectors and names of the corresponding Lean
+declarations as JSON lines. The explicit flag `--profiles` does the same.
+Supply a decimal profile word to include its principal down-sets, or pass
+`--sizes WORD ...` to compute just the sizes of the requested witnesses.
+The option `--all-sizes` enumerates every model and can require substantial memory.
+
+Bit position `i` in a profile word refers to coordinate `i`. Character `i` of
+string `j` in `down` is one if point `i`
 lies below point `j`. Labels start at zero.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
@@ -35,8 +39,14 @@ def printSize (w : Nat) (c : Certified w) : IO Unit :=
 /-- Export only the requested order, so listing sizes never builds large matrices. -/
 def main (args : List String) : IO Unit := do
   match args with
-  | [] =>
+  | ["--all-sizes"] =>
     for ⟨w, c⟩ in Catalogue.models do printSize w (c ())
+  | [] | ["--profiles"] =>
+    for ⟨w, _⟩ in Catalogue.models do
+      let bits := String.ofList (List.ofFn fun i ↦ if wordRow32 w i then '1' else '0')
+      let name := s!"TopologyByExample.FinitePoset.Catalogue.row{w}"
+      IO.println (Json.mkObj [("word", toJson w), ("bits", toJson bits),
+        ("declaration", toJson name)]).compress
   | "--sizes" :: words =>
     if words.isEmpty then throw (IO.userError "Expected one or more decimal profile words")
     for word in words do withModel word printSize

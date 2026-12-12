@@ -128,11 +128,25 @@ theorem block : PerfectWedge.Piece unionSpace true 0 := by
 /-- Apply the cylinder exchange to both factors. -/
 def rotation : Equiv.Perm unionSpace := ⟨rotate, rotate, twice, twice⟩
 
-theorem freeBlock : Free true 0 := by
-  let e : Equiv.Perm unionSpace := ⟨rotate, rotate, twice, twice⟩
-  have ho : PreservesOrder e := fun _ _ ↦ and_congr (exchange_order _ _) (exchange_order _ _)
-  exact ⟨unionSpace, inferInstance, inferInstance, inferInstance, inferInstance, e,
-    block, ho, moves, twice⟩
+theorem rotation_spec : PreservesOrder rotation ∧ (∀ z, rotation z ≠ z) ∧
+    ∀ z, rotation (rotation z) = z :=
+  ⟨fun _ _ ↦ and_congr (exchange_order _ _) (exchange_order _ _), moves, twice⟩
+
+/-- A diagonal point on an open suborder is maximal if its coordinate is maximal there. -/
+@[expose] def diagonal {A B : Type} [PartialOrder A] [PartialOrder B] [TopologicalSpace B]
+    [Topology.IsUpperSet B] (i : A ↪o B) (hi : IsOpen (range i)) (x : A) (hx : IsMax x) :
+    {z : ↥(range i ×ˢ univ ∪ univ ×ˢ range i) // IsMax z} := by
+  have hm : IsMax (i x) := by
+    intro y hy
+    obtain ⟨t, rfl⟩ := Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hi hy (mem_range_self _)
+    exact i.monotone (hx (i.le_iff_le.mp hy))
+  exact ⟨⟨(i x, i x), Or.inl ⟨mem_range_self _, trivial⟩⟩, fun _ h ↦ ⟨hm h.1, hm h.2⟩⟩
+
+/-- Start at the diagonal point over vertex two of the four-point circle. -/
+@[expose] def freeBlock : Free true 0 :=
+  ⟨stripsModel, diagonal rim rim_open ⟨2, by decide⟩ (by
+    change ∀ ⦃x : circle4Code.Space⦄, (⟨2, by decide⟩ : circle4Code.Space) ≤ x → x ≤ ⟨2, by decide⟩
+    decide +kernel), rotation, block, rotation_spec.1, rotation_spec.2.1, rotation_spec.2.2⟩
 
 theorem agrees_marked (ab : Bool) :
     (symmetrise stripsModel rotation ab).Realises (if ab then 3833603200 else 3833603072) := by

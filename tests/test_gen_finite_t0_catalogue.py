@@ -13,7 +13,7 @@ def test_concrete_catalogue():
     plan = gen.plan()
     recipes = catalogue.recipes(plan)
     assert catalogue.OUTPUT.read_text() == catalogue.generate(plan)
-    assert recipes.keys() <= gen.doubles.allowed()
+    assert recipes.keys() == gen.doubles.allowed()
     seen = set()
     kinds = Counter()
     for w, term in recipes.items():
@@ -41,8 +41,10 @@ def test_concrete_catalogue():
         elif w in gen.STRUCTURAL:
             if w == 3833594880:
                 assert term == "HigmanAspherical.doubleTwinsModel"
-            elif w in {3833603072, 3833603200}:
-                assert term == f"HigmanAspherical.FreeSeam.witnessModel {str(bool(w & 128)).lower()}"
+            elif gen.STRUCTURAL[w][1].startswith("("):
+                name, *args = gen.STRUCTURAL[w][1][1:-1].split()
+                assert term.split() == [name + "Model", *args]
+                assert args[-1] == str(bool(w & 128)).lower()
             elif w == 337126592:
                 x = gen.ATTACHMENT_SUMMAND
                 assert x in seen
@@ -71,7 +73,7 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=144, pair=157, double=252, twins=444, cap=1026, rigid=27,
-                         product=72, wedge=30, structural=18)
+    assert kinds == dict(code=144, pair=157, double=256, twins=462, cap=1071, rigid=36,
+                         product=72, wedge=30, structural=32)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)

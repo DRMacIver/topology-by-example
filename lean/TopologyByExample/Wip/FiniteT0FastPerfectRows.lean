@@ -37,15 +37,18 @@ private theorem constraints {X : Type} [PartialOrder X] [TopologicalSpace X]
     fun _ ↦ nh admitsHSpaceStructure_of_extremallyDisconnected,
     a.wide⟩
 
-theorem Free.connected_mem {tf perfect : Bool} {n : ℤ} (f : Free tf n perfect) (ab : Bool) :
-    profile (values tf perfect) (decide (n = 0)) ab true ∈ realisedRows := by
-  obtain ⟨X, _, _, _, _, e, a, ho, hf, ht⟩ := f
-  have := t0Space_of_isUpperSet (α := X)
-  have := a.connected
-  obtain ⟨hn, he, hd⟩ := constraints a
-  exact free_mem hn he hd a.homotopy (by
-    rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, a.number, decide_eq_true_iff])
-    e ho hf ht ab
+/-- Mark a connected order using its specified involution. -/
+@[expose] def Free.connectedModel {tf perfect : Bool} {n : ℤ} (f : Free tf n perfect)
+    (ab : Bool) : Model := symmetrise f.model f.turn ab
+
+theorem Free.connected_agrees {tf perfect : Bool} {n : ℤ} (f : Free tf n perfect) (ab : Bool) :
+    ∀ i, (coordinate i).holds (f.connectedModel ab).carrier ↔
+      profile (values tf perfect) (decide (n = 0)) ab true i = true := by
+  have := f.piece.connected
+  obtain ⟨hn, he, hd⟩ := constraints f.piece
+  exact free_agrees f.model hn he hd f.piece.homotopy (by
+    rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, f.piece.number, decide_eq_true_iff])
+    f.turn f.order f.moves f.twice ab
 
 private theorem point_euler : eulerNumber pointCode.Space = 1 := by
   classical
@@ -57,9 +60,20 @@ private theorem point_euler : eulerNumber pointCode.Space = 1 := by
     ext x
     simp [Subsingleton.elim x default], chainSum_empty]
 
-theorem Free.isolated_mem {tf : Bool} {n : ℤ} (f : Free tf n) (ab : Bool) :
-    symmetryRow false true (values tf) (decide (n + 2 = 0)) ab true ∈ realisedRows := by
-  obtain ⟨X, _, _, _, _, e, a, ho, hf, ht⟩ := f
+/-- Adjoin two isolated points exchanged by the involution before marking. -/
+@[expose] def Free.isolatedModel {tf : Bool} {n : ℤ} (f : Free tf n) (ab : Bool) : Model :=
+  let p := Model.ofCode pointCode
+  symmetrise (f.model.sum (p.sum p)) (Equiv.sumCongr f.turn (sumSwap pointCode.Space)) ab
+
+theorem Free.isolated_agrees {tf : Bool} {n : ℤ} (f : Free tf n) (ab : Bool) :
+    ∀ i, (coordinate i).holds (f.isolatedModel ab).carrier ↔
+      symmetryRow false true (values tf) (decide (n + 2 = 0)) ab true i = true := by
+  let X := f.model.carrier
+  let e := f.turn
+  have a := f.piece
+  have ho : PreservesOrder e := f.order
+  have hf : ∀ x, e x ≠ x := f.moves
+  have ht : ∀ x, e (e x) = x := f.twice
   have := t0Space_of_isUpperSet (α := X)
   have := a.connected
   obtain ⟨hn, he, hd⟩ := constraints a
@@ -93,36 +107,61 @@ theorem Free.isolated_mem {tf : Bool} {n : ℤ} (f : Free tf n) (ab : Bool) :
     · exact congrArg inl (ht x)
     · rfl
     · rfl
-  exact symmetry_mem (P := T) (fun h ↦ hn (normalSpace_sum_iff.mp h).1)
+  let p := Model.ofCode pointCode
+  let u := f.model.sum (p.sum p)
+  have : Nonempty (p.sum p).carrier := inferInstanceAs (Nonempty D)
+  have : Nonempty u.carrier := inferInstanceAs (Nonempty T)
+  exact symmetry_agrees u (fun h ↦ hn (normalSpace_sum_iff.mp h).1)
     (fun h ↦ he (extremallyDisconnected_sum_iff.mp h).1)
     (fun h ↦ hd (dimAtMostOneSpace_sum_iff.mp h).1) hv eu
     (iff_of_false not_preconnectedSpace_sum Bool.false_ne_true) (iff_of_true hs rfl)
     g go gf gt ab
 
-open HigmanAspherical.FreeSeam
+open HigmanAspherical HigmanAspherical.FreeSeam
 
-theorem negative : Free true (-2) := by
-  have h := freeBlock.attachPair block
-  norm_num at h
-  exact h
+/-- Only the central block needs a free involution. Use the smaller six-point seam
+for the two exchanged summands. -/
+@[expose] def sphereSide : Side true 0 true :=
+  ⟨crossModel, diagonal seam seam_open ⟨4, by decide⟩ (by
+    change ∀ ⦃x : circle6Code.Space⦄, (⟨4, by decide⟩ : circle6Code.Space) ≤ x → x ≤ ⟨4, by decide⟩
+    decide +kernel), cross_connected, cross_aspherical, cross_values.trivialFirstHomology,
+    cross_values.torsionFreeHomology,
+    (eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero cross).mp cross_euler⟩
 
-theorem connected (ab : Bool) :
-    wordRow32 (if ab then 1686119552 else 1686119424) ∈ realisedRows := by
+/-- A central block with two exchanged homology spheres. -/
+@[expose] def negative : Free true (-2) := freeBlock.attachPair sphereSide
+
+/-- The connected marked space of Euler characteristic minus two. -/
+@[expose] def connectedModel (ab : Bool) :
+    Certified (if ab then 1686119552 else 1686119424) := by
+  refine ⟨negative.connectedModel ab, ?_⟩
+  unfold FinitePoset.Model.Realises
   have eq : profile (values true) false ab true =
       wordRow32 (if ab then 1686119552 else 1686119424) := by
     funext i
     cases ab <;> fin_cases i <;> rfl
   rw [← eq]
-  exact negative.connected_mem ab
+  exact negative.connected_agrees ab
 
-theorem isolated (ab : Bool) :
-    wordRow32 (if ab then 3835692160 else 3835692032) ∈ realisedRows := by
+/-- The marked space with the two additional isolated points. -/
+@[expose] def isolatedModel (ab : Bool) :
+    Certified (if ab then 3835692160 else 3835692032) := by
+  refine ⟨negative.isolatedModel ab, ?_⟩
+  unfold FinitePoset.Model.Realises
   have eq : symmetryRow false true (values true) true ab true =
       wordRow32 (if ab then 3835692160 else 3835692032) := by
     funext i
     cases ab <;> fin_cases i <;> rfl
   rw [← eq]
-  exact negative.isolated_mem ab
+  exact negative.isolated_agrees ab
+
+theorem connected (ab : Bool) :
+    wordRow32 (if ab then 1686119552 else 1686119424) ∈ realisedRows :=
+  (connectedModel ab).mem
+
+theorem isolated (ab : Bool) :
+    wordRow32 (if ab then 3835692160 else 3835692032) ∈ realisedRows :=
+  (isolatedModel ab).mem
 
 assert_standard_axioms connected
 assert_standard_axioms isolated

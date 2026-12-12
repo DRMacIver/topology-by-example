@@ -33,7 +33,7 @@ import time
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
-TABLE = "TopologyByExample.Wip.FiniteT0Compact"
+TABLE = "TopologyByExample.Wip.FiniteT0Catalogue"
 BUILT = re.compile(r"Built (TopologyByExample[\w.]*) \(([\d.]+)(ms|s)\)")
 
 
@@ -115,7 +115,8 @@ def table_inputs(lean: Path) -> tuple[set[str], set[str]]:
 
 def table_changed(lean: Path, changes: list[str]) -> bool:
     """Run the cold measurement on table PRs without charging unrelated builds."""
-    inputs = {"tools/lean_build_profile.py", "tools/gen_finite_t0_compact.py"}
+    inputs = {"tools/lean_build_profile.py", "tools/gen_finite_t0_compact.py",
+              "tools/gen_finite_t0_catalogue.py"}
     cold, _ = table_inputs(lean)
     inputs.update("lean/" + name.replace(".", "/") + ".lean" for name in cold)
     return not inputs.isdisjoint(changes)
@@ -200,7 +201,7 @@ def main():
     if temp is not None:
         temp.cleanup()
     after = input_digest(lean)
-    durations = module_times((out / "build.log").read_text())
+    durations = module_times((out / "build.log").read_text(errors="replace"))
     mode_name = ("cold-table" if args.cold_table else "module-profile" if args.profile
                  else "cold" if args.cold else "incremental")
     result = {"mode": mode_name, "expected_cold_modules": sorted(cold),
