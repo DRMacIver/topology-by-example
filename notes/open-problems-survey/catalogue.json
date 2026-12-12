@@ -26798,8 +26798,8 @@
       ],
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.2.8, p. 653",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Published in Arhangel'skii (1992b); motivated by Gul'ko-Khmyleva's t-equivalence of R and [0, 1].",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The discrete natural numbers answer the first clause of Arhangel’skii, Cₚ-Theory (1992), Problem 18, p. 15, negatively. This does not address a restriction to nondiscrete spaces or the separate question about a kω target.",
       "rank": 850,
       "id": "TBE-OP-0850"
     },
