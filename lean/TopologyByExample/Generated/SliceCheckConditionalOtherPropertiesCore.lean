@@ -25,6 +25,7 @@ public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcScattered
 public import TopologyByExample.Theorems.ArcTransfers
+public import TopologyByExample.Theorems.BinaryCW
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexProperties
@@ -276,7 +277,7 @@ theorem propLogic28 (P1 P2 P3 : Prop) : (P2) → (P1) → ((((P2) → (P1) → (
 theorem propLogic29 (P1 P2 : Prop) : (P1) → (((P2) ↔ (P1))) → (P2) := by
   classical
   tauto
-theorem propLogic30 (P1 P2 P3 : Prop) : (P1) → (¬(P2)) → ((P1) → (P3) → (P2)) → (¬(P3)) := by
+theorem propLogic30 (P1 P2 P3 : Prop) : (P1) → (¬(P3)) → ((P2) → (P1) → (P3)) → (¬(P2)) := by
   classical
   tauto
 theorem propLogic31 (P1 P2 : Prop) : (¬(P1)) → ((((P2) → (P1)))) → (¬(P2)) := by
@@ -288,31 +289,31 @@ theorem propLogic32 (P1 P2 P3 : Prop) : (P1) → (¬(P3)) → ((((P1) → (P3) �
 theorem propLogic33 (P1 P2 : Prop) : (¬(P1)) → (((P2) ↔ (P1))) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic34 (P1 P2 P3 : Prop) : (P1) → (¬(P3)) → ((P2) → (P1) → (P3)) → (¬(P2)) := by
+theorem propLogic34 (P1 P2 P3 : Prop) : (P2) → (P1) → ((P2) → (P1) → (P3)) → (P3) := by
   classical
   tauto
-theorem propLogic35 (P1 P2 P3 : Prop) : (P2) → (P1) → ((P2) → (P1) → (P3)) → (P3) := by
+theorem propLogic35 (P1 P2 P3 : Prop) : (P1) → (P2) → ((P1) → (P2) → (P3)) → (P3) := by
   classical
   tauto
-theorem propLogic36 (P1 P2 P3 : Prop) : (P1) → (P2) → ((P1) → (P2) → (P3)) → (P3) := by
+theorem propLogic36 (P1 P2 P3 P4 P5 : Prop) : (P5) → (P4) → (P3) → (¬(P2)) → ((P1) → (P5) → (P4) → (P3) → (P2)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic37 (P1 P2 P3 P4 P5 : Prop) : (P5) → (P4) → (P3) → (¬(P2)) → ((P1) → (P5) → (P4) → (P3) → (P2)) → (¬(P1)) := by
+theorem propLogic37 (P1 P2 P3 : Prop) : (P3) → (¬(P2)) → ((((P3) → (P2) → (P1)) ∧ ((P3) → (P1) → (P2)))) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic38 (P1 P2 P3 : Prop) : (P3) → (¬(P2)) → ((((P3) → (P2) → (P1)) ∧ ((P3) → (P1) → (P2)))) → (¬(P1)) := by
+theorem propLogic38 (P1 P2 : Prop) : (¬(P1)) → ((((P1) → (P2)) ∧ ((P2) → (P1)))) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic39 (P1 P2 : Prop) : (¬(P1)) → ((((P1) → (P2)) ∧ ((P2) → (P1)))) → (¬(P2)) := by
+theorem propLogic39 (P1 P2 : Prop) : (P1) → (P1) → ((P1) → (P1) → (P2)) → (P2) := by
   classical
   tauto
-theorem propLogic40 (P1 P2 : Prop) : (P1) → (P1) → ((P1) → (P1) → (P2)) → (P2) := by
+theorem propLogic40 (P1 P2 P3 : Prop) : (P3) → (¬(P2)) → ((P1) → (P3) → (P2)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic41 (P1 P2 P3 : Prop) : (P3) → (¬(P2)) → ((P1) → (P3) → (P2)) → (¬(P1)) := by
+theorem propLogic41 (P1 P2 : Prop) : (¬(P1)) → (((P2) ↔ (P1) ∧ (P1))) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic42 (P1 P2 : Prop) : (¬(P1)) → (((P2) ↔ (P1) ∧ (P1))) → (¬(P2)) := by
+theorem propLogic42 (P1 P2 P3 : Prop) : (P1) → (¬(P2)) → ((P1) → (P3) → (P2)) → (¬(P3)) := by
   classical
   tauto
 theorem propLogic43 (P1 P2 P3 P4 : Prop) : (P4) → (P2) → (P3) → ((P4) → (P2) → (P3) → (P1)) → (P1) := by
@@ -372,10 +373,10 @@ theorem propLogic60 (P1 P2 P3 : Prop) : (P3) → (P2) → (((P1) ↔ (P3) ∧ (P
 theorem propLogic61 (P1 P2 P3 : Prop) : (¬(P3)) → (((P1) ↔ (P3) ∧ (P2))) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic62 (P1 P2 P3 P4 : Prop) : (P1) → (P2) → (P3) → ((P1) → (P2) → (P3) → (P4)) → (P4) := by
+theorem propLogic62 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((P1) → (P2) → (P3)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic63 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((P1) → (P2) → (P3)) → (¬(P1)) := by
+theorem propLogic63 (P1 P2 P3 P4 : Prop) : (P1) → (P2) → (P3) → ((P1) → (P2) → (P3) → (P4)) → (P4) := by
   classical
   tauto
 theorem propLogic64 (P1 P2 : Prop) : (P2) → (P2) → (((P1) ↔ (P2) ∧ (P2))) → (P1) := by
@@ -747,6 +748,12 @@ theorem «conditional_rule.countably-paracompact-implies-countably-metacompact»
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+theorem «conditional_rule.cw-complex-compact-implies-separable» (X : Type _) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] :
+    TopologicalSpace.SeparableSpace X :=
+  TopologyByExample.CWComplexes.cw_compact_separable
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 theorem «conditional_rule.cw-complex-implies-t2» (X : Type _) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
     T2Space X :=
   TopologyByExample.CWComplexes.cw_t2
@@ -762,6 +769,12 @@ theorem «conditional_rule.discrete-compact-implies-finite» (X : Type _) [Topol
 theorem «conditional_rule.discrete-connected-implies-subsingleton» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] [PreconnectedSpace X] :
     Subsingleton X :=
   TopologyByExample.subsingleton_of_discreteTopology_of_preconnectedSpace
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.discrete-implies-cw-complex» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.CWComplexSpace X :=
+  TopologyByExample.CWComplexes.discrete_cwComplexSpace
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -785,12 +798,6 @@ theorem «conditional_rule.discrete-implies-metrizable» (X : Type _) [Topologic
 @[nolint unusedArguments]
 theorem «conditional_rule.discrete-implies-scattered» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.ScatteredSpace X :=
-  inferInstance
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-theorem «conditional_rule.discrete-implies-sigma-locally-finite-base» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
-    TopologyByExample.SigmaLocallyFiniteBase X :=
   inferInstance
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
@@ -1110,6 +1117,12 @@ theorem «conditional_rule.linearly-orderable-implies-completely-normal» (X : T
 theorem «conditional_rule.linearly-orderable-implies-t2» (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     T2Space X :=
   TopologyByExample.t2Space_of_exists_linearOrder h1
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.linearly-orderable-path-connected-implies-locally-path-connected» (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [TopologyByExample.PathPreconnectedSpace X] :
+    LocallyPathConnectedSpace X :=
+  TopologyByExample.locallyPathConnectedSpace_of_exists_linearOrder h1
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]

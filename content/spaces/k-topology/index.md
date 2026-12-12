@@ -5,6 +5,8 @@ cross_ids:
   steen-seebach: [64]
   pi-base: S000056
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.KTopology
   module: TopologyByExample.Spaces.KTopology

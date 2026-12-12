@@ -6,6 +6,8 @@ cross_ids:
 construction:
   operator: open-extension
   args: [indiscrete-pair]
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.OpenExtension (WithTopology Bool ⊤)"
   module: TopologyByExample.Operators.OpenExtension

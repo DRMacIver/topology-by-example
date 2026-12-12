@@ -128,6 +128,7 @@ def test_branch_proofs_generated_and_rendered(conditional_sum, tmp_path):
     assert '-- Derived case of pair/beta under toy-axiom:' in text
     assert '-- Derived case of pair/beta under ~toy-axiom:' in text
     assert 'Toy.decl' in text and 'clear * -' in text
+    assert all(line == line.rstrip() for line in text.splitlines() if 'clear * -' in line)
     result = build_site(tmp_path / 'site', conditional_sum, SiteConfig(strict=True), with_sources=False)
     html = (result.out / 'spaces/pair.html').read_text()
     assert 'Independent of ZFC. Its value in each case:' in html
@@ -302,3 +303,8 @@ def test_conditional_rules_bind_axioms_without_capturing_branch_names(conditiona
     assert 'private abbrev «conditional_rule.sum-beta» :=' in rules
     assert 'fun (a1 :' in rules
     assert '(X : Type _) (Y : Type _)' in rules
+    c.theorems['sum-beta'] = dataclasses.replace(rule, shared_universe=True)
+    for private in (False, True):
+        shared = '\n'.join(render_rules(c, {'sum-beta'}, private=private))
+        assert '«conditional_rule.sum-beta».{uCarrier}' in shared
+        assert '(X Y : Type uCarrier)' in shared

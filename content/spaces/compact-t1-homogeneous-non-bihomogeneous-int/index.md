@@ -1,6 +1,8 @@
 ---
 name: Compact $T_1$ homogeneous non-bihomogeneous space on $\mathbb{Z}$
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨TopologyByExample.OpenProblems.Solutions.TbeOp4927.pt 0⟩"}
 lean:
   type: TopologyByExample.OpenProblemFrontierSpaces.CompactT1HomogeneousNonBihomogeneousInt
   module: TopologyByExample.Spaces.OpenProblemFrontierSpaces

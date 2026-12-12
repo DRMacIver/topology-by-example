@@ -5,6 +5,8 @@ cross_ids:
   steen-seebach: [111]
   pi-base: S000108
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: Ultrafilter ℕ
   module: Mathlib.Topology.Compactification.StoneCech

@@ -1732,4 +1732,68 @@ def DomainProfile11001000000110010000001 : Prop :=
       ¬(SecondCountableTopology X) ∧
       ¬(TopologyByExample.WellFilteredSpace X)
 
+/-- Noncompact coherent locally compact nonsober Scott dcpos without first countability, non-Baire
+[Topology by Example, Non-Hausdorff Domain Theory, profile 00001000100101010000000; Type A (ZFC)].
+Does there exist a $T_0$ space that has the Scott topology, is a $d$-space, is locally compact, is
+coherent, is not sober, is not first countable, is not compact, and is not a Baire space? -/
+def DomainProfile00001000100101010000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T0Space X ∧
+      TopologyByExample.ScottTopologySpace X ∧
+      TopologyByExample.DSpace X ∧
+      LocallyCompactSpace X ∧
+      TopologyByExample.CoherentSpace X ∧
+      ¬(TopologyByExample.SoberSpace X) ∧
+      ¬(FirstCountableTopology X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(BaireSpace X)
+
+/-- Noncompact coherent locally compact nonsober Scott dcpos without first countability, Baire
+[Topology by Example, Non-Hausdorff Domain Theory, profile 00001000100101010000001; Type A (ZFC)].
+Does there exist a $T_0$ space that has the Scott topology, is a $d$-space, is locally compact, is
+coherent, is not sober, is not first countable, is not compact, and is a Baire space? -/
+def DomainProfile00001000100101010000001 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T0Space X ∧
+      TopologyByExample.ScottTopologySpace X ∧
+      TopologyByExample.DSpace X ∧
+      LocallyCompactSpace X ∧
+      TopologyByExample.CoherentSpace X ∧
+      ¬(TopologyByExample.SoberSpace X) ∧
+      ¬(FirstCountableTopology X) ∧
+      ¬(CompactSpace X) ∧
+      BaireSpace X
+
+/-- Compact coherent locally compact nonsober Scott dcpos without first countability, non-Baire
+[Topology by Example, Non-Hausdorff Domain Theory, profile 00001000100111010000000; Type A (ZFC)].
+Does there exist a $T_0$ space that has the Scott topology, is a $d$-space, is locally compact, is
+coherent, is not sober, is not first countable, is compact, and is not a Baire space? -/
+def DomainProfile00001000100111010000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T0Space X ∧
+      TopologyByExample.ScottTopologySpace X ∧
+      TopologyByExample.DSpace X ∧
+      LocallyCompactSpace X ∧
+      TopologyByExample.CoherentSpace X ∧
+      ¬(TopologyByExample.SoberSpace X) ∧
+      ¬(FirstCountableTopology X) ∧
+      CompactSpace X ∧
+      ¬(BaireSpace X)
+
+/-- Compact coherent locally compact nonsober Scott dcpos without first countability, Baire
+[Topology by Example, Non-Hausdorff Domain Theory, profile 00001000100111010000001; Type A (ZFC)].
+Does there exist a $T_0$ space that has the Scott topology, is a $d$-space, is locally compact, is
+coherent, is not sober, is not first countable, is compact, and is a Baire space? -/
+def DomainProfile00001000100111010000001 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T0Space X ∧
+      TopologyByExample.ScottTopologySpace X ∧
+      TopologyByExample.DSpace X ∧
+      LocallyCompactSpace X ∧
+      TopologyByExample.CoherentSpace X ∧
+      ¬(TopologyByExample.SoberSpace X) ∧
+      ¬(FirstCountableTopology X) ∧
+      CompactSpace X ∧
+      BaireSpace X
+
 end TopologyByExample.OpenProblems.DomainProfiles
