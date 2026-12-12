@@ -23,7 +23,6 @@ public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
-public import TopologyByExample.Spaces.ClosureComplementOriginal
 import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
@@ -48,13 +47,12 @@ public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePower
-public import TopologyByExample.Spaces.OpcRationals
+public import TopologyByExample.Spaces.OpcArensFort
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.PosetTwoZeros
-public import TopologyByExample.Spaces.Rationals
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
-public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
+public import TopologyByExample.Spaces.Torus
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -96,7 +94,6 @@ import TopologyByExample.Theorems.FortissimoSpaces
 import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.HewittRealcompactification
-public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
 import TopologyByExample.Theorems.IndependentLinkedMatrix
 import TopologyByExample.Theorems.Indiscrete
 import TopologyByExample.Theorems.IntervalGaps
@@ -187,2297 +184,2253 @@ set_option linter.style.whitespace false
 @[expose] public section
 namespace TopologyByExample.Slices.NonHausdorffDomainTheory.Witnesses.Shared03
 open TopologyByExample.Slices.NonHausdorffDomainTheory.Witnesses.Core
-theorem fact0 : TopologyByExample.AnticompactSpace TopologyByExample.ArensFort := ⟨fun _ h ↦ TopologyByExample.ArensFort.finite_of_isCompact h⟩
-theorem fact1 : TopologyByExample.ScatteredSpace TopologyByExample.ArensFort := TopologyByExample.ArensFort.scatteredSpace
-theorem fact2 : BaireSpace TopologyByExample.ArensFort :=
-  propLogic1 _ _ fact1 (fun _ ↦ «conditional_rule.scattered-implies-baire» (X := (TopologyByExample.ArensFort)))
-theorem fact3 : Countable TopologyByExample.ArensFort := inferInstance
-theorem fact4 : ¬(ExtremallyDisconnected TopologyByExample.ArensFort) := TopologyByExample.ArensFort.not_extremallyDisconnected
-theorem fact5 : ¬(DiscreteTopology TopologyByExample.ArensFort) :=
-  propLogic0 _ _ fact4 (fun _ ↦ «conditional_rule.discrete-implies-extremally-disconnected» (X := (TopologyByExample.ArensFort)))
-theorem fact6 : ¬(SequentialSpace TopologyByExample.ArensFort) := TopologyByExample.ArensFort.not_sequentialSpace
-theorem fact7 : ¬(FrechetUrysohnSpace TopologyByExample.ArensFort) :=
-  propLogic0 _ _ fact6 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.ArensFort)))
-theorem fact8 : ¬(FirstCountableTopology TopologyByExample.ArensFort) :=
-  propLogic0 _ _ fact7 (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.ArensFort)))
-theorem fact9 : ¬(SecondCountableTopology TopologyByExample.ArensFort) :=
-  propLogic3 _ _ fact8 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.ArensFort)))
-theorem fact10 : T0Space TopologyByExample.ArensFort :=
-  propLogic2 _ _ fact1 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (TopologyByExample.ArensFort)))
-theorem fact11 : T2Space TopologyByExample.ArensFort := TopologyByExample.ArensFort.instT2Space
-theorem fact12 : T1Space TopologyByExample.ArensFort :=
-  propLogic1 _ _ fact11 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.ArensFort)))
-theorem fact13 : ¬(WeaklyLocallyCompactSpace TopologyByExample.ArensFort) :=
-  propLogic89 _ _ _ _ fact0 fact12 fact5 (fun _ _ _ ↦ «conditional_rule.anticompact-t1-weakly-locally-compact-implies-discrete» (X := (TopologyByExample.ArensFort)))
-theorem fact14 : TopologicalSpace.MetrizableSpace Circle := TopologyByExample.Circle.metrizableSpace
-theorem fact15 : T2Space Circle :=
-  propLogic2 _ _ fact14 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (Circle)))
-theorem fact16 : T1Space Circle :=
-  propLogic1 _ _ fact15 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Circle)))
-theorem fact17 : ¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) := TopologyByExample.CompactHausdorff.circle_not_linearlyOrderable
-theorem fact18 : ¬(DiscreteTopology Circle) :=
-  propLogic0 _ _ fact17 (fun _ ↦ «conditional_rule.discrete-implies-linearly-orderable» (X := (Circle)))
-theorem fact19 : ¬(AlexandrovDiscrete Circle) :=
-  propLogic20 _ _ _ fact16 fact18 (fun _ _ ↦ «conditional_rule.alexandrov-t1-implies-discrete» (X := (Circle)))
-theorem fact20 : TopologyByExample.KCSpace Circle :=
-  propLogic1 _ _ fact15 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (Circle)))
-theorem fact21 : CompactSpace Circle := TopologyByExample.Circle.compactSpace
-theorem fact22 : ¬(ZeroDimensionalSpace Circle) :=
-  propLogic91 _ _ _ _ _ fact21 fact15 fact14 fact17 (fun _ _ _ _ ↦ «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (Circle)))
-theorem fact23 : ¬(PrespectralSpace Circle) :=
-  propLogic6 _ _ _ fact20 fact22 (fun _ _ ↦ «conditional_rule.kc-compact-open-basis-implies-zero-dimensional» (X := (Circle)))
-theorem fact24 : ¬(TopologyByExample.BSpace Circle) :=
-  propLogic0 _ _ fact23 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (Circle)))
-theorem fact25 : CountablyCompactSpace Circle :=
-  propLogic2 _ _ fact21 (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (Circle)))
-theorem fact26 : RegularSpace Circle :=
-  propLogic2 _ _ fact14 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (Circle)))
-theorem fact27 : BaireSpace Circle :=
-  propLogic46 _ _ _ fact25 fact26 (fun _ _ ↦ «conditional_rule.countably-compact-regular-implies-baire» (X := (Circle)))
-theorem fact28 : TopologyByExample.TDSpace Circle :=
-  propLogic1 _ _ fact16 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (Circle)))
-theorem fact29 : ¬(TopologyByExample.CSpace Circle) :=
-  propLogic11 _ _ _ fact28 fact19 (fun _ _ ↦ «conditional_rule.t-d-c-space-implies-alexandrov» (X := (Circle)))
-theorem fact30 : TopologyByExample.CWComplexSpace Circle := TopologyByExample.CWManifolds.circle_cwComplexSpace
-theorem fact31 : LocallyCompactSpace Circle :=
-  propLogic67 _ _ _ fact30 fact21 (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-locally-compact» (X := (Circle)))
-theorem fact32 : TopologyByExample.CoreCompactSpace Circle :=
-  propLogic1 _ _ fact31 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (Circle)))
-theorem fact33 : TopologyByExample.CountableDenseHomogeneousSpace Circle := TopologyByExample.PolishSpaces.circle_countableDenseHomogeneous
-theorem fact34 : ¬(Countable Circle) :=
-  propLogic90 _ _ _ fact18 fact33 (fun _ h2 ↦ «conditional_rule.countable-not-discrete-not-cdh» (X := (Circle)) (h2 := h2))
-theorem fact35 : TopologyByExample.DSpace Circle :=
-  propLogic1 _ _ fact16 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (Circle)))
-theorem fact36 : FirstCountableTopology Circle :=
-  propLogic1 _ _ fact14 (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (Circle)))
-theorem fact37 : TopologicalSpace.SeparableSpace Circle :=
-  propLogic67 _ _ _ fact30 fact21 (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-separable» (X := (Circle)))
-theorem fact38 : T0Space Circle :=
-  propLogic67 _ _ _ fact37 fact33 (fun _ _ ↦ «conditional_rule.separable-cdh-implies-t0» (X := (Circle)))
-theorem fact39 : SecondCountableTopology Circle :=
-  propLogic28 _ _ _ fact14 fact37 (fun _ _ ↦ «conditional_rule.separable-metrizable-implies-second-countable» (X := (Circle)))
-theorem fact40 : ¬(TopologicalSpace.NoetherianSpace Circle) :=
-  propLogic74 _ _ _ _ fact38 fact39 fact34 (fun _ _ _ ↦ «conditional_rule.noetherian-second-countable-t0-implies-countable» (X := (Circle)))
-theorem fact41 : ¬(TopologyByExample.ScottTopologySpace Circle) :=
-  propLogic11 _ _ _ fact28 fact19 (fun _ _ ↦ «conditional_rule.t-d-scott-implies-alexandrov» (X := (Circle)))
-theorem fact42 : TopologyByExample.SoberSpace Circle :=
-  propLogic1 _ _ fact15 (fun _ ↦ «conditional_rule.t2-implies-sober» (X := (Circle)))
-theorem fact43 : TopologyByExample.WellFilteredSpace Circle :=
-  propLogic2 _ _ fact20 (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (Circle)))
-theorem fact44 : DiscreteTopology ℕ :=
+theorem fact0 : TopologicalSpace.MetrizableSpace Circle := TopologyByExample.Circle.metrizableSpace
+theorem fact1 : T2Space Circle :=
+  propLogic2 _ _ fact0 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (Circle)))
+theorem fact2 : T1Space Circle :=
+  propLogic1 _ _ fact1 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Circle)))
+theorem fact3 : ¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) := TopologyByExample.CompactHausdorff.circle_not_linearlyOrderable
+theorem fact4 : ¬(DiscreteTopology Circle) :=
+  propLogic0 _ _ fact3 (fun _ ↦ «conditional_rule.discrete-implies-linearly-orderable» (X := (Circle)))
+theorem fact5 : ¬(AlexandrovDiscrete Circle) :=
+  propLogic20 _ _ _ fact2 fact4 (fun _ _ ↦ «conditional_rule.alexandrov-t1-implies-discrete» (X := (Circle)))
+theorem fact6 : TopologyByExample.KCSpace Circle :=
+  propLogic1 _ _ fact1 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (Circle)))
+theorem fact7 : CompactSpace Circle := TopologyByExample.Circle.compactSpace
+theorem fact8 : ¬(ZeroDimensionalSpace Circle) :=
+  propLogic89 _ _ _ _ _ fact7 fact1 fact0 fact3 (fun _ _ _ _ ↦ «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (Circle)))
+theorem fact9 : ¬(PrespectralSpace Circle) :=
+  propLogic6 _ _ _ fact6 fact8 (fun _ _ ↦ «conditional_rule.kc-compact-open-basis-implies-zero-dimensional» (X := (Circle)))
+theorem fact10 : ¬(TopologyByExample.BSpace Circle) :=
+  propLogic0 _ _ fact9 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (Circle)))
+theorem fact11 : CountablyCompactSpace Circle :=
+  propLogic2 _ _ fact7 (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (Circle)))
+theorem fact12 : RegularSpace Circle :=
+  propLogic2 _ _ fact0 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (Circle)))
+theorem fact13 : BaireSpace Circle :=
+  propLogic46 _ _ _ fact11 fact12 (fun _ _ ↦ «conditional_rule.countably-compact-regular-implies-baire» (X := (Circle)))
+theorem fact14 : TopologyByExample.TDSpace Circle :=
+  propLogic1 _ _ fact2 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (Circle)))
+theorem fact15 : ¬(TopologyByExample.CSpace Circle) :=
+  propLogic11 _ _ _ fact14 fact5 (fun _ _ ↦ «conditional_rule.t-d-c-space-implies-alexandrov» (X := (Circle)))
+theorem fact16 : TopologyByExample.CWComplexSpace Circle := TopologyByExample.CWManifolds.circle_cwComplexSpace
+theorem fact17 : LocallyCompactSpace Circle :=
+  propLogic54 _ _ _ fact16 fact7 (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-locally-compact» (X := (Circle)))
+theorem fact18 : TopologyByExample.CoreCompactSpace Circle :=
+  propLogic1 _ _ fact17 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (Circle)))
+theorem fact19 : TopologyByExample.CountableDenseHomogeneousSpace Circle := TopologyByExample.PolishSpaces.circle_countableDenseHomogeneous
+theorem fact20 : ¬(Countable Circle) :=
+  propLogic90 _ _ _ fact4 fact19 (fun _ h2 ↦ «conditional_rule.countable-not-discrete-not-cdh» (X := (Circle)) (h2 := h2))
+theorem fact21 : TopologyByExample.DSpace Circle :=
+  propLogic1 _ _ fact2 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (Circle)))
+theorem fact22 : FirstCountableTopology Circle :=
+  propLogic1 _ _ fact0 (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (Circle)))
+theorem fact23 : TopologicalSpace.SeparableSpace Circle :=
+  propLogic54 _ _ _ fact16 fact7 (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-separable» (X := (Circle)))
+theorem fact24 : T0Space Circle :=
+  propLogic54 _ _ _ fact23 fact19 (fun _ _ ↦ «conditional_rule.separable-cdh-implies-t0» (X := (Circle)))
+theorem fact25 : SecondCountableTopology Circle :=
+  propLogic28 _ _ _ fact0 fact23 (fun _ _ ↦ «conditional_rule.separable-metrizable-implies-second-countable» (X := (Circle)))
+theorem fact26 : ¬(TopologicalSpace.NoetherianSpace Circle) :=
+  propLogic76 _ _ _ _ fact24 fact25 fact20 (fun _ _ _ ↦ «conditional_rule.noetherian-second-countable-t0-implies-countable» (X := (Circle)))
+theorem fact27 : ¬(TopologyByExample.ScottTopologySpace Circle) :=
+  propLogic11 _ _ _ fact14 fact5 (fun _ _ ↦ «conditional_rule.t-d-scott-implies-alexandrov» (X := (Circle)))
+theorem fact28 : TopologyByExample.SoberSpace Circle :=
+  propLogic1 _ _ fact1 (fun _ ↦ «conditional_rule.t2-implies-sober» (X := (Circle)))
+theorem fact29 : TopologyByExample.WellFilteredSpace Circle :=
+  propLogic2 _ _ fact6 (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (Circle)))
+theorem fact30 : DiscreteTopology ℕ :=
   (by
     let X := ℕ
     exact (inferInstance))
-theorem fact45 : LocallyConnectedSpace ℕ :=
-  propLogic2 _ _ fact44 (fun _ ↦ «conditional_rule.discrete-implies-locally-connected» (X := (ℕ)))
-theorem fact46 : ZeroDimensionalSpace ℕ :=
-  propLogic2 _ _ fact44 (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (ℕ)))
-theorem fact47 : AlexandrovDiscrete ℕ :=
-  propLogic46 _ _ _ fact45 fact46 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X := (ℕ)))
-theorem fact48 : TopologicalSpace.IsCompletelyMetrizableSpace ℕ :=
-  propLogic1 _ _ fact44 (fun _ ↦ «conditional_rule.discrete-implies-completely-metrizable» (X := (ℕ)))
-theorem fact49 : BaireSpace ℕ :=
-  propLogic1 _ _ fact48 (fun _ ↦ «conditional_rule.completely-metrizable-implies-baire» (X := (ℕ)))
-theorem fact50 : TopologicalSpace.MetrizableSpace ℕ :=
-  propLogic2 _ _ fact44 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (ℕ)))
-theorem fact51 : T2Space ℕ :=
-  propLogic2 _ _ fact50 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (ℕ)))
-theorem fact52 : TopologyByExample.KCSpace ℕ :=
-  propLogic1 _ _ fact51 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (ℕ)))
-theorem fact53 : TopologyByExample.CoherentSpace ℕ :=
-  propLogic1 _ _ fact52 (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (ℕ)))
-theorem fact54 : ¬(Finite ℕ) :=
-  have h88 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h88
+theorem fact31 : LocallyConnectedSpace ℕ :=
+  propLogic2 _ _ fact30 (fun _ ↦ «conditional_rule.discrete-implies-locally-connected» (X := (ℕ)))
+theorem fact32 : ZeroDimensionalSpace ℕ :=
+  propLogic2 _ _ fact30 (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (ℕ)))
+theorem fact33 : AlexandrovDiscrete ℕ :=
+  propLogic46 _ _ _ fact31 fact32 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X := (ℕ)))
+theorem fact34 : TopologicalSpace.IsCompletelyMetrizableSpace ℕ :=
+  propLogic1 _ _ fact30 (fun _ ↦ «conditional_rule.discrete-implies-completely-metrizable» (X := (ℕ)))
+theorem fact35 : BaireSpace ℕ :=
+  propLogic1 _ _ fact34 (fun _ ↦ «conditional_rule.completely-metrizable-implies-baire» (X := (ℕ)))
+theorem fact36 : TopologicalSpace.MetrizableSpace ℕ :=
+  propLogic2 _ _ fact30 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (ℕ)))
+theorem fact37 : T2Space ℕ :=
+  propLogic2 _ _ fact36 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (ℕ)))
+theorem fact38 : TopologyByExample.KCSpace ℕ :=
+  propLogic1 _ _ fact37 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (ℕ)))
+theorem fact39 : TopologyByExample.CoherentSpace ℕ :=
+  propLogic1 _ _ fact38 (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (ℕ)))
+theorem fact40 : ¬(Finite ℕ) :=
+  have h72 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h72
   (by
     let X := ℕ
-    let h_infinite := h88
+    let h_infinite := h72
     exact (Infinite.not_finite))
-theorem fact55 : ¬(CompactSpace ℕ) :=
-  propLogic6 _ _ _ fact44 fact54 (fun _ _ ↦ «conditional_rule.discrete-compact-implies-finite» (X := (ℕ)))
-theorem fact56 : TopologyByExample.EmbeddableInRealLine ℕ := TopologyByExample.PolishSpaces.nat_embeddableInRealLine
-theorem fact57 : LocallyCompactSpace ℕ :=
-  propLogic7 _ _ _ fact45 fact56 (fun _ _ ↦ «conditional_rule.locally-connected-embeddable-in-real-line-implies-locally-compact» (X := (ℕ)))
-theorem fact58 : PrespectralSpace ℕ :=
-  propLogic60 _ _ _ fact46 fact57 (fun _ _ ↦ «conditional_rule.zero-dimensional-locally-compact-implies-compact-open-basis» (X := (ℕ)))
-theorem fact59 : TopologyByExample.CoreCompactSpace ℕ :=
-  propLogic1 _ _ fact57 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (ℕ)))
-theorem fact60 : Countable ℕ :=
-  have h97 : Countable ℕ := inferInstance
-  let : Countable ℕ := h97
+theorem fact41 : ¬(CompactSpace ℕ) :=
+  propLogic6 _ _ _ fact30 fact40 (fun _ _ ↦ «conditional_rule.discrete-compact-implies-finite» (X := (ℕ)))
+theorem fact42 : TopologyByExample.EmbeddableInRealLine ℕ := TopologyByExample.PolishSpaces.nat_embeddableInRealLine
+theorem fact43 : LocallyCompactSpace ℕ :=
+  propLogic7 _ _ _ fact31 fact42 (fun _ _ ↦ «conditional_rule.locally-connected-embeddable-in-real-line-implies-locally-compact» (X := (ℕ)))
+theorem fact44 : PrespectralSpace ℕ :=
+  propLogic61 _ _ _ fact32 fact43 (fun _ _ ↦ «conditional_rule.zero-dimensional-locally-compact-implies-compact-open-basis» (X := (ℕ)))
+theorem fact45 : TopologyByExample.CoreCompactSpace ℕ :=
+  propLogic1 _ _ fact43 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (ℕ)))
+theorem fact46 : Countable ℕ :=
+  have h81 : Countable ℕ := inferInstance
+  let : Countable ℕ := h81
   (by
     let X := ℕ
-    let h_countable := h97
+    let h_countable := h81
     exact (inferInstance))
-theorem fact61 : TopologicalSpace.SeparableSpace ℕ :=
-  propLogic2 _ _ fact60 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (ℕ)))
-theorem fact62 : ∀ S : Set (Set ℕ), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
-  propLogic1 _ _ fact61 (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (ℕ)))
-theorem fact63 : T1Space ℕ :=
-  propLogic1 _ _ fact51 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (ℕ)))
-theorem fact64 : TopologyByExample.DSpace ℕ :=
-  propLogic1 _ _ fact63 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (ℕ)))
-theorem fact65 : SecondCountableTopology ℕ :=
-  propLogic2 _ _ fact56 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-second-countable» (X := (ℕ)))
-theorem fact66 : FirstCountableTopology ℕ :=
-  propLogic1 _ _ fact65 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (ℕ)))
-theorem fact67 : ¬(TopologicalSpace.NoetherianSpace ℕ) :=
-  propLogic3 _ _ fact55 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (ℕ)))
-theorem fact68 : TopologyByExample.ScatteredSpace ℕ :=
-  propLogic2 _ _ fact44 (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (ℕ)))
-theorem fact69 : TopologyByExample.SoberSpace ℕ :=
-  propLogic1 _ _ fact51 (fun _ ↦ «conditional_rule.t2-implies-sober» (X := (ℕ)))
-theorem fact70 : T0Space ℕ :=
-  propLogic2 _ _ fact68 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (ℕ)))
-theorem fact71 : TopologyByExample.TDSpace ℕ :=
-  propLogic7 _ _ _ fact70 fact47 (fun _ _ ↦ «conditional_rule.alexandrov-t0-implies-t-d» (X := (ℕ)))
-theorem fact72 : WeaklyLocallyCompactSpace ℕ :=
-  propLogic2 _ _ fact44 (fun _ ↦ «conditional_rule.discrete-implies-weakly-locally-compact» (X := (ℕ)))
-theorem fact73 : DiscreteTopology (WithDiscreteTopology ℝ) :=
+theorem fact47 : TopologicalSpace.SeparableSpace ℕ :=
+  propLogic2 _ _ fact46 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (ℕ)))
+theorem fact48 : ∀ S : Set (Set ℕ), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+  propLogic1 _ _ fact47 (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (ℕ)))
+theorem fact49 : T1Space ℕ :=
+  propLogic1 _ _ fact37 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (ℕ)))
+theorem fact50 : TopologyByExample.DSpace ℕ :=
+  propLogic1 _ _ fact49 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (ℕ)))
+theorem fact51 : SecondCountableTopology ℕ :=
+  propLogic2 _ _ fact42 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-second-countable» (X := (ℕ)))
+theorem fact52 : FirstCountableTopology ℕ :=
+  propLogic1 _ _ fact51 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (ℕ)))
+theorem fact53 : ¬(TopologicalSpace.NoetherianSpace ℕ) :=
+  propLogic3 _ _ fact41 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (ℕ)))
+theorem fact54 : TopologyByExample.ScatteredSpace ℕ :=
+  propLogic2 _ _ fact30 (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (ℕ)))
+theorem fact55 : TopologyByExample.SoberSpace ℕ :=
+  propLogic1 _ _ fact37 (fun _ ↦ «conditional_rule.t2-implies-sober» (X := (ℕ)))
+theorem fact56 : T0Space ℕ :=
+  propLogic2 _ _ fact54 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (ℕ)))
+theorem fact57 : TopologyByExample.TDSpace ℕ :=
+  propLogic7 _ _ _ fact56 fact33 (fun _ _ ↦ «conditional_rule.alexandrov-t0-implies-t-d» (X := (ℕ)))
+theorem fact58 : WeaklyLocallyCompactSpace ℕ :=
+  propLogic2 _ _ fact30 (fun _ ↦ «conditional_rule.discrete-implies-weakly-locally-compact» (X := (ℕ)))
+theorem fact59 : DiscreteTopology (WithDiscreteTopology ℝ) :=
   (by
     let X := WithDiscreteTopology ℝ
     exact (inferInstance))
-theorem fact74 : LocallyConnectedSpace (WithDiscreteTopology ℝ) :=
-  propLogic2 _ _ fact73 (fun _ ↦ «conditional_rule.discrete-implies-locally-connected» (X := (WithDiscreteTopology ℝ)))
-theorem fact75 : ZeroDimensionalSpace (WithDiscreteTopology ℝ) :=
-  propLogic2 _ _ fact73 (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (WithDiscreteTopology ℝ)))
-theorem fact76 : AlexandrovDiscrete (WithDiscreteTopology ℝ) :=
-  propLogic46 _ _ _ fact74 fact75 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X := (WithDiscreteTopology ℝ)))
-theorem fact77 : TopologyByExample.BSpace (WithDiscreteTopology ℝ) :=
-  propLogic2 _ _ fact76 (fun _ ↦ «conditional_rule.alexandrov-implies-b-space» (X := (WithDiscreteTopology ℝ)))
-theorem fact78 : TopologicalSpace.IsCompletelyMetrizableSpace (WithDiscreteTopology ℝ) :=
-  propLogic1 _ _ fact73 (fun _ ↦ «conditional_rule.discrete-implies-completely-metrizable» (X := (WithDiscreteTopology ℝ)))
-theorem fact79 : BaireSpace (WithDiscreteTopology ℝ) :=
-  propLogic1 _ _ fact78 (fun _ ↦ «conditional_rule.completely-metrizable-implies-baire» (X := (WithDiscreteTopology ℝ)))
-theorem fact80 : TopologyByExample.CSpace (WithDiscreteTopology ℝ) :=
-  propLogic2 _ _ fact77 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (WithDiscreteTopology ℝ)))
-theorem fact81 : TopologicalSpace.MetrizableSpace (WithDiscreteTopology ℝ) :=
-  propLogic2 _ _ fact73 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (WithDiscreteTopology ℝ)))
-theorem fact82 : T2Space (WithDiscreteTopology ℝ) :=
-  propLogic2 _ _ fact81 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (WithDiscreteTopology ℝ)))
-theorem fact83 : TopologyByExample.KCSpace (WithDiscreteTopology ℝ) :=
-  propLogic1 _ _ fact82 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (WithDiscreteTopology ℝ)))
-theorem fact84 : TopologyByExample.CoherentSpace (WithDiscreteTopology ℝ) :=
-  propLogic1 _ _ fact83 (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (WithDiscreteTopology ℝ)))
-theorem fact85 : ¬(Finite (WithDiscreteTopology ℝ)) :=
-  have h147 : Uncountable (WithDiscreteTopology ℝ) := ⟨TopologyByExample.DiscreteReals.not_countable⟩
-  let : Uncountable (WithDiscreteTopology ℝ) := h147
-  have h148 : Infinite (WithDiscreteTopology ℝ) := (by
+theorem fact60 : LocallyConnectedSpace (WithDiscreteTopology ℝ) :=
+  propLogic2 _ _ fact59 (fun _ ↦ «conditional_rule.discrete-implies-locally-connected» (X := (WithDiscreteTopology ℝ)))
+theorem fact61 : ZeroDimensionalSpace (WithDiscreteTopology ℝ) :=
+  propLogic2 _ _ fact59 (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (WithDiscreteTopology ℝ)))
+theorem fact62 : AlexandrovDiscrete (WithDiscreteTopology ℝ) :=
+  propLogic46 _ _ _ fact60 fact61 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X := (WithDiscreteTopology ℝ)))
+theorem fact63 : TopologyByExample.BSpace (WithDiscreteTopology ℝ) :=
+  propLogic2 _ _ fact62 (fun _ ↦ «conditional_rule.alexandrov-implies-b-space» (X := (WithDiscreteTopology ℝ)))
+theorem fact64 : TopologicalSpace.IsCompletelyMetrizableSpace (WithDiscreteTopology ℝ) :=
+  propLogic1 _ _ fact59 (fun _ ↦ «conditional_rule.discrete-implies-completely-metrizable» (X := (WithDiscreteTopology ℝ)))
+theorem fact65 : BaireSpace (WithDiscreteTopology ℝ) :=
+  propLogic1 _ _ fact64 (fun _ ↦ «conditional_rule.completely-metrizable-implies-baire» (X := (WithDiscreteTopology ℝ)))
+theorem fact66 : TopologyByExample.CSpace (WithDiscreteTopology ℝ) :=
+  propLogic2 _ _ fact63 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (WithDiscreteTopology ℝ)))
+theorem fact67 : TopologicalSpace.MetrizableSpace (WithDiscreteTopology ℝ) :=
+  propLogic2 _ _ fact59 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (WithDiscreteTopology ℝ)))
+theorem fact68 : T2Space (WithDiscreteTopology ℝ) :=
+  propLogic2 _ _ fact67 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (WithDiscreteTopology ℝ)))
+theorem fact69 : TopologyByExample.KCSpace (WithDiscreteTopology ℝ) :=
+  propLogic1 _ _ fact68 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (WithDiscreteTopology ℝ)))
+theorem fact70 : TopologyByExample.CoherentSpace (WithDiscreteTopology ℝ) :=
+  propLogic1 _ _ fact69 (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (WithDiscreteTopology ℝ)))
+theorem fact71 : ¬(Finite (WithDiscreteTopology ℝ)) :=
+  have h131 : Uncountable (WithDiscreteTopology ℝ) := ⟨TopologyByExample.DiscreteReals.not_countable⟩
+  let : Uncountable (WithDiscreteTopology ℝ) := h131
+  have h132 : Infinite (WithDiscreteTopology ℝ) := (by
     let X := WithDiscreteTopology ℝ
-    let h_uncountable := h147
+    let h_uncountable := h131
     exact (inferInstance))
-  let : Infinite (WithDiscreteTopology ℝ) := h148
+  let : Infinite (WithDiscreteTopology ℝ) := h132
   (by
     let X := WithDiscreteTopology ℝ
-    let h_uncountable := h147
-    let h_infinite := h148
+    let h_uncountable := h131
+    let h_infinite := h132
     exact (Infinite.not_finite))
-theorem fact86 : ¬(CompactSpace (WithDiscreteTopology ℝ)) :=
-  propLogic6 _ _ _ fact73 fact85 (fun _ _ ↦ «conditional_rule.discrete-compact-implies-finite» (X := (WithDiscreteTopology ℝ)))
-theorem fact87 : PrespectralSpace (WithDiscreteTopology ℝ) :=
-  propLogic2 _ _ fact77 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (WithDiscreteTopology ℝ)))
-theorem fact88 : RegularSpace (WithDiscreteTopology ℝ) :=
-  propLogic2 _ _ fact81 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (WithDiscreteTopology ℝ)))
-theorem fact89 : WeaklyLocallyCompactSpace (WithDiscreteTopology ℝ) :=
-  propLogic2 _ _ fact73 (fun _ ↦ «conditional_rule.discrete-implies-weakly-locally-compact» (X := (WithDiscreteTopology ℝ)))
-theorem fact90 : LocallyCompactSpace (WithDiscreteTopology ℝ) :=
-  propLogic46 _ _ _ fact88 fact89 (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (WithDiscreteTopology ℝ)))
-theorem fact91 : TopologyByExample.CoreCompactSpace (WithDiscreteTopology ℝ) :=
-  propLogic1 _ _ fact90 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (WithDiscreteTopology ℝ)))
-theorem fact92 : ¬(Countable (WithDiscreteTopology ℝ)) :=
-  have h161 : Uncountable (WithDiscreteTopology ℝ) := ⟨TopologyByExample.DiscreteReals.not_countable⟩
-  let : Uncountable (WithDiscreteTopology ℝ) := h161
+theorem fact72 : ¬(CompactSpace (WithDiscreteTopology ℝ)) :=
+  propLogic6 _ _ _ fact59 fact71 (fun _ _ ↦ «conditional_rule.discrete-compact-implies-finite» (X := (WithDiscreteTopology ℝ)))
+theorem fact73 : PrespectralSpace (WithDiscreteTopology ℝ) :=
+  propLogic2 _ _ fact63 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (WithDiscreteTopology ℝ)))
+theorem fact74 : RegularSpace (WithDiscreteTopology ℝ) :=
+  propLogic2 _ _ fact67 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (WithDiscreteTopology ℝ)))
+theorem fact75 : WeaklyLocallyCompactSpace (WithDiscreteTopology ℝ) :=
+  propLogic2 _ _ fact59 (fun _ ↦ «conditional_rule.discrete-implies-weakly-locally-compact» (X := (WithDiscreteTopology ℝ)))
+theorem fact76 : LocallyCompactSpace (WithDiscreteTopology ℝ) :=
+  propLogic46 _ _ _ fact74 fact75 (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (WithDiscreteTopology ℝ)))
+theorem fact77 : TopologyByExample.CoreCompactSpace (WithDiscreteTopology ℝ) :=
+  propLogic1 _ _ fact76 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (WithDiscreteTopology ℝ)))
+theorem fact78 : ¬(Countable (WithDiscreteTopology ℝ)) :=
+  have h145 : Uncountable (WithDiscreteTopology ℝ) := ⟨TopologyByExample.DiscreteReals.not_countable⟩
+  let : Uncountable (WithDiscreteTopology ℝ) := h145
   (by
     let X := WithDiscreteTopology ℝ
-    let h_uncountable := h161
+    let h_uncountable := h145
     exact (not_countable))
-theorem fact93 : T1Space (WithDiscreteTopology ℝ) :=
-  propLogic1 _ _ fact82 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (WithDiscreteTopology ℝ)))
-theorem fact94 : TopologyByExample.DSpace (WithDiscreteTopology ℝ) :=
-  propLogic1 _ _ fact93 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (WithDiscreteTopology ℝ)))
-theorem fact95 : FirstCountableTopology (WithDiscreteTopology ℝ) :=
-  propLogic1 _ _ fact81 (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (WithDiscreteTopology ℝ)))
-theorem fact96 : ¬(TopologicalSpace.NoetherianSpace (WithDiscreteTopology ℝ)) :=
-  propLogic3 _ _ fact86 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (WithDiscreteTopology ℝ)))
-theorem fact97 : TopologyByExample.ScatteredSpace (WithDiscreteTopology ℝ) :=
-  propLogic2 _ _ fact73 (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (WithDiscreteTopology ℝ)))
-theorem fact98 : TopologyByExample.ScottTopologySpace (WithDiscreteTopology ℝ) :=
-  propLogic25 _ _ _ fact80 fact94 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := (WithDiscreteTopology ℝ)))
-theorem fact99 : ¬(SecondCountableTopology (WithDiscreteTopology ℝ)) :=
-  propLogic26 _ _ _ fact97 fact92 (fun _ _ ↦ «conditional_rule.scattered-second-countable-implies-countable» (X := (WithDiscreteTopology ℝ)))
-theorem fact100 : TopologyByExample.SoberSpace (WithDiscreteTopology ℝ) :=
-  propLogic1 _ _ fact82 (fun _ ↦ «conditional_rule.t2-implies-sober» (X := (WithDiscreteTopology ℝ)))
-theorem fact101 : T0Space (WithDiscreteTopology ℝ) :=
-  propLogic2 _ _ fact97 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (WithDiscreteTopology ℝ)))
-theorem fact102 : TopologyByExample.TDSpace (WithDiscreteTopology ℝ) :=
-  propLogic7 _ _ _ fact101 fact76 (fun _ _ ↦ «conditional_rule.alexandrov-t0-implies-t-d» (X := (WithDiscreteTopology ℝ)))
-theorem fact103 : TopologyByExample.WellFilteredSpace (WithDiscreteTopology ℝ) :=
-  propLogic2 _ _ fact83 (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (WithDiscreteTopology ℝ)))
-theorem fact104 : Finite Bool :=
-  have h186 : Finite Bool := inferInstance
-  let : Finite Bool := h186
+theorem fact79 : T1Space (WithDiscreteTopology ℝ) :=
+  propLogic1 _ _ fact68 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (WithDiscreteTopology ℝ)))
+theorem fact80 : TopologyByExample.DSpace (WithDiscreteTopology ℝ) :=
+  propLogic1 _ _ fact79 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (WithDiscreteTopology ℝ)))
+theorem fact81 : FirstCountableTopology (WithDiscreteTopology ℝ) :=
+  propLogic1 _ _ fact67 (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (WithDiscreteTopology ℝ)))
+theorem fact82 : ¬(TopologicalSpace.NoetherianSpace (WithDiscreteTopology ℝ)) :=
+  propLogic3 _ _ fact72 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (WithDiscreteTopology ℝ)))
+theorem fact83 : TopologyByExample.ScatteredSpace (WithDiscreteTopology ℝ) :=
+  propLogic2 _ _ fact59 (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (WithDiscreteTopology ℝ)))
+theorem fact84 : TopologyByExample.ScottTopologySpace (WithDiscreteTopology ℝ) :=
+  propLogic25 _ _ _ fact66 fact80 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := (WithDiscreteTopology ℝ)))
+theorem fact85 : ¬(SecondCountableTopology (WithDiscreteTopology ℝ)) :=
+  propLogic26 _ _ _ fact83 fact78 (fun _ _ ↦ «conditional_rule.scattered-second-countable-implies-countable» (X := (WithDiscreteTopology ℝ)))
+theorem fact86 : TopologyByExample.SoberSpace (WithDiscreteTopology ℝ) :=
+  propLogic1 _ _ fact68 (fun _ ↦ «conditional_rule.t2-implies-sober» (X := (WithDiscreteTopology ℝ)))
+theorem fact87 : T0Space (WithDiscreteTopology ℝ) :=
+  propLogic2 _ _ fact83 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (WithDiscreteTopology ℝ)))
+theorem fact88 : TopologyByExample.TDSpace (WithDiscreteTopology ℝ) :=
+  propLogic7 _ _ _ fact87 fact62 (fun _ _ ↦ «conditional_rule.alexandrov-t0-implies-t-d» (X := (WithDiscreteTopology ℝ)))
+theorem fact89 : TopologyByExample.WellFilteredSpace (WithDiscreteTopology ℝ) :=
+  propLogic2 _ _ fact69 (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (WithDiscreteTopology ℝ)))
+theorem fact90 : Finite Bool :=
+  have h170 : Finite Bool := inferInstance
+  let : Finite Bool := h170
   (by
     let X := Bool
-    let h_finite := h186
+    let h_finite := h170
     exact (inferInstance))
-theorem fact105 : AlexandrovDiscrete Bool :=
-  propLogic1 _ _ fact104 (fun _ ↦ «conditional_rule.finite-implies-alexandrov» (X := (Bool)))
-theorem fact106 : TopologyByExample.BSpace Bool :=
-  propLogic2 _ _ fact105 (fun _ ↦ «conditional_rule.alexandrov-implies-b-space» (X := (Bool)))
-theorem fact107 : DiscreteTopology Bool :=
+theorem fact91 : AlexandrovDiscrete Bool :=
+  propLogic1 _ _ fact90 (fun _ ↦ «conditional_rule.finite-implies-alexandrov» (X := (Bool)))
+theorem fact92 : TopologyByExample.BSpace Bool :=
+  propLogic2 _ _ fact91 (fun _ ↦ «conditional_rule.alexandrov-implies-b-space» (X := (Bool)))
+theorem fact93 : DiscreteTopology Bool :=
   (by
     let X := Bool
     exact (inferInstance))
-theorem fact108 : TopologicalSpace.IsCompletelyMetrizableSpace Bool :=
-  propLogic1 _ _ fact107 (fun _ ↦ «conditional_rule.discrete-implies-completely-metrizable» (X := (Bool)))
-theorem fact109 : BaireSpace Bool :=
-  propLogic1 _ _ fact108 (fun _ ↦ «conditional_rule.completely-metrizable-implies-baire» (X := (Bool)))
-theorem fact110 : TopologyByExample.CSpace Bool :=
-  propLogic2 _ _ fact106 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (Bool)))
-theorem fact111 : CompactSpace Bool :=
-  propLogic1 _ _ fact104 (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (Bool)))
-theorem fact112 : TopologicalSpace.NoetherianSpace Bool :=
-  propLogic2 _ _ fact104 (fun _ ↦ «conditional_rule.finite-implies-noetherian» (X := (Bool)))
-theorem fact113 : PrespectralSpace Bool :=
-  propLogic1 _ _ fact112 (fun _ ↦ «conditional_rule.noetherian-implies-compact-open-basis» (X := (Bool)))
-theorem fact114 : ¬(Subsingleton Bool) :=
-  have h205 : Nontrivial Bool := inferInstance
-  let : Nontrivial Bool := h205
+theorem fact94 : TopologicalSpace.IsCompletelyMetrizableSpace Bool :=
+  propLogic1 _ _ fact93 (fun _ ↦ «conditional_rule.discrete-implies-completely-metrizable» (X := (Bool)))
+theorem fact95 : BaireSpace Bool :=
+  propLogic1 _ _ fact94 (fun _ ↦ «conditional_rule.completely-metrizable-implies-baire» (X := (Bool)))
+theorem fact96 : TopologyByExample.CSpace Bool :=
+  propLogic2 _ _ fact92 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (Bool)))
+theorem fact97 : CompactSpace Bool :=
+  propLogic1 _ _ fact90 (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (Bool)))
+theorem fact98 : TopologicalSpace.NoetherianSpace Bool :=
+  propLogic2 _ _ fact90 (fun _ ↦ «conditional_rule.finite-implies-noetherian» (X := (Bool)))
+theorem fact99 : PrespectralSpace Bool :=
+  propLogic1 _ _ fact98 (fun _ ↦ «conditional_rule.noetherian-implies-compact-open-basis» (X := (Bool)))
+theorem fact100 : ¬(Subsingleton Bool) :=
+  have h189 : Nontrivial Bool := inferInstance
+  let : Nontrivial Bool := h189
   (by
     let X := Bool
-    let h_nontrivial := h205
+    let h_nontrivial := h189
     exact (not_subsingleton X))
-theorem fact115 : ¬(PreconnectedSpace Bool) :=
-  propLogic6 _ _ _ fact107 fact114 (fun _ _ ↦ «conditional_rule.discrete-connected-implies-subsingleton» (X := (Bool)))
-theorem fact116 : LocallyCompactSpace Bool :=
-  propLogic2 _ _ fact105 (fun _ ↦ «conditional_rule.alexandrov-implies-locally-compact» (X := (Bool)))
-theorem fact117 : TopologyByExample.CoreCompactSpace Bool :=
-  propLogic1 _ _ fact116 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (Bool)))
-theorem fact118 : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
-theorem fact119 : SecondCountableTopology Bool :=
-  propLogic2 _ _ fact118 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-second-countable» (X := (Bool)))
-theorem fact120 : FirstCountableTopology Bool :=
-  propLogic1 _ _ fact119 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (Bool)))
-theorem fact121 : TopologicalSpace.MetrizableSpace Bool :=
-  propLogic2 _ _ fact107 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (Bool)))
-theorem fact122 : T2Space Bool :=
-  propLogic2 _ _ fact121 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (Bool)))
-theorem fact123 : TopologyByExample.KCSpace Bool :=
-  propLogic1 _ _ fact122 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (Bool)))
-theorem fact124 : ¬(TopologyByExample.PathPreconnectedSpace Bool) :=
-  propLogic3 _ _ fact115 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (Bool)))
-theorem fact125 : RegularSpace Bool :=
-  propLogic2 _ _ fact121 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (Bool)))
-theorem fact126 : TopologyByExample.ScatteredSpace Bool :=
-  propLogic2 _ _ fact107 (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (Bool)))
-theorem fact127 : TopologyByExample.ScottTopologySpace Bool :=
-  propLogic2 _ _ fact104 (fun _ ↦ «conditional_rule.finite-implies-scott» (X := (Bool)))
-theorem fact128 : TopologyByExample.SoberSpace Bool :=
-  propLogic1 _ _ fact122 (fun _ ↦ «conditional_rule.t2-implies-sober» (X := (Bool)))
-theorem fact129 : T0Space Bool :=
-  propLogic2 _ _ fact126 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (Bool)))
-theorem fact130 : TopologyByExample.TDSpace Bool :=
-  propLogic7 _ _ _ fact129 fact105 (fun _ _ ↦ «conditional_rule.alexandrov-t0-implies-t-d» (X := (Bool)))
-theorem fact131 : T1Space Bool :=
-  propLogic1 _ _ fact122 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Bool)))
-theorem fact132 : TopologyByExample.WellFilteredSpace Bool :=
-  propLogic2 _ _ fact123 (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (Bool)))
-theorem fact133 : ZeroDimensionalSpace Bool :=
-  propLogic2 _ _ fact107 (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (Bool)))
-theorem fact134 : AlexandrovDiscrete TopologyByExample.KhalimskyLine := inferInstance
-theorem fact135 : TopologyByExample.BSpace TopologyByExample.KhalimskyLine :=
-  propLogic2 _ _ fact134 (fun _ ↦ «conditional_rule.alexandrov-implies-b-space» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact136 : TopologyByExample.ScatteredSpace TopologyByExample.KhalimskyLine := TopologyByExample.KhalimskyLine.scatteredSpace
-theorem fact137 : BaireSpace TopologyByExample.KhalimskyLine :=
-  propLogic1 _ _ fact136 (fun _ ↦ «conditional_rule.scattered-implies-baire» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact138 : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.KhalimskyLine) := TopologyByExample.KhalimskyLine.not_biconnected
-theorem fact139 : TopologyByExample.CSpace TopologyByExample.KhalimskyLine :=
-  propLogic2 _ _ fact135 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact140 : TopologyByExample.CoherentSpace TopologyByExample.KhalimskyLine := TopologyByExample.DomainTheorySeedValues.khalimskyLine_coherentSpace
-theorem fact141 : ¬(∀ s : Set TopologyByExample.KhalimskyLine, s.Infinite → ∃ x, AccPt x (𝓟 s)) := TopologyByExample.KhalimskyLine.not_limitPointCompact
-theorem fact142 : ¬(CountablyCompactSpace TopologyByExample.KhalimskyLine) :=
-  propLogic0 _ _ fact141 (fun _ ↦ «conditional_rule.countably-compact-implies-limit-point-compact» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact143 : ¬(CompactSpace TopologyByExample.KhalimskyLine) :=
-  propLogic0 _ _ fact142 (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact144 : PrespectralSpace TopologyByExample.KhalimskyLine :=
-  propLogic2 _ _ fact135 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact145 : PreconnectedSpace TopologyByExample.KhalimskyLine := TopologyByExample.KhalimskyLine.preconnectedSpace
-theorem fact146 : LocallyCompactSpace TopologyByExample.KhalimskyLine :=
-  propLogic2 _ _ fact134 (fun _ ↦ «conditional_rule.alexandrov-implies-locally-compact» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact147 : TopologyByExample.CoreCompactSpace TopologyByExample.KhalimskyLine :=
-  propLogic1 _ _ fact146 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact148 : Countable TopologyByExample.KhalimskyLine := inferInstance
-theorem fact149 : TopologyByExample.DSpace TopologyByExample.KhalimskyLine := TopologyByExample.DomainTheorySeedValues.khalimskyLine_dSpace
-theorem fact150 : ¬(Finite TopologyByExample.KhalimskyLine) :=
-  propLogic3 _ _ fact143 (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact151 : FirstCountableTopology TopologyByExample.KhalimskyLine :=
-  propLogic2 _ _ fact134 (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact152 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.KhalimskyLine) :=
-  propLogic3 _ _ fact141 (fun _ ↦ «conditional_rule.ultraconnected-implies-limit-point-compact» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact153 : ¬(IndiscreteTopology TopologyByExample.KhalimskyLine) :=
-  propLogic0 _ _ fact152 (fun _ ↦ «conditional_rule.indiscrete-implies-ultraconnected» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact154 : ¬(ZeroDimensionalSpace TopologyByExample.KhalimskyLine) :=
-  propLogic18 _ _ _ fact145 fact153 (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact155 : ¬(TopologyByExample.KCSpace TopologyByExample.KhalimskyLine) :=
-  propLogic31 _ _ _ fact144 fact154 (fun _ _ ↦ «conditional_rule.kc-compact-open-basis-implies-zero-dimensional» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact156 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.KhalimskyLine) :=
-  propLogic3 _ _ fact143 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact157 : TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskyLine :=
-  propLogic25 _ _ _ fact145 fact148 (fun _ _ ↦ «conditional_rule.connected-countable-implies-strongly-connected» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact158 : ¬(NormalSpace TopologyByExample.KhalimskyLine) :=
-  propLogic22 _ _ _ fact157 fact152 (fun _ _ ↦ «conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact159 : ParacompactSpace TopologyByExample.KhalimskyLine := TopologyByExample.KhalimskyLine.paracompactSpace
-theorem fact160 : TopologyByExample.ScottTopologySpace TopologyByExample.KhalimskyLine :=
-  propLogic25 _ _ _ fact139 fact149 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact161 : SecondCountableTopology TopologyByExample.KhalimskyLine :=
-  propLogic25 _ _ _ fact148 fact151 (fun _ _ ↦ «conditional_rule.countable-first-countable-implies-second-countable» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact162 : TopologyByExample.SoberSpace TopologyByExample.KhalimskyLine :=
-  propLogic25 _ _ _ fact139 fact149 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-sober» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact163 : ¬(Subsingleton TopologyByExample.KhalimskyLine) :=
-  propLogic3 _ _ fact138 (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact164 : T0Space TopologyByExample.KhalimskyLine :=
-  propLogic2 _ _ fact136 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact165 : TopologyByExample.TDSpace TopologyByExample.KhalimskyLine :=
-  propLogic7 _ _ _ fact164 fact134 (fun _ _ ↦ «conditional_rule.alexandrov-t0-implies-t-d» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact166 : ¬(TotallyDisconnectedSpace TopologyByExample.KhalimskyLine) :=
-  propLogic18 _ _ _ fact145 fact163 (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact167 : ¬(T1Space TopologyByExample.KhalimskyLine) :=
-  propLogic54 _ _ _ fact136 fact166 (fun _ _ ↦ «conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact168 : ¬(T2Space TopologyByExample.KhalimskyLine) :=
-  propLogic21 _ _ _ fact159 fact158 (fun _ _ ↦ «conditional_rule.paracompact-t2-implies-normal» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact169 : TopologyByExample.WellFilteredSpace TopologyByExample.KhalimskyLine :=
-  propLogic2 _ _ fact162 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.KhalimskyLine)))
-theorem fact170 : ¬(PrespectralSpace (TopologyByExample.LineWithOrigins Bool)) := TopologyByExample.DomainTheorySeedValues.lineTwoOrigins_not_prespectralSpace
-theorem fact171 : ¬(TopologyByExample.BSpace (TopologyByExample.LineWithOrigins Bool)) :=
-  propLogic0 _ _ fact170 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (TopologyByExample.LineWithOrigins Bool)))
-theorem fact172 : ¬(AlexandrovDiscrete (TopologyByExample.LineWithOrigins Bool)) :=
-  propLogic0 _ _ fact171 (fun _ ↦ «conditional_rule.alexandrov-implies-b-space» (X := (TopologyByExample.LineWithOrigins Bool)))
-theorem fact173 : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.LineWithOrigins Bool)) :=
-  have h300 : Nontrivial Bool := inferInstance
-  let : Nontrivial Bool := h300
+theorem fact101 : ¬(PreconnectedSpace Bool) :=
+  propLogic6 _ _ _ fact93 fact100 (fun _ _ ↦ «conditional_rule.discrete-connected-implies-subsingleton» (X := (Bool)))
+theorem fact102 : LocallyCompactSpace Bool :=
+  propLogic2 _ _ fact91 (fun _ ↦ «conditional_rule.alexandrov-implies-locally-compact» (X := (Bool)))
+theorem fact103 : TopologyByExample.CoreCompactSpace Bool :=
+  propLogic1 _ _ fact102 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (Bool)))
+theorem fact104 : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+theorem fact105 : SecondCountableTopology Bool :=
+  propLogic2 _ _ fact104 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-second-countable» (X := (Bool)))
+theorem fact106 : FirstCountableTopology Bool :=
+  propLogic1 _ _ fact105 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (Bool)))
+theorem fact107 : TopologicalSpace.MetrizableSpace Bool :=
+  propLogic2 _ _ fact93 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (Bool)))
+theorem fact108 : T2Space Bool :=
+  propLogic2 _ _ fact107 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (Bool)))
+theorem fact109 : TopologyByExample.KCSpace Bool :=
+  propLogic1 _ _ fact108 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (Bool)))
+theorem fact110 : ¬(TopologyByExample.PathPreconnectedSpace Bool) :=
+  propLogic3 _ _ fact101 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (Bool)))
+theorem fact111 : RegularSpace Bool :=
+  propLogic2 _ _ fact107 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (Bool)))
+theorem fact112 : TopologyByExample.ScatteredSpace Bool :=
+  propLogic2 _ _ fact93 (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (Bool)))
+theorem fact113 : TopologyByExample.ScottTopologySpace Bool :=
+  propLogic2 _ _ fact90 (fun _ ↦ «conditional_rule.finite-implies-scott» (X := (Bool)))
+theorem fact114 : TopologyByExample.SoberSpace Bool :=
+  propLogic1 _ _ fact108 (fun _ ↦ «conditional_rule.t2-implies-sober» (X := (Bool)))
+theorem fact115 : T0Space Bool :=
+  propLogic2 _ _ fact112 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (Bool)))
+theorem fact116 : TopologyByExample.TDSpace Bool :=
+  propLogic7 _ _ _ fact115 fact91 (fun _ _ ↦ «conditional_rule.alexandrov-t0-implies-t-d» (X := (Bool)))
+theorem fact117 : T1Space Bool :=
+  propLogic1 _ _ fact108 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Bool)))
+theorem fact118 : TopologyByExample.WellFilteredSpace Bool :=
+  propLogic2 _ _ fact109 (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (Bool)))
+theorem fact119 : ZeroDimensionalSpace Bool :=
+  propLogic2 _ _ fact93 (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (Bool)))
+theorem fact120 : AlexandrovDiscrete TopologyByExample.KhalimskyLine := inferInstance
+theorem fact121 : TopologyByExample.BSpace TopologyByExample.KhalimskyLine :=
+  propLogic2 _ _ fact120 (fun _ ↦ «conditional_rule.alexandrov-implies-b-space» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact122 : TopologyByExample.ScatteredSpace TopologyByExample.KhalimskyLine := TopologyByExample.KhalimskyLine.scatteredSpace
+theorem fact123 : BaireSpace TopologyByExample.KhalimskyLine :=
+  propLogic1 _ _ fact122 (fun _ ↦ «conditional_rule.scattered-implies-baire» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact124 : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.KhalimskyLine) := TopologyByExample.KhalimskyLine.not_biconnected
+theorem fact125 : TopologyByExample.CSpace TopologyByExample.KhalimskyLine :=
+  propLogic2 _ _ fact121 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact126 : TopologyByExample.CoherentSpace TopologyByExample.KhalimskyLine := TopologyByExample.DomainTheorySeedValues.khalimskyLine_coherentSpace
+theorem fact127 : ¬(∀ s : Set TopologyByExample.KhalimskyLine, s.Infinite → ∃ x, AccPt x (𝓟 s)) := TopologyByExample.KhalimskyLine.not_limitPointCompact
+theorem fact128 : ¬(CountablyCompactSpace TopologyByExample.KhalimskyLine) :=
+  propLogic0 _ _ fact127 (fun _ ↦ «conditional_rule.countably-compact-implies-limit-point-compact» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact129 : ¬(CompactSpace TopologyByExample.KhalimskyLine) :=
+  propLogic0 _ _ fact128 (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact130 : PrespectralSpace TopologyByExample.KhalimskyLine :=
+  propLogic2 _ _ fact121 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact131 : PreconnectedSpace TopologyByExample.KhalimskyLine := TopologyByExample.KhalimskyLine.preconnectedSpace
+theorem fact132 : LocallyCompactSpace TopologyByExample.KhalimskyLine :=
+  propLogic2 _ _ fact120 (fun _ ↦ «conditional_rule.alexandrov-implies-locally-compact» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact133 : TopologyByExample.CoreCompactSpace TopologyByExample.KhalimskyLine :=
+  propLogic1 _ _ fact132 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact134 : Countable TopologyByExample.KhalimskyLine := inferInstance
+theorem fact135 : TopologyByExample.DSpace TopologyByExample.KhalimskyLine := TopologyByExample.DomainTheorySeedValues.khalimskyLine_dSpace
+theorem fact136 : ¬(Finite TopologyByExample.KhalimskyLine) :=
+  propLogic3 _ _ fact129 (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact137 : FirstCountableTopology TopologyByExample.KhalimskyLine :=
+  propLogic2 _ _ fact120 (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact138 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.KhalimskyLine) :=
+  propLogic3 _ _ fact127 (fun _ ↦ «conditional_rule.ultraconnected-implies-limit-point-compact» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact139 : ¬(IndiscreteTopology TopologyByExample.KhalimskyLine) :=
+  propLogic0 _ _ fact138 (fun _ ↦ «conditional_rule.indiscrete-implies-ultraconnected» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact140 : ¬(ZeroDimensionalSpace TopologyByExample.KhalimskyLine) :=
+  propLogic18 _ _ _ fact131 fact139 (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact141 : ¬(TopologyByExample.KCSpace TopologyByExample.KhalimskyLine) :=
+  propLogic31 _ _ _ fact130 fact140 (fun _ _ ↦ «conditional_rule.kc-compact-open-basis-implies-zero-dimensional» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact142 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.KhalimskyLine) :=
+  propLogic3 _ _ fact129 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact143 : TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskyLine :=
+  propLogic25 _ _ _ fact131 fact134 (fun _ _ ↦ «conditional_rule.connected-countable-implies-strongly-connected» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact144 : ¬(NormalSpace TopologyByExample.KhalimskyLine) :=
+  propLogic22 _ _ _ fact143 fact138 (fun _ _ ↦ «conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact145 : ParacompactSpace TopologyByExample.KhalimskyLine := TopologyByExample.KhalimskyLine.paracompactSpace
+theorem fact146 : TopologyByExample.ScottTopologySpace TopologyByExample.KhalimskyLine :=
+  propLogic25 _ _ _ fact125 fact135 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact147 : SecondCountableTopology TopologyByExample.KhalimskyLine :=
+  propLogic25 _ _ _ fact134 fact137 (fun _ _ ↦ «conditional_rule.countable-first-countable-implies-second-countable» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact148 : TopologyByExample.SoberSpace TopologyByExample.KhalimskyLine :=
+  propLogic25 _ _ _ fact125 fact135 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-sober» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact149 : ¬(Subsingleton TopologyByExample.KhalimskyLine) :=
+  propLogic3 _ _ fact124 (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact150 : T0Space TopologyByExample.KhalimskyLine :=
+  propLogic2 _ _ fact122 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact151 : TopologyByExample.TDSpace TopologyByExample.KhalimskyLine :=
+  propLogic7 _ _ _ fact150 fact120 (fun _ _ ↦ «conditional_rule.alexandrov-t0-implies-t-d» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact152 : ¬(TotallyDisconnectedSpace TopologyByExample.KhalimskyLine) :=
+  propLogic18 _ _ _ fact131 fact149 (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact153 : ¬(T1Space TopologyByExample.KhalimskyLine) :=
+  propLogic56 _ _ _ fact122 fact152 (fun _ _ ↦ «conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact154 : ¬(T2Space TopologyByExample.KhalimskyLine) :=
+  propLogic21 _ _ _ fact145 fact144 (fun _ _ ↦ «conditional_rule.paracompact-t2-implies-normal» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact155 : TopologyByExample.WellFilteredSpace TopologyByExample.KhalimskyLine :=
+  propLogic2 _ _ fact148 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.KhalimskyLine)))
+theorem fact156 : ¬(PrespectralSpace (TopologyByExample.LineWithOrigins Bool)) := TopologyByExample.DomainTheorySeedValues.lineTwoOrigins_not_prespectralSpace
+theorem fact157 : ¬(TopologyByExample.BSpace (TopologyByExample.LineWithOrigins Bool)) :=
+  propLogic0 _ _ fact156 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (TopologyByExample.LineWithOrigins Bool)))
+theorem fact158 : ¬(AlexandrovDiscrete (TopologyByExample.LineWithOrigins Bool)) :=
+  propLogic0 _ _ fact157 (fun _ ↦ «conditional_rule.alexandrov-implies-b-space» (X := (TopologyByExample.LineWithOrigins Bool)))
+theorem fact159 : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.LineWithOrigins Bool)) :=
+  have h284 : Nontrivial Bool := inferInstance
+  let : Nontrivial Bool := h284
   (by
     let I := Bool
-    let h_nontrivial := h300
+    let h_nontrivial := h284
     exact (TopologyByExample.not_arcConnectedSpace_lineWithOrigins))
-theorem fact174 : BaireSpace (TopologyByExample.LineWithOrigins Bool) :=
+theorem fact160 : BaireSpace (TopologyByExample.LineWithOrigins Bool) :=
   (by
     let I := Bool
     exact (TopologyByExample.LineWithOrigins.baireSpace))
-theorem fact175 : T1Space (TopologyByExample.LineWithOrigins Bool) :=
+theorem fact161 : T1Space (TopologyByExample.LineWithOrigins Bool) :=
   (by
     let I := Bool
     exact (TopologyByExample.LineWithOrigins.t1Space))
-theorem fact176 : TopologyByExample.TDSpace (TopologyByExample.LineWithOrigins Bool) :=
-  propLogic1 _ _ fact175 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.LineWithOrigins Bool)))
-theorem fact177 : ¬(TopologyByExample.CSpace (TopologyByExample.LineWithOrigins Bool)) :=
-  propLogic11 _ _ _ fact176 fact172 (fun _ _ ↦ «conditional_rule.t-d-c-space-implies-alexandrov» (X := (TopologyByExample.LineWithOrigins Bool)))
-theorem fact178 : ¬(TopologyByExample.CoherentSpace (TopologyByExample.LineWithOrigins Bool)) := TopologyByExample.DomainTheorySeedValues.lineTwoOrigins_not_coherentSpace
-theorem fact179 : ¬(TopologyByExample.PseudocompactSpace (TopologyByExample.LineWithOrigins Bool)) :=
-  have h310 : Nontrivial Bool := inferInstance
-  let : Nontrivial Bool := h310
-  have h311 : Nonempty Bool := (by
+theorem fact162 : TopologyByExample.TDSpace (TopologyByExample.LineWithOrigins Bool) :=
+  propLogic1 _ _ fact161 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.LineWithOrigins Bool)))
+theorem fact163 : ¬(TopologyByExample.CSpace (TopologyByExample.LineWithOrigins Bool)) :=
+  propLogic11 _ _ _ fact162 fact158 (fun _ _ ↦ «conditional_rule.t-d-c-space-implies-alexandrov» (X := (TopologyByExample.LineWithOrigins Bool)))
+theorem fact164 : ¬(TopologyByExample.CoherentSpace (TopologyByExample.LineWithOrigins Bool)) := TopologyByExample.DomainTheorySeedValues.lineTwoOrigins_not_coherentSpace
+theorem fact165 : ¬(TopologyByExample.PseudocompactSpace (TopologyByExample.LineWithOrigins Bool)) :=
+  have h294 : Nontrivial Bool := inferInstance
+  let : Nontrivial Bool := h294
+  have h295 : Nonempty Bool := (by
     let I := Bool
-    let h_nontrivial := h310
+    let h_nontrivial := h294
     exact (inferInstance))
-  let : Nonempty Bool := h311
+  let : Nonempty Bool := h295
   (by
     let I := Bool
-    let h_nontrivial := h310
-    let h_nonempty := h311
+    let h_nontrivial := h294
+    let h_nonempty := h295
     exact (TopologyByExample.LineWithOrigins.not_pseudocompactSpace))
-theorem fact180 : ¬(CountablyCompactSpace (TopologyByExample.LineWithOrigins Bool)) :=
-  propLogic0 _ _ fact179 (fun _ ↦ «conditional_rule.countably-compact-implies-pseudocompact» (X := (TopologyByExample.LineWithOrigins Bool)))
-theorem fact181 : ¬(CompactSpace (TopologyByExample.LineWithOrigins Bool)) :=
-  propLogic0 _ _ fact180 (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.LineWithOrigins Bool)))
-theorem fact182 : TopologyByExample.PathPreconnectedSpace (TopologyByExample.LineWithOrigins Bool) :=
+theorem fact166 : ¬(CountablyCompactSpace (TopologyByExample.LineWithOrigins Bool)) :=
+  propLogic0 _ _ fact165 (fun _ ↦ «conditional_rule.countably-compact-implies-pseudocompact» (X := (TopologyByExample.LineWithOrigins Bool)))
+theorem fact167 : ¬(CompactSpace (TopologyByExample.LineWithOrigins Bool)) :=
+  propLogic0 _ _ fact166 (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.LineWithOrigins Bool)))
+theorem fact168 : TopologyByExample.PathPreconnectedSpace (TopologyByExample.LineWithOrigins Bool) :=
   (by
     let I := Bool
     exact (TopologyByExample.LineWithOrigins.pathPreconnectedSpace))
-theorem fact183 : PreconnectedSpace (TopologyByExample.LineWithOrigins Bool) :=
-  propLogic1 _ _ fact182 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.LineWithOrigins Bool)))
-theorem fact184 : LocallyCompactSpace (TopologyByExample.LineWithOrigins Bool) :=
+theorem fact169 : PreconnectedSpace (TopologyByExample.LineWithOrigins Bool) :=
+  propLogic1 _ _ fact168 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.LineWithOrigins Bool)))
+theorem fact170 : LocallyCompactSpace (TopologyByExample.LineWithOrigins Bool) :=
   (by
     let I := Bool
     exact (TopologyByExample.LineWithOrigins.locallyCompactSpace))
-theorem fact185 : TopologyByExample.CoreCompactSpace (TopologyByExample.LineWithOrigins Bool) :=
-  propLogic1 _ _ fact184 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.LineWithOrigins Bool)))
-theorem fact186 : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.LineWithOrigins Bool)) :=
-  propLogic3 _ _ fact179 (fun _ ↦ «conditional_rule.strongly-connected-implies-pseudocompact» (X := (TopologyByExample.LineWithOrigins Bool)))
-theorem fact187 : ¬(Countable (TopologyByExample.LineWithOrigins Bool)) :=
-  propLogic54 _ _ _ fact183 fact186 (fun _ _ ↦ «conditional_rule.connected-countable-implies-strongly-connected» (X := (TopologyByExample.LineWithOrigins Bool)))
-theorem fact188 : TopologyByExample.DSpace (TopologyByExample.LineWithOrigins Bool) :=
-  propLogic1 _ _ fact175 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (TopologyByExample.LineWithOrigins Bool)))
-theorem fact189 : ¬(TopologicalSpace.NoetherianSpace (TopologyByExample.LineWithOrigins Bool)) :=
-  propLogic3 _ _ fact178 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (TopologyByExample.LineWithOrigins Bool)))
-theorem fact190 : ¬(Finite (TopologyByExample.LineWithOrigins Bool)) :=
-  propLogic0 _ _ fact189 (fun _ ↦ «conditional_rule.finite-implies-noetherian» (X := (TopologyByExample.LineWithOrigins Bool)))
-theorem fact191 : ¬(TopologyByExample.KCSpace (TopologyByExample.LineWithOrigins Bool)) :=
-  propLogic3 _ _ fact178 (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (TopologyByExample.LineWithOrigins Bool)))
-theorem fact192 : ¬(TopologyByExample.ScottTopologySpace (TopologyByExample.LineWithOrigins Bool)) :=
-  propLogic11 _ _ _ fact176 fact172 (fun _ _ ↦ «conditional_rule.t-d-scott-implies-alexandrov» (X := (TopologyByExample.LineWithOrigins Bool)))
-theorem fact193 : TopologyByExample.SoberSpace (TopologyByExample.LineWithOrigins Bool) := TopologyByExample.DomainTheorySeedValues.lineTwoOrigins_soberSpace
-theorem fact194 : T0Space (TopologyByExample.LineWithOrigins Bool) :=
-  propLogic1 _ _ fact175 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.LineWithOrigins Bool)))
-theorem fact195 : ¬(T2Space (TopologyByExample.LineWithOrigins Bool)) :=
-  propLogic26 _ _ _ fact182 fact173 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (TopologyByExample.LineWithOrigins Bool)))
-theorem fact196 : ¬(ZeroDimensionalSpace (TopologyByExample.LineWithOrigins Bool)) :=
-  propLogic26 _ _ _ fact184 fact170 (fun _ _ ↦ «conditional_rule.zero-dimensional-locally-compact-implies-compact-open-basis» (X := (TopologyByExample.LineWithOrigins Bool)))
-theorem fact197 : ¬(LocallyConnectedSpace TopologyByExample.MisraSparse.EnumeratedLimit) := TopologyByExample.MisraSparse.EnumeratedLimit.not_locallyConnectedSpace
-theorem fact198 : ¬(LocallyPathConnectedSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic3 _ _ fact197 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact199 : ¬(AlexandrovDiscrete TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic0 _ _ fact198 (fun _ ↦ «conditional_rule.alexandrov-implies-locally-path-connected» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact200 : T2Space TopologyByExample.MisraSparse.EnumeratedLimit := inferInstance
-theorem fact201 : T1Space TopologyByExample.MisraSparse.EnumeratedLimit :=
-  propLogic1 _ _ fact200 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact202 : TopologyByExample.TDSpace TopologyByExample.MisraSparse.EnumeratedLimit :=
-  propLogic1 _ _ fact201 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact203 : ¬(TopologyByExample.CSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic11 _ _ _ fact202 fact199 (fun _ _ ↦ «conditional_rule.t-d-c-space-implies-alexandrov» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact204 : ¬(TopologyByExample.BSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic0 _ _ fact203 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact205 : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.MisraSparse.EnumeratedLimit)) := not_not_intro TopologyByExample.MisraSparse.EnumeratedLimit.isMeagre_univ
+theorem fact171 : TopologyByExample.CoreCompactSpace (TopologyByExample.LineWithOrigins Bool) :=
+  propLogic1 _ _ fact170 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.LineWithOrigins Bool)))
+theorem fact172 : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.LineWithOrigins Bool)) :=
+  propLogic3 _ _ fact165 (fun _ ↦ «conditional_rule.strongly-connected-implies-pseudocompact» (X := (TopologyByExample.LineWithOrigins Bool)))
+theorem fact173 : ¬(Countable (TopologyByExample.LineWithOrigins Bool)) :=
+  propLogic56 _ _ _ fact169 fact172 (fun _ _ ↦ «conditional_rule.connected-countable-implies-strongly-connected» (X := (TopologyByExample.LineWithOrigins Bool)))
+theorem fact174 : TopologyByExample.DSpace (TopologyByExample.LineWithOrigins Bool) :=
+  propLogic1 _ _ fact161 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (TopologyByExample.LineWithOrigins Bool)))
+theorem fact175 : ¬(TopologicalSpace.NoetherianSpace (TopologyByExample.LineWithOrigins Bool)) :=
+  propLogic3 _ _ fact164 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (TopologyByExample.LineWithOrigins Bool)))
+theorem fact176 : ¬(Finite (TopologyByExample.LineWithOrigins Bool)) :=
+  propLogic0 _ _ fact175 (fun _ ↦ «conditional_rule.finite-implies-noetherian» (X := (TopologyByExample.LineWithOrigins Bool)))
+theorem fact177 : ¬(TopologyByExample.KCSpace (TopologyByExample.LineWithOrigins Bool)) :=
+  propLogic3 _ _ fact164 (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (TopologyByExample.LineWithOrigins Bool)))
+theorem fact178 : ¬(TopologyByExample.ScottTopologySpace (TopologyByExample.LineWithOrigins Bool)) :=
+  propLogic11 _ _ _ fact162 fact158 (fun _ _ ↦ «conditional_rule.t-d-scott-implies-alexandrov» (X := (TopologyByExample.LineWithOrigins Bool)))
+theorem fact179 : TopologyByExample.SoberSpace (TopologyByExample.LineWithOrigins Bool) := TopologyByExample.DomainTheorySeedValues.lineTwoOrigins_soberSpace
+theorem fact180 : T0Space (TopologyByExample.LineWithOrigins Bool) :=
+  propLogic1 _ _ fact161 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.LineWithOrigins Bool)))
+theorem fact181 : ¬(T2Space (TopologyByExample.LineWithOrigins Bool)) :=
+  propLogic26 _ _ _ fact168 fact159 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (TopologyByExample.LineWithOrigins Bool)))
+theorem fact182 : ¬(ZeroDimensionalSpace (TopologyByExample.LineWithOrigins Bool)) :=
+  propLogic26 _ _ _ fact170 fact156 (fun _ _ ↦ «conditional_rule.zero-dimensional-locally-compact-implies-compact-open-basis» (X := (TopologyByExample.LineWithOrigins Bool)))
+theorem fact183 : ¬(LocallyConnectedSpace TopologyByExample.MisraSparse.EnumeratedLimit) := TopologyByExample.MisraSparse.EnumeratedLimit.not_locallyConnectedSpace
+theorem fact184 : ¬(LocallyPathConnectedSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic3 _ _ fact183 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact185 : ¬(AlexandrovDiscrete TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic0 _ _ fact184 (fun _ ↦ «conditional_rule.alexandrov-implies-locally-path-connected» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact186 : T2Space TopologyByExample.MisraSparse.EnumeratedLimit := inferInstance
+theorem fact187 : T1Space TopologyByExample.MisraSparse.EnumeratedLimit :=
+  propLogic1 _ _ fact186 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact188 : TopologyByExample.TDSpace TopologyByExample.MisraSparse.EnumeratedLimit :=
+  propLogic1 _ _ fact187 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact189 : ¬(TopologyByExample.CSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic11 _ _ _ fact188 fact185 (fun _ _ ↦ «conditional_rule.t-d-c-space-implies-alexandrov» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact190 : ¬(TopologyByExample.BSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic0 _ _ fact189 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact191 : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.MisraSparse.EnumeratedLimit)) := not_not_intro TopologyByExample.MisraSparse.EnumeratedLimit.isMeagre_univ
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition206 : Nonempty TopologyByExample.MisraSparse.EnumeratedLimit := by
-  have h353 : Nonempty TopologyByExample.MisraSparse.EnumeratedLimit := inferInstance
-  exact h353
-theorem fact207 : ¬(BaireSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  have _h354 : Nonempty TopologyByExample.MisraSparse.EnumeratedLimit := condition206
-  propLogic0 _ _ fact205 (fun _ ↦ «conditional_rule.baire-nonempty-implies-second-category» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact208 : TopologyByExample.KCSpace TopologyByExample.MisraSparse.EnumeratedLimit :=
-  propLogic1 _ _ fact200 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact209 : TopologyByExample.CoherentSpace TopologyByExample.MisraSparse.EnumeratedLimit :=
-  propLogic1 _ _ fact208 (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact210 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.MisraSparse.EnumeratedLimit) := TopologyByExample.MisraSparse.EnumeratedLimit.not_countablyParacompactSpace
-theorem fact211 : ¬(CountablyCompactSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic0 _ _ fact210 (fun _ ↦ «conditional_rule.countably-compact-implies-countably-paracompact» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact212 : ¬(CompactSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic0 _ _ fact211 (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact213 : TopologyByExample.PSpace TopologyByExample.MisraSparse.EnumeratedLimit := inferInstance
-theorem fact214 : ¬(DiscreteTopology TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic0 _ _ fact197 (fun _ ↦ «conditional_rule.discrete-implies-locally-connected» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact215 : ¬(WeaklyLocallyCompactSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic92 _ _ _ _ fact213 fact201 fact214 (fun _ _ _ ↦ «conditional_rule.p-space-weakly-locally-compact-discrete» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact216 : ¬(LocallyCompactSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic0 _ _ fact215 (fun _ ↦ «conditional_rule.locally-compact-implies-weakly-locally-compact» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact217 : ¬(PrespectralSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic0 _ _ fact216 (fun _ ↦ «conditional_rule.compact-open-basis-implies-locally-compact» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact218 : TopologyByExample.SoberSpace TopologyByExample.MisraSparse.EnumeratedLimit :=
-  propLogic1 _ _ fact200 (fun _ ↦ «conditional_rule.t2-implies-sober» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact219 : ¬(TopologyByExample.CoreCompactSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic10 _ _ _ fact218 fact216 (fun _ _ ↦ «conditional_rule.sober-core-compact-implies-locally-compact» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact220 : ¬(∀ S : Set (Set TopologyByExample.MisraSparse.EnumeratedLimit), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.MisraSparse.EnumeratedLimit.not_countableChainCondition
-theorem fact221 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic3 _ _ fact220 (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact222 : ¬(Countable TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic0 _ _ fact221 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact223 : TopologyByExample.DSpace TopologyByExample.MisraSparse.EnumeratedLimit :=
-  propLogic1 _ _ fact201 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact224 : ¬(TopologyByExample.DyadicSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic3 _ _ fact220 (fun _ ↦ «conditional_rule.dyadic-implies-ccc» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact225 : ¬(Finite TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic93 _ _ _ fact200 fact224 (fun _ _ ↦ «conditional_rule.finite-t2-implies-dyadic» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact226 : ¬(FirstCountableTopology TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic94 _ _ _ _ fact213 fact201 fact214 (fun _ _ _ ↦ «conditional_rule.p-space-first-countable-discrete» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact227 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic3 _ _ fact212 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact228 : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic11 _ _ _ fact202 fact199 (fun _ _ ↦ «conditional_rule.t-d-scott-implies-alexandrov» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact229 : ¬(SecondCountableTopology TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic0 _ _ fact221 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact230 : T0Space TopologyByExample.MisraSparse.EnumeratedLimit :=
-  propLogic1 _ _ fact201 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact231 : ¬(T25Space TopologyByExample.MisraSparse.EnumeratedLimit) := TopologyByExample.MisraSparse.EnumeratedLimit.not_t25Space
-theorem fact232 : ¬(TotallySeparatedSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic0 _ _ fact231 (fun _ ↦ «conditional_rule.totally-separated-implies-urysohn» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact233 : TopologyByExample.WellFilteredSpace TopologyByExample.MisraSparse.EnumeratedLimit :=
-  propLogic2 _ _ fact208 (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact234 : ¬(ZeroDimensionalSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic5 _ _ _ fact230 fact232 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
-theorem fact235 : AlexandrovDiscrete TopologyByExample.NatTwoTopsAlexSpace := TopologyByExample.NatTwoTopsAlexSpace.instAlexandrovDiscrete
-theorem fact236 : TopologyByExample.BSpace TopologyByExample.NatTwoTopsAlexSpace :=
-  propLogic2 _ _ fact235 (fun _ ↦ «conditional_rule.alexandrov-implies-b-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact237 : BaireSpace TopologyByExample.NatTwoTopsAlexSpace := TopologyByExample.NatTwoTopsAlexSpace.instBaireSpace
-theorem fact238 : TopologyByExample.CSpace TopologyByExample.NatTwoTopsAlexSpace :=
-  propLogic2 _ _ fact236 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact239 : TopologicalSpace.NoetherianSpace TopologyByExample.NatTwoTopsAlexSpace := TopologyByExample.NatTwoTopsAlexSpace.instNoetherianSpace
-theorem fact240 : TopologyByExample.CoherentSpace TopologyByExample.NatTwoTopsAlexSpace :=
-  propLogic1 _ _ fact239 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact241 : CompactSpace TopologyByExample.NatTwoTopsAlexSpace :=
-  propLogic1 _ _ fact239 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact242 : PrespectralSpace TopologyByExample.NatTwoTopsAlexSpace :=
-  propLogic1 _ _ fact239 (fun _ ↦ «conditional_rule.noetherian-implies-compact-open-basis» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact243 : LocallyCompactSpace TopologyByExample.NatTwoTopsAlexSpace :=
-  propLogic2 _ _ fact235 (fun _ ↦ «conditional_rule.alexandrov-implies-locally-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact244 : TopologyByExample.CoreCompactSpace TopologyByExample.NatTwoTopsAlexSpace :=
-  propLogic1 _ _ fact243 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact245 : Countable TopologyByExample.NatTwoTopsAlexSpace := TopologyByExample.NatTwoTopsAlexSpace.instCountable
-theorem fact246 : ¬(TopologyByExample.DSpace TopologyByExample.NatTwoTopsAlexSpace) := TopologyByExample.NatTwoTopsAlexSpace.not_dSpace
-theorem fact247 : ¬(Finite TopologyByExample.NatTwoTopsAlexSpace) := TopologyByExample.NatTwoTopsAlexSpace.not_finite
-theorem fact248 : FirstCountableTopology TopologyByExample.NatTwoTopsAlexSpace :=
-  propLogic2 _ _ fact235 (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact249 : ¬(TopologyByExample.KCSpace TopologyByExample.NatTwoTopsAlexSpace) :=
-  propLogic11 _ _ _ fact239 fact247 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact250 : TopologyByExample.ScottTopologySpace TopologyByExample.NatTwoTopsAlexSpace := TopologyByExample.NatTwoTopsAlexSpace.instScottTopologySpace
-theorem fact251 : SecondCountableTopology TopologyByExample.NatTwoTopsAlexSpace :=
-  propLogic25 _ _ _ fact245 fact248 (fun _ _ ↦ «conditional_rule.countable-first-countable-implies-second-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact252 : T0Space TopologyByExample.NatTwoTopsAlexSpace := TopologyByExample.NatTwoTopsAlexSpace.instT0Space
-theorem fact253 : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.NatTwoTopsAlexSpace) :=
-  propLogic21 _ _ _ fact252 fact246 (fun _ _ ↦ «conditional_rule.well-filtered-t0-implies-d-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact254 : ¬(TopologyByExample.SoberSpace TopologyByExample.NatTwoTopsAlexSpace) :=
-  propLogic0 _ _ fact253 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact255 : TopologyByExample.TDSpace TopologyByExample.NatTwoTopsAlexSpace :=
-  propLogic7 _ _ _ fact252 fact235 (fun _ _ ↦ «conditional_rule.alexandrov-t0-implies-t-d» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact256 : ¬(T1Space TopologyByExample.NatTwoTopsAlexSpace) := TopologyByExample.NatTwoTopsAlexSpace.not_t1Space
-theorem fact257 : ¬(T2Space TopologyByExample.NatTwoTopsAlexSpace) :=
-  propLogic3 _ _ fact256 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact258 : ¬(TotallySeparatedSpace TopologyByExample.NatTwoTopsAlexSpace) :=
-  propLogic3 _ _ fact257 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact259 : ¬(ZeroDimensionalSpace TopologyByExample.NatTwoTopsAlexSpace) :=
-  propLogic5 _ _ _ fact252 fact258 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact260 : ¬(FirstCountableTopology TopologyByExample.OmegaOneSuccScottSpace) := TopologyByExample.OmegaOneSuccScottSpace.not_firstCountableTopology
-theorem fact261 : ¬(AlexandrovDiscrete TopologyByExample.OmegaOneSuccScottSpace) :=
-  propLogic0 _ _ fact260 (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact262 : TopologyByExample.BSpace TopologyByExample.OmegaOneSuccScottSpace := inferInstance
-theorem fact263 : TopologyByExample.CSpace TopologyByExample.OmegaOneSuccScottSpace :=
-  propLogic2 _ _ fact262 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact264 : LocallyCompactSpace TopologyByExample.OmegaOneSuccScottSpace :=
-  propLogic2 _ _ fact263 (fun _ ↦ «conditional_rule.c-space-implies-locally-compact» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact265 : TopologyByExample.DSpace TopologyByExample.OmegaOneSuccScottSpace := inferInstance
-theorem fact266 : TopologyByExample.SoberSpace TopologyByExample.OmegaOneSuccScottSpace :=
-  propLogic25 _ _ _ fact263 fact265 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-sober» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact267 : TopologyByExample.WellFilteredSpace TopologyByExample.OmegaOneSuccScottSpace :=
-  propLogic2 _ _ fact266 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact268 : BaireSpace TopologyByExample.OmegaOneSuccScottSpace :=
-  propLogic46 _ _ _ fact264 fact267 (fun _ _ ↦ «conditional_rule.locally-compact-well-filtered-implies-baire» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact269 : TopologicalSpace.NoetherianSpace TopologyByExample.OmegaOneSuccScottSpace := inferInstance
-theorem fact270 : TopologyByExample.CoherentSpace TopologyByExample.OmegaOneSuccScottSpace :=
-  propLogic1 _ _ fact269 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact271 : CompactSpace TopologyByExample.OmegaOneSuccScottSpace :=
-  propLogic1 _ _ fact269 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact272 : TopologyByExample.CoreCompactSpace TopologyByExample.OmegaOneSuccScottSpace :=
-  propLogic1 _ _ fact264 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact273 : ¬(Countable TopologyByExample.OmegaOneSuccScottSpace) := TopologyByExample.OmegaOneSuccScottSpace.not_countable
-theorem fact274 : ¬(Finite TopologyByExample.OmegaOneSuccScottSpace) :=
-  propLogic3 _ _ fact273 (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact275 : ¬(TopologyByExample.KCSpace TopologyByExample.OmegaOneSuccScottSpace) :=
-  propLogic11 _ _ _ fact269 fact274 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact276 : TopologyByExample.ScottTopologySpace TopologyByExample.OmegaOneSuccScottSpace :=
-  propLogic25 _ _ _ fact263 fact265 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact277 : ¬(SecondCountableTopology TopologyByExample.OmegaOneSuccScottSpace) :=
-  propLogic3 _ _ fact260 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact278 : ¬(TopologyByExample.TDSpace TopologyByExample.OmegaOneSuccScottSpace) := TopologyByExample.OmegaOneSuccScottSpace.not_tdSpace
-theorem fact279 : T0Space TopologyByExample.OmegaOneSuccScottSpace := inferInstance
-theorem fact280 : ¬(T1Space TopologyByExample.OmegaOneSuccScottSpace) :=
-  propLogic3 _ _ fact278 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact281 : ¬(T2Space TopologyByExample.OmegaOneSuccScottSpace) :=
-  propLogic3 _ _ fact280 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact282 : ¬(TotallySeparatedSpace TopologyByExample.OmegaOneSuccScottSpace) :=
-  propLogic3 _ _ fact281 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact283 : ¬(ZeroDimensionalSpace TopologyByExample.OmegaOneSuccScottSpace) :=
-  propLogic5 _ _ _ fact279 fact282 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact284 : ¬(FirstCountableTopology TopologyByExample.AlmostDisjointNoetherianNat) := TopologyByExample.AlmostDisjointNoetherianNat.not_firstCountableTopology
-theorem fact285 : ¬(AlexandrovDiscrete TopologyByExample.AlmostDisjointNoetherianNat) :=
-  propLogic0 _ _ fact284 (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact286 : ¬(AlexandrovDiscrete (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
-  propLogic42 _ _ fact285 («conditional_rule.open-extension-alexandrov» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact287 : ¬(TopologyByExample.CSpace TopologyByExample.AlmostDisjointNoetherianNat) := TopologyByExample.AlmostDisjointNoetherianNat.not_cSpace
-theorem fact288 : ¬(TopologyByExample.BSpace TopologyByExample.AlmostDisjointNoetherianNat) :=
-  propLogic0 _ _ fact287 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact289 : ¬(TopologyByExample.BSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
-  propLogic42 _ _ fact288 («conditional_rule.open-extension-b-space» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact290 : ¬(BaireSpace TopologyByExample.AlmostDisjointNoetherianNat) := TopologyByExample.AlmostDisjointNoetherianNat.not_baireSpace
-theorem fact291 : ¬(BaireSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
-  propLogic42 _ _ fact290 («conditional_rule.open-extension-baire» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact292 : ¬(TopologyByExample.CSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
-  propLogic42 _ _ fact287 («conditional_rule.open-extension-c-space» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact293 : TopologicalSpace.NoetherianSpace TopologyByExample.AlmostDisjointNoetherianNat := inferInstance
-theorem fact294 : TopologyByExample.CoherentSpace TopologyByExample.AlmostDisjointNoetherianNat :=
-  propLogic1 _ _ fact293 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact295 : TopologyByExample.CoherentSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat)) :=
-  propLogic47 _ _ fact294 («conditional_rule.open-extension-coherent» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact296 : PrespectralSpace TopologyByExample.AlmostDisjointNoetherianNat := inferInstance
-theorem fact297 : PrespectralSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat)) :=
-  propLogic47 _ _ fact296 («conditional_rule.open-extension-compact-open-basis» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact298 : LocallyCompactSpace TopologyByExample.AlmostDisjointNoetherianNat :=
-  propLogic2 _ _ fact296 (fun _ ↦ «conditional_rule.compact-open-basis-implies-locally-compact» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact299 : TopologyByExample.CoreCompactSpace TopologyByExample.AlmostDisjointNoetherianNat :=
-  propLogic1 _ _ fact298 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact300 : TopologyByExample.CoreCompactSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat)) :=
-  propLogic47 _ _ fact299 («conditional_rule.open-extension-core-compact» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact301 : T1Space TopologyByExample.AlmostDisjointNoetherianNat := inferInstance
-theorem fact302 : TopologyByExample.DSpace TopologyByExample.AlmostDisjointNoetherianNat :=
-  propLogic1 _ _ fact301 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact303 : TopologyByExample.DSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat)) :=
-  propLogic47 _ _ fact302 («conditional_rule.open-extension-d-space» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact304 : ¬(Finite TopologyByExample.AlmostDisjointNoetherianNat) := TopologyByExample.AlmostDisjointNoetherianNat.not_finite
-theorem fact305 : ¬(Finite (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
-  propLogic42 _ _ fact304 («conditional_rule.open-extension-finite» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact306 : ¬(FirstCountableTopology (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
-  propLogic42 _ _ fact284 («conditional_rule.open-extension-first-countable» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem condition192 : Nonempty TopologyByExample.MisraSparse.EnumeratedLimit := by
+  have h337 : Nonempty TopologyByExample.MisraSparse.EnumeratedLimit := inferInstance
+  exact h337
+theorem fact193 : ¬(BaireSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  have _h338 : Nonempty TopologyByExample.MisraSparse.EnumeratedLimit := condition192
+  propLogic0 _ _ fact191 (fun _ ↦ «conditional_rule.baire-nonempty-implies-second-category» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact194 : TopologyByExample.KCSpace TopologyByExample.MisraSparse.EnumeratedLimit :=
+  propLogic1 _ _ fact186 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact195 : TopologyByExample.CoherentSpace TopologyByExample.MisraSparse.EnumeratedLimit :=
+  propLogic1 _ _ fact194 (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact196 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.MisraSparse.EnumeratedLimit) := TopologyByExample.MisraSparse.EnumeratedLimit.not_countablyParacompactSpace
+theorem fact197 : ¬(CountablyCompactSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic0 _ _ fact196 (fun _ ↦ «conditional_rule.countably-compact-implies-countably-paracompact» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact198 : ¬(CompactSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic0 _ _ fact197 (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact199 : TopologyByExample.PSpace TopologyByExample.MisraSparse.EnumeratedLimit := inferInstance
+theorem fact200 : ¬(DiscreteTopology TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic0 _ _ fact183 (fun _ ↦ «conditional_rule.discrete-implies-locally-connected» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact201 : ¬(WeaklyLocallyCompactSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic91 _ _ _ _ fact199 fact187 fact200 (fun _ _ _ ↦ «conditional_rule.p-space-weakly-locally-compact-discrete» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact202 : ¬(LocallyCompactSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic0 _ _ fact201 (fun _ ↦ «conditional_rule.locally-compact-implies-weakly-locally-compact» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact203 : ¬(PrespectralSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic0 _ _ fact202 (fun _ ↦ «conditional_rule.compact-open-basis-implies-locally-compact» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact204 : TopologyByExample.SoberSpace TopologyByExample.MisraSparse.EnumeratedLimit :=
+  propLogic1 _ _ fact186 (fun _ ↦ «conditional_rule.t2-implies-sober» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact205 : ¬(TopologyByExample.CoreCompactSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic10 _ _ _ fact204 fact202 (fun _ _ ↦ «conditional_rule.sober-core-compact-implies-locally-compact» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact206 : ¬(∀ S : Set (Set TopologyByExample.MisraSparse.EnumeratedLimit), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.MisraSparse.EnumeratedLimit.not_countableChainCondition
+theorem fact207 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic3 _ _ fact206 (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact208 : ¬(Countable TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic0 _ _ fact207 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact209 : TopologyByExample.DSpace TopologyByExample.MisraSparse.EnumeratedLimit :=
+  propLogic1 _ _ fact187 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact210 : ¬(TopologyByExample.DyadicSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic3 _ _ fact206 (fun _ ↦ «conditional_rule.dyadic-implies-ccc» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact211 : ¬(Finite TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic92 _ _ _ fact186 fact210 (fun _ _ ↦ «conditional_rule.finite-t2-implies-dyadic» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact212 : ¬(FirstCountableTopology TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic93 _ _ _ _ fact199 fact187 fact200 (fun _ _ _ ↦ «conditional_rule.p-space-first-countable-discrete» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact213 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic3 _ _ fact198 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact214 : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic11 _ _ _ fact188 fact185 (fun _ _ ↦ «conditional_rule.t-d-scott-implies-alexandrov» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact215 : ¬(SecondCountableTopology TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic0 _ _ fact207 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact216 : T0Space TopologyByExample.MisraSparse.EnumeratedLimit :=
+  propLogic1 _ _ fact187 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact217 : ¬(T25Space TopologyByExample.MisraSparse.EnumeratedLimit) := TopologyByExample.MisraSparse.EnumeratedLimit.not_t25Space
+theorem fact218 : ¬(TotallySeparatedSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic0 _ _ fact217 (fun _ ↦ «conditional_rule.totally-separated-implies-urysohn» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact219 : TopologyByExample.WellFilteredSpace TopologyByExample.MisraSparse.EnumeratedLimit :=
+  propLogic2 _ _ fact194 (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact220 : ¬(ZeroDimensionalSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
+  propLogic5 _ _ _ fact216 fact218 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+theorem fact221 : AlexandrovDiscrete TopologyByExample.NatTwoTopsAlexSpace := TopologyByExample.NatTwoTopsAlexSpace.instAlexandrovDiscrete
+theorem fact222 : TopologyByExample.BSpace TopologyByExample.NatTwoTopsAlexSpace :=
+  propLogic2 _ _ fact221 (fun _ ↦ «conditional_rule.alexandrov-implies-b-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact223 : BaireSpace TopologyByExample.NatTwoTopsAlexSpace := TopologyByExample.NatTwoTopsAlexSpace.instBaireSpace
+theorem fact224 : TopologyByExample.CSpace TopologyByExample.NatTwoTopsAlexSpace :=
+  propLogic2 _ _ fact222 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact225 : TopologicalSpace.NoetherianSpace TopologyByExample.NatTwoTopsAlexSpace := TopologyByExample.NatTwoTopsAlexSpace.instNoetherianSpace
+theorem fact226 : TopologyByExample.CoherentSpace TopologyByExample.NatTwoTopsAlexSpace :=
+  propLogic1 _ _ fact225 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact227 : CompactSpace TopologyByExample.NatTwoTopsAlexSpace :=
+  propLogic1 _ _ fact225 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact228 : PrespectralSpace TopologyByExample.NatTwoTopsAlexSpace :=
+  propLogic1 _ _ fact225 (fun _ ↦ «conditional_rule.noetherian-implies-compact-open-basis» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact229 : LocallyCompactSpace TopologyByExample.NatTwoTopsAlexSpace :=
+  propLogic2 _ _ fact221 (fun _ ↦ «conditional_rule.alexandrov-implies-locally-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact230 : TopologyByExample.CoreCompactSpace TopologyByExample.NatTwoTopsAlexSpace :=
+  propLogic1 _ _ fact229 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact231 : Countable TopologyByExample.NatTwoTopsAlexSpace := TopologyByExample.NatTwoTopsAlexSpace.instCountable
+theorem fact232 : ¬(TopologyByExample.DSpace TopologyByExample.NatTwoTopsAlexSpace) := TopologyByExample.NatTwoTopsAlexSpace.not_dSpace
+theorem fact233 : ¬(Finite TopologyByExample.NatTwoTopsAlexSpace) := TopologyByExample.NatTwoTopsAlexSpace.not_finite
+theorem fact234 : FirstCountableTopology TopologyByExample.NatTwoTopsAlexSpace :=
+  propLogic2 _ _ fact221 (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact235 : ¬(TopologyByExample.KCSpace TopologyByExample.NatTwoTopsAlexSpace) :=
+  propLogic11 _ _ _ fact225 fact233 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact236 : TopologyByExample.ScottTopologySpace TopologyByExample.NatTwoTopsAlexSpace := TopologyByExample.NatTwoTopsAlexSpace.instScottTopologySpace
+theorem fact237 : SecondCountableTopology TopologyByExample.NatTwoTopsAlexSpace :=
+  propLogic25 _ _ _ fact231 fact234 (fun _ _ ↦ «conditional_rule.countable-first-countable-implies-second-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact238 : T0Space TopologyByExample.NatTwoTopsAlexSpace := TopologyByExample.NatTwoTopsAlexSpace.instT0Space
+theorem fact239 : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.NatTwoTopsAlexSpace) :=
+  propLogic21 _ _ _ fact238 fact232 (fun _ _ ↦ «conditional_rule.well-filtered-t0-implies-d-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact240 : ¬(TopologyByExample.SoberSpace TopologyByExample.NatTwoTopsAlexSpace) :=
+  propLogic0 _ _ fact239 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact241 : TopologyByExample.TDSpace TopologyByExample.NatTwoTopsAlexSpace :=
+  propLogic7 _ _ _ fact238 fact221 (fun _ _ ↦ «conditional_rule.alexandrov-t0-implies-t-d» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact242 : ¬(T1Space TopologyByExample.NatTwoTopsAlexSpace) := TopologyByExample.NatTwoTopsAlexSpace.not_t1Space
+theorem fact243 : ¬(T2Space TopologyByExample.NatTwoTopsAlexSpace) :=
+  propLogic3 _ _ fact242 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact244 : ¬(TotallySeparatedSpace TopologyByExample.NatTwoTopsAlexSpace) :=
+  propLogic3 _ _ fact243 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact245 : ¬(ZeroDimensionalSpace TopologyByExample.NatTwoTopsAlexSpace) :=
+  propLogic5 _ _ _ fact238 fact244 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact246 : ¬(FirstCountableTopology TopologyByExample.OmegaOneSuccScottSpace) := TopologyByExample.OmegaOneSuccScottSpace.not_firstCountableTopology
+theorem fact247 : ¬(AlexandrovDiscrete TopologyByExample.OmegaOneSuccScottSpace) :=
+  propLogic0 _ _ fact246 (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact248 : TopologyByExample.BSpace TopologyByExample.OmegaOneSuccScottSpace := inferInstance
+theorem fact249 : TopologyByExample.CSpace TopologyByExample.OmegaOneSuccScottSpace :=
+  propLogic2 _ _ fact248 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact250 : LocallyCompactSpace TopologyByExample.OmegaOneSuccScottSpace :=
+  propLogic2 _ _ fact249 (fun _ ↦ «conditional_rule.c-space-implies-locally-compact» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact251 : TopologyByExample.DSpace TopologyByExample.OmegaOneSuccScottSpace := inferInstance
+theorem fact252 : TopologyByExample.SoberSpace TopologyByExample.OmegaOneSuccScottSpace :=
+  propLogic25 _ _ _ fact249 fact251 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-sober» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact253 : TopologyByExample.WellFilteredSpace TopologyByExample.OmegaOneSuccScottSpace :=
+  propLogic2 _ _ fact252 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact254 : BaireSpace TopologyByExample.OmegaOneSuccScottSpace :=
+  propLogic46 _ _ _ fact250 fact253 (fun _ _ ↦ «conditional_rule.locally-compact-well-filtered-implies-baire» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact255 : TopologicalSpace.NoetherianSpace TopologyByExample.OmegaOneSuccScottSpace := inferInstance
+theorem fact256 : TopologyByExample.CoherentSpace TopologyByExample.OmegaOneSuccScottSpace :=
+  propLogic1 _ _ fact255 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact257 : CompactSpace TopologyByExample.OmegaOneSuccScottSpace :=
+  propLogic1 _ _ fact255 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact258 : TopologyByExample.CoreCompactSpace TopologyByExample.OmegaOneSuccScottSpace :=
+  propLogic1 _ _ fact250 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact259 : ¬(Countable TopologyByExample.OmegaOneSuccScottSpace) := TopologyByExample.OmegaOneSuccScottSpace.not_countable
+theorem fact260 : ¬(Finite TopologyByExample.OmegaOneSuccScottSpace) :=
+  propLogic3 _ _ fact259 (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact261 : ¬(TopologyByExample.KCSpace TopologyByExample.OmegaOneSuccScottSpace) :=
+  propLogic11 _ _ _ fact255 fact260 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact262 : TopologyByExample.ScottTopologySpace TopologyByExample.OmegaOneSuccScottSpace :=
+  propLogic25 _ _ _ fact249 fact251 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact263 : ¬(SecondCountableTopology TopologyByExample.OmegaOneSuccScottSpace) :=
+  propLogic3 _ _ fact246 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact264 : ¬(TopologyByExample.TDSpace TopologyByExample.OmegaOneSuccScottSpace) := TopologyByExample.OmegaOneSuccScottSpace.not_tdSpace
+theorem fact265 : T0Space TopologyByExample.OmegaOneSuccScottSpace := inferInstance
+theorem fact266 : ¬(T1Space TopologyByExample.OmegaOneSuccScottSpace) :=
+  propLogic3 _ _ fact264 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact267 : ¬(T2Space TopologyByExample.OmegaOneSuccScottSpace) :=
+  propLogic3 _ _ fact266 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact268 : ¬(TotallySeparatedSpace TopologyByExample.OmegaOneSuccScottSpace) :=
+  propLogic3 _ _ fact267 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact269 : ¬(ZeroDimensionalSpace TopologyByExample.OmegaOneSuccScottSpace) :=
+  propLogic5 _ _ _ fact265 fact268 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact270 : TopologyByExample.ScatteredSpace TopologyByExample.ArensFort := TopologyByExample.ArensFort.scatteredSpace
+theorem fact271 : BaireSpace TopologyByExample.ArensFort :=
+  propLogic1 _ _ fact270 (fun _ ↦ «conditional_rule.scattered-implies-baire» (X := (TopologyByExample.ArensFort)))
+theorem fact272 : BaireSpace (OnePoint TopologyByExample.ArensFort) :=
+  propLogic94 _ _ fact271 («conditional_rule.one-point-compactification-baire» (X := (TopologyByExample.ArensFort)))
+theorem fact273 : T2Space TopologyByExample.ArensFort := TopologyByExample.ArensFort.instT2Space
+theorem fact274 : TopologyByExample.CoherentSpace (OnePoint TopologyByExample.ArensFort) :=
+  propLogic34 _ _ _ _ _ _ _ _ _ _ fact273 («conditional_rule.one-point-compactification-domain-transfers» (X := (TopologyByExample.ArensFort)))
+theorem fact275 : CompactSpace (OnePoint TopologyByExample.ArensFort) :=
+  propLogic14 _ («conditional_rule.one-point-compactification-compact» (X := (TopologyByExample.ArensFort)))
+theorem fact276 : T1Space TopologyByExample.ArensFort :=
+  propLogic1 _ _ fact273 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.ArensFort)))
+theorem fact277 : TopologyByExample.AnticompactSpace TopologyByExample.ArensFort := ⟨fun _ h ↦ TopologyByExample.ArensFort.finite_of_isCompact h⟩
+theorem fact278 : ¬(ExtremallyDisconnected TopologyByExample.ArensFort) := TopologyByExample.ArensFort.not_extremallyDisconnected
+theorem fact279 : ¬(DiscreteTopology TopologyByExample.ArensFort) :=
+  propLogic0 _ _ fact278 (fun _ ↦ «conditional_rule.discrete-implies-extremally-disconnected» (X := (TopologyByExample.ArensFort)))
+theorem fact280 : ¬(WeaklyLocallyCompactSpace TopologyByExample.ArensFort) :=
+  propLogic87 _ _ _ _ fact277 fact276 fact279 (fun _ _ _ ↦ «conditional_rule.anticompact-t1-weakly-locally-compact-implies-discrete» (X := (TopologyByExample.ArensFort)))
+theorem fact281 : ¬(CompletelyRegularSpace (OnePoint TopologyByExample.ArensFort)) :=
+  propLogic36 _ _ _ _ fact276 fact280 («conditional_rule.one-point-compactification-completely-regular-iff» (X := (TopologyByExample.ArensFort)))
+theorem fact282 : Countable TopologyByExample.ArensFort := inferInstance
+theorem fact283 : Countable (OnePoint TopologyByExample.ArensFort) :=
+  propLogic15 _ _ fact282 («conditional_rule.one-point-compactification-countable» (X := (TopologyByExample.ArensFort)))
+theorem fact284 : T1Space (OnePoint TopologyByExample.ArensFort) :=
+  propLogic15 _ _ fact276 («conditional_rule.one-point-compactification-t1» (X := (TopologyByExample.ArensFort)))
+theorem fact285 : TopologyByExample.DSpace (OnePoint TopologyByExample.ArensFort) :=
+  propLogic1 _ _ fact284 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (OnePoint TopologyByExample.ArensFort)))
+theorem fact286 : ¬(SequentialSpace TopologyByExample.ArensFort) := TopologyByExample.ArensFort.not_sequentialSpace
+theorem fact287 : ¬(FrechetUrysohnSpace TopologyByExample.ArensFort) :=
+  propLogic0 _ _ fact286 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.ArensFort)))
+theorem fact288 : ¬(FirstCountableTopology TopologyByExample.ArensFort) :=
+  propLogic0 _ _ fact287 (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.ArensFort)))
+theorem fact289 : ¬(FirstCountableTopology (OnePoint TopologyByExample.ArensFort)) :=
+  propLogic12 _ _ fact288 («conditional_rule.one-point-compactification-first-countable» (X := (TopologyByExample.ArensFort)))
+theorem fact290 : ¬(TopologyByExample.KCSpace (OnePoint TopologyByExample.ArensFort)) := TopologyByExample.DomainTheorySeedValues.opcArensFort_not_kcSpace
+theorem fact291 : ¬(SecondCountableTopology TopologyByExample.ArensFort) :=
+  propLogic3 _ _ fact288 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.ArensFort)))
+theorem fact292 : ¬(SecondCountableTopology (OnePoint TopologyByExample.ArensFort)) :=
+  propLogic12 _ _ fact291 («conditional_rule.one-point-compactification-second-countable» (X := (TopologyByExample.ArensFort)))
+theorem fact293 : TopologyByExample.SoberSpace (OnePoint TopologyByExample.ArensFort) :=
+  propLogic37 _ _ _ _ _ _ _ _ _ _ fact273 («conditional_rule.one-point-compactification-domain-transfers» (X := (TopologyByExample.ArensFort)))
+theorem fact294 : TopologyByExample.TDSpace (OnePoint TopologyByExample.ArensFort) :=
+  propLogic1 _ _ fact284 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (OnePoint TopologyByExample.ArensFort)))
+theorem fact295 : T0Space TopologyByExample.ArensFort :=
+  propLogic2 _ _ fact270 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (TopologyByExample.ArensFort)))
+theorem fact296 : T0Space (OnePoint TopologyByExample.ArensFort) :=
+  propLogic15 _ _ fact295 («conditional_rule.one-point-compactification-t0» (X := (TopologyByExample.ArensFort)))
+theorem fact297 : ¬(T2Space (OnePoint TopologyByExample.ArensFort)) :=
+  propLogic39 _ _ _ fact280 («conditional_rule.one-point-compactification-t2» (X := (TopologyByExample.ArensFort)))
+theorem fact298 : TopologyByExample.WellFilteredSpace (OnePoint TopologyByExample.ArensFort) :=
+  propLogic40 _ _ _ _ _ _ _ _ _ _ fact273 («conditional_rule.one-point-compactification-domain-transfers» (X := (TopologyByExample.ArensFort)))
+theorem fact299 : ¬(ZeroDimensionalSpace (OnePoint TopologyByExample.ArensFort)) :=
+  propLogic3 _ _ fact281 (fun _ ↦ «conditional_rule.zero-dimensional-implies-completely-regular» (X := (OnePoint TopologyByExample.ArensFort)))
+theorem fact300 : ¬(FirstCountableTopology TopologyByExample.AlmostDisjointNoetherianNat) := TopologyByExample.AlmostDisjointNoetherianNat.not_firstCountableTopology
+theorem fact301 : ¬(AlexandrovDiscrete TopologyByExample.AlmostDisjointNoetherianNat) :=
+  propLogic0 _ _ fact300 (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact302 : ¬(AlexandrovDiscrete (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
+  propLogic42 _ _ fact301 («conditional_rule.open-extension-alexandrov» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact303 : ¬(TopologyByExample.CSpace TopologyByExample.AlmostDisjointNoetherianNat) := TopologyByExample.AlmostDisjointNoetherianNat.not_cSpace
+theorem fact304 : ¬(TopologyByExample.BSpace TopologyByExample.AlmostDisjointNoetherianNat) :=
+  propLogic0 _ _ fact303 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact305 : ¬(TopologyByExample.BSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
+  propLogic42 _ _ fact304 («conditional_rule.open-extension-b-space» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact306 : ¬(BaireSpace TopologyByExample.AlmostDisjointNoetherianNat) := TopologyByExample.AlmostDisjointNoetherianNat.not_baireSpace
+theorem fact307 : ¬(BaireSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
+  propLogic42 _ _ fact306 («conditional_rule.open-extension-baire» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact308 : ¬(TopologyByExample.CSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
+  propLogic42 _ _ fact303 («conditional_rule.open-extension-c-space» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact309 : TopologicalSpace.NoetherianSpace TopologyByExample.AlmostDisjointNoetherianNat := inferInstance
+theorem fact310 : TopologyByExample.CoherentSpace TopologyByExample.AlmostDisjointNoetherianNat :=
+  propLogic1 _ _ fact309 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact311 : TopologyByExample.CoherentSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat)) :=
+  propLogic47 _ _ fact310 («conditional_rule.open-extension-coherent» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact312 : PrespectralSpace TopologyByExample.AlmostDisjointNoetherianNat := inferInstance
+theorem fact313 : PrespectralSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat)) :=
+  propLogic47 _ _ fact312 («conditional_rule.open-extension-compact-open-basis» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact314 : LocallyCompactSpace TopologyByExample.AlmostDisjointNoetherianNat :=
+  propLogic2 _ _ fact312 (fun _ ↦ «conditional_rule.compact-open-basis-implies-locally-compact» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact315 : TopologyByExample.CoreCompactSpace TopologyByExample.AlmostDisjointNoetherianNat :=
+  propLogic1 _ _ fact314 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact316 : TopologyByExample.CoreCompactSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat)) :=
+  propLogic47 _ _ fact315 («conditional_rule.open-extension-core-compact» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact317 : T1Space TopologyByExample.AlmostDisjointNoetherianNat := inferInstance
+theorem fact318 : TopologyByExample.DSpace TopologyByExample.AlmostDisjointNoetherianNat :=
+  propLogic1 _ _ fact317 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact319 : TopologyByExample.DSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat)) :=
+  propLogic47 _ _ fact318 («conditional_rule.open-extension-d-space» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact320 : ¬(Finite TopologyByExample.AlmostDisjointNoetherianNat) := TopologyByExample.AlmostDisjointNoetherianNat.not_finite
+theorem fact321 : ¬(Finite (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
+  propLogic42 _ _ fact320 («conditional_rule.open-extension-finite» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact322 : ¬(FirstCountableTopology (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
+  propLogic42 _ _ fact300 («conditional_rule.open-extension-first-countable» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition307 : Nonempty TopologyByExample.AlmostDisjointNoetherianNat := by
-  have h501 : Nonempty TopologyByExample.AlmostDisjointNoetherianNat := inferInstance
-  exact h501
-theorem fact308 : ¬(TopologyByExample.KCSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
-  have _h502 : Nonempty TopologyByExample.AlmostDisjointNoetherianNat := condition307
+theorem condition323 : Nonempty TopologyByExample.AlmostDisjointNoetherianNat := by
+  have h531 : Nonempty TopologyByExample.AlmostDisjointNoetherianNat := inferInstance
+  exact h531
+theorem fact324 : ¬(TopologyByExample.KCSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
+  have _h532 : Nonempty TopologyByExample.AlmostDisjointNoetherianNat := condition323
   propLogic16 _ («conditional_rule.open-extension-not-kc-space» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact309 : LocallyCompactSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat)) :=
-  propLogic47 _ _ fact298 («conditional_rule.open-extension-locally-compact» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact310 : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.AlmostDisjointNoetherianNat) := TopologyByExample.AlmostDisjointNoetherianNat.not_scottTopologySpace
-theorem fact311 : ¬(TopologyByExample.ScottTopologySpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
-  propLogic42 _ _ fact310 («conditional_rule.open-extension-scott» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact312 : ¬(SecondCountableTopology TopologyByExample.AlmostDisjointNoetherianNat) :=
-  propLogic3 _ _ fact284 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact313 : ¬(SecondCountableTopology (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
-  propLogic42 _ _ fact312 («conditional_rule.open-extension-second-countable» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact314 : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.AlmostDisjointNoetherianNat) := TopologyByExample.AlmostDisjointNoetherianNat.not_wellFilteredSpace
-theorem fact315 : ¬(TopologyByExample.SoberSpace TopologyByExample.AlmostDisjointNoetherianNat) :=
-  propLogic0 _ _ fact314 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact316 : ¬(TopologyByExample.SoberSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
-  propLogic42 _ _ fact315 («conditional_rule.open-extension-sober» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact317 : TopologyByExample.TDSpace TopologyByExample.AlmostDisjointNoetherianNat :=
-  propLogic1 _ _ fact301 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact318 : TopologyByExample.TDSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat)) :=
-  propLogic47 _ _ fact317 («conditional_rule.open-extension-t-d» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact319 : T0Space TopologyByExample.AlmostDisjointNoetherianNat :=
-  propLogic1 _ _ fact301 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact320 : T0Space (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat)) :=
-  propLogic47 _ _ fact319 («conditional_rule.open-extension-t0» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact321 : ¬(T1Space (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
-  have _h525 : Nonempty TopologyByExample.AlmostDisjointNoetherianNat := condition307
+theorem fact325 : LocallyCompactSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat)) :=
+  propLogic47 _ _ fact314 («conditional_rule.open-extension-locally-compact» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact326 : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.AlmostDisjointNoetherianNat) := TopologyByExample.AlmostDisjointNoetherianNat.not_scottTopologySpace
+theorem fact327 : ¬(TopologyByExample.ScottTopologySpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
+  propLogic42 _ _ fact326 («conditional_rule.open-extension-scott» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact328 : ¬(SecondCountableTopology TopologyByExample.AlmostDisjointNoetherianNat) :=
+  propLogic3 _ _ fact300 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact329 : ¬(SecondCountableTopology (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
+  propLogic42 _ _ fact328 («conditional_rule.open-extension-second-countable» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact330 : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.AlmostDisjointNoetherianNat) := TopologyByExample.AlmostDisjointNoetherianNat.not_wellFilteredSpace
+theorem fact331 : ¬(TopologyByExample.SoberSpace TopologyByExample.AlmostDisjointNoetherianNat) :=
+  propLogic0 _ _ fact330 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact332 : ¬(TopologyByExample.SoberSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
+  propLogic42 _ _ fact331 («conditional_rule.open-extension-sober» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact333 : TopologyByExample.TDSpace TopologyByExample.AlmostDisjointNoetherianNat :=
+  propLogic1 _ _ fact317 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact334 : TopologyByExample.TDSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat)) :=
+  propLogic47 _ _ fact333 («conditional_rule.open-extension-t-d» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact335 : T0Space TopologyByExample.AlmostDisjointNoetherianNat :=
+  propLogic1 _ _ fact317 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact336 : T0Space (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat)) :=
+  propLogic47 _ _ fact335 («conditional_rule.open-extension-t0» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact337 : ¬(T1Space (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
+  have _h555 : Nonempty TopologyByExample.AlmostDisjointNoetherianNat := condition323
   propLogic16 _ («conditional_rule.open-extension-not-t1» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact322 : ¬(T2Space (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
-  have _h528 : Nonempty TopologyByExample.AlmostDisjointNoetherianNat := condition307
+theorem fact338 : ¬(T2Space (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
+  have _h558 : Nonempty TopologyByExample.AlmostDisjointNoetherianNat := condition323
   propLogic16 _ («conditional_rule.open-extension-not-t2» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact323 : ¬(TopologyByExample.WellFilteredSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
-  propLogic42 _ _ fact314 («conditional_rule.open-extension-well-filtered» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact324 : ¬(ZeroDimensionalSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
-  have _h533 : Nonempty TopologyByExample.AlmostDisjointNoetherianNat := condition307
+theorem fact339 : ¬(TopologyByExample.WellFilteredSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
+  propLogic42 _ _ fact330 («conditional_rule.open-extension-well-filtered» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
+theorem fact340 : ¬(ZeroDimensionalSpace (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))) :=
+  have _h563 : Nonempty TopologyByExample.AlmostDisjointNoetherianNat := condition323
   propLogic16 _ («conditional_rule.open-extension-not-zero-dimensional» (X := (TopologyByExample.AlmostDisjointNoetherianNat)))
-theorem fact325 : T0Space TopologyByExample.PowerNatScottSpace := inferInstance
-theorem fact326 : SecondCountableTopology TopologyByExample.PowerNatScottSpace := inferInstance
-theorem fact327 : ¬(Countable TopologyByExample.PowerNatScottSpace) := TopologyByExample.PowerNatScottSpace.not_countable
-theorem fact328 : ¬(AlexandrovDiscrete TopologyByExample.PowerNatScottSpace) :=
-  propLogic68 _ _ _ _ fact325 fact326 fact327 (fun _ _ _ ↦ «conditional_rule.t0-alexandrov-second-countable-implies-countable» (X := (TopologyByExample.PowerNatScottSpace)))
-theorem fact329 : TopologyByExample.BSpace TopologyByExample.PowerNatScottSpace := inferInstance
-theorem fact330 : TopologyByExample.CSpace TopologyByExample.PowerNatScottSpace :=
-  propLogic2 _ _ fact329 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.PowerNatScottSpace)))
-theorem fact331 : LocallyCompactSpace TopologyByExample.PowerNatScottSpace :=
-  propLogic2 _ _ fact330 (fun _ ↦ «conditional_rule.c-space-implies-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)))
-theorem fact332 : TopologyByExample.DSpace TopologyByExample.PowerNatScottSpace := inferInstance
-theorem fact333 : TopologyByExample.SoberSpace TopologyByExample.PowerNatScottSpace :=
-  propLogic25 _ _ _ fact330 fact332 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-sober» (X := (TopologyByExample.PowerNatScottSpace)))
-theorem fact334 : TopologyByExample.WellFilteredSpace TopologyByExample.PowerNatScottSpace :=
-  propLogic2 _ _ fact333 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)))
-theorem fact335 : BaireSpace TopologyByExample.PowerNatScottSpace :=
-  propLogic46 _ _ _ fact331 fact334 (fun _ _ ↦ «conditional_rule.locally-compact-well-filtered-implies-baire» (X := (TopologyByExample.PowerNatScottSpace)))
-theorem fact336 : TopologyByExample.CoherentSpace TopologyByExample.PowerNatScottSpace := inferInstance
-theorem fact337 : CompactSpace TopologyByExample.PowerNatScottSpace := inferInstance
-theorem fact338 : PrespectralSpace TopologyByExample.PowerNatScottSpace :=
-  propLogic2 _ _ fact329 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)))
-theorem fact339 : TopologyByExample.CoreCompactSpace TopologyByExample.PowerNatScottSpace :=
-  propLogic1 _ _ fact331 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.PowerNatScottSpace)))
-theorem fact340 : ¬(Finite TopologyByExample.PowerNatScottSpace) :=
-  propLogic3 _ _ fact327 (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (TopologyByExample.PowerNatScottSpace)))
-theorem fact341 : FirstCountableTopology TopologyByExample.PowerNatScottSpace :=
-  propLogic1 _ _ fact326 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.PowerNatScottSpace)))
-theorem fact342 : ¬(TopologyByExample.TDSpace TopologyByExample.PowerNatScottSpace) := TopologyByExample.PowerNatScottSpace.not_tdSpace
-theorem fact343 : ¬(T1Space TopologyByExample.PowerNatScottSpace) :=
-  propLogic3 _ _ fact342 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.PowerNatScottSpace)))
-theorem fact344 : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.PowerNatScottSpace) :=
-  propLogic3 _ _ fact343 (fun _ ↦ «conditional_rule.unique-sequential-limits-implies-t1» (X := (TopologyByExample.PowerNatScottSpace)))
-theorem fact345 : ¬(TopologyByExample.KCSpace TopologyByExample.PowerNatScottSpace) :=
-  propLogic0 _ _ fact344 (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (TopologyByExample.PowerNatScottSpace)))
-theorem fact346 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.PowerNatScottSpace) := TopologyByExample.PowerNatScottSpace.not_noetherianSpace
-theorem fact347 : TopologyByExample.ScottTopologySpace TopologyByExample.PowerNatScottSpace :=
-  propLogic25 _ _ _ fact330 fact332 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := (TopologyByExample.PowerNatScottSpace)))
-theorem fact348 : ¬(T2Space TopologyByExample.PowerNatScottSpace) :=
-  propLogic3 _ _ fact343 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.PowerNatScottSpace)))
-theorem fact349 : ¬(TotallySeparatedSpace TopologyByExample.PowerNatScottSpace) :=
-  propLogic3 _ _ fact348 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.PowerNatScottSpace)))
-theorem fact350 : ¬(ZeroDimensionalSpace TopologyByExample.PowerNatScottSpace) :=
-  propLogic5 _ _ _ fact325 fact349 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.PowerNatScottSpace)))
-theorem fact351 : T0Space TopologyByExample.NatTopScottSpace := inferInstance
-theorem fact352 : ¬(TopologyByExample.TDSpace TopologyByExample.NatTopScottSpace) := TopologyByExample.NatTopScottSpace.not_tdSpace
-theorem fact353 : ¬(AlexandrovDiscrete TopologyByExample.NatTopScottSpace) :=
-  propLogic10 _ _ _ fact351 fact352 (fun _ _ ↦ «conditional_rule.alexandrov-t0-implies-t-d» (X := (TopologyByExample.NatTopScottSpace)))
+theorem fact341 : T0Space TopologyByExample.PowerNatScottSpace := inferInstance
+theorem fact342 : SecondCountableTopology TopologyByExample.PowerNatScottSpace := inferInstance
+theorem fact343 : ¬(Countable TopologyByExample.PowerNatScottSpace) := TopologyByExample.PowerNatScottSpace.not_countable
+theorem fact344 : ¬(AlexandrovDiscrete TopologyByExample.PowerNatScottSpace) :=
+  propLogic68 _ _ _ _ fact341 fact342 fact343 (fun _ _ _ ↦ «conditional_rule.t0-alexandrov-second-countable-implies-countable» (X := (TopologyByExample.PowerNatScottSpace)))
+theorem fact345 : TopologyByExample.BSpace TopologyByExample.PowerNatScottSpace := inferInstance
+theorem fact346 : TopologyByExample.CSpace TopologyByExample.PowerNatScottSpace :=
+  propLogic2 _ _ fact345 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.PowerNatScottSpace)))
+theorem fact347 : LocallyCompactSpace TopologyByExample.PowerNatScottSpace :=
+  propLogic2 _ _ fact346 (fun _ ↦ «conditional_rule.c-space-implies-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)))
+theorem fact348 : TopologyByExample.DSpace TopologyByExample.PowerNatScottSpace := inferInstance
+theorem fact349 : TopologyByExample.SoberSpace TopologyByExample.PowerNatScottSpace :=
+  propLogic25 _ _ _ fact346 fact348 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-sober» (X := (TopologyByExample.PowerNatScottSpace)))
+theorem fact350 : TopologyByExample.WellFilteredSpace TopologyByExample.PowerNatScottSpace :=
+  propLogic2 _ _ fact349 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)))
+theorem fact351 : BaireSpace TopologyByExample.PowerNatScottSpace :=
+  propLogic46 _ _ _ fact347 fact350 (fun _ _ ↦ «conditional_rule.locally-compact-well-filtered-implies-baire» (X := (TopologyByExample.PowerNatScottSpace)))
+theorem fact352 : TopologyByExample.CoherentSpace TopologyByExample.PowerNatScottSpace := inferInstance
+theorem fact353 : CompactSpace TopologyByExample.PowerNatScottSpace := inferInstance
+theorem fact354 : PrespectralSpace TopologyByExample.PowerNatScottSpace :=
+  propLogic2 _ _ fact345 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)))
+theorem fact355 : TopologyByExample.CoreCompactSpace TopologyByExample.PowerNatScottSpace :=
+  propLogic1 _ _ fact347 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.PowerNatScottSpace)))
+theorem fact356 : ¬(Finite TopologyByExample.PowerNatScottSpace) :=
+  propLogic3 _ _ fact343 (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (TopologyByExample.PowerNatScottSpace)))
+theorem fact357 : FirstCountableTopology TopologyByExample.PowerNatScottSpace :=
+  propLogic1 _ _ fact342 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.PowerNatScottSpace)))
+theorem fact358 : ¬(TopologyByExample.TDSpace TopologyByExample.PowerNatScottSpace) := TopologyByExample.PowerNatScottSpace.not_tdSpace
+theorem fact359 : ¬(T1Space TopologyByExample.PowerNatScottSpace) :=
+  propLogic3 _ _ fact358 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.PowerNatScottSpace)))
+theorem fact360 : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.PowerNatScottSpace) :=
+  propLogic3 _ _ fact359 (fun _ ↦ «conditional_rule.unique-sequential-limits-implies-t1» (X := (TopologyByExample.PowerNatScottSpace)))
+theorem fact361 : ¬(TopologyByExample.KCSpace TopologyByExample.PowerNatScottSpace) :=
+  propLogic0 _ _ fact360 (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (TopologyByExample.PowerNatScottSpace)))
+theorem fact362 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.PowerNatScottSpace) := TopologyByExample.PowerNatScottSpace.not_noetherianSpace
+theorem fact363 : TopologyByExample.ScottTopologySpace TopologyByExample.PowerNatScottSpace :=
+  propLogic25 _ _ _ fact346 fact348 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := (TopologyByExample.PowerNatScottSpace)))
+theorem fact364 : ¬(T2Space TopologyByExample.PowerNatScottSpace) :=
+  propLogic3 _ _ fact359 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.PowerNatScottSpace)))
+theorem fact365 : ¬(TotallySeparatedSpace TopologyByExample.PowerNatScottSpace) :=
+  propLogic3 _ _ fact364 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.PowerNatScottSpace)))
+theorem fact366 : ¬(ZeroDimensionalSpace TopologyByExample.PowerNatScottSpace) :=
+  propLogic5 _ _ _ fact341 fact365 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.PowerNatScottSpace)))
+theorem fact367 : T0Space TopologyByExample.NatTopScottSpace := inferInstance
+theorem fact368 : ¬(TopologyByExample.TDSpace TopologyByExample.NatTopScottSpace) := TopologyByExample.NatTopScottSpace.not_tdSpace
+theorem fact369 : ¬(AlexandrovDiscrete TopologyByExample.NatTopScottSpace) :=
+  propLogic10 _ _ _ fact367 fact368 (fun _ _ ↦ «conditional_rule.alexandrov-t0-implies-t-d» (X := (TopologyByExample.NatTopScottSpace)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition354 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := by
-  have h573 : ∃ x : TopologyByExample.OmegaOne, IsBot x := ⟨⊥, isBot_bot⟩
-  have h574 : Nonempty TopologyByExample.OmegaOne := (by
+theorem condition370 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := by
+  have h603 : ∃ x : TopologyByExample.OmegaOne, IsBot x := ⟨⊥, isBot_bot⟩
+  have h604 : Nonempty TopologyByExample.OmegaOne := (by
     let X := TopologyByExample.OmegaOne
-    let h_has_bot := h573
+    let h_has_bot := h603
     exact (⟨h_has_bot.choose⟩))
-  let : Nonempty TopologyByExample.OmegaOne := h574
-  have h572 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := (by
+  let : Nonempty TopologyByExample.OmegaOne := h604
+  have h602 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := (by
     let X := TopologyByExample.OmegaOne
-    let h_has_bot := h573
-    let h_nonempty := h574
+    let h_has_bot := h603
+    let h_nonempty := h604
     exact (inferInstance))
-  exact h572
+  exact h602
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition355 : Nonempty TopologyByExample.NatTopScottSpace := by
-  have h576 : Nonempty TopologyByExample.NatTopScottSpace := inferInstance
-  exact h576
-theorem fact356 : ¬(AlexandrovDiscrete ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h575 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h577 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic41 _ _ _ fact353 («conditional_rule.product-alexandrov» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact357 : AlexandrovDiscrete (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
+theorem condition371 : Nonempty TopologyByExample.NatTopScottSpace := by
+  have h606 : Nonempty TopologyByExample.NatTopScottSpace := inferInstance
+  exact h606
+theorem fact372 : ¬(AlexandrovDiscrete ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h605 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h607 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic41 _ _ _ fact369 («conditional_rule.product-alexandrov» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact373 : AlexandrovDiscrete (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
   (by
     let X := TopologyByExample.OmegaOne
     exact (inferInstance))
-theorem fact358 : TopologyByExample.BSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
-  propLogic2 _ _ fact357 (fun _ ↦ «conditional_rule.alexandrov-implies-b-space» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
-theorem fact359 : TopologyByExample.BSpace TopologyByExample.NatTopScottSpace := inferInstance
-theorem fact360 : TopologyByExample.BSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic46 _ _ _ fact358 fact359 (fun _ _ ↦ «conditional_rule.product-b-space.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact361 : BaireSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
-  have h586 : ∀ s : Set TopologyByExample.OmegaOne, s.Countable → BddAbove s := fun _ hs ↦ TopologyByExample.OmegaOne.bddAbove_of_countable hs
+theorem fact374 : TopologyByExample.BSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
+  propLogic2 _ _ fact373 (fun _ ↦ «conditional_rule.alexandrov-implies-b-space» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+theorem fact375 : TopologyByExample.BSpace TopologyByExample.NatTopScottSpace := inferInstance
+theorem fact376 : TopologyByExample.BSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic46 _ _ _ fact374 fact375 (fun _ _ ↦ «conditional_rule.product-b-space.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact377 : BaireSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
+  have h616 : ∀ s : Set TopologyByExample.OmegaOne, s.Countable → BddAbove s := fun _ hs ↦ TopologyByExample.OmegaOne.bddAbove_of_countable hs
   (by
     let X := TopologyByExample.OmegaOne
-    let h_countable_bounded := h586
+    let h_countable_bounded := h616
     exact (TopologyByExample.ClosedRayTopologies.baireSpace h_countable_bounded))
-theorem fact362 : TopologyByExample.CSpace TopologyByExample.NatTopScottSpace :=
-  propLogic2 _ _ fact359 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.NatTopScottSpace)))
-theorem fact363 : LocallyCompactSpace TopologyByExample.NatTopScottSpace :=
-  propLogic2 _ _ fact362 (fun _ ↦ «conditional_rule.c-space-implies-locally-compact» (X := (TopologyByExample.NatTopScottSpace)))
-theorem fact364 : TopologyByExample.DSpace TopologyByExample.NatTopScottSpace := inferInstance
-theorem fact365 : TopologyByExample.SoberSpace TopologyByExample.NatTopScottSpace :=
-  propLogic25 _ _ _ fact362 fact364 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-sober» (X := (TopologyByExample.NatTopScottSpace)))
-theorem fact366 : TopologyByExample.WellFilteredSpace TopologyByExample.NatTopScottSpace :=
-  propLogic2 _ _ fact365 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.NatTopScottSpace)))
-theorem fact367 : BaireSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
-  have _h595 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h596 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic52 _ _ _ _ _ _ _ fact361 fact363 fact366 («conditional_rule.product-baire-transfers» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact368 : TopologyByExample.CSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
-  propLogic2 _ _ fact358 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
-theorem fact369 : TopologyByExample.CSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic46 _ _ _ fact368 fact362 (fun _ _ ↦ «conditional_rule.product-c-space.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact370 : TopologicalSpace.NoetherianSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) := TopologyByExample.DomainTheorySeedValues.closedRayOmegaOne_noetherianSpace
-theorem fact371 : TopologicalSpace.NoetherianSpace TopologyByExample.NatTopScottSpace := inferInstance
-theorem fact372 : TopologicalSpace.NoetherianSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic46 _ _ _ fact370 fact371 (fun _ _ ↦ «conditional_rule.product-noetherian.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact373 : TopologyByExample.CoherentSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic1 _ _ fact372 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))))
-theorem fact374 : CompactSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
-  have h608 : ∃ x : TopologyByExample.OmegaOne, IsBot x := ⟨⊥, isBot_bot⟩
+theorem fact378 : TopologyByExample.CSpace TopologyByExample.NatTopScottSpace :=
+  propLogic2 _ _ fact375 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.NatTopScottSpace)))
+theorem fact379 : LocallyCompactSpace TopologyByExample.NatTopScottSpace :=
+  propLogic2 _ _ fact378 (fun _ ↦ «conditional_rule.c-space-implies-locally-compact» (X := (TopologyByExample.NatTopScottSpace)))
+theorem fact380 : TopologyByExample.DSpace TopologyByExample.NatTopScottSpace := inferInstance
+theorem fact381 : TopologyByExample.SoberSpace TopologyByExample.NatTopScottSpace :=
+  propLogic25 _ _ _ fact378 fact380 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-sober» (X := (TopologyByExample.NatTopScottSpace)))
+theorem fact382 : TopologyByExample.WellFilteredSpace TopologyByExample.NatTopScottSpace :=
+  propLogic2 _ _ fact381 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.NatTopScottSpace)))
+theorem fact383 : BaireSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
+  have _h625 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h626 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic52 _ _ _ _ _ _ _ fact377 fact379 fact382 («conditional_rule.product-baire-transfers» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact384 : TopologyByExample.CSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
+  propLogic2 _ _ fact374 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+theorem fact385 : TopologyByExample.CSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic46 _ _ _ fact384 fact378 (fun _ _ ↦ «conditional_rule.product-c-space.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact386 : TopologicalSpace.NoetherianSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) := TopologyByExample.DomainTheorySeedValues.closedRayOmegaOne_noetherianSpace
+theorem fact387 : TopologicalSpace.NoetherianSpace TopologyByExample.NatTopScottSpace := inferInstance
+theorem fact388 : TopologicalSpace.NoetherianSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic46 _ _ _ fact386 fact387 (fun _ _ ↦ «conditional_rule.product-noetherian.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact389 : TopologyByExample.CoherentSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic1 _ _ fact388 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))))
+theorem fact390 : CompactSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
+  have h638 : ∃ x : TopologyByExample.OmegaOne, IsBot x := ⟨⊥, isBot_bot⟩
   (by
     let X := TopologyByExample.OmegaOne
-    let h_has_bot := h608
+    let h_has_bot := h638
     exact (TopologyByExample.ClosedRayTopologies.compactSpace h_has_bot))
-theorem fact375 : CompactSpace TopologyByExample.NatTopScottSpace :=
-  propLogic1 _ _ fact371 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (TopologyByExample.NatTopScottSpace)))
-theorem fact376 : CompactSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic46 _ _ _ fact374 fact375 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact377 : PrespectralSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
-  propLogic1 _ _ fact370 (fun _ ↦ «conditional_rule.noetherian-implies-compact-open-basis» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
-theorem fact378 : PrespectralSpace TopologyByExample.NatTopScottSpace :=
-  propLogic2 _ _ fact359 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (TopologyByExample.NatTopScottSpace)))
-theorem fact379 : PrespectralSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic46 _ _ _ fact377 fact378 (fun _ _ ↦ «conditional_rule.product-compact-open-basis.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact380 : LocallyCompactSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
-  propLogic2 _ _ fact357 (fun _ ↦ «conditional_rule.alexandrov-implies-locally-compact» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
-theorem fact381 : TopologyByExample.CoreCompactSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
-  propLogic1 _ _ fact380 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
-theorem fact382 : TopologyByExample.CoreCompactSpace TopologyByExample.NatTopScottSpace :=
-  propLogic1 _ _ fact363 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.NatTopScottSpace)))
-theorem fact383 : TopologyByExample.CoreCompactSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic46 _ _ _ fact381 fact382 (fun _ _ ↦ «conditional_rule.product-core-compact.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact384 : ¬(TopologicalSpace.SeparableSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
-  have h629 : NoMaxOrder TopologyByExample.OmegaOne := inferInstance
-  let : NoMaxOrder TopologyByExample.OmegaOne := h629
-  have h630 : ∀ s : Set TopologyByExample.OmegaOne, s.Countable → BddAbove s := fun _ hs ↦ TopologyByExample.OmegaOne.bddAbove_of_countable hs
+theorem fact391 : CompactSpace TopologyByExample.NatTopScottSpace :=
+  propLogic1 _ _ fact387 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (TopologyByExample.NatTopScottSpace)))
+theorem fact392 : CompactSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic46 _ _ _ fact390 fact391 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact393 : PrespectralSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
+  propLogic1 _ _ fact386 (fun _ ↦ «conditional_rule.noetherian-implies-compact-open-basis» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+theorem fact394 : PrespectralSpace TopologyByExample.NatTopScottSpace :=
+  propLogic2 _ _ fact375 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (TopologyByExample.NatTopScottSpace)))
+theorem fact395 : PrespectralSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic46 _ _ _ fact393 fact394 (fun _ _ ↦ «conditional_rule.product-compact-open-basis.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact396 : LocallyCompactSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
+  propLogic2 _ _ fact373 (fun _ ↦ «conditional_rule.alexandrov-implies-locally-compact» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+theorem fact397 : TopologyByExample.CoreCompactSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
+  propLogic1 _ _ fact396 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+theorem fact398 : TopologyByExample.CoreCompactSpace TopologyByExample.NatTopScottSpace :=
+  propLogic1 _ _ fact379 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.NatTopScottSpace)))
+theorem fact399 : TopologyByExample.CoreCompactSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic46 _ _ _ fact397 fact398 (fun _ _ ↦ «conditional_rule.product-core-compact.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact400 : ¬(TopologicalSpace.SeparableSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
+  have h659 : NoMaxOrder TopologyByExample.OmegaOne := inferInstance
+  let : NoMaxOrder TopologyByExample.OmegaOne := h659
+  have h660 : ∀ s : Set TopologyByExample.OmegaOne, s.Countable → BddAbove s := fun _ hs ↦ TopologyByExample.OmegaOne.bddAbove_of_countable hs
   (by
     let X := TopologyByExample.OmegaOne
-    let h_no_top := h629
-    let h_countable_bounded := h630
+    let h_no_top := h659
+    let h_countable_bounded := h660
     exact (TopologyByExample.ClosedRayTopologies.not_separableSpace h_countable_bounded))
-theorem fact385 : ¬(Countable (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
-  propLogic0 _ _ fact384 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
-theorem fact386 : ¬(Countable ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h632 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h633 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic49 _ _ _ fact385 («conditional_rule.product-countable» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact387 : ¬(TopologyByExample.DSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) := TopologyByExample.DomainTheorySeedValues.closedRayOmegaOne_not_dSpace
-theorem fact388 : ¬(TopologyByExample.DSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h636 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h637 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic49 _ _ _ fact387 («conditional_rule.product-d-space» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact389 : ¬(TopologyByExample.ScottTopologySpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) := TopologyByExample.DomainTheorySeedValues.closedRayOmegaOne_not_scottTopologySpace
-theorem fact390 : ¬(Finite (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
-  propLogic0 _ _ fact389 (fun _ ↦ «conditional_rule.finite-implies-scott» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
-theorem fact391 : ¬(Finite ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h642 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h643 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic49 _ _ _ fact390 («conditional_rule.product-finite» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact392 : FirstCountableTopology (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
-  propLogic2 _ _ fact357 (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
-theorem fact393 : Countable TopologyByExample.NatTopScottSpace := inferInstance
-theorem fact394 : SecondCountableTopology TopologyByExample.NatTopScottSpace :=
-  propLogic67 _ _ _ fact393 fact362 (fun _ _ ↦ «conditional_rule.countable-c-space-implies-second-countable» (X := (TopologyByExample.NatTopScottSpace)))
-theorem fact395 : FirstCountableTopology TopologyByExample.NatTopScottSpace :=
-  propLogic1 _ _ fact394 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.NatTopScottSpace)))
-theorem fact396 : FirstCountableTopology ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic46 _ _ _ fact392 fact395 (fun _ _ ↦ «conditional_rule.product-first-countable» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact397 : T0Space (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
+theorem fact401 : ¬(Countable (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
+  propLogic0 _ _ fact400 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+theorem fact402 : ¬(Countable ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h662 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h663 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic49 _ _ _ fact401 («conditional_rule.product-countable» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact403 : ¬(TopologyByExample.DSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) := TopologyByExample.DomainTheorySeedValues.closedRayOmegaOne_not_dSpace
+theorem fact404 : ¬(TopologyByExample.DSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h666 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h667 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic49 _ _ _ fact403 («conditional_rule.product-d-space» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact405 : ¬(TopologyByExample.ScottTopologySpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) := TopologyByExample.DomainTheorySeedValues.closedRayOmegaOne_not_scottTopologySpace
+theorem fact406 : ¬(Finite (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
+  propLogic0 _ _ fact405 (fun _ ↦ «conditional_rule.finite-implies-scott» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+theorem fact407 : ¬(Finite ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h672 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h673 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic49 _ _ _ fact406 («conditional_rule.product-finite» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact408 : FirstCountableTopology (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
+  propLogic2 _ _ fact373 (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+theorem fact409 : Countable TopologyByExample.NatTopScottSpace := inferInstance
+theorem fact410 : SecondCountableTopology TopologyByExample.NatTopScottSpace :=
+  propLogic54 _ _ _ fact409 fact378 (fun _ _ ↦ «conditional_rule.countable-c-space-implies-second-countable» (X := (TopologyByExample.NatTopScottSpace)))
+theorem fact411 : FirstCountableTopology TopologyByExample.NatTopScottSpace :=
+  propLogic1 _ _ fact410 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.NatTopScottSpace)))
+theorem fact412 : FirstCountableTopology ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic46 _ _ _ fact408 fact411 (fun _ _ ↦ «conditional_rule.product-first-countable» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact413 : T0Space (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
   (by
     let X := TopologyByExample.OmegaOne
     exact (inferInstance))
-theorem fact398 : ¬(TopologyByExample.WellFilteredSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
-  propLogic21 _ _ _ fact397 fact387 (fun _ _ ↦ «conditional_rule.well-filtered-t0-implies-d-space» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
-theorem fact399 : ¬(TopologyByExample.KCSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
-  propLogic0 _ _ fact398 (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
-theorem fact400 : ¬(TopologyByExample.KCSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h659 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h660 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic51 _ _ _ fact399 («conditional_rule.product-kc-space-factors» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact401 : LocallyCompactSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic46 _ _ _ fact380 fact363 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact402 : ¬(TopologyByExample.ScottTopologySpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h665 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h666 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic50 _ _ _ _ _ fact389 («conditional_rule.product-scott-transfers» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact403 : ¬(SecondCountableTopology (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
-  propLogic0 _ _ fact384 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
-theorem fact404 : ¬(SecondCountableTopology ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h671 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic12 _ _ fact403 («conditional_rule.product-second-countable-first-factor» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact405 : ¬(TopologyByExample.SoberSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
-  propLogic0 _ _ fact398 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
-theorem fact406 : ¬(TopologyByExample.SoberSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h676 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h677 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic49 _ _ _ fact405 («conditional_rule.product-sober» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact407 : ¬(TopologyByExample.TDSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h680 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h681 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic41 _ _ _ fact352 («conditional_rule.product-t-d» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact408 : T0Space ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic46 _ _ _ fact397 fact351 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact409 : ¬(T1Space (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
-  propLogic3 _ _ fact387 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
-theorem fact410 : ¬(T1Space ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h688 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h689 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic49 _ _ _ fact409 («conditional_rule.product-t1» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact411 : ¬(T2Space (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
-  propLogic3 _ _ fact409 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
-theorem fact412 : ¬(T2Space ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h694 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h695 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic49 _ _ _ fact411 («conditional_rule.product-t2» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact413 : ¬(TopologyByExample.WellFilteredSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h698 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h699 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic50 _ _ _ _ _ fact398 («conditional_rule.product-well-filtered-transfers» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact414 : TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
+theorem fact414 : ¬(TopologyByExample.WellFilteredSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
+  propLogic21 _ _ _ fact413 fact403 (fun _ _ ↦ «conditional_rule.well-filtered-t0-implies-d-space» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+theorem fact415 : ¬(TopologyByExample.KCSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
+  propLogic0 _ _ fact414 (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+theorem fact416 : ¬(TopologyByExample.KCSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h689 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h690 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic51 _ _ _ fact415 («conditional_rule.product-kc-space-factors» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact417 : LocallyCompactSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic46 _ _ _ fact396 fact379 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact418 : ¬(TopologyByExample.ScottTopologySpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h695 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h696 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic50 _ _ _ _ _ fact405 («conditional_rule.product-scott-transfers» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact419 : ¬(SecondCountableTopology (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
+  propLogic0 _ _ fact400 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+theorem fact420 : ¬(SecondCountableTopology ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h701 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic12 _ _ fact419 («conditional_rule.product-second-countable-first-factor» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact421 : ¬(TopologyByExample.SoberSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
+  propLogic0 _ _ fact414 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+theorem fact422 : ¬(TopologyByExample.SoberSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h706 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h707 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic49 _ _ _ fact421 («conditional_rule.product-sober» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact423 : ¬(TopologyByExample.TDSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h710 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h711 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic41 _ _ _ fact368 («conditional_rule.product-t-d» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact424 : T0Space ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic46 _ _ _ fact413 fact367 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact425 : ¬(T1Space (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
+  propLogic3 _ _ fact403 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+theorem fact426 : ¬(T1Space ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h718 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h719 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic49 _ _ _ fact425 («conditional_rule.product-t1» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact427 : ¬(T2Space (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
+  propLogic3 _ _ fact425 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+theorem fact428 : ¬(T2Space ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h724 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h725 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic49 _ _ _ fact427 («conditional_rule.product-t2» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact429 : ¬(TopologyByExample.WellFilteredSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h728 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h729 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic50 _ _ _ _ _ fact414 («conditional_rule.product-well-filtered-transfers» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact430 : TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
   (by
     let X := TopologyByExample.OmegaOne
     exact (TopologyByExample.ClosedRayTopologies.hereditarilyConnectedSpace))
-theorem fact415 : PreirreducibleSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
-  propLogic2 _ _ fact414 (fun _ ↦ «conditional_rule.hereditarily-connected-implies-hyperconnected» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
-theorem fact416 : TopologyByExample.StronglyConnectedSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
-  propLogic2 _ _ fact415 (fun _ ↦ «conditional_rule.hyperconnected-implies-strongly-connected» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
-theorem fact417 : ¬(IndiscreteTopology (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
-  propLogic0 _ _ fact403 (fun _ ↦ «conditional_rule.indiscrete-implies-second-countable» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
-theorem fact418 : ¬(CompletelyRegularSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
-  propLogic10 _ _ _ fact416 fact417 (fun _ _ ↦ «conditional_rule.strongly-connected-completely-regular-implies-indiscrete» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
-theorem fact419 : ¬(ZeroDimensionalSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
-  propLogic3 _ _ fact418 (fun _ ↦ «conditional_rule.zero-dimensional-implies-completely-regular» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
-theorem fact420 : ¬(ZeroDimensionalSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h713 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h714 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic49 _ _ _ fact419 («conditional_rule.product-zero-dimensional» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact431 : PreirreducibleSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
+  propLogic2 _ _ fact430 (fun _ ↦ «conditional_rule.hereditarily-connected-implies-hyperconnected» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+theorem fact432 : TopologyByExample.StronglyConnectedSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
+  propLogic2 _ _ fact431 (fun _ ↦ «conditional_rule.hyperconnected-implies-strongly-connected» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+theorem fact433 : ¬(IndiscreteTopology (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
+  propLogic0 _ _ fact419 (fun _ ↦ «conditional_rule.indiscrete-implies-second-countable» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+theorem fact434 : ¬(CompletelyRegularSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
+  propLogic10 _ _ _ fact432 fact433 (fun _ _ ↦ «conditional_rule.strongly-connected-completely-regular-implies-indiscrete» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+theorem fact435 : ¬(ZeroDimensionalSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
+  propLogic3 _ _ fact434 (fun _ ↦ «conditional_rule.zero-dimensional-implies-completely-regular» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+theorem fact436 : ¬(ZeroDimensionalSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h743 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h744 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic49 _ _ _ fact435 («conditional_rule.product-zero-dimensional» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.NatTopScottSpace)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition421 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := by
-  have h718 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := inferInstance
-  exact h718
-theorem fact422 : ¬(AlexandrovDiscrete ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h717 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h719 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic41 _ _ _ fact261 («conditional_rule.product-alexandrov» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact423 : BaireSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
-  have _h722 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h723 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic52 _ _ _ _ _ _ _ fact361 fact264 fact267 («conditional_rule.product-baire-transfers» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact424 : TopologyByExample.CSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
-  propLogic46 _ _ _ fact368 fact263 (fun _ _ ↦ «conditional_rule.product-c-space.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact425 : TopologicalSpace.NoetherianSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
-  propLogic46 _ _ _ fact370 fact269 (fun _ _ ↦ «conditional_rule.product-noetherian.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact426 : TopologyByExample.CoherentSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
-  propLogic1 _ _ fact425 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact427 : CompactSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
-  propLogic46 _ _ _ fact374 fact271 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact428 : TopologyByExample.CoreCompactSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
-  propLogic46 _ _ _ fact381 fact272 (fun _ _ ↦ «conditional_rule.product-core-compact.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact429 : ¬(Countable ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h736 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h737 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic49 _ _ _ fact385 («conditional_rule.product-countable» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact430 : ¬(TopologyByExample.DSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h740 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h741 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic49 _ _ _ fact387 («conditional_rule.product-d-space» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact431 : ¬(Finite ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h744 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h745 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic49 _ _ _ fact390 («conditional_rule.product-finite» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact432 : ¬(FirstCountableTopology ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h748 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  propLogic12 _ _ fact260 («conditional_rule.product-first-countable-second-factor» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact433 : ¬(TopologyByExample.KCSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h751 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h752 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic51 _ _ _ fact399 («conditional_rule.product-kc-space-factors» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact434 : LocallyCompactSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
-  propLogic46 _ _ _ fact380 fact264 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact435 : ¬(TopologyByExample.ScottTopologySpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h757 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h758 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic50 _ _ _ _ _ fact389 («conditional_rule.product-scott-transfers» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact436 : ¬(SecondCountableTopology ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h761 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic12 _ _ fact403 («conditional_rule.product-second-countable-first-factor» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact437 : ¬(TopologyByExample.SoberSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h764 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h765 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic49 _ _ _ fact405 («conditional_rule.product-sober» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact438 : ¬(TopologyByExample.TDSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h768 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h769 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic41 _ _ _ fact278 («conditional_rule.product-t-d» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact439 : T0Space ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
-  propLogic46 _ _ _ fact397 fact279 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact440 : ¬(T1Space ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h774 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h775 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic49 _ _ _ fact409 («conditional_rule.product-t1» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact441 : ¬(T2Space ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h778 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h779 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic49 _ _ _ fact411 («conditional_rule.product-t2» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact442 : ¬(TopologyByExample.WellFilteredSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h782 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h783 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic50 _ _ _ _ _ fact398 («conditional_rule.product-well-filtered-transfers» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact443 : ¬(ZeroDimensionalSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h786 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h787 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic49 _ _ _ fact419 («conditional_rule.product-zero-dimensional» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact444 : T0Space TopologyByExample.TwoChainsTopScottSpace := TopologyByExample.TwoChainsTopScottSpace.instT0Space
-theorem fact445 : ¬(TopologyByExample.TDSpace TopologyByExample.TwoChainsTopScottSpace) := TopologyByExample.TwoChainsTopScottSpace.not_tdSpace
-theorem fact446 : ¬(AlexandrovDiscrete TopologyByExample.TwoChainsTopScottSpace) :=
-  propLogic10 _ _ _ fact444 fact445 (fun _ _ ↦ «conditional_rule.alexandrov-t0-implies-t-d» (X := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem condition437 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := by
+  have h748 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := inferInstance
+  exact h748
+theorem fact438 : ¬(AlexandrovDiscrete ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h747 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h749 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic41 _ _ _ fact247 («conditional_rule.product-alexandrov» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact439 : BaireSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
+  have _h752 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h753 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic52 _ _ _ _ _ _ _ fact377 fact250 fact253 («conditional_rule.product-baire-transfers» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact440 : TopologyByExample.CSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
+  propLogic46 _ _ _ fact384 fact249 (fun _ _ ↦ «conditional_rule.product-c-space.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact441 : TopologicalSpace.NoetherianSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
+  propLogic46 _ _ _ fact386 fact255 (fun _ _ ↦ «conditional_rule.product-noetherian.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact442 : TopologyByExample.CoherentSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
+  propLogic1 _ _ fact441 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact443 : CompactSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
+  propLogic46 _ _ _ fact390 fact257 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact444 : TopologyByExample.CoreCompactSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
+  propLogic46 _ _ _ fact397 fact258 (fun _ _ ↦ «conditional_rule.product-core-compact.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact445 : ¬(Countable ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h766 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h767 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic49 _ _ _ fact401 («conditional_rule.product-countable» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact446 : ¬(TopologyByExample.DSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h770 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h771 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic49 _ _ _ fact403 («conditional_rule.product-d-space» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact447 : ¬(Finite ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h774 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h775 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic49 _ _ _ fact406 («conditional_rule.product-finite» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact448 : ¬(FirstCountableTopology ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h778 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  propLogic12 _ _ fact246 («conditional_rule.product-first-countable-second-factor» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact449 : ¬(TopologyByExample.KCSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h781 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h782 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic51 _ _ _ fact415 («conditional_rule.product-kc-space-factors» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact450 : LocallyCompactSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
+  propLogic46 _ _ _ fact396 fact250 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact451 : ¬(TopologyByExample.ScottTopologySpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h787 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h788 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic50 _ _ _ _ _ fact405 («conditional_rule.product-scott-transfers» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact452 : ¬(SecondCountableTopology ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h791 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic12 _ _ fact419 («conditional_rule.product-second-countable-first-factor» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact453 : ¬(TopologyByExample.SoberSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h794 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h795 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic49 _ _ _ fact421 («conditional_rule.product-sober» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact454 : ¬(TopologyByExample.TDSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h798 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h799 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic41 _ _ _ fact264 («conditional_rule.product-t-d» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact455 : T0Space ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
+  propLogic46 _ _ _ fact413 fact265 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact456 : ¬(T1Space ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h804 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h805 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic49 _ _ _ fact425 («conditional_rule.product-t1» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact457 : ¬(T2Space ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h808 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h809 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic49 _ _ _ fact427 («conditional_rule.product-t2» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact458 : ¬(TopologyByExample.WellFilteredSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h812 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h813 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic50 _ _ _ _ _ fact414 («conditional_rule.product-well-filtered-transfers» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact459 : ¬(ZeroDimensionalSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h816 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition370
+  have _h817 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic49 _ _ _ fact435 («conditional_rule.product-zero-dimensional» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact460 : T1Space TopologyByExample.CantorTwoOriginsSpace := inferInstance
+theorem fact461 : ¬(ZeroDimensionalSpace TopologyByExample.CantorTwoOriginsSpace) := TopologyByExample.CantorTwoOriginsSpace.not_zeroDimensionalSpace
+theorem fact462 : ¬(DiscreteTopology TopologyByExample.CantorTwoOriginsSpace) :=
+  propLogic0 _ _ fact461 (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact463 : ¬(AlexandrovDiscrete TopologyByExample.CantorTwoOriginsSpace) :=
+  propLogic20 _ _ _ fact460 fact462 (fun _ _ ↦ «conditional_rule.alexandrov-t1-implies-discrete» (X := (TopologyByExample.CantorTwoOriginsSpace)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition447 : Nonempty TopologyByExample.TwoChainsTopScottSpace := by
-  have h793 : Nonempty TopologyByExample.TwoChainsTopScottSpace := inferInstance
-  exact h793
-theorem fact448 : ¬(AlexandrovDiscrete ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.TwoChainsTopScottSpace))) :=
-  have _h792 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h794 : Nonempty TopologyByExample.TwoChainsTopScottSpace := condition447
-  propLogic41 _ _ _ fact446 («conditional_rule.product-alexandrov» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact449 : ¬(TopologyByExample.CSpace TopologyByExample.TwoChainsTopScottSpace) := TopologyByExample.TwoChainsTopScottSpace.not_cSpace
-theorem fact450 : ¬(TopologyByExample.BSpace TopologyByExample.TwoChainsTopScottSpace) :=
-  propLogic0 _ _ fact449 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact451 : ¬(TopologyByExample.BSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.TwoChainsTopScottSpace))) :=
-  have _h799 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h800 : Nonempty TopologyByExample.TwoChainsTopScottSpace := condition447
-  propLogic41 _ _ _ fact450 («conditional_rule.product-b-space» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact452 : TopologicalSpace.NoetherianSpace TopologyByExample.TwoChainsTopScottSpace := TopologyByExample.TwoChainsTopScottSpace.instNoetherianSpace
-theorem fact453 : PrespectralSpace TopologyByExample.TwoChainsTopScottSpace :=
-  propLogic1 _ _ fact452 (fun _ ↦ «conditional_rule.noetherian-implies-compact-open-basis» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact454 : LocallyCompactSpace TopologyByExample.TwoChainsTopScottSpace :=
-  propLogic2 _ _ fact453 (fun _ ↦ «conditional_rule.compact-open-basis-implies-locally-compact» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact455 : TopologyByExample.SoberSpace TopologyByExample.TwoChainsTopScottSpace := TopologyByExample.TwoChainsTopScottSpace.instSoberSpace
-theorem fact456 : TopologyByExample.WellFilteredSpace TopologyByExample.TwoChainsTopScottSpace :=
-  propLogic2 _ _ fact455 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact457 : BaireSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.TwoChainsTopScottSpace)) :=
-  have _h809 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h810 : Nonempty TopologyByExample.TwoChainsTopScottSpace := condition447
-  propLogic52 _ _ _ _ _ _ _ fact361 fact454 fact456 («conditional_rule.product-baire-transfers» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact458 : ¬(TopologyByExample.CSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.TwoChainsTopScottSpace))) :=
-  have _h813 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h814 : Nonempty TopologyByExample.TwoChainsTopScottSpace := condition447
-  propLogic41 _ _ _ fact449 («conditional_rule.product-c-space» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact459 : TopologicalSpace.NoetherianSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic46 _ _ _ fact370 fact452 (fun _ _ ↦ «conditional_rule.product-noetherian.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact460 : TopologyByExample.CoherentSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic1 _ _ fact459 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.TwoChainsTopScottSpace))))
-theorem fact461 : CompactSpace TopologyByExample.TwoChainsTopScottSpace :=
-  propLogic1 _ _ fact452 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact462 : CompactSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic46 _ _ _ fact374 fact461 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact463 : PrespectralSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic46 _ _ _ fact377 fact453 (fun _ _ ↦ «conditional_rule.product-compact-open-basis.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact464 : TopologyByExample.CoreCompactSpace TopologyByExample.TwoChainsTopScottSpace :=
-  propLogic1 _ _ fact454 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact465 : TopologyByExample.CoreCompactSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic46 _ _ _ fact381 fact464 (fun _ _ ↦ «conditional_rule.product-core-compact.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact466 : ¬(TopologyByExample.DSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.TwoChainsTopScottSpace))) :=
-  have _h831 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h832 : Nonempty TopologyByExample.TwoChainsTopScottSpace := condition447
-  propLogic49 _ _ _ fact387 («conditional_rule.product-d-space» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact467 : SecondCountableTopology TopologyByExample.TwoChainsTopScottSpace := TopologyByExample.TwoChainsTopScottSpace.instSecondCountableTopology
-theorem fact468 : FirstCountableTopology TopologyByExample.TwoChainsTopScottSpace :=
-  propLogic1 _ _ fact467 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact469 : FirstCountableTopology ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic46 _ _ _ fact392 fact468 (fun _ _ ↦ «conditional_rule.product-first-countable» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact470 : LocallyCompactSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic46 _ _ _ fact380 fact454 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact471 : ¬(TopologyByExample.ScottTopologySpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.TwoChainsTopScottSpace))) :=
-  have _h841 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h842 : Nonempty TopologyByExample.TwoChainsTopScottSpace := condition447
-  propLogic50 _ _ _ _ _ fact389 («conditional_rule.product-scott-transfers» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact472 : ¬(TopologyByExample.SoberSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.TwoChainsTopScottSpace))) :=
-  have _h845 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h846 : Nonempty TopologyByExample.TwoChainsTopScottSpace := condition447
-  propLogic49 _ _ _ fact405 («conditional_rule.product-sober» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact473 : ¬(TopologyByExample.TDSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.TwoChainsTopScottSpace))) :=
-  have _h849 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h850 : Nonempty TopologyByExample.TwoChainsTopScottSpace := condition447
-  propLogic41 _ _ _ fact445 («conditional_rule.product-t-d» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact474 : T0Space ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic46 _ _ _ fact397 fact444 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact475 : ¬(TopologyByExample.WellFilteredSpace ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.TwoChainsTopScottSpace))) :=
-  have _h855 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition354
-  have _h856 : Nonempty TopologyByExample.TwoChainsTopScottSpace := condition447
-  propLogic50 _ _ _ _ _ fact398 («conditional_rule.product-well-filtered-transfers» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact476 : T1Space TopologyByExample.CantorTwoOriginsSpace := inferInstance
-theorem fact477 : ¬(ZeroDimensionalSpace TopologyByExample.CantorTwoOriginsSpace) := TopologyByExample.CantorTwoOriginsSpace.not_zeroDimensionalSpace
-theorem fact478 : ¬(DiscreteTopology TopologyByExample.CantorTwoOriginsSpace) :=
-  propLogic0 _ _ fact477 (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact479 : ¬(AlexandrovDiscrete TopologyByExample.CantorTwoOriginsSpace) :=
-  propLogic20 _ _ _ fact476 fact478 (fun _ _ ↦ «conditional_rule.alexandrov-t1-implies-discrete» (X := (TopologyByExample.CantorTwoOriginsSpace)))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition480 : Nonempty (CofiniteTopology ℕ) := by
-  have h864 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h864
-  have h863 : Nonempty (CofiniteTopology ℕ) := (by
+theorem condition464 : Nonempty (CofiniteTopology ℕ) := by
+  have h825 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h825
+  have h824 : Nonempty (CofiniteTopology ℕ) := (by
     let X := ℕ
-    let h_infinite := h864
+    let h_infinite := h825
     exact (inferInstance))
-  exact h863
+  exact h824
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition481 : Nonempty TopologyByExample.CantorTwoOriginsSpace := by
-  have h866 : Nonempty TopologyByExample.CantorTwoOriginsSpace := inferInstance
-  exact h866
-theorem fact482 : ¬(AlexandrovDiscrete ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h865 : Nonempty (CofiniteTopology ℕ) := condition480
-  have _h867 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic41 _ _ _ fact479 («conditional_rule.product-alexandrov» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact483 : ¬(TopologyByExample.CSpace TopologyByExample.CantorTwoOriginsSpace) := TopologyByExample.CantorTwoOriginsSpace.not_cSpace
-theorem fact484 : ¬(TopologyByExample.BSpace TopologyByExample.CantorTwoOriginsSpace) :=
-  propLogic0 _ _ fact483 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact485 : ¬(TopologyByExample.BSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h872 : Nonempty (CofiniteTopology ℕ) := condition480
-  have _h873 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic41 _ _ _ fact484 («conditional_rule.product-b-space» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact486 : Countable (CofiniteTopology ℕ) :=
-  have h879 : Countable ℕ := inferInstance
-  let : Countable ℕ := h879
+theorem condition465 : Nonempty TopologyByExample.CantorTwoOriginsSpace := by
+  have h827 : Nonempty TopologyByExample.CantorTwoOriginsSpace := inferInstance
+  exact h827
+theorem fact466 : ¬(AlexandrovDiscrete ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h826 : Nonempty (CofiniteTopology ℕ) := condition464
+  have _h828 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic41 _ _ _ fact463 («conditional_rule.product-alexandrov» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact467 : ¬(TopologyByExample.CSpace TopologyByExample.CantorTwoOriginsSpace) := TopologyByExample.CantorTwoOriginsSpace.not_cSpace
+theorem fact468 : ¬(TopologyByExample.BSpace TopologyByExample.CantorTwoOriginsSpace) :=
+  propLogic0 _ _ fact467 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact469 : ¬(TopologyByExample.BSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h833 : Nonempty (CofiniteTopology ℕ) := condition464
+  have _h834 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic41 _ _ _ fact468 («conditional_rule.product-b-space» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact470 : Countable (CofiniteTopology ℕ) :=
+  have h840 : Countable ℕ := inferInstance
+  let : Countable ℕ := h840
   (by
     let X := ℕ
-    let h_countable := h879
+    let h_countable := h840
     exact (TopologyByExample.CofiniteTopology.countable))
-theorem fact487 : T1Space (CofiniteTopology ℕ) :=
+theorem fact471 : T1Space (CofiniteTopology ℕ) :=
   (by
     let X := ℕ
     exact (inferInstance))
-theorem fact488 : ¬(TopologyByExample.HasIsolatedPoint (CofiniteTopology ℕ)) :=
-  have h882 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h882
+theorem fact472 : ¬(TopologyByExample.HasIsolatedPoint (CofiniteTopology ℕ)) :=
+  have h843 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h843
   (by
     let X := ℕ
-    let h_infinite := h882
+    let h_infinite := h843
     exact (TopologyByExample.CofiniteTopology.not_hasIsolatedPoint))
-theorem fact489 : ¬(¬ IsMeagre (Set.univ : Set (CofiniteTopology ℕ))) :=
-  propLogic43 _ _ _ _ fact486 fact487 fact488 (fun _ _ h3 ↦ «conditional_rule.countable-t1-second-category-implies-isolated-point» (X := (CofiniteTopology ℕ)) (h3 := h3))
-theorem fact490 : ¬(BaireSpace (CofiniteTopology ℕ)) :=
-  have _h884 : Nonempty (CofiniteTopology ℕ) := condition480
-  propLogic0 _ _ fact489 (fun _ ↦ «conditional_rule.baire-nonempty-implies-second-category» (X := (CofiniteTopology ℕ)))
-theorem fact491 : ¬(BaireSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h886 : Nonempty (CofiniteTopology ℕ) := condition480
-  have _h887 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic44 _ _ _ _ _ _ _ fact490 («conditional_rule.product-baire-transfers» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact492 : ¬(TopologyByExample.CSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h890 : Nonempty (CofiniteTopology ℕ) := condition480
-  have _h891 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic41 _ _ _ fact483 («conditional_rule.product-c-space» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact493 : ¬(TopologyByExample.CoherentSpace TopologyByExample.CantorTwoOriginsSpace) := TopologyByExample.CantorTwoOriginsSpace.not_coherentSpace
-theorem fact494 : ¬(TopologyByExample.CoherentSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h894 : Nonempty (CofiniteTopology ℕ) := condition480
-  have _h895 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic45 _ _ _ _ _ fact493 («conditional_rule.product-coherent-transfers» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact495 : CompactSpace (CofiniteTopology ℕ) :=
+theorem fact473 : ¬(¬ IsMeagre (Set.univ : Set (CofiniteTopology ℕ))) :=
+  propLogic43 _ _ _ _ fact470 fact471 fact472 (fun _ _ h3 ↦ «conditional_rule.countable-t1-second-category-implies-isolated-point» (X := (CofiniteTopology ℕ)) (h3 := h3))
+theorem fact474 : ¬(BaireSpace (CofiniteTopology ℕ)) :=
+  have _h845 : Nonempty (CofiniteTopology ℕ) := condition464
+  propLogic0 _ _ fact473 (fun _ ↦ «conditional_rule.baire-nonempty-implies-second-category» (X := (CofiniteTopology ℕ)))
+theorem fact475 : ¬(BaireSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h847 : Nonempty (CofiniteTopology ℕ) := condition464
+  have _h848 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic44 _ _ _ _ _ _ _ fact474 («conditional_rule.product-baire-transfers» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact476 : ¬(TopologyByExample.CSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h851 : Nonempty (CofiniteTopology ℕ) := condition464
+  have _h852 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic41 _ _ _ fact467 («conditional_rule.product-c-space» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact477 : ¬(TopologyByExample.CoherentSpace TopologyByExample.CantorTwoOriginsSpace) := TopologyByExample.CantorTwoOriginsSpace.not_coherentSpace
+theorem fact478 : ¬(TopologyByExample.CoherentSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h855 : Nonempty (CofiniteTopology ℕ) := condition464
+  have _h856 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic45 _ _ _ _ _ fact477 («conditional_rule.product-coherent-transfers» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact479 : CompactSpace (CofiniteTopology ℕ) :=
   (by
     let X := ℕ
     exact (inferInstance))
-theorem fact496 : CompactSpace TopologyByExample.CantorTwoOriginsSpace := inferInstance
-theorem fact497 : CompactSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
-  propLogic46 _ _ _ fact495 fact496 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact498 : TopologicalSpace.NoetherianSpace (CofiniteTopology ℕ) := TopologyByExample.DomainTheorySeedValues.cofiniteNat_noetherianSpace
-theorem fact499 : PrespectralSpace (CofiniteTopology ℕ) :=
-  propLogic1 _ _ fact498 (fun _ ↦ «conditional_rule.noetherian-implies-compact-open-basis» (X := (CofiniteTopology ℕ)))
-theorem fact500 : PrespectralSpace TopologyByExample.CantorTwoOriginsSpace := inferInstance
-theorem fact501 : PrespectralSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
-  propLogic46 _ _ _ fact499 fact500 (fun _ _ ↦ «conditional_rule.product-compact-open-basis.forward» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact502 : LocallyCompactSpace (CofiniteTopology ℕ) :=
-  propLogic2 _ _ fact499 (fun _ ↦ «conditional_rule.compact-open-basis-implies-locally-compact» (X := (CofiniteTopology ℕ)))
-theorem fact503 : TopologyByExample.CoreCompactSpace (CofiniteTopology ℕ) :=
-  propLogic1 _ _ fact502 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (CofiniteTopology ℕ)))
-theorem fact504 : LocallyCompactSpace TopologyByExample.CantorTwoOriginsSpace :=
-  propLogic2 _ _ fact500 (fun _ ↦ «conditional_rule.compact-open-basis-implies-locally-compact» (X := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact505 : TopologyByExample.CoreCompactSpace TopologyByExample.CantorTwoOriginsSpace :=
-  propLogic1 _ _ fact504 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact506 : TopologyByExample.CoreCompactSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
-  propLogic46 _ _ _ fact503 fact505 (fun _ _ ↦ «conditional_rule.product-core-compact.forward» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact507 : ¬(Countable TopologyByExample.CantorTwoOriginsSpace) := TopologyByExample.CantorTwoOriginsSpace.not_countable
-theorem fact508 : ¬(Countable ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h915 : Nonempty (CofiniteTopology ℕ) := condition480
-  have _h916 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic41 _ _ _ fact507 («conditional_rule.product-countable» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact509 : TopologyByExample.DSpace (CofiniteTopology ℕ) :=
-  propLogic1 _ _ fact487 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (CofiniteTopology ℕ)))
-theorem fact510 : TopologyByExample.DSpace TopologyByExample.CantorTwoOriginsSpace :=
-  propLogic1 _ _ fact476 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact511 : TopologyByExample.DSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
-  propLogic46 _ _ _ fact509 fact510 (fun _ _ ↦ «conditional_rule.product-d-space.forward» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact512 : ¬(Finite TopologyByExample.CantorTwoOriginsSpace) :=
-  propLogic3 _ _ fact507 (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact513 : ¬(Finite ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h927 : Nonempty (CofiniteTopology ℕ) := condition480
-  have _h928 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic41 _ _ _ fact512 («conditional_rule.product-finite» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact514 : SecondCountableTopology (CofiniteTopology ℕ) :=
-  have h933 : Countable ℕ := inferInstance
-  let : Countable ℕ := h933
+theorem fact480 : CompactSpace TopologyByExample.CantorTwoOriginsSpace := inferInstance
+theorem fact481 : CompactSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic46 _ _ _ fact479 fact480 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact482 : TopologicalSpace.NoetherianSpace (CofiniteTopology ℕ) := TopologyByExample.DomainTheorySeedValues.cofiniteNat_noetherianSpace
+theorem fact483 : PrespectralSpace (CofiniteTopology ℕ) :=
+  propLogic1 _ _ fact482 (fun _ ↦ «conditional_rule.noetherian-implies-compact-open-basis» (X := (CofiniteTopology ℕ)))
+theorem fact484 : PrespectralSpace TopologyByExample.CantorTwoOriginsSpace := inferInstance
+theorem fact485 : PrespectralSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic46 _ _ _ fact483 fact484 (fun _ _ ↦ «conditional_rule.product-compact-open-basis.forward» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact486 : LocallyCompactSpace (CofiniteTopology ℕ) :=
+  propLogic2 _ _ fact483 (fun _ ↦ «conditional_rule.compact-open-basis-implies-locally-compact» (X := (CofiniteTopology ℕ)))
+theorem fact487 : TopologyByExample.CoreCompactSpace (CofiniteTopology ℕ) :=
+  propLogic1 _ _ fact486 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (CofiniteTopology ℕ)))
+theorem fact488 : LocallyCompactSpace TopologyByExample.CantorTwoOriginsSpace :=
+  propLogic2 _ _ fact484 (fun _ ↦ «conditional_rule.compact-open-basis-implies-locally-compact» (X := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact489 : TopologyByExample.CoreCompactSpace TopologyByExample.CantorTwoOriginsSpace :=
+  propLogic1 _ _ fact488 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact490 : TopologyByExample.CoreCompactSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic46 _ _ _ fact487 fact489 (fun _ _ ↦ «conditional_rule.product-core-compact.forward» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact491 : ¬(Countable TopologyByExample.CantorTwoOriginsSpace) := TopologyByExample.CantorTwoOriginsSpace.not_countable
+theorem fact492 : ¬(Countable ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h876 : Nonempty (CofiniteTopology ℕ) := condition464
+  have _h877 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic41 _ _ _ fact491 («conditional_rule.product-countable» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact493 : TopologyByExample.DSpace (CofiniteTopology ℕ) :=
+  propLogic1 _ _ fact471 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (CofiniteTopology ℕ)))
+theorem fact494 : TopologyByExample.DSpace TopologyByExample.CantorTwoOriginsSpace :=
+  propLogic1 _ _ fact460 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact495 : TopologyByExample.DSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic46 _ _ _ fact493 fact494 (fun _ _ ↦ «conditional_rule.product-d-space.forward» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact496 : ¬(Finite TopologyByExample.CantorTwoOriginsSpace) :=
+  propLogic3 _ _ fact491 (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact497 : ¬(Finite ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h888 : Nonempty (CofiniteTopology ℕ) := condition464
+  have _h889 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic41 _ _ _ fact496 («conditional_rule.product-finite» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact498 : SecondCountableTopology (CofiniteTopology ℕ) :=
+  have h894 : Countable ℕ := inferInstance
+  let : Countable ℕ := h894
   (by
     let X := ℕ
-    let h_countable := h933
+    let h_countable := h894
     exact (TopologyByExample.CofiniteTopology.secondCountableTopology))
-theorem fact515 : FirstCountableTopology (CofiniteTopology ℕ) :=
-  propLogic1 _ _ fact514 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (CofiniteTopology ℕ)))
-theorem fact516 : SecondCountableTopology TopologyByExample.CantorTwoOriginsSpace := inferInstance
-theorem fact517 : FirstCountableTopology TopologyByExample.CantorTwoOriginsSpace :=
-  propLogic1 _ _ fact516 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact518 : FirstCountableTopology ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
-  propLogic46 _ _ _ fact515 fact517 (fun _ _ ↦ «conditional_rule.product-first-countable» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact519 : ¬(TopologyByExample.KCSpace TopologyByExample.CantorTwoOriginsSpace) :=
-  propLogic3 _ _ fact493 (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact520 : ¬(TopologyByExample.KCSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h941 : Nonempty (CofiniteTopology ℕ) := condition480
-  have _h942 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic53 _ _ _ fact519 («conditional_rule.product-kc-space-factors» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact521 : LocallyCompactSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
-  propLogic46 _ _ _ fact502 fact504 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact522 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.CantorTwoOriginsSpace) := TopologyByExample.CantorTwoOriginsSpace.not_noetherianSpace
-theorem fact523 : ¬(TopologicalSpace.NoetherianSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h947 : Nonempty (CofiniteTopology ℕ) := condition480
-  have _h948 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic41 _ _ _ fact522 («conditional_rule.product-noetherian» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact524 : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.CantorTwoOriginsSpace) := TopologyByExample.CantorTwoOriginsSpace.not_scottTopologySpace
-theorem fact525 : ¬(TopologyByExample.ScottTopologySpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h951 : Nonempty (CofiniteTopology ℕ) := condition480
-  have _h952 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic48 _ _ _ _ _ fact524 («conditional_rule.product-scott-transfers» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact526 : SecondCountableTopology ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
-  propLogic46 _ _ _ fact514 fact516 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact527 : ¬(TopologyByExample.WellFilteredSpace (CofiniteTopology ℕ)) := TopologyByExample.DomainTheorySeedValues.cofiniteNat_not_wellFilteredSpace
-theorem fact528 : ¬(TopologyByExample.SoberSpace (CofiniteTopology ℕ)) :=
-  propLogic0 _ _ fact527 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (CofiniteTopology ℕ)))
-theorem fact529 : ¬(TopologyByExample.SoberSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h959 : Nonempty (CofiniteTopology ℕ) := condition480
-  have _h960 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic49 _ _ _ fact528 («conditional_rule.product-sober» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact530 : TopologyByExample.TDSpace (CofiniteTopology ℕ) :=
-  propLogic1 _ _ fact487 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (CofiniteTopology ℕ)))
-theorem fact531 : TopologyByExample.TDSpace TopologyByExample.CantorTwoOriginsSpace :=
-  propLogic1 _ _ fact476 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact532 : TopologyByExample.TDSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
-  propLogic46 _ _ _ fact530 fact531 (fun _ _ ↦ «conditional_rule.product-t-d.forward» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact533 : T0Space (CofiniteTopology ℕ) :=
-  propLogic1 _ _ fact487 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (CofiniteTopology ℕ)))
-theorem fact534 : T0Space TopologyByExample.CantorTwoOriginsSpace :=
-  propLogic1 _ _ fact476 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact535 : T0Space ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
-  propLogic46 _ _ _ fact533 fact534 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact536 : T1Space ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
-  propLogic46 _ _ _ fact487 fact476 (fun _ _ ↦ «conditional_rule.product-t1.forward» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact537 : ¬(T2Space TopologyByExample.CantorTwoOriginsSpace) :=
-  propLogic3 _ _ fact519 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact538 : ¬(T2Space ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h979 : Nonempty (CofiniteTopology ℕ) := condition480
-  have _h980 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic41 _ _ _ fact537 («conditional_rule.product-t2» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact539 : ¬(TopologyByExample.WellFilteredSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h983 : Nonempty (CofiniteTopology ℕ) := condition480
-  have _h984 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic50 _ _ _ _ _ fact527 («conditional_rule.product-well-filtered-transfers» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact540 : ¬(ZeroDimensionalSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h987 : Nonempty (CofiniteTopology ℕ) := condition480
-  have _h988 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic41 _ _ _ fact477 («conditional_rule.product-zero-dimensional» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact499 : FirstCountableTopology (CofiniteTopology ℕ) :=
+  propLogic1 _ _ fact498 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (CofiniteTopology ℕ)))
+theorem fact500 : SecondCountableTopology TopologyByExample.CantorTwoOriginsSpace := inferInstance
+theorem fact501 : FirstCountableTopology TopologyByExample.CantorTwoOriginsSpace :=
+  propLogic1 _ _ fact500 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact502 : FirstCountableTopology ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic46 _ _ _ fact499 fact501 (fun _ _ ↦ «conditional_rule.product-first-countable» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact503 : ¬(TopologyByExample.KCSpace TopologyByExample.CantorTwoOriginsSpace) :=
+  propLogic3 _ _ fact477 (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact504 : ¬(TopologyByExample.KCSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h902 : Nonempty (CofiniteTopology ℕ) := condition464
+  have _h903 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic55 _ _ _ fact503 («conditional_rule.product-kc-space-factors» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact505 : LocallyCompactSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic46 _ _ _ fact486 fact488 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact506 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.CantorTwoOriginsSpace) := TopologyByExample.CantorTwoOriginsSpace.not_noetherianSpace
+theorem fact507 : ¬(TopologicalSpace.NoetherianSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h908 : Nonempty (CofiniteTopology ℕ) := condition464
+  have _h909 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic41 _ _ _ fact506 («conditional_rule.product-noetherian» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact508 : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.CantorTwoOriginsSpace) := TopologyByExample.CantorTwoOriginsSpace.not_scottTopologySpace
+theorem fact509 : ¬(TopologyByExample.ScottTopologySpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h912 : Nonempty (CofiniteTopology ℕ) := condition464
+  have _h913 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic48 _ _ _ _ _ fact508 («conditional_rule.product-scott-transfers» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact510 : SecondCountableTopology ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic46 _ _ _ fact498 fact500 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact511 : ¬(TopologyByExample.WellFilteredSpace (CofiniteTopology ℕ)) := TopologyByExample.DomainTheorySeedValues.cofiniteNat_not_wellFilteredSpace
+theorem fact512 : ¬(TopologyByExample.SoberSpace (CofiniteTopology ℕ)) :=
+  propLogic0 _ _ fact511 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (CofiniteTopology ℕ)))
+theorem fact513 : ¬(TopologyByExample.SoberSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h920 : Nonempty (CofiniteTopology ℕ) := condition464
+  have _h921 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic49 _ _ _ fact512 («conditional_rule.product-sober» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact514 : TopologyByExample.TDSpace (CofiniteTopology ℕ) :=
+  propLogic1 _ _ fact471 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (CofiniteTopology ℕ)))
+theorem fact515 : TopologyByExample.TDSpace TopologyByExample.CantorTwoOriginsSpace :=
+  propLogic1 _ _ fact460 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact516 : TopologyByExample.TDSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic46 _ _ _ fact514 fact515 (fun _ _ ↦ «conditional_rule.product-t-d.forward» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact517 : T0Space (CofiniteTopology ℕ) :=
+  propLogic1 _ _ fact471 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (CofiniteTopology ℕ)))
+theorem fact518 : T0Space TopologyByExample.CantorTwoOriginsSpace :=
+  propLogic1 _ _ fact460 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact519 : T0Space ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic46 _ _ _ fact517 fact518 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact520 : T1Space ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic46 _ _ _ fact471 fact460 (fun _ _ ↦ «conditional_rule.product-t1.forward» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact521 : ¬(T2Space TopologyByExample.CantorTwoOriginsSpace) :=
+  propLogic3 _ _ fact503 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact522 : ¬(T2Space ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h940 : Nonempty (CofiniteTopology ℕ) := condition464
+  have _h941 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic41 _ _ _ fact521 («conditional_rule.product-t2» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact523 : ¬(TopologyByExample.WellFilteredSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h944 : Nonempty (CofiniteTopology ℕ) := condition464
+  have _h945 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic50 _ _ _ _ _ fact511 («conditional_rule.product-well-filtered-transfers» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact524 : ¬(ZeroDimensionalSpace ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h948 : Nonempty (CofiniteTopology ℕ) := condition464
+  have _h949 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic41 _ _ _ fact461 («conditional_rule.product-zero-dimensional» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition541 : Nonempty (CofiniteTopology ℝ) := by
-  have h992 : 𝔠 ≤ #ℝ := TopologyByExample.CofiniteReal.continuum_le
-  have h993 : Uncountable ℝ := (by
+theorem condition525 : Nonempty (CofiniteTopology ℝ) := by
+  have h953 : 𝔠 ≤ #ℝ := TopologyByExample.CofiniteReal.continuum_le
+  have h954 : Uncountable ℝ := (by
     let X := ℝ
-    let h_continuum := h992
+    let h_continuum := h953
     exact (TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum))
-  let : Uncountable ℝ := h993
-  have h994 : Infinite ℝ := (by
+  let : Uncountable ℝ := h954
+  have h955 : Infinite ℝ := (by
     let X := ℝ
-    let h_continuum := h992
-    let h_uncountable := h993
+    let h_continuum := h953
+    let h_uncountable := h954
     exact (inferInstance))
-  let : Infinite ℝ := h994
-  have h991 : Nonempty (CofiniteTopology ℝ) := (by
+  let : Infinite ℝ := h955
+  have h952 : Nonempty (CofiniteTopology ℝ) := (by
     let X := ℝ
-    let h_continuum := h992
-    let h_uncountable := h993
-    let h_infinite := h994
+    let h_continuum := h953
+    let h_uncountable := h954
+    let h_infinite := h955
     exact (inferInstance))
-  exact h991
-theorem fact542 : ¬(AlexandrovDiscrete ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h995 : Nonempty (CofiniteTopology ℝ) := condition541
-  have _h996 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic41 _ _ _ fact479 («conditional_rule.product-alexandrov» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact543 : ¬(TopologyByExample.BSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h999 : Nonempty (CofiniteTopology ℝ) := condition541
-  have _h1000 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic41 _ _ _ fact484 («conditional_rule.product-b-space» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact544 : BaireSpace (CofiniteTopology ℝ) := TopologyByExample.DomainTheorySeedValues.cofiniteReal_baireSpace
-theorem fact545 : TopologyByExample.SoberSpace TopologyByExample.CantorTwoOriginsSpace := inferInstance
-theorem fact546 : TopologyByExample.WellFilteredSpace TopologyByExample.CantorTwoOriginsSpace :=
-  propLogic2 _ _ fact545 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact547 : BaireSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
-  have _h1005 : Nonempty (CofiniteTopology ℝ) := condition541
-  have _h1006 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic52 _ _ _ _ _ _ _ fact544 fact504 fact546 («conditional_rule.product-baire-transfers» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact548 : ¬(TopologyByExample.CSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h1009 : Nonempty (CofiniteTopology ℝ) := condition541
-  have _h1010 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic41 _ _ _ fact483 («conditional_rule.product-c-space» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact549 : ¬(TopologyByExample.CoherentSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h1013 : Nonempty (CofiniteTopology ℝ) := condition541
-  have _h1014 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic45 _ _ _ _ _ fact493 («conditional_rule.product-coherent-transfers» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact550 : CompactSpace (CofiniteTopology ℝ) :=
+  exact h952
+theorem fact526 : ¬(AlexandrovDiscrete ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h956 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h957 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic41 _ _ _ fact463 («conditional_rule.product-alexandrov» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact527 : ¬(TopologyByExample.BSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h960 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h961 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic41 _ _ _ fact468 («conditional_rule.product-b-space» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact528 : BaireSpace (CofiniteTopology ℝ) := TopologyByExample.DomainTheorySeedValues.cofiniteReal_baireSpace
+theorem fact529 : TopologyByExample.SoberSpace TopologyByExample.CantorTwoOriginsSpace := inferInstance
+theorem fact530 : TopologyByExample.WellFilteredSpace TopologyByExample.CantorTwoOriginsSpace :=
+  propLogic2 _ _ fact529 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact531 : BaireSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  have _h966 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h967 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic52 _ _ _ _ _ _ _ fact528 fact488 fact530 («conditional_rule.product-baire-transfers» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact532 : ¬(TopologyByExample.CSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h970 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h971 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic41 _ _ _ fact467 («conditional_rule.product-c-space» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact533 : ¬(TopologyByExample.CoherentSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h974 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h975 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic45 _ _ _ _ _ fact477 («conditional_rule.product-coherent-transfers» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact534 : CompactSpace (CofiniteTopology ℝ) :=
   (by
     let X := ℝ
     exact (inferInstance))
-theorem fact551 : CompactSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
-  propLogic46 _ _ _ fact550 fact496 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact552 : TopologicalSpace.NoetherianSpace (CofiniteTopology ℝ) := TopologyByExample.DomainTheorySeedValues.cofiniteReal_noetherianSpace
-theorem fact553 : PrespectralSpace (CofiniteTopology ℝ) :=
-  propLogic1 _ _ fact552 (fun _ ↦ «conditional_rule.noetherian-implies-compact-open-basis» (X := (CofiniteTopology ℝ)))
-theorem fact554 : PrespectralSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
-  propLogic46 _ _ _ fact553 fact500 (fun _ _ ↦ «conditional_rule.product-compact-open-basis.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact555 : LocallyCompactSpace (CofiniteTopology ℝ) :=
-  propLogic2 _ _ fact553 (fun _ ↦ «conditional_rule.compact-open-basis-implies-locally-compact» (X := (CofiniteTopology ℝ)))
-theorem fact556 : TopologyByExample.CoreCompactSpace (CofiniteTopology ℝ) :=
-  propLogic1 _ _ fact555 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (CofiniteTopology ℝ)))
-theorem fact557 : TopologyByExample.CoreCompactSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
-  propLogic46 _ _ _ fact556 fact505 (fun _ _ ↦ «conditional_rule.product-core-compact.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact558 : ¬(Countable ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h1030 : Nonempty (CofiniteTopology ℝ) := condition541
-  have _h1031 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic41 _ _ _ fact507 («conditional_rule.product-countable» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact559 : T1Space (CofiniteTopology ℝ) :=
+theorem fact535 : CompactSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic46 _ _ _ fact534 fact480 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact536 : TopologicalSpace.NoetherianSpace (CofiniteTopology ℝ) := TopologyByExample.DomainTheorySeedValues.cofiniteReal_noetherianSpace
+theorem fact537 : PrespectralSpace (CofiniteTopology ℝ) :=
+  propLogic1 _ _ fact536 (fun _ ↦ «conditional_rule.noetherian-implies-compact-open-basis» (X := (CofiniteTopology ℝ)))
+theorem fact538 : PrespectralSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic46 _ _ _ fact537 fact484 (fun _ _ ↦ «conditional_rule.product-compact-open-basis.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact539 : LocallyCompactSpace (CofiniteTopology ℝ) :=
+  propLogic2 _ _ fact537 (fun _ ↦ «conditional_rule.compact-open-basis-implies-locally-compact» (X := (CofiniteTopology ℝ)))
+theorem fact540 : TopologyByExample.CoreCompactSpace (CofiniteTopology ℝ) :=
+  propLogic1 _ _ fact539 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (CofiniteTopology ℝ)))
+theorem fact541 : TopologyByExample.CoreCompactSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic46 _ _ _ fact540 fact489 (fun _ _ ↦ «conditional_rule.product-core-compact.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact542 : ¬(Countable ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h991 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h992 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic41 _ _ _ fact491 («conditional_rule.product-countable» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact543 : T1Space (CofiniteTopology ℝ) :=
   (by
     let X := ℝ
     exact (inferInstance))
-theorem fact560 : TopologyByExample.DSpace (CofiniteTopology ℝ) :=
-  propLogic1 _ _ fact559 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (CofiniteTopology ℝ)))
-theorem fact561 : TopologyByExample.DSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
-  propLogic46 _ _ _ fact560 fact510 (fun _ _ ↦ «conditional_rule.product-d-space.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact562 : ¬(Finite ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h1039 : Nonempty (CofiniteTopology ℝ) := condition541
-  have _h1040 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic41 _ _ _ fact512 («conditional_rule.product-finite» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact563 : ¬(FirstCountableTopology (CofiniteTopology ℝ)) :=
-  have h1044 : 𝔠 ≤ #ℝ := TopologyByExample.CofiniteReal.continuum_le
-  have h1045 : Uncountable ℝ := (by
+theorem fact544 : TopologyByExample.DSpace (CofiniteTopology ℝ) :=
+  propLogic1 _ _ fact543 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (CofiniteTopology ℝ)))
+theorem fact545 : TopologyByExample.DSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic46 _ _ _ fact544 fact494 (fun _ _ ↦ «conditional_rule.product-d-space.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact546 : ¬(Finite ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h1000 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h1001 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic41 _ _ _ fact496 («conditional_rule.product-finite» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact547 : ¬(FirstCountableTopology (CofiniteTopology ℝ)) :=
+  have h1005 : 𝔠 ≤ #ℝ := TopologyByExample.CofiniteReal.continuum_le
+  have h1006 : Uncountable ℝ := (by
     let X := ℝ
-    let h_continuum := h1044
+    let h_continuum := h1005
     exact (TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum))
-  let : Uncountable ℝ := h1045
+  let : Uncountable ℝ := h1006
   (by
     let X := ℝ
-    let h_continuum := h1044
-    let h_uncountable := h1045
+    let h_continuum := h1005
+    let h_uncountable := h1006
     exact (TopologyByExample.CofiniteTopology.not_firstCountableTopology))
-theorem fact564 : ¬(FirstCountableTopology ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h1046 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic12 _ _ fact563 («conditional_rule.product-first-countable-first-factor» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact565 : ¬(TopologyByExample.KCSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h1049 : Nonempty (CofiniteTopology ℝ) := condition541
-  have _h1050 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic53 _ _ _ fact519 («conditional_rule.product-kc-space-factors» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact566 : LocallyCompactSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
-  propLogic46 _ _ _ fact555 fact504 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact567 : ¬(TopologicalSpace.NoetherianSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h1055 : Nonempty (CofiniteTopology ℝ) := condition541
-  have _h1056 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic41 _ _ _ fact522 («conditional_rule.product-noetherian» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact568 : ¬(TopologyByExample.ScottTopologySpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h1059 : Nonempty (CofiniteTopology ℝ) := condition541
-  have _h1060 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic48 _ _ _ _ _ fact524 («conditional_rule.product-scott-transfers» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact569 : ¬(SecondCountableTopology (CofiniteTopology ℝ)) :=
-  propLogic3 _ _ fact563 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (CofiniteTopology ℝ)))
-theorem fact570 : ¬(SecondCountableTopology ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h1065 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic12 _ _ fact569 («conditional_rule.product-second-countable-first-factor» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact571 : ¬(TopologyByExample.WellFilteredSpace (CofiniteTopology ℝ)) := TopologyByExample.DomainTheorySeedValues.cofiniteReal_not_wellFilteredSpace
-theorem fact572 : ¬(TopologyByExample.SoberSpace (CofiniteTopology ℝ)) :=
-  propLogic0 _ _ fact571 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (CofiniteTopology ℝ)))
-theorem fact573 : ¬(TopologyByExample.SoberSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h1070 : Nonempty (CofiniteTopology ℝ) := condition541
-  have _h1071 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic49 _ _ _ fact572 («conditional_rule.product-sober» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact574 : TopologyByExample.TDSpace (CofiniteTopology ℝ) :=
-  propLogic1 _ _ fact559 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (CofiniteTopology ℝ)))
-theorem fact575 : TopologyByExample.TDSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
-  propLogic46 _ _ _ fact574 fact531 (fun _ _ ↦ «conditional_rule.product-t-d.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact576 : T0Space (CofiniteTopology ℝ) :=
-  propLogic1 _ _ fact559 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (CofiniteTopology ℝ)))
-theorem fact577 : T0Space ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
-  propLogic46 _ _ _ fact576 fact534 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact578 : T1Space ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
-  propLogic46 _ _ _ fact559 fact476 (fun _ _ ↦ «conditional_rule.product-t1.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact579 : ¬(T2Space ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h1084 : Nonempty (CofiniteTopology ℝ) := condition541
-  have _h1085 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic41 _ _ _ fact537 («conditional_rule.product-t2» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact580 : ¬(TopologyByExample.WellFilteredSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h1088 : Nonempty (CofiniteTopology ℝ) := condition541
-  have _h1089 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic50 _ _ _ _ _ fact571 («conditional_rule.product-well-filtered-transfers» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact581 : ¬(ZeroDimensionalSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  have _h1092 : Nonempty (CofiniteTopology ℝ) := condition541
-  have _h1093 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition481
-  propLogic41 _ _ _ fact477 («conditional_rule.product-zero-dimensional» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
-theorem fact582 : Countable (OnePoint ℚ) := TopologyByExample.OpcRationals.countable
-theorem fact583 : ¬(FirstCountableTopology (OnePoint ℚ)) := TopologyByExample.OpcRationals.not_firstCountableTopology
-theorem fact584 : ¬(SecondCountableTopology (OnePoint ℚ)) :=
-  propLogic3 _ _ fact583 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (OnePoint ℚ)))
-theorem fact585 : ¬(TopologyByExample.CSpace (OnePoint ℚ)) :=
-  propLogic6 _ _ _ fact582 fact584 (fun _ _ ↦ «conditional_rule.countable-c-space-implies-second-countable» (X := (OnePoint ℚ)))
-theorem fact586 : ¬(TopologyByExample.BSpace (OnePoint ℚ)) :=
-  propLogic0 _ _ fact585 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (OnePoint ℚ)))
+theorem fact548 : ¬(FirstCountableTopology ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h1007 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic12 _ _ fact547 («conditional_rule.product-first-countable-first-factor» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact549 : ¬(TopologyByExample.KCSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h1010 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h1011 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic55 _ _ _ fact503 («conditional_rule.product-kc-space-factors» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact550 : LocallyCompactSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic46 _ _ _ fact539 fact488 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact551 : ¬(TopologicalSpace.NoetherianSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h1016 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h1017 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic41 _ _ _ fact506 («conditional_rule.product-noetherian» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact552 : ¬(TopologyByExample.ScottTopologySpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h1020 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h1021 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic48 _ _ _ _ _ fact508 («conditional_rule.product-scott-transfers» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact553 : ¬(SecondCountableTopology (CofiniteTopology ℝ)) :=
+  propLogic3 _ _ fact547 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (CofiniteTopology ℝ)))
+theorem fact554 : ¬(SecondCountableTopology ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h1026 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic12 _ _ fact553 («conditional_rule.product-second-countable-first-factor» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact555 : ¬(TopologyByExample.WellFilteredSpace (CofiniteTopology ℝ)) := TopologyByExample.DomainTheorySeedValues.cofiniteReal_not_wellFilteredSpace
+theorem fact556 : ¬(TopologyByExample.SoberSpace (CofiniteTopology ℝ)) :=
+  propLogic0 _ _ fact555 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (CofiniteTopology ℝ)))
+theorem fact557 : ¬(TopologyByExample.SoberSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h1031 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h1032 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic49 _ _ _ fact556 («conditional_rule.product-sober» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact558 : TopologyByExample.TDSpace (CofiniteTopology ℝ) :=
+  propLogic1 _ _ fact543 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (CofiniteTopology ℝ)))
+theorem fact559 : TopologyByExample.TDSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic46 _ _ _ fact558 fact515 (fun _ _ ↦ «conditional_rule.product-t-d.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact560 : T0Space (CofiniteTopology ℝ) :=
+  propLogic1 _ _ fact543 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (CofiniteTopology ℝ)))
+theorem fact561 : T0Space ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic46 _ _ _ fact560 fact518 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact562 : T1Space ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic46 _ _ _ fact543 fact460 (fun _ _ ↦ «conditional_rule.product-t1.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact563 : ¬(T2Space ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h1045 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h1046 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic41 _ _ _ fact521 («conditional_rule.product-t2» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact564 : ¬(TopologyByExample.WellFilteredSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h1049 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h1050 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic50 _ _ _ _ _ fact555 («conditional_rule.product-well-filtered-transfers» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact565 : ¬(ZeroDimensionalSpace ((CofiniteTopology ℝ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h1053 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h1054 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic41 _ _ _ fact461 («conditional_rule.product-zero-dimensional» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact566 : AlexandrovDiscrete TopologyByExample.NonCoherentAlexandrovSpace := inferInstance
+theorem fact567 : LocallyCompactSpace TopologyByExample.NonCoherentAlexandrovSpace :=
+  propLogic2 _ _ fact566 (fun _ ↦ «conditional_rule.alexandrov-implies-locally-compact» (X := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact568 : TopologyByExample.BSpace TopologyByExample.NonCoherentAlexandrovSpace :=
+  propLogic2 _ _ fact566 (fun _ ↦ «conditional_rule.alexandrov-implies-b-space» (X := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact569 : TopologyByExample.CSpace TopologyByExample.NonCoherentAlexandrovSpace :=
+  propLogic2 _ _ fact568 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact570 : TopologyByExample.DSpace TopologyByExample.NonCoherentAlexandrovSpace := inferInstance
+theorem fact571 : TopologyByExample.SoberSpace TopologyByExample.NonCoherentAlexandrovSpace :=
+  propLogic25 _ _ _ fact569 fact570 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-sober» (X := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact572 : TopologyByExample.WellFilteredSpace TopologyByExample.NonCoherentAlexandrovSpace :=
+  propLogic2 _ _ fact571 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.NonCoherentAlexandrovSpace)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition587 : Nonempty (OnePoint ℚ) := by
-  have h1102 : Nonempty (OnePoint ℚ) := inferInstance
-  exact h1102
+theorem condition573 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := by
+  have h1068 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := inferInstance
+  exact h1068
+theorem fact574 : BaireSpace ((CofiniteTopology ℝ) × (TopologyByExample.NonCoherentAlexandrovSpace)) :=
+  have _h1067 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h1069 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition573
+  propLogic52 _ _ _ _ _ _ _ fact528 fact567 fact572 («conditional_rule.product-baire-transfers» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact575 : ¬(TopologyByExample.CoherentSpace TopologyByExample.NonCoherentAlexandrovSpace) := TopologyByExample.NonCoherentAlexandrovSpace.not_coherentSpace
+theorem fact576 : ¬(TopologyByExample.CoherentSpace ((CofiniteTopology ℝ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
+  have _h1072 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h1073 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition573
+  propLogic45 _ _ _ _ _ fact575 («conditional_rule.product-coherent-transfers» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact577 : CompactSpace TopologyByExample.NonCoherentAlexandrovSpace := inferInstance
+theorem fact578 : CompactSpace ((CofiniteTopology ℝ) × (TopologyByExample.NonCoherentAlexandrovSpace)) :=
+  propLogic46 _ _ _ fact534 fact577 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact579 : PrespectralSpace TopologyByExample.NonCoherentAlexandrovSpace :=
+  propLogic2 _ _ fact568 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact580 : PrespectralSpace ((CofiniteTopology ℝ) × (TopologyByExample.NonCoherentAlexandrovSpace)) :=
+  propLogic46 _ _ _ fact537 fact579 (fun _ _ ↦ «conditional_rule.product-compact-open-basis.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact581 : TopologyByExample.CoreCompactSpace TopologyByExample.NonCoherentAlexandrovSpace :=
+  propLogic1 _ _ fact567 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact582 : TopologyByExample.CoreCompactSpace ((CofiniteTopology ℝ) × (TopologyByExample.NonCoherentAlexandrovSpace)) :=
+  propLogic46 _ _ _ fact540 fact581 (fun _ _ ↦ «conditional_rule.product-core-compact.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact583 : ¬ IsMeagre (Set.univ : Set (CofiniteTopology ℝ)) :=
+  have h1088 : 𝔠 ≤ #ℝ := TopologyByExample.CofiniteReal.continuum_le
+  have h1089 : Uncountable ℝ := (by
+    let X := ℝ
+    let h_continuum := h1088
+    exact (TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum))
+  let : Uncountable ℝ := h1089
+  (by
+    let X := ℝ
+    let h_continuum := h1088
+    let h_uncountable := h1089
+    exact (TopologyByExample.CofiniteTopology.not_isMeagre_univ))
+theorem fact584 : ¬(TopologyByExample.HasIsolatedPoint (CofiniteTopology ℝ)) :=
+  have h1091 : 𝔠 ≤ #ℝ := TopologyByExample.CofiniteReal.continuum_le
+  have h1092 : Uncountable ℝ := (by
+    let X := ℝ
+    let h_continuum := h1091
+    exact (TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum))
+  let : Uncountable ℝ := h1092
+  have h1093 : Infinite ℝ := (by
+    let X := ℝ
+    let h_continuum := h1091
+    let h_uncountable := h1092
+    exact (inferInstance))
+  let : Infinite ℝ := h1093
+  (by
+    let X := ℝ
+    let h_continuum := h1091
+    let h_uncountable := h1092
+    let h_infinite := h1093
+    exact (TopologyByExample.CofiniteTopology.not_hasIsolatedPoint))
+theorem fact585 : ¬(Countable (CofiniteTopology ℝ)) :=
+  propLogic23 _ _ _ _ fact543 fact583 fact584 (fun _ _ h3 ↦ «conditional_rule.countable-t1-second-category-implies-isolated-point» (X := (CofiniteTopology ℝ)) (h3 := h3))
+theorem fact586 : ¬(Countable ((CofiniteTopology ℝ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
+  have _h1095 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h1096 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition573
+  propLogic49 _ _ _ fact585 («conditional_rule.product-countable» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact587 : TopologyByExample.DSpace ((CofiniteTopology ℝ) × (TopologyByExample.NonCoherentAlexandrovSpace)) :=
+  propLogic46 _ _ _ fact544 fact570 (fun _ _ ↦ «conditional_rule.product-d-space.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact588 : ¬(FirstCountableTopology ((CofiniteTopology ℝ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
+  have _h1101 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition573
+  propLogic12 _ _ fact547 («conditional_rule.product-first-countable-first-factor» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact589 : ¬(TopologyByExample.KCSpace (CofiniteTopology ℝ)) :=
+  propLogic0 _ _ fact555 (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (CofiniteTopology ℝ)))
+theorem fact590 : ¬(TopologyByExample.KCSpace ((CofiniteTopology ℝ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
+  have _h1106 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h1107 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition573
+  propLogic51 _ _ _ fact589 («conditional_rule.product-kc-space-factors» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact591 : LocallyCompactSpace ((CofiniteTopology ℝ) × (TopologyByExample.NonCoherentAlexandrovSpace)) :=
+  propLogic46 _ _ _ fact539 fact567 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact592 : ¬(TopologyByExample.SoberSpace ((CofiniteTopology ℝ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
+  have _h1112 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h1113 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition573
+  propLogic49 _ _ _ fact556 («conditional_rule.product-sober» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact593 : T0Space TopologyByExample.NonCoherentAlexandrovSpace := inferInstance
+theorem fact594 : TopologyByExample.TDSpace TopologyByExample.NonCoherentAlexandrovSpace :=
+  propLogic7 _ _ _ fact593 fact566 (fun _ _ ↦ «conditional_rule.alexandrov-t0-implies-t-d» (X := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact595 : TopologyByExample.TDSpace ((CofiniteTopology ℝ) × (TopologyByExample.NonCoherentAlexandrovSpace)) :=
+  propLogic46 _ _ _ fact558 fact594 (fun _ _ ↦ «conditional_rule.product-t-d.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact596 : T0Space ((CofiniteTopology ℝ) × (TopologyByExample.NonCoherentAlexandrovSpace)) :=
+  propLogic46 _ _ _ fact560 fact593 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact597 : ¬(T1Space TopologyByExample.NonCoherentAlexandrovSpace) := TopologyByExample.NonCoherentAlexandrovSpace.not_t1Space
+theorem fact598 : ¬(T1Space ((CofiniteTopology ℝ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
+  have _h1122 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h1123 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition573
+  propLogic41 _ _ _ fact597 («conditional_rule.product-t1» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact599 : ¬(T2Space (CofiniteTopology ℝ)) :=
+  have h1127 : 𝔠 ≤ #ℝ := TopologyByExample.CofiniteReal.continuum_le
+  have h1128 : Uncountable ℝ := (by
+    let X := ℝ
+    let h_continuum := h1127
+    exact (TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum))
+  let : Uncountable ℝ := h1128
+  have h1129 : Infinite ℝ := (by
+    let X := ℝ
+    let h_continuum := h1127
+    let h_uncountable := h1128
+    exact (inferInstance))
+  let : Infinite ℝ := h1129
+  (by
+    let X := ℝ
+    let h_continuum := h1127
+    let h_uncountable := h1128
+    let h_infinite := h1129
+    exact (TopologyByExample.CofiniteTopology.not_t2Space))
+theorem fact600 : ¬(T2Space ((CofiniteTopology ℝ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
+  have _h1130 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h1131 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition573
+  propLogic49 _ _ _ fact599 («conditional_rule.product-t2» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact601 : ¬(TopologyByExample.WellFilteredSpace ((CofiniteTopology ℝ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
+  have _h1134 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h1135 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition573
+  propLogic50 _ _ _ _ _ fact555 («conditional_rule.product-well-filtered-transfers» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
+theorem fact602 : ¬(TotallySeparatedSpace (CofiniteTopology ℝ)) :=
+  propLogic3 _ _ fact599 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (CofiniteTopology ℝ)))
+theorem fact603 : ¬(ZeroDimensionalSpace (CofiniteTopology ℝ)) :=
+  propLogic5 _ _ _ fact560 fact602 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (CofiniteTopology ℝ)))
+theorem fact604 : ¬(ZeroDimensionalSpace ((CofiniteTopology ℝ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
+  have _h1142 : Nonempty (CofiniteTopology ℝ) := condition525
+  have _h1143 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition573
+  propLogic49 _ _ _ fact603 («conditional_rule.product-zero-dimensional» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition588 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := by
-  have h1104 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := inferInstance
-  exact h1104
-theorem fact589 : ¬(TopologyByExample.BSpace ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
-  have _h1103 : Nonempty (OnePoint ℚ) := condition587
-  have _h1105 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition588
-  propLogic49 _ _ _ fact586 («conditional_rule.product-b-space» (X := (OnePoint ℚ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact590 : TopologyByExample.AdmitsTopologicalGroupStructure ℚ := TopologyByExample.HomeoGroups.rat_admitsGroup
-theorem fact591 : TopologyByExample.BihomogeneousSpace ℚ :=
-  propLogic2 _ _ fact590 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (ℚ)))
-theorem fact592 : TopologyByExample.HomogeneousSpace ℚ :=
-  propLogic2 _ _ fact591 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (ℚ)))
-theorem fact593 : Countable ℚ := inferInstance
-theorem fact594 : SigmaCompactSpace ℚ :=
-  propLogic2 _ _ fact593 (fun _ ↦ «conditional_rule.countable-implies-sigma-compact» (X := (ℚ)))
-theorem fact595 : TopologicalSpace.MetrizableSpace ℚ := inferInstance
-theorem fact596 : T2Space ℚ :=
-  propLogic2 _ _ fact595 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (ℚ)))
-theorem fact597 : ¬(WeaklyLocallyCompactSpace ℚ) := TopologyByExample.Rationals.not_weaklyLocallyCompactSpace
-theorem fact598 : ¬(LocallyCompactSpace ℚ) :=
-  propLogic0 _ _ fact597 (fun _ ↦ «conditional_rule.locally-compact-implies-weakly-locally-compact» (X := (ℚ)))
-theorem fact599 : ¬(BaireSpace ℚ) :=
-  propLogic32 _ _ _ _ _ fact592 fact594 fact596 fact598 (fun _ _ _ _ ↦ «conditional_rule.homogeneous-sigma-compact-t2-baire-implies-locally-compact» (X := (ℚ)))
-theorem fact600 : ¬(BaireSpace (OnePoint ℚ)) :=
-  propLogic33 _ _ _ _ _ _ _ _ _ _ fact599 («conditional_rule.one-point-compactification-domain-transfers» (X := (ℚ)))
-theorem fact601 : ¬(BaireSpace ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
-  have _h1122 : Nonempty (OnePoint ℚ) := condition587
-  have _h1123 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition588
-  propLogic44 _ _ _ _ _ _ _ fact600 («conditional_rule.product-baire-transfers» (X := (OnePoint ℚ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact602 : ¬(TopologyByExample.CSpace ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
-  have _h1126 : Nonempty (OnePoint ℚ) := condition587
-  have _h1127 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition588
-  propLogic49 _ _ _ fact585 («conditional_rule.product-c-space» (X := (OnePoint ℚ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact603 : ¬(TopologyByExample.CoherentSpace TopologyByExample.NonCoherentAlexandrovSpace) := TopologyByExample.NonCoherentAlexandrovSpace.not_coherentSpace
-theorem fact604 : ¬(TopologyByExample.CoherentSpace ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
-  have _h1130 : Nonempty (OnePoint ℚ) := condition587
-  have _h1131 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition588
-  propLogic45 _ _ _ _ _ fact603 («conditional_rule.product-coherent-transfers» (X := (OnePoint ℚ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact605 : CompactSpace (OnePoint ℚ) :=
-  propLogic14 _ («conditional_rule.one-point-compactification-compact» (X := (ℚ)))
-theorem fact606 : CompactSpace TopologyByExample.NonCoherentAlexandrovSpace := inferInstance
-theorem fact607 : CompactSpace ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace)) :=
-  propLogic46 _ _ _ fact605 fact606 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (OnePoint ℚ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact608 : ¬(LocallyCompactSpace (OnePoint ℚ)) :=
-  propLogic35 _ _ _ _ _ _ _ _ _ _ fact598 («conditional_rule.one-point-compactification-domain-transfers» (X := (ℚ)))
-theorem fact609 : ¬(PrespectralSpace (OnePoint ℚ)) :=
-  propLogic0 _ _ fact608 (fun _ ↦ «conditional_rule.compact-open-basis-implies-locally-compact» (X := (OnePoint ℚ)))
-theorem fact610 : ¬(PrespectralSpace ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
-  have _h1142 : Nonempty (OnePoint ℚ) := condition587
-  have _h1143 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition588
-  propLogic49 _ _ _ fact609 («conditional_rule.product-compact-open-basis» (X := (OnePoint ℚ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact611 : TopologyByExample.SoberSpace (OnePoint ℚ) :=
-  propLogic37 _ _ _ _ _ _ _ _ _ _ fact596 («conditional_rule.one-point-compactification-domain-transfers» (X := (ℚ)))
-theorem fact612 : ¬(TopologyByExample.CoreCompactSpace (OnePoint ℚ)) :=
-  propLogic10 _ _ _ fact611 fact608 (fun _ _ ↦ «conditional_rule.sober-core-compact-implies-locally-compact» (X := (OnePoint ℚ)))
-theorem fact613 : ¬(TopologyByExample.CoreCompactSpace ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
-  have _h1150 : Nonempty (OnePoint ℚ) := condition587
-  have _h1151 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition588
-  propLogic49 _ _ _ fact612 («conditional_rule.product-core-compact» (X := (OnePoint ℚ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact614 : Countable TopologyByExample.NonCoherentAlexandrovSpace := inferInstance
-theorem fact615 : Countable ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace)) :=
-  propLogic46 _ _ _ fact582 fact614 (fun _ _ ↦ «conditional_rule.product-countable.forward» (X := (OnePoint ℚ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact616 : T1Space ℚ :=
-  propLogic1 _ _ fact596 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (ℚ)))
-theorem fact617 : T1Space (OnePoint ℚ) :=
-  propLogic15 _ _ fact616 («conditional_rule.one-point-compactification-t1» (X := (ℚ)))
-theorem fact618 : TopologyByExample.DSpace (OnePoint ℚ) :=
-  propLogic1 _ _ fact617 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (OnePoint ℚ)))
-theorem fact619 : TopologyByExample.DSpace TopologyByExample.NonCoherentAlexandrovSpace := inferInstance
-theorem fact620 : TopologyByExample.DSpace ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace)) :=
-  propLogic46 _ _ _ fact618 fact619 (fun _ _ ↦ «conditional_rule.product-d-space.forward» (X := (OnePoint ℚ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact621 : ¬(FirstCountableTopology ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
-  have _h1164 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition588
-  propLogic12 _ _ fact583 («conditional_rule.product-first-countable-first-factor» (X := (OnePoint ℚ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact622 : ¬(LocallyCompactSpace ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
-  have _h1167 : Nonempty (OnePoint ℚ) := condition587
-  have _h1168 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition588
-  propLogic51 _ _ _ fact608 («conditional_rule.product-locally-compact-factors» (X := (OnePoint ℚ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact623 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.NonCoherentAlexandrovSpace) :=
-  propLogic3 _ _ fact603 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact624 : ¬(TopologicalSpace.NoetherianSpace ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
-  have _h1173 : Nonempty (OnePoint ℚ) := condition587
-  have _h1174 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition588
-  propLogic41 _ _ _ fact623 («conditional_rule.product-noetherian» (X := (OnePoint ℚ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact625 : TopologyByExample.TDSpace (OnePoint ℚ) :=
-  propLogic1 _ _ fact617 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (OnePoint ℚ)))
-theorem fact626 : ¬(AlexandrovDiscrete (OnePoint ℚ)) :=
-  propLogic0 _ _ fact583 (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (OnePoint ℚ)))
-theorem fact627 : ¬(TopologyByExample.ScottTopologySpace (OnePoint ℚ)) :=
-  propLogic11 _ _ _ fact625 fact626 (fun _ _ ↦ «conditional_rule.t-d-scott-implies-alexandrov» (X := (OnePoint ℚ)))
-theorem fact628 : ¬(TopologyByExample.ScottTopologySpace ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
-  have _h1183 : Nonempty (OnePoint ℚ) := condition587
-  have _h1184 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition588
-  propLogic50 _ _ _ _ _ fact627 («conditional_rule.product-scott-transfers» (X := (OnePoint ℚ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact629 : ¬(SecondCountableTopology ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))) :=
-  have _h1187 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition588
-  propLogic12 _ _ fact584 («conditional_rule.product-second-countable-first-factor» (X := (OnePoint ℚ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact630 : AlexandrovDiscrete TopologyByExample.NonCoherentAlexandrovSpace := inferInstance
-theorem fact631 : TopologyByExample.BSpace TopologyByExample.NonCoherentAlexandrovSpace :=
-  propLogic2 _ _ fact630 (fun _ ↦ «conditional_rule.alexandrov-implies-b-space» (X := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact632 : TopologyByExample.CSpace TopologyByExample.NonCoherentAlexandrovSpace :=
-  propLogic2 _ _ fact631 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact633 : TopologyByExample.SoberSpace TopologyByExample.NonCoherentAlexandrovSpace :=
-  propLogic25 _ _ _ fact632 fact619 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-sober» (X := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact634 : TopologyByExample.SoberSpace ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace)) :=
-  propLogic46 _ _ _ fact611 fact633 (fun _ _ ↦ «conditional_rule.product-sober.forward» (X := (OnePoint ℚ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact635 : T0Space ℚ :=
-  propLogic1 _ _ fact616 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (ℚ)))
-theorem fact636 : T0Space (OnePoint ℚ) :=
-  propLogic15 _ _ fact635 («conditional_rule.one-point-compactification-t0» (X := (ℚ)))
-theorem fact637 : T0Space TopologyByExample.NonCoherentAlexandrovSpace := inferInstance
-theorem fact638 : T0Space ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace)) :=
-  propLogic46 _ _ _ fact636 fact637 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (OnePoint ℚ)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
-theorem fact639 : TopologyByExample.WellFilteredSpace ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace)) :=
-  propLogic2 _ _ fact634 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+theorem condition605 : Nonempty TopologyByExample.NatTwoTopsAlexSpace := by
+  have h1146 : Nonempty TopologyByExample.NatTwoTopsAlexSpace := inferInstance
+  exact h1146
+theorem fact606 : BaireSpace ((TopologyByExample.NatTwoTopsAlexSpace) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  have _h1147 : Nonempty TopologyByExample.NatTwoTopsAlexSpace := condition605
+  have _h1148 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic66 _ _ _ _ _ _ _ fact223 fact488 fact530 («conditional_rule.product-baire-transfers» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact607 : ¬(TopologyByExample.CoherentSpace ((TopologyByExample.NatTwoTopsAlexSpace) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h1151 : Nonempty TopologyByExample.NatTwoTopsAlexSpace := condition605
+  have _h1152 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic83 _ _ _ _ _ fact477 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact608 : ¬(TopologyByExample.DSpace ((TopologyByExample.NatTwoTopsAlexSpace) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h1155 : Nonempty TopologyByExample.NatTwoTopsAlexSpace := condition605
+  have _h1156 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic58 _ _ _ fact232 («conditional_rule.product-d-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact609 : FirstCountableTopology ((TopologyByExample.NatTwoTopsAlexSpace) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic61 _ _ _ fact234 fact501 (fun _ _ ↦ «conditional_rule.product-first-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact610 : ¬(TopologyByExample.KCSpace ((TopologyByExample.NatTwoTopsAlexSpace) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h1161 : Nonempty TopologyByExample.NatTwoTopsAlexSpace := condition605
+  have _h1162 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic63 _ _ _ fact503 («conditional_rule.product-kc-space-factors» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact611 : SecondCountableTopology ((TopologyByExample.NatTwoTopsAlexSpace) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic61 _ _ _ fact237 fact500 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact612 : ¬(TopologyByExample.SoberSpace ((TopologyByExample.NatTwoTopsAlexSpace) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h1167 : Nonempty TopologyByExample.NatTwoTopsAlexSpace := condition605
+  have _h1168 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic58 _ _ _ fact240 («conditional_rule.product-sober» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact613 : TopologyByExample.TDSpace ((TopologyByExample.NatTwoTopsAlexSpace) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic61 _ _ _ fact241 fact515 (fun _ _ ↦ «conditional_rule.product-t-d.forward» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact614 : T0Space ((TopologyByExample.NatTwoTopsAlexSpace) × (TopologyByExample.CantorTwoOriginsSpace)) :=
+  propLogic61 _ _ _ fact238 fact518 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact615 : ¬(T1Space ((TopologyByExample.NatTwoTopsAlexSpace) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h1175 : Nonempty TopologyByExample.NatTwoTopsAlexSpace := condition605
+  have _h1176 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic58 _ _ _ fact242 («conditional_rule.product-t1» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact616 : ¬(T2Space ((TopologyByExample.NatTwoTopsAlexSpace) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h1179 : Nonempty TopologyByExample.NatTwoTopsAlexSpace := condition605
+  have _h1180 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic62 _ _ _ fact521 («conditional_rule.product-t2» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+theorem fact617 : ¬(TopologyByExample.WellFilteredSpace ((TopologyByExample.NatTwoTopsAlexSpace) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h1183 : Nonempty TopologyByExample.NatTwoTopsAlexSpace := condition605
+  have _h1184 : Nonempty TopologyByExample.CantorTwoOriginsSpace := condition465
+  propLogic64 _ _ _ _ _ fact239 («conditional_rule.product-well-filtered-transfers» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition640 : Nonempty TopologyByExample.PosetTwoZeros := by
-  have h1206 : Nonempty TopologyByExample.PosetTwoZeros := inferInstance
-  exact h1206
-theorem fact641 : ¬(AlexandrovDiscrete ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h1207 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1208 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic61 _ _ _ fact353 («conditional_rule.product-alexandrov» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact642 : AlexandrovDiscrete TopologyByExample.PosetTwoZeros := inferInstance
-theorem fact643 : TopologyByExample.BSpace TopologyByExample.PosetTwoZeros :=
-  propLogic2 _ _ fact642 (fun _ ↦ «conditional_rule.alexandrov-implies-b-space» (X := (TopologyByExample.PosetTwoZeros)))
-theorem fact644 : TopologyByExample.BSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic60 _ _ _ fact643 fact359 (fun _ _ ↦ «conditional_rule.product-b-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact645 : TopologyByExample.ScatteredSpace TopologyByExample.PosetTwoZeros := TopologyByExample.PosetTwoZeros.scatteredSpace
-theorem fact646 : BaireSpace TopologyByExample.PosetTwoZeros :=
-  propLogic1 _ _ fact645 (fun _ ↦ «conditional_rule.scattered-implies-baire» (X := (TopologyByExample.PosetTwoZeros)))
-theorem fact647 : BaireSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
-  have _h1217 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1218 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic56 _ _ _ _ _ _ _ fact646 fact363 fact366 («conditional_rule.product-baire-transfers» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact648 : TopologyByExample.CSpace TopologyByExample.PosetTwoZeros :=
-  propLogic2 _ _ fact643 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.PosetTwoZeros)))
-theorem fact649 : TopologyByExample.CSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic60 _ _ _ fact648 fact362 (fun _ _ ↦ «conditional_rule.product-c-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact650 : ¬(TopologyByExample.CoherentSpace TopologyByExample.PosetTwoZeros) := TopologyByExample.DomainTheorySeedValues.posetTwoZeros_not_coherentSpace
-theorem fact651 : ¬(TopologyByExample.CoherentSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h1225 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1226 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic63 _ _ _ _ _ fact650 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact652 : CompactSpace TopologyByExample.PosetTwoZeros := TopologyByExample.PosetTwoZeros.compactSpace
-theorem fact653 : CompactSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic60 _ _ _ fact652 fact375 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact654 : PrespectralSpace TopologyByExample.PosetTwoZeros :=
-  propLogic2 _ _ fact643 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (TopologyByExample.PosetTwoZeros)))
-theorem fact655 : PrespectralSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic60 _ _ _ fact654 fact378 (fun _ _ ↦ «conditional_rule.product-compact-open-basis.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact656 : LocallyCompactSpace TopologyByExample.PosetTwoZeros :=
-  propLogic2 _ _ fact642 (fun _ ↦ «conditional_rule.alexandrov-implies-locally-compact» (X := (TopologyByExample.PosetTwoZeros)))
-theorem fact657 : TopologyByExample.CoreCompactSpace TopologyByExample.PosetTwoZeros :=
-  propLogic1 _ _ fact656 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.PosetTwoZeros)))
-theorem fact658 : TopologyByExample.CoreCompactSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic60 _ _ _ fact657 fact382 (fun _ _ ↦ «conditional_rule.product-core-compact.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact659 : Countable TopologyByExample.PosetTwoZeros := inferInstance
-theorem fact660 : Countable ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic60 _ _ _ fact659 fact393 (fun _ _ ↦ «conditional_rule.product-countable.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact661 : TopologyByExample.DSpace TopologyByExample.PosetTwoZeros := TopologyByExample.DomainTheorySeedValues.posetTwoZeros_dSpace
-theorem fact662 : TopologyByExample.DSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic60 _ _ _ fact661 fact364 (fun _ _ ↦ «conditional_rule.product-d-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact663 : ¬(Finite TopologyByExample.NatTopScottSpace) := TopologyByExample.NatTopScottSpace.not_finite
-theorem fact664 : ¬(Finite ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h1245 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1246 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic61 _ _ _ fact663 («conditional_rule.product-finite» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact665 : FirstCountableTopology TopologyByExample.PosetTwoZeros :=
-  propLogic2 _ _ fact642 (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (TopologyByExample.PosetTwoZeros)))
-theorem fact666 : FirstCountableTopology ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic60 _ _ _ fact665 fact395 (fun _ _ ↦ «conditional_rule.product-first-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact667 : ¬(TopologyByExample.KCSpace TopologyByExample.NatTopScottSpace) :=
-  propLogic11 _ _ _ fact371 fact663 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (TopologyByExample.NatTopScottSpace)))
-theorem fact668 : ¬(TopologyByExample.KCSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h1255 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1256 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic64 _ _ _ fact667 («conditional_rule.product-kc-space-factors» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact669 : LocallyCompactSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic60 _ _ _ fact656 fact363 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact670 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.PosetTwoZeros) :=
-  propLogic3 _ _ fact650 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (TopologyByExample.PosetTwoZeros)))
-theorem fact671 : ¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h1263 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1264 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic58 _ _ _ fact670 («conditional_rule.product-noetherian» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact672 : TopologyByExample.ScottTopologySpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic25 _ _ _ fact649 fact662 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))
-theorem fact673 : SecondCountableTopology TopologyByExample.PosetTwoZeros :=
-  propLogic25 _ _ _ fact659 fact665 (fun _ _ ↦ «conditional_rule.countable-first-countable-implies-second-countable» (X := (TopologyByExample.PosetTwoZeros)))
-theorem fact674 : SecondCountableTopology ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic60 _ _ _ fact673 fact394 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact675 : TopologyByExample.SoberSpace TopologyByExample.PosetTwoZeros :=
-  propLogic25 _ _ _ fact648 fact661 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-sober» (X := (TopologyByExample.PosetTwoZeros)))
-theorem fact676 : TopologyByExample.SoberSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic60 _ _ _ fact675 fact365 (fun _ _ ↦ «conditional_rule.product-sober.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact677 : ¬(TopologyByExample.TDSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h1277 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1278 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic61 _ _ _ fact352 («conditional_rule.product-t-d» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact678 : T0Space TopologyByExample.PosetTwoZeros :=
-  propLogic2 _ _ fact645 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (TopologyByExample.PosetTwoZeros)))
-theorem fact679 : T0Space ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic60 _ _ _ fact678 fact351 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact680 : ¬(T1Space TopologyByExample.NatTopScottSpace) :=
-  propLogic3 _ _ fact352 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.NatTopScottSpace)))
-theorem fact681 : ¬(T1Space ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h1287 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1288 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic61 _ _ _ fact680 («conditional_rule.product-t1» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact682 : ¬(T2Space TopologyByExample.NatTopScottSpace) :=
-  propLogic3 _ _ fact680 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.NatTopScottSpace)))
-theorem fact683 : ¬(T2Space ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h1293 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1294 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic61 _ _ _ fact682 («conditional_rule.product-t2» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact684 : TopologyByExample.WellFilteredSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
-  propLogic2 _ _ fact676 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))
-theorem fact685 : ¬(TotallySeparatedSpace TopologyByExample.NatTopScottSpace) :=
-  propLogic3 _ _ fact682 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.NatTopScottSpace)))
-theorem fact686 : ¬(ZeroDimensionalSpace TopologyByExample.NatTopScottSpace) :=
-  propLogic5 _ _ _ fact351 fact685 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.NatTopScottSpace)))
-theorem fact687 : ¬(ZeroDimensionalSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) :=
-  have _h1303 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1304 : Nonempty TopologyByExample.NatTopScottSpace := condition355
-  propLogic61 _ _ _ fact686 («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
-theorem fact688 : ¬(AlexandrovDiscrete ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h1307 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1308 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic61 _ _ _ fact261 («conditional_rule.product-alexandrov» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact689 : BaireSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
-  have _h1311 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1312 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic56 _ _ _ _ _ _ _ fact646 fact264 fact267 («conditional_rule.product-baire-transfers» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact690 : TopologyByExample.CSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
-  propLogic60 _ _ _ fact648 fact263 (fun _ _ ↦ «conditional_rule.product-c-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact691 : ¬(TopologyByExample.CoherentSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h1317 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1318 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic63 _ _ _ _ _ fact650 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact692 : CompactSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
-  propLogic60 _ _ _ fact652 fact271 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact693 : TopologyByExample.CoreCompactSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
-  propLogic60 _ _ _ fact657 fact272 (fun _ _ ↦ «conditional_rule.product-core-compact.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact694 : ¬(Countable ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h1325 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1326 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic61 _ _ _ fact273 («conditional_rule.product-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact695 : TopologyByExample.DSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
-  propLogic60 _ _ _ fact661 fact265 (fun _ _ ↦ «conditional_rule.product-d-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact696 : ¬(Finite ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h1331 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1332 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic61 _ _ _ fact274 («conditional_rule.product-finite» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact697 : ¬(FirstCountableTopology ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h1335 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  propLogic12 _ _ fact260 («conditional_rule.product-first-countable-second-factor» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact698 : ¬(TopologyByExample.KCSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h1338 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1339 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic64 _ _ _ fact275 («conditional_rule.product-kc-space-factors» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact699 : LocallyCompactSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
-  propLogic60 _ _ _ fact656 fact264 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact700 : ¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h1344 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1345 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic58 _ _ _ fact670 («conditional_rule.product-noetherian» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact701 : TopologyByExample.ScottTopologySpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
-  propLogic25 _ _ _ fact690 fact695 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact702 : ¬(SecondCountableTopology ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h1350 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  propLogic12 _ _ fact277 («conditional_rule.product-second-countable-second-factor» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact703 : TopologyByExample.SoberSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
-  propLogic60 _ _ _ fact675 fact266 (fun _ _ ↦ «conditional_rule.product-sober.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact704 : ¬(TopologyByExample.TDSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h1355 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1356 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic61 _ _ _ fact278 («conditional_rule.product-t-d» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact705 : T0Space ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
-  propLogic60 _ _ _ fact678 fact279 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact706 : ¬(T1Space ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h1361 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1362 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic61 _ _ _ fact280 («conditional_rule.product-t1» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact707 : ¬(T2Space ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h1365 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1366 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic61 _ _ _ fact281 («conditional_rule.product-t2» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact708 : TopologyByExample.WellFilteredSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
-  propLogic2 _ _ fact703 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact709 : ¬(ZeroDimensionalSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  have _h1371 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1372 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition421
-  propLogic61 _ _ _ fact283 («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
-theorem fact710 : BaireSpace TopologyByExample.Telophase := TopologyByExample.Telophase.baireSpace
-theorem fact711 : TopologicalSpace.NoetherianSpace TopologyByExample.SpecRealSpace := TopologyByExample.SpecRealSpace.instNoetherianSpace
-theorem fact712 : PrespectralSpace TopologyByExample.SpecRealSpace :=
-  propLogic1 _ _ fact711 (fun _ ↦ «conditional_rule.noetherian-implies-compact-open-basis» (X := (TopologyByExample.SpecRealSpace)))
-theorem fact713 : LocallyCompactSpace TopologyByExample.SpecRealSpace :=
-  propLogic2 _ _ fact712 (fun _ ↦ «conditional_rule.compact-open-basis-implies-locally-compact» (X := (TopologyByExample.SpecRealSpace)))
-theorem fact714 : TopologyByExample.SoberSpace TopologyByExample.SpecRealSpace := TopologyByExample.SpecRealSpace.instSoberSpace
-theorem fact715 : TopologyByExample.WellFilteredSpace TopologyByExample.SpecRealSpace :=
-  propLogic2 _ _ fact714 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.SpecRealSpace)))
+theorem condition618 : Nonempty TopologyByExample.PosetTwoZeros := by
+  have h1187 : Nonempty TopologyByExample.PosetTwoZeros := inferInstance
+  exact h1187
+theorem fact619 : ¬(AlexandrovDiscrete ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h1188 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1189 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic62 _ _ _ fact369 («conditional_rule.product-alexandrov» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact620 : AlexandrovDiscrete TopologyByExample.PosetTwoZeros := inferInstance
+theorem fact621 : TopologyByExample.BSpace TopologyByExample.PosetTwoZeros :=
+  propLogic2 _ _ fact620 (fun _ ↦ «conditional_rule.alexandrov-implies-b-space» (X := (TopologyByExample.PosetTwoZeros)))
+theorem fact622 : TopologyByExample.BSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic61 _ _ _ fact621 fact375 (fun _ _ ↦ «conditional_rule.product-b-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact623 : TopologyByExample.ScatteredSpace TopologyByExample.PosetTwoZeros := TopologyByExample.PosetTwoZeros.scatteredSpace
+theorem fact624 : BaireSpace TopologyByExample.PosetTwoZeros :=
+  propLogic1 _ _ fact623 (fun _ ↦ «conditional_rule.scattered-implies-baire» (X := (TopologyByExample.PosetTwoZeros)))
+theorem fact625 : BaireSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
+  have _h1198 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1199 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic66 _ _ _ _ _ _ _ fact624 fact379 fact382 («conditional_rule.product-baire-transfers» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact626 : TopologyByExample.CSpace TopologyByExample.PosetTwoZeros :=
+  propLogic2 _ _ fact621 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.PosetTwoZeros)))
+theorem fact627 : TopologyByExample.CSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic61 _ _ _ fact626 fact378 (fun _ _ ↦ «conditional_rule.product-c-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact628 : ¬(TopologyByExample.CoherentSpace TopologyByExample.PosetTwoZeros) := TopologyByExample.DomainTheorySeedValues.posetTwoZeros_not_coherentSpace
+theorem fact629 : ¬(TopologyByExample.CoherentSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h1206 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1207 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic60 _ _ _ _ _ fact628 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact630 : CompactSpace TopologyByExample.PosetTwoZeros := TopologyByExample.PosetTwoZeros.compactSpace
+theorem fact631 : CompactSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic61 _ _ _ fact630 fact391 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact632 : PrespectralSpace TopologyByExample.PosetTwoZeros :=
+  propLogic2 _ _ fact621 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (TopologyByExample.PosetTwoZeros)))
+theorem fact633 : PrespectralSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic61 _ _ _ fact632 fact394 (fun _ _ ↦ «conditional_rule.product-compact-open-basis.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact634 : LocallyCompactSpace TopologyByExample.PosetTwoZeros :=
+  propLogic2 _ _ fact620 (fun _ ↦ «conditional_rule.alexandrov-implies-locally-compact» (X := (TopologyByExample.PosetTwoZeros)))
+theorem fact635 : TopologyByExample.CoreCompactSpace TopologyByExample.PosetTwoZeros :=
+  propLogic1 _ _ fact634 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.PosetTwoZeros)))
+theorem fact636 : TopologyByExample.CoreCompactSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic61 _ _ _ fact635 fact398 (fun _ _ ↦ «conditional_rule.product-core-compact.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact637 : Countable TopologyByExample.PosetTwoZeros := inferInstance
+theorem fact638 : Countable ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic61 _ _ _ fact637 fact409 (fun _ _ ↦ «conditional_rule.product-countable.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact639 : TopologyByExample.DSpace TopologyByExample.PosetTwoZeros := TopologyByExample.DomainTheorySeedValues.posetTwoZeros_dSpace
+theorem fact640 : TopologyByExample.DSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic61 _ _ _ fact639 fact380 (fun _ _ ↦ «conditional_rule.product-d-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact641 : ¬(Finite TopologyByExample.NatTopScottSpace) := TopologyByExample.NatTopScottSpace.not_finite
+theorem fact642 : ¬(Finite ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h1226 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1227 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic62 _ _ _ fact641 («conditional_rule.product-finite» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact643 : FirstCountableTopology TopologyByExample.PosetTwoZeros :=
+  propLogic2 _ _ fact620 (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (TopologyByExample.PosetTwoZeros)))
+theorem fact644 : FirstCountableTopology ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic61 _ _ _ fact643 fact411 (fun _ _ ↦ «conditional_rule.product-first-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact645 : ¬(TopologyByExample.KCSpace TopologyByExample.NatTopScottSpace) :=
+  propLogic11 _ _ _ fact387 fact641 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (TopologyByExample.NatTopScottSpace)))
+theorem fact646 : ¬(TopologyByExample.KCSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h1236 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1237 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic63 _ _ _ fact645 («conditional_rule.product-kc-space-factors» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact647 : LocallyCompactSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic61 _ _ _ fact634 fact379 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact648 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.PosetTwoZeros) :=
+  propLogic3 _ _ fact628 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (TopologyByExample.PosetTwoZeros)))
+theorem fact649 : ¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h1244 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1245 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic58 _ _ _ fact648 («conditional_rule.product-noetherian» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact650 : TopologyByExample.ScottTopologySpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic25 _ _ _ fact627 fact640 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))
+theorem fact651 : SecondCountableTopology TopologyByExample.PosetTwoZeros :=
+  propLogic25 _ _ _ fact637 fact643 (fun _ _ ↦ «conditional_rule.countable-first-countable-implies-second-countable» (X := (TopologyByExample.PosetTwoZeros)))
+theorem fact652 : SecondCountableTopology ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic61 _ _ _ fact651 fact410 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact653 : TopologyByExample.SoberSpace TopologyByExample.PosetTwoZeros :=
+  propLogic25 _ _ _ fact626 fact639 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-sober» (X := (TopologyByExample.PosetTwoZeros)))
+theorem fact654 : TopologyByExample.SoberSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic61 _ _ _ fact653 fact381 (fun _ _ ↦ «conditional_rule.product-sober.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact655 : ¬(TopologyByExample.TDSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h1258 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1259 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic62 _ _ _ fact368 («conditional_rule.product-t-d» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact656 : T0Space TopologyByExample.PosetTwoZeros :=
+  propLogic2 _ _ fact623 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (TopologyByExample.PosetTwoZeros)))
+theorem fact657 : T0Space ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic61 _ _ _ fact656 fact367 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact658 : ¬(T1Space TopologyByExample.NatTopScottSpace) :=
+  propLogic3 _ _ fact368 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.NatTopScottSpace)))
+theorem fact659 : ¬(T1Space ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h1268 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1269 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic62 _ _ _ fact658 («conditional_rule.product-t1» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact660 : ¬(T2Space TopologyByExample.NatTopScottSpace) :=
+  propLogic3 _ _ fact658 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.NatTopScottSpace)))
+theorem fact661 : ¬(T2Space ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h1274 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1275 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic62 _ _ _ fact660 («conditional_rule.product-t2» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact662 : TopologyByExample.WellFilteredSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) :=
+  propLogic2 _ _ fact654 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))
+theorem fact663 : ¬(TotallySeparatedSpace TopologyByExample.NatTopScottSpace) :=
+  propLogic3 _ _ fact660 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.NatTopScottSpace)))
+theorem fact664 : ¬(ZeroDimensionalSpace TopologyByExample.NatTopScottSpace) :=
+  propLogic5 _ _ _ fact367 fact663 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.NatTopScottSpace)))
+theorem fact665 : ¬(ZeroDimensionalSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) :=
+  have _h1284 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1285 : Nonempty TopologyByExample.NatTopScottSpace := condition371
+  propLogic62 _ _ _ fact664 («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatTopScottSpace)))
+theorem fact666 : ¬(AlexandrovDiscrete ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h1288 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1289 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic62 _ _ _ fact247 («conditional_rule.product-alexandrov» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact667 : BaireSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
+  have _h1292 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1293 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic66 _ _ _ _ _ _ _ fact624 fact250 fact253 («conditional_rule.product-baire-transfers» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact668 : TopologyByExample.CSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
+  propLogic61 _ _ _ fact626 fact249 (fun _ _ ↦ «conditional_rule.product-c-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact669 : ¬(TopologyByExample.CoherentSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h1298 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1299 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic60 _ _ _ _ _ fact628 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact670 : CompactSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
+  propLogic61 _ _ _ fact630 fact257 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact671 : TopologyByExample.CoreCompactSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
+  propLogic61 _ _ _ fact635 fact258 (fun _ _ ↦ «conditional_rule.product-core-compact.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact672 : ¬(Countable ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h1306 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1307 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic62 _ _ _ fact259 («conditional_rule.product-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact673 : TopologyByExample.DSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
+  propLogic61 _ _ _ fact639 fact251 (fun _ _ ↦ «conditional_rule.product-d-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact674 : ¬(Finite ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h1312 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1313 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic62 _ _ _ fact260 («conditional_rule.product-finite» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact675 : ¬(FirstCountableTopology ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h1316 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  propLogic12 _ _ fact246 («conditional_rule.product-first-countable-second-factor» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact676 : ¬(TopologyByExample.KCSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h1319 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1320 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic63 _ _ _ fact261 («conditional_rule.product-kc-space-factors» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact677 : LocallyCompactSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
+  propLogic61 _ _ _ fact634 fact250 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact678 : ¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h1325 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1326 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic58 _ _ _ fact648 («conditional_rule.product-noetherian» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact679 : TopologyByExample.ScottTopologySpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
+  propLogic25 _ _ _ fact668 fact673 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact680 : ¬(SecondCountableTopology ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h1331 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  propLogic12 _ _ fact263 («conditional_rule.product-second-countable-second-factor» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact681 : TopologyByExample.SoberSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
+  propLogic61 _ _ _ fact653 fact252 (fun _ _ ↦ «conditional_rule.product-sober.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact682 : ¬(TopologyByExample.TDSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h1336 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1337 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic62 _ _ _ fact264 («conditional_rule.product-t-d» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact683 : T0Space ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
+  propLogic61 _ _ _ fact656 fact265 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact684 : ¬(T1Space ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h1342 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1343 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic62 _ _ _ fact266 («conditional_rule.product-t1» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact685 : ¬(T2Space ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h1346 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1347 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic62 _ _ _ fact267 («conditional_rule.product-t2» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact686 : TopologyByExample.WellFilteredSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)) :=
+  propLogic2 _ _ fact681 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact687 : ¬(ZeroDimensionalSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  have _h1352 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1353 : Nonempty TopologyByExample.OmegaOneSuccScottSpace := condition437
+  propLogic62 _ _ _ fact269 («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.OmegaOneSuccScottSpace)))
+theorem fact688 : BaireSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
+  propLogic70 _ _ _ fact65 fact223 («conditional_rule.sum-baire» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact689 : ¬(CompactSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic58 _ _ _ fact72 («conditional_rule.sum-compact» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact690 : TopologyByExample.CoreCompactSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
+  propLogic70 _ _ _ fact77 fact230 («conditional_rule.sum-core-compact» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact691 : ¬(Countable ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic58 _ _ _ fact78 («conditional_rule.sum-countable» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact692 : ¬(TopologyByExample.DSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic62 _ _ _ fact232 («conditional_rule.sum-d-space» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact693 : ¬(Finite ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic58 _ _ _ fact71 («conditional_rule.sum-finite» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact694 : ¬(TopologyByExample.KCSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic62 _ _ _ fact235 («conditional_rule.sum-kc-space» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact695 : LocallyCompactSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
+  propLogic70 _ _ _ fact76 fact229 («conditional_rule.sum-locally-compact» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact696 : ¬(TopologicalSpace.NoetherianSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic58 _ _ _ fact82 («conditional_rule.sum-noetherian» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact697 : TopologyByExample.ScottTopologySpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
+  propLogic70 _ _ _ fact84 fact236 («conditional_rule.sum-scott» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact698 : ¬(SecondCountableTopology ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic58 _ _ _ fact85 («conditional_rule.sum-second-countable» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact699 : ¬(TopologyByExample.SoberSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic62 _ _ _ fact240 («conditional_rule.sum-sober» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact700 : T0Space ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
+  propLogic70 _ _ _ fact87 fact238 («conditional_rule.sum-t0» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact701 : ¬(T1Space ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic62 _ _ _ fact242 («conditional_rule.sum-t1» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact702 : ¬(T2Space ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic62 _ _ _ fact243 («conditional_rule.sum-t2» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact703 : ¬(TopologyByExample.WellFilteredSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic62 _ _ _ fact239 («conditional_rule.sum-well-filtered» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact704 : ¬(ZeroDimensionalSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic62 _ _ _ fact245 («conditional_rule.sum-zero-dimensional» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact705 : T0Space TopologyByExample.TwoChainsTopScottSpace := TopologyByExample.TwoChainsTopScottSpace.instT0Space
+theorem fact706 : ¬(TopologyByExample.TDSpace TopologyByExample.TwoChainsTopScottSpace) := TopologyByExample.TwoChainsTopScottSpace.not_tdSpace
+theorem fact707 : ¬(AlexandrovDiscrete TopologyByExample.TwoChainsTopScottSpace) :=
+  propLogic10 _ _ _ fact705 fact706 (fun _ _ ↦ «conditional_rule.alexandrov-t0-implies-t-d» (X := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact708 : ¬(AlexandrovDiscrete ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic62 _ _ _ fact707 («conditional_rule.sum-alexandrov» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact709 : ¬(TopologyByExample.CSpace TopologyByExample.TwoChainsTopScottSpace) := TopologyByExample.TwoChainsTopScottSpace.not_cSpace
+theorem fact710 : ¬(TopologyByExample.BSpace TopologyByExample.TwoChainsTopScottSpace) :=
+  propLogic0 _ _ fact709 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact711 : ¬(TopologyByExample.BSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic62 _ _ _ fact710 («conditional_rule.sum-b-space» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact712 : BaireSpace TopologyByExample.TwoChainsTopScottSpace := TopologyByExample.TwoChainsTopScottSpace.instBaireSpace
+theorem fact713 : BaireSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
+  propLogic70 _ _ _ fact65 fact712 («conditional_rule.sum-baire» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact714 : ¬(TopologyByExample.CSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic62 _ _ _ fact709 («conditional_rule.sum-c-space» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact715 : ¬(CompactSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic58 _ _ _ fact72 («conditional_rule.sum-compact» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact716 : TopologicalSpace.NoetherianSpace TopologyByExample.TwoChainsTopScottSpace := TopologyByExample.TwoChainsTopScottSpace.instNoetherianSpace
+theorem fact717 : PrespectralSpace TopologyByExample.TwoChainsTopScottSpace :=
+  propLogic1 _ _ fact716 (fun _ ↦ «conditional_rule.noetherian-implies-compact-open-basis» (X := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact718 : LocallyCompactSpace TopologyByExample.TwoChainsTopScottSpace :=
+  propLogic2 _ _ fact717 (fun _ ↦ «conditional_rule.compact-open-basis-implies-locally-compact» (X := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact719 : TopologyByExample.CoreCompactSpace TopologyByExample.TwoChainsTopScottSpace :=
+  propLogic1 _ _ fact718 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact720 : TopologyByExample.CoreCompactSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
+  propLogic70 _ _ _ fact77 fact719 («conditional_rule.sum-core-compact» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact721 : ¬(Countable ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic58 _ _ _ fact78 («conditional_rule.sum-countable» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact722 : ¬(Finite ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic58 _ _ _ fact71 («conditional_rule.sum-finite» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact723 : SecondCountableTopology TopologyByExample.TwoChainsTopScottSpace := TopologyByExample.TwoChainsTopScottSpace.instSecondCountableTopology
+theorem fact724 : FirstCountableTopology TopologyByExample.TwoChainsTopScottSpace :=
+  propLogic1 _ _ fact723 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact725 : FirstCountableTopology ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
+  propLogic70 _ _ _ fact81 fact724 («conditional_rule.sum-first-countable» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact726 : ¬(Finite TopologyByExample.TwoChainsTopScottSpace) := TopologyByExample.TwoChainsTopScottSpace.not_finite
+theorem fact727 : ¬(TopologyByExample.KCSpace TopologyByExample.TwoChainsTopScottSpace) :=
+  propLogic11 _ _ _ fact716 fact726 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact728 : ¬(TopologyByExample.KCSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic62 _ _ _ fact727 («conditional_rule.sum-kc-space» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact729 : LocallyCompactSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
+  propLogic70 _ _ _ fact76 fact718 («conditional_rule.sum-locally-compact» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact730 : ¬(TopologicalSpace.NoetherianSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic58 _ _ _ fact82 («conditional_rule.sum-noetherian» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact731 : TopologyByExample.ScottTopologySpace TopologyByExample.TwoChainsTopScottSpace := TopologyByExample.TwoChainsTopScottSpace.instScottTopologySpace
+theorem fact732 : TopologyByExample.ScottTopologySpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
+  propLogic70 _ _ _ fact84 fact731 («conditional_rule.sum-scott» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact733 : ¬(SecondCountableTopology ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic58 _ _ _ fact85 («conditional_rule.sum-second-countable» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact734 : ¬(TopologyByExample.TDSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic62 _ _ _ fact706 («conditional_rule.sum-t-d» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact735 : T0Space ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
+  propLogic70 _ _ _ fact87 fact705 («conditional_rule.sum-t0» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact736 : ¬(T1Space TopologyByExample.TwoChainsTopScottSpace) :=
+  propLogic3 _ _ fact706 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact737 : ¬(T1Space ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic62 _ _ _ fact736 («conditional_rule.sum-t1» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact738 : ¬(T2Space TopologyByExample.TwoChainsTopScottSpace) :=
+  propLogic3 _ _ fact736 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact739 : ¬(T2Space ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic62 _ _ _ fact738 («conditional_rule.sum-t2» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact740 : ¬(TotallySeparatedSpace TopologyByExample.TwoChainsTopScottSpace) :=
+  propLogic3 _ _ fact738 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact741 : ¬(ZeroDimensionalSpace TopologyByExample.TwoChainsTopScottSpace) :=
+  propLogic5 _ _ _ fact705 fact740 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact742 : ¬(ZeroDimensionalSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic62 _ _ _ fact741 («conditional_rule.sum-zero-dimensional» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact743 : ∃ o : LinearOrder TopologyByExample.LongRay, @OrderTopology TopologyByExample.LongRay _ o.toPreorder := TopologyByExample.LongRay.exists_linearOrder_orderTopology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition716 : Nonempty TopologyByExample.Telophase := by
-  have h1381 : Nonempty TopologyByExample.Telophase := inferInstance
-  exact h1381
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition717 : Nonempty TopologyByExample.SpecRealSpace := by
-  have h1383 : Nonempty TopologyByExample.SpecRealSpace := inferInstance
-  exact h1383
-theorem fact718 : BaireSpace ((TopologyByExample.Telophase) × (TopologyByExample.SpecRealSpace)) :=
-  have _h1382 : Nonempty TopologyByExample.Telophase := condition716
-  have _h1384 : Nonempty TopologyByExample.SpecRealSpace := condition717
-  propLogic56 _ _ _ _ _ _ _ fact710 fact713 fact715 («conditional_rule.product-baire-transfers» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.SpecRealSpace)))
-theorem fact719 : ¬(TopologyByExample.CoherentSpace TopologyByExample.Telophase) := TopologyByExample.DomainTheorySeedValues.telophase_not_coherentSpace
-theorem fact720 : ¬(TopologyByExample.CoherentSpace ((TopologyByExample.Telophase) × (TopologyByExample.SpecRealSpace))) :=
-  have _h1387 : Nonempty TopologyByExample.Telophase := condition716
-  have _h1388 : Nonempty TopologyByExample.SpecRealSpace := condition717
-  propLogic63 _ _ _ _ _ fact719 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.SpecRealSpace)))
-theorem fact721 : ¬(Countable TopologyByExample.SpecRealSpace) := TopologyByExample.SpecRealSpace.not_countable
-theorem fact722 : ¬(Countable ((TopologyByExample.Telophase) × (TopologyByExample.SpecRealSpace))) :=
-  have _h1391 : Nonempty TopologyByExample.Telophase := condition716
-  have _h1392 : Nonempty TopologyByExample.SpecRealSpace := condition717
-  propLogic61 _ _ _ fact721 («conditional_rule.product-countable» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.SpecRealSpace)))
-theorem fact723 : T1Space TopologyByExample.Telophase := TopologyByExample.Telophase.t1Space
-theorem fact724 : TopologyByExample.DSpace TopologyByExample.Telophase :=
-  propLogic1 _ _ fact723 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (TopologyByExample.Telophase)))
-theorem fact725 : T0Space TopologyByExample.SpecRealSpace := TopologyByExample.SpecRealSpace.instT0Space
-theorem fact726 : TopologyByExample.DSpace TopologyByExample.SpecRealSpace :=
-  propLogic46 _ _ _ fact725 fact715 (fun _ _ ↦ «conditional_rule.well-filtered-t0-implies-d-space» (X := (TopologyByExample.SpecRealSpace)))
-theorem fact727 : TopologyByExample.DSpace ((TopologyByExample.Telophase) × (TopologyByExample.SpecRealSpace)) :=
-  propLogic60 _ _ _ fact724 fact726 (fun _ _ ↦ «conditional_rule.product-d-space.forward» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.SpecRealSpace)))
-theorem fact728 : ¬(Finite TopologyByExample.SpecRealSpace) := TopologyByExample.SpecRealSpace.not_finite
-theorem fact729 : ¬(TopologyByExample.KCSpace TopologyByExample.SpecRealSpace) :=
-  propLogic11 _ _ _ fact711 fact728 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (TopologyByExample.SpecRealSpace)))
-theorem fact730 : ¬(TopologyByExample.KCSpace ((TopologyByExample.Telophase) × (TopologyByExample.SpecRealSpace))) :=
-  have _h1403 : Nonempty TopologyByExample.Telophase := condition716
-  have _h1404 : Nonempty TopologyByExample.SpecRealSpace := condition717
-  propLogic64 _ _ _ fact729 («conditional_rule.product-kc-space-factors» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.SpecRealSpace)))
-theorem fact731 : TopologyByExample.SoberSpace TopologyByExample.Telophase := TopologyByExample.DomainTheorySeedValues.telophase_soberSpace
-theorem fact732 : TopologyByExample.SoberSpace ((TopologyByExample.Telophase) × (TopologyByExample.SpecRealSpace)) :=
-  propLogic60 _ _ _ fact731 fact714 (fun _ _ ↦ «conditional_rule.product-sober.forward» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.SpecRealSpace)))
-theorem fact733 : ¬(TopologyByExample.TDSpace TopologyByExample.SpecRealSpace) := TopologyByExample.SpecRealSpace.not_tdSpace
-theorem fact734 : ¬(TopologyByExample.TDSpace ((TopologyByExample.Telophase) × (TopologyByExample.SpecRealSpace))) :=
-  have _h1409 : Nonempty TopologyByExample.Telophase := condition716
-  have _h1410 : Nonempty TopologyByExample.SpecRealSpace := condition717
-  propLogic61 _ _ _ fact733 («conditional_rule.product-t-d» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.SpecRealSpace)))
-theorem fact735 : T0Space TopologyByExample.Telophase :=
-  propLogic1 _ _ fact723 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.Telophase)))
-theorem fact736 : T0Space ((TopologyByExample.Telophase) × (TopologyByExample.SpecRealSpace)) :=
-  propLogic60 _ _ _ fact735 fact725 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.SpecRealSpace)))
-theorem fact737 : ¬(T1Space TopologyByExample.SpecRealSpace) :=
-  propLogic3 _ _ fact733 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.SpecRealSpace)))
-theorem fact738 : ¬(T1Space ((TopologyByExample.Telophase) × (TopologyByExample.SpecRealSpace))) :=
-  have _h1419 : Nonempty TopologyByExample.Telophase := condition716
-  have _h1420 : Nonempty TopologyByExample.SpecRealSpace := condition717
-  propLogic61 _ _ _ fact737 («conditional_rule.product-t1» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.SpecRealSpace)))
-theorem fact739 : ¬(T2Space TopologyByExample.SpecRealSpace) :=
-  propLogic3 _ _ fact737 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.SpecRealSpace)))
-theorem fact740 : ¬(T2Space ((TopologyByExample.Telophase) × (TopologyByExample.SpecRealSpace))) :=
-  have _h1425 : Nonempty TopologyByExample.Telophase := condition716
-  have _h1426 : Nonempty TopologyByExample.SpecRealSpace := condition717
-  propLogic61 _ _ _ fact739 («conditional_rule.product-t2» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.SpecRealSpace)))
-theorem fact741 : TopologyByExample.WellFilteredSpace ((TopologyByExample.Telophase) × (TopologyByExample.SpecRealSpace)) :=
-  propLogic2 _ _ fact732 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := ((TopologyByExample.Telophase) × (TopologyByExample.SpecRealSpace))))
-theorem fact742 : ¬(AlexandrovDiscrete ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic61 _ _ _ fact446 («conditional_rule.sum-alexandrov» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact743 : ¬(TopologyByExample.BSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic61 _ _ _ fact450 («conditional_rule.sum-b-space» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact744 : BaireSpace TopologyByExample.TwoChainsTopScottSpace := TopologyByExample.TwoChainsTopScottSpace.instBaireSpace
-theorem fact745 : BaireSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic70 _ _ _ fact79 fact744 («conditional_rule.sum-baire» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact746 : ¬(TopologyByExample.CSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic61 _ _ _ fact449 («conditional_rule.sum-c-space» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact747 : ¬(CompactSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic58 _ _ _ fact86 («conditional_rule.sum-compact» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact748 : TopologyByExample.CoreCompactSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic70 _ _ _ fact91 fact464 («conditional_rule.sum-core-compact» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact749 : ¬(Countable ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic58 _ _ _ fact92 («conditional_rule.sum-countable» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact750 : ¬(Finite ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic58 _ _ _ fact85 («conditional_rule.sum-finite» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact751 : FirstCountableTopology ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic70 _ _ _ fact95 fact468 («conditional_rule.sum-first-countable» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact752 : ¬(Finite TopologyByExample.TwoChainsTopScottSpace) := TopologyByExample.TwoChainsTopScottSpace.not_finite
-theorem fact753 : ¬(TopologyByExample.KCSpace TopologyByExample.TwoChainsTopScottSpace) :=
-  propLogic11 _ _ _ fact452 fact752 (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact754 : ¬(TopologyByExample.KCSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic61 _ _ _ fact753 («conditional_rule.sum-kc-space» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact755 : LocallyCompactSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic70 _ _ _ fact90 fact454 («conditional_rule.sum-locally-compact» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact756 : ¬(TopologicalSpace.NoetherianSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic58 _ _ _ fact96 («conditional_rule.sum-noetherian» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact757 : TopologyByExample.ScottTopologySpace TopologyByExample.TwoChainsTopScottSpace := TopologyByExample.TwoChainsTopScottSpace.instScottTopologySpace
-theorem fact758 : TopologyByExample.ScottTopologySpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic70 _ _ _ fact98 fact757 («conditional_rule.sum-scott» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact759 : ¬(SecondCountableTopology ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic58 _ _ _ fact99 («conditional_rule.sum-second-countable» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact760 : ¬(TopologyByExample.TDSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic61 _ _ _ fact445 («conditional_rule.sum-t-d» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact761 : T0Space ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic70 _ _ _ fact101 fact444 («conditional_rule.sum-t0» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact762 : ¬(T1Space TopologyByExample.TwoChainsTopScottSpace) :=
-  propLogic3 _ _ fact445 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact763 : ¬(T1Space ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic61 _ _ _ fact762 («conditional_rule.sum-t1» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact764 : ¬(T2Space TopologyByExample.TwoChainsTopScottSpace) :=
-  propLogic3 _ _ fact762 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact765 : ¬(T2Space ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic61 _ _ _ fact764 («conditional_rule.sum-t2» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact766 : ¬(TotallySeparatedSpace TopologyByExample.TwoChainsTopScottSpace) :=
-  propLogic3 _ _ fact764 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact767 : ¬(ZeroDimensionalSpace TopologyByExample.TwoChainsTopScottSpace) :=
-  propLogic5 _ _ _ fact444 fact766 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact768 : ¬(ZeroDimensionalSpace ((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic61 _ _ _ fact767 («conditional_rule.sum-zero-dimensional» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact769 : ∃ o : LinearOrder TopologyByExample.LongRay, @OrderTopology TopologyByExample.LongRay _ o.toPreorder := TopologyByExample.LongRay.exists_linearOrder_orderTopology
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact770 : T2Space TopologyByExample.LongRay := by
+theorem fact744 : T2Space TopologyByExample.LongRay := by
   first
   | infer_instance
   |
-    have h1482 : (∃ o : LinearOrder TopologyByExample.LongRay, @OrderTopology TopologyByExample.LongRay _ o.toPreorder) → (T2Space TopologyByExample.LongRay) := by
+    have h1453 : (∃ o : LinearOrder TopologyByExample.LongRay, @OrderTopology TopologyByExample.LongRay _ o.toPreorder) → (T2Space TopologyByExample.LongRay) := by
       clear * -
       let X : Type _ := TopologyByExample.LongRay
       intro h1
       first
       | exact («conditional_rule.linearly-orderable-implies-t2» (X := X) (h1 := h1) : T2Space TopologyByExample.LongRay)
       | exact («conditional_rule.linearly-orderable-implies-t2» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : T2Space TopologyByExample.LongRay)
-    have h1481 : T2Space TopologyByExample.LongRay := propLogic2 (∃ o : LinearOrder TopologyByExample.LongRay, @OrderTopology TopologyByExample.LongRay _ o.toPreorder) (T2Space TopologyByExample.LongRay) fact769 h1482
-    exact h1481
-theorem fact771 : T1Space TopologyByExample.LongRay :=
-  propLogic1 _ _ fact770 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.LongRay)))
-theorem fact772 : ¬(PerfectlyNormalSpace TopologyByExample.LongRay) := TopologyByExample.LongRay.not_perfectlyNormalSpace
-theorem fact773 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.LongRay) :=
-  propLogic0 _ _ fact772 (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (TopologyByExample.LongRay)))
-theorem fact774 : ¬(DiscreteTopology TopologyByExample.LongRay) :=
-  propLogic0 _ _ fact773 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.LongRay)))
-theorem fact775 : ¬(AlexandrovDiscrete TopologyByExample.LongRay) :=
-  propLogic20 _ _ _ fact771 fact774 (fun _ _ ↦ «conditional_rule.alexandrov-t1-implies-discrete» (X := (TopologyByExample.LongRay)))
-theorem fact776 : ¬(AlexandrovDiscrete ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
-  propLogic84 _ _ _ fact775 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
-theorem fact777 : TopologyByExample.KCSpace TopologyByExample.LongRay :=
-  propLogic1 _ _ fact770 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.LongRay)))
-theorem fact778 : TopologyByExample.PathPreconnectedSpace TopologyByExample.LongRay := TopologyByExample.LongRay.instPathPreconnectedSpace
-theorem fact779 : PreconnectedSpace TopologyByExample.LongRay :=
-  propLogic1 _ _ fact778 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.LongRay)))
-theorem fact780 : ¬(IndiscreteTopology TopologyByExample.LongRay) :=
-  propLogic0 _ _ fact772 (fun _ ↦ «conditional_rule.indiscrete-perfectly-normal» (X := (TopologyByExample.LongRay)))
-theorem fact781 : ¬(ZeroDimensionalSpace TopologyByExample.LongRay) :=
-  propLogic18 _ _ _ fact779 fact780 (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.LongRay)))
-theorem fact782 : ¬(PrespectralSpace TopologyByExample.LongRay) :=
-  propLogic6 _ _ _ fact777 fact781 (fun _ _ ↦ «conditional_rule.kc-compact-open-basis-implies-zero-dimensional» (X := (TopologyByExample.LongRay)))
-theorem fact783 : ¬(TopologyByExample.BSpace TopologyByExample.LongRay) :=
-  propLogic0 _ _ fact782 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (TopologyByExample.LongRay)))
-theorem fact784 : ¬(TopologyByExample.BSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
-  propLogic84 _ _ _ fact783 («conditional_rule.sum-b-space» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
-theorem fact785 : TopologyByExample.TDSpace TopologyByExample.LongRay :=
-  propLogic1 _ _ fact771 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.LongRay)))
-theorem fact786 : ¬(TopologyByExample.CSpace TopologyByExample.LongRay) :=
-  propLogic11 _ _ _ fact785 fact775 (fun _ _ ↦ «conditional_rule.t-d-c-space-implies-alexandrov» (X := (TopologyByExample.LongRay)))
-theorem fact787 : ¬(TopologyByExample.CSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
-  propLogic84 _ _ _ fact786 («conditional_rule.sum-c-space» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
-theorem fact788 : ¬(TopologyByExample.CoherentSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
-  propLogic85 _ _ _ fact494 («conditional_rule.sum-coherent» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
-theorem fact789 : ¬(CompactSpace TopologyByExample.LongRay) := TopologyByExample.LongRay.not_compactSpace
-theorem fact790 : ¬(CompactSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
-  propLogic84 _ _ _ fact789 («conditional_rule.sum-compact» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
-theorem fact791 : ¬(PrespectralSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
-  propLogic84 _ _ _ fact782 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
-theorem fact792 : WeaklyLocallyCompactSpace TopologyByExample.LongRay := TopologyByExample.LongRay.instWeaklyLocallyCompactSpace
-theorem fact793 : RegularSpace TopologyByExample.LongRay :=
-  propLogic46 _ _ _ fact770 fact792 (fun _ _ ↦ «conditional_rule.t2-weakly-locally-compact-implies-regular» (X := (TopologyByExample.LongRay)))
-theorem fact794 : LocallyCompactSpace TopologyByExample.LongRay :=
-  propLogic46 _ _ _ fact793 fact792 (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (TopologyByExample.LongRay)))
-theorem fact795 : TopologyByExample.CoreCompactSpace TopologyByExample.LongRay :=
-  propLogic1 _ _ fact794 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.LongRay)))
-theorem fact796 : TopologyByExample.CoreCompactSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  propLogic86 _ _ _ fact795 fact506 («conditional_rule.sum-core-compact» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
-theorem fact797 : ¬(∀ S : Set (Set TopologyByExample.LongRay), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.LongRay.not_countableChainCondition
-theorem fact798 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.LongRay) :=
-  propLogic3 _ _ fact797 (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.LongRay)))
-theorem fact799 : ¬(Countable TopologyByExample.LongRay) :=
-  propLogic0 _ _ fact798 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.LongRay)))
-theorem fact800 : ¬(Countable ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
-  propLogic84 _ _ _ fact799 («conditional_rule.sum-countable» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
-theorem fact801 : TopologyByExample.DSpace TopologyByExample.LongRay :=
-  propLogic1 _ _ fact771 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (TopologyByExample.LongRay)))
-theorem fact802 : TopologyByExample.DSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  propLogic86 _ _ _ fact801 fact511 («conditional_rule.sum-d-space» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
-theorem fact803 : ¬(Finite TopologyByExample.LongRay) :=
-  propLogic3 _ _ fact789 (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (TopologyByExample.LongRay)))
-theorem fact804 : ¬(Finite ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
-  propLogic84 _ _ _ fact803 («conditional_rule.sum-finite» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
-theorem fact805 : FirstCountableTopology TopologyByExample.LongRay := TopologyByExample.LongRay.instFirstCountableTopology
-theorem fact806 : FirstCountableTopology ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  propLogic86 _ _ _ fact805 fact518 («conditional_rule.sum-first-countable» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
-theorem fact807 : LocallyCompactSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  propLogic86 _ _ _ fact794 fact521 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
-theorem fact808 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.LongRay) :=
-  propLogic3 _ _ fact789 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (TopologyByExample.LongRay)))
-theorem fact809 : ¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
-  propLogic84 _ _ _ fact808 («conditional_rule.sum-noetherian» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
-theorem fact810 : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.LongRay) :=
-  propLogic11 _ _ _ fact785 fact775 (fun _ _ ↦ «conditional_rule.t-d-scott-implies-alexandrov» (X := (TopologyByExample.LongRay)))
-theorem fact811 : ¬(TopologyByExample.ScottTopologySpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
-  propLogic84 _ _ _ fact810 («conditional_rule.sum-scott» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
-theorem fact812 : ¬(SecondCountableTopology TopologyByExample.LongRay) :=
-  propLogic0 _ _ fact798 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.LongRay)))
-theorem fact813 : ¬(SecondCountableTopology ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
-  propLogic84 _ _ _ fact812 («conditional_rule.sum-second-countable» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
-theorem fact814 : ¬(TopologyByExample.SoberSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
-  propLogic85 _ _ _ fact529 («conditional_rule.sum-sober» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
-theorem fact815 : TopologyByExample.TDSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  propLogic86 _ _ _ fact785 fact532 («conditional_rule.sum-t-d» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
-theorem fact816 : T0Space TopologyByExample.LongRay :=
-  propLogic1 _ _ fact771 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.LongRay)))
-theorem fact817 : T0Space ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
-  propLogic86 _ _ _ fact816 fact535 («conditional_rule.sum-t0» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
-theorem fact818 : ¬(TopologyByExample.WellFilteredSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
-  propLogic85 _ _ _ fact539 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
-theorem fact819 : BaireSpace TopologyByExample.NatTopScottSpace :=
-  propLogic46 _ _ _ fact363 fact366 (fun _ _ ↦ «conditional_rule.locally-compact-well-filtered-implies-baire» (X := (TopologyByExample.NatTopScottSpace)))
-theorem fact820 : BaireSpace ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
-  propLogic69 _ _ _ fact819 fact237 («conditional_rule.sum-baire» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact821 : TopologyByExample.CoherentSpace TopologyByExample.NatTopScottSpace :=
-  propLogic1 _ _ fact371 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (TopologyByExample.NatTopScottSpace)))
-theorem fact822 : TopologyByExample.CoherentSpace ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
-  propLogic69 _ _ _ fact821 fact240 («conditional_rule.sum-coherent» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact823 : Countable ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
-  propLogic69 _ _ _ fact393 fact245 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact824 : ¬(TopologyByExample.DSpace ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic41 _ _ _ fact246 («conditional_rule.sum-d-space» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact825 : FirstCountableTopology ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
-  propLogic69 _ _ _ fact395 fact248 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact826 : ¬(TopologyByExample.KCSpace ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic49 _ _ _ fact667 («conditional_rule.sum-kc-space» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact827 : SecondCountableTopology ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
-  propLogic69 _ _ _ fact394 fact251 («conditional_rule.sum-second-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact828 : ¬(TopologyByExample.SoberSpace ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic41 _ _ _ fact254 («conditional_rule.sum-sober» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact829 : ¬(TopologyByExample.TDSpace ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic49 _ _ _ fact352 («conditional_rule.sum-t-d» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact830 : T0Space ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
-  propLogic69 _ _ _ fact351 fact252 («conditional_rule.sum-t0» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact831 : ¬(T1Space ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic49 _ _ _ fact680 («conditional_rule.sum-t1» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact832 : ¬(T2Space ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic49 _ _ _ fact682 («conditional_rule.sum-t2» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact833 : ¬(TopologyByExample.WellFilteredSpace ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic41 _ _ _ fact253 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact834 : ¬(ZeroDimensionalSpace ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic49 _ _ _ fact686 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+    have h1452 : T2Space TopologyByExample.LongRay := propLogic2 (∃ o : LinearOrder TopologyByExample.LongRay, @OrderTopology TopologyByExample.LongRay _ o.toPreorder) (T2Space TopologyByExample.LongRay) fact743 h1453
+    exact h1452
+theorem fact745 : T1Space TopologyByExample.LongRay :=
+  propLogic1 _ _ fact744 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.LongRay)))
+theorem fact746 : ¬(PerfectlyNormalSpace TopologyByExample.LongRay) := TopologyByExample.LongRay.not_perfectlyNormalSpace
+theorem fact747 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.LongRay) :=
+  propLogic0 _ _ fact746 (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (TopologyByExample.LongRay)))
+theorem fact748 : ¬(DiscreteTopology TopologyByExample.LongRay) :=
+  propLogic0 _ _ fact747 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.LongRay)))
+theorem fact749 : ¬(AlexandrovDiscrete TopologyByExample.LongRay) :=
+  propLogic20 _ _ _ fact745 fact748 (fun _ _ ↦ «conditional_rule.alexandrov-t1-implies-discrete» (X := (TopologyByExample.LongRay)))
+theorem fact750 : ¬(AlexandrovDiscrete ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
+  propLogic71 _ _ _ fact749 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+theorem fact751 : TopologyByExample.KCSpace TopologyByExample.LongRay :=
+  propLogic1 _ _ fact744 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.LongRay)))
+theorem fact752 : TopologyByExample.PathPreconnectedSpace TopologyByExample.LongRay := TopologyByExample.LongRay.instPathPreconnectedSpace
+theorem fact753 : PreconnectedSpace TopologyByExample.LongRay :=
+  propLogic1 _ _ fact752 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.LongRay)))
+theorem fact754 : ¬(IndiscreteTopology TopologyByExample.LongRay) :=
+  propLogic0 _ _ fact746 (fun _ ↦ «conditional_rule.indiscrete-perfectly-normal» (X := (TopologyByExample.LongRay)))
+theorem fact755 : ¬(ZeroDimensionalSpace TopologyByExample.LongRay) :=
+  propLogic18 _ _ _ fact753 fact754 (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.LongRay)))
+theorem fact756 : ¬(PrespectralSpace TopologyByExample.LongRay) :=
+  propLogic6 _ _ _ fact751 fact755 (fun _ _ ↦ «conditional_rule.kc-compact-open-basis-implies-zero-dimensional» (X := (TopologyByExample.LongRay)))
+theorem fact757 : ¬(TopologyByExample.BSpace TopologyByExample.LongRay) :=
+  propLogic0 _ _ fact756 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (TopologyByExample.LongRay)))
+theorem fact758 : ¬(TopologyByExample.BSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
+  propLogic71 _ _ _ fact757 («conditional_rule.sum-b-space» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+theorem fact759 : TopologyByExample.TDSpace TopologyByExample.LongRay :=
+  propLogic1 _ _ fact745 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.LongRay)))
+theorem fact760 : ¬(TopologyByExample.CSpace TopologyByExample.LongRay) :=
+  propLogic11 _ _ _ fact759 fact749 (fun _ _ ↦ «conditional_rule.t-d-c-space-implies-alexandrov» (X := (TopologyByExample.LongRay)))
+theorem fact761 : ¬(TopologyByExample.CSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
+  propLogic71 _ _ _ fact760 («conditional_rule.sum-c-space» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+theorem fact762 : ¬(TopologyByExample.CoherentSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
+  propLogic73 _ _ _ fact478 («conditional_rule.sum-coherent» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+theorem fact763 : ¬(CompactSpace TopologyByExample.LongRay) := TopologyByExample.LongRay.not_compactSpace
+theorem fact764 : ¬(CompactSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
+  propLogic71 _ _ _ fact763 («conditional_rule.sum-compact» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+theorem fact765 : ¬(PrespectralSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
+  propLogic71 _ _ _ fact756 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+theorem fact766 : WeaklyLocallyCompactSpace TopologyByExample.LongRay := TopologyByExample.LongRay.instWeaklyLocallyCompactSpace
+theorem fact767 : RegularSpace TopologyByExample.LongRay :=
+  propLogic46 _ _ _ fact744 fact766 (fun _ _ ↦ «conditional_rule.t2-weakly-locally-compact-implies-regular» (X := (TopologyByExample.LongRay)))
+theorem fact768 : LocallyCompactSpace TopologyByExample.LongRay :=
+  propLogic46 _ _ _ fact767 fact766 (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (TopologyByExample.LongRay)))
+theorem fact769 : TopologyByExample.CoreCompactSpace TopologyByExample.LongRay :=
+  propLogic1 _ _ fact768 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.LongRay)))
+theorem fact770 : TopologyByExample.CoreCompactSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  propLogic72 _ _ _ fact769 fact490 («conditional_rule.sum-core-compact» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+theorem fact771 : ¬(∀ S : Set (Set TopologyByExample.LongRay), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.LongRay.not_countableChainCondition
+theorem fact772 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.LongRay) :=
+  propLogic3 _ _ fact771 (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.LongRay)))
+theorem fact773 : ¬(Countable TopologyByExample.LongRay) :=
+  propLogic0 _ _ fact772 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.LongRay)))
+theorem fact774 : ¬(Countable ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
+  propLogic71 _ _ _ fact773 («conditional_rule.sum-countable» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+theorem fact775 : TopologyByExample.DSpace TopologyByExample.LongRay :=
+  propLogic1 _ _ fact745 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (TopologyByExample.LongRay)))
+theorem fact776 : TopologyByExample.DSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  propLogic72 _ _ _ fact775 fact495 («conditional_rule.sum-d-space» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+theorem fact777 : ¬(Finite TopologyByExample.LongRay) :=
+  propLogic3 _ _ fact763 (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (TopologyByExample.LongRay)))
+theorem fact778 : ¬(Finite ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
+  propLogic71 _ _ _ fact777 («conditional_rule.sum-finite» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+theorem fact779 : FirstCountableTopology TopologyByExample.LongRay := TopologyByExample.LongRay.instFirstCountableTopology
+theorem fact780 : FirstCountableTopology ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  propLogic72 _ _ _ fact779 fact502 («conditional_rule.sum-first-countable» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+theorem fact781 : LocallyCompactSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  propLogic72 _ _ _ fact768 fact505 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+theorem fact782 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.LongRay) :=
+  propLogic3 _ _ fact763 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (TopologyByExample.LongRay)))
+theorem fact783 : ¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
+  propLogic71 _ _ _ fact782 («conditional_rule.sum-noetherian» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+theorem fact784 : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.LongRay) :=
+  propLogic11 _ _ _ fact759 fact749 (fun _ _ ↦ «conditional_rule.t-d-scott-implies-alexandrov» (X := (TopologyByExample.LongRay)))
+theorem fact785 : ¬(TopologyByExample.ScottTopologySpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
+  propLogic71 _ _ _ fact784 («conditional_rule.sum-scott» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+theorem fact786 : ¬(SecondCountableTopology TopologyByExample.LongRay) :=
+  propLogic0 _ _ fact772 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.LongRay)))
+theorem fact787 : ¬(SecondCountableTopology ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
+  propLogic71 _ _ _ fact786 («conditional_rule.sum-second-countable» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+theorem fact788 : ¬(TopologyByExample.SoberSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
+  propLogic73 _ _ _ fact513 («conditional_rule.sum-sober» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+theorem fact789 : TopologyByExample.TDSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  propLogic72 _ _ _ fact759 fact516 («conditional_rule.sum-t-d» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+theorem fact790 : T0Space TopologyByExample.LongRay :=
+  propLogic1 _ _ fact745 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.LongRay)))
+theorem fact791 : T0Space ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  propLogic72 _ _ _ fact790 fact519 («conditional_rule.sum-t0» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+theorem fact792 : ¬(TopologyByExample.WellFilteredSpace ((TopologyByExample.LongRay) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace)))) :=
+  propLogic73 _ _ _ fact523 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.LongRay)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+theorem fact793 : BaireSpace TopologyByExample.NatTopScottSpace :=
+  propLogic46 _ _ _ fact379 fact382 (fun _ _ ↦ «conditional_rule.locally-compact-well-filtered-implies-baire» (X := (TopologyByExample.NatTopScottSpace)))
+theorem fact794 : BaireSpace ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
+  propLogic69 _ _ _ fact793 fact223 («conditional_rule.sum-baire» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact795 : TopologyByExample.CoherentSpace TopologyByExample.NatTopScottSpace :=
+  propLogic1 _ _ fact387 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (TopologyByExample.NatTopScottSpace)))
+theorem fact796 : TopologyByExample.CoherentSpace ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
+  propLogic69 _ _ _ fact795 fact226 («conditional_rule.sum-coherent» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact797 : Countable ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
+  propLogic69 _ _ _ fact409 fact231 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact798 : ¬(TopologyByExample.DSpace ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic41 _ _ _ fact232 («conditional_rule.sum-d-space» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact799 : FirstCountableTopology ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
+  propLogic69 _ _ _ fact411 fact234 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact800 : ¬(TopologyByExample.KCSpace ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic49 _ _ _ fact645 («conditional_rule.sum-kc-space» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact801 : SecondCountableTopology ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
+  propLogic69 _ _ _ fact410 fact237 («conditional_rule.sum-second-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact802 : ¬(TopologyByExample.SoberSpace ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic41 _ _ _ fact240 («conditional_rule.sum-sober» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact803 : ¬(TopologyByExample.TDSpace ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic49 _ _ _ fact368 («conditional_rule.sum-t-d» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact804 : T0Space ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
+  propLogic69 _ _ _ fact367 fact238 («conditional_rule.sum-t0» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact805 : ¬(T1Space ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic49 _ _ _ fact658 («conditional_rule.sum-t1» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact806 : ¬(T2Space ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic49 _ _ _ fact660 («conditional_rule.sum-t2» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact807 : ¬(TopologyByExample.WellFilteredSpace ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic41 _ _ _ fact239 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact808 : ¬(ZeroDimensionalSpace ((TopologyByExample.NatTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic49 _ _ _ fact664 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.NatTopScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition835 : Nonempty (WithDiscreteTopology ℝ) := by
-  have h1600 : Uncountable (WithDiscreteTopology ℝ) := ⟨TopologyByExample.DiscreteReals.not_countable⟩
-  let : Uncountable (WithDiscreteTopology ℝ) := h1600
-  have h1601 : Infinite (WithDiscreteTopology ℝ) := (by
+theorem condition809 : Nonempty (WithDiscreteTopology ℝ) := by
+  have h1571 : Uncountable (WithDiscreteTopology ℝ) := ⟨TopologyByExample.DiscreteReals.not_countable⟩
+  let : Uncountable (WithDiscreteTopology ℝ) := h1571
+  have h1572 : Infinite (WithDiscreteTopology ℝ) := (by
     let X := WithDiscreteTopology ℝ
-    let h_uncountable := h1600
+    let h_uncountable := h1571
     exact (inferInstance))
-  let : Infinite (WithDiscreteTopology ℝ) := h1601
-  have h1599 : Nonempty (WithDiscreteTopology ℝ) := (by
+  let : Infinite (WithDiscreteTopology ℝ) := h1572
+  have h1570 : Nonempty (WithDiscreteTopology ℝ) := (by
     let X := WithDiscreteTopology ℝ
-    let h_uncountable := h1600
-    let h_infinite := h1601
+    let h_uncountable := h1571
+    let h_infinite := h1572
     exact (inferInstance))
-  exact h1599
-theorem fact836 : BaireSpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)) :=
-  have _h1598 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1602 : Nonempty (WithDiscreteTopology ℝ) := condition835
-  propLogic52 _ _ _ _ _ _ _ fact646 fact90 fact103 («conditional_rule.product-baire-transfers» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
-theorem fact837 : BaireSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
-  propLogic70 _ _ _ fact237 fact836 («conditional_rule.sum-baire» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact838 : ¬(TopologyByExample.CoherentSpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
-  have _h1607 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1608 : Nonempty (WithDiscreteTopology ℝ) := condition835
-  propLogic71 _ _ _ _ _ fact650 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
-theorem fact839 : ¬(TopologyByExample.CoherentSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
-  propLogic61 _ _ _ fact838 («conditional_rule.sum-coherent» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact840 : ¬(CompactSpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
-  have _h1613 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1614 : Nonempty (WithDiscreteTopology ℝ) := condition835
-  propLogic41 _ _ _ fact86 («conditional_rule.product-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
-theorem fact841 : ¬(CompactSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
-  propLogic61 _ _ _ fact840 («conditional_rule.sum-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact842 : PrespectralSpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)) :=
-  propLogic46 _ _ _ fact654 fact87 (fun _ _ ↦ «conditional_rule.product-compact-open-basis.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
-theorem fact843 : PrespectralSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
-  propLogic70 _ _ _ fact242 fact842 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact844 : TopologyByExample.CoreCompactSpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)) :=
-  propLogic46 _ _ _ fact657 fact91 (fun _ _ ↦ «conditional_rule.product-core-compact.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
-theorem fact845 : TopologyByExample.CoreCompactSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
-  propLogic70 _ _ _ fact244 fact844 («conditional_rule.sum-core-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact846 : ¬(Countable ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
-  have _h1627 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1628 : Nonempty (WithDiscreteTopology ℝ) := condition835
-  propLogic41 _ _ _ fact92 («conditional_rule.product-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
-theorem fact847 : ¬(Countable ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
-  propLogic61 _ _ _ fact846 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact848 : ¬(TopologyByExample.DSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
-  propLogic58 _ _ _ fact246 («conditional_rule.sum-d-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact849 : ¬(Finite ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
-  propLogic58 _ _ _ fact247 («conditional_rule.sum-finite» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact850 : FirstCountableTopology ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)) :=
-  propLogic46 _ _ _ fact665 fact95 (fun _ _ ↦ «conditional_rule.product-first-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
-theorem fact851 : FirstCountableTopology ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
-  propLogic70 _ _ _ fact248 fact850 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact852 : ¬(TopologyByExample.KCSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
-  propLogic58 _ _ _ fact249 («conditional_rule.sum-kc-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact853 : LocallyCompactSpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)) :=
-  propLogic46 _ _ _ fact656 fact90 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
-theorem fact854 : LocallyCompactSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
-  propLogic70 _ _ _ fact243 fact853 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact855 : ¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
-  have _h1647 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  have _h1648 : Nonempty (WithDiscreteTopology ℝ) := condition835
-  propLogic41 _ _ _ fact96 («conditional_rule.product-noetherian» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
-theorem fact856 : ¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
-  propLogic61 _ _ _ fact855 («conditional_rule.sum-noetherian» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact857 : TopologyByExample.CSpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)) :=
-  propLogic46 _ _ _ fact648 fact80 (fun _ _ ↦ «conditional_rule.product-c-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
-theorem fact858 : TopologyByExample.DSpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)) :=
-  propLogic46 _ _ _ fact661 fact94 (fun _ _ ↦ «conditional_rule.product-d-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
-theorem fact859 : TopologyByExample.ScottTopologySpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)) :=
-  propLogic25 _ _ _ fact857 fact858 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact860 : TopologyByExample.ScottTopologySpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
-  propLogic70 _ _ _ fact250 fact859 («conditional_rule.sum-scott» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact861 : ¬(SecondCountableTopology ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
-  have _h1661 : Nonempty TopologyByExample.PosetTwoZeros := condition640
-  propLogic12 _ _ fact99 («conditional_rule.product-second-countable-second-factor» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
-theorem fact862 : ¬(SecondCountableTopology ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
-  propLogic61 _ _ _ fact861 («conditional_rule.sum-second-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact863 : ¬(TopologyByExample.SoberSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
-  propLogic58 _ _ _ fact254 («conditional_rule.sum-sober» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact864 : T0Space ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)) :=
-  propLogic46 _ _ _ fact678 fact101 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
-theorem fact865 : T0Space ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
-  propLogic70 _ _ _ fact252 fact864 («conditional_rule.sum-t0» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact866 : ¬(T1Space ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
-  propLogic58 _ _ _ fact256 («conditional_rule.sum-t1» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact867 : ¬(T2Space ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
-  propLogic58 _ _ _ fact257 («conditional_rule.sum-t2» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact868 : ¬(TopologyByExample.WellFilteredSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
-  propLogic58 _ _ _ fact253 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact869 : ¬(ZeroDimensionalSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
-  propLogic58 _ _ _ fact259 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
-theorem fact870 : ¬(AlexandrovDiscrete ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
-  propLogic61 _ _ _ fact688 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact871 : BaireSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  propLogic70 _ _ _ fact237 fact689 («conditional_rule.sum-baire» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact872 : TopologyByExample.CSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  propLogic70 _ _ _ fact238 fact690 («conditional_rule.sum-c-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact873 : ¬(TopologyByExample.CoherentSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
-  propLogic61 _ _ _ fact691 («conditional_rule.sum-coherent» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact874 : CompactSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  propLogic70 _ _ _ fact241 fact692 («conditional_rule.sum-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact875 : TopologyByExample.CoreCompactSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  propLogic70 _ _ _ fact244 fact693 («conditional_rule.sum-core-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact876 : ¬(Countable ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
-  propLogic61 _ _ _ fact694 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact877 : ¬(TopologyByExample.DSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
-  propLogic58 _ _ _ fact246 («conditional_rule.sum-d-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact878 : ¬(Finite ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
-  propLogic58 _ _ _ fact247 («conditional_rule.sum-finite» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact879 : ¬(FirstCountableTopology ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
-  propLogic61 _ _ _ fact697 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact880 : ¬(TopologyByExample.KCSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
-  propLogic58 _ _ _ fact249 («conditional_rule.sum-kc-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact881 : LocallyCompactSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  propLogic70 _ _ _ fact243 fact699 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact882 : ¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
-  propLogic61 _ _ _ fact700 («conditional_rule.sum-noetherian» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact883 : TopologyByExample.ScottTopologySpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  propLogic70 _ _ _ fact250 fact701 («conditional_rule.sum-scott» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact884 : ¬(SecondCountableTopology ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
-  propLogic61 _ _ _ fact702 («conditional_rule.sum-second-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact885 : ¬(TopologyByExample.SoberSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
-  propLogic58 _ _ _ fact254 («conditional_rule.sum-sober» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact886 : ¬(TopologyByExample.TDSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
-  propLogic61 _ _ _ fact704 («conditional_rule.sum-t-d» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact887 : T0Space ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
-  propLogic70 _ _ _ fact252 fact705 («conditional_rule.sum-t0» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact888 : ¬(T1Space ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
-  propLogic58 _ _ _ fact256 («conditional_rule.sum-t1» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact889 : ¬(T2Space ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
-  propLogic58 _ _ _ fact257 («conditional_rule.sum-t2» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact890 : ¬(TopologyByExample.WellFilteredSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
-  propLogic58 _ _ _ fact253 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact891 : ¬(ZeroDimensionalSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
-  propLogic58 _ _ _ fact259 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
-theorem fact892 : ¬(AlexandrovDiscrete ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic41 _ _ _ fact446 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.NatUpperSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact893 : ¬(TopologyByExample.BSpace ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic41 _ _ _ fact450 («conditional_rule.sum-b-space» (X := (TopologyByExample.NatUpperSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact894 : ¬(BaireSpace TopologyByExample.NatUpperSpace) := TopologyByExample.NatUpperSpace.not_baireSpace
-theorem fact895 : ¬(BaireSpace ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic49 _ _ _ fact894 («conditional_rule.sum-baire» (X := (TopologyByExample.NatUpperSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact896 : ¬(TopologyByExample.CSpace ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic41 _ _ _ fact449 («conditional_rule.sum-c-space» (X := (TopologyByExample.NatUpperSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact897 : TopologicalSpace.NoetherianSpace TopologyByExample.NatUpperSpace := inferInstance
-theorem fact898 : TopologyByExample.CoherentSpace TopologyByExample.NatUpperSpace :=
-  propLogic1 _ _ fact897 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (TopologyByExample.NatUpperSpace)))
+  exact h1570
+theorem fact810 : BaireSpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)) :=
+  have _h1569 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1573 : Nonempty (WithDiscreteTopology ℝ) := condition809
+  propLogic52 _ _ _ _ _ _ _ fact624 fact76 fact89 («conditional_rule.product-baire-transfers» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
+theorem fact811 : BaireSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
+  propLogic70 _ _ _ fact223 fact810 («conditional_rule.sum-baire» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact812 : ¬(TopologyByExample.CoherentSpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
+  have _h1578 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1579 : Nonempty (WithDiscreteTopology ℝ) := condition809
+  propLogic53 _ _ _ _ _ fact628 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
+theorem fact813 : ¬(TopologyByExample.CoherentSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
+  propLogic62 _ _ _ fact812 («conditional_rule.sum-coherent» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact814 : ¬(CompactSpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
+  have _h1584 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1585 : Nonempty (WithDiscreteTopology ℝ) := condition809
+  propLogic41 _ _ _ fact72 («conditional_rule.product-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
+theorem fact815 : ¬(CompactSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
+  propLogic62 _ _ _ fact814 («conditional_rule.sum-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact816 : PrespectralSpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)) :=
+  propLogic46 _ _ _ fact632 fact73 (fun _ _ ↦ «conditional_rule.product-compact-open-basis.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
+theorem fact817 : PrespectralSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
+  propLogic70 _ _ _ fact228 fact816 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact818 : TopologyByExample.CoreCompactSpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)) :=
+  propLogic46 _ _ _ fact635 fact77 (fun _ _ ↦ «conditional_rule.product-core-compact.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
+theorem fact819 : TopologyByExample.CoreCompactSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
+  propLogic70 _ _ _ fact230 fact818 («conditional_rule.sum-core-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact820 : ¬(Countable ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
+  have _h1598 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1599 : Nonempty (WithDiscreteTopology ℝ) := condition809
+  propLogic41 _ _ _ fact78 («conditional_rule.product-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
+theorem fact821 : ¬(Countable ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
+  propLogic62 _ _ _ fact820 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact822 : ¬(TopologyByExample.DSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
+  propLogic58 _ _ _ fact232 («conditional_rule.sum-d-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact823 : ¬(Finite ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
+  propLogic58 _ _ _ fact233 («conditional_rule.sum-finite» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact824 : FirstCountableTopology ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)) :=
+  propLogic46 _ _ _ fact643 fact81 (fun _ _ ↦ «conditional_rule.product-first-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
+theorem fact825 : FirstCountableTopology ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
+  propLogic70 _ _ _ fact234 fact824 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact826 : ¬(TopologyByExample.KCSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
+  propLogic58 _ _ _ fact235 («conditional_rule.sum-kc-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact827 : LocallyCompactSpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)) :=
+  propLogic46 _ _ _ fact634 fact76 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
+theorem fact828 : LocallyCompactSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
+  propLogic70 _ _ _ fact229 fact827 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact829 : ¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
+  have _h1618 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  have _h1619 : Nonempty (WithDiscreteTopology ℝ) := condition809
+  propLogic41 _ _ _ fact82 («conditional_rule.product-noetherian» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
+theorem fact830 : ¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
+  propLogic62 _ _ _ fact829 («conditional_rule.sum-noetherian» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact831 : TopologyByExample.CSpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)) :=
+  propLogic46 _ _ _ fact626 fact66 (fun _ _ ↦ «conditional_rule.product-c-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
+theorem fact832 : TopologyByExample.DSpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)) :=
+  propLogic46 _ _ _ fact639 fact80 (fun _ _ ↦ «conditional_rule.product-d-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
+theorem fact833 : TopologyByExample.ScottTopologySpace ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)) :=
+  propLogic25 _ _ _ fact831 fact832 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact834 : TopologyByExample.ScottTopologySpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
+  propLogic70 _ _ _ fact236 fact833 («conditional_rule.sum-scott» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact835 : ¬(SecondCountableTopology ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
+  have _h1632 : Nonempty TopologyByExample.PosetTwoZeros := condition618
+  propLogic12 _ _ fact85 («conditional_rule.product-second-countable-second-factor» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
+theorem fact836 : ¬(SecondCountableTopology ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
+  propLogic62 _ _ _ fact835 («conditional_rule.sum-second-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact837 : ¬(TopologyByExample.SoberSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
+  propLogic58 _ _ _ fact240 («conditional_rule.sum-sober» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact838 : T0Space ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)) :=
+  propLogic46 _ _ _ fact656 fact87 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (WithDiscreteTopology ℝ)))
+theorem fact839 : T0Space ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))) :=
+  propLogic70 _ _ _ fact238 fact838 («conditional_rule.sum-t0» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact840 : ¬(T1Space ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
+  propLogic58 _ _ _ fact242 («conditional_rule.sum-t1» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact841 : ¬(T2Space ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
+  propLogic58 _ _ _ fact243 («conditional_rule.sum-t2» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact842 : ¬(TopologyByExample.WellFilteredSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
+  propLogic58 _ _ _ fact239 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact843 : ¬(ZeroDimensionalSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ)))) :=
+  propLogic58 _ _ _ fact245 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (WithDiscreteTopology ℝ))))
+theorem fact844 : ¬(AlexandrovDiscrete ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
+  propLogic62 _ _ _ fact666 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact845 : BaireSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  propLogic70 _ _ _ fact223 fact667 («conditional_rule.sum-baire» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact846 : TopologyByExample.CSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  propLogic70 _ _ _ fact224 fact668 («conditional_rule.sum-c-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact847 : ¬(TopologyByExample.CoherentSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
+  propLogic62 _ _ _ fact669 («conditional_rule.sum-coherent» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact848 : CompactSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  propLogic70 _ _ _ fact227 fact670 («conditional_rule.sum-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact849 : TopologyByExample.CoreCompactSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  propLogic70 _ _ _ fact230 fact671 («conditional_rule.sum-core-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact850 : ¬(Countable ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
+  propLogic62 _ _ _ fact672 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact851 : ¬(TopologyByExample.DSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
+  propLogic58 _ _ _ fact232 («conditional_rule.sum-d-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact852 : ¬(Finite ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
+  propLogic58 _ _ _ fact233 («conditional_rule.sum-finite» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact853 : ¬(FirstCountableTopology ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
+  propLogic62 _ _ _ fact675 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact854 : ¬(TopologyByExample.KCSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
+  propLogic58 _ _ _ fact235 («conditional_rule.sum-kc-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact855 : LocallyCompactSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  propLogic70 _ _ _ fact229 fact677 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact856 : ¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
+  propLogic62 _ _ _ fact678 («conditional_rule.sum-noetherian» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact857 : TopologyByExample.ScottTopologySpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  propLogic70 _ _ _ fact236 fact679 («conditional_rule.sum-scott» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact858 : ¬(SecondCountableTopology ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
+  propLogic62 _ _ _ fact680 («conditional_rule.sum-second-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact859 : ¬(TopologyByExample.SoberSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
+  propLogic58 _ _ _ fact240 («conditional_rule.sum-sober» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact860 : ¬(TopologyByExample.TDSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
+  propLogic62 _ _ _ fact682 («conditional_rule.sum-t-d» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact861 : T0Space ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))) :=
+  propLogic70 _ _ _ fact238 fact683 («conditional_rule.sum-t0» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact862 : ¬(T1Space ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
+  propLogic58 _ _ _ fact242 («conditional_rule.sum-t1» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact863 : ¬(T2Space ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
+  propLogic58 _ _ _ fact243 («conditional_rule.sum-t2» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact864 : ¬(TopologyByExample.WellFilteredSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
+  propLogic58 _ _ _ fact239 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact865 : ¬(ZeroDimensionalSpace ((TopologyByExample.NatTwoTopsAlexSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace)))) :=
+  propLogic58 _ _ _ fact245 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.OmegaOneSuccScottSpace))))
+theorem fact866 : ¬(AlexandrovDiscrete ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic58 _ _ _ fact247 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact867 : BaireSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
+  propLogic70 _ _ _ fact254 fact223 («conditional_rule.sum-baire» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact868 : TopologyByExample.CSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
+  propLogic70 _ _ _ fact249 fact224 («conditional_rule.sum-c-space» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact869 : TopologyByExample.CoherentSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
+  propLogic70 _ _ _ fact256 fact226 («conditional_rule.sum-coherent» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact870 : CompactSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
+  propLogic70 _ _ _ fact257 fact227 («conditional_rule.sum-compact» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact871 : TopologyByExample.CoreCompactSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
+  propLogic70 _ _ _ fact258 fact230 («conditional_rule.sum-core-compact» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact872 : ¬(Countable ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic58 _ _ _ fact259 («conditional_rule.sum-countable» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact873 : ¬(TopologyByExample.DSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic62 _ _ _ fact232 («conditional_rule.sum-d-space» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact874 : ¬(Finite ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic62 _ _ _ fact233 («conditional_rule.sum-finite» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact875 : ¬(FirstCountableTopology ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic58 _ _ _ fact246 («conditional_rule.sum-first-countable» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact876 : ¬(TopologyByExample.KCSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic62 _ _ _ fact235 («conditional_rule.sum-kc-space» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact877 : LocallyCompactSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
+  propLogic70 _ _ _ fact250 fact229 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact878 : TopologyByExample.ScottTopologySpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
+  propLogic70 _ _ _ fact262 fact236 («conditional_rule.sum-scott» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact879 : ¬(SecondCountableTopology ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic58 _ _ _ fact263 («conditional_rule.sum-second-countable» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact880 : ¬(TopologyByExample.SoberSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic62 _ _ _ fact240 («conditional_rule.sum-sober» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact881 : ¬(TopologyByExample.TDSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic58 _ _ _ fact264 («conditional_rule.sum-t-d» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact882 : T0Space ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
+  propLogic70 _ _ _ fact265 fact238 («conditional_rule.sum-t0» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact883 : ¬(T1Space ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic62 _ _ _ fact242 («conditional_rule.sum-t1» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact884 : ¬(T2Space ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic62 _ _ _ fact243 («conditional_rule.sum-t2» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact885 : ¬(TopologyByExample.WellFilteredSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic62 _ _ _ fact239 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact886 : ¬(ZeroDimensionalSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
+  propLogic62 _ _ _ fact245 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+theorem fact887 : T0Space TopologyByExample.RealScottSpace := inferInstance
+theorem fact888 : SecondCountableTopology TopologyByExample.RealScottSpace := inferInstance
+theorem fact889 : ¬(Countable TopologyByExample.RealScottSpace) := TopologyByExample.RealScottSpace.not_countable
+theorem fact890 : ¬(AlexandrovDiscrete TopologyByExample.RealScottSpace) :=
+  propLogic68 _ _ _ _ fact887 fact888 fact889 (fun _ _ _ ↦ «conditional_rule.t0-alexandrov-second-countable-implies-countable» (X := (TopologyByExample.RealScottSpace)))
+theorem fact891 : ¬(AlexandrovDiscrete ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic49 _ _ _ fact890 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact892 : ¬(PrespectralSpace TopologyByExample.RealScottSpace) := TopologyByExample.RealScottSpace.not_prespectralSpace
+theorem fact893 : ¬(TopologyByExample.BSpace TopologyByExample.RealScottSpace) :=
+  propLogic0 _ _ fact892 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (TopologyByExample.RealScottSpace)))
+theorem fact894 : ¬(TopologyByExample.BSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic49 _ _ _ fact893 («conditional_rule.sum-b-space» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact895 : ¬(BaireSpace TopologyByExample.RealScottSpace) := TopologyByExample.RealScottSpace.not_baireSpace
+theorem fact896 : ¬(BaireSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic49 _ _ _ fact895 («conditional_rule.sum-baire» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact897 : ¬(TopologyByExample.CSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic41 _ _ _ fact709 («conditional_rule.sum-c-space» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact898 : TopologyByExample.CoherentSpace TopologyByExample.RealScottSpace := inferInstance
 theorem fact899 : TopologyByExample.CoherentSpace TopologyByExample.TwoChainsTopScottSpace :=
-  propLogic1 _ _ fact452 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact900 : TopologyByExample.CoherentSpace ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic69 _ _ _ fact898 fact899 («conditional_rule.sum-coherent» (X := (TopologyByExample.NatUpperSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact901 : CompactSpace TopologyByExample.NatUpperSpace :=
-  propLogic1 _ _ fact897 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (TopologyByExample.NatUpperSpace)))
-theorem fact902 : CompactSpace ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic69 _ _ _ fact901 fact461 («conditional_rule.sum-compact» (X := (TopologyByExample.NatUpperSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact903 : PrespectralSpace TopologyByExample.NatUpperSpace :=
-  propLogic1 _ _ fact897 (fun _ ↦ «conditional_rule.noetherian-implies-compact-open-basis» (X := (TopologyByExample.NatUpperSpace)))
-theorem fact904 : PrespectralSpace ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic69 _ _ _ fact903 fact453 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.NatUpperSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact905 : AlexandrovDiscrete TopologyByExample.NatUpperSpace := inferInstance
-theorem fact906 : LocallyCompactSpace TopologyByExample.NatUpperSpace :=
-  propLogic2 _ _ fact905 (fun _ ↦ «conditional_rule.alexandrov-implies-locally-compact» (X := (TopologyByExample.NatUpperSpace)))
-theorem fact907 : TopologyByExample.CoreCompactSpace TopologyByExample.NatUpperSpace :=
-  propLogic1 _ _ fact906 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.NatUpperSpace)))
-theorem fact908 : TopologyByExample.CoreCompactSpace ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic69 _ _ _ fact907 fact464 («conditional_rule.sum-core-compact» (X := (TopologyByExample.NatUpperSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact909 : ¬(TopologyByExample.DSpace TopologyByExample.NatUpperSpace) := TopologyByExample.NatUpperSpace.not_dSpace
-theorem fact910 : ¬(TopologyByExample.DSpace ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic49 _ _ _ fact909 («conditional_rule.sum-d-space» (X := (TopologyByExample.NatUpperSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact911 : FirstCountableTopology TopologyByExample.NatUpperSpace :=
-  propLogic2 _ _ fact905 (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (TopologyByExample.NatUpperSpace)))
-theorem fact912 : FirstCountableTopology ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic69 _ _ _ fact911 fact468 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NatUpperSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact913 : LocallyCompactSpace ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic69 _ _ _ fact906 fact454 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.NatUpperSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact914 : TopologyByExample.ScottTopologySpace TopologyByExample.NatUpperSpace := inferInstance
-theorem fact915 : TopologyByExample.ScottTopologySpace ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic69 _ _ _ fact914 fact757 («conditional_rule.sum-scott» (X := (TopologyByExample.NatUpperSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact916 : Countable TopologyByExample.NatUpperSpace := inferInstance
-theorem fact917 : SecondCountableTopology TopologyByExample.NatUpperSpace :=
-  propLogic25 _ _ _ fact916 fact911 (fun _ _ ↦ «conditional_rule.countable-first-countable-implies-second-countable» (X := (TopologyByExample.NatUpperSpace)))
-theorem fact918 : SecondCountableTopology ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic69 _ _ _ fact917 fact467 («conditional_rule.sum-second-countable» (X := (TopologyByExample.NatUpperSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact919 : T0Space TopologyByExample.NatUpperSpace := inferInstance
-theorem fact920 : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.NatUpperSpace) :=
-  propLogic21 _ _ _ fact919 fact909 (fun _ _ ↦ «conditional_rule.well-filtered-t0-implies-d-space» (X := (TopologyByExample.NatUpperSpace)))
-theorem fact921 : ¬(TopologyByExample.SoberSpace TopologyByExample.NatUpperSpace) :=
-  propLogic0 _ _ fact920 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.NatUpperSpace)))
-theorem fact922 : ¬(TopologyByExample.SoberSpace ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic49 _ _ _ fact921 («conditional_rule.sum-sober» (X := (TopologyByExample.NatUpperSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact923 : ¬(TopologyByExample.TDSpace ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic41 _ _ _ fact445 («conditional_rule.sum-t-d» (X := (TopologyByExample.NatUpperSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact924 : T0Space ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic69 _ _ _ fact919 fact444 («conditional_rule.sum-t0» (X := (TopologyByExample.NatUpperSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact925 : ¬(TopologyByExample.WellFilteredSpace ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic49 _ _ _ fact920 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.NatUpperSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact926 : ¬(AlexandrovDiscrete ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic58 _ _ _ fact261 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact927 : BaireSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
-  propLogic70 _ _ _ fact268 fact237 («conditional_rule.sum-baire» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact928 : TopologyByExample.CSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
-  propLogic70 _ _ _ fact263 fact238 («conditional_rule.sum-c-space» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact929 : TopologyByExample.CoherentSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
-  propLogic70 _ _ _ fact270 fact240 («conditional_rule.sum-coherent» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact930 : CompactSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
-  propLogic70 _ _ _ fact271 fact241 («conditional_rule.sum-compact» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact931 : TopologyByExample.CoreCompactSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
-  propLogic70 _ _ _ fact272 fact244 («conditional_rule.sum-core-compact» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact932 : ¬(Countable ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic58 _ _ _ fact273 («conditional_rule.sum-countable» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact933 : ¬(TopologyByExample.DSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic61 _ _ _ fact246 («conditional_rule.sum-d-space» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact934 : ¬(Finite ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic61 _ _ _ fact247 («conditional_rule.sum-finite» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact935 : ¬(FirstCountableTopology ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic58 _ _ _ fact260 («conditional_rule.sum-first-countable» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact936 : ¬(TopologyByExample.KCSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic61 _ _ _ fact249 («conditional_rule.sum-kc-space» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact937 : LocallyCompactSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
-  propLogic70 _ _ _ fact264 fact243 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact938 : TopologyByExample.ScottTopologySpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
-  propLogic70 _ _ _ fact276 fact250 («conditional_rule.sum-scott» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact939 : ¬(SecondCountableTopology ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic58 _ _ _ fact277 («conditional_rule.sum-second-countable» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact940 : ¬(TopologyByExample.SoberSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic61 _ _ _ fact254 («conditional_rule.sum-sober» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact941 : ¬(TopologyByExample.TDSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic58 _ _ _ fact278 («conditional_rule.sum-t-d» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact942 : T0Space ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) :=
-  propLogic70 _ _ _ fact279 fact252 («conditional_rule.sum-t0» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact943 : ¬(T1Space ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic61 _ _ _ fact256 («conditional_rule.sum-t1» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact944 : ¬(T2Space ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic61 _ _ _ fact257 («conditional_rule.sum-t2» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact945 : ¬(TopologyByExample.WellFilteredSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic61 _ _ _ fact253 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact946 : ¬(ZeroDimensionalSpace ((TopologyByExample.OmegaOneSuccScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))) :=
-  propLogic61 _ _ _ fact259 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.OmegaOneSuccScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
-theorem fact947 : T0Space TopologyByExample.RealScottSpace := inferInstance
-theorem fact948 : SecondCountableTopology TopologyByExample.RealScottSpace := inferInstance
-theorem fact949 : ¬(Countable TopologyByExample.RealScottSpace) := TopologyByExample.RealScottSpace.not_countable
-theorem fact950 : ¬(AlexandrovDiscrete TopologyByExample.RealScottSpace) :=
-  propLogic68 _ _ _ _ fact947 fact948 fact949 (fun _ _ _ ↦ «conditional_rule.t0-alexandrov-second-countable-implies-countable» (X := (TopologyByExample.RealScottSpace)))
-theorem fact951 : ¬(AlexandrovDiscrete ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic49 _ _ _ fact950 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact952 : ¬(PrespectralSpace TopologyByExample.RealScottSpace) := TopologyByExample.RealScottSpace.not_prespectralSpace
-theorem fact953 : ¬(TopologyByExample.BSpace TopologyByExample.RealScottSpace) :=
-  propLogic0 _ _ fact952 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (TopologyByExample.RealScottSpace)))
-theorem fact954 : ¬(TopologyByExample.BSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic49 _ _ _ fact953 («conditional_rule.sum-b-space» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact955 : ¬(BaireSpace TopologyByExample.RealScottSpace) := TopologyByExample.RealScottSpace.not_baireSpace
-theorem fact956 : ¬(BaireSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic49 _ _ _ fact955 («conditional_rule.sum-baire» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact957 : ¬(TopologyByExample.CSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic41 _ _ _ fact449 («conditional_rule.sum-c-space» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact958 : TopologyByExample.CoherentSpace TopologyByExample.RealScottSpace := inferInstance
-theorem fact959 : TopologyByExample.CoherentSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic69 _ _ _ fact958 fact899 («conditional_rule.sum-coherent» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact960 : ¬(CompactSpace TopologyByExample.RealScottSpace) := TopologyByExample.RealScottSpace.not_compactSpace
-theorem fact961 : ¬(CompactSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic49 _ _ _ fact960 («conditional_rule.sum-compact» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact962 : ¬(PrespectralSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic49 _ _ _ fact952 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact963 : TopologyByExample.CSpace TopologyByExample.RealScottSpace := inferInstance
-theorem fact964 : LocallyCompactSpace TopologyByExample.RealScottSpace :=
-  propLogic2 _ _ fact963 (fun _ ↦ «conditional_rule.c-space-implies-locally-compact» (X := (TopologyByExample.RealScottSpace)))
-theorem fact965 : TopologyByExample.CoreCompactSpace TopologyByExample.RealScottSpace :=
-  propLogic1 _ _ fact964 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.RealScottSpace)))
-theorem fact966 : TopologyByExample.CoreCompactSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic69 _ _ _ fact965 fact464 («conditional_rule.sum-core-compact» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact967 : ¬(TopologyByExample.DSpace TopologyByExample.RealScottSpace) := TopologyByExample.RealScottSpace.not_dSpace
-theorem fact968 : ¬(TopologyByExample.DSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic49 _ _ _ fact967 («conditional_rule.sum-d-space» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact969 : FirstCountableTopology TopologyByExample.RealScottSpace :=
-  propLogic1 _ _ fact948 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.RealScottSpace)))
-theorem fact970 : FirstCountableTopology ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic69 _ _ _ fact969 fact468 («conditional_rule.sum-first-countable» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact971 : LocallyCompactSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic69 _ _ _ fact964 fact454 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact972 : TopologyByExample.ScottTopologySpace TopologyByExample.RealScottSpace := inferInstance
-theorem fact973 : TopologyByExample.ScottTopologySpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic69 _ _ _ fact972 fact757 («conditional_rule.sum-scott» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact974 : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.RealScottSpace) :=
-  propLogic21 _ _ _ fact947 fact967 (fun _ _ ↦ «conditional_rule.well-filtered-t0-implies-d-space» (X := (TopologyByExample.RealScottSpace)))
-theorem fact975 : ¬(TopologyByExample.SoberSpace TopologyByExample.RealScottSpace) :=
-  propLogic0 _ _ fact974 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.RealScottSpace)))
-theorem fact976 : ¬(TopologyByExample.SoberSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic49 _ _ _ fact975 («conditional_rule.sum-sober» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact977 : ¬(TopologyByExample.TDSpace TopologyByExample.RealScottSpace) := TopologyByExample.RealScottSpace.not_tdSpace
-theorem fact978 : ¬(TopologyByExample.TDSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic49 _ _ _ fact977 («conditional_rule.sum-t-d» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact979 : T0Space ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
-  propLogic69 _ _ _ fact947 fact444 («conditional_rule.sum-t0» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact980 : ¬(TopologyByExample.WellFilteredSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
-  propLogic49 _ _ _ fact974 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
-theorem fact981 : T0Space TopologyByExample.UnitIntervalScottSpace := inferInstance
-theorem fact982 : SecondCountableTopology TopologyByExample.UnitIntervalScottSpace := inferInstance
-theorem fact983 : ¬(Countable TopologyByExample.UnitIntervalScottSpace) := TopologyByExample.UnitIntervalScottSpace.not_countable
-theorem fact984 : ¬(AlexandrovDiscrete TopologyByExample.UnitIntervalScottSpace) :=
-  propLogic68 _ _ _ _ fact981 fact982 fact983 (fun _ _ _ ↦ «conditional_rule.t0-alexandrov-second-countable-implies-countable» (X := (TopologyByExample.UnitIntervalScottSpace)))
-theorem fact985 : ¬(PrespectralSpace TopologyByExample.UnitIntervalScottSpace) := TopologyByExample.UnitIntervalScottSpace.not_prespectralSpace
-theorem fact986 : ¬(TopologyByExample.BSpace TopologyByExample.UnitIntervalScottSpace) :=
-  propLogic0 _ _ fact985 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (TopologyByExample.UnitIntervalScottSpace)))
-theorem fact987 : TopologyByExample.CSpace TopologyByExample.UnitIntervalScottSpace := inferInstance
-theorem fact988 : LocallyCompactSpace TopologyByExample.UnitIntervalScottSpace :=
-  propLogic2 _ _ fact987 (fun _ ↦ «conditional_rule.c-space-implies-locally-compact» (X := (TopologyByExample.UnitIntervalScottSpace)))
-theorem fact989 : TopologyByExample.DSpace TopologyByExample.UnitIntervalScottSpace := inferInstance
-theorem fact990 : TopologyByExample.SoberSpace TopologyByExample.UnitIntervalScottSpace :=
-  propLogic25 _ _ _ fact987 fact989 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-sober» (X := (TopologyByExample.UnitIntervalScottSpace)))
-theorem fact991 : TopologyByExample.WellFilteredSpace TopologyByExample.UnitIntervalScottSpace :=
-  propLogic2 _ _ fact990 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.UnitIntervalScottSpace)))
-theorem fact992 : BaireSpace TopologyByExample.UnitIntervalScottSpace :=
-  propLogic46 _ _ _ fact988 fact991 (fun _ _ ↦ «conditional_rule.locally-compact-well-filtered-implies-baire» (X := (TopologyByExample.UnitIntervalScottSpace)))
-theorem fact993 : TopologyByExample.CoherentSpace TopologyByExample.UnitIntervalScottSpace := inferInstance
-theorem fact994 : CompactSpace TopologyByExample.UnitIntervalScottSpace := inferInstance
-theorem fact995 : TopologyByExample.CoreCompactSpace TopologyByExample.UnitIntervalScottSpace :=
-  propLogic1 _ _ fact988 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.UnitIntervalScottSpace)))
-theorem fact996 : FirstCountableTopology TopologyByExample.UnitIntervalScottSpace :=
-  propLogic1 _ _ fact982 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.UnitIntervalScottSpace)))
-theorem fact997 : ¬(TopologyByExample.TDSpace TopologyByExample.UnitIntervalScottSpace) := TopologyByExample.UnitIntervalScottSpace.not_tdSpace
-theorem fact998 : ¬(T1Space TopologyByExample.UnitIntervalScottSpace) :=
-  propLogic3 _ _ fact997 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.UnitIntervalScottSpace)))
-theorem fact999 : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.UnitIntervalScottSpace) :=
-  propLogic3 _ _ fact998 (fun _ ↦ «conditional_rule.unique-sequential-limits-implies-t1» (X := (TopologyByExample.UnitIntervalScottSpace)))
-theorem fact1000 : ¬(TopologyByExample.KCSpace TopologyByExample.UnitIntervalScottSpace) :=
-  propLogic0 _ _ fact999 (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (TopologyByExample.UnitIntervalScottSpace)))
-theorem fact1001 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.UnitIntervalScottSpace) := TopologyByExample.UnitIntervalScottSpace.not_noetherianSpace
-theorem fact1002 : TopologyByExample.ScottTopologySpace TopologyByExample.UnitIntervalScottSpace :=
-  propLogic25 _ _ _ fact987 fact989 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := (TopologyByExample.UnitIntervalScottSpace)))
-theorem fact1003 : ¬(T2Space TopologyByExample.UnitIntervalScottSpace) :=
-  propLogic3 _ _ fact998 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.UnitIntervalScottSpace)))
-theorem fact1004 : ¬(ZeroDimensionalSpace TopologyByExample.UnitIntervalScottSpace) :=
-  propLogic26 _ _ _ fact988 fact985 (fun _ _ ↦ «conditional_rule.zero-dimensional-locally-compact-implies-compact-open-basis» (X := (TopologyByExample.UnitIntervalScottSpace)))
+  propLogic1 _ _ fact716 (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact900 : TopologyByExample.CoherentSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
+  propLogic69 _ _ _ fact898 fact899 («conditional_rule.sum-coherent» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact901 : ¬(CompactSpace TopologyByExample.RealScottSpace) := TopologyByExample.RealScottSpace.not_compactSpace
+theorem fact902 : ¬(CompactSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic49 _ _ _ fact901 («conditional_rule.sum-compact» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact903 : ¬(PrespectralSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic49 _ _ _ fact892 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact904 : TopologyByExample.CSpace TopologyByExample.RealScottSpace := inferInstance
+theorem fact905 : LocallyCompactSpace TopologyByExample.RealScottSpace :=
+  propLogic2 _ _ fact904 (fun _ ↦ «conditional_rule.c-space-implies-locally-compact» (X := (TopologyByExample.RealScottSpace)))
+theorem fact906 : TopologyByExample.CoreCompactSpace TopologyByExample.RealScottSpace :=
+  propLogic1 _ _ fact905 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.RealScottSpace)))
+theorem fact907 : TopologyByExample.CoreCompactSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
+  propLogic69 _ _ _ fact906 fact719 («conditional_rule.sum-core-compact» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact908 : ¬(TopologyByExample.DSpace TopologyByExample.RealScottSpace) := TopologyByExample.RealScottSpace.not_dSpace
+theorem fact909 : ¬(TopologyByExample.DSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic49 _ _ _ fact908 («conditional_rule.sum-d-space» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact910 : FirstCountableTopology TopologyByExample.RealScottSpace :=
+  propLogic1 _ _ fact888 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.RealScottSpace)))
+theorem fact911 : FirstCountableTopology ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
+  propLogic69 _ _ _ fact910 fact724 («conditional_rule.sum-first-countable» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact912 : LocallyCompactSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
+  propLogic69 _ _ _ fact905 fact718 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact913 : TopologyByExample.ScottTopologySpace TopologyByExample.RealScottSpace := inferInstance
+theorem fact914 : TopologyByExample.ScottTopologySpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
+  propLogic69 _ _ _ fact913 fact731 («conditional_rule.sum-scott» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact915 : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.RealScottSpace) :=
+  propLogic21 _ _ _ fact887 fact908 (fun _ _ ↦ «conditional_rule.well-filtered-t0-implies-d-space» (X := (TopologyByExample.RealScottSpace)))
+theorem fact916 : ¬(TopologyByExample.SoberSpace TopologyByExample.RealScottSpace) :=
+  propLogic0 _ _ fact915 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.RealScottSpace)))
+theorem fact917 : ¬(TopologyByExample.SoberSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic49 _ _ _ fact916 («conditional_rule.sum-sober» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact918 : ¬(TopologyByExample.TDSpace TopologyByExample.RealScottSpace) := TopologyByExample.RealScottSpace.not_tdSpace
+theorem fact919 : ¬(TopologyByExample.TDSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic49 _ _ _ fact918 («conditional_rule.sum-t-d» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact920 : T0Space ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace)) :=
+  propLogic69 _ _ _ fact887 fact705 («conditional_rule.sum-t0» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+theorem fact921 : ¬(TopologyByExample.WellFilteredSpace ((TopologyByExample.RealScottSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) :=
+  propLogic49 _ _ _ fact915 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem condition922 : Nonempty Circle := by
+  have h1784 : Nonempty Circle := TopologyByExample.Circle.nonempty
+  exact h1784
+theorem fact923 : BaireSpace (Circle × Circle) :=
+  have _h1785 : Nonempty Circle := condition922
+  have _h1786 : Nonempty Circle := condition922
+  propLogic80 _ _ _ _ _ fact13 fact17 fact29 («conditional_rule.product-baire-transfers» (X := (Circle)) (Y := (Circle)))
+theorem fact924 : T2Space (Circle × Circle) :=
+  propLogic81 _ _ fact1 fact1 (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (Circle)) (Y := (Circle)))
+theorem fact925 : TopologyByExample.KCSpace (Circle × Circle) :=
+  propLogic1 _ _ fact924 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (Circle × Circle)))
+theorem fact926 : TopologyByExample.CoherentSpace (Circle × Circle) :=
+  propLogic1 _ _ fact925 (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (Circle × Circle)))
+theorem fact927 : CompactSpace (Circle × Circle) :=
+  propLogic81 _ _ fact7 fact7 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (Circle)) (Y := (Circle)))
+theorem fact928 : ¬(Countable (Circle × Circle)) :=
+  have _h1797 : Nonempty Circle := condition922
+  have _h1798 : Nonempty Circle := condition922
+  propLogic79 _ _ fact20 («conditional_rule.product-countable» (X := (Circle)) (Y := (Circle)))
+theorem fact929 : TopologyByExample.DSpace (Circle × Circle) :=
+  propLogic81 _ _ fact21 fact21 (fun _ _ ↦ «conditional_rule.product-d-space.forward» (X := (Circle)) (Y := (Circle)))
+theorem fact930 : TopologyByExample.SoberSpace (Circle × Circle) :=
+  propLogic81 _ _ fact28 fact28 (fun _ _ ↦ «conditional_rule.product-sober.forward» (X := (Circle)) (Y := (Circle)))
+theorem fact931 : TopologyByExample.TDSpace (Circle × Circle) :=
+  propLogic81 _ _ fact14 fact14 (fun _ _ ↦ «conditional_rule.product-t-d.forward» (X := (Circle)) (Y := (Circle)))
+theorem fact932 : T0Space (Circle × Circle) :=
+  propLogic81 _ _ fact24 fact24 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (Circle)) (Y := (Circle)))
+theorem fact933 : T1Space (Circle × Circle) :=
+  propLogic81 _ _ fact2 fact2 (fun _ _ ↦ «conditional_rule.product-t1.forward» (X := (Circle)) (Y := (Circle)))
+theorem fact934 : TopologyByExample.WellFilteredSpace (Circle × Circle) :=
+  propLogic2 _ _ fact930 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (Circle × Circle)))
+theorem fact935 : T0Space TopologyByExample.UnitIntervalScottSpace := inferInstance
+theorem fact936 : SecondCountableTopology TopologyByExample.UnitIntervalScottSpace := inferInstance
+theorem fact937 : ¬(Countable TopologyByExample.UnitIntervalScottSpace) := TopologyByExample.UnitIntervalScottSpace.not_countable
+theorem fact938 : ¬(AlexandrovDiscrete TopologyByExample.UnitIntervalScottSpace) :=
+  propLogic68 _ _ _ _ fact935 fact936 fact937 (fun _ _ _ ↦ «conditional_rule.t0-alexandrov-second-countable-implies-countable» (X := (TopologyByExample.UnitIntervalScottSpace)))
+theorem fact939 : ¬(PrespectralSpace TopologyByExample.UnitIntervalScottSpace) := TopologyByExample.UnitIntervalScottSpace.not_prespectralSpace
+theorem fact940 : ¬(TopologyByExample.BSpace TopologyByExample.UnitIntervalScottSpace) :=
+  propLogic0 _ _ fact939 (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (TopologyByExample.UnitIntervalScottSpace)))
+theorem fact941 : TopologyByExample.CSpace TopologyByExample.UnitIntervalScottSpace := inferInstance
+theorem fact942 : LocallyCompactSpace TopologyByExample.UnitIntervalScottSpace :=
+  propLogic2 _ _ fact941 (fun _ ↦ «conditional_rule.c-space-implies-locally-compact» (X := (TopologyByExample.UnitIntervalScottSpace)))
+theorem fact943 : TopologyByExample.DSpace TopologyByExample.UnitIntervalScottSpace := inferInstance
+theorem fact944 : TopologyByExample.SoberSpace TopologyByExample.UnitIntervalScottSpace :=
+  propLogic25 _ _ _ fact941 fact943 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-sober» (X := (TopologyByExample.UnitIntervalScottSpace)))
+theorem fact945 : TopologyByExample.WellFilteredSpace TopologyByExample.UnitIntervalScottSpace :=
+  propLogic2 _ _ fact944 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (TopologyByExample.UnitIntervalScottSpace)))
+theorem fact946 : BaireSpace TopologyByExample.UnitIntervalScottSpace :=
+  propLogic46 _ _ _ fact942 fact945 (fun _ _ ↦ «conditional_rule.locally-compact-well-filtered-implies-baire» (X := (TopologyByExample.UnitIntervalScottSpace)))
+theorem fact947 : TopologyByExample.CoherentSpace TopologyByExample.UnitIntervalScottSpace := inferInstance
+theorem fact948 : CompactSpace TopologyByExample.UnitIntervalScottSpace := inferInstance
+theorem fact949 : TopologyByExample.CoreCompactSpace TopologyByExample.UnitIntervalScottSpace :=
+  propLogic1 _ _ fact942 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.UnitIntervalScottSpace)))
+theorem fact950 : FirstCountableTopology TopologyByExample.UnitIntervalScottSpace :=
+  propLogic1 _ _ fact936 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.UnitIntervalScottSpace)))
+theorem fact951 : ¬(TopologyByExample.TDSpace TopologyByExample.UnitIntervalScottSpace) := TopologyByExample.UnitIntervalScottSpace.not_tdSpace
+theorem fact952 : ¬(T1Space TopologyByExample.UnitIntervalScottSpace) :=
+  propLogic3 _ _ fact951 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.UnitIntervalScottSpace)))
+theorem fact953 : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.UnitIntervalScottSpace) :=
+  propLogic3 _ _ fact952 (fun _ ↦ «conditional_rule.unique-sequential-limits-implies-t1» (X := (TopologyByExample.UnitIntervalScottSpace)))
+theorem fact954 : ¬(TopologyByExample.KCSpace TopologyByExample.UnitIntervalScottSpace) :=
+  propLogic0 _ _ fact953 (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (TopologyByExample.UnitIntervalScottSpace)))
+theorem fact955 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.UnitIntervalScottSpace) := TopologyByExample.UnitIntervalScottSpace.not_noetherianSpace
+theorem fact956 : TopologyByExample.ScottTopologySpace TopologyByExample.UnitIntervalScottSpace :=
+  propLogic25 _ _ _ fact941 fact943 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := (TopologyByExample.UnitIntervalScottSpace)))
+theorem fact957 : ¬(T2Space TopologyByExample.UnitIntervalScottSpace) :=
+  propLogic3 _ _ fact952 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.UnitIntervalScottSpace)))
+theorem fact958 : ¬(ZeroDimensionalSpace TopologyByExample.UnitIntervalScottSpace) :=
+  propLogic26 _ _ _ fact942 fact939 (fun _ _ ↦ «conditional_rule.zero-dimensional-locally-compact-implies-compact-open-basis» (X := (TopologyByExample.UnitIntervalScottSpace)))
 end TopologyByExample.Slices.NonHausdorffDomainTheory.Witnesses.Shared03
