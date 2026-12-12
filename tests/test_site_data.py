@@ -234,9 +234,9 @@ def test_front_page_lists(built, content):
             assert "1212 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == DOMAIN_THEORY_STUDY:
-            assert "1181 combinations have examples in ZFC" in block
+            assert "1233 combinations have examples in ZFC" in block
             assert "0 further combinations have conditional examples" in block
-            assert "587 candidates remain unresolved" in block
+            assert "401 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == WEAK_STUDY:
             assert "218 combinations have examples in ZFC" in block

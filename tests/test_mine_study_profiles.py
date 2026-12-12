@@ -30,3 +30,28 @@ def test_single_profile_needs_no_extra_literal():
 def test_invalid_pattern(pattern):
     with pytest.raises(ValueError):
         ProfileIndex(["a"], [pattern])
+
+
+def test_finite_sum_uses_only_known_literals():
+    from study_sum_search import sum_recipes
+
+    recipes = {"10??": "a", "1?0?": "b", "1??0": "c", "0111": "d"}
+    hits = sum_recipes(recipes, ["1000", "0000", "1100", "1111"])
+    assert hits == {"1000": "sum(a, sum(b, c))", "0000": "sum(a, sum(b, sum(c, d)))"}
+    assert sum_recipes({"11": "full"}, ["11"]) == {"11": "full"}
+    assert not sum_recipes({}, ["11"])
+    with pytest.raises(ValueError):
+        sum_recipes({"1": "short"}, ["11"])
+
+
+def test_sum_reachability_matches_all_subfamilies():
+    from itertools import combinations
+    from study_sum_search import sum_recipes
+
+    patterns = ["11100", "01111", "11010", "11101", "01011"]
+    expected = set()
+    for n in range(1, len(patterns) + 1):
+        for group in combinations(patterns, n):
+            expected.add("".join(min(column) for column in zip(*group)))
+    all_goals = [f"{i:05b}" for i in range(32)]
+    assert set(sum_recipes({p: p for p in patterns}, all_goals)) == expected

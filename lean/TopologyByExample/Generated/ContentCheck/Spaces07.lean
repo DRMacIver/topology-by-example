@@ -11,6 +11,7 @@ public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -34,12 +35,17 @@ public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CollapsedBernstein
+public import TopologyByExample.Spaces.ColumnLimitGrid
+public import TopologyByExample.Spaces.ColumnLimitProfile
 public import TopologyByExample.Spaces.CompactCantorBiconnected
 public import TopologyByExample.Spaces.CompactHausdorffBatch12SuslinFedorchuk77
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
+public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.CountableCoreExampleBranches
+public import TopologyByExample.Spaces.CountableCoreProfile
 public import TopologyByExample.Spaces.DeletedDiameter
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
@@ -48,6 +54,7 @@ public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DoubleEndpointUS
 public import TopologyByExample.Spaces.DuncanSpace
+public import TopologyByExample.Spaces.DuplicateBranchSpace
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -508,6 +515,35 @@ example : Nonempty TopologyByExample.CohenModifiedPlank :=
 -- Condition nontrivial of cohen-modified-plank
 example : Nontrivial TopologyByExample.CohenModifiedPlank :=
     inferInstance
+-- column-limit-grid
+noncomputable example : TopologicalSpace TopologyByExample.ColumnLimitGrid := inferInstance
+-- column-limit-grid: compact-open-basis = true
+example : PrespectralSpace TopologyByExample.ColumnLimitGrid :=
+    inferInstance
+-- column-limit-grid: compact = false
+example : ¬(CompactSpace TopologyByExample.ColumnLimitGrid) :=
+    TopologyByExample.ColumnLimitGrid.not_compactSpace
+-- column-limit-grid: countable = true
+example : Countable TopologyByExample.ColumnLimitGrid :=
+    inferInstance
+-- column-limit-grid: first-countable = true
+example : FirstCountableTopology TopologyByExample.ColumnLimitGrid :=
+    inferInstance
+-- column-limit-grid: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.ColumnLimitGrid :=
+    TopologyByExample.ColumnLimitGrid.scatteredSpace
+-- column-limit-grid: t1 = true
+example : T1Space TopologyByExample.ColumnLimitGrid :=
+    inferInstance
+-- column-limit-grid: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.ColumnLimitGrid) :=
+    TopologyByExample.ColumnLimitGrid.not_uniqueSequentialLimitsSpace
+-- Condition nonempty of column-limit-grid
+example : Nonempty TopologyByExample.ColumnLimitGrid :=
+    inferInstance
+-- Condition nontrivial of column-limit-grid
+example : Nontrivial TopologyByExample.ColumnLimitGrid :=
+    inferInstance
 -- compact-ultrafilter-cantor
 noncomputable example : TopologicalSpace TopologyByExample.CompactUltrafilterCantor := inferInstance
 -- compact-ultrafilter-cantor: biconnected = true
@@ -575,6 +611,14 @@ assert_standard_axioms TopologyByExample.DeletedDiameter.isClosed_isDiscrete_mk_
 -- Condition nonempty of deleted-diameter
 example : Nonempty TopologyByExample.DeletedDiameter :=
     inferInstance
+-- duplicate-countable-branch-space
+noncomputable example : TopologicalSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point) := inferInstance
+-- Condition nonempty of duplicate-countable-branch-space
+example : Nonempty (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point) :=
+    TopologyByExample.AlexandroffDuplicate.nonempty
+-- Condition nontrivial of duplicate-countable-branch-space
+example : Nontrivial (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point) :=
+    TopologyByExample.AlexandroffDuplicate.nontrivial
 -- franklin-rajagopalan-initial
 noncomputable example : TopologicalSpace TopologyByExample.FranklinRajagopalanInitial := inferInstance
 -- Case 1 of franklin-rajagopalan-initial/cardinality-c: ch → cardinality-c = true

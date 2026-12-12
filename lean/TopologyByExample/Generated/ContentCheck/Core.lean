@@ -39,6 +39,7 @@ public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
@@ -52,6 +53,7 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
+public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
@@ -1844,9 +1846,17 @@ example (X : Type u) [TopologicalSpace X] :
 
 /-! ## Operators: each construction is a topological space -/
 
+-- alexandroff-duplicate
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.AlexandroffDuplicate X) :=
+    inferInstance
 -- closed-extension
 example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.ClosedExtension X) :=
+    inferInstance
+-- cofinite-point
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.CofinitePoint X) :=
     inferInstance
 -- countable-power
 example (X : Type u) [TopologicalSpace X] :

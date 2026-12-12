@@ -39,6 +39,8 @@ public import TopologyByExample.Spaces.CompleteMetricBiconnectedSeparable
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeRudin
+public import TopologyByExample.Spaces.CountableCoreExampleBranches
+public import TopologyByExample.Spaces.CountableCoreProfile
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DoubleNovak
 public import TopologyByExample.Spaces.DoubleOriginPlane
@@ -519,6 +521,38 @@ example : Nonempty TopologyByExample.CorkscrewDispersionTreeRudin :=
     inferInstance
 -- Condition nontrivial of corkscrew-dispersion-tree-rudin
 example : Nontrivial TopologyByExample.CorkscrewDispersionTreeRudin :=
+    inferInstance
+-- countable-branch-space
+noncomputable example : TopologicalSpace TopologyByExample.CountableCoreExample.Point := inferInstance
+-- countable-branch-space: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.CountableCoreExample.Point) :=
+    TopologyByExample.CountableCoreExample.not_coherentSpace
+-- countable-branch-space: core-compact = true
+example : TopologyByExample.CoreCompactSpace TopologyByExample.CountableCoreExample.Point :=
+    inferInstance
+-- countable-branch-space: countable = true
+example : Countable TopologyByExample.CountableCoreExample.Point :=
+    inferInstance
+-- countable-branch-space: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.CountableCoreExample.Point) :=
+    TopologyByExample.CountableCoreExample.not_firstCountableTopology
+-- countable-branch-space: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.CountableCoreExample.Point :=
+    inferInstance
+-- countable-branch-space: nowhere-locally-compact = true
+example : TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.CountableCoreExample.Point :=
+    inferInstance
+-- countable-branch-space: t1 = true
+example : T1Space TopologyByExample.CountableCoreExample.Point :=
+    inferInstance
+-- countable-branch-space: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.CountableCoreExample.Point) :=
+    TopologyByExample.CountableCoreExample.not_weaklyLocallyCompactSpace
+-- Condition nonempty of countable-branch-space
+example : Nonempty TopologyByExample.CountableCoreExample.Point :=
+    inferInstance
+-- Condition nontrivial of countable-branch-space
+example : Nontrivial TopologyByExample.CountableCoreExample.Point :=
     inferInstance
 -- countable-power-line-two-origins
 noncomputable example : TopologicalSpace (ℕ → TopologyByExample.LineWithOrigins Bool) := inferInstance

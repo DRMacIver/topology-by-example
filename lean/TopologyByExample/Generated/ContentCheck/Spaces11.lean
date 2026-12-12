@@ -28,6 +28,8 @@ public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CWStar
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
+public import TopologyByExample.Spaces.ColumnLimitGrid
+public import TopologyByExample.Spaces.ColumnLimitProfile
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
@@ -1641,6 +1643,20 @@ example : ¬(T1Space TopologyByExample.OmegaOneTwoCopiesAlexSpace) :=
 -- Condition nonempty of omega-one-two-copies-alexandrov
 example : Nonempty TopologyByExample.OmegaOneTwoCopiesAlexSpace :=
     inferInstance
+-- opc-column-limit-grid
+noncomputable example : TopologicalSpace (OnePoint TopologyByExample.ColumnLimitGrid) := inferInstance
+-- opc-column-limit-grid: core-compact = false
+example : ¬(TopologyByExample.CoreCompactSpace (OnePoint TopologyByExample.ColumnLimitGrid)) :=
+    TopologyByExample.ColumnLimitGrid.not_coreCompactSpace_onePoint
+-- opc-column-limit-grid: first-countable = false
+example : ¬(FirstCountableTopology (OnePoint TopologyByExample.ColumnLimitGrid)) :=
+    TopologyByExample.ColumnLimitGrid.not_firstCountableTopology_onePoint
+-- Condition nonempty of opc-column-limit-grid
+example : Nonempty (OnePoint TopologyByExample.ColumnLimitGrid) :=
+    inferInstance
+-- Condition nontrivial of opc-column-limit-grid
+example : Nontrivial (OnePoint TopologyByExample.ColumnLimitGrid) :=
+    TopologyByExample.ColumnLimitGrid.nontrivial_onePoint
 -- oscillatory-punctiform-graph
 noncomputable example : TopologicalSpace TopologyByExample.OscillatoryGraph.Space := inferInstance
 -- oscillatory-punctiform-graph: biconnected = false
