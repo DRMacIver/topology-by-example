@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3657
+resolution: disproved
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AlexManifolds.not_3657
+notes: >-
+  The Hilbert cube lacks property C. In every nondegenerate closed subspace,
+  choose disjoint closed neighborhoods of two points and a partition between
+  them. For every open cover, finitely many continuous real coordinates map
+  the partition onto a compact space with property C with each fiber in a
+  cover member. This rules out every nondegenerate candidate.
