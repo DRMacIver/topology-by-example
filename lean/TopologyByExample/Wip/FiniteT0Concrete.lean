@@ -169,8 +169,10 @@ def decorate (S : Set m.carrier) (d : DecidablePred (· ∈ S)) : Model :=
       cases x with
       | top y => exact isTrue (isMax_top y)
       | of x =>
-        letI := m.maxDec x
-        exact decidable_of_iff (IsMax x ∧ x ∉ S) (m.maximal_old (S := S)).symm
+        by_cases hx : x ∈ S
+        · exact isFalse (fun h ↦ (m.maximal_old.mp h).2 hx)
+        · exact @decidable_of_iff _ _ ((and_iff_left hx).symm.trans m.maximal_old.symm)
+            (m.maxDec x)
     compareLE := fun x y ↦ by
       cases x with
       | of x =>

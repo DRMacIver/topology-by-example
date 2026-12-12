@@ -54,8 +54,9 @@ theorem sum_euler {a b : Code} {u v : ℕ} {ha : a.RealisesWord32 u}
   rw [FastSum.eulerCheck, eu]
   exact h
 
-theorem marked_wedge {a : Code} {u v w : ℕ} (ha : a.RealisesWord32 u)
-    (eu : unitEuler ha) (hb : wordRow32 v ∈ realisedRows)
+/-- Mark a wedge with an acyclic left summand and a certified right summand. -/
+@[expose] def markedCertified {a : Code} {u v w : ℕ} (ha : a.RealisesWord32 u)
+    (eu : unitEuler ha) (hb : Certified v)
     (hc : u.testBit 12 = false ∧ u.testBit 19 = true ∧ u.testBit 22 = false ∧
       u.testBit 24 = false ∧ u.testBit 27 = true ∧
       v.testBit 13 = true ∧ v.testBit 20 = true ∧
@@ -64,31 +65,36 @@ theorem marked_wedge {a : Code} {u v w : ℕ} (ha : a.RealisesWord32 u)
           u.testBit 26 = false)))
     (hw : ∀ i : Fin 32, markedProfile (acyclicValues u v) (v.testBit 31)
       true true true (v.testBit 19) true i = wordRow32 w i) :
-    wordRow32 w ∈ realisedRows := by
+    Certified w := by
   change a.euler = 1 at eu
-  rw [← funext hw]
   obtain ⟨hd, fa, ns, na, ac, cb, hf, cases⟩ := hc
-  obtain ⟨Y, _, _, _, hy⟩ := hb
-  let : PartialOrder Y := specializationOrder Y
-  let : Topology.IsUpperSet Y := FiniteT0.isUpperSet_specializationOrder Y
+  let Y := hb.model.carrier
+  have hy := hb.correct
   have := (ha.data.agrees.acyclic.mpr ac).pathConnected
   have : PreconnectedSpace Y := (hy 13).mpr cb
   have : PathPreconnectedSpace Y :=
     FiniteT0.pathPreconnectedSpace_iff_preconnectedSpace.mpr inferInstance
   have hfpp : HomeomorphismFixedPointProperty Y := (hy 20).mpr hf
-  obtain ⟨y₀, _⟩ := hfpp.out (Homeomorph.refl Y)
-  have : Nonempty Y := ⟨y₀⟩
+  have : Nonempty Y := by
+    obtain ⟨y, _⟩ := hfpp.out (Homeomorph.refl Y)
+    exact ⟨y⟩
   have : PathConnectedSpace Y := PathPreconnectedSpace.pathConnectedSpace
-  obtain ⟨x, -, mx⟩ := Finite.exists_le_maximal (p := fun _ : a.Space ↦ True)
-    (a := Classical.arbitrary a.Space) trivial
-  obtain ⟨y, -, my⟩ := Finite.exists_le_maximal (p := fun _ : Y ↦ True) (a := y₀) trivial
-  have hx : IsMax x := fun _ h ↦ mx.2 trivial h
-  have hym : IsMax y := fun _ h ↦ my.2 trivial h
+  let l := Model.ofCode a
+  have : Nonempty l.carrier := inferInstanceAs (Nonempty a.Space)
+  refine ⟨build l hb.model, ?_⟩
+  unfold Model.Realises
+  rw [← funext hw]
+  let x : a.Space := (firstMax l).val
+  let y : Y := (firstMax hb.model).val
+  have hx : IsMax x := (firstMax l).property
+  have hym : IsMax y := (firstMax hb.model).property
   obtain ⟨ht, wide, U, V, p, h, ⟨f⟩, ⟨g⟩⟩ :=
     axes_data hx hym (fun d ↦ Bool.false_ne_true (hd.symm.trans ((ha 12).mp d)))
   have := t0Space_of_isUpperSet (α := axes x y)
-  refine marked_mem wide ?_ ?_ rfl ?_
-  · rw [fixed_iff h f g,
+  have : PathConnectedSpace (joined l hb.model x y).carrier := ht
+  refine marked_agrees (joined l hb.model x y) wide ?_ ?_ rfl ?_
+  · change FixedPointProperty (axes x y) ↔ _
+    rw [fixed_iff h f g,
       and_iff_right (show FixedPointProperty a.Space from (ha 19).mpr fa)]
     exact hy 19
   · have right : (readValues v).Agrees Y :=
@@ -102,10 +108,27 @@ theorem marked_wedge {a : Code} {u v w : ℕ} (ha : a.RealisesWord32 u)
     · have eq := h.agrees_torsion (left.of_homeomorph f) (right.of_homeomorph g) ac asp na tf inf
       simp only [acyclicValues, sc, Bool.and_false]
       exact eq
-  · rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, euler h f g,
+  · change EulerCharacteristicZeroSpace (axes x y) ↔ _
+    rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, euler h f g,
       Code.eulerNumber_space, eu, add_comm, add_sub_cancel_right,
       ← eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero]
     exact hy 31
+
+theorem marked_wedge {a : Code} {u v w : ℕ} (ha : a.RealisesWord32 u)
+    (eu : unitEuler ha) (hb : wordRow32 v ∈ realisedRows)
+    (hc : u.testBit 12 = false ∧ u.testBit 19 = true ∧ u.testBit 22 = false ∧
+      u.testBit 24 = false ∧ u.testBit 27 = true ∧
+      v.testBit 13 = true ∧ v.testBit 20 = true ∧
+      ((v.testBit 22 = true ∧ v.testBit 23 = false) ∨
+        (v.testBit 22 = false ∧ v.testBit 25 = false ∧ u.testBit 23 = false ∧
+          u.testBit 26 = false)))
+    (hw : ∀ i : Fin 32, markedProfile (acyclicValues u v) (v.testBit 31)
+      true true true (v.testBit 19) true i = wordRow32 w i) :
+    wordRow32 w ∈ realisedRows := by
+  obtain ⟨Y, _, _, _, hy⟩ := hb
+  let : PartialOrder Y := specializationOrder Y
+  let : Topology.IsUpperSet Y := FiniteT0.isUpperSet_specializationOrder Y
+  exact (markedCertified ha eu ⟨SphereProduct.listed Y, hy⟩ hc hw).mem
 
 assert_standard_axioms marked_wedge
 

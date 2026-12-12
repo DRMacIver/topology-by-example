@@ -22,10 +22,21 @@ def recipes(p: compact.Plan) -> dict[int, str]:
             term = compact.proof(p, w)
             assert term.startswith("(pair_word ")
             entries[w] = term[1:-1].replace("pair_word ", "Certified.pair ", 1)
+    for w, (module, term, _) in sorted(compact.STRUCTURAL.items()):
+        if module in {"FastFixedAbelian", "FastFixedCircle"}:
+            entries[w] = term + "Model"
     rigid = p.rigid | compact.MARKED_EXTENSIONS
     assert all(w & 1024 for w in rigid)
     while True:
         before = len(entries)
+        for w, (x, y) in sorted(compact.FIXED_WEDGES.items()):
+            if x in roots and y in roots:
+                entries[w] = (f"FixedWedge.certified {compact.row(p.direct[x])} "
+                              f"{compact.row(p.direct[y])}\n    {compact.CHECK} {compact.CHECK}")
+        for w, (x, y) in sorted(compact.MARKED_WEDGES.items()):
+            if w in p.direct and x in roots and y in entries:
+                entries[w] = (f"FixedWedge.markedCertified {compact.row(p.direct[x])} euler{x}\n"
+                              f"    row{y} {compact.CHECK} {compact.CHECK}")
         for name, edges in [("double", p.copies), ("twins", p.twins),
                             ("cap", p.caps), ("rigid", rigid)]:
             for w, x in sorted(edges.items()):
@@ -85,16 +96,16 @@ set_option Elab.async true
     for i in range(0, len(words), 40):
         name = f"block{i // 40}"
         parts.append(name)
-        items = ",\n   ".join(f"⟨{w}, row{w}⟩" for w in words[i:i + 40])
+        items = ",\n   ".join(f"⟨{w}, fun _ ↦ row{w}⟩" for w in words[i:i + 40])
         lines.extend([f"/-- Block {i // 40} of the enumeration. -/",
-                      f"def {name} : List (Σ w, Certified w) :=", f"  [{items}]", ""])
+                      f"def {name} : List (Σ w, Unit → Certified w) :=", f"  [{items}]", ""])
     lines.extend(["/-- The concrete models, paired with the profiles they realise. -/",
-                  "def models : List (Σ w, Certified w) :=", "  " + " ++\n    ".join(parts), "",
+                  "def models : List (Σ w, Unit → Certified w) :=", "  " + " ++\n    ".join(parts), "",
                   f"theorem count : models.length = {len(words)} := by decide +kernel", "",
                   "theorem distinct : (models.map Sigma.fst).Nodup :=",
                   "  (Compact.orderedFrom_sound (lo := 0) (by decide +kernel)).1", "",
-                  "theorem sound (e : Σ w, Certified w) : wordRow32 e.1 ∈ realisedRows :=",
-                  "  e.2.mem", "",
+                  "theorem sound (e : Σ w, Unit → Certified w) : wordRow32 e.1 ∈ realisedRows :=",
+                  "  (e.2 ()).mem", "",
                   "assert_standard_axioms count", "assert_standard_axioms distinct",
                   "assert_standard_axioms models", "",
                   "end TopologyByExample.FinitePoset.Catalogue", ""])

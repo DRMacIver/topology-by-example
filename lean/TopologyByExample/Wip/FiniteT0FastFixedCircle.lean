@@ -99,14 +99,22 @@ theorem number : eulerNumber C = 0 := by
   rw [Code.eulerNumber_space]
   decide +kernel
 
-theorem witness : wordRow32 2778211520 ∈ realisedRows := by
+/-- The marked finite order for profile 2778211520. -/
+@[expose] def witnessModel : Certified 2778211520 := by
+  refine ⟨FixedWedge.breakSymmetry (.ofCode fppCircleElevenCode), ?_⟩
+  unfold Model.Realises
   have := fppCircleEleven_pathConnectedSpace
   have eq : FixedWedge.profile data true true true true = wordRow32 2778211520 := by
     funext i
     fin_cases i <;> rfl
   rw [← eq]
-  exact FixedWedge.fixed_mem wide fppCircleEleven_fixedPointProperty agrees rfl
+  have : PathConnectedSpace (Model.ofCode fppCircleElevenCode).carrier :=
+    fppCircleEleven_pathConnectedSpace
+  exact FixedWedge.marked_agrees (.ofCode fppCircleElevenCode) wide
+    (iff_of_true fppCircleEleven_fixedPointProperty rfl) agrees rfl
     (iff_of_true ((eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero C).mpr number) rfl)
+
+theorem witness : wordRow32 2778211520 ∈ realisedRows := witnessModel.mem
 
 assert_standard_axioms witness
 

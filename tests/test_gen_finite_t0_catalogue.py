@@ -28,6 +28,19 @@ def test_concrete_catalogue():
             args = f"{str(w in plan.circles).lower()} {str(bool(w & 128)).lower()}"
             assert term == f"SphereProduct.certified {args} row{x} {gen.CHECK}"
             kinds["product"] += 1
+        elif w in gen.FIXED_WEDGES or w in gen.MARKED_WEDGES:
+            x, y = (gen.FIXED_WEDGES | gen.MARKED_WEDGES)[w]
+            assert x in seen and y in seen
+            if w in gen.FIXED_WEDGES:
+                assert term.startswith(f"FixedWedge.certified {gen.row(plan.direct[x])} ")
+                assert gen.row(plan.direct[y]) in term
+            else:
+                assert term.startswith(f"FixedWedge.markedCertified {gen.row(plan.direct[x])} ")
+                assert f"euler{x}\n    row{y} " in term
+            kinds["wedge"] += 1
+        elif w in gen.STRUCTURAL:
+            assert term == gen.STRUCTURAL[w][1] + "Model"
+            kinds["structural"] += 1
         elif w in plan.direct:
             assert term == ".ofCode " + gen.row(plan.direct[w])
             kinds["code"] += 1
@@ -47,6 +60,7 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=144, pair=140, double=203, twins=324, cap=770, rigid=23, product=54)
+    assert kinds == dict(code=144, pair=157, double=245, twins=416, cap=974, rigid=25,
+                         product=72, wedge=30, structural=3)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)

@@ -27,13 +27,15 @@ namespace TopologyByExample.FinitePoset.FixedAbelian
 
 open FiniteT0 UpperBound CWComplexes Pi1Cert Pi1Cert.Examples
 
-private def data : HomotopyValues :=
+/-- Homotopy coordinates shared by both marked abelian examples. -/
+@[expose] def data : HomotopyValues :=
   ⟨false, false, true, false, false, false, false, false, false⟩
 
-private theorem pack {c : Code} (h : PathConnectedSpace c.Space)
+theorem pack {c : Code} (h : PathConnectedSpace c.Space)
     (p : (⟨false, true, false, false⟩ : Pi1Values).Agrees c.Space)
     (f : OrderFixedPointProperty c.Space) {eu : Bool} (e : decide (c.euler = 0) = eu) :
-    FixedWedge.profile data eu true true true ∈ realisedRows := by
+    ∀ i, (coordinate i).holds (FixedWedge.breakSymmetry (.ofCode c)).carrier ↔
+      FixedWedge.profile data eu true true true i = true := by
   have := p.abelianFundamentalGroup.mpr rfl
   have nt : ¬ TorsionFreeFundamentalGroupSpace c.Space :=
     fun t ↦ Bool.false_ne_true (p.torsionFreeFundamentalGroup.mp t)
@@ -42,8 +44,11 @@ private theorem pack {c : Code} (h : PathConnectedSpace c.Space)
       finiteFundamentalGroup_of_rationallyAcyclic_of_abelian)
   have nd : ¬ DimAtMostOneSpace c.Space := fun _ ↦
     nt (dimAtMostOneSpace_torsionFreeFundamentalGroup doubleOverlapCoverFreeFundamentalGroup)
-  refine FixedWedge.fixed_mem nd (fixedPointProperty_iff.mpr f) ?_ rfl ?_
-  · exact ⟨p.simplyConnected, iff_of_false (fun _ ↦
+  have : PathConnectedSpace (Model.ofCode c).carrier := h
+  refine FixedWedge.marked_agrees (.ofCode c) nd
+    (iff_of_true (show FixedPointProperty c.Space from fixedPointProperty_iff.mpr f) rfl) ?_ rfl ?_
+  · change data.Agrees c.Space
+    exact ⟨p.simplyConnected, iff_of_false (fun _ ↦
       nt torsionFreeFundamentalGroupSpace_of_aspherical) Bool.false_ne_true,
       p.abelianFundamentalGroup, p.finiteFundamentalGroup, p.torsionFreeFundamentalGroup,
       iff_of_false (fun _ ↦ nq acyclic_rationallyAcyclic) Bool.false_ne_true,
@@ -51,10 +56,14 @@ private theorem pack {c : Code} (h : PathConnectedSpace c.Space)
         nt torsionFreeFundamentalGroup_of_abelian_of_torsionFreeHomology) Bool.false_ne_true,
       iff_of_false (fun _ ↦ nt torsionFreeFundamentalGroup_of_abelian_of_trivialFirstHomology)
         Bool.false_ne_true⟩
-  · rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, Code.eulerNumber_space, ← e,
+  · change EulerCharacteristicZeroSpace c.Space ↔ _
+    rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, Code.eulerNumber_space, ← e,
       decide_eq_true_iff]
 
-theorem nonzero : wordRow32 18359488 ∈ realisedRows := by
+/-- The marked finite order for profile 18359488. -/
+@[expose] def nonzeroModel : Certified 18359488 := by
+  refine ⟨FixedWedge.breakSymmetry (.ofCode fixedAbelian0Code), ?_⟩
+  unfold Model.Realises
   have eq : FixedWedge.profile data false true true true = wordRow32 18359488 := by
     funext i
     fin_cases i <;> rfl
@@ -62,13 +71,20 @@ theorem nonzero : wordRow32 18359488 ∈ realisedRows := by
   exact pack fixedAbelian0_pathConnectedSpace fixedAbelian0_pi1Values fixedAbelian0Code_fpp
     (by decide +kernel)
 
-theorem zero : wordRow32 2165843136 ∈ realisedRows := by
+theorem nonzero : wordRow32 18359488 ∈ realisedRows := nonzeroModel.mem
+
+/-- The marked finite order for profile 2165843136. -/
+@[expose] def zeroModel : Certified 2165843136 := by
+  refine ⟨FixedWedge.breakSymmetry (.ofCode fixedAbelian1Code), ?_⟩
+  unfold Model.Realises
   have eq : FixedWedge.profile data true true true true = wordRow32 2165843136 := by
     funext i
     fin_cases i <;> rfl
   rw [← eq]
   exact pack fixedAbelian1_pathConnectedSpace fixedAbelian1_pi1Values fixedAbelian1Code_fpp
     (by decide +kernel)
+
+theorem zero : wordRow32 2165843136 ∈ realisedRows := zeroModel.mem
 
 assert_standard_axioms nonzero
 assert_standard_axioms zero

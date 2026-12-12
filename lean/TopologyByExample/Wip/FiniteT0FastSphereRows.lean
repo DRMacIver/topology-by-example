@@ -108,7 +108,7 @@ private theorem constraints (F : Frame A) (hn : ¬ NormalSpace Y) :
     v.trivialFirstHomology, eu]
 
 /-- Give an abstract finite order a numbering for existence-only corollaries. -/
-private noncomputable def listed (P : Type) [PartialOrder P] [TopologicalSpace P]
+@[expose] noncomputable def listed (P : Type) [PartialOrder P] [TopologicalSpace P]
     [Topology.IsUpperSet P] [Finite P] : Model := by
   classical
   let := Fintype.ofFinite P

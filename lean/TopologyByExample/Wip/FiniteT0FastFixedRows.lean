@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0FastFixedWedge
+public import TopologyByExample.Wip.FiniteT0FastSphereRows
 public import TopologyByExample.Slices.FiniteT0.UpperBoundHomotopy
 import TopologyByExample.Crosswalk.AssertDecl
 
@@ -34,12 +35,49 @@ open FiniteT0 UpperBound PerfectWedge CWComplexes
     v.torsionFreeFundamentalGroup, v.acyclic, v.rationallyAcyclic, v.torsionFreeHomology,
     v.trivialFirstHomology, eu]
 
-theorem marked_mem {P : Type} [PartialOrder P] [TopologicalSpace P] [Topology.IsUpperSet P]
-    [Finite P] [PathConnectedSpace P] (hd : ¬ DimAtMostOneSpace P)
-    {fp : Bool} (hf : FixedPointProperty P ↔ fp = true) {v : HomotopyValues} (hh : v.Agrees P)
+/-- The first maximal point in the given enumeration. -/
+@[expose] def firstMax (p : Model) [Nonempty p.carrier] : {x : p.carrier // IsMax x} :=
+  letI := p.maxDec
+  let xs := p.points.filter fun x ↦ decide (IsMax x)
+  let ys := xs.attachWith IsMax (fun _ h ↦ of_decide_eq_true (List.mem_filter.mp h).2)
+  ys.head (by
+    obtain ⟨x⟩ := ‹Nonempty p.carrier›
+    obtain ⟨y, _, hy⟩ := Finite.exists_le_maximal (p := fun _ ↦ True) (a := x) trivial
+    have hm : IsMax y := fun _ h ↦ hy.2 trivial h
+    exact List.ne_nil_of_mem (show (⟨y, hm⟩ : {x // IsMax x}) ∈ ys from
+      (List.mem_attachWith _ _).mpr (List.mem_filter.mpr ⟨p.complete _, decide_eq_true hm⟩)))
+
+/-- Keep just the two axes through the specified points of a product. -/
+@[expose] def joined (a b : Model) (x : a.carrier) (y : b.carrier) : Model :=
+  letI : DecidableEq a.carrier := fun u v ↦
+    decidable_of_iff (u ≤ v ∧ v ≤ u) le_antisymm_iff.symm
+  letI : DecidableEq b.carrier := fun u v ↦
+    decidable_of_iff (u ≤ v ∧ v ≤ u) le_antisymm_iff.symm
+  let p := SphereProduct.product a b
+  letI : DecidablePred (· ∈ axes x y) := fun z ↦
+    inferInstanceAs (Decidable (z.2 = y ∨ z.1 = x))
+  let xs := p.points.filter fun z ↦ decide (z ∈ axes x y)
+  { carrier := axes x y
+    width := p.width
+    label := (Function.Embedding.subtype _).trans p.label
+    points := xs.attachWith (· ∈ axes x y) (fun _ h ↦ of_decide_eq_true (List.mem_filter.mp h).2)
+    nodup := List.nodup_attachWith.mpr (p.nodup.filter _)
+    complete := fun z ↦ (List.mem_attachWith _ _).mpr
+      (List.mem_filter.mpr ⟨p.complete _, decide_eq_true z.property⟩)
+    compareLE := fun z w ↦ p.compareLE z.val w.val }
+
+/-- Mark all points with distinct labels and make the result semiregular. -/
+@[expose] def breakSymmetry (p : Model) : Model := Rigidify.semi p (Equiv.refl _)
+
+theorem marked_agrees (p : Model) [PathConnectedSpace p.carrier]
+    (hd : ¬ DimAtMostOneSpace p.carrier)
+    {fp : Bool} (hf : FixedPointProperty p.carrier ↔ fp = true)
+    {v : HomotopyValues} (hh : v.Agrees p.carrier)
     (ns : v.simplyConnected = false) {eu : Bool}
-    (he : EulerCharacteristicZeroSpace P ↔ eu = true) :
-    markedProfile v eu true true true fp true ∈ realisedRows := by
+    (he : EulerCharacteristicZeroSpace p.carrier ↔ eu = true) :
+    ∀ i, (coordinate i).holds (breakSymmetry p).carrier ↔
+      markedProfile v eu true true true fp true i = true := by
+  let P := p.carrier
   classical
   have := t0Space_of_isUpperSet (α := P)
   have nh : ¬ AdmitsHSpaceStructure P := by
@@ -71,14 +109,24 @@ theorem marked_mem {P : Type} [PartialOrder P] [TopologicalSpace P] [Topology.Is
       hh.simplyConnected, hh.aspherical, hh.abelianFundamentalGroup, hh.finiteFundamentalGroup,
       hh.torsionFreeFundamentalGroup, hh.acyclic, hh.rationallyAcyclic, hh.torsionFreeHomology,
       hh.trivialFirstHomology, he]
-  have hr : markedProfile v eu rig ab semi fp homeo ∈ realisedRows :=
-    ⟨P, inferInstance, inferInstance, inferInstance, hp⟩
   have eq : FastCap.decoratedRow (markedProfile v eu rig ab semi fp homeo) true true true true =
       markedProfile v eu true true true fp true := by
     funext i
     fin_cases i <;> rfl
   rw [← eq]
-  exact Rigidify.rigid_semi_mem (r := markedProfile v eu rig ab semi fp homeo) hr rfl rfl rfl
+  exact Rigidify.semi_agrees p hp rfl rfl rfl (Equiv.refl _)
+    (fun _ _ ↦ Iff.rfl) (fun _ ↦ rfl) (fun _ ↦ iff_of_true rfl rfl)
+
+theorem marked_mem {P : Type} [PartialOrder P] [TopologicalSpace P] [Topology.IsUpperSet P]
+    [Finite P] [PathConnectedSpace P] (hd : ¬ DimAtMostOneSpace P)
+    {fp : Bool} (hf : FixedPointProperty P ↔ fp = true) {v : HomotopyValues} (hh : v.Agrees P)
+    (ns : v.simplyConnected = false) {eu : Bool}
+    (he : EulerCharacteristicZeroSpace P ↔ eu = true) :
+    markedProfile v eu true true true fp true ∈ realisedRows := by
+  let p := SphereProduct.listed P
+  have : PathConnectedSpace p.carrier := inferInstanceAs (PathConnectedSpace P)
+  exact ⟨(breakSymmetry p).carrier, inferInstance, inferInstance, inferInstance,
+    marked_agrees p hd hf hh ns he⟩
 
 /-- Specialisation to spaces with the fixed-point property. -/
 @[expose] def profile (v : HomotopyValues) (eu rig ab semi : Bool) : Slices.Row 32 :=
@@ -92,7 +140,7 @@ theorem fixed_mem {P : Type} [PartialOrder P] [TopologicalSpace P] [Topology.IsU
     profile v eu true true true ∈ realisedRows := by
   exact marked_mem hd (iff_of_true hf rfl) hh ns he
 
-private theorem connected {c : Code} {w : ℕ} (h : c.RealisesWord32 w)
+theorem connected {c : Code} {w : ℕ} (h : c.RealisesWord32 w)
     (hc : w.testBit 13 = true) (hf : w.testBit 19 = true) : PathConnectedSpace c.Space := by
   have : PreconnectedSpace c.Space := (h 13).mpr hc
   have : PathPreconnectedSpace c.Space :=
@@ -100,6 +148,44 @@ private theorem connected {c : Code} {w : ℕ} (h : c.RealisesWord32 w)
   obtain ⟨x, _⟩ := fixedPointProperty_iff.mp ((h 19).mpr hf) id monotone_id
   have : Nonempty c.Space := ⟨x⟩
   exact PathPreconnectedSpace.pathConnectedSpace
+
+/-- Join two spaces at the first maximum of each, then mark the result. -/
+@[expose] def build (a b : Model) [Nonempty a.carrier] [Nonempty b.carrier] : Model :=
+  breakSymmetry (joined a b (firstMax a).val (firstMax b).val)
+
+/-- Explicit fixed-point wedge of two codes. -/
+@[expose] def certified {a b : Code} {u v w : ℕ} (ha : a.RealisesWord32 u) (hb : b.RealisesWord32 v)
+    (hc : u.testBit 13 = true ∧ v.testBit 13 = true ∧ u.testBit 19 = true ∧
+      v.testBit 19 = true ∧ u.testBit 12 = false ∧ u.testBit 24 = false ∧
+      u.testBit 25 = false ∧ v.testBit 23 = false ∧ v.testBit 29 = false ∧
+      (v.testBit 22 = true ∨ v.testBit 26 = false))
+    (hw : ∀ i : Fin 32, profile (combine ha.data.values hb.data.values)
+      (decide (a.euler + b.euler - 1 = 0)) true true true i = wordRow32 w i) :
+    Certified w := by
+  obtain ⟨ca, cb, fa, fb, hd, na, nf, ns, nt, grp⟩ := hc
+  have := connected ha ca fa
+  have := connected hb cb fb
+  let l := Model.ofCode a
+  let r := Model.ofCode b
+  have : Nonempty l.carrier := inferInstanceAs (Nonempty a.Space)
+  have : Nonempty r.carrier := inferInstanceAs (Nonempty b.Space)
+  refine ⟨build l r, ?_⟩
+  unfold Model.Realises
+  rw [← funext hw]
+  let x : a.Space := (firstMax l).val
+  let y : b.Space := (firstMax r).val
+  have hx : IsMax x := (firstMax l).property
+  have hy : IsMax y := (firstMax r).property
+  obtain ⟨ht, wide, U, V, p, h, ⟨f⟩, ⟨g⟩⟩ :=
+    axes_data hx hy (fun d ↦ Bool.false_ne_true (hd.symm.trans ((ha 12).mp d)))
+  have := t0Space_of_isUpperSet (α := axes x y)
+  have : PathConnectedSpace (joined l r x y).carrier := ht
+  exact marked_agrees (joined l r x y) wide
+    (iff_of_true (fixed h f g ((ha 19).mpr fa) ((hb 19).mpr fb)) rfl)
+    (agrees h f g ha.data.agrees hb.data.agrees na nf ns nt grp) rfl (by
+      change EulerCharacteristicZeroSpace (axes x y) ↔ _
+      rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, euler h f g,
+        Code.eulerNumber_space, Code.eulerNumber_space, decide_eq_true_iff])
 
 theorem wedge_word {a b : Code} {u v w : ℕ} (ha : a.RealisesWord32 u) (hb : b.RealisesWord32 v)
     (hc : u.testBit 13 = true ∧ v.testBit 13 = true ∧ u.testBit 19 = true ∧
@@ -109,23 +195,7 @@ theorem wedge_word {a b : Code} {u v w : ℕ} (ha : a.RealisesWord32 u) (hb : b.
     (hw : ∀ i : Fin 32, profile (combine ha.data.values hb.data.values)
       (decide (a.euler + b.euler - 1 = 0)) true true true i = wordRow32 w i) :
     wordRow32 w ∈ realisedRows := by
-  rw [← funext hw]
-  obtain ⟨ca, cb, fa, fb, hd, na, nf, ns, nt, grp⟩ := hc
-  have := connected ha ca fa
-  have := connected hb cb fb
-  obtain ⟨x, -, mx⟩ := Finite.exists_le_maximal (p := fun _ : a.Space ↦ True)
-    (a := Classical.arbitrary a.Space) trivial
-  obtain ⟨y, -, my⟩ := Finite.exists_le_maximal (p := fun _ : b.Space ↦ True)
-    (a := Classical.arbitrary b.Space) trivial
-  have hx : IsMax x := fun _ h ↦ mx.2 trivial h
-  have hy : IsMax y := fun _ h ↦ my.2 trivial h
-  obtain ⟨ht, wide, U, V, p, h, ⟨f⟩, ⟨g⟩⟩ :=
-    axes_data hx hy (fun d ↦ Bool.false_ne_true (hd.symm.trans ((ha 12).mp d)))
-  have := t0Space_of_isUpperSet (α := axes x y)
-  exact fixed_mem wide (fixed h f g ((ha 19).mpr fa) ((hb 19).mpr fb))
-    (agrees h f g ha.data.agrees hb.data.agrees na nf ns nt grp) rfl (by
-      rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, euler h f g,
-        Code.eulerNumber_space, Code.eulerNumber_space, decide_eq_true_iff])
+  exact (certified ha hb hc hw).mem
 
 assert_standard_axioms wedge_word
 
