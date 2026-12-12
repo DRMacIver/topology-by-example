@@ -50,6 +50,12 @@ After building the catalogue, run this from the repository root.
 uv run tools/gen_finite_t0_catalogue.py --check-sizes
 ```
 
+The latest enumeration checked 2,224 witnesses against the 1,000-point
+limit. Of these, 1,931 have fewer than 200 points. The 36 profiles
+outside the calculation consist of 22 sphere products, eight aspherical
+examples with torsion in homology and six punctured constructions.
+The coverage theorem includes all 2,260 profiles.
+
 The planner reads the seed orders and tracks both the number of points and
 the number of maxima. For a rigid connected input with $n$ points and $m$
 maxima, the semiregular completion adds a lower leaf at every point, then an
@@ -490,3 +496,14 @@ Identify point 75 in the 211-point double cylinder extension with point
 argument proves rigidity. The cylinder admits a fixed-point-free map
 and is a retract of the wedge, so the wedge fails the fixed-point
 property. This gives six witnesses of sizes 323 through 327.
+
+### Three cores with finite nonabelian fundamental groups
+
+Ten orders on 64–114 points share three beat cores. The two 64-point
+cores use the order-six group presentation already certified for the
+support calculations. For the 88-point core, the coset table gives
+an upper bound of eight on the order of the fundamental group, and
+the permutation action attains it. In each case a nontrivial torsion
+element rules out asphericity. The automorphism checks are performed
+on the full orders. Reproduce the selected certificates with
+`uv run tools/gen_finite_t0_small_groups.py --check`.

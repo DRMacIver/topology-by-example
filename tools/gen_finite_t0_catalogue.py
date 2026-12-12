@@ -16,11 +16,13 @@ import gen_finite_t0_seifert_rows as seifert
 import gen_finite_t0_joined_row as joined
 import gen_finite_t0_split_sphere as split
 import gen_finite_t0_small_klein as small_klein
+import gen_finite_t0_small_groups as small_groups
 import gen_finite_t0_klein_circles as klein_circles
 
 LIMIT = 1000
 SMALL_ORDERS = {
     "SmallKlein": small_klein.rows,
+    "SmallGroups": small_groups.rows,
     "KleinCircles": klein_circles.rows,
     "SeifertRows": seifert.rows,
     "JoinedRow": joined.rows,

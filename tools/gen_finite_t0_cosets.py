@@ -1733,7 +1733,7 @@ def header(imports: list[str], title: str, description: str) -> str:
                                                               "gen_finite_t0_cosets.py")
 
 
-def groups() -> str:
+def groups(selected: set[str] | None = None) -> str:
     em = gc.Emitter()
     em.add(header(["FullPi1CertBridge"], "Orders from coset enumeration",
                   """Each table transition has a derivation from the defining relators.
@@ -1745,6 +1745,8 @@ set_option maxRecDepth 300000
 """)
     for tg in targets():
         n, p = tg.lean, tg.pres
+        if selected is not None and n not in selected:
+            continue
         d, tab = gc.enumerate_cosets_with_proofs(p)
         rep = gc.relabel_bfs(gc.regular_rep(tab, p.gens))
         assert gc.check_perm_rep(p, rep)

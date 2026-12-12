@@ -192,3 +192,13 @@ def test_klein_circles():
     for order in circles.rows().values():
         _, remaining = circles.projected.dismantle(order)
         assert remaining == (1 << len(circles.CORE)) - 1
+
+
+def test_small_groups():
+    import gen_finite_t0_small_groups as groups
+
+    assert groups.OUTPUT.read_text() == groups.generate()
+    orders = groups.rows()
+    assert len(orders) == 10
+    cores, _ = groups.cosets.reuse.torsion.partition(orders)
+    assert sorted(map(len, cores)) == [64, 64, 88]
