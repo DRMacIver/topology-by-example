@@ -45,6 +45,11 @@ The [component intersection argument](two-core-intersection.md) gives
 a common closed set in a single real-function class if no subcandidate
 admits a further disjoint closed core. It localizes the countable
 deletions so they can accumulate only on that set.
+The [transversal tests](two-core-transversals.md) remove the finite
+maximum assumption. They distinguish uncountably many disjoint
+closed cores, uncountably many disjoint countable dispersion sets
+without such a closed family, and countable sets protecting
+subcandidates against all countable deletions outside them.
 The [affine cut obstruction](two-core-affine.md) rules out bounded
 finite endpoint words and some unbounded ones in a proposed
 infinite-subspace construction for the two-piece case.
