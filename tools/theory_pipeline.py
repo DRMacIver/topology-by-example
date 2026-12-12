@@ -28,10 +28,10 @@ from topology_by_example.content import evaluate, load_content, space_row
 from topology_by_example.construction_queries import parse_recipe
 from topology_by_example.discovery import Store, changes, inventory, join, signed, solve
 from topology_by_example.frontier import Theory
-from topology_by_example.harvesting import LEAN, Checker, candidates, certificate, harvest_cells
+from topology_by_example.harvesting import LEAN, Checker, candidates, certificate, harvest_answers, harvest_cells
 from topology_by_example.lean_index import LeanIndex
 from topology_by_example.reconstruction import (
-    canonical_rules, catalogue_rows, existence_profile, failed_literal, propagate,
+    canonical_rules, catalogue_targets, _solution, failed_literal, propagate,
 )
 
 
@@ -155,12 +155,12 @@ def refutations(content, checker, extra, requests):
     return accepted, records
 
 
-def update(content, enriched, cells, checker, extra, args):
+def update(content, enriched, cells, checker, extra, args, catalogue):
     out = args.output
-    goals, original_sources, skipped = inventory(content)
+    goals, original_sources, skipped = inventory(content, catalogue)
     view, _ = discovery_view(enriched, extra)
-    _, sources, _ = inventory(view)
-    rows, records = catalogue_rows(content)
+    _, sources, _ = inventory(view, catalogue)
+    rows, records = catalogue
     print(f'{len(goals)} active goals, {len(sources)} unconditional sources', flush=True)
     with closing(Store(out / 'state.sqlite')) as store:
         previous = store.get('results') or {}
@@ -183,7 +183,7 @@ def update(content, enriched, cells, checker, extra, args):
         if learned:
             extra = [*extra, *learned]
             view, _ = discovery_view(enriched, extra)
-        items, unsupported = plan(content, rows, goals, sources, report, extra, limit=args.limit)
+        items, unsupported = plan(content, rows, goals, sources, report, extra, limit=args.limit, catalogue=catalogue)
         profiles_to_prove(enriched, view, (rows, records), sources, extra, report, items, unsupported, checker)
         checker.check([cert for cert, _ in items], 'Consequences')
         report['proofs'] = [dict(info, label=cert.label, certificate=checker.files.get(cert.label),
@@ -235,14 +235,14 @@ def update(content, enriched, cells, checker, extra, args):
     print('\n'.join(summary[:6]))
 
 
-def prove(content, checker, extra, args):
+def prove(content, checker, extra, args, catalogue):
     wanted = parse_assignment(content, args.want)
     if args.recipe:
         view, _ = discovery_view(content, extra)
         row = evaluate(view, parse_recipe(args.recipe), args.assume)
         seed = [(p, v.value) for p, v in row.derivations.items()]
     elif args.solution:
-        seed = existence_profile(content, args.solution)
+        seed, _ = _solution(content, args.solution, catalogue)
     else:
         seed = parse_assignment(content, args.premises)
     learned, records = refutations(content, checker, extra, [(seed, wanted)])
@@ -261,7 +261,7 @@ def prove(content, checker, extra, args):
     if args.assume:
         raise ValueError('Set-theoretic assumptions require a guarded recipe proof')
     if args.solution:
-        cert = witness(content, args.solution, wanted, extra, 'request')
+        cert = witness(content, args.solution, wanted, extra, 'request', catalogue=catalogue)
     else:
         cert, _ = implication(content, seed, wanted, extra, 'request')
     checker.check([cert], 'Requested')
@@ -281,7 +281,12 @@ def run(args):
     checker = Checker(args.output / 'proofs')
     cache = args.output / 'declarations.json'
     index = LeanIndex.build(cache_path=cache)
-    proposed, redundant, skipped = candidates(content, cache, index=index)
+    targets = catalogue_targets(content)
+    rows, _, known, _ = targets
+    answers = harvest_answers(index, checker, known)
+    known.update(answers)
+    catalogue = rows, {k: known[k] for k in rows if k in known}
+    proposed, redundant, skipped = candidates(content, cache, index=index, targets=targets)
     accepted = checker.harvest(content, proposed)
     extra = [r for r in accepted if r not in redundant]
     print(f'{len(accepted)}/{len(proposed)} checked, {len(extra)} extend canonical SAT', flush=True)
@@ -291,13 +296,15 @@ def run(args):
         records.append(dict(asdict(r), entailed=r in redundant, certificate=checker.files.get(label),
                             error=checker.errors.get(label)))
     if args.cmd == 'update' or args.recipe:
-        enriched, cells = harvest_cells(content, index, checker)
+        enriched, cells = harvest_cells(content, index, checker, targets)
     else:
         enriched, cells = content, None
-    save(args.output / 'rules.json', dict(proposals=records, skipped=skipped, cells=cells))
+    checked = {k: dict(asdict(a), certificate=checker.files[k + ':' + a.lean_declaration])
+               for k, a in answers.items()}
+    save(args.output / 'rules.json', dict(proposals=records, skipped=skipped, cells=cells, answers=checked))
     if args.cmd == 'prove':
-        return prove(enriched, checker, extra, args)
-    update(content, enriched, cells, checker, extra, args)
+        return prove(enriched, checker, extra, args, catalogue)
+    update(content, enriched, cells, checker, extra, args, catalogue)
     if proposed and not accepted:
         raise RuntimeError('No application survived Lean verification. See rules.json.')
     if checker.errors:

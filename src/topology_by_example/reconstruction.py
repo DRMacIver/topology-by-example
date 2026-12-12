@@ -76,6 +76,9 @@ class Rule:
     imports: tuple[str, ...]
     kind: str = 'signature'
 
+    # Catalogue counterexamples quantify over Type, never all universes.
+    small_only: bool = False
+
     @property
     def forbidden(self):
         return self.premises + (() if self.conclusion is None else (opposite(self.conclusion),))
@@ -83,7 +86,8 @@ class Rule:
     def render(self, content, name):
         args = ' '.join(f"(h{i} : {_lit(content, *lit, 'X')})" for i, lit in enumerate(self.premises))
         result = _lit(content, *self.conclusion, 'X') if self.conclusion else 'False'
-        return (f'theorem {name} (X : Type u) [TopologicalSpace X] {args} :\n'
+        level = '' if self.small_only else ' u'
+        return (f'theorem {name} (X : Type{level}) [TopologicalSpace X] {args} :\n'
                 f'    {result} := {self.proof}\n')
 
 
@@ -187,10 +191,12 @@ def _render_derivation(content, seed, wanted, facts, name, universe, conflict=No
     # conclusion may use only part of it, leaving some binders intentionally unused.
     args = ' '.join(f"({'' if l in used else '_'}h{i} : {_lit(content, *l, 'X')})"
                     for i, l in enumerate(seed))
+    if any(rule.small_only for rule in helpers):
+        universe = ''
     body = '\n'.join(decl for _, decl in helpers.values())
     body += f'\ntheorem {name} (X : Type{universe}) [t : TopologicalSpace X] {args} :\n'
     body += f'    {result} := by\n'
-    body += '\n'.join(steps) + f'\n  exact {terms}\n'
+    body += ''.join(step + '\n' for step in steps) + f'  exact {terms}\n'
     modules.update(needed_hand_written_modules(body))
     return sorted(modules), body, [r.source for r in helpers]
 
@@ -238,11 +244,15 @@ def failed_literal(content, seed, goal, extra):
     final = conflict(core)
     imports, block, deps = _render_derivation(
         content, [*core, negative], (), final.facts, 'deny', ' u', final.rule)
+    small_only = any(r.small_only and r.source in deps for r in rules)
+    if small_only:
+        # Nested 'have' declarations share the ambient universe parameters.
+        block = block.replace('(X : Type u)', '(X : Type)')
     local = re.sub(r'^theorem ', 'have ', block.strip(), flags=re.M)
     args = ' '.join(f'h{i}' for i in range(len(core)))
     finish = f'deny X {args}' if not goal[1] else f'Classical.byContradiction (deny X {args})'
     proof = 'by\n' + indent(local, '  ') + '\n  exact ' + finish
-    return Rule(' / '.join(deps), tuple(core), goal, proof, tuple(imports), 'refutation')
+    return Rule(' / '.join(deps), tuple(core), goal, proof, tuple(imports), 'refutation', small_only)
 
 
 def generated_targets(content, problems, directory=REPO_ROOT / "lean/TopologyByExample/OpenProblems"):
@@ -306,7 +316,8 @@ def existence_proof(content, problem_id, wanted, *, extra=(), catalogue=None):
     """Return module names, helper declarations and a proof of the requested existential."""
     seed, declaration = _solution(content, problem_id, catalogue)
     imports, body, _ = reconstruct(content, seed, wanted, extra=extra)
-    imports = sorted(set(imports) | {solution_module(declaration)})
+    module = getattr(catalogue[1][problem_id], 'module', None) if catalogue else None
+    imports = sorted(set(imports) | {module or solution_module(declaration)})
     variables = [f'a{i}' for i in range(len(seed))]
     proof = (f"by\n  obtain ⟨X, t, {', '.join(variables)}⟩ := {declaration}\n"
              f"  exact ⟨X, t, deriveProfile X {' '.join(variables)}⟩")

@@ -80,7 +80,7 @@ def exclusions(content, goals, excluded, extra):
     return result, sorted(pending)
 
 
-def plan(content, rows, goals, sources, report, extra, *, limit):
+def plan(content, rows, goals, sources, report, extra, *, limit, catalogue=None):
     """Plan proofs for complete matches, exclusion cores and cross-question bottlenecks."""
     names = {r['id']: r['lean_name']
              for r in json.loads(DEFAULT_CATALOGUE_PATH.read_text())['problems']}
@@ -93,7 +93,7 @@ def plan(content, rows, goals, sources, report, extra, *, limit):
             if key not in rows or not set(wanted) <= propagate(rules, sources[key]).keys():
                 continue
             label = f'witness-{len(items)}'
-            cert = witness(content, key, wanted, extra, label, names.get(q))
+            cert = witness(content, key, wanted, extra, label, names.get(q), catalogue=catalogue)
             items.append((cert, dict(kind='witness', source=key, goal=q, conclusions=wanted)))
             break
         else:

@@ -116,8 +116,8 @@ class IncrementalSAT:
         return set(fixed.items())
 
 
-def inventory(content):
-    rows, records = catalogue_rows(content)
+def inventory(content, catalogue=None):
+    rows, records = catalogue or catalogue_rows(content)
     goals = {k: set(v) for k, v in rows.items() if k not in records}
     sources = {k: set(rows[k]) for k, record in records.items() if record.resolution == 'proved'}
     skipped = {}

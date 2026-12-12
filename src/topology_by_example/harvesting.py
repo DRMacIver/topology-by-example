@@ -20,7 +20,8 @@ from .content_lean import _lit
 from .discovery import digest
 from .frontier import Theory
 from .lean_index import LeanIndex, harvest_implications
-from .reconstruction import Rule, catalogue_targets, solution_module
+from .reconstruction import Rule, catalogue_targets, opposite, solution_module
+from .open_problems import DEFAULT_CATALOGUE_PATH
 from .relational import implications
 
 LEAN = REPO_ROOT / 'lean'
@@ -163,7 +164,30 @@ def cardinal_rules(source):
                    _OPEN + proof, CARDINAL_MODULES, 'cardinal')
 
 
-def candidates(content, cache_path, *, index=None):
+def exclusion_rule(key, row, declaration, module):
+    """Orient a disproof as one implication. Preserve the existential binder order."""
+    *premises, last = row
+    args = ', '.join(['X', 'inferInstance', *(f'h{i}' for i in range(len(premises))), 'hx'])
+    proof = f'(fun hx ↦ {declaration} ⟨{args}⟩)'
+    if not last[1]:
+        proof = 'Classical.byContradiction ' + proof
+    return Rule(key, tuple(premises), opposite(last), proof, (module,), 'exclusion', small_only=True)
+
+
+def exclusion_candidates(content, index, targets=None):
+    rows, _, records, _ = targets or catalogue_targets(content)
+    modules = defaultdict(set)
+    for d in index.declarations:
+        if d.visibility == 'public':
+            modules[d.name].add(d.module)
+    for key, row in sorted(rows.items()):
+        if key in records and records[key].resolution == 'disproved':
+            decl = records[key].lean_declaration
+            module = next(iter(modules[decl])) if len(modules[decl]) == 1 else solution_module(decl)
+            yield exclusion_rule(key, row, decl, module)
+
+
+def candidates(content, cache_path, *, index=None, targets=None):
     index = index or LeanIndex.build(cache_path=cache_path)
     proposals = []
     skipped = []
@@ -175,6 +199,7 @@ def candidates(content, cache_path, *, index=None):
         proof = f'@{item.decl_name} X _ {arguments}'.strip()
         proposals.append(Rule(item.decl_name, item.hypotheses, item.conclusion,
                               proof, (item.module,), 'signature'))
+    proposals.extend(exclusion_candidates(content, index, targets))
     proposals.extend(cardinal_rules((LEAN / 'TopologyByExample/Cardinals/Inequalities.lean').read_text()))
     proposals.extend(Rule(r.source, r.premises, r.conclusion, r.proof, r.imports, 'relation')
                      for r in implications())
@@ -281,9 +306,51 @@ class Checker:
         return [r for r, c in zip(proposals, certificates) if c.label in self.files]
 
 
-def harvest_cells(content, index, checker):
+@dataclass(frozen=True)
+class Answer:
+    resolution: str
+    lean_declaration: str
+    module: str
+
+
+def harvest_answers(index, checker, records):
+    """Find declaration-level answers independently of leaderboard attribution."""
+    problems = json.loads(DEFAULT_CATALOGUE_PATH.read_text())['problems']
+    by_name = defaultdict(list)
+    for p in problems:
+        if p['id'] not in records:
+            by_name[p['lean_name'].split('.')[-1]].append(p)
+    proposals = {}
+    batch = []
+    for d in index.declarations:
+        if (d.kind not in ('theorem', 'lemma') or d.hypotheses_text or d.has_sorry
+                or d.visibility != 'public' or d.tier != 'canonical'):
+            continue
+        text = d.conclusion_text.strip()
+        neg = text.startswith('¬')
+        name = text.removeprefix('¬').strip()
+        for p in by_name.get(name.split('.')[-1], ()):
+            if not ('.' + p['lean_name']).endswith('.' + name):
+                continue
+            label = p['id'] + ':' + d.name
+            typ = ('¬ ' if neg else '') + p['lean_name']
+            batch.append(Certificate(label, (d.module, p['lean_module']),
+                                     f'theorem result : {typ} := {d.name}', 'result'))
+            proposals[label] = Answer('disproved' if neg else 'proved', d.name, d.module)
+    checker.check(batch, 'Answers')
+    answers = {}
+    for label, answer in sorted(proposals.items()):
+        if label not in checker.files:
+            continue
+        pid = label.split(':')[0]
+        if answers.setdefault(pid, answer).resolution != answer.resolution:
+            raise ValueError(f'Opposite checked answers for {pid}')
+    return answers
+
+
+def harvest_cells(content, index, checker, targets=None):
     """Recheck named-space solutions at the canonical type before adding scratch facts."""
-    _, cells, records, skipped = catalogue_targets(content)
+    _, cells, records, skipped = targets or catalogue_targets(content)
     modules = defaultdict(set)
     for d in index.declarations:
         if d.visibility == 'public':

@@ -168,3 +168,36 @@ theorem bad (X : Type u) [TopologicalSpace X] (x : X) : card X ≤ (2 : Cardinal
     assert 'max_le' in large.proof
     assert {r.premises for r in rules if r.conclusion == ('cardinality-at-most-2-to-c', True)} == {
         (('t0', True), ('weight-at-most-c', True)), (('t2', True), ('separable', True))}
+
+
+def test_disproof_with_negative_last_literal_keeps_small_universe():
+    from topology_by_example.harvesting import exclusion_rule
+    from topology_by_example.reconstruction import propagate, reconstruct
+
+    c = load_content(Path(__file__).parent / 'fixtures/content')
+    for p in c.properties.values():
+        p.lean = p.id.capitalize() + ' X'
+    a, b = ('alpha', True), ('beta', False)
+    r = exclusion_rule('row', [a, b], 'Example.no', 'Example')
+    assert r.forbidden == (a, b)
+    assert 'Classical.byContradiction' in r.proof
+    assert ('alpha', False) in propagate([r], [b])
+    c.theorems.clear()
+    _, body, _ = reconstruct(c, [a], [('beta', True)], extra=[r], universe=' u')
+    assert '(X : Type u)' not in body
+    assert 'Example.no ⟨X, inferInstance, h0, hx⟩' in body
+
+
+def test_link_statement_direction_must_agree_with_catalogue():
+    from types import SimpleNamespace
+    from topology_by_example.problem_links import MODULE, consequences, link_proofs, read_links
+
+    a, b = 'TBE-OP-0001', 'TBE-OP-0002'
+    names = {a: 'P', b: 'Q'}
+    d = SimpleNamespace(name=MODULE + '.implies0001_0002',
+                        statement='public theorem implies0001_0002 : P → Q')
+    report = read_links(names, [d])
+    assert link_proofs(report)['~' + b, '~' + a] == d.name
+    assert consequences(report, {a: 'independent'})['new_consequences'] == {}
+    with pytest.raises(ValueError):
+        read_links({a: 'Q', b: 'P'}, [d])
