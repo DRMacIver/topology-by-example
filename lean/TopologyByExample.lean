@@ -582,6 +582,7 @@ public import TopologyByExample.Spaces.SolomonScattered
 public import TopologyByExample.Spaces.SolomonTopology
 public import TopologyByExample.Spaces.SolomonVariantDouble
 public import TopologyByExample.Spaces.SolomonZeroDimension
+public import TopologyByExample.Spaces.SorgenfreyHomogeneous
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SpecialLuzinSpace
@@ -720,6 +721,7 @@ public import TopologyByExample.Theorems.ChainFullNormality
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ClopenAvoidance
 public import TopologyByExample.Theorems.ClopenBackAndForth
+public import TopologyByExample.Theorems.ClopenComposition
 public import TopologyByExample.Theorems.ClopenCorrespondence
 public import TopologyByExample.Theorems.ClopenDispersionTreeCore
 public import TopologyByExample.Theorems.ClopenDispersionTreeCuts
