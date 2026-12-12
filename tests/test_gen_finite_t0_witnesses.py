@@ -95,3 +95,17 @@ def test_direct_maps_use_squares_for_the_circle():
     circle = next(w for w in gen.parse_witnesses() if w.downs == (1, 2, 7, 11))
     item = gen.Generator([]).emit(0, circle, direct_maps=True)
     assert "orderAutomorphismsCommute_of_involutions" in item.text
+
+
+def test_compact_map_proofs_reuse_other_coordinates():
+    witnesses = gen.parse_witnesses()
+    triple = next(w for w in witnesses if w.downs == (1, 2, 4))
+    point = next(w for w in witnesses if w.downs == (1,))
+    for w in (triple, point):
+        text = gen.Generator([]).emit(0, w, direct_maps=True, compact_maps=True).text
+        assert "HomeoGroups.rigid_abelianHomeomorphismGroup" in text
+        assert "HomeoGroups.fixedPointProperty_hfpp" in text
+        assert "w000Moving" not in text
+        assert "not_orderFixedPointProperty_of_lists" not in text
+        assert "orderAutomorphismFixedPointProperty_of_run" not in text
+        assert "orderAutomorphismsCommute_of_run" not in text

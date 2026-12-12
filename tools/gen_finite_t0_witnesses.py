@@ -663,6 +663,21 @@ def forced_squares(p: cert.Poset, *, allow_empty: bool = False) -> bool:
     return True
 
 
+def forced_products(p: cert.Poset) -> bool:
+    """Mirror Problem.forcedProducts, caching each propagated assignment."""
+    stats = cert.Stats()
+    domains = cert.propagate(p, cert.degree_domains(p), True, stats)
+    for x, mask in enumerate(domains):
+        images = {}
+        for y in bits(mask):
+            pinned = domains.copy()
+            pinned[x] = 1 << y
+            images[y] = cert.propagate(p, pinned, True, stats)
+        if any((images[y][z] | images[z][y]).bit_count() != 1 for y in images for z in images):
+            return False
+    return True
+
+
 def noncommuting_generators(p: cert.Poset) -> tuple[Order, Order] | None:
     """Try coset representatives down the chain fixing successive points.
 
@@ -834,7 +849,8 @@ class Generator:
 
     def emit(self, index: int, w: Witness, *, direct_maps: bool = False,
              try_squares: bool = False, reuse_free_aut: bool = False,
-             sat_maps: bool = False, reverse_domains: bool = False) -> Emitted:
+             sat_maps: bool = False, reverse_domains: bool = False,
+             compact_maps: bool = False) -> Emitted:
         n = f"w{index:03d}"
         p = cert.Poset(w.downs)
         ups = ups_of(w.downs)
@@ -873,8 +889,12 @@ class Generator:
                 f"Code.not_admitsHSpaceStructure_of_check {n}_ups {n}_dismantle {DK}",
                 f"  {DK}"])
 
-        # the fixed-point property
-        if w.n == 0:
+        # When there is already a fixed-point-free homeomorphism, use the
+        # contrapositive of FPP → HFPP after proving the latter coordinate.
+        derive_fpp = compact_maps and w.n != 0 and not w.value("homeomorphism-fixed-point-property")
+        if derive_fpp:
+            assert not w.value("fixed-point-property"), (w.label, "fpp")
+        elif w.n == 0:
             assert not w.value("fixed-point-property")
             prove("fpp", "FixedPointProperty", False, ["Code.not_fpp_of_n_eq_zero rfl"])
         elif w.value("fixed-point-property"):
@@ -932,7 +952,9 @@ class Generator:
             auts: list[Order] | None = None
             forced = try_squares and abel and not rigid and hfpp and forced_squares(
                 p, allow_empty=reverse_domains)
-            tree = (rigid or abel) and not forced
+            products = (compact_maps and not forced and abel and not rigid and hfpp
+                        and forced_products(p))
+            tree = (rigid or abel) and not (forced or products)
             if tree or not direct_maps:
                 try:
                     tokens, accepted, _ = cert.aut_certificate(p, max_nodes=20000)
@@ -950,12 +972,16 @@ class Generator:
                         "= true :=",
                         "  by decide +kernel", ""]
                 cost += 3 * w.n * w.n + 20 * len(tokens) * w.n + len(accepted) * w.n * w.n
+            # A noncommuting pair already rules out rigidity. Avoid checking
+            # a third permutation for this implication.
+            derive_rigid = compact_maps and not abel
+            assert not (rigid and derive_rigid), (w.label, "rigid")
             if rigid:
                 assert auts == [ident], (w.label, "rigid")
                 prove("rigid", "RigidSpace", True, [
                     "Code.rigidSpace_of_orderRigid",
                     f"  (MapSearch.Code.orderRigid_of_run {n}_autMatches {n}_autRun rfl {DK})"])
-            else:
+            elif not derive_rigid:
                 g = next((a for a in auts if a != ident), None) if auts else moving_aut(p)
                 assert g is not None, (w.label, "not rigid")
                 maps["Moving"] = g
@@ -963,12 +989,17 @@ class Generator:
                     "Code.not_rigidSpace_of_not_orderRigid",
                     f"  (Code.not_orderRigid_of_lists (g := {n}Moving) {DK} {DK}",
                     f"    {DK} {DK})"])
-            if forced:
+            if forced or products:
                 rule = "reverseDomains" if reverse_domains else "forcedSquares"
+                if products:
+                    rule = "forcedProducts"
                 prove("abel", "AbelianHomeomorphismGroup", True, [
                     "Code.abelian_of_orderAutomorphismsCommute",
                     f"  (MapSearch.Code.orderAutomorphismsCommute_of_{rule} {n}_hfppMatches",
                     f"    {DK} rfl {DK})"])
+            elif compact_maps and rigid:
+                prove("abel", "AbelianHomeomorphismGroup", True, [
+                    f"@HomeoGroups.rigid_abelianHomeomorphismGroup _ _ {n}_rigid"])
             elif abel:
                 if direct_maps and all(g[g[x]] == x for g in auts for x in range(w.n)):
                     rule = "orderAutomorphismsCommute_of_involutions"
@@ -982,6 +1013,11 @@ class Generator:
             else:
                 if auts is not None:
                     pair = noncommuting_pair(p, auts)
+                elif compact_maps:
+                    from finite_poset_search import automorphism_generators
+
+                    generators, _ = automorphism_generators(w.downs, ups)
+                    pair = noncommuting_pair(p, generators)
                 elif direct_maps:
                     pair = noncommuting_generators(p)
                 else:
@@ -995,8 +1031,15 @@ class Generator:
                     f"    {DK} {DK} {DK}",
                     f"    {DK} {DK} {DK}",
                     f"    {DK})"])
+            if derive_rigid:
+                prove("rigid", "RigidSpace", False, [
+                    f"fun h ↦ {n}_abel (@HomeoGroups.rigid_abelianHomeomorphismGroup _ _ h)"])
             if hfpp:
-                if tree:
+                # The forced checks also use the matching certificate below.
+                if compact_maps and values.get("fpp") and not (forced or products):
+                    prove("hfpp", "HomeomorphismFixedPointProperty", True, [
+                        f"@HomeoGroups.fixedPointProperty_hfpp _ _ {n}_fpp"])
+                elif tree:
                     assert all(any(a[i] == i for i in range(w.n)) for a in auts), (w.label, "hfpp")
                     prove("hfpp", "HomeomorphismFixedPointProperty", True, [
                         "Code.hfpp_of_orderAutomorphismFixedPointProperty",
@@ -1030,6 +1073,9 @@ class Generator:
                     "Code.not_hfpp_of_not_orderAutomorphismFixedPointProperty",
                     f"  (Code.not_orderAutomorphismFixedPointProperty_of_lists (g := {n}FreeAut)",
                     f"    {DK} {DK} {DK} {DK})"])
+        if derive_fpp:
+            prove("fpp", "FixedPointProperty", False, [
+                f"fun h ↦ {n}_hfpp (@HomeoGroups.fixedPointProperty_hfpp _ _ h)"])
         for key, g in maps.items():
             assert cert.is_automorphism(p, tuple(g)), (w.label, key)
             out += [f"/-- An automorphism of `{n}`. -/",
