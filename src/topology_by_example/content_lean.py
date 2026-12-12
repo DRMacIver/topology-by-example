@@ -196,6 +196,12 @@ _TBE_REF_RE = re.compile(r"TopologyByExample(?:\.[A-Za-z0-9_']+)+")
 _DOTTED_REF_RE = re.compile(r"\b[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']+)+")
 
 
+def _qualified_name(ns: list[str], name: str) -> str:
+    if name.startswith("_root_."):
+        return name.removeprefix("_root_.")
+    return ".".join([*ns, name])
+
+
 def _hand_written_index(lean_dir: Path = LEAN_DIR):
     """Index declared symbols and global instance modules across hand-written Lean files."""
     modules = tuple(hand_written_modules(lean_dir))
@@ -243,7 +249,7 @@ def _hand_written_index(lean_dir: Path = LEAN_DIR):
             md = _DECL_LINE_RE.match(s)
             if md:
                 name = md.group(2)
-                full = ".".join(ns + [name]) if ns else name
+                full = _qualified_name(ns, name)
                 decl_to_mods.setdefault(full, set()).add(mod)
                 continue
             minst = _INST_LINE_RE.match(s)
@@ -253,7 +259,7 @@ def _hand_written_index(lean_dir: Path = LEAN_DIR):
                 nm_m = re.match(r"^([A-Za-z_][A-Za-z0-9_.']*)\b", rest)
                 if nm_m and nm_m.group(1) not in ("where", "by"):
                     iname = nm_m.group(1)
-                    full = ".".join(ns + [iname]) if ns else iname
+                    full = _qualified_name(ns, iname)
                     decl_to_mods.setdefault(full, set()).add(mod)
         mod_imports[mod] = imps
 
