@@ -19,6 +19,8 @@ def witness(content, problem_id, wanted, extra, label, target=None, *, catalogue
     imports, body, term = existence_proof(content, problem_id, wanted, extra=extra, catalogue=catalogue)
     statement = target or ('∃ (X : Type) (_ : TopologicalSpace X), ' + conjunction(content, wanted))
     body += f'\ntheorem result : {statement} := {term}\n'
+    if target:
+        imports.append(target.rsplit('.', 1)[0])
     return Certificate(label, tuple(imports), body, 'result')
 
 
@@ -45,7 +47,7 @@ def reduction(content, seed, rows, questions, names, extra, label):
     text += ' '.join(f'a{i}' for i in range(len(seed))) + '\n  exact ⟨'
     text += ',\n    '.join('⟨X, inferInstance, ' + ', '.join(f'b{wanted.index(l)}' for l in rows[q]) + '⟩'
                           for q in questions) + '⟩\n'
-    imports.append('TopologyByExample.OpenProblems.FrontierMined')
+    imports.extend(names[q].rsplit('.', 1)[0] for q in questions)
     return Certificate(label, tuple(imports), text, 'shared'), deps
 
 

@@ -23,7 +23,7 @@ from profile_conditions import probe_conditions
 from study_witness_search import search
 from topology_by_example.content import Value, evaluate, load_content, parse_expr
 from topology_by_example.expand_open_problems import synthesize_space_property_prop
-from topology_by_example.reconstruction import compact, targets
+from topology_by_example.reconstruction import compact, generated_targets as catalogue_targets, targets
 from topology_by_example.lean_index import parse_lean_file, _strip_comments_preserve_lines
 from topology_by_example.recipe_validation import ConditionalRecipe, validate_unconditional_recipe
 from topology_by_example.solution_profile_search import profile_search
@@ -234,8 +234,7 @@ def main():
     if args.probe_instances:
         content, condition_evidence = probe_conditions(content, ROOT / "lean")
     problems = json.loads((ROOT / "notes/open-problems-survey/catalogue.json").read_text())
-    rows, cells, skipped = targets(content, [p for p in problems["problems"]
-        if p["lean_module"].endswith(".FrontierMined")], (LEAN / "FrontierMined.lean").read_text())
+    rows, cells, skipped = catalogue_targets(content, problems["problems"])
     solved = {p.stem: safe_load_yaml(p.read_text())
               for p in (ROOT / "data/open-problems/solutions").glob("*.yaml")}
     paths = sorted((LEAN / "Solutions").rglob("*.lean"))

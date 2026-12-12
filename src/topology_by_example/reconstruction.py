@@ -50,7 +50,7 @@ def targets(content, problems, source):
                     synthesize_space_property_prop(content, sid, prop) or ""):
                 cells[pid] = (sid, prop)
                 continue
-        elif "RowMUA" in name:
+        elif "RowMUA" in name or name.startswith("CompactProfile"):
             parts = token.findall(body)
             if parts and body == EXISTS + " ∧ ".join(parts):
                 rows[pid] = [literals[p] for p in parts]
@@ -176,10 +176,22 @@ def reconstruct(content, seed, wanted, *, extra=(), name='deriveProfile', univer
     return sorted(modules), body, [r.source for r in helpers]
 
 
+def generated_targets(content, problems, directory=REPO_ROOT / "lean/TopologyByExample/OpenProblems"):
+    """Read generated problems in their own modules so short names cannot collide."""
+    rows, cells, skipped = {}, {}, []
+    for module in ("FrontierMined", "CompactProfiles"):
+        subset = [p for p in problems if p["lean_module"] == f"TopologyByExample.OpenProblems.{module}"]
+        if subset:
+            found, named, rest = targets(content, subset, (directory / f"{module}.lean").read_text())
+            rows.update(found)
+            cells.update(named)
+            skipped.extend(rest)
+    return rows, cells, skipped
+
+
 def catalogue_targets(content):
     problems = json.loads(DEFAULT_CATALOGUE_PATH.read_text())['problems']
-    source = (REPO_ROOT / 'lean/TopologyByExample/OpenProblems/FrontierMined.lean').read_text()
-    rows, cells, skipped = targets(content, problems, source)
+    rows, cells, skipped = generated_targets(content, problems)
     records = {r.problem_id: r for r in load_solutions(DEFAULT_SOLUTIONS_PATH)}
     return rows, cells, records, skipped
 
