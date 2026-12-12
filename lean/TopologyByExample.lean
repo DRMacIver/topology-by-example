@@ -314,6 +314,7 @@ public import TopologyByExample.Spaces.DowVanMillEDDowker.Main
 public import TopologyByExample.Spaces.DowVanMillEDDowker.PSpaceLift
 public import TopologyByExample.Spaces.DowVanMillEDDowker.RegularOpenStone
 public import TopologyByExample.Spaces.DuncanSpace
+public import TopologyByExample.Spaces.DuplicateBranchSpace
 public import TopologyByExample.Spaces.DyadicSolenoid
 public import TopologyByExample.Spaces.DyadicSolenoidArcs
 public import TopologyByExample.Spaces.Earring
