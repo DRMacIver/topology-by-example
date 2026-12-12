@@ -10,6 +10,7 @@ public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -27,6 +28,7 @@ public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
+public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.GenericLuzinSelection
 public import TopologyByExample.Spaces.HewittBands
 public import TopologyByExample.Theorems.AlexandrovSpaces
@@ -98,11 +100,13 @@ public import TopologyByExample.Theorems.Composants
 public import TopologyByExample.Theorems.ConcentratedSelection
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CoreCompactTransfers
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.CountableExtentCover
 public import TopologyByExample.Theorems.CountableExtentEmbeddings
 public import TopologyByExample.Theorems.CountableRemainderMetacompact
+public import TopologyByExample.Theorems.CountableScottSobriety
 public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.CountablyMetacompactProducts
 public import TopologyByExample.Theorems.DendriteRetractions
@@ -118,6 +122,7 @@ public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionT0
+public import TopologyByExample.Theorems.DomainProducts
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.DomainTheoryFrontierTheorems
 public import TopologyByExample.Theorems.DomainTheoryLandmarks
@@ -355,6 +360,18 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
     Subsingleton X :=
     TopologyByExample.HomeoGroups.admitsGroup_hfpp_subsingleton
+-- alexandroff-duplicate-coherent: Coherence of an Alexandroff duplicate implies coherence of the space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CoherentSpace (TopologyByExample.AlexandroffDuplicate X)) → (TopologyByExample.CoherentSpace X)) :=
+    TopologyByExample.AlexandroffDuplicate.reflectCoherentSpace
+-- alexandroff-duplicate-countable: An Alexandroff duplicate is countable iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (Countable (TopologyByExample.AlexandroffDuplicate X)) ↔ (Countable X) :=
+    TopologyByExample.AlexandroffDuplicate.countable_iff
+-- alexandroff-duplicate-first-countable: First countability of an Alexandroff duplicate
+example (X : Type u) [TopologicalSpace X] :
+    ((FirstCountableTopology (TopologyByExample.AlexandroffDuplicate X)) → (FirstCountableTopology X)) ∧ ((T1Space X) → (FirstCountableTopology X) → (FirstCountableTopology (TopologyByExample.AlexandroffDuplicate X))) :=
+    ⟨TopologyByExample.AlexandroffDuplicate.reflectFirstCountableTopology, fun _ _ ↦ TopologyByExample.AlexandroffDuplicate.firstCountableTopology⟩
 -- alexandrov-implies-locally-path-connected: Alexandrov spaces are locally path connected
 example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
     LocallyPathConnectedSpace X :=
@@ -790,6 +807,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.CSpac
 -- countable-closed-refinement-countable-remainder: A countable closed refinement with a countable remainder
 noncomputable example := @TopologyByExample.pointFinite_refinement_of_countable_closed_refinement_countable_remainder
 assert_standard_axioms TopologyByExample.pointFinite_refinement_of_countable_closed_refinement_countable_remainder
+-- countable-core-compact-scott-implies-second-countable: Countable core-compact Scott spaces are second countable
+example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.CoreCompactSpace X] [TopologyByExample.ScottTopologySpace X] :
+    SecondCountableTopology X :=
+    TopologyByExample.CountableScott.secondCountableTopology
 -- countable-countably-compact-cover-implies-countable-extent: Countable covers by countably compact sets give countable extent
 noncomputable example := @TopologyByExample.countableExtent_of_countable_countablyCompact_cover
 assert_standard_axioms TopologyByExample.countableExtent_of_countable_countablyCompact_cover
@@ -1420,6 +1441,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.ContainsBetaNat (OnePoint X)) → (TopologyByExample.ContainsBetaNat X)) :=
     TopologyByExample.onePoint_containsBetaNat_reflects
+-- one-point-compactification-core-compact: Core-compactness and the one-point compactification
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CoreCompactSpace (OnePoint X)) → (TopologyByExample.CoreCompactSpace X)) ∧ ((CompactSpace X) → (TopologyByExample.CoreCompactSpace X) → (TopologyByExample.CoreCompactSpace (OnePoint X))) ∧ ((TopologyByExample.KCSpace X) → (TopologyByExample.CoreCompactSpace X) → (TopologyByExample.CoreCompactSpace (OnePoint X))) :=
+    ⟨TopologyByExample.coreCompactSpace_of_onePoint, fun _ _ ↦ TopologyByExample.coreCompactSpace_onePoint_of_compact, fun _ _ ↦ TopologyByExample.coreCompactSpace_onePoint_of_kc⟩
 -- one-point-compactification-countable-dimensional: One-point compactifications and countable dimensionality
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CountableDimensionalSpace X) → (TopologyByExample.CountableDimensionalSpace (OnePoint X))) ∧ ((TopologyByExample.CountableDimensionalSpace (OnePoint X)) → (TopologyByExample.CountableDimensionalSpace X)) :=
@@ -1708,6 +1733,10 @@ assert_standard_axioms TopologyByExample.baireSpace_of_continuous_horizontal_ver
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.PointwiseFunctionSpace X Y)) → (TopologyByExample.FunctionallyHausdorffSpace Y)) :=
     TopologyByExample.PointwiseFunctionSpace.reflectFunctionallyHausdorffSpace
+-- pointwise-function-space-reflects-sober: A sober pointwise function space on a nonempty domain has a sober target
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((TopologyByExample.SoberSpace (TopologyByExample.PointwiseFunctionSpace X Y)) → (TopologyByExample.SoberSpace Y)) :=
+    TopologyByExample.PointwiseFunctionSpace.reflectSoberSpace
 -- pointwise-function-space-reflects-t0: A T₀ pointwise function space on a nonempty domain has a T₀ target
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((T0Space (TopologyByExample.PointwiseFunctionSpace X Y)) → (T0Space Y)) :=
@@ -1987,6 +2016,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExam
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     ((TopologyByExample.WellFilteredSpace (X × Y)) → (TopologyByExample.WellFilteredSpace X)) ∧ ((TopologyByExample.WellFilteredSpace (X × Y)) → (TopologyByExample.WellFilteredSpace Y)) ∧ ((TopologyByExample.WellFilteredSpace X) → (Finite Y) → (TopologyByExample.WellFilteredSpace (X × Y))) ∧ ((Finite X) → (TopologyByExample.WellFilteredSpace Y) → (TopologyByExample.WellFilteredSpace (X × Y))) :=
     ⟨fun h ↦ @TopologyByExample.wellFilteredSpace_of_prod_left X Y _ _ _ h, fun h ↦ @TopologyByExample.wellFilteredSpace_of_prod_right X Y _ _ _ h, fun h₁ h₂ ↦ @TopologyByExample.wellFilteredSpace_prod_of_finite_right X Y _ _ h₁ h₂, fun h₁ h₂ ↦ @TopologyByExample.wellFilteredSpace_prod_of_finite_left X Y _ _ h₁ h₂⟩
+-- product-well-filtered: Products of well-filtered spaces are well-filtered
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.WellFilteredSpace X] [TopologyByExample.WellFilteredSpace Y] :
+    TopologyByExample.WellFilteredSpace (X × Y) :=
+    TopologyByExample.wellFilteredSpace_prod
 -- product-with-discrete-first-factor-paracompact: A product with a nonempty discrete first factor is paracompact iff the second factor is
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((DiscreteTopology X) → (ParacompactSpace Y) → (ParacompactSpace (X × Y))) ∧ ((DiscreteTopology X) → (ParacompactSpace (X × Y)) → (ParacompactSpace Y)) :=

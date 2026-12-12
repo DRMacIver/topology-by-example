@@ -10,6 +10,7 @@ public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -24,10 +25,12 @@ public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.ColumnLimitProfile
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
 public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
 public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
+public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.MisraPart01
 public import TopologyByExample.Spaces.MisraPart03
@@ -123,6 +126,7 @@ public import TopologyByExample.Theorems.ContinuumwiseDenseSets
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableExtent
+public import TopologyByExample.Theorems.CountableScottSobriety
 public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
 public import TopologyByExample.Theorems.DeletedAlmostDiscreteMetacompact
@@ -142,6 +146,7 @@ public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DiscreteOpenRefinements
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DomainProducts
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.DomainTheoryFrontierTheorems
 public import TopologyByExample.Theorems.DomainTheoryLandmarks
@@ -176,6 +181,7 @@ public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.HyperconnectedSobriety
 public import TopologyByExample.Theorems.IndecomposableInverseLimits
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
@@ -366,6 +372,30 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
     TopologyByExample.AdmitsHSpaceStructure X :=
     TopologyByExample.CWComplexes.admitsTopologicalGroupStructure_admitsHSpaceStructure
+-- alexandroff-duplicate-baire: Every Alexandroff duplicate is Baire
+example (X : Type u) [TopologicalSpace X] :
+    ((BaireSpace (TopologyByExample.AlexandroffDuplicate X))) :=
+    TopologyByExample.AlexandroffDuplicate.baireSpace
+-- alexandroff-duplicate-compact: An Alexandroff duplicate is compact iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (CompactSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (CompactSpace X) :=
+    TopologyByExample.AlexandroffDuplicate.compactSpace_iff
+-- alexandroff-duplicate-locally-compact: An Alexandroff duplicate is locally compact iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (LocallyCompactSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (LocallyCompactSpace X) :=
+    TopologyByExample.AlexandroffDuplicate.locallyCompactSpace_iff
+-- alexandroff-duplicate-t1: An Alexandroff duplicate is T₁ iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (T1Space (TopologyByExample.AlexandroffDuplicate X)) ↔ (T1Space X) :=
+    TopologyByExample.AlexandroffDuplicate.t1Space_iff
+-- alexandroff-duplicate-t2: An Alexandroff duplicate is Hausdorff iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (T2Space (TopologyByExample.AlexandroffDuplicate X)) ↔ (T2Space X) :=
+    TopologyByExample.AlexandroffDuplicate.t2Space_iff
+-- alexandroff-duplicate-weakly-locally-compact: Weak local compactness and Alexandroff duplicates
+example (X : Type u) [TopologicalSpace X] :
+    (WeaklyLocallyCompactSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (WeaklyLocallyCompactSpace X) :=
+    TopologyByExample.AlexandroffDuplicate.weaklyLocallyCompactSpace_iff
 -- alexandrov-implies-b-space: Alexandrov spaces are $B$-spaces
 example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
     TopologyByExample.BSpace X :=
@@ -769,10 +799,17 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Countable → I
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] :
     TopologyByExample.PunctiformSpace (ℕ → X) :=
     TopologyByExample.PolishSpaces.piNat_punctiform
+-- countable-power-sober: A countable power is sober iff its base is
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.SoberSpace (ℕ → X)) ↔ (TopologyByExample.SoberSpace X) :=
+    TopologyByExample.soberSpace_countablePower_iff
 -- countable-power-zero-dimensional: A countable power is zero-dimensional iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (ZeroDimensionalSpace (ℕ → X)) ↔ (ZeroDimensionalSpace X) :=
     TopologyByExample.zeroDimensionalSpace_pi_nat_iff
+-- countable-scott-finite-approximation: Finite approximation inside a countable Scott-open set
+noncomputable example := @TopologyByExample.CountableScott.finite_approximation
+assert_standard_axioms TopologyByExample.CountableScott.finite_approximation
 -- countable-t1-noetherian-baire-implies-finite: Countable T₁ Noetherian Baire spaces are finite
 example (X : Type u) [TopologicalSpace X] [Countable X] [T1Space X] [TopologicalSpace.NoetherianSpace X] [BaireSpace X] :
     Finite X :=
@@ -1037,6 +1074,10 @@ example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [RegularSpace 
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [TopologyByExample.SemiregularSpace X] :
     IndiscreteTopology X :=
     TopologyByExample.indiscreteTopology_of_preirreducibleSpace_of_semiregularSpace
+-- hyperconnected-t1-sober-implies-subsingleton: A hyperconnected sober T₁ space has at most one point
+example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [T1Space X] [TopologyByExample.SoberSpace X] :
+    Subsingleton X :=
+    TopologyByExample.subsingleton_of_hyperconnected_t1_sober
 -- indecomposable-composants-proper: Composants of metric indecomposable continua are proper
 noncomputable example := @TopologyByExample.IndecomposableSpace.composant_ne_univ
 assert_standard_axioms TopologyByExample.IndecomposableSpace.composant_ne_univ
@@ -1388,6 +1429,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.NowhereLocallyCompactSpace (OnePoint X)) → False) ∧ ((TopologyByExample.HasCountableDispersionSet X) → (TopologyByExample.HasCountableDispersionSet (OnePoint X))) ∧ ((TopologyByExample.CountableDimensionalSpace X) → (TopologyByExample.CountableDimensionalSpace (OnePoint X))) ∧ ((DiscreteTopology X) → (Countable X) → (TopologyByExample.EmbeddableInRealLine (OnePoint X))) :=
     ⟨TopologyByExample.PolishSpaces.onePoint_not_nowhereLocallyCompact, fun h ↦ by let := h; exact TopologyByExample.PolishSpaces.onePoint_hasCountableDispersionSet, fun h ↦ by let := h; exact TopologyByExample.PolishSpaces.onePoint_countableDimensional, fun h1 h2 ↦ by let := h1; let := h2; exact TopologyByExample.PolishSpaces.onePoint_embeddableInRealLine_of_discrete_countable⟩
+-- one-point-compactification-reflects-coherent: A coherent one-point compactification has a coherent base space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CoherentSpace (OnePoint X)) → (TopologyByExample.CoherentSpace X)) :=
+    TopologyByExample.coherentSpace_of_onePoint
 -- one-point-compactification-urysohn: A one-point compactification is Urysohn iff the space is Hausdorff and weakly locally compact
 example (X : Type u) [TopologicalSpace X] :
     ((T25Space (OnePoint X)) → (T2Space X)) ∧ ((T25Space (OnePoint X)) → (WeaklyLocallyCompactSpace X)) ∧ ((T2Space X) → (WeaklyLocallyCompactSpace X) → (T25Space (OnePoint X))) :=
@@ -1587,6 +1632,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((T1Space (TopologyByExample.PointwiseFunctionSpace X Y)) → (T1Space Y)) :=
     TopologyByExample.PointwiseFunctionSpace.reflectT1Space
+-- pointwise-function-space-reflects-well-filtered: A well-filtered pointwise function space on a nonempty domain has a well-filtered target
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((TopologyByExample.WellFilteredSpace (TopologyByExample.PointwiseFunctionSpace X Y)) → (TopologyByExample.WellFilteredSpace Y)) :=
+    TopologyByExample.PointwiseFunctionSpace.reflectWellFilteredSpace
 -- pointwise-function-space-urysohn: The pointwise function space with a Urysohn target is Urysohn
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((T25Space Y) → (T25Space (TopologyByExample.PointwiseFunctionSpace X Y))) :=

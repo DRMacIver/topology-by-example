@@ -12,6 +12,7 @@ public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -25,7 +26,9 @@ public import TopologyByExample.Operators.SmythPowerdomain.Scott
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
+public import TopologyByExample.Spaces.ColumnLimitProfile
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
+public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ErdosMonotone
 public import TopologyByExample.Spaces.ErdosNonSigmaCompact
 public import TopologyByExample.Spaces.ErdosProfile
@@ -111,6 +114,7 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.ContinuousMapSecondCountable
 public import TopologyByExample.Theorems.ConvexLocalArcs
+public import TopologyByExample.Theorems.CoreCompactTransfers
 public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableDispersionSet
@@ -366,6 +370,14 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGr
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
     TopologyByExample.BihomogeneousSpace X :=
     TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_bihomogeneous
+-- alexandroff-duplicate-core-compact: An Alexandroff duplicate is core-compact iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.CoreCompactSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.CoreCompactSpace X) :=
+    TopologyByExample.AlexandroffDuplicate.coreCompactSpace_iff
+-- alexandroff-duplicate-t0: An Alexandroff duplicate is T₀ iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (T0Space (TopologyByExample.AlexandroffDuplicate X)) ↔ (T0Space X) :=
+    TopologyByExample.AlexandroffDuplicate.t0Space_iff
 -- alexandrov-implies-first-countable: Alexandrov spaces are first countable
 example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
     FirstCountableTopology X :=
@@ -1932,6 +1944,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
     DiscreteTopology X :=
     TopologyByExample.PolishSpaces.scattered_secondCountable_cdh_discrete
+-- scattered-t0-implies-sober: Scattered T₀ spaces are sober
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T0Space X] :
+    TopologyByExample.SoberSpace X :=
+    TopologyByExample.soberSpace_of_scatteredSpace
 -- scattered-t1-rigid-implies-subsingleton: Scattered T₁ rigid spaces have at most one point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] [TopologyByExample.RigidSpace X] :
     Subsingleton X :=
@@ -2486,6 +2502,10 @@ example (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [Perfect
 example (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [T2Space X] [TopologyByExample.BiconnectedSpace X] :
     Subsingleton X :=
     TopologyByExample.subsingleton_of_weaklyLocallyCompactSpace_of_t2Space_of_biconnectedSpace
+-- wedge-core-compact: A closed-point wedge is core-compact iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.CoreCompactSpace X) → (TopologyByExample.CoreCompactSpace Y) → (TopologyByExample.CoreCompactSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.CoreCompactSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.CoreCompactSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.CoreCompactSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.CoreCompactSpace Y)) :=
+    ⟨fun hX hY hx hy ↦ by let := hX; let := hY; exact TopologyByExample.ClosedPointWedge.coreCompactSpace_iff.mpr ⟨hx, hy⟩, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.coreCompactSpace_iff.mp h).1, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.coreCompactSpace_iff.mp h).2⟩
 -- wedge-countable-chain-condition: Closed-point wedges and the countable chain condition
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (∀ S : Set (Set Y), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (∀ S : Set (Set (TopologyByExample.ClosedPointWedge X Y)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (∀ S : Set (Set (TopologyByExample.ClosedPointWedge X Y)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (∀ S : Set (Set (TopologyByExample.ClosedPointWedge X Y)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (∀ S : Set (Set Y), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) :=

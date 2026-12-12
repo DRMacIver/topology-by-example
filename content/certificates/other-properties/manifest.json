@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.OtherProperties",
-  "input_sha256": "996dfd0614935fd081de6c7b61731823e18fccb7700af8ea2072b86c17326ac2",
+  "input_sha256": "2a64fb342aca62bb858d746e1d4116119a649a172c4323ad3d0ac14d3b3b7656",
   "properties": [
     "t0",
     "t1",
@@ -20657,9 +20657,9 @@
     "classify": "TopologyByExample.Slices.OtherProperties.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "f39b9a400bea8fb1854f168b0cecaeffc57c9656e9b05cf43141e60351206511",
-    "CandidateCoverage.lean": "4bf932a97133e9365fb39fd36080c2c47f56442bf0bd18de83a4bb7da264f140",
-    "WitnessCore.lean": "1ef8dce11dc2cc89c25c27e1df4bc33caf88214bf2dee0e399e56f871e78bdb3",
+    "CandidateTable.lean": "e71db168fc58184a0ab8c811870bef6790189a9b7305ed131e4ebeee5ef90987",
+    "CandidateCoverage.lean": "4480b14b171a2ed2bcb96766896d927b6405f04afd19fc9e7cac9f2f9869fd4d",
+    "WitnessCore.lean": "c74d2e874a212e0913b1b4c2f5fa4b47e4827fb72db3ff87f62bde75299e6f11",
     "WitnessShared00.lean": "6820f9c04291cd068a3296597ed7d5048e4e98f48643ebfe1b4584eb2e717580",
     "WitnessShared01.lean": "23bb7709da04cd51430f66171576e9bde4bdc1a1e770ab8581bce7fdbd220265",
     "WitnessShared02.lean": "8f705a42710124e5b1dd501bdc85c6cbf861309c7556c52ccce96d7c6ceaa2d0",
@@ -20672,7 +20672,7 @@
     "WitnessShard05.lean": "41d1172b41ae157f14b9ecde737f439257169e62ed72b42657a4e1627f2bd52f",
     "WitnessShard06.lean": "bc3f60266678a3df49fad6627495a0db3dc75c885a1485269401b95ae0da1f6d",
     "WitnessShard07.lean": "3a65e4045cbf0d63e9c4a237bc3257440aacb0809c9eca193461a09e72cdb099",
-    "WitnessShard08.lean": "2bde47cdcddfbce2831ab7575f1cc027c3b9d473cd8fcdcfd8f1b14ff316eedb",
+    "WitnessShard08.lean": "bb73f1a4e9655877dd930d12dabf3070408ba83a231c4900c43d0c02ce353760",
     "WitnessShard09.lean": "b993702288d3a50cf9aacbd519dbd9f30f446ff29fe3f55413cee514553c0ed5",
     "WitnessShard10.lean": "c1f68be7cdf11ca2424168754feecaaa8b1add10ae8d40472aceef74cb5daafc",
     "WitnessShard11.lean": "d9455a1dd0e2a34de6273be48e01709d27c4dd7bb5d86a1b9c7b90874d92b03e",
@@ -20685,7 +20685,7 @@
   },
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "8735dd191271aa4e0d0ef499523b036fa279efd164b88c4deed87d3d4b3db49d"
+    "source_sha256": "338035202d2e88e07f561f729b5a8a1e7047c2122583fb5ec60b92ebdcc1adc4"
   },
   "import_plan": {
     "format": 1,
@@ -20693,7 +20693,7 @@
       "CandidateTable.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.OtherProperties",
-        "body_sha256": "e323fb312843a529f5443e7339a703ba4b7f82092cddfd4f058ff93b9f882b16",
+        "body_sha256": "f27763bbe612844a5c390fd7f3332a2423bc68b6518d5a5f995a3a99ad35eb3a",
         "imports": [
           {
             "kind": "public import",
@@ -20704,7 +20704,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.OtherProperties",
-        "body_sha256": "4d205008f003997b0f701c9fbd9e9c7e472f765a91e23f28d6350fba264c463a",
+        "body_sha256": "ddcaac110e059dc7e78efe0ad0913b295fc28e775eb85092323b5d70c2990d54",
         "imports": [
           {
             "kind": "public import",
@@ -20731,7 +20731,7 @@
       "WitnessCore.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.OtherProperties",
-        "body_sha256": "cadb182942a2cbc5948baa8d97a7ba456f7364b62d03224e78107617e4445601",
+        "body_sha256": "9d6fb22fda91721c7021ec55c595a17520a4eb0b6966a1229944d196890a799b",
         "imports": [
           {
             "kind": "public import",
@@ -20792,6 +20792,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.WedgeBlowUpCovering"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Spaces.ColumnLimitProfile"
           },
           {
             "kind": "import",
@@ -31146,7 +31150,7 @@
       "WitnessShard08.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.OtherProperties",
-        "body_sha256": "882d9dae1106a36dccef21ef038b000a39557bbf11945be43f155fd70e5dfb9e",
+        "body_sha256": "174f937105ad2fccefca447c1c152d39a01e45fc568d02b0dfcb546b3acaa497",
         "imports": [
           {
             "kind": "public import",

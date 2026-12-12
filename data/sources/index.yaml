@@ -1245,3 +1245,19 @@
   url: https://mathoverflow.net/questions/124458
   notes: >-
     Question 124458. Title and author checked against the Stack Exchange API.
+
+- id: he-dong-wang-2026-scott-countability
+  kind: reference
+  authors: [Zhengmao He, Zhaochen Dong, Kaiyun Wang]
+  title: Sobriety of Scott topologies under countability conditions
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2609.24001v2
+
+- id: he-2026-locally-compact-dcpo
+  kind: reference
+  authors: [Zhengmao He]
+  title: A locally compact dcpo is not Scott sober
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2612.04077v1
