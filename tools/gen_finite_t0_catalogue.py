@@ -135,7 +135,10 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
             if a in costs and b in costs:
                 offer(w, costs[a][0] + costs[b][0], costs[a][1] + costs[b][1], result.pairs, (a, b))
         for w in compact.unions.caps({x}):
-            offer(w, n + m, m, result.caps, x)
+            if x & 64 and not x & 4096:
+                offer(w, n + 1, m, result.fans, (x, 1))
+            else:
+                offer(w, n + m, m, result.caps, x)
         offer(compact.doubles.double(x, connected_only=False), 2 * n, 2 * m, result.copies, x)
         if (x in roots and x & (8192 | 4096 | 64) == 8192
                 and (target := compact.rigid(x)) is not None and target not in roots):
@@ -147,10 +150,11 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
             # points and can omit the first set of leaves.
             size, maxima = (4 * n - m, 2 * n) if x & 8192 else (7 * n, 4 * n)
             offer(compact.rigid(x), size, maxima, result.rigid, x)
-        if x & 1088 == 1088 and not x & 4096 and (pair := compact.twin(x)) is not None:
-            # At one maximal point the tips admit exactly the symmetric group.
+        if x & 64 and not x & 4096 and (pair := compact.twin(x)) is not None:
+            # Two or three tips preserve the original semiregularity bit.
+            pair &= x | ~1024
             offer(pair, n + 2, m + 1, result.fans, (x, 2))
-            offer(compact.twin(pair), n + 3, m + 2, result.fans, (x, 3))
+            offer(pair & ~128, n + 3, m + 2, result.fans, (x, 3))
         offer(compact.twin(x), 3 * n, 2 * n, result.twins, x)
         # Recover the rigid second factor, or lift noncommuting automorphisms.
         if x & 1088 == 1088 or not x & 128:

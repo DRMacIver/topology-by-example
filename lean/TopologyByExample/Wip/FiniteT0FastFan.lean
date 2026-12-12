@@ -11,12 +11,13 @@ import TopologyByExample.Crosswalk.AssertDecl
 /-!
 # A single family of interchangeable maxima
 
-Start from a rigid semiregular order and attach two or three new points
+Start from a rigid order and attach one, two or three new points
 above a point whose principal ideal has maximum cardinality. Each new point
 has more predecessors than any original point. Thus every automorphism
 restricts to the original order, where it fixes every point. The new tips
 can be permuted arbitrarily, giving an abelian group for two tips and a
-nonabelian group for three. Having at least two tips preserves semiregularity.
+nonabelian group for three. One tip destroys semiregularity. With at least two tips,
+semiregularity is equivalent to that of the original order.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -222,15 +223,61 @@ private theorem minimal {a : X} (ha : IsMin a) : IsMin (old a : Fan x k) := by
   · exact ha h
   · exact (show False from h).elim
 
+private theorem reflect [TopologicalSpace X] [Topology.IsUpperSet X]
+    (mx : IsMax x) (hs : SemiregularSpace (Fan x k)) : SemiregularSpace X := by
+  apply semiregularSpace_iff_common_upper_bounds.mpr
+  intro a b near
+  change (old a : Fan x k) ≤ old b
+  apply semiregularSpace_iff_common_upper_bounds.mp hs
+  rintro (c | i) bc
+  · obtain ⟨z, az, cz⟩ := near c bc
+    exact ⟨old z, az, cz⟩
+  · obtain ⟨z, az, xz⟩ := near x bc
+    exact ⟨tip i, az.trans (mx xz), le_rfl⟩
+
+private theorem single (mx : IsMax x) : ¬ SemiregularSpace (Fan x 1) := by
+  intro hs
+  apply (show ¬ (tip 0 : Fan x 1) ≤ old x from fun h ↦ h)
+  apply semiregularSpace_iff_common_upper_bounds.mp hs
+  rintro (a | i) ha
+  · exact ⟨tip 0, le_rfl, mx ha⟩
+  · exact ⟨tip 0, le_rfl, Subsingleton.elim i (0 : Fin 1)⟩
+
+private theorem oneRigid [Finite X] (d : Largest x) (hr : OrderRigid X) :
+    OrderRigid (Fan x 1) := by
+  rintro f hf (a | i)
+  · exact fixOld d hr f hf a
+  · cases eq : f (tip i) with
+    | old a => exact absurd (f.injective (eq.trans (fixOld d hr f hf a).symm)) (by simp)
+    | tip j => exact congrArg tip (Subsingleton.elim j i)
+
+private theorem reflectED [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X] (hk : 0 < k)
+    (e : ExtremallyDisconnected (Fan x k)) : ExtremallyDisconnected X := by
+  classical
+  apply extremallyDisconnected_iff_unique_maximum_above.mpr
+  intro z a b ma mb za zb
+  have lift (y : X) (my : IsMax y) (zy : z ≤ y) :
+      ∃ t : Fan x k, IsMax t ∧ old z ≤ t ∧ collapse.r t = y := by
+    by_cases h : y = x
+    · subst y
+      exact ⟨tip ⟨0, hk⟩, tipMax _, zy, rfl⟩
+    refine ⟨old y, ?_, zy, rfl⟩
+    rintro (c | i) hy
+    · exact my hy
+    · exact (h (my.eq_of_le hy)).elim
+  obtain ⟨u, mu, zu, rfl⟩ := lift a ma za
+  obtain ⟨v, mv, zv, rfl⟩ := lift b mb zb
+  exact congrArg collapse.r (extremallyDisconnected_iff_unique_maximum_above.mp e (old z)
+    _ _ mu mv zu zv)
+
 theorem agrees [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X] {r : Slices.Row 32}
     (h : ∀ i, (coordinate i).holds X ↔ r i = true)
-    (rig : r 6 = true) (hn : r 8 = false) (hs : r 10 = true) (hd : r 12 = false)
-    (d : Largest x) (hk : k = 2 ∨ k = 3) :
-    ∀ i, (coordinate i).holds (Fan x k) ↔ decoratedRow r false (k == 2) true true i = true := by
+    (rig : r 6 = true) (hn : r 8 = false) (he : r 11 = false) (hd : r 12 = false)
+    (mx : IsMax x) (d : Largest x) (hk : k = 1 ∨ k = 2 ∨ k = 3) :
+    ∀ i, (coordinate i).holds (Fan x k) ↔
+      decoratedRow r (k == 1) (k != 3) (if k = 1 then false else r 10) true i = true := by
   have hr := rigidSpace_iff.mp ((h 6).mpr rig)
-  have ge : 2 ≤ k := by omega
-  refine collapse.row h ?_ ?_ ?_ (iff_of_false (notRigid ge) Bool.false_ne_true) ?_
-    (iff_of_true (semi ((h 10).mpr hs) ge) rfl) (iff_of_true ?_ rfl)
+  refine collapse.row h ?_ ?_ ?_ ?_ ?_ ?_ (iff_of_true ?_ rfl)
   · intro n
     apply Bool.false_ne_true (hn.symm.trans ((h 8).mp ?_))
     apply normalSpace_iff_unique_minimum_below.mpr
@@ -238,23 +285,30 @@ theorem agrees [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X] {r : Slic
     exact old.inj (normalSpace_iff_unique_minimum_below.mp n (old z) _ _
       (minimal ma) (minimal mb) az bz)
   · intro e
-    let i : Fin k := ⟨0, by omega⟩
-    let j : Fin k := ⟨1, by omega⟩
-    have eq := extremallyDisconnected_iff_unique_maximum_above.mp e (old x) _ _
-      (tipMax i) (tipMax j) (show x ≤ x from le_rfl) (show x ≤ x from le_rfl)
-    exact Nat.zero_ne_one (congrArg Fin.val (tip.inj eq))
+    exact Bool.false_ne_true (he.symm.trans ((h 11).mp (reflectED (by omega) e)))
   · refine iff_of_false (fun dim ↦ Bool.false_ne_true (hd.symm.trans ((h 12).mp ?_))) (by simp [hd])
     apply FinitePoset.dimAtMostOneSpace_iff.mpr
     intro z
     refine le_trans ?_ (FinitePoset.dimAtMostOneSpace_iff.mp dim (old z))
     exact ncard_le_ncard_of_injOn old (fun a ha ↦ ⟨minimal ha.1, ha.2⟩) (fun _ _ _ _ e ↦ old.inj e)
-  · rcases hk with rfl | rfl
+  · rcases hk with rfl | rfl | rfl
+    · exact iff_of_true (oneRigid d hr) rfl
+    · exact iff_of_false (notRigid (by decide)) Bool.false_ne_true
+    · exact iff_of_false (notRigid (by decide)) Bool.false_ne_true
+  · rcases hk with rfl | rfl | rfl
+    · refine iff_of_true ?_ rfl
+      intro e f he hf a
+      rw [oneRigid d hr e he, oneRigid d hr e he]
     · exact iff_of_true (commute d hr) rfl
     · exact iff_of_false noncommute Bool.false_ne_true
+  · split
+    · subst k
+      exact iff_of_false (single mx) Bool.false_ne_true
+    · exact (Iff.intro (reflect mx) (fun hs ↦ semi hs (by omega))).trans (h 10)
   · exact fun f hf ↦ ⟨old x, fixOld d hr f hf x⟩
 
 
-/-- Append two or three maximal points to the enumeration. -/
+/-- Append one or more maximal points to the enumeration. -/
 def model (p : Model) (a : p.carrier) (k : ℕ) : Model where
   carrier := Fan a k
   width := p.width + k
@@ -269,24 +323,26 @@ def model (p : Model) (a : p.carrier) (k : ℕ) : Model where
 
 /-- The symmetry profile after adding tips. -/
 def word (w k : ℕ) : ℕ :=
-  1049600 ||| (4294455296 &&& w) ||| (if k == 2 then 128 else 0)
+  (if k == 1 then 1048768 else if k == 2 then 1048704 else 1048576) |||
+    ((if k == 1 then 4294455296 else 4294456320) &&& w)
 
-theorem word_eq (w k : ℕ) :
-    decoratedRow (wordRow32 w) false (k == 2) true true = wordRow32 (word w k) := by
+theorem word_eq (w k : ℕ) (hk : k = 1 ∨ k = 2 ∨ k = 3) :
+    decoratedRow (wordRow32 w) (k == 1) (k != 3) (if k = 1 then false else wordRow32 w 10)
+      true = wordRow32 (word w k) := by
   funext i
-  unfold word wordRow32
-  split <;> rename_i e <;> simp only [Nat.testBit_or, Nat.testBit_and, e] <;>
-    fin_cases i <;> first | rfl | exact (Bool.or_false _).symm
+  rcases hk with rfl | rfl | rfl <;> unfold word wordRow32 <;>
+    simp only [Nat.testBit_or, Nat.testBit_and] <;>
+    fin_cases i <;> rfl
 
 /-- Use a largest ideal to distinguish all new tips from all original points. -/
 def certified {w v : ℕ} (k : ℕ) (b : Certified w)
-    (h : w.testBit 6 = true ∧ w.testBit 8 = false ∧ w.testBit 10 = true ∧
-      w.testBit 12 = false ∧ (k = 2 ∨ k = 3) ∧ word w k = v) : Certified v :=
+    (h : w.testBit 6 = true ∧ w.testBit 8 = false ∧ w.testBit 11 = false ∧
+      w.testBit 12 = false ∧ (k = 1 ∨ k = 2 ∨ k = 3) ∧ word w k = v) : Certified v :=
   let p := FixedWedge.choosePoint b h.2.1
   ⟨model b.model p.point k, by
     unfold Model.Realises
-    rw [← h.2.2.2.2.2, ← word_eq]
-    exact agrees b.correct h.1 h.2.1 h.2.2.1 h.2.2.2.1 p.spec.2.1 h.2.2.2.2.1⟩
+    rw [← h.2.2.2.2.2, ← word_eq _ _ h.2.2.2.2.1]
+    exact agrees b.correct h.1 h.2.1 h.2.2.1 h.2.2.2.1 p.spec.1 p.spec.2.1 h.2.2.2.2.1⟩
 
 assert_standard_axioms certified
 

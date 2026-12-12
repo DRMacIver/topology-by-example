@@ -85,12 +85,14 @@ test works even when the second space is itself a large wedge. The resulting
 rigid wedge has $n_1+n_2-1$ points. See
 [the wedge proof](../lean/TopologyByExample/Wip/FiniteT0FastDirectWedge.lean).
 
-A rigid semiregular space also gives two inexpensive examples with
-nontrivial automorphisms. Choose a maximum with a largest principal ideal
-and put two or three incomparable points immediately above it. Each new
-point now has more predecessors than any old point, so automorphisms
+In a rigid space, choose a maximum with a largest principal ideal and
+place one, two or three incomparable points immediately above it. Each
+new point has more predecessors than any old point, so automorphisms
 preserve the original space and fix it pointwise. The new points may be
-permuted freely. This gives the groups $S_2$ and $S_3$, respectively.
+permuted freely. A single new point preserves rigidity and destroys
+semiregularity, since it is the unique maximum above the chosen point.
+Two or three new points preserve the semiregularity coordinate and give
+automorphism groups $S_2$ and $S_3$, respectively.
 See [the proof](../lean/TopologyByExample/Wip/FiniteT0FastFan.lean).
 
 For products with the four-point circle or six-point sphere, the order

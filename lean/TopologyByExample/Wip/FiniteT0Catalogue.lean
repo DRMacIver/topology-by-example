@@ -701,12 +701,6 @@ def row3881317568 : Certified 3881317568 :=
 def row3884187623 : Certified 3884187623 :=
   .ofCode ReducedPointComponents.row3884187623
 
-/-- A finite model of profile 1048576. -/
-def row1048576 : Certified 1048576 :=
-  Certified.pair (t := 1048576)
-      ReducedHigher2.row67121152 ReducedTorsion2.row1056896
-      (by decide +kernel)
-
 /-- A finite model of profile 1048704. -/
 def row1048704 : Certified 1048704 :=
   Certified.pair (t := 1048704)
@@ -761,18 +755,6 @@ def row19924160 : Certified 19924160 :=
       ReducedMixedFixed.row320349376 ReducedCircleComponents.row632296640
       (by decide +kernel)
 
-/-- A finite model of profile 34603008. -/
-def row34603008 : Certified 34603008 :=
-  Certified.pair (t := 34603008)
-      ReducedSupport2.row2182619136 ReducedFinitePi6.row1733304512
-      (by decide +kernel)
-
-/-- A finite model of profile 34603136. -/
-def row34603136 : Certified 34603136 :=
-  Certified.pair (t := 34603136)
-      ReducedRegular4.row3255836800 ReducedMixedFixed.row320349376
-      (by decide +kernel)
-
 /-- A finite model of profile 34603200. -/
 def row34603200 : Certified 34603200 :=
   Certified.pair (t := 34603200)
@@ -789,12 +771,6 @@ def row34604160 : Certified 34604160 :=
 def row34604224 : Certified 34604224 :=
   Certified.pair (t := 34604224)
       ReducedRegular1.row303572160 ReducedFinitePi7.row1733309632
-      (by decide +kernel)
-
-/-- A finite model of profile 36700160. -/
-def row36700160 : Certified 36700160 :=
-  Certified.pair (t := 36700160)
-      ReducedSupport2.row2182619136 ReducedPointComponents.row2146968768
       (by decide +kernel)
 
 /-- A finite model of profile 36700288. -/
@@ -857,18 +833,6 @@ def row67112960 : Certified 67112960 :=
       ReducedHigher2.row67121152 ReducedCircleComponents.row2776642688
       (by decide +kernel)
 
-/-- A finite model of profile 68157440. -/
-def row68157440 : Certified 68157440 :=
-  Certified.pair (t := 68157440)
-      ReducedHigher2.row67121152 ReducedCircleComponents.row2777686208
-      (by decide +kernel)
-
-/-- A finite model of profile 68157568. -/
-def row68157568 : Certified 68157568 :=
-  Certified.pair (t := 68157568)
-      ReducedFreePi0.row2232426688 ReducedGraphs.row612381824
-      (by decide +kernel)
-
 /-- A finite model of profile 68157632. -/
 def row68157632 : Certified 68157632 :=
   Certified.pair (t := 68157632)
@@ -903,18 +867,6 @@ def row68162688 : Certified 68162688 :=
 def row68162752 : Certified 68162752 :=
   Certified.pair (t := 68162752)
       ReducedFreePi3.row68170944 ReducedCircleComponents.row2777691328
-      (by decide +kernel)
-
-/-- A finite model of profile 70254592. -/
-def row70254592 : Certified 70254592 :=
-  Certified.pair (t := 70254592)
-      ReducedHigher2.row67121152 ReducedPointComponents.row2146968768
-      (by decide +kernel)
-
-/-- A finite model of profile 70254720. -/
-def row70254720 : Certified 70254720 :=
-  Certified.pair (t := 70254720)
-      ReducedFreePi3.row68166848 ReducedFinitePi2.row3878686848
       (by decide +kernel)
 
 /-- A finite model of profile 70254784. -/
@@ -989,12 +941,6 @@ def row83891328 : Certified 83891328 :=
       ReducedHigher1.row2231383168 ReducedFinitePi3.row1732260992
       (by decide +kernel)
 
-/-- A finite model of profile 84934656. -/
-def row84934656 : Certified 84934656 :=
-  Certified.pair (t := 84934656)
-      ReducedFixed1.row85467136 ReducedCircleComponents.row2776642688
-      (by decide +kernel)
-
 /-- A finite model of profile 84934784. -/
 def row84934784 : Certified 84934784 :=
   Certified.pair (t := 84934784)
@@ -1031,18 +977,6 @@ def row84939968 : Certified 84939968 :=
       ReducedMixedFixed.row1465398464 ReducedCircleComponents.row2777691328
       (by decide +kernel)
 
-/-- A finite model of profile 87031808. -/
-def row87031808 : Certified 87031808 :=
-  Certified.pair (t := 87031808)
-      ReducedFixed1.row85467136 ReducedCircleComponents.row632296640
-      (by decide +kernel)
-
-/-- A finite model of profile 87031936. -/
-def row87031936 : Certified 87031936 :=
-  Certified.pair (t := 87031936)
-      ReducedFreePi1.row84943040 ReducedFinitePi2.row3878686848
-      (by decide +kernel)
-
 /-- A finite model of profile 87032000. -/
 def row87032000 : Certified 87032000 :=
   Certified.pair (t := 87032000)
@@ -1071,12 +1005,6 @@ def row87037056 : Certified 87037056 :=
 def row87037120 : Certified 87037120 :=
   Certified.pair (t := 87037120)
       ReducedMixedFixed.row1465398464 ReducedCircleComponents.row632296640
-      (by decide +kernel)
-
-/-- A finite model of profile 537919616. -/
-def row537919616 : Certified 537919616 :=
-  Certified.pair (t := 537919616)
-      ReducedRegular5.row3792707776 ReducedGraphs.row612381824
       (by decide +kernel)
 
 /-- A finite model of profile 537919680. -/
@@ -1124,12 +1052,6 @@ def row603985024 : Certified 603985024 :=
       ReducedFreePi3.row2751476864 ReducedGraphs.row612381824
       (by decide +kernel)
 
-/-- A finite model of profile 605028480. -/
-def row605028480 : Certified 605028480 :=
-  Certified.pair (t := 605028480)
-      ReducedGraphs.row612381824 ReducedFreePi4.row621813952
-      (by decide +kernel)
-
 /-- A finite model of profile 605028544. -/
 def row605028544 : Certified 605028544 :=
   Certified.pair (t := 605028544)
@@ -1160,12 +1082,6 @@ def row605033664 : Certified 605033664 :=
       ReducedFinitePi7.row1733309632 ReducedGraphs.row613430464
       (by decide +kernel)
 
-/-- A finite model of profile 607125632. -/
-def row607125632 : Certified 607125632 :=
-  Certified.pair (t := 607125632)
-      ReducedFreePi4.row605037760 ReducedFinitePi2.row3878686848
-      (by decide +kernel)
-
 /-- A finite model of profile 607126656. -/
 def row607126656 : Certified 607126656 :=
   Certified.pair (t := 607126656)
@@ -1194,12 +1110,6 @@ def row607130752 : Certified 607130752 :=
 def row607130816 : Certified 607130816 :=
   Certified.pair (t := 607130816)
       ReducedFinitePi7.row1733309632 ReducedGraphs.row2763003072
-      (by decide +kernel)
-
-/-- A finite model of profile 613417088. -/
-def row613417088 : Certified 613417088 :=
-  Certified.pair (t := 613417088)
-      ReducedGraphs.row612381824 ReducedCircleComponents.row2777686208
       (by decide +kernel)
 
 /-- A finite model of profile 613417152. -/
@@ -1400,12 +1310,6 @@ def row1076887680 : Certified 1076887680 :=
       ReducedCovers2.row3222282368 ReducedPointComponents.row2146968768
       (by decide +kernel)
 
-/-- A finite model of profile 1108344960. -/
-def row1108344960 : Certified 1108344960 :=
-  Certified.pair (t := 1108344960)
-      ReducedRegular1.row1108353216 ReducedFinitePi3.row1732260992
-      (by decide +kernel)
-
 /-- A finite model of profile 1108345024. -/
 def row1108345024 : Certified 1108345024 :=
   Certified.pair (t := 1108345024)
@@ -1456,12 +1360,6 @@ def row1141900480 : Certified 1141900480 :=
       FastHigman.row2090345664 ReducedMixedFixed.row1465398464
       ⟨(by decide +kernel), (by decide +kernel),
         FixedWedge.sum_euler euler2090345664 (by decide +kernel), (by decide +kernel)⟩
-
-/-- A finite model of profile 1192231040. -/
-def row1192231040 : Certified 1192231040 :=
-  Certified.pair (t := 1192231040)
-      ReducedFinitePi2.row1196433600 ReducedFinitePi3.row1732260992
-      (by decide +kernel)
 
 /-- A finite model of profile 1192231104. -/
 def row1192231104 : Certified 1192231104 :=
@@ -1553,12 +1451,6 @@ def row1613759680 : Certified 1613759680 :=
       ReducedCovers4.row3759154368 ReducedPointComponents.row2146968768
       (by decide +kernel)
 
-/-- A finite model of profile 1645215872. -/
-def row1645215872 : Certified 1645215872 :=
-  Certified.pair (t := 1645215872)
-      ReducedRegular5.row3792707776 ReducedFinitePi3.row1732260992
-      (by decide +kernel)
-
 /-- A finite model of profile 1645215936. -/
 def row1645215936 : Certified 1645215936 :=
   Certified.pair (t := 1645215936)
@@ -1576,13 +1468,6 @@ def row1645216896 : Certified 1645216896 :=
 def row1645216960 : Certified 1645216960 :=
   Certified.pair (t := 1645216960)
       ReducedCosets0.row2048402624 ReducedFinitePi7.row1733309632
-      ⟨(by decide +kernel), (by decide +kernel),
-        FixedWedge.sum_euler euler2048402624 (by decide +kernel), (by decide +kernel)⟩
-
-/-- A finite model of profile 1647313024. -/
-def row1647313024 : Certified 1647313024 :=
-  Certified.pair (t := 1647313024)
-      ReducedCosets0.row2048402624 ReducedFinitePi2.row3878686848
       ⟨(by decide +kernel), (by decide +kernel),
         FixedWedge.sum_euler euler2048402624 (by decide +kernel), (by decide +kernel)⟩
 
@@ -1684,12 +1569,6 @@ def row1729107136 : Certified 1729107136 :=
       ReducedFinitePi2.row3880793280 ReducedFinitePi7.row1733309632
       (by decide +kernel)
 
-/-- A finite model of profile 1731199104. -/
-def row1731199104 : Certified 1731199104 :=
-  Certified.pair (t := 1731199104)
-      ReducedWeak0.row2144871616 ReducedFinitePi2.row3878686848
-      (by decide +kernel)
-
 /-- A finite model of profile 1731199168. -/
 def row1731199168 : Certified 1731199168 :=
   Certified.pair (t := 1731199168)
@@ -1786,18 +1665,6 @@ def row2167407808 : Certified 2167407808 :=
       ReducedFinitePi1.row2198873280 ReducedFreePi4.row2771391680
       (by decide +kernel)
 
-/-- A finite model of profile 2182086656. -/
-def row2182086656 : Certified 2182086656 :=
-  Certified.pair (t := 2182086656)
-      ReducedSupport2.row2182619136 ReducedFinitePi1.row3880788160
-      (by decide +kernel)
-
-/-- A finite model of profile 2182086784. -/
-def row2182086784 : Certified 2182086784 :=
-  Certified.pair (t := 2182086784)
-      ReducedRegular4.row3255836800 ReducedFinitePi1.row2198873280
-      (by decide +kernel)
-
 /-- A finite model of profile 2182086848. -/
 def row2182086848 : Certified 2182086848 :=
   Certified.pair (t := 2182086848)
@@ -1858,12 +1725,6 @@ def row2214596608 : Certified 2214596608 :=
       ReducedHigher2.row67121152 ReducedFinitePi3.row1732260992
       (by decide +kernel)
 
-/-- A finite model of profile 2215641088. -/
-def row2215641088 : Certified 2215641088 :=
-  Certified.pair (t := 2215641088)
-      ReducedHigher2.row67121152 ReducedFinitePi6.row1733304512
-      (by decide +kernel)
-
 /-- A finite model of profile 2215641216. -/
 def row2215641216 : Certified 2215641216 :=
   Certified.pair (t := 2215641216)
@@ -1898,12 +1759,6 @@ def row2215646336 : Certified 2215646336 :=
 def row2215646400 : Certified 2215646400 :=
   Certified.pair (t := 2215646400)
       ReducedMixedFixed.row1465398464 ReducedGraphs.row613430464
-      (by decide +kernel)
-
-/-- A finite model of profile 2217738368. -/
-def row2217738368 : Certified 2217738368 :=
-  Certified.pair (t := 2217738368)
-      FastKlein.row2222990464 ReducedFinitePi2.row3878686848
       (by decide +kernel)
 
 /-- A finite model of profile 2217738432. -/
@@ -2285,12 +2140,6 @@ def row3257925760 : Certified 3257925760 :=
       ReducedRegular4.row3255836800 ReducedFinitePi2.row3878686848
       (by decide +kernel)
 
-/-- A finite model of profile 3339714688. -/
-def row3339714688 : Certified 3339714688 :=
-  Certified.pair (t := 3339714688)
-      ReducedFixed0.row3344441536 ReducedFinitePi6.row3879744640
-      (by decide +kernel)
-
 /-- A finite model of profile 3339714752. -/
 def row3339714752 : Certified 3339714752 :=
   Certified.pair (t := 3339714752)
@@ -2381,34 +2230,16 @@ def row3761242240 : Certified 3761242240 :=
       ReducedCovers4.row3759154368 ReducedFinitePi2.row3878686848
       (by decide +kernel)
 
-/-- A finite model of profile 3761242304. -/
-def row3761242304 : Certified 3761242304 :=
-  Certified.pair (t := 3761242304)
-      ReducedCovers4.row3759154368 ReducedRegular7.row3794796736
-      (by decide +kernel)
-
 /-- A finite model of profile 3761243328. -/
 def row3761243328 : Certified 3761243328 :=
   Certified.pair (t := 3761243328)
       ReducedCovers4.row3759154368 ReducedFinitePi6.row3878687936
       (by decide +kernel)
 
-/-- A finite model of profile 3792699520. -/
-def row3792699520 : Certified 3792699520 :=
-  Certified.pair (t := 3792699520)
-      ReducedRegular5.row3792707776 ReducedFinitePi6.row3879744640
-      (by decide +kernel)
-
 /-- A finite model of profile 3792699584. -/
 def row3792699584 : Certified 3792699584 :=
   Certified.pair (t := 3792699584)
       ReducedRegular5.row3792707776 ReducedFinitePi1.row3880788160
-      (by decide +kernel)
-
-/-- A finite model of profile 3794796672. -/
-def row3794796672 : Certified 3794796672 :=
-  Certified.pair (t := 3794796672)
-      ReducedRegular5.row3792707776 ReducedFinitePi2.row3878686848
       (by decide +kernel)
 
 /-- A finite model of profile 3876585600. -/
@@ -2445,12 +2276,6 @@ def row3876590720 : Certified 3876590720 :=
 def row3876590784 : Certified 3876590784 :=
   Certified.pair (t := 3876590784)
       ReducedFixed7.row3881317568 ReducedFinitePi2.row3880793280
-      (by decide +kernel)
-
-/-- A finite model of profile 3878682752. -/
-def row3878682752 : Certified 3878682752 :=
-  Certified.pair (t := 3878682752)
-      ReducedFixed0.row3881313472 ReducedFinitePi2.row3878686848
       (by decide +kernel)
 
 /-- A finite model of profile 18359488. -/
@@ -2912,6 +2737,10 @@ def row3826787520 : Certified 3826787520 :=
       ReducedFixed7.row3881317568 (by decide +kernel))
     (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
+/-- A finite model of profile 1048576. -/
+def row1048576 : Certified 1048576 :=
+  Fan.certified 3 row1048768 (by decide +kernel)
+
 /-- A finite model of profile 1049600. -/
 def row1049600 : Certified 1049600 :=
   Fan.certified 3 row1049792 (by decide +kernel)
@@ -2920,9 +2749,17 @@ def row1049600 : Certified 1049600 :=
 def row1049728 : Certified 1049728 :=
   Fan.certified 2 row1049792 (by decide +kernel)
 
+/-- A finite model of profile 1056960. -/
+def row1056960 : Certified 1056960 :=
+  Fan.certified 1 row1057984 (by decide +kernel)
+
 /-- A finite model of profile 1057920. -/
 def row1057920 : Certified 1057920 :=
   Fan.certified 2 row1057984 (by decide +kernel)
+
+/-- A finite model of profile 1581248. -/
+def row1581248 : Certified 1581248 :=
+  Fan.certified 1 row1582272 (by decide +kernel)
 
 /-- A finite model of profile 1582080. -/
 def row1582080 : Certified 1582080 :=
@@ -2932,6 +2769,10 @@ def row1582080 : Certified 1582080 :=
 def row1582208 : Certified 1582208 :=
   Fan.certified 2 row1582272 (by decide +kernel)
 
+/-- A finite model of profile 3145920. -/
+def row3145920 : Certified 3145920 :=
+  Fan.certified 1 row3146944 (by decide +kernel)
+
 /-- A finite model of profile 3146752. -/
 def row3146752 : Certified 3146752 :=
   Fan.certified 3 row3146944 (by decide +kernel)
@@ -2940,9 +2781,21 @@ def row3146752 : Certified 3146752 :=
 def row3146880 : Certified 3146880 :=
   Fan.certified 2 row3146944 (by decide +kernel)
 
+/-- A finite model of profile 17825792. -/
+def row17825792 : Certified 17825792 :=
+  Fan.certified 3 row17825984 (by decide +kernel)
+
+/-- A finite model of profile 17825920. -/
+def row17825920 : Certified 17825920 :=
+  Fan.certified 2 row17825984 (by decide +kernel)
+
 /-- A finite model of profile 17826816. -/
 def row17826816 : Certified 17826816 :=
   Fan.certified 3 row17827008 (by decide +kernel)
+
+/-- A finite model of profile 17834176. -/
+def row17834176 : Certified 17834176 :=
+  Fan.certified 1 row17835200 (by decide +kernel)
 
 /-- A finite model of profile 17835008. -/
 def row17835008 : Certified 17835008 :=
@@ -2952,6 +2805,10 @@ def row17835008 : Certified 17835008 :=
 def row17835136 : Certified 17835136 :=
   Fan.certified 2 row17835200 (by decide +kernel)
 
+/-- A finite model of profile 18358464. -/
+def row18358464 : Certified 18358464 :=
+  Fan.certified 1 row18359488 (by decide +kernel)
+
 /-- A finite model of profile 18359296. -/
 def row18359296 : Certified 18359296 :=
   Fan.certified 3 row18359488 (by decide +kernel)
@@ -2959,6 +2816,10 @@ def row18359296 : Certified 18359296 :=
 /-- A finite model of profile 18359424. -/
 def row18359424 : Certified 18359424 :=
   Fan.certified 2 row18359488 (by decide +kernel)
+
+/-- A finite model of profile 19923136. -/
+def row19923136 : Certified 19923136 :=
+  Fan.certified 1 row19924160 (by decide +kernel)
 
 /-- A finite model of profile 19923968. -/
 def row19923968 : Certified 19923968 :=
@@ -2968,9 +2829,21 @@ def row19923968 : Certified 19923968 :=
 def row19924096 : Certified 19924096 :=
   Fan.certified 2 row19924160 (by decide +kernel)
 
+/-- A finite model of profile 34603008. -/
+def row34603008 : Certified 34603008 :=
+  Fan.certified 3 row34603200 (by decide +kernel)
+
+/-- A finite model of profile 34603136. -/
+def row34603136 : Certified 34603136 :=
+  Fan.certified 2 row34603200 (by decide +kernel)
+
 /-- A finite model of profile 34604032. -/
 def row34604032 : Certified 34604032 :=
   Fan.certified 3 row34604224 (by decide +kernel)
+
+/-- A finite model of profile 35135680. -/
+def row35135680 : Certified 35135680 :=
+  Fan.certified 1 row35136704 (by decide +kernel)
 
 /-- A finite model of profile 35136512. -/
 def row35136512 : Certified 35136512 :=
@@ -2980,6 +2853,10 @@ def row35136512 : Certified 35136512 :=
 def row35136640 : Certified 35136640 :=
   Fan.certified 2 row35136704 (by decide +kernel)
 
+/-- A finite model of profile 36700352. -/
+def row36700352 : Certified 36700352 :=
+  Fan.certified 1 row36701376 (by decide +kernel)
+
 /-- A finite model of profile 36701184. -/
 def row36701184 : Certified 36701184 :=
   Fan.certified 3 row36701376 (by decide +kernel)
@@ -2988,9 +2865,21 @@ def row36701184 : Certified 36701184 :=
 def row36701312 : Certified 36701312 :=
   Fan.certified 2 row36701376 (by decide +kernel)
 
+/-- A finite model of profile 51380224. -/
+def row51380224 : Certified 51380224 :=
+  Fan.certified 3 row51380416 (by decide +kernel)
+
+/-- A finite model of profile 51380352. -/
+def row51380352 : Certified 51380352 :=
+  Fan.certified 2 row51380416 (by decide +kernel)
+
 /-- A finite model of profile 51381248. -/
 def row51381248 : Certified 51381248 :=
   Fan.certified 3 row51381440 (by decide +kernel)
+
+/-- A finite model of profile 51388608. -/
+def row51388608 : Certified 51388608 :=
+  Fan.certified 1 row51389632 (by decide +kernel)
 
 /-- A finite model of profile 51389440. -/
 def row51389440 : Certified 51389440 :=
@@ -3000,6 +2889,10 @@ def row51389440 : Certified 51389440 :=
 def row51389568 : Certified 51389568 :=
   Fan.certified 2 row51389632 (by decide +kernel)
 
+/-- A finite model of profile 51912896. -/
+def row51912896 : Certified 51912896 :=
+  Fan.certified 1 row51913920 (by decide +kernel)
+
 /-- A finite model of profile 51913728. -/
 def row51913728 : Certified 51913728 :=
   Fan.certified 3 row51913920 (by decide +kernel)
@@ -3007,6 +2900,10 @@ def row51913728 : Certified 51913728 :=
 /-- A finite model of profile 51913856. -/
 def row51913856 : Certified 51913856 :=
   Fan.certified 2 row51913920 (by decide +kernel)
+
+/-- A finite model of profile 53477568. -/
+def row53477568 : Certified 53477568 :=
+  Fan.certified 1 row53478592 (by decide +kernel)
 
 /-- A finite model of profile 53478400. -/
 def row53478400 : Certified 53478400 :=
@@ -3016,9 +2913,21 @@ def row53478400 : Certified 53478400 :=
 def row53478528 : Certified 53478528 :=
   Fan.certified 2 row53478592 (by decide +kernel)
 
+/-- A finite model of profile 68157440. -/
+def row68157440 : Certified 68157440 :=
+  Fan.certified 3 row68157632 (by decide +kernel)
+
+/-- A finite model of profile 68157568. -/
+def row68157568 : Certified 68157568 :=
+  Fan.certified 2 row68157632 (by decide +kernel)
+
 /-- A finite model of profile 68158464. -/
 def row68158464 : Certified 68158464 :=
   Fan.certified 3 row68158656 (by decide +kernel)
+
+/-- A finite model of profile 68165824. -/
+def row68165824 : Certified 68165824 :=
+  Fan.certified 1 row68166848 (by decide +kernel)
 
 /-- A finite model of profile 68166656. -/
 def row68166656 : Certified 68166656 :=
@@ -3028,6 +2937,18 @@ def row68166656 : Certified 68166656 :=
 def row68166784 : Certified 68166784 :=
   Fan.certified 2 row68166848 (by decide +kernel)
 
+/-- A finite model of profile 68690112. -/
+def row68690112 : Certified 68690112 :=
+  Fan.certified 1 row68691136 (by decide +kernel)
+
+/-- A finite model of profile 70254592. -/
+def row70254592 : Certified 70254592 :=
+  Fan.certified 3 row70254784 (by decide +kernel)
+
+/-- A finite model of profile 70254720. -/
+def row70254720 : Certified 70254720 :=
+  Fan.certified 2 row70254784 (by decide +kernel)
+
 /-- A finite model of profile 70255616. -/
 def row70255616 : Certified 70255616 :=
   Fan.certified 3 row70255808 (by decide +kernel)
@@ -3036,9 +2957,17 @@ def row70255616 : Certified 70255616 :=
 def row70255744 : Certified 70255744 :=
   Fan.certified 2 row70255808 (by decide +kernel)
 
+/-- A finite model of profile 76546240. -/
+def row76546240 : Certified 76546240 :=
+  Fan.certified 1 row76547264 (by decide +kernel)
+
 /-- A finite model of profile 76547072. -/
 def row76547072 : Certified 76547072 :=
   Fan.certified 3 row76547264 (by decide +kernel)
+
+/-- A finite model of profile 76554432. -/
+def row76554432 : Certified 76554432 :=
+  Fan.certified 1 row76555456 (by decide +kernel)
 
 /-- A finite model of profile 76555264. -/
 def row76555264 : Certified 76555264 :=
@@ -3048,17 +2977,45 @@ def row76555264 : Certified 76555264 :=
 def row76555392 : Certified 76555392 :=
   Fan.certified 2 row76555456 (by decide +kernel)
 
+/-- A finite model of profile 78643392. -/
+def row78643392 : Certified 78643392 :=
+  Fan.certified 1 row78644416 (by decide +kernel)
+
 /-- A finite model of profile 78644224. -/
 def row78644224 : Certified 78644224 :=
   Fan.certified 3 row78644416 (by decide +kernel)
+
+/-- A finite model of profile 84934656. -/
+def row84934656 : Certified 84934656 :=
+  Fan.certified 3 row84934848 (by decide +kernel)
 
 /-- A finite model of profile 84935680. -/
 def row84935680 : Certified 84935680 :=
   Fan.certified 3 row84935872 (by decide +kernel)
 
+/-- A finite model of profile 84942848. -/
+def row84942848 : Certified 84942848 :=
+  Fan.certified 3 row84943040 (by decide +kernel)
+
+/-- A finite model of profile 84942976. -/
+def row84942976 : Certified 84942976 :=
+  Fan.certified 2 row84943040 (by decide +kernel)
+
+/-- A finite model of profile 85467328. -/
+def row85467328 : Certified 85467328 :=
+  Fan.certified 1 row85468352 (by decide +kernel)
+
 /-- A finite model of profile 85468288. -/
 def row85468288 : Certified 85468288 :=
   Fan.certified 2 row85468352 (by decide +kernel)
+
+/-- A finite model of profile 87031808. -/
+def row87031808 : Certified 87031808 :=
+  Fan.certified 3 row87032000 (by decide +kernel)
+
+/-- A finite model of profile 87031936. -/
+def row87031936 : Certified 87031936 :=
+  Fan.certified 2 row87032000 (by decide +kernel)
 
 /-- A finite model of profile 87032832. -/
 def row87032832 : Certified 87032832 :=
@@ -3068,6 +3025,10 @@ def row87032832 : Certified 87032832 :=
 def row87032960 : Certified 87032960 :=
   Fan.certified 2 row87033024 (by decide +kernel)
 
+/-- A finite model of profile 270016704. -/
+def row270016704 : Certified 270016704 :=
+  Fan.certified 1 row270017728 (by decide +kernel)
+
 /-- A finite model of profile 270017536. -/
 def row270017536 : Certified 270017536 :=
   Fan.certified 3 row270017728 (by decide +kernel)
@@ -3075,6 +3036,10 @@ def row270017536 : Certified 270017536 :=
 /-- A finite model of profile 270017664. -/
 def row270017664 : Certified 270017664 :=
   Fan.certified 2 row270017728 (by decide +kernel)
+
+/-- A finite model of profile 303571136. -/
+def row303571136 : Certified 303571136 :=
+  Fan.certified 1 row303572160 (by decide +kernel)
 
 /-- A finite model of profile 303571968. -/
 def row303571968 : Certified 303571968 :=
@@ -3084,6 +3049,10 @@ def row303571968 : Certified 303571968 :=
 def row303572096 : Certified 303572096 :=
   Fan.certified 2 row303572160 (by decide +kernel)
 
+/-- A finite model of profile 320348352. -/
+def row320348352 : Certified 320348352 :=
+  Fan.certified 1 row320349376 (by decide +kernel)
+
 /-- A finite model of profile 320349184. -/
 def row320349184 : Certified 320349184 :=
   Fan.certified 3 row320349376 (by decide +kernel)
@@ -3091,6 +3060,10 @@ def row320349184 : Certified 320349184 :=
 /-- A finite model of profile 320349312. -/
 def row320349312 : Certified 320349312 :=
   Fan.certified 2 row320349376 (by decide +kernel)
+
+/-- A finite model of profile 337125568. -/
+def row337125568 : Certified 337125568 :=
+  Fan.certified 1 row337126592 (by decide +kernel)
 
 /-- A finite model of profile 337126400. -/
 def row337126400 : Certified 337126400 :=
@@ -3100,6 +3073,10 @@ def row337126400 : Certified 337126400 :=
 def row337126528 : Certified 337126528 :=
   Fan.certified 2 row337126592 (by decide +kernel)
 
+/-- A finite model of profile 345514176. -/
+def row345514176 : Certified 345514176 :=
+  Fan.certified 1 row345515200 (by decide +kernel)
+
 /-- A finite model of profile 345515008. -/
 def row345515008 : Certified 345515008 :=
   Fan.certified 3 row345515200 (by decide +kernel)
@@ -3108,9 +3085,21 @@ def row345515008 : Certified 345515008 :=
 def row345515136 : Certified 345515136 :=
   Fan.certified 2 row345515200 (by decide +kernel)
 
+/-- A finite model of profile 537919488. -/
+def row537919488 : Certified 537919488 :=
+  Fan.certified 3 row537919680 (by decide +kernel)
+
+/-- A finite model of profile 537919616. -/
+def row537919616 : Certified 537919616 :=
+  Fan.certified 2 row537919680 (by decide +kernel)
+
 /-- A finite model of profile 537920512. -/
 def row537920512 : Certified 537920512 :=
   Fan.certified 3 row537920704 (by decide +kernel)
+
+/-- A finite model of profile 537927872. -/
+def row537927872 : Certified 537927872 :=
+  Fan.certified 1 row537928896 (by decide +kernel)
 
 /-- A finite model of profile 537928704. -/
 def row537928704 : Certified 537928704 :=
@@ -3120,6 +3109,10 @@ def row537928704 : Certified 537928704 :=
 def row537928832 : Certified 537928832 :=
   Fan.certified 2 row537928896 (by decide +kernel)
 
+/-- A finite model of profile 538452160. -/
+def row538452160 : Certified 538452160 :=
+  Fan.certified 1 row538453184 (by decide +kernel)
+
 /-- A finite model of profile 538452992. -/
 def row538452992 : Certified 538452992 :=
   Fan.certified 3 row538453184 (by decide +kernel)
@@ -3127,6 +3120,14 @@ def row538452992 : Certified 538452992 :=
 /-- A finite model of profile 538453120. -/
 def row538453120 : Certified 538453120 :=
   Fan.certified 2 row538453184 (by decide +kernel)
+
+/-- A finite model of profile 540016640. -/
+def row540016640 : Certified 540016640 :=
+  Fan.certified 3 row540016832 (by decide +kernel)
+
+/-- A finite model of profile 540016768. -/
+def row540016768 : Certified 540016768 :=
+  Fan.certified 2 row540016832 (by decide +kernel)
 
 /-- A finite model of profile 540017664. -/
 def row540017664 : Certified 540017664 :=
@@ -3136,9 +3137,21 @@ def row540017664 : Certified 540017664 :=
 def row540017792 : Certified 540017792 :=
   Fan.certified 2 row540017856 (by decide +kernel)
 
+/-- A finite model of profile 605028352. -/
+def row605028352 : Certified 605028352 :=
+  Fan.certified 3 row605028544 (by decide +kernel)
+
+/-- A finite model of profile 605028480. -/
+def row605028480 : Certified 605028480 :=
+  Fan.certified 2 row605028544 (by decide +kernel)
+
 /-- A finite model of profile 605029376. -/
 def row605029376 : Certified 605029376 :=
   Fan.certified 3 row605029568 (by decide +kernel)
+
+/-- A finite model of profile 605036736. -/
+def row605036736 : Certified 605036736 :=
+  Fan.certified 1 row605037760 (by decide +kernel)
 
 /-- A finite model of profile 605037568. -/
 def row605037568 : Certified 605037568 :=
@@ -3148,6 +3161,10 @@ def row605037568 : Certified 605037568 :=
 def row605037696 : Certified 605037696 :=
   Fan.certified 2 row605037760 (by decide +kernel)
 
+/-- A finite model of profile 605561024. -/
+def row605561024 : Certified 605561024 :=
+  Fan.certified 1 row605562048 (by decide +kernel)
+
 /-- A finite model of profile 605561856. -/
 def row605561856 : Certified 605561856 :=
   Fan.certified 3 row605562048 (by decide +kernel)
@@ -3156,13 +3173,29 @@ def row605561856 : Certified 605561856 :=
 def row605561984 : Certified 605561984 :=
   Fan.certified 2 row605562048 (by decide +kernel)
 
+/-- A finite model of profile 607125696. -/
+def row607125696 : Certified 607125696 :=
+  Fan.certified 1 row607126720 (by decide +kernel)
+
 /-- A finite model of profile 607126528. -/
 def row607126528 : Certified 607126528 :=
   Fan.certified 3 row607126720 (by decide +kernel)
 
+/-- A finite model of profile 613416960. -/
+def row613416960 : Certified 613416960 :=
+  Fan.certified 3 row613417152 (by decide +kernel)
+
+/-- A finite model of profile 613417088. -/
+def row613417088 : Certified 613417088 :=
+  Fan.certified 2 row613417152 (by decide +kernel)
+
 /-- A finite model of profile 613417984. -/
 def row613417984 : Certified 613417984 :=
   Fan.certified 3 row613418176 (by decide +kernel)
+
+/-- A finite model of profile 613425344. -/
+def row613425344 : Certified 613425344 :=
+  Fan.certified 1 row613426368 (by decide +kernel)
 
 /-- A finite model of profile 613426176. -/
 def row613426176 : Certified 613426176 :=
@@ -3172,6 +3205,10 @@ def row613426176 : Certified 613426176 :=
 def row613426304 : Certified 613426304 :=
   Fan.certified 2 row613426368 (by decide +kernel)
 
+/-- A finite model of profile 613949632. -/
+def row613949632 : Certified 613949632 :=
+  Fan.certified 1 row613950656 (by decide +kernel)
+
 /-- A finite model of profile 613950464. -/
 def row613950464 : Certified 613950464 :=
   Fan.certified 3 row613950656 (by decide +kernel)
@@ -3180,13 +3217,33 @@ def row613950464 : Certified 613950464 :=
 def row613950592 : Certified 613950592 :=
   Fan.certified 2 row613950656 (by decide +kernel)
 
+/-- A finite model of profile 615514304. -/
+def row615514304 : Certified 615514304 :=
+  Fan.certified 1 row615515328 (by decide +kernel)
+
 /-- A finite model of profile 615515136. -/
 def row615515136 : Certified 615515136 :=
   Fan.certified 3 row615515328 (by decide +kernel)
 
+/-- A finite model of profile 621805568. -/
+def row621805568 : Certified 621805568 :=
+  Fan.certified 3 row621805760 (by decide +kernel)
+
 /-- A finite model of profile 621806592. -/
 def row621806592 : Certified 621806592 :=
   Fan.certified 3 row621806784 (by decide +kernel)
+
+/-- A finite model of profile 621813760. -/
+def row621813760 : Certified 621813760 :=
+  Fan.certified 3 row621813952 (by decide +kernel)
+
+/-- A finite model of profile 621813888. -/
+def row621813888 : Certified 621813888 :=
+  Fan.certified 2 row621813952 (by decide +kernel)
+
+/-- A finite model of profile 622338240. -/
+def row622338240 : Certified 622338240 :=
+  Fan.certified 1 row622339264 (by decide +kernel)
 
 /-- A finite model of profile 622339072. -/
 def row622339072 : Certified 622339072 :=
@@ -3196,6 +3253,14 @@ def row622339072 : Certified 622339072 :=
 def row622339200 : Certified 622339200 :=
   Fan.certified 2 row622339264 (by decide +kernel)
 
+/-- A finite model of profile 623902720. -/
+def row623902720 : Certified 623902720 :=
+  Fan.certified 3 row623902912 (by decide +kernel)
+
+/-- A finite model of profile 623902848. -/
+def row623902848 : Certified 623902848 :=
+  Fan.certified 2 row623902912 (by decide +kernel)
+
 /-- A finite model of profile 623903744. -/
 def row623903744 : Certified 623903744 :=
   Fan.certified 3 row623903936 (by decide +kernel)
@@ -3204,13 +3269,33 @@ def row623903744 : Certified 623903744 :=
 def row623903872 : Certified 623903872 :=
   Fan.certified 2 row623903936 (by decide +kernel)
 
+/-- A finite model of profile 630194176. -/
+def row630194176 : Certified 630194176 :=
+  Fan.certified 3 row630194368 (by decide +kernel)
+
+/-- A finite model of profile 630194304. -/
+def row630194304 : Certified 630194304 :=
+  Fan.certified 2 row630194368 (by decide +kernel)
+
 /-- A finite model of profile 630195200. -/
 def row630195200 : Certified 630195200 :=
   Fan.certified 3 row630195392 (by decide +kernel)
 
+/-- A finite model of profile 632291328. -/
+def row632291328 : Certified 632291328 :=
+  Fan.certified 3 row632291520 (by decide +kernel)
+
+/-- A finite model of profile 632291456. -/
+def row632291456 : Certified 632291456 :=
+  Fan.certified 2 row632291520 (by decide +kernel)
+
 /-- A finite model of profile 632292352. -/
 def row632292352 : Certified 632292352 :=
   Fan.certified 3 row632292544 (by decide +kernel)
+
+/-- A finite model of profile 1074790400. -/
+def row1074790400 : Certified 1074790400 :=
+  Fan.certified 3 row1074790592 (by decide +kernel)
 
 /-- A finite model of profile 1074791424. -/
 def row1074791424 : Certified 1074791424 :=
@@ -3220,9 +3305,25 @@ def row1074791424 : Certified 1074791424 :=
 def row1074791552 : Certified 1074791552 :=
   Fan.certified 2 row1074791616 (by decide +kernel)
 
+/-- A finite model of profile 1108344832. -/
+def row1108344832 : Certified 1108344832 :=
+  Fan.certified 3 row1108345024 (by decide +kernel)
+
+/-- A finite model of profile 1108344960. -/
+def row1108344960 : Certified 1108344960 :=
+  Fan.certified 2 row1108345024 (by decide +kernel)
+
 /-- A finite model of profile 1108345856. -/
 def row1108345856 : Certified 1108345856 :=
   Fan.certified 3 row1108346048 (by decide +kernel)
+
+/-- A finite model of profile 1108353024. -/
+def row1108353024 : Certified 1108353024 :=
+  Fan.certified 3 row1108353216 (by decide +kernel)
+
+/-- A finite model of profile 1108353152. -/
+def row1108353152 : Certified 1108353152 :=
+  Fan.certified 2 row1108353216 (by decide +kernel)
 
 /-- A finite model of profile 1108354048. -/
 def row1108354048 : Certified 1108354048 :=
@@ -3232,6 +3333,10 @@ def row1108354048 : Certified 1108354048 :=
 def row1108354176 : Certified 1108354176 :=
   Fan.certified 2 row1108354240 (by decide +kernel)
 
+/-- A finite model of profile 1108877504. -/
+def row1108877504 : Certified 1108877504 :=
+  Fan.certified 1 row1108878528 (by decide +kernel)
+
 /-- A finite model of profile 1108878336. -/
 def row1108878336 : Certified 1108878336 :=
   Fan.certified 3 row1108878528 (by decide +kernel)
@@ -3239,6 +3344,10 @@ def row1108878336 : Certified 1108878336 :=
 /-- A finite model of profile 1108878464. -/
 def row1108878464 : Certified 1108878464 :=
   Fan.certified 2 row1108878528 (by decide +kernel)
+
+/-- A finite model of profile 1110441984. -/
+def row1110441984 : Certified 1110441984 :=
+  Fan.certified 3 row1110442176 (by decide +kernel)
 
 /-- A finite model of profile 1110443008. -/
 def row1110443008 : Certified 1110443008 :=
@@ -3248,6 +3357,14 @@ def row1110443008 : Certified 1110443008 :=
 def row1110443136 : Certified 1110443136 :=
   Fan.certified 2 row1110443200 (by decide +kernel)
 
+/-- A finite model of profile 1141899264. -/
+def row1141899264 : Certified 1141899264 :=
+  Fan.certified 3 row1141899456 (by decide +kernel)
+
+/-- A finite model of profile 1141899392. -/
+def row1141899392 : Certified 1141899392 :=
+  Fan.certified 2 row1141899456 (by decide +kernel)
+
 /-- A finite model of profile 1141900288. -/
 def row1141900288 : Certified 1141900288 :=
   Fan.certified 3 row1141900480 (by decide +kernel)
@@ -3255,6 +3372,10 @@ def row1141900288 : Certified 1141900288 :=
 /-- A finite model of profile 1141900416. -/
 def row1141900416 : Certified 1141900416 :=
   Fan.certified 2 row1141900480 (by decide +kernel)
+
+/-- A finite model of profile 1141907648. -/
+def row1141907648 : Certified 1141907648 :=
+  Fan.certified 1 row1141908672 (by decide +kernel)
 
 /-- A finite model of profile 1141908480. -/
 def row1141908480 : Certified 1141908480 :=
@@ -3264,6 +3385,10 @@ def row1141908480 : Certified 1141908480 :=
 def row1141908608 : Certified 1141908608 :=
   Fan.certified 2 row1141908672 (by decide +kernel)
 
+/-- A finite model of profile 1142431936. -/
+def row1142431936 : Certified 1142431936 :=
+  Fan.certified 1 row1142432960 (by decide +kernel)
+
 /-- A finite model of profile 1142432768. -/
 def row1142432768 : Certified 1142432768 :=
   Fan.certified 3 row1142432960 (by decide +kernel)
@@ -3272,9 +3397,21 @@ def row1142432768 : Certified 1142432768 :=
 def row1142432896 : Certified 1142432896 :=
   Fan.certified 2 row1142432960 (by decide +kernel)
 
+/-- A finite model of profile 1192230912. -/
+def row1192230912 : Certified 1192230912 :=
+  Fan.certified 3 row1192231104 (by decide +kernel)
+
+/-- A finite model of profile 1192231040. -/
+def row1192231040 : Certified 1192231040 :=
+  Fan.certified 2 row1192231104 (by decide +kernel)
+
 /-- A finite model of profile 1192231936. -/
 def row1192231936 : Certified 1192231936 :=
   Fan.certified 3 row1192232128 (by decide +kernel)
+
+/-- A finite model of profile 1194328064. -/
+def row1194328064 : Certified 1194328064 :=
+  Fan.certified 3 row1194328256 (by decide +kernel)
 
 /-- A finite model of profile 1194329088. -/
 def row1194329088 : Certified 1194329088 :=
@@ -3284,6 +3421,18 @@ def row1194329088 : Certified 1194329088 :=
 def row1194329216 : Certified 1194329216 :=
   Fan.certified 2 row1194329280 (by decide +kernel)
 
+/-- A finite model of profile 1196433408. -/
+def row1196433408 : Certified 1196433408 :=
+  Fan.certified 3 row1196433600 (by decide +kernel)
+
+/-- A finite model of profile 1196433536. -/
+def row1196433536 : Certified 1196433536 :=
+  Fan.certified 2 row1196433600 (by decide +kernel)
+
+/-- A finite model of profile 1196957888. -/
+def row1196957888 : Certified 1196957888 :=
+  Fan.certified 1 row1196958912 (by decide +kernel)
+
 /-- A finite model of profile 1196958720. -/
 def row1196958720 : Certified 1196958720 :=
   Fan.certified 3 row1196958912 (by decide +kernel)
@@ -3291,6 +3440,10 @@ def row1196958720 : Certified 1196958720 :=
 /-- A finite model of profile 1196958848. -/
 def row1196958848 : Certified 1196958848 :=
   Fan.certified 2 row1196958912 (by decide +kernel)
+
+/-- A finite model of profile 1377312960. -/
+def row1377312960 : Certified 1377312960 :=
+  Fan.certified 1 row1377313984 (by decide +kernel)
 
 /-- A finite model of profile 1377313792. -/
 def row1377313792 : Certified 1377313792 :=
@@ -3300,6 +3453,10 @@ def row1377313792 : Certified 1377313792 :=
 def row1377313920 : Certified 1377313920 :=
   Fan.certified 2 row1377313984 (by decide +kernel)
 
+/-- A finite model of profile 1410867392. -/
+def row1410867392 : Certified 1410867392 :=
+  Fan.certified 1 row1410868416 (by decide +kernel)
+
 /-- A finite model of profile 1410868224. -/
 def row1410868224 : Certified 1410868224 :=
   Fan.certified 3 row1410868416 (by decide +kernel)
@@ -3307,6 +3464,10 @@ def row1410868224 : Certified 1410868224 :=
 /-- A finite model of profile 1410868352. -/
 def row1410868352 : Certified 1410868352 :=
   Fan.certified 2 row1410868416 (by decide +kernel)
+
+/-- A finite model of profile 1465393344. -/
+def row1465393344 : Certified 1465393344 :=
+  Fan.certified 1 row1465394368 (by decide +kernel)
 
 /-- A finite model of profile 1465394176. -/
 def row1465394176 : Certified 1465394176 :=
@@ -3316,9 +3477,21 @@ def row1465394176 : Certified 1465394176 :=
 def row1465394304 : Certified 1465394304 :=
   Fan.certified 2 row1465394368 (by decide +kernel)
 
+/-- A finite model of profile 1611661312. -/
+def row1611661312 : Certified 1611661312 :=
+  Fan.certified 3 row1611661504 (by decide +kernel)
+
+/-- A finite model of profile 1611661440. -/
+def row1611661440 : Certified 1611661440 :=
+  Fan.certified 2 row1611661504 (by decide +kernel)
+
 /-- A finite model of profile 1611662336. -/
 def row1611662336 : Certified 1611662336 :=
   Fan.certified 3 row1611662528 (by decide +kernel)
+
+/-- A finite model of profile 1613758656. -/
+def row1613758656 : Certified 1613758656 :=
+  Fan.certified 1 row1613759680 (by decide +kernel)
 
 /-- A finite model of profile 1613759488. -/
 def row1613759488 : Certified 1613759488 :=
@@ -3328,9 +3501,21 @@ def row1613759488 : Certified 1613759488 :=
 def row1613759616 : Certified 1613759616 :=
   Fan.certified 2 row1613759680 (by decide +kernel)
 
+/-- A finite model of profile 1645215744. -/
+def row1645215744 : Certified 1645215744 :=
+  Fan.certified 3 row1645215936 (by decide +kernel)
+
+/-- A finite model of profile 1645215872. -/
+def row1645215872 : Certified 1645215872 :=
+  Fan.certified 2 row1645215936 (by decide +kernel)
+
 /-- A finite model of profile 1645216768. -/
 def row1645216768 : Certified 1645216768 :=
   Fan.certified 3 row1645216960 (by decide +kernel)
+
+/-- A finite model of profile 1645224128. -/
+def row1645224128 : Certified 1645224128 :=
+  Fan.certified 1 row1645225152 (by decide +kernel)
 
 /-- A finite model of profile 1645224960. -/
 def row1645224960 : Certified 1645224960 :=
@@ -3340,6 +3525,10 @@ def row1645224960 : Certified 1645224960 :=
 def row1645225088 : Certified 1645225088 :=
   Fan.certified 2 row1645225152 (by decide +kernel)
 
+/-- A finite model of profile 1645748416. -/
+def row1645748416 : Certified 1645748416 :=
+  Fan.certified 1 row1645749440 (by decide +kernel)
+
 /-- A finite model of profile 1645749248. -/
 def row1645749248 : Certified 1645749248 :=
   Fan.certified 3 row1645749440 (by decide +kernel)
@@ -3347,6 +3536,14 @@ def row1645749248 : Certified 1645749248 :=
 /-- A finite model of profile 1645749376. -/
 def row1645749376 : Certified 1645749376 :=
   Fan.certified 2 row1645749440 (by decide +kernel)
+
+/-- A finite model of profile 1647312896. -/
+def row1647312896 : Certified 1647312896 :=
+  Fan.certified 3 row1647313088 (by decide +kernel)
+
+/-- A finite model of profile 1647313024. -/
+def row1647313024 : Certified 1647313024 :=
+  Fan.certified 2 row1647313088 (by decide +kernel)
 
 /-- A finite model of profile 1647313920. -/
 def row1647313920 : Certified 1647313920 :=
@@ -3356,9 +3553,21 @@ def row1647313920 : Certified 1647313920 :=
 def row1647314048 : Certified 1647314048 :=
   Fan.certified 2 row1647314112 (by decide +kernel)
 
+/-- A finite model of profile 1678770176. -/
+def row1678770176 : Certified 1678770176 :=
+  Fan.certified 3 row1678770368 (by decide +kernel)
+
+/-- A finite model of profile 1678770304. -/
+def row1678770304 : Certified 1678770304 :=
+  Fan.certified 2 row1678770368 (by decide +kernel)
+
 /-- A finite model of profile 1678771200. -/
 def row1678771200 : Certified 1678771200 :=
   Fan.certified 3 row1678771392 (by decide +kernel)
+
+/-- A finite model of profile 1678778560. -/
+def row1678778560 : Certified 1678778560 :=
+  Fan.certified 1 row1678779584 (by decide +kernel)
 
 /-- A finite model of profile 1678779392. -/
 def row1678779392 : Certified 1678779392 :=
@@ -3368,6 +3577,10 @@ def row1678779392 : Certified 1678779392 :=
 def row1678779520 : Certified 1678779520 :=
   Fan.certified 2 row1678779584 (by decide +kernel)
 
+/-- A finite model of profile 1679302848. -/
+def row1679302848 : Certified 1679302848 :=
+  Fan.certified 1 row1679303872 (by decide +kernel)
+
 /-- A finite model of profile 1679303680. -/
 def row1679303680 : Certified 1679303680 :=
   Fan.certified 3 row1679303872 (by decide +kernel)
@@ -3375,6 +3588,10 @@ def row1679303680 : Certified 1679303680 :=
 /-- A finite model of profile 1679303808. -/
 def row1679303808 : Certified 1679303808 :=
   Fan.certified 2 row1679303872 (by decide +kernel)
+
+/-- A finite model of profile 1680867520. -/
+def row1680867520 : Certified 1680867520 :=
+  Fan.certified 1 row1680868544 (by decide +kernel)
 
 /-- A finite model of profile 1680868352. -/
 def row1680868352 : Certified 1680868352 :=
@@ -3384,6 +3601,10 @@ def row1680868352 : Certified 1680868352 :=
 def row1680868480 : Certified 1680868480 :=
   Fan.certified 2 row1680868544 (by decide +kernel)
 
+/-- A finite model of profile 1687158976. -/
+def row1687158976 : Certified 1687158976 :=
+  Fan.certified 1 row1687160000 (by decide +kernel)
+
 /-- A finite model of profile 1687159808. -/
 def row1687159808 : Certified 1687159808 :=
   Fan.certified 3 row1687160000 (by decide +kernel)
@@ -3391,6 +3612,10 @@ def row1687159808 : Certified 1687159808 :=
 /-- A finite model of profile 1687159936. -/
 def row1687159936 : Certified 1687159936 :=
   Fan.certified 2 row1687160000 (by decide +kernel)
+
+/-- A finite model of profile 1689256128. -/
+def row1689256128 : Certified 1689256128 :=
+  Fan.certified 1 row1689257152 (by decide +kernel)
 
 /-- A finite model of profile 1689256960. -/
 def row1689256960 : Certified 1689256960 :=
@@ -3400,9 +3625,21 @@ def row1689256960 : Certified 1689256960 :=
 def row1689257088 : Certified 1689257088 :=
   Fan.certified 2 row1689257152 (by decide +kernel)
 
+/-- A finite model of profile 1729101824. -/
+def row1729101824 : Certified 1729101824 :=
+  Fan.certified 3 row1729102016 (by decide +kernel)
+
 /-- A finite model of profile 1729102848. -/
 def row1729102848 : Certified 1729102848 :=
   Fan.certified 3 row1729103040 (by decide +kernel)
+
+/-- A finite model of profile 1731198976. -/
+def row1731198976 : Certified 1731198976 :=
+  Fan.certified 3 row1731199168 (by decide +kernel)
+
+/-- A finite model of profile 1731199104. -/
+def row1731199104 : Certified 1731199104 :=
+  Fan.certified 2 row1731199168 (by decide +kernel)
 
 /-- A finite model of profile 1731200000. -/
 def row1731200000 : Certified 1731200000 :=
@@ -3412,6 +3649,18 @@ def row1731200000 : Certified 1731200000 :=
 def row1731200128 : Certified 1731200128 :=
   Fan.certified 2 row1731200192 (by decide +kernel)
 
+/-- A finite model of profile 1733304320. -/
+def row1733304320 : Certified 1733304320 :=
+  Fan.certified 3 row1733304512 (by decide +kernel)
+
+/-- A finite model of profile 1733304448. -/
+def row1733304448 : Certified 1733304448 :=
+  Fan.certified 2 row1733304512 (by decide +kernel)
+
+/-- A finite model of profile 1733828800. -/
+def row1733828800 : Certified 1733828800 :=
+  Fan.certified 1 row1733829824 (by decide +kernel)
+
 /-- A finite model of profile 1733829632. -/
 def row1733829632 : Certified 1733829632 :=
   Fan.certified 3 row1733829824 (by decide +kernel)
@@ -3419,6 +3668,10 @@ def row1733829632 : Certified 1733829632 :=
 /-- A finite model of profile 1733829760. -/
 def row1733829760 : Certified 1733829760 :=
   Fan.certified 2 row1733829824 (by decide +kernel)
+
+/-- A finite model of profile 1737490624. -/
+def row1737490624 : Certified 1737490624 :=
+  Fan.certified 1 row1737491648 (by decide +kernel)
 
 /-- A finite model of profile 1737491456. -/
 def row1737491456 : Certified 1737491456 :=
@@ -3428,6 +3681,10 @@ def row1737491456 : Certified 1737491456 :=
 def row1737491584 : Certified 1737491584 :=
   Fan.certified 2 row1737491648 (by decide +kernel)
 
+/-- A finite model of profile 1739587776. -/
+def row1739587776 : Certified 1739587776 :=
+  Fan.certified 1 row1739588800 (by decide +kernel)
+
 /-- A finite model of profile 1739588608. -/
 def row1739588608 : Certified 1739588608 :=
   Fan.certified 3 row1739588800 (by decide +kernel)
@@ -3435,6 +3692,10 @@ def row1739588608 : Certified 1739588608 :=
 /-- A finite model of profile 1739588736. -/
 def row1739588736 : Certified 1739588736 :=
   Fan.certified 2 row1739588800 (by decide +kernel)
+
+/-- A finite model of profile 2014847168. -/
+def row2014847168 : Certified 2014847168 :=
+  Fan.certified 1 row2014848192 (by decide +kernel)
 
 /-- A finite model of profile 2014848000. -/
 def row2014848000 : Certified 2014848000 :=
@@ -3444,6 +3705,10 @@ def row2014848000 : Certified 2014848000 :=
 def row2014848128 : Certified 2014848128 :=
   Fan.certified 2 row2014848192 (by decide +kernel)
 
+/-- A finite model of profile 2048401600. -/
+def row2048401600 : Certified 2048401600 :=
+  Fan.certified 1 row2048402624 (by decide +kernel)
+
 /-- A finite model of profile 2048402432. -/
 def row2048402432 : Certified 2048402432 :=
   Fan.certified 3 row2048402624 (by decide +kernel)
@@ -3451,6 +3716,10 @@ def row2048402432 : Certified 2048402432 :=
 /-- A finite model of profile 2048402560. -/
 def row2048402560 : Certified 2048402560 :=
   Fan.certified 2 row2048402624 (by decide +kernel)
+
+/-- A finite model of profile 2090344640. -/
+def row2090344640 : Certified 2090344640 :=
+  Fan.certified 1 row2090345664 (by decide +kernel)
 
 /-- A finite model of profile 2090345472. -/
 def row2090345472 : Certified 2090345472 :=
@@ -3460,6 +3729,10 @@ def row2090345472 : Certified 2090345472 :=
 def row2090345600 : Certified 2090345600 :=
   Fan.certified 2 row2090345664 (by decide +kernel)
 
+/-- A finite model of profile 2144870592. -/
+def row2144870592 : Certified 2144870592 :=
+  Fan.certified 1 row2144871616 (by decide +kernel)
+
 /-- A finite model of profile 2144871424. -/
 def row2144871424 : Certified 2144871424 :=
   Fan.certified 3 row2144871616 (by decide +kernel)
@@ -3467,6 +3740,10 @@ def row2144871424 : Certified 2144871424 :=
 /-- A finite model of profile 2144871552. -/
 def row2144871552 : Certified 2144871552 :=
   Fan.certified 2 row2144871616 (by decide +kernel)
+
+/-- A finite model of profile 2146967744. -/
+def row2146967744 : Certified 2146967744 :=
+  Fan.certified 1 row2146968768 (by decide +kernel)
 
 /-- A finite model of profile 2146968576. -/
 def row2146968576 : Certified 2146968576 :=
@@ -3476,9 +3753,17 @@ def row2146968576 : Certified 2146968576 :=
 def row2146968704 : Certified 2146968704 :=
   Fan.certified 2 row2146968768 (by decide +kernel)
 
+/-- A finite model of profile 2148532224. -/
+def row2148532224 : Certified 2148532224 :=
+  Fan.certified 3 row2148532416 (by decide +kernel)
+
 /-- A finite model of profile 2148533248. -/
 def row2148533248 : Certified 2148533248 :=
   Fan.certified 3 row2148533440 (by decide +kernel)
+
+/-- A finite model of profile 2148540608. -/
+def row2148540608 : Certified 2148540608 :=
+  Fan.certified 1 row2148541632 (by decide +kernel)
 
 /-- A finite model of profile 2148541440. -/
 def row2148541440 : Certified 2148541440 :=
@@ -3488,6 +3773,14 @@ def row2148541440 : Certified 2148541440 :=
 def row2148541568 : Certified 2148541568 :=
   Fan.certified 2 row2148541632 (by decide +kernel)
 
+/-- A finite model of profile 2149064896. -/
+def row2149064896 : Certified 2149064896 :=
+  Fan.certified 1 row2149065920 (by decide +kernel)
+
+/-- A finite model of profile 2150629568. -/
+def row2150629568 : Certified 2150629568 :=
+  Fan.certified 1 row2150630592 (by decide +kernel)
+
 /-- A finite model of profile 2150630400. -/
 def row2150630400 : Certified 2150630400 :=
   Fan.certified 3 row2150630592 (by decide +kernel)
@@ -3496,9 +3789,21 @@ def row2150630400 : Certified 2150630400 :=
 def row2150630528 : Certified 2150630528 :=
   Fan.certified 2 row2150630592 (by decide +kernel)
 
+/-- A finite model of profile 2165309440. -/
+def row2165309440 : Certified 2165309440 :=
+  Fan.certified 3 row2165309632 (by decide +kernel)
+
+/-- A finite model of profile 2165309568. -/
+def row2165309568 : Certified 2165309568 :=
+  Fan.certified 2 row2165309632 (by decide +kernel)
+
 /-- A finite model of profile 2165310464. -/
 def row2165310464 : Certified 2165310464 :=
   Fan.certified 3 row2165310656 (by decide +kernel)
+
+/-- A finite model of profile 2165842112. -/
+def row2165842112 : Certified 2165842112 :=
+  Fan.certified 1 row2165843136 (by decide +kernel)
 
 /-- A finite model of profile 2165842944. -/
 def row2165842944 : Certified 2165842944 :=
@@ -3508,6 +3813,10 @@ def row2165842944 : Certified 2165842944 :=
 def row2165843072 : Certified 2165843072 :=
   Fan.certified 2 row2165843136 (by decide +kernel)
 
+/-- A finite model of profile 2167406784. -/
+def row2167406784 : Certified 2167406784 :=
+  Fan.certified 1 row2167407808 (by decide +kernel)
+
 /-- A finite model of profile 2167407616. -/
 def row2167407616 : Certified 2167407616 :=
   Fan.certified 3 row2167407808 (by decide +kernel)
@@ -3516,13 +3825,41 @@ def row2167407616 : Certified 2167407616 :=
 def row2167407744 : Certified 2167407744 :=
   Fan.certified 2 row2167407808 (by decide +kernel)
 
+/-- A finite model of profile 2182086656. -/
+def row2182086656 : Certified 2182086656 :=
+  Fan.certified 3 row2182086848 (by decide +kernel)
+
+/-- A finite model of profile 2182086784. -/
+def row2182086784 : Certified 2182086784 :=
+  Fan.certified 2 row2182086848 (by decide +kernel)
+
+/-- A finite model of profile 2182619328. -/
+def row2182619328 : Certified 2182619328 :=
+  Fan.certified 1 row2182620352 (by decide +kernel)
+
 /-- A finite model of profile 2182620288. -/
 def row2182620288 : Certified 2182620288 :=
   Fan.certified 2 row2182620352 (by decide +kernel)
 
+/-- A finite model of profile 2184183936. -/
+def row2184183936 : Certified 2184183936 :=
+  Fan.certified 2 row2184184000 (by decide +kernel)
+
+/-- A finite model of profile 2198863872. -/
+def row2198863872 : Certified 2198863872 :=
+  Fan.certified 3 row2198864064 (by decide +kernel)
+
+/-- A finite model of profile 2198864000. -/
+def row2198864000 : Certified 2198864000 :=
+  Fan.certified 2 row2198864064 (by decide +kernel)
+
 /-- A finite model of profile 2198864896. -/
 def row2198864896 : Certified 2198864896 :=
   Fan.certified 3 row2198865088 (by decide +kernel)
+
+/-- A finite model of profile 2198872256. -/
+def row2198872256 : Certified 2198872256 :=
+  Fan.certified 1 row2198873280 (by decide +kernel)
 
 /-- A finite model of profile 2198873088. -/
 def row2198873088 : Certified 2198873088 :=
@@ -3532,6 +3869,10 @@ def row2198873088 : Certified 2198873088 :=
 def row2198873216 : Certified 2198873216 :=
   Fan.certified 2 row2198873280 (by decide +kernel)
 
+/-- A finite model of profile 2199396544. -/
+def row2199396544 : Certified 2199396544 :=
+  Fan.certified 1 row2199397568 (by decide +kernel)
+
 /-- A finite model of profile 2199397376. -/
 def row2199397376 : Certified 2199397376 :=
   Fan.certified 3 row2199397568 (by decide +kernel)
@@ -3539,6 +3880,10 @@ def row2199397376 : Certified 2199397376 :=
 /-- A finite model of profile 2199397504. -/
 def row2199397504 : Certified 2199397504 :=
   Fan.certified 2 row2199397568 (by decide +kernel)
+
+/-- A finite model of profile 2200961216. -/
+def row2200961216 : Certified 2200961216 :=
+  Fan.certified 1 row2200962240 (by decide +kernel)
 
 /-- A finite model of profile 2200962048. -/
 def row2200962048 : Certified 2200962048 :=
@@ -3548,6 +3893,10 @@ def row2200962048 : Certified 2200962048 :=
 def row2200962176 : Certified 2200962176 :=
   Fan.certified 2 row2200962240 (by decide +kernel)
 
+/-- A finite model of profile 2215641088. -/
+def row2215641088 : Certified 2215641088 :=
+  Fan.certified 3 row2215641280 (by decide +kernel)
+
 /-- A finite model of profile 2215642112. -/
 def row2215642112 : Certified 2215642112 :=
   Fan.certified 3 row2215642304 (by decide +kernel)
@@ -3555,6 +3904,10 @@ def row2215642112 : Certified 2215642112 :=
 /-- A finite model of profile 2215642240. -/
 def row2215642240 : Certified 2215642240 :=
   Fan.certified 2 row2215642304 (by decide +kernel)
+
+/-- A finite model of profile 2215649472. -/
+def row2215649472 : Certified 2215649472 :=
+  Fan.certified 1 row2215650496 (by decide +kernel)
 
 /-- A finite model of profile 2215650304. -/
 def row2215650304 : Certified 2215650304 :=
@@ -3564,6 +3917,14 @@ def row2215650304 : Certified 2215650304 :=
 def row2215650432 : Certified 2215650432 :=
   Fan.certified 2 row2215650496 (by decide +kernel)
 
+/-- A finite model of profile 2217738240. -/
+def row2217738240 : Certified 2217738240 :=
+  Fan.certified 3 row2217738432 (by decide +kernel)
+
+/-- A finite model of profile 2217738368. -/
+def row2217738368 : Certified 2217738368 :=
+  Fan.certified 2 row2217738432 (by decide +kernel)
+
 /-- A finite model of profile 2217739264. -/
 def row2217739264 : Certified 2217739264 :=
   Fan.certified 3 row2217739456 (by decide +kernel)
@@ -3572,9 +3933,17 @@ def row2217739264 : Certified 2217739264 :=
 def row2217739392 : Certified 2217739392 :=
   Fan.certified 2 row2217739456 (by decide +kernel)
 
+/-- A finite model of profile 2224029696. -/
+def row2224029696 : Certified 2224029696 :=
+  Fan.certified 3 row2224029888 (by decide +kernel)
+
 /-- A finite model of profile 2224030720. -/
 def row2224030720 : Certified 2224030720 :=
   Fan.certified 3 row2224030912 (by decide +kernel)
+
+/-- A finite model of profile 2224038080. -/
+def row2224038080 : Certified 2224038080 :=
+  Fan.certified 1 row2224039104 (by decide +kernel)
 
 /-- A finite model of profile 2224038912. -/
 def row2224038912 : Certified 2224038912 :=
@@ -3584,13 +3953,33 @@ def row2224038912 : Certified 2224038912 :=
 def row2224039040 : Certified 2224039040 :=
   Fan.certified 2 row2224039104 (by decide +kernel)
 
+/-- A finite model of profile 2226127040. -/
+def row2226127040 : Certified 2226127040 :=
+  Fan.certified 1 row2226128064 (by decide +kernel)
+
 /-- A finite model of profile 2226127872. -/
 def row2226127872 : Certified 2226127872 :=
   Fan.certified 3 row2226128064 (by decide +kernel)
 
+/-- A finite model of profile 2232418304. -/
+def row2232418304 : Certified 2232418304 :=
+  Fan.certified 3 row2232418496 (by decide +kernel)
+
 /-- A finite model of profile 2232419328. -/
 def row2232419328 : Certified 2232419328 :=
   Fan.certified 3 row2232419520 (by decide +kernel)
+
+/-- A finite model of profile 2232426496. -/
+def row2232426496 : Certified 2232426496 :=
+  Fan.certified 3 row2232426688 (by decide +kernel)
+
+/-- A finite model of profile 2232426624. -/
+def row2232426624 : Certified 2232426624 :=
+  Fan.certified 2 row2232426688 (by decide +kernel)
+
+/-- A finite model of profile 2232950976. -/
+def row2232950976 : Certified 2232950976 :=
+  Fan.certified 1 row2232952000 (by decide +kernel)
 
 /-- A finite model of profile 2232951808. -/
 def row2232951808 : Certified 2232951808 :=
@@ -3600,6 +3989,10 @@ def row2232951808 : Certified 2232951808 :=
 def row2232951936 : Certified 2232951936 :=
   Fan.certified 2 row2232952000 (by decide +kernel)
 
+/-- A finite model of profile 2234515456. -/
+def row2234515456 : Certified 2234515456 :=
+  Fan.certified 3 row2234515648 (by decide +kernel)
+
 /-- A finite model of profile 2234516480. -/
 def row2234516480 : Certified 2234516480 :=
   Fan.certified 3 row2234516672 (by decide +kernel)
@@ -3607,6 +4000,10 @@ def row2234516480 : Certified 2234516480 :=
 /-- A finite model of profile 2234516608. -/
 def row2234516608 : Certified 2234516608 :=
   Fan.certified 2 row2234516672 (by decide +kernel)
+
+/-- A finite model of profile 2685403136. -/
+def row2685403136 : Certified 2685403136 :=
+  Fan.certified 3 row2685403328 (by decide +kernel)
 
 /-- A finite model of profile 2685404160. -/
 def row2685404160 : Certified 2685404160 :=
@@ -3616,6 +4013,10 @@ def row2685404160 : Certified 2685404160 :=
 def row2685404288 : Certified 2685404288 :=
   Fan.certified 2 row2685404352 (by decide +kernel)
 
+/-- A finite model of profile 2685411520. -/
+def row2685411520 : Certified 2685411520 :=
+  Fan.certified 1 row2685412544 (by decide +kernel)
+
 /-- A finite model of profile 2685412352. -/
 def row2685412352 : Certified 2685412352 :=
   Fan.certified 3 row2685412544 (by decide +kernel)
@@ -3624,9 +4025,25 @@ def row2685412352 : Certified 2685412352 :=
 def row2685412480 : Certified 2685412480 :=
   Fan.certified 2 row2685412544 (by decide +kernel)
 
+/-- A finite model of profile 2687500288. -/
+def row2687500288 : Certified 2687500288 :=
+  Fan.certified 3 row2687500480 (by decide +kernel)
+
+/-- A finite model of profile 2687500416. -/
+def row2687500416 : Certified 2687500416 :=
+  Fan.certified 2 row2687500480 (by decide +kernel)
+
+/-- A finite model of profile 2752512000. -/
+def row2752512000 : Certified 2752512000 :=
+  Fan.certified 3 row2752512192 (by decide +kernel)
+
 /-- A finite model of profile 2752513024. -/
 def row2752513024 : Certified 2752513024 :=
   Fan.certified 3 row2752513216 (by decide +kernel)
+
+/-- A finite model of profile 2752520384. -/
+def row2752520384 : Certified 2752520384 :=
+  Fan.certified 1 row2752521408 (by decide +kernel)
 
 /-- A finite model of profile 2752521216. -/
 def row2752521216 : Certified 2752521216 :=
@@ -3636,6 +4053,22 @@ def row2752521216 : Certified 2752521216 :=
 def row2752521344 : Certified 2752521344 :=
   Fan.certified 2 row2752521408 (by decide +kernel)
 
+/-- A finite model of profile 2753044480. -/
+def row2753044480 : Certified 2753044480 :=
+  Fan.certified 3 row2753044672 (by decide +kernel)
+
+/-- A finite model of profile 2753044608. -/
+def row2753044608 : Certified 2753044608 :=
+  Fan.certified 2 row2753044672 (by decide +kernel)
+
+/-- A finite model of profile 2754609152. -/
+def row2754609152 : Certified 2754609152 :=
+  Fan.certified 3 row2754609344 (by decide +kernel)
+
+/-- A finite model of profile 2754609280. -/
+def row2754609280 : Certified 2754609280 :=
+  Fan.certified 2 row2754609344 (by decide +kernel)
+
 /-- A finite model of profile 2754610176. -/
 def row2754610176 : Certified 2754610176 :=
   Fan.certified 3 row2754610368 (by decide +kernel)
@@ -3643,6 +4076,10 @@ def row2754610176 : Certified 2754610176 :=
 /-- A finite model of profile 2754610304. -/
 def row2754610304 : Certified 2754610304 :=
   Fan.certified 2 row2754610368 (by decide +kernel)
+
+/-- A finite model of profile 2760900800. -/
+def row2760900800 : Certified 2760900800 :=
+  Fan.certified 1 row2760901824 (by decide +kernel)
 
 /-- A finite model of profile 2760901632. -/
 def row2760901632 : Certified 2760901632 :=
@@ -3652,6 +4089,10 @@ def row2760901632 : Certified 2760901632 :=
 def row2760901760 : Certified 2760901760 :=
   Fan.certified 2 row2760901824 (by decide +kernel)
 
+/-- A finite model of profile 2761433280. -/
+def row2761433280 : Certified 2761433280 :=
+  Fan.certified 1 row2761434304 (by decide +kernel)
+
 /-- A finite model of profile 2761434112. -/
 def row2761434112 : Certified 2761434112 :=
   Fan.certified 3 row2761434304 (by decide +kernel)
@@ -3659,6 +4100,10 @@ def row2761434112 : Certified 2761434112 :=
 /-- A finite model of profile 2761434240. -/
 def row2761434240 : Certified 2761434240 :=
   Fan.certified 2 row2761434304 (by decide +kernel)
+
+/-- A finite model of profile 2762997952. -/
+def row2762997952 : Certified 2762997952 :=
+  Fan.certified 1 row2762998976 (by decide +kernel)
 
 /-- A finite model of profile 2762998784. -/
 def row2762998784 : Certified 2762998784 :=
@@ -3668,9 +4113,25 @@ def row2762998784 : Certified 2762998784 :=
 def row2762998912 : Certified 2762998912 :=
   Fan.certified 2 row2762998976 (by decide +kernel)
 
+/-- A finite model of profile 2769289216. -/
+def row2769289216 : Certified 2769289216 :=
+  Fan.certified 3 row2769289408 (by decide +kernel)
+
 /-- A finite model of profile 2769290240. -/
 def row2769290240 : Certified 2769290240 :=
   Fan.certified 3 row2769290432 (by decide +kernel)
+
+/-- A finite model of profile 2769297408. -/
+def row2769297408 : Certified 2769297408 :=
+  Fan.certified 3 row2769297600 (by decide +kernel)
+
+/-- A finite model of profile 2769297536. -/
+def row2769297536 : Certified 2769297536 :=
+  Fan.certified 2 row2769297600 (by decide +kernel)
+
+/-- A finite model of profile 2769821888. -/
+def row2769821888 : Certified 2769821888 :=
+  Fan.certified 1 row2769822912 (by decide +kernel)
 
 /-- A finite model of profile 2769822720. -/
 def row2769822720 : Certified 2769822720 :=
@@ -3680,6 +4141,10 @@ def row2769822720 : Certified 2769822720 :=
 def row2769822848 : Certified 2769822848 :=
   Fan.certified 2 row2769822912 (by decide +kernel)
 
+/-- A finite model of profile 2771386560. -/
+def row2771386560 : Certified 2771386560 :=
+  Fan.certified 1 row2771387584 (by decide +kernel)
+
 /-- A finite model of profile 2771387392. -/
 def row2771387392 : Certified 2771387392 :=
   Fan.certified 3 row2771387584 (by decide +kernel)
@@ -3687,6 +4152,26 @@ def row2771387392 : Certified 2771387392 :=
 /-- A finite model of profile 2771387520. -/
 def row2771387520 : Certified 2771387520 :=
   Fan.certified 2 row2771387584 (by decide +kernel)
+
+/-- A finite model of profile 2777677824. -/
+def row2777677824 : Certified 2777677824 :=
+  Fan.certified 3 row2777678016 (by decide +kernel)
+
+/-- A finite model of profile 2777677952. -/
+def row2777677952 : Certified 2777677952 :=
+  Fan.certified 2 row2777678016 (by decide +kernel)
+
+/-- A finite model of profile 2777686016. -/
+def row2777686016 : Certified 2777686016 :=
+  Fan.certified 3 row2777686208 (by decide +kernel)
+
+/-- A finite model of profile 2777686144. -/
+def row2777686144 : Certified 2777686144 :=
+  Fan.certified 2 row2777686208 (by decide +kernel)
+
+/-- A finite model of profile 2778210496. -/
+def row2778210496 : Certified 2778210496 :=
+  Fan.certified 1 row2778211520 (by decide +kernel)
 
 /-- A finite model of profile 2778211328. -/
 def row2778211328 : Certified 2778211328 :=
@@ -3696,6 +4181,10 @@ def row2778211328 : Certified 2778211328 :=
 def row2778211456 : Certified 2778211456 :=
   Fan.certified 2 row2778211520 (by decide +kernel)
 
+/-- A finite model of profile 3222274048. -/
+def row3222274048 : Certified 3222274048 :=
+  Fan.certified 3 row3222274240 (by decide +kernel)
+
 /-- A finite model of profile 3222275072. -/
 def row3222275072 : Certified 3222275072 :=
   Fan.certified 3 row3222275264 (by decide +kernel)
@@ -3704,13 +4193,29 @@ def row3222275072 : Certified 3222275072 :=
 def row3222275200 : Certified 3222275200 :=
   Fan.certified 2 row3222275264 (by decide +kernel)
 
+/-- A finite model of profile 3222282432. -/
+def row3222282432 : Certified 3222282432 :=
+  Fan.certified 1 row3222283456 (by decide +kernel)
+
 /-- A finite model of profile 3222283392. -/
 def row3222283392 : Certified 3222283392 :=
   Fan.certified 2 row3222283456 (by decide +kernel)
 
+/-- A finite model of profile 3255828480. -/
+def row3255828480 : Certified 3255828480 :=
+  Fan.certified 3 row3255828672 (by decide +kernel)
+
+/-- A finite model of profile 3255836864. -/
+def row3255836864 : Certified 3255836864 :=
+  Fan.certified 1 row3255837888 (by decide +kernel)
+
 /-- A finite model of profile 3255837824. -/
 def row3255837824 : Certified 3255837824 :=
   Fan.certified 2 row3255837888 (by decide +kernel)
+
+/-- A finite model of profile 3256361152. -/
+def row3256361152 : Certified 3256361152 :=
+  Fan.certified 1 row3256362176 (by decide +kernel)
 
 /-- A finite model of profile 3256361984. -/
 def row3256361984 : Certified 3256361984 :=
@@ -3720,6 +4225,10 @@ def row3256361984 : Certified 3256361984 :=
 def row3256362112 : Certified 3256362112 :=
   Fan.certified 2 row3256362176 (by decide +kernel)
 
+/-- A finite model of profile 3289391296. -/
+def row3289391296 : Certified 3289391296 :=
+  Fan.certified 1 row3289392320 (by decide +kernel)
+
 /-- A finite model of profile 3289392128. -/
 def row3289392128 : Certified 3289392128 :=
   Fan.certified 3 row3289392320 (by decide +kernel)
@@ -3727,6 +4236,10 @@ def row3289392128 : Certified 3289392128 :=
 /-- A finite model of profile 3289392256. -/
 def row3289392256 : Certified 3289392256 :=
   Fan.certified 2 row3289392320 (by decide +kernel)
+
+/-- A finite model of profile 3289915584. -/
+def row3289915584 : Certified 3289915584 :=
+  Fan.certified 1 row3289916608 (by decide +kernel)
 
 /-- A finite model of profile 3289916416. -/
 def row3289916416 : Certified 3289916416 :=
@@ -3736,9 +4249,21 @@ def row3289916416 : Certified 3289916416 :=
 def row3289916544 : Certified 3289916544 :=
   Fan.certified 2 row3289916608 (by decide +kernel)
 
+/-- A finite model of profile 3339714560. -/
+def row3339714560 : Certified 3339714560 :=
+  Fan.certified 3 row3339714752 (by decide +kernel)
+
+/-- A finite model of profile 3339714688. -/
+def row3339714688 : Certified 3339714688 :=
+  Fan.certified 2 row3339714752 (by decide +kernel)
+
 /-- A finite model of profile 3339715584. -/
 def row3339715584 : Certified 3339715584 :=
   Fan.certified 3 row3339715776 (by decide +kernel)
+
+/-- A finite model of profile 3341811712. -/
+def row3341811712 : Certified 3341811712 :=
+  Fan.certified 3 row3341811904 (by decide +kernel)
 
 /-- A finite model of profile 3341812736. -/
 def row3341812736 : Certified 3341812736 :=
@@ -3748,6 +4273,10 @@ def row3341812736 : Certified 3341812736 :=
 def row3341812864 : Certified 3341812864 :=
   Fan.certified 2 row3341812928 (by decide +kernel)
 
+/-- A finite model of profile 3343917248. -/
+def row3343917248 : Certified 3343917248 :=
+  Fan.certified 1 row3343918272 (by decide +kernel)
+
 /-- A finite model of profile 3343918080. -/
 def row3343918080 : Certified 3343918080 :=
   Fan.certified 3 row3343918272 (by decide +kernel)
@@ -3756,9 +4285,29 @@ def row3343918080 : Certified 3343918080 :=
 def row3343918208 : Certified 3343918208 :=
   Fan.certified 2 row3343918272 (by decide +kernel)
 
+/-- A finite model of profile 3344441344. -/
+def row3344441344 : Certified 3344441344 :=
+  Fan.certified 3 row3344441536 (by decide +kernel)
+
+/-- A finite model of profile 3344441472. -/
+def row3344441472 : Certified 3344441472 :=
+  Fan.certified 2 row3344441536 (by decide +kernel)
+
+/-- A finite model of profile 3759144960. -/
+def row3759144960 : Certified 3759144960 :=
+  Fan.certified 3 row3759145152 (by decide +kernel)
+
+/-- A finite model of profile 3759145088. -/
+def row3759145088 : Certified 3759145088 :=
+  Fan.certified 2 row3759145152 (by decide +kernel)
+
 /-- A finite model of profile 3759145984. -/
 def row3759145984 : Certified 3759145984 :=
   Fan.certified 3 row3759146176 (by decide +kernel)
+
+/-- A finite model of profile 3759153344. -/
+def row3759153344 : Certified 3759153344 :=
+  Fan.certified 1 row3759154368 (by decide +kernel)
 
 /-- A finite model of profile 3759154176. -/
 def row3759154176 : Certified 3759154176 :=
@@ -3768,6 +4317,10 @@ def row3759154176 : Certified 3759154176 :=
 def row3759154304 : Certified 3759154304 :=
   Fan.certified 2 row3759154368 (by decide +kernel)
 
+/-- A finite model of profile 3761242304. -/
+def row3761242304 : Certified 3761242304 :=
+  Fan.certified 1 row3761243328 (by decide +kernel)
+
 /-- A finite model of profile 3761243136. -/
 def row3761243136 : Certified 3761243136 :=
   Fan.certified 3 row3761243328 (by decide +kernel)
@@ -3775,6 +4328,22 @@ def row3761243136 : Certified 3761243136 :=
 /-- A finite model of profile 3761243264. -/
 def row3761243264 : Certified 3761243264 :=
   Fan.certified 2 row3761243328 (by decide +kernel)
+
+/-- A finite model of profile 3792699392. -/
+def row3792699392 : Certified 3792699392 :=
+  Fan.certified 3 row3792699584 (by decide +kernel)
+
+/-- A finite model of profile 3792699520. -/
+def row3792699520 : Certified 3792699520 :=
+  Fan.certified 2 row3792699584 (by decide +kernel)
+
+/-- A finite model of profile 3792707584. -/
+def row3792707584 : Certified 3792707584 :=
+  Fan.certified 3 row3792707776 (by decide +kernel)
+
+/-- A finite model of profile 3792707712. -/
+def row3792707712 : Certified 3792707712 :=
+  Fan.certified 2 row3792707776 (by decide +kernel)
 
 /-- A finite model of profile 3792708608. -/
 def row3792708608 : Certified 3792708608 :=
@@ -3784,6 +4353,10 @@ def row3792708608 : Certified 3792708608 :=
 def row3792708736 : Certified 3792708736 :=
   Fan.certified 2 row3792708800 (by decide +kernel)
 
+/-- A finite model of profile 3793232064. -/
+def row3793232064 : Certified 3793232064 :=
+  Fan.certified 1 row3793233088 (by decide +kernel)
+
 /-- A finite model of profile 3793232896. -/
 def row3793232896 : Certified 3793232896 :=
   Fan.certified 3 row3793233088 (by decide +kernel)
@@ -3791,6 +4364,18 @@ def row3793232896 : Certified 3793232896 :=
 /-- A finite model of profile 3793233024. -/
 def row3793233024 : Certified 3793233024 :=
   Fan.certified 2 row3793233088 (by decide +kernel)
+
+/-- A finite model of profile 3794796544. -/
+def row3794796544 : Certified 3794796544 :=
+  Fan.certified 3 row3794796736 (by decide +kernel)
+
+/-- A finite model of profile 3794796672. -/
+def row3794796672 : Certified 3794796672 :=
+  Fan.certified 2 row3794796736 (by decide +kernel)
+
+/-- A finite model of profile 3826262208. -/
+def row3826262208 : Certified 3826262208 :=
+  Fan.certified 1 row3826263232 (by decide +kernel)
 
 /-- A finite model of profile 3826263040. -/
 def row3826263040 : Certified 3826263040 :=
@@ -3800,6 +4385,10 @@ def row3826263040 : Certified 3826263040 :=
 def row3826263168 : Certified 3826263168 :=
   Fan.certified 2 row3826263232 (by decide +kernel)
 
+/-- A finite model of profile 3826786496. -/
+def row3826786496 : Certified 3826786496 :=
+  Fan.certified 1 row3826787520 (by decide +kernel)
+
 /-- A finite model of profile 3826787328. -/
 def row3826787328 : Certified 3826787328 :=
   Fan.certified 3 row3826787520 (by decide +kernel)
@@ -3808,9 +4397,17 @@ def row3826787328 : Certified 3826787328 :=
 def row3826787456 : Certified 3826787456 :=
   Fan.certified 2 row3826787520 (by decide +kernel)
 
+/-- A finite model of profile 3876585472. -/
+def row3876585472 : Certified 3876585472 :=
+  Fan.certified 3 row3876585664 (by decide +kernel)
+
 /-- A finite model of profile 3876586496. -/
 def row3876586496 : Certified 3876586496 :=
   Fan.certified 3 row3876586688 (by decide +kernel)
+
+/-- A finite model of profile 3878682816. -/
+def row3878682816 : Certified 3878682816 :=
+  Fan.certified 1 row3878683840 (by decide +kernel)
 
 /-- A finite model of profile 3878683648. -/
 def row3878683648 : Certified 3878683648 :=
@@ -3819,6 +4416,18 @@ def row3878683648 : Certified 3878683648 :=
 /-- A finite model of profile 3878683776. -/
 def row3878683776 : Certified 3878683776 :=
   Fan.certified 2 row3878683840 (by decide +kernel)
+
+/-- A finite model of profile 3880787968. -/
+def row3880787968 : Certified 3880787968 :=
+  Fan.certified 3 row3880788160 (by decide +kernel)
+
+/-- A finite model of profile 3880788096. -/
+def row3880788096 : Certified 3880788096 :=
+  Fan.certified 2 row3880788160 (by decide +kernel)
+
+/-- A finite model of profile 3881312448. -/
+def row3881312448 : Certified 3881312448 :=
+  Fan.certified 1 row3881313472 (by decide +kernel)
 
 /-- A finite model of profile 3881313280. -/
 def row3881313280 : Certified 3881313280 :=
@@ -3848,6 +4457,10 @@ def row1152 : Certified 1152 :=
 def row2097152 : Certified 2097152 :=
   .double row3145856 (by decide +kernel)
 
+/-- A finite model of profile 2097280. -/
+def row2097280 : Certified 2097280 :=
+  .double row3145920 (by decide +kernel)
+
 /-- A finite model of profile 2098176. -/
 def row2098176 : Certified 2098176 :=
   .double row3146880 (by decide +kernel)
@@ -3855,6 +4468,10 @@ def row2098176 : Certified 2098176 :=
 /-- A finite model of profile 2098304. -/
 def row2098304 : Certified 2098304 :=
   .double row3146944 (by decide +kernel)
+
+/-- A finite model of profile 16777216. -/
+def row16777216 : Certified 16777216 :=
+  .double row17825920 (by decide +kernel)
 
 /-- A finite model of profile 16777344. -/
 def row16777344 : Certified 16777344 :=
@@ -3868,6 +4485,10 @@ def row16778240 : Certified 16778240 :=
 def row16778368 : Certified 16778368 :=
   .double row17827008 (by decide +kernel)
 
+/-- A finite model of profile 18874496. -/
+def row18874496 : Certified 18874496 :=
+  .double row19923136 (by decide +kernel)
+
 /-- A finite model of profile 18875392. -/
 def row18875392 : Certified 18875392 :=
   .double row19924096 (by decide +kernel)
@@ -3876,13 +4497,9 @@ def row18875392 : Certified 18875392 :=
 def row18875520 : Certified 18875520 :=
   .double row19924160 (by decide +kernel)
 
-/-- A finite model of profile 33554432. -/
-def row33554432 : Certified 33554432 :=
-  .double row34603136 (by decide +kernel)
-
 /-- A finite model of profile 33554560. -/
 def row33554560 : Certified 33554560 :=
-  .double row34603200 (by decide +kernel)
+  .double row303571136 (by decide +kernel)
 
 /-- A finite model of profile 33555456. -/
 def row33555456 : Certified 33555456 :=
@@ -3896,6 +4513,10 @@ def row33555584 : Certified 33555584 :=
 def row35651584 : Certified 35651584 :=
   .double row36700288 (by decide +kernel)
 
+/-- A finite model of profile 35651712. -/
+def row35651712 : Certified 35651712 :=
+  .double row36700352 (by decide +kernel)
+
 /-- A finite model of profile 35652608. -/
 def row35652608 : Certified 35652608 :=
   .double row36701312 (by decide +kernel)
@@ -3906,7 +4527,7 @@ def row35652736 : Certified 35652736 :=
 
 /-- A finite model of profile 50331776. -/
 def row50331776 : Certified 50331776 :=
-  .double row51380416 (by decide +kernel)
+  .double row320348352 (by decide +kernel)
 
 /-- A finite model of profile 50332672. -/
 def row50332672 : Certified 50332672 :=
@@ -3919,6 +4540,10 @@ def row50332800 : Certified 50332800 :=
 /-- A finite model of profile 52428800. -/
 def row52428800 : Certified 52428800 :=
   .double row53477504 (by decide +kernel)
+
+/-- A finite model of profile 52428928. -/
+def row52428928 : Certified 52428928 :=
+  .double row53477568 (by decide +kernel)
 
 /-- A finite model of profile 52429824. -/
 def row52429824 : Certified 52429824 :=
@@ -3946,7 +4571,7 @@ def row67114112 : Certified 67114112 :=
 
 /-- A finite model of profile 69206016. -/
 def row69206016 : Certified 69206016 :=
-  .double row70254592 (by decide +kernel)
+  .double row70254720 (by decide +kernel)
 
 /-- A finite model of profile 69206144. -/
 def row69206144 : Certified 69206144 :=
@@ -3976,6 +4601,10 @@ def row69211264 : Certified 69211264 :=
 def row75498496 : Certified 75498496 :=
   .double row76547200 (by decide +kernel)
 
+/-- A finite model of profile 77594752. -/
+def row77594752 : Certified 77594752 :=
+  .double row78643392 (by decide +kernel)
+
 /-- A finite model of profile 77595648. -/
 def row77595648 : Certified 77595648 :=
   .double row78644352 (by decide +kernel)
@@ -3986,7 +4615,7 @@ def row77595776 : Certified 77595776 :=
 
 /-- A finite model of profile 83886080. -/
 def row83886080 : Certified 83886080 :=
-  .double row84934784 (by decide +kernel)
+  .double row84942976 (by decide +kernel)
 
 /-- A finite model of profile 83886208. -/
 def row83886208 : Certified 83886208 :=
@@ -4048,6 +4677,10 @@ def row536871936 : Certified 536871936 :=
 def row536872064 : Certified 536872064 :=
   .double row537920704 (by decide +kernel)
 
+/-- A finite model of profile 538968064. -/
+def row538968064 : Certified 538968064 :=
+  .double row540016768 (by decide +kernel)
+
 /-- A finite model of profile 538968192. -/
 def row538968192 : Certified 538968192 :=
   .double row540016832 (by decide +kernel)
@@ -4060,13 +4693,9 @@ def row538969088 : Certified 538969088 :=
 def row538969216 : Certified 538969216 :=
   .double row540017856 (by decide +kernel)
 
-/-- A finite model of profile 603979776. -/
-def row603979776 : Certified 603979776 :=
-  .double row605028480 (by decide +kernel)
-
 /-- A finite model of profile 603979904. -/
 def row603979904 : Certified 603979904 :=
-  .double row605028544 (by decide +kernel)
+  .double row605036736 (by decide +kernel)
 
 /-- A finite model of profile 603980800. -/
 def row603980800 : Certified 603980800 :=
@@ -4076,9 +4705,9 @@ def row603980800 : Certified 603980800 :=
 def row603984896 : Certified 603984896 :=
   .double row605033600 (by decide +kernel)
 
-/-- A finite model of profile 606076928. -/
-def row606076928 : Certified 606076928 :=
-  .double row607125632 (by decide +kernel)
+/-- A finite model of profile 606077056. -/
+def row606077056 : Certified 606077056 :=
+  .double row607125696 (by decide +kernel)
 
 /-- A finite model of profile 606077952. -/
 def row606077952 : Certified 606077952 :=
@@ -4100,9 +4729,9 @@ def row606082048 : Certified 606082048 :=
 def row606082176 : Certified 606082176 :=
   .double row607130816 (by decide +kernel)
 
-/-- A finite model of profile 612368384. -/
-def row612368384 : Certified 612368384 :=
-  .double row613417088 (by decide +kernel)
+/-- A finite model of profile 612368512. -/
+def row612368512 : Certified 612368512 :=
+  .double row613425344 (by decide +kernel)
 
 /-- A finite model of profile 612369408. -/
 def row612369408 : Certified 612369408 :=
@@ -4119,6 +4748,10 @@ def row612373504 : Certified 612373504 :=
 /-- A finite model of profile 612373632. -/
 def row612373632 : Certified 612373632 :=
   .double row613430464 (by decide +kernel)
+
+/-- A finite model of profile 614465664. -/
+def row614465664 : Certified 614465664 :=
+  .double row615514304 (by decide +kernel)
 
 /-- A finite model of profile 614466560. -/
 def row614466560 : Certified 614466560 :=
@@ -4138,7 +4771,7 @@ def row614470784 : Certified 614470784 :=
 
 /-- A finite model of profile 620756992. -/
 def row620756992 : Certified 620756992 :=
-  .double row621805696 (by decide +kernel)
+  .double row621813888 (by decide +kernel)
 
 /-- A finite model of profile 620757120. -/
 def row620757120 : Certified 620757120 :=
@@ -4155,6 +4788,10 @@ def row620758144 : Certified 620758144 :=
 /-- A finite model of profile 620762112. -/
 def row620762112 : Certified 620762112 :=
   .double row620762240 (by decide +kernel)
+
+/-- A finite model of profile 622854144. -/
+def row622854144 : Certified 622854144 :=
+  .double row623902848 (by decide +kernel)
 
 /-- A finite model of profile 622854272. -/
 def row622854272 : Certified 622854272 :=
@@ -4180,6 +4817,10 @@ def row622859264 : Certified 622859264 :=
 def row622859392 : Certified 622859392 :=
   .double row623908032 (by decide +kernel)
 
+/-- A finite model of profile 629145600. -/
+def row629145600 : Certified 629145600 :=
+  .double row630194304 (by decide +kernel)
+
 /-- A finite model of profile 629145728. -/
 def row629145728 : Certified 629145728 :=
   .double row630194368 (by decide +kernel)
@@ -4199,6 +4840,10 @@ def row629150720 : Certified 629150720 :=
 /-- A finite model of profile 629150848. -/
 def row629150848 : Certified 629150848 :=
   .double row630199488 (by decide +kernel)
+
+/-- A finite model of profile 631242752. -/
+def row631242752 : Certified 631242752 :=
+  .double row632291456 (by decide +kernel)
 
 /-- A finite model of profile 631242880. -/
 def row631242880 : Certified 631242880 :=
@@ -4238,7 +4883,7 @@ def row1075838976 : Certified 1075838976 :=
 
 /-- A finite model of profile 1107296256. -/
 def row1107296256 : Certified 1107296256 :=
-  .double row1108344960 (by decide +kernel)
+  .double row1108353152 (by decide +kernel)
 
 /-- A finite model of profile 1107296384. -/
 def row1107296384 : Certified 1107296384 :=
@@ -4268,6 +4913,10 @@ def row1109394432 : Certified 1109394432 :=
 def row1109394560 : Certified 1109394560 :=
   .double row1110443200 (by decide +kernel)
 
+/-- A finite model of profile 1140850688. -/
+def row1140850688 : Certified 1140850688 :=
+  .double row1141899392 (by decide +kernel)
+
 /-- A finite model of profile 1140850816. -/
 def row1140850816 : Certified 1140850816 :=
   .double row1141899456 (by decide +kernel)
@@ -4290,7 +4939,7 @@ def row1149240448 : Certified 1149240448 :=
 
 /-- A finite model of profile 1191182336. -/
 def row1191182336 : Certified 1191182336 :=
-  .double row1192231040 (by decide +kernel)
+  .double row1196433536 (by decide +kernel)
 
 /-- A finite model of profile 1191182464. -/
 def row1191182464 : Certified 1191182464 :=
@@ -4340,6 +4989,10 @@ def row1193284608 : Certified 1193284608 :=
 def row1193284736 : Certified 1193284736 :=
   .double row1194333376 (by decide +kernel)
 
+/-- A finite model of profile 1610612736. -/
+def row1610612736 : Certified 1610612736 :=
+  .double row1611661440 (by decide +kernel)
+
 /-- A finite model of profile 1610612864. -/
 def row1610612864 : Certified 1610612864 :=
   .double row1611661504 (by decide +kernel)
@@ -4352,6 +5005,10 @@ def row1610613760 : Certified 1610613760 :=
 def row1610613888 : Certified 1610613888 :=
   .double row1611662528 (by decide +kernel)
 
+/-- A finite model of profile 1612710016. -/
+def row1612710016 : Certified 1612710016 :=
+  .double row1613758656 (by decide +kernel)
+
 /-- A finite model of profile 1612710912. -/
 def row1612710912 : Certified 1612710912 :=
   .double row1613759616 (by decide +kernel)
@@ -4360,13 +5017,9 @@ def row1612710912 : Certified 1612710912 :=
 def row1612711040 : Certified 1612711040 :=
   .double row1613759680 (by decide +kernel)
 
-/-- A finite model of profile 1644167168. -/
-def row1644167168 : Certified 1644167168 :=
-  .double row1645215872 (by decide +kernel)
-
 /-- A finite model of profile 1644167296. -/
 def row1644167296 : Certified 1644167296 :=
-  .double row1645215936 (by decide +kernel)
+  .double row2048401600 (by decide +kernel)
 
 /-- A finite model of profile 1644168192. -/
 def row1644168192 : Certified 1644168192 :=
@@ -4392,6 +5045,10 @@ def row1646265344 : Certified 1646265344 :=
 def row1646265472 : Certified 1646265472 :=
   .double row1647314112 (by decide +kernel)
 
+/-- A finite model of profile 1677721600. -/
+def row1677721600 : Certified 1677721600 :=
+  .double row1678770304 (by decide +kernel)
+
 /-- A finite model of profile 1677721728. -/
 def row1677721728 : Certified 1677721728 :=
   .double row1678770368 (by decide +kernel)
@@ -4408,6 +5065,10 @@ def row1677722752 : Certified 1677722752 :=
 def row1679818752 : Certified 1679818752 :=
   .double row1680867456 (by decide +kernel)
 
+/-- A finite model of profile 1679818880. -/
+def row1679818880 : Certified 1679818880 :=
+  .double row1680867520 (by decide +kernel)
+
 /-- A finite model of profile 1679819776. -/
 def row1679819776 : Certified 1679819776 :=
   .double row1680868480 (by decide +kernel)
@@ -4415,6 +5076,10 @@ def row1679819776 : Certified 1679819776 :=
 /-- A finite model of profile 1679819904. -/
 def row1679819904 : Certified 1679819904 :=
   .double row1680868544 (by decide +kernel)
+
+/-- A finite model of profile 1686110336. -/
+def row1686110336 : Certified 1686110336 :=
+  .double row2090344640 (by decide +kernel)
 
 /-- A finite model of profile 1686111232. -/
 def row1686111232 : Certified 1686111232 :=
@@ -4424,6 +5089,10 @@ def row1686111232 : Certified 1686111232 :=
 def row1686111360 : Certified 1686111360 :=
   .double row2090345664 (by decide +kernel)
 
+/-- A finite model of profile 1688207488. -/
+def row1688207488 : Certified 1688207488 :=
+  .double row1689256128 (by decide +kernel)
+
 /-- A finite model of profile 1688208384. -/
 def row1688208384 : Certified 1688208384 :=
   .double row1689257088 (by decide +kernel)
@@ -4431,6 +5100,10 @@ def row1688208384 : Certified 1688208384 :=
 /-- A finite model of profile 1688208512. -/
 def row1688208512 : Certified 1688208512 :=
   .double row1689257152 (by decide +kernel)
+
+/-- A finite model of profile 1728053248. -/
+def row1728053248 : Certified 1728053248 :=
+  .double row1733304448 (by decide +kernel)
 
 /-- A finite model of profile 1728053376. -/
 def row1728053376 : Certified 1728053376 :=
@@ -4476,6 +5149,10 @@ def row1730154496 : Certified 1730154496 :=
 def row1730155648 : Certified 1730155648 :=
   .double row1731204288 (by decide +kernel)
 
+/-- A finite model of profile 1736441984. -/
+def row1736441984 : Certified 1736441984 :=
+  .double row2144870592 (by decide +kernel)
+
 /-- A finite model of profile 1736442880. -/
 def row1736442880 : Certified 1736442880 :=
   .double row2144871552 (by decide +kernel)
@@ -4487,6 +5164,10 @@ def row1736443008 : Certified 1736443008 :=
 /-- A finite model of profile 1736447104. -/
 def row1736447104 : Certified 1736447104 :=
   .double row2144875712 (by decide +kernel)
+
+/-- A finite model of profile 1738539136. -/
+def row1738539136 : Certified 1738539136 :=
+  .double row2146967744 (by decide +kernel)
 
 /-- A finite model of profile 1738540032. -/
 def row1738540032 : Certified 1738540032 :=
@@ -4556,13 +5237,9 @@ def row1738545536 : Certified 1738545536 :=
 def row1738546048 : Certified 1738546048 :=
   .double row2147482576 (by decide +kernel)
 
-/-- A finite model of profile 2147483648. -/
-def row2147483648 : Certified 2147483648 :=
-  .double row2148532352 (by decide +kernel)
-
 /-- A finite model of profile 2147483776. -/
 def row2147483776 : Certified 2147483776 :=
-  .double row2148532416 (by decide +kernel)
+  .double row2148540608 (by decide +kernel)
 
 /-- A finite model of profile 2147484672. -/
 def row2147484672 : Certified 2147484672 :=
@@ -4576,6 +5253,10 @@ def row2147484800 : Certified 2147484800 :=
 def row2149580800 : Certified 2149580800 :=
   .double row2150629504 (by decide +kernel)
 
+/-- A finite model of profile 2149580928. -/
+def row2149580928 : Certified 2149580928 :=
+  .double row2150629568 (by decide +kernel)
+
 /-- A finite model of profile 2149581824. -/
 def row2149581824 : Certified 2149581824 :=
   .double row2150630528 (by decide +kernel)
@@ -4583,6 +5264,10 @@ def row2149581824 : Certified 2149581824 :=
 /-- A finite model of profile 2149581952. -/
 def row2149581952 : Certified 2149581952 :=
   .double row2150630592 (by decide +kernel)
+
+/-- A finite model of profile 2164260864. -/
+def row2164260864 : Certified 2164260864 :=
+  .double row2165309568 (by decide +kernel)
 
 /-- A finite model of profile 2164260992. -/
 def row2164260992 : Certified 2164260992 :=
@@ -4596,6 +5281,10 @@ def row2164261888 : Certified 2164261888 :=
 def row2164262016 : Certified 2164262016 :=
   .double row2165310656 (by decide +kernel)
 
+/-- A finite model of profile 2166358144. -/
+def row2166358144 : Certified 2166358144 :=
+  .double row2167406784 (by decide +kernel)
+
 /-- A finite model of profile 2166359040. -/
 def row2166359040 : Certified 2166359040 :=
   .double row2167407744 (by decide +kernel)
@@ -4606,7 +5295,7 @@ def row2166359168 : Certified 2166359168 :=
 
 /-- A finite model of profile 2181038080. -/
 def row2181038080 : Certified 2181038080 :=
-  .double row2182619136 (by decide +kernel)
+  .double row2182086784 (by decide +kernel)
 
 /-- A finite model of profile 2181038208. -/
 def row2181038208 : Certified 2181038208 :=
@@ -4622,7 +5311,7 @@ def row2183135360 : Certified 2183135360 :=
 
 /-- A finite model of profile 2197815424. -/
 def row2197815424 : Certified 2197815424 :=
-  .double row2198864064 (by decide +kernel)
+  .double row2198872256 (by decide +kernel)
 
 /-- A finite model of profile 2197816320. -/
 def row2197816320 : Certified 2197816320 :=
@@ -4635,6 +5324,10 @@ def row2197816448 : Certified 2197816448 :=
 /-- A finite model of profile 2199912448. -/
 def row2199912448 : Certified 2199912448 :=
   .double row2200961152 (by decide +kernel)
+
+/-- A finite model of profile 2199912576. -/
+def row2199912576 : Certified 2199912576 :=
+  .double row2200961216 (by decide +kernel)
 
 /-- A finite model of profile 2199913472. -/
 def row2199913472 : Certified 2199913472 :=
@@ -4692,13 +5385,13 @@ def row2216694784 : Certified 2216694784 :=
 def row2216694912 : Certified 2216694912 :=
   .double row2217743552 (by decide +kernel)
 
-/-- A finite model of profile 2222981120. -/
-def row2222981120 : Certified 2222981120 :=
-  .double row2224029824 (by decide +kernel)
-
 /-- A finite model of profile 2222982144. -/
 def row2222982144 : Certified 2222982144 :=
   .double row2222990464 (by decide +kernel)
+
+/-- A finite model of profile 2225078400. -/
+def row2225078400 : Certified 2225078400 :=
+  .double row2226127040 (by decide +kernel)
 
 /-- A finite model of profile 2225079296. -/
 def row2225079296 : Certified 2225079296 :=
@@ -4710,7 +5403,7 @@ def row2225079424 : Certified 2225079424 :=
 
 /-- A finite model of profile 2231369728. -/
 def row2231369728 : Certified 2231369728 :=
-  .double row2232418432 (by decide +kernel)
+  .double row2232426624 (by decide +kernel)
 
 /-- A finite model of profile 2231369856. -/
 def row2231369856 : Certified 2231369856 :=
@@ -4772,17 +5465,17 @@ def row2684355584 : Certified 2684355584 :=
 def row2684355712 : Certified 2684355712 :=
   .double row2685404352 (by decide +kernel)
 
+/-- A finite model of profile 2686451712. -/
+def row2686451712 : Certified 2686451712 :=
+  .double row2687500416 (by decide +kernel)
+
 /-- A finite model of profile 2686451840. -/
 def row2686451840 : Certified 2686451840 :=
   .double row2687500480 (by decide +kernel)
 
-/-- A finite model of profile 2751463424. -/
-def row2751463424 : Certified 2751463424 :=
-  .double row2752512128 (by decide +kernel)
-
 /-- A finite model of profile 2751463552. -/
 def row2751463552 : Certified 2751463552 :=
-  .double row2752512192 (by decide +kernel)
+  .double row2752520384 (by decide +kernel)
 
 /-- A finite model of profile 2751464448. -/
 def row2751464448 : Certified 2751464448 :=
@@ -4795,6 +5488,10 @@ def row2751464576 : Certified 2751464576 :=
 /-- A finite model of profile 2751468544. -/
 def row2751468544 : Certified 2751468544 :=
   .double row2751476864 (by decide +kernel)
+
+/-- A finite model of profile 2753560576. -/
+def row2753560576 : Certified 2753560576 :=
+  .double row2754609280 (by decide +kernel)
 
 /-- A finite model of profile 2753560704. -/
 def row2753560704 : Certified 2753560704 :=
@@ -4820,6 +5517,10 @@ def row2753565696 : Certified 2753565696 :=
 def row2753565824 : Certified 2753565824 :=
   .double row2754614464 (by decide +kernel)
 
+/-- A finite model of profile 2759852160. -/
+def row2759852160 : Certified 2759852160 :=
+  .double row2760900800 (by decide +kernel)
+
 /-- A finite model of profile 2759853056. -/
 def row2759853056 : Certified 2759853056 :=
   .double row2760901760 (by decide +kernel)
@@ -4831,6 +5532,10 @@ def row2759853184 : Certified 2759853184 :=
 /-- A finite model of profile 2759857280. -/
 def row2759857280 : Certified 2759857280 :=
   .double row2760905920 (by decide +kernel)
+
+/-- A finite model of profile 2761949312. -/
+def row2761949312 : Certified 2761949312 :=
+  .double row2762997952 (by decide +kernel)
 
 /-- A finite model of profile 2761950208. -/
 def row2761950208 : Certified 2761950208 :=
@@ -4868,6 +5573,10 @@ def row2768245760 : Certified 2768245760 :=
 def row2770337792 : Certified 2770337792 :=
   .double row2771386496 (by decide +kernel)
 
+/-- A finite model of profile 2770337920. -/
+def row2770337920 : Certified 2770337920 :=
+  .double row2771386560 (by decide +kernel)
+
 /-- A finite model of profile 2770338816. -/
 def row2770338816 : Certified 2770338816 :=
   .double row2771387520 (by decide +kernel)
@@ -4883,6 +5592,10 @@ def row2770341888 : Certified 2770341888 :=
 /-- A finite model of profile 2770343040. -/
 def row2770343040 : Certified 2770343040 :=
   .double row2771391680 (by decide +kernel)
+
+/-- A finite model of profile 2776629248. -/
+def row2776629248 : Certified 2776629248 :=
+  .double row2777686144 (by decide +kernel)
 
 /-- A finite model of profile 2776629376. -/
 def row2776629376 : Certified 2776629376 :=
@@ -4936,6 +5649,10 @@ def row3254781056 : Certified 3254781056 :=
 def row3256877056 : Certified 3256877056 :=
   .double row3257925760 (by decide +kernel)
 
+/-- A finite model of profile 3288334464. -/
+def row3288334464 : Certified 3288334464 :=
+  .double row3289391296 (by decide +kernel)
+
 /-- A finite model of profile 3288335360. -/
 def row3288335360 : Certified 3288335360 :=
   .double row3289392256 (by decide +kernel)
@@ -4954,7 +5671,7 @@ def row3296724096 : Certified 3296724096 :=
 
 /-- A finite model of profile 3338665984. -/
 def row3338665984 : Certified 3338665984 :=
-  .double row3339714688 (by decide +kernel)
+  .double row3344441472 (by decide +kernel)
 
 /-- A finite model of profile 3338666112. -/
 def row3338666112 : Certified 3338666112 :=
@@ -5006,7 +5723,7 @@ def row3340768384 : Certified 3340768384 :=
 
 /-- A finite model of profile 3758096512. -/
 def row3758096512 : Certified 3758096512 :=
-  .double row3759145152 (by decide +kernel)
+  .double row3759153344 (by decide +kernel)
 
 /-- A finite model of profile 3758097408. -/
 def row3758097408 : Certified 3758097408 :=
@@ -5034,7 +5751,7 @@ def row3760194688 : Certified 3760194688 :=
 
 /-- A finite model of profile 3791650816. -/
 def row3791650816 : Certified 3791650816 :=
-  .double row3792699520 (by decide +kernel)
+  .double row3792707712 (by decide +kernel)
 
 /-- A finite model of profile 3791650944. -/
 def row3791650944 : Certified 3791650944 :=
@@ -5056,6 +5773,10 @@ def row3793747968 : Certified 3793747968 :=
 def row3793748096 : Certified 3793748096 :=
   .double row3794796736 (by decide +kernel)
 
+/-- A finite model of profile 3825205376. -/
+def row3825205376 : Certified 3825205376 :=
+  .double row3826262208 (by decide +kernel)
+
 /-- A finite model of profile 3825206272. -/
 def row3825206272 : Certified 3825206272 :=
   .double row3826263168 (by decide +kernel)
@@ -5067,6 +5788,10 @@ def row3825206400 : Certified 3825206400 :=
 /-- A finite model of profile 3833595008. -/
 def row3833595008 : Certified 3833595008 :=
   .double row3835176128 (by decide +kernel)
+
+/-- A finite model of profile 3875536896. -/
+def row3875536896 : Certified 3875536896 :=
+  .double row3880788096 (by decide +kernel)
 
 /-- A finite model of profile 3875537024. -/
 def row3875537024 : Certified 3875537024 :=
@@ -5088,9 +5813,9 @@ def row3875542016 : Certified 3875542016 :=
 def row3875542144 : Certified 3875542144 :=
   .double row3880793280 (by decide +kernel)
 
-/-- A finite model of profile 3877634048. -/
-def row3877634048 : Certified 3877634048 :=
-  .double row3878682752 (by decide +kernel)
+/-- A finite model of profile 3877634176. -/
+def row3877634176 : Certified 3877634176 :=
+  .double row3878682816 (by decide +kernel)
 
 /-- A finite model of profile 3877635072. -/
 def row3877635072 : Certified 3877635072 :=
@@ -5143,6 +5868,10 @@ def row83899392 : Certified 83899392 :=
 /-- A finite model of profile 84939776. -/
 def row84939776 : Certified 84939776 :=
   .twins row84939904 (by decide +kernel)
+
+/-- A finite model of profile 84943872. -/
+def row84943872 : Certified 84943872 :=
+  .twins row84942976 (by decide +kernel)
 
 /-- A finite model of profile 84944000. -/
 def row84944000 : Certified 84944000 :=
@@ -5204,6 +5933,10 @@ def row620770304 : Certified 620770304 :=
 def row621810688 : Certified 621810688 :=
   .twins row621810816 (by decide +kernel)
 
+/-- A finite model of profile 621814784. -/
+def row621814784 : Certified 621814784 :=
+  .twins row621813888 (by decide +kernel)
+
 /-- A finite model of profile 621814912. -/
 def row621814912 : Certified 621814912 :=
   .twins row621813952 (by decide +kernel)
@@ -5240,6 +5973,10 @@ def row1194333184 : Certified 1194333184 :=
 def row1195389952 : Certified 1195389952 :=
   .twins row1195390080 (by decide +kernel)
 
+/-- A finite model of profile 1196434432. -/
+def row1196434432 : Certified 1196434432 :=
+  .twins row1196433536 (by decide +kernel)
+
 /-- A finite model of profile 1196434560. -/
 def row1196434560 : Certified 1196434560 :=
   .twins row1196433600 (by decide +kernel)
@@ -5275,6 +6012,10 @@ def row1731204096 : Certified 1731204096 :=
 /-- A finite model of profile 1732260864. -/
 def row1732260864 : Certified 1732260864 :=
   .twins row1732260992 (by decide +kernel)
+
+/-- A finite model of profile 1733305344. -/
+def row1733305344 : Certified 1733305344 :=
+  .twins row1733304448 (by decide +kernel)
 
 /-- A finite model of profile 1733305472. -/
 def row1733305472 : Certified 1733305472 :=
@@ -5364,6 +6105,10 @@ def row2231383040 : Certified 2231383040 :=
 def row2232423424 : Certified 2232423424 :=
   .twins row2232423552 (by decide +kernel)
 
+/-- A finite model of profile 2232427520. -/
+def row2232427520 : Certified 2232427520 :=
+  .twins row2232426624 (by decide +kernel)
+
 /-- A finite model of profile 2232427648. -/
 def row2232427648 : Certified 2232427648 :=
   .twins row2232426688 (by decide +kernel)
@@ -5387,6 +6132,10 @@ def row2752517120 : Certified 2752517120 :=
 /-- A finite model of profile 2752525440. -/
 def row2752525440 : Certified 2752525440 :=
   .twins row2752525504 (by decide +kernel)
+
+/-- A finite model of profile 2753045504. -/
+def row2753045504 : Certified 2753045504 :=
+  .twins row2753044608 (by decide +kernel)
 
 /-- A finite model of profile 2753045632. -/
 def row2753045632 : Certified 2753045632 :=
@@ -5412,6 +6161,10 @@ def row2768253952 : Certified 2768253952 :=
 def row2769294336 : Certified 2769294336 :=
   .twins row2769294464 (by decide +kernel)
 
+/-- A finite model of profile 2769298432. -/
+def row2769298432 : Certified 2769298432 :=
+  .twins row2769297536 (by decide +kernel)
+
 /-- A finite model of profile 2769298560. -/
 def row2769298560 : Certified 2769298560 :=
   .twins row2769297600 (by decide +kernel)
@@ -5435,6 +6188,10 @@ def row2776630272 : Certified 2776630272 :=
 /-- A finite model of profile 2776642560. -/
 def row2776642560 : Certified 2776642560 :=
   .twins row2776642688 (by decide +kernel)
+
+/-- A finite model of profile 2777678848. -/
+def row2777678848 : Certified 2777678848 :=
+  .twins row2777677952 (by decide +kernel)
 
 /-- A finite model of profile 2777678976. -/
 def row2777678976 : Certified 2777678976 :=
@@ -5488,6 +6245,10 @@ def row3342873600 : Certified 3342873600 :=
 def row3343922304 : Certified 3343922304 :=
   .twins row3343922368 (by decide +kernel)
 
+/-- A finite model of profile 3344442368. -/
+def row3344442368 : Certified 3344442368 :=
+  .twins row3344441472 (by decide +kernel)
+
 /-- A finite model of profile 3344442496. -/
 def row3344442496 : Certified 3344442496 :=
   .twins row3344441536 (by decide +kernel)
@@ -5520,6 +6281,10 @@ def row3878687872 : Certified 3878687872 :=
 def row3879744512 : Certified 3879744512 :=
   .twins row3879744640 (by decide +kernel)
 
+/-- A finite model of profile 3880788992. -/
+def row3880788992 : Certified 3880788992 :=
+  .twins row3880788096 (by decide +kernel)
+
 /-- A finite model of profile 3880789120. -/
 def row3880789120 : Certified 3880789120 :=
   .twins row3880788160 (by decide +kernel)
@@ -5535,138 +6300,6 @@ def row3881317504 : Certified 3881317504 :=
 /-- A finite model of profile 1056768. -/
 def row1056768 : Certified 1056768 :=
   .cap row1057792 (by decide +kernel)
-
-/-- A finite model of profile 1056960. -/
-def row1056960 : Certified 1056960 :=
-  .cap row1057984 (by decide +kernel)
-
-/-- A finite model of profile 1581056. -/
-def row1581056 : Certified 1581056 :=
-  .cap row1582080 (by decide +kernel)
-
-/-- A finite model of profile 1581184. -/
-def row1581184 : Certified 1581184 :=
-  .cap row1582208 (by decide +kernel)
-
-/-- A finite model of profile 1581248. -/
-def row1581248 : Certified 1581248 :=
-  .cap row1582272 (by decide +kernel)
-
-/-- A finite model of profile 3145728. -/
-def row3145728 : Certified 3145728 :=
-  .cap row3146752 (by decide +kernel)
-
-/-- A finite model of profile 3145920. -/
-def row3145920 : Certified 3145920 :=
-  .cap row3146944 (by decide +kernel)
-
-/-- A finite model of profile 17825792. -/
-def row17825792 : Certified 17825792 :=
-  .cap row17826816 (by decide +kernel)
-
-/-- A finite model of profile 17825920. -/
-def row17825920 : Certified 17825920 :=
-  .cap row17826944 (by decide +kernel)
-
-/-- A finite model of profile 17833984. -/
-def row17833984 : Certified 17833984 :=
-  .cap row17835008 (by decide +kernel)
-
-/-- A finite model of profile 17834112. -/
-def row17834112 : Certified 17834112 :=
-  .cap row17835136 (by decide +kernel)
-
-/-- A finite model of profile 17834176. -/
-def row17834176 : Certified 17834176 :=
-  .cap row17835200 (by decide +kernel)
-
-/-- A finite model of profile 18358272. -/
-def row18358272 : Certified 18358272 :=
-  .cap row18359296 (by decide +kernel)
-
-/-- A finite model of profile 18358400. -/
-def row18358400 : Certified 18358400 :=
-  .cap row18359424 (by decide +kernel)
-
-/-- A finite model of profile 18358464. -/
-def row18358464 : Certified 18358464 :=
-  .cap row18359488 (by decide +kernel)
-
-/-- A finite model of profile 18874368. -/
-def row18874368 : Certified 18874368 :=
-  .cap row18875392 (by decide +kernel)
-
-/-- A finite model of profile 19922944. -/
-def row19922944 : Certified 19922944 :=
-  .cap row19923968 (by decide +kernel)
-
-/-- A finite model of profile 19923072. -/
-def row19923072 : Certified 19923072 :=
-  .cap row19924096 (by decide +kernel)
-
-/-- A finite model of profile 19923136. -/
-def row19923136 : Certified 19923136 :=
-  .cap row19924160 (by decide +kernel)
-
-/-- A finite model of profile 35135488. -/
-def row35135488 : Certified 35135488 :=
-  .cap row35136512 (by decide +kernel)
-
-/-- A finite model of profile 35135616. -/
-def row35135616 : Certified 35135616 :=
-  .cap row35136640 (by decide +kernel)
-
-/-- A finite model of profile 35135680. -/
-def row35135680 : Certified 35135680 :=
-  .cap row35136704 (by decide +kernel)
-
-/-- A finite model of profile 36700352. -/
-def row36700352 : Certified 36700352 :=
-  .cap row36701376 (by decide +kernel)
-
-/-- A finite model of profile 50331648. -/
-def row50331648 : Certified 50331648 :=
-  .cap row50332672 (by decide +kernel)
-
-/-- A finite model of profile 51380224. -/
-def row51380224 : Certified 51380224 :=
-  .cap row51381248 (by decide +kernel)
-
-/-- A finite model of profile 51380352. -/
-def row51380352 : Certified 51380352 :=
-  .cap row51381376 (by decide +kernel)
-
-/-- A finite model of profile 51388416. -/
-def row51388416 : Certified 51388416 :=
-  .cap row51389440 (by decide +kernel)
-
-/-- A finite model of profile 51388544. -/
-def row51388544 : Certified 51388544 :=
-  .cap row51389568 (by decide +kernel)
-
-/-- A finite model of profile 51388608. -/
-def row51388608 : Certified 51388608 :=
-  .cap row51389632 (by decide +kernel)
-
-/-- A finite model of profile 51912704. -/
-def row51912704 : Certified 51912704 :=
-  .cap row51913728 (by decide +kernel)
-
-/-- A finite model of profile 51912832. -/
-def row51912832 : Certified 51912832 :=
-  .cap row51913856 (by decide +kernel)
-
-/-- A finite model of profile 51912896. -/
-def row51912896 : Certified 51912896 :=
-  .cap row51913920 (by decide +kernel)
-
-/-- A finite model of profile 53477376. -/
-def row53477376 : Certified 53477376 :=
-  .cap row53478400 (by decide +kernel)
-
-/-- A finite model of profile 53477568. -/
-def row53477568 : Certified 53477568 :=
-  .cap row53478592 (by decide +kernel)
 
 /-- A finite model of profile 67113088. -/
 def row67113088 : Certified 67113088 :=
@@ -5684,18 +6317,6 @@ def row68161664 : Certified 68161664 :=
 def row68161728 : Certified 68161728 :=
   .cap row68162752 (by decide +kernel)
 
-/-- A finite model of profile 68165632. -/
-def row68165632 : Certified 68165632 :=
-  .cap row68166656 (by decide +kernel)
-
-/-- A finite model of profile 68165760. -/
-def row68165760 : Certified 68165760 :=
-  .cap row68166784 (by decide +kernel)
-
-/-- A finite model of profile 68165824. -/
-def row68165824 : Certified 68165824 :=
-  .cap row68166848 (by decide +kernel)
-
 /-- A finite model of profile 68169856. -/
 def row68169856 : Certified 68169856 :=
   .cap row68170880 (by decide +kernel)
@@ -5712,17 +6333,9 @@ def row68689920 : Certified 68689920 :=
 def row68690048 : Certified 68690048 :=
   .cap row68691072 (by decide +kernel)
 
-/-- A finite model of profile 68690112. -/
-def row68690112 : Certified 68690112 :=
-  .cap row68691136 (by decide +kernel)
-
 /-- A finite model of profile 70258880. -/
 def row70258880 : Certified 70258880 :=
   .cap row70259904 (by decide +kernel)
-
-/-- A finite model of profile 75497472. -/
-def row75497472 : Certified 75497472 :=
-  .cap row75498496 (by decide +kernel)
 
 /-- A finite model of profile 75497600. -/
 def row75497600 : Certified 75497600 :=
@@ -5736,30 +6349,6 @@ def row75505664 : Certified 75505664 :=
 def row75505792 : Certified 75505792 :=
   .cap row75506816 (by decide +kernel)
 
-/-- A finite model of profile 76546048. -/
-def row76546048 : Certified 76546048 :=
-  .cap row76547072 (by decide +kernel)
-
-/-- A finite model of profile 76546176. -/
-def row76546176 : Certified 76546176 :=
-  .cap row76547200 (by decide +kernel)
-
-/-- A finite model of profile 76546240. -/
-def row76546240 : Certified 76546240 :=
-  .cap row76547264 (by decide +kernel)
-
-/-- A finite model of profile 76554240. -/
-def row76554240 : Certified 76554240 :=
-  .cap row76555264 (by decide +kernel)
-
-/-- A finite model of profile 76554368. -/
-def row76554368 : Certified 76554368 :=
-  .cap row76555392 (by decide +kernel)
-
-/-- A finite model of profile 76554432. -/
-def row76554432 : Certified 76554432 :=
-  .cap row76555456 (by decide +kernel)
-
 /-- A finite model of profile 77078656. -/
 def row77078656 : Certified 77078656 :=
   .cap row77079680 (by decide +kernel)
@@ -5767,18 +6356,6 @@ def row77078656 : Certified 77078656 :=
 /-- A finite model of profile 77078720. -/
 def row77078720 : Certified 77078720 :=
   .cap row77079744 (by decide +kernel)
-
-/-- A finite model of profile 78643200. -/
-def row78643200 : Certified 78643200 :=
-  .cap row78644224 (by decide +kernel)
-
-/-- A finite model of profile 78643328. -/
-def row78643328 : Certified 78643328 :=
-  .cap row78644352 (by decide +kernel)
-
-/-- A finite model of profile 78643392. -/
-def row78643392 : Certified 78643392 :=
-  .cap row78644416 (by decide +kernel)
 
 /-- A finite model of profile 83890176. -/
 def row83890176 : Certified 83890176 :=
@@ -5808,10 +6385,6 @@ def row84938880 : Certified 84938880 :=
 def row84938944 : Certified 84938944 :=
   .cap row84939968 (by decide +kernel)
 
-/-- A finite model of profile 84942976. -/
-def row84942976 : Certified 84942976 :=
-  .cap row84944000 (by decide +kernel)
-
 /-- A finite model of profile 84947072. -/
 def row84947072 : Certified 84947072 :=
   .cap row84948096 (by decide +kernel)
@@ -5820,14 +6393,6 @@ def row84947072 : Certified 84947072 :=
 def row84947136 : Certified 84947136 :=
   .cap row84948160 (by decide +kernel)
 
-/-- A finite model of profile 85467264. -/
-def row85467264 : Certified 85467264 :=
-  .cap row85468288 (by decide +kernel)
-
-/-- A finite model of profile 85467328. -/
-def row85467328 : Certified 85467328 :=
-  .cap row85468352 (by decide +kernel)
-
 /-- A finite model of profile 87035904. -/
 def row87035904 : Certified 87035904 :=
   .cap row87036928 (by decide +kernel)
@@ -5835,106 +6400,6 @@ def row87035904 : Certified 87035904 :=
 /-- A finite model of profile 87036096. -/
 def row87036096 : Certified 87036096 :=
   .cap row87037120 (by decide +kernel)
-
-/-- A finite model of profile 270016512. -/
-def row270016512 : Certified 270016512 :=
-  .cap row270017536 (by decide +kernel)
-
-/-- A finite model of profile 270016640. -/
-def row270016640 : Certified 270016640 :=
-  .cap row270017664 (by decide +kernel)
-
-/-- A finite model of profile 270016704. -/
-def row270016704 : Certified 270016704 :=
-  .cap row270017728 (by decide +kernel)
-
-/-- A finite model of profile 303570944. -/
-def row303570944 : Certified 303570944 :=
-  .cap row303571968 (by decide +kernel)
-
-/-- A finite model of profile 303571072. -/
-def row303571072 : Certified 303571072 :=
-  .cap row303572096 (by decide +kernel)
-
-/-- A finite model of profile 303571136. -/
-def row303571136 : Certified 303571136 :=
-  .cap row303572160 (by decide +kernel)
-
-/-- A finite model of profile 320348160. -/
-def row320348160 : Certified 320348160 :=
-  .cap row320349184 (by decide +kernel)
-
-/-- A finite model of profile 320348288. -/
-def row320348288 : Certified 320348288 :=
-  .cap row320349312 (by decide +kernel)
-
-/-- A finite model of profile 320348352. -/
-def row320348352 : Certified 320348352 :=
-  .cap row320349376 (by decide +kernel)
-
-/-- A finite model of profile 337125376. -/
-def row337125376 : Certified 337125376 :=
-  .cap row337126400 (by decide +kernel)
-
-/-- A finite model of profile 337125504. -/
-def row337125504 : Certified 337125504 :=
-  .cap row337126528 (by decide +kernel)
-
-/-- A finite model of profile 337125568. -/
-def row337125568 : Certified 337125568 :=
-  .cap row337126592 (by decide +kernel)
-
-/-- A finite model of profile 345513984. -/
-def row345513984 : Certified 345513984 :=
-  .cap row345515008 (by decide +kernel)
-
-/-- A finite model of profile 345514112. -/
-def row345514112 : Certified 345514112 :=
-  .cap row345515136 (by decide +kernel)
-
-/-- A finite model of profile 345514176. -/
-def row345514176 : Certified 345514176 :=
-  .cap row345515200 (by decide +kernel)
-
-/-- A finite model of profile 537919488. -/
-def row537919488 : Certified 537919488 :=
-  .cap row537920512 (by decide +kernel)
-
-/-- A finite model of profile 537927680. -/
-def row537927680 : Certified 537927680 :=
-  .cap row537928704 (by decide +kernel)
-
-/-- A finite model of profile 537927808. -/
-def row537927808 : Certified 537927808 :=
-  .cap row537928832 (by decide +kernel)
-
-/-- A finite model of profile 537927872. -/
-def row537927872 : Certified 537927872 :=
-  .cap row537928896 (by decide +kernel)
-
-/-- A finite model of profile 538451968. -/
-def row538451968 : Certified 538451968 :=
-  .cap row538452992 (by decide +kernel)
-
-/-- A finite model of profile 538452096. -/
-def row538452096 : Certified 538452096 :=
-  .cap row538453120 (by decide +kernel)
-
-/-- A finite model of profile 538452160. -/
-def row538452160 : Certified 538452160 :=
-  .cap row538453184 (by decide +kernel)
-
-/-- A finite model of profile 538968064. -/
-def row538968064 : Certified 538968064 :=
-  .cap row538969088 (by decide +kernel)
-
-/-- A finite model of profile 540016640. -/
-def row540016640 : Certified 540016640 :=
-  .cap row540017664 (by decide +kernel)
-
-/-- A finite model of profile 540016768. -/
-def row540016768 : Certified 540016768 :=
-  .cap row540017792 (by decide +kernel)
 
 /-- A finite model of profile 603983872. -/
 def row603983872 : Certified 603983872 :=
@@ -5952,10 +6417,6 @@ def row603992064 : Certified 603992064 :=
 def row603992192 : Certified 603992192 :=
   .cap row603993216 (by decide +kernel)
 
-/-- A finite model of profile 605028352. -/
-def row605028352 : Certified 605028352 :=
-  .cap row605029376 (by decide +kernel)
-
 /-- A finite model of profile 605032448. -/
 def row605032448 : Certified 605032448 :=
   .cap row605033472 (by decide +kernel)
@@ -5968,18 +6429,6 @@ def row605032576 : Certified 605032576 :=
 def row605032640 : Certified 605032640 :=
   .cap row605033664 (by decide +kernel)
 
-/-- A finite model of profile 605036544. -/
-def row605036544 : Certified 605036544 :=
-  .cap row605037568 (by decide +kernel)
-
-/-- A finite model of profile 605036672. -/
-def row605036672 : Certified 605036672 :=
-  .cap row605037696 (by decide +kernel)
-
-/-- A finite model of profile 605036736. -/
-def row605036736 : Certified 605036736 :=
-  .cap row605037760 (by decide +kernel)
-
 /-- A finite model of profile 605040768. -/
 def row605040768 : Certified 605040768 :=
   .cap row605041792 (by decide +kernel)
@@ -5988,26 +6437,6 @@ def row605040768 : Certified 605040768 :=
 def row605040832 : Certified 605040832 :=
   .cap row605041856 (by decide +kernel)
 
-/-- A finite model of profile 605560832. -/
-def row605560832 : Certified 605560832 :=
-  .cap row605561856 (by decide +kernel)
-
-/-- A finite model of profile 605560960. -/
-def row605560960 : Certified 605560960 :=
-  .cap row605561984 (by decide +kernel)
-
-/-- A finite model of profile 605561024. -/
-def row605561024 : Certified 605561024 :=
-  .cap row605562048 (by decide +kernel)
-
-/-- A finite model of profile 607125504. -/
-def row607125504 : Certified 607125504 :=
-  .cap row607126528 (by decide +kernel)
-
-/-- A finite model of profile 607125696. -/
-def row607125696 : Certified 607125696 :=
-  .cap row607126720 (by decide +kernel)
-
 /-- A finite model of profile 607129600. -/
 def row607129600 : Certified 607129600 :=
   .cap row607130624 (by decide +kernel)
@@ -6015,10 +6444,6 @@ def row607129600 : Certified 607129600 :=
 /-- A finite model of profile 607129792. -/
 def row607129792 : Certified 607129792 :=
   .cap row607130816 (by decide +kernel)
-
-/-- A finite model of profile 612368512. -/
-def row612368512 : Certified 612368512 :=
-  .cap row612369536 (by decide +kernel)
 
 /-- A finite model of profile 612372608. -/
 def row612372608 : Certified 612372608 :=
@@ -6040,10 +6465,6 @@ def row612380672 : Certified 612380672 :=
 def row612380800 : Certified 612380800 :=
   .cap row612381824 (by decide +kernel)
 
-/-- A finite model of profile 613416960. -/
-def row613416960 : Certified 613416960 :=
-  .cap row613417984 (by decide +kernel)
-
 /-- A finite model of profile 613421056. -/
 def row613421056 : Certified 613421056 :=
   .cap row613422080 (by decide +kernel)
@@ -6056,18 +6477,6 @@ def row613421184 : Certified 613421184 :=
 def row613421248 : Certified 613421248 :=
   .cap row613422272 (by decide +kernel)
 
-/-- A finite model of profile 613425152. -/
-def row613425152 : Certified 613425152 :=
-  .cap row613426176 (by decide +kernel)
-
-/-- A finite model of profile 613425280. -/
-def row613425280 : Certified 613425280 :=
-  .cap row613426304 (by decide +kernel)
-
-/-- A finite model of profile 613425344. -/
-def row613425344 : Certified 613425344 :=
-  .cap row613426368 (by decide +kernel)
-
 /-- A finite model of profile 613429376. -/
 def row613429376 : Certified 613429376 :=
   .cap row613430400 (by decide +kernel)
@@ -6075,30 +6484,6 @@ def row613429376 : Certified 613429376 :=
 /-- A finite model of profile 613429440. -/
 def row613429440 : Certified 613429440 :=
   .cap row613430464 (by decide +kernel)
-
-/-- A finite model of profile 613949440. -/
-def row613949440 : Certified 613949440 :=
-  .cap row613950464 (by decide +kernel)
-
-/-- A finite model of profile 613949568. -/
-def row613949568 : Certified 613949568 :=
-  .cap row613950592 (by decide +kernel)
-
-/-- A finite model of profile 613949632. -/
-def row613949632 : Certified 613949632 :=
-  .cap row613950656 (by decide +kernel)
-
-/-- A finite model of profile 615514112. -/
-def row615514112 : Certified 615514112 :=
-  .cap row615515136 (by decide +kernel)
-
-/-- A finite model of profile 615514240. -/
-def row615514240 : Certified 615514240 :=
-  .cap row615515264 (by decide +kernel)
-
-/-- A finite model of profile 615514304. -/
-def row615514304 : Certified 615514304 :=
-  .cap row615515328 (by decide +kernel)
 
 /-- A finite model of profile 615518208. -/
 def row615518208 : Certified 615518208 :=
@@ -6128,10 +6513,6 @@ def row620769280 : Certified 620769280 :=
 def row620769408 : Certified 620769408 :=
   .cap row620770432 (by decide +kernel)
 
-/-- A finite model of profile 621805568. -/
-def row621805568 : Certified 621805568 :=
-  .cap row621806592 (by decide +kernel)
-
 /-- A finite model of profile 621809664. -/
 def row621809664 : Certified 621809664 :=
   .cap row621810688 (by decide +kernel)
@@ -6144,10 +6525,6 @@ def row621809792 : Certified 621809792 :=
 def row621809856 : Certified 621809856 :=
   .cap row621810880 (by decide +kernel)
 
-/-- A finite model of profile 621813888. -/
-def row621813888 : Certified 621813888 :=
-  .cap row621814912 (by decide +kernel)
-
 /-- A finite model of profile 621817984. -/
 def row621817984 : Certified 621817984 :=
   .cap row621819008 (by decide +kernel)
@@ -6156,26 +6533,6 @@ def row621817984 : Certified 621817984 :=
 def row621818048 : Certified 621818048 :=
   .cap row621819072 (by decide +kernel)
 
-/-- A finite model of profile 622338048. -/
-def row622338048 : Certified 622338048 :=
-  .cap row622339072 (by decide +kernel)
-
-/-- A finite model of profile 622338176. -/
-def row622338176 : Certified 622338176 :=
-  .cap row622339200 (by decide +kernel)
-
-/-- A finite model of profile 622338240. -/
-def row622338240 : Certified 622338240 :=
-  .cap row622339264 (by decide +kernel)
-
-/-- A finite model of profile 623902720. -/
-def row623902720 : Certified 623902720 :=
-  .cap row623903744 (by decide +kernel)
-
-/-- A finite model of profile 623902848. -/
-def row623902848 : Certified 623902848 :=
-  .cap row623903872 (by decide +kernel)
-
 /-- A finite model of profile 623906816. -/
 def row623906816 : Certified 623906816 :=
   .cap row623907840 (by decide +kernel)
@@ -6183,14 +6540,6 @@ def row623906816 : Certified 623906816 :=
 /-- A finite model of profile 623907008. -/
 def row623907008 : Certified 623907008 :=
   .cap row623908032 (by decide +kernel)
-
-/-- A finite model of profile 630194176. -/
-def row630194176 : Certified 630194176 :=
-  .cap row630195200 (by decide +kernel)
-
-/-- A finite model of profile 630194304. -/
-def row630194304 : Certified 630194304 :=
-  .cap row630195328 (by decide +kernel)
 
 /-- A finite model of profile 630198272. -/
 def row630198272 : Certified 630198272 :=
@@ -6204,14 +6553,6 @@ def row630198400 : Certified 630198400 :=
 def row630198464 : Certified 630198464 :=
   .cap row630199488 (by decide +kernel)
 
-/-- A finite model of profile 632291328. -/
-def row632291328 : Certified 632291328 :=
-  .cap row632292352 (by decide +kernel)
-
-/-- A finite model of profile 632291456. -/
-def row632291456 : Certified 632291456 :=
-  .cap row632292480 (by decide +kernel)
-
 /-- A finite model of profile 632295552. -/
 def row632295552 : Certified 632295552 :=
   .cap row632296576 (by decide +kernel)
@@ -6219,74 +6560,6 @@ def row632295552 : Certified 632295552 :=
 /-- A finite model of profile 632295616. -/
 def row632295616 : Certified 632295616 :=
   .cap row632296640 (by decide +kernel)
-
-/-- A finite model of profile 1074790400. -/
-def row1074790400 : Certified 1074790400 :=
-  .cap row1074791424 (by decide +kernel)
-
-/-- A finite model of profile 1108344832. -/
-def row1108344832 : Certified 1108344832 :=
-  .cap row1108345856 (by decide +kernel)
-
-/-- A finite model of profile 1108353024. -/
-def row1108353024 : Certified 1108353024 :=
-  .cap row1108354048 (by decide +kernel)
-
-/-- A finite model of profile 1108353152. -/
-def row1108353152 : Certified 1108353152 :=
-  .cap row1108354176 (by decide +kernel)
-
-/-- A finite model of profile 1108877312. -/
-def row1108877312 : Certified 1108877312 :=
-  .cap row1108878336 (by decide +kernel)
-
-/-- A finite model of profile 1108877440. -/
-def row1108877440 : Certified 1108877440 :=
-  .cap row1108878464 (by decide +kernel)
-
-/-- A finite model of profile 1108877504. -/
-def row1108877504 : Certified 1108877504 :=
-  .cap row1108878528 (by decide +kernel)
-
-/-- A finite model of profile 1110441984. -/
-def row1110441984 : Certified 1110441984 :=
-  .cap row1110443008 (by decide +kernel)
-
-/-- A finite model of profile 1140850688. -/
-def row1140850688 : Certified 1140850688 :=
-  .cap row1140851712 (by decide +kernel)
-
-/-- A finite model of profile 1141899264. -/
-def row1141899264 : Certified 1141899264 :=
-  .cap row1141900288 (by decide +kernel)
-
-/-- A finite model of profile 1141899392. -/
-def row1141899392 : Certified 1141899392 :=
-  .cap row1141900416 (by decide +kernel)
-
-/-- A finite model of profile 1141907456. -/
-def row1141907456 : Certified 1141907456 :=
-  .cap row1141908480 (by decide +kernel)
-
-/-- A finite model of profile 1141907584. -/
-def row1141907584 : Certified 1141907584 :=
-  .cap row1141908608 (by decide +kernel)
-
-/-- A finite model of profile 1141907648. -/
-def row1141907648 : Certified 1141907648 :=
-  .cap row1141908672 (by decide +kernel)
-
-/-- A finite model of profile 1142431744. -/
-def row1142431744 : Certified 1142431744 :=
-  .cap row1142432768 (by decide +kernel)
-
-/-- A finite model of profile 1142431872. -/
-def row1142431872 : Certified 1142431872 :=
-  .cap row1142432896 (by decide +kernel)
-
-/-- A finite model of profile 1142431936. -/
-def row1142431936 : Certified 1142431936 :=
-  .cap row1142432960 (by decide +kernel)
 
 /-- A finite model of profile 1149239296. -/
 def row1149239296 : Certified 1149239296 :=
@@ -6328,10 +6601,6 @@ def row1191186432 : Certified 1191186432 :=
 def row1191186560 : Certified 1191186560 :=
   .cap row1191187584 (by decide +kernel)
 
-/-- A finite model of profile 1192230912. -/
-def row1192230912 : Certified 1192230912 :=
-  .cap row1192231936 (by decide +kernel)
-
 /-- A finite model of profile 1192235008. -/
 def row1192235008 : Certified 1192235008 :=
   .cap row1192236032 (by decide +kernel)
@@ -6343,10 +6612,6 @@ def row1192235136 : Certified 1192235136 :=
 /-- A finite model of profile 1192235200. -/
 def row1192235200 : Certified 1192235200 :=
   .cap row1192236224 (by decide +kernel)
-
-/-- A finite model of profile 1194328064. -/
-def row1194328064 : Certified 1194328064 :=
-  .cap row1194329088 (by decide +kernel)
 
 /-- A finite model of profile 1194332160. -/
 def row1194332160 : Certified 1194332160 :=
@@ -6364,10 +6629,6 @@ def row1195388928 : Certified 1195388928 :=
 def row1195389056 : Certified 1195389056 :=
   .cap row1195390080 (by decide +kernel)
 
-/-- A finite model of profile 1196433536. -/
-def row1196433536 : Certified 1196433536 :=
-  .cap row1196434560 (by decide +kernel)
-
 /-- A finite model of profile 1196437632. -/
 def row1196437632 : Certified 1196437632 :=
   .cap row1196438656 (by decide +kernel)
@@ -6375,18 +6636,6 @@ def row1196437632 : Certified 1196437632 :=
 /-- A finite model of profile 1196437696. -/
 def row1196437696 : Certified 1196437696 :=
   .cap row1196438720 (by decide +kernel)
-
-/-- A finite model of profile 1196957696. -/
-def row1196957696 : Certified 1196957696 :=
-  .cap row1196958720 (by decide +kernel)
-
-/-- A finite model of profile 1196957824. -/
-def row1196957824 : Certified 1196957824 :=
-  .cap row1196958848 (by decide +kernel)
-
-/-- A finite model of profile 1196957888. -/
-def row1196957888 : Certified 1196957888 :=
-  .cap row1196958912 (by decide +kernel)
 
 /-- A finite model of profile 1196961920. -/
 def row1196961920 : Certified 1196961920 :=
@@ -6396,30 +6645,6 @@ def row1196961920 : Certified 1196961920 :=
 def row1196961984 : Certified 1196961984 :=
   .cap row1196963008 (by decide +kernel)
 
-/-- A finite model of profile 1377312768. -/
-def row1377312768 : Certified 1377312768 :=
-  .cap row1377313792 (by decide +kernel)
-
-/-- A finite model of profile 1377312896. -/
-def row1377312896 : Certified 1377312896 :=
-  .cap row1377313920 (by decide +kernel)
-
-/-- A finite model of profile 1377312960. -/
-def row1377312960 : Certified 1377312960 :=
-  .cap row1377313984 (by decide +kernel)
-
-/-- A finite model of profile 1410867200. -/
-def row1410867200 : Certified 1410867200 :=
-  .cap row1410868224 (by decide +kernel)
-
-/-- A finite model of profile 1410867328. -/
-def row1410867328 : Certified 1410867328 :=
-  .cap row1410868352 (by decide +kernel)
-
-/-- A finite model of profile 1410867392. -/
-def row1410867392 : Certified 1410867392 :=
-  .cap row1410868416 (by decide +kernel)
-
 /-- A finite model of profile 1419255936. -/
 def row1419255936 : Certified 1419255936 :=
   .cap row1419256960 (by decide +kernel)
@@ -6427,18 +6652,6 @@ def row1419255936 : Certified 1419255936 :=
 /-- A finite model of profile 1419256000. -/
 def row1419256000 : Certified 1419256000 :=
   .cap row1419257024 (by decide +kernel)
-
-/-- A finite model of profile 1465393152. -/
-def row1465393152 : Certified 1465393152 :=
-  .cap row1465394176 (by decide +kernel)
-
-/-- A finite model of profile 1465393280. -/
-def row1465393280 : Certified 1465393280 :=
-  .cap row1465394304 (by decide +kernel)
-
-/-- A finite model of profile 1465393344. -/
-def row1465393344 : Certified 1465393344 :=
-  .cap row1465394368 (by decide +kernel)
 
 /-- A finite model of profile 1465397376. -/
 def row1465397376 : Certified 1465397376 :=
@@ -6448,102 +6661,6 @@ def row1465397376 : Certified 1465397376 :=
 def row1465397440 : Certified 1465397440 :=
   .cap row1465398464 (by decide +kernel)
 
-/-- A finite model of profile 1611661312. -/
-def row1611661312 : Certified 1611661312 :=
-  .cap row1611662336 (by decide +kernel)
-
-/-- A finite model of profile 1611661440. -/
-def row1611661440 : Certified 1611661440 :=
-  .cap row1611662464 (by decide +kernel)
-
-/-- A finite model of profile 1613758464. -/
-def row1613758464 : Certified 1613758464 :=
-  .cap row1613759488 (by decide +kernel)
-
-/-- A finite model of profile 1613758592. -/
-def row1613758592 : Certified 1613758592 :=
-  .cap row1613759616 (by decide +kernel)
-
-/-- A finite model of profile 1613758656. -/
-def row1613758656 : Certified 1613758656 :=
-  .cap row1613759680 (by decide +kernel)
-
-/-- A finite model of profile 1645215744. -/
-def row1645215744 : Certified 1645215744 :=
-  .cap row1645216768 (by decide +kernel)
-
-/-- A finite model of profile 1645223936. -/
-def row1645223936 : Certified 1645223936 :=
-  .cap row1645224960 (by decide +kernel)
-
-/-- A finite model of profile 1645224064. -/
-def row1645224064 : Certified 1645224064 :=
-  .cap row1645225088 (by decide +kernel)
-
-/-- A finite model of profile 1645224128. -/
-def row1645224128 : Certified 1645224128 :=
-  .cap row1645225152 (by decide +kernel)
-
-/-- A finite model of profile 1645748224. -/
-def row1645748224 : Certified 1645748224 :=
-  .cap row1645749248 (by decide +kernel)
-
-/-- A finite model of profile 1645748352. -/
-def row1645748352 : Certified 1645748352 :=
-  .cap row1645749376 (by decide +kernel)
-
-/-- A finite model of profile 1645748416. -/
-def row1645748416 : Certified 1645748416 :=
-  .cap row1645749440 (by decide +kernel)
-
-/-- A finite model of profile 1647312896. -/
-def row1647312896 : Certified 1647312896 :=
-  .cap row1647313920 (by decide +kernel)
-
-/-- A finite model of profile 1678770176. -/
-def row1678770176 : Certified 1678770176 :=
-  .cap row1678771200 (by decide +kernel)
-
-/-- A finite model of profile 1678770304. -/
-def row1678770304 : Certified 1678770304 :=
-  .cap row1678771328 (by decide +kernel)
-
-/-- A finite model of profile 1678778368. -/
-def row1678778368 : Certified 1678778368 :=
-  .cap row1678779392 (by decide +kernel)
-
-/-- A finite model of profile 1678778496. -/
-def row1678778496 : Certified 1678778496 :=
-  .cap row1678779520 (by decide +kernel)
-
-/-- A finite model of profile 1678778560. -/
-def row1678778560 : Certified 1678778560 :=
-  .cap row1678779584 (by decide +kernel)
-
-/-- A finite model of profile 1679302656. -/
-def row1679302656 : Certified 1679302656 :=
-  .cap row1679303680 (by decide +kernel)
-
-/-- A finite model of profile 1679302784. -/
-def row1679302784 : Certified 1679302784 :=
-  .cap row1679303808 (by decide +kernel)
-
-/-- A finite model of profile 1679302848. -/
-def row1679302848 : Certified 1679302848 :=
-  .cap row1679303872 (by decide +kernel)
-
-/-- A finite model of profile 1680867328. -/
-def row1680867328 : Certified 1680867328 :=
-  .cap row1680868352 (by decide +kernel)
-
-/-- A finite model of profile 1680867520. -/
-def row1680867520 : Certified 1680867520 :=
-  .cap row1680868544 (by decide +kernel)
-
-/-- A finite model of profile 1686110208. -/
-def row1686110208 : Certified 1686110208 :=
-  .cap row1686111232 (by decide +kernel)
-
 /-- A finite model of profile 1686118400. -/
 def row1686118400 : Certified 1686118400 :=
   .cap row1686119424 (by decide +kernel)
@@ -6551,18 +6668,6 @@ def row1686118400 : Certified 1686118400 :=
 /-- A finite model of profile 1686118528. -/
 def row1686118528 : Certified 1686118528 :=
   .cap row1686119552 (by decide +kernel)
-
-/-- A finite model of profile 1687158784. -/
-def row1687158784 : Certified 1687158784 :=
-  .cap row1687159808 (by decide +kernel)
-
-/-- A finite model of profile 1687158912. -/
-def row1687158912 : Certified 1687158912 :=
-  .cap row1687159936 (by decide +kernel)
-
-/-- A finite model of profile 1687158976. -/
-def row1687158976 : Certified 1687158976 :=
-  .cap row1687160000 (by decide +kernel)
 
 /-- A finite model of profile 1687691392. -/
 def row1687691392 : Certified 1687691392 :=
@@ -6572,29 +6677,9 @@ def row1687691392 : Certified 1687691392 :=
 def row1687691456 : Certified 1687691456 :=
   .cap row1687692480 (by decide +kernel)
 
-/-- A finite model of profile 1688207360. -/
-def row1688207360 : Certified 1688207360 :=
-  .cap row1688208384 (by decide +kernel)
-
-/-- A finite model of profile 1689255936. -/
-def row1689255936 : Certified 1689255936 :=
-  .cap row1689256960 (by decide +kernel)
-
-/-- A finite model of profile 1689256064. -/
-def row1689256064 : Certified 1689256064 :=
-  .cap row1689257088 (by decide +kernel)
-
-/-- A finite model of profile 1689256128. -/
-def row1689256128 : Certified 1689256128 :=
-  .cap row1689257152 (by decide +kernel)
-
 /-- A finite model of profile 1728057472. -/
 def row1728057472 : Certified 1728057472 :=
   .cap row1728058496 (by decide +kernel)
-
-/-- A finite model of profile 1729101824. -/
-def row1729101824 : Certified 1729101824 :=
-  .cap row1729102848 (by decide +kernel)
 
 /-- A finite model of profile 1729105920. -/
 def row1729105920 : Certified 1729105920 :=
@@ -6607,10 +6692,6 @@ def row1729106048 : Certified 1729106048 :=
 /-- A finite model of profile 1729106112. -/
 def row1729106112 : Certified 1729106112 :=
   .cap row1729107136 (by decide +kernel)
-
-/-- A finite model of profile 1731198976. -/
-def row1731198976 : Certified 1731198976 :=
-  .cap row1731200000 (by decide +kernel)
 
 /-- A finite model of profile 1731203072. -/
 def row1731203072 : Certified 1731203072 :=
@@ -6628,10 +6709,6 @@ def row1732259840 : Certified 1732259840 :=
 def row1732259968 : Certified 1732259968 :=
   .cap row1732260992 (by decide +kernel)
 
-/-- A finite model of profile 1733304448. -/
-def row1733304448 : Certified 1733304448 :=
-  .cap row1733305472 (by decide +kernel)
-
 /-- A finite model of profile 1733308544. -/
 def row1733308544 : Certified 1733308544 :=
   .cap row1733309568 (by decide +kernel)
@@ -6639,18 +6716,6 @@ def row1733308544 : Certified 1733308544 :=
 /-- A finite model of profile 1733308608. -/
 def row1733308608 : Certified 1733308608 :=
   .cap row1733309632 (by decide +kernel)
-
-/-- A finite model of profile 1733828608. -/
-def row1733828608 : Certified 1733828608 :=
-  .cap row1733829632 (by decide +kernel)
-
-/-- A finite model of profile 1733828736. -/
-def row1733828736 : Certified 1733828736 :=
-  .cap row1733829760 (by decide +kernel)
-
-/-- A finite model of profile 1733828800. -/
-def row1733828800 : Certified 1733828800 :=
-  .cap row1733829824 (by decide +kernel)
 
 /-- A finite model of profile 1733832832. -/
 def row1733832832 : Certified 1733832832 :=
@@ -6660,25 +6725,9 @@ def row1733832832 : Certified 1733832832 :=
 def row1733832896 : Certified 1733832896 :=
   .cap row1733833920 (by decide +kernel)
 
-/-- A finite model of profile 1736441856. -/
-def row1736441856 : Certified 1736441856 :=
-  .cap row1736442880 (by decide +kernel)
-
 /-- A finite model of profile 1736446080. -/
 def row1736446080 : Certified 1736446080 :=
   .cap row1736447104 (by decide +kernel)
-
-/-- A finite model of profile 1737490432. -/
-def row1737490432 : Certified 1737490432 :=
-  .cap row1737491456 (by decide +kernel)
-
-/-- A finite model of profile 1737490560. -/
-def row1737490560 : Certified 1737490560 :=
-  .cap row1737491584 (by decide +kernel)
-
-/-- A finite model of profile 1737490624. -/
-def row1737490624 : Certified 1737490624 :=
-  .cap row1737491648 (by decide +kernel)
 
 /-- A finite model of profile 1737494656. -/
 def row1737494656 : Certified 1737494656 :=
@@ -6688,25 +6737,9 @@ def row1737494656 : Certified 1737494656 :=
 def row1737494720 : Certified 1737494720 :=
   .cap row1737495744 (by decide +kernel)
 
-/-- A finite model of profile 1738539008. -/
-def row1738539008 : Certified 1738539008 :=
-  .cap row1738540032 (by decide +kernel)
-
 /-- A finite model of profile 1738543232. -/
 def row1738543232 : Certified 1738543232 :=
   .cap row1738544256 (by decide +kernel)
-
-/-- A finite model of profile 1739587584. -/
-def row1739587584 : Certified 1739587584 :=
-  .cap row1739588608 (by decide +kernel)
-
-/-- A finite model of profile 1739587712. -/
-def row1739587712 : Certified 1739587712 :=
-  .cap row1739588736 (by decide +kernel)
-
-/-- A finite model of profile 1739587776. -/
-def row1739587776 : Certified 1739587776 :=
-  .cap row1739588800 (by decide +kernel)
 
 /-- A finite model of profile 1739591808. -/
 def row1739591808 : Certified 1739591808 :=
@@ -6716,30 +6749,6 @@ def row1739591808 : Certified 1739591808 :=
 def row1739591872 : Certified 1739591872 :=
   .cap row1739592896 (by decide +kernel)
 
-/-- A finite model of profile 2014846976. -/
-def row2014846976 : Certified 2014846976 :=
-  .cap row2014848000 (by decide +kernel)
-
-/-- A finite model of profile 2014847104. -/
-def row2014847104 : Certified 2014847104 :=
-  .cap row2014848128 (by decide +kernel)
-
-/-- A finite model of profile 2014847168. -/
-def row2014847168 : Certified 2014847168 :=
-  .cap row2014848192 (by decide +kernel)
-
-/-- A finite model of profile 2048401408. -/
-def row2048401408 : Certified 2048401408 :=
-  .cap row2048402432 (by decide +kernel)
-
-/-- A finite model of profile 2048401536. -/
-def row2048401536 : Certified 2048401536 :=
-  .cap row2048402560 (by decide +kernel)
-
-/-- A finite model of profile 2048401600. -/
-def row2048401600 : Certified 2048401600 :=
-  .cap row2048402624 (by decide +kernel)
-
 /-- A finite model of profile 2081955968. -/
 def row2081955968 : Certified 2081955968 :=
   .cap row2081956992 (by decide +kernel)
@@ -6747,30 +6756,6 @@ def row2081955968 : Certified 2081955968 :=
 /-- A finite model of profile 2081956032. -/
 def row2081956032 : Certified 2081956032 :=
   .cap row2081957056 (by decide +kernel)
-
-/-- A finite model of profile 2090344448. -/
-def row2090344448 : Certified 2090344448 :=
-  .cap row2090345472 (by decide +kernel)
-
-/-- A finite model of profile 2090344576. -/
-def row2090344576 : Certified 2090344576 :=
-  .cap row2090345600 (by decide +kernel)
-
-/-- A finite model of profile 2090344640. -/
-def row2090344640 : Certified 2090344640 :=
-  .cap row2090345664 (by decide +kernel)
-
-/-- A finite model of profile 2144870400. -/
-def row2144870400 : Certified 2144870400 :=
-  .cap row2144871424 (by decide +kernel)
-
-/-- A finite model of profile 2144870528. -/
-def row2144870528 : Certified 2144870528 :=
-  .cap row2144871552 (by decide +kernel)
-
-/-- A finite model of profile 2144870592. -/
-def row2144870592 : Certified 2144870592 :=
-  .cap row2144871616 (by decide +kernel)
 
 /-- A finite model of profile 2144874624. -/
 def row2144874624 : Certified 2144874624 :=
@@ -6780,18 +6765,6 @@ def row2144874624 : Certified 2144874624 :=
 def row2144874688 : Certified 2144874688 :=
   .cap row2144875712 (by decide +kernel)
 
-/-- A finite model of profile 2146967552. -/
-def row2146967552 : Certified 2146967552 :=
-  .cap row2146968576 (by decide +kernel)
-
-/-- A finite model of profile 2146967680. -/
-def row2146967680 : Certified 2146967680 :=
-  .cap row2146968704 (by decide +kernel)
-
-/-- A finite model of profile 2146967744. -/
-def row2146967744 : Certified 2146967744 :=
-  .cap row2146968768 (by decide +kernel)
-
 /-- A finite model of profile 2146971776. -/
 def row2146971776 : Certified 2146971776 :=
   .cap row2146972800 (by decide +kernel)
@@ -6800,22 +6773,6 @@ def row2146971776 : Certified 2146971776 :=
 def row2146971840 : Certified 2146971840 :=
   .cap row2146972864 (by decide +kernel)
 
-/-- A finite model of profile 2148532224. -/
-def row2148532224 : Certified 2148532224 :=
-  .cap row2148533248 (by decide +kernel)
-
-/-- A finite model of profile 2148540416. -/
-def row2148540416 : Certified 2148540416 :=
-  .cap row2148541440 (by decide +kernel)
-
-/-- A finite model of profile 2148540544. -/
-def row2148540544 : Certified 2148540544 :=
-  .cap row2148541568 (by decide +kernel)
-
-/-- A finite model of profile 2148540608. -/
-def row2148540608 : Certified 2148540608 :=
-  .cap row2148541632 (by decide +kernel)
-
 /-- A finite model of profile 2149064704. -/
 def row2149064704 : Certified 2149064704 :=
   .cap row2149065728 (by decide +kernel)
@@ -6823,110 +6780,6 @@ def row2149064704 : Certified 2149064704 :=
 /-- A finite model of profile 2149064832. -/
 def row2149064832 : Certified 2149064832 :=
   .cap row2149065856 (by decide +kernel)
-
-/-- A finite model of profile 2149064896. -/
-def row2149064896 : Certified 2149064896 :=
-  .cap row2149065920 (by decide +kernel)
-
-/-- A finite model of profile 2150629376. -/
-def row2150629376 : Certified 2150629376 :=
-  .cap row2150630400 (by decide +kernel)
-
-/-- A finite model of profile 2150629568. -/
-def row2150629568 : Certified 2150629568 :=
-  .cap row2150630592 (by decide +kernel)
-
-/-- A finite model of profile 2165309440. -/
-def row2165309440 : Certified 2165309440 :=
-  .cap row2165310464 (by decide +kernel)
-
-/-- A finite model of profile 2165309568. -/
-def row2165309568 : Certified 2165309568 :=
-  .cap row2165310592 (by decide +kernel)
-
-/-- A finite model of profile 2165841920. -/
-def row2165841920 : Certified 2165841920 :=
-  .cap row2165842944 (by decide +kernel)
-
-/-- A finite model of profile 2165842048. -/
-def row2165842048 : Certified 2165842048 :=
-  .cap row2165843072 (by decide +kernel)
-
-/-- A finite model of profile 2165842112. -/
-def row2165842112 : Certified 2165842112 :=
-  .cap row2165843136 (by decide +kernel)
-
-/-- A finite model of profile 2166358016. -/
-def row2166358016 : Certified 2166358016 :=
-  .cap row2166359040 (by decide +kernel)
-
-/-- A finite model of profile 2167406592. -/
-def row2167406592 : Certified 2167406592 :=
-  .cap row2167407616 (by decide +kernel)
-
-/-- A finite model of profile 2167406720. -/
-def row2167406720 : Certified 2167406720 :=
-  .cap row2167407744 (by decide +kernel)
-
-/-- A finite model of profile 2167406784. -/
-def row2167406784 : Certified 2167406784 :=
-  .cap row2167407808 (by decide +kernel)
-
-/-- A finite model of profile 2182619264. -/
-def row2182619264 : Certified 2182619264 :=
-  .cap row2182620288 (by decide +kernel)
-
-/-- A finite model of profile 2182619328. -/
-def row2182619328 : Certified 2182619328 :=
-  .cap row2182620352 (by decide +kernel)
-
-/-- A finite model of profile 2184183936. -/
-def row2184183936 : Certified 2184183936 :=
-  .cap row2184184960 (by decide +kernel)
-
-/-- A finite model of profile 2197815296. -/
-def row2197815296 : Certified 2197815296 :=
-  .cap row2197816320 (by decide +kernel)
-
-/-- A finite model of profile 2198863872. -/
-def row2198863872 : Certified 2198863872 :=
-  .cap row2198864896 (by decide +kernel)
-
-/-- A finite model of profile 2198864000. -/
-def row2198864000 : Certified 2198864000 :=
-  .cap row2198865024 (by decide +kernel)
-
-/-- A finite model of profile 2198872064. -/
-def row2198872064 : Certified 2198872064 :=
-  .cap row2198873088 (by decide +kernel)
-
-/-- A finite model of profile 2198872192. -/
-def row2198872192 : Certified 2198872192 :=
-  .cap row2198873216 (by decide +kernel)
-
-/-- A finite model of profile 2198872256. -/
-def row2198872256 : Certified 2198872256 :=
-  .cap row2198873280 (by decide +kernel)
-
-/-- A finite model of profile 2199396352. -/
-def row2199396352 : Certified 2199396352 :=
-  .cap row2199397376 (by decide +kernel)
-
-/-- A finite model of profile 2199396480. -/
-def row2199396480 : Certified 2199396480 :=
-  .cap row2199397504 (by decide +kernel)
-
-/-- A finite model of profile 2199396544. -/
-def row2199396544 : Certified 2199396544 :=
-  .cap row2199397568 (by decide +kernel)
-
-/-- A finite model of profile 2200961024. -/
-def row2200961024 : Certified 2200961024 :=
-  .cap row2200962048 (by decide +kernel)
-
-/-- A finite model of profile 2200961216. -/
-def row2200961216 : Certified 2200961216 :=
-  .cap row2200962240 (by decide +kernel)
 
 /-- A finite model of profile 2214596736. -/
 def row2214596736 : Certified 2214596736 :=
@@ -6948,18 +6801,6 @@ def row2215645312 : Certified 2215645312 :=
 def row2215645376 : Certified 2215645376 :=
   .cap row2215646400 (by decide +kernel)
 
-/-- A finite model of profile 2215649280. -/
-def row2215649280 : Certified 2215649280 :=
-  .cap row2215650304 (by decide +kernel)
-
-/-- A finite model of profile 2215649408. -/
-def row2215649408 : Certified 2215649408 :=
-  .cap row2215650432 (by decide +kernel)
-
-/-- A finite model of profile 2215649472. -/
-def row2215649472 : Certified 2215649472 :=
-  .cap row2215650496 (by decide +kernel)
-
 /-- A finite model of profile 2215653504. -/
 def row2215653504 : Certified 2215653504 :=
   .cap row2215654528 (by decide +kernel)
@@ -6975,10 +6816,6 @@ def row2216173696 : Certified 2216173696 :=
 /-- A finite model of profile 2216173760. -/
 def row2216173760 : Certified 2216173760 :=
   .cap row2216174784 (by decide +kernel)
-
-/-- A finite model of profile 2217738240. -/
-def row2217738240 : Certified 2217738240 :=
-  .cap row2217739264 (by decide +kernel)
 
 /-- A finite model of profile 2217742336. -/
 def row2217742336 : Certified 2217742336 :=
@@ -6996,22 +6833,6 @@ def row2222981248 : Certified 2222981248 :=
 def row2222989440 : Certified 2222989440 :=
   .cap row2222990464 (by decide +kernel)
 
-/-- A finite model of profile 2224029696. -/
-def row2224029696 : Certified 2224029696 :=
-  .cap row2224030720 (by decide +kernel)
-
-/-- A finite model of profile 2224037888. -/
-def row2224037888 : Certified 2224037888 :=
-  .cap row2224038912 (by decide +kernel)
-
-/-- A finite model of profile 2224038016. -/
-def row2224038016 : Certified 2224038016 :=
-  .cap row2224039040 (by decide +kernel)
-
-/-- A finite model of profile 2224038080. -/
-def row2224038080 : Certified 2224038080 :=
-  .cap row2224039104 (by decide +kernel)
-
 /-- A finite model of profile 2224562304. -/
 def row2224562304 : Certified 2224562304 :=
   .cap row2224563328 (by decide +kernel)
@@ -7019,18 +6840,6 @@ def row2224562304 : Certified 2224562304 :=
 /-- A finite model of profile 2224562368. -/
 def row2224562368 : Certified 2224562368 :=
   .cap row2224563392 (by decide +kernel)
-
-/-- A finite model of profile 2226126848. -/
-def row2226126848 : Certified 2226126848 :=
-  .cap row2226127872 (by decide +kernel)
-
-/-- A finite model of profile 2226126976. -/
-def row2226126976 : Certified 2226126976 :=
-  .cap row2226128000 (by decide +kernel)
-
-/-- A finite model of profile 2226127040. -/
-def row2226127040 : Certified 2226127040 :=
-  .cap row2226128064 (by decide +kernel)
 
 /-- A finite model of profile 2231373824. -/
 def row2231373824 : Certified 2231373824 :=
@@ -7048,10 +6857,6 @@ def row2231382016 : Certified 2231382016 :=
 def row2231382144 : Certified 2231382144 :=
   .cap row2231383168 (by decide +kernel)
 
-/-- A finite model of profile 2232418304. -/
-def row2232418304 : Certified 2232418304 :=
-  .cap row2232419328 (by decide +kernel)
-
 /-- A finite model of profile 2232422400. -/
 def row2232422400 : Certified 2232422400 :=
   .cap row2232423424 (by decide +kernel)
@@ -7064,10 +6869,6 @@ def row2232422528 : Certified 2232422528 :=
 def row2232422592 : Certified 2232422592 :=
   .cap row2232423616 (by decide +kernel)
 
-/-- A finite model of profile 2232426624. -/
-def row2232426624 : Certified 2232426624 :=
-  .cap row2232427648 (by decide +kernel)
-
 /-- A finite model of profile 2232430720. -/
 def row2232430720 : Certified 2232430720 :=
   .cap row2232431744 (by decide +kernel)
@@ -7076,22 +6877,6 @@ def row2232430720 : Certified 2232430720 :=
 def row2232430784 : Certified 2232430784 :=
   .cap row2232431808 (by decide +kernel)
 
-/-- A finite model of profile 2232950784. -/
-def row2232950784 : Certified 2232950784 :=
-  .cap row2232951808 (by decide +kernel)
-
-/-- A finite model of profile 2232950912. -/
-def row2232950912 : Certified 2232950912 :=
-  .cap row2232951936 (by decide +kernel)
-
-/-- A finite model of profile 2232950976. -/
-def row2232950976 : Certified 2232950976 :=
-  .cap row2232952000 (by decide +kernel)
-
-/-- A finite model of profile 2234515456. -/
-def row2234515456 : Certified 2234515456 :=
-  .cap row2234516480 (by decide +kernel)
-
 /-- A finite model of profile 2234519552. -/
 def row2234519552 : Certified 2234519552 :=
   .cap row2234520576 (by decide +kernel)
@@ -7099,22 +6884,6 @@ def row2234519552 : Certified 2234519552 :=
 /-- A finite model of profile 2234519744. -/
 def row2234519744 : Certified 2234519744 :=
   .cap row2234520768 (by decide +kernel)
-
-/-- A finite model of profile 2685403136. -/
-def row2685403136 : Certified 2685403136 :=
-  .cap row2685404160 (by decide +kernel)
-
-/-- A finite model of profile 2685411328. -/
-def row2685411328 : Certified 2685411328 :=
-  .cap row2685412352 (by decide +kernel)
-
-/-- A finite model of profile 2685411456. -/
-def row2685411456 : Certified 2685411456 :=
-  .cap row2685412480 (by decide +kernel)
-
-/-- A finite model of profile 2685411520. -/
-def row2685411520 : Certified 2685411520 :=
-  .cap row2685412544 (by decide +kernel)
 
 /-- A finite model of profile 2751467648. -/
 def row2751467648 : Certified 2751467648 :=
@@ -7128,10 +6897,6 @@ def row2751475712 : Certified 2751475712 :=
 def row2751475840 : Certified 2751475840 :=
   .cap row2751476864 (by decide +kernel)
 
-/-- A finite model of profile 2752512000. -/
-def row2752512000 : Certified 2752512000 :=
-  .cap row2752513024 (by decide +kernel)
-
 /-- A finite model of profile 2752516096. -/
 def row2752516096 : Certified 2752516096 :=
   .cap row2752517120 (by decide +kernel)
@@ -7144,18 +6909,6 @@ def row2752516224 : Certified 2752516224 :=
 def row2752516288 : Certified 2752516288 :=
   .cap row2752517312 (by decide +kernel)
 
-/-- A finite model of profile 2752520192. -/
-def row2752520192 : Certified 2752520192 :=
-  .cap row2752521216 (by decide +kernel)
-
-/-- A finite model of profile 2752520320. -/
-def row2752520320 : Certified 2752520320 :=
-  .cap row2752521344 (by decide +kernel)
-
-/-- A finite model of profile 2752520384. -/
-def row2752520384 : Certified 2752520384 :=
-  .cap row2752521408 (by decide +kernel)
-
 /-- A finite model of profile 2752524416. -/
 def row2752524416 : Certified 2752524416 :=
   .cap row2752525440 (by decide +kernel)
@@ -7163,22 +6916,6 @@ def row2752524416 : Certified 2752524416 :=
 /-- A finite model of profile 2752524480. -/
 def row2752524480 : Certified 2752524480 :=
   .cap row2752525504 (by decide +kernel)
-
-/-- A finite model of profile 2753044608. -/
-def row2753044608 : Certified 2753044608 :=
-  .cap row2753045632 (by decide +kernel)
-
-/-- A finite model of profile 2753560576. -/
-def row2753560576 : Certified 2753560576 :=
-  .cap row2753561600 (by decide +kernel)
-
-/-- A finite model of profile 2754609152. -/
-def row2754609152 : Certified 2754609152 :=
-  .cap row2754610176 (by decide +kernel)
-
-/-- A finite model of profile 2754609280. -/
-def row2754609280 : Certified 2754609280 :=
-  .cap row2754610304 (by decide +kernel)
 
 /-- A finite model of profile 2754613248. -/
 def row2754613248 : Certified 2754613248 :=
@@ -7188,18 +6925,6 @@ def row2754613248 : Certified 2754613248 :=
 def row2754613440 : Certified 2754613440 :=
   .cap row2754614464 (by decide +kernel)
 
-/-- A finite model of profile 2760900608. -/
-def row2760900608 : Certified 2760900608 :=
-  .cap row2760901632 (by decide +kernel)
-
-/-- A finite model of profile 2760900736. -/
-def row2760900736 : Certified 2760900736 :=
-  .cap row2760901760 (by decide +kernel)
-
-/-- A finite model of profile 2760900800. -/
-def row2760900800 : Certified 2760900800 :=
-  .cap row2760901824 (by decide +kernel)
-
 /-- A finite model of profile 2760904832. -/
 def row2760904832 : Certified 2760904832 :=
   .cap row2760905856 (by decide +kernel)
@@ -7207,34 +6932,6 @@ def row2760904832 : Certified 2760904832 :=
 /-- A finite model of profile 2760904896. -/
 def row2760904896 : Certified 2760904896 :=
   .cap row2760905920 (by decide +kernel)
-
-/-- A finite model of profile 2761433088. -/
-def row2761433088 : Certified 2761433088 :=
-  .cap row2761434112 (by decide +kernel)
-
-/-- A finite model of profile 2761433216. -/
-def row2761433216 : Certified 2761433216 :=
-  .cap row2761434240 (by decide +kernel)
-
-/-- A finite model of profile 2761433280. -/
-def row2761433280 : Certified 2761433280 :=
-  .cap row2761434304 (by decide +kernel)
-
-/-- A finite model of profile 2761949184. -/
-def row2761949184 : Certified 2761949184 :=
-  .cap row2761950208 (by decide +kernel)
-
-/-- A finite model of profile 2762997760. -/
-def row2762997760 : Certified 2762997760 :=
-  .cap row2762998784 (by decide +kernel)
-
-/-- A finite model of profile 2762997888. -/
-def row2762997888 : Certified 2762997888 :=
-  .cap row2762998912 (by decide +kernel)
-
-/-- A finite model of profile 2762997952. -/
-def row2762997952 : Certified 2762997952 :=
-  .cap row2762998976 (by decide +kernel)
 
 /-- A finite model of profile 2763001984. -/
 def row2763001984 : Certified 2763001984 :=
@@ -7260,10 +6957,6 @@ def row2768252928 : Certified 2768252928 :=
 def row2768253056 : Certified 2768253056 :=
   .cap row2768254080 (by decide +kernel)
 
-/-- A finite model of profile 2769289216. -/
-def row2769289216 : Certified 2769289216 :=
-  .cap row2769290240 (by decide +kernel)
-
 /-- A finite model of profile 2769293312. -/
 def row2769293312 : Certified 2769293312 :=
   .cap row2769294336 (by decide +kernel)
@@ -7276,10 +6969,6 @@ def row2769293440 : Certified 2769293440 :=
 def row2769293504 : Certified 2769293504 :=
   .cap row2769294528 (by decide +kernel)
 
-/-- A finite model of profile 2769297536. -/
-def row2769297536 : Certified 2769297536 :=
-  .cap row2769298560 (by decide +kernel)
-
 /-- A finite model of profile 2769301632. -/
 def row2769301632 : Certified 2769301632 :=
   .cap row2769302656 (by decide +kernel)
@@ -7287,26 +6976,6 @@ def row2769301632 : Certified 2769301632 :=
 /-- A finite model of profile 2769301696. -/
 def row2769301696 : Certified 2769301696 :=
   .cap row2769302720 (by decide +kernel)
-
-/-- A finite model of profile 2769821696. -/
-def row2769821696 : Certified 2769821696 :=
-  .cap row2769822720 (by decide +kernel)
-
-/-- A finite model of profile 2769821824. -/
-def row2769821824 : Certified 2769821824 :=
-  .cap row2769822848 (by decide +kernel)
-
-/-- A finite model of profile 2769821888. -/
-def row2769821888 : Certified 2769821888 :=
-  .cap row2769822912 (by decide +kernel)
-
-/-- A finite model of profile 2771386368. -/
-def row2771386368 : Certified 2771386368 :=
-  .cap row2771387392 (by decide +kernel)
-
-/-- A finite model of profile 2771386560. -/
-def row2771386560 : Certified 2771386560 :=
-  .cap row2771387584 (by decide +kernel)
 
 /-- A finite model of profile 2771390464. -/
 def row2771390464 : Certified 2771390464 :=
@@ -7328,10 +6997,6 @@ def row2776641536 : Certified 2776641536 :=
 def row2776641664 : Certified 2776641664 :=
   .cap row2776642688 (by decide +kernel)
 
-/-- A finite model of profile 2777677952. -/
-def row2777677952 : Certified 2777677952 :=
-  .cap row2777678976 (by decide +kernel)
-
 /-- A finite model of profile 2777681920. -/
 def row2777681920 : Certified 2777681920 :=
   .cap row2777682944 (by decide +kernel)
@@ -7344,10 +7009,6 @@ def row2777682048 : Certified 2777682048 :=
 def row2777682112 : Certified 2777682112 :=
   .cap row2777683136 (by decide +kernel)
 
-/-- A finite model of profile 2777686144. -/
-def row2777686144 : Certified 2777686144 :=
-  .cap row2777687168 (by decide +kernel)
-
 /-- A finite model of profile 2777690240. -/
 def row2777690240 : Certified 2777690240 :=
   .cap row2777691264 (by decide +kernel)
@@ -7356,81 +7017,13 @@ def row2777690240 : Certified 2777690240 :=
 def row2777690304 : Certified 2777690304 :=
   .cap row2777691328 (by decide +kernel)
 
-/-- A finite model of profile 2778210304. -/
-def row2778210304 : Certified 2778210304 :=
-  .cap row2778211328 (by decide +kernel)
-
-/-- A finite model of profile 2778210432. -/
-def row2778210432 : Certified 2778210432 :=
-  .cap row2778211456 (by decide +kernel)
-
-/-- A finite model of profile 2778210496. -/
-def row2778210496 : Certified 2778210496 :=
-  .cap row2778211520 (by decide +kernel)
-
-/-- A finite model of profile 3222274048. -/
-def row3222274048 : Certified 3222274048 :=
-  .cap row3222275072 (by decide +kernel)
-
 /-- A finite model of profile 3222282240. -/
 def row3222282240 : Certified 3222282240 :=
   .cap row3222283264 (by decide +kernel)
 
-/-- A finite model of profile 3222282432. -/
-def row3222282432 : Certified 3222282432 :=
-  .cap row3222283456 (by decide +kernel)
-
-/-- A finite model of profile 3224371200. -/
-def row3224371200 : Certified 3224371200 :=
-  .cap row3224372224 (by decide +kernel)
-
 /-- A finite model of profile 3255836672. -/
 def row3255836672 : Certified 3255836672 :=
   .cap row3255837696 (by decide +kernel)
-
-/-- A finite model of profile 3255836864. -/
-def row3255836864 : Certified 3255836864 :=
-  .cap row3255837888 (by decide +kernel)
-
-/-- A finite model of profile 3256360960. -/
-def row3256360960 : Certified 3256360960 :=
-  .cap row3256361984 (by decide +kernel)
-
-/-- A finite model of profile 3256361088. -/
-def row3256361088 : Certified 3256361088 :=
-  .cap row3256362112 (by decide +kernel)
-
-/-- A finite model of profile 3256361152. -/
-def row3256361152 : Certified 3256361152 :=
-  .cap row3256362176 (by decide +kernel)
-
-/-- A finite model of profile 3288334336. -/
-def row3288334336 : Certified 3288334336 :=
-  .cap row3288335360 (by decide +kernel)
-
-/-- A finite model of profile 3289391104. -/
-def row3289391104 : Certified 3289391104 :=
-  .cap row3289392128 (by decide +kernel)
-
-/-- A finite model of profile 3289391232. -/
-def row3289391232 : Certified 3289391232 :=
-  .cap row3289392256 (by decide +kernel)
-
-/-- A finite model of profile 3289391296. -/
-def row3289391296 : Certified 3289391296 :=
-  .cap row3289392320 (by decide +kernel)
-
-/-- A finite model of profile 3289915392. -/
-def row3289915392 : Certified 3289915392 :=
-  .cap row3289916416 (by decide +kernel)
-
-/-- A finite model of profile 3289915520. -/
-def row3289915520 : Certified 3289915520 :=
-  .cap row3289916544 (by decide +kernel)
-
-/-- A finite model of profile 3289915584. -/
-def row3289915584 : Certified 3289915584 :=
-  .cap row3289916608 (by decide +kernel)
 
 /-- A finite model of profile 3296722944. -/
 def row3296722944 : Certified 3296722944 :=
@@ -7472,10 +7065,6 @@ def row3338670080 : Certified 3338670080 :=
 def row3338670208 : Certified 3338670208 :=
   .cap row3338671232 (by decide +kernel)
 
-/-- A finite model of profile 3339714560. -/
-def row3339714560 : Certified 3339714560 :=
-  .cap row3339715584 (by decide +kernel)
-
 /-- A finite model of profile 3339718656. -/
 def row3339718656 : Certified 3339718656 :=
   .cap row3339719680 (by decide +kernel)
@@ -7487,10 +7076,6 @@ def row3339718784 : Certified 3339718784 :=
 /-- A finite model of profile 3339718848. -/
 def row3339718848 : Certified 3339718848 :=
   .cap row3339719872 (by decide +kernel)
-
-/-- A finite model of profile 3341811712. -/
-def row3341811712 : Certified 3341811712 :=
-  .cap row3341812736 (by decide +kernel)
 
 /-- A finite model of profile 3341815808. -/
 def row3341815808 : Certified 3341815808 :=
@@ -7508,18 +7093,6 @@ def row3342872576 : Certified 3342872576 :=
 def row3342872704 : Certified 3342872704 :=
   .cap row3342873728 (by decide +kernel)
 
-/-- A finite model of profile 3343917056. -/
-def row3343917056 : Certified 3343917056 :=
-  .cap row3343918080 (by decide +kernel)
-
-/-- A finite model of profile 3343917184. -/
-def row3343917184 : Certified 3343917184 :=
-  .cap row3343918208 (by decide +kernel)
-
-/-- A finite model of profile 3343917248. -/
-def row3343917248 : Certified 3343917248 :=
-  .cap row3343918272 (by decide +kernel)
-
 /-- A finite model of profile 3343921280. -/
 def row3343921280 : Certified 3343921280 :=
   .cap row3343922304 (by decide +kernel)
@@ -7528,10 +7101,6 @@ def row3343921280 : Certified 3343921280 :=
 def row3343921344 : Certified 3343921344 :=
   .cap row3343922368 (by decide +kernel)
 
-/-- A finite model of profile 3344441472. -/
-def row3344441472 : Certified 3344441472 :=
-  .cap row3344442496 (by decide +kernel)
-
 /-- A finite model of profile 3344445568. -/
 def row3344445568 : Certified 3344445568 :=
   .cap row3344446592 (by decide +kernel)
@@ -7539,82 +7108,6 @@ def row3344445568 : Certified 3344445568 :=
 /-- A finite model of profile 3344445632. -/
 def row3344445632 : Certified 3344445632 :=
   .cap row3344446656 (by decide +kernel)
-
-/-- A finite model of profile 3758096384. -/
-def row3758096384 : Certified 3758096384 :=
-  .cap row3758097408 (by decide +kernel)
-
-/-- A finite model of profile 3759144960. -/
-def row3759144960 : Certified 3759144960 :=
-  .cap row3759145984 (by decide +kernel)
-
-/-- A finite model of profile 3759145088. -/
-def row3759145088 : Certified 3759145088 :=
-  .cap row3759146112 (by decide +kernel)
-
-/-- A finite model of profile 3759153152. -/
-def row3759153152 : Certified 3759153152 :=
-  .cap row3759154176 (by decide +kernel)
-
-/-- A finite model of profile 3759153280. -/
-def row3759153280 : Certified 3759153280 :=
-  .cap row3759154304 (by decide +kernel)
-
-/-- A finite model of profile 3759153344. -/
-def row3759153344 : Certified 3759153344 :=
-  .cap row3759154368 (by decide +kernel)
-
-/-- A finite model of profile 3761242112. -/
-def row3761242112 : Certified 3761242112 :=
-  .cap row3761243136 (by decide +kernel)
-
-/-- A finite model of profile 3792707584. -/
-def row3792707584 : Certified 3792707584 :=
-  .cap row3792708608 (by decide +kernel)
-
-/-- A finite model of profile 3792707712. -/
-def row3792707712 : Certified 3792707712 :=
-  .cap row3792708736 (by decide +kernel)
-
-/-- A finite model of profile 3793231872. -/
-def row3793231872 : Certified 3793231872 :=
-  .cap row3793232896 (by decide +kernel)
-
-/-- A finite model of profile 3793232000. -/
-def row3793232000 : Certified 3793232000 :=
-  .cap row3793233024 (by decide +kernel)
-
-/-- A finite model of profile 3793232064. -/
-def row3793232064 : Certified 3793232064 :=
-  .cap row3793233088 (by decide +kernel)
-
-/-- A finite model of profile 3825205248. -/
-def row3825205248 : Certified 3825205248 :=
-  .cap row3825206272 (by decide +kernel)
-
-/-- A finite model of profile 3826262016. -/
-def row3826262016 : Certified 3826262016 :=
-  .cap row3826263040 (by decide +kernel)
-
-/-- A finite model of profile 3826262144. -/
-def row3826262144 : Certified 3826262144 :=
-  .cap row3826263168 (by decide +kernel)
-
-/-- A finite model of profile 3826262208. -/
-def row3826262208 : Certified 3826262208 :=
-  .cap row3826263232 (by decide +kernel)
-
-/-- A finite model of profile 3826786304. -/
-def row3826786304 : Certified 3826786304 :=
-  .cap row3826787328 (by decide +kernel)
-
-/-- A finite model of profile 3826786432. -/
-def row3826786432 : Certified 3826786432 :=
-  .cap row3826787456 (by decide +kernel)
-
-/-- A finite model of profile 3826786496. -/
-def row3826786496 : Certified 3826786496 :=
-  .cap row3826787520 (by decide +kernel)
 
 /-- A finite model of profile 3833593856. -/
 def row3833593856 : Certified 3833593856 :=
@@ -7648,10 +7141,6 @@ def row3835691008 : Certified 3835691008 :=
 def row3835691136 : Certified 3835691136 :=
   .cap row3835692160 (by decide +kernel)
 
-/-- A finite model of profile 3876585472. -/
-def row3876585472 : Certified 3876585472 :=
-  .cap row3876586496 (by decide +kernel)
-
 /-- A finite model of profile 3876589568. -/
 def row3876589568 : Certified 3876589568 :=
   .cap row3876590592 (by decide +kernel)
@@ -7663,14 +7152,6 @@ def row3876589696 : Certified 3876589696 :=
 /-- A finite model of profile 3876589760. -/
 def row3876589760 : Certified 3876589760 :=
   .cap row3876590784 (by decide +kernel)
-
-/-- A finite model of profile 3878682624. -/
-def row3878682624 : Certified 3878682624 :=
-  .cap row3878683648 (by decide +kernel)
-
-/-- A finite model of profile 3878682816. -/
-def row3878682816 : Certified 3878682816 :=
-  .cap row3878683840 (by decide +kernel)
 
 /-- A finite model of profile 3878686720. -/
 def row3878686720 : Certified 3878686720 :=
@@ -7688,10 +7169,6 @@ def row3879743488 : Certified 3879743488 :=
 def row3879743616 : Certified 3879743616 :=
   .cap row3879744640 (by decide +kernel)
 
-/-- A finite model of profile 3880788096. -/
-def row3880788096 : Certified 3880788096 :=
-  .cap row3880789120 (by decide +kernel)
-
 /-- A finite model of profile 3880792192. -/
 def row3880792192 : Certified 3880792192 :=
   .cap row3880793216 (by decide +kernel)
@@ -7699,18 +7176,6 @@ def row3880792192 : Certified 3880792192 :=
 /-- A finite model of profile 3880792256. -/
 def row3880792256 : Certified 3880792256 :=
   .cap row3880793280 (by decide +kernel)
-
-/-- A finite model of profile 3881312256. -/
-def row3881312256 : Certified 3881312256 :=
-  .cap row3881313280 (by decide +kernel)
-
-/-- A finite model of profile 3881312384. -/
-def row3881312384 : Certified 3881312384 :=
-  .cap row3881313408 (by decide +kernel)
-
-/-- A finite model of profile 3881312448. -/
-def row3881312448 : Certified 3881312448 :=
-  .cap row3881313472 (by decide +kernel)
 
 /-- A finite model of profile 3881316480. -/
 def row3881316480 : Certified 3881316480 :=
@@ -7938,7 +7403,7 @@ def row2222989312 : Certified 2222989312 :=
 
 /-- A finite model of profile 2231377920. -/
 def row2231377920 : Certified 2231377920 :=
-  SphereProduct.layeredCertified true false false row1465394176 (by decide +kernel)
+  SphereProduct.layeredCertified true false false row2232426496 (by decide +kernel)
 
 /-- A finite model of profile 2231378048. -/
 def row2231378048 : Certified 2231378048 :=
@@ -7946,7 +7411,7 @@ def row2231378048 : Certified 2231378048 :=
 
 /-- A finite model of profile 2231378944. -/
 def row2231378944 : Certified 2231378944 :=
-  SphereProduct.certified true false row2232426688 (by decide +kernel)
+  SphereProduct.layeredCertified true false true row2232426496 (by decide +kernel)
 
 /-- A finite model of profile 2231379072. -/
 def row2231379072 : Certified 2231379072 :=
@@ -7954,7 +7419,7 @@ def row2231379072 : Certified 2231379072 :=
 
 /-- A finite model of profile 2684362752. -/
 def row2684362752 : Certified 2684362752 :=
-  SphereProduct.layeredCertified true false false row2048402432 (by decide +kernel)
+  SphereProduct.layeredCertified true false false row3792707584 (by decide +kernel)
 
 /-- A finite model of profile 2684362880. -/
 def row2684362880 : Certified 2684362880 :=
@@ -7962,7 +7427,7 @@ def row2684362880 : Certified 2684362880 :=
 
 /-- A finite model of profile 2684363776. -/
 def row2684363776 : Certified 2684363776 :=
-  SphereProduct.layeredCertified true false true row2048402432 (by decide +kernel)
+  SphereProduct.layeredCertified true false true row3792707584 (by decide +kernel)
 
 /-- A finite model of profile 2684363904. -/
 def row2684363904 : Certified 2684363904 :=
@@ -8002,7 +7467,7 @@ def row2759861376 : Certified 2759861376 :=
 
 /-- A finite model of profile 2768248832. -/
 def row2768248832 : Certified 2768248832 :=
-  SphereProduct.layeredCertified true false false row1733829632 (by decide +kernel)
+  SphereProduct.layeredCertified true false false row1733304320 (by decide +kernel)
 
 /-- A finite model of profile 2768248960. -/
 def row2768248960 : Certified 2768248960 :=
@@ -8010,7 +7475,7 @@ def row2768248960 : Certified 2768248960 :=
 
 /-- A finite model of profile 2768249856. -/
 def row2768249856 : Certified 2768249856 :=
-  SphereProduct.certified true false row1733304512 (by decide +kernel)
+  SphereProduct.layeredCertified true false true row1733304320 (by decide +kernel)
 
 /-- A finite model of profile 2768249984. -/
 def row2768249984 : Certified 2768249984 :=
@@ -8114,7 +7579,7 @@ def row67118208 : Certified 67118208 :=
 
 /-- A finite model of profile 83894272. -/
 def row83894272 : Certified 83894272 :=
-  SphereProduct.layeredCertified false false false row85467136 (by decide +kernel)
+  SphereProduct.layeredCertified false false false row84942848 (by decide +kernel)
 
 /-- A finite model of profile 83894400. -/
 def row83894400 : Certified 83894400 :=
@@ -8122,7 +7587,7 @@ def row83894400 : Certified 83894400 :=
 
 /-- A finite model of profile 83895296. -/
 def row83895296 : Certified 83895296 :=
-  SphereProduct.certified false false row84943040 (by decide +kernel)
+  SphereProduct.layeredCertified false false true row84942848 (by decide +kernel)
 
 /-- A finite model of profile 83895424. -/
 def row83895424 : Certified 83895424 :=
@@ -8162,7 +7627,7 @@ def row603989120 : Certified 603989120 :=
 
 /-- A finite model of profile 620765184. -/
 def row620765184 : Certified 620765184 :=
-  SphereProduct.layeredCertified false false false row622339072 (by decide +kernel)
+  SphereProduct.layeredCertified false false false row621813760 (by decide +kernel)
 
 /-- A finite model of profile 620765312. -/
 def row620765312 : Certified 620765312 :=
@@ -8170,7 +7635,7 @@ def row620765312 : Certified 620765312 :=
 
 /-- A finite model of profile 620766208. -/
 def row620766208 : Certified 620766208 :=
-  SphereProduct.certified false false row621813952 (by decide +kernel)
+  SphereProduct.layeredCertified false false true row621813760 (by decide +kernel)
 
 /-- A finite model of profile 620766336. -/
 def row620766336 : Certified 620766336 :=
@@ -8178,7 +7643,7 @@ def row620766336 : Certified 620766336 :=
 
 /-- A finite model of profile 1107304448. -/
 def row1107304448 : Certified 1107304448 :=
-  SphereProduct.layeredCertified false false false row1377313792 (by decide +kernel)
+  SphereProduct.layeredCertified false false false row1108353024 (by decide +kernel)
 
 /-- A finite model of profile 1107304576. -/
 def row1107304576 : Certified 1107304576 :=
@@ -8186,7 +7651,7 @@ def row1107304576 : Certified 1107304576 :=
 
 /-- A finite model of profile 1107305472. -/
 def row1107305472 : Certified 1107305472 :=
-  SphereProduct.layeredCertified false false true row1377313792 (by decide +kernel)
+  SphereProduct.layeredCertified false false true row1108353024 (by decide +kernel)
 
 /-- A finite model of profile 1107305600. -/
 def row1107305600 : Certified 1107305600 :=
@@ -8202,7 +7667,7 @@ def row1140860032 : Certified 1140860032 :=
 
 /-- A finite model of profile 1195384832. -/
 def row1195384832 : Certified 1195384832 :=
-  SphereProduct.layeredCertified false false false row1465394176 (by decide +kernel)
+  SphereProduct.layeredCertified false false false row1196433408 (by decide +kernel)
 
 /-- A finite model of profile 1195384960. -/
 def row1195384960 : Certified 1195384960 :=
@@ -8210,7 +7675,7 @@ def row1195384960 : Certified 1195384960 :=
 
 /-- A finite model of profile 1195385856. -/
 def row1195385856 : Certified 1195385856 :=
-  SphereProduct.layeredCertified false false true row1465394176 (by decide +kernel)
+  SphereProduct.layeredCertified false false true row1196433408 (by decide +kernel)
 
 /-- A finite model of profile 1195385984. -/
 def row1195385984 : Certified 1195385984 :=
@@ -8258,7 +7723,7 @@ def row1677730944 : Certified 1677730944 :=
 
 /-- A finite model of profile 1732255744. -/
 def row1732255744 : Certified 1732255744 :=
-  SphereProduct.layeredCertified false false false row1733829632 (by decide +kernel)
+  SphereProduct.layeredCertified false false false row1733304320 (by decide +kernel)
 
 /-- A finite model of profile 1732255872. -/
 def row1732255872 : Certified 1732255872 :=
@@ -8266,7 +7731,7 @@ def row1732255872 : Certified 1732255872 :=
 
 /-- A finite model of profile 1732256768. -/
 def row1732256768 : Certified 1732256768 :=
-  SphereProduct.certified false false row1733304512 (by decide +kernel)
+  SphereProduct.layeredCertified false false true row1733304320 (by decide +kernel)
 
 /-- A finite model of profile 1732256896. -/
 def row1732256896 : Certified 1732256896 :=
@@ -8334,7 +7799,7 @@ def row3288343680 : Certified 3288343680 :=
 
 /-- A finite model of profile 3342868480. -/
 def row3342868480 : Certified 3342868480 :=
-  SphereProduct.layeredCertified false false false row3343918080 (by decide +kernel)
+  SphereProduct.layeredCertified false false false row3344441344 (by decide +kernel)
 
 /-- A finite model of profile 3342868608. -/
 def row3342868608 : Certified 3342868608 :=
@@ -8342,7 +7807,7 @@ def row3342868608 : Certified 3342868608 :=
 
 /-- A finite model of profile 3342869504. -/
 def row3342869504 : Certified 3342869504 :=
-  SphereProduct.layeredCertified false false true row3343918080 (by decide +kernel)
+  SphereProduct.layeredCertified false false true row3344441344 (by decide +kernel)
 
 /-- A finite model of profile 3342869632. -/
 def row3342869632 : Certified 3342869632 :=
@@ -8366,7 +7831,7 @@ def row3758105728 : Certified 3758105728 :=
 
 /-- A finite model of profile 3791659008. -/
 def row3791659008 : Certified 3791659008 :=
-  SphereProduct.layeredCertified false false false row3792708608 (by decide +kernel)
+  SphereProduct.layeredCertified false false false row3792707584 (by decide +kernel)
 
 /-- A finite model of profile 3791659136. -/
 def row3791659136 : Certified 3791659136 :=
@@ -8374,7 +7839,7 @@ def row3791659136 : Certified 3791659136 :=
 
 /-- A finite model of profile 3791660032. -/
 def row3791660032 : Certified 3791660032 :=
-  SphereProduct.layeredCertified false false true row3792708608 (by decide +kernel)
+  SphereProduct.layeredCertified false false true row3792707584 (by decide +kernel)
 
 /-- A finite model of profile 3791660160. -/
 def row3791660160 : Certified 3791660160 :=
@@ -8398,7 +7863,7 @@ def row3825214592 : Certified 3825214592 :=
 
 /-- A finite model of profile 3879739392. -/
 def row3879739392 : Certified 3879739392 :=
-  SphereProduct.layeredCertified false false false row3881313280 (by decide +kernel)
+  SphereProduct.layeredCertified false false false row3880787968 (by decide +kernel)
 
 /-- A finite model of profile 3879739520. -/
 def row3879739520 : Certified 3879739520 :=
@@ -8406,7 +7871,7 @@ def row3879739520 : Certified 3879739520 :=
 
 /-- A finite model of profile 3879740416. -/
 def row3879740416 : Certified 3879740416 :=
-  SphereProduct.certified false false row3880788160 (by decide +kernel)
+  SphereProduct.layeredCertified false false true row3880787968 (by decide +kernel)
 
 /-- A finite model of profile 3879740544. -/
 def row3879740544 : Certified 3879740544 :=
@@ -8492,13 +7957,225 @@ def row3759678656 : Certified 3759678656 :=
     (FixedWedge.torsionObstruction ReducedCosets0.row2048402624 _ (by decide +kernel))
     (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-/-- A finite model of profile 84943872. -/
-def row84943872 : Certified 84943872 :=
-  Fan.certified 3 row84944064 (by decide +kernel)
+/-- A finite model of profile 1581056. -/
+def row1581056 : Certified 1581056 :=
+  Fan.certified 3 row1581248 (by decide +kernel)
 
-/-- A finite model of profile 621814784. -/
-def row621814784 : Certified 621814784 :=
-  Fan.certified 3 row621814976 (by decide +kernel)
+/-- A finite model of profile 1581184. -/
+def row1581184 : Certified 1581184 :=
+  Fan.certified 2 row1581248 (by decide +kernel)
+
+/-- A finite model of profile 3145728. -/
+def row3145728 : Certified 3145728 :=
+  Fan.certified 3 row3145920 (by decide +kernel)
+
+/-- A finite model of profile 17833984. -/
+def row17833984 : Certified 17833984 :=
+  Fan.certified 3 row17834176 (by decide +kernel)
+
+/-- A finite model of profile 17834112. -/
+def row17834112 : Certified 17834112 :=
+  Fan.certified 2 row17834176 (by decide +kernel)
+
+/-- A finite model of profile 18358272. -/
+def row18358272 : Certified 18358272 :=
+  Fan.certified 3 row18358464 (by decide +kernel)
+
+/-- A finite model of profile 18358400. -/
+def row18358400 : Certified 18358400 :=
+  Fan.certified 2 row18358464 (by decide +kernel)
+
+/-- A finite model of profile 19922944. -/
+def row19922944 : Certified 19922944 :=
+  Fan.certified 3 row19923136 (by decide +kernel)
+
+/-- A finite model of profile 19923072. -/
+def row19923072 : Certified 19923072 :=
+  Fan.certified 2 row19923136 (by decide +kernel)
+
+/-- A finite model of profile 35135488. -/
+def row35135488 : Certified 35135488 :=
+  Fan.certified 3 row35135680 (by decide +kernel)
+
+/-- A finite model of profile 35135616. -/
+def row35135616 : Certified 35135616 :=
+  Fan.certified 2 row35135680 (by decide +kernel)
+
+/-- A finite model of profile 36700160. -/
+def row36700160 : Certified 36700160 :=
+  Fan.certified 3 row36700352 (by decide +kernel)
+
+/-- A finite model of profile 51388416. -/
+def row51388416 : Certified 51388416 :=
+  Fan.certified 3 row51388608 (by decide +kernel)
+
+/-- A finite model of profile 51388544. -/
+def row51388544 : Certified 51388544 :=
+  Fan.certified 2 row51388608 (by decide +kernel)
+
+/-- A finite model of profile 51912704. -/
+def row51912704 : Certified 51912704 :=
+  Fan.certified 3 row51912896 (by decide +kernel)
+
+/-- A finite model of profile 51912832. -/
+def row51912832 : Certified 51912832 :=
+  Fan.certified 2 row51912896 (by decide +kernel)
+
+/-- A finite model of profile 53477376. -/
+def row53477376 : Certified 53477376 :=
+  Fan.certified 3 row53477568 (by decide +kernel)
+
+/-- A finite model of profile 68165632. -/
+def row68165632 : Certified 68165632 :=
+  Fan.certified 3 row68165824 (by decide +kernel)
+
+/-- A finite model of profile 68165760. -/
+def row68165760 : Certified 68165760 :=
+  Fan.certified 2 row68165824 (by decide +kernel)
+
+/-- A finite model of profile 76546048. -/
+def row76546048 : Certified 76546048 :=
+  Fan.certified 3 row76546240 (by decide +kernel)
+
+/-- A finite model of profile 76546176. -/
+def row76546176 : Certified 76546176 :=
+  Fan.certified 2 row76546240 (by decide +kernel)
+
+/-- A finite model of profile 76554240. -/
+def row76554240 : Certified 76554240 :=
+  Fan.certified 3 row76554432 (by decide +kernel)
+
+/-- A finite model of profile 76554368. -/
+def row76554368 : Certified 76554368 :=
+  Fan.certified 2 row76554432 (by decide +kernel)
+
+/-- A finite model of profile 78643200. -/
+def row78643200 : Certified 78643200 :=
+  Fan.certified 3 row78643392 (by decide +kernel)
+
+/-- A finite model of profile 78643328. -/
+def row78643328 : Certified 78643328 :=
+  Fan.certified 2 row78643392 (by decide +kernel)
+
+/-- A finite model of profile 85467264. -/
+def row85467264 : Certified 85467264 :=
+  Fan.certified 2 row85467328 (by decide +kernel)
+
+/-- A finite model of profile 270016512. -/
+def row270016512 : Certified 270016512 :=
+  Fan.certified 3 row270016704 (by decide +kernel)
+
+/-- A finite model of profile 270016640. -/
+def row270016640 : Certified 270016640 :=
+  Fan.certified 2 row270016704 (by decide +kernel)
+
+/-- A finite model of profile 303570944. -/
+def row303570944 : Certified 303570944 :=
+  Fan.certified 3 row303571136 (by decide +kernel)
+
+/-- A finite model of profile 303571072. -/
+def row303571072 : Certified 303571072 :=
+  Fan.certified 2 row303571136 (by decide +kernel)
+
+/-- A finite model of profile 320348160. -/
+def row320348160 : Certified 320348160 :=
+  Fan.certified 3 row320348352 (by decide +kernel)
+
+/-- A finite model of profile 320348288. -/
+def row320348288 : Certified 320348288 :=
+  Fan.certified 2 row320348352 (by decide +kernel)
+
+/-- A finite model of profile 337125376. -/
+def row337125376 : Certified 337125376 :=
+  Fan.certified 3 row337125568 (by decide +kernel)
+
+/-- A finite model of profile 337125504. -/
+def row337125504 : Certified 337125504 :=
+  Fan.certified 2 row337125568 (by decide +kernel)
+
+/-- A finite model of profile 345513984. -/
+def row345513984 : Certified 345513984 :=
+  Fan.certified 3 row345514176 (by decide +kernel)
+
+/-- A finite model of profile 345514112. -/
+def row345514112 : Certified 345514112 :=
+  Fan.certified 2 row345514176 (by decide +kernel)
+
+/-- A finite model of profile 537927680. -/
+def row537927680 : Certified 537927680 :=
+  Fan.certified 3 row537927872 (by decide +kernel)
+
+/-- A finite model of profile 537927808. -/
+def row537927808 : Certified 537927808 :=
+  Fan.certified 2 row537927872 (by decide +kernel)
+
+/-- A finite model of profile 538451968. -/
+def row538451968 : Certified 538451968 :=
+  Fan.certified 3 row538452160 (by decide +kernel)
+
+/-- A finite model of profile 538452096. -/
+def row538452096 : Certified 538452096 :=
+  Fan.certified 2 row538452160 (by decide +kernel)
+
+/-- A finite model of profile 605036544. -/
+def row605036544 : Certified 605036544 :=
+  Fan.certified 3 row605036736 (by decide +kernel)
+
+/-- A finite model of profile 605036672. -/
+def row605036672 : Certified 605036672 :=
+  Fan.certified 2 row605036736 (by decide +kernel)
+
+/-- A finite model of profile 605560832. -/
+def row605560832 : Certified 605560832 :=
+  Fan.certified 3 row605561024 (by decide +kernel)
+
+/-- A finite model of profile 605560960. -/
+def row605560960 : Certified 605560960 :=
+  Fan.certified 2 row605561024 (by decide +kernel)
+
+/-- A finite model of profile 607125504. -/
+def row607125504 : Certified 607125504 :=
+  Fan.certified 3 row607125696 (by decide +kernel)
+
+/-- A finite model of profile 607125632. -/
+def row607125632 : Certified 607125632 :=
+  Fan.certified 2 row607125696 (by decide +kernel)
+
+/-- A finite model of profile 613425152. -/
+def row613425152 : Certified 613425152 :=
+  Fan.certified 3 row613425344 (by decide +kernel)
+
+/-- A finite model of profile 613425280. -/
+def row613425280 : Certified 613425280 :=
+  Fan.certified 2 row613425344 (by decide +kernel)
+
+/-- A finite model of profile 613949440. -/
+def row613949440 : Certified 613949440 :=
+  Fan.certified 3 row613949632 (by decide +kernel)
+
+/-- A finite model of profile 613949568. -/
+def row613949568 : Certified 613949568 :=
+  Fan.certified 2 row613949632 (by decide +kernel)
+
+/-- A finite model of profile 615514112. -/
+def row615514112 : Certified 615514112 :=
+  Fan.certified 3 row615514304 (by decide +kernel)
+
+/-- A finite model of profile 615514240. -/
+def row615514240 : Certified 615514240 :=
+  Fan.certified 2 row615514304 (by decide +kernel)
+
+/-- A finite model of profile 622338048. -/
+def row622338048 : Certified 622338048 :=
+  Fan.certified 3 row622338240 (by decide +kernel)
+
+/-- A finite model of profile 622338176. -/
+def row622338176 : Certified 622338176 :=
+  Fan.certified 2 row622338240 (by decide +kernel)
+
+/-- A finite model of profile 1074798784. -/
+def row1074798784 : Certified 1074798784 :=
+  Fan.certified 1 row1074799808 (by decide +kernel)
 
 /-- A finite model of profile 1074799616. -/
 def row1074799616 : Certified 1074799616 :=
@@ -8508,6 +8185,10 @@ def row1074799616 : Certified 1074799616 :=
 def row1074799744 : Certified 1074799744 :=
   Fan.certified 2 row1074799808 (by decide +kernel)
 
+/-- A finite model of profile 1075323072. -/
+def row1075323072 : Certified 1075323072 :=
+  Fan.certified 1 row1075324096 (by decide +kernel)
+
 /-- A finite model of profile 1075323904. -/
 def row1075323904 : Certified 1075323904 :=
   Fan.certified 3 row1075324096 (by decide +kernel)
@@ -8515,6 +8196,34 @@ def row1075323904 : Certified 1075323904 :=
 /-- A finite model of profile 1075324032. -/
 def row1075324032 : Certified 1075324032 :=
   Fan.certified 2 row1075324096 (by decide +kernel)
+
+/-- A finite model of profile 1108877312. -/
+def row1108877312 : Certified 1108877312 :=
+  Fan.certified 3 row1108877504 (by decide +kernel)
+
+/-- A finite model of profile 1108877440. -/
+def row1108877440 : Certified 1108877440 :=
+  Fan.certified 2 row1108877504 (by decide +kernel)
+
+/-- A finite model of profile 1141907456. -/
+def row1141907456 : Certified 1141907456 :=
+  Fan.certified 3 row1141907648 (by decide +kernel)
+
+/-- A finite model of profile 1141907584. -/
+def row1141907584 : Certified 1141907584 :=
+  Fan.certified 2 row1141907648 (by decide +kernel)
+
+/-- A finite model of profile 1142431744. -/
+def row1142431744 : Certified 1142431744 :=
+  Fan.certified 3 row1142431936 (by decide +kernel)
+
+/-- A finite model of profile 1142431872. -/
+def row1142431872 : Certified 1142431872 :=
+  Fan.certified 2 row1142431936 (by decide +kernel)
+
+/-- A finite model of profile 1143996608. -/
+def row1143996608 : Certified 1143996608 :=
+  Fan.certified 1 row1143997632 (by decide +kernel)
 
 /-- A finite model of profile 1143997440. -/
 def row1143997440 : Certified 1143997440 :=
@@ -8524,9 +8233,17 @@ def row1143997440 : Certified 1143997440 :=
 def row1143997568 : Certified 1143997568 :=
   Fan.certified 2 row1143997632 (by decide +kernel)
 
-/-- A finite model of profile 1196434432. -/
-def row1196434432 : Certified 1196434432 :=
-  Fan.certified 3 row1196434624 (by decide +kernel)
+/-- A finite model of profile 1196957696. -/
+def row1196957696 : Certified 1196957696 :=
+  Fan.certified 3 row1196957888 (by decide +kernel)
+
+/-- A finite model of profile 1196957824. -/
+def row1196957824 : Certified 1196957824 :=
+  Fan.certified 2 row1196957888 (by decide +kernel)
+
+/-- A finite model of profile 1343758528. -/
+def row1343758528 : Certified 1343758528 :=
+  Fan.certified 1 row1343759552 (by decide +kernel)
 
 /-- A finite model of profile 1343759360. -/
 def row1343759360 : Certified 1343759360 :=
@@ -8536,6 +8253,34 @@ def row1343759360 : Certified 1343759360 :=
 def row1343759488 : Certified 1343759488 :=
   Fan.certified 2 row1343759552 (by decide +kernel)
 
+/-- A finite model of profile 1377312768. -/
+def row1377312768 : Certified 1377312768 :=
+  Fan.certified 3 row1377312960 (by decide +kernel)
+
+/-- A finite model of profile 1377312896. -/
+def row1377312896 : Certified 1377312896 :=
+  Fan.certified 2 row1377312960 (by decide +kernel)
+
+/-- A finite model of profile 1410867200. -/
+def row1410867200 : Certified 1410867200 :=
+  Fan.certified 3 row1410867392 (by decide +kernel)
+
+/-- A finite model of profile 1410867328. -/
+def row1410867328 : Certified 1410867328 :=
+  Fan.certified 2 row1410867392 (by decide +kernel)
+
+/-- A finite model of profile 1465393152. -/
+def row1465393152 : Certified 1465393152 :=
+  Fan.certified 3 row1465393344 (by decide +kernel)
+
+/-- A finite model of profile 1465393280. -/
+def row1465393280 : Certified 1465393280 :=
+  Fan.certified 2 row1465393344 (by decide +kernel)
+
+/-- A finite model of profile 1611669696. -/
+def row1611669696 : Certified 1611669696 :=
+  Fan.certified 1 row1611670720 (by decide +kernel)
+
 /-- A finite model of profile 1611670528. -/
 def row1611670528 : Certified 1611670528 :=
   Fan.certified 3 row1611670720 (by decide +kernel)
@@ -8543,6 +8288,10 @@ def row1611670528 : Certified 1611670528 :=
 /-- A finite model of profile 1611670656. -/
 def row1611670656 : Certified 1611670656 :=
   Fan.certified 2 row1611670720 (by decide +kernel)
+
+/-- A finite model of profile 1612193984. -/
+def row1612193984 : Certified 1612193984 :=
+  Fan.certified 1 row1612195008 (by decide +kernel)
 
 /-- A finite model of profile 1612194816. -/
 def row1612194816 : Certified 1612194816 :=
@@ -8552,9 +8301,157 @@ def row1612194816 : Certified 1612194816 :=
 def row1612194944 : Certified 1612194944 :=
   Fan.certified 2 row1612195008 (by decide +kernel)
 
-/-- A finite model of profile 1733305344. -/
-def row1733305344 : Certified 1733305344 :=
-  Fan.certified 3 row1733305536 (by decide +kernel)
+/-- A finite model of profile 1613758464. -/
+def row1613758464 : Certified 1613758464 :=
+  Fan.certified 3 row1613758656 (by decide +kernel)
+
+/-- A finite model of profile 1613758592. -/
+def row1613758592 : Certified 1613758592 :=
+  Fan.certified 2 row1613758656 (by decide +kernel)
+
+/-- A finite model of profile 1645223936. -/
+def row1645223936 : Certified 1645223936 :=
+  Fan.certified 3 row1645224128 (by decide +kernel)
+
+/-- A finite model of profile 1645224064. -/
+def row1645224064 : Certified 1645224064 :=
+  Fan.certified 2 row1645224128 (by decide +kernel)
+
+/-- A finite model of profile 1645748224. -/
+def row1645748224 : Certified 1645748224 :=
+  Fan.certified 3 row1645748416 (by decide +kernel)
+
+/-- A finite model of profile 1645748352. -/
+def row1645748352 : Certified 1645748352 :=
+  Fan.certified 2 row1645748416 (by decide +kernel)
+
+/-- A finite model of profile 1678778368. -/
+def row1678778368 : Certified 1678778368 :=
+  Fan.certified 3 row1678778560 (by decide +kernel)
+
+/-- A finite model of profile 1678778496. -/
+def row1678778496 : Certified 1678778496 :=
+  Fan.certified 2 row1678778560 (by decide +kernel)
+
+/-- A finite model of profile 1679302656. -/
+def row1679302656 : Certified 1679302656 :=
+  Fan.certified 3 row1679302848 (by decide +kernel)
+
+/-- A finite model of profile 1679302784. -/
+def row1679302784 : Certified 1679302784 :=
+  Fan.certified 2 row1679302848 (by decide +kernel)
+
+/-- A finite model of profile 1680867328. -/
+def row1680867328 : Certified 1680867328 :=
+  Fan.certified 3 row1680867520 (by decide +kernel)
+
+/-- A finite model of profile 1687158784. -/
+def row1687158784 : Certified 1687158784 :=
+  Fan.certified 3 row1687158976 (by decide +kernel)
+
+/-- A finite model of profile 1687158912. -/
+def row1687158912 : Certified 1687158912 :=
+  Fan.certified 2 row1687158976 (by decide +kernel)
+
+/-- A finite model of profile 1689255936. -/
+def row1689255936 : Certified 1689255936 :=
+  Fan.certified 3 row1689256128 (by decide +kernel)
+
+/-- A finite model of profile 1689256064. -/
+def row1689256064 : Certified 1689256064 :=
+  Fan.certified 2 row1689256128 (by decide +kernel)
+
+/-- A finite model of profile 1733828608. -/
+def row1733828608 : Certified 1733828608 :=
+  Fan.certified 3 row1733828800 (by decide +kernel)
+
+/-- A finite model of profile 1733828736. -/
+def row1733828736 : Certified 1733828736 :=
+  Fan.certified 2 row1733828800 (by decide +kernel)
+
+/-- A finite model of profile 1737490432. -/
+def row1737490432 : Certified 1737490432 :=
+  Fan.certified 3 row1737490624 (by decide +kernel)
+
+/-- A finite model of profile 1737490560. -/
+def row1737490560 : Certified 1737490560 :=
+  Fan.certified 2 row1737490624 (by decide +kernel)
+
+/-- A finite model of profile 1739587584. -/
+def row1739587584 : Certified 1739587584 :=
+  Fan.certified 3 row1739587776 (by decide +kernel)
+
+/-- A finite model of profile 1739587712. -/
+def row1739587712 : Certified 1739587712 :=
+  Fan.certified 2 row1739587776 (by decide +kernel)
+
+/-- A finite model of profile 2014846976. -/
+def row2014846976 : Certified 2014846976 :=
+  Fan.certified 3 row2014847168 (by decide +kernel)
+
+/-- A finite model of profile 2014847104. -/
+def row2014847104 : Certified 2014847104 :=
+  Fan.certified 2 row2014847168 (by decide +kernel)
+
+/-- A finite model of profile 2048401408. -/
+def row2048401408 : Certified 2048401408 :=
+  Fan.certified 3 row2048401600 (by decide +kernel)
+
+/-- A finite model of profile 2048401536. -/
+def row2048401536 : Certified 2048401536 :=
+  Fan.certified 2 row2048401600 (by decide +kernel)
+
+/-- A finite model of profile 2090344448. -/
+def row2090344448 : Certified 2090344448 :=
+  Fan.certified 3 row2090344640 (by decide +kernel)
+
+/-- A finite model of profile 2090344576. -/
+def row2090344576 : Certified 2090344576 :=
+  Fan.certified 2 row2090344640 (by decide +kernel)
+
+/-- A finite model of profile 2144870400. -/
+def row2144870400 : Certified 2144870400 :=
+  Fan.certified 3 row2144870592 (by decide +kernel)
+
+/-- A finite model of profile 2144870528. -/
+def row2144870528 : Certified 2144870528 :=
+  Fan.certified 2 row2144870592 (by decide +kernel)
+
+/-- A finite model of profile 2146967552. -/
+def row2146967552 : Certified 2146967552 :=
+  Fan.certified 3 row2146967744 (by decide +kernel)
+
+/-- A finite model of profile 2146967680. -/
+def row2146967680 : Certified 2146967680 :=
+  Fan.certified 2 row2146967744 (by decide +kernel)
+
+/-- A finite model of profile 2148540416. -/
+def row2148540416 : Certified 2148540416 :=
+  Fan.certified 3 row2148540608 (by decide +kernel)
+
+/-- A finite model of profile 2148540544. -/
+def row2148540544 : Certified 2148540544 :=
+  Fan.certified 2 row2148540608 (by decide +kernel)
+
+/-- A finite model of profile 2150629376. -/
+def row2150629376 : Certified 2150629376 :=
+  Fan.certified 3 row2150629568 (by decide +kernel)
+
+/-- A finite model of profile 2165841920. -/
+def row2165841920 : Certified 2165841920 :=
+  Fan.certified 3 row2165842112 (by decide +kernel)
+
+/-- A finite model of profile 2165842048. -/
+def row2165842048 : Certified 2165842048 :=
+  Fan.certified 2 row2165842112 (by decide +kernel)
+
+/-- A finite model of profile 2167406592. -/
+def row2167406592 : Certified 2167406592 :=
+  Fan.certified 3 row2167406784 (by decide +kernel)
+
+/-- A finite model of profile 2167406720. -/
+def row2167406720 : Certified 2167406720 :=
+  Fan.certified 2 row2167406784 (by decide +kernel)
 
 /-- A finite model of profile 2182087680. -/
 def row2182087680 : Certified 2182087680 :=
@@ -8564,9 +8461,73 @@ def row2182087680 : Certified 2182087680 :=
 def row2182087808 : Certified 2182087808 :=
   Fan.certified 2 row2182087872 (by decide +kernel)
 
-/-- A finite model of profile 2232427520. -/
-def row2232427520 : Certified 2232427520 :=
-  Fan.certified 3 row2232427712 (by decide +kernel)
+/-- A finite model of profile 2182619264. -/
+def row2182619264 : Certified 2182619264 :=
+  Fan.certified 2 row2182619328 (by decide +kernel)
+
+/-- A finite model of profile 2198872064. -/
+def row2198872064 : Certified 2198872064 :=
+  Fan.certified 3 row2198872256 (by decide +kernel)
+
+/-- A finite model of profile 2198872192. -/
+def row2198872192 : Certified 2198872192 :=
+  Fan.certified 2 row2198872256 (by decide +kernel)
+
+/-- A finite model of profile 2199396352. -/
+def row2199396352 : Certified 2199396352 :=
+  Fan.certified 3 row2199396544 (by decide +kernel)
+
+/-- A finite model of profile 2199396480. -/
+def row2199396480 : Certified 2199396480 :=
+  Fan.certified 2 row2199396544 (by decide +kernel)
+
+/-- A finite model of profile 2200961024. -/
+def row2200961024 : Certified 2200961024 :=
+  Fan.certified 3 row2200961216 (by decide +kernel)
+
+/-- A finite model of profile 2215649280. -/
+def row2215649280 : Certified 2215649280 :=
+  Fan.certified 3 row2215649472 (by decide +kernel)
+
+/-- A finite model of profile 2215649408. -/
+def row2215649408 : Certified 2215649408 :=
+  Fan.certified 2 row2215649472 (by decide +kernel)
+
+/-- A finite model of profile 2224037888. -/
+def row2224037888 : Certified 2224037888 :=
+  Fan.certified 3 row2224038080 (by decide +kernel)
+
+/-- A finite model of profile 2224038016. -/
+def row2224038016 : Certified 2224038016 :=
+  Fan.certified 2 row2224038080 (by decide +kernel)
+
+/-- A finite model of profile 2226126848. -/
+def row2226126848 : Certified 2226126848 :=
+  Fan.certified 3 row2226127040 (by decide +kernel)
+
+/-- A finite model of profile 2226126976. -/
+def row2226126976 : Certified 2226126976 :=
+  Fan.certified 2 row2226127040 (by decide +kernel)
+
+/-- A finite model of profile 2232950784. -/
+def row2232950784 : Certified 2232950784 :=
+  Fan.certified 3 row2232950976 (by decide +kernel)
+
+/-- A finite model of profile 2232950912. -/
+def row2232950912 : Certified 2232950912 :=
+  Fan.certified 2 row2232950976 (by decide +kernel)
+
+/-- A finite model of profile 2685411328. -/
+def row2685411328 : Certified 2685411328 :=
+  Fan.certified 3 row2685411520 (by decide +kernel)
+
+/-- A finite model of profile 2685411456. -/
+def row2685411456 : Certified 2685411456 :=
+  Fan.certified 2 row2685411520 (by decide +kernel)
+
+/-- A finite model of profile 2685935808. -/
+def row2685935808 : Certified 2685935808 :=
+  Fan.certified 1 row2685936832 (by decide +kernel)
 
 /-- A finite model of profile 2685936640. -/
 def row2685936640 : Certified 2685936640 :=
@@ -8584,21 +8545,65 @@ def row2687501312 : Certified 2687501312 :=
 def row2687501440 : Certified 2687501440 :=
   Fan.certified 2 row2687501504 (by decide +kernel)
 
-/-- A finite model of profile 2753045504. -/
-def row2753045504 : Certified 2753045504 :=
-  Fan.certified 3 row2753045696 (by decide +kernel)
+/-- A finite model of profile 2752520192. -/
+def row2752520192 : Certified 2752520192 :=
+  Fan.certified 3 row2752520384 (by decide +kernel)
 
-/-- A finite model of profile 2769298432. -/
-def row2769298432 : Certified 2769298432 :=
-  Fan.certified 3 row2769298624 (by decide +kernel)
+/-- A finite model of profile 2752520320. -/
+def row2752520320 : Certified 2752520320 :=
+  Fan.certified 2 row2752520384 (by decide +kernel)
 
-/-- A finite model of profile 2777678848. -/
-def row2777678848 : Certified 2777678848 :=
-  Fan.certified 3 row2777679040 (by decide +kernel)
+/-- A finite model of profile 2760900608. -/
+def row2760900608 : Certified 2760900608 :=
+  Fan.certified 3 row2760900800 (by decide +kernel)
+
+/-- A finite model of profile 2760900736. -/
+def row2760900736 : Certified 2760900736 :=
+  Fan.certified 2 row2760900800 (by decide +kernel)
+
+/-- A finite model of profile 2761433088. -/
+def row2761433088 : Certified 2761433088 :=
+  Fan.certified 3 row2761433280 (by decide +kernel)
+
+/-- A finite model of profile 2761433216. -/
+def row2761433216 : Certified 2761433216 :=
+  Fan.certified 2 row2761433280 (by decide +kernel)
+
+/-- A finite model of profile 2762997760. -/
+def row2762997760 : Certified 2762997760 :=
+  Fan.certified 3 row2762997952 (by decide +kernel)
+
+/-- A finite model of profile 2762997888. -/
+def row2762997888 : Certified 2762997888 :=
+  Fan.certified 2 row2762997952 (by decide +kernel)
+
+/-- A finite model of profile 2769821696. -/
+def row2769821696 : Certified 2769821696 :=
+  Fan.certified 3 row2769821888 (by decide +kernel)
+
+/-- A finite model of profile 2769821824. -/
+def row2769821824 : Certified 2769821824 :=
+  Fan.certified 2 row2769821888 (by decide +kernel)
+
+/-- A finite model of profile 2771386368. -/
+def row2771386368 : Certified 2771386368 :=
+  Fan.certified 3 row2771386560 (by decide +kernel)
 
 /-- A finite model of profile 2777687040. -/
 def row2777687040 : Certified 2777687040 :=
   Fan.certified 3 row2777687232 (by decide +kernel)
+
+/-- A finite model of profile 2778210304. -/
+def row2778210304 : Certified 2778210304 :=
+  Fan.certified 3 row2778210496 (by decide +kernel)
+
+/-- A finite model of profile 2778210432. -/
+def row2778210432 : Certified 2778210432 :=
+  Fan.certified 2 row2778210496 (by decide +kernel)
+
+/-- A finite model of profile 3222806720. -/
+def row3222806720 : Certified 3222806720 :=
+  Fan.certified 1 row3222807744 (by decide +kernel)
 
 /-- A finite model of profile 3222807552. -/
 def row3222807552 : Certified 3222807552 :=
@@ -8612,6 +8617,18 @@ def row3222807680 : Certified 3222807680 :=
 def row3255829504 : Certified 3255829504 :=
   Fan.certified 3 row3255829696 (by decide +kernel)
 
+/-- A finite model of profile 3256360960. -/
+def row3256360960 : Certified 3256360960 :=
+  Fan.certified 3 row3256361152 (by decide +kernel)
+
+/-- A finite model of profile 3256361088. -/
+def row3256361088 : Certified 3256361088 :=
+  Fan.certified 2 row3256361152 (by decide +kernel)
+
+/-- A finite model of profile 3257925824. -/
+def row3257925824 : Certified 3257925824 :=
+  Fan.certified 1 row3257926848 (by decide +kernel)
+
 /-- A finite model of profile 3257926656. -/
 def row3257926656 : Certified 3257926656 :=
   Fan.certified 3 row3257926848 (by decide +kernel)
@@ -8620,9 +8637,33 @@ def row3257926656 : Certified 3257926656 :=
 def row3257926784 : Certified 3257926784 :=
   Fan.certified 2 row3257926848 (by decide +kernel)
 
+/-- A finite model of profile 3289383104. -/
+def row3289383104 : Certified 3289383104 :=
+  Fan.certified 1 row3289384128 (by decide +kernel)
+
 /-- A finite model of profile 3289383936. -/
 def row3289383936 : Certified 3289383936 :=
   Fan.certified 3 row3289384128 (by decide +kernel)
+
+/-- A finite model of profile 3289391104. -/
+def row3289391104 : Certified 3289391104 :=
+  Fan.certified 3 row3289391296 (by decide +kernel)
+
+/-- A finite model of profile 3289391232. -/
+def row3289391232 : Certified 3289391232 :=
+  Fan.certified 2 row3289391296 (by decide +kernel)
+
+/-- A finite model of profile 3289915392. -/
+def row3289915392 : Certified 3289915392 :=
+  Fan.certified 3 row3289915584 (by decide +kernel)
+
+/-- A finite model of profile 3289915520. -/
+def row3289915520 : Certified 3289915520 :=
+  Fan.certified 2 row3289915584 (by decide +kernel)
+
+/-- A finite model of profile 3291480256. -/
+def row3291480256 : Certified 3291480256 :=
+  Fan.certified 1 row3291481280 (by decide +kernel)
 
 /-- A finite model of profile 3291481088. -/
 def row3291481088 : Certified 3291481088 :=
@@ -8632,9 +8673,25 @@ def row3291481088 : Certified 3291481088 :=
 def row3291481216 : Certified 3291481216 :=
   Fan.certified 2 row3291481280 (by decide +kernel)
 
-/-- A finite model of profile 3344442368. -/
-def row3344442368 : Certified 3344442368 :=
-  Fan.certified 3 row3344442560 (by decide +kernel)
+/-- A finite model of profile 3343917056. -/
+def row3343917056 : Certified 3343917056 :=
+  Fan.certified 3 row3343917248 (by decide +kernel)
+
+/-- A finite model of profile 3343917184. -/
+def row3343917184 : Certified 3343917184 :=
+  Fan.certified 2 row3343917248 (by decide +kernel)
+
+/-- A finite model of profile 3759153152. -/
+def row3759153152 : Certified 3759153152 :=
+  Fan.certified 3 row3759153344 (by decide +kernel)
+
+/-- A finite model of profile 3759153280. -/
+def row3759153280 : Certified 3759153280 :=
+  Fan.certified 2 row3759153344 (by decide +kernel)
+
+/-- A finite model of profile 3759677632. -/
+def row3759677632 : Certified 3759677632 :=
+  Fan.certified 1 row3759678656 (by decide +kernel)
 
 /-- A finite model of profile 3759678464. -/
 def row3759678464 : Certified 3759678464 :=
@@ -8644,9 +8701,21 @@ def row3759678464 : Certified 3759678464 :=
 def row3759678592 : Certified 3759678592 :=
   Fan.certified 2 row3759678656 (by decide +kernel)
 
+/-- A finite model of profile 3761242112. -/
+def row3761242112 : Certified 3761242112 :=
+  Fan.certified 3 row3761242304 (by decide +kernel)
+
 /-- A finite model of profile 3792700416. -/
 def row3792700416 : Certified 3792700416 :=
   Fan.certified 3 row3792700608 (by decide +kernel)
+
+/-- A finite model of profile 3793231872. -/
+def row3793231872 : Certified 3793231872 :=
+  Fan.certified 3 row3793232064 (by decide +kernel)
+
+/-- A finite model of profile 3793232000. -/
+def row3793232000 : Certified 3793232000 :=
+  Fan.certified 2 row3793232064 (by decide +kernel)
 
 /-- A finite model of profile 3794797568. -/
 def row3794797568 : Certified 3794797568 :=
@@ -8656,9 +8725,33 @@ def row3794797568 : Certified 3794797568 :=
 def row3794797696 : Certified 3794797696 :=
   Fan.certified 2 row3794797760 (by decide +kernel)
 
+/-- A finite model of profile 3826254016. -/
+def row3826254016 : Certified 3826254016 :=
+  Fan.certified 1 row3826255040 (by decide +kernel)
+
 /-- A finite model of profile 3826254848. -/
 def row3826254848 : Certified 3826254848 :=
   Fan.certified 3 row3826255040 (by decide +kernel)
+
+/-- A finite model of profile 3826262016. -/
+def row3826262016 : Certified 3826262016 :=
+  Fan.certified 3 row3826262208 (by decide +kernel)
+
+/-- A finite model of profile 3826262144. -/
+def row3826262144 : Certified 3826262144 :=
+  Fan.certified 2 row3826262208 (by decide +kernel)
+
+/-- A finite model of profile 3826786304. -/
+def row3826786304 : Certified 3826786304 :=
+  Fan.certified 3 row3826786496 (by decide +kernel)
+
+/-- A finite model of profile 3826786432. -/
+def row3826786432 : Certified 3826786432 :=
+  Fan.certified 2 row3826786496 (by decide +kernel)
+
+/-- A finite model of profile 3828351168. -/
+def row3828351168 : Certified 3828351168 :=
+  Fan.certified 1 row3828352192 (by decide +kernel)
 
 /-- A finite model of profile 3828352000. -/
 def row3828352000 : Certified 3828352000 :=
@@ -8668,53 +8761,65 @@ def row3828352000 : Certified 3828352000 :=
 def row3828352128 : Certified 3828352128 :=
   Fan.certified 2 row3828352192 (by decide +kernel)
 
-/-- A finite model of profile 3880788992. -/
-def row3880788992 : Certified 3880788992 :=
-  Fan.certified 3 row3880789184 (by decide +kernel)
+/-- A finite model of profile 3878682624. -/
+def row3878682624 : Certified 3878682624 :=
+  Fan.certified 3 row3878682816 (by decide +kernel)
 
-/-- A finite model of profile 2097280. -/
-def row2097280 : Certified 2097280 :=
-  .double row3145920 (by decide +kernel)
+/-- A finite model of profile 3878682752. -/
+def row3878682752 : Certified 3878682752 :=
+  Fan.certified 2 row3878682816 (by decide +kernel)
 
-/-- A finite model of profile 16777216. -/
-def row16777216 : Certified 16777216 :=
-  .double row17825920 (by decide +kernel)
+/-- A finite model of profile 3881312256. -/
+def row3881312256 : Certified 3881312256 :=
+  Fan.certified 3 row3881312448 (by decide +kernel)
 
-/-- A finite model of profile 18874496. -/
-def row18874496 : Certified 18874496 :=
-  .double row19923136 (by decide +kernel)
+/-- A finite model of profile 3881312384. -/
+def row3881312384 : Certified 3881312384 :=
+  Fan.certified 2 row3881312448 (by decide +kernel)
 
-/-- A finite model of profile 35651712. -/
-def row35651712 : Certified 35651712 :=
-  .double row36700352 (by decide +kernel)
+/-- A finite model of profile 18874368. -/
+def row18874368 : Certified 18874368 :=
+  .double row19923072 (by decide +kernel)
 
-/-- A finite model of profile 52428928. -/
-def row52428928 : Certified 52428928 :=
-  .double row53477568 (by decide +kernel)
+/-- A finite model of profile 33554432. -/
+def row33554432 : Certified 33554432 :=
+  .double row303571072 (by decide +kernel)
+
+/-- A finite model of profile 50331648. -/
+def row50331648 : Certified 50331648 :=
+  .double row320348288 (by decide +kernel)
 
 /-- A finite model of profile 69210240. -/
 def row69210240 : Certified 69210240 :=
   .double row70258880 (by decide +kernel)
 
+/-- A finite model of profile 75497472. -/
+def row75497472 : Certified 75497472 :=
+  .double row76546176 (by decide +kernel)
+
 /-- A finite model of profile 77594624. -/
 def row77594624 : Certified 77594624 :=
   .double row78643328 (by decide +kernel)
-
-/-- A finite model of profile 77594752. -/
-def row77594752 : Certified 77594752 :=
-  .double row78643392 (by decide +kernel)
 
 /-- A finite model of profile 85987456. -/
 def row85987456 : Certified 85987456 :=
   .double row87036096 (by decide +kernel)
 
-/-- A finite model of profile 606077056. -/
-def row606077056 : Certified 606077056 :=
-  .double row607125696 (by decide +kernel)
+/-- A finite model of profile 603979776. -/
+def row603979776 : Certified 603979776 :=
+  .double row605036672 (by decide +kernel)
+
+/-- A finite model of profile 606076928. -/
+def row606076928 : Certified 606076928 :=
+  .double row607125632 (by decide +kernel)
 
 /-- A finite model of profile 606081152. -/
 def row606081152 : Certified 606081152 :=
   .double row607129792 (by decide +kernel)
+
+/-- A finite model of profile 612368384. -/
+def row612368384 : Certified 612368384 :=
+  .double row613425280 (by decide +kernel)
 
 /-- A finite model of profile 612372480. -/
 def row612372480 : Certified 612372480 :=
@@ -8724,10 +8829,6 @@ def row612372480 : Certified 612372480 :=
 def row614465536 : Certified 614465536 :=
   .double row615514240 (by decide +kernel)
 
-/-- A finite model of profile 614465664. -/
-def row614465664 : Certified 614465664 :=
-  .double row615514304 (by decide +kernel)
-
 /-- A finite model of profile 614469632. -/
 def row614469632 : Certified 614469632 :=
   .double row615518336 (by decide +kernel)
@@ -8736,17 +8837,9 @@ def row614469632 : Certified 614469632 :=
 def row614469760 : Certified 614469760 :=
   .double row615518400 (by decide +kernel)
 
-/-- A finite model of profile 622854144. -/
-def row622854144 : Certified 622854144 :=
-  .double row622854272 (by decide +kernel)
-
 /-- A finite model of profile 622858368. -/
 def row622858368 : Certified 622858368 :=
   .double row623907008 (by decide +kernel)
-
-/-- A finite model of profile 629145600. -/
-def row629145600 : Certified 629145600 :=
-  .double row630194304 (by decide +kernel)
 
 /-- A finite model of profile 629149696. -/
 def row629149696 : Certified 629149696 :=
@@ -8756,10 +8849,6 @@ def row629149696 : Certified 629149696 :=
 def row629149824 : Certified 629149824 :=
   .double row630198464 (by decide +kernel)
 
-/-- A finite model of profile 631242752. -/
-def row631242752 : Certified 631242752 :=
-  .double row632291456 (by decide +kernel)
-
 /-- A finite model of profile 631246976. -/
 def row631246976 : Certified 631246976 :=
   .double row632295616 (by decide +kernel)
@@ -8767,6 +8856,10 @@ def row631246976 : Certified 631246976 :=
 /-- A finite model of profile 631247872. -/
 def row631247872 : Certified 631247872 :=
   .double row631248000 (by decide +kernel)
+
+/-- A finite model of profile 1142947968. -/
+def row1142947968 : Certified 1142947968 :=
+  .double row1143996608 (by decide +kernel)
 
 /-- A finite model of profile 1142948864. -/
 def row1142948864 : Certified 1142948864 :=
@@ -8780,37 +8873,21 @@ def row1142948992 : Certified 1142948992 :=
 def row1193283712 : Certified 1193283712 :=
   .double row1194332352 (by decide +kernel)
 
-/-- A finite model of profile 1610612736. -/
-def row1610612736 : Certified 1610612736 :=
-  .double row1611661440 (by decide +kernel)
-
 /-- A finite model of profile 1612709888. -/
 def row1612709888 : Certified 1612709888 :=
   .double row1613758592 (by decide +kernel)
 
-/-- A finite model of profile 1612710016. -/
-def row1612710016 : Certified 1612710016 :=
-  .double row1613758656 (by decide +kernel)
+/-- A finite model of profile 1644167168. -/
+def row1644167168 : Certified 1644167168 :=
+  .double row2048401536 (by decide +kernel)
 
-/-- A finite model of profile 1677721600. -/
-def row1677721600 : Certified 1677721600 :=
-  .double row1678770304 (by decide +kernel)
+/-- A finite model of profile 1686110208. -/
+def row1686110208 : Certified 1686110208 :=
+  .double row2090344576 (by decide +kernel)
 
-/-- A finite model of profile 1679818880. -/
-def row1679818880 : Certified 1679818880 :=
-  .double row1680867520 (by decide +kernel)
-
-/-- A finite model of profile 1686110336. -/
-def row1686110336 : Certified 1686110336 :=
-  .double row2090344640 (by decide +kernel)
-
-/-- A finite model of profile 1688207488. -/
-def row1688207488 : Certified 1688207488 :=
-  .double row1689256128 (by decide +kernel)
-
-/-- A finite model of profile 1728053248. -/
-def row1728053248 : Certified 1728053248 :=
-  .double row1728053376 (by decide +kernel)
+/-- A finite model of profile 1688207360. -/
+def row1688207360 : Certified 1688207360 :=
+  .double row1689256064 (by decide +kernel)
 
 /-- A finite model of profile 1728057344. -/
 def row1728057344 : Certified 1728057344 :=
@@ -8824,9 +8901,9 @@ def row1730154624 : Certified 1730154624 :=
 def row1730155520 : Certified 1730155520 :=
   .double row1730155648 (by decide +kernel)
 
-/-- A finite model of profile 1736441984. -/
-def row1736441984 : Certified 1736441984 :=
-  .double row2144870592 (by decide +kernel)
+/-- A finite model of profile 1736441856. -/
+def row1736441856 : Certified 1736441856 :=
+  .double row2144870528 (by decide +kernel)
 
 /-- A finite model of profile 1736445952. -/
 def row1736445952 : Certified 1736445952 :=
@@ -8836,9 +8913,9 @@ def row1736445952 : Certified 1736445952 :=
 def row1736446976 : Certified 1736446976 :=
   .double row1736447104 (by decide +kernel)
 
-/-- A finite model of profile 1738539136. -/
-def row1738539136 : Certified 1738539136 :=
-  .double row2146967744 (by decide +kernel)
+/-- A finite model of profile 1738539008. -/
+def row1738539008 : Certified 1738539008 :=
+  .double row2146967680 (by decide +kernel)
 
 /-- A finite model of profile 1738543104. -/
 def row1738543104 : Certified 1738543104 :=
@@ -8852,17 +8929,13 @@ def row1738544128 : Certified 1738544128 :=
 def row1738545920 : Certified 1738545920 :=
   .double row1738546048 (by decide +kernel)
 
-/-- A finite model of profile 2149580928. -/
-def row2149580928 : Certified 2149580928 :=
-  .double row2150629568 (by decide +kernel)
+/-- A finite model of profile 2147483648. -/
+def row2147483648 : Certified 2147483648 :=
+  .double row2148540544 (by decide +kernel)
 
-/-- A finite model of profile 2164260864. -/
-def row2164260864 : Certified 2164260864 :=
-  .double row2165309568 (by decide +kernel)
-
-/-- A finite model of profile 2166358144. -/
-def row2166358144 : Certified 2166358144 :=
-  .double row2167406784 (by decide +kernel)
+/-- A finite model of profile 2166358016. -/
+def row2166358016 : Certified 2166358016 :=
+  .double row2167406720 (by decide +kernel)
 
 /-- A finite model of profile 2181039104. -/
 def row2181039104 : Certified 2181039104 :=
@@ -8876,21 +8949,21 @@ def row2181039232 : Certified 2181039232 :=
 def row2183136384 : Certified 2183136384 :=
   .double row2184185024 (by decide +kernel)
 
-/-- A finite model of profile 2199912576. -/
-def row2199912576 : Certified 2199912576 :=
-  .double row2200961216 (by decide +kernel)
+/-- A finite model of profile 2197815296. -/
+def row2197815296 : Certified 2197815296 :=
+  .double row2198872192 (by decide +kernel)
 
 /-- A finite model of profile 2216693888. -/
 def row2216693888 : Certified 2216693888 :=
   .double row2217742528 (by decide +kernel)
 
+/-- A finite model of profile 2222981120. -/
+def row2222981120 : Certified 2222981120 :=
+  .double row2224038016 (by decide +kernel)
+
 /-- A finite model of profile 2225078272. -/
 def row2225078272 : Certified 2225078272 :=
   .double row2226126976 (by decide +kernel)
-
-/-- A finite model of profile 2225078400. -/
-def row2225078400 : Certified 2225078400 :=
-  .double row2226127040 (by decide +kernel)
 
 /-- A finite model of profile 2233471104. -/
 def row2233471104 : Certified 2233471104 :=
@@ -8904,6 +8977,10 @@ def row2686452736 : Certified 2686452736 :=
 def row2686452864 : Certified 2686452864 :=
   .double row2687501504 (by decide +kernel)
 
+/-- A finite model of profile 2751463424. -/
+def row2751463424 : Certified 2751463424 :=
+  .double row2752520320 (by decide +kernel)
+
 /-- A finite model of profile 2751467520. -/
 def row2751467520 : Certified 2751467520 :=
   .double row2751475840 (by decide +kernel)
@@ -8914,11 +8991,7 @@ def row2753564800 : Certified 2753564800 :=
 
 /-- A finite model of profile 2759852032. -/
 def row2759852032 : Certified 2759852032 :=
-  .double row2759860352 (by decide +kernel)
-
-/-- A finite model of profile 2759852160. -/
-def row2759852160 : Certified 2759852160 :=
-  .double row2760900800 (by decide +kernel)
+  .double row2760900736 (by decide +kernel)
 
 /-- A finite model of profile 2759856256. -/
 def row2759856256 : Certified 2759856256 :=
@@ -8928,9 +9001,9 @@ def row2759856256 : Certified 2759856256 :=
 def row2759857152 : Certified 2759857152 :=
   .double row2759857280 (by decide +kernel)
 
-/-- A finite model of profile 2761949312. -/
-def row2761949312 : Certified 2761949312 :=
-  .double row2762997952 (by decide +kernel)
+/-- A finite model of profile 2761949184. -/
+def row2761949184 : Certified 2761949184 :=
+  .double row2762997888 (by decide +kernel)
 
 /-- A finite model of profile 2761953408. -/
 def row2761953408 : Certified 2761953408 :=
@@ -8940,10 +9013,6 @@ def row2761953408 : Certified 2761953408 :=
 def row2761954304 : Certified 2761954304 :=
   .double row2761954432 (by decide +kernel)
 
-/-- A finite model of profile 2770337920. -/
-def row2770337920 : Certified 2770337920 :=
-  .double row2771386560 (by decide +kernel)
-
 /-- A finite model of profile 2770342016. -/
 def row2770342016 : Certified 2770342016 :=
   .double row2771390656 (by decide +kernel)
@@ -8951,10 +9020,6 @@ def row2770342016 : Certified 2770342016 :=
 /-- A finite model of profile 2770342912. -/
 def row2770342912 : Certified 2770342912 :=
   .double row2770343040 (by decide +kernel)
-
-/-- A finite model of profile 2776629248. -/
-def row2776629248 : Certified 2776629248 :=
-  .double row2776629376 (by decide +kernel)
 
 /-- A finite model of profile 2776630400. -/
 def row2776630400 : Certified 2776630400 :=
@@ -8964,6 +9029,10 @@ def row2776630400 : Certified 2776630400 :=
 def row2776633344 : Certified 2776633344 :=
   .double row2776641664 (by decide +kernel)
 
+/-- A finite model of profile 3256877184. -/
+def row3256877184 : Certified 3256877184 :=
+  .double row3257925824 (by decide +kernel)
+
 /-- A finite model of profile 3256878080. -/
 def row3256878080 : Certified 3256878080 :=
   .double row3257926784 (by decide +kernel)
@@ -8972,9 +9041,13 @@ def row3256878080 : Certified 3256878080 :=
 def row3256878208 : Certified 3256878208 :=
   .double row3257926848 (by decide +kernel)
 
-/-- A finite model of profile 3288334464. -/
-def row3288334464 : Certified 3288334464 :=
-  .double row3289391296 (by decide +kernel)
+/-- A finite model of profile 3288334336. -/
+def row3288334336 : Certified 3288334336 :=
+  .double row3289391232 (by decide +kernel)
+
+/-- A finite model of profile 3290431616. -/
+def row3290431616 : Certified 3290431616 :=
+  .double row3291480256 (by decide +kernel)
 
 /-- A finite model of profile 3290432512. -/
 def row3290432512 : Certified 3290432512 :=
@@ -8988,6 +9061,10 @@ def row3290432640 : Certified 3290432640 :=
 def row3340767360 : Certified 3340767360 :=
   .double row3341816000 (by decide +kernel)
 
+/-- A finite model of profile 3758096384. -/
+def row3758096384 : Certified 3758096384 :=
+  .double row3759153280 (by decide +kernel)
+
 /-- A finite model of profile 3793748992. -/
 def row3793748992 : Certified 3793748992 :=
   .double row3794797696 (by decide +kernel)
@@ -8996,9 +9073,13 @@ def row3793748992 : Certified 3793748992 :=
 def row3793749120 : Certified 3793749120 :=
   .double row3794797760 (by decide +kernel)
 
-/-- A finite model of profile 3825205376. -/
-def row3825205376 : Certified 3825205376 :=
-  .double row3826262208 (by decide +kernel)
+/-- A finite model of profile 3825205248. -/
+def row3825205248 : Certified 3825205248 :=
+  .double row3826262144 (by decide +kernel)
+
+/-- A finite model of profile 3827302528. -/
+def row3827302528 : Certified 3827302528 :=
+  .double row3828351168 (by decide +kernel)
 
 /-- A finite model of profile 3827303424. -/
 def row3827303424 : Certified 3827303424 :=
@@ -9008,10 +9089,6 @@ def row3827303424 : Certified 3827303424 :=
 def row3827303552 : Certified 3827303552 :=
   .double row3828352192 (by decide +kernel)
 
-/-- A finite model of profile 3875536896. -/
-def row3875536896 : Certified 3875536896 :=
-  .double row3875537024 (by decide +kernel)
-
 /-- A finite model of profile 3875540992. -/
 def row3875540992 : Certified 3875540992 :=
   .double row3879743616 (by decide +kernel)
@@ -9020,9 +9097,9 @@ def row3875540992 : Certified 3875540992 :=
 def row3875541120 : Certified 3875541120 :=
   .double row3880792256 (by decide +kernel)
 
-/-- A finite model of profile 3877634176. -/
-def row3877634176 : Certified 3877634176 :=
-  .double row3878682816 (by decide +kernel)
+/-- A finite model of profile 3877634048. -/
+def row3877634048 : Certified 3877634048 :=
+  .double row3878682752 (by decide +kernel)
 
 /-- A finite model of profile 3877638272. -/
 def row3877638272 : Certified 3877638272 :=
@@ -9216,10 +9293,6 @@ def row68169728 : Certified 68169728 :=
 def row77078528 : Certified 77078528 :=
   .cap row77079552 (by decide +kernel)
 
-/-- A finite model of profile 84942848. -/
-def row84942848 : Certified 84942848 :=
-  .cap row84943872 (by decide +kernel)
-
 /-- A finite model of profile 84946944. -/
 def row84946944 : Certified 84946944 :=
   .cap row84947968 (by decide +kernel)
@@ -9232,10 +9305,6 @@ def row605040640 : Certified 605040640 :=
 def row613429248 : Certified 613429248 :=
   .cap row613430272 (by decide +kernel)
 
-/-- A finite model of profile 621813760. -/
-def row621813760 : Certified 621813760 :=
-  .cap row621814784 (by decide +kernel)
-
 /-- A finite model of profile 621817856. -/
 def row621817856 : Certified 621817856 :=
   .cap row621818880 (by decide +kernel)
@@ -9244,30 +9313,6 @@ def row621817856 : Certified 621817856 :=
 def row632295424 : Certified 632295424 :=
   .cap row632296448 (by decide +kernel)
 
-/-- A finite model of profile 1074798592. -/
-def row1074798592 : Certified 1074798592 :=
-  .cap row1074799616 (by decide +kernel)
-
-/-- A finite model of profile 1074798720. -/
-def row1074798720 : Certified 1074798720 :=
-  .cap row1074799744 (by decide +kernel)
-
-/-- A finite model of profile 1074798784. -/
-def row1074798784 : Certified 1074798784 :=
-  .cap row1074799808 (by decide +kernel)
-
-/-- A finite model of profile 1075322880. -/
-def row1075322880 : Certified 1075322880 :=
-  .cap row1075323904 (by decide +kernel)
-
-/-- A finite model of profile 1075323008. -/
-def row1075323008 : Certified 1075323008 :=
-  .cap row1075324032 (by decide +kernel)
-
-/-- A finite model of profile 1075323072. -/
-def row1075323072 : Certified 1075323072 :=
-  .cap row1075324096 (by decide +kernel)
-
 /-- A finite model of profile 1140858880. -/
 def row1140858880 : Certified 1140858880 :=
   .cap row1140859904 (by decide +kernel)
@@ -9275,22 +9320,6 @@ def row1140858880 : Certified 1140858880 :=
 /-- A finite model of profile 1140859008. -/
 def row1140859008 : Certified 1140859008 :=
   .cap row1140860032 (by decide +kernel)
-
-/-- A finite model of profile 1142947840. -/
-def row1142947840 : Certified 1142947840 :=
-  .cap row1142948864 (by decide +kernel)
-
-/-- A finite model of profile 1143996416. -/
-def row1143996416 : Certified 1143996416 :=
-  .cap row1143997440 (by decide +kernel)
-
-/-- A finite model of profile 1143996544. -/
-def row1143996544 : Certified 1143996544 :=
-  .cap row1143997568 (by decide +kernel)
-
-/-- A finite model of profile 1143996608. -/
-def row1143996608 : Certified 1143996608 :=
-  .cap row1143997632 (by decide +kernel)
 
 /-- A finite model of profile 1150288000. -/
 def row1150288000 : Certified 1150288000 :=
@@ -9320,10 +9349,6 @@ def row1152385152 : Certified 1152385152 :=
 def row1152385216 : Certified 1152385216 :=
   .cap row1152386240 (by decide +kernel)
 
-/-- A finite model of profile 1196433408. -/
-def row1196433408 : Certified 1196433408 :=
-  .cap row1196434432 (by decide +kernel)
-
 /-- A finite model of profile 1196437504. -/
 def row1196437504 : Certified 1196437504 :=
   .cap row1196438528 (by decide +kernel)
@@ -9331,18 +9356,6 @@ def row1196437504 : Certified 1196437504 :=
 /-- A finite model of profile 1196961792. -/
 def row1196961792 : Certified 1196961792 :=
   .cap row1196962816 (by decide +kernel)
-
-/-- A finite model of profile 1343758336. -/
-def row1343758336 : Certified 1343758336 :=
-  .cap row1343759360 (by decide +kernel)
-
-/-- A finite model of profile 1343758464. -/
-def row1343758464 : Certified 1343758464 :=
-  .cap row1343759488 (by decide +kernel)
-
-/-- A finite model of profile 1343758528. -/
-def row1343758528 : Certified 1343758528 :=
-  .cap row1343759552 (by decide +kernel)
 
 /-- A finite model of profile 1419255808. -/
 def row1419255808 : Certified 1419255808 :=
@@ -9360,30 +9373,6 @@ def row1610620928 : Certified 1610620928 :=
 def row1610621056 : Certified 1610621056 :=
   .cap row1610622080 (by decide +kernel)
 
-/-- A finite model of profile 1611669504. -/
-def row1611669504 : Certified 1611669504 :=
-  .cap row1611670528 (by decide +kernel)
-
-/-- A finite model of profile 1611669632. -/
-def row1611669632 : Certified 1611669632 :=
-  .cap row1611670656 (by decide +kernel)
-
-/-- A finite model of profile 1611669696. -/
-def row1611669696 : Certified 1611669696 :=
-  .cap row1611670720 (by decide +kernel)
-
-/-- A finite model of profile 1612193792. -/
-def row1612193792 : Certified 1612193792 :=
-  .cap row1612194816 (by decide +kernel)
-
-/-- A finite model of profile 1612193920. -/
-def row1612193920 : Certified 1612193920 :=
-  .cap row1612194944 (by decide +kernel)
-
-/-- A finite model of profile 1612193984. -/
-def row1612193984 : Certified 1612193984 :=
-  .cap row1612195008 (by decide +kernel)
-
 /-- A finite model of profile 1687167104. -/
 def row1687167104 : Certified 1687167104 :=
   .cap row1687168128 (by decide +kernel)
@@ -9395,10 +9384,6 @@ def row1687167168 : Certified 1687167168 :=
 /-- A finite model of profile 1687691264. -/
 def row1687691264 : Certified 1687691264 :=
   .cap row1687692288 (by decide +kernel)
-
-/-- A finite model of profile 1733304320. -/
-def row1733304320 : Certified 1733304320 :=
-  .cap row1733305344 (by decide +kernel)
 
 /-- A finite model of profile 1733308416. -/
 def row1733308416 : Certified 1733308416 :=
@@ -9444,45 +9429,13 @@ def row2216173568 : Certified 2216173568 :=
 def row2224562176 : Certified 2224562176 :=
   .cap row2224563200 (by decide +kernel)
 
-/-- A finite model of profile 2232426496. -/
-def row2232426496 : Certified 2232426496 :=
-  .cap row2232427520 (by decide +kernel)
-
 /-- A finite model of profile 2232430592. -/
 def row2232430592 : Certified 2232430592 :=
   .cap row2232431616 (by decide +kernel)
 
-/-- A finite model of profile 2685935616. -/
-def row2685935616 : Certified 2685935616 :=
-  .cap row2685936640 (by decide +kernel)
-
-/-- A finite model of profile 2685935744. -/
-def row2685935744 : Certified 2685935744 :=
-  .cap row2685936768 (by decide +kernel)
-
-/-- A finite model of profile 2685935808. -/
-def row2685935808 : Certified 2685935808 :=
-  .cap row2685936832 (by decide +kernel)
-
-/-- A finite model of profile 2686451712. -/
-def row2686451712 : Certified 2686451712 :=
-  .cap row2686452736 (by decide +kernel)
-
-/-- A finite model of profile 2687500288. -/
-def row2687500288 : Certified 2687500288 :=
-  .cap row2687501312 (by decide +kernel)
-
-/-- A finite model of profile 2687500416. -/
-def row2687500416 : Certified 2687500416 :=
-  .cap row2687501440 (by decide +kernel)
-
 /-- A finite model of profile 2752524288. -/
 def row2752524288 : Certified 2752524288 :=
   .cap row2752525312 (by decide +kernel)
-
-/-- A finite model of profile 2753044480. -/
-def row2753044480 : Certified 2753044480 :=
-  .cap row2753045504 (by decide +kernel)
 
 /-- A finite model of profile 2760904704. -/
 def row2760904704 : Certified 2760904704 :=
@@ -9492,21 +9445,9 @@ def row2760904704 : Certified 2760904704 :=
 def row2763001856 : Certified 2763001856 :=
   .cap row2763002880 (by decide +kernel)
 
-/-- A finite model of profile 2769297408. -/
-def row2769297408 : Certified 2769297408 :=
-  .cap row2769298432 (by decide +kernel)
-
 /-- A finite model of profile 2769301504. -/
 def row2769301504 : Certified 2769301504 :=
   .cap row2769302528 (by decide +kernel)
-
-/-- A finite model of profile 2777677824. -/
-def row2777677824 : Certified 2777677824 :=
-  .cap row2777678848 (by decide +kernel)
-
-/-- A finite model of profile 2777686016. -/
-def row2777686016 : Certified 2777686016 :=
-  .cap row2777687040 (by decide +kernel)
 
 /-- A finite model of profile 2777690112. -/
 def row2777690112 : Certified 2777690112 :=
@@ -9520,30 +9461,6 @@ def row3221233664 : Certified 3221233664 :=
 def row3221233792 : Certified 3221233792 :=
   .cap row3221234816 (by decide +kernel)
 
-/-- A finite model of profile 3222806528. -/
-def row3222806528 : Certified 3222806528 :=
-  .cap row3222807552 (by decide +kernel)
-
-/-- A finite model of profile 3222806656. -/
-def row3222806656 : Certified 3222806656 :=
-  .cap row3222807680 (by decide +kernel)
-
-/-- A finite model of profile 3222806720. -/
-def row3222806720 : Certified 3222806720 :=
-  .cap row3222807744 (by decide +kernel)
-
-/-- A finite model of profile 3255828480. -/
-def row3255828480 : Certified 3255828480 :=
-  .cap row3255829504 (by decide +kernel)
-
-/-- A finite model of profile 3257925632. -/
-def row3257925632 : Certified 3257925632 :=
-  .cap row3257926656 (by decide +kernel)
-
-/-- A finite model of profile 3257925824. -/
-def row3257925824 : Certified 3257925824 :=
-  .cap row3257926848 (by decide +kernel)
-
 /-- A finite model of profile 3288342528. -/
 def row3288342528 : Certified 3288342528 :=
   .cap row3288343552 (by decide +kernel)
@@ -9551,34 +9468,6 @@ def row3288342528 : Certified 3288342528 :=
 /-- A finite model of profile 3288342656. -/
 def row3288342656 : Certified 3288342656 :=
   .cap row3288343680 (by decide +kernel)
-
-/-- A finite model of profile 3289382912. -/
-def row3289382912 : Certified 3289382912 :=
-  .cap row3289383936 (by decide +kernel)
-
-/-- A finite model of profile 3289383040. -/
-def row3289383040 : Certified 3289383040 :=
-  .cap row3289384064 (by decide +kernel)
-
-/-- A finite model of profile 3289383104. -/
-def row3289383104 : Certified 3289383104 :=
-  .cap row3289384128 (by decide +kernel)
-
-/-- A finite model of profile 3290431488. -/
-def row3290431488 : Certified 3290431488 :=
-  .cap row3290432512 (by decide +kernel)
-
-/-- A finite model of profile 3291480064. -/
-def row3291480064 : Certified 3291480064 :=
-  .cap row3291481088 (by decide +kernel)
-
-/-- A finite model of profile 3291480192. -/
-def row3291480192 : Certified 3291480192 :=
-  .cap row3291481216 (by decide +kernel)
-
-/-- A finite model of profile 3291480256. -/
-def row3291480256 : Certified 3291480256 :=
-  .cap row3291481280 (by decide +kernel)
 
 /-- A finite model of profile 3297771648. -/
 def row3297771648 : Certified 3297771648 :=
@@ -9612,61 +9501,9 @@ def row3299868864 : Certified 3299868864 :=
 def row3343921152 : Certified 3343921152 :=
   .cap row3343922176 (by decide +kernel)
 
-/-- A finite model of profile 3344441344. -/
-def row3344441344 : Certified 3344441344 :=
-  .cap row3344442368 (by decide +kernel)
-
 /-- A finite model of profile 3344445440. -/
 def row3344445440 : Certified 3344445440 :=
   .cap row3344446464 (by decide +kernel)
-
-/-- A finite model of profile 3759677440. -/
-def row3759677440 : Certified 3759677440 :=
-  .cap row3759678464 (by decide +kernel)
-
-/-- A finite model of profile 3759677568. -/
-def row3759677568 : Certified 3759677568 :=
-  .cap row3759678592 (by decide +kernel)
-
-/-- A finite model of profile 3759677632. -/
-def row3759677632 : Certified 3759677632 :=
-  .cap row3759678656 (by decide +kernel)
-
-/-- A finite model of profile 3792699392. -/
-def row3792699392 : Certified 3792699392 :=
-  .cap row3792700416 (by decide +kernel)
-
-/-- A finite model of profile 3794796544. -/
-def row3794796544 : Certified 3794796544 :=
-  .cap row3794797568 (by decide +kernel)
-
-/-- A finite model of profile 3826253824. -/
-def row3826253824 : Certified 3826253824 :=
-  .cap row3826254848 (by decide +kernel)
-
-/-- A finite model of profile 3826253952. -/
-def row3826253952 : Certified 3826253952 :=
-  .cap row3826254976 (by decide +kernel)
-
-/-- A finite model of profile 3826254016. -/
-def row3826254016 : Certified 3826254016 :=
-  .cap row3826255040 (by decide +kernel)
-
-/-- A finite model of profile 3827302400. -/
-def row3827302400 : Certified 3827302400 :=
-  .cap row3827303424 (by decide +kernel)
-
-/-- A finite model of profile 3828350976. -/
-def row3828350976 : Certified 3828350976 :=
-  .cap row3828352000 (by decide +kernel)
-
-/-- A finite model of profile 3828351104. -/
-def row3828351104 : Certified 3828351104 :=
-  .cap row3828352128 (by decide +kernel)
-
-/-- A finite model of profile 3828351168. -/
-def row3828351168 : Certified 3828351168 :=
-  .cap row3828352192 (by decide +kernel)
 
 /-- A finite model of profile 3834642560. -/
 def row3834642560 : Certified 3834642560 :=
@@ -9695,10 +9532,6 @@ def row3836739712 : Certified 3836739712 :=
 /-- A finite model of profile 3836739776. -/
 def row3836739776 : Certified 3836739776 :=
   .cap row3836740800 (by decide +kernel)
-
-/-- A finite model of profile 3880787968. -/
-def row3880787968 : Certified 3880787968 :=
-  .cap row3880788992 (by decide +kernel)
 
 /-- A finite model of profile 3880792064. -/
 def row3880792064 : Certified 3880792064 :=
@@ -9742,6 +9575,26 @@ def row1073751040 : Certified 1073751040 :=
 def row1073751168 : Certified 1073751168 :=
   SphereProduct.layeredCertified false true true row1343759552 (by decide +kernel)
 
+/-- A finite model of profile 1074798592. -/
+def row1074798592 : Certified 1074798592 :=
+  Fan.certified 3 row1074798784 (by decide +kernel)
+
+/-- A finite model of profile 1074798720. -/
+def row1074798720 : Certified 1074798720 :=
+  Fan.certified 2 row1074798784 (by decide +kernel)
+
+/-- A finite model of profile 1075322880. -/
+def row1075322880 : Certified 1075322880 :=
+  Fan.certified 3 row1075323072 (by decide +kernel)
+
+/-- A finite model of profile 1075323008. -/
+def row1075323008 : Certified 1075323008 :=
+  Fan.certified 2 row1075323072 (by decide +kernel)
+
+/-- A finite model of profile 1076887744. -/
+def row1076887744 : Certified 1076887744 :=
+  Fan.certified 1 row1076888768 (by decide +kernel)
+
 /-- A finite model of profile 1076888576. -/
 def row1076888576 : Certified 1076888576 :=
   Fan.certified 3 row1076888768 (by decide +kernel)
@@ -9750,13 +9603,113 @@ def row1076888576 : Certified 1076888576 :=
 def row1076888704 : Certified 1076888704 :=
   Fan.certified 2 row1076888768 (by decide +kernel)
 
+/-- A finite model of profile 1143996416. -/
+def row1143996416 : Certified 1143996416 :=
+  Fan.certified 3 row1143996608 (by decide +kernel)
+
+/-- A finite model of profile 1143996544. -/
+def row1143996544 : Certified 1143996544 :=
+  Fan.certified 2 row1143996608 (by decide +kernel)
+
+/-- A finite model of profile 1343758336. -/
+def row1343758336 : Certified 1343758336 :=
+  Fan.certified 3 row1343758528 (by decide +kernel)
+
+/-- A finite model of profile 1343758464. -/
+def row1343758464 : Certified 1343758464 :=
+  Fan.certified 2 row1343758528 (by decide +kernel)
+
+/-- A finite model of profile 1611669504. -/
+def row1611669504 : Certified 1611669504 :=
+  Fan.certified 3 row1611669696 (by decide +kernel)
+
+/-- A finite model of profile 1611669632. -/
+def row1611669632 : Certified 1611669632 :=
+  Fan.certified 2 row1611669696 (by decide +kernel)
+
+/-- A finite model of profile 1612193792. -/
+def row1612193792 : Certified 1612193792 :=
+  Fan.certified 3 row1612193984 (by decide +kernel)
+
+/-- A finite model of profile 1612193920. -/
+def row1612193920 : Certified 1612193920 :=
+  Fan.certified 2 row1612193984 (by decide +kernel)
+
+/-- A finite model of profile 2685935616. -/
+def row2685935616 : Certified 2685935616 :=
+  Fan.certified 3 row2685935808 (by decide +kernel)
+
+/-- A finite model of profile 2685935744. -/
+def row2685935744 : Certified 2685935744 :=
+  Fan.certified 2 row2685935808 (by decide +kernel)
+
+/-- A finite model of profile 3222806528. -/
+def row3222806528 : Certified 3222806528 :=
+  Fan.certified 3 row3222806720 (by decide +kernel)
+
+/-- A finite model of profile 3222806656. -/
+def row3222806656 : Certified 3222806656 :=
+  Fan.certified 2 row3222806720 (by decide +kernel)
+
+/-- A finite model of profile 3224371392. -/
+def row3224371392 : Certified 3224371392 :=
+  Fan.certified 1 row3224372416 (by decide +kernel)
+
 /-- A finite model of profile 3224372352. -/
 def row3224372352 : Certified 3224372352 :=
   Fan.certified 2 row3224372416 (by decide +kernel)
 
+/-- A finite model of profile 3257925632. -/
+def row3257925632 : Certified 3257925632 :=
+  Fan.certified 3 row3257925824 (by decide +kernel)
+
+/-- A finite model of profile 3289382912. -/
+def row3289382912 : Certified 3289382912 :=
+  Fan.certified 3 row3289383104 (by decide +kernel)
+
+/-- A finite model of profile 3289383040. -/
+def row3289383040 : Certified 3289383040 :=
+  Fan.certified 2 row3289383104 (by decide +kernel)
+
+/-- A finite model of profile 3291480064. -/
+def row3291480064 : Certified 3291480064 :=
+  Fan.certified 3 row3291480256 (by decide +kernel)
+
+/-- A finite model of profile 3291480192. -/
+def row3291480192 : Certified 3291480192 :=
+  Fan.certified 2 row3291480256 (by decide +kernel)
+
+/-- A finite model of profile 3759677440. -/
+def row3759677440 : Certified 3759677440 :=
+  Fan.certified 3 row3759677632 (by decide +kernel)
+
+/-- A finite model of profile 3759677568. -/
+def row3759677568 : Certified 3759677568 :=
+  Fan.certified 2 row3759677632 (by decide +kernel)
+
+/-- A finite model of profile 3826253824. -/
+def row3826253824 : Certified 3826253824 :=
+  Fan.certified 3 row3826254016 (by decide +kernel)
+
+/-- A finite model of profile 3826253952. -/
+def row3826253952 : Certified 3826253952 :=
+  Fan.certified 2 row3826254016 (by decide +kernel)
+
+/-- A finite model of profile 3828350976. -/
+def row3828350976 : Certified 3828350976 :=
+  Fan.certified 3 row3828351168 (by decide +kernel)
+
+/-- A finite model of profile 3828351104. -/
+def row3828351104 : Certified 3828351104 :=
+  Fan.certified 2 row3828351168 (by decide +kernel)
+
 /-- A finite model of profile 631246848. -/
 def row631246848 : Certified 631246848 :=
   .double row631246976 (by decide +kernel)
+
+/-- A finite model of profile 1075839104. -/
+def row1075839104 : Certified 1075839104 :=
+  .double row1076887744 (by decide +kernel)
 
 /-- A finite model of profile 1075840000. -/
 def row1075840000 : Certified 1075840000 :=
@@ -9766,9 +9719,9 @@ def row1075840000 : Certified 1075840000 :=
 def row1075840128 : Certified 1075840128 :=
   .double row1076888768 (by decide +kernel)
 
-/-- A finite model of profile 1142947968. -/
-def row1142947968 : Certified 1142947968 :=
-  .double row1143996608 (by decide +kernel)
+/-- A finite model of profile 1142947840. -/
+def row1142947840 : Certified 1142947840 :=
+  .double row1143996544 (by decide +kernel)
 
 /-- A finite model of profile 2759856128. -/
 def row2759856128 : Certified 2759856128 :=
@@ -9778,21 +9731,21 @@ def row2759856128 : Certified 2759856128 :=
 def row2761953280 : Certified 2761953280 :=
   .double row2761953408 (by decide +kernel)
 
+/-- A finite model of profile 3223322752. -/
+def row3223322752 : Certified 3223322752 :=
+  .double row3224371392 (by decide +kernel)
+
 /-- A finite model of profile 3223323776. -/
 def row3223323776 : Certified 3223323776 :=
   .double row3224372416 (by decide +kernel)
 
-/-- A finite model of profile 3256877184. -/
-def row3256877184 : Certified 3256877184 :=
-  .double row3257925824 (by decide +kernel)
+/-- A finite model of profile 3290431488. -/
+def row3290431488 : Certified 3290431488 :=
+  .double row3291480192 (by decide +kernel)
 
-/-- A finite model of profile 3290431616. -/
-def row3290431616 : Certified 3290431616 :=
-  .double row3291480256 (by decide +kernel)
-
-/-- A finite model of profile 3827302528. -/
-def row3827302528 : Certified 3827302528 :=
-  .double row3828351168 (by decide +kernel)
+/-- A finite model of profile 3827302400. -/
+def row3827302400 : Certified 3827302400 :=
+  .double row3828351104 (by decide +kernel)
 
 /-- A finite model of profile 34612352. -/
 def row34612352 : Certified 34612352 :=
@@ -9866,14 +9819,6 @@ def row1073750016 : Certified 1073750016 :=
 def row1073750144 : Certified 1073750144 :=
   .cap row1073751168 (by decide +kernel)
 
-/-- A finite model of profile 1076887552. -/
-def row1076887552 : Certified 1076887552 :=
-  .cap row1076888576 (by decide +kernel)
-
-/-- A finite model of profile 1076887744. -/
-def row1076887744 : Certified 1076887744 :=
-  .cap row1076888768 (by decide +kernel)
-
 /-- A finite model of profile 1150287872. -/
 def row1150287872 : Certified 1150287872 :=
   .cap row1150288896 (by decide +kernel)
@@ -9914,10 +9859,6 @@ def row2760908928 : Certified 2760908928 :=
 def row2760908992 : Certified 2760908992 :=
   .cap row2760910016 (by decide +kernel)
 
-/-- A finite model of profile 3224371392. -/
-def row3224371392 : Certified 3224371392 :=
-  .cap row3224372416 (by decide +kernel)
-
 /-- A finite model of profile 3297771520. -/
 def row3297771520 : Certified 3297771520 :=
   .cap row3297772544 (by decide +kernel)
@@ -9942,13 +9883,13 @@ def row3834650624 : Certified 3834650624 :=
 def row3836739584 : Certified 3836739584 :=
   .cap row3836740608 (by decide +kernel)
 
-/-- A finite model of profile 1075839104. -/
-def row1075839104 : Certified 1075839104 :=
-  .double row1076887744 (by decide +kernel)
+/-- A finite model of profile 1076887552. -/
+def row1076887552 : Certified 1076887552 :=
+  Fan.certified 3 row1076887744 (by decide +kernel)
 
-/-- A finite model of profile 3223322752. -/
-def row3223322752 : Certified 3223322752 :=
-  .double row3224371392 (by decide +kernel)
+/-- A finite model of profile 3224371200. -/
+def row3224371200 : Certified 3224371200 :=
+  Fan.certified 3 row3224371392 (by decide +kernel)
 
 /-- A finite model of profile 34612224. -/
 def row34612224 : Certified 34612224 :=
