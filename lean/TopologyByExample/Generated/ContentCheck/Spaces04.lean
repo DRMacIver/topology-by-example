@@ -9,6 +9,7 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
@@ -28,6 +29,7 @@ public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
+public import TopologyByExample.Spaces.CofiniteLeftRayRat
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
@@ -69,6 +71,7 @@ public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.StationaryGraphQuotients
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.TwoLimitLattice
+public import TopologyByExample.Spaces.UltrafilterCofinite
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
@@ -183,6 +186,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -435,6 +439,14 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of ch-compact-s-space
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CHCompactSSpace.Space required_pos_ch) :=
     TopologyByExample.CHCompactSSpace.nontrivial
+-- cofinite-point-cofinite-left-ray-rationals
+noncomputable example : TopologicalSpace (TopologyByExample.CofinitePoint TopologyByExample.CofiniteLeftRayRat) := inferInstance
+-- Condition nonempty of cofinite-point-cofinite-left-ray-rationals
+example : Nonempty (TopologyByExample.CofinitePoint TopologyByExample.CofiniteLeftRayRat) :=
+    inferInstance
+-- Condition nontrivial of cofinite-point-cofinite-left-ray-rationals
+example : Nontrivial (TopologyByExample.CofinitePoint TopologyByExample.CofiniteLeftRayRat) :=
+    inferInstance
 -- cone-kunen-line
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.ConeKunenLine.Space required_pos_ch) := inferInstance
 -- cone-kunen-line: cardinality-at-most-c = true
@@ -788,6 +800,9 @@ noncomputable example : TopologicalSpace TopologyByExample.MisraSparse.Enumerate
 -- misra-sparse-limit: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.MisraSparse.EnumeratedLimit ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.MisraSparse.EnumeratedLimit.cardinality
+-- misra-sparse-limit: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.MisraSparse.EnumeratedLimit ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.MisraSparse.EnumeratedLimit.cardinality
 -- Case 1 of misra-sparse-limit/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.MisraSparse.EnumeratedLimit = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.MisraSparse.EnumeratedLimit.cardinality
@@ -1250,6 +1265,32 @@ noncomputable example := @TopologyByExample.TwoLimitLattice.tendsto_diag
 assert_standard_axioms TopologyByExample.TwoLimitLattice.tendsto_diag
 -- Condition nonempty of two-limit-lattice
 example : Nonempty TopologyByExample.TwoLimitLattice :=
+    inferInstance
+-- ultrafilter-cofinite
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCofinite := inferInstance
+-- ultrafilter-cofinite: baire = true
+example : BaireSpace TopologyByExample.UltrafilterCofinite :=
+    inferInstance
+-- ultrafilter-cofinite: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.UltrafilterCofinite :=
+    inferInstance
+-- ultrafilter-cofinite: countable = true
+example : Countable TopologyByExample.UltrafilterCofinite :=
+    inferInstance
+-- ultrafilter-cofinite: t1 = true
+example : T1Space TopologyByExample.UltrafilterCofinite :=
+    inferInstance
+-- ultrafilter-cofinite: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.UltrafilterCofinite) :=
+    TopologyByExample.UltrafilterCofinite.not_weaklyLocallyCompactSpace
+-- ultrafilter-cofinite: well-filtered = false
+example : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.UltrafilterCofinite) :=
+    TopologyByExample.UltrafilterCofinite.not_wellFilteredSpace
+-- Condition nonempty of ultrafilter-cofinite
+example : Nonempty TopologyByExample.UltrafilterCofinite :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-cofinite
+example : Nontrivial TopologyByExample.UltrafilterCofinite :=
     inferInstance
 
 end TopologyByExample.Generated.ContentCheck.Spaces04

@@ -18,6 +18,8 @@ from .content_lean import _implication, _lit, needed_hand_written_modules
 from .expand_open_problems import MINED_SUPPLEMENTS, synthesize_existence_prop, synthesize_space_property_prop
 from .open_problems import DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions
 
+PROFILE_PREFIXES = tuple(module.removesuffix("s") for module in MINED_SUPPLEMENTS
+                         if module.endswith("Profiles"))
 CELL = re.compile(r"Partial-match space cell \(([\w-]+) / ([\w-]+)\)")
 EXISTS = "∃ (X : Type) (_ : TopologicalSpace X), "
 
@@ -50,7 +52,7 @@ def targets(content, problems, source):
                     synthesize_space_property_prop(content, sid, prop) or ""):
                 cells[pid] = (sid, prop)
                 continue
-        elif "RowMUA" in name or name.startswith(("CompactProfile", "HomeomorphismProfile")):
+        elif "RowMUA" in name or name.startswith(PROFILE_PREFIXES):
             parts = token.findall(body)
             if parts and body == EXISTS + " ∧ ".join(parts):
                 rows[pid] = [literals[p] for p in parts]

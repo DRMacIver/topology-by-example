@@ -40,6 +40,7 @@ public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
+public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
@@ -1849,6 +1850,10 @@ example (X : Type u) [TopologicalSpace X] :
 -- cofinite-point
 example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.CofinitePoint X) :=
+    inferInstance
+-- cofinite-refinement
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.CofiniteRefinement X) :=
     inferInstance
 -- countable-power
 example (X : Type u) [TopologicalSpace X] :

@@ -99,6 +99,7 @@ public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableDimensionObstructions
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact
@@ -199,6 +200,8 @@ public import TopologyByExample.Theorems.TriageBatch7Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.WeightBounds
+public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -271,6 +274,10 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.CocountableTopology X)) :=
     TopologyByExample.CocountableTopology.not_biconnected
+-- Family value cocountable-topology/not-countable-dimensional: countable-dimensional = false when uncountable
+example (X : Type u) [h_uncountable : Uncountable X] :
+    ¬(TopologyByExample.CountableDimensionalSpace (TopologyByExample.CocountableTopology X)) :=
+    TopologyByExample.CocountableTopology.not_countableDimensional
 -- Family value cocountable-topology/not-separable: separable = false when uncountable
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(TopologicalSpace.SeparableSpace (TopologyByExample.CocountableTopology X)) :=
@@ -411,6 +418,10 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.CocountableTopology X)) := by
   exact TopologyByExample.CocountableTopology.not_biconnected
+-- cocountable-reals: countable-dimensional = false, from cocountable-topology/not-countable-dimensional, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    ¬(TopologyByExample.CountableDimensionalSpace (TopologyByExample.CocountableTopology X)) := by
+  exact TopologyByExample.CocountableTopology.not_countableDimensional
 -- cocountable-reals: separable = false, from cocountable-topology/not-separable, for every parameter of the hypothesis
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(TopologicalSpace.SeparableSpace (TopologyByExample.CocountableTopology X)) := by
@@ -450,6 +461,9 @@ example : TopologyByExample.StronglyLocallyHomogeneousSpace (TopologyByExample.C
 -- cocountable-reals: torsion-homeomorphism-group = false
 example : ¬(TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.CocountableTopology ℝ)) :=
     TopologyByExample.HomeoGroups.cocountableReal_not_torsion
+-- cocountable-reals: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum (TopologyByExample.CocountableTopology ℝ) :=
+    TopologyByExample.cocountableReal_weightAtMostContinuum
 -- comb-space
 noncomputable example : TopologicalSpace TopologyByExample.CombSpace := inferInstance
 -- comb-space: arc-connected = true
@@ -546,6 +560,9 @@ noncomputable example : TopologicalSpace TopologyByExample.DeletedTychonoffPlank
 -- deleted-tychonoff-plank: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.DeletedTychonoffPlank ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.OrdinalCardinalities.deletedTychonoff
+-- deleted-tychonoff-plank: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.DeletedTychonoffPlank ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.OrdinalCardinalities.deletedTychonoff
 -- Case 1 of deleted-tychonoff-plank/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.DeletedTychonoffPlank = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.deletedTychonoff
@@ -886,6 +903,9 @@ example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.HartM
 -- hart-modified-cocountable: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.HartModifiedCocountable) :=
     TopologyByExample.HartModifiedCocountable.not_weaklyLocallyCompactSpace
+-- hart-modified-cocountable: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.HartModifiedCocountable :=
+    TopologyByExample.HartModifiedCocountable.weightAtMostContinuum
 -- Result hart-modified-cocountable/closed-sequence: The attached convergent sequence is a closed subspace
 noncomputable example := @TopologyByExample.HartModifiedCocountable.isClosedEmbedding_right
 assert_standard_axioms TopologyByExample.HartModifiedCocountable.isClosedEmbedding_right

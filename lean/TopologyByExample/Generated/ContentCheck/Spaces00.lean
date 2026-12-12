@@ -40,6 +40,7 @@ public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
+public import TopologyByExample.Spaces.CountableScottLattice
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
@@ -62,6 +63,7 @@ public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.ManyChainsTop
 public import TopologyByExample.Spaces.MillerDiamondCompactAttachment
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
@@ -206,6 +208,7 @@ public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
+public import TopologyByExample.Theorems.ScottCompleteLattice
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -234,6 +237,7 @@ public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
+public import TopologyByExample.OpenProblems.Solutions.TbeOp5131
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -686,6 +690,44 @@ assert_standard_axioms TopologyByExample.CountableBouquet.not_nonempty_homeomorp
 -- Condition nonempty of countable-bouquet-of-circles
 example : Nonempty TopologyByExample.CountableBouquet :=
     inferInstance
+-- countable-scott-lattice
+noncomputable example : TopologicalSpace TopologyByExample.CountableScottLattice.Space := inferInstance
+-- countable-scott-lattice: baire = true
+example : BaireSpace TopologyByExample.CountableScottLattice.Space :=
+    TopologyByExample.ScottCompleteLattice.baireSpace
+-- countable-scott-lattice: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.CountableScottLattice.Space :=
+    TopologyByExample.ScottCompleteLattice.coherentSpace
+-- countable-scott-lattice: compact = true
+example : CompactSpace TopologyByExample.CountableScottLattice.Space :=
+    TopologyByExample.ScottCompleteLattice.compactSpace
+-- countable-scott-lattice: countable = true
+example : Countable TopologyByExample.CountableScottLattice.Space :=
+    inferInstance
+-- countable-scott-lattice: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.CountableScottLattice.Space :=
+    TopologyByExample.CountableScottLattice.hasIsolatedPoint
+-- countable-scott-lattice: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.CountableScottLattice.Space :=
+    TopologyByExample.ScottCompleteLattice.preirreducibleSpace
+-- countable-scott-lattice: scott = true
+example : TopologyByExample.ScottTopologySpace TopologyByExample.CountableScottLattice.Space :=
+    TopologyByExample.ScottCompleteLattice.scottTopologySpace
+-- countable-scott-lattice: sober = false
+example : ¬(TopologyByExample.SoberSpace TopologyByExample.CountableScottLattice.Space) :=
+    TopologyByExample.CountableScottLattice.not_soberSpace
+-- countable-scott-lattice: t0 = true
+example : T0Space TopologyByExample.CountableScottLattice.Space :=
+    inferInstance
+-- countable-scott-lattice: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.CountableScottLattice.Space :=
+    TopologyByExample.CountableScottLattice.ultraconnectedSpace
+-- countable-scott-lattice: well-filtered = true
+example : TopologyByExample.WellFilteredSpace TopologyByExample.CountableScottLattice.Space :=
+    TopologyByExample.ScottCompleteLattice.wellFilteredSpace
+-- Condition nonempty of countable-scott-lattice
+example : Nonempty TopologyByExample.CountableScottLattice.Space :=
+    inferInstance
 -- dispersion-tail-solomon-scattered
 noncomputable example : TopologicalSpace TopologyByExample.DispersionTailSolomonScattered := inferInstance
 -- dispersion-tail-solomon-scattered: countably-metacompact = false
@@ -1107,6 +1149,14 @@ example : Countable (OnePoint ℚ × OnePoint ℚ) :=
 -- opc-rationals-square: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace (OnePoint ℚ × OnePoint ℚ)) :=
     TopologyByExample.OpcRationalsSquare.not_semiregularSpace
+-- open-extension-many-chains-top-scott
+noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop) := inferInstance
+-- Condition nonempty of open-extension-many-chains-top-scott
+example : Nonempty (TopologyByExample.OpenExtension TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop) :=
+    inferInstance
+-- Condition nontrivial of open-extension-many-chains-top-scott
+example : Nontrivial (TopologyByExample.OpenExtension TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop) :=
+    inferInstance
 -- ostaszewski-compactification
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact required_pos_diamond) := inferInstance
 -- ostaszewski-compactification: cardinality-at-most-c = true

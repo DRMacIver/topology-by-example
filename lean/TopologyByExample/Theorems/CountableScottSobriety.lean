@@ -138,9 +138,13 @@ theorem secondCountableTopology : SecondCountableTopology X := by
       fun _ hy ↦ (interior_subset hy : _ ∈ saturation F) U ⟨ho, hs⟩⟩
   exact ⟨⟨B, countable_range _, hb.eq_generateFrom⟩⟩
 
-/-- Every irreducible closed set in a countable core-compact Scott space contains
-a directed set dense in it. -/
-theorem dense_directed {A : Set X} (hi : IsIrreducible A) (hc : IsClosed A) :
+omit [ScottTopologySpace X] [Countable X] [CoreCompactSpace X] in
+/-- If finite upward closures inside an open set give neighbourhoods of all its
+points, every irreducible closed set contains a directed set dense in it. -/
+theorem dense_directed_of_approx
+    (hex : ∀ {U : Set X}, IsOpen U → ∀ {x : X}, x ∈ U →
+      ∃ F : Set X, F.Finite ∧ F ⊆ U ∧ x ∈ interior (saturation F))
+    {A : Set X} (hi : IsIrreducible A) (hc : IsClosed A) :
     ∃ D ⊆ A, D.Nonempty ∧ DirectedOn SpecLE D ∧ A ⊆ closure D := by
   let P : Set (Set X) := {B | IsSaturated B ∧
     ∀ U : Set X, IsOpen U → (A ∩ U).Nonempty → ¬ A ∩ U ⊆ B}
@@ -151,7 +155,7 @@ theorem dense_directed {A : Set X} (hi : IsIrreducible A) (hc : IsClosed A) :
       obtain ⟨C, hC, hxc⟩ := mem_sUnion.mp hx
       exact mem_sUnion.mpr ⟨C, hC, isSaturated_iff_forall_specLE.mp (hs hC).1 _ hxc _ hxy⟩
     · rintro U ho ⟨x, hxa, hxu⟩ hsub
-      obtain ⟨F, hf, hfu, hx⟩ := approx ho hxu
+      obtain ⟨F, hf, hfu, hx⟩ := hex ho hxu
       have hfa : F ∩ A ⊆ ⋃₀ c := fun _ hy ↦ hsub ⟨hy.2, hfu hy.1⟩
       obtain ⟨C, hC, hfac⟩ := hd.directedOn.exists_mem_subset_of_finite_of_subset_sUnion
         hne (hf.inter_of_left A) hfa
@@ -200,14 +204,27 @@ theorem dense_directed {A : Set X} (hi : IsIrreducible A) (hc : IsClosed A) :
     exact ⟨p, hp, hxu p ⟨hpu, hp⟩, hyv p ⟨hpv, hp⟩⟩
   · exact fun y hy ↦ mem_closure_iff.mpr fun U ho hu ↦ meet U ho ⟨y, hy, hu⟩
 
-/-- Countable core-compact dcpos in their Scott topology are sober. -/
-theorem soberSpace [DSpace X] : SoberSpace X where
+omit [ScottTopologySpace X] [Countable X] [CoreCompactSpace X] in
+/-- A d-space admitting local approximation by finite upward closures is sober. -/
+theorem soberSpace_of_approx [DSpace X]
+    (hex : ∀ {U : Set X}, IsOpen U → ∀ {x : X}, x ∈ U →
+      ∃ F : Set X, F.Finite ∧ F ⊆ U ∧ x ∈ interior (saturation F)) : SoberSpace X where
   toT0Space := DSpace.t0
   sober {A} hi hc := by
-    obtain ⟨D, hda, hn, hd, had⟩ := dense_directed hi hc
+    obtain ⟨D, hda, hn, hd, had⟩ := dense_directed_of_approx hex hi hc
     obtain ⟨x, hl, hx⟩ := DSpace.exists_lub_and_mem_closure D hn hd
     have hxa := closure_minimal hda hc hx
     exact ⟨x, subset_antisymm (closure_minimal (singleton_subset_iff.mpr hxa) hc)
       (had.trans (closure_minimal (fun d h ↦ hl.1 d h) isClosed_closure))⟩
+
+/-- Every irreducible closed set in a countable core-compact Scott space contains
+a directed set dense in it. -/
+theorem dense_directed {A : Set X} (hi : IsIrreducible A) (hc : IsClosed A) :
+    ∃ D ⊆ A, D.Nonempty ∧ DirectedOn SpecLE D ∧ A ⊆ closure D :=
+  dense_directed_of_approx approx hi hc
+
+/-- Countable core-compact dcpos in their Scott topology are sober. -/
+theorem soberSpace [DSpace X] : SoberSpace X :=
+  soberSpace_of_approx approx
 
 end TopologyByExample.CountableScott
