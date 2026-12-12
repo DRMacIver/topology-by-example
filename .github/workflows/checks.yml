@@ -97,7 +97,7 @@ jobs:
             exit 0
           fi
           git fetch --no-tags --depth=1 origin "$BASE_SHA"
-          if git diff --name-only "$BASE_SHA" HEAD | grep -Eq '^(lean/|content/|data/crosswalks/steen-seebach--mathlib/|data/open-problems/solutions/|notes/open-problems-survey/catalogue\.json|src/topology_by_example/|tools/(theory_pipeline\.py|lean_env_export\.lean)|\.github/workflows/checks\.yml$)'; then
+          if git diff --name-only "$BASE_SHA" HEAD | grep -Eq '^(lean/|content/|data/crosswalks/steen-seebach--mathlib/|data/open-problems/solutions/|notes/open-problems-survey/catalogue\.json|src/topology_by_example/|tools/(prune_lean_cache\.py|theory_pipeline\.py|lean_env_export\.lean)|\.github/workflows/checks\.yml$)'; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
@@ -192,16 +192,7 @@ jobs:
       # the cache does not keep them. Lake never uses them (an import of a missing module fails).
       - name: Prune outputs of deleted modules
         if: steps.scope.outputs.run == 'true' && steps.build-cache.outputs.cache-matched-key != ''
-        run: |
-          [ -d lean/.lake/build/lib/lean ] || exit 0
-          cd lean/.lake/build/lib/lean
-          find . -name '*.trace' | while read -r trace; do
-            module=${trace#./}; module=${module%.trace}
-            if [ ! -f "../../../../$module.lean" ]; then
-              echo "pruning $module"
-              rm -f "$module".* "../../ir/$module".*
-            fi
-          done
+        run: python3 tools/prune_lean_cache.py
 
       # Warnings, including Mathlib's standard linter set, are errors. Modules that are up to date
       # replay their stored messages, so an old warning fails the build as a new one does.
