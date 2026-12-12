@@ -61,7 +61,7 @@ variable [LocallyPathConnectedSpace X] (hX : PathOverlap X)
 
 include hX
 
-private theorem extend_component [NormalSpace X] {U V : Set X} (hU : IsOpen U) (hV : IsOpen V)
+private theorem extend_component {U V : Set X} (hU : IsOpen U) (hV : IsOpen V)
     (hUV : U ∪ V = univ) {p : X → ℝ} {f g : X → ℤ} (hf : Branch p U f)
     (hg : Branch p V g) (x : X) (hx : x ∈ U) :
     ∃ k, Branch p (pathComponentIn U x ∪ V) k := by
@@ -103,7 +103,7 @@ private theorem extend_component [NormalSpace X] {U V : Set X} (hU : IsOpen U) (
     dsimp
     rw [hk, Int.cast_add, sub_sub]
 
-variable [CompactSpace X] [T2Space X]
+variable [CompactSpace X]
 
 private theorem combine_branches {U V : Set X} (hU : IsOpen U) (hV : IsOpen V)
     (hUV : U ∪ V = univ) {p : X → ℝ} {f g : X → ℤ} (hf : Branch p U f) (hg : Branch p V g) :
@@ -132,7 +132,7 @@ private theorem combine_branches {U V : Set X} (hU : IsOpen U) (hV : IsOpen V)
   rwa [show T = univ by grind] at hr
 
 /-- Local real lifts of a circle coordinate give a global real lift on a compact
-locally path connected Hausdorff space with the path intersection condition. The input
+locally path connected space with the path intersection condition. The input
 `p` is an arbitrary pointwise representative of a coordinate modulo `ℤ`. -/
 theorem global_branch (p : X → ℝ)
     (h : ∀ x, ∃ f : X → ℤ, ContinuousAt (fun y ↦ p y - f y) x) :
