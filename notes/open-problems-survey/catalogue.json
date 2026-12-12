@@ -6829,8 +6829,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Classic Problem I, Related (2), p. 76",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Classic Problem I, Related (2), p. 76; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "Independent of ZFC via the equivalence with CH.",
+      "status_notes": "The dichotomy for infinite compact Hausdorff spaces is equivalent to the continuum hypothesis.",
       "rank": 138,
       "id": "TBE-OP-0138"
     },
