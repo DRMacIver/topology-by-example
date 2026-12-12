@@ -170,6 +170,19 @@ their text is not reproduced.
   elaboration and simplification changes, source notices, and restricting the final assembly
   to p-adic exclusion. See the [port notes](lean/HilbertSmith/README.md).
 
+- **The Formal Conjectures Authors, via OpenAI** (Copyright 2026 The Formal Conjectures Authors,
+  [Apache-2.0](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/LICENSE)).
+  From [OpenAI's topology modules](https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Topology),
+  [ChartedParacompact.lean](lean/TopologyByExample/Theorems/ChartedParacompact.lean)
+  adapts `Foundations/ChartedSpaceParacompact.lean` to σ-compact spaces and arbitrary subspaces.
+  [FiniteKrullDimension.lean](lean/TopologyByExample/Theorems/FiniteKrullDimension.lean)
+  adapts `Foundations/KrullDimension.lean` and `Dimension/ClosedSubset.lean` with updated
+  imports, namespaces and Mathlib syntax, adding finite-space criteria.
+
+- **Mira, [ℤ-Ramsey ultrafilters, distinct distances, and selectivity](https://github.com/Mira-Cult/math/tree/8bc23435450aedaf8129b23060f337bc13eb6cc9/notes/set-theory/z-ramsey-ultrafilters)**.
+  [DistanceRamsey.lean](lean/TopologyByExample/Theorems/DistanceRamsey.lean) independently
+  formalizes Mira’s natural-number argument. No upstream code or prose is incorporated.
+
 - **OpenAI, *Fixed Points of Nonexpansive Maps in Reflexive Banach Spaces*** (Copyright (c)
   2026 OpenAI, Apache-2.0; <https://github.com/openai/math>, commit
   `231fff3d84657fd4e36282e32c099d048bbe6b68`): the 86 Lean files reachable from
