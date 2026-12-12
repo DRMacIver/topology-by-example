@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FastPairs
+public import TopologyByExample.Wip.FiniteT0Concrete
 import TopologyByExample.Wip.FiniteT0FastJoinRows
 import TopologyByExample.Crosswalk.AssertDecl
 
@@ -39,26 +39,25 @@ private theorem injective {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
   exact ⟨(Path.Homotopy.refl γ).cast
     (by apply Path.ext; funext t; exact (h (γ t)).symm) rfl⟩
 
-theorem distinct_pair {w v t : ℕ}
-    (h : wordRow32 w ∈ realisedRows) (k : wordRow32 v ∈ realisedRows)
+theorem distinct_agrees {w v t : ℕ} {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    [Finite X] [Finite Y] [T0Space X] [T0Space Y]
+    (hx : ∀ i, (coordinate i).holds X ↔ wordRow32 w i = true)
+    (hy : ∀ i, (coordinate i).holds Y ↔ wordRow32 v i = true)
     (hc : w.testBit 0 = false ∧ v.testBit 0 = false ∧ w.testBit 13 = true ∧
       ((w.testBit 24 = false ∧ v.testBit 24 = true) ∨
         (w.testBit 26 = false ∧ v.testBit 26 = true)) ∧
       ((w.testBit 31 = true ∧ v.testBit 31 = true ∧ t.testBit 31 = true) ∨
         (w.testBit 28 = true ∧ v.testBit 28 = true ∧ t.testBit 31 = false)))
     (ht : ∀ i, pairRow (wordRow32 w) (wordRow32 v) (t.testBit 31) i = wordRow32 t i) :
-    wordRow32 t ∈ realisedRows := by
+    ∀ i, (coordinate i).holds (X ⊕ Y) ↔ wordRow32 t i = true := by
   rw [← funext ht]
-  obtain ⟨X, _, _, _, hx⟩ := h
-  obtain ⟨Y, _, _, _, hy⟩ := k
   let : PartialOrder X := specializationOrder X
   let : PartialOrder Y := specializationOrder Y
   let : Topology.IsUpperSet X := FiniteT0.isUpperSet_specializationOrder X
   let : Topology.IsUpperSet Y := FiniteT0.isUpperSet_specializationOrder Y
   obtain ⟨dx, dy, cx, groups, eu⟩ := hc
   have : PreconnectedSpace X := (hx 13).mpr cx
-  refine ⟨X ⊕ Y, inferInstance, inferInstance, inferInstance,
-    pair_agrees (r := wordRow32 w) (s := wordRow32 v) hx hy ⟨dx, dy⟩ (.inl ?_) ?_⟩
+  refine pair_agrees (r := wordRow32 w) (s := wordRow32 v) hx hy ⟨dx, dy⟩ (.inl ?_) ?_
   · apply invariant_of_no_retract
     intro i r hr
     rcases groups with ⟨na, ab⟩ | ⟨nt, tf⟩
@@ -78,6 +77,30 @@ theorem distinct_pair {w v t : ℕ}
     · rw [DoubleCylinder.JoinRows.rational_euler ((hx 28).mpr a),
         DoubleCylinder.JoinRows.rational_euler ((hy 28).mpr b), c]
       decide
+
+theorem distinct_pair {w v t : ℕ}
+    (h : wordRow32 w ∈ realisedRows) (k : wordRow32 v ∈ realisedRows)
+    (hc : w.testBit 0 = false ∧ v.testBit 0 = false ∧ w.testBit 13 = true ∧
+      ((w.testBit 24 = false ∧ v.testBit 24 = true) ∨
+        (w.testBit 26 = false ∧ v.testBit 26 = true)) ∧
+      ((w.testBit 31 = true ∧ v.testBit 31 = true ∧ t.testBit 31 = true) ∨
+        (w.testBit 28 = true ∧ v.testBit 28 = true ∧ t.testBit 31 = false)))
+    (ht : ∀ i, pairRow (wordRow32 w) (wordRow32 v) (t.testBit 31) i = wordRow32 t i) :
+    wordRow32 t ∈ realisedRows := by
+  obtain ⟨X, _, _, _, hx⟩ := h
+  obtain ⟨Y, _, _, _, hy⟩ := k
+  exact ⟨X ⊕ Y, inferInstance, inferInstance, inferInstance, distinct_agrees hx hy hc ht⟩
+
+/-- Form a sum of models whose groups distinguish the two summands. -/
+@[expose] def distinctSum {w v t : ℕ} (x : Certified w) (y : Certified v)
+    (hc : w.testBit 0 = false ∧ v.testBit 0 = false ∧ w.testBit 13 = true ∧
+      ((w.testBit 24 = false ∧ v.testBit 24 = true) ∨
+        (w.testBit 26 = false ∧ v.testBit 26 = true)) ∧
+      ((w.testBit 31 = true ∧ v.testBit 31 = true ∧ t.testBit 31 = true) ∨
+        (w.testBit 28 = true ∧ v.testBit 28 = true ∧ t.testBit 31 = false)))
+    (ht : ∀ i, pairRow (wordRow32 w) (wordRow32 v) (t.testBit 31) i = wordRow32 t i) :
+    Certified t :=
+  ⟨x.model.sum y.model, distinct_agrees x.correct y.correct hc ht⟩
 
 assert_standard_axioms distinct_pair
 

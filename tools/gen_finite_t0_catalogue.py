@@ -22,12 +22,25 @@ def recipes(p: compact.Plan) -> dict[int, str]:
             term = compact.proof(p, w)
             assert term.startswith("(pair_word ")
             entries[w] = term[1:-1].replace("pair_word ", "Certified.pair ", 1)
+    rigid = p.rigid | compact.MARKED_EXTENSIONS
+    assert all(w & 1024 for w in rigid)
     while True:
         before = len(entries)
-        for name, edges in [("double", p.copies), ("twins", p.twins), ("cap", p.caps)]:
+        for name, edges in [("double", p.copies), ("twins", p.twins),
+                            ("cap", p.caps), ("rigid", rigid)]:
             for w, x in sorted(edges.items()):
                 if x in entries and w not in entries:
                     entries[w] = f".{name} row{x} {compact.CHECK}"
+        for w, (x, y) in sorted(p.pairs.items()):
+            if w not in entries and x in entries and y in entries:
+                assert x in compact.MARKED or y in compact.MARKED
+                entries[w] = (f"FastSum.distinctSum row{x} row{y}\n"
+                              f"    {compact.CHECK} {compact.CHECK}")
+        for circle, edges in [(True, p.circles), (False, p.spheres)]:
+            for w, x in sorted(edges.items()):
+                if x in entries and w not in entries:
+                    args = f"{str(circle).lower()} {str(bool(w & 128)).lower()}"
+                    entries[w] = f"SphereProduct.certified {args} row{x} {compact.CHECK}"
         if len(entries) == before:
             return entries
 

@@ -28,7 +28,8 @@ open Decoration Set FastCap FiniteT0
 
 variable {X : Type} [PartialOrder X]
 
-private abbrev Below (X : Type) := (Decoration Xᵒᵈ univ)ᵒᵈ
+/-- A leaf below each point. -/
+abbrev Below (X : Type) := (Decoration Xᵒᵈ univ)ᵒᵈ
 
 private def base (x : X) : Below X := of (OrderDual.toDual x)
 
@@ -88,11 +89,54 @@ private theorem noBeat (hn : ∀ x : X, IsMax x → ¬ IsMin x) :
   · intro x h
     exact (not_le x x (h (leaf_le.mpr le_rfl))).elim
 
+/-- Reverse the enumeration's order relation, preserving point labels. -/
+@[expose] def dualModel (p : Model) : Model :=
+  letI : TopologicalSpace p.carrierᵒᵈ := Topology.upperSet _
+  { carrier := p.carrierᵒᵈ
+    topology := Topology.upperSet _
+    upper := ⟨rfl⟩
+    width := p.width
+    label := OrderDual.ofDual.toEmbedding.trans p.label
+    points := p.points.map OrderDual.toDual
+    nodup := p.nodup.map OrderDual.toDual.injective
+    complete := fun x ↦ List.mem_map.mpr ⟨OrderDual.ofDual x, p.complete _, rfl⟩
+    compareLE := fun x y ↦ p.compareLE (OrderDual.ofDual y) (OrderDual.ofDual x) }
+
+theorem maximal_base (x : X) :
+    @IsMax (Below X) _ (of (OrderDual.toDual x)) ↔ IsMax x :=
+  base_max (x := x)
+
+theorem not_maximal_leaf (t : (univ : Set Xᵒᵈ)) : ¬ @IsMax (Below X) _ (top t) :=
+  fun h ↦ not_le (OrderDual.ofDual t.val) (OrderDual.ofDual t.val)
+    (h (leaf_le.mpr le_rfl))
+
+/-- Add a leaf below each point. The old maximal points remain exactly the maxima. -/
+@[expose] def belowModel (p : Model) : Model :=
+  let q := dualModel ((dualModel p).decorate univ fun _ ↦ isTrue trivial)
+  { q with
+    maxDec := fun x ↦ by
+      change Decoration p.carrierᵒᵈ univ at x
+      cases x with
+      | of x =>
+        exact @decidable_of_iff _ _ (maximal_base (OrderDual.ofDual x)).symm
+          (p.maxDec (OrderDual.ofDual x))
+      | top t => exact isFalse (not_maximal_leaf t) }
+
+/-- Add a leaf below each point, then one above every nonmaximum. -/
+@[expose] def finish (p : Model) : Model :=
+  let q := belowModel p
+  q.decorate {x | ¬ IsMax x} (fun x ↦ @instDecidableNot _ (q.maxDec x))
+
+/-- Encode orbit labels and then make the space semiregular. -/
+@[expose] def semi (p : Model) (e : Equiv.Perm p.carrier) : Model :=
+  finish ((marked p e).decorate univ fun _ ↦ isTrue trivial)
+
 private theorem belowRow [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X]
     {r : Slices.Row 32} (h : ∀ i, (coordinate i).holds X ↔ r i = true)
     (hn : r 8 = false) (he : r 11 = false) (hd : r 12 = false)
     {b : Bool} (m : Marking X b []) (hm : ∀ x : X, IsMax x → ¬ IsMin x) :
-    decoratedRow r b true true b ∈ realisedRows := by
+    ∀ i, (coordinate i).holds (Decoration (Below X) {x | ¬ IsMax x}) ↔
+      decoratedRow r b true true b i = true := by
   classical
   let : TopologicalSpace (Below X) := Topology.upperSet _
   let : Topology.IsUpperSet (Below X) := ⟨rfl⟩
@@ -140,15 +184,14 @@ private theorem belowRow [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X]
   have result := decorated (S := s) (ab := true) (semi := true)
     mid rfl rfl rig (iff_of_true final.commutes rfl)
     (iff_of_true (Decoration.semiregularSpace fun _ ↦ Iff.rfl) rfl) fp
-  exact ⟨Decoration (Below X) s, inferInstance, inferInstance, inferInstance, result⟩
+  exact result
 
-theorem marked_semi_mem [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X]
+private theorem finish_agrees [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X]
     {r : Slices.Row 32} (h : ∀ i, (coordinate i).holds X ↔ r i = true)
     (hn : r 8 = false) (he : r 11 = false) (hd : r 12 = false)
-    {b : Bool} (e : Equiv.Perm X) (ho : PreservesOrder e) (ht : ∀ x, e (e x) = x)
-    (hb : ∀ x, e x = x ↔ b = true) :
-    decoratedRow r b true true b ∈ realisedRows := by
-  obtain ⟨Y, _, _, steps, ⟨m⟩⟩ := exists_marked X e ho ht hb
+    {b : Bool} {Y : Type} [PartialOrder Y] (steps : Steps X Y) (m : Marking Y b []) :
+    ∀ i, (coordinate i).holds (Decoration (Below (Decoration Y univ)) {x | ¬ IsMax x}) ↔
+      decoratedRow r b true true b i = true := by
   obtain ⟨_, _, _, s, hs, h8, h11, eq⟩ := transfer h hn he (steps.add univ)
   have hm : ∀ x : Decoration Y univ, IsMax x → ¬ IsMin x := by
     rintro (x | t) hx
@@ -158,6 +201,25 @@ theorem marked_semi_mem [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X]
   have changeRow := congrArg (fun t ↦ decoratedRow t b true true b) eq
   exact (show decoratedRow s b true true b = decoratedRow r b true true b from changeRow) ▸
     belowRow hs h8 h11 d m.all hm
+
+theorem semi_agrees (p : Model)
+    {r : Slices.Row 32} (h : ∀ i, (coordinate i).holds p.carrier ↔ r i = true)
+    (hn : r 8 = false) (he : r 11 = false) (hd : r 12 = false)
+    {b : Bool} (e : Equiv.Perm p.carrier) (ho : PreservesOrder e) (ht : ∀ x, e (e x) = x)
+    (hb : ∀ x, e x = x ↔ b = true) :
+    ∀ i, (coordinate i).holds (semi p e).carrier ↔ decoratedRow r b true true b i = true := by
+  obtain ⟨steps, ⟨m⟩⟩ := marked_spec p e ho ht hb
+  exact finish_agrees h hn he hd steps m
+
+theorem marked_semi_mem [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X]
+    {r : Slices.Row 32} (h : ∀ i, (coordinate i).holds X ↔ r i = true)
+    (hn : r 8 = false) (he : r 11 = false) (hd : r 12 = false)
+    {b : Bool} (e : Equiv.Perm X) (ho : PreservesOrder e) (ht : ∀ x, e (e x) = x)
+    (hb : ∀ x, e x = x ↔ b = true) :
+    decoratedRow r b true true b ∈ realisedRows := by
+  obtain ⟨Y, _, _, steps, ⟨m⟩⟩ := exists_marked X e ho ht hb
+  exact ⟨Decoration (Below (Decoration Y univ)) {x | ¬ IsMax x}, inferInstance,
+    inferInstance, inferInstance, finish_agrees h hn he hd steps m⟩
 
 theorem rigid_semi_mem {r : Slices.Row 32} (hr : r ∈ realisedRows) (hn : r 8 = false)
     (he : r 11 = false) (hd : r 12 = false) :
@@ -170,18 +232,36 @@ theorem rigid_semi_mem {r : Slices.Row 32} (hr : r ∈ realisedRows) (hn : r 8 =
 
 assert_standard_axioms rigid_semi_mem
 
+theorem semi_eq (w : ℕ) :
+    decoratedRow (wordRow32 w) true true true true = wordRow32 (1024 ||| word w) := by
+  funext i
+  unfold wordRow32 word
+  simp only [Nat.testBit_or, Nat.testBit_and]
+  fin_cases i <;> rfl
+
 /-- Packed version for the table generator. -/
 theorem semi_word {w v : ℕ} (hw : wordRow32 w ∈ realisedRows)
     (hc : w.testBit 8 = false ∧ w.testBit 11 = false ∧ w.testBit 12 = false ∧
       (1024 ||| word w) = v) : wordRow32 v ∈ realisedRows := by
-  have eq : decoratedRow (wordRow32 w) true true true true = wordRow32 (1024 ||| word w) := by
-    funext i
-    unfold wordRow32 word
-    simp only [Nat.testBit_or, Nat.testBit_and]
-    fin_cases i <;> rfl
-  rw [← hc.2.2.2, ← eq]
+  rw [← hc.2.2.2, ← semi_eq]
   exact rigid_semi_mem hw hc.1 hc.2.1 hc.2.2.1
 
 assert_standard_axioms semi_word
 
 end TopologyByExample.FinitePoset.Rigidify
+
+namespace TopologyByExample.FinitePoset.Certified
+
+open Rigidify
+
+/-- Break all symmetries while retaining semiregularity. -/
+@[expose] def rigid {w v : ℕ} (h : Certified w)
+    (hc : w.testBit 8 = false ∧ w.testBit 11 = false ∧ w.testBit 12 = false ∧
+      (1024 ||| word w) = v) : Certified v :=
+  ⟨semi h.model (Equiv.refl _), by
+    unfold Model.Realises
+    rw [← hc.2.2.2, ← semi_eq]
+    exact semi_agrees h.model h.correct hc.1 hc.2.1 hc.2.2.1 (Equiv.refl _)
+      (fun _ _ ↦ Iff.rfl) (fun _ ↦ rfl) (fun _ ↦ iff_of_true rfl rfl)⟩
+
+end TopologyByExample.FinitePoset.Certified

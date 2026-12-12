@@ -17,14 +17,28 @@ def test_concrete_catalogue():
     seen = set()
     kinds = Counter()
     for w, term in recipes.items():
-        if w in plan.direct:
+        if w in gen.MARKED_EXTENSIONS or w in plan.rigid:
+            x = (gen.MARKED_EXTENSIONS | plan.rigid)[w]
+            assert x in seen
+            assert term == f".rigid row{x} {gen.CHECK}"
+            kinds["rigid"] += 1
+        elif w in plan.circles or w in plan.spheres:
+            x = (plan.circles | plan.spheres)[w]
+            assert x in seen
+            args = f"{str(w in plan.circles).lower()} {str(bool(w & 128)).lower()}"
+            assert term == f"SphereProduct.certified {args} row{x} {gen.CHECK}"
+            kinds["product"] += 1
+        elif w in plan.direct:
             assert term == ".ofCode " + gen.row(plan.direct[w])
             kinds["code"] += 1
         elif w in plan.pairs:
             x, y = plan.pairs[w]
             assert x in seen and y in seen
-            assert term.startswith(f"Certified.pair (t := {w})")
-            assert gen.row(plan.direct[x]) in term and gen.row(plan.direct[y]) in term
+            if x in gen.MARKED or y in gen.MARKED:
+                assert term.startswith(f"FastSum.distinctSum row{x} row{y}")
+            else:
+                assert term.startswith(f"Certified.pair (t := {w})")
+                assert gen.row(plan.direct[x]) in term and gen.row(plan.direct[y]) in term
             kinds["pair"] += 1
         else:
             op, x = next((op, edges[w]) for op, edges in (
@@ -33,6 +47,6 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=144, pair=139, double=199, twins=290, cap=660)
-    for edges in (plan.caps, plan.copies, plan.twins):
+    assert kinds == dict(code=144, pair=140, double=203, twins=324, cap=770, rigid=23, product=54)
+    for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)

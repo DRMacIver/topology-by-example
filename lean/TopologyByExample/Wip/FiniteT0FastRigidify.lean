@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Data.Nat.Size
-public import TopologyByExample.Wip.FiniteT0FastCap
+public import TopologyByExample.Wip.FiniteT0Concrete
 
 /-!
 # Making finite orders rigid by successive decorations
@@ -31,7 +31,7 @@ open Decoration Set
 
 variable {X : Type} [PartialOrder X] {S : Set X}
 
-private theorem old (h : ∀ x, IsMax x → x ∈ S) (x : X) :
+theorem old (h : ∀ x, IsMax x → x ∈ S) (x : X) :
     ¬ IsMax (of x : Decoration X S) := by
   intro hm
   have mx : IsMax x := fun _ he ↦ of_le_of.mp (hm (of_le_of.mpr he))
@@ -219,55 +219,105 @@ inductive Steps (A : Type) [PartialOrder A] : (B : Type) → [PartialOrder B] �
   | refl : Steps A A
   | add {B : Type} [PartialOrder B] (h : Steps A B) (s : Set B) : Steps A (Decoration B s)
 
-private theorem mark {A : Type} [PartialOrder A] (n : ℕ) (s : List (Set X))
-    (hs : s.length = n) (ha : Steps A X) [Finite X]
-    (hn : ∀ t ∈ s, ∀ x ∈ t, ¬ IsMax x)
-    (m : Marking X b s) :
-    ∃ (Y : Type) (_ : PartialOrder Y), Finite Y ∧ Steps A Y ∧ Nonempty (Marking Y b []) := by
-  induction n generalizing X with
+/-- A decidable subset used to encode one bit of an orbit label. -/
+structure Tag (A : Type) where
+  /-- Points carrying the bit. -/
+  set : Set A
+  /-- Compute the bit. -/
+  test : DecidablePred (· ∈ set)
+
+/-- New leaves carry none of the remaining bits. -/
+@[expose] def Tag.lift {A : Type} (U : Set A) (a : Tag A) : Tag (Decoration A U) where
+  set := of '' a.set
+  test
+    | .of x => @decidable_of_iff _ _ (of_injective.mem_set_image).symm (a.test x)
+    | .top _ => isFalse (by simp [Set.mem_image])
+
+/-- Add a leaf at every maximum and every point with the selected bit. -/
+@[expose] def layer (p : Model) (a : Tag p.carrier) : Model :=
+  let q := p.decorate {x | IsMax x ∨ x ∈ a.set} fun x ↦ by
+    letI := p.maxDec x
+    letI := a.test x
+    exact inferInstanceAs (Decidable (IsMax x ∨ x ∈ a.set))
+  -- Every old maximum gets a successor. Avoid recursively testing it again.
+  { q with
+    maxDec := fun x ↦ by
+      change Decoration p.carrier {x | IsMax x ∨ x ∈ a.set} at x
+      cases x with
+      | of y => exact isFalse (old (fun _ h ↦ Or.inl h) y)
+      | top y => exact isTrue (isMax_top y) }
+
+/-- Successively encode the bits, carrying the original numbering through each layer. -/
+@[expose] def layers : ℕ → (p : Model) → List (Tag p.carrier) → Model
+  | 0, p, _ => p
+  | _ + 1, p, [] => p
+  | n + 1, p, a :: ts =>
+    layers n (layer p a) (ts.map (Tag.lift {x | IsMax x ∨ x ∈ a.set}))
+
+private theorem mark {A : Type} [PartialOrder A] (n : ℕ) (p : Model) (ts : List (Tag p.carrier))
+    (hs : ts.length = n) (ha : Steps A p.carrier)
+    (hn : ∀ t ∈ ts.map Tag.set, ∀ x ∈ t, ¬ IsMax x)
+    (m : Marking p.carrier b (ts.map Tag.set)) :
+    Steps A (layers n p ts).carrier ∧ Nonempty (Marking (layers n p ts).carrier b []) := by
+  induction n generalizing p with
   | zero =>
     rw [List.length_eq_zero_iff.mp hs] at m
-    exact ⟨X, inferInstance, inferInstance, ha, ⟨m⟩⟩
+    exact ⟨ha, ⟨m⟩⟩
   | succ n ih =>
-    cases s with
+    cases ts with
     | nil => simp at hs
-    | cons a s =>
-      let U := {x : X | IsMax x ∨ x ∈ a}
+    | cons a ts =>
+      let U := {x : p.carrier | IsMax x ∨ x ∈ a.set}
       have hm : ∀ x, IsMax x → x ∈ U := fun _ hx ↦ Or.inl hx
-      refine ih (s.map (fun t ↦ (of (S := U)) '' t)) (by simpa using hs) (ha.add U)
-        (fun t ht x hx ↦ ?_) ?_
-      · obtain ⟨t, _, rfl⟩ := List.mem_map.mp ht
+      have len : (ts.map (Tag.lift U)).length = n := by simpa using hs
+      refine ih (layer p a) (ts.map (Tag.lift U)) len (ha.add U) ?_ ?_
+      · intro t ht x hx
+        change t ∈ (ts.map (Tag.lift U)).map Tag.set at ht
+        rw [List.map_map] at ht
+        obtain ⟨t, _, rfl⟩ := List.mem_map.mp ht
         obtain ⟨y, _, rfl⟩ := hx
         exact old hm y
-      refine m.add s (maps_old hm) (fun x ↦ or_congr
-        (isMax_apply_iff_of_preservesOrder m.order x) (m.keeps a (by simp) x))
-        (fun _ h ↦ List.mem_cons_of_mem _ h) ?_
+      change Marking (Decoration p.carrier U) b ((ts.map (Tag.lift U)).map Tag.set)
+      rw [List.map_map]
+      have h := m.add (S := U) (ts.map Tag.set) (maps_old hm) (fun x ↦ or_congr
+        (isMax_apply_iff_of_preservesOrder m.order x) (m.keeps a.set (by simp) x))
+        (fun _ h ↦ List.mem_cons_of_mem _ h)
+      simp only [List.map_map] at h
+      apply h
       intro f hf hu hfix t ht x
       rcases List.mem_cons.mp ht with rfl | ht
       · have h := hu x
-        change IsMax (f x) ∨ f x ∈ t ↔ IsMax x ∨ x ∈ t at h
+        change IsMax (f x) ∨ f x ∈ a.set ↔ IsMax x ∨ x ∈ a.set at h
         rw [isMax_apply_iff_of_preservesOrder hf] at h
         by_cases hx : IsMax x
-        · exact iff_of_false (fun hh ↦ hn t (by simp) _ hh
-            ((isMax_apply_iff_of_preservesOrder hf _).mpr hx)) (fun hh ↦ hn t (by simp) x hh hx)
+        · exact iff_of_false (fun hh ↦ hn a.set (by simp) _ hh
+            ((isMax_apply_iff_of_preservesOrder hf _).mpr hx)) (fun hh ↦ hn a.set (by simp) x hh hx)
         simpa [hx] using h
       · exact hfix t ht x
 
-theorem exists_marked (A : Type) [PartialOrder A] [Finite A] (e : Equiv.Perm A)
+/-- A point and its image under the involution share the smaller of their labels. -/
+@[expose] def tags (p : Model) (e : Equiv.Perm p.carrier) : List (Tag p.carrier) :=
+  (List.range (Nat.size p.width)).map fun i ↦
+    ⟨{x | (min (p.label x).val (p.label (e x)).val).testBit i = true}, fun x ↦
+      inferInstanceAs (Decidable ((min (p.label x).val (p.label (e x)).val).testBit i = true))⟩
+
+/-- Add a first leaf above every point, then encode all orbit labels. -/
+@[expose] def marked (p : Model) (e : Equiv.Perm p.carrier) : Model :=
+  layers (Nat.size p.width) (p.decorate univ fun _ ↦ isTrue trivial)
+    ((tags p e).map (Tag.lift univ))
+
+theorem marked_spec (p : Model) (e : Equiv.Perm p.carrier)
     (he : PreservesOrder e) (ht : ∀ x, e (e x) = x) (hb : ∀ x, e x = x ↔ b = true) :
-    ∃ (Y : Type) (_ : PartialOrder Y), Finite Y ∧ Steps A Y ∧ Nonempty (Marking Y b []) := by
-  classical
-  let := Fintype.ofFinite A
-  let l := Fintype.equivFin A
-  let label (x : A) := min (l x).val (l (e x)).val
-  let n := Nat.size (Fintype.card A)
-  let bit (i : ℕ) := {x : A | (label x).testBit i = true}
+    Steps p.carrier (marked p e).carrier ∧ Nonempty (Marking (marked p e).carrier b []) := by
+  let label (x : p.carrier) := min (p.label x).val (p.label (e x)).val
+  let n := Nat.size p.width
+  let bit (i : ℕ) := {x : p.carrier | (label x).testBit i = true}
   let s := (List.range n).map bit
   have inv : ∀ u ∈ s, ∀ x, e x ∈ u ↔ x ∈ u := by
     intro u hu x
     obtain ⟨i, _, rfl⟩ := List.mem_map.mp hu
     simp [bit, label, ht, min_comm]
-  have orbit : ∀ f : Equiv.Perm A, PreservesOrder f →
+  have orbit : ∀ f : Equiv.Perm p.carrier, PreservesOrder f →
       (∀ t ∈ s, ∀ x, f x ∈ t ↔ x ∈ t) → ∀ x, f x = x ∨ f x = e x := by
     intro f _ hfix x
     have eq : label (f x) = label x := by
@@ -276,24 +326,52 @@ theorem exists_marked (A : Type) [PartialOrder A] [Finite A] (e : Equiv.Perm A)
       by_cases hi : i < n
       · exact Bool.eq_iff_iff.mpr (hfix (bit i)
           (List.mem_map.mpr ⟨i, List.mem_range.mpr hi, rfl⟩) x)
-      have lt (y : A) : label y < 2 ^ i :=
-        lt_of_le_of_lt (min_le_left _ _) ((l y).isLt.trans ((Nat.lt_size_self _).trans_le
+      have lt (y : p.carrier) : label y < 2 ^ i :=
+        lt_of_le_of_lt (min_le_left _ _) ((p.label y).isLt.trans ((Nat.lt_size_self _).trans_le
           (Nat.pow_le_pow_right (by decide) (le_of_not_gt hi))))
       rw [Nat.testBit_lt_two_pow (lt _), Nat.testBit_lt_two_pow (lt _)]
-    have inj {x y : A} (h : (l x).val = (l y).val) := l.injective (Fin.ext h)
+    have inj {x y} (h : (p.label x).val = (p.label y).val) := p.label.injective (Fin.ext h)
     unfold label at eq
-    rcases min_choice (l (f x)).val (l (e (f x))).val with h | h <;>
-      rcases min_choice (l x).val (l (e x)).val with k | k <;> rw [h, k] at eq
+    rcases min_choice (p.label (f x)).val (p.label (e (f x))).val with h | h <;>
+      rcases min_choice (p.label x).val (p.label (e x)).val with k | k <;> rw [h, k] at eq
     · exact Or.inl (inj eq)
     · exact Or.inr (inj eq)
     · exact Or.inr (e.injective ((inj eq).trans (ht x).symm))
     · exact Or.inl (e.injective (inj eq))
-  let m : Marking A b s := ⟨e, he, ht, hb, inv, orbit⟩
-  refine mark n _ (by simp [s]) (Steps.refl.add univ) ?_ m.all
-  intro t ht x hx
-  obtain ⟨t, _, rfl⟩ := List.mem_map.mp ht
-  obtain ⟨y, _, rfl⟩ := hx
-  exact old (fun _ _ ↦ trivial) y
+  let m : Marking p.carrier b s := ⟨e, he, ht, hb, inv, orbit⟩
+  unfold marked
+  have len : ((tags p e).map (Tag.lift univ)).length = Nat.size p.width := by simp [tags]
+  refine mark _ _ _ len (Steps.refl.add univ) ?_ ?_
+  · intro t ht x hx
+    change t ∈ ((tags p e).map (Tag.lift univ)).map Tag.set at ht
+    rw [List.map_map] at ht
+    obtain ⟨t, _, rfl⟩ := List.mem_map.mp ht
+    obtain ⟨y, _, rfl⟩ := hx
+    exact old (fun _ _ ↦ trivial) y
+  · change Marking (Decoration p.carrier univ) b (((tags p e).map (Tag.lift univ)).map Tag.set)
+    have h := m.all
+    simp only [tags, s, List.map_map] at h ⊢
+    exact h
+
+theorem exists_marked (A : Type) [PartialOrder A] [Finite A] (e : Equiv.Perm A)
+    (he : PreservesOrder e) (ht : ∀ x, e (e x) = x) (hb : ∀ x, e x = x ↔ b = true) :
+    ∃ (Y : Type) (_ : PartialOrder Y), Finite Y ∧ Steps A Y ∧ Nonempty (Marking Y b []) := by
+  classical
+  let := Fintype.ofFinite A
+  let l := Fintype.equivFin A
+  let : TopologicalSpace A := Topology.upperSet A
+  let p : Model :=
+    { carrier := A
+      topology := Topology.upperSet A
+      upper := ⟨rfl⟩
+      width := Fintype.card A
+      label := l.toEmbedding
+      points := List.ofFn l.symm
+      nodup := List.nodup_ofFn.mpr l.symm.injective
+      complete := fun x ↦ List.mem_ofFn.mpr (l.symm.surjective x)
+      compareLE := Classical.decRel _ }
+  have h := marked_spec (b := b) p e he ht hb
+  exact ⟨(marked p e).carrier, inferInstance, inferInstance, h⟩
 
 theorem exists_rigid (A : Type) [PartialOrder A] [Finite A] :
     ∃ (Y : Type) (_ : PartialOrder Y), Finite Y ∧ Steps A Y ∧ OrderRigid Y := by

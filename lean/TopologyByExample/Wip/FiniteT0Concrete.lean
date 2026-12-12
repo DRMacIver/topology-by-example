@@ -38,6 +38,10 @@ structure Model where
   nodup : points.Nodup
   /-- Every point occurs. -/
   complete : ∀ x, x ∈ points
+  /-- Bound on the auxiliary labels used to distinguish points during marking. -/
+  width : ℕ
+  /-- Fast injective labels. Unlike list indices, they can have gaps. -/
+  label : carrier ↪ Fin width
   /-- Compare any two points. -/
   [compareLE : DecidableLE carrier]
   /-- Decorations can test maximality without scanning the larger order. -/
@@ -86,6 +90,8 @@ theorem down_eq (j : Fin m.size) : m.down j = List.ofFn fun i ↦ m.entry i j :=
 /-- Present the points of a code in their original order. -/
 def ofCode (c : Code) : Model where
   carrier := c.Space
+  width := c.n
+  label := Code.equivFin.toEmbedding
   points := List.ofFn Code.equivFin.symm
   nodup := List.nodup_ofFn.mpr Code.equivFin.symm.injective
   complete x := List.mem_ofFn.mpr (Code.equivFin.symm.surjective x)
@@ -93,11 +99,28 @@ def ofCode (c : Code) : Model where
 /-- Enumerate the left summand first. -/
 def sum (n : Model) : Model where
   carrier := m.carrier ⊕ n.carrier
+  width := m.width + n.width
+  label := (m.label.sumMap n.label).trans finSumFinEquiv.toEmbedding
   points := m.points.map Sum.inl ++ n.points.map Sum.inr
   nodup := by
     refine List.nodup_append.mpr ⟨m.nodup.map Sum.inl_injective, n.nodup.map Sum.inr_injective, ?_⟩
     simp
   complete x := by cases x <;> simp [m.complete, n.complete]
+  maxDec
+    | .inl x => by
+      letI := m.maxDec x
+      refine decidable_of_iff (IsMax x) ⟨?_, fun h _ hy ↦
+        Sum.inl_le_inl_iff.mp (h (Sum.inl_le_inl_iff.mpr hy))⟩
+      rintro h (y | y) hy
+      · exact Sum.inl_le_inl_iff.mpr (h (Sum.inl_le_inl_iff.mp hy))
+      · simp at hy
+    | .inr x => by
+      letI := n.maxDec x
+      refine decidable_of_iff (IsMax x) ⟨?_, fun h _ hy ↦
+        Sum.inr_le_inr_iff.mp (h (Sum.inr_le_inr_iff.mpr hy))⟩
+      rintro h (y | y) hy
+      · simp at hy
+      · exact Sum.inr_le_inr_iff.mpr (h (Sum.inr_le_inr_iff.mp hy))
   compareLE
     | .inl x, .inl y => decidable_of_iff (x ≤ y) Sum.inl_le_inl_iff.symm
     | .inr x, .inr y => decidable_of_iff (x ≤ y) Sum.inr_le_inr_iff.symm
@@ -124,6 +147,10 @@ def decorate (S : Set m.carrier) (d : DecidablePred (· ∈ S)) : Model :=
   letI : DecidableEq m.carrier := fun x y ↦
     decidable_of_iff (x ≤ y ∧ y ≤ x) le_antisymm_iff.symm
   { carrier := Decoration m.carrier S
+    width := m.width + m.width
+    label := equivSum.toEmbedding.trans
+      ((m.label.sumMap ((Function.Embedding.subtype _).trans m.label)).trans
+        finSumFinEquiv.toEmbedding)
     points := m.points.map of ++ ys.map top
     nodup := by
       have hyn : ys.Nodup := List.nodup_attachWith.mpr (m.nodup.filter _)

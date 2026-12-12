@@ -4752,6 +4752,271 @@ def row3881316480 : Certified 3881316480 :=
 def row3881316544 : Certified 3881316544 :=
   .cap row3881317568 (by decide +kernel)
 
+/-- A finite model of profile 1057984. -/
+def row1057984 : Certified 1057984 :=
+  .rigid row1056896 (by decide +kernel)
+
+/-- A finite model of profile 68691136. -/
+def row68691136 : Certified 68691136 :=
+  .rigid row68691072 (by decide +kernel)
+
+/-- A finite model of profile 85468352. -/
+def row85468352 : Certified 85468352 :=
+  .rigid row85467136 (by decide +kernel)
+
+/-- A finite model of profile 613426368. -/
+def row613426368 : Certified 613426368 :=
+  .rigid row612377600 (by decide +kernel)
+
+/-- A finite model of profile 2149065920. -/
+def row2149065920 : Certified 2149065920 :=
+  .rigid row2149065856 (by decide +kernel)
+
+/-- A finite model of profile 2182620352. -/
+def row2182620352 : Certified 2182620352 :=
+  .rigid row2182619136 (by decide +kernel)
+
+/-- A finite model of profile 2753045696. -/
+def row2753045696 : Certified 2753045696 :=
+  .rigid row2753044672 (by decide +kernel)
+
+/-- A finite model of profile 3222283456. -/
+def row3222283456 : Certified 3222283456 :=
+  .rigid row3222282368 (by decide +kernel)
+
+/-- A finite model of profile 3255837888. -/
+def row3255837888 : Certified 3255837888 :=
+  .rigid row3255836800 (by decide +kernel)
+
+/-- A finite model of profile 3344442560. -/
+def row3344442560 : Certified 3344442560 :=
+  .rigid row3344441536 (by decide +kernel)
+
+/-- A finite model of profile 3878683840. -/
+def row3878683840 : Certified 3878683840 :=
+  .rigid row3877634048 (by decide +kernel)
+
+/-- A finite model of profile 2184185024. -/
+def row2184185024 : Certified 2184185024 :=
+  FastSum.distinctSum row2182620352 row3878687936
+    (by decide +kernel) (by decide +kernel)
+
+/-- A finite model of profile 2147492864. -/
+def row2147492864 : Certified 2147492864 :=
+  SphereProduct.certified true false row1056896 (by decide +kernel)
+
+/-- A finite model of profile 2147492992. -/
+def row2147492992 : Certified 2147492992 :=
+  SphereProduct.certified true true row1056896 (by decide +kernel)
+
+/-- A finite model of profile 2164270080. -/
+def row2164270080 : Certified 2164270080 :=
+  SphereProduct.certified true false row320349376 (by decide +kernel)
+
+/-- A finite model of profile 2164270208. -/
+def row2164270208 : Certified 2164270208 :=
+  SphereProduct.certified true true row320349376 (by decide +kernel)
+
+/-- A finite model of profile 2214601728. -/
+def row2214601728 : Certified 2214601728 :=
+  SphereProduct.certified true false row68170944 (by decide +kernel)
+
+/-- A finite model of profile 2214601856. -/
+def row2214601856 : Certified 2214601856 :=
+  SphereProduct.certified true true row68170944 (by decide +kernel)
+
+/-- A finite model of profile 2231378944. -/
+def row2231378944 : Certified 2231378944 :=
+  SphereProduct.certified true false row1465398464 (by decide +kernel)
+
+/-- A finite model of profile 2231379072. -/
+def row2231379072 : Certified 2231379072 :=
+  SphereProduct.certified true true row1465398464 (by decide +kernel)
+
+/-- A finite model of profile 2684363776. -/
+def row2684363776 : Certified 2684363776 :=
+  SphereProduct.certified true false row2048402624 (by decide +kernel)
+
+/-- A finite model of profile 2684363904. -/
+def row2684363904 : Certified 2684363904 :=
+  SphereProduct.certified true true row2048402624 (by decide +kernel)
+
+/-- A finite model of profile 2751472640. -/
+def row2751472640 : Certified 2751472640 :=
+  SphereProduct.certified true false row2751476864 (by decide +kernel)
+
+/-- A finite model of profile 2751472768. -/
+def row2751472768 : Certified 2751472768 :=
+  SphereProduct.certified true true row2751476864 (by decide +kernel)
+
+/-- A finite model of profile 2759861248. -/
+def row2759861248 : Certified 2759861248 :=
+  SphereProduct.certified true false row613430464 (by decide +kernel)
+
+/-- A finite model of profile 2759861376. -/
+def row2759861376 : Certified 2759861376 :=
+  SphereProduct.certified true true row613430464 (by decide +kernel)
+
+/-- A finite model of profile 2768249856. -/
+def row2768249856 : Certified 2768249856 :=
+  SphereProduct.certified true false row1732260992 (by decide +kernel)
+
+/-- A finite model of profile 2768249984. -/
+def row2768249984 : Certified 2768249984 :=
+  SphereProduct.certified true true row1732260992 (by decide +kernel)
+
+/-- A finite model of profile 2776638464. -/
+def row2776638464 : Certified 2776638464 :=
+  SphereProduct.certified true false row2146972864 (by decide +kernel)
+
+/-- A finite model of profile 2776638592. -/
+def row2776638592 : Certified 2776638592 :=
+  SphereProduct.certified true true row2146972864 (by decide +kernel)
+
+/-- A finite model of profile 9216. -/
+def row9216 : Certified 9216 :=
+  SphereProduct.certified false false row1056896 (by decide +kernel)
+
+/-- A finite model of profile 9344. -/
+def row9344 : Certified 9344 :=
+  SphereProduct.certified false true row1056896 (by decide +kernel)
+
+/-- A finite model of profile 33563648. -/
+def row33563648 : Certified 33563648 :=
+  SphereProduct.certified false false row303572160 (by decide +kernel)
+
+/-- A finite model of profile 33563776. -/
+def row33563776 : Certified 33563776 :=
+  SphereProduct.certified false true row303572160 (by decide +kernel)
+
+/-- A finite model of profile 50340864. -/
+def row50340864 : Certified 50340864 :=
+  SphereProduct.certified false false row320349376 (by decide +kernel)
+
+/-- A finite model of profile 50340992. -/
+def row50340992 : Certified 50340992 :=
+  SphereProduct.certified false true row320349376 (by decide +kernel)
+
+/-- A finite model of profile 67118080. -/
+def row67118080 : Certified 67118080 :=
+  SphereProduct.certified false false row68170944 (by decide +kernel)
+
+/-- A finite model of profile 67118208. -/
+def row67118208 : Certified 67118208 :=
+  SphereProduct.certified false true row68170944 (by decide +kernel)
+
+/-- A finite model of profile 83895296. -/
+def row83895296 : Certified 83895296 :=
+  SphereProduct.certified false false row84948160 (by decide +kernel)
+
+/-- A finite model of profile 83895424. -/
+def row83895424 : Certified 83895424 :=
+  SphereProduct.certified false true row84948160 (by decide +kernel)
+
+/-- A finite model of profile 603988992. -/
+def row603988992 : Certified 603988992 :=
+  SphereProduct.certified false false row605037760 (by decide +kernel)
+
+/-- A finite model of profile 603989120. -/
+def row603989120 : Certified 603989120 :=
+  SphereProduct.certified false true row605037760 (by decide +kernel)
+
+/-- A finite model of profile 620766208. -/
+def row620766208 : Certified 620766208 :=
+  SphereProduct.certified false false row621819072 (by decide +kernel)
+
+/-- A finite model of profile 620766336. -/
+def row620766336 : Certified 620766336 :=
+  SphereProduct.certified false true row621819072 (by decide +kernel)
+
+/-- A finite model of profile 1107305472. -/
+def row1107305472 : Certified 1107305472 :=
+  SphereProduct.certified false false row1377313984 (by decide +kernel)
+
+/-- A finite model of profile 1107305600. -/
+def row1107305600 : Certified 1107305600 :=
+  SphereProduct.certified false true row1377313984 (by decide +kernel)
+
+/-- A finite model of profile 1195385856. -/
+def row1195385856 : Certified 1195385856 :=
+  SphereProduct.certified false false row1465398464 (by decide +kernel)
+
+/-- A finite model of profile 1195385984. -/
+def row1195385984 : Certified 1195385984 :=
+  SphereProduct.certified false true row1465398464 (by decide +kernel)
+
+/-- A finite model of profile 1644176384. -/
+def row1644176384 : Certified 1644176384 :=
+  SphereProduct.certified false false row2048402624 (by decide +kernel)
+
+/-- A finite model of profile 1644176512. -/
+def row1644176512 : Certified 1644176512 :=
+  SphereProduct.certified false true row2048402624 (by decide +kernel)
+
+/-- A finite model of profile 1732256768. -/
+def row1732256768 : Certified 1732256768 :=
+  SphereProduct.certified false false row1732260992 (by decide +kernel)
+
+/-- A finite model of profile 1732256896. -/
+def row1732256896 : Certified 1732256896 :=
+  SphereProduct.certified false true row1732260992 (by decide +kernel)
+
+/-- A finite model of profile 2181047296. -/
+def row2181047296 : Certified 2181047296 :=
+  SphereProduct.certified false false row2182619136 (by decide +kernel)
+
+/-- A finite model of profile 2181047424. -/
+def row2181047424 : Certified 2181047424 :=
+  SphereProduct.certified false true row2182619136 (by decide +kernel)
+
+/-- A finite model of profile 2197824512. -/
+def row2197824512 : Certified 2197824512 :=
+  SphereProduct.certified false false row2198873280 (by decide +kernel)
+
+/-- A finite model of profile 2197824640. -/
+def row2197824640 : Certified 2197824640 :=
+  SphereProduct.certified false true row2198873280 (by decide +kernel)
+
+/-- A finite model of profile 3221234688. -/
+def row3221234688 : Certified 3221234688 :=
+  SphereProduct.certified false false row3222282368 (by decide +kernel)
+
+/-- A finite model of profile 3221234816. -/
+def row3221234816 : Certified 3221234816 :=
+  SphereProduct.certified false true row3222282368 (by decide +kernel)
+
+/-- A finite model of profile 3254789120. -/
+def row3254789120 : Certified 3254789120 :=
+  SphereProduct.certified false false row3255836800 (by decide +kernel)
+
+/-- A finite model of profile 3254789248. -/
+def row3254789248 : Certified 3254789248 :=
+  SphereProduct.certified false true row3255836800 (by decide +kernel)
+
+/-- A finite model of profile 3342869504. -/
+def row3342869504 : Certified 3342869504 :=
+  SphereProduct.certified false false row3344441536 (by decide +kernel)
+
+/-- A finite model of profile 3342869632. -/
+def row3342869632 : Certified 3342869632 :=
+  SphereProduct.certified false true row3344441536 (by decide +kernel)
+
+/-- A finite model of profile 3758105600. -/
+def row3758105600 : Certified 3758105600 :=
+  SphereProduct.certified false false row3759154368 (by decide +kernel)
+
+/-- A finite model of profile 3758105728. -/
+def row3758105728 : Certified 3758105728 :=
+  SphereProduct.certified false true row3759154368 (by decide +kernel)
+
+/-- A finite model of profile 3879740416. -/
+def row3879740416 : Certified 3879740416 :=
+  SphereProduct.certified false false row3879744640 (by decide +kernel)
+
+/-- A finite model of profile 3879740544. -/
+def row3879740544 : Certified 3879740544 :=
+  SphereProduct.certified false true row3879744640 (by decide +kernel)
+
 /-- A finite model of profile 2098176. -/
 def row2098176 : Certified 2098176 :=
   .double row2098304 (by decide +kernel)
@@ -4896,6 +5161,14 @@ def row2149581824 : Certified 2149581824 :=
 def row2166359040 : Certified 2166359040 :=
   .double row2166359168 (by decide +kernel)
 
+/-- A finite model of profile 2181039232. -/
+def row2181039232 : Certified 2181039232 :=
+  .double row2182620352 (by decide +kernel)
+
+/-- A finite model of profile 2183136384. -/
+def row2183136384 : Certified 2183136384 :=
+  .double row2184185024 (by decide +kernel)
+
 /-- A finite model of profile 2197816320. -/
 def row2197816320 : Certified 2197816320 :=
   .double row2197816448 (by decide +kernel)
@@ -4988,9 +5261,17 @@ def row3760194560 : Certified 3760194560 :=
 def row3875537920 : Certified 3875537920 :=
   .double row3875538048 (by decide +kernel)
 
+/-- A finite model of profile 3877635200. -/
+def row3877635200 : Certified 3877635200 :=
+  .double row3878683840 (by decide +kernel)
+
 /-- A finite model of profile 1049600. -/
 def row1049600 : Certified 1049600 :=
   .twins row1049728 (by decide +kernel)
+
+/-- A finite model of profile 1057920. -/
+def row1057920 : Certified 1057920 :=
+  .twins row1057984 (by decide +kernel)
 
 /-- A finite model of profile 1582080. -/
 def row1582080 : Certified 1582080 :=
@@ -5044,6 +5325,10 @@ def row70259712 : Certified 70259712 :=
 def row84947968 : Certified 84947968 :=
   .twins row84948096 (by decide +kernel)
 
+/-- A finite model of profile 85468288. -/
+def row85468288 : Certified 85468288 :=
+  .twins row85468352 (by decide +kernel)
+
 /-- A finite model of profile 87032832. -/
 def row87032832 : Certified 87032832 :=
   .twins row87032960 (by decide +kernel)
@@ -5083,6 +5368,10 @@ def row605561856 : Certified 605561856 :=
 /-- A finite model of profile 607126528. -/
 def row607126528 : Certified 607126528 :=
   .twins row607126656 (by decide +kernel)
+
+/-- A finite model of profile 613426304. -/
+def row613426304 : Certified 613426304 :=
+  .twins row613426368 (by decide +kernel)
 
 /-- A finite model of profile 613430272. -/
 def row613430272 : Certified 613430272 :=
@@ -5244,6 +5533,14 @@ def row2150630400 : Certified 2150630400 :=
 def row2167407616 : Certified 2167407616 :=
   .twins row2167407744 (by decide +kernel)
 
+/-- A finite model of profile 2182620288. -/
+def row2182620288 : Certified 2182620288 :=
+  .twins row2182620352 (by decide +kernel)
+
+/-- A finite model of profile 2184184960. -/
+def row2184184960 : Certified 2184184960 :=
+  .twins row2184185024 (by decide +kernel)
+
 /-- A finite model of profile 2198873088. -/
 def row2198873088 : Certified 2198873088 :=
   .twins row2198873216 (by decide +kernel)
@@ -5364,6 +5661,14 @@ def row2777691136 : Certified 2777691136 :=
 def row3222275072 : Certified 3222275072 :=
   .twins row3222275200 (by decide +kernel)
 
+/-- A finite model of profile 3222283392. -/
+def row3222283392 : Certified 3222283392 :=
+  .twins row3222283456 (by decide +kernel)
+
+/-- A finite model of profile 3255837824. -/
+def row3255837824 : Certified 3255837824 :=
+  .twins row3255837888 (by decide +kernel)
+
 /-- A finite model of profile 3341812736. -/
 def row3341812736 : Certified 3341812736 :=
   .twins row3341812864 (by decide +kernel)
@@ -5396,6 +5701,10 @@ def row3759154176 : Certified 3759154176 :=
 def row3761243136 : Certified 3761243136 :=
   .twins row3761243264 (by decide +kernel)
 
+/-- A finite model of profile 3878683776. -/
+def row3878683776 : Certified 3878683776 :=
+  .twins row3878683840 (by decide +kernel)
+
 /-- A finite model of profile 3880793088. -/
 def row3880793088 : Certified 3880793088 :=
   .twins row3880793216 (by decide +kernel)
@@ -5408,9 +5717,21 @@ def row3881313280 : Certified 3881313280 :=
 def row3881317376 : Certified 3881317376 :=
   .twins row3881317504 (by decide +kernel)
 
+/-- A finite model of profile 8192. -/
+def row8192 : Certified 8192 :=
+  .cap row9216 (by decide +kernel)
+
+/-- A finite model of profile 8320. -/
+def row8320 : Certified 8320 :=
+  .cap row9344 (by decide +kernel)
+
 /-- A finite model of profile 1048576. -/
 def row1048576 : Certified 1048576 :=
   .cap row1049600 (by decide +kernel)
+
+/-- A finite model of profile 1056960. -/
+def row1056960 : Certified 1056960 :=
+  .cap row1057984 (by decide +kernel)
 
 /-- A finite model of profile 1581056. -/
 def row1581056 : Certified 1581056 :=
@@ -5436,6 +5757,14 @@ def row19922944 : Certified 19922944 :=
 def row33554432 : Certified 33554432 :=
   .cap row33555456 (by decide +kernel)
 
+/-- A finite model of profile 33562624. -/
+def row33562624 : Certified 33562624 :=
+  .cap row33563648 (by decide +kernel)
+
+/-- A finite model of profile 33562752. -/
+def row33562752 : Certified 33562752 :=
+  .cap row33563776 (by decide +kernel)
+
 /-- A finite model of profile 35135488. -/
 def row35135488 : Certified 35135488 :=
   .cap row35136512 (by decide +kernel)
@@ -5451,6 +5780,14 @@ def row36700160 : Certified 36700160 :=
 /-- A finite model of profile 50331648. -/
 def row50331648 : Certified 50331648 :=
   .cap row50332672 (by decide +kernel)
+
+/-- A finite model of profile 50339840. -/
+def row50339840 : Certified 50339840 :=
+  .cap row50340864 (by decide +kernel)
+
+/-- A finite model of profile 50339968. -/
+def row50339968 : Certified 50339968 :=
+  .cap row50340992 (by decide +kernel)
 
 /-- A finite model of profile 51388416. -/
 def row51388416 : Certified 51388416 :=
@@ -5468,6 +5805,14 @@ def row52428800 : Certified 52428800 :=
 def row53477376 : Certified 53477376 :=
   .cap row53478400 (by decide +kernel)
 
+/-- A finite model of profile 67117056. -/
+def row67117056 : Certified 67117056 :=
+  .cap row67118080 (by decide +kernel)
+
+/-- A finite model of profile 67117184. -/
+def row67117184 : Certified 67117184 :=
+  .cap row67118208 (by decide +kernel)
+
 /-- A finite model of profile 68165632. -/
 def row68165632 : Certified 68165632 :=
   .cap row68166656 (by decide +kernel)
@@ -5475,6 +5820,10 @@ def row68165632 : Certified 68165632 :=
 /-- A finite model of profile 68169728. -/
 def row68169728 : Certified 68169728 :=
   .cap row68170752 (by decide +kernel)
+
+/-- A finite model of profile 68690112. -/
+def row68690112 : Certified 68690112 :=
+  .cap row68691136 (by decide +kernel)
 
 /-- A finite model of profile 69206016. -/
 def row69206016 : Certified 69206016 :=
@@ -5492,9 +5841,25 @@ def row70254592 : Certified 70254592 :=
 def row70258688 : Certified 70258688 :=
   .cap row70259712 (by decide +kernel)
 
+/-- A finite model of profile 83894272. -/
+def row83894272 : Certified 83894272 :=
+  .cap row83895296 (by decide +kernel)
+
+/-- A finite model of profile 83894400. -/
+def row83894400 : Certified 83894400 :=
+  .cap row83895424 (by decide +kernel)
+
 /-- A finite model of profile 84946944. -/
 def row84946944 : Certified 84946944 :=
   .cap row84947968 (by decide +kernel)
+
+/-- A finite model of profile 85467264. -/
+def row85467264 : Certified 85467264 :=
+  .cap row85468288 (by decide +kernel)
+
+/-- A finite model of profile 85467328. -/
+def row85467328 : Certified 85467328 :=
+  .cap row85468352 (by decide +kernel)
 
 /-- A finite model of profile 85983232. -/
 def row85983232 : Certified 85983232 :=
@@ -5532,6 +5897,14 @@ def row540016640 : Certified 540016640 :=
 def row603979776 : Certified 603979776 :=
   .cap row603980800 (by decide +kernel)
 
+/-- A finite model of profile 603987968. -/
+def row603987968 : Certified 603987968 :=
+  .cap row603988992 (by decide +kernel)
+
+/-- A finite model of profile 603988096. -/
+def row603988096 : Certified 603988096 :=
+  .cap row603989120 (by decide +kernel)
+
 /-- A finite model of profile 605028352. -/
 def row605028352 : Certified 605028352 :=
   .cap row605029376 (by decide +kernel)
@@ -5556,6 +5929,14 @@ def row606076928 : Certified 606076928 :=
 def row607125504 : Certified 607125504 :=
   .cap row607126528 (by decide +kernel)
 
+/-- A finite model of profile 613425280. -/
+def row613425280 : Certified 613425280 :=
+  .cap row613426304 (by decide +kernel)
+
+/-- A finite model of profile 613425344. -/
+def row613425344 : Certified 613425344 :=
+  .cap row613426368 (by decide +kernel)
+
 /-- A finite model of profile 613429248. -/
 def row613429248 : Certified 613429248 :=
   .cap row613430272 (by decide +kernel)
@@ -5571,6 +5952,14 @@ def row615514112 : Certified 615514112 :=
 /-- A finite model of profile 620756992. -/
 def row620756992 : Certified 620756992 :=
   .cap row620758016 (by decide +kernel)
+
+/-- A finite model of profile 620765184. -/
+def row620765184 : Certified 620765184 :=
+  .cap row620766208 (by decide +kernel)
+
+/-- A finite model of profile 620765312. -/
+def row620765312 : Certified 620765312 :=
+  .cap row620766336 (by decide +kernel)
 
 /-- A finite model of profile 621817856. -/
 def row621817856 : Certified 621817856 :=
@@ -5604,6 +5993,14 @@ def row1074790400 : Certified 1074790400 :=
 def row1107296256 : Certified 1107296256 :=
   .cap row1107297280 (by decide +kernel)
 
+/-- A finite model of profile 1107304448. -/
+def row1107304448 : Certified 1107304448 :=
+  .cap row1107305472 (by decide +kernel)
+
+/-- A finite model of profile 1107304576. -/
+def row1107304576 : Certified 1107304576 :=
+  .cap row1107305600 (by decide +kernel)
+
 /-- A finite model of profile 1109393408. -/
 def row1109393408 : Certified 1109393408 :=
   .cap row1109394432 (by decide +kernel)
@@ -5635,6 +6032,14 @@ def row1194328064 : Certified 1194328064 :=
 /-- A finite model of profile 1194332160. -/
 def row1194332160 : Certified 1194332160 :=
   .cap row1194333184 (by decide +kernel)
+
+/-- A finite model of profile 1195384832. -/
+def row1195384832 : Certified 1195384832 :=
+  .cap row1195385856 (by decide +kernel)
+
+/-- A finite model of profile 1195384960. -/
+def row1195384960 : Certified 1195384960 :=
+  .cap row1195385984 (by decide +kernel)
 
 /-- A finite model of profile 1196437504. -/
 def row1196437504 : Certified 1196437504 :=
@@ -5671,6 +6076,14 @@ def row1613758464 : Certified 1613758464 :=
 /-- A finite model of profile 1644167168. -/
 def row1644167168 : Certified 1644167168 :=
   .cap row1644168192 (by decide +kernel)
+
+/-- A finite model of profile 1644175360. -/
+def row1644175360 : Certified 1644175360 :=
+  .cap row1644176384 (by decide +kernel)
+
+/-- A finite model of profile 1644175488. -/
+def row1644175488 : Certified 1644175488 :=
+  .cap row1644176512 (by decide +kernel)
 
 /-- A finite model of profile 1646264320. -/
 def row1646264320 : Certified 1646264320 :=
@@ -5719,6 +6132,14 @@ def row1731198976 : Certified 1731198976 :=
 /-- A finite model of profile 1731203072. -/
 def row1731203072 : Certified 1731203072 :=
   .cap row1731204096 (by decide +kernel)
+
+/-- A finite model of profile 1732255744. -/
+def row1732255744 : Certified 1732255744 :=
+  .cap row1732256768 (by decide +kernel)
+
+/-- A finite model of profile 1732255872. -/
+def row1732255872 : Certified 1732255872 :=
+  .cap row1732256896 (by decide +kernel)
 
 /-- A finite model of profile 1733308416. -/
 def row1733308416 : Certified 1733308416 :=
@@ -5788,9 +6209,21 @@ def row2146967552 : Certified 2146967552 :=
 def row2146971648 : Certified 2146971648 :=
   .cap row2146972672 (by decide +kernel)
 
+/-- A finite model of profile 2147491840. -/
+def row2147491840 : Certified 2147491840 :=
+  .cap row2147492864 (by decide +kernel)
+
+/-- A finite model of profile 2147491968. -/
+def row2147491968 : Certified 2147491968 :=
+  .cap row2147492992 (by decide +kernel)
+
 /-- A finite model of profile 2148540416. -/
 def row2148540416 : Certified 2148540416 :=
   .cap row2148541440 (by decide +kernel)
+
+/-- A finite model of profile 2149064896. -/
+def row2149064896 : Certified 2149064896 :=
+  .cap row2149065920 (by decide +kernel)
 
 /-- A finite model of profile 2149580800. -/
 def row2149580800 : Certified 2149580800 :=
@@ -5800,6 +6233,14 @@ def row2149580800 : Certified 2149580800 :=
 def row2150629376 : Certified 2150629376 :=
   .cap row2150630400 (by decide +kernel)
 
+/-- A finite model of profile 2164269056. -/
+def row2164269056 : Certified 2164269056 :=
+  .cap row2164270080 (by decide +kernel)
+
+/-- A finite model of profile 2164269184. -/
+def row2164269184 : Certified 2164269184 :=
+  .cap row2164270208 (by decide +kernel)
+
 /-- A finite model of profile 2166358016. -/
 def row2166358016 : Certified 2166358016 :=
   .cap row2166359040 (by decide +kernel)
@@ -5808,9 +6249,49 @@ def row2166358016 : Certified 2166358016 :=
 def row2167406592 : Certified 2167406592 :=
   .cap row2167407616 (by decide +kernel)
 
+/-- A finite model of profile 2181038208. -/
+def row2181038208 : Certified 2181038208 :=
+  .cap row2181039232 (by decide +kernel)
+
+/-- A finite model of profile 2181046272. -/
+def row2181046272 : Certified 2181046272 :=
+  .cap row2181047296 (by decide +kernel)
+
+/-- A finite model of profile 2181046400. -/
+def row2181046400 : Certified 2181046400 :=
+  .cap row2181047424 (by decide +kernel)
+
+/-- A finite model of profile 2182619264. -/
+def row2182619264 : Certified 2182619264 :=
+  .cap row2182620288 (by decide +kernel)
+
+/-- A finite model of profile 2182619328. -/
+def row2182619328 : Certified 2182619328 :=
+  .cap row2182620352 (by decide +kernel)
+
+/-- A finite model of profile 2183135360. -/
+def row2183135360 : Certified 2183135360 :=
+  .cap row2183136384 (by decide +kernel)
+
+/-- A finite model of profile 2184183936. -/
+def row2184183936 : Certified 2184183936 :=
+  .cap row2184184960 (by decide +kernel)
+
+/-- A finite model of profile 2184184000. -/
+def row2184184000 : Certified 2184184000 :=
+  .cap row2184185024 (by decide +kernel)
+
 /-- A finite model of profile 2197815296. -/
 def row2197815296 : Certified 2197815296 :=
   .cap row2197816320 (by decide +kernel)
+
+/-- A finite model of profile 2197823488. -/
+def row2197823488 : Certified 2197823488 :=
+  .cap row2197824512 (by decide +kernel)
+
+/-- A finite model of profile 2197823616. -/
+def row2197823616 : Certified 2197823616 :=
+  .cap row2197824640 (by decide +kernel)
 
 /-- A finite model of profile 2198872064. -/
 def row2198872064 : Certified 2198872064 :=
@@ -5831,6 +6312,14 @@ def row2200961024 : Certified 2200961024 :=
 /-- A finite model of profile 2214592512. -/
 def row2214592512 : Certified 2214592512 :=
   .cap row2214593536 (by decide +kernel)
+
+/-- A finite model of profile 2214600704. -/
+def row2214600704 : Certified 2214600704 :=
+  .cap row2214601728 (by decide +kernel)
+
+/-- A finite model of profile 2214600832. -/
+def row2214600832 : Certified 2214600832 :=
+  .cap row2214601856 (by decide +kernel)
 
 /-- A finite model of profile 2215641088. -/
 def row2215641088 : Certified 2215641088 :=
@@ -5872,6 +6361,14 @@ def row2224037888 : Certified 2224037888 :=
 def row2231369728 : Certified 2231369728 :=
   .cap row2231370752 (by decide +kernel)
 
+/-- A finite model of profile 2231377920. -/
+def row2231377920 : Certified 2231377920 :=
+  .cap row2231378944 (by decide +kernel)
+
+/-- A finite model of profile 2231378048. -/
+def row2231378048 : Certified 2231378048 :=
+  .cap row2231379072 (by decide +kernel)
+
 /-- A finite model of profile 2232430592. -/
 def row2232430592 : Certified 2232430592 :=
   .cap row2232431616 (by decide +kernel)
@@ -5896,9 +6393,25 @@ def row2234515456 : Certified 2234515456 :=
 def row2234519552 : Certified 2234519552 :=
   .cap row2234520576 (by decide +kernel)
 
+/-- A finite model of profile 2684362752. -/
+def row2684362752 : Certified 2684362752 :=
+  .cap row2684363776 (by decide +kernel)
+
+/-- A finite model of profile 2684362880. -/
+def row2684362880 : Certified 2684362880 :=
+  .cap row2684363904 (by decide +kernel)
+
 /-- A finite model of profile 2685403136. -/
 def row2685403136 : Certified 2685403136 :=
   .cap row2685404160 (by decide +kernel)
+
+/-- A finite model of profile 2751471616. -/
+def row2751471616 : Certified 2751471616 :=
+  .cap row2751472640 (by decide +kernel)
+
+/-- A finite model of profile 2751471744. -/
+def row2751471744 : Certified 2751471744 :=
+  .cap row2751472768 (by decide +kernel)
 
 /-- A finite model of profile 2752520192. -/
 def row2752520192 : Certified 2752520192 :=
@@ -5923,6 +6436,14 @@ def row2754609152 : Certified 2754609152 :=
 /-- A finite model of profile 2759856128. -/
 def row2759856128 : Certified 2759856128 :=
   .cap row2759857152 (by decide +kernel)
+
+/-- A finite model of profile 2759860224. -/
+def row2759860224 : Certified 2759860224 :=
+  .cap row2759861248 (by decide +kernel)
+
+/-- A finite model of profile 2759860352. -/
+def row2759860352 : Certified 2759860352 :=
+  .cap row2759861376 (by decide +kernel)
 
 /-- A finite model of profile 2760900608. -/
 def row2760900608 : Certified 2760900608 :=
@@ -5952,6 +6473,14 @@ def row2763001856 : Certified 2763001856 :=
 def row2768240640 : Certified 2768240640 :=
   .cap row2768241664 (by decide +kernel)
 
+/-- A finite model of profile 2768248832. -/
+def row2768248832 : Certified 2768248832 :=
+  .cap row2768249856 (by decide +kernel)
+
+/-- A finite model of profile 2768248960. -/
+def row2768248960 : Certified 2768248960 :=
+  .cap row2768249984 (by decide +kernel)
+
 /-- A finite model of profile 2769301504. -/
 def row2769301504 : Certified 2769301504 :=
   .cap row2769302528 (by decide +kernel)
@@ -5976,6 +6505,14 @@ def row2771386368 : Certified 2771386368 :=
 def row2771390464 : Certified 2771390464 :=
   .cap row2771391488 (by decide +kernel)
 
+/-- A finite model of profile 2776637440. -/
+def row2776637440 : Certified 2776637440 :=
+  .cap row2776638464 (by decide +kernel)
+
+/-- A finite model of profile 2776637568. -/
+def row2776637568 : Certified 2776637568 :=
+  .cap row2776638592 (by decide +kernel)
+
 /-- A finite model of profile 2777681920. -/
 def row2777681920 : Certified 2777681920 :=
   .cap row2777682944 (by decide +kernel)
@@ -5984,9 +6521,33 @@ def row2777681920 : Certified 2777681920 :=
 def row2777690112 : Certified 2777690112 :=
   .cap row2777691136 (by decide +kernel)
 
+/-- A finite model of profile 3221233664. -/
+def row3221233664 : Certified 3221233664 :=
+  .cap row3221234688 (by decide +kernel)
+
+/-- A finite model of profile 3221233792. -/
+def row3221233792 : Certified 3221233792 :=
+  .cap row3221234816 (by decide +kernel)
+
 /-- A finite model of profile 3222274048. -/
 def row3222274048 : Certified 3222274048 :=
   .cap row3222275072 (by decide +kernel)
+
+/-- A finite model of profile 3222282432. -/
+def row3222282432 : Certified 3222282432 :=
+  .cap row3222283456 (by decide +kernel)
+
+/-- A finite model of profile 3254788096. -/
+def row3254788096 : Certified 3254788096 :=
+  .cap row3254789120 (by decide +kernel)
+
+/-- A finite model of profile 3254788224. -/
+def row3254788224 : Certified 3254788224 :=
+  .cap row3254789248 (by decide +kernel)
+
+/-- A finite model of profile 3255836864. -/
+def row3255836864 : Certified 3255836864 :=
+  .cap row3255837888 (by decide +kernel)
 
 /-- A finite model of profile 3340763136. -/
 def row3340763136 : Certified 3340763136 :=
@@ -6003,6 +6564,14 @@ def row3341811712 : Certified 3341811712 :=
 /-- A finite model of profile 3341815808. -/
 def row3341815808 : Certified 3341815808 :=
   .cap row3341816832 (by decide +kernel)
+
+/-- A finite model of profile 3342868480. -/
+def row3342868480 : Certified 3342868480 :=
+  .cap row3342869504 (by decide +kernel)
+
+/-- A finite model of profile 3342868608. -/
+def row3342868608 : Certified 3342868608 :=
+  .cap row3342869632 (by decide +kernel)
 
 /-- A finite model of profile 3343917056. -/
 def row3343917056 : Certified 3343917056 :=
@@ -6024,6 +6593,14 @@ def row3344445440 : Certified 3344445440 :=
 def row3758096384 : Certified 3758096384 :=
   .cap row3758097408 (by decide +kernel)
 
+/-- A finite model of profile 3758104576. -/
+def row3758104576 : Certified 3758104576 :=
+  .cap row3758105600 (by decide +kernel)
+
+/-- A finite model of profile 3758104704. -/
+def row3758104704 : Certified 3758104704 :=
+  .cap row3758105728 (by decide +kernel)
+
 /-- A finite model of profile 3759153152. -/
 def row3759153152 : Certified 3759153152 :=
   .cap row3759154176 (by decide +kernel)
@@ -6040,6 +6617,22 @@ def row3761242112 : Certified 3761242112 :=
 def row3875536896 : Certified 3875536896 :=
   .cap row3875537920 (by decide +kernel)
 
+/-- A finite model of profile 3877634176. -/
+def row3877634176 : Certified 3877634176 :=
+  .cap row3877635200 (by decide +kernel)
+
+/-- A finite model of profile 3878682816. -/
+def row3878682816 : Certified 3878682816 :=
+  .cap row3878683840 (by decide +kernel)
+
+/-- A finite model of profile 3879739392. -/
+def row3879739392 : Certified 3879739392 :=
+  .cap row3879740416 (by decide +kernel)
+
+/-- A finite model of profile 3879739520. -/
+def row3879739520 : Certified 3879739520 :=
+  .cap row3879740544 (by decide +kernel)
+
 /-- A finite model of profile 3880792064. -/
 def row3880792064 : Certified 3880792064 :=
   .cap row3880793088 (by decide +kernel)
@@ -6052,12 +6645,328 @@ def row3881312256 : Certified 3881312256 :=
 def row3881316352 : Certified 3881316352 :=
   .cap row3881317376 (by decide +kernel)
 
+/-- A finite model of profile 34612416. -/
+def row34612416 : Certified 34612416 :=
+  .rigid row33563648 (by decide +kernel)
+
+/-- A finite model of profile 84944064. -/
+def row84944064 : Certified 84944064 :=
+  .rigid row83895296 (by decide +kernel)
+
+/-- A finite model of profile 621814976. -/
+def row621814976 : Certified 621814976 :=
+  .rigid row620766208 (by decide +kernel)
+
+/-- A finite model of profile 1196434624. -/
+def row1196434624 : Certified 1196434624 :=
+  .rigid row1195385856 (by decide +kernel)
+
+/-- A finite model of profile 1733305536. -/
+def row1733305536 : Certified 1733305536 :=
+  .rigid row1732256768 (by decide +kernel)
+
+/-- A finite model of profile 2165318848. -/
+def row2165318848 : Certified 2165318848 :=
+  .rigid row2164270080 (by decide +kernel)
+
+/-- A finite model of profile 2182096064. -/
+def row2182096064 : Certified 2182096064 :=
+  .rigid row2181047296 (by decide +kernel)
+
+/-- A finite model of profile 2232427712. -/
+def row2232427712 : Certified 2232427712 :=
+  .rigid row2231378944 (by decide +kernel)
+
+/-- A finite model of profile 2760910016. -/
+def row2760910016 : Certified 2760910016 :=
+  .rigid row2759861248 (by decide +kernel)
+
+/-- A finite model of profile 2769298624. -/
+def row2769298624 : Certified 2769298624 :=
+  .rigid row2768249856 (by decide +kernel)
+
+/-- A finite model of profile 2777687232. -/
+def row2777687232 : Certified 2777687232 :=
+  .rigid row2776638464 (by decide +kernel)
+
+/-- A finite model of profile 3880789184. -/
+def row3880789184 : Certified 3880789184 :=
+  .rigid row3879740416 (by decide +kernel)
+
+/-- A finite model of profile 2183136256. -/
+def row2183136256 : Certified 2183136256 :=
+  .double row2183136384 (by decide +kernel)
+
+/-- A finite model of profile 34612352. -/
+def row34612352 : Certified 34612352 :=
+  .twins row34612416 (by decide +kernel)
+
+/-- A finite model of profile 84944000. -/
+def row84944000 : Certified 84944000 :=
+  .twins row84944064 (by decide +kernel)
+
+/-- A finite model of profile 613426176. -/
+def row613426176 : Certified 613426176 :=
+  .twins row613426304 (by decide +kernel)
+
+/-- A finite model of profile 621814912. -/
+def row621814912 : Certified 621814912 :=
+  .twins row621814976 (by decide +kernel)
+
+/-- A finite model of profile 1196434560. -/
+def row1196434560 : Certified 1196434560 :=
+  .twins row1196434624 (by decide +kernel)
+
+/-- A finite model of profile 1733305472. -/
+def row1733305472 : Certified 1733305472 :=
+  .twins row1733305536 (by decide +kernel)
+
+/-- A finite model of profile 2165318784. -/
+def row2165318784 : Certified 2165318784 :=
+  .twins row2165318848 (by decide +kernel)
+
+/-- A finite model of profile 2182096000. -/
+def row2182096000 : Certified 2182096000 :=
+  .twins row2182096064 (by decide +kernel)
+
+/-- A finite model of profile 2184184832. -/
+def row2184184832 : Certified 2184184832 :=
+  .twins row2184184960 (by decide +kernel)
+
+/-- A finite model of profile 2232427648. -/
+def row2232427648 : Certified 2232427648 :=
+  .twins row2232427712 (by decide +kernel)
+
+/-- A finite model of profile 2760909952. -/
+def row2760909952 : Certified 2760909952 :=
+  .twins row2760910016 (by decide +kernel)
+
+/-- A finite model of profile 2769298560. -/
+def row2769298560 : Certified 2769298560 :=
+  .twins row2769298624 (by decide +kernel)
+
+/-- A finite model of profile 2777687168. -/
+def row2777687168 : Certified 2777687168 :=
+  .twins row2777687232 (by decide +kernel)
+
+/-- A finite model of profile 3880789120. -/
+def row3880789120 : Certified 3880789120 :=
+  .twins row3880789184 (by decide +kernel)
+
+/-- A finite model of profile 34611328. -/
+def row34611328 : Certified 34611328 :=
+  .cap row34612352 (by decide +kernel)
+
+/-- A finite model of profile 34611392. -/
+def row34611392 : Certified 34611392 :=
+  .cap row34612416 (by decide +kernel)
+
+/-- A finite model of profile 84942976. -/
+def row84942976 : Certified 84942976 :=
+  .cap row84944000 (by decide +kernel)
+
+/-- A finite model of profile 84943040. -/
+def row84943040 : Certified 84943040 :=
+  .cap row84944064 (by decide +kernel)
+
+/-- A finite model of profile 613425152. -/
+def row613425152 : Certified 613425152 :=
+  .cap row613426176 (by decide +kernel)
+
+/-- A finite model of profile 621813888. -/
+def row621813888 : Certified 621813888 :=
+  .cap row621814912 (by decide +kernel)
+
+/-- A finite model of profile 621813952. -/
+def row621813952 : Certified 621813952 :=
+  .cap row621814976 (by decide +kernel)
+
+/-- A finite model of profile 1196433536. -/
+def row1196433536 : Certified 1196433536 :=
+  .cap row1196434560 (by decide +kernel)
+
+/-- A finite model of profile 1196433600. -/
+def row1196433600 : Certified 1196433600 :=
+  .cap row1196434624 (by decide +kernel)
+
+/-- A finite model of profile 1733304448. -/
+def row1733304448 : Certified 1733304448 :=
+  .cap row1733305472 (by decide +kernel)
+
+/-- A finite model of profile 1733304512. -/
+def row1733304512 : Certified 1733304512 :=
+  .cap row1733305536 (by decide +kernel)
+
+/-- A finite model of profile 2165317760. -/
+def row2165317760 : Certified 2165317760 :=
+  .cap row2165318784 (by decide +kernel)
+
+/-- A finite model of profile 2165317824. -/
+def row2165317824 : Certified 2165317824 :=
+  .cap row2165318848 (by decide +kernel)
+
+/-- A finite model of profile 2182094976. -/
+def row2182094976 : Certified 2182094976 :=
+  .cap row2182096000 (by decide +kernel)
+
+/-- A finite model of profile 2182095040. -/
+def row2182095040 : Certified 2182095040 :=
+  .cap row2182096064 (by decide +kernel)
+
+/-- A finite model of profile 2183135232. -/
+def row2183135232 : Certified 2183135232 :=
+  .cap row2183136256 (by decide +kernel)
+
+/-- A finite model of profile 2184183808. -/
+def row2184183808 : Certified 2184183808 :=
+  .cap row2184184832 (by decide +kernel)
+
+/-- A finite model of profile 2232426624. -/
+def row2232426624 : Certified 2232426624 :=
+  .cap row2232427648 (by decide +kernel)
+
+/-- A finite model of profile 2232426688. -/
+def row2232426688 : Certified 2232426688 :=
+  .cap row2232427712 (by decide +kernel)
+
+/-- A finite model of profile 2760908928. -/
+def row2760908928 : Certified 2760908928 :=
+  .cap row2760909952 (by decide +kernel)
+
+/-- A finite model of profile 2760908992. -/
+def row2760908992 : Certified 2760908992 :=
+  .cap row2760910016 (by decide +kernel)
+
+/-- A finite model of profile 2769297536. -/
+def row2769297536 : Certified 2769297536 :=
+  .cap row2769298560 (by decide +kernel)
+
+/-- A finite model of profile 2769297600. -/
+def row2769297600 : Certified 2769297600 :=
+  .cap row2769298624 (by decide +kernel)
+
+/-- A finite model of profile 2777686144. -/
+def row2777686144 : Certified 2777686144 :=
+  .cap row2777687168 (by decide +kernel)
+
+/-- A finite model of profile 2777686208. -/
+def row2777686208 : Certified 2777686208 :=
+  .cap row2777687232 (by decide +kernel)
+
+/-- A finite model of profile 3880788096. -/
+def row3880788096 : Certified 3880788096 :=
+  .cap row3880789120 (by decide +kernel)
+
+/-- A finite model of profile 3880788160. -/
+def row3880788160 : Certified 3880788160 :=
+  .cap row3880789184 (by decide +kernel)
+
+/-- A finite model of profile 34612224. -/
+def row34612224 : Certified 34612224 :=
+  .twins row34612352 (by decide +kernel)
+
+/-- A finite model of profile 84943872. -/
+def row84943872 : Certified 84943872 :=
+  .twins row84944000 (by decide +kernel)
+
+/-- A finite model of profile 621814784. -/
+def row621814784 : Certified 621814784 :=
+  .twins row621814912 (by decide +kernel)
+
+/-- A finite model of profile 1196434432. -/
+def row1196434432 : Certified 1196434432 :=
+  .twins row1196434560 (by decide +kernel)
+
+/-- A finite model of profile 1733305344. -/
+def row1733305344 : Certified 1733305344 :=
+  .twins row1733305472 (by decide +kernel)
+
+/-- A finite model of profile 2165318656. -/
+def row2165318656 : Certified 2165318656 :=
+  .twins row2165318784 (by decide +kernel)
+
+/-- A finite model of profile 2182095872. -/
+def row2182095872 : Certified 2182095872 :=
+  .twins row2182096000 (by decide +kernel)
+
+/-- A finite model of profile 2232427520. -/
+def row2232427520 : Certified 2232427520 :=
+  .twins row2232427648 (by decide +kernel)
+
+/-- A finite model of profile 2760909824. -/
+def row2760909824 : Certified 2760909824 :=
+  .twins row2760909952 (by decide +kernel)
+
+/-- A finite model of profile 2769298432. -/
+def row2769298432 : Certified 2769298432 :=
+  .twins row2769298560 (by decide +kernel)
+
+/-- A finite model of profile 2777687040. -/
+def row2777687040 : Certified 2777687040 :=
+  .twins row2777687168 (by decide +kernel)
+
+/-- A finite model of profile 3880788992. -/
+def row3880788992 : Certified 3880788992 :=
+  .twins row3880789120 (by decide +kernel)
+
+/-- A finite model of profile 34611200. -/
+def row34611200 : Certified 34611200 :=
+  .cap row34612224 (by decide +kernel)
+
+/-- A finite model of profile 84942848. -/
+def row84942848 : Certified 84942848 :=
+  .cap row84943872 (by decide +kernel)
+
+/-- A finite model of profile 621813760. -/
+def row621813760 : Certified 621813760 :=
+  .cap row621814784 (by decide +kernel)
+
+/-- A finite model of profile 1196433408. -/
+def row1196433408 : Certified 1196433408 :=
+  .cap row1196434432 (by decide +kernel)
+
+/-- A finite model of profile 1733304320. -/
+def row1733304320 : Certified 1733304320 :=
+  .cap row1733305344 (by decide +kernel)
+
+/-- A finite model of profile 2165317632. -/
+def row2165317632 : Certified 2165317632 :=
+  .cap row2165318656 (by decide +kernel)
+
+/-- A finite model of profile 2182094848. -/
+def row2182094848 : Certified 2182094848 :=
+  .cap row2182095872 (by decide +kernel)
+
+/-- A finite model of profile 2232426496. -/
+def row2232426496 : Certified 2232426496 :=
+  .cap row2232427520 (by decide +kernel)
+
+/-- A finite model of profile 2760908800. -/
+def row2760908800 : Certified 2760908800 :=
+  .cap row2760909824 (by decide +kernel)
+
+/-- A finite model of profile 2769297408. -/
+def row2769297408 : Certified 2769297408 :=
+  .cap row2769298432 (by decide +kernel)
+
+/-- A finite model of profile 2777686016. -/
+def row2777686016 : Certified 2777686016 :=
+  .cap row2777687040 (by decide +kernel)
+
+/-- A finite model of profile 3880787968. -/
+def row3880787968 : Certified 3880787968 :=
+  .cap row3880788992 (by decide +kernel)
+
 /-- Block 0 of the enumeration. -/
 def block0 : List (Σ w, Certified w) :=
   [⟨1024, row1024⟩,
    ⟨0, row0⟩,
    ⟨1152, row1152⟩,
    ⟨128, row128⟩,
+   ⟨9216, row9216⟩,
+   ⟨8192, row8192⟩,
+   ⟨9344, row9344⟩,
+   ⟨8320, row8320⟩,
    ⟨1049600, row1049600⟩,
    ⟨1048576, row1048576⟩,
    ⟨1049728, row1049728⟩,
@@ -6066,7 +6975,10 @@ def block0 : List (Σ w, Certified w) :=
    ⟨1048768, row1048768⟩,
    ⟨1057792, row1057792⟩,
    ⟨1056768, row1056768⟩,
+   ⟨1057920, row1057920⟩,
    ⟨1056896, row1056896⟩,
+   ⟨1057984, row1057984⟩,
+   ⟨1056960, row1056960⟩,
    ⟨1582080, row1582080⟩,
    ⟨1581056, row1581056⟩,
    ⟨1582208, row1582208⟩,
@@ -6086,18 +6998,18 @@ def block0 : List (Σ w, Certified w) :=
    ⟨17826816, row17826816⟩,
    ⟨17825792, row17825792⟩,
    ⟨17826944, row17826944⟩,
-   ⟨17825920, row17825920⟩,
-   ⟨17827008, row17827008⟩,
+   ⟨17825920, row17825920⟩]
+
+/-- Block 1 of the enumeration. -/
+def block1 : List (Σ w, Certified w) :=
+  [⟨17827008, row17827008⟩,
    ⟨17825984, row17825984⟩,
    ⟨18875392, row18875392⟩,
    ⟨18874368, row18874368⟩,
    ⟨18875520, row18875520⟩,
    ⟨18874496, row18874496⟩,
-   ⟨19923968, row19923968⟩]
-
-/-- Block 1 of the enumeration. -/
-def block1 : List (Σ w, Certified w) :=
-  [⟨19922944, row19922944⟩,
+   ⟨19923968, row19923968⟩,
+   ⟨19922944, row19922944⟩,
    ⟨19924096, row19924096⟩,
    ⟨19923072, row19923072⟩,
    ⟨19924160, row19924160⟩,
@@ -6106,12 +7018,22 @@ def block1 : List (Σ w, Certified w) :=
    ⟨33554432, row33554432⟩,
    ⟨33555584, row33555584⟩,
    ⟨33554560, row33554560⟩,
+   ⟨33563648, row33563648⟩,
+   ⟨33562624, row33562624⟩,
+   ⟨33563776, row33563776⟩,
+   ⟨33562752, row33562752⟩,
    ⟨34604032, row34604032⟩,
    ⟨34603008, row34603008⟩,
    ⟨34604160, row34604160⟩,
    ⟨34603136, row34603136⟩,
    ⟨34604224, row34604224⟩,
    ⟨34603200, row34603200⟩,
+   ⟨34612224, row34612224⟩,
+   ⟨34611200, row34611200⟩,
+   ⟨34612352, row34612352⟩,
+   ⟨34611328, row34611328⟩,
+   ⟨34612416, row34612416⟩,
+   ⟨34611392, row34611392⟩,
    ⟨35136512, row35136512⟩,
    ⟨35135488, row35135488⟩,
    ⟨35136640, row35136640⟩,
@@ -6119,8 +7041,11 @@ def block1 : List (Σ w, Certified w) :=
    ⟨35136704, row35136704⟩,
    ⟨35135680, row35135680⟩,
    ⟨35652608, row35652608⟩,
-   ⟨35651584, row35651584⟩,
-   ⟨35652736, row35652736⟩,
+   ⟨35651584, row35651584⟩]
+
+/-- Block 2 of the enumeration. -/
+def block2 : List (Σ w, Certified w) :=
+  [⟨35652736, row35652736⟩,
    ⟨35651712, row35651712⟩,
    ⟨36701184, row36701184⟩,
    ⟨36700160, row36700160⟩,
@@ -6132,15 +7057,16 @@ def block1 : List (Σ w, Certified w) :=
    ⟨50331648, row50331648⟩,
    ⟨50332800, row50332800⟩,
    ⟨50331776, row50331776⟩,
+   ⟨50340864, row50340864⟩,
+   ⟨50339840, row50339840⟩,
+   ⟨50340992, row50340992⟩,
+   ⟨50339968, row50339968⟩,
    ⟨51381248, row51381248⟩,
    ⟨51380224, row51380224⟩,
    ⟨51381376, row51381376⟩,
    ⟨51380352, row51380352⟩,
-   ⟨51381440, row51381440⟩]
-
-/-- Block 2 of the enumeration. -/
-def block2 : List (Σ w, Certified w) :=
-  [⟨51380416, row51380416⟩,
+   ⟨51381440, row51381440⟩,
+   ⟨51380416, row51380416⟩,
    ⟨51389440, row51389440⟩,
    ⟨51388416, row51388416⟩,
    ⟨51389568, row51389568⟩,
@@ -6158,8 +7084,11 @@ def block2 : List (Σ w, Certified w) :=
    ⟨52429952, row52429952⟩,
    ⟨52428928, row52428928⟩,
    ⟨53478400, row53478400⟩,
-   ⟨53477376, row53477376⟩,
-   ⟨53478528, row53478528⟩,
+   ⟨53477376, row53477376⟩]
+
+/-- Block 3 of the enumeration. -/
+def block3 : List (Σ w, Certified w) :=
+  [⟨53478528, row53478528⟩,
    ⟨53477504, row53477504⟩,
    ⟨53478592, row53478592⟩,
    ⟨53477568, row53477568⟩,
@@ -6171,6 +7100,10 @@ def block2 : List (Σ w, Certified w) :=
    ⟨67112960, row67112960⟩,
    ⟨67114112, row67114112⟩,
    ⟨67113088, row67113088⟩,
+   ⟨67118080, row67118080⟩,
+   ⟨67117056, row67117056⟩,
+   ⟨67118208, row67118208⟩,
+   ⟨67117184, row67117184⟩,
    ⟨67122176, row67122176⟩,
    ⟨67121152, row67121152⟩,
    ⟨67122304, row67122304⟩,
@@ -6179,11 +7112,8 @@ def block2 : List (Σ w, Certified w) :=
    ⟨68157440, row68157440⟩,
    ⟨68158592, row68158592⟩,
    ⟨68157568, row68157568⟩,
-   ⟨68158656, row68158656⟩]
-
-/-- Block 3 of the enumeration. -/
-def block3 : List (Σ w, Certified w) :=
-  [⟨68157632, row68157632⟩,
+   ⟨68158656, row68158656⟩,
+   ⟨68157632, row68157632⟩,
    ⟨68162560, row68162560⟩,
    ⟨68161536, row68161536⟩,
    ⟨68162688, row68162688⟩,
@@ -6197,8 +7127,11 @@ def block3 : List (Σ w, Certified w) :=
    ⟨68166848, row68166848⟩,
    ⟨68165824, row68165824⟩,
    ⟨68170752, row68170752⟩,
-   ⟨68169728, row68169728⟩,
-   ⟨68170880, row68170880⟩,
+   ⟨68169728, row68169728⟩]
+
+/-- Block 4 of the enumeration. -/
+def block4 : List (Σ w, Certified w) :=
+  [⟨68170880, row68170880⟩,
    ⟨68169856, row68169856⟩,
    ⟨68170944, row68170944⟩,
    ⟨68169920, row68169920⟩,
@@ -6206,6 +7139,8 @@ def block3 : List (Σ w, Certified w) :=
    ⟨68689920, row68689920⟩,
    ⟨68691072, row68691072⟩,
    ⟨68690048, row68690048⟩,
+   ⟨68691136, row68691136⟩,
+   ⟨68690112, row68690112⟩,
    ⟨69207040, row69207040⟩,
    ⟨69206016, row69206016⟩,
    ⟨69207168, row69207168⟩,
@@ -6222,11 +7157,8 @@ def block3 : List (Σ w, Certified w) :=
    ⟨70254784, row70254784⟩,
    ⟨70259712, row70259712⟩,
    ⟨70258688, row70258688⟩,
-   ⟨70259840, row70259840⟩]
-
-/-- Block 4 of the enumeration. -/
-def block4 : List (Σ w, Certified w) :=
-  [⟨70258816, row70258816⟩,
+   ⟨70259840, row70259840⟩,
+   ⟨70258816, row70258816⟩,
    ⟨70259904, row70259904⟩,
    ⟨70258880, row70258880⟩,
    ⟨76547072, row76547072⟩,
@@ -6238,8 +7170,11 @@ def block4 : List (Σ w, Certified w) :=
    ⟨77595648, row77595648⟩,
    ⟨77594624, row77594624⟩,
    ⟨77595776, row77595776⟩,
-   ⟨77594752, row77594752⟩,
-   ⟨78644224, row78644224⟩,
+   ⟨77594752, row77594752⟩]
+
+/-- Block 5 of the enumeration. -/
+def block5 : List (Σ w, Certified w) :=
+  [⟨78644224, row78644224⟩,
    ⟨78643200, row78643200⟩,
    ⟨78644352, row78644352⟩,
    ⟨78643328, row78643328⟩,
@@ -6253,6 +7188,10 @@ def block4 : List (Σ w, Certified w) :=
    ⟨83890176, row83890176⟩,
    ⟨83891328, row83891328⟩,
    ⟨83890304, row83890304⟩,
+   ⟨83895296, row83895296⟩,
+   ⟨83894272, row83894272⟩,
+   ⟨83895424, row83895424⟩,
+   ⟨83894400, row83894400⟩,
    ⟨83899392, row83899392⟩,
    ⟨83898368, row83898368⟩,
    ⟨83899520, row83899520⟩,
@@ -6265,14 +7204,20 @@ def block4 : List (Σ w, Certified w) :=
    ⟨84934848, row84934848⟩,
    ⟨84939776, row84939776⟩,
    ⟨84938752, row84938752⟩,
-   ⟨84939904, row84939904⟩]
-
-/-- Block 5 of the enumeration. -/
-def block5 : List (Σ w, Certified w) :=
-  [⟨84938880, row84938880⟩,
+   ⟨84939904, row84939904⟩,
+   ⟨84938880, row84938880⟩,
    ⟨84939968, row84939968⟩,
    ⟨84938944, row84938944⟩,
-   ⟨84947968, row84947968⟩,
+   ⟨84943872, row84943872⟩,
+   ⟨84942848, row84942848⟩,
+   ⟨84944000, row84944000⟩,
+   ⟨84942976, row84942976⟩,
+   ⟨84944064, row84944064⟩,
+   ⟨84943040, row84943040⟩]
+
+/-- Block 6 of the enumeration. -/
+def block6 : List (Σ w, Certified w) :=
+  [⟨84947968, row84947968⟩,
    ⟨84946944, row84946944⟩,
    ⟨84948096, row84948096⟩,
    ⟨84947072, row84947072⟩,
@@ -6280,6 +7225,10 @@ def block5 : List (Σ w, Certified w) :=
    ⟨84947136, row84947136⟩,
    ⟨85468160, row85468160⟩,
    ⟨85467136, row85467136⟩,
+   ⟨85468288, row85468288⟩,
+   ⟨85467264, row85467264⟩,
+   ⟨85468352, row85468352⟩,
+   ⟨85467328, row85467328⟩,
    ⟨85984256, row85984256⟩,
    ⟨85983232, row85983232⟩,
    ⟨85984384, row85984384⟩,
@@ -6307,12 +7256,12 @@ def block5 : List (Σ w, Certified w) :=
    ⟨303572160, row303572160⟩,
    ⟨303571136, row303571136⟩,
    ⟨320349184, row320349184⟩,
-   ⟨320348160, row320348160⟩,
-   ⟨320349312, row320349312⟩]
+   ⟨320348160, row320348160⟩]
 
-/-- Block 6 of the enumeration. -/
-def block6 : List (Σ w, Certified w) :=
-  [⟨320348288, row320348288⟩,
+/-- Block 7 of the enumeration. -/
+def block7 : List (Σ w, Certified w) :=
+  [⟨320349312, row320349312⟩,
+   ⟨320348288, row320348288⟩,
    ⟨320349376, row320349376⟩,
    ⟨320348352, row320348352⟩,
    ⟨537920512, row537920512⟩,
@@ -6339,6 +7288,10 @@ def block6 : List (Σ w, Certified w) :=
    ⟨603983872, row603983872⟩,
    ⟨603985024, row603985024⟩,
    ⟨603984000, row603984000⟩,
+   ⟨603988992, row603988992⟩,
+   ⟨603987968, row603987968⟩,
+   ⟨603989120, row603989120⟩,
+   ⟨603988096, row603988096⟩,
    ⟨603993088, row603993088⟩,
    ⟨603992064, row603992064⟩,
    ⟨603993216, row603993216⟩,
@@ -6346,16 +7299,16 @@ def block6 : List (Σ w, Certified w) :=
    ⟨605029376, row605029376⟩,
    ⟨605028352, row605028352⟩,
    ⟨605029504, row605029504⟩,
-   ⟨605028480, row605028480⟩,
-   ⟨605029568, row605029568⟩,
+   ⟨605028480, row605028480⟩]
+
+/-- Block 8 of the enumeration. -/
+def block8 : List (Σ w, Certified w) :=
+  [⟨605029568, row605029568⟩,
    ⟨605028544, row605028544⟩,
    ⟨605033472, row605033472⟩,
    ⟨605032448, row605032448⟩,
-   ⟨605033600, row605033600⟩]
-
-/-- Block 7 of the enumeration. -/
-def block7 : List (Σ w, Certified w) :=
-  [⟨605032576, row605032576⟩,
+   ⟨605033600, row605033600⟩,
+   ⟨605032576, row605032576⟩,
    ⟨605033664, row605033664⟩,
    ⟨605032640, row605032640⟩,
    ⟨605037568, row605037568⟩,
@@ -6389,16 +7342,16 @@ def block7 : List (Σ w, Certified w) :=
    ⟨607126656, row607126656⟩,
    ⟨607125632, row607125632⟩,
    ⟨607126720, row607126720⟩,
-   ⟨607125696, row607125696⟩,
-   ⟨607130624, row607130624⟩,
+   ⟨607125696, row607125696⟩]
+
+/-- Block 9 of the enumeration. -/
+def block9 : List (Σ w, Certified w) :=
+  [⟨607130624, row607130624⟩,
    ⟨607129600, row607129600⟩,
    ⟨607130752, row607130752⟩,
    ⟨607129728, row607129728⟩,
-   ⟨607130816, row607130816⟩]
-
-/-- Block 8 of the enumeration. -/
-def block8 : List (Σ w, Certified w) :=
-  [⟨607129792, row607129792⟩,
+   ⟨607130816, row607130816⟩,
+   ⟨607129792, row607129792⟩,
    ⟨612369408, row612369408⟩,
    ⟨612368384, row612368384⟩,
    ⟨612373504, row612373504⟩,
@@ -6425,9 +7378,18 @@ def block8 : List (Σ w, Certified w) :=
    ⟨613421184, row613421184⟩,
    ⟨613422272, row613422272⟩,
    ⟨613421248, row613421248⟩,
+   ⟨613426176, row613426176⟩,
+   ⟨613425152, row613425152⟩,
+   ⟨613426304, row613426304⟩,
+   ⟨613425280, row613425280⟩,
+   ⟨613426368, row613426368⟩,
+   ⟨613425344, row613425344⟩,
    ⟨613430272, row613430272⟩,
-   ⟨613429248, row613429248⟩,
-   ⟨613430400, row613430400⟩,
+   ⟨613429248, row613429248⟩]
+
+/-- Block 10 of the enumeration. -/
+def block10 : List (Σ w, Certified w) :=
+  [⟨613430400, row613430400⟩,
    ⟨613429376, row613429376⟩,
    ⟨613430464, row613430464⟩,
    ⟨613429440, row613429440⟩,
@@ -6437,11 +7399,8 @@ def block8 : List (Σ w, Certified w) :=
    ⟨614465664, row614465664⟩,
    ⟨614470656, row614470656⟩,
    ⟨614469632, row614469632⟩,
-   ⟨614470784, row614470784⟩]
-
-/-- Block 9 of the enumeration. -/
-def block9 : List (Σ w, Certified w) :=
-  [⟨614469760, row614469760⟩,
+   ⟨614470784, row614470784⟩,
+   ⟨614469760, row614469760⟩,
    ⟨615515136, row615515136⟩,
    ⟨615514112, row615514112⟩,
    ⟨615515264, row615515264⟩,
@@ -6462,11 +7421,18 @@ def block9 : List (Σ w, Certified w) :=
    ⟨620761088, row620761088⟩,
    ⟨620762240, row620762240⟩,
    ⟨620761216, row620761216⟩,
+   ⟨620766208, row620766208⟩,
+   ⟨620765184, row620765184⟩,
+   ⟨620766336, row620766336⟩,
+   ⟨620765312, row620765312⟩,
    ⟨620770304, row620770304⟩,
    ⟨620769280, row620769280⟩,
    ⟨620770432, row620770432⟩,
-   ⟨620769408, row620769408⟩,
-   ⟨621806592, row621806592⟩,
+   ⟨620769408, row620769408⟩]
+
+/-- Block 11 of the enumeration. -/
+def block11 : List (Σ w, Certified w) :=
+  [⟨621806592, row621806592⟩,
    ⟨621805568, row621805568⟩,
    ⟨621806720, row621806720⟩,
    ⟨621805696, row621805696⟩,
@@ -6478,13 +7444,16 @@ def block9 : List (Σ w, Certified w) :=
    ⟨621809792, row621809792⟩,
    ⟨621810880, row621810880⟩,
    ⟨621809856, row621809856⟩,
+   ⟨621814784, row621814784⟩,
+   ⟨621813760, row621813760⟩,
+   ⟨621814912, row621814912⟩,
+   ⟨621813888, row621813888⟩,
+   ⟨621814976, row621814976⟩,
+   ⟨621813952, row621813952⟩,
    ⟨621818880, row621818880⟩,
    ⟨621817856, row621817856⟩,
-   ⟨621819008, row621819008⟩]
-
-/-- Block 10 of the enumeration. -/
-def block10 : List (Σ w, Certified w) :=
-  [⟨621817984, row621817984⟩,
+   ⟨621819008, row621819008⟩,
+   ⟨621817984, row621817984⟩,
    ⟨621819072, row621819072⟩,
    ⟨621818048, row621818048⟩,
    ⟨622339072, row622339072⟩,
@@ -6502,8 +7471,11 @@ def block10 : List (Σ w, Certified w) :=
    ⟨622859392, row622859392⟩,
    ⟨622858368, row622858368⟩,
    ⟨623903744, row623903744⟩,
-   ⟨623902720, row623902720⟩,
-   ⟨623903872, row623903872⟩,
+   ⟨623902720, row623902720⟩]
+
+/-- Block 12 of the enumeration. -/
+def block12 : List (Σ w, Certified w) :=
+  [⟨623903872, row623903872⟩,
    ⟨623902848, row623902848⟩,
    ⟨623903936, row623903936⟩,
    ⟨623902912, row623902912⟩,
@@ -6523,11 +7495,8 @@ def block10 : List (Σ w, Certified w) :=
    ⟨629149824, row629149824⟩,
    ⟨630195200, row630195200⟩,
    ⟨630194176, row630194176⟩,
-   ⟨630195328, row630195328⟩]
-
-/-- Block 11 of the enumeration. -/
-def block11 : List (Σ w, Certified w) :=
-  [⟨630194304, row630194304⟩,
+   ⟨630195328, row630195328⟩,
+   ⟨630194304, row630194304⟩,
    ⟨630195392, row630195392⟩,
    ⟨630194368, row630194368⟩,
    ⟨630199296, row630199296⟩,
@@ -6545,8 +7514,11 @@ def block11 : List (Σ w, Certified w) :=
    ⟨631248000, row631248000⟩,
    ⟨631246976, row631246976⟩,
    ⟨632292352, row632292352⟩,
-   ⟨632291328, row632291328⟩,
-   ⟨632292480, row632292480⟩,
+   ⟨632291328, row632291328⟩]
+
+/-- Block 13 of the enumeration. -/
+def block13 : List (Σ w, Certified w) :=
+  [⟨632292480, row632292480⟩,
    ⟨632291456, row632291456⟩,
    ⟨632292544, row632292544⟩,
    ⟨632291520, row632291520⟩,
@@ -6566,11 +7538,12 @@ def block11 : List (Σ w, Certified w) :=
    ⟨1107296256, row1107296256⟩,
    ⟨1107297408, row1107297408⟩,
    ⟨1107296384, row1107296384⟩,
-   ⟨1108345856, row1108345856⟩]
-
-/-- Block 12 of the enumeration. -/
-def block12 : List (Σ w, Certified w) :=
-  [⟨1108344832, row1108344832⟩,
+   ⟨1107305472, row1107305472⟩,
+   ⟨1107304448, row1107304448⟩,
+   ⟨1107305600, row1107305600⟩,
+   ⟨1107304576, row1107304576⟩,
+   ⟨1108345856, row1108345856⟩,
+   ⟨1108344832, row1108344832⟩,
    ⟨1108345984, row1108345984⟩,
    ⟨1108344960, row1108344960⟩,
    ⟨1108346048, row1108346048⟩,
@@ -6584,8 +7557,11 @@ def block12 : List (Σ w, Certified w) :=
    ⟨1110443136, row1110443136⟩,
    ⟨1110442112, row1110442112⟩,
    ⟨1110443200, row1110443200⟩,
-   ⟨1110442176, row1110442176⟩,
-   ⟨1141900288, row1141900288⟩,
+   ⟨1110442176, row1110442176⟩]
+
+/-- Block 14 of the enumeration. -/
+def block14 : List (Σ w, Certified w) :=
+  [⟨1141900288, row1141900288⟩,
    ⟨1141899264, row1141899264⟩,
    ⟨1141900416, row1141900416⟩,
    ⟨1141899392, row1141899392⟩,
@@ -6609,11 +7585,8 @@ def block12 : List (Σ w, Certified w) :=
    ⟨1192235008, row1192235008⟩,
    ⟨1192236160, row1192236160⟩,
    ⟨1192235136, row1192235136⟩,
-   ⟨1192236224, row1192236224⟩]
-
-/-- Block 13 of the enumeration. -/
-def block13 : List (Σ w, Certified w) :=
-  [⟨1192235200, row1192235200⟩,
+   ⟨1192236224, row1192236224⟩,
+   ⟨1192235200, row1192235200⟩,
    ⟨1193280512, row1193280512⟩,
    ⟨1193279488, row1193279488⟩,
    ⟨1193280640, row1193280640⟩,
@@ -6627,17 +7600,30 @@ def block13 : List (Σ w, Certified w) :=
    ⟨1194329216, row1194329216⟩,
    ⟨1194328192, row1194328192⟩,
    ⟨1194329280, row1194329280⟩,
-   ⟨1194328256, row1194328256⟩,
-   ⟨1194333184, row1194333184⟩,
+   ⟨1194328256, row1194328256⟩]
+
+/-- Block 15 of the enumeration. -/
+def block15 : List (Σ w, Certified w) :=
+  [⟨1194333184, row1194333184⟩,
    ⟨1194332160, row1194332160⟩,
    ⟨1194333312, row1194333312⟩,
    ⟨1194332288, row1194332288⟩,
    ⟨1194333376, row1194333376⟩,
    ⟨1194332352, row1194332352⟩,
+   ⟨1195385856, row1195385856⟩,
+   ⟨1195384832, row1195384832⟩,
+   ⟨1195385984, row1195385984⟩,
+   ⟨1195384960, row1195384960⟩,
    ⟨1195389952, row1195389952⟩,
    ⟨1195388928, row1195388928⟩,
    ⟨1195390080, row1195390080⟩,
    ⟨1195389056, row1195389056⟩,
+   ⟨1196434432, row1196434432⟩,
+   ⟨1196433408, row1196433408⟩,
+   ⟨1196434560, row1196434560⟩,
+   ⟨1196433536, row1196433536⟩,
+   ⟨1196434624, row1196434624⟩,
+   ⟨1196433600, row1196433600⟩,
    ⟨1196438528, row1196438528⟩,
    ⟨1196437504, row1196437504⟩,
    ⟨1196438656, row1196438656⟩,
@@ -6652,16 +7638,16 @@ def block13 : List (Σ w, Certified w) :=
    ⟨1196957888, row1196957888⟩,
    ⟨1196962816, row1196962816⟩,
    ⟨1196961792, row1196961792⟩,
-   ⟨1196962944, row1196962944⟩]
-
-/-- Block 14 of the enumeration. -/
-def block14 : List (Σ w, Certified w) :=
-  [⟨1196961920, row1196961920⟩,
+   ⟨1196962944, row1196962944⟩,
+   ⟨1196961920, row1196961920⟩,
    ⟨1196963008, row1196963008⟩,
    ⟨1196961984, row1196961984⟩,
    ⟨1377313792, row1377313792⟩,
-   ⟨1377312768, row1377312768⟩,
-   ⟨1377313920, row1377313920⟩,
+   ⟨1377312768, row1377312768⟩]
+
+/-- Block 16 of the enumeration. -/
+def block16 : List (Σ w, Certified w) :=
+  [⟨1377313920, row1377313920⟩,
    ⟨1377312896, row1377312896⟩,
    ⟨1377313984, row1377313984⟩,
    ⟨1377312960, row1377312960⟩,
@@ -6695,12 +7681,16 @@ def block14 : List (Σ w, Certified w) :=
    ⟨1613758656, row1613758656⟩,
    ⟨1644168192, row1644168192⟩,
    ⟨1644167168, row1644167168⟩,
-   ⟨1644168320, row1644168320⟩]
+   ⟨1644168320, row1644168320⟩,
+   ⟨1644167296, row1644167296⟩,
+   ⟨1644176384, row1644176384⟩,
+   ⟨1644175360, row1644175360⟩,
+   ⟨1644176512, row1644176512⟩,
+   ⟨1644175488, row1644175488⟩]
 
-/-- Block 15 of the enumeration. -/
-def block15 : List (Σ w, Certified w) :=
-  [⟨1644167296, row1644167296⟩,
-   ⟨1645216768, row1645216768⟩,
+/-- Block 17 of the enumeration. -/
+def block17 : List (Σ w, Certified w) :=
+  [⟨1645216768, row1645216768⟩,
    ⟨1645215744, row1645215744⟩,
    ⟨1645216896, row1645216896⟩,
    ⟨1645215872, row1645215872⟩,
@@ -6738,12 +7728,12 @@ def block15 : List (Σ w, Certified w) :=
    ⟨1687158784, row1687158784⟩,
    ⟨1687159936, row1687159936⟩,
    ⟨1687158912, row1687158912⟩,
-   ⟨1687160000, row1687160000⟩]
+   ⟨1687160000, row1687160000⟩,
+   ⟨1687158976, row1687158976⟩]
 
-/-- Block 16 of the enumeration. -/
-def block16 : List (Σ w, Certified w) :=
-  [⟨1687158976, row1687158976⟩,
-   ⟨1688208384, row1688208384⟩,
+/-- Block 18 of the enumeration. -/
+def block18 : List (Σ w, Certified w) :=
+  [⟨1688208384, row1688208384⟩,
    ⟨1688207360, row1688207360⟩,
    ⟨1688208512, row1688208512⟩,
    ⟨1688207488, row1688207488⟩,
@@ -6781,12 +7771,12 @@ def block16 : List (Σ w, Certified w) :=
    ⟨1730154496, row1730154496⟩,
    ⟨1730155648, row1730155648⟩,
    ⟨1730154624, row1730154624⟩,
-   ⟨1731200000, row1731200000⟩]
+   ⟨1731200000, row1731200000⟩,
+   ⟨1731198976, row1731198976⟩]
 
-/-- Block 17 of the enumeration. -/
-def block17 : List (Σ w, Certified w) :=
-  [⟨1731198976, row1731198976⟩,
-   ⟨1731200128, row1731200128⟩,
+/-- Block 19 of the enumeration. -/
+def block19 : List (Σ w, Certified w) :=
+  [⟨1731200128, row1731200128⟩,
    ⟨1731199104, row1731199104⟩,
    ⟨1731200192, row1731200192⟩,
    ⟨1731199168, row1731199168⟩,
@@ -6796,10 +7786,20 @@ def block17 : List (Σ w, Certified w) :=
    ⟨1731203200, row1731203200⟩,
    ⟨1731204288, row1731204288⟩,
    ⟨1731203264, row1731203264⟩,
+   ⟨1732256768, row1732256768⟩,
+   ⟨1732255744, row1732255744⟩,
+   ⟨1732256896, row1732256896⟩,
+   ⟨1732255872, row1732255872⟩,
    ⟨1732260864, row1732260864⟩,
    ⟨1732259840, row1732259840⟩,
    ⟨1732260992, row1732260992⟩,
    ⟨1732259968, row1732259968⟩,
+   ⟨1733305344, row1733305344⟩,
+   ⟨1733304320, row1733304320⟩,
+   ⟨1733305472, row1733305472⟩,
+   ⟨1733304448, row1733304448⟩,
+   ⟨1733305536, row1733305536⟩,
+   ⟨1733304512, row1733304512⟩,
    ⟨1733309440, row1733309440⟩,
    ⟨1733308416, row1733308416⟩,
    ⟨1733309568, row1733309568⟩,
@@ -6815,8 +7815,11 @@ def block17 : List (Σ w, Certified w) :=
    ⟨1733833728, row1733833728⟩,
    ⟨1733832704, row1733832704⟩,
    ⟨1733833856, row1733833856⟩,
-   ⟨1733832832, row1733832832⟩,
-   ⟨1733833920, row1733833920⟩,
+   ⟨1733832832, row1733832832⟩]
+
+/-- Block 20 of the enumeration. -/
+def block20 : List (Σ w, Certified w) :=
+  [⟨1733833920, row1733833920⟩,
    ⟨1733832896, row1733832896⟩,
    ⟨1736442880, row1736442880⟩,
    ⟨1736441856, row1736441856⟩,
@@ -6824,11 +7827,8 @@ def block17 : List (Σ w, Certified w) :=
    ⟨1736441984, row1736441984⟩,
    ⟨1736446976, row1736446976⟩,
    ⟨1736445952, row1736445952⟩,
-   ⟨1736447104, row1736447104⟩]
-
-/-- Block 18 of the enumeration. -/
-def block18 : List (Σ w, Certified w) :=
-  [⟨1736446080, row1736446080⟩,
+   ⟨1736447104, row1736447104⟩,
+   ⟨1736446080, row1736446080⟩,
    ⟨1737491456, row1737491456⟩,
    ⟨1737490432, row1737490432⟩,
    ⟨1737491584, row1737491584⟩,
@@ -6858,8 +7858,11 @@ def block18 : List (Σ w, Certified w) :=
    ⟨1738544896, row1738544896⟩,
    ⟨1738543872, row1738543872⟩,
    ⟨1738544000, row1738544000⟩,
-   ⟨1738545152, row1738545152⟩,
-   ⟨1738545280, row1738545280⟩,
+   ⟨1738545152, row1738545152⟩]
+
+/-- Block 21 of the enumeration. -/
+def block21 : List (Σ w, Certified w) :=
+  [⟨1738545280, row1738545280⟩,
    ⟨1738545408, row1738545408⟩,
    ⟨1738545536, row1738545536⟩,
    ⟨1738545920, row1738545920⟩,
@@ -6867,11 +7870,8 @@ def block18 : List (Σ w, Certified w) :=
    ⟨1738546048, row1738546048⟩,
    ⟨1738547105, row1738547105⟩,
    ⟨1739588608, row1739588608⟩,
-   ⟨1739587584, row1739587584⟩]
-
-/-- Block 19 of the enumeration. -/
-def block19 : List (Σ w, Certified w) :=
-  [⟨1739588736, row1739588736⟩,
+   ⟨1739587584, row1739587584⟩,
+   ⟨1739588736, row1739588736⟩,
    ⟨1739587712, row1739587712⟩,
    ⟨1739588800, row1739588800⟩,
    ⟨1739587776, row1739587776⟩,
@@ -6901,8 +7901,11 @@ def block19 : List (Σ w, Certified w) :=
    ⟨1739593856, row1739593856⟩,
    ⟨1739593920, row1739593920⟩,
    ⟨1739593984, row1739593984⟩,
-   ⟨1739594112, row1739594112⟩,
-   ⟨1739594176, row1739594176⟩,
+   ⟨1739594112, row1739594112⟩]
+
+/-- Block 22 of the enumeration. -/
+def block22 : List (Σ w, Certified w) :=
+  [⟨1739594176, row1739594176⟩,
    ⟨1739594496, row1739594496⟩,
    ⟨1739594512, row1739594512⟩,
    ⟨1739594624, row1739594624⟩,
@@ -6910,11 +7913,8 @@ def block19 : List (Σ w, Certified w) :=
    ⟨1739594688, row1739594688⟩,
    ⟨1739594704, row1739594704⟩,
    ⟨2048402432, row2048402432⟩,
-   ⟨2048401408, row2048401408⟩]
-
-/-- Block 20 of the enumeration. -/
-def block20 : List (Σ w, Certified w) :=
-  [⟨2048402560, row2048402560⟩,
+   ⟨2048401408, row2048401408⟩,
+   ⟨2048402560, row2048402560⟩,
    ⟨2048401536, row2048401536⟩,
    ⟨2048402624, row2048402624⟩,
    ⟨2048401600, row2048401600⟩,
@@ -6944,8 +7944,11 @@ def block20 : List (Σ w, Certified w) :=
    ⟨2146967744, row2146967744⟩,
    ⟨2146972672, row2146972672⟩,
    ⟨2146971648, row2146971648⟩,
-   ⟨2146972800, row2146972800⟩,
-   ⟨2146971776, row2146971776⟩,
+   ⟨2146972800, row2146972800⟩]
+
+/-- Block 23 of the enumeration. -/
+def block23 : List (Σ w, Certified w) :=
+  [⟨2146971776, row2146971776⟩,
    ⟨2146972864, row2146972864⟩,
    ⟨2146971840, row2146971840⟩,
    ⟨2147002368, row2147002368⟩,
@@ -6953,11 +7956,8 @@ def block20 : List (Σ w, Certified w) :=
    ⟨2147002560, row2147002560⟩,
    ⟨2147006464, row2147006464⟩,
    ⟨2147006592, row2147006592⟩,
-   ⟨2147006656, row2147006656⟩]
-
-/-- Block 21 of the enumeration. -/
-def block21 : List (Σ w, Certified w) :=
-  [⟨2147038464, row2147038464⟩,
+   ⟨2147006656, row2147006656⟩,
+   ⟨2147038464, row2147038464⟩,
    ⟨2147037440, row2147037440⟩,
    ⟨2147038592, row2147038592⟩,
    ⟨2147037568, row2147037568⟩,
@@ -6983,8 +7983,15 @@ def block21 : List (Σ w, Certified w) :=
    ⟨2147483648, row2147483648⟩,
    ⟨2147484800, row2147484800⟩,
    ⟨2147483776, row2147483776⟩,
-   ⟨2148533248, row2148533248⟩,
-   ⟨2148532224, row2148532224⟩,
+   ⟨2147492864, row2147492864⟩,
+   ⟨2147491840, row2147491840⟩,
+   ⟨2147492992, row2147492992⟩,
+   ⟨2147491968, row2147491968⟩,
+   ⟨2148533248, row2148533248⟩]
+
+/-- Block 24 of the enumeration. -/
+def block24 : List (Σ w, Certified w) :=
+  [⟨2148532224, row2148532224⟩,
    ⟨2148533376, row2148533376⟩,
    ⟨2148532352, row2148532352⟩,
    ⟨2148533440, row2148533440⟩,
@@ -6996,12 +8003,11 @@ def block21 : List (Σ w, Certified w) :=
    ⟨2148541632, row2148541632⟩,
    ⟨2148540608, row2148540608⟩,
    ⟨2149065728, row2149065728⟩,
-   ⟨2149064704, row2149064704⟩]
-
-/-- Block 22 of the enumeration. -/
-def block22 : List (Σ w, Certified w) :=
-  [⟨2149065856, row2149065856⟩,
+   ⟨2149064704, row2149064704⟩,
+   ⟨2149065856, row2149065856⟩,
    ⟨2149064832, row2149064832⟩,
+   ⟨2149065920, row2149065920⟩,
+   ⟨2149064896, row2149064896⟩,
    ⟨2149581824, row2149581824⟩,
    ⟨2149580800, row2149580800⟩,
    ⟨2149581952, row2149581952⟩,
@@ -7012,12 +8018,25 @@ def block22 : List (Σ w, Certified w) :=
    ⟨2150629504, row2150629504⟩,
    ⟨2150630592, row2150630592⟩,
    ⟨2150629568, row2150629568⟩,
+   ⟨2164270080, row2164270080⟩,
+   ⟨2164269056, row2164269056⟩,
+   ⟨2164270208, row2164270208⟩,
+   ⟨2164269184, row2164269184⟩,
    ⟨2165310464, row2165310464⟩,
    ⟨2165309440, row2165309440⟩,
    ⟨2165310592, row2165310592⟩,
    ⟨2165309568, row2165309568⟩,
    ⟨2165310656, row2165310656⟩,
    ⟨2165309632, row2165309632⟩,
+   ⟨2165318656, row2165318656⟩,
+   ⟨2165317632, row2165317632⟩,
+   ⟨2165318784, row2165318784⟩]
+
+/-- Block 25 of the enumeration. -/
+def block25 : List (Σ w, Certified w) :=
+  [⟨2165317760, row2165317760⟩,
+   ⟨2165318848, row2165318848⟩,
+   ⟨2165317824, row2165317824⟩,
    ⟨2166359040, row2166359040⟩,
    ⟨2166358016, row2166358016⟩,
    ⟨2166359168, row2166359168⟩,
@@ -7030,20 +8049,50 @@ def block22 : List (Σ w, Certified w) :=
    ⟨2167406784, row2167406784⟩,
    ⟨2181039104, row2181039104⟩,
    ⟨2181038080, row2181038080⟩,
+   ⟨2181039232, row2181039232⟩,
+   ⟨2181038208, row2181038208⟩,
+   ⟨2181047296, row2181047296⟩,
+   ⟨2181046272, row2181046272⟩,
+   ⟨2181047424, row2181047424⟩,
+   ⟨2181046400, row2181046400⟩,
+   ⟨2182095872, row2182095872⟩,
+   ⟨2182094848, row2182094848⟩,
+   ⟨2182096000, row2182096000⟩,
+   ⟨2182094976, row2182094976⟩,
+   ⟨2182096064, row2182096064⟩,
+   ⟨2182095040, row2182095040⟩,
    ⟨2182620160, row2182620160⟩,
    ⟨2182619136, row2182619136⟩,
+   ⟨2182620288, row2182620288⟩,
+   ⟨2182619264, row2182619264⟩,
+   ⟨2182620352, row2182620352⟩,
+   ⟨2182619328, row2182619328⟩,
+   ⟨2183136256, row2183136256⟩,
+   ⟨2183135232, row2183135232⟩,
+   ⟨2183136384, row2183136384⟩,
+   ⟨2183135360, row2183135360⟩,
+   ⟨2184184832, row2184184832⟩,
+   ⟨2184183808, row2184183808⟩,
+   ⟨2184184960, row2184184960⟩]
+
+/-- Block 26 of the enumeration. -/
+def block26 : List (Σ w, Certified w) :=
+  [⟨2184183936, row2184183936⟩,
+   ⟨2184185024, row2184185024⟩,
+   ⟨2184184000, row2184184000⟩,
    ⟨2197816320, row2197816320⟩,
    ⟨2197815296, row2197815296⟩,
    ⟨2197816448, row2197816448⟩,
    ⟨2197815424, row2197815424⟩,
+   ⟨2197824512, row2197824512⟩,
+   ⟨2197823488, row2197823488⟩,
+   ⟨2197824640, row2197824640⟩,
+   ⟨2197823616, row2197823616⟩,
    ⟨2198864896, row2198864896⟩,
    ⟨2198863872, row2198863872⟩,
    ⟨2198865024, row2198865024⟩,
-   ⟨2198864000, row2198864000⟩]
-
-/-- Block 23 of the enumeration. -/
-def block23 : List (Σ w, Certified w) :=
-  [⟨2198865088, row2198865088⟩,
+   ⟨2198864000, row2198864000⟩,
+   ⟨2198865088, row2198865088⟩,
    ⟨2198864064, row2198864064⟩,
    ⟨2198873088, row2198873088⟩,
    ⟨2198872064, row2198872064⟩,
@@ -7067,14 +8116,21 @@ def block23 : List (Σ w, Certified w) :=
    ⟨2200961152, row2200961152⟩,
    ⟨2200962240, row2200962240⟩,
    ⟨2200961216, row2200961216⟩,
-   ⟨2214593536, row2214593536⟩,
-   ⟨2214592512, row2214592512⟩,
+   ⟨2214593536, row2214593536⟩]
+
+/-- Block 27 of the enumeration. -/
+def block27 : List (Σ w, Certified w) :=
+  [⟨2214592512, row2214592512⟩,
    ⟨2214593664, row2214593664⟩,
    ⟨2214592640, row2214592640⟩,
    ⟨2214597632, row2214597632⟩,
    ⟨2214596608, row2214596608⟩,
    ⟨2214597760, row2214597760⟩,
    ⟨2214596736, row2214596736⟩,
+   ⟨2214601728, row2214601728⟩,
+   ⟨2214600704, row2214600704⟩,
+   ⟨2214601856, row2214601856⟩,
+   ⟨2214600832, row2214600832⟩,
    ⟨2214605824, row2214605824⟩,
    ⟨2214604800, row2214604800⟩,
    ⟨2214605952, row2214605952⟩,
@@ -7082,11 +8138,8 @@ def block23 : List (Σ w, Certified w) :=
    ⟨2215642112, row2215642112⟩,
    ⟨2215641088, row2215641088⟩,
    ⟨2215642240, row2215642240⟩,
-   ⟨2215641216, row2215641216⟩]
-
-/-- Block 24 of the enumeration. -/
-def block24 : List (Σ w, Certified w) :=
-  [⟨2215642304, row2215642304⟩,
+   ⟨2215641216, row2215641216⟩,
+   ⟨2215642304, row2215642304⟩,
    ⟨2215641280, row2215641280⟩,
    ⟨2215646208, row2215646208⟩,
    ⟨2215645184, row2215645184⟩,
@@ -7106,8 +8159,11 @@ def block24 : List (Σ w, Certified w) :=
    ⟨2215653504, row2215653504⟩,
    ⟨2215654592, row2215654592⟩,
    ⟨2215653568, row2215653568⟩,
-   ⟨2216690688, row2216690688⟩,
-   ⟨2216689664, row2216689664⟩,
+   ⟨2216690688, row2216690688⟩]
+
+/-- Block 28 of the enumeration. -/
+def block28 : List (Σ w, Certified w) :=
+  [⟨2216689664, row2216689664⟩,
    ⟨2216690816, row2216690816⟩,
    ⟨2216689792, row2216689792⟩,
    ⟨2216694784, row2216694784⟩,
@@ -7125,11 +8181,8 @@ def block24 : List (Σ w, Certified w) :=
    ⟨2217743488, row2217743488⟩,
    ⟨2217742464, row2217742464⟩,
    ⟨2217743552, row2217743552⟩,
-   ⟨2217742528, row2217742528⟩]
-
-/-- Block 25 of the enumeration. -/
-def block25 : List (Σ w, Certified w) :=
-  [⟨2222982144, row2222982144⟩,
+   ⟨2217742528, row2217742528⟩,
+   ⟨2222982144, row2222982144⟩,
    ⟨2222981120, row2222981120⟩,
    ⟨2222982272, row2222982272⟩,
    ⟨2222981248, row2222981248⟩,
@@ -7149,8 +8202,11 @@ def block25 : List (Σ w, Certified w) :=
    ⟨2224038016, row2224038016⟩,
    ⟨2224039104, row2224039104⟩,
    ⟨2224038080, row2224038080⟩,
-   ⟨2225079296, row2225079296⟩,
-   ⟨2225078272, row2225078272⟩,
+   ⟨2225079296, row2225079296⟩]
+
+/-- Block 29 of the enumeration. -/
+def block29 : List (Σ w, Certified w) :=
+  [⟨2225078272, row2225078272⟩,
    ⟨2225079424, row2225079424⟩,
    ⟨2225078400, row2225078400⟩,
    ⟨2226127872, row2226127872⟩,
@@ -7167,12 +8223,13 @@ def block25 : List (Σ w, Certified w) :=
    ⟨2231373824, row2231373824⟩,
    ⟨2231374976, row2231374976⟩,
    ⟨2231373952, row2231373952⟩,
+   ⟨2231378944, row2231378944⟩,
+   ⟨2231377920, row2231377920⟩,
+   ⟨2231379072, row2231379072⟩,
+   ⟨2231378048, row2231378048⟩,
    ⟨2231383040, row2231383040⟩,
-   ⟨2231382016, row2231382016⟩]
-
-/-- Block 26 of the enumeration. -/
-def block26 : List (Σ w, Certified w) :=
-  [⟨2231383168, row2231383168⟩,
+   ⟨2231382016, row2231382016⟩,
+   ⟨2231383168, row2231383168⟩,
    ⟨2231382144, row2231382144⟩,
    ⟨2232419328, row2232419328⟩,
    ⟨2232418304, row2232418304⟩,
@@ -7186,6 +8243,15 @@ def block26 : List (Σ w, Certified w) :=
    ⟨2232422528, row2232422528⟩,
    ⟨2232423616, row2232423616⟩,
    ⟨2232422592, row2232422592⟩,
+   ⟨2232427520, row2232427520⟩,
+   ⟨2232426496, row2232426496⟩,
+   ⟨2232427648, row2232427648⟩]
+
+/-- Block 30 of the enumeration. -/
+def block30 : List (Σ w, Certified w) :=
+  [⟨2232426624, row2232426624⟩,
+   ⟨2232427712, row2232427712⟩,
+   ⟨2232426688, row2232426688⟩,
    ⟨2232431616, row2232431616⟩,
    ⟨2232430592, row2232430592⟩,
    ⟨2232431744, row2232431744⟩,
@@ -7211,18 +8277,22 @@ def block26 : List (Σ w, Certified w) :=
    ⟨2234516608, row2234516608⟩,
    ⟨2234515584, row2234515584⟩,
    ⟨2234516672, row2234516672⟩,
-   ⟨2234515648, row2234515648⟩]
-
-/-- Block 27 of the enumeration. -/
-def block27 : List (Σ w, Certified w) :=
-  [⟨2234520576, row2234520576⟩,
+   ⟨2234515648, row2234515648⟩,
+   ⟨2234520576, row2234520576⟩,
    ⟨2234519552, row2234519552⟩,
    ⟨2234520704, row2234520704⟩,
    ⟨2234519680, row2234519680⟩,
    ⟨2234520768, row2234520768⟩,
    ⟨2234519744, row2234519744⟩,
-   ⟨2685404160, row2685404160⟩,
-   ⟨2685403136, row2685403136⟩,
+   ⟨2684363776, row2684363776⟩,
+   ⟨2684362752, row2684362752⟩,
+   ⟨2684363904, row2684363904⟩,
+   ⟨2684362880, row2684362880⟩,
+   ⟨2685404160, row2685404160⟩]
+
+/-- Block 31 of the enumeration. -/
+def block31 : List (Σ w, Certified w) :=
+  [⟨2685403136, row2685403136⟩,
    ⟨2685404288, row2685404288⟩,
    ⟨2685403264, row2685403264⟩,
    ⟨2685404352, row2685404352⟩,
@@ -7235,6 +8305,10 @@ def block27 : List (Σ w, Certified w) :=
    ⟨2751467520, row2751467520⟩,
    ⟨2751468672, row2751468672⟩,
    ⟨2751467648, row2751467648⟩,
+   ⟨2751472640, row2751472640⟩,
+   ⟨2751471616, row2751471616⟩,
+   ⟨2751472768, row2751472768⟩,
+   ⟨2751471744, row2751471744⟩,
    ⟨2751476736, row2751476736⟩,
    ⟨2751475712, row2751475712⟩,
    ⟨2751476864, row2751476864⟩,
@@ -7254,14 +8328,14 @@ def block27 : List (Σ w, Certified w) :=
    ⟨2752521216, row2752521216⟩,
    ⟨2752520192, row2752520192⟩,
    ⟨2752521344, row2752521344⟩,
-   ⟨2752520320, row2752520320⟩]
-
-/-- Block 28 of the enumeration. -/
-def block28 : List (Σ w, Certified w) :=
-  [⟨2752521408, row2752521408⟩,
+   ⟨2752520320, row2752520320⟩,
+   ⟨2752521408, row2752521408⟩,
    ⟨2752520384, row2752520384⟩,
-   ⟨2752525312, row2752525312⟩,
-   ⟨2752524288, row2752524288⟩,
+   ⟨2752525312, row2752525312⟩]
+
+/-- Block 32 of the enumeration. -/
+def block32 : List (Σ w, Certified w) :=
+  [⟨2752524288, row2752524288⟩,
    ⟨2752525440, row2752525440⟩,
    ⟨2752524416, row2752524416⟩,
    ⟨2752525504, row2752525504⟩,
@@ -7270,6 +8344,7 @@ def block28 : List (Σ w, Certified w) :=
    ⟨2753044480, row2753044480⟩,
    ⟨2753045632, row2753045632⟩,
    ⟨2753044608, row2753044608⟩,
+   ⟨2753045696, row2753045696⟩,
    ⟨2753044672, row2753044672⟩,
    ⟨2753561600, row2753561600⟩,
    ⟨2753560576, row2753560576⟩,
@@ -7295,13 +8370,17 @@ def block28 : List (Σ w, Certified w) :=
    ⟨2759856128, row2759856128⟩,
    ⟨2759857280, row2759857280⟩,
    ⟨2759856256, row2759856256⟩,
-   ⟨2760901632, row2760901632⟩,
-   ⟨2760900608, row2760900608⟩,
-   ⟨2760901760, row2760901760⟩]
+   ⟨2759861248, row2759861248⟩,
+   ⟨2759860224, row2759860224⟩,
+   ⟨2759861376, row2759861376⟩,
+   ⟨2759860352, row2759860352⟩,
+   ⟨2760901632, row2760901632⟩]
 
-/-- Block 29 of the enumeration. -/
-def block29 : List (Σ w, Certified w) :=
-  [⟨2760900736, row2760900736⟩,
+/-- Block 33 of the enumeration. -/
+def block33 : List (Σ w, Certified w) :=
+  [⟨2760900608, row2760900608⟩,
+   ⟨2760901760, row2760901760⟩,
+   ⟨2760900736, row2760900736⟩,
    ⟨2760901824, row2760901824⟩,
    ⟨2760900800, row2760900800⟩,
    ⟨2760905728, row2760905728⟩,
@@ -7310,6 +8389,12 @@ def block29 : List (Σ w, Certified w) :=
    ⟨2760904832, row2760904832⟩,
    ⟨2760905920, row2760905920⟩,
    ⟨2760904896, row2760904896⟩,
+   ⟨2760909824, row2760909824⟩,
+   ⟨2760908800, row2760908800⟩,
+   ⟨2760909952, row2760909952⟩,
+   ⟨2760908928, row2760908928⟩,
+   ⟨2760910016, row2760910016⟩,
+   ⟨2760908992, row2760908992⟩,
    ⟨2761950208, row2761950208⟩,
    ⟨2761949184, row2761949184⟩,
    ⟨2761950336, row2761950336⟩,
@@ -7332,19 +8417,23 @@ def block29 : List (Σ w, Certified w) :=
    ⟨2763002048, row2763002048⟩,
    ⟨2768241664, row2768241664⟩,
    ⟨2768240640, row2768240640⟩,
-   ⟨2768241792, row2768241792⟩,
-   ⟨2768240768, row2768240768⟩,
+   ⟨2768241792, row2768241792⟩]
+
+/-- Block 34 of the enumeration. -/
+def block34 : List (Σ w, Certified w) :=
+  [⟨2768240768, row2768240768⟩,
    ⟨2768245760, row2768245760⟩,
    ⟨2768244736, row2768244736⟩,
    ⟨2768245888, row2768245888⟩,
    ⟨2768244864, row2768244864⟩,
+   ⟨2768249856, row2768249856⟩,
+   ⟨2768248832, row2768248832⟩,
+   ⟨2768249984, row2768249984⟩,
+   ⟨2768248960, row2768248960⟩,
    ⟨2768253952, row2768253952⟩,
    ⟨2768252928, row2768252928⟩,
-   ⟨2768254080, row2768254080⟩]
-
-/-- Block 30 of the enumeration. -/
-def block30 : List (Σ w, Certified w) :=
-  [⟨2768253056, row2768253056⟩,
+   ⟨2768254080, row2768254080⟩,
+   ⟨2768253056, row2768253056⟩,
    ⟨2769290240, row2769290240⟩,
    ⟨2769289216, row2769289216⟩,
    ⟨2769290368, row2769290368⟩,
@@ -7357,6 +8446,12 @@ def block30 : List (Σ w, Certified w) :=
    ⟨2769293440, row2769293440⟩,
    ⟨2769294528, row2769294528⟩,
    ⟨2769293504, row2769293504⟩,
+   ⟨2769298432, row2769298432⟩,
+   ⟨2769297408, row2769297408⟩,
+   ⟨2769298560, row2769298560⟩,
+   ⟨2769297536, row2769297536⟩,
+   ⟨2769298624, row2769298624⟩,
+   ⟨2769297600, row2769297600⟩,
    ⟨2769302528, row2769302528⟩,
    ⟨2769301504, row2769301504⟩,
    ⟨2769302656, row2769302656⟩,
@@ -7365,8 +8460,11 @@ def block30 : List (Σ w, Certified w) :=
    ⟨2769301696, row2769301696⟩,
    ⟨2769822720, row2769822720⟩,
    ⟨2769821696, row2769821696⟩,
-   ⟨2769822848, row2769822848⟩,
-   ⟨2769821824, row2769821824⟩,
+   ⟨2769822848, row2769822848⟩]
+
+/-- Block 35 of the enumeration. -/
+def block35 : List (Σ w, Certified w) :=
+  [⟨2769821824, row2769821824⟩,
    ⟨2769822912, row2769822912⟩,
    ⟨2769821888, row2769821888⟩,
    ⟨2770338816, row2770338816⟩,
@@ -7383,11 +8481,8 @@ def block30 : List (Σ w, Certified w) :=
    ⟨2771386496, row2771386496⟩,
    ⟨2771387584, row2771387584⟩,
    ⟨2771386560, row2771386560⟩,
-   ⟨2771391488, row2771391488⟩]
-
-/-- Block 31 of the enumeration. -/
-def block31 : List (Σ w, Certified w) :=
-  [⟨2771390464, row2771390464⟩,
+   ⟨2771391488, row2771391488⟩,
+   ⟨2771390464, row2771390464⟩,
    ⟨2771391616, row2771391616⟩,
    ⟨2771390592, row2771390592⟩,
    ⟨2771391680, row2771391680⟩,
@@ -7396,6 +8491,10 @@ def block31 : List (Σ w, Certified w) :=
    ⟨2776633344, row2776633344⟩,
    ⟨2776634496, row2776634496⟩,
    ⟨2776633472, row2776633472⟩,
+   ⟨2776638464, row2776638464⟩,
+   ⟨2776637440, row2776637440⟩,
+   ⟨2776638592, row2776638592⟩,
+   ⟨2776637568, row2776637568⟩,
    ⟨2776642560, row2776642560⟩,
    ⟨2776641536, row2776641536⟩,
    ⟨2776642688, row2776642688⟩,
@@ -7404,8 +8503,17 @@ def block31 : List (Σ w, Certified w) :=
    ⟨2777681920, row2777681920⟩,
    ⟨2777683072, row2777683072⟩,
    ⟨2777682048, row2777682048⟩,
-   ⟨2777683136, row2777683136⟩,
-   ⟨2777682112, row2777682112⟩,
+   ⟨2777683136, row2777683136⟩]
+
+/-- Block 36 of the enumeration. -/
+def block36 : List (Σ w, Certified w) :=
+  [⟨2777682112, row2777682112⟩,
+   ⟨2777687040, row2777687040⟩,
+   ⟨2777686016, row2777686016⟩,
+   ⟨2777687168, row2777687168⟩,
+   ⟨2777686144, row2777686144⟩,
+   ⟨2777687232, row2777687232⟩,
+   ⟨2777686208, row2777686208⟩,
    ⟨2777691136, row2777691136⟩,
    ⟨2777690112, row2777690112⟩,
    ⟨2777691264, row2777691264⟩,
@@ -7414,6 +8522,10 @@ def block31 : List (Σ w, Certified w) :=
    ⟨2777690304, row2777690304⟩,
    ⟨3221226496, row3221226496⟩,
    ⟨3221225472, row3221225472⟩,
+   ⟨3221234688, row3221234688⟩,
+   ⟨3221233664, row3221233664⟩,
+   ⟨3221234816, row3221234816⟩,
+   ⟨3221233792, row3221233792⟩,
    ⟨3222275072, row3222275072⟩,
    ⟨3222274048, row3222274048⟩,
    ⟨3222275200, row3222275200⟩,
@@ -7422,15 +8534,25 @@ def block31 : List (Σ w, Certified w) :=
    ⟨3222274240, row3222274240⟩,
    ⟨3222283264, row3222283264⟩,
    ⟨3222282240, row3222282240⟩,
+   ⟨3222283392, row3222283392⟩,
    ⟨3222282368, row3222282368⟩,
+   ⟨3222283456, row3222283456⟩,
+   ⟨3222282432, row3222282432⟩,
    ⟨3254780928, row3254780928⟩,
    ⟨3254779904, row3254779904⟩,
+   ⟨3254789120, row3254789120⟩,
+   ⟨3254788096, row3254788096⟩,
+   ⟨3254789248, row3254789248⟩,
+   ⟨3254788224, row3254788224⟩,
    ⟨3255837696, row3255837696⟩,
-   ⟨3255836672, row3255836672⟩]
+   ⟨3255836672, row3255836672⟩,
+   ⟨3255837824, row3255837824⟩]
 
-/-- Block 32 of the enumeration. -/
-def block32 : List (Σ w, Certified w) :=
+/-- Block 37 of the enumeration. -/
+def block37 : List (Σ w, Certified w) :=
   [⟨3255836800, row3255836800⟩,
+   ⟨3255837888, row3255837888⟩,
+   ⟨3255836864, row3255836864⟩,
    ⟨3338667008, row3338667008⟩,
    ⟨3338665984, row3338665984⟩,
    ⟨3338667136, row3338667136⟩,
@@ -7467,13 +8589,17 @@ def block32 : List (Σ w, Certified w) :=
    ⟨3341811904, row3341811904⟩,
    ⟨3341816832, row3341816832⟩,
    ⟨3341815808, row3341815808⟩,
-   ⟨3341816960, row3341816960⟩,
-   ⟨3341815936, row3341815936⟩,
-   ⟨3341817024, row3341817024⟩]
+   ⟨3341816960, row3341816960⟩]
 
-/-- Block 33 of the enumeration. -/
-def block33 : List (Σ w, Certified w) :=
-  [⟨3341816000, row3341816000⟩,
+/-- Block 38 of the enumeration. -/
+def block38 : List (Σ w, Certified w) :=
+  [⟨3341815936, row3341815936⟩,
+   ⟨3341817024, row3341817024⟩,
+   ⟨3341816000, row3341816000⟩,
+   ⟨3342869504, row3342869504⟩,
+   ⟨3342868480, row3342868480⟩,
+   ⟨3342869632, row3342869632⟩,
+   ⟨3342868608, row3342868608⟩,
    ⟨3342873600, row3342873600⟩,
    ⟨3342872576, row3342872576⟩,
    ⟨3342873728, row3342873728⟩,
@@ -7494,6 +8620,7 @@ def block33 : List (Σ w, Certified w) :=
    ⟨3344441344, row3344441344⟩,
    ⟨3344442496, row3344442496⟩,
    ⟨3344441472, row3344441472⟩,
+   ⟨3344442560, row3344442560⟩,
    ⟨3344441536, row3344441536⟩,
    ⟨3344446464, row3344446464⟩,
    ⟨3344445440, row3344445440⟩,
@@ -7505,6 +8632,13 @@ def block33 : List (Σ w, Certified w) :=
    ⟨3758096384, row3758096384⟩,
    ⟨3758097536, row3758097536⟩,
    ⟨3758096512, row3758096512⟩,
+   ⟨3758105600, row3758105600⟩]
+
+/-- Block 39 of the enumeration. -/
+def block39 : List (Σ w, Certified w) :=
+  [⟨3758104576, row3758104576⟩,
+   ⟨3758105728, row3758105728⟩,
+   ⟨3758104704, row3758104704⟩,
    ⟨3759145984, row3759145984⟩,
    ⟨3759144960, row3759144960⟩,
    ⟨3759146112, row3759146112⟩,
@@ -7512,11 +8646,8 @@ def block33 : List (Σ w, Certified w) :=
    ⟨3759146176, row3759146176⟩,
    ⟨3759145152, row3759145152⟩,
    ⟨3759154176, row3759154176⟩,
-   ⟨3759153152, row3759153152⟩]
-
-/-- Block 34 of the enumeration. -/
-def block34 : List (Σ w, Certified w) :=
-  [⟨3759154304, row3759154304⟩,
+   ⟨3759153152, row3759153152⟩,
+   ⟨3759154304, row3759154304⟩,
    ⟨3759153280, row3759153280⟩,
    ⟨3759154368, row3759154368⟩,
    ⟨3759153344, row3759153344⟩,
@@ -7544,36 +8675,54 @@ def block34 : List (Σ w, Certified w) :=
    ⟨3876585600, row3876585600⟩,
    ⟨3876586688, row3876586688⟩,
    ⟨3876585664, row3876585664⟩,
-   ⟨3876590592, row3876590592⟩,
-   ⟨3876589568, row3876589568⟩,
+   ⟨3876590592, row3876590592⟩]
+
+/-- Block 40 of the enumeration. -/
+def block40 : List (Σ w, Certified w) :=
+  [⟨3876589568, row3876589568⟩,
    ⟨3876590720, row3876590720⟩,
    ⟨3876589696, row3876589696⟩,
    ⟨3876590784, row3876590784⟩,
    ⟨3876589760, row3876589760⟩,
    ⟨3877635072, row3877635072⟩,
    ⟨3877634048, row3877634048⟩,
+   ⟨3877635200, row3877635200⟩,
+   ⟨3877634176, row3877634176⟩,
    ⟨3877639168, row3877639168⟩,
    ⟨3877638144, row3877638144⟩,
    ⟨3877639296, row3877639296⟩,
-   ⟨3877638272, row3877638272⟩]
-
-/-- Block 35 of the enumeration. -/
-def block35 : List (Σ w, Certified w) :=
-  [⟨3878683648, row3878683648⟩,
+   ⟨3877638272, row3877638272⟩,
+   ⟨3878683648, row3878683648⟩,
    ⟨3878682624, row3878682624⟩,
+   ⟨3878683776, row3878683776⟩,
    ⟨3878682752, row3878682752⟩,
+   ⟨3878683840, row3878683840⟩,
+   ⟨3878682816, row3878682816⟩,
    ⟨3878687744, row3878687744⟩,
    ⟨3878686720, row3878686720⟩,
    ⟨3878687872, row3878687872⟩,
    ⟨3878686848, row3878686848⟩,
    ⟨3878687936, row3878687936⟩,
    ⟨3878686912, row3878686912⟩,
+   ⟨3879740416, row3879740416⟩,
+   ⟨3879739392, row3879739392⟩,
+   ⟨3879740544, row3879740544⟩,
+   ⟨3879739520, row3879739520⟩,
    ⟨3879744512, row3879744512⟩,
    ⟨3879743488, row3879743488⟩,
    ⟨3879744640, row3879744640⟩,
    ⟨3879743616, row3879743616⟩,
-   ⟨3880793088, row3880793088⟩,
-   ⟨3880792064, row3880792064⟩,
+   ⟨3880788992, row3880788992⟩,
+   ⟨3880787968, row3880787968⟩,
+   ⟨3880789120, row3880789120⟩,
+   ⟨3880788096, row3880788096⟩,
+   ⟨3880789184, row3880789184⟩,
+   ⟨3880788160, row3880788160⟩,
+   ⟨3880793088, row3880793088⟩]
+
+/-- Block 41 of the enumeration. -/
+def block41 : List (Σ w, Certified w) :=
+  [⟨3880792064, row3880792064⟩,
    ⟨3880793216, row3880793216⟩,
    ⟨3880792192, row3880792192⟩,
    ⟨3880793280, row3880793280⟩,
@@ -7629,9 +8778,15 @@ def models : List (Σ w, Certified w) :=
     block32 ++
     block33 ++
     block34 ++
-    block35
+    block35 ++
+    block36 ++
+    block37 ++
+    block38 ++
+    block39 ++
+    block40 ++
+    block41
 
-theorem count : models.length = 1432 := by decide +kernel
+theorem count : models.length = 1658 := by decide +kernel
 
 theorem distinct : (models.map Sigma.fst).Nodup :=
   (Compact.orderedFrom_sound (lo := 0) (by decide +kernel)).1
