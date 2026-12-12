@@ -59,11 +59,11 @@ private theorem lift_finset (step : LiftStep Z)
       fun a ha ↦ (Finset.notMem_empty a ha).elim, fun _ h ↦ h, fun _ ↦ id⟩
   | @insert a s _ ih =>
     obtain ⟨Y, _, _, p, hp, hr, hcuts, hdim, hcode⟩ := ih
-    obtain ⟨Z, _, _, q, hq, hs, hnew, hdim', hcode'⟩ := step Y (fun n ↦ p ⁻¹' U a n)
+    obtain ⟨Y', _, _, q, hq, hs, hnew, hdim', hcode'⟩ := step Y (fun n ↦ p ⁻¹' U a n)
       (fun n ↦ (ho a n).preimage hp) (fun i j hij ↦
         ((hd a i j hij).preimage p).mono (hp.frontier_preimage_subset _)
           (hp.closure_preimage_subset _))
-    refine ⟨Z, inferInstance, inferInstance, p ∘ q, hp.comp hq, hr.comp hs hq, ?_,
+    refine ⟨Y', inferInstance, inferInstance, p ∘ q, hp.comp hq, hr.comp hs hq, ?_,
       fun d h ↦ hdim d (hdim' d h), fun m ↦ hcode' m ∘ hcode m⟩
     intro b hb n V W hv hw hvw he z hz
     rcases Finset.mem_insert.mp hb with rfl | hb
