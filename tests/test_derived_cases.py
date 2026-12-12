@@ -303,3 +303,8 @@ def test_conditional_rules_bind_axioms_without_capturing_branch_names(conditiona
     assert 'private abbrev «conditional_rule.sum-beta» :=' in rules
     assert 'fun (a1 :' in rules
     assert '(X : Type _) (Y : Type _)' in rules
+    c.theorems['sum-beta'] = dataclasses.replace(rule, shared_universe=True)
+    for private in (False, True):
+        shared = '\n'.join(render_rules(c, {'sum-beta'}, private=private))
+        assert '«conditional_rule.sum-beta».{uCarrier}' in shared
+        assert '(X Y : Type uCarrier)' in shared

@@ -673,10 +673,10 @@ private theorem fact205 : ∀ S : Set (Set Bool), (∀ s ∈ S, IsOpen s ∧ s.N
   propLogic6 _ _ Shared02.fact91 (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (Bool)))
 private theorem fact206 : FrechetUrysohnSpace Bool :=
   propLogic5 _ _ Shared03.fact225 (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (Bool)))
-private theorem fact207 : TopologyByExample.ScottTopologySpace Bool :=
-  propLogic5 _ _ Shared03.fact210 (fun _ ↦ «conditional_rule.finite-implies-scott» (X := (Bool)))
+private theorem fact207 : TopologyByExample.CWComplexSpace Bool :=
+  propLogic6 _ _ Shared03.fact218 (fun _ ↦ «conditional_rule.discrete-implies-cw-complex» (X := (Bool)))
 private theorem fact208 : SequentialSpace Bool :=
-  propLogic15 _ _ _ fact202 fact207 (fun _ _ ↦ «conditional_rule.countable-scott-implies-sequential» (X := (Bool)))
+  propLogic5 _ _ fact207 (fun _ ↦ «conditional_rule.cw-complex-implies-sequential» (X := (Bool)))
 private theorem fact209 : TopologyByExample.HereditarilySeparableSpace Bool :=
   propLogic6 _ _ Shared03.fact224 (fun _ ↦ «conditional_rule.second-countable-implies-hereditarily-separable» (X := (Bool)))
 private theorem fact210 : TopologyByExample.CountablyTightSpace Bool :=

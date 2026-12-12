@@ -767,7 +767,10 @@ public import TopologyByExample.Theorems.BiconnectedProducts
 public import TopologyByExample.Theorems.BiconnectedSmallNormal
 public import TopologyByExample.Theorems.BiconnectedStrong
 public import TopologyByExample.Theorems.BiconnectedT0
+public import TopologyByExample.Theorems.BinaryCW
 public import TopologyByExample.Theorems.BinaryClosedTree
+public import TopologyByExample.Theorems.BinaryHomology
+public import TopologyByExample.Theorems.BinaryHomotopy
 public import TopologyByExample.Theorems.BingMetrization
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BoundedMetricExamples
@@ -839,6 +842,7 @@ public import TopologyByExample.Theorems.ClosuresMeet
 public import TopologyByExample.Theorems.ClubGuessingStarLevels
 public import TopologyByExample.Theorems.CocountablePointMetacompact
 public import TopologyByExample.Theorems.CocountableTopology
+public import TopologyByExample.Theorems.CofiniteConnected
 public import TopologyByExample.Theorems.CofiniteHSpace
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentBaire
@@ -882,6 +886,7 @@ public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorem
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
+public import TopologyByExample.Theorems.CompactInterior
 public import TopologyByExample.Theorems.CompactLimits
 public import TopologyByExample.Theorems.CompactLocalInfiniteOrder
 public import TopologyByExample.Theorems.CompactMinimalTrace
@@ -1035,6 +1040,7 @@ public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.DowkerCompactProduct
 public import TopologyByExample.Theorems.DowkerInterval
 public import TopologyByExample.Theorems.DowkerProduct
+public import TopologyByExample.Theorems.DuplicateCovering
 public import TopologyByExample.Theorems.EarringArcs
 public import TopologyByExample.Theorems.EllentuckMetacompact
 public import TopologyByExample.Theorems.EllentuckVanDouwen
@@ -1379,6 +1385,7 @@ public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.RectangleChains
 public import TopologyByExample.Theorems.RectangleIVT
 public import TopologyByExample.Theorems.RefinementSequence
+public import TopologyByExample.Theorems.RefinementSequences
 public import TopologyByExample.Theorems.RegularSigmaBasis
 public import TopologyByExample.Theorems.RelativeOpenEmbedding
 public import TopologyByExample.Theorems.RemainderParovicenko
@@ -1414,6 +1421,7 @@ public import TopologyByExample.Theorems.SecondScottSobriety
 public import TopologyByExample.Theorems.SelectiveDiagonal
 public import TopologyByExample.Theorems.SelectivePoints
 public import TopologyByExample.Theorems.SelectiveUltrafilters
+public import TopologyByExample.Theorems.SeparatedActions
 public import TopologyByExample.Theorems.SeparatedFamilyLocal
 public import TopologyByExample.Theorems.SeparatedFamilyRemainder
 public import TopologyByExample.Theorems.SeparatedRealSubsets

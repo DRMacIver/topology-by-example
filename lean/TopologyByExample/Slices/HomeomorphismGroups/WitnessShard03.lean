@@ -831,13 +831,11 @@ private theorem fact161 : PreirreducibleSpace (sp0) := TopologyByExample.Spaces.
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact162 : ¬(Subsingleton (sp0)) := by
-  have h320 : (Subsingleton (sp0)) → (TopologyByExample.CompactOpenHomeoGroup (sp0)) := by
+  have h320 : ((Subsingleton (sp0)) ↔ (Subsingleton TopologyByExample.Spaces.GapGrid.X)) := by
     clear * -
-    let X : Type _ := sp0
-    intro h1
-    let : Subsingleton (sp0) := h1
-    exact («conditional_rule.subsingleton-implies-compact-open-homeo-group» (X := X) : TopologyByExample.CompactOpenHomeoGroup (sp0))
-  have h319 : ¬(Subsingleton (sp0)) := propLogic11 (TopologyByExample.CompactOpenHomeoGroup (sp0)) (Subsingleton (sp0)) fact145 h320
+    let X : Type _ := TopologyByExample.Spaces.GapGrid.X
+    exact («conditional_rule.cofinite-refinement-subsingleton» (X := X) : (Subsingleton (sp0)) ↔ (Subsingleton TopologyByExample.Spaces.GapGrid.X))
+  have h319 : ¬(Subsingleton (sp0)) := propLogic106 (Subsingleton (sp0)) (Subsingleton TopologyByExample.Spaces.GapGrid.X) fact153 h320
   exact h319
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.

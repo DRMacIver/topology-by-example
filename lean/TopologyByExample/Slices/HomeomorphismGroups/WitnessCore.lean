@@ -128,6 +128,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.RealEmbeddings
 import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RefinementSequences
 import TopologyByExample.Theorems.ScatteredActions
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
@@ -1340,6 +1341,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.cofinite-refinement-second-countable» (X : Type _) [TopologicalSpace X] :
     ((SecondCountableTopology (TopologyByExample.CofiniteRefinement X)) → (SecondCountableTopology X)) :=
   TopologyByExample.CofiniteRefinement.reflectSecondCountableTopology
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.cofinite-refinement-subsingleton» (X : Type _) [TopologicalSpace X] :
+    (Subsingleton (TopologyByExample.CofiniteRefinement X)) ↔ (Subsingleton X) :=
+  TopologyByExample.CofiniteRefinement.subsingleton_iff
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in

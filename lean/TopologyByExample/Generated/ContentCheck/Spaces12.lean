@@ -174,6 +174,7 @@ public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderTopologies
+public import TopologyByExample.Theorems.SeparatedActions
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -630,6 +631,9 @@ noncomputable example : TopologicalSpace (ℕ → TopologyByExample.SorgenfreyLi
 -- countable-power-sorgenfrey-line: baire = true
 example : BaireSpace (ℕ → TopologyByExample.SorgenfreyLine) :=
     TopologyByExample.SpaceProperties.SorgenfreyPowerBaire.baireSpace
+-- countable-power-sorgenfrey-line: closed-discrete-continuum = true
+example : ∃ s : Set (ℕ → TopologyByExample.SorgenfreyLine), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.SorgenfreyLine.closedDiscrete_countablePower
 -- countable-power-sorgenfrey-line: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace (ℕ → TopologyByExample.SorgenfreyLine)) :=
     TopologyByExample.OpenProblemSpaceProperties.countablePower_sorgenfreyLine_not_countablyParacompact
