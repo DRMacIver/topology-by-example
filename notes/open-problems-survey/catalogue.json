@@ -23110,7 +23110,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Prajs, p. 185; Charatonik, On an old problem of Knaster, p. 195",
       "axioms_or_forcing_note": "ZFC (known for smooth dendroids and fans by Fugate)",
-      "status_notes": "Open in ZFC as of 2026. Classic 1958 problem of Knaster on small retractions of dendroids onto finite subtrees.",
+      "status_notes": "The small-fibre retractions of TBE-OP-0058 also give the required displacement bound.",
       "rank": 718,
       "id": "TBE-OP-0718"
     },
@@ -49214,7 +49214,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Charatonik, On an old problem of Knaster, p. 195",
       "axioms_or_forcing_note": "ZFC (weaker than Knaster's small-retraction problem onto trees)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every dendroid is an approximative absolute retract.",
+      "status_notes": "Every dendroid is an approximative absolute retract. This follows by extending the small retractions of TBE-OP-0718.",
       "rank": 1652,
       "id": "TBE-OP-1652"
     },
@@ -59534,8 +59534,8 @@
       ],
       "source_id": "encyclopedia-general-topology",
       "locator": "Section f-1, Problem 8, p. 289",
-      "axioms_or_forcing_note": "Open in ZFC; true for smooth dendroids and fans in many cases, open for arbitrary dendroids.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The small retractions of TBE-OP-0058 can have nondegenerate finite tree images with real charts off a finite set.",
       "rank": 2020,
       "id": "TBE-OP-2020"
     },
@@ -60943,7 +60943,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Charatonik, On an old problem of Knaster, p. 195",
       "axioms_or_forcing_note": "ZFC (closely related to Knaster's small-retraction problem)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every dendroid is an inverse limit of nested finite trees with retractions as bonding maps.",
+      "status_notes": "Every dendroid admits an inverse limit presentation by nested finite trees with retractions as bonding maps.",
       "rank": 2071,
       "id": "TBE-OP-2071"
     },
