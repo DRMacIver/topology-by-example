@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0058
+resolution: proved
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0058.knaster
+notes: >-
+  We use the idea of grouping components of a closed cover and the extension
+  method of Robert Cauty's preprint Sur l'approximation interne des dendroïdes
+  par des arbres (§2, Lemma 1). On the contact graph we construct a locally
+  constant idempotent map that preserves adjacency and cover labels. Its finite
+  image gives a cover with connected cores. We then construct a finite tree
+  inside the dendroid and extend the identity on it to a retraction with small
+  fibres. No priority is claimed.

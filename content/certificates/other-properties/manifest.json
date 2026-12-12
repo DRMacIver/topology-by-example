@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.OtherProperties",
-  "input_sha256": "000307115d286ff7b05ed9d6816a0e6dc86cfbd54426d7ae6ce6e0070e650a75",
+  "input_sha256": "05232be4fdf35671d986cb0e707808ffb730d095f4f69d9e3cd5756899e625e0",
   "properties": [
     "t0",
     "t1",
@@ -20653,8 +20653,8 @@
     "classify": "TopologyByExample.Slices.OtherProperties.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "9d97d53a82a9a311ca3363799e4e8a31c87e55c865a02c46c7f866d83dba8066",
-    "CandidateCoverage.lean": "64cd9c8e6154a0df896c8addd45107b5957dc16cb1116913194c03b4280ba4c9",
+    "CandidateTable.lean": "03cf216c746aa476e65343b980fc34349d0095f76a360fa9b4cfd36473755272",
+    "CandidateCoverage.lean": "3d7e400c0ad4c4dea49411a1762baa336d4dca4a09f8b9e7affc1e24910fc899",
     "WitnessCore.lean": "91c0d48c5abf1e8dedb504d8470dce6892e492c43da7f822a30939412bf5e8eb",
     "WitnessShared00.lean": "7af91967691d4c9082df27659416eb1bc28e83f02cd394140a8a836d211b79fa",
     "WitnessShared01.lean": "2cf6c5abb4ce787aa2037866da20ace56ec01f4c2e44ee2eabc95b7eef368793",
@@ -20681,7 +20681,7 @@
   },
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "fd9f810aef000bb6f7d1eea1ee4e5ff5eab43fa94abf0fb32ca8cae0eeee88b2"
+    "source_sha256": "ae8944ba52b735068ba270cd7bb921f69d881bde13471c02b66a5d50a302272b"
   },
   "import_plan": {
     "format": 1,
@@ -20689,7 +20689,7 @@
       "CandidateTable.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.OtherProperties",
-        "body_sha256": "709ff2fdfa1ec918de91bd6445bed97d59931251a974bd75c9db1d56a26624e0",
+        "body_sha256": "a875382dea33414124394845f8a83d3994ad9b7f5ffca448c7d949c44fe3c8f6",
         "imports": [
           {
             "kind": "public import",
@@ -20700,7 +20700,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.OtherProperties",
-        "body_sha256": "da19f7ef292b347b07e1e34c0f27f4fbbc4687273f494f292d9d53d7789f8e8d",
+        "body_sha256": "e4857cfb48e02e1802ee4f6b1e863d5ea621afc054c741b4028c0175b892f97b",
         "imports": [
           {
             "kind": "public import",

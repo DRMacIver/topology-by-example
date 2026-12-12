@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1482
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Op0646.disproved_metrizable
+notes: >-
+  The compact metrizable example for TBE-OP-0646 also answers the question without compactness.
+  Taking the embedded subspace A = X gives the square problem TBE-OP-1417, answered negatively by R.
+  Pol, Mathematika 42 (1995), 49–55. Claude Opus 5.5 reviewed the Lean proof.

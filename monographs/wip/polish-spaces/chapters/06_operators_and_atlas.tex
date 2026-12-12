@@ -5,7 +5,7 @@ Populating \PolishZfcCount\ distinct verified $\ZFC$ profiles out of the \Polish
 candidates relies on two complementary engines: an expanded library of $251$ Lean-verified
 operator transfer theorems touching our thirty-one Polish properties (including $124$
 Polish-study-specific transfer laws across six Polish-preserving constructors), and an atlas of
-fifty-three base Polish spaces appearing in the certified witnesses (\Cref{app:spaces}),
+the base Polish spaces appearing in the certified witnesses (\Cref{app:spaces}),
 incorporating five deep flagship constructions formalised in Version~\MonographVersion.
 
 \section{Operator Transfer Calculus}
@@ -270,7 +270,73 @@ partition splits off the zero-dimensional compact pieces of $R$ inductively whil
 partitions separate the totally separated $G_\delta$ set $M$, producing $\bigcap_n L_n = \emptyset$
 and verifying $\mathrm{WID}$. $\blacksquare$
 
-Together with disjoint and compactified finite cubes ($\mathrm{CD} \land \neg\mathrm{FD}$, $13$
-witnesses), $\R^{\N}$, $[0, 1]^{\N}$, and $Q_{\mathrm{tail}}$ ($\neg\mathrm{WID}$, $53$ witnesses),
+Together with disjoint and compactified finite cubes ($\mathrm{CD} \land \neg\mathrm{FD}$, $14$
+witnesses), $\R^{\N}$, $[0, 1]^{\N}$, and $Q_{\mathrm{tail}}$ ($\neg\mathrm{WID}$, $62$ witnesses),
 every single one of the six dimension strata in \Cref{tab:polish-dim-strata} is now populated by
 Lean-verified $\ZFC$ witnesses.
+
+\section{Orderability of sums inside the real line}
+
+Two order constructions account for many of the witnesses in
+\Cref{tab:polish-property-coverage}. First, any two noncompact linearly
+orderable spaces have a linearly orderable sum. To see this, choose a
+compatible order on the first space. If only the greatest endpoint exists,
+reverse the order. If both endpoints exist, noncompactness gives a cut
+without an endpoint on either side, since a complete linear order with
+endpoints is compact. The cut divides the space into two clopen intervals.
+Interchange them, retaining their internal orders. The two old endpoints
+are now adjacent, so the topology is unchanged. The resulting order has no
+greatest point. Dually, order the second summand without a least point.
+Concatenating the two orders gives the disjoint sum topology.
+
+In contrast, adding a nonempty compact space to the real line prevents
+linear orderability. In a compatible order, the real line would be convex
+by connectedness and have neither endpoint. After reversing the order if
+necessary, there would be points of the compact summand above the line.
+The first such point would be the supremum of the line and hence in its
+closure, contrary to the line being closed in the sum.
+
+The latter obstruction has a variant for a space that is not locally
+compact. Set
+\[
+  S=\R\setminus\{1/n:n=1,2,\ldots\}.
+\]
+This is a Polish space since it is a $G_\delta$ in $\R$. It is the union
+of an open subset of $\R$ and the singleton $\{0\}$, hence $\sigma$-compact.
+Every neighbourhood of zero has deleted points in its real closure.
+
+Let $K$ be a singleton or the closed unit interval. Suppose a compatible
+order $\prec$ exists on $S\sqcup K$. Reversing it if needed, choose
+$u\in S$ preceding a point of $K$. Compactness gives a first point $p$
+of $K$ after $u$. Since $K$ is open, $p$ must have an immediate predecessor
+$x$ in $S$. In the usual real order, take $a<x$ with $[a,x]\subseteq S$.
+This interval is connected, hence convex for $\prec$. It misses $p$, so
+$a\prec x$ and the $\prec$-interval from $a$ to $p$ is a neighbourhood of
+$x$ contained in $[a,x]$. This contradicts density of $S$ on the right
+of $x$ in the usual real order. The two sums thus realise the two
+$\sigma$-compact profiles embeddable in $\R$ that are neither locally compact
+nor linearly orderable, distinguished by the presence of an isolated point.
+
+To drop $\sigma$-compactness we want to add Baire space. We therefore
+need an obstruction that survives the addition of an arbitrary summand.
+Put $r_n=8^{-n}$ for $n\ge 0$ and let
+\[
+  K=[-1,0]\cup\bigcup_{n\ge0}[r_n,2r_n],
+  \qquad T=K\cup\bigcup_{n\ge0}(3r_n,5r_n).
+\]
+Here $K$ is compact, and $T$ is a $G_\delta$ as the union of a closed
+set and an open set. Suppose $T\sqcup Y$ has a compatible order
+$\prec$, oriented so that $-1\prec 0$. Take a convex open neighbourhood
+$V$ of zero inside $T$ above $-1$ in this order. The order on $[-1,0]$
+is the usual one by convexity of its subintervals. Hence the positive
+reals in $V$ are exactly its points following zero.
+
+Choose a positive $c\in K\cap V$. The part of $V$ preceding $c$ is still
+a neighbourhood of zero, so contains a positive $q\notin K$. The first
+point of $K$ after $q$ exists by compactness and belongs to $V$ since
+it is at most $c$ in the order $\prec$. It is positive and hence interior
+to $K$ relative to the sum. As before, it has an immediate predecessor
+in $V\setminus K$. This is impossible by the same interval argument,
+since this predecessor lies in one of the open intervals of $T$.
+Taking $Y$ to be Baire space, with or without an extra isolated point,
+gives the two remaining profiles embeddable in the real line.
