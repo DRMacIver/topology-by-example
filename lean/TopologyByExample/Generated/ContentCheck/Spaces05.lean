@@ -74,6 +74,7 @@ public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
+public import TopologyByExample.Spaces.SorgenfreyHomogeneous
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.ThomasPlank
@@ -128,6 +129,7 @@ public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
@@ -163,11 +165,13 @@ public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PolishSpacesSmallStrata
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.PositiveExtentExamples
+public import TopologyByExample.Theorems.PowerGroups
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
@@ -186,10 +190,12 @@ public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
 public import TopologyByExample.Theorems.StoneCechConstruction
+public import TopologyByExample.Theorems.StoneCechHomeoFixed
 public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TangentDiscArcs
 public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.TriageBatch7Theorems
@@ -979,6 +985,9 @@ example : Countable TopologyByExample.IntegerBroom :=
 -- integer-broom: first-countable = true
 example : FirstCountableTopology TopologyByExample.IntegerBroom :=
     TopologyByExample.IntegerBroom.firstCountableTopology
+-- integer-broom: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.IntegerBroom :=
+    TopologyByExample.HomeoGroups.openExtension_hfpp
 -- integer-broom: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.IntegerBroom) :=
     TopologyByExample.IntegerBroom.not_locallyConnectedSpace
@@ -1056,12 +1065,18 @@ example : ¬(CompletelyNormalSpace TopologyByExample.OmegaOneTailKirch) :=
 -- omega-one-tail-kirch: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailKirch :=
     TopologyByExample.OmegaOneTailKirch.countablyCompactSpace
+-- omega-one-tail-kirch: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailKirch :=
+    TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-kirch: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.OmegaOneTailKirch :=
     TopologyByExample.OmegaOneTailKirch.locallyConnectedSpace
 -- omega-one-tail-kirch: locally-path-connected = false
 example : ¬(LocallyPathConnectedSpace TopologyByExample.OmegaOneTailKirch) :=
     TopologyByExample.OmegaOneTailKirch.not_locallyPathConnectedSpace
+-- omega-one-tail-kirch: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailKirch, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-kirch: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneTailKirch) :=
     TopologyByExample.OmegaOneTailKirch.not_scatteredSpace
@@ -1256,6 +1271,12 @@ example : FirstCountableTopology TopologyByExample.SorgenfreyLine :=
 -- sorgenfrey-line: hereditarily-lindelof = true
 example : HereditarilyLindelofSpace TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.instHereditarilyLindelofSpace
+-- sorgenfrey-line: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.SorgenfreyLine) :=
+    TopologyByExample.SorgenfreyLine.not_homeomorphismFixedPointProperty
+-- sorgenfrey-line: homogeneous = true
+example : TopologyByExample.HomogeneousSpace TopologyByExample.SorgenfreyLine :=
+    TopologyByExample.SorgenfreyLine.homogeneousSpace
 -- sorgenfrey-line: lindelof = true
 example : LindelofSpace TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.instLindelofSpace
@@ -1306,6 +1327,9 @@ example : ¬(∀ S : Set (Set TopologyByExample.StoneCechUncountable.Space), (�
 -- stone-cech-uncountable: extremally-disconnected = true
 example : ExtremallyDisconnected TopologyByExample.StoneCechUncountable.Space :=
     TopologyByExample.StoneCechUncountable.extremallyDisconnected
+-- stone-cech-uncountable: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.StoneCechUncountable.Space) :=
+    TopologyByExample.HomeoGroups.ultrafilter_not_homeomorphismFixedPointProperty
 -- stone-cech-uncountable: t2 = true
 example : T2Space TopologyByExample.StoneCechUncountable.Space :=
     TopologyByExample.StoneCechUncountable.t2Space

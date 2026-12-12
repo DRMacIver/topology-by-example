@@ -57,6 +57,7 @@ public import TopologyByExample.Theorems.CdhOrbits
 public import TopologyByExample.Theorems.CdhStabilizers
 public import TopologyByExample.Theorems.ChainFullNormality
 public import TopologyByExample.Theorems.ChartCardinality
+public import TopologyByExample.Theorems.ClopenHSpace
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
 public import TopologyByExample.Theorems.ClosedExtensionObstructions
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -65,9 +66,12 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollapseQuotient
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactAbelianAction
+public import TopologyByExample.Theorems.CompactAbelianFinite
 public import TopologyByExample.Theorems.CompactAvoidance
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
 public import TopologyByExample.Theorems.CompactBiconnectedObstructions
+public import TopologyByExample.Theorems.CompactBihomogeneity
 public import TopologyByExample.Theorems.CompactHausdorffBatch14PFA
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 public import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
@@ -83,6 +87,7 @@ public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorem
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.CompactLimits
+public import TopologyByExample.Theorems.CompactOpenHomeoProducts
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactSupportBounds
@@ -128,6 +133,7 @@ public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionDispersion
+public import TopologyByExample.Theorems.ExtensionHSpace
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
@@ -152,6 +158,7 @@ public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteFactorArcs
 public import TopologyByExample.Theorems.IntervalGaps
 public import TopologyByExample.Theorems.IntervalPathExtension
+public import TopologyByExample.Theorems.IsolatedComposition
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -203,12 +210,14 @@ public import TopologyByExample.Theorems.PathlessCone
 public import TopologyByExample.Theorems.PathlessConeDowker
 public import TopologyByExample.Theorems.PathlessConeLocal
 public import TopologyByExample.Theorems.PathlessConeTransfers
+public import TopologyByExample.Theorems.PathlessHomology
 public import TopologyByExample.Theorems.PerfectCountableProducts
 public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlaneClosedCover
+public import TopologyByExample.Theorems.PointwiseSeparation
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishCdhDispersion
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
@@ -257,6 +266,7 @@ public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
 public import TopologyByExample.Theorems.StoneCechClosedCopies
 public import TopologyByExample.Theorems.StoneCechConstruction
+public import TopologyByExample.Theorems.StoneCechHomeoFixed
 public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.StoneMetricProducts
@@ -265,6 +275,7 @@ public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SumCountablyMetacompact
 public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
+public import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
 public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.TriageBatch10Theorems
 public import TopologyByExample.Theorems.TriageBatch2Theorems
@@ -587,9 +598,15 @@ assert_standard_axioms TopologyByExample.Collapse.not_firstCountableTopology
 -- collectionwise-normal-development-sigma-discrete-base: Sigma-discrete bases from collectionwise-normal developments
 noncomputable example := @TopologyByExample.sigmaDiscreteBase_of_development
 assert_standard_axioms TopologyByExample.sigmaDiscreteBase_of_development
+-- compact-abelian-characters-separate: Continuous characters separate the points of compact Hausdorff abelian groups
+noncomputable example := @TopologyByExample.OpenProblems.Solutions.CompactAbelian.charsSeparate_of_compact
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.CompactAbelian.charsSeparate_of_compact
 -- compact-clopen-union-separated: In a regular space, the union of a compact set and a clopen set can be separated from a disjoint closed set
 noncomputable example := @TopologyByExample.separatedNhds_union_of_isCompact_of_isClopen
 assert_standard_axioms TopologyByExample.separatedNhds_union_of_isCompact_of_isClopen
+-- compact-ellis: Ellis's theorem for compact Hausdorff spaces with separately continuous group multiplication
+noncomputable example := @TopologyByExample.HomeoGroups.isTopologicalGroup_of_compact_separatelyContinuousMul
+assert_standard_axioms TopologyByExample.HomeoGroups.isTopologicalGroup_of_compact_separatelyContinuousMul
 -- compact-embeddable-in-real-line-cdh-implies-td: Compact countable dense homogeneous subspaces of the real line are totally disconnected
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
     TotallyDisconnectedSpace X :=
@@ -650,14 +667,30 @@ assert_standard_axioms TopologyByExample.CompactHausdorff.compact_t2_completelyN
 -- compact-t2-component-quasi-component: In a compact Hausdorff space the component of a point is the intersection of the clopen sets containing it
 noncomputable example := @connectedComponent_eq_iInter_isClopen
 assert_standard_axioms connectedComponent_eq_iInter_isClopen
+-- compact-t2-homogeneous-abelian-homeo-implies-admits-topological-group-structure: Nonempty compact Hausdorff homogeneous spaces with abelian homeomorphism groups admit topological group structures
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] [Nonempty X] :
+    TopologyByExample.AdmitsTopologicalGroupStructure X :=
+    TopologyByExample.HomeoGroups.compact_t2_homogeneous_abelian_admitsGroup
+-- compact-t2-homogeneous-abelian-homeo-implies-finite: Compact Hausdorff homogeneous spaces with abelian homeomorphism groups are finite
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] :
+    Finite X :=
+    TopologyByExample.HomeoGroups.compact_t2_homogeneous_abelian_finite
 -- compact-t2-homogeneous-countable-homeo-implies-finite: Compact Hausdorff homogeneous spaces with a countable homeomorphism group are finite
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.CountableHomeomorphismGroup X] :
     Finite X :=
     TopologyByExample.HomeoGroups.compact_t2_homogeneous_countableHomeo_finite
+-- compact-t2-homogeneous-slh-implies-bihomogeneous: Compact Hausdorff homogeneous strongly locally homogeneous spaces are bihomogeneous
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] :
+    TopologyByExample.BihomogeneousSpace X :=
+    TopologyByExample.HomeoGroups.bihomogeneous_of_compact_homogeneous_stronglyLocallyHomogeneous
 -- compact-t2-metrizable-zero-dimensional-implies-linearly-orderable: Zero-dimensional compact metrizable spaces are linearly orderable
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologicalSpace.MetrizableSpace X] [ZeroDimensionalSpace X] :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
     TopologyByExample.CompactHausdorff.compact_t2_metrizable_zeroDimensional_linearlyOrderable
+-- compact-t2-uniquely-homogeneous-admits-group-implies-discrete: Compact Hausdorff uniquely homogeneous spaces admitting a topological group structure are discrete
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.UniquelyHomogeneousSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
+    DiscreteTopology X :=
+    TopologyByExample.HomeoGroups.compact_t2_uniquelyHomogeneous_admitsGroup_discrete
 -- completely-metrizable-implies-baire: Completely metrizable spaces are Baire spaces
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] :
     BaireSpace X :=
@@ -774,6 +807,10 @@ assert_standard_axioms TopologyByExample.DendriteTheory.exists_interval_homeomor
 example (X : Type u) [TopologicalSpace X] [Countable X] [LocallyCompactSpace X] [T2Space X] :
     SecondCountableTopology X :=
     TopologyByExample.secondCountableTopology_of_countable_of_locallyCompact_of_t2
+-- countable-power-compact-open-homeo-group: The compact-open group property passes from the countable power of a Hausdorff space to the space
+example (X : Type u) [TopologicalSpace X] :
+    ((T2Space X) → (TopologyByExample.CompactOpenHomeoGroup (ℕ → X)) → (TopologyByExample.CompactOpenHomeoGroup X)) :=
+    fun _ _ ↦ TopologyByExample.HomeoGroups.power_compactOpenHomeoGroup (ι := ℕ)
 -- countable-power-compact: A countable power is compact iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (CompactSpace (ℕ → X)) ↔ (CompactSpace X) :=
@@ -1051,6 +1088,10 @@ example (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
     FrechetUrysohnSpace X :=
     inferInstance
+-- first-countable-zero-dimensional-t1-implies-h-space: Nonempty first-countable zero-dimensional T₁ spaces admit H-space structures
+example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [ZeroDimensionalSpace X] [T1Space X] [Nonempty X] :
+    TopologyByExample.AdmitsHSpaceStructure X :=
+    TopologyByExample.admitsHSpace_of_firstCountable_zeroDimensional
 -- frechet-urysohn-implies-sequential: Fréchet–Urysohn spaces are sequential
 example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
     SequentialSpace X :=
@@ -1674,6 +1715,18 @@ assert_standard_axioms TopologyByExample.CompactHausdorff.pfa_compact_t2_countab
 -- plane-horizontal-vertical-baire: A topology on the plane finer than the Euclidean one, in which horizontal and vertical lines are continuous, is Baire
 noncomputable example := @TopologyByExample.baireSpace_of_continuous_horizontal_vertical
 assert_standard_axioms TopologyByExample.baireSpace_of_continuous_horizontal_vertical
+-- pointwise-function-space-reflects-functionally-hausdorff: A functionally Hausdorff pointwise function space on a nonempty domain has a functionally Hausdorff target
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.PointwiseFunctionSpace X Y)) → (TopologyByExample.FunctionallyHausdorffSpace Y)) :=
+    TopologyByExample.PointwiseFunctionSpace.reflectFunctionallyHausdorffSpace
+-- pointwise-function-space-reflects-t0: A T₀ pointwise function space on a nonempty domain has a T₀ target
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((T0Space (TopologyByExample.PointwiseFunctionSpace X Y)) → (T0Space Y)) :=
+    TopologyByExample.PointwiseFunctionSpace.reflectT0Space
+-- pointwise-function-space-reflects-t2: A Hausdorff pointwise function space on a nonempty domain has a Hausdorff target
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((T2Space (TopologyByExample.PointwiseFunctionSpace X Y)) → (T2Space Y)) :=
+    TopologyByExample.PointwiseFunctionSpace.reflectT2Space
 -- pointwise-function-space-regular: Pointwise function space into a regular space is regular
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((RegularSpace Y) → (RegularSpace (TopologyByExample.PointwiseFunctionSpace X Y))) :=
@@ -2008,6 +2061,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
     TopologyByExample.NowhereLocallyCompactSpace X :=
     TopologyByExample.PolishSpaces.scattered_no_isolated_nowhereLocallyCompact h2
+-- scattered-regular-frechet-urysohn-compact-open-homeo-group-implies-weakly-locally-compact: Regular scattered Fréchet–Urysohn spaces with a compact-open topological homeomorphism group are weakly locally compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [RegularSpace X] [FrechetUrysohnSpace X] [TopologyByExample.CompactOpenHomeoGroup X] :
+    WeaklyLocallyCompactSpace X :=
+    TopologyByExample.HomeoGroups.weaklyLocallyCompactSpace_of_scattered_compactOpenHomeoGroup
 -- scattered-second-countable-implies-countable: Second countable scattered spaces are countable
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [TopologyByExample.ScatteredSpace X] :
     Countable X :=
@@ -2309,6 +2366,10 @@ example (X : Type u) [TopologicalSpace X] [T1Space X] :
 example (X : Type u) [TopologicalSpace X] [T1Space X] :
     TopologyByExample.TDSpace X :=
     TopologyByExample.tdSpace_of_t1Space
+-- t1-isolated-implies-h-space: A T₁ space with an isolated point admits an H-space structure
+example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.HasIsolatedPoint X] :
+    TopologyByExample.AdmitsHSpaceStructure X :=
+    TopologyByExample.admitsHSpace_of_t1_isolated
 -- t1-well-filtered-coherent-locally-compact-implies-t2: Locally compact coherent well-filtered T₁ spaces are Hausdorff
 example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.WellFilteredSpace X] [TopologyByExample.CoherentSpace X] [LocallyCompactSpace X] :
     T2Space X :=
@@ -2341,6 +2402,14 @@ example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
 example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
     TopologyByExample.PunctiformSpace X :=
     TopologyByExample.PolishSpaces.totallyDisconnected_punctiform
+-- totally-path-disconnected-implies-finite-fundamental-group: Totally path disconnected spaces have finite fundamental groups
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
+    TopologyByExample.FiniteFundamentalGroupSpace X :=
+    TopologyByExample.TotallyPathDisconnectedSpace.finiteFundamentalGroupSpace
+-- totally-path-disconnected-implies-trivial-first-homology: Totally path disconnected spaces have trivial first homology
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
+    TopologyByExample.TrivialFirstHomologySpace X :=
+    TopologyByExample.TotallyPathDisconnectedSpace.trivialFirstHomologySpace
 -- totally-separated-implies-functionally-hausdorff: Totally separated spaces are functionally Hausdorff
 example (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] :
     TopologyByExample.FunctionallyHausdorffSpace X :=
@@ -2351,10 +2420,17 @@ assert_standard_axioms TopologyByExample.ord_towerNumber
 -- tychonoff: Tychonoff's theorem
 noncomputable example := @isCompact_univ_pi
 assert_standard_axioms isCompact_univ_pi
+-- ultraconnected-closed-point-implies-h-space: Ultraconnected spaces with a closed point admit H-space structures
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasClosedPoint X] :
+    TopologyByExample.AdmitsHSpaceStructure X :=
+    TopologyByExample.ultraconnected_hasClosedPoint_admitsHSpace
 -- ultraconnected-metacompact-implies-compact: Ultraconnected metacompact spaces are compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.MetacompactSpace X] :
     CompactSpace X :=
     TopologyByExample.compactSpace_of_ultraconnectedSpace_of_metacompactSpace
+-- ultrafilter-space-free-involution: The Stone–Čech compactification of an infinite discrete space admits a fixed-point-free involution
+noncomputable example := @TopologyByExample.HomeoGroups.ultrafilter_exists_free_involution
+assert_standard_axioms TopologyByExample.HomeoGroups.ultrafilter_exists_free_involution
 -- uncountable-closed-discrete-obstructs-countable-extent: Uncountable closed discrete subspaces obstruct countable extent
 noncomputable example := @TopologyByExample.not_countableExtent_of_uncountable_closed_discrete
 assert_standard_axioms TopologyByExample.not_countableExtent_of_uncountable_closed_discrete

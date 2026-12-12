@@ -19,6 +19,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.ArensHomeoFixed
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
@@ -186,11 +187,13 @@ public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PolishSpacesSmallStrata
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.PositiveExtentExamples
+public import TopologyByExample.Theorems.PowerGroups
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
@@ -214,6 +217,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.ThomasMetacompact
 public import TopologyByExample.Theorems.TriageBatch4Theorems
 public import TopologyByExample.Theorems.TwinPoints
@@ -298,6 +302,9 @@ example : Nonempty (ℕ → ℕ) :=
     inferInstance
 -- cantor-cube-omega-one
 noncomputable example : TopologicalSpace TopologyByExample.CantorCubeOmegaOne.Space := inferInstance
+-- cantor-cube-omega-one: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.CantorCubeOmegaOne.Space :=
+    TopologyByExample.boolPower_admitsTopologicalGroupStructure
 -- Case 1 of cantor-cube-omega-one/cardinality-at-most-c: continuum-power-aleph-one → cardinality-at-most-c = true
 example : (2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) → (Cardinal.mk TopologyByExample.CantorCubeOmegaOne.Space ≤ Cardinal.continuum) :=
     TopologyByExample.CantorCubeOmegaOne.cardinalityAtMostContinuum_of_two_pow_aleph_one
@@ -351,6 +358,9 @@ example : Nontrivial TopologyByExample.CantorCubeOmegaOne.Space :=
     TopologyByExample.CantorCubeOmegaOne.nontrivial
 -- cantor-cube-two-to-c
 noncomputable example : TopologicalSpace TopologyByExample.CantorCubeTwoToC.Space := inferInstance
+-- cantor-cube-two-to-c: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.CantorCubeTwoToC.Space :=
+    TopologyByExample.boolPower_admitsTopologicalGroupStructure
 -- cantor-cube-two-to-c: contains-beta-nat = true
 example : TopologyByExample.ContainsBetaNat TopologyByExample.CantorCubeTwoToC.Space :=
     TopologyByExample.CantorCubeTwoToC.containsBetaNat
@@ -1176,12 +1186,18 @@ example : CompletelyNormalSpace TopologyByExample.OmegaOneTailBernstein :=
 -- omega-one-tail-bernstein: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailBernstein :=
     TopologyByExample.OmegaOneTailBernstein.countablyCompactSpace
+-- omega-one-tail-bernstein: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailBernstein :=
+    TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-bernstein: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.OmegaOneTailBernstein :=
     TopologyByExample.OmegaOneTailBernstein.locallyConnectedSpace
 -- omega-one-tail-bernstein: locally-path-connected = false
 example : ¬(LocallyPathConnectedSpace TopologyByExample.OmegaOneTailBernstein) :=
     TopologyByExample.OmegaOneTailBernstein.not_locallyPathConnectedSpace
+-- omega-one-tail-bernstein: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailBernstein, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-bernstein: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneTailBernstein) :=
     TopologyByExample.OmegaOneTailBernstein.not_scatteredSpace
@@ -1438,6 +1454,9 @@ example : Nontrivial TopologyByExample.ScottArensBernsteinSpace :=
     TopologyByExample.ScottArensBernsteinSpace.nontrivial
 -- simplified-arens-square
 noncomputable example : TopologicalSpace TopologyByExample.SimplifiedArensSquare := inferInstance
+-- simplified-arens-square: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.SimplifiedArensSquare) :=
+    TopologyByExample.SimplifiedArensSquare.not_homeomorphismFixedPointProperty
 -- simplified-arens-square: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SimplifiedArensSquare :=
     TopologyByExample.SimplifiedArensSquare.locallyArcConnectedSpace

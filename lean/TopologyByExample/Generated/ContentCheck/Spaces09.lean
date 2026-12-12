@@ -99,6 +99,7 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClopenPiBaseObstruction
@@ -167,12 +168,14 @@ public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
 public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesClassic2
+public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -193,6 +196,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
@@ -322,6 +326,9 @@ example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgePr
 -- bridge-tree-omega-one-plus-one: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.ClosedOrdinal) :=
     TopologyByExample.BridgeProfiles.ClosedOrdinal.not_hasDispersionPoint
+-- bridge-tree-omega-one-plus-one: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.ClosedOrdinal :=
+    TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
 -- bridge-tree-omega-one-plus-one: paracompact = true
 example : ParacompactSpace TopologyByExample.BridgeProfiles.ClosedOrdinal :=
     TopologyByExample.BridgeProfiles.ClosedOrdinal.paracompactSpace
@@ -351,6 +358,9 @@ example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Bridg
 -- bridge-tree-plank-balogh: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.PlankBalogh) :=
     TopologyByExample.BridgeProfiles.PlankBalogh.not_hasDispersionPoint
+-- bridge-tree-plank-balogh: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.PlankBalogh :=
+    TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
 -- bridge-tree-plank-balogh: normal = true
 example : NormalSpace TopologyByExample.BridgeProfiles.PlankBalogh :=
     TopologyByExample.BridgeProfiles.PlankBalogh.normalSpace
@@ -706,6 +716,9 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
     inferInstance
 -- finite-support-sequences
 noncomputable example : TopologicalSpace TopologyByExample.FiniteSupportSequences := inferInstance
+-- finite-support-sequences: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.FiniteSupportSequences :=
+    TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_addGroup
 -- finite-support-sequences: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.FiniteSupportSequences :=
     TopologyByExample.FiniteSupportSequences.arcConnectedSpace
@@ -1319,9 +1332,15 @@ example : CompletelyNormalSpace TopologyByExample.OmegaOneTailCirclePlusPoint :=
 -- omega-one-tail-circle-plus-point: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailCirclePlusPoint :=
     TopologyByExample.OmegaOneTailCirclePlusPoint.countablyCompactSpace
+-- omega-one-tail-circle-plus-point: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailCirclePlusPoint :=
+    TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-circle-plus-point: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.OmegaOneTailCirclePlusPoint :=
     TopologyByExample.OmegaOneTailCirclePlusPoint.locallyPathConnectedSpace
+-- omega-one-tail-circle-plus-point: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailCirclePlusPoint, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-circle-plus-point: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneTailCirclePlusPoint) :=
     TopologyByExample.OmegaOneTailCirclePlusPoint.not_scatteredSpace
@@ -1354,9 +1373,15 @@ example : ¬(CompletelyNormalSpace TopologyByExample.OmegaOneTailHalfDisc) :=
 -- omega-one-tail-half-disc: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailHalfDisc :=
     TopologyByExample.OmegaOneTailHalfDisc.countablyCompactSpace
+-- omega-one-tail-half-disc: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailHalfDisc :=
+    TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-half-disc: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOneTailHalfDisc :=
     TopologyByExample.OmegaOneTailHalfDisc.locallyArcConnectedSpace
+-- omega-one-tail-half-disc: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailHalfDisc, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-half-disc: t0 = true
 example : T0Space TopologyByExample.OmegaOneTailHalfDisc :=
     TopologyByExample.OmegaOneTailHalfDisc.t0Space
