@@ -228,3 +228,11 @@ def test_paired_orders():
             assert pairs.projected.isomorphism(sub, core) is not None
             words.add(w)
     assert len(words) == 28
+
+
+def test_acyclic84():
+    import gen_finite_t0_acyclic84 as bubble
+
+    assert len(bubble.ORDER) == 84
+    assert bubble.presentation().tree.root == 56
+    assert bubble.OUTPUT.read_text() == bubble.generate()
