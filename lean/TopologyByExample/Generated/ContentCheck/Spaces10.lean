@@ -12,6 +12,7 @@ public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
+public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
@@ -56,6 +57,7 @@ public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DuplicateBranchSpace
 public import TopologyByExample.Spaces.FortissimoCardinalities
+public import TopologyByExample.Spaces.GapGrid
 public import TopologyByExample.Spaces.Gustin
 public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
 public import TopologyByExample.Spaces.Helly
@@ -443,6 +445,17 @@ example : Nonempty (TopologyByExample.CofinitePoint (TopologyByExample.Alexandro
 -- Condition nontrivial of cofinite-point-duplicate-countable-branch-space
 example : Nontrivial (TopologyByExample.CofinitePoint (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point)) :=
     TopologyByExample.CountableCoreExample.duplicate_extension_nontrivial
+-- cofinite-refinement-gap-grid
+noncomputable example : TopologicalSpace (TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.GapGrid.X) := inferInstance
+-- cofinite-refinement-gap-grid: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.GapGrid.X) :=
+    TopologyByExample.Spaces.GapGrid.refined_abelian
+-- cofinite-refinement-gap-grid: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.GapGrid.X)) :=
+    TopologyByExample.Spaces.GapGrid.refined_not_cog
+-- cofinite-refinement-gap-grid: hyperconnected = true
+example : PreirreducibleSpace (TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.GapGrid.X) :=
+    TopologyByExample.Spaces.GapGrid.refined_hyperconnected
 -- compact-uncountable-star
 noncomputable example : TopologicalSpace TopologyByExample.CompactUncountableStar := inferInstance
 -- compact-uncountable-star: arc-connected = true

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.ConnectednessExtremes
 import Mathlib.Topology.Order.UpperLowerSetTopology
 import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
 
@@ -31,6 +32,8 @@ The example is T₀ and need not satisfy a Hausdorff hypothesis. The problem con
 arbitrary topological spaces.
 
 This file was written by Codex (OpenAI, GPT-6) under the direction of Evgenii Pavlov.
+The additional profile results were written by Codex (OpenAI's AI model) working
+under the direction of David R. MacIver, who reviews them and is responsible for them.
 -/
 @[expose] public section
 
@@ -341,5 +344,54 @@ public theorem not_countableHomeomorphismGroup : ¬ CountableHomeomorphismGroup 
     intro r s he
     simpa [shift, shiftF, base] using congrArg (fun g : X ≃ₜ X => (g base).r) he
   exact (not_countable (α := ℝ)) hinj.countable
+
+/-- A countable cofinal set meets every nonempty open upper set. -/
+public theorem separable : SeparableSpace X := by
+  let f (p : ℤ × ℕ) : X := ⟨p.1, p.2⟩
+  refine ⟨range f, countable_range _, fun x ↦ mem_closure_iff.mpr fun U ho hx ↦ ?_⟩
+  obtain ⟨n, hn⟩ := exists_nat_gt x.r
+  have he : x ≤ f (x.n, n) := Or.inl ⟨rfl, hn.le⟩
+  exact ⟨_, Topology.IsUpperSet.isOpen_iff_isUpperSet.mp ho he hx, mem_range_self _⟩
+
+/-- One can choose the real coordinate on a later level above both offsets. -/
+public theorem hyperconnected : PreirreducibleSpace X where
+  isPreirreducible_univ := by
+    rintro U V hu hv ⟨x, -, hx⟩ ⟨y, -, hy⟩
+    let n := max x.n y.n + 1
+    let z : X := ⟨n, max (x.r + cost (n - x.n)) (y.r + cost (n - y.n))⟩
+    have hxz : x ≤ z := Or.inr ⟨by dsimp [z, n]; omega, le_max_left _ _⟩
+    have hyz : y ≤ z := Or.inr ⟨by dsimp [z, n]; omega, le_max_right _ _⟩
+    exact ⟨z, trivial, Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hu hxz hx,
+      Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hv hyz hy⟩
+
+/-- Every pair of points has a common lower bound on an earlier level. -/
+public theorem ultraconnected : UltraconnectedSpace X := by
+  apply ultraconnectedSpace_iff_exists_specializes.mpr
+  intro x y
+  let n := min x.n y.n - 1
+  let z : X := ⟨n, min (x.r - cost (x.n - n)) (y.r - cost (y.n - n))⟩
+  refine ⟨z, Topology.IsUpperSet.specializes_iff_le.mpr (Or.inr ⟨?_, ?_⟩),
+    Topology.IsUpperSet.specializes_iff_le.mpr (Or.inr ⟨?_, ?_⟩)⟩
+  · dsimp [z, n]; omega
+  · exact le_sub_iff_add_le.mp (min_le_left _ _)
+  · dsimp [z, n]; omega
+  exact le_sub_iff_add_le.mp (min_le_right _ _)
+
+/-- The unique homeomorphisms sending the origin to prescribed points are translations,
+so the homeomorphism group is abelian. -/
+public theorem abelian : AbelianHomeomorphismGroup X where
+  out f g := by
+    have he (h : X ≃ₜ X) : h = visit (h base) :=
+      (unique.out base (h base)).unique rfl (visit_base _)
+    rw [he f, he g]
+    apply Homeomorph.ext
+    intro x
+    apply extX <;> simp [visit, shift, shiftF, add_right_comm]
+
+/-- Translation by a fixed real number preserves each level. -/
+public theorem exists_translation (r : ℝ) :
+    ∃ f : X ≃ₜ X, ∀ x, f x = ⟨x.n, x.r + r⟩ := by
+  refine ⟨shift 0 r, fun x ↦ ?_⟩
+  simp [shift, shiftF]
 
 end TopologyByExample.Spaces.RealLayeredSpace

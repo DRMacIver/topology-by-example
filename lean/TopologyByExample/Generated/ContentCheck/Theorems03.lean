@@ -10,6 +10,7 @@ public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
+public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CoherentRetract
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DomainPowers
@@ -43,6 +44,7 @@ public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.RationalsPower
 public import TopologyByExample.Spaces.RealExtensions
+public import TopologyByExample.Theorems.AbelianCog
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -114,6 +116,7 @@ public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.CountableExtentEmbeddings
 public import TopologyByExample.Theorems.CountableExtentRemainders
 public import TopologyByExample.Theorems.CountableScottSobriety
+public import TopologyByExample.Theorems.CountableSharpAction
 public import TopologyByExample.Theorems.CountableShrinkingRefinement
 public import TopologyByExample.Theorems.CountableT1Metacompact
 public import TopologyByExample.Theorems.CountablyMetacompactProducts
@@ -247,6 +250,7 @@ public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RegularSigmaBasis
 public import TopologyByExample.Theorems.RetractMetacompactness
+public import TopologyByExample.Theorems.ScatteredActions
 public import TopologyByExample.Theorems.ScatteredAnticompact
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredObstructions
@@ -543,6 +547,26 @@ assert_standard_axioms TopologyByExample.preconnectedSpace_and_not_t25_of_closur
 example (X : Type u) [TopologicalSpace X] :
     ((T2Space (TopologyByExample.CofinitePoint X)) → (DiscreteTopology X)) ∧ ((DiscreteTopology X) → (T2Space (TopologyByExample.CofinitePoint X))) :=
     ⟨TopologyByExample.CofinitePoint.t2Space_iff.mp, TopologyByExample.CofinitePoint.t2Space_iff.mpr⟩
+-- cofinite-refinement-core-compact: Core compactness and cofinite refinement
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.CoreCompactSpace (TopologyByExample.CofiniteRefinement X)) ↔ (TopologyByExample.CoreCompactSpace X) :=
+    TopologyByExample.CofiniteRefinement.coreCompactSpace_iff
+-- cofinite-refinement-homeomorphism-fixed-point-property: Homeomorphism fixed points and cofinite refinement
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.CofiniteRefinement X)) → (TopologyByExample.HomeomorphismFixedPointProperty X)) :=
+    TopologyByExample.CofiniteRefinement.reflectHomeomorphismFixedPointProperty
+-- cofinite-refinement-second-countable: Second countability of the cofinite refinement implies second countability of the space
+example (X : Type u) [TopologicalSpace X] :
+    ((SecondCountableTopology (TopologyByExample.CofiniteRefinement X)) → (SecondCountableTopology X)) :=
+    TopologyByExample.CofiniteRefinement.reflectSecondCountableTopology
+-- cofinite-refinement-sequentially-compact: Sequential compactness and cofinite refinement
+example (X : Type u) [TopologicalSpace X] :
+    (SeqCompactSpace (TopologyByExample.CofiniteRefinement X)) ↔ (SeqCompactSpace X) :=
+    TopologyByExample.CofiniteRefinement.seqCompactSpace_iff
+-- cofinite-refinement-well-filtered: Well-filteredness of the cofinite refinement implies well-filteredness of the space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.WellFilteredSpace (TopologyByExample.CofiniteRefinement X)) → (TopologyByExample.WellFilteredSpace X)) :=
+    TopologyByExample.CofiniteRefinement.reflectWellFilteredSpace
 -- coherent-retract: Retracts of coherent spaces are coherent
 noncomputable example := @TopologyByExample.coherentSpace_of_retract
 assert_standard_axioms TopologyByExample.coherentSpace_of_retract
@@ -844,6 +868,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] [T1Space X] :
 example (X : Type u) [TopologicalSpace X] [Countable X] [T1Space X] (h3 : ¬ IsMeagre (Set.univ : Set X)) :
     TopologyByExample.HasIsolatedPoint X :=
     TopologyByExample.hasIsolatedPoint_of_countable_of_not_isMeagre_univ h3
+-- countable-uniquely-homogeneous-implies-countable-homeo: Countable uniquely homogeneous spaces have countable homeomorphism groups
+example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.UniquelyHomogeneousSpace X] :
+    TopologyByExample.CountableHomeomorphismGroup X :=
+    TopologyByExample.HomeoGroups.countable_uniquelyHomogeneous_countableHomeo
 -- countably-compact-implies-countably-paracompact: Countably compact spaces are countably paracompact
 example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] :
     TopologyByExample.CountablyParacompactSpace X :=
@@ -1506,6 +1534,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : ¬ IsMeagre (Set.univ : Set X)) 
 example (X : Type u) [TopologicalSpace X] :
     ((WeaklyLocallyCompactSpace (TopologyByExample.OpenExtension X))) :=
     TopologyByExample.OpenExtension.weaklyLocallyCompactSpace
+-- open-orbits-abelian-compact-open-homeo-group-implies-r0: Open orbits and an abelian compact-open topological homeomorphism group imply R₀
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.OpenOrbitsSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] [TopologyByExample.CompactOpenHomeoGroup X] :
+    R0Space X :=
+    TopologyByExample.r0Space_of_openOrbits_abelian_compactOpenHomeoGroup
 -- open-orbits-compact-implies-finitely-many-orbits: Compact spaces with open homeomorphism orbits have finitely many orbits
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.OpenOrbitsSpace X] [CompactSpace X] :
     TopologyByExample.FinitelyManyOrbitsSpace X :=
@@ -1903,6 +1935,10 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] [LindelofSpace X] :
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
     TopologyByExample.ArcConnectedSpace X :=
     TopologyByExample.arcConnectedSpace_of_regular_pathPreconnected_locallyArcConnected
+-- regular-scattered-torsion-homeo-implies-finite: Regular scattered spaces with a torsion homeomorphism group are finite
+example (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.TorsionHomeomorphismGroup X] :
+    Finite X :=
+    TopologyByExample.HomeoGroups.regular_scattered_torsion_finite
 -- regular-sigma-locally-finite-base-implies-countably-paracompact: Regular spaces with a σ-locally finite base are countably paracompact
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
     TopologyByExample.CountablyParacompactSpace X :=

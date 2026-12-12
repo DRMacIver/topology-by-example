@@ -1300,3 +1300,11 @@
     Not every countable complete lattice is sober. The example here uses
     a variant of the preprint's Example 4.1 with recursively indexed rows
     and a Dedekind–MacNeille completion.
+
+- id: van-mill-2013-unique-homogeneity
+  kind: reference
+  authors: [Jan van Mill]
+  title: Unique homogeneity, I
+  year: 2013
+  url: https://www.winterschool.eu/files/321-van_Mill_Uniquely_homogeneous_spaces_I.pdf
+  notes: Lecture slides, Hejnice.

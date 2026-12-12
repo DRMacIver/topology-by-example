@@ -12,6 +12,7 @@ public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
+public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CoherentRetract
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DomainPowers
@@ -271,6 +272,7 @@ public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RetractMetacompactness
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.ScaleRealExamples
+public import TopologyByExample.Theorems.ScatteredActions
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
 public import TopologyByExample.Theorems.ScottCompleteLattice
@@ -626,6 +628,42 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (T1Space (TopologyByExample.CofinitePoint X)) ↔ (T1Space X) :=
     TopologyByExample.CofinitePoint.t1Space_iff
+-- cofinite-refinement-anticompact: Anticompactness and cofinite refinement
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.AnticompactSpace (TopologyByExample.CofiniteRefinement X)) ↔ (TopologyByExample.AnticompactSpace X) :=
+    TopologyByExample.CofiniteRefinement.anticompactSpace_iff
+-- cofinite-refinement-coherent: Coherence of the cofinite refinement implies coherence of the space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CoherentSpace (TopologyByExample.CofiniteRefinement X)) → (TopologyByExample.CoherentSpace X)) :=
+    TopologyByExample.CofiniteRefinement.coherentSpace_of_refinement
+-- cofinite-refinement-compact-open-basis: Compact open bases and cofinite refinement
+example (X : Type u) [TopologicalSpace X] :
+    (PrespectralSpace (TopologyByExample.CofiniteRefinement X)) ↔ (PrespectralSpace X) :=
+    TopologyByExample.CofiniteRefinement.prespectralSpace_iff
+-- cofinite-refinement-countable-homeomorphism-group: Countability of the homeomorphism group of a cofinite refinement
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CountableHomeomorphismGroup (TopologyByExample.CofiniteRefinement X)) → (TopologyByExample.CountableHomeomorphismGroup X)) :=
+    TopologyByExample.CofiniteRefinement.reflectCountableHomeomorphismGroup
+-- cofinite-refinement-countably-compact: Countable compactness and cofinite refinement
+example (X : Type u) [TopologicalSpace X] :
+    (CountablyCompactSpace (TopologyByExample.CofiniteRefinement X)) ↔ (CountablyCompactSpace X) :=
+    TopologyByExample.CofiniteRefinement.countablyCompactSpace_iff
+-- cofinite-refinement-finite-homeomorphism-group: Finiteness of the homeomorphism group of a cofinite refinement
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.FiniteHomeomorphismGroup (TopologyByExample.CofiniteRefinement X)) → (TopologyByExample.FiniteHomeomorphismGroup X)) :=
+    TopologyByExample.CofiniteRefinement.reflectFiniteHomeomorphismGroup
+-- cofinite-refinement-homogeneous: Cofinite refinement preserves homogeneity
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] :
+    TopologyByExample.HomogeneousSpace (TopologyByExample.CofiniteRefinement X) :=
+    TopologyByExample.CofiniteRefinement.homogeneousSpace
+-- cofinite-refinement-lindelof: Lindelöf subsets and cofinite refinement
+example (X : Type u) [TopologicalSpace X] :
+    (LindelofSpace (TopologyByExample.CofiniteRefinement X)) ↔ (LindelofSpace X) :=
+    TopologyByExample.CofiniteRefinement.lindelofSpace_iff
+-- cofinite-refinement-weakly-locally-compact: Weak local compactness and cofinite refinement
+example (X : Type u) [TopologicalSpace X] :
+    (WeaklyLocallyCompactSpace (TopologyByExample.CofiniteRefinement X)) ↔ (WeaklyLocallyCompactSpace X) :=
+    TopologyByExample.CofiniteRefinement.weaklyLocallyCompactSpace_iff
 -- collapse-baire: Collapsing a closed set with empty interior in a Baire space gives a Baire space
 noncomputable example := @TopologyByExample.Collapse.baireSpace
 assert_standard_axioms TopologyByExample.Collapse.baireSpace
@@ -757,6 +795,14 @@ example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] [TopologyByExample.WeightAtMostContinuum X] :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.CompactHausdorff.corsonCompact_weightAtMostContinuum_cardAtMostContinuum
+-- countable-baire-t1-abelian-homeo-implies-finite: Countable Baire T₁ spaces with an abelian homeomorphism group are finite
+example (X : Type u) [TopologicalSpace X] [Countable X] [BaireSpace X] [T1Space X] [TopologyByExample.AbelianHomeomorphismGroup X] :
+    Finite X :=
+    TopologyByExample.HomeoGroups.countable_baire_t1_abelian_finite
+-- countable-baire-t1-finite-homeo-implies-finite: Countable Baire T₁ spaces with a finite homeomorphism group are finite
+example (X : Type u) [TopologicalSpace X] [Countable X] [BaireSpace X] [T1Space X] [TopologyByExample.FiniteHomeomorphismGroup X] :
+    Finite X :=
+    TopologyByExample.HomeoGroups.countable_baire_t1_finiteHomeo_finite
 -- countable-chain-condition-discrete-implies-countable: Discrete spaces satisfying the countable chain condition are countable
 example (X : Type u) [TopologicalSpace X] (h1 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) [DiscreteTopology X] :
     Countable X :=
@@ -2059,6 +2105,10 @@ example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [TopologyB
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T0Space X] :
     TopologyByExample.SoberSpace X :=
     TopologyByExample.soberSpace_of_scatteredSpace
+-- scattered-t1-abelian-homeo-implies-finite: Scattered T₁ spaces with an abelian homeomorphism group are finite
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] [TopologyByExample.AbelianHomeomorphismGroup X] :
+    Finite X :=
+    TopologyByExample.HomeoGroups.scattered_t1_abelian_finite
 -- scattered-t1-rigid-implies-subsingleton: Scattered T₁ rigid spaces have at most one point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] [TopologyByExample.RigidSpace X] :
     Subsingleton X :=

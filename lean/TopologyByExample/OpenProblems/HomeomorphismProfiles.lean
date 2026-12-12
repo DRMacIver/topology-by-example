@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.FrontierMined
 
 /-!
-# Compact spaces with prescribed homeomorphism actions
+# Spaces with prescribed homeomorphism actions
 
 The digits in each name give the 23 truth values in the order of the
 homeomorphism group study. Each conjunction uses a subset of the properties
@@ -1295,5 +1295,1833 @@ def HomeomorphismProfile00011100001010101111000 : Prop :=
       ¬(TopologyByExample.OpenOrbitsSpace X) ∧
       TopologyByExample.HomeomorphismFixedPointProperty X ∧
       TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable nonabelian nontorsion
+homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism Groups, profile
+00000010011100001011000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+compact, is not Hausdorff, is T₁, does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, does not have a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00000010011100001011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable nonabelian
+nontorsion homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism Groups, profile
+00000010011100001101000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is not metrizable, does not have a countable homeomorphism group, does
+not have an abelian homeomorphism group, does not have a torsion homeomorphism group, does not
+have a compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00000010011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact metrizable uniquely homogeneous spaces, uncountable nonabelian nontorsion
+homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism Groups, profile
+00000010011100001101100; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is metrizable, does not have a countable homeomorphism group, does not
+have an abelian homeomorphism group, does not have a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00000010011100001101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable nonabelian nontorsion
+homeomorphism group, no COG, CDH [Topology by Example, Homeomorphism Groups, profile
+00000010011100101011000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+compact, is not Hausdorff, is T₁, does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, does not have a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00000010011100101011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable nonabelian
+nontorsion homeomorphism group, no COG, CDH [Topology by Example, Homeomorphism Groups, profile
+00000010011100101101000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is not metrizable, does not have a countable homeomorphism group, does
+not have an abelian homeomorphism group, does not have a torsion homeomorphism group, does not
+have a compact-open topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00000010011100101101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact metrizable uniquely homogeneous spaces, uncountable nonabelian nontorsion
+homeomorphism group, no COG, CDH [Topology by Example, Homeomorphism Groups, profile
+00000010011100101101100; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is metrizable, does not have a countable homeomorphism group, does not
+have an abelian homeomorphism group, does not have a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00000010011100101101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable nonabelian nontorsion
+homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism Groups, profile
+00000110011100001011000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+compact, is not Hausdorff, is T₁, does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, does not have a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00000110011100001011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable nonabelian
+nontorsion homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism Groups, profile
+00000110011100001101000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is not metrizable, does not have a countable homeomorphism group, does
+not have an abelian homeomorphism group, does not have a torsion homeomorphism group, has a
+compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00000110011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact metrizable uniquely homogeneous spaces, uncountable nonabelian nontorsion
+homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism Groups, profile
+00000110011100001101100; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is metrizable, does not have a countable homeomorphism group, does not
+have an abelian homeomorphism group, does not have a torsion homeomorphism group, has a
+compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00000110011100001101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Compact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable nonabelian nontorsion
+homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism Groups, profile
+00000110011100001111000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+compact, is Hausdorff, is not metrizable, does not have a countable homeomorphism group, does not
+have an abelian homeomorphism group, does not have a torsion homeomorphism group, has a
+compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00000110011100001111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable nonabelian nontorsion
+homeomorphism group, COG, CDH [Topology by Example, Homeomorphism Groups, profile
+00000110011100101011000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+compact, is not Hausdorff, is T₁, does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, does not have a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00000110011100101011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable nonabelian
+nontorsion homeomorphism group, COG, CDH [Topology by Example, Homeomorphism Groups, profile
+00000110011100101101000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is not metrizable, does not have a countable homeomorphism group, does
+not have an abelian homeomorphism group, does not have a torsion homeomorphism group, has a
+compact-open topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00000110011100101101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact metrizable uniquely homogeneous spaces, uncountable nonabelian nontorsion
+homeomorphism group, COG, CDH [Topology by Example, Homeomorphism Groups, profile
+00000110011100101101100; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is metrizable, does not have a countable homeomorphism group, does not
+have an abelian homeomorphism group, does not have a torsion homeomorphism group, has a
+compact-open topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00000110011100101101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Compact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable nonabelian nontorsion
+homeomorphism group, COG, CDH [Topology by Example, Homeomorphism Groups, profile
+00000110011100101111000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+compact, is Hausdorff, is not metrizable, does not have a countable homeomorphism group, does not
+have an abelian homeomorphism group, does not have a torsion homeomorphism group, has a
+compact-open topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00000110011100101111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable nonabelian torsion of
+exponent greater than two homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00001010011100001001000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is not Hausdorff, is T₁, does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, does not
+have a compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001010011100001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable nonabelian torsion of
+exponent greater than two homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00001010011100001011000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is compact, is not Hausdorff, is T₁, does not have a countable homeomorphism group,
+does not have an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001010011100001011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable nonabelian torsion
+of exponent greater than two homeomorphism group, no COG, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00001010011100001101000; Type A (ZFC)]. Does there exist a space
+that is uniquely homogeneous, is not compact, is Hausdorff, is not metrizable, does not have a
+countable homeomorphism group, does not have an abelian homeomorphism group, has a torsion
+homeomorphism group, does not have a compact-open topological homeomorphism group, and is not
+countable dense homogeneous? -/
+def HomeomorphismProfile00001010011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact metrizable uniquely homogeneous spaces, uncountable nonabelian torsion of exponent
+greater than two homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001010011100001101100; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is metrizable, does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, does not
+have a compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001010011100001101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable nonabelian torsion of
+exponent greater than two homeomorphism group, no COG, CDH [Topology by Example, Homeomorphism
+Groups, profile 00001010011100101001000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is not Hausdorff, is T₁, does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, does not
+have a compact-open topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001010011100101001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable nonabelian torsion of
+exponent greater than two homeomorphism group, no COG, CDH [Topology by Example, Homeomorphism
+Groups, profile 00001010011100101011000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is compact, is not Hausdorff, is T₁, does not have a countable homeomorphism group,
+does not have an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001010011100101011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable nonabelian torsion
+of exponent greater than two homeomorphism group, no COG, CDH [Topology by Example, Homeomorphism
+Groups, profile 00001010011100101101000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is not metrizable, does not have a countable
+homeomorphism group, does not have an abelian homeomorphism group, has a torsion homeomorphism
+group, does not have a compact-open topological homeomorphism group, and is countable dense
+homogeneous? -/
+def HomeomorphismProfile00001010011100101101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact metrizable uniquely homogeneous spaces, uncountable nonabelian torsion of exponent
+greater than two homeomorphism group, no COG, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001010011100101101100; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is metrizable, does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, does not
+have a compact-open topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001010011100101101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable nonabelian torsion of
+exponent greater than two homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00001110011100001001000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is not Hausdorff, is T₁, does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, has a
+compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001110011100001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable nonabelian torsion of
+exponent greater than two homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00001110011100001011000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is compact, is not Hausdorff, is T₁, does not have a countable homeomorphism group,
+does not have an abelian homeomorphism group, has a torsion homeomorphism group, has a
+compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001110011100001011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable nonabelian torsion
+of exponent greater than two homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00001110011100001101000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is not metrizable, does not have a countable
+homeomorphism group, does not have an abelian homeomorphism group, has a torsion homeomorphism
+group, has a compact-open topological homeomorphism group, and is not countable dense homogeneous?
+-/
+def HomeomorphismProfile00001110011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact metrizable uniquely homogeneous spaces, uncountable nonabelian torsion of exponent
+greater than two homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001110011100001101100; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is metrizable, does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, has a
+compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001110011100001101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Compact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable nonabelian torsion of
+exponent greater than two homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00001110011100001111000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is compact, is Hausdorff, is not metrizable, does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, has a
+compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001110011100001111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable nonabelian torsion of
+exponent greater than two homeomorphism group, COG, CDH [Topology by Example, Homeomorphism
+Groups, profile 00001110011100101001000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is not Hausdorff, is T₁, does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, has a
+compact-open topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001110011100101001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable nonabelian torsion of
+exponent greater than two homeomorphism group, COG, CDH [Topology by Example, Homeomorphism
+Groups, profile 00001110011100101011000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is compact, is not Hausdorff, is T₁, does not have a countable homeomorphism group,
+does not have an abelian homeomorphism group, has a torsion homeomorphism group, has a
+compact-open topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001110011100101011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable nonabelian torsion
+of exponent greater than two homeomorphism group, COG, CDH [Topology by Example, Homeomorphism
+Groups, profile 00001110011100101101000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is not metrizable, does not have a countable
+homeomorphism group, does not have an abelian homeomorphism group, has a torsion homeomorphism
+group, has a compact-open topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001110011100101101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact metrizable uniquely homogeneous spaces, uncountable nonabelian torsion of exponent
+greater than two homeomorphism group, COG, CDH [Topology by Example, Homeomorphism Groups, profile
+00001110011100101101100; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is metrizable, does not have a countable homeomorphism group, does not
+have an abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001110011100101101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Compact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable nonabelian torsion of
+exponent greater than two homeomorphism group, COG, CDH [Topology by Example, Homeomorphism
+Groups, profile 00001110011100101111000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is compact, is Hausdorff, is not metrizable, does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, has a
+compact-open topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001110011100101111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable abelian nontorsion
+homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism Groups, profile
+00010010011100001011000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+compact, is not Hausdorff, is T₁, does not have a countable homeomorphism group, has an abelian
+homeomorphism group, does not have a torsion homeomorphism group, does not have a compact-open
+topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00010010011100001011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable abelian nontorsion
+homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism Groups, profile
+00010010011100001101000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is not metrizable, does not have a countable homeomorphism group, has
+an abelian homeomorphism group, does not have a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00010010011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable abelian nontorsion
+homeomorphism group, no COG, CDH [Topology by Example, Homeomorphism Groups, profile
+00010010011100101011000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+compact, is not Hausdorff, is T₁, does not have a countable homeomorphism group, has an abelian
+homeomorphism group, does not have a torsion homeomorphism group, does not have a compact-open
+topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00010010011100101011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable abelian nontorsion
+homeomorphism group, no COG, CDH [Topology by Example, Homeomorphism Groups, profile
+00010010011100101101000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is not metrizable, does not have a countable homeomorphism group, has
+an abelian homeomorphism group, does not have a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00010010011100101101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact metrizable uniquely homogeneous spaces, uncountable abelian nontorsion
+homeomorphism group, no COG, CDH [Topology by Example, Homeomorphism Groups, profile
+00010010011100101101100; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is metrizable, does not have a countable homeomorphism group, has an
+abelian homeomorphism group, does not have a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00010010011100101101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable abelian nontorsion
+homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism Groups, profile
+00010110011100001011000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+compact, is not Hausdorff, is T₁, does not have a countable homeomorphism group, has an abelian
+homeomorphism group, does not have a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00010110011100001011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable abelian nontorsion
+homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism Groups, profile
+00010110011100001101000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is not metrizable, does not have a countable homeomorphism group, has
+an abelian homeomorphism group, does not have a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00010110011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact metrizable uniquely homogeneous spaces, uncountable abelian nontorsion
+homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism Groups, profile
+00010110011100001101100; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is metrizable, does not have a countable homeomorphism group, has an
+abelian homeomorphism group, does not have a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00010110011100001101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable abelian nontorsion
+homeomorphism group, COG, CDH [Topology by Example, Homeomorphism Groups, profile
+00010110011100101011000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+compact, is not Hausdorff, is T₁, does not have a countable homeomorphism group, has an abelian
+homeomorphism group, does not have a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00010110011100101011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable abelian nontorsion
+homeomorphism group, COG, CDH [Topology by Example, Homeomorphism Groups, profile
+00010110011100101101000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is not metrizable, does not have a countable homeomorphism group, has
+an abelian homeomorphism group, does not have a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00010110011100101101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact metrizable uniquely homogeneous spaces, uncountable abelian nontorsion
+homeomorphism group, COG, CDH [Topology by Example, Homeomorphism Groups, profile
+00010110011100101101100; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is metrizable, does not have a countable homeomorphism group, has an
+abelian homeomorphism group, does not have a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00010110011100101101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable abelian torsion of
+exponent greater than two homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00011010011100001001000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is not Hausdorff, is T₁, does not have a countable homeomorphism
+group, has an abelian homeomorphism group, has a torsion homeomorphism group, is not
+bihomogeneous, does not have a compact-open topological homeomorphism group, and is not countable
+dense homogeneous? -/
+def HomeomorphismProfile00011010011100001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable abelian torsion of exponent
+greater than two homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00011010011100001011000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is compact, is not Hausdorff, is T₁, does not have a countable homeomorphism group,
+has an abelian homeomorphism group, has a torsion homeomorphism group, is not bihomogeneous, does
+not have a compact-open topological homeomorphism group, and is not countable dense homogeneous?
+-/
+def HomeomorphismProfile00011010011100001011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable abelian torsion of
+exponent greater than two homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00011010011100001101000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is not metrizable, does not have a countable
+homeomorphism group, has an abelian homeomorphism group, has a torsion homeomorphism group, is not
+bihomogeneous, does not have a compact-open topological homeomorphism group, and is not countable
+dense homogeneous? -/
+def HomeomorphismProfile00011010011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact metrizable uniquely homogeneous spaces, uncountable abelian torsion of exponent
+greater than two homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00011010011100001101100; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is metrizable, does not have a countable homeomorphism
+group, has an abelian homeomorphism group, has a torsion homeomorphism group, is not
+bihomogeneous, does not have a compact-open topological homeomorphism group, and is not countable
+dense homogeneous? -/
+def HomeomorphismProfile00011010011100001101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable abelian torsion of
+exponent greater than two homeomorphism group, no COG, CDH [Topology by Example, Homeomorphism
+Groups, profile 00011010011100101001000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is not Hausdorff, is T₁, does not have a countable homeomorphism
+group, has an abelian homeomorphism group, has a torsion homeomorphism group, is not
+bihomogeneous, does not have a compact-open topological homeomorphism group, and is countable
+dense homogeneous? -/
+def HomeomorphismProfile00011010011100101001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable abelian torsion of exponent
+greater than two homeomorphism group, no COG, CDH [Topology by Example, Homeomorphism Groups,
+profile 00011010011100101011000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is compact, is not Hausdorff, is T₁, does not have a countable homeomorphism group,
+has an abelian homeomorphism group, has a torsion homeomorphism group, is not bihomogeneous, does
+not have a compact-open topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011010011100101011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable abelian torsion of
+exponent greater than two homeomorphism group, no COG, CDH [Topology by Example, Homeomorphism
+Groups, profile 00011010011100101101000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is not metrizable, does not have a countable
+homeomorphism group, has an abelian homeomorphism group, has a torsion homeomorphism group, is not
+bihomogeneous, does not have a compact-open topological homeomorphism group, and is countable
+dense homogeneous? -/
+def HomeomorphismProfile00011010011100101101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact metrizable uniquely homogeneous spaces, uncountable abelian torsion of exponent
+greater than two homeomorphism group, no COG, CDH [Topology by Example, Homeomorphism Groups,
+profile 00011010011100101101100; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is metrizable, does not have a countable homeomorphism
+group, has an abelian homeomorphism group, has a torsion homeomorphism group, is not
+bihomogeneous, does not have a compact-open topological homeomorphism group, and is countable
+dense homogeneous? -/
+def HomeomorphismProfile00011010011100101101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable Boolean homeomorphism
+group, no COG, no CDH [Topology by Example, Homeomorphism Groups, profile 00011011011100001001000;
+Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is not compact, is not
+Hausdorff, is T₁, does not have a countable homeomorphism group, has an abelian homeomorphism
+group, has a torsion homeomorphism group, is bihomogeneous, does not have a compact-open
+topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011011011100001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable Boolean homeomorphism group,
+no COG, no CDH [Topology by Example, Homeomorphism Groups, profile 00011011011100001011000; Type A
+(ZFC)]. Does there exist a space that is uniquely homogeneous, is compact, is not Hausdorff, is
+T₁, does not have a countable homeomorphism group, has an abelian homeomorphism group, has a
+torsion homeomorphism group, is bihomogeneous, does not have a compact-open topological
+homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011011011100001011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable Boolean
+homeomorphism group, no COG, no CDH, no compatible group [Topology by Example, Homeomorphism
+Groups, profile 00011011011100001101000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is not metrizable, does not have a countable
+homeomorphism group, has an abelian homeomorphism group, has a torsion homeomorphism group, is
+bihomogeneous, does not have a compact-open topological homeomorphism group, is not countable
+dense homogeneous, and does not admit a topological group structure? -/
+def HomeomorphismProfile00011011011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Noncompact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable Boolean homeomorphism
+group, no COG, CDH [Topology by Example, Homeomorphism Groups, profile 00011011011100101001000;
+Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is not compact, is not
+Hausdorff, is T₁, does not have a countable homeomorphism group, has an abelian homeomorphism
+group, has a torsion homeomorphism group, is bihomogeneous, does not have a compact-open
+topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011011011100101001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable Boolean homeomorphism group,
+no COG, CDH [Topology by Example, Homeomorphism Groups, profile 00011011011100101011000; Type A
+(ZFC)]. Does there exist a space that is uniquely homogeneous, is compact, is not Hausdorff, is
+T₁, does not have a countable homeomorphism group, has an abelian homeomorphism group, has a
+torsion homeomorphism group, is bihomogeneous, does not have a compact-open topological
+homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011011011100101011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable Boolean
+homeomorphism group, no COG, CDH, no compatible group [Topology by Example, Homeomorphism Groups,
+profile 00011011011100101101000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is not metrizable, does not have a countable
+homeomorphism group, has an abelian homeomorphism group, has a torsion homeomorphism group, is
+bihomogeneous, does not have a compact-open topological homeomorphism group, is countable dense
+homogeneous, and does not admit a topological group structure? -/
+def HomeomorphismProfile00011011011100101101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Noncompact metrizable uniquely homogeneous spaces, uncountable Boolean homeomorphism group, no
+COG, CDH, no compatible group [Topology by Example, Homeomorphism Groups, profile
+00011011011100101101100; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is metrizable, does not have a countable homeomorphism group, has an
+abelian homeomorphism group, has a torsion homeomorphism group, is bihomogeneous, does not have a
+compact-open topological homeomorphism group, is countable dense homogeneous, and does not admit a
+topological group structure? -/
+def HomeomorphismProfile00011011011100101101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Noncompact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable abelian torsion of
+exponent greater than two homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00011110011100001001000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is not Hausdorff, is T₁, does not have a countable homeomorphism
+group, has an abelian homeomorphism group, has a torsion homeomorphism group, is not
+bihomogeneous, has a compact-open topological homeomorphism group, and is not countable dense
+homogeneous? -/
+def HomeomorphismProfile00011110011100001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable abelian torsion of exponent
+greater than two homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00011110011100001011000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is compact, is not Hausdorff, is T₁, does not have a countable homeomorphism group,
+has an abelian homeomorphism group, has a torsion homeomorphism group, is not bihomogeneous, has a
+compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011110011100001011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable abelian torsion of
+exponent greater than two homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00011110011100001101000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is not metrizable, does not have a countable
+homeomorphism group, has an abelian homeomorphism group, has a torsion homeomorphism group, is not
+bihomogeneous, has a compact-open topological homeomorphism group, and is not countable dense
+homogeneous? -/
+def HomeomorphismProfile00011110011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact metrizable uniquely homogeneous spaces, uncountable abelian torsion of exponent
+greater than two homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00011110011100001101100; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is metrizable, does not have a countable homeomorphism
+group, has an abelian homeomorphism group, has a torsion homeomorphism group, is not
+bihomogeneous, has a compact-open topological homeomorphism group, and is not countable dense
+homogeneous? -/
+def HomeomorphismProfile00011110011100001101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable abelian torsion of
+exponent greater than two homeomorphism group, COG, CDH [Topology by Example, Homeomorphism
+Groups, profile 00011110011100101001000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is not Hausdorff, is T₁, does not have a countable homeomorphism
+group, has an abelian homeomorphism group, has a torsion homeomorphism group, is not
+bihomogeneous, has a compact-open topological homeomorphism group, and is countable dense
+homogeneous? -/
+def HomeomorphismProfile00011110011100101001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable abelian torsion of exponent
+greater than two homeomorphism group, COG, CDH [Topology by Example, Homeomorphism Groups, profile
+00011110011100101011000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+compact, is not Hausdorff, is T₁, does not have a countable homeomorphism group, has an abelian
+homeomorphism group, has a torsion homeomorphism group, is not bihomogeneous, has a compact-open
+topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011110011100101011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable abelian torsion of
+exponent greater than two homeomorphism group, COG, CDH [Topology by Example, Homeomorphism
+Groups, profile 00011110011100101101000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is not metrizable, does not have a countable
+homeomorphism group, has an abelian homeomorphism group, has a torsion homeomorphism group, is not
+bihomogeneous, has a compact-open topological homeomorphism group, and is countable dense
+homogeneous? -/
+def HomeomorphismProfile00011110011100101101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact metrizable uniquely homogeneous spaces, uncountable abelian torsion of exponent
+greater than two homeomorphism group, COG, CDH [Topology by Example, Homeomorphism Groups, profile
+00011110011100101101100; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is metrizable, does not have a countable homeomorphism group, has an
+abelian homeomorphism group, has a torsion homeomorphism group, is not bihomogeneous, has a
+compact-open topological homeomorphism group, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011110011100101101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable Boolean homeomorphism
+group, COG, no CDH [Topology by Example, Homeomorphism Groups, profile 00011111011100001001000;
+Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is not compact, is not
+Hausdorff, is T₁, does not have a countable homeomorphism group, has an abelian homeomorphism
+group, has a torsion homeomorphism group, is bihomogeneous, has a compact-open topological
+homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011111011100001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable Boolean homeomorphism group,
+COG, no CDH [Topology by Example, Homeomorphism Groups, profile 00011111011100001011000; Type A
+(ZFC)]. Does there exist a space that is uniquely homogeneous, is compact, is not Hausdorff, is
+T₁, does not have a countable homeomorphism group, has an abelian homeomorphism group, has a
+torsion homeomorphism group, is bihomogeneous, has a compact-open topological homeomorphism group,
+and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011111011100001011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable Boolean
+homeomorphism group, COG, no CDH, no compatible group [Topology by Example, Homeomorphism Groups,
+profile 00011111011100001101000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is not metrizable, does not have a countable
+homeomorphism group, has an abelian homeomorphism group, has a torsion homeomorphism group, is
+bihomogeneous, has a compact-open topological homeomorphism group, is not countable dense
+homogeneous, and does not admit a topological group structure? -/
+def HomeomorphismProfile00011111011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable Boolean
+homeomorphism group, COG, no CDH, compatible group [Topology by Example, Homeomorphism Groups,
+profile 00011111011100011101000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is not metrizable, does not have a countable
+homeomorphism group, has an abelian homeomorphism group, has a torsion homeomorphism group, is
+bihomogeneous, has a compact-open topological homeomorphism group, is not countable dense
+homogeneous, and admits a topological group structure? -/
+def HomeomorphismProfile00011111011100011101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Noncompact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable Boolean homeomorphism
+group, COG, CDH [Topology by Example, Homeomorphism Groups, profile 00011111011100101001000; Type
+A (ZFC)]. Does there exist a space that is uniquely homogeneous, is not compact, is not Hausdorff,
+is T₁, does not have a countable homeomorphism group, has an abelian homeomorphism group, has a
+torsion homeomorphism group, is bihomogeneous, has a compact-open topological homeomorphism group,
+and is countable dense homogeneous? -/
+def HomeomorphismProfile00011111011100101001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, uncountable Boolean homeomorphism group,
+COG, CDH [Topology by Example, Homeomorphism Groups, profile 00011111011100101011000; Type A
+(ZFC)]. Does there exist a space that is uniquely homogeneous, is compact, is not Hausdorff, is
+T₁, does not have a countable homeomorphism group, has an abelian homeomorphism group, has a
+torsion homeomorphism group, is bihomogeneous, has a compact-open topological homeomorphism group,
+and is countable dense homogeneous? -/
+def HomeomorphismProfile00011111011100101011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable Boolean
+homeomorphism group, COG, CDH, no compatible group [Topology by Example, Homeomorphism Groups,
+profile 00011111011100101101000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is not metrizable, does not have a countable
+homeomorphism group, has an abelian homeomorphism group, has a torsion homeomorphism group, is
+bihomogeneous, has a compact-open topological homeomorphism group, is countable dense homogeneous,
+and does not admit a topological group structure? -/
+def HomeomorphismProfile00011111011100101101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Noncompact metrizable uniquely homogeneous spaces, uncountable Boolean homeomorphism group,
+COG, CDH, no compatible group [Topology by Example, Homeomorphism Groups, profile
+00011111011100101101100; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is metrizable, does not have a countable homeomorphism group, has an
+abelian homeomorphism group, has a torsion homeomorphism group, is bihomogeneous, has a
+compact-open topological homeomorphism group, is countable dense homogeneous, and does not admit a
+topological group structure? -/
+def HomeomorphismProfile00011111011100101101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, uncountable Boolean
+homeomorphism group, COG, CDH, compatible group [Topology by Example, Homeomorphism Groups,
+profile 00011111011100111101000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is not metrizable, does not have a countable
+homeomorphism group, has an abelian homeomorphism group, has a torsion homeomorphism group, is
+bihomogeneous, has a compact-open topological homeomorphism group, is countable dense homogeneous,
+and admits a topological group structure? -/
+def HomeomorphismProfile00011111011100111101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Noncompact metrizable uniquely homogeneous spaces, uncountable Boolean homeomorphism group,
+COG, CDH, compatible group [Topology by Example, Homeomorphism Groups, profile
+00011111011100111101100; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is metrizable, does not have a countable homeomorphism group, has an
+abelian homeomorphism group, has a torsion homeomorphism group, is bihomogeneous, has a
+compact-open topological homeomorphism group, is countable dense homogeneous, and admits a
+topological group structure? -/
+def HomeomorphismProfile00011111011100111101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, countable nonabelian nontorsion
+homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism Groups, profile
+00100010011100001011000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+compact, is not Hausdorff, is T₁, has a countable homeomorphism group, does not have an abelian
+homeomorphism group, does not have a torsion homeomorphism group, does not have a compact-open
+topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00100010011100001011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, countable nonabelian
+nontorsion homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism Groups, profile
+00100010011100001101000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is not metrizable, has a countable homeomorphism group, does not have
+an abelian homeomorphism group, does not have a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00100010011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, countable nonabelian
+nontorsion homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism Groups, profile
+00100110011100001101000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is not metrizable, has a countable homeomorphism group, does not have
+an abelian homeomorphism group, does not have a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00100110011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact T₁ non-Hausdorff uniquely homogeneous spaces, countable nonabelian torsion of
+exponent greater than two homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00101010011100001001000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is not Hausdorff, is T₁, has a countable homeomorphism group, does
+not have an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00101010011100001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, countable nonabelian torsion of exponent
+greater than two homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00101010011100001011000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is compact, is not Hausdorff, is T₁, has a countable homeomorphism group, does not
+have an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00101010011100001011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, countable nonabelian torsion
+of exponent greater than two homeomorphism group, no COG, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00101010011100001101000; Type A (ZFC)]. Does there exist a space
+that is uniquely homogeneous, is not compact, is Hausdorff, is not metrizable, has a countable
+homeomorphism group, does not have an abelian homeomorphism group, has a torsion homeomorphism
+group, does not have a compact-open topological homeomorphism group, and is not countable dense
+homogeneous? -/
+def HomeomorphismProfile00101010011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact T₁ non-Hausdorff uniquely homogeneous spaces, countable nonabelian torsion of
+exponent greater than two homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00101110011100001001000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is not Hausdorff, is T₁, has a countable homeomorphism group, does
+not have an abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00101110011100001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, countable nonabelian torsion
+of exponent greater than two homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00101110011100001101000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is not metrizable, has a countable homeomorphism group,
+does not have an abelian homeomorphism group, has a torsion homeomorphism group, has a
+compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00101110011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, countable abelian nontorsion
+homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism Groups, profile
+00110010011100001011000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+compact, is not Hausdorff, is T₁, has a countable homeomorphism group, has an abelian
+homeomorphism group, does not have a torsion homeomorphism group, does not have a compact-open
+topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00110010011100001011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, countable abelian nontorsion
+homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism Groups, profile
+00110010011100001101000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is not metrizable, has a countable homeomorphism group, has an abelian
+homeomorphism group, does not have a torsion homeomorphism group, does not have a compact-open
+topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00110010011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, countable abelian nontorsion
+homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism Groups, profile
+00110110011100001101000; Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is
+not compact, is Hausdorff, is not metrizable, has a countable homeomorphism group, has an abelian
+homeomorphism group, does not have a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00110110011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact T₁ non-Hausdorff uniquely homogeneous spaces, countable abelian torsion of exponent
+greater than two homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00111010011100001001000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is not Hausdorff, is T₁, has a countable homeomorphism group, has an
+abelian homeomorphism group, has a torsion homeomorphism group, is not bihomogeneous, does not
+have a compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00111010011100001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, countable abelian torsion of exponent
+greater than two homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00111010011100001011000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is compact, is not Hausdorff, is T₁, has a countable homeomorphism group, has an
+abelian homeomorphism group, has a torsion homeomorphism group, is not bihomogeneous, does not
+have a compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00111010011100001011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, countable abelian torsion of
+exponent greater than two homeomorphism group, no COG, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00111010011100001101000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is not metrizable, has a countable homeomorphism group,
+has an abelian homeomorphism group, has a torsion homeomorphism group, is not bihomogeneous, does
+not have a compact-open topological homeomorphism group, and is not countable dense homogeneous?
+-/
+def HomeomorphismProfile00111010011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact T₁ non-Hausdorff uniquely homogeneous spaces, countable Boolean homeomorphism
+group, no COG, no CDH [Topology by Example, Homeomorphism Groups, profile 00111011011100001001000;
+Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is not compact, is not
+Hausdorff, is T₁, has a countable homeomorphism group, has an abelian homeomorphism group, has a
+torsion homeomorphism group, is bihomogeneous, does not have a compact-open topological
+homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00111011011100001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Compact T₁ non-Hausdorff uniquely homogeneous spaces, countable Boolean homeomorphism group,
+no COG, no CDH [Topology by Example, Homeomorphism Groups, profile 00111011011100001011000; Type A
+(ZFC)]. Does there exist a space that is uniquely homogeneous, is compact, is not Hausdorff, is
+T₁, has a countable homeomorphism group, has an abelian homeomorphism group, has a torsion
+homeomorphism group, is bihomogeneous, does not have a compact-open topological homeomorphism
+group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00111011011100001011000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      CompactSpace X ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, countable Boolean
+homeomorphism group, no COG, no CDH, no compatible group [Topology by Example, Homeomorphism
+Groups, profile 00111011011100001101000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is not metrizable, has a countable homeomorphism group,
+has an abelian homeomorphism group, has a torsion homeomorphism group, is bihomogeneous, does not
+have a compact-open topological homeomorphism group, is not countable dense homogeneous, and does
+not admit a topological group structure? -/
+def HomeomorphismProfile00111011011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Noncompact T₁ non-Hausdorff uniquely homogeneous spaces, countable abelian torsion of exponent
+greater than two homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00111110011100001001000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is not Hausdorff, is T₁, has a countable homeomorphism group, has an
+abelian homeomorphism group, has a torsion homeomorphism group, is not bihomogeneous, has a
+compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00111110011100001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, countable abelian torsion of
+exponent greater than two homeomorphism group, COG, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00111110011100001101000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is not metrizable, has a countable homeomorphism group,
+has an abelian homeomorphism group, has a torsion homeomorphism group, is not bihomogeneous, has a
+compact-open topological homeomorphism group, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00111110011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact T₁ non-Hausdorff uniquely homogeneous spaces, countable Boolean homeomorphism
+group, COG, no CDH [Topology by Example, Homeomorphism Groups, profile 00111111011100001001000;
+Type A (ZFC)]. Does there exist a space that is uniquely homogeneous, is not compact, is not
+Hausdorff, is T₁, has a countable homeomorphism group, has an abelian homeomorphism group, has a
+torsion homeomorphism group, is bihomogeneous, has a compact-open topological homeomorphism group,
+and is not countable dense homogeneous? -/
+def HomeomorphismProfile00111111011100001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff uniquely homogeneous spaces, countable Boolean
+homeomorphism group, COG, no CDH, no compatible group [Topology by Example, Homeomorphism Groups,
+profile 00111111011100001101000; Type A (ZFC)]. Does there exist a space that is uniquely
+homogeneous, is not compact, is Hausdorff, is not metrizable, has a countable homeomorphism group,
+has an abelian homeomorphism group, has a torsion homeomorphism group, is bihomogeneous, has a
+compact-open topological homeomorphism group, is not countable dense homogeneous, and does not
+admit a topological group structure? -/
+def HomeomorphismProfile00111111011100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.UniquelyHomogeneousSpace X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
 
 end TopologyByExample.OpenProblems.HomeomorphismProfiles

@@ -56,6 +56,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
+public import TopologyByExample.Spaces.GapGrid
 public import TopologyByExample.Spaces.HewittBernsteinTPD
 public import TopologyByExample.Spaces.HewittCondensedBernsteinCone
 public import TopologyByExample.Spaces.HewittCondensedBernsteinNiemytzki
@@ -1203,6 +1204,29 @@ noncomputable example := @TopologyByExample.FranklinRajagopalan.notMem_closure_i
 assert_standard_axioms TopologyByExample.FranklinRajagopalan.notMem_closure_image_of_isStationary
 -- franklin-rajagopalan-power-plus-compactification
 noncomputable example : TopologicalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence) := inferInstance
+-- gap-grid
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.GapGrid.X := inferInstance
+-- gap-grid: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.GapGrid.X :=
+    TopologyByExample.Spaces.GapGrid.abelian
+-- gap-grid: alexandrov = true
+example : AlexandrovDiscrete TopologyByExample.Spaces.GapGrid.X :=
+    inferInstance
+-- gap-grid: countable = true
+example : Countable TopologyByExample.Spaces.GapGrid.X :=
+    inferInstance
+-- gap-grid: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.Spaces.GapGrid.X :=
+    TopologyByExample.Spaces.GapGrid.hyperconnected
+-- gap-grid: t0 = true
+example : T0Space TopologyByExample.Spaces.GapGrid.X :=
+    TopologyByExample.Spaces.GapGrid.t0Space
+-- gap-grid: t1 = false
+example : ¬(T1Space TopologyByExample.Spaces.GapGrid.X) :=
+    TopologyByExample.Spaces.GapGrid.not_t1
+-- gap-grid: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.GapGrid.X :=
+    TopologyByExample.Spaces.GapGrid.unique
 -- hewitt-bernstein-tpd
 noncomputable example : TopologicalSpace TopologyByExample.HewittBernsteinTPD.Space := inferInstance
 -- hewitt-bernstein-tpd: countably-metacompact = true

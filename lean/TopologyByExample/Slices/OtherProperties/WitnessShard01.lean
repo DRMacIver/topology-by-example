@@ -3874,7 +3874,7 @@ private theorem fact1471 : TopologyByExample.SigmaLocallyFiniteBase (sp125) :=
 private theorem fact1472 : NormalSpace (sp125) :=
   propLogic7 _ _ _ fact1469 fact1471 (fun _ _ ↦ «conditional_rule.regular-sigma-locally-finite-base-implies-normal» (X := (sp125)))
 private theorem fact1473 : PerfectlyNormalSpace (sp125) :=
-  propLogic178 _ _ _ _ fact1469 fact1472 fact1471 (fun _ _ _ ↦ «conditional_rule.regular-normal-sigma-locally-finite-base-implies-perfectly-normal» (X := (sp125)))
+  propLogic179 _ _ _ _ fact1469 fact1472 fact1471 (fun _ _ _ ↦ «conditional_rule.regular-normal-sigma-locally-finite-base-implies-perfectly-normal» (X := (sp125)))
 private theorem fact1474 : CompletelyNormalSpace (sp125) :=
   propLogic4 _ _ fact1473 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (sp125)))
 private theorem fact1475 : ¬(PreconnectedSpace (sp125)) :=
@@ -4060,7 +4060,7 @@ private theorem fact1547 : ¬(ZeroDimensionalSpace (sp144)) :=
 private theorem fact1548 : ¬(TopologicalSpace.MetrizableSpace (sp144)) :=
   propLogic30 _ _ _ Shared00.fact87 («conditional_rule.sum-metrizable» (X := (TopologyByExample.AttachedDispersionFan)) (Y := (TopologyByExample.LeftRay)))
 private theorem fact1549 : TopologyByExample.HasClosedPoint (sp117) :=
-  propLogic179 _ _ _ Shared03.fact1965 («conditional_rule.sum-has-closed-point» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
+  propLogic180 _ _ _ Shared03.fact1965 («conditional_rule.sum-has-closed-point» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
 private theorem fact1550 : ¬(T0Space (sp52)) :=
   propLogic57 _ _ fact1549 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (sp117)))
 private theorem fact1551 : ¬(T1Space (sp52)) :=
@@ -4079,7 +4079,7 @@ private theorem fact1555 : ¬(RegularSpace (sp180)) :=
   have _h3463 : Nonempty TopologyByExample.LeftRay := condition1509
   propLogic48 _ _ _ Shared03.fact1422 («conditional_rule.product-regular» (X := (Circle)) (Y := (TopologyByExample.LeftRay)))
 private theorem fact1556 : ¬(RegularSpace (sp117)) :=
-  propLogic180 _ _ _ fact1555 («conditional_rule.sum-regular» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1555 («conditional_rule.sum-regular» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
 private theorem fact1557 : ¬(RegularSpace (sp52)) :=
   propLogic61 _ _ _ fact1549 fact1556 («conditional_rule.indiscrete-loop-blowup-regular» (X := (sp117)))
 private theorem fact1558 : ¬(CompletelyRegularSpace (sp180)) :=
@@ -4087,7 +4087,7 @@ private theorem fact1558 : ¬(CompletelyRegularSpace (sp180)) :=
   have _h3471 : Nonempty TopologyByExample.LeftRay := condition1509
   propLogic48 _ _ _ Shared03.fact1423 («conditional_rule.product-completely-regular» (X := (Circle)) (Y := (TopologyByExample.LeftRay)))
 private theorem fact1559 : ¬(CompletelyRegularSpace (sp117)) :=
-  propLogic180 _ _ _ fact1558 («conditional_rule.sum-completely-regular» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1558 («conditional_rule.sum-completely-regular» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
 private theorem fact1560 : ¬(CompletelyRegularSpace (sp52)) :=
   propLogic59 _ _ _ fact1549 fact1559 («conditional_rule.indiscrete-loop-blowup-completely-regular» (X := (sp117)))
 private theorem fact1561 : NormalSpace (sp180) :=
@@ -4097,16 +4097,16 @@ private theorem fact1562 : NormalSpace (sp117) :=
 private theorem fact1563 : NormalSpace (sp52) :=
   propLogic62 _ _ _ fact1549 fact1562 («conditional_rule.indiscrete-loop-blowup-normal» (X := (sp117)))
 private theorem fact1564 : ¬(CompletelyNormalSpace (sp180)) :=
-  propLogic181 _ _ _ _ _ _ _ _ _ Shared03.fact1441 Shared00.fact118 Shared00.fact113 Shared00.fact112 («conditional_rule.product-first-countable-not-completely-normal» (X := (Circle)) (Y := (TopologyByExample.LeftRay)))
+  propLogic182 _ _ _ _ _ _ _ _ _ Shared03.fact1441 Shared00.fact118 Shared00.fact113 Shared00.fact112 («conditional_rule.product-first-countable-not-completely-normal» (X := (Circle)) (Y := (TopologyByExample.LeftRay)))
 private theorem fact1565 : ¬(CompletelyNormalSpace (sp117)) :=
-  propLogic180 _ _ _ fact1564 («conditional_rule.sum-completely-normal» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1564 («conditional_rule.sum-completely-normal» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
 private theorem fact1566 : ¬(CompletelyNormalSpace (sp52)) :=
   propLogic59 _ _ _ fact1549 fact1565 («conditional_rule.indiscrete-loop-blowup-completely-normal» (X := (sp117)))
 private theorem fact1567 : ¬(PerfectlyNormalSpace (sp180)) :=
   have _h3490 : Nonempty Circle := condition1554
   propLogic32 _ _ Shared03.fact1441 («conditional_rule.product-perfectly-normal-second-factor» (X := (Circle)) (Y := (TopologyByExample.LeftRay)))
 private theorem fact1568 : ¬(PerfectlyNormalSpace (sp117)) :=
-  propLogic180 _ _ _ fact1567 («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1567 («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
 private theorem fact1569 : ¬(PerfectlyNormalSpace (sp52)) :=
   propLogic61 _ _ _ fact1549 fact1568 («conditional_rule.indiscrete-loop-blowup-perfectly-normal» (X := (sp117)))
 set_option maxHeartbeats 0 in
@@ -4163,7 +4163,7 @@ private theorem fact1588 : ¬(SecondCountableTopology (sp180)) :=
   have _h3537 : Nonempty Circle := condition1554
   propLogic32 _ _ Shared03.fact1444 («conditional_rule.product-second-countable-second-factor» (X := (Circle)) (Y := (TopologyByExample.LeftRay)))
 private theorem fact1589 : ¬(SecondCountableTopology (sp117)) :=
-  propLogic180 _ _ _ fact1588 («conditional_rule.sum-second-countable» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1588 («conditional_rule.sum-second-countable» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
 private theorem fact1590 : ¬(SecondCountableTopology (sp52)) :=
   propLogic61 _ _ _ fact1549 fact1589 («conditional_rule.indiscrete-loop-blowup-second-countable» (X := (sp117)))
 private theorem fact1591 : TopologicalSpace.SeparableSpace (sp180) :=
@@ -4176,7 +4176,7 @@ private theorem fact1594 : ¬(LindelofSpace (sp180)) :=
   have _h3550 : Nonempty Circle := condition1554
   propLogic32 _ _ Shared03.fact1411 («conditional_rule.product-lindelof-second-factor» (X := (Circle)) (Y := (TopologyByExample.LeftRay)))
 private theorem fact1595 : ¬(LindelofSpace (sp117)) :=
-  propLogic180 _ _ _ fact1594 («conditional_rule.sum-lindelof» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1594 («conditional_rule.sum-lindelof» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
 private theorem fact1596 : ¬(LindelofSpace (sp52)) :=
   propLogic61 _ _ _ fact1549 fact1595 («conditional_rule.indiscrete-loop-blowup-lindelof» (X := (sp117)))
 private theorem fact1597 : ¬(TopologicalSpace.MetrizableSpace (sp52)) :=
@@ -4210,19 +4210,19 @@ private theorem fact1610 : ¬(T1Space (sp180)) :=
   have _h3583 : Nonempty TopologyByExample.LeftRay := condition1509
   propLogic48 _ _ _ Shared03.fact1420 («conditional_rule.product-t1» (X := (Circle)) (Y := (TopologyByExample.LeftRay)))
 private theorem fact1611 : ¬(T1Space (sp117)) :=
-  propLogic180 _ _ _ fact1610 («conditional_rule.sum-t1» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1610 («conditional_rule.sum-t1» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
 private theorem fact1612 : ¬(T2Space (sp180)) :=
   have _h3588 : Nonempty Circle := condition1554
   have _h3589 : Nonempty TopologyByExample.LeftRay := condition1509
   propLogic48 _ _ _ Shared03.fact1438 («conditional_rule.product-t2» (X := (Circle)) (Y := (TopologyByExample.LeftRay)))
 private theorem fact1613 : ¬(T2Space (sp117)) :=
-  propLogic180 _ _ _ fact1612 («conditional_rule.sum-t2» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1612 («conditional_rule.sum-t2» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
 private theorem fact1614 : ¬(T25Space (sp180)) :=
   have _h3594 : Nonempty Circle := condition1554
   have _h3595 : Nonempty TopologyByExample.LeftRay := condition1509
   propLogic48 _ _ _ Shared03.fact1470 («conditional_rule.product-urysohn» (X := (Circle)) (Y := (TopologyByExample.LeftRay)))
 private theorem fact1615 : ¬(T25Space (sp117)) :=
-  propLogic180 _ _ _ fact1614 («conditional_rule.sum-urysohn» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1614 («conditional_rule.sum-urysohn» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
 private theorem fact1616 : ¬(TotallyDisconnectedSpace (sp117)) :=
   propLogic119 _ _ _ Shared02.fact202 («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
 private theorem fact1617 : ¬(TotallySeparatedSpace (sp117)) :=
@@ -4234,7 +4234,7 @@ private theorem fact1619 : ¬(TopologicalSpace.MetrizableSpace (sp180)) :=
   have _h3607 : Nonempty TopologyByExample.LeftRay := condition1509
   propLogic48 _ _ _ Shared03.fact1439 («conditional_rule.product-metrizable» (X := (Circle)) (Y := (TopologyByExample.LeftRay)))
 private theorem fact1620 : ¬(TopologicalSpace.MetrizableSpace (sp117)) :=
-  propLogic180 _ _ _ fact1619 («conditional_rule.sum-metrizable» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1619 («conditional_rule.sum-metrizable» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (sp180)))
 private theorem fact1621 : ¬(T0Space (sp19)) :=
   propLogic80 _ _ fact1550 («conditional_rule.uniform-cone-t0» (X := (sp52)))
 private theorem fact1622 : ¬(T1Space (sp19)) :=
@@ -4304,7 +4304,7 @@ private theorem fact1651 : ¬(SeqCompactSpace (sp19)) :=
 private theorem fact1652 : ¬(WeaklyLocallyCompactSpace (sp19)) :=
   propLogic80 _ _ fact1599 («conditional_rule.uniform-cone-weakly-locally-compact» (X := (sp52)))
 private theorem fact1653 : TopologyByExample.HasClosedPoint (sp142) :=
-  propLogic179 _ _ _ Shared02.fact269 («conditional_rule.sum-has-closed-point» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
+  propLogic180 _ _ _ Shared02.fact269 («conditional_rule.sum-has-closed-point» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
 private theorem fact1654 : ¬(T0Space (sp73)) :=
   propLogic57 _ _ fact1653 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (sp142)))
 private theorem fact1655 : ¬(T1Space (sp73)) :=
@@ -4322,11 +4322,11 @@ private theorem fact1660 : ¬(T2Space (sp73)) :=
 private theorem fact1661 : ¬(T25Space (sp73)) :=
   propLogic0 _ _ fact1660 (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (sp73)))
 private theorem fact1662 : ¬(RegularSpace (sp142)) :=
-  propLogic180 _ _ _ fact1555 («conditional_rule.sum-regular» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1555 («conditional_rule.sum-regular» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
 private theorem fact1663 : ¬(RegularSpace (sp73)) :=
   propLogic61 _ _ _ fact1653 fact1662 («conditional_rule.indiscrete-loop-blowup-regular» (X := (sp142)))
 private theorem fact1664 : ¬(CompletelyRegularSpace (sp142)) :=
-  propLogic180 _ _ _ fact1558 («conditional_rule.sum-completely-regular» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1558 («conditional_rule.sum-completely-regular» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
 private theorem fact1665 : ¬(CompletelyRegularSpace (sp73)) :=
   propLogic59 _ _ _ fact1653 fact1664 («conditional_rule.indiscrete-loop-blowup-completely-regular» (X := (sp142)))
 private theorem fact1666 : NormalSpace (sp142) :=
@@ -4334,11 +4334,11 @@ private theorem fact1666 : NormalSpace (sp142) :=
 private theorem fact1667 : NormalSpace (sp73) :=
   propLogic62 _ _ _ fact1653 fact1666 («conditional_rule.indiscrete-loop-blowup-normal» (X := (sp142)))
 private theorem fact1668 : ¬(CompletelyNormalSpace (sp142)) :=
-  propLogic180 _ _ _ fact1564 («conditional_rule.sum-completely-normal» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1564 («conditional_rule.sum-completely-normal» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
 private theorem fact1669 : ¬(CompletelyNormalSpace (sp73)) :=
   propLogic59 _ _ _ fact1653 fact1668 («conditional_rule.indiscrete-loop-blowup-completely-normal» (X := (sp142)))
 private theorem fact1670 : ¬(PerfectlyNormalSpace (sp142)) :=
-  propLogic180 _ _ _ fact1567 («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1567 («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
 private theorem fact1671 : ¬(PerfectlyNormalSpace (sp73)) :=
   propLogic61 _ _ _ fact1653 fact1670 («conditional_rule.indiscrete-loop-blowup-perfectly-normal» (X := (sp142)))
 private theorem fact1672 : ¬(PreconnectedSpace (sp142)) :=
@@ -4378,7 +4378,7 @@ private theorem fact1686 : TopologicalSpace.SeparableSpace (sp142) :=
 private theorem fact1687 : TopologicalSpace.SeparableSpace (sp73) :=
   propLogic62 _ _ _ fact1653 fact1686 («conditional_rule.indiscrete-loop-blowup-separable» (X := (sp142)))
 private theorem fact1688 : ¬(LindelofSpace (sp142)) :=
-  propLogic180 _ _ _ fact1594 («conditional_rule.sum-lindelof» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1594 («conditional_rule.sum-lindelof» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
 private theorem fact1689 : ¬(LindelofSpace (sp73)) :=
   propLogic61 _ _ _ fact1653 fact1688 («conditional_rule.indiscrete-loop-blowup-lindelof» (X := (sp142)))
 private theorem fact1690 : ¬(TopologicalSpace.MetrizableSpace (sp73)) :=
@@ -4392,7 +4392,7 @@ private theorem fact1693 : ¬(SigmaCompactSpace (sp180)) :=
   have _h3762 : Nonempty TopologyByExample.LeftRay := condition1509
   propLogic48 _ _ _ Shared03.fact1412 («conditional_rule.product-sigma-compact» (X := (Circle)) (Y := (TopologyByExample.LeftRay)))
 private theorem fact1694 : ¬(SigmaCompactSpace (sp142)) :=
-  propLogic180 _ _ _ fact1693 («conditional_rule.sum-sigma-compact» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1693 («conditional_rule.sum-sigma-compact» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
 private theorem fact1695 : ¬(SigmaCompactSpace (sp73)) :=
   propLogic61 _ _ _ fact1653 fact1694 («conditional_rule.indiscrete-loop-blowup-sigma-compact» (X := (sp142)))
 private theorem fact1696 : ¬(CountablyCompactSpace (sp142)) :=
@@ -4410,11 +4410,11 @@ private theorem fact1701 : ¬(WeaklyLocallyCompactSpace (sp73)) :=
 private theorem fact1702 : T0Space (sp142) :=
   propLogic116 _ _ _ Shared02.fact287 fact1608 («conditional_rule.sum-t0» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
 private theorem fact1703 : ¬(T1Space (sp142)) :=
-  propLogic180 _ _ _ fact1610 («conditional_rule.sum-t1» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1610 («conditional_rule.sum-t1» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
 private theorem fact1704 : ¬(T2Space (sp142)) :=
-  propLogic180 _ _ _ fact1612 («conditional_rule.sum-t2» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1612 («conditional_rule.sum-t2» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
 private theorem fact1705 : ¬(T25Space (sp142)) :=
-  propLogic180 _ _ _ fact1614 («conditional_rule.sum-urysohn» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1614 («conditional_rule.sum-urysohn» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
 private theorem fact1706 : ¬(TotallyDisconnectedSpace (sp142)) :=
   propLogic119 _ _ _ Shared01.fact36 («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.Butterfly)) (Y := (sp180)))
 private theorem fact1707 : ¬(TotallySeparatedSpace (sp142)) :=
@@ -4766,19 +4766,19 @@ private theorem fact1858 : T0Space (sp112) :=
 private theorem fact1859 : T1Space (sp112) :=
   propLogic116 _ _ _ Shared03.fact105 Shared03.fact1315 («conditional_rule.sum-t1» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
 private theorem fact1860 : ¬(T2Space (sp112)) :=
-  propLogic180 _ _ _ Shared03.fact1318 («conditional_rule.sum-t2» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
+  propLogic181 _ _ _ Shared03.fact1318 («conditional_rule.sum-t2» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
 private theorem fact1861 : ¬(T25Space (sp112)) :=
-  propLogic180 _ _ _ Shared03.fact1331 («conditional_rule.sum-urysohn» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
+  propLogic181 _ _ _ Shared03.fact1331 («conditional_rule.sum-urysohn» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
 private theorem fact1862 : ¬(RegularSpace (sp112)) :=
-  propLogic180 _ _ _ Shared03.fact1304 («conditional_rule.sum-regular» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
+  propLogic181 _ _ _ Shared03.fact1304 («conditional_rule.sum-regular» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
 private theorem fact1863 : ¬(CompletelyRegularSpace (sp112)) :=
-  propLogic180 _ _ _ Shared03.fact1289 («conditional_rule.sum-completely-regular» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
+  propLogic181 _ _ _ Shared03.fact1289 («conditional_rule.sum-completely-regular» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
 private theorem fact1864 : ¬(NormalSpace (sp112)) :=
-  propLogic180 _ _ _ Shared03.fact1301 («conditional_rule.sum-normal» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
+  propLogic181 _ _ _ Shared03.fact1301 («conditional_rule.sum-normal» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
 private theorem fact1865 : ¬(CompletelyNormalSpace (sp112)) :=
-  propLogic180 _ _ _ Shared03.fact1287 («conditional_rule.sum-completely-normal» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
+  propLogic181 _ _ _ Shared03.fact1287 («conditional_rule.sum-completely-normal» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
 private theorem fact1866 : ¬(PerfectlyNormalSpace (sp112)) :=
-  propLogic180 _ _ _ Shared03.fact1303 («conditional_rule.sum-perfectly-normal» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
+  propLogic181 _ _ _ Shared03.fact1303 («conditional_rule.sum-perfectly-normal» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition1867 : Nonempty TopologyByExample.ConcentricCircles := by
@@ -4806,21 +4806,21 @@ private theorem fact1871 : ¬(LocallyConnectedSpace (sp112)) :=
 private theorem fact1872 : ¬(LocallyPathConnectedSpace (sp112)) :=
   propLogic119 _ _ _ Shared03.fact89 («conditional_rule.sum-locally-path-connected» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
 private theorem fact1873 : ¬(TotallyDisconnectedSpace (sp112)) :=
-  propLogic180 _ _ _ Shared03.fact1327 («conditional_rule.sum-totally-disconnected» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
+  propLogic181 _ _ _ Shared03.fact1327 («conditional_rule.sum-totally-disconnected» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
 private theorem fact1874 : ¬(TotallySeparatedSpace (sp112)) :=
-  propLogic180 _ _ _ Shared03.fact1329 («conditional_rule.sum-totally-separated» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
+  propLogic181 _ _ _ Shared03.fact1329 («conditional_rule.sum-totally-separated» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
 private theorem fact1875 : ¬(ZeroDimensionalSpace (sp112)) :=
-  propLogic180 _ _ _ Shared03.fact1332 («conditional_rule.sum-zero-dimensional» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
+  propLogic181 _ _ _ Shared03.fact1332 («conditional_rule.sum-zero-dimensional» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
 private theorem fact1876 : FirstCountableTopology (sp112) :=
   propLogic116 _ _ _ Shared03.fact78 Shared03.fact1293 («conditional_rule.sum-first-countable» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
 private theorem fact1877 : ¬(SecondCountableTopology (sp112)) :=
-  propLogic180 _ _ _ Shared03.fact1308 («conditional_rule.sum-second-countable» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
+  propLogic181 _ _ _ Shared03.fact1308 («conditional_rule.sum-second-countable» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
 private theorem fact1878 : ¬(TopologicalSpace.SeparableSpace (sp112)) :=
-  propLogic180 _ _ _ Shared03.fact1309 («conditional_rule.sum-separable» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
+  propLogic181 _ _ _ Shared03.fact1309 («conditional_rule.sum-separable» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
 private theorem fact1879 : LindelofSpace (sp112) :=
   propLogic116 _ _ _ Shared03.fact86 Shared03.fact1298 («conditional_rule.sum-lindelof» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
 private theorem fact1880 : ¬(TopologicalSpace.MetrizableSpace (sp112)) :=
-  propLogic180 _ _ _ Shared03.fact1300 («conditional_rule.sum-metrizable» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
+  propLogic181 _ _ _ Shared03.fact1300 («conditional_rule.sum-metrizable» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
 private theorem fact1881 : ¬(CompactSpace (sp112)) :=
   propLogic119 _ _ _ Shared03.fact63 («conditional_rule.sum-compact» (X := (ℕ → ℕ)) (Y := ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.ConcentricCircles))))
 private theorem fact1882 : ¬(SigmaCompactSpace (sp112)) :=
@@ -7956,7 +7956,7 @@ private theorem fact3297 : ¬(ZeroDimensionalSpace (sp50)) :=
 private theorem fact3298 : ¬(TopologicalSpace.MetrizableSpace (sp50)) :=
   propLogic87 _ _ _ _ _ Shared02.fact269 Shared03.fact1169 Shared01.fact32 («conditional_rule.wedge-metrizable» (X := (TopologyByExample.Butterfly)) (Y := (sp164)))
 private theorem fact3299 : TopologyByExample.HasClosedPoint (sp104) :=
-  propLogic179 _ _ _ Shared02.fact269 («conditional_rule.sum-has-closed-point» (X := (TopologyByExample.Butterfly)) (Y := (sp160)))
+  propLogic180 _ _ _ Shared02.fact269 («conditional_rule.sum-has-closed-point» (X := (TopologyByExample.Butterfly)) (Y := (sp160)))
 private theorem fact3300 : ¬(T0Space (sp45)) :=
   propLogic57 _ _ fact3299 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (sp104)))
 private theorem fact3301 : ¬(T1Space (sp45)) :=
@@ -7993,7 +7993,7 @@ private theorem fact3309 : ¬(RegularSpace (sp160)) :=
   have _h7258 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition3308
   propLogic48 _ _ _ Shared01.fact246 («conditional_rule.product-regular» (X := (Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact3310 : ¬(RegularSpace (sp104)) :=
-  propLogic180 _ _ _ fact3309 («conditional_rule.sum-regular» (X := (TopologyByExample.Butterfly)) (Y := (sp160)))
+  propLogic181 _ _ _ fact3309 («conditional_rule.sum-regular» (X := (TopologyByExample.Butterfly)) (Y := (sp160)))
 private theorem fact3311 : ¬(RegularSpace (sp45)) :=
   propLogic61 _ _ _ fact3299 fact3310 («conditional_rule.indiscrete-loop-blowup-regular» (X := (sp104)))
 private theorem fact3312 : ¬(CompletelyRegularSpace (sp160)) :=
@@ -8001,7 +8001,7 @@ private theorem fact3312 : ¬(CompletelyRegularSpace (sp160)) :=
   have _h7266 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition3308
   propLogic48 _ _ _ Shared01.fact231 («conditional_rule.product-completely-regular» (X := (Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact3313 : ¬(CompletelyRegularSpace (sp104)) :=
-  propLogic180 _ _ _ fact3312 («conditional_rule.sum-completely-regular» (X := (TopologyByExample.Butterfly)) (Y := (sp160)))
+  propLogic181 _ _ _ fact3312 («conditional_rule.sum-completely-regular» (X := (TopologyByExample.Butterfly)) (Y := (sp160)))
 private theorem fact3314 : ¬(CompletelyRegularSpace (sp45)) :=
   propLogic59 _ _ _ fact3299 fact3313 («conditional_rule.indiscrete-loop-blowup-completely-regular» (X := (sp104)))
 private theorem fact3315 : NormalSpace (sp160) :=
@@ -8011,16 +8011,16 @@ private theorem fact3316 : NormalSpace (sp104) :=
 private theorem fact3317 : NormalSpace (sp45) :=
   propLogic62 _ _ _ fact3299 fact3316 («conditional_rule.indiscrete-loop-blowup-normal» (X := (sp104)))
 private theorem fact3318 : ¬(CompletelyNormalSpace (sp160)) :=
-  propLogic181 _ _ _ _ _ _ _ _ _ Shared01.fact245 Shared00.fact118 Shared00.fact113 Shared00.fact112 («conditional_rule.product-first-countable-not-completely-normal» (X := (Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic182 _ _ _ _ _ _ _ _ _ Shared01.fact245 Shared00.fact118 Shared00.fact113 Shared00.fact112 («conditional_rule.product-first-countable-not-completely-normal» (X := (Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact3319 : ¬(CompletelyNormalSpace (sp104)) :=
-  propLogic180 _ _ _ fact3318 («conditional_rule.sum-completely-normal» (X := (TopologyByExample.Butterfly)) (Y := (sp160)))
+  propLogic181 _ _ _ fact3318 («conditional_rule.sum-completely-normal» (X := (TopologyByExample.Butterfly)) (Y := (sp160)))
 private theorem fact3320 : ¬(CompletelyNormalSpace (sp45)) :=
   propLogic59 _ _ _ fact3299 fact3319 («conditional_rule.indiscrete-loop-blowup-completely-normal» (X := (sp104)))
 private theorem fact3321 : ¬(PerfectlyNormalSpace (sp160)) :=
   have _h7285 : Nonempty Circle := condition1554
   propLogic32 _ _ Shared01.fact245 («conditional_rule.product-perfectly-normal-second-factor» (X := (Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact3322 : ¬(PerfectlyNormalSpace (sp104)) :=
-  propLogic180 _ _ _ fact3321 («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.Butterfly)) (Y := (sp160)))
+  propLogic181 _ _ _ fact3321 («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.Butterfly)) (Y := (sp160)))
 private theorem fact3323 : ¬(PerfectlyNormalSpace (sp45)) :=
   propLogic61 _ _ _ fact3299 fact3322 («conditional_rule.indiscrete-loop-blowup-perfectly-normal» (X := (sp104)))
 set_option maxHeartbeats 0 in
@@ -8072,7 +8072,7 @@ private theorem fact3341 : ¬(TopologicalSpace.SeparableSpace (sp160)) :=
   have _h7331 : Nonempty Circle := condition1554
   propLogic32 _ _ Shared02.fact2031 («conditional_rule.product-separable-second-factor» (X := (Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact3342 : ¬(TopologicalSpace.SeparableSpace (sp104)) :=
-  propLogic180 _ _ _ fact3341 («conditional_rule.sum-separable» (X := (TopologyByExample.Butterfly)) (Y := (sp160)))
+  propLogic181 _ _ _ fact3341 («conditional_rule.sum-separable» (X := (TopologyByExample.Butterfly)) (Y := (sp160)))
 private theorem fact3343 : ¬(TopologicalSpace.SeparableSpace (sp45)) :=
   propLogic61 _ _ _ fact3299 fact3342 («conditional_rule.indiscrete-loop-blowup-separable» (X := (sp104)))
 private theorem fact3344 : LindelofSpace (sp160) :=
@@ -8114,19 +8114,19 @@ private theorem fact3361 : ¬(T1Space (sp160)) :=
   have _h7372 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition3308
   propLogic48 _ _ _ Shared01.fact240 («conditional_rule.product-t1» (X := (Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact3362 : ¬(T1Space (sp104)) :=
-  propLogic180 _ _ _ fact3361 («conditional_rule.sum-t1» (X := (TopologyByExample.Butterfly)) (Y := (sp160)))
+  propLogic181 _ _ _ fact3361 («conditional_rule.sum-t1» (X := (TopologyByExample.Butterfly)) (Y := (sp160)))
 private theorem fact3363 : ¬(T2Space (sp160)) :=
   have _h7377 : Nonempty Circle := condition1554
   have _h7378 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition3308
   propLogic48 _ _ _ Shared01.fact241 («conditional_rule.product-t2» (X := (Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact3364 : ¬(T2Space (sp104)) :=
-  propLogic180 _ _ _ fact3363 («conditional_rule.sum-t2» (X := (TopologyByExample.Butterfly)) (Y := (sp160)))
+  propLogic181 _ _ _ fact3363 («conditional_rule.sum-t2» (X := (TopologyByExample.Butterfly)) (Y := (sp160)))
 private theorem fact3365 : ¬(T25Space (sp160)) :=
   have _h7383 : Nonempty Circle := condition1554
   have _h7384 : Nonempty (Topology.WithUpperSet TopologyByExample.OmegaOne) := condition3308
   propLogic48 _ _ _ Shared01.fact249 («conditional_rule.product-urysohn» (X := (Circle)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact3366 : ¬(T25Space (sp104)) :=
-  propLogic180 _ _ _ fact3365 («conditional_rule.sum-urysohn» (X := (TopologyByExample.Butterfly)) (Y := (sp160)))
+  propLogic181 _ _ _ fact3365 («conditional_rule.sum-urysohn» (X := (TopologyByExample.Butterfly)) (Y := (sp160)))
 private theorem fact3367 : ¬(TotallyDisconnectedSpace (sp104)) :=
   propLogic119 _ _ _ Shared01.fact36 («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.Butterfly)) (Y := (sp160)))
 private theorem fact3368 : ¬(TotallySeparatedSpace (sp104)) :=
@@ -8998,31 +8998,31 @@ private theorem fact3771 : T0Space (TopologyByExample.UniformCone (sp127)) :=
 private theorem fact3772 : T0Space (sp55) :=
   propLogic54 _ _ _ Shared00.fact133 fact3771 («conditional_rule.sum-t0» (X := (Circle)) (Y := (TopologyByExample.UniformCone (sp127))))
 private theorem fact3773 : ¬(T1Space (sp127)) :=
-  propLogic180 _ _ _ fact1610 («conditional_rule.sum-t1» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1610 («conditional_rule.sum-t1» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
 private theorem fact3774 : ¬(T1Space (TopologyByExample.UniformCone (sp127))) :=
   propLogic80 _ _ fact3773 («conditional_rule.uniform-cone-t1» (X := (sp127)))
 private theorem fact3775 : ¬(T1Space (sp55)) :=
   propLogic48 _ _ _ fact3774 («conditional_rule.sum-t1» (X := (Circle)) (Y := (TopologyByExample.UniformCone (sp127))))
 private theorem fact3776 : ¬(T2Space (sp127)) :=
-  propLogic180 _ _ _ fact1612 («conditional_rule.sum-t2» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1612 («conditional_rule.sum-t2» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
 private theorem fact3777 : ¬(T2Space (TopologyByExample.UniformCone (sp127))) :=
   propLogic21 _ _ fact3776 («conditional_rule.uniform-cone-t2-reflection» (X := (sp127)))
 private theorem fact3778 : ¬(T2Space (sp55)) :=
   propLogic48 _ _ _ fact3777 («conditional_rule.sum-t2» (X := (Circle)) (Y := (TopologyByExample.UniformCone (sp127))))
 private theorem fact3779 : ¬(T25Space (sp127)) :=
-  propLogic180 _ _ _ fact1614 («conditional_rule.sum-urysohn» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1614 («conditional_rule.sum-urysohn» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
 private theorem fact3780 : ¬(T25Space (TopologyByExample.UniformCone (sp127))) :=
   propLogic80 _ _ fact3779 («conditional_rule.uniform-cone-urysohn» (X := (sp127)))
 private theorem fact3781 : ¬(T25Space (sp55)) :=
   propLogic48 _ _ _ fact3780 («conditional_rule.sum-urysohn» (X := (Circle)) (Y := (TopologyByExample.UniformCone (sp127))))
 private theorem fact3782 : ¬(RegularSpace (sp127)) :=
-  propLogic180 _ _ _ fact1555 («conditional_rule.sum-regular» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1555 («conditional_rule.sum-regular» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
 private theorem fact3783 : ¬(RegularSpace (TopologyByExample.UniformCone (sp127))) :=
   propLogic21 _ _ fact3782 («conditional_rule.uniform-cone-regular-reflection» (X := (sp127)))
 private theorem fact3784 : ¬(RegularSpace (sp55)) :=
   propLogic48 _ _ _ fact3783 («conditional_rule.sum-regular» (X := (Circle)) (Y := (TopologyByExample.UniformCone (sp127))))
 private theorem fact3785 : ¬(CompletelyRegularSpace (sp127)) :=
-  propLogic180 _ _ _ fact1558 («conditional_rule.sum-completely-regular» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1558 («conditional_rule.sum-completely-regular» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
 private theorem fact3786 : ¬(CompletelyRegularSpace (TopologyByExample.UniformCone (sp127))) :=
   propLogic80 _ _ fact3785 («conditional_rule.uniform-cone-completely-regular» (X := (sp127)))
 private theorem fact3787 : ¬(CompletelyRegularSpace (sp55)) :=
@@ -9040,7 +9040,7 @@ private theorem fact3792 : NormalSpace (TopologyByExample.UniformCone (sp127)) :
 private theorem fact3793 : NormalSpace (sp55) :=
   propLogic54 _ _ _ Shared00.fact126 fact3792 («conditional_rule.sum-normal» (X := (Circle)) (Y := (TopologyByExample.UniformCone (sp127))))
 private theorem fact3794 : ¬(CompletelyNormalSpace (sp127)) :=
-  propLogic180 _ _ _ fact1564 («conditional_rule.sum-completely-normal» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1564 («conditional_rule.sum-completely-normal» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
 private theorem fact3795 : ¬(CompletelyNormalSpace (TopologyByExample.UniformCone (sp127))) :=
   propLogic21 _ _ fact3794 («conditional_rule.uniform-cone-completely-normal-reflection» (X := (sp127)))
 private theorem fact3796 : ¬(CompletelyNormalSpace (sp55)) :=
@@ -9101,7 +9101,7 @@ private theorem fact3819 : ¬(TopologicalSpace.SeparableSpace (TopologyByExample
 private theorem fact3820 : ¬(TopologicalSpace.SeparableSpace (sp55)) :=
   propLogic48 _ _ _ fact3819 («conditional_rule.sum-separable» (X := (Circle)) (Y := (TopologyByExample.UniformCone (sp127))))
 private theorem fact3821 : ¬(LindelofSpace (sp127)) :=
-  propLogic180 _ _ _ fact1594 («conditional_rule.sum-lindelof» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1594 («conditional_rule.sum-lindelof» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
 private theorem fact3822 : ¬(LindelofSpace (TopologyByExample.UniformCone (sp127))) :=
   propLogic31 _ _ fact3821 («conditional_rule.uniform-cone-lindelof» (X := (sp127)))
 private theorem fact3823 : ¬(LindelofSpace (sp55)) :=
@@ -9117,13 +9117,13 @@ private theorem fact3827 : ¬(CompactSpace (sp180)) :=
   have _h8352 : Nonempty TopologyByExample.LeftRay := condition1509
   propLogic48 _ _ _ Shared03.fact1413 («conditional_rule.product-compact» (X := (Circle)) (Y := (TopologyByExample.LeftRay)))
 private theorem fact3828 : ¬(CompactSpace (sp127)) :=
-  propLogic180 _ _ _ fact3827 («conditional_rule.sum-compact» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
+  propLogic181 _ _ _ fact3827 («conditional_rule.sum-compact» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
 private theorem fact3829 : ¬(CompactSpace (TopologyByExample.UniformCone (sp127))) :=
   propLogic21 _ _ fact3828 («conditional_rule.uniform-cone-compact-reflection» (X := (sp127)))
 private theorem fact3830 : ¬(CompactSpace (sp55)) :=
   propLogic48 _ _ _ fact3829 («conditional_rule.sum-compact» (X := (Circle)) (Y := (TopologyByExample.UniformCone (sp127))))
 private theorem fact3831 : ¬(SigmaCompactSpace (sp127)) :=
-  propLogic180 _ _ _ fact1693 («conditional_rule.sum-sigma-compact» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
+  propLogic181 _ _ _ fact1693 («conditional_rule.sum-sigma-compact» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
 private theorem fact3832 : ¬(SigmaCompactSpace (TopologyByExample.UniformCone (sp127))) :=
   propLogic31 _ _ fact3831 («conditional_rule.uniform-cone-sigma-compact» (X := (sp127)))
 private theorem fact3833 : ¬(SigmaCompactSpace (sp55)) :=
@@ -9185,7 +9185,7 @@ private theorem fact3860 : NormalSpace (sp75) :=
 private theorem fact3861 : NormalSpace (sp23) :=
   propLogic62 _ _ _ fact3843 fact3860 («conditional_rule.indiscrete-loop-blowup-normal» (X := (sp75)))
 private theorem fact3862 : ¬(CompletelyNormalSpace (sp179)) :=
-  propLogic181 _ _ _ _ _ _ _ _ _ Shared00.fact1028 Shared00.fact118 Shared00.fact113 Shared00.fact112 («conditional_rule.product-first-countable-not-completely-normal» (X := (Circle)) (Y := (TopologyByExample.LongLine)))
+  propLogic182 _ _ _ _ _ _ _ _ _ Shared00.fact1028 Shared00.fact118 Shared00.fact113 Shared00.fact112 («conditional_rule.product-first-countable-not-completely-normal» (X := (Circle)) (Y := (TopologyByExample.LongLine)))
 private theorem fact3863 : ¬(CompletelyNormalSpace (sp145)) :=
   propLogic21 _ _ fact3862 («conditional_rule.uniform-cone-completely-normal-reflection» (X := (sp179)))
 private theorem fact3864 : ¬(CompletelyNormalSpace (sp75)) :=
@@ -9369,7 +9369,7 @@ private theorem fact3943 : NormalSpace (sp78) :=
 private theorem fact3944 : NormalSpace (sp24) :=
   propLogic43 _ _ _ fact3930 fact3943 («conditional_rule.indiscrete-loop-blowup-normal» (X := (sp78)))
 private theorem fact3945 : ¬(CompletelyNormalSpace (sp124)) :=
-  propLogic180 _ _ _ fact3862 («conditional_rule.sum-completely-normal» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp179)))
+  propLogic181 _ _ _ fact3862 («conditional_rule.sum-completely-normal» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp179)))
 private theorem fact3946 : ¬(CompletelyNormalSpace (sp78)) :=
   propLogic21 _ _ fact3945 («conditional_rule.uniform-cone-completely-normal-reflection» (X := (sp124)))
 private theorem fact3947 : ¬(CompletelyNormalSpace (sp24)) :=
@@ -9427,7 +9427,7 @@ private theorem fact3972 : ¬(TopologicalSpace.SeparableSpace (sp78)) :=
 private theorem fact3973 : ¬(TopologicalSpace.SeparableSpace (sp24)) :=
   propLogic56 _ _ _ fact3930 fact3972 («conditional_rule.indiscrete-loop-blowup-separable» (X := (sp78)))
 private theorem fact3974 : ¬(LindelofSpace (sp124)) :=
-  propLogic180 _ _ _ fact3890 («conditional_rule.sum-lindelof» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp179)))
+  propLogic181 _ _ _ fact3890 («conditional_rule.sum-lindelof» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp179)))
 private theorem fact3975 : ¬(LindelofSpace (sp78)) :=
   propLogic31 _ _ fact3974 («conditional_rule.uniform-cone-lindelof» (X := (sp124)))
 private theorem fact3976 : ¬(LindelofSpace (sp24)) :=
@@ -9435,13 +9435,13 @@ private theorem fact3976 : ¬(LindelofSpace (sp24)) :=
 private theorem fact3977 : ¬(TopologicalSpace.MetrizableSpace (sp24)) :=
   propLogic1 _ _ fact3950 (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (sp24)))
 private theorem fact3978 : ¬(CompactSpace (sp124)) :=
-  propLogic180 _ _ _ fact3896 («conditional_rule.sum-compact» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp179)))
+  propLogic181 _ _ _ fact3896 («conditional_rule.sum-compact» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp179)))
 private theorem fact3979 : ¬(CompactSpace (sp78)) :=
   propLogic21 _ _ fact3978 («conditional_rule.uniform-cone-compact-reflection» (X := (sp124)))
 private theorem fact3980 : ¬(CompactSpace (sp24)) :=
   propLogic55 _ _ _ fact3930 fact3979 («conditional_rule.indiscrete-loop-blowup-compact» (X := (sp78)))
 private theorem fact3981 : ¬(SigmaCompactSpace (sp124)) :=
-  propLogic180 _ _ _ fact3900 («conditional_rule.sum-sigma-compact» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp179)))
+  propLogic181 _ _ _ fact3900 («conditional_rule.sum-sigma-compact» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp179)))
 private theorem fact3982 : ¬(SigmaCompactSpace (sp78)) :=
   propLogic31 _ _ fact3981 («conditional_rule.uniform-cone-sigma-compact» (X := (sp124)))
 private theorem fact3983 : ¬(SigmaCompactSpace (sp24)) :=
@@ -9517,7 +9517,7 @@ private theorem fact4014 : ¬(RegularSpace (sp62)) :=
 private theorem fact4015 : ¬(RegularSpace (sp15)) :=
   propLogic61 _ _ _ fact4007 fact4014 («conditional_rule.indiscrete-loop-blowup-regular» (X := (sp62)))
 private theorem fact4016 : ¬(T2Space (sp15)) :=
-  propLogic182 _ _ _ _ fact4011 fact4013 fact4015 (fun _ _ _ ↦ «conditional_rule.first-countable-t2-countably-compact-implies-regular» (X := (sp15)))
+  propLogic183 _ _ _ _ fact4011 fact4013 fact4015 (fun _ _ _ ↦ «conditional_rule.first-countable-t2-countably-compact-implies-regular» (X := (sp15)))
 private theorem fact4017 : ¬(T25Space (sp15)) :=
   propLogic0 _ _ fact4016 (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (sp15)))
 private theorem fact4018 : ¬(CompletelyRegularSpace (sp62)) :=
@@ -10341,11 +10341,11 @@ private theorem fact4400 : ¬(T1Space (sp6)) :=
 private theorem fact4401 : WeaklyLocallyCompactSpace (sp146) :=
   propLogic15 _ («conditional_rule.open-extension-weakly-locally-compact» (X := (TopologyByExample.BingExampleG.Space)))
 private theorem fact4402 : WeaklyLocallyCompactSpace (sp48) :=
-  propLogic171 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact436 fact4401 («conditional_rule.wedge-weakly-locally-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic172 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact436 fact4401 («conditional_rule.wedge-weakly-locally-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4403 : WeaklyLocallyCompactSpace (sp6) :=
   propLogic62 _ _ _ fact4398 fact4402 («conditional_rule.indiscrete-loop-blowup-weakly-locally-compact» (X := (sp48)))
 private theorem fact4404 : ¬(RegularSpace (sp48)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 fact3101 fact3102 («conditional_rule.wedge-regular» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 fact3101 fact3102 («conditional_rule.wedge-regular» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4405 : ¬(RegularSpace (sp6)) :=
   propLogic61 _ _ _ fact4398 fact4404 («conditional_rule.indiscrete-loop-blowup-regular» (X := (sp48)))
 private theorem fact4406 : ¬(T2Space (sp6)) :=
@@ -10353,35 +10353,35 @@ private theorem fact4406 : ¬(T2Space (sp6)) :=
 private theorem fact4407 : ¬(T25Space (sp6)) :=
   propLogic0 _ _ fact4406 (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (sp6)))
 private theorem fact4408 : ¬(CompletelyRegularSpace (sp48)) :=
-  propLogic173 _ _ _ _ _ Shared02.fact387 fact3101 fact3105 («conditional_rule.wedge-completely-regular» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic174 _ _ _ _ _ Shared02.fact387 fact3101 fact3105 («conditional_rule.wedge-completely-regular» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4409 : ¬(CompletelyRegularSpace (sp6)) :=
   propLogic59 _ _ _ fact4398 fact4408 («conditional_rule.indiscrete-loop-blowup-completely-regular» (X := (sp48)))
 private theorem fact4410 : NormalSpace (sp48) :=
-  propLogic171 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact405 fact3108 («conditional_rule.wedge-normal» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic172 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact405 fact3108 («conditional_rule.wedge-normal» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4411 : NormalSpace (sp6) :=
   propLogic62 _ _ _ fact4398 fact4410 («conditional_rule.indiscrete-loop-blowup-normal» (X := (sp48)))
 private theorem fact4412 : CompletelyNormalSpace (sp48) :=
-  propLogic174 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact352 fact3111 («conditional_rule.wedge-completely-normal» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic175 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact352 fact3111 («conditional_rule.wedge-completely-normal» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4413 : CompletelyNormalSpace (sp6) :=
   propLogic60 _ _ _ fact4398 fact4412 («conditional_rule.indiscrete-loop-blowup-completely-normal» (X := (sp48)))
 private theorem fact4414 : ¬(PerfectlyNormalSpace (sp48)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 fact3101 fact3114 («conditional_rule.wedge-perfectly-normal» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 fact3101 fact3114 («conditional_rule.wedge-perfectly-normal» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4415 : ¬(PerfectlyNormalSpace (sp6)) :=
   propLogic61 _ _ _ fact4398 fact4414 («conditional_rule.indiscrete-loop-blowup-perfectly-normal» (X := (sp48)))
 private theorem fact4416 : PreconnectedSpace (sp48) :=
-  propLogic174 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact365 fact3117 («conditional_rule.wedge-connected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic175 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact365 fact3117 («conditional_rule.wedge-connected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4417 : PreconnectedSpace (sp6) :=
   propLogic60 _ _ _ fact4398 fact4416 («conditional_rule.indiscrete-loop-blowup-connected» (X := (sp48)))
 private theorem fact4418 : TopologyByExample.PathPreconnectedSpace (sp48) :=
-  propLogic171 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact407 fact3170 («conditional_rule.wedge-path-connected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic172 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact407 fact3170 («conditional_rule.wedge-path-connected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4419 : TopologyByExample.PathPreconnectedSpace (sp6) :=
   propLogic62 _ _ _ fact4398 fact4418 («conditional_rule.indiscrete-loop-blowup-path-connected» (X := (sp48)))
 private theorem fact4420 : ¬(LocallyConnectedSpace (sp48)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 fact3101 fact3191 («conditional_rule.wedge-locally-connected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 fact3101 fact3191 («conditional_rule.wedge-locally-connected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4421 : ¬(LocallyConnectedSpace (sp6)) :=
   propLogic61 _ _ _ fact4398 fact4420 («conditional_rule.indiscrete-loop-blowup-locally-connected» (X := (sp48)))
 private theorem fact4422 : ¬(LocallyPathConnectedSpace (sp48)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 fact3101 fact3194 («conditional_rule.wedge-locally-path-connected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 fact3101 fact3194 («conditional_rule.wedge-locally-path-connected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4423 : ¬(LocallyPathConnectedSpace (sp6)) :=
   propLogic61 _ _ _ fact4398 fact4422 («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (sp48)))
 private theorem fact4424 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp6)) :=
@@ -10393,55 +10393,55 @@ private theorem fact4426 : ¬(TotallySeparatedSpace (sp6)) :=
 private theorem fact4427 : ¬(ZeroDimensionalSpace (sp6)) :=
   propLogic57 _ _ fact4398 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (sp48)))
 private theorem fact4428 : ¬(FirstCountableTopology (sp48)) :=
-  propLogic173 _ _ _ _ _ Shared02.fact387 fact3101 fact3130 («conditional_rule.wedge-first-countable» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic174 _ _ _ _ _ Shared02.fact387 fact3101 fact3130 («conditional_rule.wedge-first-countable» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4429 : ¬(FirstCountableTopology (sp6)) :=
   propLogic59 _ _ _ fact4398 fact4428 («conditional_rule.indiscrete-loop-blowup-first-countable» (X := (sp48)))
 private theorem fact4430 : ¬(SecondCountableTopology (sp48)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 fact3101 fact3133 («conditional_rule.wedge-second-countable» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 fact3101 fact3133 («conditional_rule.wedge-second-countable» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4431 : ¬(SecondCountableTopology (sp6)) :=
   propLogic61 _ _ _ fact4398 fact4430 («conditional_rule.indiscrete-loop-blowup-second-countable» (X := (sp48)))
 private theorem fact4432 : ¬(TopologicalSpace.SeparableSpace (sp48)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 fact3101 fact3136 («conditional_rule.wedge-separable» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 fact3101 fact3136 («conditional_rule.wedge-separable» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4433 : ¬(TopologicalSpace.SeparableSpace (sp6)) :=
   propLogic61 _ _ _ fact4398 fact4432 («conditional_rule.indiscrete-loop-blowup-separable» (X := (sp48)))
 private theorem fact4434 : LindelofSpace (sp48) :=
-  propLogic171 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact391 fact3139 («conditional_rule.wedge-lindelof» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic172 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact391 fact3139 («conditional_rule.wedge-lindelof» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4435 : LindelofSpace (sp6) :=
   propLogic62 _ _ _ fact4398 fact4434 («conditional_rule.indiscrete-loop-blowup-lindelof» (X := (sp48)))
 private theorem fact4436 : ¬(TopologicalSpace.MetrizableSpace (sp6)) :=
   propLogic1 _ _ fact4405 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (sp6)))
 private theorem fact4437 : ¬(CompactSpace (sp48)) :=
-  propLogic176 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact346 («conditional_rule.wedge-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic177 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact346 («conditional_rule.wedge-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4438 : ¬(CompactSpace (sp6)) :=
   propLogic59 _ _ _ fact4398 fact4437 («conditional_rule.indiscrete-loop-blowup-compact» (X := (sp48)))
 private theorem fact4439 : SigmaCompactSpace (sp48) :=
-  propLogic171 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact415 fact3145 («conditional_rule.wedge-sigma-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic172 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact415 fact3145 («conditional_rule.wedge-sigma-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4440 : SigmaCompactSpace (sp6) :=
   propLogic62 _ _ _ fact4398 fact4439 («conditional_rule.indiscrete-loop-blowup-sigma-compact» (X := (sp48)))
 private theorem fact4441 : ¬(CountablyCompactSpace (sp48)) :=
-  propLogic176 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact370 («conditional_rule.wedge-countably-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic177 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact370 («conditional_rule.wedge-countably-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4442 : ¬(CountablyCompactSpace (sp6)) :=
   propLogic59 _ _ _ fact4398 fact4441 («conditional_rule.indiscrete-loop-blowup-countably-compact» (X := (sp48)))
 private theorem fact4443 : ¬(SeqCompactSpace (sp48)) :=
-  propLogic175 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact411 («conditional_rule.wedge-sequentially-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic176 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact411 («conditional_rule.wedge-sequentially-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4444 : ¬(SeqCompactSpace (sp6)) :=
   propLogic61 _ _ _ fact4398 fact4443 («conditional_rule.indiscrete-loop-blowup-sequentially-compact» (X := (sp48)))
 private theorem fact4445 : T0Space (sp48) :=
-  propLogic171 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact418 fact3154 («conditional_rule.wedge-t0» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic172 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact418 fact3154 («conditional_rule.wedge-t0» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4446 : ¬(T1Space (sp48)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 fact3101 fact3156 («conditional_rule.wedge-t1» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 fact3101 fact3156 («conditional_rule.wedge-t1» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4447 : ¬(T2Space (sp48)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 fact3101 fact3158 («conditional_rule.wedge-t2» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 fact3101 fact3158 («conditional_rule.wedge-t2» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4448 : ¬(T25Space (sp48)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 fact3101 fact3160 («conditional_rule.wedge-urysohn» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 fact3101 fact3160 («conditional_rule.wedge-urysohn» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4449 : ¬(TotallyDisconnectedSpace (sp48)) :=
-  propLogic175 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact425 («conditional_rule.wedge-totally-disconnected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic176 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact425 («conditional_rule.wedge-totally-disconnected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4450 : ¬(TotallySeparatedSpace (sp48)) :=
-  propLogic175 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact427 («conditional_rule.wedge-totally-separated» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic176 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact427 («conditional_rule.wedge-totally-separated» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4451 : ¬(ZeroDimensionalSpace (sp48)) :=
-  propLogic175 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact439 («conditional_rule.wedge-zero-dimensional» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic176 _ _ _ _ _ Shared02.fact387 fact3101 Shared02.fact439 («conditional_rule.wedge-zero-dimensional» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4452 : ¬(TopologicalSpace.MetrizableSpace (sp48)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 fact3101 fact3165 («conditional_rule.wedge-metrizable» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 fact3101 fact3165 («conditional_rule.wedge-metrizable» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp146)))
 private theorem fact4453 : TopologyByExample.HasClosedPoint (sp47) :=
   propLogic15 _ («conditional_rule.wedge-has-closed-point» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp164)))
 private theorem fact4454 : ¬(T0Space (sp5)) :=
@@ -10559,11 +10559,11 @@ private theorem fact4509 : ¬(T0Space (sp13)) :=
 private theorem fact4510 : ¬(T1Space (sp13)) :=
   propLogic0 _ _ fact4509 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (sp13)))
 private theorem fact4511 : WeaklyLocallyCompactSpace (sp56) :=
-  propLogic171 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact436 Shared03.fact1180 («conditional_rule.wedge-weakly-locally-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic172 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact436 Shared03.fact1180 («conditional_rule.wedge-weakly-locally-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4512 : WeaklyLocallyCompactSpace (sp13) :=
   propLogic62 _ _ _ fact4508 fact4511 («conditional_rule.indiscrete-loop-blowup-weakly-locally-compact» (X := (sp56)))
 private theorem fact4513 : ¬(RegularSpace (sp56)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 fact3242 («conditional_rule.wedge-regular» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 fact3242 («conditional_rule.wedge-regular» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4514 : ¬(RegularSpace (sp13)) :=
   propLogic61 _ _ _ fact4508 fact4513 («conditional_rule.indiscrete-loop-blowup-regular» (X := (sp56)))
 private theorem fact4515 : ¬(T2Space (sp13)) :=
@@ -10571,35 +10571,35 @@ private theorem fact4515 : ¬(T2Space (sp13)) :=
 private theorem fact4516 : ¬(T25Space (sp13)) :=
   propLogic0 _ _ fact4515 (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (sp13)))
 private theorem fact4517 : ¬(CompletelyRegularSpace (sp56)) :=
-  propLogic173 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 fact3245 («conditional_rule.wedge-completely-regular» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic174 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 fact3245 («conditional_rule.wedge-completely-regular» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4518 : ¬(CompletelyRegularSpace (sp13)) :=
   propLogic59 _ _ _ fact4508 fact4517 («conditional_rule.indiscrete-loop-blowup-completely-regular» (X := (sp56)))
 private theorem fact4519 : NormalSpace (sp56) :=
-  propLogic171 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact405 fact3248 («conditional_rule.wedge-normal» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic172 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact405 fact3248 («conditional_rule.wedge-normal» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4520 : NormalSpace (sp13) :=
   propLogic62 _ _ _ fact4508 fact4519 («conditional_rule.indiscrete-loop-blowup-normal» (X := (sp56)))
 private theorem fact4521 : CompletelyNormalSpace (sp56) :=
-  propLogic174 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact352 fact3251 («conditional_rule.wedge-completely-normal» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic175 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact352 fact3251 («conditional_rule.wedge-completely-normal» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4522 : CompletelyNormalSpace (sp13) :=
   propLogic60 _ _ _ fact4508 fact4521 («conditional_rule.indiscrete-loop-blowup-completely-normal» (X := (sp56)))
 private theorem fact4523 : ¬(PerfectlyNormalSpace (sp56)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 fact3254 («conditional_rule.wedge-perfectly-normal» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 fact3254 («conditional_rule.wedge-perfectly-normal» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4524 : ¬(PerfectlyNormalSpace (sp13)) :=
   propLogic61 _ _ _ fact4508 fact4523 («conditional_rule.indiscrete-loop-blowup-perfectly-normal» (X := (sp56)))
 private theorem fact4525 : PreconnectedSpace (sp56) :=
-  propLogic174 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact365 Shared03.fact1165 («conditional_rule.wedge-connected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic175 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact365 Shared03.fact1165 («conditional_rule.wedge-connected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4526 : PreconnectedSpace (sp13) :=
   propLogic60 _ _ _ fact4508 fact4525 («conditional_rule.indiscrete-loop-blowup-connected» (X := (sp56)))
 private theorem fact4527 : TopologyByExample.PathPreconnectedSpace (sp56) :=
-  propLogic171 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact407 Shared03.fact1174 («conditional_rule.wedge-path-connected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic172 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact407 Shared03.fact1174 («conditional_rule.wedge-path-connected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4528 : TopologyByExample.PathPreconnectedSpace (sp13) :=
   propLogic62 _ _ _ fact4508 fact4527 («conditional_rule.indiscrete-loop-blowup-path-connected» (X := (sp56)))
 private theorem fact4529 : ¬(LocallyConnectedSpace (sp56)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared03.fact1171 («conditional_rule.wedge-locally-connected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared03.fact1171 («conditional_rule.wedge-locally-connected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4530 : ¬(LocallyConnectedSpace (sp13)) :=
   propLogic61 _ _ _ fact4508 fact4529 («conditional_rule.indiscrete-loop-blowup-locally-connected» (X := (sp56)))
 private theorem fact4531 : ¬(LocallyPathConnectedSpace (sp56)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared03.fact1173 («conditional_rule.wedge-locally-path-connected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared03.fact1173 («conditional_rule.wedge-locally-path-connected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4532 : ¬(LocallyPathConnectedSpace (sp13)) :=
   propLogic61 _ _ _ fact4508 fact4531 («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (sp56)))
 private theorem fact4533 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp13)) :=
@@ -10611,58 +10611,58 @@ private theorem fact4535 : ¬(TotallySeparatedSpace (sp13)) :=
 private theorem fact4536 : ¬(ZeroDimensionalSpace (sp13)) :=
   propLogic57 _ _ fact4508 («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (sp56)))
 private theorem fact4537 : FirstCountableTopology (sp56) :=
-  propLogic174 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact379 Shared03.fact1168 («conditional_rule.wedge-first-countable» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic175 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact379 Shared03.fact1168 («conditional_rule.wedge-first-countable» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4538 : FirstCountableTopology (sp13) :=
   propLogic60 _ _ _ fact4508 fact4537 («conditional_rule.indiscrete-loop-blowup-first-countable» (X := (sp56)))
 private theorem fact4539 : ¬(SecondCountableTopology (sp56)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 fact4484 («conditional_rule.wedge-second-countable» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 fact4484 («conditional_rule.wedge-second-countable» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4540 : ¬(SecondCountableTopology (sp13)) :=
   propLogic61 _ _ _ fact4508 fact4539 («conditional_rule.indiscrete-loop-blowup-second-countable» (X := (sp56)))
 private theorem fact4541 : ¬(TopologicalSpace.SeparableSpace (sp56)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared03.fact1176 («conditional_rule.wedge-separable» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared03.fact1176 («conditional_rule.wedge-separable» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4542 : ¬(TopologicalSpace.SeparableSpace (sp13)) :=
   propLogic61 _ _ _ fact4508 fact4541 («conditional_rule.indiscrete-loop-blowup-separable» (X := (sp56)))
 private theorem fact4543 : LindelofSpace (sp56) :=
-  propLogic171 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact391 fact3273 («conditional_rule.wedge-lindelof» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic172 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact391 fact3273 («conditional_rule.wedge-lindelof» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4544 : LindelofSpace (sp13) :=
   propLogic62 _ _ _ fact4508 fact4543 («conditional_rule.indiscrete-loop-blowup-lindelof» (X := (sp56)))
 private theorem fact4545 : ¬(TopologicalSpace.MetrizableSpace (sp13)) :=
   propLogic1 _ _ fact4514 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (sp13)))
 private theorem fact4546 : ¬(CompactSpace (sp56)) :=
-  propLogic176 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact346 («conditional_rule.wedge-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic177 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact346 («conditional_rule.wedge-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4547 : ¬(CompactSpace (sp13)) :=
   propLogic59 _ _ _ fact4508 fact4546 («conditional_rule.indiscrete-loop-blowup-compact» (X := (sp56)))
 private theorem fact4548 : SigmaCompactSpace (sp56) :=
-  propLogic171 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact415 fact3279 («conditional_rule.wedge-sigma-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic172 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact415 fact3279 («conditional_rule.wedge-sigma-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4549 : SigmaCompactSpace (sp13) :=
   propLogic62 _ _ _ fact4508 fact4548 («conditional_rule.indiscrete-loop-blowup-sigma-compact» (X := (sp56)))
 private theorem fact4550 : ¬(CountablyCompactSpace (sp56)) :=
-  propLogic176 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact370 («conditional_rule.wedge-countably-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic177 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact370 («conditional_rule.wedge-countably-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4551 : ¬(CountablyCompactSpace (sp13)) :=
   propLogic59 _ _ _ fact4508 fact4550 («conditional_rule.indiscrete-loop-blowup-countably-compact» (X := (sp56)))
 private theorem fact4552 : ¬(SeqCompactSpace (sp56)) :=
-  propLogic175 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact411 («conditional_rule.wedge-sequentially-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic176 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact411 («conditional_rule.wedge-sequentially-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4553 : ¬(SeqCompactSpace (sp13)) :=
   propLogic61 _ _ _ fact4508 fact4552 («conditional_rule.indiscrete-loop-blowup-sequentially-compact» (X := (sp56)))
 private theorem fact4554 : T0Space (sp56) :=
-  propLogic171 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact418 Shared03.fact1179 («conditional_rule.wedge-t0» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic172 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact418 Shared03.fact1179 («conditional_rule.wedge-t0» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4555 : ¬(T1Space (sp56)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 fact3289 («conditional_rule.wedge-t1» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 fact3289 («conditional_rule.wedge-t1» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4556 : ¬(T2Space (sp56)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 fact3291 («conditional_rule.wedge-t2» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 fact3291 («conditional_rule.wedge-t2» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4557 : ¬(T25Space (sp56)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 fact3293 («conditional_rule.wedge-urysohn» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 fact3293 («conditional_rule.wedge-urysohn» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4558 : ¬(TotallyDisconnectedSpace (sp56)) :=
-  propLogic175 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact425 («conditional_rule.wedge-totally-disconnected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic176 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact425 («conditional_rule.wedge-totally-disconnected» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4559 : ¬(TotallySeparatedSpace (sp56)) :=
-  propLogic175 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact427 («conditional_rule.wedge-totally-separated» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic176 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact427 («conditional_rule.wedge-totally-separated» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4560 : ¬(ZeroDimensionalSpace (sp56)) :=
-  propLogic175 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact439 («conditional_rule.wedge-zero-dimensional» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic176 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 Shared02.fact439 («conditional_rule.wedge-zero-dimensional» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4561 : ¬(TopologicalSpace.MetrizableSpace (sp164)) :=
   have _h9852 : Nonempty (sp184) := condition8
   propLogic14 _ («conditional_rule.open-extension-not-metrizable» (X := (sp184)))
 private theorem fact4562 : ¬(TopologicalSpace.MetrizableSpace (sp56)) :=
-  propLogic172 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 fact4561 («conditional_rule.wedge-metrizable» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
+  propLogic173 _ _ _ _ _ Shared02.fact387 Shared03.fact1169 fact4561 («conditional_rule.wedge-metrizable» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (sp164)))
 private theorem fact4563 : T0Space (sp17) :=
   propLogic54 _ _ _ Shared00.fact133 Shared03.fact2060 («conditional_rule.sum-t0» (X := (Circle)) (Y := (TopologyByExample.ClosedPointWedge (TopologyByExample.ContinuumCube) (sp139))))
 private theorem fact4564 : ¬(T1Space (sp17)) :=
@@ -10781,7 +10781,7 @@ private theorem fact4614 : ¬(SeqCompactSpace (sp174)) :=
 private theorem fact4615 : WeaklyLocallyCompactSpace (sp174) :=
   propLogic54 _ _ _ Shared00.fact137 Shared03.fact1602 («conditional_rule.sum-weakly-locally-compact» (X := (Circle)) (Y := (TopologyByExample.ContinuumCube)))
 private theorem fact4616 : TopologyByExample.HasClosedPoint (sp127) :=
-  propLogic179 _ _ _ Shared03.fact159 («conditional_rule.sum-has-closed-point» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
+  propLogic180 _ _ _ Shared03.fact159 («conditional_rule.sum-has-closed-point» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
 private theorem fact4617 : ¬(T0Space (sp58)) :=
   propLogic57 _ _ fact4616 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (sp127)))
 private theorem fact4618 : ¬(T1Space (sp58)) :=
@@ -10855,7 +10855,7 @@ private theorem fact4649 : ¬(TotallySeparatedSpace (sp127)) :=
 private theorem fact4650 : ¬(ZeroDimensionalSpace (sp127)) :=
   propLogic119 _ _ _ Shared03.fact192 («conditional_rule.sum-zero-dimensional» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp180)))
 private theorem fact4651 : TopologyByExample.HasClosedPoint (sp124) :=
-  propLogic179 _ _ _ Shared03.fact159 («conditional_rule.sum-has-closed-point» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp179)))
+  propLogic180 _ _ _ Shared03.fact159 («conditional_rule.sum-has-closed-point» (X := (OnePoint TopologyByExample.LongRay)) (Y := (sp179)))
 private theorem fact4652 : ¬(T0Space (sp57)) :=
   propLogic57 _ _ fact4651 («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (sp124)))
 private theorem fact4653 : ¬(T1Space (sp57)) :=
@@ -11273,7 +11273,7 @@ private theorem fact4820 : NormalSpace (sp167) :=
 private theorem fact4821 : NormalSpace (sp113) :=
   propLogic62 _ _ _ fact4811 fact4820 («conditional_rule.indiscrete-loop-blowup-normal» (X := (sp167)))
 private theorem fact4822 : ¬(CompletelyNormalSpace (sp167)) :=
-  propLogic181 _ _ _ _ _ _ _ _ _ Shared03.fact167 Shared00.fact118 Shared00.fact113 Shared00.fact112 («conditional_rule.product-first-countable-not-completely-normal» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)))
+  propLogic182 _ _ _ _ _ _ _ _ _ Shared03.fact167 Shared00.fact118 Shared00.fact113 Shared00.fact112 («conditional_rule.product-first-countable-not-completely-normal» (X := (Circle)) (Y := (OnePoint TopologyByExample.LongRay)))
 private theorem fact4823 : ¬(CompletelyNormalSpace (sp113)) :=
   propLogic59 _ _ _ fact4811 fact4822 («conditional_rule.indiscrete-loop-blowup-completely-normal» (X := (sp167)))
 private theorem fact4824 : ¬(PerfectlyNormalSpace (sp167)) :=
@@ -11614,7 +11614,7 @@ private theorem fact4967 : CompletelyNormalSpace (sp46) :=
 private theorem fact4968 : ¬(PerfectlyNormalSpace (sp46)) :=
   propLogic159 _ _ _ _ _ Shared01.fact62 Shared02.fact2002 Shared02.fact2028 («conditional_rule.wedge-perfectly-normal» (X := (ℕ → Bool)) (Y := (TopologyByExample.ClosedExtension (Topology.WithUpperSet TopologyByExample.OmegaOne))))
 private theorem fact4969 : ¬(PreconnectedSpace (sp46)) :=
-  propLogic170 _ _ _ _ _ Shared01.fact62 Shared02.fact2002 Shared01.fact51 («conditional_rule.wedge-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.ClosedExtension (Topology.WithUpperSet TopologyByExample.OmegaOne))))
+  propLogic171 _ _ _ _ _ Shared01.fact62 Shared02.fact2002 Shared01.fact51 («conditional_rule.wedge-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.ClosedExtension (Topology.WithUpperSet TopologyByExample.OmegaOne))))
 private theorem fact4970 : ¬(TopologyByExample.PathPreconnectedSpace (sp46)) :=
   propLogic162 _ _ _ _ _ Shared01.fact62 Shared02.fact2002 Shared01.fact72 («conditional_rule.wedge-path-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.ClosedExtension (Topology.WithUpperSet TopologyByExample.OmegaOne))))
 private theorem fact4971 : ¬(LocallyConnectedSpace (sp46)) :=

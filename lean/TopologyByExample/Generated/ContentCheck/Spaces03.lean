@@ -10,6 +10,7 @@ public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
@@ -74,7 +75,9 @@ public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
+public import TopologyByExample.Spaces.RealLayeredSpace
 public import TopologyByExample.Spaces.RealLine
+public import TopologyByExample.Spaces.RefinementOrder
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RoyLattice
 public import TopologyByExample.Spaces.RudinPart01
@@ -1464,6 +1467,23 @@ example : ∃ o : LinearOrder (ℝ × ℕ), @OrderTopology (ℝ × ℕ) _ o.toPr
 -- Result real-line-times-naturals/complement-fourteen-set-closure: The complement of the fourteen-set closure is a countable sum of real lines
 noncomputable example := @TopologyByExample.ComplementClosureIntervals.complementHomeomorph
 assert_standard_axioms TopologyByExample.ComplementClosureIntervals.complementHomeomorph
+-- refined-real-layers
+noncomputable example : TopologicalSpace (TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.RealLayeredSpace.X) := inferInstance
+-- refined-real-layers: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.RealLayeredSpace.X) :=
+    TopologyByExample.Spaces.RealLayeredSpace.refined_abelian
+-- refined-real-layers: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.RealLayeredSpace.X)) :=
+    TopologyByExample.Spaces.RealLayeredSpace.refined_not_cog
+-- refined-real-layers: hyperconnected = true
+example : PreirreducibleSpace (TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.RealLayeredSpace.X) :=
+    TopologyByExample.Spaces.RealLayeredSpace.refined_hyperconnected
+-- refined-real-layers: separable = true
+example : TopologicalSpace.SeparableSpace (TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.RealLayeredSpace.X) :=
+    TopologyByExample.Spaces.RealLayeredSpace.refined_separable
+-- refined-real-layers: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace (TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.RealLayeredSpace.X) :=
+    TopologyByExample.Spaces.RealLayeredSpace.refined_unique
 -- roy-lattice-subspace
 noncomputable example : TopologicalSpace TopologyByExample.RoyLattice.Point := inferInstance
 -- roy-lattice-subspace: countable = true

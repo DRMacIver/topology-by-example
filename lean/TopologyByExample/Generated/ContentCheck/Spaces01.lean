@@ -1331,9 +1331,24 @@ noncomputable example : TopologicalSpace TopologyByExample.Spaces.SharpLayeredSp
 -- sharp-layered-space: abelian-homeomorphism-group = false
 example : ¬(TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SharpLayeredSpace.X) :=
     TopologyByExample.Spaces.SharpLayeredSpace.noncomm
+-- sharp-layered-space: alexandrov = true
+example : AlexandrovDiscrete TopologyByExample.Spaces.SharpLayeredSpace.X :=
+    inferInstance
+-- sharp-layered-space: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.SharpLayeredSpace.X) :=
+    TopologyByExample.Spaces.SharpLayeredSpace.not_compactOpenHomeoGroup
+-- sharp-layered-space: countable = true
+example : Countable TopologyByExample.Spaces.SharpLayeredSpace.X :=
+    TopologyByExample.Spaces.SharpLayeredSpace.countable
+-- sharp-layered-space: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.Spaces.SharpLayeredSpace.X :=
+    TopologyByExample.Spaces.SharpLayeredSpace.hyperconnected
 -- sharp-layered-space: t0 = true
 example : T0Space TopologyByExample.Spaces.SharpLayeredSpace.X :=
     TopologyByExample.Spaces.SharpLayeredSpace.t0Space
+-- sharp-layered-space: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.Spaces.SharpLayeredSpace.X :=
+    TopologyByExample.Spaces.SharpLayeredSpace.ultraconnected
 -- sharp-layered-space: uniquely-homogeneous = true
 example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SharpLayeredSpace.X :=
     TopologyByExample.Spaces.SharpLayeredSpace.unique

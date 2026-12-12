@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.CompactConnectedCWComplexes",
-  "input_sha256": "4b80920156042b38ba4605fcc6546cc35ef5d68c13c1bcedc8e14bf1b9ac14dc",
+  "input_sha256": "58e3309414d415fc3d28331176a4dc64dd4869bf742d40c89f4ce678bfee8d71",
   "properties": [
     "contractible",
     "simply-connected",
@@ -1353,8 +1353,8 @@
     "classify": "TopologyByExample.Slices.CompactConnectedCWComplexes.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "5436045ae28a92c360485b0c23d0cad1930b8129401bb2cb13eb3d01b09e88e1",
-    "CandidateCoverage.lean": "4c3be40dd7b697f68f991234ac23fb6b652e8c6e7f85f6afbe1996d0179b48c0",
+    "CandidateTable.lean": "27ddfba55f6405660f6f27b4fd009573ede5e34939b33f87728243b67025fce4",
+    "CandidateCoverage.lean": "065e41f4e41753b4e095c9b8e57bdf859cd4e9af365f47c1d73f4850c38d7dd3",
     "AllWitnessRows.lean": "e4fd0e16439637c84dbd6d07d0573fc58a3df1fc151ba5cd1c4221d1c20a6132",
     "StudyClassification.lean": "c9981933547c18a32a52b84546d637ea32902a821e567fe93d8813bd10d36391"
   },
@@ -1365,7 +1365,7 @@
   ],
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "7d0f148f74cd1532ef764c435eb0f666427755d21d6be82322947de5e7c08f93"
+    "source_sha256": "96784ae16c0e42cf5316ad2ab01c13c384aabdc14af3b1f8a1a1e6803f67034c"
   },
   "small_copies": true,
   "import_plan": {
@@ -1374,7 +1374,7 @@
       "CandidateTable.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactConnectedCWComplexes",
-        "body_sha256": "df32796e8993110d14e5d10d0d1928f09a29d870900b3cac4be55b5801b8be8c",
+        "body_sha256": "d4eefbb9474c467356a65b1e35362b282660f05f79c28e0c5a828ca0197b098a",
         "imports": [
           {
             "kind": "public import",
@@ -1385,7 +1385,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactConnectedCWComplexes",
-        "body_sha256": "5677cca7c9e03f8b5c1d428e6fc36d542c316c5cb65a5b92b88eacd65da12378",
+        "body_sha256": "33a5a3614f44768f257f5d9c8c85c2e157a7391f502475125631b1100a665ebd",
         "imports": [
           {
             "kind": "public import",

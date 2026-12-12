@@ -1997,12 +1997,27 @@ example : Nontrivial (OnePoint ℚ) :=
     TopologyByExample.OpcRationals.nontrivial
 -- real-layered-space
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.RealLayeredSpace.X := inferInstance
+-- real-layered-space: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.RealLayeredSpace.X :=
+    TopologyByExample.Spaces.RealLayeredSpace.abelian
+-- real-layered-space: alexandrov = true
+example : AlexandrovDiscrete TopologyByExample.Spaces.RealLayeredSpace.X :=
+    inferInstance
 -- real-layered-space: countable-homeomorphism-group = false
 example : ¬(TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.RealLayeredSpace.X) :=
     TopologyByExample.Spaces.RealLayeredSpace.not_countableHomeomorphismGroup
+-- real-layered-space: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.Spaces.RealLayeredSpace.X :=
+    TopologyByExample.Spaces.RealLayeredSpace.hyperconnected
+-- real-layered-space: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.Spaces.RealLayeredSpace.X :=
+    TopologyByExample.Spaces.RealLayeredSpace.separable
 -- real-layered-space: t0 = true
 example : T0Space TopologyByExample.Spaces.RealLayeredSpace.X :=
     TopologyByExample.Spaces.RealLayeredSpace.t0Space
+-- real-layered-space: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X :=
+    TopologyByExample.Spaces.RealLayeredSpace.ultraconnected
 -- real-layered-space: uniquely-homogeneous = true
 example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.RealLayeredSpace.X :=
     TopologyByExample.Spaces.RealLayeredSpace.unique

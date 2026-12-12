@@ -10,6 +10,7 @@ public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
+public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CofiniteSober
 public import TopologyByExample.Operators.CoherentRetract
 public import TopologyByExample.Operators.CountablePower
@@ -197,6 +198,7 @@ public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.NestedSubcontinua
+public import TopologyByExample.Theorems.NoetherianAction
 public import TopologyByExample.Theorems.NoetherianScott
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.NormalDimension
@@ -258,6 +260,7 @@ public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.ScaleHurewicz
+public import TopologyByExample.Theorems.ScatteredActions
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
 public import TopologyByExample.Theorems.ScatteredZeroDimensional
@@ -312,6 +315,7 @@ public import TopologyByExample.Theorems.UniformConeTransfers
 public import TopologyByExample.Theorems.UniformSmallPaths
 public import TopologyByExample.Theorems.UniqueArcs
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.UniqueTranslations
 public import TopologyByExample.Theorems.WeakPPoints
 public import TopologyByExample.Theorems.WellOrder
 public import TopologyByExample.Theorems.WithTopology
@@ -650,6 +654,46 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.SoberSpace (TopologyByExample.CofinitePoint X)) ↔ (TopologyByExample.SoberSpace X) :=
     TopologyByExample.CofinitePoint.soberSpace_iff
+-- cofinite-refinement-abelian-homeomorphism-group: Commutativity of the homeomorphism group of a cofinite refinement
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.CofiniteRefinement X)) → (TopologyByExample.AbelianHomeomorphismGroup X)) :=
+    TopologyByExample.CofiniteRefinement.reflectAbelianHomeomorphismGroup
+-- cofinite-refinement-finite: Finiteness and cofinite refinement
+example (X : Type u) [TopologicalSpace X] :
+    (Finite (TopologyByExample.CofiniteRefinement X)) ↔ (Finite X) :=
+    TopologyByExample.CofiniteRefinement.finite_iff
+-- cofinite-refinement-finitely-many-orbits: Cofinite refinement preserves finiteness of the number of orbits
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FinitelyManyOrbitsSpace X] :
+    TopologyByExample.FinitelyManyOrbitsSpace (TopologyByExample.CofiniteRefinement X) :=
+    TopologyByExample.CofiniteRefinement.finitelyManyOrbitsSpace
+-- cofinite-refinement-first-countable: First countability and cofinite refinement
+example (X : Type u) [TopologicalSpace X] :
+    ((FirstCountableTopology (TopologyByExample.CofiniteRefinement X)) → (FirstCountableTopology X)) ∧ ((Countable X) → (FirstCountableTopology X) → (FirstCountableTopology (TopologyByExample.CofiniteRefinement X))) :=
+    ⟨TopologyByExample.CofiniteRefinement.reflectFirstCountableTopology, TopologyByExample.CofiniteRefinement.firstCountableTopology_of_countable⟩
+-- cofinite-refinement-noetherian: Noetherian spaces and cofinite refinement
+example (X : Type u) [TopologicalSpace X] :
+    (TopologicalSpace.NoetherianSpace (TopologyByExample.CofiniteRefinement X)) ↔ (TopologicalSpace.NoetherianSpace X) :=
+    TopologyByExample.CofiniteRefinement.noetherianSpace_iff
+-- cofinite-refinement-open-orbits: Cofinite refinement preserves openness of orbits
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.OpenOrbitsSpace X] :
+    TopologyByExample.OpenOrbitsSpace (TopologyByExample.CofiniteRefinement X) :=
+    TopologyByExample.CofiniteRefinement.openOrbitsSpace
+-- cofinite-refinement-sigma-compact: σ-compactness and cofinite refinement
+example (X : Type u) [TopologicalSpace X] :
+    (SigmaCompactSpace (TopologyByExample.CofiniteRefinement X)) ↔ (SigmaCompactSpace X) :=
+    TopologyByExample.CofiniteRefinement.sigmaCompactSpace_iff
+-- cofinite-refinement-strongly-2-homogeneous: Cofinite refinement preserves strong 2-homogeneity
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogeneousSpace X] :
+    TopologyByExample.StronglyTwoHomogeneousSpace (TopologyByExample.CofiniteRefinement X) :=
+    TopologyByExample.CofiniteRefinement.stronglyTwoHomogeneousSpace
+-- cofinite-refinement-t1: Every cofinite refinement is T₁
+example (X : Type u) [TopologicalSpace X] :
+    ((T1Space (TopologyByExample.CofiniteRefinement X))) :=
+    inferInstance
+-- cofinite-refinement-torsion-homeomorphism-group: Periodicity of the homeomorphism group of a cofinite refinement
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.CofiniteRefinement X)) → (TopologyByExample.TorsionHomeomorphismGroup X)) :=
+    TopologyByExample.CofiniteRefinement.reflectTorsionHomeomorphismGroup
 -- collapse-not-first-countable: Collapsing a set containing an infinite closed discrete set of non-interior points destroys first countability
 noncomputable example := @TopologyByExample.Collapse.not_firstCountableTopology
 assert_standard_axioms TopologyByExample.Collapse.not_firstCountableTopology
@@ -957,6 +1001,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CoherentSpace (ℕ → X)) → (TopologyByExample.CoherentSpace X)) :=
     TopologyByExample.coherentSpace_of_countablePower
+-- countable-power-scott-core-compact: The Scott topology on powers of compact ultraconnected core-compact spaces
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.ScottTopologySpace X) → (TopologyByExample.CoreCompactSpace X) → (CompactSpace X) → (TopologyByExample.UltraconnectedSpace X) → (TopologyByExample.ScottTopologySpace (ℕ → X))) :=
+    TopologyByExample.scott_countablePower_of_coreCompact
 -- countable-power-sigma-compact: A countable power is σ-compact iff the space is compact
 example (X : Type u) [TopologicalSpace X] :
     ((SigmaCompactSpace (ℕ → X)) → (CompactSpace X)) ∧ ((CompactSpace X) → (SigmaCompactSpace (ℕ → X))) :=
@@ -1472,6 +1520,10 @@ example (X : Type u) [TopologicalSpace X] [T0Space X] [TopologicalSpace.Noetheri
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.SoberSpace X] [TopologyByExample.TDSpace X] :
     Finite X :=
     TopologyByExample.finite_of_noetherian_of_sober_of_tdSpace
+-- noetherian-t1-uniquely-homogeneous-compact-open-homeo-group: The compact-open group of a uniquely homogeneous Noetherian T₁ space
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [T1Space X] [TopologyByExample.UniquelyHomogeneousSpace X] :
+    TopologyByExample.CompactOpenHomeoGroup X :=
+    TopologyByExample.compactOpen_of_noetherian_unique
 -- nonempty-subsingleton-implies-dispersion-point: The unique point of a one-point space is a dispersion point
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
     TopologyByExample.HasDispersionPoint X :=
@@ -2141,6 +2193,9 @@ assert_standard_axioms TopologyByExample.HewittRealcompactification.homeomorph
 -- reciprocal-sequence-discrete: The positive reciprocal sequence is a discrete countable space
 noncomputable example := @TopologyByExample.ReciprocalSubsets.reciprocalHomeomorph
 assert_standard_axioms TopologyByExample.ReciprocalSubsets.reciprocalHomeomorph
+-- regular-scattered-extend-permutations: Permuting an infinite set of isolated points in a regular scattered space
+noncomputable example := @TopologyByExample.HomeoGroups.extend_permutations_of_regular_scattered
+assert_standard_axioms TopologyByExample.HomeoGroups.extend_permutations_of_regular_scattered
 -- retained-stage-union-dense: Retained stages are dense in a split inverse limit
 noncomputable example := @TopologyByExample.SequentialInverseLimit.dense_retainedStage_union
 assert_standard_axioms TopologyByExample.SequentialInverseLimit.dense_retainedStage_union
@@ -2619,6 +2674,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((T1Space X) → (T1Space (TopologyByExample.UniformCone X))) ∧ ((T1Space (TopologyByExample.UniformCone X)) → (T1Space X)) :=
     ⟨fun _ ↦ TopologyByExample.UniformCone.t1Space, fun _ ↦ TopologyByExample.UniformCone.t1Space_of⟩
+-- uniquely-homogeneous-admits-group-implies-compact-open-homeo-group: Compact-open topology on a sharply transitive group of translations
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
+    TopologyByExample.CompactOpenHomeoGroup X :=
+    TopologyByExample.compactOpenHomeoGroup_of_unique_group
 -- weak-p-not-p-existence: A weak P-point which is not a P-point
 noncomputable example := @TopologyByExample.SpecialPoints.exists_weakPPoint_not_pPoint
 assert_standard_axioms TopologyByExample.SpecialPoints.exists_weakPPoint_not_pPoint
