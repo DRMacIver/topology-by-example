@@ -50,6 +50,10 @@ maximum assumption. They distinguish uncountably many disjoint
 closed cores, uncountably many disjoint countable dispersion sets
 without such a closed family, and countable sets protecting
 subcandidates against all countable deletions outside them.
+The [finite bound argument](two-core-finite-packing.md) forces a
+free ultrafilter on one dispersion set if the number of disjoint
+countable dispersion sets is bounded across subcandidates. It rules
+out a P-point and describes the choices on the other sets.
 The [affine cut obstruction](two-core-affine.md) rules out bounded
 finite endpoint words and some unbounded ones in a proposed
 infinite-subspace construction for the two-piece case.
