@@ -18,13 +18,19 @@ def test_compact_plan():
     earlier = gen.closure(known)
     assert len(earlier) == 1617
     assert earlier <= p.words()
-    new = p.words() - earlier
+    before = {w: s for w, s in gen.sources().items() if not s.namespace.startswith("FastWedges")}
+    prev = gen.closure(before.keys() | gen.unions.candidates(gen.unions.metrics(before)).keys())
+    assert prev <= p.words()
+    extra = p.words() - prev
+    assert len(extra) == 94
+    assert all((w >> 22) & 511 in (272, 336, 400) for w in extra)
+    new = prev - earlier
     assert len(new) == 96
     assert sum((w >> 22) & 511 == 18 for w in new) == 50
     assert sum((w >> 22) & 511 == 498 for w in new) == 6
     assert sum((w >> 22) & 511 in (272, 400, 402) for w in new) == 40
     assert p.words() <= gen.doubles.allowed()
-    assert len(p.direct) <= 209
+    assert len(p.direct) <= 217
     base = gen.sources()
     assert all(base[w] == s for w, s in p.direct.items())
     assert all(gen.doubles.double(x) == w for w, x in p.copies.items())
@@ -121,3 +127,12 @@ def test_long_literal():
     out = gen.group_literals(src)
     assert max(map(len, out.splitlines())) <= 100
     assert "".join(out.split()) == 'defx:Pres:=groupCert%"[2,[[' + ",".join(["1"] * 25) + ']]]"'
+
+
+def test_packed_component_embeddings():
+    src = ("theorem row124_partition : w013.piecesOK w013Ups\n"
+           "    row124Pieces = true := by decide +kernel\n"
+           "    (emb := w013Emb) (by decide +kernel) core03_fpp")
+    result = gen.reuse_upper_sets(src, packed=True)
+    assert "Code.piecesOK_of_packed w013_ups (by decide +kernel)" in result
+    assert "(emb := w013Emb) (Code.embedCheck_of_packed (by decide +kernel)) core03_fpp" in result

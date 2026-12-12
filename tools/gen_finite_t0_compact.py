@@ -26,6 +26,7 @@ import re
 
 import gen_finite_t0_doubles as doubles
 import gen_finite_t0_unions as unions
+import gen_finite_t0_wedges as wedges
 
 PREFIX = "TopologyByExample.FinitePoset."
 MODULE = "TopologyByExample.Wip.FiniteT0Reduced"
@@ -102,6 +103,12 @@ def sources() -> dict[int, doubles.Source]:
         extra = doubles.sources(name)
         assert base.keys().isdisjoint(extra)
         base.update(extra)
+    for i, group in enumerate(wedges.RIGHT):
+        for w in group:
+            v = wedges.target(w)
+            assert v not in base
+            n = base[wedges.LEFT].points + base[w].points - 1
+            base[v] = doubles.Source(n, v, f"FastWedges{i}")
     return base
 
 
@@ -115,6 +122,8 @@ def plan() -> Plan:
     # twins. Leave cycles of mutually derivable words to the greedy step.
     connected = {w for w in base if w & (1 << 13)}
     seeds = connected - unions.caps(connected).keys() - {twin(w) for w in connected if twin(w) != w}
+    # Each wedge theorem takes the row of the right summand as an argument.
+    seeds.update(w for group in wedges.RIGHT for w in group)
     mandatory = seeds.copy()
     primary = {w: data[w] for w in sorted(seeds & data.keys())}
     missing = target - closure(seeds | unions.candidates(primary).keys())
@@ -148,6 +157,8 @@ def plan() -> Plan:
 
 
 def row(source: doubles.Source) -> str:
+    if source.namespace.startswith("FastWedges"):
+        return f"wedge{source.word}"
     return f"{source.namespace}.row{source.word}"
 
 
@@ -172,6 +183,14 @@ def aggregate(p: Plan) -> str:
     sources = sorted(p.words() - p.caps.keys())
     parts = []
     out = [f"namespace {PREFIX}Compact", ""]
+    for group in wedges.RIGHT:
+        for w in group:
+            v = wedges.target(w)
+            if v not in p.direct:
+                continue
+            ns = p.direct[v].namespace
+            out.extend([f"private theorem wedge{v} : {ns}.w{v}.RealisesWord32 {v} :=",
+                        f"  {ns}.row{v} {row(p.direct[w])}", ""])
     shared = set()
     def share(w: int) -> None:
         if w in p.direct or w in shared:
@@ -258,12 +277,17 @@ def group_literals(text: str) -> str:
                   encode, text, flags=re.S)
 
 
-def reuse_upper_sets(text: str) -> str:
+def reuse_upper_sets(text: str, *, packed: bool = False) -> str:
     """Reuse local transpose proofs when checking a clopen partition."""
+    proof = r"Bool.and_intro (Bool.and_intro \2_ups (by decide +kernel)) (by decide +kernel)"
+    if packed:
+        proof = r"Code.piecesOK_of_packed \2_ups (by decide +kernel)"
+        text = re.sub(r"(\(emb := w\d+Emb\)) \(by decide \+kernel\) (core\d+_fpp)",
+                      r"\1 (Code.embedCheck_of_packed (by decide +kernel)) \2", text)
     return re.sub(
         r"(theorem row\d+_partition : (w\d+)\.piecesOK \2Ups\s+row\d+Pieces = true :=)"
         r" by decide \+kernel",
-        r"\1\n  Bool.and_intro (Bool.and_intro \2_ups (by decide +kernel)) (by decide +kernel)",
+        r"\1\n  " + proof,
         text)
 
 
@@ -384,9 +408,9 @@ def extract(p: Plan, count: int = 0) -> tuple[list[str], list[str]]:
         # AsphericalFree and Aspherical.Acyclicity are now in scope together.
         body = body.replace("(acyclic_of_simplyConnected_aspherical ha)",
                             "(TopologyByExample.acyclic_of_simplyConnected_aspherical ha)")
-        return group_literals(reuse_upper_sets(column_checks(body)))
+        return group_literals(reuse_upper_sets(column_checks(body), packed=True))
 
-    imports.add("public import TopologyByExample.Wip.FiniteT0FastPerm")
+    imports.add("public import TopologyByExample.Wip.FiniteT0FastPieces")
     imports.add(LITERAL)
     return sorted(imports), [render(group) for group in groups]
 
@@ -427,6 +451,8 @@ def table(p: Plan, imports: list[str], body: str = "") -> str:
         "public import TopologyByExample.Wip.FiniteT0FastTwins",
         "public import TopologyByExample.Wip.FiniteT0FastKlein",
         "public import TopologyByExample.Wip.FiniteT0FastHigman",
+        *(f"public import TopologyByExample.Wip.FiniteT0FastWedges{i}"
+          for i in range(len(wedges.RIGHT))),
         "import TopologyByExample.Crosswalk.AssertDecl",
     ], body + "\n" + aggregate(p))
 
