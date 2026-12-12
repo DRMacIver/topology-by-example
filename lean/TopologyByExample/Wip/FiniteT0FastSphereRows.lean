@@ -91,24 +91,22 @@ private theorem constraints (F : Frame A) (hn : ¬ NormalSpace Y) :
       fun h ↦ uv (congrArg Prod.snd h)⟩
 
 /-- The free involution determines the fixed point and rigidity coordinates. -/
-private def profile (v : HomotopyValues) (eu ab semi : Bool) : Slices.Row 32 :=
+@[expose] def profile (v : HomotopyValues) (eu ab semi : Bool) : Slices.Row 32 :=
   ![false, false, false, false, false, false, false, ab, false, false, semi, false,
     false, true, false, false, false, false, false, false, false, false,
     v.simplyConnected, v.aspherical, v.abelianFundamentalGroup, v.finiteFundamentalGroup,
     v.torsionFreeFundamentalGroup, v.acyclic, v.rationallyAcyclic, v.torsionFreeHomology,
     v.trivialFirstHomology, eu]
 
-private theorem combine [PathConnectedSpace A] [PathConnectedSpace Y]
-    (F : Frame A) (nn : ¬ NormalSpace Y) {v : HomotopyValues} (hh : v.Agrees (A × Y))
-    {eu : Bool} (he : EulerCharacteristicZeroSpace (A × Y) ↔ eu = true) (abelian : Bool) :
+theorem free_mem {P : Type} [PartialOrder P] [TopologicalSpace P] [Topology.IsUpperSet P]
+    [Finite P] [PathConnectedSpace P] (n8 : ¬ NormalSpace P) (n11 : ¬ ExtremallyDisconnected P)
+    (n12 : ¬ DimAtMostOneSpace P) {v : HomotopyValues} (hh : v.Agrees P)
+    {eu : Bool} (he : EulerCharacteristicZeroSpace P ↔ eu = true)
+    (turn : Equiv.Perm P) (turn_order : PreservesOrder turn)
+    (turn_free : ∀ x, turn x ≠ x) (turn_twice : ∀ x, turn (turn x) = x) (abelian : Bool) :
     profile v eu abelian true ∈ realisedRows := by
   classical
-  let P := A × Y
-  let turn : Equiv.Perm P := Equiv.prodCongr
-    (⟨F.swap, F.swap, F.twice, F.twice⟩ : Equiv.Perm A) (Equiv.refl Y)
-  have turn_order : PreservesOrder turn := fun x y ↦ and_congr (F.order x.1 y.1) Iff.rfl
-  have turn_free (x : P) : turn x ≠ x := fun h ↦ F.free x.1 (congrArg Prod.fst h)
-  have turn_twice (x : P) : turn (turn x) = x := Prod.ext (F.twice _) rfl
+  have := t0Space_of_isUpperSet (α := P)
   have nh : ¬ HomeomorphismFixedPointProperty P := by
     intro hp
     obtain ⟨x, hx⟩ := homeomorphismFixedPointProperty_iff.mp hp turn turn_order
@@ -123,7 +121,6 @@ private theorem combine [PathConnectedSpace A] [PathConnectedSpace Y]
     intro hp
     have := FiniteT0.contractibleSpace_of_admitsHSpaceStructure hp
     exact nf UpperBound.fixedPointProperty_of_contractibleSpace
-  obtain ⟨n8, n11, n12⟩ := constraints F nn
   let ab := decide (AbelianHomeomorphismGroup P)
   let semi := decide (SemiregularSpace P)
   have hp : ∀ i, (coordinate i).holds P ↔ profile v eu ab semi i = true := by
@@ -159,6 +156,20 @@ private theorem combine [PathConnectedSpace A] [PathConnectedSpace Y]
     exact Rigidify.marked_semi_mem (r := profile v eu ab semi) (b := false)
       hp rfl rfl rfl turn turn_order turn_twice
       (fun x ↦ iff_of_false (turn_free x) Bool.false_ne_true)
+
+private theorem combine [PathConnectedSpace A] [PathConnectedSpace Y]
+    (F : Frame A) (nn : ¬ NormalSpace Y) {v : HomotopyValues} (hh : v.Agrees (A × Y))
+    {eu : Bool} (he : EulerCharacteristicZeroSpace (A × Y) ↔ eu = true) (abelian : Bool) :
+    profile v eu abelian true ∈ realisedRows := by
+  classical
+  let P := A × Y
+  let turn : Equiv.Perm P := Equiv.prodCongr
+    (⟨F.swap, F.swap, F.twice, F.twice⟩ : Equiv.Perm A) (Equiv.refl Y)
+  have turn_order : PreservesOrder turn := fun x y ↦ and_congr (F.order x.1 y.1) Iff.rfl
+  have turn_free (x : P) : turn x ≠ x := fun h ↦ F.free x.1 (congrArg Prod.fst h)
+  have turn_twice (x : P) : turn (turn x) = x := Prod.ext (F.twice _) rfl
+  obtain ⟨n8, n11, n12⟩ := constraints F nn
+  exact free_mem n8 n11 n12 hh he turn turn_order turn_free turn_twice abelian
 
 /-- The sphere retains the Euler bit. The circle makes the Euler characteristic zero. -/
 @[expose] def word (circle abelian : Bool) (w : ℕ) :=

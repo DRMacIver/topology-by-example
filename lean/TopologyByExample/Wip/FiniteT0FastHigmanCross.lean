@@ -92,25 +92,31 @@ theorem slice_injective (p : circle6Code.Space) (x : hopCode.Space) :
     rfl
   exact left.injective
 
-theorem cross_pi1Values : (⟨false, false, false, true⟩ : Pi1Cert.Pi1Values).Agrees cross := by
-  obtain ⟨p⟩ := (inferInstance : Nonempty circle6Code.Space)
-  have ha : ¬ AbelianFundamentalGroupSpace cross := by
+theorem pi1_of_higman {T : Type} [TopologicalSpace T] [Finite T] [T0Space T] [AsphericalSpace T]
+    (i : C(hopCode.Space, T))
+    (hi : ∀ x, Injective (FundamentalGroup.map i x)) :
+    (⟨false, false, false, true⟩ : Pi1Cert.Pi1Values).Agrees T := by
+  have ha : ¬ AbelianFundamentalGroupSpace T := by
     intro h
     apply Bool.false_ne_true
     apply hop_pi1Values.abelianFundamentalGroup.mp
-    refine ⟨fun x g k ↦ slice_injective p x ?_⟩
+    refine ⟨fun x g k ↦ hi x ?_⟩
     rw [map_mul, map_mul, h.out]
-  have hf : ¬ FiniteFundamentalGroupSpace cross := by
+  have hf : ¬ FiniteFundamentalGroupSpace T := by
     intro h
     apply Bool.false_ne_true
     apply hop_pi1Values.finiteFundamentalGroup.mp
     refine ⟨fun x ↦ ?_⟩
-    have := h.out (slice p x)
-    exact Finite.of_injective _ (slice_injective p x)
-  have := cross_aspherical
+    have := h.out (i x)
+    exact Finite.of_injective _ (hi x)
   exact ⟨iff_of_false (fun _ ↦ ha ⟨fun _ _ _ ↦ Subsingleton.elim _ _⟩) Bool.false_ne_true,
     iff_of_false ha Bool.false_ne_true, iff_of_false hf Bool.false_ne_true,
     iff_of_true torsionFreeFundamentalGroupSpace_of_aspherical rfl⟩
+
+theorem cross_pi1Values : (⟨false, false, false, true⟩ : Pi1Cert.Pi1Values).Agrees cross := by
+  obtain ⟨p⟩ := (inferInstance : Nonempty circle6Code.Space)
+  have := cross_aspherical
+  exact pi1_of_higman (slice p) (slice_injective p)
 
 assert_standard_axioms cross_pi1Values
 

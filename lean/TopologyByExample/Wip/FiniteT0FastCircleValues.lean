@@ -63,6 +63,18 @@ private theorem arcOpen (x : circle4Code.Space) : IsOpen (Ici x) :=
 private instance : ContractibleSpace (Ici a) := contractibleSpace_Ici a
 private instance : ContractibleSpace (Ici b) := contractibleSpace_Ici b
 
+/-- First homology of the four-point circle. -/
+noncomputable def first (R : Type) [CommRing R] :
+    SingularHomology R circle4Code.Space 1 ≃ₗ[R] R :=
+  mayerVietorisH1OfBoolInter R (arcOpen a) (arcOpen b) cover overlap.toHomotopyEquiv
+
+theorem higher (R : Type) [CommRing R] (n : ℕ) (hn : 1 ≤ n) :
+    Subsingleton (SingularHomology R circle4Code.Space (n + 1)) := by
+  have : Subsingleton (SingularHomology R Bool n) :=
+    totallyDisconnected_singularHomology_subsingleton R hn
+  exact ((mayerVietorisIsoOfContractibleCover R (arcOpen a) (arcOpen b) cover hn).trans
+    (homotopyEquivSingularHomologyEquiv R overlap.toHomotopyEquiv n)).toEquiv.subsingleton
+
 /-- The homology splitting for the four-point circle. -/
 noncomputable def split (R : Type) [CommRing R] (Y : Type) [TopologicalSpace Y]
     (n : ℕ) : SingularHomology R (circle4Code.Space × Y) (n + 1) ≃ₗ[R]

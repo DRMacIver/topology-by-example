@@ -39,16 +39,18 @@ theorem cross_homology :
 
 assert_standard_axioms cross_homology
 
-theorem cross_values :
-    (⟨false, true, false, false, true, false, false, true, true⟩ : HomotopyValues).Agrees
-      cross := by
-  have := cross_connected
-  obtain ⟨⟨e⟩, hv⟩ := cross_homology
-  have free : TorsionFreeHomologySpace cross := by
+variable {T : Type} [TopologicalSpace T] [PathConnectedSpace T]
+
+theorem sphere_values (pi : (⟨false, false, false, true⟩ : Pi1Cert.Pi1Values).Agrees T)
+    (ha : AsphericalSpace T) (hom : Nonempty (SingularHomology ℤ T 3 ≃ₗ[ℤ] ℤ) ∧
+      ∀ n : ℕ, 1 ≤ n → n ≠ 3 → Subsingleton (SingularHomology ℤ T n)) :
+    (⟨false, true, false, false, true, false, false, true, true⟩ : HomotopyValues).Agrees T := by
+  obtain ⟨⟨e⟩, hv⟩ := hom
+  have free : TorsionFreeHomologySpace T := by
     constructor
     intro n x k hk hx
-    suffices h : Nonempty (SingularHomology ℤ cross n ≃ₗ[ℤ] ℤ) ∨
-        Subsingleton (SingularHomology ℤ cross n) by
+    suffices h : Nonempty (SingularHomology ℤ T n ≃ₗ[ℤ] ℤ) ∨
+        Subsingleton (SingularHomology ℤ T n) by
       rcases h with ⟨⟨f⟩⟩ | hs
       · apply f.injective
         have hf := congrArg f hx
@@ -62,27 +64,31 @@ theorem cross_values :
     · subst n
       exact Or.inl ⟨e⟩
     exact Or.inr (hv n (by omega) ht)
-  have no : ¬ AcyclicSpace cross := by
+  have no : ¬ AcyclicSpace T := by
     intro h
     have := h.vanish 3 (by decide)
     exact zero_ne_one (e.symm.injective (Subsingleton.elim _ _))
-  have nq : ¬ RationallyAcyclicSpace cross := fun _ ↦
+  have nq : ¬ RationallyAcyclicSpace T := fun _ ↦
     no CWComplexes.rationallyAcyclic_torsionFreeHomology_acyclic
-  exact ⟨cross_pi1Values.simplyConnected, iff_of_true cross_aspherical rfl,
-    cross_pi1Values.abelianFundamentalGroup, cross_pi1Values.finiteFundamentalGroup,
-    cross_pi1Values.torsionFreeFundamentalGroup, iff_of_false no Bool.false_ne_true,
+  exact ⟨pi.simplyConnected, iff_of_true ha rfl,
+    pi.abelianFundamentalGroup, pi.finiteFundamentalGroup,
+    pi.torsionFreeFundamentalGroup, iff_of_false no Bool.false_ne_true,
     iff_of_false nq Bool.false_ne_true, iff_of_true free rfl,
     iff_of_true ⟨hv 1 le_rfl (by decide)⟩ rfl⟩
 
+theorem cross_values :
+    (⟨false, true, false, false, true, false, false, true, true⟩ : HomotopyValues).Agrees
+      cross := by
+  have := cross_connected
+  exact sphere_values cross_pi1Values cross_aspherical cross_homology
+
 assert_standard_axioms cross_values
 
-theorem cross_euler : EulerCharacteristicZeroSpace cross := by
-  have := hop_acyclic
-  have := hop_acyclic.pathConnected
-  have := cross_connected
-  have hq : RationallyAcyclicSpace hopCode.Space := CWComplexes.acyclic_rationallyAcyclic
-  obtain ⟨⟨e⟩, hv⟩ := sixUnion seam_open (homeomorphOfOrderIso seam.orderIso) hq.vanish
-  let e₀ := pathConnectedSingularHomologyZeroEquiv (X := cross) ℚ
+theorem sphere_euler (hom : Nonempty (SingularHomology ℚ T 3 ≃ₗ[ℚ] ℚ) ∧
+    ∀ n : ℕ, 1 ≤ n → n ≠ 3 → Subsingleton (SingularHomology ℚ T n)) :
+    EulerCharacteristicZeroSpace T := by
+  obtain ⟨⟨e⟩, hv⟩ := hom
+  let e₀ := pathConnectedSingularHomologyZeroEquiv (X := T) ℚ
   refine ⟨4, fun n hn ↦ hv n (by omega) (by omega), ?_, ?_⟩
   · intro n
     by_cases hn : n = 0
@@ -91,14 +97,21 @@ theorem cross_euler : EulerCharacteristicZeroSpace cross := by
     by_cases ht : n = 3
     · subst n
       exact Module.Finite.equiv e.symm
-    have : Subsingleton (SingularHomology ℚ cross n) := hv n (by omega) ht
+    have : Subsingleton (SingularHomology ℚ T n) := hv n (by omega) ht
     exact ⟨⟨∅, by ext x; simp [Subsingleton.elim x 0]⟩⟩
-  · have h₃ : Module.finrank ℚ (SingularHomology ℚ cross 3) = 1 :=
+  · have h₃ : Module.finrank ℚ (SingularHomology ℚ T 3) = 1 :=
       e.finrank_eq.trans (Module.finrank_self ℚ)
-    have h₁ : Subsingleton (SingularHomology ℚ cross 1) := hv 1 le_rfl (by decide)
-    have h₂ : Subsingleton (SingularHomology ℚ cross 2) := hv 2 (by decide) (by decide)
+    have h₁ : Subsingleton (SingularHomology ℚ T 1) := hv 1 le_rfl (by decide)
+    have h₂ : Subsingleton (SingularHomology ℚ T 2) := hv 2 (by decide) (by decide)
     have h₀ := e₀.finrank_eq.trans (Module.finrank_self ℚ)
     norm_num [Finset.sum_range_succ, h₀, h₃, Module.finrank_zero_of_subsingleton]
+
+theorem cross_euler : EulerCharacteristicZeroSpace cross := by
+  have := hop_acyclic
+  have := hop_acyclic.pathConnected
+  have := cross_connected
+  have hq : RationallyAcyclicSpace hopCode.Space := CWComplexes.acyclic_rationallyAcyclic
+  exact sphere_euler (sixUnion seam_open (homeomorphOfOrderIso seam.orderIso) hq.vanish)
 
 assert_standard_axioms cross_euler
 

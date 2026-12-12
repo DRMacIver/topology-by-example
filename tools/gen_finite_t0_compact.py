@@ -35,8 +35,14 @@ MODULE = "TopologyByExample.Wip.FiniteT0Reduced"
 CHECK = "(by decide +kernel)"
 
 # Structural proofs yield membership directly, without a Code for pair checks.
-# Each original point of the doubled union gets two maximal successors.
+# Size estimates are used only to prioritize smaller derivations. The free
+# union consists of two cylinders intersecting in a torus. Orbit marking
+# at most doubles its size at each bit and at four additional decorations.
+FREE_UNION = 2 * (161**2 + 4) * 4 - 4**2
 STRUCTURAL = {
+    3833603072: ("FastFreeCross", "(HigmanAspherical.FreeSeam.witness false)", 3 * FREE_UNION),
+    3833603200: ("FastFreeCross", "(HigmanAspherical.FreeSeam.witness true)",
+                 FREE_UNION << (FREE_UNION.bit_length() + 4)),
     3833594880: ("FastHigmanRows", "HigmanAspherical.double_twins", 3 * 2 * (2 * 161 * 6 - 6**2)),
 }
 
