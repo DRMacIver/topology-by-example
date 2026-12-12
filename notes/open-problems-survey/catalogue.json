@@ -3898,8 +3898,8 @@
       ],
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 18 (Solecki), Section 2.1, pp. 491-492",
-      "axioms_or_forcing_note": "ZFC (proved by Silver for Borel orbit relations, Sami for Polish abelian groups, and Hjorth whenever G does not surject a closed subgroup onto S_infty; full conjecture is open and implies the model-theoretic Vaught conjecture)",
-      "status_notes": "One of the premier open problems in descriptive set theory and Polish transformation groups as of 2026.",
+      "axioms_or_forcing_note": "ZFC. The reduction from equality on Cantor space is required to be Borel.",
+      "status_notes": "Silver's dichotomy covers the case of a Borel orbit equivalence relation. The related question TBE-OP-0022 asks for a continuous map.",
       "rank": 36,
       "id": "TBE-OP-0036"
     },
