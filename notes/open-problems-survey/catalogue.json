@@ -88296,7 +88296,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 1 (Arhangel'skii-van Mill), Problem 13.13 (left-topological), p. 51",
       "axioms_or_forcing_note": "ZFC relaxation of the semitopological coset space question.",
-      "status_notes": "Open in ZFC as of 2026. Formalization corrected on 2026-12-11 (issue #46). The homogeneous space is nonempty.",
+      "status_notes": "Every nonempty homogeneous Hausdorff space is an open quotient of a Hausdorff left-topological group by a closed subgroup. The quotient admits a continuous section. This addresses the left-topological part of Problem 13.13.",
       "rank": 3049,
       "id": "TBE-OP-3049"
     },
