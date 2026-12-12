@@ -1,7 +1,9 @@
 # Infinite deletions preserving connectedness
 
 This is an informal strengthening of the [cofinite trace obstruction](two-core-cofinite.md).
-It has not been formalized in Lean. The proof uses only clopen
+[InfiniteRemoval](../../../lean/TopologyByExample/Theorems/InfiniteRemoval.lean)
+verifies the conclusion by a [shorter argument](two-core-consolidation.md).
+The original proof below uses only clopen
 sets and second countability. In particular it bypasses the
 total disconnectedness test used there.
 

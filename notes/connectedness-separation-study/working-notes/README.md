@@ -1,6 +1,10 @@
 # Conjecture 5 working notes
 
-For the two-core question start with the [equivalence to unrestricted
+**Research paused.** The [consolidation and restart point](two-core-consolidation.md)
+separates the verified removal and graph results from the informal
+reductions. The Polish existence question remains unresolved.
+
+For the two-core question see the [equivalence to unrestricted
 Polish existence](two-core-equivalence.md), the
 [countable graph refinement](two-core-countable-graph.md) and the
 [extension to any finite number of cores](two-core-swaps.md).

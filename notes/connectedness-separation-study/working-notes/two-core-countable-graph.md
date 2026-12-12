@@ -1,6 +1,9 @@
 # A Polish refinement making any countable set closed discrete
 
-This is an informal graph construction, not formalized in Lean.
+The construction and the annulus argument are informal.
+[PolishGraph](../../../lean/TopologyByExample/Theorems/PolishGraph.lean)
+verifies the coordinate criterion for Polishness and the transfer
+of total disconnectedness assuming connected Polish subspaces lift.
 It removes the scatteredness assumption from the
 [earlier refinement](two-core-scattered.md) when the connected
 subsets to be preserved are Polish in the original topology.

@@ -4,6 +4,19 @@ This index records completed proofs, rather than treating every historical
 proposal as a theorem. File links below are relative to this directory.
 The [research account](research-account.md) explains their mathematical role.
 
+## General theorems from the two-core investigation
+
+* [Infinite removal](../../../lean/TopologyByExample/Theorems/InfiniteRemoval.lean)
+  proves `InfiniteRemoval.exists_infinite_stable_subset`,
+  `exists_infinite_isPreconnected_compl` and the candidate version
+  `exists_infinite_compl_polish_biconnected_not_dispersion`.
+* [Polish graphs](../../../lean/TopologyByExample/Theorems/PolishGraph.lean)
+  proves `isGδ_graphOn_of_tendsto_coordinates`,
+  `polishSpace_graph_of_tendsto_coordinates` and
+  `isTotallyDisconnected_preimage_iff_of_preconnected_lifts`.
+  The [refinement](two-core-countable-graph.md) still needs its
+  construction and connectedness proof.
+
 ## Published results and examples
 
 * [Countable dispersion sets](../../../lean/TopologyByExample/Theorems/CountableDispersionSet.lean):
