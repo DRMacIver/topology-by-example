@@ -22,56 +22,14 @@ sys.path.insert(0, str(ROOT / "tools"))
 from profile_conditions import probe_conditions
 from study_witness_search import search
 from topology_by_example.content import Value, evaluate, load_content, parse_expr
-from topology_by_example.expand_open_problems import (
-    synthesize_existence_prop, synthesize_space_property_prop,
-)
+from topology_by_example.expand_open_problems import synthesize_space_property_prop
+from topology_by_example.reconstruction import compact, targets
 from topology_by_example.lean_index import parse_lean_file, _strip_comments_preserve_lines
 from topology_by_example.recipe_validation import ConditionalRecipe, validate_unconditional_recipe
 from topology_by_example.solution_profile_search import profile_search
 from topology_by_example.yaml_load import safe_load_yaml
 
 LEAN = ROOT / "lean/TopologyByExample/OpenProblems"
-CELL = re.compile(r"Partial-match space cell \(([\w-]+) / ([\w-]+)\)")
-EXISTS = "∃ (X : Type) (_ : TopologicalSpace X), "
-
-
-def compact(text):
-    return " ".join(text.split())
-
-
-def targets(content, problems, source):
-    """Match whole generated propositions, including ambient study hypotheses."""
-    bodies = {name: compact(body) for name, body in re.findall(
-        r"^def (\w+) : Prop :=\s*(.*?)(?=\n\s*\n|\Z)", source, re.M | re.S)}
-    literals = {}
-    for pid, prop in content.properties.items():
-        if prop.lean:
-            for sign in (True, False):
-                lit = compact(synthesize_existence_prop(content, [(pid, sign)]))
-                literals[lit.removeprefix(EXISTS)] = (pid, sign)
-    # The ccc predicate itself contains a conjunction. Consume entire generated
-    # literals instead of splitting those predicates at their internal connective.
-    token = re.compile("(" + "|".join(map(re.escape, sorted(literals, key=len, reverse=True)))
-                       + r")(?= ∧ |$)")
-    rows, cells, skipped = {}, {}, []
-    for item in problems:
-        name = item["lean_name"].split(".")[-1]
-        pid, body = item["id"], bodies.get(name, "")
-        if match := CELL.fullmatch(item["locator"]):
-            sid, prop = match.groups()
-            if sid in content.spaces and prop in content.properties and body and body == compact(
-                    synthesize_space_property_prop(content, sid, prop) or ""):
-                cells[pid] = (sid, prop)
-                continue
-        elif "RowMUA" in name:
-            parts = token.findall(body)
-            if parts and body == EXISTS + " ∧ ".join(parts):
-                rows[pid] = [literals[p] for p in parts]
-                continue
-        else:
-            continue
-        skipped.append(pid)
-    return rows, cells, skipped
 
 
 def simple(text):
