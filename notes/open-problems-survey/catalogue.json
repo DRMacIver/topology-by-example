@@ -3553,8 +3553,8 @@
       ],
       "source_id": "gao-2009-invariant-descriptive-set-theory",
       "locator": "Ch. 11, pp. 264-265; Ch. 13, p. 305",
-      "axioms_or_forcing_note": "Open in ZFC; equivalent to the L_{omega_1, omega}-Vaught conjecture and to TVC for countable graphs.",
-      "status_notes": "Open in ZFC as of 2026. Benchmark specialization of TVC connecting invariant descriptive set theory with countable model theory.",
+      "axioms_or_forcing_note": "ZFC. The permutation group carries the topology of pointwise convergence.",
+      "status_notes": "This special case of TBE-OP-0022 links Polish group actions to countable models of infinitary sentences. The Vaught conjecture for complete first-order theories is a separate question.",
       "rank": 23,
       "id": "TBE-OP-0023"
     },
