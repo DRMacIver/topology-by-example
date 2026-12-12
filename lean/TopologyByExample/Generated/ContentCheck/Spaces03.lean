@@ -68,6 +68,7 @@ public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatCantorIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+public import TopologyByExample.Spaces.PolishInterlace
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.RationalSequence
@@ -876,6 +877,29 @@ example : Countable (WithTopology (Fin 3) ⊤) :=
 -- indiscrete-three: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint (WithTopology (Fin 3) ⊤)) :=
     TopologyByExample.DispersionExamples.indiscrete_three_not_dispersion
+-- interlaced-intervals
+noncomputable example : TopologicalSpace TopologyByExample.PolishInterlace.Space := inferInstance
+-- interlaced-intervals: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.PolishInterlace.Space :=
+    TopologyByExample.PolishInterlace.completelyMetrizable
+-- interlaced-intervals: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine TopologyByExample.PolishInterlace.Space :=
+    TopologyByExample.PolishInterlace.embeddableInRealLine
+-- interlaced-intervals: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.PolishInterlace.Space) :=
+    TopologyByExample.PolishInterlace.not_hasIsolatedPoint
+-- interlaced-intervals: nowhere-locally-compact = false
+example : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.PolishInterlace.Space) :=
+    TopologyByExample.PolishInterlace.not_nowhereLocallyCompact
+-- interlaced-intervals: sigma-compact = true
+example : SigmaCompactSpace TopologyByExample.PolishInterlace.Space :=
+    TopologyByExample.PolishInterlace.sigmaCompact
+-- interlaced-intervals: totally-disconnected = false
+example : ¬(TotallyDisconnectedSpace TopologyByExample.PolishInterlace.Space) :=
+    TopologyByExample.PolishInterlace.not_totallyDisconnected
+-- Condition nonempty of interlaced-intervals
+example : Nonempty TopologyByExample.PolishInterlace.Space :=
+    TopologyByExample.PolishInterlace.nonempty
 -- irrational-slope
 noncomputable example : TopologicalSpace TopologyByExample.IrrationalSlope := inferInstance
 -- irrational-slope: biconnected = false

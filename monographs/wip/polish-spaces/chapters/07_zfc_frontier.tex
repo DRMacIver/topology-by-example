@@ -1,7 +1,7 @@
 \chapter{The \texorpdfstring{$\ZFC$}{ZFC} Research Frontier and Descriptive Complexity}
 \label{chap:frontier}
 
-With \PolishCandCount\ $\ZFC$-consistent candidate profiles and \PolishZfcCount\ Lean-verified
+With \PolishCandCount\ candidate profiles and \PolishZfcCount\ Lean-verified
 witnesses in Version~\MonographVersion, \PolishUnresCount\ candidates remain unresolved. Having
 closed the entire discrete ($4/4$), scattered ($7/7$), and zero-dimensional ($20/20$) strata and
 populated all six dimension strata (including both Pol's $\mathrm{WID} \land \neg\mathrm{CD}$ and
@@ -106,7 +106,7 @@ homogeneity, Rubin--Schori--Walsh, Pol's compactum, and Ungar's locally compact 
 theorems in Version~\MonographVersion, only three major external $\ZFC$ results remain
 unformalised:
 \begin{itemize}
-  \item \textbf{Kuperberg's continuum ($\mathrm{Hom} \land \neg\mathrm{BiH}$, $604$ candidates)
+  \item \textbf{Kuperberg's continuum ($\mathrm{Hom} \land \neg\mathrm{BiH}$, $430$ candidates)
     \cite{kuperberg-1990,kuperberg-1997}:} This is now the \emph{only} symmetry or dimension
     stratum in Tables~\ref{tab:polish-dim-strata} and \ref{tab:polish-sym-strata} with zero
     formalised $\ZFC$ witnesses. Answering Knaster's 1922 problem, Krystyna Kuperberg constructed
@@ -148,7 +148,7 @@ out in our 31-property grid:
     biconnected space exists in $\ZFC$ remains open \cite{van-mill-reed-1990-open-problems} and,
     by \Cref{tab:polish-complexity}, sits at third-order complexity $\Pi^2_1$.
   \item \textbf{The Fitzpatrick--Zhou non-locally-compact $\mathrm{CDH}$ problem
-    ($\mathrm{C} \land \neg\mathrm{LCmp} \land \mathrm{CDH} \land \neg\mathrm{LC}$, $275$
+    ($\mathrm{C} \land \neg\mathrm{LCmp} \land \mathrm{CDH} \land \neg\mathrm{LC}$, $175$
     candidates) \cite{fitzpatrick-zhou-1992,mill-2004-cdh}:} Because Ungar's theorem
     (\Cref{thm:exclusions-v3}(3)) eliminates every locally compact instance ($\mathrm{C} \land
     \mathrm{LCmp} \land \mathrm{CDH} \land \neg\mathrm{LC}$ now has $0$ candidates), the
@@ -177,13 +177,10 @@ out in our 31-property grid:
     $\mathrm{CDH}$, topological group structure, and $\mathrm{FPP}$ remains largely uncharted.
 \end{enumerate}
 
-\section{Roadmap for Version~0.4.0}
+\section{Further questions}
 
-With the zero-dimensional sector closed ($20/20$) and every dimension stratum populated, four high-leverage
-targets stand ready for Version~0.4.0:
+The following questions remain after the classification of subspaces of the real line.
 \begin{itemize}
-  \item Close the remaining $9$ unresolved linearly orderable and $19$ unresolved real-line
-    embeddable profiles via targeted order-topology transfer laws and real-line sums/wedges.
   \item Formalise van Mill's $\mathrm{C} \land \mathrm{LC} \land \mathrm{CDH} \implies
     \mathrm{BiH}$ theorem \cite{mill-2011-cdh} and the compact connected group non-contractibility
     obstruction \cite{hofmann-morris-1998}.
