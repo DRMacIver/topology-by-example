@@ -104,7 +104,10 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcTransfers
+public import TopologyByExample.Theorems.BingSupport
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BridgeClassical
+public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -409,12 +412,30 @@ noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.BingH 
 -- bridge-tree-bing-h: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.BingH :=
     TopologyByExample.BridgeProfiles.BingH.biconnectedSpace
+-- bridge-tree-bing-h: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.BridgeProfiles.BingH ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.BridgeProfiles.BingH.not_power
+-- bridge-tree-bing-h: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.BridgeProfiles.BingH, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.BiconnectedBridgeTree.closed_discrete
+-- bridge-tree-bing-h: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.BingH), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BiconnectedBridgeTree.not_ccc
+-- bridge-tree-bing-h: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.BridgeProfiles.BingH) :=
+    TopologyByExample.BingSupport.bridge_not_tight
 -- bridge-tree-bing-h: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.BingH :=
     TopologyByExample.BridgeProfiles.BingH.countablyMetacompactSpace
+-- bridge-tree-bing-h: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.BingH :=
+    TopologyByExample.BiconnectedBridgeTree.countable_dispersion
 -- bridge-tree-bing-h: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH) :=
     TopologyByExample.BridgeProfiles.BingH.not_hasDispersionPoint
+-- bridge-tree-bing-h: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.BridgeProfiles.BingH :=
+    TopologyByExample.BiconnectedBridgeTree.has_sequence
 -- bridge-tree-bing-h: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.BingH :=
     TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
@@ -427,6 +448,12 @@ example : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.BingH) :=
 -- bridge-tree-bing-h: perfectly-normal = true
 example : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.BingH :=
     TopologyByExample.BridgeProfiles.BingH.perfectlyNormalSpace
+-- bridge-tree-bing-h: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.BridgeProfiles.BingH) :=
+    TopologyByExample.BiconnectedBridgeTree.not_radial
+-- bridge-tree-bing-h: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.BridgeProfiles.BingH)) :=
+    fun h => h TopologyByExample.BiconnectedBridgeTree.meagre
 -- bridge-tree-bing-h: t2 = true
 example : T2Space TopologyByExample.BridgeProfiles.BingH :=
     TopologyByExample.BridgeProfiles.BingH.t2Space

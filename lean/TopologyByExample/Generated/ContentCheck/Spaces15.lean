@@ -93,7 +93,10 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.ArcTransfers
+public import TopologyByExample.Theorems.BingSupport
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BridgeClassical
+public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CantorBendixsonRank
@@ -357,6 +360,9 @@ example : ¬(Cardinal.mk TopologyByExample.BingExampleH.Space ≤ 2 ^ Cardinal.c
 -- bing-example-h: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.BingExampleH.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.BingExampleH.not_countableChainCondition
+-- bing-example-h: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.BingExampleH.Space) :=
+    TopologyByExample.BingSupport.h_not_tight
 -- bing-example-h: extremally-disconnected = false
 example : ¬(ExtremallyDisconnected TopologyByExample.BingExampleH.Space) :=
     TopologyByExample.BingExampleH.not_extremallyDisconnected
@@ -372,6 +378,9 @@ example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.BingExampleH.S
 -- bing-example-h: perfectly-normal = true
 example : PerfectlyNormalSpace TopologyByExample.BingExampleH.Space :=
     inferInstance
+-- bing-example-h: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.BingExampleH.Space) :=
+    TopologyByExample.BingSupport.h_not_radial
 -- bing-example-h: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.BingExampleH.Space :=
     inferInstance
@@ -404,24 +413,48 @@ noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.Delete
 -- bridge-tree-deleted-corkscrew: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedCorkscrew :=
     TopologyByExample.BridgeProfiles.DeletedCorkscrew.biconnectedSpace
+-- bridge-tree-deleted-corkscrew: cardinality-c = true
+example : Cardinal.mk TopologyByExample.BridgeProfiles.DeletedCorkscrew = Cardinal.continuum :=
+    TopologyByExample.BridgeProfiles.DeletedCorkscrew.treeCard
+-- bridge-tree-deleted-corkscrew: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.BridgeProfiles.DeletedCorkscrew, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.BiconnectedBridgeTree.closed_discrete
 -- bridge-tree-deleted-corkscrew: completely-regular = false
 example : ¬(CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedCorkscrew) :=
     TopologyByExample.BridgeProfiles.DeletedCorkscrew.not_completelyRegularSpace
+-- bridge-tree-deleted-corkscrew: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.DeletedCorkscrew), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BiconnectedBridgeTree.not_ccc
+-- bridge-tree-deleted-corkscrew: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.BridgeProfiles.DeletedCorkscrew) :=
+    TopologyByExample.BridgeProfiles.DeletedCorkscrew.not_tightness
 -- bridge-tree-deleted-corkscrew: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.DeletedCorkscrew :=
     TopologyByExample.BridgeProfiles.DeletedCorkscrew.countablyMetacompactSpace
 -- bridge-tree-deleted-corkscrew: functionally-hausdorff = true
 example : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.DeletedCorkscrew :=
     TopologyByExample.BridgeProfiles.DeletedCorkscrew.functionallyHausdorffSpace
+-- bridge-tree-deleted-corkscrew: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.DeletedCorkscrew :=
+    TopologyByExample.BridgeProfiles.DeletedCorkscrew.dispersion
 -- bridge-tree-deleted-corkscrew: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedCorkscrew) :=
     TopologyByExample.BridgeProfiles.DeletedCorkscrew.not_hasDispersionPoint
+-- bridge-tree-deleted-corkscrew: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.BridgeProfiles.DeletedCorkscrew :=
+    TopologyByExample.BiconnectedBridgeTree.has_sequence
 -- bridge-tree-deleted-corkscrew: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.DeletedCorkscrew :=
     TopologyByExample.BridgeProfiles.DeletedCorkscrew.homeomorphismFixedPointProperty
+-- bridge-tree-deleted-corkscrew: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.BridgeProfiles.DeletedCorkscrew) :=
+    TopologyByExample.BiconnectedBridgeTree.not_radial
 -- bridge-tree-deleted-corkscrew: regular = true
 example : RegularSpace TopologyByExample.BridgeProfiles.DeletedCorkscrew :=
     TopologyByExample.BridgeProfiles.DeletedCorkscrew.regularSpace
+-- bridge-tree-deleted-corkscrew: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.BridgeProfiles.DeletedCorkscrew)) :=
+    fun h => h TopologyByExample.BiconnectedBridgeTree.meagre
 -- bridge-tree-deleted-corkscrew: t2 = true
 example : T2Space TopologyByExample.BridgeProfiles.DeletedCorkscrew :=
     TopologyByExample.BridgeProfiles.DeletedCorkscrew.t2Space

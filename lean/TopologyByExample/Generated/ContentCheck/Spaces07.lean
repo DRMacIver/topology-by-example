@@ -115,6 +115,7 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
+public import TopologyByExample.Theorems.BingSupport
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BoundedMetricExamples
 public import TopologyByExample.Theorems.CWComplexProperties
@@ -845,6 +846,9 @@ example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.E
     TopologyByExample.IrredSuslinFedorchuk77.nontrivial required_pos_binary_2d_souslin_2d_tree required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
 -- knaster-bing-h-bouquet
 noncomputable example : TopologicalSpace TopologyByExample.KnasterBingHBouquet := inferInstance
+-- knaster-bing-h-bouquet: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.KnasterBingHBouquet) :=
+    TopologyByExample.BingSupport.bouquet_not_tight
 -- knaster-bing-h-bouquet: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.KnasterBingHBouquet :=
     TopologyByExample.KnasterBingHBouquet.hasDispersionPoint
@@ -854,6 +858,9 @@ example : ¬(ParacompactSpace TopologyByExample.KnasterBingHBouquet) :=
 -- knaster-bing-h-bouquet: perfectly-normal = true
 example : PerfectlyNormalSpace TopologyByExample.KnasterBingHBouquet :=
     TopologyByExample.KnasterBingHBouquet.perfectlyNormalSpace
+-- knaster-bing-h-bouquet: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.KnasterBingHBouquet) :=
+    TopologyByExample.BingSupport.bouquet_not_radial
 -- knaster-bing-h-bouquet: t2 = true
 example : T2Space TopologyByExample.KnasterBingHBouquet :=
     TopologyByExample.KnasterBingHBouquet.t2Space

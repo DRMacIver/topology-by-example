@@ -141,6 +141,7 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.ContinuumwiseDenseSets
 public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.CountableClopenCovers
 public import TopologyByExample.Theorems.CountableCompactBasis
 public import TopologyByExample.Theorems.CountableDimensionExtensions
 public import TopologyByExample.Theorems.CountableDimensionObstructions
@@ -182,6 +183,7 @@ public import TopologyByExample.Theorems.DuplicateCovering
 public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
 public import TopologyByExample.Theorems.ExcludedPointTopologies
+public import TopologyByExample.Theorems.ExtensionTransfers
 public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FiniteDimensionalSobriety
@@ -424,6 +426,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.CountablyMetacompactSpace X) :=
     TopologyByExample.AlexandroffDuplicate.countablyMetacompactSpace_iff
+-- alexandroff-duplicate-has-countable-dispersion-set: Countable dispersion sets and Alexandroff duplicates
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.HasCountableDispersionSet (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.HasCountableDispersionSet X) :=
+    TopologyByExample.AlexandroffDuplicate.dispersion_iff
 -- alexandroff-duplicate-homeomorphism-fixed-point-property: Fixed points of homeomorphisms of an Alexandroff duplicate
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.AlexandroffDuplicate X)) → (TopologyByExample.HomeomorphismFixedPointProperty X)) :=
@@ -444,6 +450,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.PseudocompactSpace (TopologyByExample.AlexandroffDuplicate X)) → (CountablyCompactSpace X)) ∧ ((CountablyCompactSpace X) → (TopologyByExample.PseudocompactSpace (TopologyByExample.AlexandroffDuplicate X))) :=
     ⟨TopologyByExample.AlexandroffDuplicate.pseudocompactSpace_iff.mp, TopologyByExample.AlexandroffDuplicate.pseudocompactSpace_iff.mpr⟩
+-- alexandroff-duplicate-radial: Radiality and Alexandroff duplicates
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.RadialSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.RadialSpace X) :=
+    TopologyByExample.AlexandroffDuplicate.radial_iff
 -- alexandroff-duplicate-sequential: Sequentiality and Alexandroff duplicates
 example (X : Type u) [TopologicalSpace X] :
     (SequentialSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (SequentialSpace X) :=
@@ -460,6 +470,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (WeaklyLocallyCompactSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (WeaklyLocallyCompactSpace X) :=
     TopologyByExample.AlexandroffDuplicate.weaklyLocallyCompactSpace_iff
+-- alexandroff-duplicate-weight-at-most-c-reflection: Alexandroff duplicates reflect weight at most the continuum
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.WeightAtMostContinuum (TopologyByExample.AlexandroffDuplicate X)) → (TopologyByExample.WeightAtMostContinuum X)) :=
+    fun _ ↦ TopologyByExample.AlexandroffDuplicate.weight_reflect
 -- alexandrov-implies-b-space: Alexandrov spaces are $B$-spaces
 example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
     TopologyByExample.BSpace X :=
@@ -577,6 +591,10 @@ assert_standard_axioms TopologyByExample.StoneCechRemainder.not_normalSpace_punc
 -- closed-discrete-locally-compact-complement-implies-countably-metacompact: A locally compact second countable open part with closed discrete remainder gives countable metacompactness
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_closed_discrete_locallyCompact_compl
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_closed_discrete_locallyCompact_compl
+-- closed-extension-anticompact: Anticompactness and closed extensions
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.AnticompactSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.AnticompactSpace X) :=
+    TopologyByExample.ClosedExtension.anticompact_iff
 -- closed-extension-b-space: A closed extension is $B$-space iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.BSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.BSpace X) :=
@@ -601,6 +619,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.FiniteHomeomorphismGroup (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.FiniteHomeomorphismGroup X) :=
     TopologyByExample.HomeoGroups.closedExtension_finiteHomeo_iff
+-- closed-extension-has-nontrivial-convergent-sequence-reflection: Injective convergent sequences and closed extensions
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.ClosedExtension X)) → (TopologyByExample.HasNontrivialConvergentSequence X)) :=
+    fun _ ↦ TopologyByExample.ClosedExtension.sequence_reflect
 -- closed-extension-hfpp: Every closed extension has the homeomorphism fixed-point property
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.ClosedExtension X))) :=
@@ -644,6 +666,10 @@ assert_standard_axioms TopologyByExample.ClosedExtension.dense_singleton_point
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.RadialSpace X) → (TopologyByExample.RadialSpace (TopologyByExample.ClosedExtension X))) :=
     TopologyByExample.closedExtension_radialSpace
+-- closed-extension-sequential-reflection: Sequentiality and closed extensions
+example (X : Type u) [TopologicalSpace X] :
+    ((SequentialSpace (TopologyByExample.ClosedExtension X)) → (SequentialSpace X)) :=
+    fun _ ↦ TopologyByExample.ClosedExtension.sequential_reflect
 -- closed-extension-torsion-homeo: A closed extension has a torsion homeomorphism group iff the space does
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.TorsionHomeomorphismGroup X) :=
@@ -686,6 +712,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (Countable (TopologyByExample.CofinitePoint X)) ↔ (Countable X) :=
     TopologyByExample.CofinitePoint.countable_iff
+-- cofinite-point-has-countable-dispersion-set: Countable dispersion sets and cofinite-point extensions
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.HasCountableDispersionSet (TopologyByExample.CofinitePoint X)) ↔ (TopologyByExample.HasCountableDispersionSet X) :=
+    TopologyByExample.CofinitePoint.dispersion_transfer
 -- cofinite-point-hereditarily-lindelof: Hereditary Lindelöfness of a cofinite-point extension
 example (X : Type u) [TopologicalSpace X] :
     (HereditarilyLindelofSpace (TopologyByExample.CofinitePoint X)) ↔ (HereditarilyLindelofSpace X) :=
@@ -694,6 +724,14 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.KCSpace (TopologyByExample.CofinitePoint X)) → (DiscreteTopology X)) ∧ ((DiscreteTopology X) → (TopologyByExample.KCSpace (TopologyByExample.CofinitePoint X))) :=
     ⟨TopologyByExample.CofinitePoint.kcSpace_iff.mp, TopologyByExample.CofinitePoint.kcSpace_iff.mpr⟩
+-- cofinite-point-p-space-reflection: Cofinite-point extensions reflect the P-space property
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.PSpace (TopologyByExample.CofinitePoint X)) → (TopologyByExample.PSpace X)) :=
+    fun _ ↦ TopologyByExample.CofinitePoint.pSpace_reflect
+-- cofinite-point-sequentially-compact: Every cofinite-point extension is sequentially compact
+example (X : Type u) [TopologicalSpace X] :
+    ((SeqCompactSpace (TopologyByExample.CofinitePoint X))) :=
+    TopologyByExample.CofinitePoint.sequentiallyCompact
 -- cofinite-point-strongly-connected: Connected cofinite-point extensions are strongly connected
 example (X : Type u) [TopologicalSpace X] :
     ((PreconnectedSpace (TopologyByExample.CofinitePoint X)) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.CofinitePoint X))) :=
@@ -905,6 +943,10 @@ assert_standard_axioms TopologyByExample.not_biconnected_of_countable_complement
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableHomeomorphismGroup X] [TopologyByExample.FinitelyManyOrbitsSpace X] :
     Countable X :=
     TopologyByExample.HomeoGroups.countableHomeo_finitelyManyOrbits_countable
+-- countable-homeomorphism-group-homogeneous-hfpp-implies-connected: Homogeneous spaces with countable homeomorphism group and the homeomorphism fixed-point property are connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.CountableHomeomorphismGroup X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
+    PreconnectedSpace X :=
+    TopologyByExample.HomeoGroups.connected_of_countableHomeo_homogeneous_hfpp
 -- countable-implies-countable-dispersion-set: Countable spaces have countable dispersion sets
 example (X : Type u) [TopologicalSpace X] [Countable X] :
     TopologyByExample.HasCountableDispersionSet X :=
@@ -1644,6 +1686,14 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint (OnePoint X))) :=
     TopologyByExample.onePoint_hasClosedPoint
+-- one-point-compactification-has-countable-dispersion-set-reflection: Countable dispersion sets and one-point compactifications
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HasCountableDispersionSet (OnePoint X)) → (TopologyByExample.HasCountableDispersionSet X)) :=
+    TopologyByExample.OnePointTransfers.dispersion_transfer
+-- one-point-compactification-hereditarily-lindelof: The hereditary Lindelöf property and one-point compactifications
+example (X : Type u) [TopologicalSpace X] :
+    ((HereditarilyLindelofSpace X) → (HereditarilyLindelofSpace (OnePoint X))) :=
+    TopologyByExample.OnePointTransfers.lindelof_transfer
 -- one-point-compactification-normal: The one-point compactification of a T₁ space is normal iff the space is Hausdorff and weakly locally compact
 example (X : Type u) [TopologicalSpace X] :
     ((T1Space X) → (NormalSpace (OnePoint X)) → (T2Space X)) ∧ ((T1Space X) → (NormalSpace (OnePoint X)) → (WeaklyLocallyCompactSpace X)) ∧ ((T2Space X) → (WeaklyLocallyCompactSpace X) → (NormalSpace (OnePoint X))) :=
@@ -1664,6 +1714,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((T25Space (OnePoint X)) → (T2Space X)) ∧ ((T25Space (OnePoint X)) → (WeaklyLocallyCompactSpace X)) ∧ ((T2Space X) → (WeaklyLocallyCompactSpace X) → (T25Space (OnePoint X))) :=
     ⟨fun h ↦ (TopologyByExample.t25Space_onePoint_iff.1 h).1, fun h ↦ (TopologyByExample.t25Space_onePoint_iff.1 h).2, fun h₁ h₂ ↦ TopologyByExample.t25Space_onePoint_iff.2 ⟨h₁, h₂⟩⟩
+-- one-point-compactification-weight-at-most-c-reflection: One-point compactifications reflect weight at most the continuum
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.WeightAtMostContinuum (OnePoint X)) → (TopologyByExample.WeightAtMostContinuum X)) :=
+    fun _ ↦ TopologyByExample.OnePointTransfers.weight_reflect
 -- open-extension-alexandrov: An open extension is Alexandrov iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (AlexandrovDiscrete (TopologyByExample.OpenExtension X)) ↔ (AlexandrovDiscrete X) :=
@@ -1700,6 +1754,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasClosedPoint (TopologyByExample.OpenExtension X))) :=
     TopologyByExample.hasClosedPoint_openExtension
+-- open-extension-has-countable-dispersion-set: Countable dispersion sets and open extensions
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.HasCountableDispersionSet (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.HasCountableDispersionSet X) :=
+    TopologyByExample.OpenExtension.dispersion_transfer
 -- open-extension-hfpp: Every open extension has the homeomorphism fixed-point property
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.OpenExtension X))) :=

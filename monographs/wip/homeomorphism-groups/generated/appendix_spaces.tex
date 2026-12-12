@@ -1,5 +1,5 @@
 % Auto-generated base-space inventory
-This appendix lists the 56 base $T_0$ spaces appearing in the 92 verified $\ZFC$ witnesses, together with their canonical Lean~4 carrier types.
+This appendix lists the 79 base $T_0$ spaces appearing in the 183 verified $\ZFC$ witnesses, together with their canonical Lean~4 carrier types.
 
 \begingroup\scriptsize
 \begin{longtable}{@{}r >{\raggedright\arraybackslash}p{5.2cm} l >{\raggedright\arraybackslash}p{5.5cm}@{}}
@@ -13,61 +13,84 @@ This appendix lists the 56 base $T_0$ spaces appearing in the 92 verified $\ZFC$
 \endhead
 \bottomrule
 \endfoot
-1 & Appert space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Appert} \\
-2 & Baire space & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ $\mathbb{N}$} \\
-3 & Cantor cube of weight $2^{\mathfrak{c}}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cantor\allowbreak{}Cube\allowbreak{}Two\allowbreak{}To\allowbreak{}C.\allowbreak{}Space} \\
-4 & Cantor set & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ Bool} \\
-5 & Circle & $\ZFC$ & \texttt{Circle} \\
-6 & Closed annulus & $\ZFC$ & \texttt{Circle $\times$ unit\allowbreak{}Interval} \\
-7 & Closed upper half-plane & $\ZFC$ & \texttt{$\mathbb{R}$ $\times$ Set.\allowbreak{}Ico (0 : $\mathbb{R}$) 1} \\
-8 & Cocountable topology on an uncountable set & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cocountable\allowbreak{}Topology $\mathbb{R}$} \\
-9 & Cofinite topology on a countably infinite set & $\ZFC$ & \texttt{Cofinite\allowbreak{}Topology $\mathbb{N}$} \\
-10 & Countably infinite discrete space & $\ZFC$ & \texttt{$\mathbb{N}$} \\
-11 & Disjoint sum of one-point compactification of naturals and discrete naturals & $\ZFC$ & \texttt{One\allowbreak{}Point $\mathbb{N}$ $\oplus$ $\mathbb{N}$} \\
-12 & Dyadic solenoid & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Dyadic\allowbreak{}Solenoid.\allowbreak{}Space} \\
-13 & Empty space & $\ZFC$ & \texttt{Empty} \\
-14 & Finite discrete space with at least two points & $\ZFC$ & \texttt{Bool} \\
-15 & Fort space of cardinality $2^{\mathfrak{c}}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Fort\allowbreak{}Two\allowbreak{}To\allowbreak{}C.\allowbreak{}Space} \\
-16 & Fortissimo space of cardinality $\aleph_1$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Fortissimo Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Fortissimo\allowbreak{}Cardinalities.\allowbreak{}Aleph\allowbreak{}One} \\
-17 & Four-point crown & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Four\allowbreak{}Point\allowbreak{}Crown} \\
-18 & Gap grid with finite deletions & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cofinite\allowbreak{}Refinement Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Gap\allowbreak{}Grid.\allowbreak{}X} \\
-19 & Incidence space of a Boolean group & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}boolean} \\
-20 & Incidence space of a non-Boolean abelian torsion group & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}ternary} \\
-21 & Incidence space of a nonabelian group with an element of infinite order & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}mixed} \\
-22 & Incidence space of a nonabelian torsion group & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}periodic} \\
-23 & Incidence space of an abelian group with an element of infinite order & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}cyclic} \\
-24 & Interval $[0, 1)$ & $\ZFC$ & \texttt{Set.\allowbreak{}Ico (0 : $\mathbb{R}$) 1} \\
-25 & One-point space & $\ZFC$ & \texttt{Unit} \\
-26 & Open rigid dendrite & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite} \\
-27 & Post office metric & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Post\allowbreak{}Office\allowbreak{}Metric} \\
-28 & Product of discrete naturals and their one-point compactification & $\ZFC$ & \texttt{$\mathbb{N}$ $\times$ One\allowbreak{}Point $\mathbb{N}$} \\
-29 & Punctured open interval & $\ZFC$ & \texttt{$\mathbb{R}$ $\oplus$ $\mathbb{R}$} \\
-30 & Rational numbers & $\ZFC$ & \texttt{$\mathbb{Q}$} \\
-31 & Rationals with a focal point & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Extension $\mathbb{Q}$} \\
-32 & Real layered space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Real\allowbreak{}Layered\allowbreak{}Space.\allowbreak{}X} \\
-33 & Real layers with finite deletions & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cofinite\allowbreak{}Refinement Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Real\allowbreak{}Layered\allowbreak{}Space.\allowbreak{}X} \\
-34 & Real line & $\ZFC$ & \texttt{$\mathbb{R}$} \\
-35 & Real line with an isolated point & $\ZFC$ & \texttt{$\mathbb{R}$ $\oplus$ Unit} \\
-36 & Real projective plane & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Plane} \\
-37 & Reciprocal sequence with a closed interval & $\ZFC$ & \texttt{$\mathbb{N}$ $\oplus$ unit\allowbreak{}Interval} \\
-38 & Right order topology on a countable conversely well-ordered set with no least element & $\ZFC$ & \texttt{Topology.\allowbreak{}With\allowbreak{}Upper $\mathbb{N}$$^o$$^d$} \\
-39 & Right order topology on a countable set with a least element and no greatest element & $\ZFC$ & \texttt{Topology.\allowbreak{}With\allowbreak{}Upper $\mathbb{N}$} \\
-40 & Right order topology on a set of reals with no least and no greatest element & $\ZFC$ & \texttt{Topology.\allowbreak{}With\allowbreak{}Upper $\mathbb{R}$} \\
-41 & Right order topology on the integers & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Right\allowbreak{}Order\allowbreak{}Integers} \\
-42 & Rigid compact dendrite & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite} \\
-43 & Sequential fan & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Sequential\allowbreak{}Fan} \\
-44 & Sharp layered space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Sharp\allowbreak{}Layered\allowbreak{}Space.\allowbreak{}X} \\
-45 & Sierpi\'nski cube & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Sierpinski\allowbreak{}Cube} \\
-46 & Sierpi\'nski space & $\ZFC$ & \texttt{Prop} \\
-47 & Sparse diagonal grid & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Sparse\allowbreak{}Gap\allowbreak{}Grid.\allowbreak{}X} \\
-48 & Sphere & $\ZFC$ & \texttt{Metric.\allowbreak{}sphere (0 : Euclidean\allowbreak{}Space $\mathbb{R}$ (Fin 3)) 1} \\
-49 & Square of the Sierpi\'nski space & $\ZFC$ & \texttt{Prop $\times$ Prop} \\
-50 & Sum of three open rigid dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ (Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite)} \\
-51 & Sum of three rigid compact dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ (Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite)} \\
-52 & Sum of two open rigid dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite} \\
-53 & Sum of two rigid compact dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite} \\
-54 & Three-point discrete space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Three\allowbreak{}Point\allowbreak{}Discrete} \\
-55 & Uncountable discrete space & $\ZFC$ & \texttt{With\allowbreak{}Discrete\allowbreak{}Topology $\mathbb{R}$} \\
-56 & Unit interval & $\ZFC$ & \texttt{unit\allowbreak{}Interval} \\
+1 & Alexandroff duplicate of the Cantor set & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Alexandroff\allowbreak{}Duplicate\allowbreak{}Cantor.\allowbreak{}Space} \\
+2 & Appert space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Appert} \\
+3 & Baire space & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ $\mathbb{N}$} \\
+4 & Bucket-handle continuum & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Bucket\allowbreak{}Handle.\allowbreak{}Space} \\
+5 & Cantor cube of weight $2^{\mathfrak{c}}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cantor\allowbreak{}Cube\allowbreak{}Two\allowbreak{}To\allowbreak{}C.\allowbreak{}Space} \\
+6 & Cantor cube of weight $\mathfrak{c}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cantor\allowbreak{}Cube\allowbreak{}Continuum.\allowbreak{}Space} \\
+7 & Cantor set & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ Bool} \\
+8 & Circle & $\ZFC$ & \texttt{Circle} \\
+9 & Closed $\mathfrak{c}^+$-long ray & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Closed\allowbreak{}Long\allowbreak{}Ray\allowbreak{}CPlus.\allowbreak{}Space} \\
+10 & Closed annulus & $\ZFC$ & \texttt{Circle $\times$ unit\allowbreak{}Interval} \\
+11 & Closed infinite broom & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Closed\allowbreak{}Infinite\allowbreak{}Broom} \\
+12 & Closed long ray & $\ZFC$ & \texttt{One\allowbreak{}Point Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Long\allowbreak{}Ray} \\
+13 & Closed ordinal space $[0, \mathfrak{c}^+]$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Closed\allowbreak{}Ordinal\allowbreak{}CPlus.\allowbreak{}Space} \\
+14 & Closed upper half-plane & $\ZFC$ & \texttt{$\mathbb{R}$ $\times$ Set.\allowbreak{}Ico (0 : $\mathbb{R}$) 1} \\
+15 & Cocountable topology on an uncountable set & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cocountable\allowbreak{}Topology $\mathbb{R}$} \\
+16 & Cofinite topology on a countably infinite set & $\ZFC$ & \texttt{Cofinite\allowbreak{}Topology $\mathbb{N}$} \\
+17 & Countable direct sum of real lines & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Direct\allowbreak{}Sum} \\
+18 & Countable power of an uncountable discrete space & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ With\allowbreak{}Discrete\allowbreak{}Topology $\mathbb{R}$} \\
+19 & Countable power of the Sorgenfrey line & $\ZFC$ & \texttt{$\mathbb{N}$ $\to$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Sorgenfrey\allowbreak{}Line} \\
+20 & Countable-cofinality ordinals up to $\omega_1 \cdot \omega$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Problem\allowbreak{}Frontier\allowbreak{}Spaces.\allowbreak{}Countable\allowbreak{}Cofinality\allowbreak{}Ordinals\allowbreak{}Space} \\
+21 & Countably infinite discrete space & $\ZFC$ & \texttt{$\mathbb{N}$} \\
+22 & Disjoint sum of one-point compactification of naturals and discrete naturals & $\ZFC$ & \texttt{One\allowbreak{}Point $\mathbb{N}$ $\oplus$ $\mathbb{N}$} \\
+23 & Dyadic solenoid & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Dyadic\allowbreak{}Solenoid.\allowbreak{}Space} \\
+24 & Empty space & $\ZFC$ & \texttt{Empty} \\
+25 & Erd\H{o}s space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Erdos\allowbreak{}Space} \\
+26 & Excluded point topology on an uncountable set & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Extension (With\allowbreak{}Discrete\allowbreak{}Topology $\mathbb{R}$)} \\
+27 & Finite discrete space with at least two points & $\ZFC$ & \texttt{Bool} \\
+28 & Fort space of cardinality $2^{\mathfrak{c}}$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Fort\allowbreak{}Two\allowbreak{}To\allowbreak{}C.\allowbreak{}Space} \\
+29 & Fortissimo space of cardinality $\aleph_1$ & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Fortissimo Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Fortissimo\allowbreak{}Cardinalities.\allowbreak{}Aleph\allowbreak{}One} \\
+30 & Four-point crown & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Four\allowbreak{}Point\allowbreak{}Crown} \\
+31 & Gap grid with finite deletions & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cofinite\allowbreak{}Refinement Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Gap\allowbreak{}Grid.\allowbreak{}X} \\
+32 & Hjalmar Ekdal topology & $\ZFC$ & \texttt{$\mathbb{N}$ $\times$ Prop} \\
+33 & Incidence space of a Boolean group & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}boolean} \\
+34 & Incidence space of a non-Boolean abelian torsion group & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}ternary} \\
+35 & Incidence space of a nonabelian group with an element of infinite order & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}mixed} \\
+36 & Incidence space of a nonabelian torsion group & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}periodic} \\
+37 & Incidence space of an abelian group with an element of infinite order & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}Model.\allowbreak{}X Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Incidence.\allowbreak{}cyclic} \\
+38 & Interval $[0, 1)$ & $\ZFC$ & \texttt{Set.\allowbreak{}Ico (0 : $\mathbb{R}$) 1} \\
+39 & Lexicographically ordered integer power over the countable ordinals & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Lexicographic\allowbreak{}Integer\allowbreak{}Omega\allowbreak{}One} \\
+40 & Metric fan & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Metric\allowbreak{}Fan} \\
+41 & One-point compactification of the discrete natural numbers & $\ZFC$ & \texttt{One\allowbreak{}Point $\mathbb{N}$} \\
+42 & One-point compactification of the Franklin--Rajagopalan space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Compact\allowbreak{}Franklin\allowbreak{}Rajagopalan} \\
+43 & One-point space & $\ZFC$ & \texttt{Unit} \\
+44 & Open rigid dendrite & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite} \\
+45 & Post office metric & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Post\allowbreak{}Office\allowbreak{}Metric} \\
+46 & Product of $2^{\mathfrak c}$ discrete copies of the naturals & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Naturals\allowbreak{}Supercontinuum\allowbreak{}Power} \\
+47 & Product of discrete naturals and their one-point compactification & $\ZFC$ & \texttt{$\mathbb{N}$ $\times$ One\allowbreak{}Point $\mathbb{N}$} \\
+48 & Punctured open interval & $\ZFC$ & \texttt{$\mathbb{R}$ $\oplus$ $\mathbb{R}$} \\
+49 & Rational numbers & $\ZFC$ & \texttt{$\mathbb{Q}$} \\
+50 & Rationals with a focal point & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Extension $\mathbb{Q}$} \\
+51 & Real layered space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Real\allowbreak{}Layered\allowbreak{}Space.\allowbreak{}X} \\
+52 & Real layers with finite deletions & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Cofinite\allowbreak{}Refinement Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Real\allowbreak{}Layered\allowbreak{}Space.\allowbreak{}X} \\
+53 & Real line & $\ZFC$ & \texttt{$\mathbb{R}$} \\
+54 & Real line with an isolated point & $\ZFC$ & \texttt{$\mathbb{R}$ $\oplus$ Unit} \\
+55 & Real projective plane & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Plane} \\
+56 & Reciprocal sequence with a closed interval & $\ZFC$ & \texttt{$\mathbb{N}$ $\oplus$ unit\allowbreak{}Interval} \\
+57 & Right order topology on a countable conversely well-ordered set with no least element & $\ZFC$ & \texttt{Topology.\allowbreak{}With\allowbreak{}Upper $\mathbb{N}$$^o$$^d$} \\
+58 & Right order topology on a countable set with a least element and no greatest element & $\ZFC$ & \texttt{Topology.\allowbreak{}With\allowbreak{}Upper $\mathbb{N}$} \\
+59 & Right order topology on a set of reals with no least and no greatest element & $\ZFC$ & \texttt{Topology.\allowbreak{}With\allowbreak{}Upper $\mathbb{R}$} \\
+60 & Right order topology on the integers & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Right\allowbreak{}Order\allowbreak{}Integers} \\
+61 & Rigid compact dendrite & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite} \\
+62 & Rigid nowhere locally compact Polish space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Rigid\allowbreak{}Nowhere\allowbreak{}Locally\allowbreak{}Compact\allowbreak{}Polish.\allowbreak{}Space} \\
+63 & Sequential fan & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Sequential\allowbreak{}Fan} \\
+64 & Sharp layered space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Sharp\allowbreak{}Layered\allowbreak{}Space.\allowbreak{}X} \\
+65 & Sierpi\'nski cube & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Sierpinski\allowbreak{}Cube} \\
+66 & Sierpi\'nski space & $\ZFC$ & \texttt{Prop} \\
+67 & Sparse diagonal grid & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Spaces.\allowbreak{}Sparse\allowbreak{}Gap\allowbreak{}Grid.\allowbreak{}X} \\
+68 & Sphere & $\ZFC$ & \texttt{Metric.\allowbreak{}sphere (0 : Euclidean\allowbreak{}Space $\mathbb{R}$ (Fin 3)) 1} \\
+69 & Square of the Sierpi\'nski space & $\ZFC$ & \texttt{Prop $\times$ Prop} \\
+70 & Successors of countable limit ordinals & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Discrete\allowbreak{}Source\allowbreak{}Cardinalities.\allowbreak{}Ordinal\allowbreak{}Space} \\
+71 & Sum of a point and the Sierpi\'nski space & $\ZFC$ & \texttt{Unit $\oplus$ Prop} \\
+72 & Sum of three open rigid dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ (Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite)} \\
+73 & Sum of three rigid compact dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ (Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite)} \\
+74 & Sum of two open rigid dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Open\allowbreak{}Rigid\allowbreak{}Dendrite} \\
+75 & Sum of two rigid compact dendrites & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite $\oplus$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Rigid\allowbreak{}Dendrite} \\
+76 & Three-point discrete space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Three\allowbreak{}Point\allowbreak{}Discrete} \\
+77 & Ultrafilter bridge tree over Balogh's Dowker space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Bridge\allowbreak{}Profiles.\allowbreak{}Balogh\allowbreak{}Only} \\
+78 & Uncountable discrete space & $\ZFC$ & \texttt{With\allowbreak{}Discrete\allowbreak{}Topology $\mathbb{R}$} \\
+79 & Unit interval & $\ZFC$ & \texttt{unit\allowbreak{}Interval} \\
 \end{longtable}
 \endgroup

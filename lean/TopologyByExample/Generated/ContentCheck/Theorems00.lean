@@ -158,6 +158,7 @@ public import TopologyByExample.Theorems.ExactCardinalityTransfers
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.ExtensionHSpace
+public import TopologyByExample.Theorems.ExtensionTransfers
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FiniteDimensionalSobriety
 public import TopologyByExample.Theorems.FiniteOrbitsRank
@@ -410,6 +411,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((∀ s : Set (TopologyByExample.AlexandroffDuplicate X), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) → (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s))) ∧ ((T1Space X) → (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) → (∀ s : Set (TopologyByExample.AlexandroffDuplicate X), ¬ s.Countable → ∃ x, AccPt x (𝓟 s))) :=
     ⟨TopologyByExample.AlexandroffDuplicate.countableExtent_reflect, fun _ ↦ TopologyByExample.AlexandroffDuplicate.countableExtent_preserve⟩
+-- alexandroff-duplicate-countable-tightness: Countable tightness and Alexandroff duplicates
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.CountablyTightSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.CountablyTightSpace X) :=
+    TopologyByExample.AlexandroffDuplicate.tightness_iff
 -- alexandroff-duplicate-countable: An Alexandroff duplicate is countable iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (Countable (TopologyByExample.AlexandroffDuplicate X)) ↔ (Countable X) :=
@@ -426,6 +431,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.LocallyRelativelyCompactSpace X) :=
     TopologyByExample.AlexandroffDuplicate.locallyRelativelyCompactSpace_iff
+-- alexandroff-duplicate-p-space-reflection: Alexandroff duplicates reflect the P-space property
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.PSpace (TopologyByExample.AlexandroffDuplicate X)) → (TopologyByExample.PSpace X)) :=
+    fun _ ↦ TopologyByExample.AlexandroffDuplicate.pSpace_reflect
 -- alexandroff-duplicate-sigma-compact: σ-compactness and Alexandroff duplicates
 example (X : Type u) [TopologicalSpace X] :
     (SigmaCompactSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (SigmaCompactSpace X) :=
@@ -622,6 +631,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((FrechetUrysohnSpace X) → (FrechetUrysohnSpace (TopologyByExample.ClosedExtension X))) :=
     TopologyByExample.closedExtension_frechetUrysohnSpace
+-- closed-extension-has-countable-dispersion-set-reflection: Countable dispersion sets and closed extensions
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HasCountableDispersionSet (TopologyByExample.ClosedExtension X)) → (TopologyByExample.HasCountableDispersionSet X)) :=
+    TopologyByExample.ClosedExtension.dispersion_transfer
 -- closed-extension-hyperconnected: A closed extension is hyperconnected
 example (X : Type u) [TopologicalSpace X] :
     ((PreirreducibleSpace (TopologyByExample.ClosedExtension X))) :=
@@ -654,6 +667,10 @@ example (X : Type u) [TopologicalSpace X] [Nonempty X] :
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((T1Space (TopologyByExample.ClosedExtension X)) → False) :=
     TopologyByExample.ClosedExtension.not_t1Space
+-- closed-extension-radial-reflection: Radiality and closed extensions
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.RadialSpace (TopologyByExample.ClosedExtension X)) → (TopologyByExample.RadialSpace X)) :=
+    fun _ ↦ TopologyByExample.ClosedExtension.radial_reflect
 -- closed-extension-scattered: A closed extension is scattered iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.ScatteredSpace X) :=
@@ -696,6 +713,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((CompactSpace (TopologyByExample.CofinitePoint X))) :=
     TopologyByExample.CofinitePoint.compactSpace
+-- cofinite-point-finite-cantor-bendixson-rank: Finite Cantor–Bendixson rank and cofinite-point extensions
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.FiniteCantorBendixsonRankSpace (TopologyByExample.CofinitePoint X)) ↔ (TopologyByExample.FiniteCantorBendixsonRankSpace X) :=
+    TopologyByExample.CofinitePoint.rank_transfer
 -- cofinite-point-first-countable: First countability of a cofinite-point extension
 example (X : Type u) [TopologicalSpace X] :
     ((FirstCountableTopology (TopologyByExample.CofinitePoint X)) → (FirstCountableTopology X)) ∧ ((T1Space X) → (FirstCountableTopology (TopologyByExample.CofinitePoint X)) → (Countable X)) ∧ ((Countable X) → (FirstCountableTopology X) → (FirstCountableTopology (TopologyByExample.CofinitePoint X))) :=
@@ -708,6 +729,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((Finite X) ∨ (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.CofinitePoint X))) :=
     or_iff_not_imp_left.mpr (fun hn ↦ by have : Infinite X := ⟨hn⟩; exact TopologyByExample.CofinitePoint.hasSequence)
+-- cofinite-point-hereditarily-paracompact-reflection: Cofinite-point extensions reflect hereditary paracompactness
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.CofinitePoint X)) → (TopologyByExample.HereditarilyParacompactSpace X)) :=
+    fun _ ↦ TopologyByExample.CofinitePoint.paracompact_reflect
 -- cofinite-point-hyperconnected: Hyperconnectedness of a cofinite-point extension
 example (X : Type u) [TopologicalSpace X] :
     ((PreirreducibleSpace (TopologyByExample.CofinitePoint X)) → (PreirreducibleSpace X)) ∧ ((PreirreducibleSpace X) → (Finite X) ∨ (PreirreducibleSpace (TopologyByExample.CofinitePoint X))) :=
@@ -716,6 +741,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.SoberSpace (TopologyByExample.CofinitePoint X)) ↔ (TopologyByExample.SoberSpace X) :=
     TopologyByExample.CofinitePoint.soberSpace_iff
+-- cofinite-point-weight-at-most-c-reflection: Cofinite-point extensions reflect weight at most the continuum
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.WeightAtMostContinuum (TopologyByExample.CofinitePoint X)) → (TopologyByExample.WeightAtMostContinuum X)) :=
+    fun _ ↦ TopologyByExample.CofinitePoint.weight_reflect
 -- cofinite-refinement-abelian-homeomorphism-group: Commutativity of the homeomorphism group of a cofinite refinement
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.CofiniteRefinement X)) → (TopologyByExample.AbelianHomeomorphismGroup X)) :=
@@ -1782,6 +1811,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((T1Space X) → (FirstCountableTopology (OnePoint X)) → (LindelofSpace X)) :=
     fun _ hfc ↦ by_contra fun hnl ↦ TopologyByExample.CompactHausdorff.onePoint_not_firstCountable_of_not_lindelof hnl hfc
+-- one-point-compactification-p-space-reflection: One-point compactifications reflect the P-space property
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.PSpace (OnePoint X)) → (TopologyByExample.PSpace X)) :=
+    fun _ ↦ TopologyByExample.OnePointTransfers.pSpace_reflect
 -- one-point-compactification-scattered: A one-point compactification is scattered iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.ScatteredSpace (OnePoint X)) ↔ (TopologyByExample.ScatteredSpace X) :=
@@ -1849,6 +1882,14 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.HereditarilyConnectedSpace (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.HereditarilyConnectedSpace X) :=
     TopologyByExample.OpenExtension.hereditarilyConnectedSpace_iff
+-- open-extension-hereditarily-lindelof: The hereditary Lindelöf property and open extensions
+example (X : Type u) [TopologicalSpace X] :
+    (HereditarilyLindelofSpace (TopologyByExample.OpenExtension X)) ↔ (HereditarilyLindelofSpace X) :=
+    TopologyByExample.OpenExtension.lindelof_transfer
+-- open-extension-hereditarily-separable: Hereditary separability and open extensions
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.HereditarilySeparableSpace X) :=
+    TopologyByExample.OpenExtension.separable_transfer
 -- open-extension-limit-point-compact: An open extension is limit point compact
 example (X : Type u) [TopologicalSpace X] :
     ((∀ s : Set (TopologyByExample.OpenExtension X), s.Infinite → ∃ x, AccPt x (𝓟 s))) :=
@@ -1915,6 +1956,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.SemiregularSpace (TopologyByExample.OpenExtension X)) → (TopologyByExample.SemiregularSpace X)) :=
     fun _ ↦ TopologyByExample.OpenExtension.semiregularSpace_of_semiregularSpace
+-- open-extension-sequential: Sequentiality and open extensions
+example (X : Type u) [TopologicalSpace X] :
+    (SequentialSpace (TopologyByExample.OpenExtension X)) ↔ (SequentialSpace X) :=
+    TopologyByExample.OpenExtension.sequential_iff
 -- open-extension-sequentially-compact: An open extension is sequentially compact
 example (X : Type u) [TopologicalSpace X] :
     ((SeqCompactSpace (TopologyByExample.OpenExtension X))) :=
@@ -1931,6 +1976,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.UltraconnectedSpace (TopologyByExample.OpenExtension X))) :=
     TopologyByExample.OpenExtension.instUltraconnectedSpace
+-- open-extension-weight-at-most-c: Weight at most the continuum and open extensions
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.WeightAtMostContinuum (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.WeightAtMostContinuum X) :=
+    TopologyByExample.OpenExtension.weight_iff
 -- order-convex-components: Maximal convex subsets of a linearly ordered set
 noncomputable example := @TopologyByExample.BookOrderTopology.convex_component_spec
 assert_standard_axioms TopologyByExample.BookOrderTopology.convex_component_spec

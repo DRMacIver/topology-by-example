@@ -174,6 +174,7 @@ public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionHSpace
+public import TopologyByExample.Theorems.ExtensionTransfers
 public import TopologyByExample.Theorems.FewOrbitActions
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FinalTopologyArcs
@@ -462,6 +463,10 @@ example (X : Type u) [TopologicalSpace X] [Nonempty X] :
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((TopologyByExample.HasIsolatedPoint (TopologyByExample.AlexandroffDuplicate X))) :=
     TopologyByExample.AlexandroffDuplicate.hasIsolatedPoint
+-- alexandroff-duplicate-hereditarily-paracompact-reflection: Alexandroff duplicates reflect hereditary paracompactness
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.AlexandroffDuplicate X)) → (TopologyByExample.HereditarilyParacompactSpace X)) :=
+    fun _ ↦ TopologyByExample.AlexandroffDuplicate.paracompact_reflect
 -- alexandroff-duplicate-open-orbits: An Alexandroff duplicate of a T₁ space with open orbits has discrete base
 example (X : Type u) [TopologicalSpace X] :
     ((T1Space X) → (TopologyByExample.OpenOrbitsSpace (TopologyByExample.AlexandroffDuplicate X)) → (DiscreteTopology X)) :=
@@ -645,6 +650,18 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CountablyTightSpace X) → (TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedExtension X))) :=
     TopologyByExample.closedExtension_countablyTightSpace
+-- closed-extension-finite-cantor-bendixson-rank: Finite Cantor–Bendixson rank and closed extensions
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.FiniteCantorBendixsonRankSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.FiniteCantorBendixsonRankSpace X) :=
+    TopologyByExample.ClosedExtension.rank_transfer
+-- closed-extension-fixed-point-property: Fixed points of continuous self-maps of closed extensions
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.FixedPointProperty X) → (TopologyByExample.FixedPointProperty (TopologyByExample.ClosedExtension X))) ∧ ((T1Space X) → (TopologyByExample.FixedPointProperty (TopologyByExample.ClosedExtension X))) :=
+    ⟨fun h ↦ TopologyByExample.ClosedExtension.fixed_of_fpp_or_t1 (Or.inl h), fun h ↦ TopologyByExample.ClosedExtension.fixed_of_fpp_or_t1 (Or.inr h)⟩
+-- closed-extension-frechet-urysohn-reflection: The Fréchet–Urysohn property and closed extensions
+example (X : Type u) [TopologicalSpace X] :
+    ((FrechetUrysohnSpace (TopologyByExample.ClosedExtension X)) → (FrechetUrysohnSpace X)) :=
+    fun _ ↦ TopologyByExample.ClosedExtension.frechet_reflect
 -- closed-extension-has-closed-point: Closed extensions preserve having a closed point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasClosedPoint X] :
     TopologyByExample.HasClosedPoint (TopologyByExample.ClosedExtension X) :=
@@ -669,6 +686,10 @@ example (X : Type u) [TopologicalSpace X] [Nonempty X] :
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((TotallySeparatedSpace (TopologyByExample.ClosedExtension X)) → False) :=
     TopologyByExample.ClosedExtension.not_totallySeparatedSpace
+-- closed-extension-p-space: The P-space property and closed extensions
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.PSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.PSpace X) :=
+    TopologyByExample.ClosedExtension.pSpace_iff
 -- closed-extension-rigid: A closed extension is rigid iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.RigidSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.RigidSpace X) :=
@@ -689,6 +710,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.TDSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.TDSpace X) :=
     TopologyByExample.ClosedExtension.tdSpace_iff
+-- closed-extension-weight-at-most-c: Weight at most the continuum and closed extensions
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.WeightAtMostContinuum (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.WeightAtMostContinuum X) :=
+    TopologyByExample.ClosedExtension.weight_iff
 -- closed-extension-well-filtered: A closed extension is well-filtered iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.WellFilteredSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.WellFilteredSpace X) :=
@@ -720,6 +745,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (LocallyCompactSpace (TopologyByExample.CofinitePoint X)) ↔ (LocallyCompactSpace X) :=
     TopologyByExample.CofinitePoint.locallyCompactSpace_iff
+-- cofinite-point-noetherian: The Noetherian property and cofinite-point extensions
+example (X : Type u) [TopologicalSpace X] :
+    (TopologicalSpace.NoetherianSpace (TopologyByExample.CofinitePoint X)) ↔ (TopologicalSpace.NoetherianSpace X) :=
+    TopologyByExample.CofinitePoint.noetherian_transfer
 -- cofinite-point-t1: A cofinite-point extension is T₁ iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (T1Space (TopologyByExample.CofinitePoint X)) ↔ (T1Space X) :=
@@ -1670,6 +1699,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((LocallyPathConnectedSpace (OnePoint X)) → (LocallyPathConnectedSpace X)) :=
     fun _ ↦ TopologyByExample.locallyPathConnectedSpace_of_onePoint
+-- one-point-compactification-noetherian: The Noetherian property and one-point compactifications
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologicalSpace.NoetherianSpace X) → (TopologicalSpace.NoetherianSpace (OnePoint X))) :=
+    TopologyByExample.OnePointTransfers.noetherian_transfer
 -- one-point-compactification-not-completely-normal: The one-point compactification of a space that is not normal is not completely normal
 example (X : Type u) [TopologicalSpace X] :
     ((CompletelyNormalSpace (OnePoint X)) → (NormalSpace X)) :=
@@ -1719,6 +1752,10 @@ assert_standard_axioms TopologyByExample.exists_onePoint_homeomorph_withTop_of_w
 -- open-countably-metacompact-countably-compact-complement: An open countably metacompact part with countably compact complement
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_open_of_countablyCompact_compl
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_open_of_countablyCompact_compl
+-- open-extension-almost-discrete: Almost discrete open extensions
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TopologyByExample.AlmostDiscreteSpace (TopologyByExample.OpenExtension X)) → (DiscreteTopology X)) ∧ ((DiscreteTopology X) → (TopologyByExample.AlmostDiscreteSpace (TopologyByExample.OpenExtension X))) :=
+    ⟨TopologyByExample.OpenExtension.almost_iff.mp, TopologyByExample.OpenExtension.almost_iff.mpr⟩
 -- open-extension-arc-connected: The open extension of a nontrivial arc connected space is arc connected
 example (X : Type u) [TopologicalSpace X] [Nontrivial X] :
     ((TopologyByExample.ArcConnectedSpace X) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension X))) :=
@@ -1743,6 +1780,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.DSpace (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.DSpace X) :=
     TopologyByExample.OpenExtension.dSpace_iff
+-- open-extension-finite-cantor-bendixson-rank: Finite Cantor–Bendixson rank and open extensions
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.FiniteCantorBendixsonRankSpace (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.FiniteCantorBendixsonRankSpace X) :=
+    TopologyByExample.OpenExtension.rank_transfer
 -- open-extension-finite-homeo: An open extension has a finite homeomorphism group iff the space does
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.FiniteHomeomorphismGroup (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.FiniteHomeomorphismGroup X) :=
@@ -1751,10 +1792,18 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (FirstCountableTopology (TopologyByExample.OpenExtension X)) ↔ (FirstCountableTopology X) :=
     TopologyByExample.OpenExtension.firstCountableTopology_iff
+-- open-extension-fixed-point-property: Fixed points of continuous self-maps of open extensions
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FixedPointProperty X] :
+    TopologyByExample.FixedPointProperty (TopologyByExample.OpenExtension X) :=
+    TopologyByExample.OpenExtension.fixed_of_fpp
 -- open-extension-h-space: Every open extension admits an H-space structure
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.AdmitsHSpaceStructure (TopologyByExample.OpenExtension X))) :=
     TopologyByExample.openExtension_admitsHSpace
+-- open-extension-has-isolated-point: Isolated points and open extensions
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    (TopologyByExample.HasIsolatedPoint (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.HasIsolatedPoint X) :=
+    TopologyByExample.OpenExtension.isolated_iff
 -- open-extension-hyperconnected: An open extension is hyperconnected iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (PreirreducibleSpace (TopologyByExample.OpenExtension X)) ↔ (PreirreducibleSpace X) :=
@@ -1783,6 +1832,14 @@ example (X : Type u) [TopologicalSpace X] [Nonempty X] :
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((T2Space (TopologyByExample.OpenExtension X)) → False) :=
     TopologyByExample.OpenExtension.not_t2Space
+-- open-extension-p-space: The P-space property and open extensions
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.PSpace (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.PSpace X) :=
+    TopologyByExample.OpenExtension.pSpace_iff
+-- open-extension-radial: Radiality and open extensions
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.RadialSpace (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.RadialSpace X) :=
+    TopologyByExample.OpenExtension.radial_iff
 -- open-extension-sigma-compact: An open extension is σ-compact
 example (X : Type u) [TopologicalSpace X] :
     ((SigmaCompactSpace (TopologyByExample.OpenExtension X))) :=

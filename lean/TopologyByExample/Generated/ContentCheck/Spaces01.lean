@@ -97,6 +97,7 @@ public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
+public import TopologyByExample.Theorems.BingSupport
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CantorBendixsonRank
@@ -712,6 +713,9 @@ example : ∃ s : Set TopologyByExample.BingExampleG.Michael, IsClosed s ∧ IsD
 -- michael-bing-subspace: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.BingExampleG.Michael), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.BingExampleG.michael_not_countableChainCondition
+-- michael-bing-subspace: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.BingExampleG.Michael) :=
+    TopologyByExample.BingSupport.michael_not_tight
 -- michael-bing-subspace: extremally-disconnected = false
 example : ¬(ExtremallyDisconnected TopologyByExample.BingExampleG.Michael) :=
     TopologyByExample.BingExampleG.michael_not_extremallyDisconnected
@@ -727,6 +731,9 @@ example : TopologyByExample.MetacompactSpace TopologyByExample.BingExampleG.Mich
 -- michael-bing-subspace: perfectly-normal = true
 example : PerfectlyNormalSpace TopologyByExample.BingExampleG.Michael :=
     inferInstance
+-- michael-bing-subspace: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.BingExampleG.Michael) :=
+    TopologyByExample.BingSupport.michael_not_radial
 -- michael-bing-subspace: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.BingExampleG.Michael :=
     inferInstance

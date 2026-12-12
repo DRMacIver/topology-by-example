@@ -85,6 +85,7 @@ public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.DuplicateCovering
 public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.ExcludedPointTopologies
+public import TopologyByExample.Theorems.ExtensionTransfers
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
@@ -742,6 +743,12 @@ theorem «conditional_rule.alexandroff-duplicate-countable» (X : Type _) [Topol
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+theorem «conditional_rule.alexandroff-duplicate-countable-tightness» (X : Type _) [TopologicalSpace X] :
+    (TopologyByExample.CountablyTightSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.CountablyTightSpace X) :=
+  TopologyByExample.AlexandroffDuplicate.tightness_iff
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 theorem «conditional_rule.alexandroff-duplicate-finite» (X : Type _) [TopologicalSpace X] :
     (Finite (TopologyByExample.AlexandroffDuplicate X)) ↔ (Finite X) :=
   TopologyByExample.AlexandroffDuplicate.finite_iff
@@ -757,6 +764,12 @@ theorem «conditional_rule.alexandroff-duplicate-has-nontrivial-convergent-seque
 theorem «conditional_rule.alexandroff-duplicate-lindelof» (X : Type _) [TopologicalSpace X] :
     (LindelofSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (LindelofSpace X) :=
   TopologyByExample.AlexandroffDuplicate.lindelofSpace_iff
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.alexandroff-duplicate-radial» (X : Type _) [TopologicalSpace X] :
+    (TopologyByExample.RadialSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.RadialSpace X) :=
+  TopologyByExample.AlexandroffDuplicate.radial_iff
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]

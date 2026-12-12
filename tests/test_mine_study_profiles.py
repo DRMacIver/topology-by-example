@@ -55,3 +55,36 @@ def test_sum_reachability_matches_all_subfamilies():
             expected.add("".join(min(column) for column in zip(*group)))
     all_goals = [f"{i:05b}" for i in range(32)]
     assert set(sum_recipes({p: p for p in patterns}, all_goals)) == expected
+
+
+def test_inventory_search_checks_ambient_and_requires_complete_lean_profiles():
+    from dataclasses import replace
+    from types import SimpleNamespace
+
+    from mine_study_profiles import inventory_search
+    from topology_by_example.content import load_content
+
+    c = load_content(Path(__file__).parent / "fixtures" / "content")
+    del c.spaces["pair"]
+    c.slices = {}
+    for sid, ambient in [("all", []), ("positive", ["alpha"])]:
+        manifest = dict(properties=["alpha", "beta", "gamma"], ambient=ambient,
+                        candidate_patterns=["000", "001", "110", "111"], witnesses=[{"pattern": "110"}])
+        c.slices[sid] = SimpleNamespace(sparse=SimpleNamespace(manifest=manifest))
+    assert inventory_search(c)["recipes"] == {"all": {}, "positive": {}}
+    fresh = load_content(Path(__file__).parent / "fixtures" / "content")
+    del fresh.spaces["pair"]
+    fresh.slices = c.slices
+    c = fresh
+    for space in c.spaces.values():
+        for key, value in space.values.items():
+            if value.status == "proved":
+                space.values[key] = replace(value, status="lean")
+    for key, theorem in c.theorems.items():
+        if theorem.status == "proved":
+            c.theorems[key] = replace(theorem, status="lean")
+    result = inventory_search(c)
+    assert result["searched"] == 6
+    assert result["recipes"]["all"]["000"] == "sum(s001, s110)"
+    assert "000" not in result["recipes"]["positive"]
+    assert "110" not in result["recipes"]["all"]

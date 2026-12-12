@@ -214,3 +214,17 @@ def test_checked_signatures_elaborates_short_names_at_the_full_type(tmp_path, mo
     monkeypatch.setattr(problem_implications, "check_batch", reject)
     facts, counts = miner.checked_auxiliary(c, [path])
     assert facts == [] and counts == {"accepted": 0, "tried": 1}
+
+
+def test_exact_search_shares_projections_without_conflating_signs_or_targets():
+    c = fixture()
+    del c.spaces["pair"]
+    goal = [("alpha", False), ("beta", False), ("gamma", False)]
+    queries = {("one", "000"): goal, ("two", "000"): goal,
+               "partial": [("alpha", True)], "opposite": [("beta", True)]}
+    ranked = miner.profile_search(c, queries, operators=["sum"], deeper=0)
+    exact = miner.profile_search(c, queries, operators=["sum"], deeper=0, near_limit=0)
+    assert exact["candidates"] == ranked["candidates"]
+    assert exact["candidates"]["one", "000"]["recipe"] == "sum(s001, s110)"
+    assert exact["candidates"]["two", "000"] == exact["candidates"]["one", "000"]
+    assert exact["near_misses"] == []

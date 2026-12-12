@@ -104,6 +104,8 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BridgeClassical
+public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.BroomOrbits
 public import TopologyByExample.Theorems.CWComplexProperties
@@ -327,15 +329,33 @@ noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.Closed
 -- bridge-tree-omega-one-plus-one: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.ClosedOrdinal :=
     TopologyByExample.BridgeProfiles.ClosedOrdinal.biconnectedSpace
+-- bridge-tree-omega-one-plus-one: cardinality-c = true
+example : Cardinal.mk TopologyByExample.BridgeProfiles.ClosedOrdinal = Cardinal.continuum :=
+    TopologyByExample.BridgeProfiles.ClosedOrdinal.treeCard
+-- bridge-tree-omega-one-plus-one: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.BridgeProfiles.ClosedOrdinal, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.BiconnectedBridgeTree.closed_discrete
 -- bridge-tree-omega-one-plus-one: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.BridgeProfiles.ClosedOrdinal :=
     TopologyByExample.BridgeProfiles.ClosedOrdinal.completelyNormalSpace
+-- bridge-tree-omega-one-plus-one: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.ClosedOrdinal), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BiconnectedBridgeTree.not_ccc
+-- bridge-tree-omega-one-plus-one: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.BridgeProfiles.ClosedOrdinal) :=
+    TopologyByExample.BridgeProfiles.ClosedOrdinal.not_tightness
 -- bridge-tree-omega-one-plus-one: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.ClosedOrdinal :=
     TopologyByExample.BridgeProfiles.ClosedOrdinal.countablyMetacompactSpace
+-- bridge-tree-omega-one-plus-one: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.ClosedOrdinal :=
+    TopologyByExample.BiconnectedBridgeTree.countable_dispersion
 -- bridge-tree-omega-one-plus-one: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.ClosedOrdinal) :=
     TopologyByExample.BridgeProfiles.ClosedOrdinal.not_hasDispersionPoint
+-- bridge-tree-omega-one-plus-one: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.BridgeProfiles.ClosedOrdinal :=
+    TopologyByExample.BiconnectedBridgeTree.has_sequence
 -- bridge-tree-omega-one-plus-one: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.ClosedOrdinal :=
     TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
@@ -345,6 +365,12 @@ example : ParacompactSpace TopologyByExample.BridgeProfiles.ClosedOrdinal :=
 -- bridge-tree-omega-one-plus-one: perfectly-normal = false
 example : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.ClosedOrdinal) :=
     TopologyByExample.BridgeProfiles.ClosedOrdinal.not_perfectlyNormalSpace
+-- bridge-tree-omega-one-plus-one: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.BridgeProfiles.ClosedOrdinal) :=
+    TopologyByExample.BiconnectedBridgeTree.not_radial
+-- bridge-tree-omega-one-plus-one: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.BridgeProfiles.ClosedOrdinal)) :=
+    fun h => h TopologyByExample.BiconnectedBridgeTree.meagre
 -- bridge-tree-omega-one-plus-one: t2 = true
 example : T2Space TopologyByExample.BridgeProfiles.ClosedOrdinal :=
     TopologyByExample.BridgeProfiles.ClosedOrdinal.t2Space
@@ -359,21 +385,45 @@ noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.PlankB
 -- bridge-tree-plank-balogh: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.PlankBalogh :=
     TopologyByExample.BridgeProfiles.PlankBalogh.biconnectedSpace
+-- bridge-tree-plank-balogh: cardinality-c = true
+example : Cardinal.mk TopologyByExample.BridgeProfiles.PlankBalogh = Cardinal.continuum :=
+    TopologyByExample.BridgeProfiles.PlankBalogh.treeCard
+-- bridge-tree-plank-balogh: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.BridgeProfiles.PlankBalogh, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.BiconnectedBridgeTree.closed_discrete
 -- bridge-tree-plank-balogh: completely-normal = false
 example : ¬(CompletelyNormalSpace TopologyByExample.BridgeProfiles.PlankBalogh) :=
     TopologyByExample.BridgeProfiles.PlankBalogh.not_completelyNormalSpace
+-- bridge-tree-plank-balogh: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.PlankBalogh), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BiconnectedBridgeTree.not_ccc
+-- bridge-tree-plank-balogh: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.BridgeProfiles.PlankBalogh) :=
+    TopologyByExample.BridgeProfiles.PlankBalogh.not_tightness
 -- bridge-tree-plank-balogh: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.PlankBalogh) :=
     TopologyByExample.BridgeProfiles.PlankBalogh.not_countablyMetacompactSpace
+-- bridge-tree-plank-balogh: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.PlankBalogh :=
+    TopologyByExample.BiconnectedBridgeTree.countable_dispersion
 -- bridge-tree-plank-balogh: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.PlankBalogh) :=
     TopologyByExample.BridgeProfiles.PlankBalogh.not_hasDispersionPoint
+-- bridge-tree-plank-balogh: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.BridgeProfiles.PlankBalogh :=
+    TopologyByExample.BiconnectedBridgeTree.has_sequence
 -- bridge-tree-plank-balogh: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.PlankBalogh :=
     TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
 -- bridge-tree-plank-balogh: normal = true
 example : NormalSpace TopologyByExample.BridgeProfiles.PlankBalogh :=
     TopologyByExample.BridgeProfiles.PlankBalogh.normalSpace
+-- bridge-tree-plank-balogh: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.BridgeProfiles.PlankBalogh) :=
+    TopologyByExample.BiconnectedBridgeTree.not_radial
+-- bridge-tree-plank-balogh: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.BridgeProfiles.PlankBalogh)) :=
+    fun h => h TopologyByExample.BiconnectedBridgeTree.meagre
 -- bridge-tree-plank-balogh: t2 = true
 example : T2Space TopologyByExample.BridgeProfiles.PlankBalogh :=
     TopologyByExample.BridgeProfiles.PlankBalogh.t2Space

@@ -118,6 +118,8 @@ public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BridgeClassical
+public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CantorBendixsonRank
@@ -561,21 +563,45 @@ noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.Delete
 -- bridge-tree-deleted-plank-balogh: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
     TopologyByExample.BridgeProfiles.DeletedPlankBalogh.biconnectedSpace
+-- bridge-tree-deleted-plank-balogh: cardinality-c = true
+example : Cardinal.mk TopologyByExample.BridgeProfiles.DeletedPlankBalogh = Cardinal.continuum :=
+    TopologyByExample.BridgeProfiles.DeletedPlankBalogh.treeCard
+-- bridge-tree-deleted-plank-balogh: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.BridgeProfiles.DeletedPlankBalogh, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.BiconnectedBridgeTree.closed_discrete
 -- bridge-tree-deleted-plank-balogh: completely-regular = true
 example : CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
     TopologyByExample.BridgeProfiles.DeletedPlankBalogh.completelyRegularSpace
+-- bridge-tree-deleted-plank-balogh: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.DeletedPlankBalogh), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BiconnectedBridgeTree.not_ccc
+-- bridge-tree-deleted-plank-balogh: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+    TopologyByExample.BridgeProfiles.DeletedPlankBalogh.not_tightness
 -- bridge-tree-deleted-plank-balogh: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
     TopologyByExample.BridgeProfiles.DeletedPlankBalogh.not_countablyMetacompactSpace
+-- bridge-tree-deleted-plank-balogh: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
+    TopologyByExample.BiconnectedBridgeTree.countable_dispersion
 -- bridge-tree-deleted-plank-balogh: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
     TopologyByExample.BridgeProfiles.DeletedPlankBalogh.not_hasDispersionPoint
+-- bridge-tree-deleted-plank-balogh: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
+    TopologyByExample.BiconnectedBridgeTree.has_sequence
 -- bridge-tree-deleted-plank-balogh: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
     TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
 -- bridge-tree-deleted-plank-balogh: normal = false
 example : ¬(NormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
     TopologyByExample.BridgeProfiles.DeletedPlankBalogh.not_normalSpace
+-- bridge-tree-deleted-plank-balogh: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
+    TopologyByExample.BiconnectedBridgeTree.not_radial
+-- bridge-tree-deleted-plank-balogh: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.BridgeProfiles.DeletedPlankBalogh)) :=
+    fun h => h TopologyByExample.BiconnectedBridgeTree.meagre
 -- bridge-tree-deleted-plank-balogh: t2 = true
 example : T2Space TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
     TopologyByExample.BridgeProfiles.DeletedPlankBalogh.t2Space

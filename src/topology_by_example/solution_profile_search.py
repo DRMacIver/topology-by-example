@@ -12,7 +12,7 @@ from .frontier import Node, _Bits, _CandidateEvaluator
 from .recipe_validation import ConditionalRecipe, validate_unconditional_recipe
 
 
-def profile_search(content: Content, goals, *, deeper=48, near_limit=50,
+def profile_search(content: Content, goals, *, deeper=48, near_limit=50, min_status="claimed",
                    operators: Iterable[str] = ("product", "sum", "wedge")):
     """Exhaust ordered pairs up to equality of full signed states and conditions.
 
@@ -23,7 +23,7 @@ def profile_search(content: Content, goals, *, deeper=48, near_limit=50,
     if min(deeper, near_limit) < 0:
         raise ValueError("limits must be nonnegative")
     bits = _Bits(content)
-    evaluator = _CandidateEvaluator(content, (), "claimed", bits)
+    evaluator = _CandidateEvaluator(content, (), min_status, bits)
     masks = {}
     opposites = {}
     names = {}
@@ -49,13 +49,21 @@ def profile_search(content: Content, goals, *, deeper=48, near_limit=50,
         row = evaluate(content, expr)
         if row.contradictions:
             raise ValueError(f"contradictory profile for {expr_str(expr)}")
-        return bits.of(content, row.subject, row, "claimed")
+        return bits.of(content, row.subject, row, min_status)
 
     # States differing only outside the queries have identical matches and gaps.
     # Keep their full states for deeper compositions and tie-breaking.
     relevant = 0
     for pid, mask in masks.items():
         relevant |= mask | opposites[pid]
+
+    # When no gap ranking is needed, queries on the same properties share a
+    # lookup table. The mask tests both signs, so an unknown never matches false.
+    exact_tables = defaultdict(dict)
+    if not deeper and not near_limit:
+        for pid, mask in masks.items():
+            support = mask | opposites[pid]
+            exact_tables[support].setdefault(mask, []).append(pid)
 
     @lru_cache(maxsize=8192)
     def projected_gaps(state):
@@ -75,6 +83,11 @@ def profile_search(content: Content, goals, *, deeper=48, near_limit=50,
         if state in states:
             return
         states[state] = expr
+        if exact_tables:
+            for support, table in exact_tables.items():
+                for pid in table.get(state & support, ()):
+                    matches.setdefault(pid, expr)
+            return
         exact, gaps = projected_gaps(state & relevant)
         for pid in exact:
             matches.setdefault(pid, expr)

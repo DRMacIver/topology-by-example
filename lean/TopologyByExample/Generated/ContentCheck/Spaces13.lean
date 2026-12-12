@@ -100,6 +100,8 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BridgeClassical
+public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
@@ -273,15 +275,33 @@ noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.PlankO
 -- bridge-tree-plank-ordinal: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.PlankOrdinal :=
     TopologyByExample.BridgeProfiles.PlankOrdinal.biconnectedSpace
+-- bridge-tree-plank-ordinal: cardinality-c = true
+example : Cardinal.mk TopologyByExample.BridgeProfiles.PlankOrdinal = Cardinal.continuum :=
+    TopologyByExample.BridgeProfiles.PlankOrdinal.treeCard
+-- bridge-tree-plank-ordinal: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.BridgeProfiles.PlankOrdinal, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.BiconnectedBridgeTree.closed_discrete
 -- bridge-tree-plank-ordinal: completely-normal = false
 example : ¬(CompletelyNormalSpace TopologyByExample.BridgeProfiles.PlankOrdinal) :=
     TopologyByExample.BridgeProfiles.PlankOrdinal.not_completelyNormalSpace
+-- bridge-tree-plank-ordinal: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.PlankOrdinal), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BiconnectedBridgeTree.not_ccc
+-- bridge-tree-plank-ordinal: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.BridgeProfiles.PlankOrdinal) :=
+    TopologyByExample.BridgeProfiles.PlankOrdinal.not_tightness
 -- bridge-tree-plank-ordinal: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.PlankOrdinal :=
     TopologyByExample.BridgeProfiles.PlankOrdinal.countablyMetacompactSpace
+-- bridge-tree-plank-ordinal: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.PlankOrdinal :=
+    TopologyByExample.BiconnectedBridgeTree.countable_dispersion
 -- bridge-tree-plank-ordinal: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.PlankOrdinal) :=
     TopologyByExample.BridgeProfiles.PlankOrdinal.not_hasDispersionPoint
+-- bridge-tree-plank-ordinal: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.BridgeProfiles.PlankOrdinal :=
+    TopologyByExample.BiconnectedBridgeTree.has_sequence
 -- bridge-tree-plank-ordinal: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.PlankOrdinal :=
     TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
@@ -291,6 +311,12 @@ example : NormalSpace TopologyByExample.BridgeProfiles.PlankOrdinal :=
 -- bridge-tree-plank-ordinal: paracompact = false
 example : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.PlankOrdinal) :=
     TopologyByExample.BridgeProfiles.PlankOrdinal.not_paracompactSpace
+-- bridge-tree-plank-ordinal: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.BridgeProfiles.PlankOrdinal) :=
+    TopologyByExample.BiconnectedBridgeTree.not_radial
+-- bridge-tree-plank-ordinal: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.BridgeProfiles.PlankOrdinal)) :=
+    fun h => h TopologyByExample.BiconnectedBridgeTree.meagre
 -- bridge-tree-plank-ordinal: t2 = true
 example : T2Space TopologyByExample.BridgeProfiles.PlankOrdinal :=
     TopologyByExample.BridgeProfiles.PlankOrdinal.t2Space

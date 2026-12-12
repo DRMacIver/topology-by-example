@@ -158,6 +158,7 @@ public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionBiconnected
 public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.ExtensionHSpace
+public import TopologyByExample.Theorems.ExtensionTransfers
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FiniteArcCovers
 public import TopologyByExample.Theorems.FiniteDimensionalSobriety
@@ -515,6 +516,10 @@ assert_standard_axioms TopologyByExample.isClosed_isDiscrete_deletedProduct_edge
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.AbelianHomeomorphismGroup X) :=
     TopologyByExample.HomeoGroups.closedExtension_abelian_iff
+-- closed-extension-almost-discrete: Almost discrete closed extensions
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TopologyByExample.AlmostDiscreteSpace (TopologyByExample.ClosedExtension X)) → (Subsingleton X)) ∧ ((Subsingleton X) → (TopologyByExample.AlmostDiscreteSpace (TopologyByExample.ClosedExtension X))) :=
+    ⟨TopologyByExample.ClosedExtension.almost_iff.mp, TopologyByExample.ClosedExtension.almost_iff.mpr⟩
 -- closed-extension-cardinality-at-most-2-to-c: A closed extension of a space of cardinality at most $2^{\mathfrak{c}}$ also has cardinality at most $2^{\mathfrak{c}}$
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :
     Cardinal.mk (TopologyByExample.ClosedExtension X) ≤ 2 ^ Cardinal.continuum :=
@@ -535,6 +540,14 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CoherentSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.CoherentSpace X) :=
     TopologyByExample.ClosedExtension.coherentSpace_iff
+-- closed-extension-countable-extent-reflection: Countable extent and closed extensions
+example (X : Type u) [TopologicalSpace X] :
+    ((∀ s : Set (TopologyByExample.ClosedExtension X), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) → (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s))) :=
+    TopologyByExample.ClosedExtension.extent_reflect
+-- closed-extension-countable-tightness-reflection: Countable tightness and closed extensions
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedExtension X)) → (TopologyByExample.CountablyTightSpace X)) :=
+    fun _ ↦ TopologyByExample.ClosedExtension.tightness_reflect
 -- closed-extension-countable: A closed extension is countable iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (Countable (TopologyByExample.ClosedExtension X)) ↔ (Countable X) :=
@@ -559,6 +572,18 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.HereditarilyConnectedSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.HereditarilyConnectedSpace X) :=
     TopologyByExample.ClosedExtension.hereditarilyConnectedSpace_iff
+-- closed-extension-hereditarily-lindelof: The hereditary Lindelöf property and closed extensions
+example (X : Type u) [TopologicalSpace X] :
+    (HereditarilyLindelofSpace (TopologyByExample.ClosedExtension X)) ↔ (HereditarilyLindelofSpace X) :=
+    TopologyByExample.ClosedExtension.lindelof_transfer
+-- closed-extension-hereditarily-separable: Hereditary separability and closed extensions
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.HereditarilySeparableSpace X) :=
+    TopologyByExample.ClosedExtension.separable_transfer
+-- closed-extension-limit-point-compact-reflection: Limit-point compactness and closed extensions
+example (X : Type u) [TopologicalSpace X] :
+    ((∀ s : Set (TopologyByExample.ClosedExtension X), s.Infinite → ∃ x, AccPt x (𝓟 s)) → (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))) :=
+    TopologyByExample.ClosedExtension.limitPoint_reflect
 -- closed-extension-not-arc-connected: The closed extension of a nonempty space is not arc connected
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedExtension X)) → False) :=
@@ -622,6 +647,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.CofinitePoint X)) ↔ (TopologyByExample.HereditarilySeparableSpace X) :=
     TopologyByExample.CofinitePoint.hereditarilySeparable_iff
+-- cofinite-point-radial: Radiality and cofinite-point extensions
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.RadialSpace (TopologyByExample.CofinitePoint X)) ↔ (TopologyByExample.RadialSpace X) :=
+    TopologyByExample.CofinitePoint.radial_iff
 -- cofinite-point-separable: Separability of a cofinite-point extension
 example (X : Type u) [TopologicalSpace X] :
     (TopologicalSpace.SeparableSpace (TopologyByExample.CofinitePoint X)) ↔ (TopologicalSpace.SeparableSpace X) :=
@@ -1618,6 +1647,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CountableDimensionalSpace (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.CountableDimensionalSpace X) :=
     TopologyByExample.OpenExtension.countableDimensional_iff
+-- open-extension-countable-tightness: Countable tightness and open extensions
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.CountablyTightSpace (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.CountablyTightSpace X) :=
+    TopologyByExample.OpenExtension.tightness_iff
 -- open-extension-countable: An open extension is countable iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (Countable (TopologyByExample.OpenExtension X)) ↔ (Countable X) :=
@@ -1626,6 +1659,14 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TotallyDisconnectedSpace X) → (TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension X))) ∧ ((TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension X)) → (TotallyDisconnectedSpace X)) :=
     ⟨TopologyByExample.OpenExtension.hasDispersionPoint_iff.mpr, TopologyByExample.OpenExtension.hasDispersionPoint_iff.mp⟩
+-- open-extension-frechet-urysohn: The Fréchet–Urysohn property and open extensions
+example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
+    FrechetUrysohnSpace (TopologyByExample.OpenExtension X) :=
+    TopologyByExample.OpenExtension.frechet
+-- open-extension-hereditarily-paracompact-reflection: Hereditary paracompactness and open extensions
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.OpenExtension X)) → (TopologyByExample.HereditarilyParacompactSpace X)) :=
+    fun _ ↦ TopologyByExample.OpenExtension.paracompact_reflect
 -- open-extension-hereditarily-paracompact: An open extension preserves hereditary paracompactness
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HereditarilyParacompactSpace X) → (TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.OpenExtension X))) :=

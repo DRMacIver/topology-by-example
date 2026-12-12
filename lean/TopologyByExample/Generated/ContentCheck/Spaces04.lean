@@ -75,6 +75,7 @@ public import TopologyByExample.Spaces.UltrafilterCofinite
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
+public import TopologyByExample.Theorems.BingSupport
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.CWComplexProperties
@@ -298,6 +299,9 @@ example : CompletelyNormalSpace TopologyByExample.BingExampleG.Space :=
 -- bing-example-g: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.BingExampleG.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.BingExampleG.not_countableChainCondition
+-- bing-example-g: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.BingExampleG.Space) :=
+    TopologyByExample.BingSupport.g_not_tight
 -- bing-example-g: countably-paracompact = true
 example : TopologyByExample.CountablyParacompactSpace TopologyByExample.BingExampleG.Space :=
     inferInstance
@@ -316,6 +320,9 @@ example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.BingExampleG.S
 -- bing-example-g: perfectly-normal = false
 example : ¬(PerfectlyNormalSpace TopologyByExample.BingExampleG.Space) :=
     TopologyByExample.BingExampleG.not_perfectlyNormalSpace
+-- bing-example-g: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.BingExampleG.Space) :=
+    TopologyByExample.BingSupport.g_not_radial
 -- bing-example-g: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.BingExampleG.Space :=
     inferInstance
@@ -339,6 +346,9 @@ noncomputable example : TopologicalSpace TopologyByExample.BingHArcSpace := infe
 -- bing-h-arc-space: connected = true
 example : PreconnectedSpace TopologyByExample.BingHArcSpace :=
     TopologyByExample.BingHArcSpace.preconnectedSpace
+-- bing-h-arc-space: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.BingHArcSpace) :=
+    TopologyByExample.BingSupport.arc_not_tight
 -- bing-h-arc-space: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.BingHArcSpace :=
     TopologyByExample.BingHArcSpace.locallyPathConnectedSpace
@@ -348,6 +358,9 @@ example : ¬(ParacompactSpace TopologyByExample.BingHArcSpace) :=
 -- bing-h-arc-space: perfectly-normal = true
 example : PerfectlyNormalSpace TopologyByExample.BingHArcSpace :=
     TopologyByExample.BingHArcSpace.perfectlyNormalSpace
+-- bing-h-arc-space: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.BingHArcSpace) :=
+    TopologyByExample.BingSupport.arc_not_radial
 -- bing-h-arc-space: t2 = true
 example : T2Space TopologyByExample.BingHArcSpace :=
     TopologyByExample.BingHArcSpace.t2Space

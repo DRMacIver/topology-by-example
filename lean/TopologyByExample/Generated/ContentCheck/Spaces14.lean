@@ -95,6 +95,8 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BridgeClassical
+public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
@@ -440,15 +442,33 @@ noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.Ordina
 -- bridge-tree-ordinal: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed :=
     TopologyByExample.BridgeProfiles.OrdinalSeed.biconnectedSpace
+-- bridge-tree-ordinal: cardinality-c = true
+example : Cardinal.mk TopologyByExample.BridgeProfiles.OrdinalSeed = Cardinal.continuum :=
+    TopologyByExample.BridgeProfiles.OrdinalSeed.treeCard
+-- bridge-tree-ordinal: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.BridgeProfiles.OrdinalSeed, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.BiconnectedBridgeTree.closed_discrete
 -- bridge-tree-ordinal: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed :=
     TopologyByExample.BridgeProfiles.OrdinalSeed.completelyNormalSpace
+-- bridge-tree-ordinal: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.OrdinalSeed), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BiconnectedBridgeTree.not_ccc
+-- bridge-tree-ordinal: countable-tightness = true
+example : TopologyByExample.CountablyTightSpace TopologyByExample.BridgeProfiles.OrdinalSeed :=
+    TopologyByExample.BiconnectedBridgeTree.tight_of_first
 -- bridge-tree-ordinal: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed :=
     TopologyByExample.BridgeProfiles.OrdinalSeed.countablyMetacompactSpace
+-- bridge-tree-ordinal: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.OrdinalSeed :=
+    TopologyByExample.BiconnectedBridgeTree.countable_dispersion
 -- bridge-tree-ordinal: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.OrdinalSeed) :=
     TopologyByExample.BridgeProfiles.OrdinalSeed.not_hasDispersionPoint
+-- bridge-tree-ordinal: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.BridgeProfiles.OrdinalSeed :=
+    TopologyByExample.BiconnectedBridgeTree.has_sequence
 -- bridge-tree-ordinal: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.OrdinalSeed :=
     TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
@@ -458,6 +478,12 @@ example : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
 -- bridge-tree-ordinal: perfectly-normal = false
 example : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
     TopologyByExample.BridgeProfiles.OrdinalSeed.not_perfectlyNormalSpace
+-- bridge-tree-ordinal: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.BridgeProfiles.OrdinalSeed)) :=
+    fun h => h TopologyByExample.BiconnectedBridgeTree.meagre
+-- bridge-tree-ordinal: sequential = false
+example : ¬(SequentialSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+    TopologyByExample.BiconnectedBridgeTree.not_sequential
 -- bridge-tree-ordinal: t2 = true
 example : T2Space TopologyByExample.BridgeProfiles.OrdinalSeed :=
     TopologyByExample.BridgeProfiles.OrdinalSeed.t2Space

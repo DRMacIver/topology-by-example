@@ -220,12 +220,12 @@ def test_front_page_lists(built, content):
             assert "160 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == POLISH_SPACES_STUDY:
-            assert "230 combinations have examples in ZFC" in block
-            assert "2687 candidates remain unresolved" in block
+            assert "233 combinations have examples in ZFC" in block
+            assert "2684 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == HOMEO_GROUPS_STUDY:
-            assert "92 combinations have examples in ZFC" in block
-            assert "3201 candidates remain unresolved" in block
+            assert "183 combinations have examples in ZFC" in block
+            assert "3082 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == COMPACT_CW_STUDY:
             assert "16 combinations have examples in ZFC" in block
@@ -237,9 +237,9 @@ def test_front_page_lists(built, content):
             assert "84 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         else:
-            assert "3075 combinations have examples in ZFC" in block
+            assert "3170 combinations have examples in ZFC" in block
             assert "51 further combinations have conditional examples" in block
-            assert "2104 candidates remain unresolved" in block
+            assert "2009 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         assert sorted(occ) == sorted(w['pattern'] for w in s.sparse.manifest['witnesses'])
         assert 'class="decide' in page and "decide-data" in page
@@ -332,8 +332,8 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
         'n', 'candidates', 'occurring', 'conditional_only', 'without_checked_resolution',
         'coverage_verified', 'incomplete',
     )} == {
-        'n': 26, 'candidates': 5230, 'occurring': 3075, 'conditional_only': 51,
-        'without_checked_resolution': 2104, 'coverage_verified': True, 'incomplete': True,
+        'n': 26, 'candidates': 5230, 'occurring': 3170, 'conditional_only': 51,
+        'without_checked_resolution': 2009, 'coverage_verified': True, 'incomplete': True,
     }
 
 
