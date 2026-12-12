@@ -16,24 +16,23 @@ LIMIT = 1000
 OUTPUT = compact.doubles.DIRECTORY / "FiniteT0Catalogue.lean"
 
 
-def direct_wedges(p: compact.Plan) -> dict[int, tuple[int, int, int, int]]:
+def direct_wedges(p: compact.Plan) -> dict[int, tuple[int, int, int]]:
     """Choose two largest principal ideals and certify connectivity off the left point."""
     roots = p.direct.keys() - compact.MARKED - compact.STRUCTURAL.keys() - compact.FIXED_WEDGES.keys()
     result = {}
     for w, (x, y) in sorted(compact.MARKED_WEDGES.items()):
-        if w not in p.direct or y not in roots or (x & y & 1088) != 1088:
+        if w not in p.direct or (x & y & 1088) != 1088 or y & 256:
             continue
-        a, b = (compact.wedges.source_code(p.direct[z]) for z in (x, y))
-        if len(a) <= len(b):
+        a = compact.wedges.source_code(p.direct[x])
+        if not (y & ~x & (1 << 26)) and (y not in roots or len(a) <= p.direct[y].points):
             continue
         i = max(range(len(a)), key=lambda k: a[k].bit_count())
-        j = max(range(len(b)), key=lambda k: b[k].bit_count())
         start = 0 if i else 1
         seen = 1 << start
         goal = ((1 << len(a)) - 1) ^ (1 << i)
         for steps in range(len(a)):
             if seen == goal:
-                result[w] = i, j, start, steps
+                result[w] = i, start, steps
                 break
             prev = seen
             for k, mask in enumerate(a):
@@ -66,7 +65,8 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
             below |= mask & ~(1 << i)
         costs[w] = len(down), len(down) - below.bit_count()
 
-    def offer(w: int | None, n: int, m: int, edges: dict, source: int | tuple[int, int]) -> None:
+    def offer(w: int | None, n: int, m: int, edges: dict,
+              source: int | tuple[int, int] | compact.doubles.Source) -> None:
         if w is None or w in roots or n > LIMIT or (n, m) >= costs.get(w, (LIMIT + 1, 0)):
             return
         assert w in allowed
@@ -77,9 +77,10 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
         queue.append(w)
 
     allowed = p.words()
+    wedges: dict[int, list[tuple[int, int]]] = {}
     for w in direct_wedges(p):
         x, y = compact.MARKED_WEDGES[w]
-        costs[w] = (costs[x][0] + costs[y][0] - 1, costs[x][1] + costs[y][1] - 1)
+        wedges.setdefault(y, []).append((w, x))
     queue = sorted(costs)
     # Only pairs of original codes can use the order and Euler checks.
     data = compact.unions.metrics(sources)
@@ -94,6 +95,9 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
     # Improvements append to the queue, including improvements of previous inputs.
     for x in queue:
         n, m = costs[x]
+        for w, left in wedges.get(x, []):
+            a, b = costs[left]
+            offer(w, n + a - 1, m + b - 1, result.direct, p.direct[w])
         for w, a, b in partners.get(x, []):
             if a in costs and b in costs:
                 offer(w, costs[a][0] + costs[b][0], costs[a][1] + costs[b][1], result.pairs, (a, b))
@@ -141,14 +145,7 @@ def recipes(p: compact.Plan) -> dict[int, str]:
             else:
                 assert term == "DoubleCylinder.KleinAttachment.asphericalRow"
                 entries[w] = "DoubleCylinder.KleinAttachment.asphericalModel"
-    for w, (i, j, start, steps) in direct_wedges(p).items():
-        x, y = compact.MARKED_WEDGES[w]
-        check = compact.CHECK
-        entries[w] = (
-            f"FixedWedge.directWedge {compact.row(p.direct[x])} {compact.row(p.direct[y])}\n"
-            f"    euler{x} ⟨{i}, {check}⟩ ⟨{j}, {check}⟩\n"
-            f"    (Code.uncut_sound _ ⟨{start}, {check}⟩ {steps} {check} {check})\n"
-            f"    {check} {check} {check} {check}")
+    direct = direct_wedges(p)
     rigid = {w: x for w, x in compact.MARKED_EXTENSIONS.items() if w in p.direct} | p.rigid
     assert all(w & 1024 for w in rigid)
     while True:
@@ -159,6 +156,21 @@ def recipes(p: compact.Plan) -> dict[int, str]:
                               f"{compact.row(p.direct[y])}\n    {compact.CHECK} {compact.CHECK}")
         for w, (x, y) in sorted(compact.MARKED_WEDGES.items()):
             if w in p.direct and w not in entries and x in roots and y in entries:
+                if w in direct:
+                    i, start, steps = direct[w]
+                    check = compact.CHECK
+                    left = compact.row(p.direct[x])
+                    right = f"(FixedWedge.choosePoint row{y} {check})"
+                    if y & ~x & (1 << 26):
+                        obstruction = f"(FixedWedge.torsionObstruction {left} _ {check})"
+                    else:
+                        obstruction = f"(FixedWedge.sizeObstruction {left}\n      {compact.row(p.direct[y])} {check})"
+                    entries[w] = (
+                        f"FixedWedge.directWedge {left}\n    {right}\n"
+                        f"    euler{x} ⟨{i}, {check}⟩\n"
+                        f"    (Code.uncut_sound _ ⟨{start}, {check}⟩ {steps} {check} {check})\n"
+                        f"    {check}\n    {obstruction}\n    {check} {check} {check}")
+                    continue
                 entries[w] = (f"FixedWedge.markedCertified {compact.row(p.direct[x])} euler{x}\n"
                               f"    row{y} {compact.CHECK} {compact.CHECK}")
         for name, edges in [("double", p.copies), ("twins", p.twins),

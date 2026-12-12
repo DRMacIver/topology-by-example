@@ -27,7 +27,7 @@ namespace TopologyByExample.FinitePoset.FastSum
 
 open FiniteT0 CWComplexes
 
-private theorem injective {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+theorem injective_retract {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     (i : C(X, Y)) (r : C(Y, X)) (h : Function.LeftInverse r i) (x : X) :
     Function.Injective (FundamentalGroup.map i x) := by
   apply Function.LeftInverse.injective (g := FundamentalGroup.mapOfEq r (h x))
@@ -63,11 +63,11 @@ theorem distinct_agrees {w v t : ℕ} {X Y : Type} [TopologicalSpace X] [Topolog
     rcases groups with ⟨na, ab⟩ | ⟨nt, tf⟩
     · have a : AbelianFundamentalGroupSpace Y := (hy 24).mpr ab
       refine Bool.false_ne_true (na.symm.trans ((hx 24).mp ?_))
-      refine ⟨fun x g l ↦ injective i r hr x ?_⟩
+      refine ⟨fun x g l ↦ injective_retract i r hr x ?_⟩
       rw [map_mul, map_mul, a.out]
     · have a : TorsionFreeFundamentalGroupSpace Y := (hy 26).mpr tf
       refine Bool.false_ne_true (nt.symm.trans ((hx 26).mp ?_))
-      refine ⟨fun x g n hn hg ↦ injective i r hr x ?_⟩
+      refine ⟨fun x g n hn hg ↦ injective_retract i r hr x ?_⟩
       rw [map_one]
       exact a.out _ _ n hn (by rw [← map_pow, hg, map_one])
   · rcases eu with ⟨a, b, c⟩ | ⟨a, b, c⟩

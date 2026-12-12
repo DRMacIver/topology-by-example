@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0FastMarked
+public import TopologyByExample.Wip.FiniteT0FastMarkedPair
 public import TopologyByExample.Wip.FiniteT0FastMarkedWedge
 import TopologyByExample.Crosswalk.AssertDecl
 
@@ -14,9 +15,9 @@ import TopologyByExample.Crosswalk.AssertDecl
 
 Identify two maxima with largest principal ideals. The ideal of the identified
 point is strictly larger than every other ideal, so every automorphism fixes
-that point. If the larger summand remains connected after removing the point,
-it must map into itself by cardinality. Rigidity of the two summands then
-gives rigidity of the whole wedge.
+that point. If one summand stays connected after removing the point, it could
+move into the other summand only as a retract. Cardinality or torsion in
+the fundamental group rules this out for the examples below.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -57,19 +58,13 @@ private theorem larger [Finite X] [Finite Z] (i : X → Z) (hi : Function.Inject
   obtain ⟨a, _, he⟩ := hsub hz
   exact hne a he
 
-private theorem fixJoint [Finite X] [Finite Y] (hx : IsMax x) (hy : IsMax y)
+private theorem largestJoint [Finite X] [Finite Y] (hx : IsMax x) (hy : IsMax y)
     (dx : Largest x) (dy : Largest y) (lx : ∃ a, a < x) (ly : ∃ b, b < y)
-    (f : Equiv.Perm (axes x y)) (hf : PreservesOrder f) :
-    f (left x y x) = left x y x := by
-  let o := left x y x
-  have h : (Iic o).ncard ≤ (Iic (f o)).ncard :=
-    ncard_le_ncard_of_injOn f (fun _ ha ↦ (hf _ _).mpr ha) f.injective.injOn
+    (u : axes x y) (ne : u ≠ left x y x) :
+    (Iic u).ncard < (Iic (left x y x)).ncard := by
   obtain ⟨a, ha⟩ := lx
   obtain ⟨b, hb⟩ := ly
-  change f o = o
-  by_contra ne
-  apply h.not_gt
-  rcases (f o).property with l | r
+  rcases u.property with l | r
   · refine larger (Z := axes x y) (left x y) (fun _ _ h ↦ congrArg (fun t : axes x y ↦ t.val.1) h)
       (by exact fun _ _ h ↦ ⟨h, le_rfl⟩) dx (right x y b) (by exact ⟨le_rfl, hb.le⟩)
       (fun _ h ↦ hb.ne (congrArg (fun t : axes x y ↦ t.val.2) h.symm))
@@ -91,8 +86,21 @@ private theorem fixJoint [Finite X] [Finite Y] (hx : IsMax x) (hy : IsMax y)
       exact (ne (Subtype.ext (Prod.ext r (le_antisymm (hy le) le)))).elim
     · exact e.symm
 
-private theorem keepsLeft [Finite Y] (hx : IsMax x) (hy : IsMax y)
-    (cut : Uncut x) (big : Nat.card Y < Nat.card X)
+private theorem fixJoint [Finite X] [Finite Y] (hx : IsMax x) (hy : IsMax y)
+    (dx : Largest x) (dy : Largest y) (lx : ∃ a, a < x) (ly : ∃ b, b < y)
+    (f : Equiv.Perm (axes x y)) (hf : PreservesOrder f) :
+    f (left x y x) = left x y x := by
+  let o := left x y x
+  have h : (Iic o).ncard ≤ (Iic (f o)).ncard :=
+    ncard_le_ncard_of_injOn f (fun _ ha ↦ (hf _ _).mpr ha) f.injective.injOn
+  exact Classical.byContradiction fun ne ↦ h.not_gt (largestJoint hx hy dx dy lx ly _ ne)
+
+/-- The first order cannot be realised as a retract of the second. -/
+def NoRetraction (A B : Type) [PartialOrder A] [PartialOrder B] : Prop :=
+  ∀ i : A → B, ∀ r : B → A, Monotone i → Monotone r → Function.LeftInverse r i → False
+
+private theorem keepsLeft (hx : IsMax x) (hy : IsMax y)
+    (cut : Uncut x) (big : NoRetraction X Y)
     (f : Equiv.Perm (axes x y)) (hf : PreservesOrder f)
     (fix : f (left x y x) = left x y x) (a : X) : (f (left x y a)).val.2 = y := by
   let i := left x y
@@ -121,11 +129,15 @@ private theorem keepsLeft [Finite Y] (hx : IsMax x) (hy : IsMax y)
     · subst t
       exact congrArg (fun z : axes x y ↦ z.val.1) fix
     exact (f (i t)).property.resolve_left fun h ↦ hn ((cut s stable t a ht ha).mp h)
-  apply big.not_ge
-  apply Nat.card_le_card_of_injective (fun t ↦ (f (i t)).val.2)
-  intro u v e
-  exact congrArg (fun z : axes x y ↦ z.val.1) (f.injective
-    (Subtype.ext (Prod.ext ((rightSide u).trans (rightSide v).symm) e)))
+  refine big (fun t ↦ (f (i t)).val.2) (fun t ↦ (f.symm (right x y t)).val.1)
+    (fun a b e ↦ ((hf (i a) (i b)).mpr ⟨e, le_rfl⟩).2)
+    (fun a b e ↦ ((hf.symm (right x y a) (right x y b)).mpr ⟨le_rfl, e⟩).1) ?_
+  intro t
+  have eq : right x y (f (i t)).val.2 = f (i t) :=
+    Subtype.ext (Prod.ext (rightSide t).symm rfl)
+  change (f.symm (right x y (f (i t)).val.2)).val.1 = t
+  rw [eq, f.symm_apply_apply]
+  rfl
 
 private theorem fixImage {i : X → Z} {p : Z → X} (inv : Function.LeftInverse p i)
     (mi : Monotone i) (mp : Monotone p) (rig : OrderRigid X)
@@ -148,7 +160,7 @@ private theorem fixImage {i : X → Z} {p : Z → X} (inv : Function.LeftInverse
 
 theorem rigidAxes [Finite X] [Finite Y] (hx : IsMax x) (hy : IsMax y)
     (dx : Largest x) (dy : Largest y) (lx : ∃ a, a < x) (ly : ∃ b, b < y)
-    (cut : Uncut x) (big : Nat.card Y < Nat.card X)
+    (cut : Uncut x) (big : NoRetraction X Y)
     (rx : OrderRigid X) (ry : OrderRigid Y) : OrderRigid (axes x y) := by
   have keep (f : Equiv.Perm (axes x y)) (hf : PreservesOrder f) :=
     keepsLeft hx hy cut big f hf (fixJoint hx hy dx dy lx ly f hf)
@@ -263,10 +275,87 @@ namespace TopologyByExample.FinitePoset.FixedWedge
 
 open PerfectWedge FiniteT0
 
-/-- Join at the chosen maxima, using a connectivity check only on the larger side. -/
-def directWedge {a b : Code} {u v w : ℕ} (ha : a.RealisesWord32 u) (hb : b.RealisesWord32 v)
-    (eu : unitEuler ha) (x : a.Space) (y : b.Space) (cut : Uncut x)
-    (tall : a.tallest x.val = true ∧ b.tallest y.val = true ∧ b.n < a.n)
+/-- Retain a largest principal ideal for a further wedge. -/
+structure Pointed (w : ℕ) where
+  /-- The verified model. -/
+  space : Certified w
+  /-- A distinguished maximum. -/
+  point : space.model.carrier
+  /-- Its ideal is largest and has a strict predecessor. -/
+  spec : IsMax point ∧ Largest point ∧ ∃ a, a < point
+
+/-- Count the predecessors of a point in an arbitrary enumerated model. -/
+def predecessors (p : Model) (x : p.carrier) : Finset p.carrier :=
+  (⟨p.points, p.nodup⟩ : Finset p.carrier).filter (· ≤ x)
+
+theorem countIdeal (p : Model) (x : p.carrier) :
+    (predecessors p x).card = (Iic x).ncard := by
+  rw [← ncard_coe_finset]
+  congr 1
+  ext z
+  rw [Finset.mem_coe, predecessors, Finset.mem_filter]
+  exact and_iff_right (p.complete z)
+
+/-- Select a maximum of largest ideal size without assuming a code for the order. -/
+def choosePoint {v : ℕ} (b : Certified v) (hn : v.testBit 8 = false) : Pointed v := by
+  let p := b.model
+  let size (x : p.carrier) := (predecessors p x).card
+  have nn : ¬ NormalSpace p.carrier :=
+    fun n ↦ Bool.false_ne_true (hn.symm.trans ((b.correct 8).mp n))
+  have somePoint : (p.points.argmax size).isSome := by
+    rw [Option.isSome_iff_ne_none, Ne, List.argmax_eq_none]
+    intro he
+    apply nn
+    apply normalSpace_iff_unique_minimum_below.mpr
+    intro x
+    have := p.complete x
+    simp [he] at this
+  let y := (p.points.argmax size).get somePoint
+  refine ⟨b, y, ?_⟩
+  have win : Largest y := by
+    intro a
+    rw [← countIdeal p, ← countIdeal p]
+    exact List.le_of_mem_argmax (f := size) (p.complete a) (Option.get_mem somePoint)
+  refine ⟨fun z hz ↦ ?_, win, ?_⟩
+  · by_contra ne
+    exact (win z).not_gt (ncard_lt_ncard (Iic_ssubset_Iic.mpr (lt_of_le_not_ge hz ne)))
+  · by_contra! h
+    apply nn
+    have sub : Iic y ⊆ {y} := fun a ha ↦
+      le_antisymm ha (Classical.byContradiction fun e ↦ h a (lt_of_le_not_ge ha e))
+    apply normalSpace_iff_unique_minimum_below.mpr
+    intro z a c _ _ az cz
+    exact ncard_le_one_iff_subsingleton.mp
+      ((win z).trans ((ncard_le_ncard sub).trans (by simp))) az cz
+
+theorem sizeObstruction {a b : Code} {u v : ℕ}
+    (_ : a.RealisesWord32 u) (_ : b.RealisesWord32 v) (big : b.n < a.n) :
+    NoRetraction a.Space b.Space := by
+  intro i _ _ _ h
+  have lt : Nat.card b.Space < Nat.card a.Space := by
+    rw [Code.natCard_space, Code.natCard_space]
+    exact big
+  exact lt.not_ge (Nat.card_le_card_of_injective i h.injective)
+
+theorem torsionObstruction {a : Code} {u v : ℕ} (ha : a.RealisesWord32 u)
+    (b : Pointed v) (ht : u.testBit 26 = false ∧ v.testBit 26 = true) :
+    NoRetraction a.Space b.space.model.carrier := by
+  intro i r mi mr inv
+  let f : C(a.Space, b.space.model.carrier) :=
+    ⟨i, Topology.IsUpperSet.monotone_iff_continuous.mp mi⟩
+  let g : C(b.space.model.carrier, a.Space) :=
+    ⟨r, Topology.IsUpperSet.monotone_iff_continuous.mp mr⟩
+  have tf : TorsionFreeFundamentalGroupSpace b.space.model.carrier := (b.space.correct 26).mpr ht.2
+  refine Bool.false_ne_true (ht.1.symm.trans ((ha 26).mp ?_))
+  refine ⟨fun x l n hn hl ↦ FastSum.injective_retract f g inv x ?_⟩
+  rw [map_one]
+  exact tf.out _ _ n hn (by rw [← map_pow, hl, map_one])
+
+/-- Join at the chosen maxima, using a connectivity check only on the first side. -/
+def directWedge {a : Code} {u v w : ℕ} (ha : a.RealisesWord32 u) (b : Pointed v)
+    (eu : unitEuler ha) (x : a.Space) (cut : Uncut x)
+    (tall : a.tallest x.val = true)
+    (big : NoRetraction a.Space b.space.model.carrier)
     (rig : u.testBit 6 = true ∧ v.testBit 6 = true ∧
       u.testBit 10 = true ∧ v.testBit 10 = true)
     (hc : u.testBit 12 = false ∧ u.testBit 19 = true ∧ u.testBit 22 = false ∧
@@ -278,25 +367,22 @@ def directWedge {a b : Code} {u v w : ℕ} (ha : a.RealisesWord32 u) (hb : b.Rea
     (hw : ∀ i : Fin 32, markedProfile (acyclicValues u v) (v.testBit 31)
       true true true (v.testBit 19) true i = wordRow32 w i) :
     Certified w := by
-  refine ⟨joined (Model.ofCode a) (Model.ofCode b) x y, ?_⟩
-  obtain ⟨ta, tb, big⟩ := tall
+  let y := b.point
+  let hb := b.space.correct
+  refine ⟨joined (Model.ofCode a) b.space.model x y, ?_⟩
   obtain ⟨ra, rb, sa, sb⟩ := rig
-  obtain ⟨hx, dx, lx⟩ := Code.tallest_sound (x := x) ta
-  obtain ⟨hy, dy, ly⟩ := Code.tallest_sound (x := y) tb
-  refine joined_agrees ha eu (.ofCode hb) hc hw x y hx hy true fun _ ↦ ?_
-  change RigidSpace (axes x y) ∧ SemiregularSpace (axes x y)
+  obtain ⟨hx, dx, lx⟩ := Code.tallest_sound (x := x) tall
+  obtain ⟨hy, dy, ly⟩ := b.spec
+  refine joined_agrees ha eu b.space hc hw x y hx hy true fun _ ↦ ?_
   constructor
-  · have size : Nat.card b.Space < Nat.card a.Space := by
-      rw [Code.natCard_space, Code.natCard_space]
-      exact big
-    exact rigidSpace_iff.mpr (rigidAxes hx hy dx dy lx ly cut size
+  · exact rigidSpace_iff.mpr (rigidAxes hx hy dx dy lx ly cut big
       (rigidSpace_iff.mp ((ha 6).mpr ra)) (rigidSpace_iff.mp ((hb 6).mpr rb)))
   have := (ha.data.agrees.acyclic.mpr hc.2.2.2.2.1).pathConnected
-  have : PreconnectedSpace b.Space := (hb 13).mpr hc.2.2.2.2.2.1
-  have : Nonempty b.Space := ⟨y⟩
-  have : PathPreconnectedSpace b.Space :=
+  have : PreconnectedSpace b.space.model.carrier := (hb 13).mpr hc.2.2.2.2.2.1
+  have : Nonempty b.space.model.carrier := ⟨y⟩
+  have : PathPreconnectedSpace b.space.model.carrier :=
     pathPreconnectedSpace_iff_preconnectedSpace.mpr inferInstance
-  have : PathConnectedSpace b.Space := PathPreconnectedSpace.pathConnectedSpace
+  have : PathConnectedSpace b.space.model.carrier := PathPreconnectedSpace.pathConnectedSpace
   obtain ⟨_, _, U, V, p, h, ⟨f⟩, ⟨g⟩⟩ := axes_data hx hy
     (fun d ↦ Bool.false_ne_true (hc.1.symm.trans ((ha 12).mp d)))
   apply semiregularSpace_iff_common_upper_bounds.mpr

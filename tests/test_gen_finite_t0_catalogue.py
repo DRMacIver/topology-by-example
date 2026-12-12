@@ -13,13 +13,15 @@ def test_concrete_catalogue():
     initial = gen.plan()
     plan, costs = catalogue.smaller_plan(initial)
     assert initial.words() == plan.words()
-    assert len(costs) >= 1791
-    assert sum(n < 200 for n, _ in costs.values()) >= 1429
+    assert len(costs) >= 1836
+    assert sum(n < 200 for n, _ in costs.values()) >= 1433
     assert all(0 <= m <= n <= 1000 for n, m in costs.values())
     assert costs[2776642688] == (6, 4)
     assert costs[2776641664] == (10, 4)
     direct = catalogue.direct_wedges(plan)
-    assert len(direct) == 18
+    assert direct.keys() == gen.MARKED_WEDGES.keys()
+    assert costs[1410868416][0] == 170
+    assert costs[1343759552][0] == 214
     recipes = catalogue.recipes(plan)
     assert catalogue.OUTPUT.read_text() == catalogue.generate(initial)
     root = catalogue.OUTPUT.with_name("FiniteT0Compact.lean")
@@ -52,11 +54,15 @@ def test_concrete_catalogue():
                 assert term.startswith(f"FixedWedge.certified {gen.row(plan.direct[x])} ")
                 assert gen.row(plan.direct[y]) in term
             elif w in direct:
-                assert term.startswith(f"FixedWedge.directWedge {gen.row(plan.direct[x])} ")
-                assert gen.row(plan.direct[y]) in term
+                assert term.startswith(f"FixedWedge.directWedge {gen.row(plan.direct[x])}\n")
+                assert f"FixedWedge.choosePoint row{y} " in term
                 assert "Code.uncut_sound" in term
                 assert costs[w] == tuple(a + b - 1 for a, b in zip(costs[x], costs[y]))
-                assert costs[x][0] > costs[y][0]
+                if "torsionObstruction" in term:
+                    assert y & ~x & (1 << 26)
+                else:
+                    assert "sizeObstruction" in term
+                    assert costs[x][0] > costs[y][0]
             else:
                 assert term.startswith(f"FixedWedge.markedCertified {gen.row(plan.direct[x])} ")
                 assert f"euler{x}\n    row{y} " in term
@@ -96,7 +102,7 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=158, pair=331, double=429, twins=433, cap=741, rigid=34,
+    assert kinds == dict(code=158, pair=331, double=431, twins=433, cap=739, rigid=34,
                          product=72, wedge=30, structural=32)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)

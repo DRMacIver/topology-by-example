@@ -60,9 +60,13 @@ first adds an upper leaf at each point. This gives $7n$ points and $4n$ maxima.
 For two rigid semiregular summands, the planner also tries joining maxima
 with largest principal ideals. If both ideals have at least two points, the
 identified point has a strictly larger ideal than every other point. Every
-automorphism therefore fixes it. The planner checks that deleting the chosen
-point leaves the larger summand connected, so that summand cannot move into
-the smaller one. The resulting rigid wedge has $n_1+n_2-1$ points. See
+automorphism therefore fixes it. If deleting the chosen point
+leaves the first summand connected, an automorphism moving it into the
+second summand would exhibit the first as a retract of the second. This
+is impossible if the first has more points, or if its fundamental group
+has torsion and the second has torsion-free fundamental group. The latter
+test works even when the second space is itself a large wedge. The resulting
+rigid wedge has $n_1+n_2-1$ points. See
 [the wedge proof](../lean/TopologyByExample/Wip/FiniteT0FastDirectWedge.lean).
 
 The command compares predicted sizes with the lengths of the actual Lean
