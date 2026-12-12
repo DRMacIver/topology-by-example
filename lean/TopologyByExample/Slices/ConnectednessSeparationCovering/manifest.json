@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-  "input_sha256": "f3e8363704c755291f594fe7b6b723744600cfb7df617141be1df5bbf4c3b75a",
+  "input_sha256": "689b6ec8dc878411656ec74a42a97f0bc2673ab6a6f28a6b241d9cce86d0f66f",
   "properties": [
     "t0",
     "t1",
@@ -8765,33 +8765,33 @@
   "source_sha256": {
     "CandidateTable.lean": "12a3f781384dfe317d8cda99113607aa689ee5b87918c30d37076b6d9b7c68e7",
     "CandidateCoverage.lean": "c81a80a27aca896d9cf20d3afc7b74ddf2bfe9a77131769ccacebee27a528fa0",
-    "WitnessCore.lean": "b6e345c2e771e6c46d21aad7455eb672ea29ca7de848cb87f647ea083074897d",
-    "WitnessShared00.lean": "c0a204ca6dab4aec1c3d11c70964e55c2258f7bb31313a9be523c0a22738cc65",
-    "WitnessShared01.lean": "ea3ce8c3d257e64c5aa50d0074c389531281a11b020df35da88b48a62ee519af",
-    "WitnessShared02.lean": "c20adcce7a018abfd1521e40b1333a1512bc01393dfaaeacbce1624f59e9abf9",
-    "WitnessShared03.lean": "22f112d201ac666e15217bdad3088b7032f563f8cc9d20239d4a646d6d254aea",
-    "WitnessShard00.lean": "e602428a1b52c86613d9ec4c0856228893d69a7c74c7c143ff727be85ad3772c",
-    "WitnessShard01.lean": "4320a068c26a358ae8a353a759c387ff73a421b4e831f4189aa5af4cd86552bf",
-    "WitnessShard02.lean": "4ddb1b54edc42765c36d2c92f90e642d7d7b4843e7142087daa9d4c5aa89ab0a",
-    "WitnessShard03.lean": "95fc7dac9d7a7864fb4b14ebc747795c0244038d884c042635d28b0f249883a8",
-    "WitnessShard04.lean": "6a2d75ae5ef1c778945c552bec4ed95c50451a25259af7feeb9b1a9cb66c1f55",
-    "WitnessShard05.lean": "98b6923de04d32c461bb509eaec13af2d48c36c40ae8f4688b5289f54bb9abc5",
-    "WitnessShard06.lean": "2c6db5dc14914238b3a7c6e8663550b7557ea166d485031e4a3261f57881aa2e",
-    "WitnessShard07.lean": "855131250ca39142e1f1f0be23170537e456eb455dac8e68e199b7adb398b854",
-    "WitnessShard08.lean": "e2a8394acb9a606ee1c6feb07340a12f8c3468dfdea3e9a0075e366e521a0903",
-    "WitnessShard09.lean": "d214349ad4ad0e35e21a1f250f4f096994ec14f783da1a574a0b4ddf91bebfd8",
-    "WitnessShard10.lean": "946ffa1d421f8132bcaab043b74bde664aaf19961a34f2660f6bfda517251407",
-    "WitnessShard11.lean": "16dbd4d90e4e68bde4d6675a6817e7c37f54dcb06e94c346f3bb6666bc4a47f0",
-    "WitnessShard12.lean": "de883413b24105717eae95eb16ea1a0a298c8e6fd2199b831f375991309957c7",
-    "WitnessShard13.lean": "d35f9c0d2e6022b9dcbdf29019b9d59537ff828d41b05aa27fe0268899a9f08f",
-    "WitnessShard14.lean": "06a9e2fc9f737a85367de02758b24605a9d3c4d8f2fc4d1cf8ca8417989de0d6",
-    "WitnessShard15.lean": "4206d33d70af2f0ea6d3250f62820f70d0d0e646f3e539293c28af17e90ca3c9",
+    "WitnessCore.lean": "de0d4be55c19803e9b7449f8b9464819bf9726ebdd305fa4187142e42d688791",
+    "WitnessShared00.lean": "41af1e2000448a7ee0a646f99a1b2726d73cac76165e832612340483a05934f5",
+    "WitnessShared01.lean": "550402b14662c0a51256ed2d9067a94019d62b2128efd0533317da8ad36c4a34",
+    "WitnessShared02.lean": "993e65ad4188bad63e75114e8bcee7000aa01098caa860cf5fbbba079aff356e",
+    "WitnessShared03.lean": "33ae377bb30749597c61a8de2b0677f738cb3f4b63791b500df25b684e667f17",
+    "WitnessShard00.lean": "7a7f3494976d49f55bf2d45deb4c98e6671af71d01c2ed0cfdbf77cd89de23c5",
+    "WitnessShard01.lean": "9f8f0c8abad3fcfbb63d462118c997aceacf77d78cebf6c73638890a62fd760b",
+    "WitnessShard02.lean": "e745a609c49d10b91166cf835bc5d13fe3a7db0f84d86a6b85b05e3f98ebf445",
+    "WitnessShard03.lean": "c285d33ce7db4b242e72c6e12cff6f65ff86971da8bf12cf9bc0d12f3a883cf4",
+    "WitnessShard04.lean": "c3ac3880beb81d41b355c3ac2dcb0883961d2f20c33969397fcbccecf7b68c92",
+    "WitnessShard05.lean": "b74362061fd25f46ee956ea6a06dc11f849126301ec090ec8aa7ac05938eea9e",
+    "WitnessShard06.lean": "75346758c246488982d29b556a4ae4ab8c823a506edea7961052bdedf0564e10",
+    "WitnessShard07.lean": "f4f8ca369d4c26e1cd71fa9794438ce54e8f586d732b6f0d52d0f7c3a8c7abd1",
+    "WitnessShard08.lean": "e13da6d17e7cf7eb80720c96228a5eece87f3c2db036a6cfd2812e41eda38c16",
+    "WitnessShard09.lean": "8627cbfe157ebcc75ae35d5c54bd0e516a56a194c29775993694a434b5fa5cd1",
+    "WitnessShard10.lean": "d6c286364c7096bfa2476308ea6139468c827713b13bc23b8f845f05a55d7474",
+    "WitnessShard11.lean": "5ee3e213abed0f4a746db9afae9b913d5aca668c8cd79246d651599db3541266",
+    "WitnessShard12.lean": "acb117847b82f17aef67988f9da56a4ede1b4b55e43e6085a7c4f652f6d74386",
+    "WitnessShard13.lean": "702e25b65678ed852b58fd55d1ea8e2c33e7bd5eed5ae4dc2050c9b17a1fcd4f",
+    "WitnessShard14.lean": "c566a344b208366edf36bcfa8bc55343df090e0135f774317565acb26c6f928f",
+    "WitnessShard15.lean": "518483751dbfa0536887dc531a84fe357af7c8a396e5599dea0167157e89ac37",
     "AllWitnessRows.lean": "9056e8fd70d56ca3ea3471c7ef89735c411e136f59e6ccc2039f6e3c7a3724ab",
     "StudyClassification.lean": "34028a2840b248ce67590337cafd9b83dbb72df30ebe6cf6a82b6c98df1ccb61"
   },
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "95d60ab47fe3553bcc4fb3a30d25a376f9e7fcd63ed164792c953c907a97e10d"
+    "source_sha256": "f289a1de2713f47d2429fe4d0cba25dcb0b404a7411d25d10d769990d4ff3357"
   },
   "import_plan": {
     "format": 1,
@@ -9193,10 +9193,6 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
-            "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionCriteria"
           },
           {
@@ -9254,6 +9250,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerCompactProduct"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -9773,10 +9773,6 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
-          },
-          {
-            "kind": "import",
             "module": "TopologyByExample.Theorems.SpecializationContractions"
           },
           {
@@ -9992,10 +9988,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.CHBouquetProfiles"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.CWManifoldLandmarks"
           },
           {
@@ -10156,10 +10148,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.RoyLattice"
           },
           {
@@ -10315,10 +10303,6 @@
             "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionExamples"
           },
@@ -10357,6 +10341,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -10613,10 +10601,6 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.SmallClasses"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "public import",
@@ -11078,10 +11062,6 @@
             "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
           },
@@ -11112,6 +11092,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -11376,10 +11360,6 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.SmallClasses"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "public import",
@@ -11785,10 +11765,6 @@
             "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
           },
@@ -11819,6 +11795,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "public import",
@@ -12109,10 +12089,6 @@
             "module": "TopologyByExample.Theorems.SmallClasses"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.SpecializingArcEndpoints"
           },
@@ -12149,6 +12125,10 @@
             "module": "TopologyByExample.Theorems.SuslinCarrier"
           },
           {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.TailCompactness"
+          },
+          {
             "kind": "import",
             "module": "TopologyByExample.Theorems.TwinPoints"
           },
@@ -12179,10 +12159,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.ZeroSets"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.OpenProblems.Solutions.TailSweep"
           }
         ]
       },
@@ -12274,10 +12250,6 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BiconnectedBridgeProfiles"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.CHBouquetProfiles"
           },
           {
             "kind": "public import",
@@ -12572,10 +12544,6 @@
             "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionExamples"
           },
@@ -12614,6 +12582,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -12885,10 +12857,6 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
-          },
-          {
-            "kind": "import",
             "module": "TopologyByExample.Theorems.StationaryGraphTail"
           },
           {
@@ -12918,6 +12886,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SuslinCarrier"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.TailCompactness"
           },
           {
             "kind": "public import",
@@ -12954,10 +12926,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.ZeroSets"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.OpenProblems.Solutions.TailSweep"
           }
         ]
       },
@@ -13085,10 +13053,6 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.BingPart02"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.CHBouquetProfiles"
           },
           {
             "kind": "public import",
@@ -13248,10 +13212,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.RoyLattice"
           },
           {
@@ -13371,10 +13331,6 @@
             "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
           },
@@ -13401,6 +13357,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -13597,10 +13557,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -13911,10 +13867,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.RudinPart04"
           },
           {
@@ -14046,10 +13998,6 @@
             "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
           },
@@ -14084,6 +14032,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -14304,10 +14256,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -14610,10 +14558,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.SimpleProducts"
           },
           {
@@ -14717,10 +14661,6 @@
             "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
           },
@@ -14747,6 +14687,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -14959,10 +14903,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -15341,10 +15281,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.RudinPart01"
           },
           {
@@ -15472,10 +15408,6 @@
             "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
           },
@@ -15506,6 +15438,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -15709,10 +15645,6 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
-          },
-          {
-            "kind": "import",
             "module": "TopologyByExample.Theorems.SquareConeArcs"
           },
           {
@@ -15881,10 +15813,6 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.ButterflySpace"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.CHBouquetProfiles"
           },
           {
             "kind": "import",
@@ -16104,10 +16032,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.RudinPart01"
           },
           {
@@ -16259,10 +16183,6 @@
             "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
           },
@@ -16293,6 +16213,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -16545,10 +16469,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -16859,10 +16779,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.RudinPart04"
           },
           {
@@ -16970,10 +16886,6 @@
             "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
           },
@@ -17000,6 +16912,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -17192,10 +17108,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -17542,10 +17454,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.SineCurves"
           },
           {
@@ -17654,10 +17562,6 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
-            "kind": "import",
             "module": "TopologyByExample.Theorems.DispersionExamples"
           },
           {
@@ -17687,6 +17591,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -17886,10 +17794,6 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
-          },
-          {
-            "kind": "import",
             "module": "TopologyByExample.Theorems.StationaryGraphTail"
           },
           {
@@ -18057,10 +17961,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.CHBouquetProfiles"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.CollapsedBernstein"
           },
           {
@@ -18185,10 +18085,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.RudinPart01"
           },
           {
@@ -18304,10 +18200,6 @@
             "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
           },
@@ -18334,6 +18226,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -18530,10 +18426,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -18836,10 +18728,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.RudinPart04"
           },
           {
@@ -18975,10 +18863,6 @@
             "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
           },
@@ -19009,6 +18893,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -19225,10 +19113,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -19487,10 +19371,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.RudinPart01"
           },
           {
@@ -19626,10 +19506,6 @@
             "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
           },
@@ -19656,6 +19532,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -19852,10 +19732,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -20261,10 +20137,6 @@
             "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
           },
@@ -20291,6 +20163,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -20522,10 +20398,6 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
-          },
-          {
-            "kind": "import",
             "module": "TopologyByExample.Theorems.StationaryGraphTail"
           },
           {
@@ -20558,6 +20430,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.TailCompactness"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.TangentDiscArcs"
           },
           {
@@ -20587,10 +20463,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.ZeroSets"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.OpenProblems.Solutions.TailSweep"
           }
         ]
       },
@@ -20920,10 +20792,6 @@
             "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
           },
@@ -20950,6 +20818,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -21157,10 +21029,6 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
-          },
-          {
-            "kind": "import",
             "module": "TopologyByExample.Theorems.StationaryGraphTail"
           },
           {
@@ -21197,6 +21065,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.TailCompactness"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.TwinPoints"
           },
           {
@@ -21218,10 +21090,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.ZeroSets"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.OpenProblems.Solutions.TailSweep"
           }
         ]
       },
@@ -21663,10 +21531,6 @@
             "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
           },
@@ -21693,6 +21557,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -21909,10 +21777,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -22267,10 +22131,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.RoyLattice"
           },
           {
@@ -22398,10 +22258,6 @@
             "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
           },
@@ -22432,6 +22288,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -22671,10 +22531,6 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
-          },
-          {
-            "kind": "import",
             "module": "TopologyByExample.Theorems.StationaryGraphTail"
           },
           {
@@ -22846,10 +22702,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.CHBouquetProfiles"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.ClosureComplementOriginal"
           },
           {
@@ -22954,10 +22806,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.RudinPart01"
           },
           {
@@ -23035,10 +22883,6 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.StationaryGraphQuotients"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.SwingleProfiles"
           },
           {
             "kind": "public import",
@@ -23145,10 +22989,6 @@
             "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
           },
@@ -23175,6 +23015,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -23374,10 +23218,6 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
-          },
-          {
-            "kind": "import",
             "module": "TopologyByExample.Theorems.StationaryGraphTail"
           },
           {
@@ -23545,10 +23385,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.CHBouquetProfiles"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.ClosureComplementOriginal"
           },
           {
@@ -23682,10 +23518,6 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.RealLine"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
           },
           {
             "kind": "public import",
@@ -23864,10 +23696,6 @@
             "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.DispersionPoint"
           },
@@ -23898,6 +23726,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Effros"
           },
           {
             "kind": "import",
@@ -24110,10 +23942,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",

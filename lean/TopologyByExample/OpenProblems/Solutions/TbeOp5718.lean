@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.Sweep29HTwoHomogeneous
+public import TopologyByExample.OpenProblems.FrontierMined.NamedRS
+public import TopologyByExample.Theorems.StrongTwoHomogeneity
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Analysis.Normed.Module.Connected

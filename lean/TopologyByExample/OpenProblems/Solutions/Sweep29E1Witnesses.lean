@@ -13,6 +13,7 @@ public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CofiniteTopology
+public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.WithTopology
 
 /-!

@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedTUVWXYZ
 
 /-!
 # TBE-OP-5780: the lattice with two limit points is not core-compact

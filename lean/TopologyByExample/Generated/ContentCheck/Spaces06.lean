@@ -38,6 +38,7 @@ public import TopologyByExample.Spaces.ConvergentRows
 public import TopologyByExample.Spaces.CorkscrewFunctions
 public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
+public import TopologyByExample.Spaces.DeletedRatNiemytzkiHomeomorphisms
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DisjointCubes
@@ -90,7 +91,6 @@ public import TopologyByExample.Spaces.RationalErdosDimension
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RealExtensions
-public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SuslinCantorCone
@@ -146,7 +146,6 @@ public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
-public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
@@ -156,6 +155,7 @@ public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.Effros
 public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.ErdosInfinityFixed
 public import TopologyByExample.Theorems.EuclideanEmbedding
@@ -242,7 +242,6 @@ public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
@@ -262,7 +261,6 @@ public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
-public import TopologyByExample.OpenProblems.Solutions.TbeOp5970
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -1092,7 +1090,7 @@ example : Nonempty TopologyByExample.DeletedDieudonnePlank :=
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew := inferInstance
 -- deleted-rational-bernstein-niemytzki-corkscrew: compact-open-homeo-group = false
 example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew) :=
-    TopologyByExample.OpenProblems.Solutions.TbeOp5970.disproved
+    TopologyByExample.OpenProblems.Solutions.TbeOp5970.not_compactOpenHomeoGroup
 -- deleted-rational-bernstein-niemytzki-corkscrew: completely-regular = false
 example : ¬(CompletelyRegularSpace TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew) :=
     TopologyByExample.OpenProblemFrontierSpaces.deletedRatNiemytzkiCorkscrew_not_completelyRegular

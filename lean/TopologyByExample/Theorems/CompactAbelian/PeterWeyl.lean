@@ -5,9 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.Defs
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.L2ConvolutionCompact
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.CommonEigen
+public import TopologyByExample.Theorems.CompactAbelian.Defs
+public import TopologyByExample.Theorems.CompactAbelian.L2ConvolutionCompact
+public import TopologyByExample.Theorems.CompactAbelian.CommonEigen
 public import Mathlib.MeasureTheory.Measure.Haar.Basic
 
 /-!

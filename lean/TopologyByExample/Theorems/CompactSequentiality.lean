@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.CompactSequenceClosure
+public import TopologyByExample.Theorems.CompactSequenceClosure
 import all TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 import all TopologyByExample.Theorems.CompactHausdorffBatch14PFA
 import Mathlib.Data.Set.FiniteExhaustion

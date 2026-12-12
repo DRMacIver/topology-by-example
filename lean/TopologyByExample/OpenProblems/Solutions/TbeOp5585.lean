@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
 
 /-!
 # TBE-OP-5585: the countable power of the cofinite naturals lacks the homeomorphism fixed-point

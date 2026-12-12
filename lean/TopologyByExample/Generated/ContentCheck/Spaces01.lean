@@ -82,6 +82,7 @@ public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace
+public import TopologyByExample.Spaces.RationalAffinePlaneHomeomorphisms
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
@@ -145,7 +146,6 @@ public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
-public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
@@ -154,6 +154,7 @@ public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.Effros
 public import TopologyByExample.Theorems.EmbeddedDoubleLimits
 public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -239,7 +240,6 @@ public import TopologyByExample.Theorems.SinglePointUnique
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
@@ -249,6 +249,7 @@ public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.TailActions
+public import TopologyByExample.Theorems.TailCompactness
 public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TightMorePowers
 public import TopologyByExample.Theorems.TwinPoints
@@ -259,8 +260,6 @@ public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
-public import TopologyByExample.OpenProblems.Solutions.TailSweep
-public import TopologyByExample.OpenProblems.Solutions.TbeOp5701
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -1624,7 +1623,7 @@ example : Nontrivial TopologyByExample.VanMill.Punctured :=
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space := inferInstance
 -- rational-affine-plane-co-line-space: countable-homeomorphism-group = true
 example : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space :=
-    TopologyByExample.OpenProblems.Solutions.TbeOp5701.proved
+    TopologyByExample.OpenProblems.Solutions.TbeOp5701.countableHomeomorphismGroup
 -- rational-affine-plane-co-line-space: countable = true
 example : Countable TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space :=
     TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.countable

@@ -5,7 +5,6 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
 public import TopologyByExample.Spaces.RealDirectSum
 
 /-!

@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp0626.Lattice
+public import TopologyByExample.Spaces.CountableScottLattice.Lattice
 public import Mathlib.Order.Lattice.Nat
 
 /-!

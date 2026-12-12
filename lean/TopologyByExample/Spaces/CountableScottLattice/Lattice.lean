@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp0626.Poset
+public import TopologyByExample.Spaces.CountableScottLattice.Poset
 public import Mathlib.Topology.Order.ScottTopology
 public import Mathlib.Data.Set.Countable
 

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
 import TopologyByExample.OpenProblems.Solutions.TbeOp5568
 import TopologyByExample.OpenProblems.Solutions.TbeOp5569
 import TopologyByExample.OpenProblems.Solutions.TbeOp5590

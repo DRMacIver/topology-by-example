@@ -5,9 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
+public import TopologyByExample.Theorems.SeparationAndHomogeneity
 public import TopologyByExample.Theorems.DeLaVega.ClosingOff
 public import TopologyByExample.Theorems.DeLaVega.VanMill
-public import TopologyByExample.OpenProblems.TopologicalGroups
 
 /-!
 # Homogeneous compacta of countable tightness have at most `𝔠` points
@@ -35,7 +35,6 @@ Arhangel'skiĭ, van Mill and Ridderbos (Houston J. Math. 33 (2007), Section 3), 
 
 * `mk_le_continuum_of_isHomogeneousSpace`: a homogeneous compact Hausdorff space of countable
   tightness has at most `𝔠` points.
-* `proved`: the problem statement.
 
 De la Vega's arXiv preprint and the paper of Arhangel'skiĭ, van Mill and Ridderbos were read
 directly in writing these files; the journal version of de la Vega's paper was not.
@@ -60,10 +59,5 @@ theorem mk_le_continuum_of_isHomogeneousSpace {X : Type} [TopologicalSpace X] [C
   obtain ⟨D, hD, hdense⟩ :=
     exists_dense_mk_le_continuum x₀ (exists_mem_isClosed_isGδ_subset_closure_countable hX)
   exact mk_le_continuum_of_dense hX hD hdense
-
-/-- **TBE-OP-0080** holds: every compact Hausdorff homogeneous space of countable tightness has
-cardinality at most `𝔠`. -/
-theorem proved : TopologicalGroups.ArhangelskiiCompactHomogeneousCountablyTightCardLeC :=
-  fun _ _ _ _ hX _ ↦ mk_le_continuum_of_isHomogeneousSpace hX
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp0080
