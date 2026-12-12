@@ -850,6 +850,7 @@ public import TopologyByExample.Theorems.ContinuumArcs
 public import TopologyByExample.Theorems.ContinuumwiseDenseSets
 public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
+public import TopologyByExample.Theorems.CoreCompactTransfers
 public import TopologyByExample.Theorems.CorkscrewDispersionTree
 public import TopologyByExample.Theorems.CorkscrewDispersionTreeSeparation
 public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
