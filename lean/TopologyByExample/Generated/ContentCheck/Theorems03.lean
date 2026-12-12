@@ -19,6 +19,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Operators.UniqueSequentialLimitsPower
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Spaces.CWManifoldLandmarks
@@ -718,6 +719,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (T2Space (ℕ → X)) ↔ (T2Space X) :=
     TopologyByExample.t2Space_pi_nat_iff
+-- countable-power-unique-sequential-limits: A countable power has unique sequential limits iff the space does
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.UniqueSequentialLimitsSpace (ℕ → X)) ↔ (TopologyByExample.UniqueSequentialLimitsSpace X) :=
+    TopologyByExample.uniqueSequentialLimitsSpace_pi_nat_iff
 -- countable-power-urysohn: A countable power is Urysohn iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (T25Space (ℕ → X)) ↔ (T25Space X) :=

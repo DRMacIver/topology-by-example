@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.NonHausdorffDomainTheory",
-  "input_sha256": "da71e3fbf3f1baea174f77c54c5561a441027af253379b467031549b2fc27dfe",
+  "input_sha256": "91456c6f35ae24721914436093b2bd564bbd2ae7a7c77bfe5c5870714a24d1d4",
   "properties": [
     "t-d",
     "t1",
