@@ -153,7 +153,8 @@
   name: Polish, infinite-dimensional, and rigid spaces
   spaces: [pol-compactum, rsw-space, compact-cubes, disjoint-cubes, hilbert-cube-with-tail,
            compact-uncountable-star, uncountable-petal-bouquet, rigid-dendrite,
-           open-rigid-dendrite, rigid-hilbert-cube, rigid-real-power, rigid-square]
+           open-rigid-dendrite, rigid-hilbert-cube, rigid-real-power, rigid-square,
+           van-mill-boolean-group, punctured-van-mill-group]
 - id: scattered-and-dowker
   name: Scattered spaces, quotients, and Dowker constructions
   spaces: [balogh-dowker, solomon-repeated-isolated-levels, double-solomon,

@@ -1308,3 +1308,35 @@
   year: 2013
   url: https://www.winterschool.eu/files/321-van_Mill_Uniquely_homogeneous_spaces_I.pdf
   notes: Lecture slides, Hejnice.
+
+- id: van-mill-1983-translations
+  kind: reference
+  authors: [Jan van Mill]
+  title: A topological group having no homeomorphisms other than translations
+  edition: null
+  year: 1983
+  publisher: null
+  journal: Transactions of the American Mathematical Society
+  volume: '280'
+  pages: 491–498
+  isbn: null
+  url: https://staff.fnwi.uva.nl/j.vanmill/papers/papers1983/rigidtg.pdf
+  notes: >-
+    Sections 2–7 give the Boolean group, the countable-deletion theorem, the
+    conditional result for self-maps and the rigid puncture. The construction here
+    uses a square of the ambient group and codes maps by closed graphs.
+
+- id: arhangelskii-van-mill-2014-homogeneity
+  kind: reference
+  authors: [A. V. Arhangel’skii, Jan van Mill]
+  title: Topological Homogeneity
+  edition: null
+  year: 2014
+  publisher: Recent Progress in General Topology III, Atlantis Press
+  isbn: null
+  url: https://staff.fnwi.uva.nl/j.vanmill/papers/papers2014/ArhangMillRecentProgressIII.pdf
+  notes: >-
+    Theorem 17.3 states the existence of a Boolean subgroup with only
+    translations and constants as continuous self-maps without assuming CH.
+    The proof here uses a countable cover of the graph and also treats
+    countable deletions in the domain.

@@ -54,13 +54,13 @@ theorem upper_bound : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.rea
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem bounds : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realisedRows.ncard ∈ Set.Icc 92 3286 :=
+theorem bounds : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realisedRows.ncard ∈ Set.Icc 93 3286 :=
   ⟨TopologyByExample.Slices.HomeomorphismGroups.Witnesses.lower_bound, upper_bound⟩
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- Classify an assignment using the selected witnesses and the exhaustive candidate cover. -/
-def classify (r : Fin 23 → Bool) : TopologyByExample.Slices.Sparse.Outcome 92 3286 :=
+def classify (r : Fin 23 → Bool) : TopologyByExample.Slices.Sparse.Outcome 93 3286 :=
   TopologyByExample.Slices.Sparse.classify TopologyByExample.Slices.HomeomorphismGroups.Witnesses.witnessRows TopologyByExample.Slices.HomeomorphismGroups.Candidates.candidates r
 
 set_option maxHeartbeats 0 in

@@ -93,6 +93,11 @@ public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SuslinLine
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
+public import TopologyByExample.Spaces.VanMill.All
+public import TopologyByExample.Spaces.VanMill.Construction
+public import TopologyByExample.Spaces.VanMill.Main
+public import TopologyByExample.Spaces.VanMill.Maps
+public import TopologyByExample.Spaces.VanMill.Powers
 public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -1386,6 +1391,50 @@ assert_standard_axioms TopologyByExample.BookIllustrations.regular_open_union
 -- Result punctured-open-interval/two-real-lines: The punctured interval is the sum of two real lines
 noncomputable example := @TopologyByExample.PuncturedInterval.homeomorph
 assert_standard_axioms TopologyByExample.PuncturedInterval.homeomorph
+-- punctured-van-mill-group
+noncomputable example : TopologicalSpace TopologyByExample.VanMill.Punctured := inferInstance
+-- punctured-van-mill-group: baire = true
+example : BaireSpace TopologyByExample.VanMill.Punctured :=
+    inferInstance
+-- punctured-van-mill-group: connected = true
+example : PreconnectedSpace TopologyByExample.VanMill.Punctured :=
+    inferInstance
+-- punctured-van-mill-group: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.VanMill.Punctured :=
+    TopologyByExample.VanMill.Punctured.fixedPointProperty
+-- punctured-van-mill-group: h-space = false
+example : ¬(TopologyByExample.AdmitsHSpaceStructure TopologyByExample.VanMill.Punctured) :=
+    TopologyByExample.VanMill.Punctured.not_hSpace
+-- punctured-van-mill-group: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.VanMill.Punctured) :=
+    TopologyByExample.VanMill.Punctured.not_hasCountableDispersionSet
+-- punctured-van-mill-group: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.VanMill.Punctured :=
+    inferInstance
+-- punctured-van-mill-group: metrizable = true
+example : TopologicalSpace.MetrizableSpace TopologyByExample.VanMill.Punctured :=
+    inferInstance
+-- punctured-van-mill-group: punctiform = true
+example : TopologyByExample.PunctiformSpace TopologyByExample.VanMill.Punctured :=
+    inferInstance
+-- punctured-van-mill-group: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.VanMill.Punctured :=
+    inferInstance
+-- punctured-van-mill-group: second-countable = true
+example : SecondCountableTopology TopologyByExample.VanMill.Punctured :=
+    inferInstance
+-- punctured-van-mill-group: weakly-infinite-dimensional = false
+example : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.VanMill.Punctured) :=
+    TopologyByExample.VanMill.Punctured.not_weaklyInfiniteDimensional
+-- Result punctured-van-mill-group/self-maps: Constant maps and the identity
+noncomputable example := @TopologyByExample.VanMill.Punctured.classified
+assert_standard_axioms TopologyByExample.VanMill.Punctured.classified
+-- Condition nonempty of punctured-van-mill-group
+example : Nonempty TopologyByExample.VanMill.Punctured :=
+    inferInstance
+-- Condition nontrivial of punctured-van-mill-group
+example : Nontrivial TopologyByExample.VanMill.Punctured :=
+    inferInstance
 -- rational-affine-plane-co-line-space
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space := inferInstance
 -- rational-affine-plane-co-line-space: countable-homeomorphism-group = true
@@ -1736,6 +1785,68 @@ example : T0Space TopologyByExample.UnitIntervalScottSpace :=
     inferInstance
 -- Condition nonempty of unit-interval-scott
 example : Nonempty TopologyByExample.UnitIntervalScottSpace :=
+    inferInstance
+-- van-mill-boolean-group
+noncomputable example : TopologicalSpace TopologyByExample.VanMill.Carrier := inferInstance
+-- van-mill-boolean-group: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.VanMill.Carrier :=
+    inferInstance
+-- van-mill-boolean-group: baire = true
+example : BaireSpace TopologyByExample.VanMill.Carrier :=
+    inferInstance
+-- van-mill-boolean-group: compact-open-homeo-group = true
+example : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.VanMill.Carrier :=
+    inferInstance
+-- van-mill-boolean-group: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.VanMill.Carrier) :=
+    TopologyByExample.VanMill.not_hasCountableDispersionSet
+-- van-mill-boolean-group: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.VanMill.Carrier :=
+    inferInstance
+-- van-mill-boolean-group: punctiform = true
+example : TopologyByExample.PunctiformSpace TopologyByExample.VanMill.Carrier :=
+    inferInstance
+-- van-mill-boolean-group: second-countable = true
+example : SecondCountableTopology TopologyByExample.VanMill.Carrier :=
+    inferInstance
+-- van-mill-boolean-group: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.VanMill.Carrier :=
+    inferInstance
+-- van-mill-boolean-group: weakly-infinite-dimensional = false
+example : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.VanMill.Carrier) :=
+    TopologyByExample.VanMill.not_weaklyInfiniteDimensional
+-- Result van-mill-boolean-group/construction: Choosing the subgroup
+noncomputable example := @TopologyByExample.VanMill.construction
+assert_standard_axioms TopologyByExample.VanMill.construction
+-- Result van-mill-boolean-group/extension: Countable-to-one maps after countable deletions
+noncomputable example := @TopologyByExample.VanMill.extend
+assert_standard_axioms TopologyByExample.VanMill.extend
+-- Result van-mill-boolean-group/translations: All homeomorphisms are translations
+noncomputable example := @TopologyByExample.VanMill.translations
+assert_standard_axioms TopologyByExample.VanMill.translations
+-- Result van-mill-boolean-group/cardinality: Continuum many homeomorphisms
+noncomputable example := @TopologyByExample.VanMill.cardinality
+assert_standard_axioms TopologyByExample.VanMill.cardinality
+-- Result van-mill-boolean-group/automorphisms: Triviality of topological automorphisms
+noncomputable example := @TopologyByExample.VanMill.automorphism
+assert_standard_axioms TopologyByExample.VanMill.automorphism
+-- Result van-mill-boolean-group/evaluation: Recovering the group from its homeomorphisms
+noncomputable example := @TopologyByExample.VanMill.evaluation_iso
+assert_standard_axioms TopologyByExample.VanMill.evaluation_iso
+-- Result van-mill-boolean-group/rigidity: Rigidity after any one-point deletion
+noncomputable example := @TopologyByExample.VanMill.rigid_compl
+assert_standard_axioms TopologyByExample.VanMill.rigid_compl
+-- Result van-mill-boolean-group/countable-cover: A countable cover by constant and translation graphs
+noncomputable example := @TopologyByExample.VanMill.countable_cover
+assert_standard_axioms TopologyByExample.VanMill.countable_cover
+-- Result van-mill-boolean-group/self-maps: Constant maps and translations
+noncomputable example := @TopologyByExample.VanMill.classified
+assert_standard_axioms TopologyByExample.VanMill.classified
+-- Condition nonempty of van-mill-boolean-group
+example : Nonempty TopologyByExample.VanMill.Carrier :=
+    inferInstance
+-- Condition nontrivial of van-mill-boolean-group
+example : Nontrivial TopologyByExample.VanMill.Carrier :=
     inferInstance
 -- warsaw-circle
 noncomputable example : TopologicalSpace TopologyByExample.WarsawCircle := inferInstance
