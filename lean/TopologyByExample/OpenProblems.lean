@@ -52,10 +52,10 @@ ledger under `notes/open-problems-survey/`.
 The shared predicates, cardinal invariants, selection principles, function spaces, topological
 group properties, continuum predicates, and dimension predicates live in
 `TopologyByExample.OpenProblems.Definitions` and `TopologyByExample.OpenProblems.DefinitionsExt`.
-The problem modules cover both the ten core thematic modules and the exhaustive four-wave
+The problem modules cover the core modules and the four-wave
 sweep of the project's reference collection:
 
-* **Core thematic modules (10):** `FrontierMined`, `SetTheoreticFlagship`,
+* **Core modules (11):** `CompactProfiles`, `FrontierMined`, `SetTheoreticFlagship`,
   `BetaNatAndUltrafilters`, `SelectionAndReals`, `CompactaAndHomogeneity`, `GeneralAndOrdered`,
   `CpTheoryAndFunctionSpaces`, `TopologicalGroups`, `ContinuaAndDimension`, and
   `CardinalInvariantsAndPartitions`.
