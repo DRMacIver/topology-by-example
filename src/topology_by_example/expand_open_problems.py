@@ -530,7 +530,8 @@ class ExistingOpenProblemsIndex:
                     self.existing_sharpness_keys.add(m_sh.group(1))
 
         definitions = _parse_frontier_lean_defs(frontier_lean_path)
-        definitions.extend(_parse_frontier_lean_defs(frontier_lean_path.with_name("CompactProfiles.lean")))
+        for filename in ("CompactProfiles.lean", "CompactOpenQuestions.lean"):
+            definitions.extend(_parse_frontier_lean_defs(frontier_lean_path.with_name(filename)))
         for short_name, body in definitions:
             self.existing_short_names.add(short_name)
             q = _extract_query_from_lean_body(content, body, prop_head_to_id)

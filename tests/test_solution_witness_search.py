@@ -37,6 +37,23 @@ end TopologyByExample.OpenProblems.CompactProfiles
     assert index.query_already_covered(expected) == "CompactProfile01"
 
 
+def test_compact_open_cell_index(tmp_path):
+    from topology_by_example.expand_open_problems import ExistingOpenProblemsIndex
+
+    c = fixture()
+    module = "TopologyByExample.OpenProblems.CompactOpenQuestions"
+    entry = dict(lean_module=module, lean_name=module + ".Toy", id="p",
+                 locator="Partial-match space cell (s001 / alpha)")
+    (tmp_path / "CompactOpenQuestions.lean").write_text("""def Toy : Prop :=
+  ToyAlpha ToySpace
+
+end TopologyByExample.OpenProblems.CompactOpenQuestions
+""")
+    assert miner.catalogue_targets(c, [entry], tmp_path) == ({}, {"p": ("s001", "alpha")}, [])
+    index = ExistingOpenProblemsIndex(c, tmp_path / "catalogue.json", tmp_path / "FrontierMined.lean")
+    assert ("s001", "alpha") in index.existing_space_props
+
+
 def test_whole_statements_and_internal_conjunctions():
     content = fixture()
     content.properties["gamma"].lean = "∀ x : X, A x ∧ B x"

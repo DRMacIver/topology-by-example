@@ -77,7 +77,7 @@ def targets(content, problems, source):
 def catalogue_targets(content, problems, directory=LEAN):
     """Read generated problems in their own modules so short names cannot collide."""
     rows, cells, skipped = {}, {}, []
-    for module in ("FrontierMined", "CompactProfiles"):
+    for module in ("FrontierMined", "CompactProfiles", "CompactOpenQuestions"):
         subset = [p for p in problems if p["lean_module"] == f"TopologyByExample.OpenProblems.{module}"]
         if subset:
             found, named, rest = targets(content, subset, (directory / f"{module}.lean").read_text())
