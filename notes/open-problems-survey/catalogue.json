@@ -5366,8 +5366,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 34 (Lewis), Question 2, p. 303",
-      "axioms_or_forcing_note": "ZFC (central to the characterization of the pseudo-arc; planar case follows from Hoehn-Oversteegen 2016)",
-      "status_notes": "Open in ZFC as of 2026. Equivalently asks whether every nondegenerate hereditarily indecomposable continuous image of the pseudo-arc is homeomorphic to the pseudo-arc.",
+      "axioms_or_forcing_note": "ZFC. No planarity assumption is imposed.",
+      "status_notes": "Equivalently, Lewis asks whether every nondegenerate hereditarily indecomposable continuous image of the pseudo-arc is homeomorphic to the pseudo-arc.",
       "rank": 88,
       "id": "TBE-OP-0088"
     },
