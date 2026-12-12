@@ -9709,8 +9709,8 @@
       ],
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "QAGT Vol. 41, No. 1 (2023), pp. 29-46; also arhangelskii-tkachenko-2008-topological-groups",
-      "axioms_or_forcing_note": "Malykhin's problem for countable/separable Frechet groups was solved by Hrusak-Ramos-Garcia (2014/2020), showing no separable counterexample exists in ZFC; the general (non-separable) ZFC question for squares of Frechet-Urysohn groups remains open.",
-      "status_notes": "Open in ZFC for arbitrary (uncountable) topological groups; consistent examples exist.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes. There is a Hausdorff Fréchet–Urysohn group whose square fails countable tightness and hence is not Fréchet–Urysohn.",
       "rank": 240,
       "id": "TBE-OP-0240"
     },
@@ -16263,8 +16263,8 @@
       ],
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 17 (Shakhmatov), Question 6.7(ii), p. 474",
-      "axioms_or_forcing_note": "ZFC (consistent examples exist under CH or b = omega_1 via Todorcevic/Reznichenko; ZFC existence remains open)",
-      "status_notes": "Open in ZFC; stronger version of Arhangel'skii's question on Frechet-Urysohn groups with non-Frechet squares.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes. A Hausdorff Fréchet–Urysohn α₁ group can have a square of uncountable tightness. In this example even countable o-tightness fails in the square.",
       "rank": 473,
       "id": "TBE-OP-0473"
     },
@@ -28013,8 +28013,8 @@
       ],
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 17 (Shakhmatov), Question 6.14, p. 475",
-      "axioms_or_forcing_note": "ZFC (consistent under CH via Simon-Todorcevic/Shakhmatov constructions; ZFC existence is open)",
-      "status_notes": "Open in ZFC; even for alpha_1 Frechet groups, productivity of the Frechet-Urysohn property is not settled in ZFC.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes. The group can be Fréchet–Urysohn and α₁ with a square of uncountable tightness.",
       "rank": 893,
       "id": "TBE-OP-0893"
     },
@@ -45172,7 +45172,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.5.5, Sec. 5.5, p. 328",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "No. There is a Hausdorff topological group of o-tightness ℵ₀ whose square has strictly greater o-tightness.",
       "rank": 1507,
       "id": "TBE-OP-1507"
     },
@@ -81110,7 +81110,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.5.4, Sec. 5.5, p. 328",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "No. The product of two Hausdorff k-groups can fail countable o-tightness.",
       "rank": 2792,
       "id": "TBE-OP-2792"
     },
@@ -81304,8 +81304,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.4, Open Problem 6.4.2 (first part), p. 365",
-      "axioms_or_forcing_note": "ZFC (topological groups).",
-      "status_notes": "Open in ZFC as of 2026. Also listed in husek-van-mill-2002-recent-progress-ii (Ch. 1 (Arhangel'skii), Problem 6.21(c), p. 30).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. Even a Hausdorff Fréchet–Urysohn group can have a square that fails countable o-tightness.",
       "rank": 2799,
       "id": "TBE-OP-2799"
     },
@@ -93407,7 +93407,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.5.3, Sec. 5.5, p. 328",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "No. A single Hausdorff group of countable o-tightness that is also a k-space supplies both factors of a counterexample.",
       "rank": 3234,
       "id": "TBE-OP-3234"
     },
@@ -119855,8 +119855,8 @@
       ],
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 10.6(b), p. 42",
-      "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; generalizes Problem 6.21(c) to arbitrary products.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. Two copies of the same countably tight Hausdorff group suffice for a counterexample.",
       "rank": 4182,
       "id": "TBE-OP-4188"
     },
