@@ -64649,8 +64649,8 @@
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 1 (Arhangel'skii-van Mill), Problem 13.13 (semitopological), p. 51",
-      "axioms_or_forcing_note": "ZFC question; for topological groups, van Mill's Polish space Z (Theorem 13.14) is a counterexample.",
-      "status_notes": "Open in ZFC as of 2026. Formalization corrected on 2026-12-11 (issue #46). The homogeneous space is nonempty.",
+      "axioms_or_forcing_note": "ZFC. The obstruction uses continuity of both left and right translations.",
+      "status_notes": "The nonempty Tychonoff example for TBE-OP-2656 refutes the semitopological variant of Problem 13.13. The left-topological variant is addressed in TBE-OP-3049.",
       "rank": 2204,
       "id": "TBE-OP-2204"
     },
@@ -77314,8 +77314,8 @@
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 1 (Arhangel'skii-van Mill), Problem 17.18, p. 69",
-      "axioms_or_forcing_note": "ZFC question; by Theorem 17.15 this is equivalent to finding a non-Abelian (non-2-flexible) uniquely homogeneous Tychonoff space.",
-      "status_notes": "Open in ZFC as of 2026. Formalization corrected on 2026-12-11 (issue #46). The uniquely homogeneous space is nonempty.",
+      "axioms_or_forcing_note": "ZFC. The constructed space is nonempty and Tychonoff.",
+      "status_notes": "There is a uniquely homogeneous metrizable space whose homeomorphisms do not commute. It is not homeomorphic to any semitopological group.",
       "rank": 2656,
       "id": "TBE-OP-2656"
     },
@@ -109194,8 +109194,8 @@
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 1 (Arhangel'skii-van Mill), Problem 17.13(a), p. 67",
-      "axioms_or_forcing_note": "ZFC question; Arhangel'skii and van Mill reached weight 2^{2^c} via products of rigid separable metrizable examples.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC. The index well-order can have arbitrarily large cardinality.",
+      "status_notes": "There are uniquely homogeneous Tychonoff spaces of arbitrarily large weight. They can be taken to have noncommuting homeomorphisms.",
       "rank": 3800,
       "id": "TBE-OP-3806"
     },
@@ -173426,7 +173426,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, profile 00000110011100001101000",
       "axioms_or_forcing_note": "",
-      "status_notes": "Simply giving the space a compatible group law would make all inner automorphisms and inversion trivial by unique homogeneity. The resulting Boolean group cannot supply the required action with all the stated constraints. Failure of countable dense homogeneity requires a countable dense subset. Checked recorded implications, catalogue statements, named examples, unary constructions and pairs of named spaces. Literature search limited to the study and work on unique homogeneity by van Mill and Arhangel’skii. No claim of novelty.",
+      "status_notes": "The space in the construction for TBE-OP-3806 indexed by a well-order of cardinality continuum realizes this profile.",
       "rank": 6130,
       "id": "TBE-OP-6177",
       "difficulty": "D4"
@@ -173454,7 +173454,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, profile 00000110011100001101100",
       "axioms_or_forcing_note": "",
-      "status_notes": "This asks for a metrizable example with noncommuting homeomorphisms, a special case of the Tychonoff problem TBE-OP-2656. A compatible group structure would force commutativity by considering conjugation. Failure of countable dense homogeneity requires a countable dense subset. Checked recorded implications, catalogue statements, named examples, unary constructions and pairs of named spaces. Literature search limited to the study and work on unique homogeneity by van Mill and Arhangel’skii. No claim of novelty.",
+      "status_notes": "The metrizable orbit space of TBE-OP-2656 realizes this profile.",
       "rank": 6131,
       "id": "TBE-OP-6178",
       "difficulty": "D4"
@@ -173538,7 +173538,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, profile 00000110011100101101000",
       "axioms_or_forcing_note": "",
-      "status_notes": "Simply giving the space a compatible group law would make all inner automorphisms and inversion trivial by unique homogeneity. The resulting Boolean group cannot supply the required action with all the stated constraints. Countable dense homogeneity here requires nonseparability, since the separable infinite T₁ case conflicts with unique homogeneity. Checked recorded implications, catalogue statements, named examples, unary constructions and pairs of named spaces. Literature search limited to the study and work on unique homogeneity by van Mill and Arhangel’skii. No claim of novelty.",
+      "status_notes": "The construction for TBE-OP-3806 with index cardinality greater than the continuum is nonseparable. Countable dense homogeneity holds vacuously, as intended in this profile.",
       "rank": 6134,
       "id": "TBE-OP-6181",
       "difficulty": "D4"

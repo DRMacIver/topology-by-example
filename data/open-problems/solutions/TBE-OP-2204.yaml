@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2204
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2656.notCoset
+notes: >-
+  In a uniquely homogeneous coset space of a semitopological group, translations fixing the base
+  coset act trivially. Right translations then descend as well, forcing all homeomorphisms to
+  commute. This contradicts the noncommuting homeomorphisms in TBE-OP-2656. Claude Opus 5.5 reviewed
+  the Lean proof.

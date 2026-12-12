@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3806
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2656.largeWeight
+notes: >-
+  Use a subgroup of a power of the group in TBE-OP-2656 indexed by weakly increasing pairs of a
+  well-order. A pair of integer labels records the endpoints. Rigidity on the kernel forces any
+  homeomorphism fixing the identity to permute coordinates by an order automorphism. The well-order
+  has none except the identity. Single-coordinate deviations give the lower bound on weight. Claude
+  Opus 5.5 reviewed the Lean proof.
