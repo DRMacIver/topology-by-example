@@ -162,6 +162,40 @@ the final totally disconnected remainder. This is impossible for
 $V=C$, and for proper $V$ it contradicts the final tree test.
 This proves the assertion.
 
+## The closed cover in the second construction
+
+The same argument yields the finite-union conclusion of the
+[descent](two-core-descent.md) for the prescribed $A$ when the
+first alternative here fails. Write $Y=X\setminus P$ and
+$D=A\cap Y$. In each removed region use the scheduled sequence
+$(U_n)$ from its own stage. Take the differences
+$$
+T_n=(U_n\cap Y)\setminus\left(D\cup\bigcup_{i<n}U_i\right),
+$$
+keeping the pieces from different stages distinct. Add one final
+piece consisting of the last totally disconnected remainder minus
+$D$ if needed. Discard empty sets. The result is a countable
+partition of $Y\setminus D$.
+
+Each difference is clopen in its stage off $D$, since each $U_i$
+has boundary there contained in $A$ before restriction. The stage
+is closed in $Y$, so adjoining all of $D$ to each difference
+gives a closed set in $Y$. This works also at a limit stage.
+The enlarged pieces meet pairwise exactly in $D$. In the order
+of the stages and then of the schedules, the original differences
+are successively clopen off $D$ in what remains.
+
+Every nondegenerate connected $C$ meets infinitely many distinct
+differences **at its first region**. Indeed apply the local proof
+to $V=C$. Each witness in $B$ at step $n$ misses all earlier
+closures in that stage, so lies in the corresponding difference.
+Thus even a finite union of enlarged pieces from different stages
+is totally disconnected. More generally the union of any selection
+using only finitely many pieces per stage is totally disconnected.
+For this cover alone one can dispense with the second core by
+using $B=X\setminus A$ in the construction. The local tests use
+countability of $A$ and do not need countability of $B$.
+
 Under a [finite bound on disjoint countable dispersion sets](two-core-finite-packing.md)
 across subcandidates, the first conclusion is therefore forced if
 a second disjoint countable dispersion set exists. The argument
