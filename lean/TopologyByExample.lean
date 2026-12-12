@@ -420,6 +420,7 @@ public import TopologyByExample.Spaces.Kulesza.Defs
 public import TopologyByExample.Spaces.Kulesza.Metrizable
 public import TopologyByExample.Spaces.Kulesza.NotClopenSeparated
 public import TopologyByExample.Spaces.Kulesza.Orderable
+public import TopologyByExample.Spaces.LambdaHomeoFixed
 public import TopologyByExample.Spaces.LambdaProfile
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LeftRayOmegaPlusOne
