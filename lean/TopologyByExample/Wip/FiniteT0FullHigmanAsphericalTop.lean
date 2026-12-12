@@ -139,11 +139,11 @@ theorem mem_range_wedgeHop (y : hopCode.Space) :
 theorem upper_xaHop (i : Bool) (a b : hopCode.Space) (hab : a ≤ b)
     (ha : a ∈ range (xaHop i)) : b ∈ range (xaHop i) := by
   rw [mem_range_xaHop] at ha ⊢
-  have h : ∀ i (a b : hopCode.Space), a ≤ b →
-      (bif i then xaHopBMask else xaHopAMask).testBit a.val = true →
-      (bif i then xaHopBMask else xaHopAMask).testBit b.val = true := by
-    decide +kernel
-  exact h i a b hab ha
+  have check : hopCode.upperMask (bif i then xaHopBMask else xaHopAMask) = true := by
+    cases i <;> decide +kernel
+  have up := Code.isUpperSet_of_upperMask check
+  simpa only [Finset.mem_coe, Code.mem_maskSet] using
+    up hab (by simpa only [Finset.mem_coe, Code.mem_maskSet] using ha)
 
 theorem cover_xaHop (a : hopCode.Space) :
     a ∈ range (xaHop false) ∨ a ∈ range (xaHop true) := by
