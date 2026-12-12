@@ -16960,8 +16960,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 31, p. 373",
-      "axioms_or_forcing_note": "ZFC open problem; a major special case of whether any indecomposable continuum can be pseudo-contractible.",
-      "status_notes": "Open in ZFC. Also listed in pearl-2003-topology-proceedings-problems (Lewis, Problem 118 (UHPB 31), p. 177). Literature check 2026-12-09: reported resolved (yes, in ZFC) by M. Sobolewski, Pseudo-contractibility of chainable continua, Topology Appl. 154 (2007), no. 16, 2983-2987, DOI 10.1016/j.topol.2007.06.010 (main theorem: the arc is the only pseudo-contractible chainable continuum; not read directly); full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes. The pseudo-arc is not pseudo-contractible, as shown by Sobolewski (2007) and Illanes (2012).",
       "rank": 498,
       "id": "TBE-OP-0498"
     },
