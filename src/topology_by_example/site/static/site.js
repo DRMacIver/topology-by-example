@@ -1647,25 +1647,32 @@
     var ty = opts.type || "";
     var prov = opts.prov || "";
     var st = opts.status || "open";
-    return list.filter(function (x) {
+    var rows = list.filter(function (x) {
       if (st !== "all" && x.st !== st) return false;
       if (tier && x.g !== tier) return false;
+      if (opts.difficulty && x.difficulty !== opts.difficulty) return false;
       if (domain && x.d !== domain) return false;
       if (ty && x.ty !== ty) return false;
       if (prov && x.p !== prov) return false;
       if (q && !matches(x.i + " | " + x.t + " | " + x.au + " | " + x.dl + " | " + x.src + " | " + x.ln, q)) return false;
       return true;
     });
+    if (opts.order === "points") rows.sort(function (a, b) { return b.points - a.points; });
+    if (opts.order === "importance") rows.sort(function (a, b) { return b.flagship - a.flagship; });
+    if (opts.order === "easy" || opts.order === "hard") {
+      rows.sort(function (a, b) {
+        if (a.difficulty === b.difficulty) return 0;
+        if (a.difficulty === "unknown") return 1;
+        if (b.difficulty === "unknown") return -1;
+        return (opts.order === "easy" ? 1 : -1) * a.difficulty.localeCompare(b.difficulty);
+      });
+    }
+    return rows;
   }
 
   function problemWeight(x, bias) {
-    if (bias === "flagship") return Math.exp(4.0 * ((x.sc - 55) / 44.0));
-    if (bias === "accessible") {
-      var w = Math.exp(3.0 * ((100 - x.sc) / 45.0));
-      if (x.p !== "literature") w *= 2.5;
-      if (x.ty === "zfc") w *= 1.5;
-      return w;
-    }
+    if (bias === "flagship") return x.flagship || 1;
+    if (bias === "accessible") return x.accessible || 1;
     if (bias === "frontier") return x.p === "frontier-mined" ? 12.0 : (x.p === "literature-and-frontier" ? 6.0 : 1.0);
     if (bias === "zfc") return x.ty === "zfc" ? 5.0 : 1.0;
     return 1.0;
@@ -1763,6 +1770,8 @@
     var root = sec.getAttribute("data-root") || "";
     var form = document.getElementById("op-filters");
     var qEl = document.getElementById("op-q");
+    var orderEl = document.getElementById("op-order");
+    var difficultyEl = document.getElementById("op-difficulty");
     var tierEl = document.getElementById("op-tier");
     var domEl = document.getElementById("op-domain");
     var typeEl = document.getElementById("op-type");
@@ -1800,7 +1809,7 @@
       var slice = filtered.slice(start, start + PAGE_SIZE);
       if (!total) {
         countEl.textContent = "No matching problems.";
-        tbody.innerHTML = '<tr><td colspan="7" class="muted">No problems match the current filters.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" class="muted">No problems match the current filters.</td></tr>';
       } else {
         var pageSuffix = pages > 1 ? " (page " + (page + 1) + " of " + pages + ")" : "";
         countEl.textContent = "Showing " + (start + 1) + "–" + (start + slice.length) + " of " + total.toLocaleString() + " matching problem" + (total === 1 ? "" : "s") + pageSuffix + ".";
@@ -1812,7 +1821,8 @@
           return (
             "<tr>" +
             '<td class="op-cell-id"><a href="' + href + '"><code>' + esc(x.i) + "</code></a></td>" +
-            '<td><span class="op-pill op-pill-tier op-tier-' + esc(x.g.toLowerCase()) + '">' + esc(x.g) + " · " + esc(x.sc) + "</span></td>" +
+            '<td><span class="op-pill op-pill-tier op-tier-' + esc(x.g.toLowerCase()) + '">' + esc(x.g) + "</span></td>" +
+            "<td>" + esc(x.difficulty === "unknown" ? "Unrated" : x.difficulty) + "</td><td>" + esc(x.points) + "</td>" +
             '<td><a href="' + href + '">' + (x.th || esc(x.t)) + "</a>" + au + "</td>" +
             '<td><a href="' + domHref + '">' + (x.dlh || esc(x.dl)) + "</a></td>" +
             '<td><span class="op-pill op-pill-type">' + esc(x.tyl) + "</span></td>" +
@@ -1834,24 +1844,27 @@
       var data = window.TBX_PROBLEMS || [];
       filtered = filterOpenProblems(data, {
         q: qEl ? qEl.value : "",
+        order: orderEl ? orderEl.value : "",
+        difficulty: difficultyEl ? difficultyEl.value : "",
         tier: tierEl ? tierEl.value : "",
         domain: domEl ? domEl.value : "",
         type: typeEl ? typeEl.value : "",
         prov: provEl ? provEl.value : "",
         status: statusEl ? statusEl.value : "open"
       });
+      if (randBtn) randBtn.disabled = !filtered.length;
       page = 0;
       renderPage();
     }
 
     if (form) form.addEventListener("submit", function (e) { e.preventDefault(); });
-    [qEl, tierEl, domEl, typeEl, provEl, statusEl].forEach(function (el) {
+    [qEl, orderEl, difficultyEl, tierEl, domEl, typeEl, provEl, statusEl].forEach(function (el) {
       if (!el) return;
       el.addEventListener(el.tagName === "INPUT" ? "input" : "change", apply);
     });
     if (randBtn) {
       randBtn.addEventListener("click", function () {
-        var pool = filtered.length ? filtered : (window.TBX_PROBLEMS || []).filter(function (x) { return x.st === "open"; });
+        var pool = filtered;
         var bias = randBias ? randBias.value : "uniform";
         var picked = pickWeightedProblem(pool, bias);
         if (picked) window.location.href = root + "problems/" + picked.s + ".html";
