@@ -13,14 +13,18 @@ def test_concrete_catalogue():
     initial = gen.plan()
     plan, costs = catalogue.smaller_plan(initial)
     assert initial.words() == plan.words()
-    assert len(costs) >= 2148
-    assert sum(n < 200 for n, _ in costs.values()) >= 1892
+    assert len(costs) >= 2160
+    assert sum(n < 200 for n, _ in costs.values()) >= 1901
     assert all(0 <= m <= n <= 1000 for n, m in costs.values())
     for w, down in catalogue.seifert.rows().items():
         assert plan.direct[w].namespace == "SeifertRows"
         assert costs[w] == (len(down), sum(not any(i != j and mask >> i & 1
                                                    for j, mask in enumerate(down))
                                           for i in range(len(down))))
+    assert costs[3298304192] == (156, 20)
+    assert costs[3298305216] == (214, 78)
+    assert costs[3835175104] == (82, 10)
+    assert costs[3835176128] == (113, 41)
     assert costs[3297779904] == (154, 20)
     assert costs[3297780928] == (211, 77)
     assert costs[3297771520] == (237, 32)
@@ -156,7 +160,8 @@ def test_concrete_catalogue():
                 assert term.startswith(f"FixedWedge.markedCertified {gen.row(plan.direct[x])} ")
                 assert f"euler{x}\n    row{y} " in term
             kinds["wedge"] += 1
-        elif w in gen.STRUCTURAL and w in plan.direct and plan.direct[w].namespace != "SeifertRows":
+        elif w in gen.STRUCTURAL and w in plan.direct and (
+                plan.direct[w].namespace not in catalogue.SMALL_ORDERS):
             if w == 3833594880:
                 assert term == "HigmanAspherical.doubleTwinsModel"
             elif gen.STRUCTURAL[w][1].startswith("("):
@@ -198,8 +203,8 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=167, pair=678, double=279, twins=114, cap=185, rigid=16,
-                         fan=614, fence=7, product=138, wedge=31, structural=31)
+    assert kinds == dict(code=171, pair=680, double=279, twins=110, cap=179, rigid=16,
+                         fan=620, fence=7, product=138, wedge=31, structural=29)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)
 

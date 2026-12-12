@@ -392,3 +392,31 @@ module. The order-specific link checks took 12 s, the orientation and
 dimension checks 36 s and the final star searches and asphericity proof
 31 s. These individual module measurements exclude dependencies and do
 not measure the cold catalogue build.
+
+### Splitting a cell to force fixed points
+
+In the original labelling, divide cell 30 into a piece over faces 9, 14
+and 65 and another over face 13. Their intersection is a new common face.
+Collapsing all three to cell 30 gives an order map to the 80-point order.
+The inverse images of principal lower ideals are themselves principal,
+except at cell 30 where ten beat deletions contract an 11-point order.
+The fibre theorem transfers the nine homotopy coordinates. The same
+comparison applies after gluing on the bundle.
+
+The resulting 82-point order is rigid. Its top cycle uses every point.
+A nonsurjective self-map kills the only positive-degree rational homology
+and has a fixed point by Lefschetz. A surjection is an automorphism.
+
+For the 156-point gluing the top cycle uses exactly the 82 points of the
+retract. If a self-map restricted to these points misses one of them,
+its action on the top cycle agrees with that of the map precomposed with
+the retraction, which also misses this point. Otherwise the restriction
+covers all 82 points and hence maps the retract into itself. In either
+case there is a fixed point. The reusable result is
+`HomologyCert.fixedPointProperty_of_retractSupport`.
+
+The two split orders and their 113- and 214-point semiregular beat
+extensions supply twelve profiles including the fan constructions.
+Reproduce the certificates with
+`uv run tools/gen_finite_t0_split_sphere.py --check` and
+`uv run tools/gen_finite_t0_split_rows.py --check`.

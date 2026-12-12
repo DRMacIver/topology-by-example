@@ -109,3 +109,50 @@ def test_joined_rows():
     extended = rows.rows()[rows.WORD | 1024]
     assert extended[:154] == down
     assert all(mask ^ (1 << i) in down for i, mask in enumerate(extended[154:], 154))
+
+
+def test_split_sphere():
+    import gen_finite_t0_split_rows as rows
+    import gen_finite_t0_split_sphere as split
+
+    assert split.OUTPUT.read_text() == split.generate()
+    assert rows.OUTPUT.read_text() == rows.generate()
+    order, collapse, cell = split.split()
+    assert len(order) == 82
+    assert sorted(collapse) == sorted([*range(80), cell, cell])
+    base = cores.relabel(cores.SEIFERT, cores.LOOP)[0]
+    checks = list(rows.fibres(order, collapse))
+    assert len(checks) == 80
+    for i, (mask, root, steps) in enumerate(checks):
+        assert mask.bit_count() == len(steps) + 1
+        assert mask >> root & 1
+        if i == cell:
+            assert len(steps) == 10
+        else:
+            assert order[root] == mask
+            assert collapse[root] == i
+        assert {collapse[j] for j in range(82) if mask >> j & 1} == {
+            j for j in range(80) if base[i] >> j & 1
+        }
+
+
+def test_split_gluing():
+    import gen_finite_t0_split_rows as rows
+    import gen_finite_t0_split_sphere as split
+
+    assert split.OUTPUT.with_name("Split156.lean").read_text() == split.generate(True)
+    assert rows.OUTPUT.with_name("FiniteT0SplitJoinedRows.lean").read_text() == rows.generate(True)
+    order, collapse = split.joined()
+    sphere, projection, exceptional = split.split()
+    assert len(order) == 156 and order[:82] == sphere
+    assert collapse == projection + list(range(80, 154))
+    base = rows.cylinder()
+    checks = list(rows.fibres(order, collapse, base))
+    assert len(checks) == 154
+    for i, (mask, root, steps) in enumerate(checks):
+        assert mask.bit_count() == len(steps) + 1
+        if i != exceptional:
+            assert order[root] == mask and collapse[root] == i
+        assert {collapse[j] for j in range(156) if mask >> j & 1} == {
+            j for j in range(154) if base[i] >> j & 1
+        }

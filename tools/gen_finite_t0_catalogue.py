@@ -14,8 +14,15 @@ import textwrap
 import gen_finite_t0_compact as compact
 import gen_finite_t0_seifert_rows as seifert
 import gen_finite_t0_joined_row as joined
+import gen_finite_t0_split_sphere as split
 
 LIMIT = 1000
+SMALL_ORDERS = {
+    "SeifertRows": seifert.rows,
+    "JoinedRow": joined.rows,
+    "SplitRows": split.rows,
+    "SplitJoinedRows": split.joined_rows,
+}
 # A rigid acyclic Higman order joined to a fixed-point model of the circle.
 ACYCLIC_WEDGES = compact.MARKED_WEDGES | {2761434304: (2090345664, 2778211520)}
 # Use the uncut torsion summand first and the semiregular completion second.
@@ -138,13 +145,11 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
     queue = sorted(costs)
     # Replace oversized recipes only in the concrete catalogue. The original
     # coverage derivation continues to determine the full set of target words.
-    cylinders = joined.rows()
-    small = seifert.rows() | cylinders
-    for w, down in sorted(small.items()):
-        n = len(down)
-        m = sum(not any(b >> i & 1 for b in down[i + 1:]) for i in range(n))
-        name = "JoinedRow" if w in cylinders else "SeifertRows"
-        offer(w, n, m, result.direct, compact.doubles.Source(n, w, name))
+    for name, orders in SMALL_ORDERS.items():
+        for w, down in sorted(orders().items()):
+            n = len(down)
+            m = sum(not any(b >> i & 1 for b in down[i + 1:]) for i in range(n))
+            offer(w, n, m, result.direct, compact.doubles.Source(n, w, name))
     # Only pairs of original codes can use the order and Euler checks.
     data = compact.unions.metrics(sources)
     for w, (n, x, y) in sorted(compact.unions.candidates(data).items()):
@@ -220,7 +225,7 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
 def recipes(p: compact.Plan) -> dict[int, str]:
     """Build in dependency order, retaining only fully concrete derivations."""
     roots = p.direct.keys() - compact.MARKED - compact.STRUCTURAL.keys() - compact.FIXED_WEDGES.keys()
-    roots.update(w for w, source in p.direct.items() if source.namespace == "SeifertRows")
+    roots.update(w for w, source in p.direct.items() if source.namespace in SMALL_ORDERS)
     entries = {w: f".ofCode {compact.row(p.direct[w])}" for w in sorted(roots)}
     for w, (x, y) in sorted(p.pairs.items()):
         if x in roots and y in roots and distinct_sum(x, y) != w:
@@ -387,8 +392,8 @@ def generate(p: compact.Plan, count: int = 12) -> str:
     imports = compact.table_imports([
         f"public import TopologyByExample.Wip.FiniteT0CompactPart{i}" for i in range(count)
     ])
-    imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0SeifertRows")
-    imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0JoinedRow")
+    for name in SMALL_ORDERS:
+        imports.insert(-1, f"public import TopologyByExample.Wip.FiniteT0{name}")
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastFence")
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastFan")
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastProductLayers")
