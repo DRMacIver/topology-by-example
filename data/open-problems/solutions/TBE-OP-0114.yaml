@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.HilbertSmith.free
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/560"
 notes: >-
   No such free action exists. A free action on a nonempty manifold is
   effective, so the p-adic exclusion theorem used for TBE-OP-0028 applies.

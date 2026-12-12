@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.HilbertSmith.effective
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/560"
 notes: >-
   No such effective action exists. The compatible residue presentation is
   topologically isomorphic to the additive p-adic integers. Transporting the
