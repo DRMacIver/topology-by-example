@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4047
+resolution: literature_resolution
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.CountableOrdinals.tbe_op_4047
+notes: >-
+  The identity on the countable ordinals with the order topology gives a negative
+  answer. The space is countably compact and normal, and disjoint closed sets
+  have clopen separators. Each fiber is a singleton. The cover by bounded initial
+  segments has no σ-disjoint open refinement, so the space fails property C.
+  V. A. Chatyrko records this example in On factorization theorem for transfinite
+  dimension dimC (2000), p. 357.
