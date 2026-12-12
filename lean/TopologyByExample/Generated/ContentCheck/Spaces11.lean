@@ -97,6 +97,7 @@ public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
@@ -109,6 +110,7 @@ public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.CompactOrbitExamples
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -157,6 +159,7 @@ public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.MetricOrbitCounts
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
 public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
 public import TopologyByExample.Theorems.Morita.Balogh.Setup
@@ -167,6 +170,7 @@ public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OrderScott
+public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalRayArcs
 public import TopologyByExample.Theorems.PSpaces
@@ -566,6 +570,9 @@ example : Nonempty TopologyByExample.AlexandroffPlank :=
     inferInstance
 -- arens-fort-space
 noncomputable example : TopologicalSpace TopologyByExample.ArensFort := inferInstance
+-- arens-fort-space: almost-discrete = true
+example : TopologyByExample.AlmostDiscreteSpace TopologyByExample.ArensFort :=
+    TopologyByExample.HomeoGroups.arensFort_almostDiscrete
 -- arens-fort-space: anticompact = true
 example : TopologyByExample.AnticompactSpace TopologyByExample.ArensFort :=
     ⟨fun _ h ↦ TopologyByExample.ArensFort.finite_of_isCompact h⟩
@@ -1338,6 +1345,9 @@ example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.HawaiianEa
 -- hawaiian-earring: finite = false
 example : ¬(Finite TopologyByExample.HawaiianEarring) :=
     TopologyByExample.HawaiianEarring.not_finite
+-- hawaiian-earring: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.HawaiianEarring :=
+    TopologyByExample.HomeoGroups.earring_finitelyManyOrbits
 -- hawaiian-earring: fixed-point-property = false
 example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.HawaiianEarring) :=
     TopologyByExample.PolishSpaces.hawaiianEarring_not_fixedPointProperty
@@ -2489,6 +2499,9 @@ example : PreconnectedSpace TopologyByExample.ScatteredOmegaOneDoubleTop :=
 -- scattered-omega-one-double-top: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.ScatteredOmegaOneDoubleTop :=
     TopologyByExample.ScatteredOmegaOneDoubleTop.countablyCompactSpace
+-- scattered-omega-one-double-top: finite-cantor-bendixson-rank = false
+example : ¬(TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+    TopologyByExample.ScatteredOmegaOneDoubleTop.not_finiteRank
 -- scattered-omega-one-double-top: normal = false
 example : ¬(NormalSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
     TopologyByExample.ScatteredOmegaOneDoubleTop.not_normalSpace

@@ -122,6 +122,7 @@ public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClopenHomeoGroup
@@ -196,6 +197,7 @@ public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OverlappingIntervalArcs
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -1965,6 +1967,9 @@ example : PreconnectedSpace TopologyByExample.ScatteredOmegaOneInterval :=
 -- scattered-omega-one-interval: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.ScatteredOmegaOneInterval :=
     TopologyByExample.ScatteredOmegaOneInterval.countablyCompactSpace
+-- scattered-omega-one-interval: finite-cantor-bendixson-rank = false
+example : ¬(TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.ScatteredOmegaOneInterval) :=
+    TopologyByExample.ScatteredOmegaOneInterval.not_finiteRank
 -- scattered-omega-one-interval: normal = true
 example : NormalSpace TopologyByExample.ScatteredOmegaOneInterval :=
     TopologyByExample.ScatteredOmegaOneInterval.normalSpace
@@ -1994,6 +1999,9 @@ example : PreconnectedSpace TopologyByExample.ScatteredOmegaOneNatTail :=
 -- scattered-omega-one-nat-tail: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.ScatteredOmegaOneNatTail) :=
     TopologyByExample.ScatteredOmegaOneNatTail.not_countablyMetacompactSpace
+-- scattered-omega-one-nat-tail: finite-cantor-bendixson-rank = false
+example : ¬(TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.ScatteredOmegaOneNatTail) :=
+    TopologyByExample.ScatteredOmegaOneNatTail.not_finiteRank
 -- scattered-omega-one-nat-tail: normal = true
 example : NormalSpace TopologyByExample.ScatteredOmegaOneNatTail :=
     TopologyByExample.ScatteredOmegaOneNatTail.normalSpace

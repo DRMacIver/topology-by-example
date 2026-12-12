@@ -270,7 +270,7 @@ private theorem fact34 : ¬(TopologyByExample.HasIsolatedPoint (sp5)) :=
 private theorem fact35 : ¬(TopologyByExample.HomogeneousSpace (sp5)) :=
   have _h64 : Nonempty (ℕ → unitInterval) := condition0
   have _h65 : Nonempty TopologyByExample.InfiniteCage := condition1
-  propLogic233 _ _ _ Shared00.fact192 fact4 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.InfiniteCage)))
+  propLogic234 _ _ _ Shared00.fact192 fact4 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.InfiniteCage)))
 private theorem fact36 : ¬(TopologyByExample.BihomogeneousSpace (sp5)) :=
   propLogic6 _ _ fact35 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp5)))
 private theorem fact37 : LindelofSpace TopologyByExample.InfiniteCage :=
@@ -342,7 +342,7 @@ private theorem fact56 : ¬(TopologyByExample.PathPreconnectedSpace (sp7)) :=
 private theorem fact57 : LocallyConnectedSpace (sp7) :=
   propLogic1 _ _ _ Shared02.fact59 Shared00.fact248 (fun _ _ ↦ «conditional_rule.product-locally-connected.forward» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact58 : ¬(TopologyByExample.BiconnectedSpace (sp7)) :=
-  propLogic118 _ _ _ Shared03.fact343 Shared00.fact241 («conditional_rule.biconnected-product-has-subsingleton-factor» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
+  propLogic117 _ _ _ Shared03.fact343 Shared00.fact241 («conditional_rule.biconnected-product-has-subsingleton-factor» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact59 : ¬(TopologyByExample.HasDispersionPoint (sp7)) :=
   propLogic7 _ _ fact58 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp7)))
 private theorem fact60 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp7)) :=
@@ -387,7 +387,7 @@ private theorem fact71 : ¬(TopologyByExample.HasCountableDispersionSet (sp7)) :
 private theorem fact72 : ¬(ContractibleSpace (sp7)) :=
   propLogic69 _ _ _ Shared02.fact43 («conditional_rule.product-contractible» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact73 : ¬(TopologyByExample.FixedPointProperty (sp7)) :=
-  propLogic119 _ _ _ Shared02.fact50 («conditional_rule.product-not-fixed-point-property-clauses» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
+  propLogic118 _ _ _ Shared02.fact50 («conditional_rule.product-not-fixed-point-property-clauses» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact74 : CompactSpace (sp7) :=
   propLogic1 _ _ _ Shared03.fact350 Shared00.fact222 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact75 : LocallyCompactSpace (sp7) :=
@@ -399,23 +399,23 @@ private theorem fact77 : ¬(TopologyByExample.HasIsolatedPoint (sp7)) :=
 private theorem fact78 : ¬(TopologyByExample.HomogeneousSpace (sp7)) :=
   have _h170 : Nonempty Bool := condition53
   have _h171 : Nonempty TopologyByExample.HilbertCubeWithTail := condition54
-  propLogic235 _ _ _ _ _ _ _ _ _ _ _ _ Shared03.fact364 Shared00.fact228 Shared00.fact243 («conditional_rule.product-td-connected-symmetry» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
+  propLogic236 _ _ _ _ _ _ _ _ _ _ _ _ Shared03.fact364 Shared00.fact228 Shared00.fact243 («conditional_rule.product-td-connected-symmetry» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact79 : ¬(TopologyByExample.BihomogeneousSpace (sp7)) :=
   propLogic6 _ _ fact78 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp7)))
 private theorem fact80 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp7)) :=
   have _h176 : Nonempty Bool := condition53
   have _h177 : Nonempty TopologyByExample.HilbertCubeWithTail := condition54
-  propLogic236 _ _ _ _ _ _ _ _ _ _ _ _ Shared03.fact364 Shared03.fact360 Shared00.fact228 Shared00.fact230 Shared00.fact243 («conditional_rule.product-td-connected-symmetry» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
+  propLogic237 _ _ _ _ _ _ _ _ _ _ _ _ Shared03.fact364 Shared03.fact360 Shared00.fact228 Shared00.fact230 Shared00.fact243 («conditional_rule.product-td-connected-symmetry» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact81 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp7)) :=
   propLogic6 _ _ fact79 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (sp7)))
 private theorem fact82 : ¬(TopologyByExample.RigidSpace (sp7)) :=
   have _h182 : Nonempty Bool := condition53
   have _h183 : Nonempty TopologyByExample.HilbertCubeWithTail := condition54
-  propLogic119 _ _ _ Shared02.fact68 («conditional_rule.product-rigid-reflects» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
+  propLogic118 _ _ _ Shared02.fact68 («conditional_rule.product-rigid-reflects» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact83 : ¬(∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder) :=
   have _h186 : Nonempty Bool := condition53
   have _h187 : Nonempty TopologyByExample.HilbertCubeWithTail := condition54
-  propLogic237 _ _ _ _ _ Shared00.fact222 Shared00.fact244 («conditional_rule.product-linearly-orderable-compact-factors» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
+  propLogic238 _ _ _ _ _ Shared00.fact222 Shared00.fact244 («conditional_rule.product-linearly-orderable-compact-factors» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact84 : ¬(TopologyByExample.EmbeddableInRealLine (sp7)) :=
   have _h190 : Nonempty Bool := condition53
   have _h191 : Nonempty TopologyByExample.HilbertCubeWithTail := condition54
@@ -489,7 +489,7 @@ private theorem fact108 : SigmaCompactSpace (sp9) :=
 private theorem fact109 : ¬(TopologyByExample.NowhereLocallyCompactSpace (sp9)) :=
   propLogic51 _ _ _ Shared03.fact414 («conditional_rule.sum-nowhere-locally-compact» (X := (ℕ)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact110 : TopologyByExample.HasIsolatedPoint (sp9) :=
-  propLogic201 _ _ _ Shared03.fact392 («conditional_rule.sum-has-isolated-point-clauses» (X := (ℕ)) (Y := (TopologyByExample.HilbertCubeWithTail)))
+  propLogic200 _ _ _ Shared03.fact392 («conditional_rule.sum-has-isolated-point-clauses» (X := (ℕ)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition111 : Nontrivial TopologyByExample.HilbertCubeWithTail := by
@@ -498,17 +498,17 @@ private theorem condition111 : Nontrivial TopologyByExample.HilbertCubeWithTail 
 private theorem fact112 : ¬(TopologyByExample.HomogeneousSpace (sp9)) :=
   have _h256 : Nonempty ℕ := condition90
   have _h258 : Nontrivial TopologyByExample.HilbertCubeWithTail := condition111
-  propLogic238 _ _ _ _ _ _ _ _ _ _ _ Shared03.fact38 Shared00.fact228 («conditional_rule.sum-td-connected-symmetry» (X := (ℕ)) (Y := (TopologyByExample.HilbertCubeWithTail)))
+  propLogic239 _ _ _ _ _ _ _ _ _ _ _ Shared03.fact38 Shared00.fact228 («conditional_rule.sum-td-connected-symmetry» (X := (ℕ)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact113 : ¬(TopologyByExample.BihomogeneousSpace (sp9)) :=
   propLogic6 _ _ fact112 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp9)))
 private theorem fact114 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp9)) :=
   have _h263 : Nonempty ℕ := condition90
   have _h264 : Nontrivial TopologyByExample.HilbertCubeWithTail := condition111
-  propLogic239 _ _ _ _ _ _ _ _ _ _ _ Shared03.fact51 Shared00.fact255 Shared03.fact38 Shared00.fact228 Shared00.fact229 («conditional_rule.sum-td-connected-symmetry» (X := (ℕ)) (Y := (TopologyByExample.HilbertCubeWithTail)))
+  propLogic240 _ _ _ _ _ _ _ _ _ _ _ Shared03.fact51 Shared00.fact255 Shared03.fact38 Shared00.fact228 Shared00.fact229 («conditional_rule.sum-td-connected-symmetry» (X := (ℕ)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact115 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp9)) :=
   propLogic6 _ _ fact113 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (sp9)))
 private theorem fact116 : ¬(TopologyByExample.RigidSpace (sp9)) :=
-  propLogic53 _ _ _ Shared00.fact152 («conditional_rule.sum-not-rigid-clauses» (X := (ℕ)) (Y := (TopologyByExample.HilbertCubeWithTail)))
+  propLogic53 _ _ _ Shared02.fact124 («conditional_rule.sum-not-rigid-clauses» (X := (ℕ)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact117 : SecondCountableTopology (sp9) :=
   propLogic59 _ _ _ Shared03.fact23 Shared00.fact230 («conditional_rule.sum-second-countable» (X := (ℕ)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact118 : ¬(TopologyByExample.EmbeddableInRealLine (sp9)) :=
@@ -581,23 +581,23 @@ private theorem fact143 : SigmaCompactSpace (sp8) :=
 private theorem fact144 : ¬(TopologyByExample.NowhereLocallyCompactSpace (sp8)) :=
   propLogic69 _ _ _ Shared02.fact64 («conditional_rule.sum-nowhere-locally-compact» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact145 : TopologyByExample.HasIsolatedPoint (sp8) :=
-  propLogic169 _ _ _ Shared02.fact54 («conditional_rule.sum-has-isolated-point-clauses» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
+  propLogic168 _ _ _ Shared02.fact54 («conditional_rule.sum-has-isolated-point-clauses» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact146 : ¬(TopologyByExample.HomogeneousSpace (sp8)) :=
   have _h333 : Nonempty Bool := condition53
   have _h334 : Nontrivial TopologyByExample.HilbertCubeWithTail := condition111
-  propLogic214 _ _ _ _ _ _ _ _ _ _ _ Shared03.fact364 Shared00.fact228 («conditional_rule.sum-td-connected-symmetry» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
+  propLogic213 _ _ _ _ _ _ _ _ _ _ _ Shared03.fact364 Shared00.fact228 («conditional_rule.sum-td-connected-symmetry» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact147 : ¬(TopologyByExample.BihomogeneousSpace (sp8)) :=
   propLogic6 _ _ fact146 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp8)))
 private theorem fact148 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp8)) :=
   have _h339 : Nonempty Bool := condition53
   have _h340 : Nontrivial TopologyByExample.HilbertCubeWithTail := condition111
-  propLogic241 _ _ _ _ _ _ _ _ _ _ _ Shared03.fact360 Shared00.fact255 Shared03.fact364 Shared00.fact228 Shared00.fact229 («conditional_rule.sum-td-connected-symmetry» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
+  propLogic242 _ _ _ _ _ _ _ _ _ _ _ Shared03.fact360 Shared00.fact255 Shared03.fact364 Shared00.fact228 Shared00.fact229 («conditional_rule.sum-td-connected-symmetry» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact149 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp8)) :=
   propLogic6 _ _ fact147 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (sp8)))
 private theorem fact150 : ¬(TopologyByExample.RigidSpace (sp8)) :=
-  propLogic119 _ _ _ Shared02.fact68 («conditional_rule.sum-not-rigid-clauses» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
+  propLogic118 _ _ _ Shared02.fact68 («conditional_rule.sum-not-rigid-clauses» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact151 : ¬(∃ o : LinearOrder (sp8), @OrderTopology (sp8) _ o.toPreorder) :=
-  propLogic128 _ _ _ _ _ Shared03.fact350 Shared00.fact222 Shared00.fact244 («conditional_rule.sum-linearly-orderable-compact» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
+  propLogic127 _ _ _ _ _ Shared03.fact350 Shared00.fact222 Shared00.fact244 («conditional_rule.sum-linearly-orderable-compact» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact152 : ¬(TopologyByExample.EmbeddableInRealLine (sp8)) :=
   propLogic68 _ _ _ Shared00.fact238 («conditional_rule.sum-embeddable-in-real-line» (X := (Bool)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem fact153 : ¬(TopologyByExample.DimAtMostOneSpace (sp8)) :=
@@ -698,15 +698,15 @@ private theorem fact199 : ¬(Subsingleton TopologyByExample.InfiniteBroom) :=
   have _h431 : Nonempty TopologyByExample.InfiniteBroom := condition159
   propLogic7 _ _ fact198 (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := (TopologyByExample.InfiniteBroom)))
 private theorem fact200 : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.InfiniteBroom) :=
-  propLogic245 _ _ _ _ _ fact196 fact197 fact194 fact199 (fun _ _ _ _ ↦ «conditional_rule.sigma-compact-t2-baire-nowhere-locally-compact-implies-subsingleton» (X := (TopologyByExample.InfiniteBroom)))
+  propLogic246 _ _ _ _ _ fact196 fact197 fact194 fact199 (fun _ _ _ _ ↦ «conditional_rule.sigma-compact-t2-baire-nowhere-locally-compact-implies-subsingleton» (X := (TopologyByExample.InfiniteBroom)))
 private theorem fact201 : ¬(TopologyByExample.NowhereLocallyCompactSpace (sp3)) :=
   propLogic69 _ _ _ fact200 («conditional_rule.sum-nowhere-locally-compact» (X := (TopologyByExample.InfiniteBroom)) (Y := (TopologyByExample.PolCompactum)))
 private theorem fact202 : TopologyByExample.HasIsolatedPoint (sp3) :=
-  propLogic117 _ _ _ Shared00.fact275 («conditional_rule.sum-has-isolated-point-clauses» (X := (TopologyByExample.InfiniteBroom)) (Y := (TopologyByExample.PolCompactum)))
+  propLogic116 _ _ _ Shared00.fact275 («conditional_rule.sum-has-isolated-point-clauses» (X := (TopologyByExample.InfiniteBroom)) (Y := (TopologyByExample.PolCompactum)))
 private theorem fact203 : ¬(TopologyByExample.HomogeneousSpace (sp3)) :=
   have _h438 : Nonempty TopologyByExample.InfiniteBroom := condition159
   have _h439 : Nonempty TopologyByExample.PolCompactum := condition160
-  propLogic199 _ _ _ _ _ fact192 Shared00.fact276 («conditional_rule.sum-mismatch-not-homogeneous» (X := (TopologyByExample.InfiniteBroom)) (Y := (TopologyByExample.PolCompactum)))
+  propLogic198 _ _ _ _ _ fact192 Shared00.fact276 («conditional_rule.sum-mismatch-not-homogeneous» (X := (TopologyByExample.InfiniteBroom)) (Y := (TopologyByExample.PolCompactum)))
 private theorem fact204 : ¬(TopologyByExample.BihomogeneousSpace (sp3)) :=
   propLogic6 _ _ fact203 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp3)))
 private theorem fact205 : LindelofSpace TopologyByExample.InfiniteBroom :=
@@ -725,7 +725,7 @@ private theorem fact211 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (
   propLogic6 _ _ fact204 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (sp3)))
 private theorem fact212 : ¬(TopologyByExample.RigidSpace TopologyByExample.InfiniteBroom) := TopologyByExample.PolishSpaces.infiniteBroom_not_rigid
 private theorem fact213 : ¬(TopologyByExample.RigidSpace (sp3)) :=
-  propLogic119 _ _ _ fact212 («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.InfiniteBroom)) (Y := (TopologyByExample.PolCompactum)))
+  propLogic118 _ _ _ fact212 («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.InfiniteBroom)) (Y := (TopologyByExample.PolCompactum)))
 private theorem fact214 : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.InfiniteBroom) := TopologyByExample.PolishSpaces.infiniteBroom_not_embeddableInRealLine
 private theorem fact215 : ¬(TopologyByExample.EmbeddableInRealLine (sp3)) :=
   propLogic69 _ _ _ fact214 («conditional_rule.sum-embeddable-in-real-line» (X := (TopologyByExample.InfiniteBroom)) (Y := (TopologyByExample.PolCompactum)))
@@ -838,18 +838,18 @@ private theorem fact260 : ¬(TopologyByExample.HasIsolatedPoint (sp1)) :=
 private theorem fact261 : ¬(TopologyByExample.HomogeneousSpace (sp1)) :=
   have _h544 : Nonempty TopologyByExample.DisjointCubes := condition231
   have _h545 : Nonempty TopologyByExample.IrrationalCoordinatePlane := condition232
-  propLogic136 _ _ _ _ _ Shared01.fact102 fact253 («conditional_rule.sum-mismatch-not-homogeneous» (X := (TopologyByExample.DisjointCubes)) (Y := (TopologyByExample.IrrationalCoordinatePlane)))
+  propLogic135 _ _ _ _ _ Shared01.fact102 fact253 («conditional_rule.sum-mismatch-not-homogeneous» (X := (TopologyByExample.DisjointCubes)) (Y := (TopologyByExample.IrrationalCoordinatePlane)))
 private theorem fact262 : ¬(TopologyByExample.BihomogeneousSpace (sp1)) :=
   propLogic6 _ _ fact261 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp1)))
 private theorem fact263 : SecondCountableTopology TopologyByExample.IrrationalCoordinatePlane := inferInstance
 private theorem fact264 : TopologicalSpace.SeparableSpace TopologyByExample.IrrationalCoordinatePlane :=
   propLogic0 _ _ fact263 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.IrrationalCoordinatePlane)))
 private theorem fact265 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp1)) :=
-  propLogic193 _ _ _ _ _ _ _ _ _ _ Shared01.fact114 fact264 Shared01.fact102 fact258 Shared01.fact92 («conditional_rule.sum-lc-nlc-symmetry» (X := (TopologyByExample.DisjointCubes)) (Y := (TopologyByExample.IrrationalCoordinatePlane)))
+  propLogic192 _ _ _ _ _ _ _ _ _ _ Shared01.fact114 fact264 Shared01.fact102 fact258 Shared01.fact92 («conditional_rule.sum-lc-nlc-symmetry» (X := (TopologyByExample.DisjointCubes)) (Y := (TopologyByExample.IrrationalCoordinatePlane)))
 private theorem fact266 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp1)) :=
   propLogic6 _ _ fact262 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (sp1)))
 private theorem fact267 : ¬(TopologyByExample.RigidSpace (sp1)) :=
-  propLogic119 _ _ _ Shared01.fact109 («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.DisjointCubes)) (Y := (TopologyByExample.IrrationalCoordinatePlane)))
+  propLogic118 _ _ _ Shared01.fact109 («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.DisjointCubes)) (Y := (TopologyByExample.IrrationalCoordinatePlane)))
 private theorem fact268 : SecondCountableTopology (sp1) :=
   propLogic67 _ _ _ Shared01.fact100 fact263 («conditional_rule.sum-second-countable» (X := (TopologyByExample.DisjointCubes)) (Y := (TopologyByExample.IrrationalCoordinatePlane)))
 private theorem fact269 : ¬(TopologyByExample.EmbeddableInRealLine (sp1)) :=
@@ -963,15 +963,15 @@ private theorem fact314 : ¬(SigmaCompactSpace (sp0)) :=
 private theorem fact315 : ¬(TopologyByExample.NowhereLocallyCompactSpace (sp0)) :=
   propLogic69 _ _ _ Shared01.fact473 («conditional_rule.sum-nowhere-locally-compact» (X := ((TopologyByExample.DisjointCubes) ⊕ (Bool))) (Y := (TopologyByExample.IrrationalCoordinatePlane)))
 private theorem fact316 : TopologyByExample.HasIsolatedPoint (sp0) :=
-  propLogic169 _ _ _ Shared01.fact469 («conditional_rule.sum-has-isolated-point-clauses» (X := ((TopologyByExample.DisjointCubes) ⊕ (Bool))) (Y := (TopologyByExample.IrrationalCoordinatePlane)))
+  propLogic168 _ _ _ Shared01.fact469 («conditional_rule.sum-has-isolated-point-clauses» (X := ((TopologyByExample.DisjointCubes) ⊕ (Bool))) (Y := (TopologyByExample.IrrationalCoordinatePlane)))
 private theorem fact317 : ¬(TopologyByExample.HomogeneousSpace (sp0)) :=
   have _h652 : Nonempty ((TopologyByExample.DisjointCubes) ⊕ (Bool)) := condition283
   have _h653 : Nonempty TopologyByExample.IrrationalCoordinatePlane := condition232
-  propLogic136 _ _ _ _ _ Shared01.fact470 fact253 («conditional_rule.sum-mismatch-not-homogeneous» (X := ((TopologyByExample.DisjointCubes) ⊕ (Bool))) (Y := (TopologyByExample.IrrationalCoordinatePlane)))
+  propLogic135 _ _ _ _ _ Shared01.fact470 fact253 («conditional_rule.sum-mismatch-not-homogeneous» (X := ((TopologyByExample.DisjointCubes) ⊕ (Bool))) (Y := (TopologyByExample.IrrationalCoordinatePlane)))
 private theorem fact318 : ¬(TopologyByExample.BihomogeneousSpace (sp0)) :=
   propLogic6 _ _ fact317 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp0)))
 private theorem fact319 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp0)) :=
-  propLogic193 _ _ _ _ _ _ _ _ _ _ Shared01.fact475 fact264 Shared01.fact470 fact258 Shared01.fact462 («conditional_rule.sum-lc-nlc-symmetry» (X := ((TopologyByExample.DisjointCubes) ⊕ (Bool))) (Y := (TopologyByExample.IrrationalCoordinatePlane)))
+  propLogic192 _ _ _ _ _ _ _ _ _ _ Shared01.fact475 fact264 Shared01.fact470 fact258 Shared01.fact462 («conditional_rule.sum-lc-nlc-symmetry» (X := ((TopologyByExample.DisjointCubes) ⊕ (Bool))) (Y := (TopologyByExample.IrrationalCoordinatePlane)))
 private theorem fact320 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp0)) :=
   propLogic6 _ _ fact318 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (sp0)))
 private theorem fact321 : ¬(TopologyByExample.RigidSpace TopologyByExample.IrrationalCoordinatePlane) := TopologyByExample.PolishSpaces.irrationalCoordinatePlane_not_rigid
@@ -1066,17 +1066,17 @@ private theorem fact353 : ¬(TopologyByExample.NowhereLocallyCompactSpace (sp10)
 private theorem fact354 : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.InfiniteBroom) :=
   propLogic8 _ _ _ _ fact174 fact223 fact199 (fun _ _ _ ↦ «conditional_rule.connected-t1-has-isolated-point-implies-subsingleton» (X := (TopologyByExample.InfiniteBroom)))
 private theorem fact355 : ¬(TopologyByExample.HasIsolatedPoint (sp10)) :=
-  propLogic52 _ _ _ Shared02.fact161 fact354 («conditional_rule.sum-has-isolated-point-clauses» (X := (ℝ × ℝ)) (Y := (TopologyByExample.InfiniteBroom)))
+  propLogic52 _ _ _ Shared02.fact163 fact354 («conditional_rule.sum-has-isolated-point-clauses» (X := (ℝ × ℝ)) (Y := (TopologyByExample.InfiniteBroom)))
 private theorem fact356 : ¬(TopologyByExample.HomogeneousSpace (sp10)) :=
   have _h732 : Nonempty (ℝ × ℝ) := condition334
   have _h733 : Nonempty TopologyByExample.InfiniteBroom := condition159
-  propLogic233 _ _ _ Shared02.fact166 fact163 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℝ × ℝ)) (Y := (TopologyByExample.InfiniteBroom)))
+  propLogic234 _ _ _ Shared02.fact168 fact163 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℝ × ℝ)) (Y := (TopologyByExample.InfiniteBroom)))
 private theorem fact357 : ¬(TopologyByExample.BihomogeneousSpace (sp10)) :=
   propLogic6 _ _ fact356 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp10)))
 private theorem fact358 : SecondCountableTopology (sp10) :=
-  propLogic59 _ _ _ Shared02.fact183 fact207 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.InfiniteBroom)))
+  propLogic59 _ _ _ Shared02.fact185 fact207 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.InfiniteBroom)))
 private theorem fact359 : T2Space (ℝ × ℝ) :=
-  propLogic101 _ _ Shared03.fact320 Shared03.fact320 (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (ℝ)) (Y := (ℝ)))
+  propLogic100 _ _ Shared03.fact320 Shared03.fact320 (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (ℝ)) (Y := (ℝ)))
 private theorem fact360 : T2Space (sp10) :=
   propLogic59 _ _ _ fact359 fact196 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (TopologyByExample.InfiniteBroom)))
 private theorem fact361 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp10)) :=
@@ -1151,7 +1151,7 @@ private theorem fact393 : TopologicalSpace.MetrizableSpace TopologyByExample.Hyp
 private theorem fact394 : T2Space TopologyByExample.HyperbolicRegion :=
   propLogic0 _ _ fact393 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.HyperbolicRegion)))
 private theorem fact395 : ¬(TopologyByExample.PunctiformSpace TopologyByExample.HyperbolicRegion) :=
-  propLogic197 _ _ _ _ fact392 fact394 fact384 (fun _ _ _ ↦ «conditional_rule.locally-compact-t2-punctiform-implies-totally-disconnected» (X := (TopologyByExample.HyperbolicRegion)))
+  propLogic196 _ _ _ _ fact392 fact394 fact384 (fun _ _ _ ↦ «conditional_rule.locally-compact-t2-punctiform-implies-totally-disconnected» (X := (TopologyByExample.HyperbolicRegion)))
 private theorem fact396 : ¬(ContractibleSpace TopologyByExample.HyperbolicRegion) :=
   propLogic6 _ _ fact374 (fun _ ↦ «conditional_rule.contractible-implies-path-connected» (X := (TopologyByExample.HyperbolicRegion)))
 private theorem fact397 : ¬(TopologyByExample.FixedPointProperty TopologyByExample.HyperbolicRegion) :=
@@ -1270,7 +1270,7 @@ private theorem fact440 : ¬(TopologyByExample.HasIsolatedPoint (sp2)) :=
 private theorem fact441 : ¬(TopologyByExample.HomogeneousSpace (sp2)) :=
   have _h877 : Nonempty ((ℕ → Bool) × (TopologyByExample.CombSpace)) := condition420
   have _h878 : Nonempty TopologyByExample.InfiniteBroom := condition159
-  propLogic136 _ _ _ _ _ Shared01.fact207 fact192 («conditional_rule.sum-mismatch-not-homogeneous» (X := ((ℕ → Bool) × (TopologyByExample.CombSpace))) (Y := (TopologyByExample.InfiniteBroom)))
+  propLogic135 _ _ _ _ _ Shared01.fact207 fact192 («conditional_rule.sum-mismatch-not-homogeneous» (X := ((ℕ → Bool) × (TopologyByExample.CombSpace))) (Y := (TopologyByExample.InfiniteBroom)))
 private theorem fact442 : ¬(TopologyByExample.BihomogeneousSpace (sp2)) :=
   propLogic6 _ _ fact441 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp2)))
 private theorem fact443 : SecondCountableTopology (sp2) :=
@@ -1341,11 +1341,11 @@ private theorem fact464 : ¬(∃ o : LinearOrder TopologyByExample.InfiniteBroom
 private theorem fact465 : ParacompactSpace TopologyByExample.MetricFan :=
   propLogic0 _ _ Shared03.fact141 (fun _ ↦ «conditional_rule.metrizable-implies-paracompact» (X := (TopologyByExample.MetricFan)))
 private theorem fact466 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.MetricFan) :=
-  propLogic96 _ _ _ _ fact465 Shared03.fact140 Shared03.fact139 (fun _ _ _ ↦ «conditional_rule.paracompact-scattered-dispersion-point-implies-compact» (X := (TopologyByExample.MetricFan)))
+  propLogic216 _ _ _ _ fact465 Shared03.fact140 Shared03.fact139 (fun _ _ _ ↦ «conditional_rule.paracompact-scattered-dispersion-point-implies-compact» (X := (TopologyByExample.MetricFan)))
 private theorem fact467 : ¬(Finite TopologyByExample.MetricFan) :=
   propLogic7 _ _ Shared03.fact139 (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (TopologyByExample.MetricFan)))
 private theorem fact468 : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.MetricFan) :=
-  propLogic246 _ _ _ _ fact466 Shared03.fact140 fact467 (fun _ h2 _ ↦ «conditional_rule.biconnected-not-dispersion-scattered-implies-finite» (X := (TopologyByExample.MetricFan)) (h2 := h2))
+  propLogic247 _ _ _ _ fact466 Shared03.fact140 fact467 (fun _ h2 _ ↦ «conditional_rule.biconnected-not-dispersion-scattered-implies-finite» (X := (TopologyByExample.MetricFan)) (h2 := h2))
 private theorem fact469 : ¬(ContractibleSpace TopologyByExample.MetricFan) :=
   propLogic6 _ _ Shared03.fact166 (fun _ ↦ «conditional_rule.contractible-implies-path-connected» (X := (TopologyByExample.MetricFan)))
 private theorem fact470 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.MetricFan) := TopologyByExample.PolishSpaces.metricFan_not_homogeneous
@@ -1373,7 +1373,7 @@ private theorem fact477 : ¬(TopologyByExample.PathPreconnectedSpace (sp6)) :=
   have _h946 : Nonempty (ℕ → ℕ) := condition475
   propLogic79 _ («conditional_rule.sum-not-path-connected» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact478 : ¬(LocallyConnectedSpace (sp6)) :=
-  propLogic247 _ _ _ Shared03.fact45 («conditional_rule.sum-locally-connected» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic248 _ _ _ Shared03.fact45 («conditional_rule.sum-locally-connected» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact479 : ¬(TopologyByExample.BiconnectedSpace (sp6)) :=
   propLogic6 _ _ fact476 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp6)))
 private theorem fact480 : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.PolishInterlace.Space := TopologyByExample.PolishInterlace.completelyMetrizable
@@ -1384,84 +1384,84 @@ private theorem fact482 : T2Space TopologyByExample.PolishInterlace.Space :=
 private theorem fact483 : T1Space TopologyByExample.PolishInterlace.Space :=
   propLogic3 _ _ fact482 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.PolishInterlace.Space)))
 private theorem fact484 : T1Space (sp6) :=
-  propLogic248 _ _ _ fact483 Shared03.fact30 («conditional_rule.sum-t1» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic249 _ _ _ fact483 Shared03.fact30 («conditional_rule.sum-t1» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact485 : TopologyByExample.EmbeddableInRealLine TopologyByExample.PolishInterlace.Space := TopologyByExample.PolishInterlace.embeddableInRealLine
 private theorem fact486 : ¬(TotallyDisconnectedSpace TopologyByExample.PolishInterlace.Space) := TopologyByExample.PolishInterlace.not_totallyDisconnected
 private theorem fact487 : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.PolishInterlace.Space) :=
   propLogic9 _ _ _ fact485 fact486 (fun _ _ ↦ «conditional_rule.embeddable-in-real-line-tpd-implies-td» (X := (TopologyByExample.PolishInterlace.Space)))
 private theorem fact488 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp6)) :=
-  propLogic174 _ _ _ fact487 («conditional_rule.sum-totally-path-disconnected» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic173 _ _ _ fact487 («conditional_rule.sum-totally-path-disconnected» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact489 : ¬(TopologyByExample.HasDispersionPoint (sp6)) :=
   propLogic20 _ _ _ fact484 fact488 (fun _ _ ↦ «conditional_rule.t1-dispersion-point-implies-totally-path-disconnected» (X := (sp6)))
 private theorem fact490 : ¬(TotallyDisconnectedSpace (sp6)) :=
-  propLogic174 _ _ _ fact486 («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic173 _ _ _ fact486 («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact491 : ¬(TotallySeparatedSpace TopologyByExample.PolishInterlace.Space) :=
   propLogic7 _ _ fact486 (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.PolishInterlace.Space)))
 private theorem fact492 : ¬(TotallySeparatedSpace (sp6)) :=
-  propLogic174 _ _ _ fact491 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic173 _ _ _ fact491 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact493 : T0Space TopologyByExample.PolishInterlace.Space :=
   propLogic3 _ _ fact483 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.PolishInterlace.Space)))
 private theorem fact494 : ¬(ZeroDimensionalSpace TopologyByExample.PolishInterlace.Space) :=
   propLogic15 _ _ _ fact493 fact491 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.PolishInterlace.Space)))
 private theorem fact495 : ¬(ZeroDimensionalSpace (sp6)) :=
-  propLogic174 _ _ _ fact494 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic173 _ _ _ fact494 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact496 : ¬(TopologyByExample.ScatteredSpace (sp6)) :=
-  propLogic247 _ _ _ Shared03.fact49 («conditional_rule.sum-scattered» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic248 _ _ _ Shared03.fact49 («conditional_rule.sum-scattered» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact497 : ¬(DiscreteTopology (sp6)) :=
-  propLogic247 _ _ _ Shared03.fact27 («conditional_rule.sum-discrete» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic248 _ _ _ Shared03.fact27 («conditional_rule.sum-discrete» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact498 : ¬(TopologyByExample.PunctiformSpace TopologyByExample.PolishInterlace.Space) :=
   propLogic6 _ _ fact487 (fun _ ↦ «conditional_rule.punctiform-implies-totally-path-disconnected» (X := (TopologyByExample.PolishInterlace.Space)))
 private theorem fact499 : ¬(TopologyByExample.PunctiformSpace (sp6)) :=
-  propLogic174 _ _ _ fact498 («conditional_rule.sum-punctiform» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic173 _ _ _ fact498 («conditional_rule.sum-punctiform» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact500 : TopologyByExample.HasCountableDispersionSet TopologyByExample.PolishInterlace.Space :=
   propLogic0 _ _ fact485 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-has-countable-dispersion-set» (X := (TopologyByExample.PolishInterlace.Space)))
 private theorem fact501 : TopologyByExample.HasCountableDispersionSet (sp6) :=
-  propLogic248 _ _ _ fact500 Shared03.fact40 («conditional_rule.sum-has-countable-dispersion-set» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic249 _ _ _ fact500 Shared03.fact40 («conditional_rule.sum-has-countable-dispersion-set» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact502 : ¬(ContractibleSpace (sp6)) :=
   propLogic6 _ _ fact477 (fun _ ↦ «conditional_rule.contractible-implies-path-connected» (X := (sp6)))
 private theorem fact503 : ¬(TopologyByExample.FixedPointProperty (sp6)) :=
   propLogic7 _ _ fact476 (fun _ ↦ «conditional_rule.fixed-point-property-implies-connected» (X := (sp6)))
 private theorem fact504 : ¬(CompactSpace (sp6)) :=
-  propLogic247 _ _ _ Shared03.fact3 («conditional_rule.sum-compact» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic248 _ _ _ Shared03.fact3 («conditional_rule.sum-compact» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact505 : ¬(LocallyCompactSpace (sp6)) :=
-  propLogic247 _ _ _ Shared03.fact44 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic248 _ _ _ Shared03.fact44 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact506 : ¬(SigmaCompactSpace (sp6)) :=
-  propLogic247 _ _ _ Shared03.fact53 («conditional_rule.sum-sigma-compact» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic248 _ _ _ Shared03.fact53 («conditional_rule.sum-sigma-compact» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact507 : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.PolishInterlace.Space) := TopologyByExample.PolishInterlace.not_nowhereLocallyCompact
 private theorem fact508 : ¬(TopologyByExample.NowhereLocallyCompactSpace (sp6)) :=
-  propLogic174 _ _ _ fact507 («conditional_rule.sum-nowhere-locally-compact» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic173 _ _ _ fact507 («conditional_rule.sum-nowhere-locally-compact» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact509 : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.PolishInterlace.Space) := TopologyByExample.PolishInterlace.not_hasIsolatedPoint
 private theorem fact510 : ¬(TopologyByExample.HasIsolatedPoint (sp6)) :=
-  propLogic177 _ _ _ fact509 Shared03.fact42 («conditional_rule.sum-has-isolated-point-clauses» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic176 _ _ _ fact509 Shared03.fact42 («conditional_rule.sum-has-isolated-point-clauses» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact511 : ¬(TopologyByExample.HomogeneousSpace (sp6)) :=
   have _h1005 : Nonempty TopologyByExample.PolishInterlace.Space := condition474
   have _h1006 : Nonempty (ℕ → ℕ) := condition475
-  propLogic191 _ _ _ _ _ fact486 Shared03.fact39 («conditional_rule.sum-mismatch-not-homogeneous» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic190 _ _ _ _ _ fact486 Shared03.fact39 («conditional_rule.sum-mismatch-not-homogeneous» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact512 : ¬(TopologyByExample.BihomogeneousSpace (sp6)) :=
   propLogic6 _ _ fact511 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp6)))
 private theorem fact513 : TopologicalSpace.IsCompletelyMetrizableSpace (sp6) :=
-  propLogic248 _ _ _ fact480 Shared03.fact6 («conditional_rule.sum-completely-metrizable» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic249 _ _ _ fact480 Shared03.fact6 («conditional_rule.sum-completely-metrizable» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact514 : TopologyByExample.EmbeddableInRealLine (sp6) :=
-  propLogic248 _ _ _ fact485 Shared03.fact31 («conditional_rule.sum-embeddable-in-real-line» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic249 _ _ _ fact485 Shared03.fact31 («conditional_rule.sum-embeddable-in-real-line» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact515 : ¬(∃ o : LinearOrder (sp6), @OrderTopology (sp6) _ o.toPreorder) := TopologyByExample.PolishInterlace.not_orderable_baire
 private theorem fact516 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp6)) :=
-  propLogic249 _ _ _ _ _ fact513 fact514 fact505 fact515 (fun _ _ _ h4 ↦ «conditional_rule.not-locally-compact-embeddable-in-real-line-cdh-polish-implies-linearly-orderable» (X := (sp6)) (h4 := h4))
+  propLogic250 _ _ _ _ _ fact513 fact514 fact505 fact515 (fun _ _ _ h4 ↦ «conditional_rule.not-locally-compact-embeddable-in-real-line-cdh-polish-implies-linearly-orderable» (X := (sp6)) (h4 := h4))
 private theorem fact517 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp6)) :=
   propLogic6 _ _ fact512 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (sp6)))
 private theorem fact518 : ¬(TopologyByExample.RigidSpace (sp6)) :=
-  propLogic250 _ _ _ Shared03.fact48 («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic251 _ _ _ Shared03.fact48 («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact519 : TopologyByExample.DimAtMostOneSpace TopologyByExample.PolishInterlace.Space :=
   propLogic3 _ _ fact485 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-dim-at-most-one» (X := (TopologyByExample.PolishInterlace.Space)))
 private theorem fact520 : TopologyByExample.DimAtMostOneSpace (sp6) :=
-  propLogic248 _ _ _ fact519 Shared03.fact26 («conditional_rule.sum-dim-at-most-one» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic249 _ _ _ fact519 Shared03.fact26 («conditional_rule.sum-dim-at-most-one» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact521 : TopologyByExample.FiniteDimensionalSpace TopologyByExample.PolishInterlace.Space :=
   propLogic0 _ _ fact519 (fun _ ↦ «conditional_rule.dim-at-most-one-implies-finite-dimensional» (X := (TopologyByExample.PolishInterlace.Space)))
 private theorem fact522 : TopologyByExample.FiniteDimensionalSpace (sp6) :=
-  propLogic248 _ _ _ fact521 Shared03.fact32 («conditional_rule.sum-finite-dimensional» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic249 _ _ _ fact521 Shared03.fact32 («conditional_rule.sum-finite-dimensional» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact523 : TopologyByExample.CountableDimensionalSpace TopologyByExample.PolishInterlace.Space :=
   propLogic3 _ _ fact485 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-countable-dimensional» (X := (TopologyByExample.PolishInterlace.Space)))
 private theorem fact524 : TopologyByExample.CountableDimensionalSpace (sp6) :=
-  propLogic248 _ _ _ fact523 Shared03.fact21 («conditional_rule.sum-countable-dimensional» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic249 _ _ _ fact523 Shared03.fact21 («conditional_rule.sum-countable-dimensional» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact525 : ParacompactSpace TopologyByExample.PolishInterlace.Space :=
   propLogic0 _ _ fact481 (fun _ ↦ «conditional_rule.metrizable-implies-paracompact» (X := (TopologyByExample.PolishInterlace.Space)))
 private theorem fact526 : NormalSpace TopologyByExample.PolishInterlace.Space :=
@@ -1469,13 +1469,13 @@ private theorem fact526 : NormalSpace TopologyByExample.PolishInterlace.Space :=
 private theorem fact527 : TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.PolishInterlace.Space :=
   propLogic17 _ _ _ fact526 fact521 (fun _ _ ↦ «conditional_rule.normal-finite-dimensional-implies-weakly-infinite-dimensional» (X := (TopologyByExample.PolishInterlace.Space)))
 private theorem fact528 : TopologyByExample.WeaklyInfiniteDimensionalSpace (sp6) :=
-  propLogic248 _ _ _ fact527 Shared03.fact58 («conditional_rule.sum-weakly-infinite-dimensional» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic249 _ _ _ fact527 Shared03.fact58 («conditional_rule.sum-weakly-infinite-dimensional» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 private theorem fact529 : SecondCountableTopology TopologyByExample.PolishInterlace.Space :=
   propLogic0 _ _ fact485 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-second-countable» (X := (TopologyByExample.PolishInterlace.Space)))
 private theorem fact530 : TopologicalSpace.SeparableSpace TopologyByExample.PolishInterlace.Space :=
   propLogic0 _ _ fact529 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.PolishInterlace.Space)))
 private theorem fact531 : TopologicalSpace.SeparableSpace (sp6) :=
-  propLogic248 _ _ _ fact530 Shared03.fact52 («conditional_rule.sum-separable» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
+  propLogic249 _ _ _ fact530 Shared03.fact52 («conditional_rule.sum-separable» (X := (TopologyByExample.PolishInterlace.Space)) (Y := (ℕ → ℕ)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition532 : Nonempty (sp6) := by
@@ -1533,19 +1533,19 @@ private theorem fact552 : ¬(SigmaCompactSpace (sp4)) :=
 private theorem fact553 : ¬(TopologyByExample.NowhereLocallyCompactSpace (sp4)) :=
   propLogic69 _ _ _ fact508 («conditional_rule.sum-nowhere-locally-compact» (X := (sp6)) (Y := (Unit)))
 private theorem fact554 : TopologyByExample.HasIsolatedPoint (sp4) :=
-  propLogic117 _ _ _ Shared03.fact191 («conditional_rule.sum-has-isolated-point-clauses» (X := (sp6)) (Y := (Unit)))
+  propLogic116 _ _ _ Shared03.fact191 («conditional_rule.sum-has-isolated-point-clauses» (X := (sp6)) (Y := (Unit)))
 private theorem fact555 : ¬(TopologyByExample.HomogeneousSpace (sp4)) :=
   have _h1096 : Nonempty (sp6) := condition532
   have _h1097 : Nonempty Unit := condition533
-  propLogic148 _ _ _ fact478 Shared03.fact193 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (sp6)) (Y := (Unit)))
+  propLogic147 _ _ _ fact478 Shared03.fact193 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (sp6)) (Y := (Unit)))
 private theorem fact556 : ¬(TopologyByExample.BihomogeneousSpace (sp4)) :=
   propLogic6 _ _ fact555 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp4)))
 private theorem fact557 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp4)) :=
-  propLogic196 _ _ _ _ _ _ _ _ _ _ fact531 Shared03.fact200 fact510 Shared03.fact182 fact516 («conditional_rule.sum-crowded-discrete-symmetry» (X := (sp6)) (Y := (Unit)))
+  propLogic195 _ _ _ _ _ _ _ _ _ _ fact531 Shared03.fact200 fact510 Shared03.fact182 fact516 («conditional_rule.sum-crowded-discrete-symmetry» (X := (sp6)) (Y := (Unit)))
 private theorem fact558 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp4)) :=
   propLogic6 _ _ fact556 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (sp4)))
 private theorem fact559 : ¬(TopologyByExample.RigidSpace (sp4)) :=
-  propLogic119 _ _ _ fact518 («conditional_rule.sum-not-rigid-clauses» (X := (sp6)) (Y := (Unit)))
+  propLogic118 _ _ _ fact518 («conditional_rule.sum-not-rigid-clauses» (X := (sp6)) (Y := (Unit)))
 private theorem fact560 : ¬(∃ o : LinearOrder (sp4), @OrderTopology (sp4) _ o.toPreorder) := TopologyByExample.PolishInterlace.not_orderable_point
 private theorem fact561 : TopologyByExample.EmbeddableInRealLine (sp4) :=
   propLogic67 _ _ _ fact514 Shared03.fact179 («conditional_rule.sum-embeddable-in-real-line» (X := (sp6)) (Y := (Unit)))

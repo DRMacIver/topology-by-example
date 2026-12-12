@@ -101,6 +101,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BroomOrbits
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -114,6 +115,7 @@ public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.CompactOrbitExamples
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -170,6 +172,7 @@ public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenLongRayMetacompact
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
+public import TopologyByExample.Theorems.OrderedOrbitCountsPlus
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalRayArcs
 public import TopologyByExample.Theorems.PSpaces
@@ -209,6 +212,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TailActions
 public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.TriageBatch2Theorems
@@ -222,6 +226,7 @@ public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
+public import TopologyByExample.OpenProblems.Solutions.TailSweep
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -459,6 +464,9 @@ example : ContractibleSpace TopologyByExample.ClosedInfiniteBroom :=
 -- closed-infinite-broom: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.ClosedInfiniteBroom) :=
     TopologyByExample.PolishSpaces.closedInfiniteBroom_not_embeddableInRealLine
+-- closed-infinite-broom: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.ClosedInfiniteBroom :=
+    TopologyByExample.HomeoGroups.BroomOrbits.closed_finitelyManyOrbits
 -- closed-infinite-broom: fixed-point-property = true
 example : TopologyByExample.FixedPointProperty TopologyByExample.ClosedInfiniteBroom :=
     TopologyByExample.PolishSpaces.closedInfiniteBroom_fixedPointProperty
@@ -494,6 +502,9 @@ example : PreconnectedSpace TopologyByExample.ClosedLongRayCPlus.Space :=
 -- closed-long-ray-c-plus: countable-tightness = false
 example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.ClosedLongRayCPlus.Space) :=
     TopologyByExample.ClosedLongRayCPlus.not_countablyTightSpace
+-- closed-long-ray-c-plus: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.ClosedLongRayCPlus.Space) :=
+    TopologyByExample.ClosedLongRayCPlus.not_finitelyManyOrbits
 -- closed-long-ray-c-plus: has-nontrivial-convergent-sequence = true
 example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.ClosedLongRayCPlus.Space :=
     TopologyByExample.ClosedLongRayCPlus.hasNontrivialConvergentSequence
@@ -630,6 +641,9 @@ example : CompactSpace (OnePoint (OnePoint TopologyByExample.SequentialFan × �
 -- converging-sequence-non-hausdorff: countable = true
 example : Countable (OnePoint (OnePoint TopologyByExample.SequentialFan × ℕ)) :=
     TopologyByExample.ConvergingSequenceNonHausdorff.countable
+-- converging-sequence-non-hausdorff: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace (OnePoint (OnePoint TopologyByExample.SequentialFan × ℕ)) :=
+    TopologyByExample.HomeoGroups.sequence_finiteOrbits
 -- converging-sequence-non-hausdorff: first-countable = false
 example : ¬(FirstCountableTopology (OnePoint (OnePoint TopologyByExample.SequentialFan × ℕ))) :=
     TopologyByExample.ConvergingSequenceNonHausdorff.not_firstCountableTopology
@@ -1331,9 +1345,18 @@ example : ¬(CompactSpace TopologyByExample.OmegaOneTailCircle) :=
 -- omega-one-tail-circle: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.OmegaOneTailCircle :=
     TopologyByExample.OmegaOneTailCircle.completelyNormalSpace
+-- omega-one-tail-circle: contractible = true
+example : ContractibleSpace TopologyByExample.OmegaOneTailCircle :=
+    TopologyByExample.RightOrderOmegaOneTail.contractible
 -- omega-one-tail-circle: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailCircle :=
     TopologyByExample.OmegaOneTailCircle.countablyCompactSpace
+-- omega-one-tail-circle: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.OmegaOneTailCircle) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_finitelyManyOrbits
+-- omega-one-tail-circle: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.OmegaOneTailCircle :=
+    TopologyByExample.RightOrderOmegaOneTail.admitsHSpace
 -- omega-one-tail-circle: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailCircle :=
     TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
@@ -1343,12 +1366,18 @@ example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOneT
 -- omega-one-tail-circle: omega-bounded = false
 example : ¬(∀ s : Set TopologyByExample.OmegaOneTailCircle, s.Countable → IsCompact (closure s)) :=
     TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
+-- omega-one-tail-circle: sequentially-compact = true
+example : SeqCompactSpace TopologyByExample.OmegaOneTailCircle :=
+    TopologyByExample.OpenProblems.Solutions.TailSweep.seqCompact
 -- omega-one-tail-circle: t0 = true
 example : T0Space TopologyByExample.OmegaOneTailCircle :=
     TopologyByExample.OmegaOneTailCircle.t0Space
 -- omega-one-tail-circle: ultraconnected = true
 example : TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOneTailCircle :=
     TopologyByExample.OmegaOneTailCircle.ultraconnectedSpace
+-- omega-one-tail-circle: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailCircle :=
+    TopologyByExample.OpenProblems.Solutions.TailSweep.weaklyLocallyCompact
 -- Condition nonempty of omega-one-tail-circle
 example : Nonempty TopologyByExample.OmegaOneTailCircle :=
     TopologyByExample.OmegaOneTailCircle.nonempty
@@ -1440,9 +1469,15 @@ example : Cardinal.mk TopologyByExample.OpenNatCantorIndiscrete = Cardinal.conti
 -- open-nat-cantor-indiscrete: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.OpenNatCantorIndiscrete :=
     TopologyByExample.OpenNatCantorIndiscrete.completelyNormalSpace
+-- open-nat-cantor-indiscrete: contractible = true
+example : ContractibleSpace TopologyByExample.OpenNatCantorIndiscrete :=
+    TopologyByExample.OpenNatExtension.contractible
 -- open-nat-cantor-indiscrete: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.OpenNatCantorIndiscrete) :=
     TopologyByExample.OpenNatCantorIndiscrete.not_countablyMetacompactSpace
+-- open-nat-cantor-indiscrete: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.OpenNatCantorIndiscrete :=
+    TopologyByExample.OpenNatExtension.admitsHSpace
 -- open-nat-cantor-indiscrete: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.OpenNatCantorIndiscrete) :=
     TopologyByExample.OpenNatCantorIndiscrete.not_locallyConnectedSpace
@@ -1452,6 +1487,9 @@ example : ¬(T0Space TopologyByExample.OpenNatCantorIndiscrete) :=
 -- open-nat-cantor-indiscrete: ultraconnected = true
 example : TopologyByExample.UltraconnectedSpace TopologyByExample.OpenNatCantorIndiscrete :=
     TopologyByExample.OpenNatCantorIndiscrete.ultraconnectedSpace
+-- open-nat-cantor-indiscrete: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.OpenNatCantorIndiscrete :=
+    TopologyByExample.OpenNatExtension.weaklyLocallyCompact
 -- Condition nonempty of open-nat-cantor-indiscrete
 example : Nonempty TopologyByExample.OpenNatCantorIndiscrete :=
     TopologyByExample.OpenNatCantorIndiscrete.nonempty
@@ -1466,9 +1504,15 @@ example : TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatIndiscret
 -- open-nat-indiscrete-loop-circle: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.OpenNatIndiscreteLoopCircle :=
     TopologyByExample.OpenNatIndiscreteLoopCircle.completelyNormalSpace
+-- open-nat-indiscrete-loop-circle: contractible = true
+example : ContractibleSpace TopologyByExample.OpenNatIndiscreteLoopCircle :=
+    TopologyByExample.OpenNatExtension.contractible
 -- open-nat-indiscrete-loop-circle: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.OpenNatIndiscreteLoopCircle) :=
     TopologyByExample.OpenNatIndiscreteLoopCircle.not_countablyMetacompactSpace
+-- open-nat-indiscrete-loop-circle: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.OpenNatIndiscreteLoopCircle :=
+    TopologyByExample.OpenNatExtension.admitsHSpace
 -- open-nat-indiscrete-loop-circle: locally-arc-connected = false
 example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OpenNatIndiscreteLoopCircle) :=
     TopologyByExample.OpenNatIndiscreteLoopCircle.not_locallyArcConnectedSpace
@@ -1481,6 +1525,9 @@ example : ¬(T0Space TopologyByExample.OpenNatIndiscreteLoopCircle) :=
 -- open-nat-indiscrete-loop-circle: ultraconnected = true
 example : TopologyByExample.UltraconnectedSpace TopologyByExample.OpenNatIndiscreteLoopCircle :=
     TopologyByExample.OpenNatIndiscreteLoopCircle.ultraconnectedSpace
+-- open-nat-indiscrete-loop-circle: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.OpenNatIndiscreteLoopCircle :=
+    TopologyByExample.OpenNatExtension.weaklyLocallyCompact
 -- Condition nonempty of open-nat-indiscrete-loop-circle
 example : Nonempty TopologyByExample.OpenNatIndiscreteLoopCircle :=
     TopologyByExample.OpenNatIndiscreteLoopCircle.nonempty

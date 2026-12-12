@@ -87,6 +87,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
@@ -155,6 +156,7 @@ public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
+public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -198,6 +200,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TailActions
 public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TangentDiscArcs
 public import TopologyByExample.Theorems.TowerCardinalityCases
@@ -211,6 +214,7 @@ public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
+public import TopologyByExample.OpenProblems.Solutions.TailSweep
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -624,6 +628,9 @@ example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedT
 -- deleted-tychonoff-plank: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.DeletedTychonoffPlank) :=
     TopologyByExample.DeletedTychonoffPlank.not_countablyParacompactSpace
+-- deleted-tychonoff-plank: finite-cantor-bendixson-rank = false
+example : ¬(TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.DeletedTychonoffPlank) :=
+    TopologyByExample.DeletedTychonoffPlank.not_finiteRank
 -- deleted-tychonoff-plank: metacompact = false
 example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.DeletedTychonoffPlank) :=
     TopologyByExample.DeletedTychonoffPlank.not_metacompactSpace
@@ -1090,9 +1097,18 @@ example : ¬(CompactSpace TopologyByExample.OmegaOneTailKirch) :=
 -- omega-one-tail-kirch: completely-normal = false
 example : ¬(CompletelyNormalSpace TopologyByExample.OmegaOneTailKirch) :=
     TopologyByExample.OmegaOneTailKirch.not_completelyNormalSpace
+-- omega-one-tail-kirch: contractible = true
+example : ContractibleSpace TopologyByExample.OmegaOneTailKirch :=
+    TopologyByExample.RightOrderOmegaOneTail.contractible
 -- omega-one-tail-kirch: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailKirch :=
     TopologyByExample.OmegaOneTailKirch.countablyCompactSpace
+-- omega-one-tail-kirch: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.OmegaOneTailKirch) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_finitelyManyOrbits
+-- omega-one-tail-kirch: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.OmegaOneTailKirch :=
+    TopologyByExample.RightOrderOmegaOneTail.admitsHSpace
 -- omega-one-tail-kirch: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailKirch :=
     TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
@@ -1108,12 +1124,18 @@ example : ¬(∀ s : Set TopologyByExample.OmegaOneTailKirch, s.Countable → Is
 -- omega-one-tail-kirch: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneTailKirch) :=
     TopologyByExample.OmegaOneTailKirch.not_scatteredSpace
+-- omega-one-tail-kirch: sequentially-compact = true
+example : SeqCompactSpace TopologyByExample.OmegaOneTailKirch :=
+    TopologyByExample.OpenProblems.Solutions.TailSweep.seqCompact
 -- omega-one-tail-kirch: t0 = true
 example : T0Space TopologyByExample.OmegaOneTailKirch :=
     TopologyByExample.OmegaOneTailKirch.t0Space
 -- omega-one-tail-kirch: ultraconnected = true
 example : TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOneTailKirch :=
     TopologyByExample.OmegaOneTailKirch.ultraconnectedSpace
+-- omega-one-tail-kirch: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailKirch :=
+    TopologyByExample.OpenProblems.Solutions.TailSweep.weaklyLocallyCompact
 -- Condition nonempty of omega-one-tail-kirch
 example : Nonempty TopologyByExample.OmegaOneTailKirch :=
     TopologyByExample.OmegaOneTailKirch.nonempty

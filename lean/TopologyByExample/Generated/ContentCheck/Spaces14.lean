@@ -165,6 +165,7 @@ public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
+public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -206,6 +207,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TailActions
 public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
@@ -216,6 +218,7 @@ public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
+public import TopologyByExample.OpenProblems.Solutions.TailSweep
 public import TopologyByExample.OpenProblems.Solutions.TbeOp6009
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
@@ -1050,9 +1053,15 @@ example : ¬(CompactSpace TopologyByExample.LongRay) :=
 -- long-ray: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.LongRay), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.LongRay.not_countableChainCondition
+-- long-ray: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.LongRay :=
+    TopologyByExample.LongRay.finitelyManyOrbits
 -- long-ray: first-countable = true
 example : FirstCountableTopology TopologyByExample.LongRay :=
     TopologyByExample.LongRay.instFirstCountableTopology
+-- long-ray: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.LongRay :=
+    TopologyByExample.LongRay.hfpp
 -- long-ray: linearly-orderable = true
 example : ∃ o : LinearOrder TopologyByExample.LongRay, @OrderTopology TopologyByExample.LongRay _ o.toPreorder :=
     TopologyByExample.LongRay.exists_linearOrder_orderTopology
@@ -1062,6 +1071,9 @@ example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LongRay :
 -- long-ray: omega-bounded = true
 example : ∀ s : Set TopologyByExample.LongRay, s.Countable → IsCompact (closure s) :=
     TopologyByExample.LongRay.omegaBounded
+-- long-ray: open-orbits = false
+example : ¬(TopologyByExample.OpenOrbitsSpace TopologyByExample.LongRay) :=
+    TopologyByExample.LongRay.not_openOrbits
 -- long-ray: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.LongRay :=
     TopologyByExample.LongRay.instPathPreconnectedSpace
@@ -1327,9 +1339,18 @@ example : ¬(CompactSpace TopologyByExample.OmegaOneTailSierpinskiCircle) :=
 -- omega-one-tail-sierpinski-circle: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.OmegaOneTailSierpinskiCircle :=
     TopologyByExample.OmegaOneTailSierpinskiCircle.completelyNormalSpace
+-- omega-one-tail-sierpinski-circle: contractible = true
+example : ContractibleSpace TopologyByExample.OmegaOneTailSierpinskiCircle :=
+    TopologyByExample.RightOrderOmegaOneTail.contractible
 -- omega-one-tail-sierpinski-circle: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailSierpinskiCircle :=
     TopologyByExample.OmegaOneTailSierpinskiCircle.countablyCompactSpace
+-- omega-one-tail-sierpinski-circle: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.OmegaOneTailSierpinskiCircle) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_finitelyManyOrbits
+-- omega-one-tail-sierpinski-circle: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.OmegaOneTailSierpinskiCircle :=
+    TopologyByExample.RightOrderOmegaOneTail.admitsHSpace
 -- omega-one-tail-sierpinski-circle: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailSierpinskiCircle :=
     TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
@@ -1342,12 +1363,18 @@ example : LocallyPathConnectedSpace TopologyByExample.OmegaOneTailSierpinskiCirc
 -- omega-one-tail-sierpinski-circle: omega-bounded = false
 example : ¬(∀ s : Set TopologyByExample.OmegaOneTailSierpinskiCircle, s.Countable → IsCompact (closure s)) :=
     TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
+-- omega-one-tail-sierpinski-circle: sequentially-compact = true
+example : SeqCompactSpace TopologyByExample.OmegaOneTailSierpinskiCircle :=
+    TopologyByExample.OpenProblems.Solutions.TailSweep.seqCompact
 -- omega-one-tail-sierpinski-circle: t0 = true
 example : T0Space TopologyByExample.OmegaOneTailSierpinskiCircle :=
     TopologyByExample.OmegaOneTailSierpinskiCircle.t0Space
 -- omega-one-tail-sierpinski-circle: ultraconnected = true
 example : TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOneTailSierpinskiCircle :=
     TopologyByExample.OmegaOneTailSierpinskiCircle.ultraconnectedSpace
+-- omega-one-tail-sierpinski-circle: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailSierpinskiCircle :=
+    TopologyByExample.OpenProblems.Solutions.TailSweep.weaklyLocallyCompact
 -- Condition nonempty of omega-one-tail-sierpinski-circle
 example : Nonempty TopologyByExample.OmegaOneTailSierpinskiCircle :=
     TopologyByExample.OmegaOneTailSierpinskiCircle.nonempty
