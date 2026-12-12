@@ -24013,8 +24013,8 @@
       ],
       "source_id": "qagt-v32n2-p79-nyikos",
       "locator": "Problem 18, p. 90",
-      "axioms_or_forcing_note": "ZFC vs. independence. Consistent examples exist under CH (Gruenhage) and MA (Todorcevic, even compact); a ZFC example remains open.",
-      "status_notes": "Open as of 2026. Formalisation defect reported in issue #46, noted 2026-12-09: the statement holds via the product of S_omega with countably many two-point spaces (finite subproducts are Frechet, the full product contains S_omega times a convergent sequence, which is not), so the narrower question Nyikos intended has been lost; not yet corrected.",
+      "axioms_or_forcing_note": "ZFC. The example uses a noncompact factor.",
+      "status_notes": "Nyikos’s Problem 18 as printed admits the example already noted in issue #46. The compact variants TBE-OP-4953 and TBE-OP-4954 are separate questions.",
       "rank": 750,
       "id": "TBE-OP-0750"
     },
