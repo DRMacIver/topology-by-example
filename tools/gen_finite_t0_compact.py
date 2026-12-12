@@ -39,10 +39,23 @@ CHECK = "(by decide +kernel)"
 # union consists of two cylinders intersecting in a torus. Orbit marking
 # at most doubles its size at each bit and at four additional decorations.
 FREE_UNION = 2 * (161**2 + 4) * 4 - 4**2
+PAIRED = 3 * FREE_UNION - 2
+
+
+def symmetry_cost(n: int, abelian: bool) -> int:
+    return n << (n.bit_length() + 4) if abelian else 3 * n
+
+
 STRUCTURAL = {
-    3833603072: ("FastFreeCross", "(HigmanAspherical.FreeSeam.witness false)", 3 * FREE_UNION),
+    **{word + (128 if ab else 0): ("FastPerfectRows",
+                                   f"(PerfectWedge.{name} {str(ab).lower()})",
+                                   symmetry_cost(size, ab))
+       for word, name, size in [(1686119424, "connected", PAIRED),
+                                (3835692032, "isolated", PAIRED + 2)]
+       for ab in (False, True)},
+    3833603072: ("FastFreeCross", "(HigmanAspherical.FreeSeam.witness false)", symmetry_cost(FREE_UNION, False)),
     3833603200: ("FastFreeCross", "(HigmanAspherical.FreeSeam.witness true)",
-                 FREE_UNION << (FREE_UNION.bit_length() + 4)),
+                 symmetry_cost(FREE_UNION, True)),
     3833594880: ("FastHigmanRows", "HigmanAspherical.double_twins", 3 * 2 * (2 * 161 * 6 - 6**2)),
 }
 

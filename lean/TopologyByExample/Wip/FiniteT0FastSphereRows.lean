@@ -91,20 +91,23 @@ private theorem constraints (F : Frame A) (hn : ¬ NormalSpace Y) :
       fun h ↦ uv (congrArg Prod.snd h)⟩
 
 /-- The free involution determines the fixed point and rigidity coordinates. -/
-@[expose] def profile (v : HomotopyValues) (eu ab semi : Bool) : Slices.Row 32 :=
+@[expose] def symmetryRow (conn hs : Bool) (v : HomotopyValues) (eu ab semi : Bool) :
+    Slices.Row 32 :=
   ![false, false, false, false, false, false, false, ab, false, false, semi, false,
-    false, true, false, false, false, false, false, false, false, false,
+    false, conn, false, false, false, false, false, false, false, hs,
     v.simplyConnected, v.aspherical, v.abelianFundamentalGroup, v.finiteFundamentalGroup,
     v.torsionFreeFundamentalGroup, v.acyclic, v.rationallyAcyclic, v.torsionFreeHomology,
     v.trivialFirstHomology, eu]
 
-theorem free_mem {P : Type} [PartialOrder P] [TopologicalSpace P] [Topology.IsUpperSet P]
-    [Finite P] [PathConnectedSpace P] (n8 : ¬ NormalSpace P) (n11 : ¬ ExtremallyDisconnected P)
+theorem symmetry_mem {P : Type} [PartialOrder P] [TopologicalSpace P] [Topology.IsUpperSet P]
+    [Finite P] [Nonempty P] (n8 : ¬ NormalSpace P) (n11 : ¬ ExtremallyDisconnected P)
     (n12 : ¬ DimAtMostOneSpace P) {v : HomotopyValues} (hh : v.Agrees P)
     {eu : Bool} (he : EulerCharacteristicZeroSpace P ↔ eu = true)
+    {conn hs : Bool} (hc : PreconnectedSpace P ↔ conn = true)
+    (hx : AdmitsHSpaceStructure P ↔ hs = true)
     (turn : Equiv.Perm P) (turn_order : PreservesOrder turn)
     (turn_free : ∀ x, turn x ≠ x) (turn_twice : ∀ x, turn (turn x) = x) (abelian : Bool) :
-    profile v eu abelian true ∈ realisedRows := by
+    symmetryRow conn hs v eu abelian true ∈ realisedRows := by
   classical
   have := t0Space_of_isUpperSet (α := P)
   have nh : ¬ HomeomorphismFixedPointProperty P := by
@@ -117,13 +120,9 @@ theorem free_mem {P : Type} [PartialOrder P] [TopologicalSpace P] [Topology.IsUp
     exact turn_free x hx
   have nr : ¬ RigidSpace P := fun hp ↦ turn_free (Classical.arbitrary P)
     (rigidSpace_iff.mp hp turn turn_order _)
-  have nx : ¬ AdmitsHSpaceStructure P := by
-    intro hp
-    have := FiniteT0.contractibleSpace_of_admitsHSpaceStructure hp
-    exact nf UpperBound.fixedPointProperty_of_contractibleSpace
   let ab := decide (AbelianHomeomorphismGroup P)
   let semi := decide (SemiregularSpace P)
-  have hp : ∀ i, (coordinate i).holds P ↔ profile v eu ab semi i = true := by
+  have hp : ∀ i, (coordinate i).holds P ↔ symmetryRow conn hs v eu ab semi i = true := by
     intro i
     obtain ⟨n0, n1, n2, n3, n4, n5, n9, n14, n15, n16, n17, n18⟩ := FastCap.negative n8 n11
     fin_cases i
@@ -135,27 +134,47 @@ theorem free_mem {P : Type} [PartialOrder P] [TopologicalSpace P] [Topology.IsUp
       iff_of_false n9 Bool.false_ne_true,
       decide_eq_true_iff.symm, iff_of_false n11 Bool.false_ne_true,
       iff_of_false n12 Bool.false_ne_true,
-      iff_of_true (inferInstanceAs (PreconnectedSpace P)) rfl, iff_of_false n14 Bool.false_ne_true,
+      hc, iff_of_false n14 Bool.false_ne_true,
       iff_of_false n15 Bool.false_ne_true, iff_of_false n16 Bool.false_ne_true,
       iff_of_false n17 Bool.false_ne_true, iff_of_false n18 Bool.false_ne_true,
       iff_of_false nf Bool.false_ne_true, iff_of_false nh Bool.false_ne_true,
-      iff_of_false nx Bool.false_ne_true, hh.simplyConnected, hh.aspherical,
+      hx, hh.simplyConnected, hh.aspherical,
       hh.abelianFundamentalGroup, hh.finiteFundamentalGroup, hh.torsionFreeFundamentalGroup,
       hh.acyclic, hh.rationallyAcyclic, hh.torsionFreeHomology, hh.trivialFirstHomology, he]
-  have eq : FastCap.decoratedRow (profile v eu ab semi) false abelian true false =
-      profile v eu abelian true := by
+  have eq : FastCap.decoratedRow (symmetryRow conn hs v eu ab semi) false abelian true false =
+      symmetryRow conn hs v eu abelian true := by
     funext i
     fin_cases i <;> rfl
   rw [← eq]
   cases abelian with
   | false =>
-    have hr : profile v eu ab semi ∈ realisedRows :=
+    have hr : symmetryRow conn hs v eu ab semi ∈ realisedRows :=
       ⟨P, inferInstance, inferInstance, inferInstance, hp⟩
-    exact Twins.twin_mem (r := profile v eu ab semi) hr rfl rfl
+    exact Twins.twin_mem (r := symmetryRow conn hs v eu ab semi) hr rfl rfl
   | true =>
-    exact Rigidify.marked_semi_mem (r := profile v eu ab semi) (b := false)
+    exact Rigidify.marked_semi_mem (r := symmetryRow conn hs v eu ab semi) (b := false)
       hp rfl rfl rfl turn turn_order turn_twice
       (fun x ↦ iff_of_false (turn_free x) Bool.false_ne_true)
+
+/-- The connected case automatically excludes an H-space structure. -/
+@[expose] def profile := symmetryRow true false
+
+theorem free_mem {P : Type} [PartialOrder P] [TopologicalSpace P] [Topology.IsUpperSet P]
+    [Finite P] [PathConnectedSpace P] (n8 : ¬ NormalSpace P) (n11 : ¬ ExtremallyDisconnected P)
+    (n12 : ¬ DimAtMostOneSpace P) {v : HomotopyValues} (hh : v.Agrees P)
+    {eu : Bool} (he : EulerCharacteristicZeroSpace P ↔ eu = true)
+    (turn : Equiv.Perm P) (turn_order : PreservesOrder turn)
+    (turn_free : ∀ x, turn x ≠ x) (turn_twice : ∀ x, turn (turn x) = x) (abelian : Bool) :
+    profile v eu abelian true ∈ realisedRows := by
+  have := t0Space_of_isUpperSet (α := P)
+  have nx : ¬ AdmitsHSpaceStructure P := by
+    intro hp
+    have := FiniteT0.contractibleSpace_of_admitsHSpaceStructure hp
+    obtain ⟨x, hx⟩ := fixedPointProperty_iff.mp UpperBound.fixedPointProperty_of_contractibleSpace
+      turn (fun a b ↦ (turn_order a b).mpr)
+    exact turn_free x hx
+  exact symmetry_mem n8 n11 n12 hh he (iff_of_true inferInstance rfl)
+    (iff_of_false nx Bool.false_ne_true) turn turn_order turn_free turn_twice abelian
 
 private theorem combine [PathConnectedSpace A] [PathConnectedSpace Y]
     (F : Frame A) (nn : ¬ NormalSpace Y) {v : HomotopyValues} (hh : v.Agrees (A × Y))

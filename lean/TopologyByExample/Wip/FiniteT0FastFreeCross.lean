@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0FastAcyclicProduct
+public import TopologyByExample.Wip.FiniteT0FastPairedWedge
 public import TopologyByExample.Wip.FiniteT0FastFreeSeam
 public import TopologyByExample.Wip.FiniteT0FastHigmanRows
 public import TopologyByExample.Wip.FiniteT0FastSphereRows
@@ -93,13 +94,26 @@ private theorem moves (x : unionSpace) : rotate x ≠ x := by
   · exact (exchange_rim h'.1).2 (congrArg (fun z : unionSpace ↦ z.val.1) h)
   · exact (exchange_rim h'.2).2 (congrArg (fun z : unionSpace ↦ z.val.2) h)
 
-theorem witness (ab : Bool) :
-    wordRow32 (if ab then 3833603200 else 3833603072) ∈ realisedRows := by
+open PerfectWedge
+
+theorem block : PerfectWedge.Piece unionSpace true 0 := by
   have hv := sphere_values pi (inferInstanceAs (AsphericalSpace unionSpace))
     (homology acyclic.vanish)
   have := acyclic
   have hq : RationallyAcyclicSpace Model := acyclic_rationallyAcyclic
   have eu := sphere_euler (T := unionSpace) (homology hq.vanish)
+  exact ⟨inferInstance, hv, (FiniteT0.eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero _).mp eu⟩
+
+theorem freeBlock : Free true 0 := by
+  let e : Equiv.Perm unionSpace := ⟨rotate, rotate, twice, twice⟩
+  have ho : PreservesOrder e := fun _ _ ↦ and_congr (exchange_order _ _) (exchange_order _ _)
+  exact ⟨unionSpace, inferInstance, inferInstance, inferInstance, inferInstance, e,
+    block, ho, moves, twice⟩
+
+theorem witness (ab : Bool) :
+    wordRow32 (if ab then 3833603200 else 3833603072) ∈ realisedRows := by
+  have hv := block.homotopy
+  have eu := (FiniteT0.eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero _).mpr block.number
   have := hv.trivialFirstHomology.mpr rfl
   have dim : ¬ DimAtMostOneSpace unionSpace := fun _ ↦
     Bool.false_ne_true (hv.abelianFundamentalGroup.mp
