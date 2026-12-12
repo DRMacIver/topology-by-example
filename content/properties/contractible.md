@@ -2,6 +2,8 @@
 name: Contractible
 aliases: []
 role: secondary
+cross_ids:
+  pi-base: P000199
 lean: ContractibleSpace X
 lean_invariant: TopologyByExample.Homeomorph.contractibleSpace_iff
 forms:

@@ -516,3 +516,23 @@ def test_staged_operator_with_staged_transfers(content, tmp_path, capsys):
     out = capsys.readouterr().out
     assert "WARNING" in out and "staged operator(s) toy-cone" in out
     assert (content / "spaces" / "toy-coned").is_dir()
+
+
+def test_pibase_coverage(content):
+    from topology_by_example.pibase_coverage import coverage
+
+    pb = toy_sources().pibase
+    c = load_content(content)
+    sp = c.spaces["s011"]
+    sp.cross_ids["pi-base"] = "S000001"
+    c.properties["beta"].cross_ids["pi-base"] = "~P000001"
+    sp.values["beta"].status = "lean"
+    report = coverage(c, pb)
+    assert len(report["claims"]) == len(pb.traits)
+    assert report["totals"] == {"disagrees": 1, "missing-property": 1, "missing-space": 4}
+    assert "P000003" in report["missing_properties"]
+    assert "S000001" not in report["missing_spaces"]
+    c.properties["beta"].cross_ids["pi-base"] = "P000001"
+    expanded = coverage(c, pb, deduced=True)
+    assert expanded["totals"]["matches"] == 1
+    assert any(x["status"] == "unproved" and not x["asserted"] for x in expanded["claims"])

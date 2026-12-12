@@ -14,7 +14,7 @@ example: '$\omega + 1$, the space $[0, \omega]$ of a convergent sequence with it
 example_name: 'the ordinal space $[0, \omega]$'
 cross_ids:
   steen-seebach: [23, 41]
-  pi-base: [S000020, S000034]
+  pi-base: S000020
 construction: base
 lean:
   module: TopologyByExample.Theorems.CountableOrdinalSpaces

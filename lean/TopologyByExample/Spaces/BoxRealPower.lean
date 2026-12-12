@@ -569,11 +569,11 @@ theorem continuous_rescale (w : ℕ → ℝ) : Continuous (rescale w) := by
   exact isOpen_box (fun n ↦ (hU n).preimage (continuous_const.mul continuous_id))
 
 /-- Every open box about zero contains a point separated from zero by a clopen set. -/
-theorem not_locallyConnected : ¬LocallyConnectedSpace Space := by
+theorem not_open_components : ¬∀ x : Space, IsOpen (connectedComponent x) := by
   intro h
   let z : Space := ⟨fun _ ↦ 0⟩
   obtain ⟨B, hB, hz, hsub⟩ := basis.exists_subset_of_mem_open
-    (show z ∈ connectedComponent z from mem_connectedComponent) isOpen_connectedComponent
+    (show z ∈ connectedComponent z from mem_connectedComponent) (h z)
   obtain ⟨U, hU, rfl⟩ := hB
   have hpick : ∀ n, ∃ t : ℝ, t ≠ 0 ∧ t ∈ U n := by
     intro n
@@ -598,6 +598,10 @@ theorem not_locallyConnected : ¬LocallyConnectedSpace Space := by
   change |((n : ℝ) / t n) * t n| < r at hnr
   rw [div_mul_cancel₀ _ (ht n), abs_of_nonneg (Nat.cast_nonneg n)] at hnr
   linarith
+
+/-- Local connectedness would make all components open. -/
+theorem not_locallyConnected : ¬LocallyConnectedSpace Space :=
+  fun _ ↦ not_open_components fun _ ↦ isOpen_connectedComponent
 
 /-- A compact neighbourhood would force first countability through the ordinary product. -/
 theorem not_weaklyLocallyCompact : ¬WeaklyLocallyCompactSpace Space := by

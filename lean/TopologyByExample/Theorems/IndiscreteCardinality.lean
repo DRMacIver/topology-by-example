@@ -36,4 +36,10 @@ theorem real_not_countable : ¬ Countable (WithTopology ℝ ⊤) := by
   have : Countable ℝ := (WithTopology.equiv ℝ ⊤).symm.injective.countable
   exact not_countable this
 
+/-- The indiscrete natural numbers form an infinite space. -/
+theorem nat_not_finite : ¬ Finite (WithTopology ℕ ⊤) := by
+  intro h
+  have : Finite ℕ := Finite.of_injective _ (WithTopology.equiv ℕ ⊤).symm.injective
+  exact not_finite ℕ
+
 end TopologyByExample.IndiscreteCardinality

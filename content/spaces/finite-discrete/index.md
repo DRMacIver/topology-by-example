@@ -4,13 +4,13 @@ aliases: [two-point discrete space, finite discrete space, discrete topology on 
 family: discrete-spaces
 hypothesis: [finite, nontrivial]
 hypothesis_phrase: "$X$ is finite with at least two points"
-order: 0
+order: -1
 witness: {X: "Bool"}
 example: "the two-point set $\\{0, 1\\}$"
 example_name: "the two-point discrete space"
 cross_ids:
   steen-seebach: [1]
-  pi-base: [S000001, S000189]
+  pi-base: S000001
 construction: base
 forms:
   subject: the finite discrete space with at least two points

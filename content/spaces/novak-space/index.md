@@ -1,6 +1,7 @@
 ---
 name: Novak space
 cross_ids:
+  pi-base: S000109
   steen-seebach: [112]
 construction: base
 conditions:
