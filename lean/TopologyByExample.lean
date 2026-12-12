@@ -776,6 +776,7 @@ public import TopologyByExample.Theorems.CollapseParovicenko
 public import TopologyByExample.Theorems.CollapseQuotient
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CombBroomArcs
+public import TopologyByExample.Theorems.CompactAbelianAction
 public import TopologyByExample.Theorems.CompactAvoidance
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
 public import TopologyByExample.Theorems.CompactBiconnectedObstructions
