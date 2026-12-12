@@ -149,7 +149,7 @@ site rendering are outside the Lean proof.
 
 ## Reproducing the table
 
-From the repository root, check the bundle certificates and then the generated
+From the repository root, check both cylinder constructions and then the generated
 catalogue and classification. Omit `--check` to regenerate them in that order.
 The last command measures a cold build
 of the table with unrelated dependencies cached. Choose a fresh output directory.
@@ -179,6 +179,29 @@ points, so adding just 142 upper leaves gives a rigid semiregular space
 for `1419257024`. Together with variants obtained by adding two or three
 points and taking disjoint unions, these seeds bring twelve more witnesses
 under the cap. See [the profile proofs](../lean/TopologyByExample/Wip/FiniteT0FastBundleRows.lean).
+
+## The Higman double
+
+Use a second copy of the Higman space in place of the bundle and precompose
+one attaching map with a half-turn of the circle. Both attaching maps remain
+injective on fundamental groups. The resulting 326-point double mapping
+cylinder is aspherical. Mayer–Vietoris shifts the reduced homology of the
+circle up one degree because both ends are acyclic.
+
+The cylinder reduces by beat deletions to 190 points. A checked automorphism
+search on this core finds exactly the identity and a free involution. This
+gives word `1686118528`. Adding upper leaves at all 158 nonmaxima preserves
+the free involution. To get a rigid semiregular example instead, mark one
+point of each orbit with a lower leaf before adding upper leaves. See
+[the double and its decorations](../lean/TopologyByExample/Wip/FiniteT0FastDoubleRows.lean).
+
+For a rigid example without semiregularity, a single new maximum suffices.
+Place it above a point with largest principal ideal. Every automorphism fixes
+the new maximum and its immediate predecessor. The involution moves that
+predecessor, so only the identity remains. Two new maxima at the same point
+allow just their transposition. See [the pinned examples](../lean/TopologyByExample/Wip/FiniteT0FastPinnedDouble.lean).
+These constructions and their variants bring ten more profiles within the
+cap, four of them below 200 points.
 
 ## Small candidate orders
 

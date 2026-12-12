@@ -88,12 +88,18 @@ TORUS_SIZE = 2 * 161 * 4 + 16
 FIXED_TORUS = TORUS_SIZE + 4 * (TORUS_SIZE + 3)
 # Point and maximum counts of small structural seeds.
 FENCED_SEEDS = {
+    1687167168: (191, 32), 1687167104: (192, 33),
+    1686118528: (190, 32), 1686119552: (348, 190), 1687168192: (538, 285),
     1419256000: (167, 25), 1419257024: (309, 167),
     18359488: (158, 84), 2165843136: (221, 117), 2778211520: (63, 33),
     613950656: (121, 63), 76555456: (179, 93),
     345515200: (877, 449), 337126592: (983, 507),
 }
 STRUCTURAL = {
+    **{w: ("FastPinnedDouble", f"DoubleCylinder.HigmanDouble.{name}", FENCED_SEEDS[w][0])
+       for w, name in [(1687167168, "single"), (1687167104, "pair")]},
+    **{w: ("FastDoubleRows", f"DoubleCylinder.HigmanDouble.{name}", FENCED_SEEDS[w][0])
+       for w, name in [(1686118528, "witness"), (1686119552, "semi"), (1687168192, "separate")]},
     18359488: ("FastFixedAbelian", "FixedAbelian.nonzero", FENCED_SEEDS[18359488][0]),
     2165843136: ("FastFixedAbelian", "FixedAbelian.zero", FENCED_SEEDS[2165843136][0]),
     2778211520: ("FastFixedCircle", "FixedCircle.witness", FENCED_SEEDS[2778211520][0]),
@@ -133,8 +139,7 @@ STRUCTURAL = {
     **{word + (128 if ab else 0): ("FastPerfectRows",
                                    f"(PerfectWedge.{name} {str(ab).lower()})",
                                    symmetry_cost(size, ab))
-       for word, name, size in [(1686119424, "connected", PAIRED),
-                                (3835692032, "isolated", PAIRED + 2)]
+       for word, name, size in [(3835692032, "isolated", PAIRED + 2)]
        for ab in (False, True)},
     3833603072: ("FastFreeCross", "(HigmanAspherical.FreeSeam.witness false)", symmetry_cost(FREE_UNION, False)),
     3833603200: ("FastFreeCross", "(HigmanAspherical.FreeSeam.witness true)",

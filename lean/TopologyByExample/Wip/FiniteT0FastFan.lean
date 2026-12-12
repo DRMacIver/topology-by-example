@@ -11,10 +11,11 @@ import TopologyByExample.Crosswalk.AssertDecl
 /-!
 # A single family of interchangeable maxima
 
-Start from a rigid order and attach one, two or three new points
+Start from an order and attach one, two or three new points
 above a point whose principal ideal has maximum cardinality. Each new point
 has more predecessors than any original point. Thus every automorphism
-restricts to the original order, where it fixes every point. The new tips
+restricts to the original order and fixes the chosen point. When that point
+has trivial stabilizer, the original points are fixed. The new tips
 can be permuted arbitrarily, giving an abelian group for two tips and a
 nonabelian group for three. One tip destroys semiregularity. With at least two tips,
 semiregularity is equivalent to that of the original order. For three tips
@@ -156,12 +157,19 @@ private theorem anchorLe [Finite X] (d : Largest x) (hk : 0 < k)
       exact le
   exact below
 
-private theorem fixOld [Finite X] (d : Largest x) (hr : OrderRigid X)
+/-- Fixing the anchor forces every point of the original space to be fixed. -/
+def Pinned {X : Type} [PartialOrder X] (x : X) : Prop :=
+  ∀ e : Equiv.Perm X, PreservesOrder e → e x = x → ∀ a, e a = a
+
+private theorem fixOld [Finite X] (d : Largest x) (hr : Pinned x) (hk : 0 < k)
     (f : Equiv.Perm (Fan x k))
     (hf : PreservesOrder f) (a : X) : f (old a) = old a :=
-  PerfectWedge.fixImage (i := old) (p := collapse.r) (fun _ ↦ rfl)
+  PerfectWedge.fixImageOf (i := old) (p := collapse.r) (fun _ ↦ rfl)
     collapse.mi collapse.mr
-    hr f hf (keep d f hf) (keep d _ hf.symm) a
+    f hf (fun e he h ↦ hr e he (old.inj ((h x).trans (by
+      refine le_antisymm (anchorLe d hk f hf) ?_
+      have le := (hf _ _).mpr (anchorLe d hk _ hf.symm)
+      rwa [f.apply_symm_apply] at le)))) (keep d f hf) (keep d _ hf.symm) a
 
 private def liftPerm (e : Equiv.Perm (Fin k)) : Equiv.Perm (Fan x k) :=
   (asSum.trans (Equiv.sumCongr (Equiv.refl _) e)).trans asSum.symm
@@ -182,22 +190,22 @@ private theorem notRigid (h : 2 ≤ k) : ¬ OrderRigid (Fan x k) := by
   rw [Equiv.swap_apply_left] at e
   exact Nat.one_ne_zero (congrArg Fin.val e)
 
-private theorem tipAction [Finite X] (d : Largest x) (hr : OrderRigid X)
+private theorem tipAction [Finite X] (d : Largest x) (hr : Pinned x)
     (f : Equiv.Perm (Fan x 2))
     (hf : PreservesOrder f) : ∃ e : Equiv.Perm (Fin 2), ∀ i, f (tip i) = tip (e i) := by
   have ht (i : Fin 2) : ∃ j, f (tip i) = tip j := by
     cases eq : f (tip i) with
-    | old a => exact nomatch f.injective (eq.trans (fixOld d hr f hf a).symm)
+    | old a => exact nomatch f.injective (eq.trans (fixOld d hr (by decide) f hf a).symm)
     | tip j => exact ⟨j, rfl⟩
   choose g hg using ht
   have inj : Function.Injective g := fun a b e ↦ tip.inj (f.injective
     ((hg a).trans ((congrArg tip e).trans (hg b).symm)))
   exact ⟨Equiv.ofBijective g (Finite.injective_iff_bijective.mp inj), hg⟩
 
-private theorem commute [Finite X] (d : Largest x) (hr : OrderRigid X) :
+private theorem commute [Finite X] (d : Largest x) (hr : Pinned x) :
     OrderAutomorphismsCommute (Fan x 2) := by
   rintro f g hf hg (a | i)
-  · rw [fixOld d hr f hf, fixOld d hr g hg, fixOld d hr f hf]
+  · rw [fixOld d hr (by decide) f hf, fixOld d hr (by decide) g hg, fixOld d hr (by decide) f hf]
   obtain ⟨e, he⟩ := tipAction d hr f hf
   obtain ⟨l, hl⟩ := tipAction d hr g hg
   rw [he, hl, he, hl]
@@ -261,12 +269,12 @@ private theorem single (mx : IsMax x) : ¬ SemiregularSpace (Fan x 1) := by
   · exact ⟨tip 0, le_rfl, mx ha⟩
   · exact ⟨tip 0, le_rfl, Subsingleton.elim i (0 : Fin 1)⟩
 
-private theorem oneRigid [Finite X] (d : Largest x) (hr : OrderRigid X) :
+private theorem oneRigid [Finite X] (d : Largest x) (hr : Pinned x) :
     OrderRigid (Fan x 1) := by
   rintro f hf (a | i)
-  · exact fixOld d hr f hf a
+  · exact fixOld d hr (by decide) f hf a
   · cases eq : f (tip i) with
-    | old a => exact absurd (f.injective (eq.trans (fixOld d hr f hf a).symm)) (by simp)
+    | old a => exact absurd (f.injective (eq.trans (fixOld d hr (by decide) f hf a).symm)) (by simp)
     | tip j => exact congrArg tip (Subsingleton.elim j i)
 
 private theorem reflectED [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X] (hk : 0 < k)
@@ -290,11 +298,10 @@ private theorem reflectED [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X
 
 theorem agrees [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X] {r : Slices.Row 32}
     (h : ∀ i, (coordinate i).holds X ↔ r i = true)
-    (rig : k ≠ 3 → r 6 = true) (hn : r 8 = false) (he : r 11 = false) (hd : r 12 = false)
+    (hr : k ≠ 3 → Pinned x) (hn : r 8 = false) (he : r 11 = false) (hd : r 12 = false)
     (mx : IsMax x) (d : Largest x) (hk : k = 1 ∨ k = 2 ∨ k = 3) :
     ∀ i, (coordinate i).holds (Fan x k) ↔
       decoratedRow r (k == 1) (k != 3) (if k = 1 then false else r 10) true i = true := by
-  have hr (hk : k ≠ 3) := rigidSpace_iff.mp ((h 6).mpr (rig hk))
   refine collapse.row h ?_ ?_ ?_ ?_ ?_ ?_ (iff_of_true ?_ rfl)
   · intro n
     apply Bool.false_ne_true (hn.symm.trans ((h 8).mp ?_))
@@ -364,7 +371,8 @@ def certified {w v : ℕ} (k : ℕ) (b : Certified w)
   ⟨model b.model p.point k, by
     unfold Model.Realises
     rw [← h.2.2.2.2.2, ← word_eq _ _ h.2.2.2.2.1]
-    exact agrees b.correct h.1 h.2.1 h.2.2.1 h.2.2.2.1 p.spec.1 p.spec.2.1 h.2.2.2.2.1⟩
+    exact agrees b.correct (fun hk e he _ ↦ rigidSpace_iff.mp ((b.correct 6).mpr (h.1 hk)) e he)
+      h.2.1 h.2.2.1 h.2.2.2.1 p.spec.1 p.spec.2.1 h.2.2.2.2.1⟩
 
 assert_standard_axioms certified
 

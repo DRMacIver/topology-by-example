@@ -13,8 +13,8 @@ def test_concrete_catalogue():
     initial = gen.plan()
     plan, costs = catalogue.smaller_plan(initial)
     assert initial.words() == plan.words()
-    assert len(costs) >= 2092
-    assert sum(n < 200 for n, _ in costs.values()) >= 1802
+    assert len(costs) >= 2102
+    assert sum(n < 200 for n, _ in costs.values()) >= 1806
     assert all(0 <= m <= n <= 1000 for n, m in costs.values())
     assert costs[2776642688] == (6, 4)
     assert costs[2776641664] == (10, 4)
@@ -22,6 +22,11 @@ def test_concrete_catalogue():
     assert direct.keys() == gen.MARKED_WEDGES.keys() | {270017728, 2761434304, 2216174784}
     assert costs[2761434304][0] == 208
     assert costs[613950656] == (121, 63)
+    assert costs[1686118528] == (190, 32)
+    assert costs[1686119552] == (348, 190)
+    assert costs[1687167168] == (191, 32)
+    assert costs[1687167104] == (192, 33)
+    assert costs[1687168192] == (538, 285)
     assert costs[1419256000] == (167, 25)
     assert costs[1419257024] == (309, 167)
     assert costs[1149239424] == (334, 50)
@@ -175,8 +180,8 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=158, pair=278, double=444, twins=155, cap=285, rigid=22,
-                         fan=709, fence=7, product=138, wedge=31, structural=33)
+    assert kinds == dict(code=158, pair=278, double=444, twins=154, cap=281, rigid=21,
+                         fan=712, fence=7, product=138, wedge=31, structural=36)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)
 
@@ -226,4 +231,12 @@ def test_bundle_attachment_certificates():
 
     for suffix, text in attachment.generate().items():
         path = catalogue.compact.doubles.DIRECTORY / f"FiniteT0FastBundle{suffix}.lean"
+        assert path.read_text() == text
+
+
+def test_higman_double_certificates():
+    import gen_finite_t0_bundle_attachment as attachment
+
+    for suffix, text in attachment.generate_double().items():
+        path = catalogue.compact.doubles.DIRECTORY / f"FiniteT0FastDouble{suffix}.lean"
         assert path.read_text() == text

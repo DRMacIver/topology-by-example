@@ -139,9 +139,11 @@ private theorem keepsLeft (hx : IsMax x) (hy : IsMax y)
   rw [eq, f.symm_apply_apply]
   rfl
 
-theorem fixImage {i : X → Z} {p : Z → X} (inv : Function.LeftInverse p i)
-    (mi : Monotone i) (mp : Monotone p) (rig : OrderRigid X)
+theorem fixImageOf {i : X → Z} {p : Z → X} (inv : Function.LeftInverse p i)
+    (mi : Monotone i) (mp : Monotone p)
     (f : Equiv.Perm Z) (hf : PreservesOrder f)
+    (rig : ∀ e : Equiv.Perm X, PreservesOrder e →
+      (∀ a, i (e a) = f (i a)) → ∀ a, e a = a)
     (keep : ∀ a, i (p (f (i a))) = f (i a))
     (back : ∀ a, i (p (f.symm (i a))) = f.symm (i a)) (a : X) : f (i a) = i a := by
   let e : Equiv.Perm X := {
@@ -156,7 +158,14 @@ theorem fixImage {i : X → Z} {p : Z → X} (inv : Function.LeftInverse p i)
     have h' := mi h
     rw [keep, keep] at h'
     simpa only [inv u, inv v] using mp ((hf _ _).mp h')
-  exact (keep a).symm.trans (congrArg i (rig e he a))
+  exact (keep a).symm.trans (congrArg i (rig e he keep a))
+
+theorem fixImage {i : X → Z} {p : Z → X} (inv : Function.LeftInverse p i)
+    (mi : Monotone i) (mp : Monotone p) (rig : OrderRigid X)
+    (f : Equiv.Perm Z) (hf : PreservesOrder f)
+    (keep : ∀ a, i (p (f (i a))) = f (i a))
+    (back : ∀ a, i (p (f.symm (i a))) = f.symm (i a)) (a : X) : f (i a) = i a :=
+  fixImageOf inv mi mp f hf (fun e he _ ↦ rig e he) keep back a
 
 theorem rigidAxes [Finite X] [Finite Y] (hx : IsMax x) (hy : IsMax y)
     (dx : Largest x) (dy : Largest y) (lx : ∃ a, a < x) (ly : ∃ b, b < y)

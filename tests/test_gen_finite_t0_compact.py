@@ -73,6 +73,7 @@ def test_compact_plan():
     base = gen.sources()
     old = {w: s for w, s in base.items()
            if w not in gen.low_dim.ROWS and s.namespace not in {
+                               "FastDoubleRows", "FastPinnedDouble",
                                "FastFreeCross", "FastPerfectRows", "FastKleinRows",
                                "FastTorsionRows", "FastFixedRows", "FastAttachmentRows",
                                "FastPuncturedRows", "FastBundleRows", "FastJoinRows",
@@ -164,7 +165,10 @@ def test_compact_plan():
     abelian_seeds = {18359488, 2165843136}
     assert p.direct.keys() & abelian == abelian_seeds
     assert p.direct.keys() & low == gen.low_dim.ROWS.keys()
-    assert len(p.direct.keys() - set(gen.SMALL_SEEDS) - join_seeds - circle_seeds - abelian_seeds - low) <= 198
+    double = {1686118528, 1686119552, 1687167168, 1687167104, 1687168192}
+    assert double <= p.direct.keys()
+    other = p.direct.keys() - double - join_seeds - circle_seeds - abelian_seeds - low
+    assert len(other - set(gen.SMALL_SEEDS)) <= 196
     assert {2181047424, 33563776} <= p.spheres.keys()
     assert all(base[w] == s for w, s in p.direct.items())
     assert all(gen.doubles.double(x, connected_only=False) == w for w, x in p.copies.items())
