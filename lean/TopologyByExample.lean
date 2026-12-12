@@ -1338,6 +1338,7 @@ public import TopologyByExample.Theorems.StoneCechButterflyRecursion
 public import TopologyByExample.Theorems.StoneCechButterflyStep
 public import TopologyByExample.Theorems.StoneCechClosedCopies
 public import TopologyByExample.Theorems.StoneCechConstruction
+public import TopologyByExample.Theorems.StoneCechHomeoFixed
 public import TopologyByExample.Theorems.StoneCechRemainder
 public import TopologyByExample.Theorems.StoneCechRemainderInterface
 public import TopologyByExample.Theorems.StoneCechUniversal
