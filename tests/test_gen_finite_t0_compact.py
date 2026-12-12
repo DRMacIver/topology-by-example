@@ -8,6 +8,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import gen_finite_t0_compact as gen  # noqa: E402
 
 
+def test_share_homology():
+    def block(name, cert):
+        return (f"namespace {name}\n\n/-- {name}. -/\ndef code : Code := C\n"
+                f"def cert : FCert := {cert}\nend {name}\n")
+
+    a = block("A", "first")
+    b = block("B", "first")
+    c = block("C", "different")
+    refs = "HomologyCert.B.code HomologyCert.B.agrees HomologyCert.BB.code"
+    assert gen.share_homology(a + b + c + refs) == (
+        a + c + "HomologyCert.A.code HomologyCert.A.agrees HomologyCert.BB.code")
+
+
 def test_compact_plan():
     p = gen.plan()
     original = gen.doubles.sources()

@@ -571,6 +571,28 @@ def scoped_opens(body: str, available: set[str]) -> str:
                         "open MapSearch Pi1Cert.Examples")
 
 
+def share_homology(body: str) -> str:
+    """Reuse identical homology proofs for wedge summands within a compilation unit."""
+    seen = {}
+    aliases = {}
+
+    def retain(match: re.Match) -> str:
+        name, proof = match.groups()
+        if "def cert : FCert" not in proof:
+            return match[0]
+        first = seen.setdefault(proof, name)
+        if first == name:
+            return match[0]
+        aliases[name] = first
+        return ""
+
+    body = re.sub(r"^namespace (\w+)\n\n/-- [^\n]* -/\n(def code : Code := .*?)^end \1\n",
+                  retain, body, flags=re.M | re.S)
+    for name, first in aliases.items():
+        body = body.replace(f"HomologyCert.{name}.", f"HomologyCert.{first}.")
+    return body
+
+
 def extract(p: Plan, count: int = 0) -> tuple[list[str], list[str]]:
     """Read the Lean index from a previous build and slice back from the seed theorems."""
     src = doubles.DIRECTORY
@@ -644,7 +666,7 @@ def extract(p: Plan, count: int = 0) -> tuple[list[str], list[str]]:
         # AsphericalFree and Aspherical.Acyclicity are now in scope together.
         body = body.replace("(acyclic_of_simplyConnected_aspherical ha)",
                             "(TopologyByExample.acyclic_of_simplyConnected_aspherical ha)")
-        return group_literals(reuse_upper_sets(column_checks(body), packed=True))
+        return share_homology(group_literals(reuse_upper_sets(column_checks(body), packed=True)))
 
     imports.add("public import TopologyByExample.Wip.FiniteT0FastPieces")
     imports.add(LITERAL)
