@@ -41,6 +41,7 @@ public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.EitherOr
 public import TopologyByExample.Spaces.ErdosCardinality
 public import TopologyByExample.Spaces.ErdosClopen
+public import TopologyByExample.Spaces.ErdosHomogeneity
 public import TopologyByExample.Spaces.ErdosNormExtension
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.ErdosProperties
@@ -92,6 +93,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
@@ -161,6 +163,7 @@ public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesGlue
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
@@ -387,6 +390,9 @@ example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgePr
 -- bridge-tree-bing-h: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH) :=
     TopologyByExample.BridgeProfiles.BingH.not_hasDispersionPoint
+-- bridge-tree-bing-h: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.BingH :=
+    TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
 -- bridge-tree-bing-h: metrizable = false
 example : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.BingH) :=
     TopologyByExample.BridgeProfiles.BingH.not_metrizableSpace
@@ -1010,6 +1016,9 @@ example : Nonempty TopologyByExample.ErdosNormExtension :=
     inferInstance
 -- erdos-space
 noncomputable example : TopologicalSpace TopologyByExample.ErdosSpace := inferInstance
+-- erdos-space: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ErdosSpace :=
+    TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_addGroup
 -- erdos-space: cardinality-c = true
 example : Cardinal.mk TopologyByExample.ErdosSpace = Cardinal.continuum :=
     TopologyByExample.ErdosSpace.cardinalityContinuum
@@ -1028,6 +1037,9 @@ example : SecondCountableTopology TopologyByExample.ErdosSpace :=
 -- erdos-space: sigma-compact = false
 example : ¬(SigmaCompactSpace TopologyByExample.ErdosSpace) :=
     TopologyByExample.ErdosSpace.not_sigmaCompactSpace
+-- erdos-space: strongly-2-homogeneous = true
+example : TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.ErdosSpace :=
+    TopologyByExample.ErdosSpace.stronglyTwoHomogeneousSpace
 -- erdos-space: totally-separated = true
 example : TotallySeparatedSpace TopologyByExample.ErdosSpace :=
     inferInstance
