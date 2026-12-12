@@ -202,7 +202,7 @@ class ConditionalProof:
             rule = self.fresh()
             self.lines.append(f'have {rule} : {statement} := by')
             keep = [pair[0][0] for pair in conds] + axiom_args
-            self.lines.append('  clear * - ' + ' '.join(keep))
+            self.lines.append(' '.join(['  clear * -', *keep]))
             self.lines += ['  '+line for line in local]
             if hyps:
                 self.lines.append('  intro '+' '.join('h'+str(i) for i in range(1,len(hyps)+1)))

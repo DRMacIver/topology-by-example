@@ -85,8 +85,10 @@ public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CardinalityAlephOne
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
@@ -103,6 +105,7 @@ public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableComplementExtensionBiconnected
 public import TopologyByExample.Theorems.CountableComplementMetacompact
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
@@ -162,6 +165,7 @@ public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.ReciprocalSubsets
+public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderTopologies
@@ -174,6 +178,7 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.SpaceProperties.SorgenfreyPowerBaire
@@ -508,6 +513,9 @@ example : PreconnectedSpace TopologyByExample.CountableComplementExtension :=
 -- countable-complement-extension: countable-chain-condition = true
 example : ∀ S : Set (Set TopologyByExample.CountableComplementExtension), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
     TopologyByExample.CountableComplementExtension.countableChainCondition
+-- countable-complement-extension: countable-sets-closed = true
+example : TopologyByExample.CountableSetsClosed TopologyByExample.CountableComplementExtension :=
+    TopologyByExample.CountableComplementExtension.countableSetsClosed
 -- countable-complement-extension: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.CountableComplementExtension) :=
     TopologyByExample.CountableComplementExtension.not_countablyMetacompactSpace
@@ -551,6 +559,9 @@ example : Nonempty (ℕ → TopologyByExample.SorgenfreyLine) :=
     inferInstance
 -- deleted-tychonoff-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.DeletedTychonoffCorkscrew.Space := inferInstance
+-- deleted-tychonoff-corkscrew: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.DeletedTychonoffCorkscrew.Space = Cardinal.aleph 1 :=
+    TopologyByExample.DeletedTychonoffCorkscrew.cardinality
 -- deleted-tychonoff-corkscrew: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.DeletedTychonoffCorkscrew.Space ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.DeletedTychonoffCorkscrew.cardinality
@@ -593,6 +604,9 @@ example : RegularSpace TopologyByExample.DeletedTychonoffCorkscrew.Space :=
 -- deleted-tychonoff-corkscrew: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.DeletedTychonoffCorkscrew.Space :=
     TopologyByExample.DeletedTychonoffCorkscrew.scatteredSpace
+-- deleted-tychonoff-corkscrew: strongly-kc = false
+example : ¬(TopologyByExample.StronglyKCSpace TopologyByExample.DeletedTychonoffCorkscrew.Space) :=
+    TopologyByExample.DeletedTychonoffCorkscrew.not_stronglyKC
 -- deleted-tychonoff-corkscrew: totally-separated = true
 example : TotallySeparatedSpace TopologyByExample.DeletedTychonoffCorkscrew.Space :=
     TopologyByExample.DeletedTychonoffCorkscrew.totallySeparatedSpace
@@ -659,6 +673,9 @@ example : Nontrivial TopologyByExample.DispersionCantorChain :=
     inferInstance
 -- double-pointed-cocountable
 noncomputable example : TopologicalSpace (TopologyByExample.CocountableTopology ℝ × WithTopology Bool ⊤) := inferInstance
+-- double-pointed-cocountable: sigma-relatively-compact = false
+example : ¬(TopologyByExample.CoverGames.SigmaRelative (TopologyByExample.CocountableTopology ℝ × WithTopology Bool ⊤)) :=
+    TopologyByExample.CoverGames.not_sigma_double
 -- efimov-non-tight-ord-ad-cone
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.EfimovNonTightOrdADCone.Space required_pos_diamond) := inferInstance
 -- efimov-non-tight-ord-ad-cone: compact = true
@@ -1350,6 +1367,9 @@ example : ∀ s : Set (Topology.WithUpper ℝ × WithDiscreteTopology ℝ), s.In
     TopologyByExample.RightOrderRealsTimesDiscreteReals.limitPointCompact
 -- rudin-dowker-space
 noncomputable example : TopologicalSpace TopologyByExample.RudinDowker.Space := inferInstance
+-- rudin-dowker-space: cardinality-aleph-one = false
+example : ¬(Cardinal.mk TopologyByExample.RudinDowker.Space = Cardinal.aleph 1) :=
+    TopologyByExample.CardinalityAlephOne.ne_of_sequences TopologyByExample.RudinDowker.cardinality
 -- Case 1 of rudin-dowker-space/cardinality-at-most-2-to-c: power-continuum-at-least-aleph-omega → cardinality-at-most-2-to-c = true
 example : (Cardinal.aleph.{0} Ordinal.omega0 ≤ 2 ^ Cardinal.continuum) → (Cardinal.mk TopologyByExample.RudinDowker.Space ≤ 2 ^ Cardinal.continuum) :=
     TopologyByExample.RudinDowker.cardinalityAtMostPowerContinuum_of_alephOmega_le
@@ -1424,6 +1444,9 @@ example : Nontrivial TopologyByExample.RudinDowker.Space :=
     inferInstance
 -- sierpinski-space
 noncomputable example : TopologicalSpace Prop := inferInstance
+-- sierpinski-space: at-least-three-points = false
+example : ¬(3 ≤ Cardinal.mk Prop) :=
+    TopologyByExample.SmallCardinalities.not_three Cardinal.mk_Prop
 -- sierpinski-space: completely-normal = true
 example : CompletelyNormalSpace Prop :=
     inferInstance
@@ -1451,6 +1474,9 @@ example : T0Space Prop :=
 -- sierpinski-space: t1 = false
 example : ¬(T1Space Prop) :=
     TopologyByExample.Sierpinski.not_t1Space
+-- sierpinski-space: ultraparacompact = true
+example : TopologyByExample.UltraparacompactSpace Prop :=
+    TopologyByExample.sierpinski_ultra
 -- Result sierpinski-space/classifies-open-sets: Continuous maps to Sierpiński space are open sets
 noncomputable example := @continuous_Prop
 assert_standard_axioms continuous_Prop

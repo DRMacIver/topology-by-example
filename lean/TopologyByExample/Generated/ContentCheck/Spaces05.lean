@@ -67,6 +67,7 @@ public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+public import TopologyByExample.Spaces.PengWu
 public import TopologyByExample.Spaces.RationalTangentDisc
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
@@ -79,11 +80,13 @@ public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
@@ -97,13 +100,16 @@ public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
+public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
+public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact
 public import TopologyByExample.Theorems.DeletedTychonoffMetacompact
 public import TopologyByExample.Theorems.DenseFilterExpansion
+public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
@@ -113,6 +119,7 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
+public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
@@ -120,6 +127,7 @@ public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.FilterAttachment
+public import TopologyByExample.Theorems.FixedPointProperty
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
@@ -146,6 +154,8 @@ public import TopologyByExample.Theorems.Morita.Balogh.Setup
 public import TopologyByExample.Theorems.Morita.BingH
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
+public import TopologyByExample.Theorems.NetworkValues
+public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
@@ -168,8 +178,10 @@ public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderTopologies
+public import TopologyByExample.Theorems.SeparableCompression
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -179,6 +191,7 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.SpecializationPairs
@@ -199,6 +212,7 @@ public import TopologyByExample.Theorems.TriageBatch7Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -255,6 +269,10 @@ noncomputable example (X : Type u) : TopologicalSpace (TopologyByExample.Cocount
 example (X : Type u) :
     TopologyByExample.AnticompactSpace (TopologyByExample.CocountableTopology X) :=
     TopologyByExample.CocountableTopology.anticompactSpace
+-- Family value cocountable-topology/countable-sets-closed: countable-sets-closed = true
+example (X : Type u) :
+    TopologyByExample.CountableSetsClosed (TopologyByExample.CocountableTopology X) :=
+    TopologyByExample.CocountableTopology.countableSetsClosed
 -- Family value cocountable-topology/hyperconnected: hyperconnected = true when uncountable
 example (X : Type u) [h_uncountable : Uncountable X] :
     PreirreducibleSpace (TopologyByExample.CocountableTopology X) :=
@@ -271,6 +289,14 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.CocountableTopology X)) :=
     TopologyByExample.CocountableTopology.not_biconnected
+-- Family value cocountable-topology/not-closed-retracts: closed-retracts = false when uncountable
+example (X : Type u) [h_uncountable : Uncountable X] :
+    ¬(TopologyByExample.ClosedRetracts (TopologyByExample.CocountableTopology X)) :=
+    TopologyByExample.CocountableTopology.not_closedRetracts
+-- Family value cocountable-topology/not-door: door = false when uncountable
+example (X : Type u) [h_uncountable : Uncountable X] :
+    ¬(TopologyByExample.DoorSpace (TopologyByExample.CocountableTopology X)) :=
+    TopologyByExample.CocountableTopology.not_door
 -- Family value cocountable-topology/not-separable: separable = false when uncountable
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(TopologicalSpace.SeparableSpace (TopologyByExample.CocountableTopology X)) :=
@@ -279,10 +305,22 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬ IsMeagre (Set.univ : Set (TopologyByExample.CocountableTopology X)) :=
     TopologyByExample.CocountableTopology.not_isMeagre_univ
+-- Family value cocountable-topology/sigma-relatively-compact: sigma-relatively-compact = false when uncountable
+example (X : Type u) [h_uncountable : Uncountable X] :
+    ¬(TopologyByExample.CoverGames.SigmaRelative (TopologyByExample.CocountableTopology X)) :=
+    TopologyByExample.CoverGames.not_sigma_cocountable
+-- Family value cocountable-topology/strategically-rothberger: strategically-rothberger = true
+example (X : Type u) :
+    TopologyByExample.CoverGames.Wins .point .one .history (TopologyByExample.CocountableTopology X) :=
+    TopologyByExample.CoverGames.cocountable
 -- Family value cocountable-topology/t1: t1 = true
 example (X : Type u) :
     T1Space (TopologyByExample.CocountableTopology X) :=
     TopologyByExample.CocountableTopology.t1Space
+-- Family value cocountable-topology/toronto: toronto = true
+example (X : Type u) :
+    TopologyByExample.TorontoSpace (TopologyByExample.CocountableTopology X) :=
+    TopologyByExample.CocountableTopology.toronto
 -- Result cocountable-topology/countable-discrete: Countable sets give the discrete topology
 noncomputable example := @TopologyByExample.CocountableTopology.discreteTopology
 assert_standard_axioms TopologyByExample.CocountableTopology.discreteTopology
@@ -308,6 +346,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_nonempty : Nonempty X] :
     TopologyByExample.AlmostDiscreteSpace (TopologyByExample.OpenExtension X) :=
     inferInstance
+-- Family value excluded-point-topologies/at-least-three-points: at-least-three-points = true when nontrivial
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    3 ≤ Cardinal.mk (TopologyByExample.OpenExtension X) :=
+    TopologyByExample.SmallCardinalities.three_option (X := X)
 -- Family value excluded-point-topologies/at-least-two-points: subsingleton = false when nonempty
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_nonempty : Nonempty X] :
     ¬(Subsingleton (TopologyByExample.OpenExtension X)) :=
@@ -320,10 +362,18 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] :
     Countable (TopologyByExample.OpenExtension X) :=
     inferInstance
+-- Family value excluded-point-topologies/fixed-point-property: fixed-point-property = true
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.FixedPointProperty (TopologyByExample.OpenExtension X) :=
+    TopologyByExample.OpenExtension.fixedPointProperty
 -- Family value excluded-point-topologies/has-dispersion-point: has-dispersion-point = true
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension X) :=
     TopologyByExample.OpenExtension.hasDispersionPoint_iff.mpr inferInstance
+-- Family value excluded-point-topologies/infinite: finite = false when infinite
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_infinite : Infinite X] :
+    ¬(Finite (TopologyByExample.OpenExtension X)) :=
+    TopologyByExample.openExtension_not_finite
 -- Family value excluded-point-topologies/nonempty: nonempty = true
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     Nonempty (TopologyByExample.OpenExtension X) :=
@@ -395,6 +445,10 @@ example : Uncountable ℝ :=
 example (X : Type u) [h_uncountable : Uncountable X] :
     TopologyByExample.AnticompactSpace (TopologyByExample.CocountableTopology X) := by
   exact TopologyByExample.CocountableTopology.anticompactSpace
+-- cocountable-reals: countable-sets-closed = true, from cocountable-topology/countable-sets-closed, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    TopologyByExample.CountableSetsClosed (TopologyByExample.CocountableTopology X) := by
+  exact TopologyByExample.CocountableTopology.countableSetsClosed
 -- cocountable-reals: hyperconnected = true, from cocountable-topology/hyperconnected, for every parameter of the hypothesis
 example (X : Type u) [h_uncountable : Uncountable X] :
     PreirreducibleSpace (TopologyByExample.CocountableTopology X) := by
@@ -411,6 +465,14 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.CocountableTopology X)) := by
   exact TopologyByExample.CocountableTopology.not_biconnected
+-- cocountable-reals: closed-retracts = false, from cocountable-topology/not-closed-retracts, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    ¬(TopologyByExample.ClosedRetracts (TopologyByExample.CocountableTopology X)) := by
+  exact TopologyByExample.CocountableTopology.not_closedRetracts
+-- cocountable-reals: door = false, from cocountable-topology/not-door, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    ¬(TopologyByExample.DoorSpace (TopologyByExample.CocountableTopology X)) := by
+  exact TopologyByExample.CocountableTopology.not_door
 -- cocountable-reals: separable = false, from cocountable-topology/not-separable, for every parameter of the hypothesis
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(TopologicalSpace.SeparableSpace (TopologyByExample.CocountableTopology X)) := by
@@ -419,10 +481,22 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬ IsMeagre (Set.univ : Set (TopologyByExample.CocountableTopology X)) := by
   exact TopologyByExample.CocountableTopology.not_isMeagre_univ
+-- cocountable-reals: sigma-relatively-compact = false, from cocountable-topology/sigma-relatively-compact, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    ¬(TopologyByExample.CoverGames.SigmaRelative (TopologyByExample.CocountableTopology X)) := by
+  exact TopologyByExample.CoverGames.not_sigma_cocountable
+-- cocountable-reals: strategically-rothberger = true, from cocountable-topology/strategically-rothberger, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    TopologyByExample.CoverGames.Wins .point .one .history (TopologyByExample.CocountableTopology X) := by
+  exact TopologyByExample.CoverGames.cocountable
 -- cocountable-reals: t1 = true, from cocountable-topology/t1, for every parameter of the hypothesis
 example (X : Type u) [h_uncountable : Uncountable X] :
     T1Space (TopologyByExample.CocountableTopology X) := by
   exact TopologyByExample.CocountableTopology.t1Space
+-- cocountable-reals: toronto = true, from cocountable-topology/toronto, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    TopologyByExample.TorontoSpace (TopologyByExample.CocountableTopology X) := by
+  exact TopologyByExample.CocountableTopology.toronto
 -- cocountable-reals: baire = true
 example : BaireSpace (TopologyByExample.CocountableTopology ℝ) :=
     TopologyByExample.DomainTheorySeedValues.cocountableReal_baireSpace
@@ -543,6 +617,9 @@ example : Nonempty TopologyByExample.DeletedSequenceOfIntervals :=
     inferInstance
 -- deleted-tychonoff-plank
 noncomputable example : TopologicalSpace TopologyByExample.DeletedTychonoffPlank := inferInstance
+-- deleted-tychonoff-plank: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.DeletedTychonoffPlank = Cardinal.aleph 1 :=
+    TopologyByExample.OrdinalCardinalities.deletedTychonoff
 -- deleted-tychonoff-plank: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.DeletedTychonoffPlank ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.OrdinalCardinalities.deletedTychonoff
@@ -570,6 +647,9 @@ example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedT
 -- deleted-tychonoff-plank: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.DeletedTychonoffPlank) :=
     TopologyByExample.DeletedTychonoffPlank.not_countablyParacompactSpace
+-- deleted-tychonoff-plank: meta-lindelof = false
+example : ¬(TopologyByExample.MetaLindelofSpace TopologyByExample.DeletedTychonoffPlank) :=
+    TopologyByExample.DeletedTychonoffPlank.not_meta
 -- deleted-tychonoff-plank: metacompact = false
 example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.DeletedTychonoffPlank) :=
     TopologyByExample.DeletedTychonoffPlank.not_metacompactSpace
@@ -588,9 +668,21 @@ example : ¬(SequentialSpace TopologyByExample.DeletedTychonoffPlank) :=
 -- deleted-tychonoff-plank: sequentially-discrete = false
 example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.DeletedTychonoffPlank) :=
     TopologyByExample.DeletedTychonoffPlank.not_sequentiallyDiscreteSpace
+-- deleted-tychonoff-plank: strongly-kc = false
+example : ¬(TopologyByExample.StronglyKCSpace TopologyByExample.DeletedTychonoffPlank) :=
+    TopologyByExample.DeletedTychonoffPlank.not_stronglyKC
+-- deleted-tychonoff-plank: strongly-zero-dimensional = true
+example : TopologyByExample.StronglyZeroDimensionalSpace TopologyByExample.DeletedTychonoffPlank :=
+    TopologyByExample.DeletedTychonoffPlank.stronglyZeroDimensional
+-- deleted-tychonoff-plank: submetacompact = false
+example : ¬(TopologyByExample.SubmetacompactSpace TopologyByExample.DeletedTychonoffPlank) :=
+    TopologyByExample.DeletedTychonoffPlank.not_submeta
 -- deleted-tychonoff-plank: totally-separated = true
 example : TotallySeparatedSpace TopologyByExample.DeletedTychonoffPlank :=
     TopologyByExample.DeletedTychonoffPlank.totallySeparatedSpace
+-- deleted-tychonoff-plank: weakly-lindelof = true
+example : TopologyByExample.WeaklyLindelofSpace TopologyByExample.DeletedTychonoffPlank :=
+    TopologyByExample.DeletedTychonoffPlank.weaklyLindelof
 -- deleted-tychonoff-plank: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.DeletedTychonoffPlank :=
     TopologyByExample.DeletedTychonoffPlank.weaklyLocallyCompactSpace
@@ -630,6 +722,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Co
     TopologyByExample.AlmostDiscreteSpace (TopologyByExample.OpenExtension X) := by
   have h_nonempty : Nonempty X := inferInstance
   exact inferInstance
+-- excluded-point-countable: at-least-three-points = true, from excluded-point-topologies/at-least-three-points, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] :
+    3 ≤ Cardinal.mk (TopologyByExample.OpenExtension X) := by
+  exact TopologyByExample.SmallCardinalities.three_option (X := X)
 -- excluded-point-countable: subsingleton = false, from excluded-point-topologies/at-least-two-points, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] :
     ¬(Subsingleton (TopologyByExample.OpenExtension X)) := by
@@ -643,6 +739,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Co
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] :
     Countable (TopologyByExample.OpenExtension X) := by
   exact inferInstance
+-- excluded-point-countable: fixed-point-property = true, from excluded-point-topologies/fixed-point-property, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] :
+    TopologyByExample.FixedPointProperty (TopologyByExample.OpenExtension X) := by
+  exact TopologyByExample.OpenExtension.fixedPointProperty
 -- excluded-point-countable: has-dispersion-point = true, from excluded-point-topologies/has-dispersion-point, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] :
     TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension X) := by
@@ -657,6 +757,70 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Co
   exact inferInstance
 -- excluded-point-countable: ultraconnected = true, from excluded-point-topologies/ultraconnected, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] :
+    TopologyByExample.UltraconnectedSpace (TopologyByExample.OpenExtension X) := by
+  exact inferInstance
+-- excluded-point-countable: at-least-four-points = false
+example : ¬(4 ≤ Cardinal.mk (TopologyByExample.OpenExtension Bool)) :=
+    TopologyByExample.SmallCardinalities.not_four (TopologyByExample.SmallCardinalities.option_three Cardinal.mk_bool)
+-- excluded-point-naturals
+noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension ℕ) := inferInstance
+-- member excluded-point-naturals of excluded-point-topologies: hypothesis countable, nontrivial, infinite; witness X := ℕ
+noncomputable example : TopologicalSpace ℕ := inferInstance
+noncomputable example : DiscreteTopology ℕ := inferInstance
+example : Countable ℕ :=
+    inferInstance
+example : Nontrivial ℕ :=
+    inferInstance
+example : Infinite ℕ :=
+    inferInstance
+-- excluded-point-naturals: alexandrov = true, from excluded-point-topologies/alexandrov, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] [h_infinite : Infinite X] :
+    AlexandrovDiscrete (TopologyByExample.OpenExtension X) := by
+  exact inferInstance
+-- excluded-point-naturals: almost-discrete = true, from excluded-point-topologies/almost-discrete, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] [h_infinite : Infinite X] :
+    TopologyByExample.AlmostDiscreteSpace (TopologyByExample.OpenExtension X) := by
+  have h_nonempty : Nonempty X := inferInstance
+  exact inferInstance
+-- excluded-point-naturals: at-least-three-points = true, from excluded-point-topologies/at-least-three-points, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] [h_infinite : Infinite X] :
+    3 ≤ Cardinal.mk (TopologyByExample.OpenExtension X) := by
+  exact TopologyByExample.SmallCardinalities.three_option (X := X)
+-- excluded-point-naturals: subsingleton = false, from excluded-point-topologies/at-least-two-points, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] [h_infinite : Infinite X] :
+    ¬(Subsingleton (TopologyByExample.OpenExtension X)) := by
+  have h_nonempty : Nonempty X := inferInstance
+  exact not_subsingleton _
+-- excluded-point-naturals: compact = true, from excluded-point-topologies/compact, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] [h_infinite : Infinite X] :
+    CompactSpace (TopologyByExample.OpenExtension X) := by
+  exact inferInstance
+-- excluded-point-naturals: countable = true, from excluded-point-topologies/countable, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] [h_infinite : Infinite X] :
+    Countable (TopologyByExample.OpenExtension X) := by
+  exact inferInstance
+-- excluded-point-naturals: fixed-point-property = true, from excluded-point-topologies/fixed-point-property, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] [h_infinite : Infinite X] :
+    TopologyByExample.FixedPointProperty (TopologyByExample.OpenExtension X) := by
+  exact TopologyByExample.OpenExtension.fixedPointProperty
+-- excluded-point-naturals: has-dispersion-point = true, from excluded-point-topologies/has-dispersion-point, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] [h_infinite : Infinite X] :
+    TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension X) := by
+  exact TopologyByExample.OpenExtension.hasDispersionPoint_iff.mpr inferInstance
+-- excluded-point-naturals: finite = false, from excluded-point-topologies/infinite, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] [h_infinite : Infinite X] :
+    ¬(Finite (TopologyByExample.OpenExtension X)) := by
+  exact TopologyByExample.openExtension_not_finite
+-- excluded-point-naturals: nonempty = true, from excluded-point-topologies/nonempty, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] [h_infinite : Infinite X] :
+    Nonempty (TopologyByExample.OpenExtension X) := by
+  exact inferInstance
+-- excluded-point-naturals: semiregular = true, from excluded-point-topologies/semiregular, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] [h_infinite : Infinite X] :
+    TopologyByExample.SemiregularSpace (TopologyByExample.OpenExtension X) := by
+  exact inferInstance
+-- excluded-point-naturals: ultraconnected = true, from excluded-point-topologies/ultraconnected, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] [h_infinite : Infinite X] :
     TopologyByExample.UltraconnectedSpace (TopologyByExample.OpenExtension X) := by
   exact inferInstance
 -- excluded-point-uncountable
@@ -676,6 +840,11 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
   have h_nontrivial : Nontrivial X := TopologyByExample.nontrivial_of_uncountable X
   have h_nonempty : Nonempty X := inferInstance
   exact inferInstance
+-- excluded-point-uncountable: at-least-three-points = true, from excluded-point-topologies/at-least-three-points, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    3 ≤ Cardinal.mk (TopologyByExample.OpenExtension X) := by
+  have h_nontrivial : Nontrivial X := TopologyByExample.nontrivial_of_uncountable X
+  exact TopologyByExample.SmallCardinalities.three_option (X := X)
 -- excluded-point-uncountable: subsingleton = false, from excluded-point-topologies/at-least-two-points, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     ¬(Subsingleton (TopologyByExample.OpenExtension X)) := by
@@ -686,6 +855,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     CompactSpace (TopologyByExample.OpenExtension X) := by
   exact inferInstance
+-- excluded-point-uncountable: fixed-point-property = true, from excluded-point-topologies/fixed-point-property, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    TopologyByExample.FixedPointProperty (TopologyByExample.OpenExtension X) := by
+  exact TopologyByExample.OpenExtension.fixedPointProperty
 -- excluded-point-uncountable: has-dispersion-point = true, from excluded-point-topologies/has-dispersion-point, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension X) := by
@@ -812,6 +985,9 @@ example : Nonempty TopologyByExample.FranklinRajagopalanPoint :=
     inferInstance
 -- generic-luzin-set
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.GenericLuzinSpace := inferInstance
+-- generic-luzin-set: cardinality-aleph-one = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.GenericLuzinSpace = Cardinal.aleph 1 :=
+    (TopologyByExample.GenericLuzinSpace.cardinalityContinuum required_pos_ch).trans required_pos_ch
 -- generic-luzin-set: cardinality-c = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.GenericLuzinSpace = Cardinal.continuum :=
     TopologyByExample.GenericLuzinSpace.cardinalityContinuum required_pos_ch
@@ -821,6 +997,9 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Topol
 -- generic-luzin-set: metrizable = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.MetrizableSpace TopologyByExample.GenericLuzinSpace :=
     TopologyByExample.GenericLuzinSpace.metrizableSpace
+-- generic-luzin-set: omega-rothberger = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.GenericLuzinSpace :=
+    TopologyByExample.CoverGames.generic_luzin required_pos_ch
 -- generic-luzin-set: second-category = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬ IsMeagre (Set.univ : Set TopologyByExample.GenericLuzinSpace) :=
     TopologyByExample.GenericLuzinSpace.secondCategory required_pos_ch
@@ -877,6 +1056,9 @@ example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.HartModifiedCocou
 -- hart-modified-cocountable: sigma-compact = false
 example : ¬(SigmaCompactSpace TopologyByExample.HartModifiedCocountable) :=
     TopologyByExample.HartModifiedCocountable.not_sigmaCompactSpace
+-- hart-modified-cocountable: strongly-kc = true
+example : TopologyByExample.StronglyKCSpace TopologyByExample.HartModifiedCocountable :=
+    TopologyByExample.HartModifiedCocountable.stronglyKC
 -- hart-modified-cocountable: t1 = true
 example : T1Space TopologyByExample.HartModifiedCocountable :=
     inferInstance
@@ -1002,6 +1184,9 @@ noncomputable example : TopologicalSpace TopologyByExample.NestedIntervalContinu
 -- nested-interval-continuum: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.NestedIntervalContinuum.Space :=
     TopologyByExample.NestedIntervalContinuum.arcConnectedSpace
+-- nested-interval-continuum: artinian = true
+example : TopologyByExample.ArtinianSpace TopologyByExample.NestedIntervalContinuum.Space :=
+    TopologyByExample.NestedIntervalContinuum.artinian
 -- nested-interval-continuum: countable = false
 example : ¬(Countable TopologyByExample.NestedIntervalContinuum.Space) :=
     TopologyByExample.NestedIntervalContinuum.not_countable
@@ -1061,6 +1246,23 @@ example : Nontrivial TopologyByExample.OmegaOneTailKirch :=
 noncomputable example : TopologicalSpace (OnePoint ℕ) := inferInstance
 -- Condition nonempty of opc-discrete-naturals
 example : Nonempty (OnePoint ℕ) :=
+    inferInstance
+-- peng-wu-group
+noncomputable example : TopologicalSpace TopologyByExample.PengWu.Space := inferInstance
+-- peng-wu-group: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.PengWu.Space :=
+    TopologyByExample.PengWu.group
+-- peng-wu-group: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.PengWu.Space = Cardinal.aleph 1 :=
+    TopologyByExample.PengWu.cardinality
+-- peng-wu-group: regular-hausdorff = true
+example : RegularSpace TopologyByExample.PengWu.Space ∧ T2Space TopologyByExample.PengWu.Space :=
+    TopologyByExample.PengWu.regular
+-- peng-wu-group: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.PengWu.Space) :=
+    TopologyByExample.PengWu.not_separable
+-- Condition nonempty of peng-wu-group
+example : Nonempty TopologyByExample.PengWu.Space :=
     inferInstance
 -- rational-tangent-disc
 noncomputable example : TopologicalSpace TopologyByExample.RationalTangentDisc := inferInstance
@@ -1230,6 +1432,9 @@ example : Cardinal.mk TopologyByExample.SorgenfreyLine = Cardinal.continuum :=
 -- sorgenfrey-line: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.instCompletelyNormalSpace
+-- sorgenfrey-line: countable-network = false
+example : ¬(TopologyByExample.CountableNetwork TopologyByExample.SorgenfreyLine) :=
+    TopologyByExample.SorgenfreyLine.not_countableNetwork
 -- sorgenfrey-line: first-countable = true
 example : FirstCountableTopology TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.instFirstCountableTopology
@@ -1251,6 +1456,12 @@ example : TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.Sorgenf
 -- sorgenfrey-line: second-countable = false
 example : ¬(SecondCountableTopology TopologyByExample.SorgenfreyLine) :=
     TopologyByExample.SorgenfreyLine.not_secondCountableTopology
+-- sorgenfrey-line: semimetrizable = false
+example : ¬(TopologyByExample.Develop.Semi TopologyByExample.SorgenfreyLine) :=
+    TopologyByExample.Develop.sorgenfrey
+-- sorgenfrey-line: separable-compression = true
+example : TopologyByExample.SeparableCompression TopologyByExample.SorgenfreyLine :=
+    TopologyByExample.SorgenfreyLine.separableCompression
 -- sorgenfrey-line: separable = true
 example : TopologicalSpace.SeparableSpace TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.instSeparableSpace
@@ -1309,6 +1520,9 @@ example : Nontrivial TopologyByExample.StoneCechUncountable.Space :=
     TopologyByExample.StoneCechUncountable.nontrivial
 -- tychonoff-plank
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) := inferInstance
+-- tychonoff-plank: alpha-1 = true
+example : TopologyByExample.Alpha.Space .one (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) :=
+    TopologyByExample.Alpha.tychonoff
 -- tychonoff-plank: completely-normal = false
 example : ¬(CompletelyNormalSpace (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) :=
     TopologyByExample.TychonoffPlank.not_completelyNormalSpace

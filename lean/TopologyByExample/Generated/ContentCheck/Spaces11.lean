@@ -81,15 +81,18 @@ public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AlexandroffCountablyMetacompact
 public import TopologyByExample.Theorems.AlexandroffMetacompact
 public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalArithmeticCases
+public import TopologyByExample.Theorems.CardinalityAlephOne
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
@@ -105,9 +108,11 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.DeletedDiscArcs
 public import TopologyByExample.Theorems.DeletedRadiusMetacompact
 public import TopologyByExample.Theorems.DenseFilterExpansion
+public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
@@ -117,22 +122,28 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
+public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.DoubledCircleArcs
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.EarringArcs
+public import TopologyByExample.Theorems.EmbeddedArcs
+public import TopologyByExample.Theorems.EuclideanCharts
+public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
+public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HalfDiscArcs
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
@@ -143,6 +154,8 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalOrder
+public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
@@ -152,6 +165,8 @@ public import TopologyByExample.Theorems.Morita.BingH
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.MultipleOriginArcs
+public import TopologyByExample.Theorems.NetworkValues
+public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OrdinalCardinalities
@@ -163,6 +178,8 @@ public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
 public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PolishSpacesCore
+public import TopologyByExample.Theorems.PolishSpacesOperators
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.PositiveExtentExamples
@@ -184,6 +201,7 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.SpecializationPairs
@@ -196,6 +214,7 @@ public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.TriageBatch3Theorems
+public import TopologyByExample.Theorems.TriageBatch6Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
@@ -260,6 +279,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_infinite : Infinite X] :
     TopologyByExample.AlmostDiscreteSpace (OnePoint X) :=
     TopologyByExample.FortSpaces.almostDiscreteSpace
+-- Family value fort-spaces/alpha-1: alpha-1 = true
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.Alpha.Space .one (OnePoint X) :=
+    TopologyByExample.Alpha.fort
 -- Family value fort-spaces/compact: compact = true
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     CompactSpace (OnePoint X) :=
@@ -284,10 +307,18 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     ¬(FirstCountableTopology (OnePoint X)) :=
     TopologyByExample.FortSpaces.not_firstCountableTopology
+-- Family value fort-spaces/not-locally-orderable: locally-orderable = false when uncountable
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    ¬(TopologyByExample.LocallyOrderableSpace (OnePoint X)) :=
+    TopologyByExample.LocalOrder.fort
 -- Family value fort-spaces/sequentially-compact: sequentially-compact = true
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     SeqCompactSpace (OnePoint X) :=
     TopologyByExample.FortSpaces.seqCompactSpace
+-- Family value fort-spaces/strategically-rothberger: strategically-rothberger = true
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.CoverGames.Wins .point .one .history (OnePoint X) :=
+    TopologyByExample.CoverGames.fort
 -- Family value fort-spaces/t2: t2 = true
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     T2Space (OnePoint X) :=
@@ -315,6 +346,10 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) :
     TopologyByExample.AnticompactSpace (TopologyByExample.Fortissimo X) :=
     TopologyByExample.Fortissimo.anticompactSpace
+-- Family value fortissimo-spaces/countable-sets-closed: countable-sets-closed = true
+example (X : Type u) :
+    TopologyByExample.CountableSetsClosed (TopologyByExample.Fortissimo X) :=
+    TopologyByExample.Fortissimo.countableSetsClosed
 -- Family value fortissimo-spaces/lindelof: lindelof = true
 example (X : Type u) :
     LindelofSpace (TopologyByExample.Fortissimo X) :=
@@ -331,6 +366,10 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(ExtremallyDisconnected (TopologyByExample.Fortissimo X)) :=
     TopologyByExample.Fortissimo.not_extremallyDisconnected
+-- Family value fortissimo-spaces/strategically-rothberger: strategically-rothberger = true
+example (X : Type u) :
+    TopologyByExample.CoverGames.Wins .point .one .history (TopologyByExample.Fortissimo X) :=
+    TopologyByExample.CoverGames.fortissimo
 -- Family value fortissimo-spaces/zero-dimensional: zero-dimensional = true
 example (X : Type u) :
     ZeroDimensionalSpace (TopologyByExample.Fortissimo X) :=
@@ -382,6 +421,10 @@ example (X : Type u) [LinearOrder X] (h_embeds_in_reals : ∃ f : X → ℝ, Str
 -- Implication in right-order-topologies: countable-bounded implies nonempty
 example (X : Type u) [LinearOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) : Nonempty X :=
     TopologyByExample.RightOrderTopologies.nonempty_of_countable_bddAbove h_countable_bounded
+-- Family value right-order-topologies/artinian: artinian = true when reverse-well-ordered
+example (X : Type u) [LinearOrder X] [h_reverse_well_ordered : WellFoundedGT X] :
+    TopologyByExample.ArtinianSpace (Topology.WithUpper X) :=
+    TopologyByExample.RightOrderTopologies.artinian
 -- Family value right-order-topologies/compact: compact = true when has-bot
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) :
     CompactSpace (Topology.WithUpper X) :=
@@ -394,10 +437,18 @@ example (X : Type u) [LinearOrder X] [h_countable : Countable X] :
 example (X : Type u) [LinearOrder X] (h_countable_cofinal_below : ∀ x : X, ∃ s ⊆ Set.Iio x, s.Countable ∧ ∀ y < x, ∃ z ∈ s, y ≤ z) :
     FirstCountableTopology (Topology.WithUpper X) :=
     TopologyByExample.RightOrderTopologies.firstCountableTopology h_countable_cofinal_below
+-- Family value right-order-topologies/has-generic-point: has-generic-point = true when has-top
+example (X : Type u) [LinearOrder X] (h_has_top : ∃ x : X, IsTop x) :
+    TopologyByExample.HasGenericPoint (Topology.WithUpper X) :=
+    TopologyByExample.RightOrderTopologies.hasGenericPoint h_has_top
 -- Family value right-order-topologies/hereditarily-connected: hereditarily-connected = true
 example (X : Type u) [LinearOrder X] :
     TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper X) :=
     TopologyByExample.RightOrderTopologies.hereditarilyConnectedSpace
+-- Family value right-order-topologies/markov-rothberger: markov-rothberger = true when nonempty, countable-coinitial
+example (X : Type u) [LinearOrder X] [h_nonempty : Nonempty X] (h_countable_coinitial : ∃ s : Set X, s.Countable ∧ ∀ x, ∃ y ∈ s, y ≤ x) :
+    TopologyByExample.CoverGames.Wins .point .one .current (Topology.WithUpper X) :=
+    TopologyByExample.CoverGames.upper h_countable_coinitial
 -- Family value right-order-topologies/nonempty: nonempty = true when nonempty
 example (X : Type u) [LinearOrder X] [h_nonempty : Nonempty X] :
     Nonempty (Topology.WithUpper X) :=
@@ -410,6 +461,10 @@ example (X : Type u) [LinearOrder X] [h_nonempty : Nonempty X] [h_no_bot : NoMin
 example (X : Type u) [LinearOrder X] [h_nonempty : Nonempty X] [h_no_bot : NoMinOrder X] (h_countable_coinitial : ∃ s : Set X, s.Countable ∧ ∀ x, ∃ y ∈ s, y ≤ x) :
     ¬(TopologyByExample.CountablyMetacompactSpace (Topology.WithUpper X)) :=
     TopologyByExample.RightOrderTopologies.not_countablyMetacompact_of_countableCoinitial h_countable_coinitial
+-- Family value right-order-topologies/not-has-generic-point: has-generic-point = false when no-top
+example (X : Type u) [LinearOrder X] [h_no_top : NoMaxOrder X] :
+    ¬(TopologyByExample.HasGenericPoint (Topology.WithUpper X)) :=
+    TopologyByExample.RightOrderTopologies.not_hasGenericPoint
 -- Family value right-order-topologies/not-scattered: scattered = false when not-reverse-well-ordered
 example (X : Type u) [LinearOrder X] (h_not_reverse_well_ordered : ¬WellFoundedGT X) :
     ¬(TopologyByExample.ScatteredSpace (Topology.WithUpper X)) :=
@@ -613,6 +668,9 @@ example : TopologyByExample.ArcConnectedSpace TopologyByExample.CircleTwoOrigins
 -- circle-two-origins: baire = true
 example : BaireSpace TopologyByExample.CircleTwoOrigins :=
     TopologyByExample.CircleTwoOrigins.baireSpace
+-- circle-two-origins: closed-retracts = false
+example : ¬(TopologyByExample.ClosedRetracts TopologyByExample.CircleTwoOrigins) :=
+    TopologyByExample.WithOrigins.not_closedRetracts
 -- circle-two-origins: coherent = false
 example : ¬(TopologyByExample.CoherentSpace TopologyByExample.CircleTwoOrigins) :=
     TopologyByExample.DomainTheorySeedValues.circleTwoOrigins_not_coherentSpace
@@ -622,12 +680,21 @@ example : ¬(PrespectralSpace TopologyByExample.CircleTwoOrigins) :=
 -- circle-two-origins: compact = true
 example : CompactSpace TopologyByExample.CircleTwoOrigins :=
     TopologyByExample.CircleTwoOrigins.compactSpace
+-- circle-two-origins: developable = true
+example : TopologyByExample.Develop.Developable TopologyByExample.CircleTwoOrigins :=
+    TopologyByExample.Develop.circle
+-- circle-two-origins: embedded-arc-connected = false
+example : ¬(TopologyByExample.EmbeddedArcs.Connected TopologyByExample.CircleTwoOrigins) :=
+    TopologyByExample.EmbeddedArcs.circle
 -- circle-two-origins: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CircleTwoOrigins :=
     TopologyByExample.WithOrigins.locallyArcConnectedSpace
 -- circle-two-origins: locally-compact = true
 example : LocallyCompactSpace TopologyByExample.CircleTwoOrigins :=
     TopologyByExample.DomainTheorySeedValues.circleTwoOrigins_locallyCompactSpace
+-- circle-two-origins: locally-one-euclidean = true
+example : TopologyByExample.LocalModels.Charts TopologyByExample.CircleTwoOrigins ℝ :=
+    TopologyByExample.LocalModels.circle_origins
 -- circle-two-origins: second-countable = true
 example : SecondCountableTopology TopologyByExample.CircleTwoOrigins :=
     TopologyByExample.CircleTwoOrigins.secondCountableTopology
@@ -727,6 +794,9 @@ example : BaireSpace TopologyByExample.DeletedRadius :=
 -- deleted-radius: cardinality-c = true
 example : Cardinal.mk TopologyByExample.DeletedRadius = Cardinal.continuum :=
     TopologyByExample.CoordinateCardinalities.deletedRadius
+-- deleted-radius: countable-network = false
+example : ¬(TopologyByExample.CountableNetwork TopologyByExample.DeletedRadius) :=
+    TopologyByExample.DeletedRadius.not_countableNetwork
 -- deleted-radius: first-countable = true
 example : FirstCountableTopology TopologyByExample.DeletedRadius :=
     TopologyByExample.DeletedRadius.firstCountableTopology
@@ -748,6 +818,9 @@ example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.DeletedRadiu
 -- deleted-radius: second-countable = false
 example : ¬(SecondCountableTopology TopologyByExample.DeletedRadius) :=
     TopologyByExample.DeletedRadius.not_secondCountableTopology
+-- deleted-radius: semimetrizable = false
+example : ¬(TopologyByExample.Develop.Semi TopologyByExample.DeletedRadius) :=
+    TopologyByExample.Develop.radius
 -- deleted-radius: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.DeletedRadius) :=
     TopologyByExample.DeletedRadius.not_semiregularSpace
@@ -803,6 +876,9 @@ noncomputable example : TopologicalSpace TopologyByExample.DuncanSpace := inferI
 -- duncan-space: cardinality-c = true
 example : Cardinal.mk TopologyByExample.DuncanSpace = Cardinal.continuum :=
     TopologyByExample.DuncanSpace.cardinalityContinuum
+-- duncan-space: embeddable-in-euclidean-space = true
+example : TopologyByExample.EuclideanEmbeddable TopologyByExample.DuncanSpace :=
+    TopologyByExample.EuclideanEmbeddable.duncan
 -- duncan-space: has-isolated-point = false
 example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.DuncanSpace) :=
     TopologyByExample.DuncanSpace.not_hasIsolatedPoint
@@ -933,6 +1009,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
     TopologyByExample.AlmostDiscreteSpace (OnePoint X) := by
   have h_infinite : Infinite X := inferInstance
   exact TopologyByExample.FortSpaces.almostDiscreteSpace
+-- fort-uncountable: alpha-1 = true, from fort-spaces/alpha-1, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    TopologyByExample.Alpha.Space .one (OnePoint X) := by
+  exact TopologyByExample.Alpha.fort
 -- fort-uncountable: compact = true, from fort-spaces/compact, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     CompactSpace (OnePoint X) := by
@@ -950,10 +1030,18 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     ¬(FirstCountableTopology (OnePoint X)) := by
   exact TopologyByExample.FortSpaces.not_firstCountableTopology
+-- fort-uncountable: locally-orderable = false, from fort-spaces/not-locally-orderable, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    ¬(TopologyByExample.LocallyOrderableSpace (OnePoint X)) := by
+  exact TopologyByExample.LocalOrder.fort
 -- fort-uncountable: sequentially-compact = true, from fort-spaces/sequentially-compact, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     SeqCompactSpace (OnePoint X) := by
   exact TopologyByExample.FortSpaces.seqCompactSpace
+-- fort-uncountable: strategically-rothberger = true, from fort-spaces/strategically-rothberger, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    TopologyByExample.CoverGames.Wins .point .one .history (OnePoint X) := by
+  exact TopologyByExample.CoverGames.fort
 -- fort-uncountable: t2 = true, from fort-spaces/t2, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     T2Space (OnePoint X) := by
@@ -984,6 +1072,10 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     TopologyByExample.AnticompactSpace (TopologyByExample.Fortissimo X) := by
   exact TopologyByExample.Fortissimo.anticompactSpace
+-- fortissimo-aleph-one: countable-sets-closed = true, from fortissimo-spaces/countable-sets-closed, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    TopologyByExample.CountableSetsClosed (TopologyByExample.Fortissimo X) := by
+  exact TopologyByExample.Fortissimo.countableSetsClosed
 -- fortissimo-aleph-one: lindelof = true, from fortissimo-spaces/lindelof, for every parameter of the hypothesis
 example (X : Type u) [h_uncountable : Uncountable X] :
     LindelofSpace (TopologyByExample.Fortissimo X) := by
@@ -1000,10 +1092,17 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(ExtremallyDisconnected (TopologyByExample.Fortissimo X)) := by
   exact TopologyByExample.Fortissimo.not_extremallyDisconnected
+-- fortissimo-aleph-one: strategically-rothberger = true, from fortissimo-spaces/strategically-rothberger, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    TopologyByExample.CoverGames.Wins .point .one .history (TopologyByExample.Fortissimo X) := by
+  exact TopologyByExample.CoverGames.fortissimo
 -- fortissimo-aleph-one: zero-dimensional = true, from fortissimo-spaces/zero-dimensional, for every parameter of the hypothesis
 example (X : Type u) [h_uncountable : Uncountable X] :
     ZeroDimensionalSpace (TopologyByExample.Fortissimo X) := by
   exact TopologyByExample.Fortissimo.zeroDimensionalSpace
+-- fortissimo-aleph-one: cardinality-aleph-one = true
+example : Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) = Cardinal.aleph 1 :=
+    TopologyByExample.FortissimoCardinalities.alephOne_cardinal
 -- fortissimo-aleph-one: cardinality-at-most-2-to-c = true
 example : Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.FortissimoCardinalities.alephOne_atMost
@@ -1035,6 +1134,10 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     TopologyByExample.AnticompactSpace (TopologyByExample.Fortissimo X) := by
   exact TopologyByExample.Fortissimo.anticompactSpace
+-- fortissimo-aleph-two: countable-sets-closed = true, from fortissimo-spaces/countable-sets-closed, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    TopologyByExample.CountableSetsClosed (TopologyByExample.Fortissimo X) := by
+  exact TopologyByExample.Fortissimo.countableSetsClosed
 -- fortissimo-aleph-two: lindelof = true, from fortissimo-spaces/lindelof, for every parameter of the hypothesis
 example (X : Type u) [h_uncountable : Uncountable X] :
     LindelofSpace (TopologyByExample.Fortissimo X) := by
@@ -1051,10 +1154,17 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(ExtremallyDisconnected (TopologyByExample.Fortissimo X)) := by
   exact TopologyByExample.Fortissimo.not_extremallyDisconnected
+-- fortissimo-aleph-two: strategically-rothberger = true, from fortissimo-spaces/strategically-rothberger, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    TopologyByExample.CoverGames.Wins .point .one .history (TopologyByExample.Fortissimo X) := by
+  exact TopologyByExample.CoverGames.fortissimo
 -- fortissimo-aleph-two: zero-dimensional = true, from fortissimo-spaces/zero-dimensional, for every parameter of the hypothesis
 example (X : Type u) [h_uncountable : Uncountable X] :
     ZeroDimensionalSpace (TopologyByExample.Fortissimo X) := by
   exact TopologyByExample.Fortissimo.zeroDimensionalSpace
+-- fortissimo-aleph-two: cardinality-aleph-one = false
+example : ¬(Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephTwo) = Cardinal.aleph 1) :=
+    TopologyByExample.CardinalityAlephOne.ne_of_alephTwo TopologyByExample.FortissimoCardinalities.alephTwo_cardinal
 -- fortissimo-aleph-two: cardinality-at-most-2-to-c = true
 example : Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephTwo) ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.FortissimoCardinalities.alephTwo_atMost
@@ -1092,6 +1202,10 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     TopologyByExample.AnticompactSpace (TopologyByExample.Fortissimo X) := by
   exact TopologyByExample.Fortissimo.anticompactSpace
+-- fortissimo-uncountable: countable-sets-closed = true, from fortissimo-spaces/countable-sets-closed, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    TopologyByExample.CountableSetsClosed (TopologyByExample.Fortissimo X) := by
+  exact TopologyByExample.Fortissimo.countableSetsClosed
 -- fortissimo-uncountable: lindelof = true, from fortissimo-spaces/lindelof, for every parameter of the hypothesis
 example (X : Type u) [h_uncountable : Uncountable X] :
     LindelofSpace (TopologyByExample.Fortissimo X) := by
@@ -1108,6 +1222,10 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(ExtremallyDisconnected (TopologyByExample.Fortissimo X)) := by
   exact TopologyByExample.Fortissimo.not_extremallyDisconnected
+-- fortissimo-uncountable: strategically-rothberger = true, from fortissimo-spaces/strategically-rothberger, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    TopologyByExample.CoverGames.Wins .point .one .history (TopologyByExample.Fortissimo X) := by
+  exact TopologyByExample.CoverGames.fortissimo
 -- fortissimo-uncountable: zero-dimensional = true, from fortissimo-spaces/zero-dimensional, for every parameter of the hypothesis
 example (X : Type u) [h_uncountable : Uncountable X] :
     ZeroDimensionalSpace (TopologyByExample.Fortissimo X) := by
@@ -1217,6 +1335,9 @@ example : CompactSpace TopologyByExample.HawaiianEarring :=
 -- hawaiian-earring: contractible = false
 example : ¬(ContractibleSpace TopologyByExample.HawaiianEarring) :=
     TopologyByExample.PolishSpaces.hawaiianEarring_not_contractible
+-- hawaiian-earring: embeddable-in-euclidean-space = true
+example : TopologyByExample.EuclideanEmbeddable TopologyByExample.HawaiianEarring :=
+    TopologyByExample.EuclideanEmbeddable.planar
 -- hawaiian-earring: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.HawaiianEarring) :=
     TopologyByExample.PolishSpaces.hawaiianEarring_not_embeddableInRealLine
@@ -1361,6 +1482,9 @@ example : TopologyByExample.HasClosedPoint TopologyByExample.KhalimskyLine :=
 -- khalimsky-line: limit-point-compact = false
 example : ¬(∀ s : Set TopologyByExample.KhalimskyLine, s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.KhalimskyLine.not_limitPointCompact
+-- khalimsky-line: locally-finite = true
+example : TopologyByExample.LocallyFiniteSpace TopologyByExample.KhalimskyLine :=
+    TopologyByExample.KhalimskyLine.locallyFinite
 -- khalimsky-line: locally-relatively-compact = true
 example : TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.KhalimskyLine :=
     TopologyByExample.KhalimskyLine.locallyRelativelyCompactSpace
@@ -1413,6 +1537,10 @@ example : WellFoundedGT ((WithTop ℕ)ᵒᵈ) :=
     inferInstance
 example : Nontrivial ((WithTop ℕ)ᵒᵈ) :=
     inferInstanceAs (Nontrivial (WithTop ℕ))
+-- left-ray-omega-plus-one: artinian = true, from right-order-topologies/artinian, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
+    TopologyByExample.ArtinianSpace (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.artinian
 -- left-ray-omega-plus-one: compact = true, from right-order-topologies/compact, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
     CompactSpace (Topology.WithUpper X) := by
@@ -1426,10 +1554,20 @@ example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : �
     FirstCountableTopology (Topology.WithUpper X) := by
   have h_countable_cofinal_below : ∀ x : X, ∃ s ⊆ Set.Iio x, s.Countable ∧ ∀ y < x, ∃ z ∈ s, y ≤ z := by solve_by_elim only [TopologyByExample.RightOrderTopologies.countableCofinal_of_countable, TopologyByExample.RightOrderTopologies.countableCoinitial_of_countable, TopologyByExample.RightOrderTopologies.countableCofinalBelow_of_countable]
   exact TopologyByExample.RightOrderTopologies.firstCountableTopology h_countable_cofinal_below
+-- left-ray-omega-plus-one: has-generic-point = true, from right-order-topologies/has-generic-point, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
+    TopologyByExample.HasGenericPoint (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.hasGenericPoint h_has_top
 -- left-ray-omega-plus-one: hereditarily-connected = true, from right-order-topologies/hereditarily-connected, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
     TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.hereditarilyConnectedSpace
+-- left-ray-omega-plus-one: markov-rothberger = true, from right-order-topologies/markov-rothberger, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
+    TopologyByExample.CoverGames.Wins .point .one .current (Topology.WithUpper X) := by
+  have h_nonempty : Nonempty X := ⟨h_has_bot.choose⟩
+  have h_countable_coinitial : ∃ s : Set X, s.Countable ∧ ∀ x, ∃ y ∈ s, y ≤ x := by solve_by_elim only [TopologyByExample.RightOrderTopologies.countableCofinal_of_countable, TopologyByExample.RightOrderTopologies.countableCoinitial_of_countable, TopologyByExample.RightOrderTopologies.countableCofinalBelow_of_countable]
+  exact TopologyByExample.CoverGames.upper h_countable_coinitial
 -- left-ray-omega-plus-one: nonempty = true, from right-order-topologies/nonempty, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
     Nonempty (Topology.WithUpper X) := by
@@ -1677,10 +1815,20 @@ example : ∃ f : (WithTop ℕ) → ℝ, StrictMono f :=
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
     CompactSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.compactSpace h_has_bot
+-- right-order-bounded-real: has-generic-point = true, from right-order-topologies/has-generic-point, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    TopologyByExample.HasGenericPoint (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.hasGenericPoint h_has_top
 -- right-order-bounded-real: hereditarily-connected = true, from right-order-topologies/hereditarily-connected, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
     TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.hereditarilyConnectedSpace
+-- right-order-bounded-real: markov-rothberger = true, from right-order-topologies/markov-rothberger, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    TopologyByExample.CoverGames.Wins .point .one .current (Topology.WithUpper X) := by
+  have h_nonempty : Nonempty X := ⟨h_has_bot.choose⟩
+  have h_countable_coinitial : ∃ s : Set X, s.Countable ∧ ∀ x, ∃ y ∈ s, y ≤ x := by solve_by_elim only [TopologyByExample.RightOrderTopologies.countableCofinal_of_embeds h_embeds_in_reals, TopologyByExample.RightOrderTopologies.countableCoinitial_of_embeds h_embeds_in_reals]
+  exact TopologyByExample.CoverGames.upper h_countable_coinitial
 -- right-order-bounded-real: nonempty = true, from right-order-topologies/nonempty, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
     Nonempty (Topology.WithUpper X) := by
@@ -1739,11 +1887,21 @@ example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : �
 example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top : NoMaxOrder X] [h_nontrivial : Nontrivial X] :
     TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.hereditarilyConnectedSpace
+-- right-order-naturals: markov-rothberger = true, from right-order-topologies/markov-rothberger, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top : NoMaxOrder X] [h_nontrivial : Nontrivial X] :
+    TopologyByExample.CoverGames.Wins .point .one .current (Topology.WithUpper X) := by
+  have h_nonempty : Nonempty X := ⟨h_has_bot.choose⟩
+  have h_countable_coinitial : ∃ s : Set X, s.Countable ∧ ∀ x, ∃ y ∈ s, y ≤ x := by solve_by_elim only [TopologyByExample.RightOrderTopologies.countableCofinal_of_countable, TopologyByExample.RightOrderTopologies.countableCoinitial_of_countable, TopologyByExample.RightOrderTopologies.countableCofinalBelow_of_countable]
+  exact TopologyByExample.CoverGames.upper h_countable_coinitial
 -- right-order-naturals: nonempty = true, from right-order-topologies/nonempty, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top : NoMaxOrder X] [h_nontrivial : Nontrivial X] :
     Nonempty (Topology.WithUpper X) := by
   have h_nonempty : Nonempty X := ⟨h_has_bot.choose⟩
   exact inferInstance
+-- right-order-naturals: has-generic-point = false, from right-order-topologies/not-has-generic-point, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top : NoMaxOrder X] [h_nontrivial : Nontrivial X] :
+    ¬(TopologyByExample.HasGenericPoint (Topology.WithUpper X)) := by
+  exact TopologyByExample.RightOrderTopologies.not_hasGenericPoint
 -- right-order-naturals: second-category = false, from right-order-topologies/not-second-category, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top : NoMaxOrder X] [h_nontrivial : Nontrivial X] :
     ¬(¬ IsMeagre (Set.univ : Set (Topology.WithUpper X))) := by
@@ -1767,6 +1925,9 @@ example : ¬(TopologyByExample.CountableDenseHomogeneousSpace (Topology.WithUppe
 -- right-order-naturals: rigid = true
 example : TopologyByExample.RigidSpace (Topology.WithUpper ℕ) :=
     TopologyByExample.HomeoGroups.rightOrderNat_rigid
+-- right-order-naturals: toronto = true
+example : TopologyByExample.TorontoSpace (Topology.WithUpper ℕ) :=
+    TopologyByExample.RightOrderTopologies.nat_toronto
 -- right-order-omega-one
 noncomputable example : TopologicalSpace (Topology.WithUpper TopologyByExample.OmegaOne) := inferInstance
 -- member right-order-omega-one of right-order-topologies: hypothesis has-bot, no-top, countable-bounded, countable-cofinal-below; witness X := TopologyByExample.OmegaOne
@@ -1796,6 +1957,10 @@ example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top 
     Nonempty (Topology.WithUpper X) := by
   have h_nonempty : Nonempty X := ⟨h_has_bot.choose⟩
   exact inferInstance
+-- right-order-omega-one: has-generic-point = false, from right-order-topologies/not-has-generic-point, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) (h_countable_cofinal_below : ∀ x : X, ∃ s ⊆ Set.Iio x, s.Countable ∧ ∀ y < x, ∃ z ∈ s, y ≤ z) :
+    ¬(TopologyByExample.HasGenericPoint (Topology.WithUpper X)) := by
+  exact TopologyByExample.RightOrderTopologies.not_hasGenericPoint
 -- right-order-omega-one: separable = false, from right-order-topologies/not-separable, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) (h_countable_cofinal_below : ∀ x : X, ∃ s ⊆ Set.Iio x, s.Countable ∧ ∀ y < x, ∃ z ∈ s, y ≤ z) :
     ¬(TopologicalSpace.SeparableSpace (Topology.WithUpper X)) := by
@@ -1815,6 +1980,9 @@ example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top 
 -- right-order-omega-one: arc-connected = false
 example : ¬(TopologyByExample.ArcConnectedSpace (Topology.WithUpper TopologyByExample.OmegaOne)) :=
     TopologyByExample.OrdinalRayArcs.right.1
+-- right-order-omega-one: cardinality-aleph-one = true
+example : Cardinal.mk (Topology.WithUpper TopologyByExample.OmegaOne) = Cardinal.aleph 1 :=
+    TopologyByExample.OrdinalCardinalities.rightOrder
 -- right-order-omega-one: cardinality-at-most-2-to-c = true
 example : Cardinal.mk (Topology.WithUpper TopologyByExample.OmegaOne) ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CardinalityBoundCoverage.rightOrderOmegaOne
@@ -1833,6 +2001,9 @@ example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk (Topo
 -- right-order-omega-one: locally-arc-connected = false
 example : ¬(TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpper TopologyByExample.OmegaOne)) :=
     TopologyByExample.OrdinalRayArcs.right.2
+-- right-order-omega-one: toronto = false
+example : ¬(TopologyByExample.TorontoSpace (Topology.WithUpper TopologyByExample.OmegaOne)) :=
+    TopologyByExample.RightOrderTopologies.omegaOne_not_toronto
 -- Result right-order-omega-one/cardinality: Cardinality
 noncomputable example := @TopologyByExample.OrdinalCardinalities.rightOrder
 assert_standard_axioms TopologyByExample.OrdinalCardinalities.rightOrder
@@ -1852,10 +2023,20 @@ example : ∃ f : TopologyByExample.RightOrderSourceRepresentatives.JoinedOrder 
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
     CompactSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.compactSpace h_has_bot
+-- right-order-omega-plus-one-plus-reverse-omega: has-generic-point = true, from right-order-topologies/has-generic-point, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    TopologyByExample.HasGenericPoint (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.hasGenericPoint h_has_top
 -- right-order-omega-plus-one-plus-reverse-omega: hereditarily-connected = true, from right-order-topologies/hereditarily-connected, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
     TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.hereditarilyConnectedSpace
+-- right-order-omega-plus-one-plus-reverse-omega: markov-rothberger = true, from right-order-topologies/markov-rothberger, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    TopologyByExample.CoverGames.Wins .point .one .current (Topology.WithUpper X) := by
+  have h_nonempty : Nonempty X := ⟨h_has_bot.choose⟩
+  have h_countable_coinitial : ∃ s : Set X, s.Countable ∧ ∀ x, ∃ y ∈ s, y ≤ x := by solve_by_elim only [TopologyByExample.RightOrderTopologies.countableCofinal_of_embeds h_embeds_in_reals, TopologyByExample.RightOrderTopologies.countableCoinitial_of_embeds h_embeds_in_reals]
+  exact TopologyByExample.CoverGames.upper h_countable_coinitial
 -- right-order-omega-plus-one-plus-reverse-omega: nonempty = true, from right-order-topologies/nonempty, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
     Nonempty (Topology.WithUpper X) := by
@@ -1901,10 +2082,20 @@ example : ∃ f : (Icc (0 : ℚ) 1) → ℝ, StrictMono f :=
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
     CompactSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.compactSpace h_has_bot
+-- right-order-rational-unit-interval: has-generic-point = true, from right-order-topologies/has-generic-point, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    TopologyByExample.HasGenericPoint (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.hasGenericPoint h_has_top
 -- right-order-rational-unit-interval: hereditarily-connected = true, from right-order-topologies/hereditarily-connected, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
     TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.hereditarilyConnectedSpace
+-- right-order-rational-unit-interval: markov-rothberger = true, from right-order-topologies/markov-rothberger, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    TopologyByExample.CoverGames.Wins .point .one .current (Topology.WithUpper X) := by
+  have h_nonempty : Nonempty X := ⟨h_has_bot.choose⟩
+  have h_countable_coinitial : ∃ s : Set X, s.Countable ∧ ∀ x, ∃ y ∈ s, y ≤ x := by solve_by_elim only [TopologyByExample.RightOrderTopologies.countableCofinal_of_embeds h_embeds_in_reals, TopologyByExample.RightOrderTopologies.countableCoinitial_of_embeds h_embeds_in_reals]
+  exact TopologyByExample.CoverGames.upper h_countable_coinitial
 -- right-order-rational-unit-interval: nonempty = true, from right-order-topologies/nonempty, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
     Nonempty (Topology.WithUpper X) := by
@@ -1959,6 +2150,12 @@ example : Nontrivial ℝ :=
 example (X : Type u) [LinearOrder X] [h_no_bot : NoMinOrder X] [h_no_top : NoMaxOrder X] (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) [h_nontrivial : Nontrivial X] :
     TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.hereditarilyConnectedSpace
+-- right-order-reals: markov-rothberger = true, from right-order-topologies/markov-rothberger, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_no_bot : NoMinOrder X] [h_no_top : NoMaxOrder X] (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) [h_nontrivial : Nontrivial X] :
+    TopologyByExample.CoverGames.Wins .point .one .current (Topology.WithUpper X) := by
+  have h_nonempty : Nonempty X := inferInstance
+  have h_countable_coinitial : ∃ s : Set X, s.Countable ∧ ∀ x, ∃ y ∈ s, y ≤ x := by solve_by_elim only [TopologyByExample.RightOrderTopologies.countableCofinal_of_embeds h_embeds_in_reals, TopologyByExample.RightOrderTopologies.countableCoinitial_of_embeds h_embeds_in_reals]
+  exact TopologyByExample.CoverGames.upper h_countable_coinitial
 -- right-order-reals: nonempty = true, from right-order-topologies/nonempty, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] [h_no_bot : NoMinOrder X] [h_no_top : NoMaxOrder X] (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) [h_nontrivial : Nontrivial X] :
     Nonempty (Topology.WithUpper X) := by
@@ -1976,6 +2173,10 @@ example (X : Type u) [LinearOrder X] [h_no_bot : NoMinOrder X] [h_no_top : NoMax
   have h_nonempty : Nonempty X := inferInstance
   have h_countable_coinitial : ∃ s : Set X, s.Countable ∧ ∀ x, ∃ y ∈ s, y ≤ x := by solve_by_elim only [TopologyByExample.RightOrderTopologies.countableCofinal_of_embeds h_embeds_in_reals, TopologyByExample.RightOrderTopologies.countableCoinitial_of_embeds h_embeds_in_reals]
   exact TopologyByExample.RightOrderTopologies.not_countablyMetacompact_of_countableCoinitial h_countable_coinitial
+-- right-order-reals: has-generic-point = false, from right-order-topologies/not-has-generic-point, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_no_bot : NoMinOrder X] [h_no_top : NoMaxOrder X] (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) [h_nontrivial : Nontrivial X] :
+    ¬(TopologyByExample.HasGenericPoint (Topology.WithUpper X)) := by
+  exact TopologyByExample.RightOrderTopologies.not_hasGenericPoint
 -- right-order-reals: second-category = false, from right-order-topologies/not-second-category, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] [h_no_bot : NoMinOrder X] [h_no_top : NoMaxOrder X] (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) [h_nontrivial : Nontrivial X] :
     ¬(¬ IsMeagre (Set.univ : Set (Topology.WithUpper X))) := by
@@ -2039,6 +2240,10 @@ example : WellFoundedGT ℕᵒᵈ :=
     inferInstance
 example : Nontrivial ℕᵒᵈ :=
     inferInstanceAs (Nontrivial ℕ)
+-- right-order-reverse-naturals: artinian = true, from right-order-topologies/artinian, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_countable : Countable X] [h_no_bot : NoMinOrder X] [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
+    TopologyByExample.ArtinianSpace (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.artinian
 -- right-order-reverse-naturals: countable = true, from right-order-topologies/countable, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] [h_countable : Countable X] [h_no_bot : NoMinOrder X] [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
     Countable (Topology.WithUpper X) := by
@@ -2052,6 +2257,12 @@ example (X : Type u) [LinearOrder X] [h_countable : Countable X] [h_no_bot : NoM
 example (X : Type u) [LinearOrder X] [h_countable : Countable X] [h_no_bot : NoMinOrder X] [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
     TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.hereditarilyConnectedSpace
+-- right-order-reverse-naturals: markov-rothberger = true, from right-order-topologies/markov-rothberger, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_countable : Countable X] [h_no_bot : NoMinOrder X] [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
+    TopologyByExample.CoverGames.Wins .point .one .current (Topology.WithUpper X) := by
+  have h_nonempty : Nonempty X := inferInstance
+  have h_countable_coinitial : ∃ s : Set X, s.Countable ∧ ∀ x, ∃ y ∈ s, y ≤ x := by solve_by_elim only [TopologyByExample.RightOrderTopologies.countableCofinal_of_countable, TopologyByExample.RightOrderTopologies.countableCoinitial_of_countable, TopologyByExample.RightOrderTopologies.countableCofinalBelow_of_countable]
+  exact TopologyByExample.CoverGames.upper h_countable_coinitial
 -- right-order-reverse-naturals: nonempty = true, from right-order-topologies/nonempty, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] [h_countable : Countable X] [h_no_bot : NoMinOrder X] [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
     Nonempty (Topology.WithUpper X) := by
@@ -2085,9 +2296,15 @@ example (X : Type u) [LinearOrder X] [h_countable : Countable X] [h_no_bot : NoM
 example (X : Type u) [LinearOrder X] [h_countable : Countable X] [h_no_bot : NoMinOrder X] [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
     WeaklyLocallyCompactSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.weaklyLocallyCompactSpace
+-- right-order-reverse-naturals: locally-finite = true
+example : TopologyByExample.LocallyFiniteSpace (Topology.WithUpper ℕᵒᵈ) :=
+    TopologyByExample.LocallyFiniteSpace.reverse_naturals
 -- right-order-reverse-naturals: rigid = true
 example : TopologyByExample.RigidSpace (Topology.WithUpper ℕᵒᵈ) :=
     TopologyByExample.HomeoGroups.rightOrderRevNat_rigid
+-- right-order-reverse-naturals: toronto = true
+example : TopologyByExample.TorontoSpace (Topology.WithUpper ℕᵒᵈ) :=
+    TopologyByExample.RightOrderTopologies.reverseNat_toronto
 -- right-order-reverse-well-ordered
 noncomputable example : TopologicalSpace (Topology.WithUpper (Fin 3)) := inferInstance
 -- member right-order-reverse-well-ordered of right-order-topologies: hypothesis countable, has-bot, reverse-well-ordered, nontrivial; witness X := Fin 3
@@ -2100,6 +2317,10 @@ example : WellFoundedGT (Fin 3) :=
     inferInstance
 example : Nontrivial (Fin 3) :=
     inferInstance
+-- right-order-reverse-well-ordered: artinian = true, from right-order-topologies/artinian, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : ∃ x : X, IsBot x) [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
+    TopologyByExample.ArtinianSpace (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.artinian
 -- right-order-reverse-well-ordered: compact = true, from right-order-topologies/compact, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : ∃ x : X, IsBot x) [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
     CompactSpace (Topology.WithUpper X) := by
@@ -2117,6 +2338,12 @@ example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : �
 example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : ∃ x : X, IsBot x) [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
     TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.hereditarilyConnectedSpace
+-- right-order-reverse-well-ordered: markov-rothberger = true, from right-order-topologies/markov-rothberger, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : ∃ x : X, IsBot x) [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
+    TopologyByExample.CoverGames.Wins .point .one .current (Topology.WithUpper X) := by
+  have h_nonempty : Nonempty X := ⟨h_has_bot.choose⟩
+  have h_countable_coinitial : ∃ s : Set X, s.Countable ∧ ∀ x, ∃ y ∈ s, y ≤ x := by solve_by_elim only [TopologyByExample.RightOrderTopologies.countableCofinal_of_countable, TopologyByExample.RightOrderTopologies.countableCoinitial_of_countable, TopologyByExample.RightOrderTopologies.countableCofinalBelow_of_countable]
+  exact TopologyByExample.CoverGames.upper h_countable_coinitial
 -- right-order-reverse-well-ordered: nonempty = true, from right-order-topologies/nonempty, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : ∃ x : X, IsBot x) [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
     Nonempty (Topology.WithUpper X) := by
@@ -2138,9 +2365,18 @@ example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : �
 example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : ∃ x : X, IsBot x) [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
     WeaklyLocallyCompactSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.weaklyLocallyCompactSpace
+-- right-order-reverse-well-ordered: at-least-four-points = false
+example : ¬(4 ≤ Cardinal.mk (Topology.WithUpper (Fin 3))) :=
+    TopologyByExample.SmallCardinalities.not_four (TopologyByExample.SmallCardinalities.fin_three)
+-- right-order-reverse-well-ordered: at-least-three-points = true
+example : 3 ≤ Cardinal.mk (Topology.WithUpper (Fin 3)) :=
+    (TopologyByExample.SmallCardinalities.fin_three).ge
 -- right-order-reverse-well-ordered: biconnected = true
 example : TopologyByExample.BiconnectedSpace (Topology.WithUpper (Fin 3)) :=
     TopologyByExample.three_point_chain_biconnected
+-- right-order-reverse-well-ordered: door = false
+example : ¬(TopologyByExample.DoorSpace (Topology.WithUpper (Fin 3))) :=
+    TopologyByExample.RightOrderTopologies.three_not_door
 -- right-order-reverse-well-ordered: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint (Topology.WithUpper (Fin 3))) :=
     TopologyByExample.three_point_chain_not_hasDispersionPoint
@@ -2160,10 +2396,20 @@ example : ∃ f : (Icc (0 : ℝ) 1) → ℝ, StrictMono f :=
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
     CompactSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.compactSpace h_has_bot
+-- right-order-unit-interval: has-generic-point = true, from right-order-topologies/has-generic-point, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    TopologyByExample.HasGenericPoint (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.hasGenericPoint h_has_top
 -- right-order-unit-interval: hereditarily-connected = true, from right-order-topologies/hereditarily-connected, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
     TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.hereditarilyConnectedSpace
+-- right-order-unit-interval: markov-rothberger = true, from right-order-topologies/markov-rothberger, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    TopologyByExample.CoverGames.Wins .point .one .current (Topology.WithUpper X) := by
+  have h_nonempty : Nonempty X := ⟨h_has_bot.choose⟩
+  have h_countable_coinitial : ∃ s : Set X, s.Countable ∧ ∀ x, ∃ y ∈ s, y ≤ x := by solve_by_elim only [TopologyByExample.RightOrderTopologies.countableCofinal_of_embeds h_embeds_in_reals, TopologyByExample.RightOrderTopologies.countableCoinitial_of_embeds h_embeds_in_reals]
+  exact TopologyByExample.CoverGames.upper h_countable_coinitial
 -- right-order-unit-interval: nonempty = true, from right-order-topologies/nonempty, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
     Nonempty (Topology.WithUpper X) := by
@@ -2341,6 +2587,9 @@ example : TopologyByExample.FinitelyGeneratedHomologySpace (Circle × Circle) :=
 -- torus: has-countable-dispersion-set = false
 example : ¬(TopologyByExample.HasCountableDispersionSet (Circle × Circle)) :=
     TopologyByExample.PolishSpaces.torus_not_hasCountableDispersionSet
+-- torus: locally-orderable = false
+example : ¬(TopologyByExample.LocallyOrderableSpace (Circle × Circle)) :=
+    TopologyByExample.LocalOrder.torus
 -- torus: torsion-free-homology = true
 example : TopologyByExample.TorsionFreeHomologySpace (Circle × Circle) :=
     TopologyByExample.CWManifolds.torus_torsionFreeHomology
@@ -2355,6 +2604,9 @@ noncomputable example : TopologicalSpace (WithTopology Bool ⊤ ⊕ WithTopology
 -- two-indiscrete-pairs: countable = true
 example : Countable (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) :=
     inferInstance
+-- two-indiscrete-pairs: homogeneous = true
+example : TopologyByExample.HomogeneousSpace (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) :=
+    @TopologyByExample.PolishSpaces.sum_homogeneous_of_homogeneous_self _ _ (@TopologyByExample.PolishSpaces.bihomogeneous_homogeneous _ _ (@TopologyByExample.HomeoGroups.stronglyTwoHomogeneous_bihomogeneous _ _ TopologyByExample.indiscrete_stronglyTwoHomogeneous))
 -- Result two-indiscrete-pairs/kolmogorov-quotient: The Kolmogorov quotient is discrete
 noncomputable example := @TopologyByExample.IndiscreteSums.discreteTopology_separationQuotient_pairSum
 assert_standard_axioms TopologyByExample.IndiscreteSums.discreteTopology_separationQuotient_pairSum

@@ -86,6 +86,7 @@ public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
@@ -93,6 +94,7 @@ public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClopenPiBaseObstruction
+public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountablePointMetacompact
 public import TopologyByExample.Theorems.CocountableTopology
@@ -102,6 +104,7 @@ public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactOpenHomeoProducts
 public import TopologyByExample.Theorems.CompactPathlessCone
+public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
@@ -116,10 +119,12 @@ public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -137,6 +142,8 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalCountabilityObstructions
+public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MichaelProductDiscreteGraph
@@ -147,6 +154,8 @@ public import TopologyByExample.Theorems.Morita.Balogh.Setup
 public import TopologyByExample.Theorems.Morita.BingH
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
+public import TopologyByExample.Theorems.NetworkExtensions
+public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
@@ -178,6 +187,7 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpaceProperties.CofinitePowerCoherent
 public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
@@ -742,6 +752,9 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
     TopologyByExample.MillerNyikosBlowUp.nontrivial required_pos_diamond
 -- misra-e0
 noncomputable example : TopologicalSpace TopologyByExample.MisraE0 := inferInstance
+-- misra-e0: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.MisraE0 = Cardinal.aleph 1 :=
+    TopologyByExample.MisraE0.cardinality
 -- misra-e0: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.MisraE0 ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.MisraE0.cardinality
@@ -1111,6 +1124,12 @@ example : Nontrivial TopologyByExample.OmegaOneTailOmegaOne :=
     TopologyByExample.OmegaOneTailOmegaOne.nontrivial
 -- point-plus-sierpinski
 noncomputable example : TopologicalSpace (Unit ⊕ Prop) := inferInstance
+-- point-plus-sierpinski: at-least-four-points = false
+example : ¬(4 ≤ Cardinal.mk (Unit ⊕ Prop)) :=
+    TopologyByExample.SmallCardinalities.not_four (TopologyByExample.SmallCardinalities.sum_three Cardinal.mk_Prop)
+-- point-plus-sierpinski: at-least-three-points = true
+example : 3 ≤ Cardinal.mk (Unit ⊕ Prop) :=
+    (TopologyByExample.SmallCardinalities.sum_three Cardinal.mk_Prop).ge
 -- post-office-metric
 noncomputable example : TopologicalSpace TopologyByExample.PostOfficeMetric := inferInstance
 -- post-office-metric: almost-discrete = true
@@ -1122,6 +1141,9 @@ example : Cardinal.mk TopologyByExample.PostOfficeMetric = Cardinal.continuum :=
 -- post-office-metric: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.PostOfficeMetric, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.PostOfficeMetric.exists_closed_discrete_continuum_le
+-- post-office-metric: locally-countable = false
+example : ¬(TopologyByExample.LocallyCountableSpace TopologyByExample.PostOfficeMetric) :=
+    TopologyByExample.PostOfficeMetric.not_locallyCountable
 -- post-office-metric: metrizable = true
 example : TopologicalSpace.MetrizableSpace TopologyByExample.PostOfficeMetric :=
     inferInstance
@@ -1148,6 +1170,9 @@ example : PreconnectedSpace TopologyByExample.PseudoArcConstruction.Space :=
 -- pseudo-arc: dim-at-most-one = true
 example : TopologyByExample.DimAtMostOneSpace TopologyByExample.PseudoArcConstruction.Space :=
     TopologyByExample.PolishSpaces.pseudoArc_dimAtMostOne
+-- pseudo-arc: embeddable-in-euclidean-space = true
+example : TopologyByExample.EuclideanEmbeddable TopologyByExample.PseudoArcConstruction.Space :=
+    TopologyByExample.EuclideanEmbeddable.planar
 -- pseudo-arc: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.PseudoArcConstruction.Space) :=
     TopologyByExample.PolishSpaces.pseudoArc_not_embeddableInRealLine
@@ -1218,6 +1243,9 @@ example : Nontrivial TopologyByExample.RayExtensionRudinArc :=
     TopologyByExample.RayExtensionRudinArc.nontrivial
 -- reals-cocountable-point
 noncomputable example : TopologicalSpace TopologyByExample.RealsCocountablePoint := inferInstance
+-- reals-cocountable-point: alpha-1 = true
+example : TopologyByExample.Alpha.Space .one TopologyByExample.RealsCocountablePoint :=
+    TopologyByExample.Alpha.reals
 -- reals-cocountable-point: baire = true
 example : BaireSpace TopologyByExample.RealsCocountablePoint :=
     TopologyByExample.RealsCocountablePoint.baireSpace
@@ -1227,12 +1255,24 @@ example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.RealsCocountab
 -- reals-cocountable-point: cardinality-c = true
 example : Cardinal.mk TopologyByExample.RealsCocountablePoint = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.option Cardinal.mk_real
+-- reals-cocountable-point: closed-retracts = true
+example : TopologyByExample.ClosedRetracts TopologyByExample.RealsCocountablePoint :=
+    TopologyByExample.RealsCocountablePoint.closedRetracts
+-- reals-cocountable-point: countable-k-network = true
+example : TopologyByExample.CountableKNetwork TopologyByExample.RealsCocountablePoint :=
+    TopologyByExample.RealsCocountablePoint.countableKNetwork
 -- reals-cocountable-point: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.RealsCocountablePoint) :=
     TopologyByExample.RealsCocountablePoint.not_countablyParacompactSpace
 -- reals-cocountable-point: hyperconnected = false
 example : ¬(PreirreducibleSpace TopologyByExample.RealsCocountablePoint) :=
     TopologyByExample.RealsCocountablePoint.not_preirreducibleSpace
+-- reals-cocountable-point: k-omega-1-space = true
+example : TopologyByExample.CompactTests.KOmega false TopologyByExample.RealsCocountablePoint :=
+    TopologyByExample.CompactTests.reals
+-- reals-cocountable-point: k2-hausdorff = true
+example : TopologyByExample.CompactTests.KTwoHausdorff TopologyByExample.RealsCocountablePoint :=
+    TopologyByExample.CompactTests.reals_k2h
 -- reals-cocountable-point: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.RealsCocountablePoint :=
     TopologyByExample.RealsCocountablePoint.locallyConnectedSpace
@@ -1263,9 +1303,15 @@ example : T1Space TopologyByExample.RealsCocountablePoint :=
 -- reals-cocountable-point: t2 = false
 example : ¬(T2Space TopologyByExample.RealsCocountablePoint) :=
     TopologyByExample.RealsCocountablePoint.not_t2Space
+-- reals-cocountable-point: toronto = false
+example : ¬(TopologyByExample.TorontoSpace TopologyByExample.RealsCocountablePoint) :=
+    TopologyByExample.RealsCocountablePoint.not_toronto
 -- reals-cocountable-point: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.RealsCocountablePoint) :=
     TopologyByExample.RealsCocountablePoint.not_totallyPathDisconnectedSpace
+-- reals-cocountable-point: weak-hausdorff = false
+example : ¬(TopologyByExample.WeakHausdorffSpace TopologyByExample.RealsCocountablePoint) :=
+    TopologyByExample.RealsCocountablePoint.not_weakHausdorff
 -- reals-cocountable-point: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.RealsCocountablePoint) :=
     TopologyByExample.RealsCocountablePoint.not_weaklyLocallyCompactSpace
@@ -1425,6 +1471,9 @@ example : Nontrivial TopologyByExample.SierpinskiCircle :=
     TopologyByExample.SierpinskiCircle.nontrivial
 -- stone-cech-naturals
 noncomputable example : TopologicalSpace (Ultrafilter ℕ) := inferInstance
+-- stone-cech-naturals: cardinality-2-to-c = true
+example : Cardinal.mk (Ultrafilter ℕ) = 2 ^ Cardinal.continuum :=
+    TopologyByExample.UltrafilterCardinalities.stoneCech
 -- stone-cech-naturals: cardinality-c = false
 example : ¬(Cardinal.mk (Ultrafilter ℕ) = Cardinal.continuum) :=
     TopologyByExample.UltrafilterCardinalities.stoneCech_not_continuum
@@ -1545,6 +1594,9 @@ example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Topolog
 -- topologists-sine-curve: connected = true
 example : PreconnectedSpace TopologyByExample.TopologistsSineCurve :=
     TopologyByExample.TopologistsSineCurve.preconnectedSpace
+-- topologists-sine-curve: embeddable-in-euclidean-space = true
+example : TopologyByExample.EuclideanEmbeddable TopologyByExample.TopologistsSineCurve :=
+    TopologyByExample.EuclideanEmbeddable.planar
 -- topologists-sine-curve: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.TopologistsSineCurve) :=
     TopologyByExample.PolishSpaces.sineCurve_not_embeddableInRealLine
