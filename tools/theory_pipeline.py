@@ -35,6 +35,7 @@ from topology_by_example.open_problems import DEFAULT_CATALOGUE_PATH
 from topology_by_example.problem_links import library_links
 from topology_by_example.problem_transfers import activate, scan
 from topology_by_example.problem_dictionary import check_dictionary, extend
+from topology_by_example.problem_constructions import check_constructions
 from topology_by_example.theory_engine import guidance, guarded_profiles, snapshot
 from topology_by_example.reconstruction import (
     canonical_rules, catalogue_targets, _solution, failed_literal, propagate,
@@ -202,7 +203,10 @@ def build_guide(out, models, profiles, goals, cells, known, ranking, view, conte
     active = set(guidance(data, limit=0)['coverage'].get('opaque', ()))
     print(f'Checking reductions for {len(active)} opaque questions', flush=True)
     vocabulary, definitions, proofs = check_dictionary(content, checker)
-    data = extend(data, definitions, proofs)
+    vocabulary, constructions, applications = check_constructions(vocabulary, checker)
+    definitions.extend(constructions)
+    proofs.update(applications)
+    data = extend(data, definitions, proofs, vocabulary.properties)
     extra = [*extra, *definitions]
     report = scan(content, extra, data, records, active, checker, view=vocabulary)
     report['dictionary'] = proofs

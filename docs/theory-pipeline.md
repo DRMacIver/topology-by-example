@@ -124,6 +124,26 @@ Equivalent statements with opposite signs share a representative.
 `if_proved_distinct` and `if_disproved_distinct` count other classes.
 The complete paths remain available under the original IDs.
 
+### Local vocabulary
+
+[Definition bridges](../src/topology_by_example/problem_dictionary.py)
+translate homogeneity, countable dense homogeneity, Dowker spaces, the
+continuum size bound, Tychonoff spaces and metric continua. Each bridge
+requires a proof of every projection and of the converse. For instance
+the metric continuum definition keeps nontriviality alongside compactness,
+preconnectedness, Hausdorff separation and metrizability.
+
+[Construction probes](../src/topology_by_example/problem_constructions.py)
+attach properties to explicit Lean expressions. Search for `@square/dowker`
+on 0418, `@dense/tight` on 0162, or `@map/onto` on 3366 in `transfers.json`.
+A countable domain implies second countability of the pointwise topology on
+its continuous real-valued functions. A Lindelöf square implies a Lindelöf
+factor via the continuous first projection. A continuous open surjection
+remains a surjection on forgetting openness. Each step has a checked rule.
+Countable cellularity can be expressed by the countable chain condition
+and implies the continuum bound. The reverse inequality would require
+additional information. These coordinates are local to the theory scan.
+
 ### Extend the engine
 
 The [query inventory](../src/topology_by_example/discovery.py) includes all

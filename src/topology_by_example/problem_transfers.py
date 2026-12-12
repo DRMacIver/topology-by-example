@@ -24,7 +24,7 @@ def recognised(facts, properties):
 def bridge(content, name, shape, topological, tag):
     """P ↔ W for existential P, P ↔ ¬W for universal P."""
     def render(atom, sign):
-        if atom.startswith('@'):
+        if atom.startswith('@') and atom not in content.properties:
             prop = atom + (' X t' if atom in topological else ' X')
         else:
             prop = _lit(content, atom, True, 'X')
@@ -208,12 +208,12 @@ def coverage(items, records, cohort):
 def scan(content, extra, data, records, active, checker, *, view=None):
     from .problem_terms import audit_cohort, extract
 
-    terms, probes = extract(content, records)
+    terms, probes = extract(view or content, records)
     cohort = set(audit_cohort())
-    dictionary = Dictionary(probes)
+    dictionary = Dictionary({k: v for k, v in probes.items() if k in content.properties})
     categories = {k: dictionary.describe(terms[k]).category for k in sorted(cohort & terms.keys())}
     items = verified(proposals(content, extra, data, records, terms, probes, active, view=view), checker)
-    errors = {k: v for k, v in checker.errors.items() if v['file'].startswith('Transfers')}
+    errors = {k: v for k, v in checker.errors.items() if v['file'].startswith(('Transfers', 'Dictionary', 'Constructions'))}
     return dict(items=items, errors=errors, categories=categories,
                 cohort=coverage(items, records, cohort))
 

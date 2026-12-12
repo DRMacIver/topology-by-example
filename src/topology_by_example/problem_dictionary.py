@@ -87,7 +87,7 @@ def check_dictionary(content, checker, definitions=DEFINITIONS):
     return vocabulary(content, accepted), rules, proofs
 
 
-def extend(data, rules, proofs):
+def extend(data, rules, proofs, properties=()):
     """Insert verified definitional clauses and refresh existing carriers.
 
     The old variables and clauses keep their numbers. As a conservative
@@ -97,6 +97,9 @@ def extend(data, rules, proofs):
     from .discovery import IncrementalSAT
 
     variables = dict(data['variables'])
+    for prop in sorted(properties):
+        if prop.startswith('@') and prop not in variables:
+            variables[prop] = max(variables.values(), default=0) + 1
     clauses = set(map(tuple, data['clauses']))
     for rule in rules:
         if rule.source not in proofs:
