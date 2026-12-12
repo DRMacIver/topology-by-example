@@ -99,6 +99,7 @@ public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
+public import TopologyByExample.Theorems.CofiniteHSpace
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
@@ -270,6 +271,10 @@ example (X : Type u) [h_infinite : Infinite X] :
 example (X : Type u) [h_countable : Countable X] :
     Countable (CofiniteTopology X) :=
     TopologyByExample.CofiniteTopology.countable
+-- Family value cofinite-topology/h-space: h-space = true when infinite
+example (X : Type u) [h_infinite : Infinite X] :
+    TopologyByExample.AdmitsHSpaceStructure (CofiniteTopology X) :=
+    TopologyByExample.cofiniteTopology_admitsHSpace
 -- Family value cofinite-topology/hyperconnected: hyperconnected = true when infinite
 example (X : Type u) [h_infinite : Infinite X] :
     PreirreducibleSpace (CofiniteTopology X) :=
@@ -289,6 +294,10 @@ example (X : Type u) [h_infinite : Infinite X] :
 -- Family value cofinite-topology/nonempty: nonempty = true when infinite
 example (X : Type u) [h_infinite : Infinite X] :
     Nonempty (CofiniteTopology X) :=
+    inferInstance
+-- Family value cofinite-topology/nontrivial: nontrivial = true when infinite
+example (X : Type u) [h_infinite : Infinite X] :
+    Nontrivial (CofiniteTopology X) :=
     inferInstance
 -- Family value cofinite-topology/not-biconnected: biconnected = false when infinite
 example (X : Type u) [h_infinite : Infinite X] :
@@ -430,6 +439,10 @@ example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
     Countable (CofiniteTopology X) := by
   exact TopologyByExample.CofiniteTopology.countable
+-- cofinite-naturals: h-space = true, from cofinite-topology/h-space, for every parameter of the hypothesis
+example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
+    TopologyByExample.AdmitsHSpaceStructure (CofiniteTopology X) := by
+  exact TopologyByExample.cofiniteTopology_admitsHSpace
 -- cofinite-naturals: hyperconnected = true, from cofinite-topology/hyperconnected, for every parameter of the hypothesis
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
     PreirreducibleSpace (CofiniteTopology X) := by
@@ -445,6 +458,10 @@ example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
 -- cofinite-naturals: nonempty = true, from cofinite-topology/nonempty, for every parameter of the hypothesis
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
     Nonempty (CofiniteTopology X) := by
+  exact inferInstance
+-- cofinite-naturals: nontrivial = true, from cofinite-topology/nontrivial, for every parameter of the hypothesis
+example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
+    Nontrivial (CofiniteTopology X) := by
   exact inferInstance
 -- cofinite-naturals: biconnected = false, from cofinite-topology/not-biconnected, for every parameter of the hypothesis
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
@@ -520,6 +537,12 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
   have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
   have h_infinite : Infinite X := inferInstance
   exact inferInstance
+-- cofinite-reals: h-space = true, from cofinite-topology/h-space, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    TopologyByExample.AdmitsHSpaceStructure (CofiniteTopology X) := by
+  have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
+  have h_infinite : Infinite X := inferInstance
+  exact TopologyByExample.cofiniteTopology_admitsHSpace
 -- cofinite-reals: hyperconnected = true, from cofinite-topology/hyperconnected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
     PreirreducibleSpace (CofiniteTopology X) := by
@@ -543,6 +566,12 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
 -- cofinite-reals: nonempty = true, from cofinite-topology/nonempty, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
     Nonempty (CofiniteTopology X) := by
+  have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
+  have h_infinite : Infinite X := inferInstance
+  exact inferInstance
+-- cofinite-reals: nontrivial = true, from cofinite-topology/nontrivial, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    Nontrivial (CofiniteTopology X) := by
   have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
   have h_infinite : Infinite X := inferInstance
   exact inferInstance

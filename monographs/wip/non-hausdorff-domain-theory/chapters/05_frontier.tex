@@ -40,109 +40,71 @@ unresolved candidates into disjoint mathematical regimes.
 
 \input{generated/frontier_table}
 
-Several concrete mathematical themes dominate this frontier, making clear what
-constructions and theorems will yield the largest gains in future versions
-(\texttt{0.\allowbreak{}2.\allowbreak{}0} and beyond):
-
 \subsection{The Noetherian Non-Sober Frontier}
 
-Remarkably, all $\DTNumNoethMiss$ unresolved profiles in the entire Noetherian
-layer are non-sober ($\Noeth \land \neg\Sob$) and partition into three crisp
-families:
-\begin{enumerate}
-  \item $8$ profiles in the non-sober Noetherian Scott $d$-space regime
-    $\Noeth \land \Dsp \land \Scott \land \neg\Sob$;
-  \item $2$ profiles in $\Noeth \land \neg\Dsp \land \Scott \land \Cnt \land
-    \neg\mathrm{C}_1$ (countable non-first-countable non-$d$-space Noetherian
-    Scott spaces, with $\Baire$ positive or negative);
-  \item $2$ profiles in $\Noeth \land \Dsp \land \neg\Scott \land \neg\Sob
-    \land \neg\TD \land \neg\Cnt \land \mathrm{C}_1$ (uncountable
-    first-countable non-sober non-$T_D$ Noetherian $d$-spaces).
-\end{enumerate}
-Every space in the main $8$-profile family is automatically compact, locally
-compact (in fact $\COB$), coherent, and a Scott-topologised dcpo. By the
-Xi--Lawson theorem (\cref{thm:hofmann-lawson-xi}), any such space must also
-fail well-filteredness ($\neg\WF$, since $\WF \land \LCmp \implies \Sob$).
-Thus these $8$ profiles ask precisely for \emph{Noetherian (hence compact
-and locally compact) non-sober Scott-topologised dcpos}---closely connected to
-the modern research literature on whether every locally compact (or compact
-coherent) Scott-topologised dcpo is well-filtered or sober (see
-Jia, Jung, and Li~\cite{jia-jung-li2016}, Lawson, Wu, and
-Xi~\cite{lawson-wu-xi2020}, and Xu, Shen, Xi, and
-Zhao~\cite{xu-shen-xi-zhao2020}). Settling these three small families will
-close the eighth and final headline layer to $100\%$.
+All $\DTNumNoethMiss$ unresolved Noetherian profiles are uncountable,
+non-sober $d$-spaces. Four have the Scott topology, with first countability
+and the Baire property each taking either value. The two remaining profiles
+are first countable without the Scott topology and differ on the Baire
+property.
 
-\subsection{Well-Filtered Non-Sober Spaces (\texorpdfstring{$\WF \land \neg\Sob$}{WF and not Sob})}
+The countability restriction has a concrete explanation in the Scott case.
+Every Noetherian space has a basis of compact open sets, so is core-compact.
+In a countable Scott space this gives a countable base by finite
+approximations in the specialisation order. With directed completeness it
+also yields sobriety. In contrast, local compactness alone does not imply
+sobriety for arbitrary Scott dcpos, as shown by He~\cite{he-2026-locally-compact-dcpo}.
+The countable case is therefore settled, while the four uncountable
+Noetherian Scott profiles still require separate arguments.
 
-By the Xi--Lawson theorem (\cref{thm:hofmann-lawson-xi}), every non-sober
-well-filtered space must fail core-compactness ($\neg\Core$, hence
-$\neg\LCmp$). In Version~\MonographVersion, our well-filtered non-sober
-witnesses come primarily from $\KC$ non-sober spaces (such as the free
-ultrafilter topology on $\N$, the cocountable topology on $\R$, and their
-extensions and sums), which are automatically coherent and either $\Tone$ or
-lifted/topped. Formalising a \emph{non-coherent} well-filtered non-sober space
-and a \emph{Scott-topologised} well-filtered non-sober dcpo (Isbell's non-sober
-complete lattice~\cite{isbell1982}, or the modern well-filtered non-sober dcpos
-of Xu--Shen--Xi--Zhao~\cite{xu-shen-xi-zhao2020}) will sweep through a large
-slice of the $\WF \land \neg\Sob$ stratum.
+\subsection{Well-Filtered Non-Sober Spaces}
+
+By the Xi--Lawson theorem (\cref{thm:hofmann-lawson-xi}), a well-filtered
+non-sober $T_0$ space cannot be core-compact. Examples include the free
+ultrafilter topology on $\N$ and the cocountable topology on $\R$.
+The uncountable Johnstone dcpo gives a well-filtered non-sober example
+with the Scott topology. Its disjoint sum with the Smyth powerdomain of
+the rationals also fails coherence.
 
 \subsection{Core-Compact Non-Locally-Compact Variations (\texorpdfstring{$\Core \land \neg\LCmp$}{Core and not LCmp})}
 
-Our Hofmann--Lawson space (\cref{sec:sp-hofmann-lawson}) settles the pairwise
-frontier for $\Core \land \neg\LCmp$ and, via $\OpExt{-}$, $\ClExt{-}$, and
-disjoint sums, generates a whole family of core-compact non-locally-compact
-profiles. However, the Hofmann--Lawson space is uncountable, coherent,
-second-countable, and fails $\Dsp$ and $\TD$. Constructing additional
-core-compact non-locally-compact spaces---for example, a \emph{countable}
-core-compact non-locally-compact space (if one exists; note that every
-countable $C$-space is locally compact, while $\Core \land \neg\LCmp$ must
-also fail $\WF$!), a non-coherent variant, a $d$-space variant, or a
-non-first-countable variant (for instance replacing $[0, 1]$ by $\omega_1 + 1$
-in the Hofmann--Lawson construction)---will substantially expand coverage of
-the $\Core \land \neg\LCmp$ stratum.
+The countable case admits a $T_1$ example. Its points are triples $(q,i,j)$
+with rational height $q$ and natural numbers $i,j$. A basic open set consists
+of the points below a real cutoff, with finitely many points and finitely
+many closed branches removed. Each branch consists of two sequences whose
+heights approach the same real number, one from below and one from above
+or at that number. Distinct branches have finite intersection.
 
-\subsection{Non-Continuous Scott Spaces and Non-\texorpdfstring{$d$}{d}-Space \texorpdfstring{$C$}{C}-Spaces}
+The upper sequence ensures that lowering the cutoff gives a way-below
+neighbourhood. An open cover member containing a point above the lower cutoff
+contains a basic neighbourhood of that point and so leaves only finitely many exceptional branches and points below it. For
+an exceptional branch whose limiting height is below the original cutoff,
+an upper point survives the original deletions unless the entire branch
+was deleted. A basic neighbourhood of that point covers all but finitely
+many points of the branch. Branches with limiting height at least the original cutoff
+have only finitely many points below the lower cutoff.
 
-Two further rich strata remain open for future batches:
-\begin{itemize}
-  \item \textbf{Locally compact non-$C$-space Scott spaces:} Examples such as
-    $V_\omega$ and $V_{\omega_1}$ (\cref{sec:sp-double-chains}) are compact,
-    coherent, and Noetherian. Adding a \emph{non-coherent} or
-    \emph{non-compact} locally compact Scott dcpo that is not a $C$-space (for
-    instance, a non-coherent quasicontinuous dcpo or a non-Noetherian
-    quasicontinuous dcpo) will resolve a large fraction of the
-    $\Scott \land \LCmp \land \neg\Csp$ stratum.
-  \item \textbf{Non-core-compact Scott spaces:} Johnstone's dcpo $\mathbb{J}$
-    is countable, coherent, and non-Baire; adding a \emph{sober} non-core-compact
-    Scott dcpo (such as a complete lattice with a non-continuous Scott
-    topology) will unlock the $\Sob \land \Scott \land \neg\Core$ region.
-  \item \textbf{Non-$d$-space $C$-spaces ($\Csp \land \neg\Dsp$):} Our present
-    non-Alexandrov witnesses ($\R_\sigma$ and its extensions and sums) are all
-    coherent and second-countable; adding non-coherent and
-    non-first-countable non-$d$-space $C$-spaces (such as a non-coherent
-    continuous poset without directed suprema, or the right-order topology on
-    $\Q \cap [0, 1]$) will quickly cover this stratum.
-\end{itemize}
+The lower sequence obstructs compactness. The construction assigns to
+each bounded-above set containing a basic open set a branch meeting it
+precisely in that sequence. This intersection is closed in the set, yet
+no finite family of lower rays with cutoffs strictly below the limiting
+height covers the sequence. Every compact set is bounded above by the
+open cover of all lower rays. Thus every compact set has empty interior.
 
-\section{Roadmap Toward Version~0.2.0 and a Future Numbered Volume}
+The proof is recorded as the solution to TBE-OP-4885. Further questions
+concern the local character and coherence of countable examples.
 
-This first draft (Version~\MonographVersion) establishes the complete
-foundational infrastructure of the non-Hausdorff and domain-theory study:
-all twenty-three properties as pure topological invariants, all eight landmark
-theorems in Lean~4, all five operator transfer tables, zero unresolved pairs,
-and seven of eight headline layers completely classified.
+\section{Further Directions}
 
-Natural milestones for subsequent drafts include:
-\begin{enumerate}
-  \item Investigating and settling the $\DTNumNoethMiss$ remaining
-    non-sober Noetherian ($\Noeth \land \neg\Sob$) candidates---especially the
-    $8$ profiles in $\Noeth \land \Dsp \land \Scott \land \neg\Sob$---to bring
-    the Noetherian layer to $100\%$.
-  \item Formalising Isbell's non-sober complete lattice~\cite{isbell1982}, a
-    sober non-core-compact Scott dcpo, and a non-coherent well-filtered
-    non-sober space.
-  \item Mining sharp three- and four-property ZFC implication theorems in the
-    unresolved frontier (especially around $\Core \land \neg\LCmp$,
-    $\WF \land \neg\Sob$, and $\Scott \land \neg\Baire$) to tighten the
-    \DTNumCandidates{}-candidate cover.
-\end{enumerate}
+The disjoint sum construction combines examples particularly well in
+this study. Each of the twenty-three properties holds for a sum of two
+spaces exactly when it holds for both summands. Consequently, to realise
+a proposed profile by a finite nonempty sum, each summand must satisfy
+every required positive property. For each required failure it is enough
+to find one such summand where that property fails. This reduces a search
+over sums of arbitrary length to a finite covering problem whenever the
+list of available examples is finite.
+
+The Noetherian profiles above and the distinction between coherence and
+local compactness in countable core-compact spaces give two ways to extend
+the classification.
