@@ -24,8 +24,6 @@ open scoped unitInterval
 
 namespace TopologyByExample.Presentation
 
-
-
 variable {L X : Type} [TopologicalSpace X]
 
 /-- A family of paths permuting the labelled vertices. -/

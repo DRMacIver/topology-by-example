@@ -26,8 +26,6 @@ open scoped unitInterval
 
 namespace TopologyByExample.Presentation
 
-
-
 open Function Bouquet MapCone
 
 namespace Five

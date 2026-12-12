@@ -26,7 +26,6 @@ open scoped unitInterval
 
 namespace TopologyByExample.Presentation
 
-
 open Function
 
 variable {X D T L : Type} [TopologicalSpace X] [TopologicalSpace D] [TopologicalSpace T]

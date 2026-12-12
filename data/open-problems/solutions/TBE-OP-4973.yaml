@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4973
+resolution: proved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.Presentation.tbe_op_4973
+notes: >-
+  Take the mapping cone of the two relators for a² = b³ = (b⁻¹a)⁵.
+  The exponent matrix has determinant one, giving acyclicity by
+  Mayer–Vietoris. The generators act by noncommuting permutations on a
+  five-point fibre, so the fundamental group is nonabelian.

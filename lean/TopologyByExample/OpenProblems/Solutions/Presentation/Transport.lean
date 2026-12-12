@@ -25,7 +25,6 @@ open scoped unitInterval
 
 namespace TopologyByExample.Presentation
 
-
 namespace Walk
 
 variable {L X Z : Type} [TopologicalSpace X] [TopologicalSpace Z] {v : L → X}

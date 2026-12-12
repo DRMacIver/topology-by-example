@@ -264,5 +264,4 @@ theorem relatorMap_bijective_pair (u : Bool → Path (center (ι := Bool)) cente
       abel
   exact Function.bijective_iff_has_inverse.mpr ⟨g, LinearMap.congr_fun hl, LinearMap.congr_fun hr⟩
 
-
 end TopologyByExample.Presentation

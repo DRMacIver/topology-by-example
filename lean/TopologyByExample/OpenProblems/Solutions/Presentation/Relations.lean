@@ -27,8 +27,6 @@ open scoped unitInterval
 
 namespace TopologyByExample.Presentation
 
-
-
 namespace Five
 
 /-- Read the two words in the bouquet. -/
