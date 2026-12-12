@@ -5,19 +5,18 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Wip.Conj5DiscreteReduction
-public import TopologyByExample.Wip.Conj5PerfectCoreNormalization
+public import TopologyByExample.Wip.Conj5BridgeCountable
 public import Mathlib.Topology.TietzeExtension
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
 # An unbounded height on every nondegenerate connected set
 
-After the graph refinement and at most one puncture, every nondegenerate
-connected subset meets the closed discrete dispersion set infinitely
-often. Give the marked points distinct natural numbers as heights and
-extend continuously. Thus every such subset crosses every sufficiently
-high level. Composing the height with a growing oscillation gives a map
+Use the countable family to obtain a closed discrete set which every
+nondegenerate connected subset meets infinitely often. Give the marked
+points distinct natural numbers as heights and extend continuously.
+Thus every such subset crosses every sufficiently high level.
+Composing the height with a growing oscillation gives a map
 taking every real value on each of these subsets above every cutoff.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Lucas Wiman.
@@ -30,7 +29,7 @@ open Set Topology TopologicalSpace Metric Filter
 
 namespace TopologyByExample.Conj5Spikes
 
-open OpenProblems.FrontierMined Conj5Restoration
+open OpenProblems.FrontierMined Conj5Bridge
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -121,34 +120,12 @@ theorem lipham_iff_height :
             ∀ b a : ℝ, ∃ x ∈ C, b < h x ∧ f x = a := by
   constructor
   · intro h
-    obtain ⟨X, t, hp, hn, hb, hd, D, hc, _, hcl, hdi, ht⟩ := lipham_iff_closed_discrete.mp h
-    obtain ⟨F, hf, htrace⟩ := Conj5PerfectCore.exists_one_puncture_infinite_traces ht
-    have hg : Good (univ : Set X) := by
-      refine ⟨IsGδ.univ, isPreconnected_univ, ?_⟩
-      rintro ⟨E, he, htd⟩
-      exact not_isTotallyDisconnected_compl_finite_of_t1_nontrivial_biconnected_not_dispersion
-        hd he (by simpa only [← compl_eq_univ_sdiff] using htd)
-    have hy : Good Fᶜ := by simpa only [compl_eq_univ_sdiff] using hg.diff_finite hf.finite
-    let Y := ↥(Fᶜ : Set X)
-    let : PolishSpace Y := hy.1.polishSpace
-    let : Nontrivial Y := hy.nontrivial.coe_sort
-    let : BiconnectedSpace Y := biconnectedSpace_of_isPreconnected hy.2.1
-    let e : Y → X := Subtype.val
-    have he : Continuous e := continuous_subtypeVal
-    have hi : Function.Injective e := Subtype.val_injective
-    have hC := hc.preimage hi
-    have hD := hdi.preimage he.continuousOn hi
-    have hit (C : Set Y) (hpc : IsPreconnected C) (hnt : C.Nontrivial) :
-        (C ∩ e ⁻¹' D).Infinite := by
-      have hs : e '' C ⊆ Fᶜ := by
-        rintro _ ⟨y, _, rfl⟩
-        exact y.property
-      apply mt (Finite.image e)
-      rw [image_inter_preimage]
-      exact htrace _ hs (hpc.image e he.continuousOn) (hnt.image hi)
-    obtain ⟨h, f, hm⟩ := maps_of_infinite_traces hC (hcl.preimage he) hD hit
-    exact ⟨Y, inferInstance, inferInstance, inferInstance, inferInstance,
-      hy.not_hasDispersionPoint, _, h, f, hC, hcl.preimage he, hD, hm⟩
+    obtain ⟨X, t, hp, hn, hb, hd, D, _, hc, hcl, hdis, hit, _⟩ := lipham_iff_compact_avoidance.mp h
+    have htrace (C : Set X) (hC : IsPreconnected C) (hN : C.Nontrivial) :
+        (C ∩ ⋃ i, D i).Infinite :=
+      (hit 0 C hC hN).mono (inter_subset_inter_right _ (subset_iUnion D 0))
+    obtain ⟨g, f, hm⟩ := maps_of_infinite_traces hc hcl hdis htrace
+    exact ⟨X, t, hp, hn, hb, hd, _, g, f, hc, hcl, hdis, hm⟩
   · rintro ⟨X, t, hp, hn, hb, hd, _⟩
     exact ⟨X, t, hn, inferInstance, inferInstance, hb, hd⟩
 
