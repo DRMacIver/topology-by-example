@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2073
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1608.lewis_disproved
+notes: >-
+  Apply the counterexample for TBE-OP-1608. The two propositions agree after unfolding the
+  definitions. In the plane decomposition adapted from Carl R. Seaquist, Topology Proceedings 25
+  (2000), 277–284, Theorem 1.1, each fiber is a nonseparating continuum containing a nondegenerate
+  straight segment. That segment is a decomposable subcontinuum. Claude Opus 5.5 reviewed the Lean
+  proof.
