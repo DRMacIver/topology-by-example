@@ -15587,8 +15587,8 @@
       ],
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.4.6 (general case), p. 656",
-      "axioms_or_forcing_note": "Open in ZFC; affirmative if either space is l-stable.",
-      "status_notes": "Published in Arhangel'skii (1991); the compact Hausdorff variant is also open.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Two Tychonoff spaces can have mutually linearly embeddable pointwise function spaces with no linear homeomorphism between them.",
       "rank": 449,
       "id": "TBE-OP-0449"
     },
