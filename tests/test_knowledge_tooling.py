@@ -98,6 +98,19 @@ end SampleNS
 """
 
 
+def test_local_omit_filters_only_the_next_declaration(tmp_path):
+    path = tmp_path / "Example.lean"
+    path.write_text("""variable [Alpha X] [Beta X] [Gamma X]
+omit [Beta X] in
+/-- A weaker hypothesis suffices here. -/
+theorem first : Delta X := by sorry
+theorem second : Delta X := by sorry
+""")
+    first, second = parse_lean_file(path, lean_root=tmp_path).decls
+    assert first.context_variables == ("[Alpha X] [Gamma X]",)
+    assert second.context_variables == ("[Alpha X] [Beta X] [Gamma X]",)
+
+
 def test_parse_lean_file_extracts_signatures_scopes_and_flags(tmp_path):
     lean_root = tmp_path / "lean"
     mod_file = lean_root / "TopologyByExample" / "Theorems" / "Sample.lean"

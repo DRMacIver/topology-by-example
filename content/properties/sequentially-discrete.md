@@ -1,7 +1,6 @@
 ---
 name: Sequentially discrete
 aliases: []
-role: secondary
 cross_ids:
   pi-base: P000167
 lean: TopologyByExample.SequentiallyDiscreteSpace X

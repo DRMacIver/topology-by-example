@@ -44,6 +44,7 @@ public import TopologyByExample.Spaces.CorkscrewFunctions
 public import TopologyByExample.Spaces.CountableCoreExampleBranches
 public import TopologyByExample.Spaces.CountableCoreProfile
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
+public import TopologyByExample.Spaces.DoubleNovak
 public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.DyadicSolenoid
 public import TopologyByExample.Spaces.DyadicSolenoidArcs
@@ -66,6 +67,7 @@ public import TopologyByExample.Spaces.LongSpaceCardinalities
 public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
 public import TopologyByExample.Spaces.ModifiedFort
+public import TopologyByExample.Spaces.MultiFan
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
@@ -577,6 +579,23 @@ example : ¬(TopologyByExample.FiniteDimensionalSpace (ℕ → TopologyByExample
 -- Condition nonempty of countable-power-line-two-origins
 example : Nonempty (ℕ → TopologyByExample.LineWithOrigins Bool) :=
     inferInstance
+-- double-novak
+noncomputable example : TopologicalSpace TopologyByExample.DoubleNovak.Space := inferInstance
+-- double-novak: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.DoubleNovak.Space :=
+    TopologyByExample.DoubleNovak.anticompactSpace
+-- double-novak: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.DoubleNovak.Space) :=
+    TopologyByExample.DoubleNovak.not_countablyTightSpace
+-- double-novak: countably-compact = true
+example : CountablyCompactSpace TopologyByExample.DoubleNovak.Space :=
+    TopologyByExample.DoubleNovak.countablyCompactSpace
+-- double-novak: t1 = true
+example : T1Space TopologyByExample.DoubleNovak.Space :=
+    TopologyByExample.DoubleNovak.t1Space
+-- double-novak: t2 = false
+example : ¬(T2Space TopologyByExample.DoubleNovak.Space) :=
+    TopologyByExample.DoubleNovak.not_t2Space
 -- double-origin-plane
 noncomputable example : TopologicalSpace TopologyByExample.DoubleOriginPlane := inferInstance
 -- double-origin-plane: baire = true
@@ -1245,6 +1264,23 @@ assert_standard_axioms TopologyByExample.ModifiedFort.exists_homeomorph_onePoint
 -- Condition nonempty of modified-fort
 example : Nonempty (TopologyByExample.ModifiedFort ℝ) :=
     inferInstance
+-- multi-fan
+noncomputable example : TopologicalSpace TopologyByExample.MultiFan := inferInstance
+-- multi-fan: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.MultiFan) :=
+    TopologyByExample.MultiFan.not_coherentSpace
+-- multi-fan: compact = true
+example : CompactSpace TopologyByExample.MultiFan :=
+    TopologyByExample.MultiFan.instCompactSpace
+-- multi-fan: first-countable = true
+example : FirstCountableTopology TopologyByExample.MultiFan :=
+    TopologyByExample.MultiFan.instFirstCountableTopology
+-- multi-fan: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.MultiFan) :=
+    TopologyByExample.MultiFan.not_locallyCompactSpace
+-- multi-fan: t1 = true
+example : T1Space TopologyByExample.MultiFan :=
+    TopologyByExample.MultiFan.instT1Space
 -- nsv-gamma-n-compact-sigma-centred
 noncomputable example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_pos_sigma_2d_centred_2d_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologicalSpace (TopologyByExample.NsvGammaNCompactSigmaCentred.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower) := inferInstance
 -- nsv-gamma-n-compact-sigma-centred: cardinality-at-most-c = true

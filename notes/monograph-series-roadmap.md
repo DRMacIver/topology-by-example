@@ -16,6 +16,7 @@ Subsequent volumes and drafts therefore target **focused categories of spaces** 
    - *Non-Hausdorff Topology and Domain Theory* (`v0.1.0`, `ambient: [t0]`) — 23 properties (1,117/1,897 witnessed in ZFC, 0 unresolved pairs, 6 complete layers; Hofmann–Mislove, Hofmann–Lawson, Nachbin–Hochster, Kleene).
    - *Polish Spaces* (`v0.4.3`, `ambient: [completely-metrizable, separable]`) — 31 properties (230/2,927 witnessed across all 6 dimension strata; Herrlich, Brouwer, Alexandroff–Urysohn, Milnor's hairy ball, Keller, Bing, Rubin–Schori–Walsh, Pol).
    - *Homeomorphism Groups* (`v0.5.0`, `ambient: [t0]`) — 23 properties of $\mathrm{Homeo}(X)$ (62/4,655 witnessed, with Arens, Ford and CDH orbit obstructions).
+   - *Weak Separation and Compact Subsets* (`v0.2.0`) covers all 249 candidate profiles of 15 properties under diamond. There are 218 ZFC constructions and 10 opposite outcomes under diamond versus PFA with $\mathfrak t=\mathfrak c$ (relative to a supercompact on the latter side). The 21 remaining conditional profiles reduce to four by finite sums.
    - *Other Properties* (`v0.1.1`) — unnumbered 26-property union of the six earlier smaller collections, expected to be split or superseded rather than graduating directly to a numbered volume.
 5. **Volume 3 (next numbered target):** *Continua* (`ambient: [compact, connected, t2]`), building directly on Volume 2's compact Hausdorff machinery.
 6. **Later / deferred volumes:**

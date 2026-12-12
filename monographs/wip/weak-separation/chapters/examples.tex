@@ -1,0 +1,114 @@
+\chapter{Separating the five conditions}
+
+\section{Two ways to double a point}
+Let $p$ be a non-isolated point of a compact Hausdorff space $K$.
+Identify two copies of $K$ pointwise except at $p$, writing $p_0,p_1$
+for the two points left distinct. Give the union the quotient topology.
+The two sheets are open copies of $K$. Indeed, an open set of one sheet
+pulls back to that open set in its own copy and to the same set with
+$p$ removed in the other. The union is compact and $T_1$.
+
+Each sheet fails to be closed because the omitted point is non-isolated.
+More is true. Call an intersection of open sets \emph{saturated}, and
+call a space \emph{coherent} when the intersection of any two compact
+saturated subsets is compact. The sheets themselves are open and compact,
+yet their intersection is homeomorphic to $K\setminus\{p\}$. This cannot be
+compact since it is not closed in $K$. Thus coherence fails as well.
+
+\subsection{An endpoint beyond sequences}
+If no sequence in $K\setminus\{p\}$ converges to $p$, the doubled space
+has unique sequential limits. Project two putative limits back to $K$.
+Their projections agree by the Hausdorff property. Distinct limits
+would have to be $p_0$ and $p_1$. A tail would then lie in both sheets,
+projecting to a sequence in the punctured space converging to $p$.
+
+For $K=[0,\omega_1]$ and $p=\omega_1$ this is precisely the boundedness
+argument of the opening example. The punctured interval also witnesses
+failure of \emph{countable tightness}, the condition that whenever
+$x\in\cl A$ there is a countable $B\subseteq A$ with $x\in\cl B$.
+Both endpoints are in the closure of the punctured interval and neither
+is in the closure of a countable part of it.
+
+\subsection{An example with only eventually constant convergent sequences}
+For $K=\beta\N$, take $p$ to be a free ultrafilter. Here points are
+ultrafilters on $\N$ and the sets $\widehat A=\{u:A\in u\}$ form a
+clopen base. Every basic neighbourhood of $p$ contains a principal
+ultrafilter, so $p$ is non-isolated.
+
+The space $\beta\N$ is \emph{sequentially discrete}, meaning that every
+convergent sequence is eventually equal to its limit. To see this, first
+observe that the closure of an open set $U$ is $\widehat A$, where $A$
+is the set of natural numbers whose principal ultrafilters lie in $U$.
+Indeed, every basic open set contained in $U$ is contained in $\widehat A$,
+and every basic neighbourhood of a point of $\widehat A$ contains a principal ultrafilter from $A$.
+Thus closures of open sets are open. Two disjoint open sets have disjoint
+closures, since the open closure of either misses the other.
+
+If a sequence converges to $x$ without eventually equalling it, start
+with the whole space and successively shrink a clopen neighbourhood
+of $x$ so as to omit a later term inside it distinct from $x$. The
+successive differences are disjoint clopen sets, each containing a term
+of the chosen subsequence. The unions of the even and odd differences
+are disjoint open sets with $x$ in both closures, a contradiction.
+
+Since each sheet is open, convergence in the doubled space eventually
+takes place within one sheet. The doubled space is therefore still
+sequentially discrete. In particular, even this severe restriction on
+convergence is compatible with failure of coherence, of KC, and of KC
+for the square.
+
+\section{A compact KC space with a non-KC square}
+Van Douwen's example~\cite[Sections 5--7]{van-douwen-1993-anti-hausdorff}
+goes in the opposite direction. Sequences detect every closure point,
+yet every two nonempty open sets meet.
+
+Use an infinite maximal almost disjoint family $\mathcal A$ of infinite
+subsets of $\N$. Distinct members meet in a finite set, and every infinite
+subset of $\N$ meets some member infinitely. Use the labelled family
+from the countable slicing theorem in the catalogue. Its map
+$L:\mathcal A\to\N$ has the following property. If infinitely many
+members meet $S$ infinitely, then for each $x\in\N$ infinitely many
+of these members have label $x$. Give $\N$ the closed subbase
+\[
+       B\cup\{L(A)\},\qquad B\subseteq A,\quad A\in\mathcal A.
+\]
+Every label occurs, so singletons are closed. Every neighbourhood of
+$L(A)$ contains all but finitely many points of $A$, since a subbasic
+neighbourhood can exclude points only from another member and its label.
+Hence $A\cup\{L(A)\}$ is compact.
+
+The complement of any nonempty open set is a closed subset of a finite
+union of these compact sets. It is compact, so an open cover has a finite
+subcover by starting with any nonempty member. Two such complements cannot
+cover $\N$, since some further member of $\mathcal A$ meets their union
+only finitely. This proves the asserted intersection property.
+
+A convergent sequence with finite range is eventually equal to its limit.
+For infinite range choose $A$ meeting the range infinitely. A proposed
+limit $y\ne L(A)$ has a neighbourhood disjoint from
+$(A\setminus\{y\})\cup\{L(A)\}$, which is impossible. Thus limits are unique.
+
+Finally take $x\in\cl S\setminus S$. If infinitely many members meet $S$
+infinitely, choose one labelled $x$ by slicing. Otherwise let $\mathcal F$
+be the finite family of members meeting $S$ infinitely. Maximality makes
+$E=S\setminus\bigcup\mathcal F$ finite. The closed set
+\[
+ E\ \cup\ \bigcup_{A\in\mathcal F}\big((S\cap A)\cup\{L(A)\}\big)
+\]
+contains $S$, so again some member meeting $S$ infinitely has label $x$.
+Enumerating its intersection with $S$ without repetitions gives a sequence
+converging to $x$. This proves the Fr\'echet--Urysohn property, hence KC
+by \cref{thm:sequential}. The whole space is compact and non-Hausdorff,
+so the diagonal witnesses failure of KC in the square.
+
+\section{The two ends of the chain}
+On $\R$ give every nonempty open set countable complement, taking all
+such sets. Two nonempty open sets meet. Every countable set is closed
+and discrete as a subspace, so an infinite compact set would contain
+a countably infinite closed discrete subspace, which is impossible.
+This $T_1$ space has KC square by \cref{thm:square}. It fails to be
+Hausdorff.
+
+In the cofinite topology on $\N$, singletons are closed but the sequence
+$0,1,2,\ldots$ converges to every point. Thus $T_1$ does not imply US.
+Together these examples separate every adjacent pair in the chain.

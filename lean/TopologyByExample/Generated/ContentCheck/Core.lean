@@ -103,6 +103,7 @@ public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -505,6 +506,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- kc-space
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.KCSpace X
+-- kc-square
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.KCSquare X
 -- limit-point-compact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)
@@ -1030,6 +1034,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.KCSpace X) ↔ (TopologyByExample.KCSpace Y) :=
     TopologyByExample.Homeomorph.kcSpace_iff e
+-- kc-square
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.KCSquare X) ↔ (TopologyByExample.KCSquare Y) :=
+    TopologyByExample.Homeomorph.kcSquare_iff e
 -- limit-point-compact
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) ↔ (∀ s : Set Y, s.Infinite → ∃ x, AccPt x (𝓟 s)) :=

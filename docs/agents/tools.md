@@ -17,6 +17,11 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   `independence_leads` identifies named cells with opposite verified branches. For each such
   lead, check a forcing certificate and the exact equivalence in Lean. Neither output establishes
   a catalogue resolution by itself. The exclusions file has one pending problem ID per line.
+- `theory_pipeline.py update --strict --audit` builds the [theory engine](../theory-pipeline.md)
+  snapshot, including unrecorded proofs, signed answers, study constructions and conditional
+  counterexamples. Query it with `theory_guide.py --problem TBE-OP-5013`,
+  `--answer '~TBE-OP-5003'`, `--rank conjectures`, `--rank obligations` or `--rank hubs`.
+  `gen_problem_links.py` refreshes the published graph after a strict update.
 - `problem_implications.py --verify --exclude-file FILE` compares Type A literature statements,
   checking candidate implications, incompatible pairs and exhaustive alternatives in Lean.
   It tries recorded solution declarations with the required polarity. Use `--verify --lean` for
