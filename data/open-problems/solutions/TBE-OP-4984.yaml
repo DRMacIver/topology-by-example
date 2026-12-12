@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4984
+resolution: proved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ProjectiveWedge.proved4984
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/416"
+notes: >-
+  The wedge of two real projective planes is rationally acyclic by
+  Mayer–Vietoris. Pulling back the antipodal covering along the fold map
+  detects an infinite-order element of its fundamental group.
