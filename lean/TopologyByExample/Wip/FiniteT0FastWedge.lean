@@ -42,7 +42,7 @@ private theorem routeIn [PathConnectedSpace A] (hp : p ∈ A) {x : X} (hx : x �
   rintro _ ⟨t, rfl⟩
   exact (PathConnectedSpace.somePath (⟨p, hp⟩ : A) ⟨x, hx⟩ t).property
 
-private theorem route [PathConnectedSpace A] [PathConnectedSpace B] (h : IsOpenWedge A B p)
+theorem route [PathConnectedSpace A] [PathConnectedSpace B] (h : IsOpenWedge A B p)
     (x : X) : ∃ γ : Path p x, (x ∈ A → range γ ⊆ A) ∧ (x ∈ B → range γ ⊆ B) := by
   by_cases ha : x ∈ A
   · by_cases hb : x ∈ B
