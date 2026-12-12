@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4970
+resolution: disproved
+date: '2026-12-12'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CWHopfEuler.row4970
+notes: >-
+  A trace identity over the rationals and over every prime field forces a compact
+  connected CW H-space of nonzero Euler characteristic to be integrally acyclic
+  and therefore contractible.
