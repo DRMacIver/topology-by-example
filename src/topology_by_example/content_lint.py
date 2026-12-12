@@ -1,20 +1,11 @@
 """Lint for the prose bodies of ``content/``: flag material that does not belong in reader-facing
 mathematics (rules and reasons: ``content/STYLE.md``).
 
-Five categories:
+Check identifiable markup and references. Deciding whether a phrase is project jargon,
+a citation or ordinary mathematics belongs to editorial review.
 
-* ``lean``: talk about Lean or Mathlib (the site presents the Lean itself, by a link from each
-  page): the words Lean and Mathlib, ``TopologyByExample.`` names, code spans, "instance";
-* ``internal``: the project's own machinery: slice ids and the word "slice", base/top spaces,
-  rows as bit-strings, "the algorithm", "asserted", "derived" as a pipeline term, transfer
-  theorems, crosswalks, the tooling;
-* ``source``: inline citation (citations go in the record's ``references``): "the book",
-  editions, author names from the bibliography, π-Base and its ids, "Example N", page numbers;
-* ``style``: disclaimers attached to a property's definition ("No separation axiom is included",
-  "is not assumed", "need not be", "we do not require"): a definition states what the property is
-  and stops. These rules apply only to the ``## Definition`` section of ``properties/`` pages (the
-  text before any other heading); another author's extra assumption goes in a positive terminology
-  note under ``## Conventions``;
+* ``lean``: Lean and Mathlib, qualified declaration names, code spans and Lean notation.
+* ``source``: π-Base database identifiers.
 * ``math``: mathematics written outside TeX: a TeX-style subscript or superscript (``G_δ``,
   ``X^ℕ``, ``ω₁^ω``) or a formula in Unicode symbols (``𝔱 = ℵ₁``, ``ω₁ ≤ 𝔱``). These rules apply
   to the bodies and also to every front-matter string the site shows a reader (names, aliases,
@@ -51,31 +42,20 @@ EXEMPTION_KEYS = frozenset({"file", "rule", "match", "reason"})
 @dataclass(frozen=True)
 class Rule:
     id: str
-    category: str  # lean / internal / source / style
+    category: str  # lean / source / math
     pattern: re.Pattern
     why: str
-    #: None: every body; "definition": only the definition section of a property page.
-    scope: str | None = None
-    #: Mandatory literal substrings (lowercase when the pattern is case-insensitive): if non-empty
-    #: and none occurs in the text, ``pattern`` cannot match.
+    #: If none of these literal substrings occurs, the pattern cannot match.
     hints: tuple[str, ...] = ()
 
-    def could_match(self, text: str, lower: str | None = None) -> bool:
-        if not self.hints:
-            return True
-        hay = (text.lower() if lower is None else lower) if (self.pattern.flags & re.IGNORECASE) else text
-        return any(h in hay for h in self.hints)
+    def could_match(self, text: str) -> bool:
+        return not self.hints or any(h in text for h in self.hints)
 
 
-def _r(id: str, category: str, pattern: str, why: str, flags: int = 0, scope: str | None = None,
+def _r(id: str, category: str, pattern: str, why: str,
        hints: tuple[str, ...] = ()) -> Rule:
-    return Rule(id, category, re.compile(pattern, flags), why, scope, hints)
+    return Rule(id, category, re.compile(pattern), why, hints)
 
-
-_I = re.IGNORECASE
-_AUTHORS = r"Steen|Seebach|Engelking|Willard|Munkres|Kelley|Dugundji|Kunen|Clontz|Dabbs"
-_TITLES = (r"Counterexamples in Topology|General Topology|Encyclopedia of General Topology|"
-           r"Handbook of Set-Theoretic Topology")
 
 _SUBSUP = r"[_^]"
 #: A mathematical symbol written in Unicode (Greek, letterlike and mathematical alphanumeric
@@ -93,54 +73,10 @@ RULES: tuple[Rule, ...] = (
     _r("lean-name", "lean", r"\bTopologyByExample\.|\bCounterexamples\.[A-Z]",
        "Lean declaration name",
        hints=("TopologyByExample.", "Counterexamples.")),
-    _r("lean-instance", "lean", r"(?<!\bfor )\binstances?\b(?!\s+of\b)",
-       "'instance' (Lean's instance search); 'for instance' and 'an instance of' are fine", _I,
-       hints=("instance",)),
     _r("lean-lexprod", "lean", r"×ₗ", "Lean notation for the lexicographic product",
        hints=("×ₗ",)),
-    # internal framing
-    _r("internal-slice-id", "internal", r"\bS[0-9]+\b", "slice id",
-       hints=("S0", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9")),
-    _r("internal-slice", "internal", r"\bslices?\b", "'slice' is the project's term, not mathematics", _I,
-       hints=("slice",)),
-    _r("internal-base", "internal", r"\b(?:base|top) (?:spaces?|rows?|library)\b",
-       "'base space'/'top space' are the project's terms", _I,
-       hints=("base ", "top ")),
-    _r("internal-row", "internal",
-       r"\brows?\b\s*[`\"“']?[01]{2,}|(?<![\w.,])(?:0[01]{3,}|[01]{6,})(?![\w.,])",
-       "a row as a bit-string", _I,
-       hints=("row", "000", "001", "010", "011", "100", "101", "110", "111")),
-    _r("internal-algorithm", "internal", r"\b(?:the|slice|our|this) algorithm\b",
-       "'the algorithm' (the project's decision procedure)", _I,
-       hints=("algorithm",)),
-    _r("internal-asserted", "internal", r"\basserted\b|\bwe assert\b",
-       "'asserted' as a pipeline term (which values are stored)", _I,
-       hints=("assert",)),
-    _r("internal-derived", "internal",
-       r"\bderived values?\b|\((?:both |all )?derived\b|\bderived via\b|\b(?:is|are) derived\b",
-       "'derived' as a pipeline term; say which theorem gives it, by link", _I,
-       hints=("derived",)),
-    _r("internal-machinery", "internal",
-       r"\btransfer theorems?\b|\bcrosswalks?\b|\bcontent/|\.ya?ml\b|\b(?:the|content) tool(?:s|ing)\b|\bgenerated check\b",
-       "project machinery", _I,
-       hints=("transfer theorem", "crosswalk", "content/", ".yml", ".yaml", "tool", "generated check")),
-    # inline citation
-    _r("source-book", "source",
-       r"\bthe book(?:'s)?\b|\bboth editions\b|\b(?:first|second) edition\b",
-       "inline citation of the book: put it in the record's references", _I,
-       hints=("the book", "both editions", "first edition", "second edition")),
-    _r("source-author", "source", rf"\b(?:{_AUTHORS})\b|{_TITLES}",
-       "inline citation (author or title): put it in the record's references",
-       hints=("Steen", "Seebach", "Engelking", "Willard", "Munkres", "Kelley", "Dugundji", "Kunen",
-              "Clontz", "Dabbs", "Counterexamples in Topology", "General Topology",
-              "Handbook of Set-Theoretic Topology")),
-    _r("source-pibase", "source", r"π-Base|\bpi-?Base\b|\b[PST][0-9]{6}\b",
-       "inline citation of π-Base: put it in the record's references", _I),
-    _r("source-example", "source", r"(?<!Topology by )\bExamples? [0-9]+",
-       "a book example number: put it in the references", _I,
-       hints=("example",)),
-    _r("source-page", "source", r"\bpp?\. ?[0-9]+", "a page number: put it in the references",
-       hints=("p.",)),
+    _r("source-pibase", "source", r"\b[PST][0-9]{6}\b",
+       "inline citation of π-Base: put it in the record's references"),
     # mathematics outside TeX (content/STYLE.md, "Mathematical typesetting")
     _r("math-pseudo-tex", "math", rf"(?:[^\W_]|[)\]}}]){_SUBSUP}(?:[^\W_]|[{{(\\])",
        "a subscript or superscript outside mathematics: write it in TeX ($G_\\delta$, $X^{\\mathbb{N}}$)",
@@ -148,15 +84,6 @@ RULES: tuple[Rule, ...] = (
     _r("math-unicode-formula", "math", rf"{_SYMBOL}\s*[=<>≤≥≠∈∉⊆⊂]\s*(?:{_SYMBOL}|[\w(])",
        "a formula in Unicode symbols outside mathematics: write it in TeX ($\\mathfrak{t} = \\aleph_1$)",
        hints=("=", "<", ">", "≤", "≥", "≠", "∈", "∉", "⊆", "⊂")),
-    # disclaimers in a definition
-    _r("style-disclaimer", "style",
-       r"\bno\b[^.]{0,60}?\b(?:is|are)\s+(?:included|assumed|required|built\s+in)\b"
-       r"|\b(?:is|are)\s+not\s+(?:assumed|required|included)\b|\bneed\s+not\s+be\b"
-       r"|\bwe\s+do\s+not\s+(?:require|assume)\b|\bdoes\s+not\s+(?:include|require|assume)\b"
-       r"|\bunlike\s+(?:some|other|many)\s+authors\b",
-       "a disclaimer about what the definition does not assume: state the definition and stop; put "
-       "another author's extra assumption in a positive terminology note under Conventions", _I,
-       scope="definition"),
 )
 RULE_IDS = {r.id for r in RULES}
 
@@ -189,18 +116,6 @@ def _mask(text: str, pattern: re.Pattern) -> str:
     return pattern.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
 
 
-_LATER_HEADING = re.compile(r"^#{1,6} (?!Definition\b).*", re.MULTILINE)
-
-
-def _definition_section(text: str, file: str) -> str | None:
-    """The text of a property page's definition section (everything before the first heading
-    other than "Definition", later text blanked), or None for other files."""
-    if not file.replace("\\", "/").startswith("properties/"):
-        return None
-    m = _LATER_HEADING.search(text)
-    return text if m is None else text[: m.start()] + re.sub(r"[^\n]", " ", text[m.start():])
-
-
 MATH_RULES = tuple(r for r in RULES if r.category == "math")
 
 
@@ -214,40 +129,13 @@ def lint_body(body: str, file: str, rules: Iterable[Rule] = RULES) -> list[Findi
         text = _mask(text, _MASKS[1])
     if "](" in text:
         text = _mask(text, _MASKS[2])
-    definition = _definition_section(text, file)
+    prose = _mask(text, _CODE) if "`" in text else text
     line_starts: list[int] | None = None
-    text_code = definition_code = None
-    text_lower = text_code_lower = def_code_lower = None
     out = []
     for rule in rules:
-        if rule.scope == "definition":
-            if definition is None:
-                continue
-            if definition_code is None:
-                definition_code = _mask(definition, _CODE) if "`" in definition else definition
-            scan = definition_code
-            if rule.hints and (rule.pattern.flags & re.IGNORECASE):
-                if def_code_lower is None:
-                    def_code_lower = scan.lower()
-                if not rule.could_match(scan, def_code_lower):
-                    continue
-            elif rule.hints and not rule.could_match(scan):
-                continue
-        elif rule.id == "lean-code":
-            scan = text
-            if rule.hints and not rule.could_match(scan):
-                continue
-        else:
-            if text_code is None:
-                text_code = _mask(text, _CODE) if "`" in text else text
-            scan = text_code
-            if rule.hints and (rule.pattern.flags & re.IGNORECASE):
-                if text_code_lower is None:
-                    text_code_lower = scan.lower()
-                if not rule.could_match(scan, text_code_lower):
-                    continue
-            elif rule.hints and not rule.could_match(scan):
-                continue
+        scan = text if rule.id == "lean-code" else prose
+        if not rule.could_match(scan):
+            continue
         for m in rule.pattern.finditer(scan):
             if line_starts is None:
                 line_starts = [nm.end() for nm in _NEWLINE.finditer(text)]
