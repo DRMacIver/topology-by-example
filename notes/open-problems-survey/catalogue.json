@@ -17065,8 +17065,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 20, Question 7 (?445), p. 306",
-      "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Bellamy's fixed-point-free tree-like continuum is not hereditarily indecomposable. Literature check 2026-12-09: reported resolved (no, in ZFC) by Piotr Minc, A hereditarily indecomposable tree-like continuum without the fixed point property, arXiv:math/9806092 (1998); Trans. Amer. Math. Soc. 352 (2000), no. 2. Theorem 1.1 (and its proof at the end of Section 3); full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC. Only the fixed-point case of Minc's theorem is used.",
+      "status_notes": "Disproved in ZFC by P. Minc, A hereditarily indecomposable tree-like continuum without the fixed point property, Trans. Amer. Math. Soc. 352 (2000), Theorem 1.1, arXiv:math/9806092. The formalization gives a fixed-point-free homeomorphism.",
       "rank": 502,
       "id": "TBE-OP-0502"
     },
