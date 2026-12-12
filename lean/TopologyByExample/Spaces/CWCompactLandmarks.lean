@@ -33,8 +33,8 @@ This file provides three families of results for the compact connected CW-comple
    28-property profiles for `TorusStick` (`T² ∨ [0, 1]`), `ThreeSphereStick` (`S³ ∨ [0, 1]`), and
    `RP3Stick` (`ℝP³ ∨ [0, 1]`).
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Gemini (Google's AI model) and extended by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver, who reviews it and is responsible for it.
 -/
 
 @[expose] public noncomputable section
@@ -716,7 +716,7 @@ def cwStickHomeomorphOfHomeomorph {Y : Type u} [TopologicalSpace Y] (φ : X ≃�
       (by simp)
 
 /-- Every nonempty CW-complex has at least one `0`-cell. -/
-private lemma cwComplex_exists_zeroCell (cwX : Topology.CWComplex (Set.univ : Set X))
+lemma cwComplex_exists_zeroCell (cwX : Topology.CWComplex (Set.univ : Set X))
     (x : X) : Nonempty (cwX.cell 0) := by
   have hx : x ∈ ⋃ (n : ℕ) (i : cwX.cell n), cwX.map n i '' Metric.closedBall 0 1 := by
     rw [cwX.union']; trivial
@@ -1896,10 +1896,10 @@ theorem cwStick_not_fixedPointProperty (h : ¬FixedPointProperty X) :
   simpa [g] using h1
 
 /-- Characterization of cut points of `CWStick X x₀`: when `X` is a connected nontrivial `T₁`
-homogeneous space whose punctured complement `X \ {x₀}` is preconnected, the cut points of
+space without cut points, the cut points of
 `CWStick X x₀` are precisely the half-open stick `inr '' [0, 1)`. -/
 private lemma cwStick_cutPoint_iff [T1Space X] [PreconnectedSpace X] [Nontrivial X]
-    [hH : HomogeneousSpace X] (hcompl : IsPreconnected ({x₀}ᶜ : Set X)) (z : CWStick X x₀) :
+    (hcompl : ∀ x : X, IsPreconnected ({x}ᶜ : Set X)) (z : CWStick X x₀) :
     ¬IsPreconnected ({z}ᶜ : Set (CWStick X x₀)) ↔
       z ∈ WedgeAt.inr '' {t : I | (t : ℝ) < 1} := by
   constructor
@@ -1910,17 +1910,7 @@ private lemma cwStick_cutPoint_iff [T1Space X] [PreconnectedSpace X] [Nontrivial
       exfalso
       apply hcut
       -- `{left x}ᶜ = inl '' {x.val}ᶜ ∪ inr '' univ`, both preconnected and sharing `glue`.
-      obtain ⟨φ, hφ⟩ := hH.out x₀ x.val
-      have hxc : IsPreconnected ({x.val}ᶜ : Set X) := by
-        have himg : φ '' ({x₀}ᶜ : Set X) = ({x.val}ᶜ : Set X) := by
-          ext y
-          simp only [mem_image, mem_compl_iff, mem_singleton_iff]
-          constructor
-          · rintro ⟨a, ha, rfl⟩ heq; exact ha (φ.injective (heq.trans hφ.symm))
-          · intro hy; exact ⟨φ.symm y, fun h ↦ hy (by rw [← φ.apply_symm_apply y, h, hφ]),
-              φ.apply_symm_apply y⟩
-        rw [← himg]
-        exact hcompl.image φ φ.continuous.continuousOn
+      have hxc := hcompl x.val
       have h1 : IsPreconnected (WedgeAt.inl (Y := I) (x₀ := x₀) (y₀ := 0) '' ({x.val}ᶜ : Set X)) :=
         hxc.image _ WedgeAt.continuous_inl.continuousOn
       have h2 : IsPreconnected (WedgeAt.inr (X := X) (x₀ := x₀) (y₀ := (0 : I)) '' Set.univ) :=
@@ -2059,9 +2049,10 @@ private lemma cwStick_cutPoint_iff [T1Space X] [PreconnectedSpace X] [Nontrivial
         rw [hsb] at hs'
         linarith
 
-/-- Every autohomeomorphism of `CWStick X x₀` fixes the gluing point `glue`. -/
-theorem cwStick_homeo_fixes_glue [T1Space X] [PreconnectedSpace X] [Nontrivial X]
-    [HomogeneousSpace X] (hcompl : IsPreconnected ({x₀}ᶜ : Set X))
+/-- If the original space has no cut points, every autohomeomorphism of its stick
+attachment fixes the gluing point. -/
+theorem cwStick_homeo_fixes_glue_of_noCutPoints [T1Space X] [PreconnectedSpace X] [Nontrivial X]
+    (hcompl : ∀ x : X, IsPreconnected ({x}ᶜ : Set X))
     (h : CWStick X x₀ ≃ₜ CWStick X x₀) : h WedgeAt.glue = WedgeAt.glue := by
   let C : Set (CWStick X x₀) := {z | ¬IsPreconnected ({z}ᶜ : Set (CWStick X x₀))}
   have hCeq : C = WedgeAt.inr '' {t : I | (t : ℝ) < 1} :=
@@ -2171,6 +2162,20 @@ theorem cwStick_homeo_fixes_glue [T1Space X] [PreconnectedSpace X] [Nontrivial X
   have h1 : (WedgeAt.retractRight (X := X) (Y := I) (x₀ := x₀) (y₀ := 0) w : ℝ) < (t : ℝ) := hwU
   have h2 : (t : ℝ) < (WedgeAt.retractRight (X := X) (Y := I) (x₀ := x₀) (y₀ := 0) w : ℝ) := hwV
   linarith
+
+/-- Every autohomeomorphism of `CWStick X x₀` fixes the gluing point `glue`. -/
+theorem cwStick_homeo_fixes_glue [T1Space X] [PreconnectedSpace X] [Nontrivial X]
+    [HomogeneousSpace X] (hcompl : IsPreconnected ({x₀}ᶜ : Set X))
+    (h : CWStick X x₀ ≃ₜ CWStick X x₀) : h WedgeAt.glue = WedgeAt.glue := by
+  apply cwStick_homeo_fixes_glue_of_noCutPoints _ h
+  intro x
+  obtain ⟨φ, hφ⟩ := HomogeneousSpace.out x₀ x
+  have himg : φ '' ({x₀}ᶜ : Set X) = ({x}ᶜ : Set X) := by
+    rw [← hφ]
+    change φ.toEquiv '' ({x₀}ᶜ : Set X) = ({φ.toEquiv x₀}ᶜ : Set X)
+    rw [φ.toEquiv.image_compl, Set.image_singleton]
+  rw [← himg]
+  exact hcompl.image φ φ.continuous.continuousOn
 
 /-- `CWStick X x₀` has the homeomorphism fixed-point property (every autohomeomorphism fixes
 `glue`). -/
@@ -2335,21 +2340,20 @@ def cwStickSlideLeft (f : X ≃ₜ X) (hf0 : f x₀ = x₀) : CWStick X x₀ ≃
     WedgeAt.continuous_paste (WedgeAt.continuous_inl.comp f.symm.continuous) WedgeAt.continuous_inr
       (by have hf0' : f.symm x₀ = x₀ := f.symm_apply_eq.mpr hf0.symm; simp [hf0'])
 
-/-- `CWStick X x₀` has finitely many homeomorphism orbits (at most 4 orbits: `{glue}`, `{tip}`,
-stick interior `inr '' (0, 1)`, and `inl '' (X \ {x₀})`) whenever `X` is a `T₁` strongly locally
-homogeneous space with connected punctured complement `X \ {x₀}`. -/
-theorem cwStick_finitelyManyOrbits [T1Space X] [Nontrivial X]
-    [StronglyLocallyHomogeneousSpace X] (hcompl : IsPreconnected ({x₀}ᶜ : Set X)) :
+/-- Finitely many orbits under the point stabilizer suffice for a stick attachment to
+have finitely many homeomorphism orbits. -/
+theorem cwStick_finitelyManyOrbits_of_stabilizer {K : Set X} (hK : K.Finite)
+    (h : ∀ x : X, x ≠ x₀ → ∃ a ∈ K, ∃ f : X ≃ₜ X, f x₀ = x₀ ∧ f a = x) :
     FinitelyManyOrbitsSpace (CWStick X x₀) := by
   rw [finitelyManyOrbitsSpace_iff_exists_finite_set]
-  obtain ⟨a₀, ha₀⟩ := exists_ne x₀
-  refine ⟨{WedgeAt.glue, cwStickTip, cwStickMid, WedgeAt.inl a₀},
-    (((finite_singleton _).insert _).insert _).insert _, fun z ↦ ?_⟩
+  refine ⟨insert WedgeAt.glue (insert cwStickTip (insert cwStickMid (WedgeAt.inl '' K))),
+    (((hK.image _).insert _).insert _).insert _, fun z ↦ ?_⟩
   cases z with
   | glue => exact ⟨WedgeAt.glue, by simp, Homeomorph.refl _, rfl⟩
   | left x =>
-    obtain ⟨f, hf0, hfa⟩ := slh_stabilizer_transitive_compl hcompl ha₀ x.property
-    refine ⟨WedgeAt.inl a₀, by simp, cwStickSlideLeft f hf0, ?_⟩
+    obtain ⟨a₀, ha₀, f, hf0, hfa⟩ := h x.val x.property
+    refine ⟨WedgeAt.inl a₀, Or.inr (Or.inr (Or.inr ⟨a₀, ha₀, rfl⟩)),
+      cwStickSlideLeft f hf0, ?_⟩
     change WedgeAt.paste (WedgeAt.inl ∘ f) WedgeAt.inr (WedgeAt.inl a₀) = WedgeAt.left x
     rw [WedgeAt.paste_inl, Function.comp_apply, hfa, WedgeAt.inl_of_ne x.property]
   | right s =>
@@ -2369,6 +2373,16 @@ theorem cwStick_finitelyManyOrbits [T1Space X] [Nontrivial X]
         intervalMidHomeo_half]
       exact WedgeAt.inr_of_ne s.property
 
+/-- `CWStick X x₀` has finitely many homeomorphism orbits (at most 4 orbits: `{glue}`, `{tip}`,
+stick interior `inr '' (0, 1)`, and `inl '' (X \ {x₀})`) whenever `X` is a `T₁` strongly locally
+homogeneous space with connected punctured complement `X \ {x₀}`. -/
+theorem cwStick_finitelyManyOrbits [T1Space X] [Nontrivial X]
+    [StronglyLocallyHomogeneousSpace X] (hcompl : IsPreconnected ({x₀}ᶜ : Set X)) :
+    FinitelyManyOrbitsSpace (CWStick X x₀) := by
+  obtain ⟨a₀, ha₀⟩ := exists_ne x₀
+  refine cwStick_finitelyManyOrbits_of_stabilizer (Set.finite_singleton a₀) fun x hx ↦
+    ⟨a₀, rfl, slh_stabilizer_transitive_compl hcompl ha₀ hx⟩
+
 end CWStickTheory
 
 /-! ### Part 4: Punctured-complement connectedness and three concrete stick landmarks -/
@@ -2377,7 +2391,7 @@ section PuncturedComplements
 
 /-- In a product `A × B` of two nontrivial path-connected spaces, removing a single point leaves a
 preconnected subspace. -/
-private lemma prod_compl_singleton_isPreconnected {A B : Type*} [TopologicalSpace A]
+lemma prod_compl_singleton_isPreconnected {A B : Type*} [TopologicalSpace A]
     [TopologicalSpace B] [PathConnectedSpace A] [PathConnectedSpace B]
     [Nontrivial A] [Nontrivial B] (a₀ : A) (b₀ : B) :
     IsPreconnected ({(a₀, b₀)}ᶜ : Set (A × B)) := by

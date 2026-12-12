@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5756
+resolution: disproved
+date: '2026-12-12'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5756.disproved
+notes: >-
+  Evaluating the square of a two-class pulled back along the multiplication
+  on a product of two cycles rules out an H-space structure on the two-sphere.
+  Explicit singular shuffles give the obstruction for any path connected
+  space with zero first and fourth rational homology and nonzero second
+  rational homology.
