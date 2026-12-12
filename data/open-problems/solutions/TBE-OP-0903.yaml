@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0903
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0903.coneOverDendroidFPP
+notes: >-
+  Mańka, Results and Problems in Fixed Point Theory for Tree-Like Continua, Corollary 3.5, deduces
+  the result from a theorem of Tominaga. The formal proof uses TBE-OP-1652 and Lucas Wiman’s cube
+  fixed-point theorem. A fixed-point-free cone map would give positive separation for pairs at equal
+  height. A sufficiently close approximation through the Hilbert cube, tapered near the vertex,
+  contradicts that separation. Claude Opus 5.5 reviewed the Lean proof.

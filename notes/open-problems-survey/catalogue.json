@@ -28288,8 +28288,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 31 (Hagopian), Problem 30, p. 273",
-      "axioms_or_forcing_note": "ZFC open; Knill (1967) asked the broader question for cones over tree-like continua",
-      "status_notes": "Open in ZFC; holds for smooth dendroids and fans in special cases, open for arbitrary dendroids.",
+      "axioms_or_forcing_note": "ZFC. The base is a dendroid. Knill's question for tree-like continua is broader.",
+      "status_notes": "The cone over every dendroid has the fixed-point property. See R. Mańka, Topology Proceedings 39 (2012), pp. 119–120, Theorem 3.4 and Corollary 3.5.",
       "rank": 903,
       "id": "TBE-OP-0903"
     },
