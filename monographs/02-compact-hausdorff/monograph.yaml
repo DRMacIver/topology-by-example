@@ -4,7 +4,7 @@ status: series
 volume: 2
 title: Compact Hausdorff Spaces
 subtitle: A Classification of Twenty-Eight Properties of Compacta
-version: "0.13.0"
+version: "0.14.0"
 date: "2026-12-11"
 slice: compact-hausdorff
 summary: >-
@@ -19,7 +19,7 @@ summary: >-
   sector. Conditional exclusions cover all 160 candidates without witnesses.
   Of these, 139 use the ordinary forcing models and 21 use the model obtained
   from a supercompact cardinal. Of the 252 conditional witnesses, 181 also
-  have exclusions in certified models. Published models cover another 21,
-  leaving 50 without an exclusion. The sequence-closure
+  have exclusions in certified models. Published models cover another 32,
+  leaving 39 without an exclusion. The sequence-closure
   argument applies the Dow–Juhász bound to separable subspaces and resolves
   the negative direction for all six non-ccc completely normal Efimov profiles.
