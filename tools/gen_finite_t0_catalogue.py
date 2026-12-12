@@ -13,6 +13,53 @@ import gen_finite_t0_compact as compact
 OUTPUT = compact.doubles.DIRECTORY / "FiniteT0Catalogue.lean"
 
 
+def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, int]]]:
+    """Find short derivations with known point and maximum counts.
+
+    Keep the coverage proof as a fallback for constructions outside this cost
+    model. Caps consume the maximum count, so use it to break ties. The other
+    unary operations below have costs depending only on the point count.
+    """
+    roots = p.direct.keys() - compact.MARKED - compact.STRUCTURAL.keys() - compact.FIXED_WEDGES.keys()
+    sources = {w: p.direct[w] for w in sorted(roots)}
+    codes = compact.unions.codes(sources, projected=True)
+    assert codes.keys() == roots
+    result = compact.Plan(**{k: v.copy() for k, v in vars(p).items()})
+    costs: dict[int, tuple[int, int]] = {}
+    for w, down in codes.items():
+        below = 0
+        for i, mask in enumerate(down):
+            below |= mask & ~(1 << i)
+        costs[w] = len(down), len(down) - below.bit_count()
+
+    def offer(w: int | None, n: int, m: int, edges: dict, source: int | tuple[int, int]) -> None:
+        if w is None or w in p.direct or n > 1000 or (n, m) >= costs.get(w, (1001, 0)):
+            return
+        assert w in allowed
+        for group in vars(result).values():
+            group.pop(w, None)
+        edges[w] = source
+        costs[w] = n, m
+        queue.append(w)
+
+    allowed = p.words()
+    queue = sorted(roots)
+    # Only pairs of original codes can use the order and Euler checks.
+    data = compact.unions.metrics(sources)
+    for w, (n, x, y) in sorted(compact.unions.candidates(data).items()):
+        offer(w, n, costs[x][1] + costs[y][1], result.pairs, (x, y))
+    # Improvements append to the queue, including improvements of previous inputs.
+    for x in queue:
+        n, m = costs[x]
+        for w in compact.unions.caps({x}):
+            offer(w, n + m, m, result.caps, x)
+        offer(compact.doubles.double(x, connected_only=False), 2 * n, 2 * m, result.copies, x)
+        offer(compact.twin(x), 3 * n, 2 * n, result.twins, x)
+        offer(compact.circle(x, False), 12 * n, 8 * n, result.circles, x)
+        offer(compact.sphere(x, False), 18 * n, 12 * n, result.spheres, x)
+    return result, costs
+
+
 def recipes(p: compact.Plan) -> dict[int, str]:
     """Build in dependency order, retaining only fully concrete derivations."""
     roots = p.direct.keys() - compact.MARKED - compact.STRUCTURAL.keys() - compact.FIXED_WEDGES.keys()
@@ -114,6 +161,7 @@ assert_standard_axioms exhaustive
 
 
 def generate(p: compact.Plan, count: int = 12) -> str:
+    p, _ = smaller_plan(p)
     entries = recipes(p)
     imports = compact.table_imports([
         f"public import TopologyByExample.Wip.FiniteT0CompactPart{i}" for i in range(count)

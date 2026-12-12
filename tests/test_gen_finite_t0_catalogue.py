@@ -10,9 +10,16 @@ import gen_finite_t0_catalogue as catalogue  # noqa: E402
 
 def test_concrete_catalogue():
     gen = catalogue.compact
-    plan = gen.plan()
+    initial = gen.plan()
+    plan, costs = catalogue.smaller_plan(initial)
+    assert initial.words() == plan.words()
+    assert len(costs) >= 1648
+    assert sum(n < 200 for n, _ in costs.values()) >= 1369
+    assert all(0 <= m <= n <= 1000 for n, m in costs.values())
+    assert costs[2776642688] == (6, 4)
+    assert costs[2776641664] == (10, 4)
     recipes = catalogue.recipes(plan)
-    assert catalogue.OUTPUT.read_text() == catalogue.generate(plan)
+    assert catalogue.OUTPUT.read_text() == catalogue.generate(initial)
     root = catalogue.OUTPUT.with_name("FiniteT0Compact.lean")
     assert root.read_text() == gen.classification(plan)
     assert "Catalogue.exhaustive" in root.read_text()
@@ -76,7 +83,7 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=144, pair=157, double=256, twins=462, cap=1071, rigid=36,
+    assert kinds == dict(code=158, pair=330, double=417, twins=439, cap=749, rigid=33,
                          product=72, wedge=30, structural=32)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)

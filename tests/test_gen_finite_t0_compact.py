@@ -163,7 +163,7 @@ def test_compact_plan():
     abelian_seeds = {18359488, 2165843136}
     assert p.direct.keys() & abelian == abelian_seeds
     assert p.direct.keys() & low == gen.low_dim.ROWS.keys()
-    assert len(p.direct.keys() - join_seeds - circle_seeds - abelian_seeds - low) <= 198
+    assert len(p.direct.keys() - set(gen.SMALL_SEEDS) - join_seeds - circle_seeds - abelian_seeds - low) <= 198
     assert {2181047424, 33563776} <= p.spheres.keys()
     assert all(base[w] == s for w, s in p.direct.items())
     assert all(gen.doubles.double(x, connected_only=False) == w for w, x in p.copies.items())

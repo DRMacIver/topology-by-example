@@ -14,20 +14,33 @@ BOTH = sum(1 << i for i in (6, 7, 8, 9, 10, 11, 12, 23, 24, 25, 26, 29, 30))
 EITHER = (1 << 20) | (1 << 21)
 
 
-def metrics(base: dict[int, doubles.Source]) -> dict[int, tuple[int, int]]:
-    """Recover size and Euler number for explicit nondiscrete codes."""
+def codes(base: dict[int, doubles.Source], *, projected: bool = False) -> dict[int, tuple[int, ...]]:
+    """Read explicit order masks, optionally including the early shared witnesses."""
+    shared = {}
+    if projected:
+        batches = doubles.DIRECTORY.parent / "Slices/FiniteT0/Witnesses"
+        for path in sorted(batches.glob("Batch*.lean")):
+            for name, rows in re.findall(r"def (w\d+) : Code := ⟨\[([\d\s,]*)\]", path.read_text()):
+                shared["Witnesses." + name] = tuple(map(int, rows.split(","))) if rows else ()
     result = {}
     for ns in sorted({s.namespace for s in base.values()}):
         text = (doubles.DIRECTORY / f"FiniteT0{ns}.lean").read_text()
         codes = {name: tuple(map(int, rows.split(","))) for name, rows in
                  re.findall(r"def (w\d+) : Code := ⟨\[([\d\s,]+)\]", text)}
+        codes.update(shared)
         pattern = (r"theorem row(\d+)(?: \(a : base\.RealisesWord32 \d+\))?"
-                   r"(?:\s+\(h : right\d+\.RealisesWord32 \d+\))? :\s+(w\d+)\.RealisesWord32")
+                   r"(?:\s+\(h : right\d+\.RealisesWord32 \d+\))? :\s+"
+                   r"((?:Witnesses\.)?w\d+)\.RealisesWord32")
         for word, name in re.findall(pattern, text):
             w = int(word)
-            if w in base and name in codes and not w & 1:
-                result[w] = len(codes[name]), euler(codes[name])
+            if w in base and name in codes and ns == base[w].namespace:
+                result[w] = codes[name]
     return result
+
+
+def metrics(base: dict[int, doubles.Source]) -> dict[int, tuple[int, int]]:
+    """Recover size and Euler number for explicit nondiscrete codes."""
+    return {w: (len(down), euler(down)) for w, down in codes(base).items() if not w & 1}
 
 
 def candidates(data: dict[int, tuple[int, int]]) -> dict[int, tuple[int, int, int]]:

@@ -266,6 +266,14 @@ def sources() -> dict[int, doubles.Source]:
     return base
 
 
+# Small standalone proofs that also replace expensive inputs to sums and doubles.
+# Select separately from the initial coverage search so the latter stays stable.
+SMALL_SEEDS = (
+    17835200, 84943040, 613426368, 621813952, 1108353216, 1196433600, 1733304512,
+    2232426688, 2769297600, 2777686208, 3792707776, 3794796736, 3878683840, 3880788160,
+)
+
+
 def plan() -> Plan:
     base = sources()
     data = unions.metrics(base)
@@ -335,6 +343,10 @@ def plan() -> Plan:
         if candidate.words() == expected:
             seeds.remove(w)
             result = candidate
+    for w in SMALL_SEEDS:
+        edges = result.caps if w in result.caps else result.rigid
+        del edges[w]
+        result.direct[w] = base[w]
     assert result.words() == expected
     assert result.words() <= doubles.allowed()
     return result
