@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0705
+resolution: disproved
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PolMetric.disproved
+notes: >-
+  Pol's Question 12.1 (Open Problems in Topology, p. 287) uses the minimum
+  of the distances from the base point, as in this statement. For every n
+  this forces discreteness. The zero-dimensional Cantor space refutes the
+  equivalence at n = 0. TBE-OP-2460 asks the different question with an
+  existential comparison distance.

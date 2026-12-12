@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2091
+resolution: proved
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PolTypical.proved
+notes: >-
+  For light maps between compact Hausdorff spaces, continuous real
+  functions taking finitely many values on each fiber form a separating
+  algebra. Apply Stone–Weierstrass and retract to the interval. For any
+  fixed nondegenerate rational interval, the functions whose image on
+  some fiber contains it form a closed nowhere dense set. Outside the
+  union of these sets, all fiber images are zero-dimensional.
