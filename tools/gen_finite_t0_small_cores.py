@@ -2,7 +2,7 @@
 
 The downsets use the original point labels of the reduced Seifert and bundle
 experiments. No assumption about the history of cell subdivisions is needed
-for the certificates. Use --homology DIR for separate, optional Lean checks.
+for the certificates. Use --homology DIR to emit the two homotopy proofs.
 """
 
 import argparse
@@ -199,7 +199,17 @@ set_option linter.longDeclaration false
         if f"end {name}" in cert:
             raise ValueError("Unexpected certificate footer")
         cert += f"{link}\n\nassert_standard_axioms agrees\n\n"
-        if model == "bundle":
+        if model == "sphere":
+            header = header.replace("FiniteT0SmallOrders", "FiniteT0SmallAspherical")
+            cert += """theorem homotopy :
+    (⟨false, true, false, false, true, false, false, true, true⟩ :
+      HomotopyValues).Agrees SmallOrders.sphere.Space :=
+  SmallOrders.Seifert.homotopy (same_order ▸ agrees)
+
+assert_standard_axioms homotopy
+
+"""
+        else:
             header = header.replace("FiniteT0SmallOrders", "FiniteT0SmallBundle")
             cert += """theorem homotopy :
     (⟨false, true, false, false, true, false, false, false, false⟩ :

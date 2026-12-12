@@ -77,3 +77,9 @@ def test_seifert_pairs():
     positive = set(pairs.positive_flags(ridges))
     assert len(positive) == 270
     assert all(len(positive.intersection(pair)) == 1 for pair in ridges.values())
+
+
+def test_small_homotopy_fresh(tmp_path):
+    cores.homology(tmp_path)
+    for name in ("Free80.lean", "Bundle70.lean"):
+        assert (cores.OUTPUT.with_suffix("") / name).read_bytes() == (tmp_path / name).read_bytes()

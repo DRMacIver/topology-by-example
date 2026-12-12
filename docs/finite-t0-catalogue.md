@@ -220,20 +220,22 @@ cap, four of them below 200 points.
 
 ## Small candidate orders
 
-The standalone homology checks below are optional. The catalogue imports
-the bundle's asphericity proof and uses the cone calculation above.
+The two small orders have checked nine-coordinate homotopy profiles.
 The generator retains the original downsets and transports the marked maps
-through the same linear extension. The optional homology certificates prove
-equality with the checked-in orders by reflexivity and check the axioms of
-each agreement theorem.
+through the same linear extension. The homology certificates identify their
+orders with the checked-in orders by reflexivity. Each final agreement
+theorem includes a standard-axiom audit. These are standalone targets.
+The catalogue uses the bundle's asphericity proof in the cone calculation
+above.
 
 ```sh
-uv run tools/gen_finite_t0_small_cores.py --check --homology work/small-check
+uv run tools/gen_finite_t0_small_cores.py --check --homology lean/TopologyByExample/Wip/FiniteT0SmallOrders
+uv run tools/gen_finite_t0_seifert_group.py --check
+uv run tools/gen_finite_t0_seifert_links.py --check
+uv run tools/gen_finite_t0_seifert_pairs.py --check
 cd lean
-lake build --wfail TopologyByExample.Wip.FiniteT0SmallBundle
-lake lint -- --no-build TopologyByExample.Wip.FiniteT0SmallBundle TopologyByExample.Wip.FiniteT0Periodic TopologyByExample.Wip.FiniteT0SmallHolonomy TopologyByExample.Wip.FiniteT0SmallCircles TopologyByExample.Wip.FiniteT0SmallOrders
-lake env lean ../work/small-check/Free80.lean
-lake env lean ../work/small-check/Bundle70.lean
+lake build --wfail TopologyByExample.Wip.FiniteT0SmallOrders.{Free80,Bundle70}
+lake lint -- --no-build TopologyByExample.Wip.FiniteT0{SeifertAspherical,SmallAspherical,SmallOrders.Free80,SmallOrders.Bundle70}
 ```
 
 ### Scope of the experiment
@@ -280,16 +282,34 @@ is constant off a finite set. Indeed, one orbit of the central cyclic
 subgroup avoids the exceptional set for the central generator. On that
 orbit the function is constant. Right translation compares every orbit
 with this one, and only finitely many orbits meet the exceptional set.
-This proves one-endedness. Applying it to top-dimensional chain
-coefficients on the universal cover still requires a proof of the local
-incidence and filling arguments.
+This proves one-endedness.
 
-### Remaining mathematical work
+### Asphericity of the 80-point order
 
-Lean checks both orders, path connectedness, the fixed-point-free symmetry
-on the 80-point side and a retraction to the marked circle on the 70-point
-side. The optional checks establish the four homology coordinates. These
-facts alone do not identify either model up to homotopy.
+`Dual.aspherical_of_links` is a reusable criterion for finite orders.
+It lifts the incidence, orientation and link conditions from the base to
+the simply connected cover. On that cover, an integral two-cycle specifies
+differences between the coefficients of adjacent oriented tetrahedra.
+Two forest eliminations on each vertex link give local solutions. The
+first solves the equations on a dual forest. The cycle equation eliminates
+the residual coefficients on a complementary forest in the link. Connectivity
+in edge stars makes differences of local solutions constant on overlaps.
+Simple connectivity lets us adjust the constants to obtain a global solution.
+
+One-endedness makes the solution constant off a finite set after comparing
+the finitely many chamber orbits. Subtracting this constant gives a finite
+three-chain bounding the cycle. A three-cycle has constant oriented
+coefficients everywhere, hence vanishes since the group is infinite.
+Dimension handles higher homology and simple connectivity handles degree
+one. The acyclic Hurewicz theorem gives asphericity.
+
+For `Seifert.sphere_aspherical`, Lean checks 540 tetrahedra, the two
+oppositely incident cofaces of each of 1,080 triangles, coverage of vertices
+and edges, connectivity of every vertex and edge star, and the forest
+eliminations at all 80 vertices. This uses only the actual order and its
+fundamental group. It requires no identification with a named manifold.
+
+### Gluing the two small orders
 
 The 154-point double mapping cylinder retains the four-point seam. It
 retracts onto the 80-point side and fails the fixed point property.
@@ -315,9 +335,9 @@ The generated `Bundle70.homotopy` combines this with the homology
 certificate to prove all nine homotopy coordinates. In particular,
 homology torsion excludes an abelian fundamental group for a finite
 aspherical space. This route bypasses the entire history of cell moves.
-`SmallOrders.Bundle.joined_of_sphere` leaves only asphericity of the
-80-point order to prove asphericity of the 154-point gluing. In that
-case the detected loop has infinite order by torsion-freeness.
+The detected loop in the 80-point order has infinite order by
+torsion-freeness. Combining the two asphericity theorems gives
+`SmallOrders.Seifert.joined_aspherical` for the 154-point gluing.
 
 The archived 146-point gluing identifies the circles directly.
 Transport to that order, the tree identifications and the remaining
@@ -332,7 +352,10 @@ the largest individual checks were the degree-two chain identities
 to avoid repeating those checks for each profile.
 
 Lake reported 2.9 s for the periodic covering theorem and 4.1 s for
-its application. With profiling off and imports cached, the standalone
-checks including axiom audits took 25.13 s for Free80 and 14.01 s for
-Bundle70 including its nine-coordinate profile.
-These are individual Lean process times, excluding certificate generation.
+its application. With imports cached, the homology and nine-coordinate
+profile checks took 24 s for Free80 and 16 s for Bundle70 including
+axiom audits. Lake reported 0.96–1.2 s per reusable duality
+module. The order-specific link checks took 12 s, the orientation and
+dimension checks 36 s and the final star searches and asphericity proof
+31 s. These individual module measurements exclude dependencies and do
+not measure the cold catalogue build.
