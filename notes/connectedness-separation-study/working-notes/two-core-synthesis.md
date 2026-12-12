@@ -14,8 +14,14 @@ The [formal proof index](formal-proof-index.md) records the Lean results.
 In particular, finite deletions preserve connectedness in a candidate.
 The reductions below and the model calculation are informal.
 
+**We can assume both cores are closed discrete.** The
+[graph refinement](two-core-discrete-graph.md) makes their union
+closed discrete on the same points while preserving exactly the
+connected subsets and the topology off the union. Thus the
+accumulation structure of the original cores can be set aside.
+
 **One sufficient lemma to aim for.** In a nontrivial Polish space
-with the two specified dispersion sets and connected after every
+with two disjoint closed discrete dispersion sets and connected after every
 finite deletion, find a nondegenerate connected Polish subspace $W$
 and two disjoint countable subsets of $W$ each meeting every
 countable closed separator of $W$.
