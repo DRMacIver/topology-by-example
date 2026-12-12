@@ -1,5 +1,8 @@
 # Conjecture 5 working notes
 
+For the two-core question start with the [working synthesis](two-core-synthesis.md),
+including the colouring audit and the [shift construction](two-core-shift.md).
+
 The [research account](research-account.md) is the entry point: results,
 examples, unsuccessful constructions, corrected arguments, and remaining
 questions. The broader conjecture has a CH counterexample. The existence

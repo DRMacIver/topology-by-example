@@ -191,6 +191,11 @@ its $B$ points have the requested colour. Its boundary still
 passes the tests for all earlier schedules. At the last choice
 one can use infinitely many repetitions, giving distinct witnesses.
 
+The [colouring audit](two-core-synthesis.md#2-which-constraints-matter-for-a-construction)
+shows how regrouping a single colouring already gives the finite
+prescriptions and later-atom incidences. The boundary conditions
+are the additional feature of these schedules.
+
 The argument gives no connected subset of a prescribed cell or
 union of cells. It does not exclude the grid or settle existence
 of the original space.
