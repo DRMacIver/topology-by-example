@@ -12,9 +12,9 @@ public import TopologyByExample.Wip.Conj5BridgePair
 
 Every nondegenerate connected set passes through two different labels.
 Their positions in the original space differ by construction. Common marked
-points therefore lift back to common labels. Each projection, on the other
-hand, agrees across all but one kind of identification. Its exceptional
-labels disperse the joined space.
+points therefore lift back to common labels, and any dispersion subset of
+the marked set lifts to a dispersion set. The exceptions to each of the two
+coordinate rules give two more dispersion sets.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Lucas Wiman.
 -/
@@ -55,13 +55,15 @@ theorem exceptions_disperse [TotallyDisconnectedSpace R] {p : L → R}
   exact hs (aux i h₁) (aux j h₂)
 
 include J in
-/-- Shared marked points lift when the marked fibers are singletons and each
-label has its own point downstairs. -/
+/-- Singleton marked fibers and distinct base points for the labels let us lift common
+marked points and preserve dispersion for subsets of the marked set. -/
 theorem shared_join {T : Set Y} (hm : Shared T) (hq : Continuous q) (ha : Continuous a)
     (hin : Function.Injective (q ∘ a ∘ l))
     (he : ∀ k, q (a (l k)) = q (r k)) (hs : T ⊆ range (q ∘ a ∘ l))
     (hu : ∀ y ∈ T, (q ⁻¹' {y}).Subsingleton ∧ ((q ∘ a) ⁻¹' {y}).Subsingleton) :
-    Shared (J.port '' ((q ∘ a ∘ l) ⁻¹' T)) := by
+    Shared (J.port '' ((q ∘ a ∘ l) ⁻¹' T)) ∧
+      ∀ S : Set Y, S ⊆ T → IsTotallyDisconnected Sᶜ →
+        IsTotallyDisconnected (J.port '' ((q ∘ a ∘ l) ⁻¹' T ∩ (q ∘ a ∘ l) ⁻¹' S))ᶜ := by
   let f := q ∘ a ∘ F.π
   let g := q ∘ G.π
   have hf (k) : f (F.mark k) = q (a (l k)) := by simp only [f, Function.comp_apply, F.at_mark]
@@ -84,14 +86,24 @@ theorem shared_join {T : Set Y} (hm : Shared T) (hq : Continuous q) (ha : Contin
     have hπ : G.π y = r k := hr hz (he k).symm
     rw [J.port_right]
     exact (G.unique k y hπ) ▸ (show J.right y ∈ C from hy)
-  intro C D hc hn hd hm'
-  obtain ⟨hC, hCn⟩ := proj hc hn
-  obtain ⟨hD, hDn⟩ := proj hd hm'
-  obtain ⟨y, ⟨⟨hy, hy'⟩, hyt⟩, z, ⟨⟨hz, hz'⟩, hzt⟩, hyz⟩ := hm _ _ hC hCn hD hDn
-  obtain ⟨i, rfl⟩ := hs hyt
-  obtain ⟨j, rfl⟩ := hs hzt
-  refine ⟨J.port i, ⟨⟨lift hyt hy, lift hyt hy'⟩, i, hyt, rfl⟩,
-    J.port j, ⟨⟨lift hzt hz, lift hzt hz'⟩, j, hzt, rfl⟩, fun h ↦ ?_⟩
-  exact hyz ((hf i).symm.trans ((congrArg f (J.hl.injective h)).trans (hf j)))
+  constructor
+  · intro C D hc hn hd hm'
+    obtain ⟨hC, hCn⟩ := proj hc hn
+    obtain ⟨hD, hDn⟩ := proj hd hm'
+    obtain ⟨y, ⟨⟨hy, hy'⟩, hyt⟩, z, ⟨⟨hz, hz'⟩, hzt⟩, hyz⟩ := hm _ _ hC hCn hD hDn
+    obtain ⟨i, rfl⟩ := hs hyt
+    obtain ⟨j, rfl⟩ := hs hzt
+    refine ⟨J.port i, ⟨⟨lift hyt hy, lift hyt hy'⟩, i, hyt, rfl⟩,
+      J.port j, ⟨⟨lift hzt hz, lift hzt hz'⟩, j, hzt, rfl⟩, fun h ↦ ?_⟩
+    exact hyz ((hf i).symm.trans ((congrArg f (J.hl.injective h)).trans (hf j)))
+  · intro S hST hS C hC hc
+    apply not_nontrivial_iff.mp
+    intro hn
+    obtain ⟨ht, htn⟩ := proj hc hn
+    have hsub : J.track C f g ⊆ Sᶜ := by
+      intro y hy hyS
+      obtain ⟨k, rfl⟩ := hs (hST hyS)
+      exact hC (lift (hST hyS) hy) ⟨k, ⟨hST hyS, hyS⟩, rfl⟩
+    exact htn.not_subsingleton (hS _ hsub ht)
 
 end TopologyByExample.Conj5Bridge
