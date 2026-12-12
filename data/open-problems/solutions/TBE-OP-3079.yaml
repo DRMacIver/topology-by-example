@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3079
+resolution: disproved
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Op0419.not_linRegularQuotientCompactImageIsCompactCoveringSImage
+notes: >-
+  The quotient in TBE-OP-0419 is regular and has compact fibers. For any continuous map from a
+  metrizable space with separable fibers, some countable compact subset has no compact lift. Claude
+  Opus 5.5 reviewed the Lean proof.

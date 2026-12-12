@@ -1,0 +1,11 @@
+problem_id: TBE-OP-0506
+resolution: proved
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Bellamy.bellamy_finite_dim_hi
+notes: >-
+  Bellamy’s finite-dimensional assertion follows from the embedding in 2n + 1 pseudo-arcs for
+  dimension at most n proved in TBE-OP-0930. Claude Opus 5.5 reviewed the Lean proof.

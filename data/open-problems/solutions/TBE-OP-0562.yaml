@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0562
+resolution: independent
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0562.independent0562
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0562.models0562
+notes: >-
+  The CH direction is due to Šapirovskiĭ. The two models disagree on a sentence about closed
+  subspaces mapping onto Cantor cubes. Its equivalence to the trilemma is proved in the ambient
+  universe only. In the CH model the same cube map suffices at both bounds. In the random-real model
+  an internal Fedorchuk-type resolution along a splitting family gives the smaller cube and excludes
+  nontrivial convergent sequences. The equation 2^ℵ₁ = 𝔠 rules out the larger cube by
+  diagonalization. Claude Opus 5.5 reviewed the Lean proof.
