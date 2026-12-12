@@ -22,7 +22,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 David R. MacIver, who reviews it and is responsible for it.
 -/
 
-public noncomputable section
+@[expose] public noncomputable section
 
 open Set Relation
 
