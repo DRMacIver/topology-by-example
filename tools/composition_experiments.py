@@ -1,4 +1,4 @@
-"""Replay five bounded theory-composition experiments. Run from the repository root.
+"""Historical experiment on 8a55e221. Use tools/theory_pipeline.py on current inputs.
 
 uv run tools/composition_experiments.py
 Use --lean for a preconfigured LEAN_PATH instead of lake env lean.

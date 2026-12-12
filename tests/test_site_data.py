@@ -28,9 +28,10 @@ DOMAIN_THEORY_STUDY = "non-hausdorff-domain-theory"
 WIP_STUDY = "other-properties"
 POLISH_SPACES_STUDY = "polish-spaces"
 HOMEO_GROUPS_STUDY = "homeomorphism-groups"
+WEAK_STUDY = "weak-separation"
 PUBLISHED_MONOS = [
     SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, COMPACT_CW_STUDY, HOMEO_GROUPS_STUDY, DOMAIN_THEORY_STUDY,
-    WIP_STUDY, POLISH_SPACES_STUDY,
+    WIP_STUDY, POLISH_SPACES_STUDY, WEAK_STUDY,
 ]
 
 
@@ -156,7 +157,8 @@ def test_properties_index_diagram(built, content):
     lists the implications between properties of different diagrams."""
     page = (built.out / "properties" / "index.html").read_text(encoding="utf-8")
     svgs = re.findall(r'<svg class="dag-svg" id="dag-properties-([a-z0-9-]+)".*?</svg>', page, re.S)
-    assert svgs == [SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, WIP_STUDY, "further-separation", "cardinality"]
+    assert svgs == [SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, DOMAIN_THEORY_STUDY, WIP_STUDY,
+                    WEAK_STUDY, "further-separation", "cardinality"]
     ov = built.site.property_overview("../")
     main = [p for _, ps in built.site.property_groups for p in ps]
     assert sorted(p for d in ov.diagrams for p in d.properties) == sorted(main)
@@ -196,7 +198,7 @@ def test_front_page_lists(built, content):
         "01-separation-connectedness-covering", "02-compact-hausdorff",
         "set-theory-by-example",
         "cardinal-invariants", "compact-connected-cw-complexes", "homeomorphism-groups",
-        "non-hausdorff-domain-theory", "other-properties", "polish-spaces",
+        "non-hausdorff-domain-theory", "other-properties", "polish-spaces", "weak-separation",
     ]
     monos_html = (built.out / "monographs/index.html").read_text(encoding="utf-8")
     assert 'id="monograph-cardinal-invariants"' in monos_html
@@ -225,7 +227,7 @@ def test_front_page_lists(built, content):
             assert "Incomplete classification" in block
         elif sid == HOMEO_GROUPS_STUDY:
             assert "92 combinations have examples in ZFC" in block
-            assert "3201 candidates remain unresolved" in block
+            assert "3194 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == COMPACT_CW_STUDY:
             assert "16 combinations have examples in ZFC" in block
@@ -236,10 +238,16 @@ def test_front_page_lists(built, content):
             assert "0 further combinations have conditional examples" in block
             assert "84 candidates remain unresolved" in block
             assert "Incomplete classification" in block
+        elif sid == WEAK_STUDY:
+            assert "218 combinations have examples in ZFC" in block
+            assert "21 further combinations have conditional examples" in block
+            assert "0 candidates remain unresolved" in block
+            assert "Incomplete classification" not in block
+            assert "10 combinations have opposite answers under different axioms" in block
         else:
             assert "3075 combinations have examples in ZFC" in block
             assert "51 further combinations have conditional examples" in block
-            assert "2104 candidates remain unresolved" in block
+            assert "2100 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         assert sorted(occ) == sorted(w['pattern'] for w in s.sparse.manifest['witnesses'])
         assert 'class="decide' in page and "decide-data" in page
@@ -332,8 +340,8 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
         'n', 'candidates', 'occurring', 'conditional_only', 'without_checked_resolution',
         'coverage_verified', 'incomplete',
     )} == {
-        'n': 26, 'candidates': 5230, 'occurring': 3075, 'conditional_only': 51,
-        'without_checked_resolution': 2104, 'coverage_verified': True, 'incomplete': True,
+        'n': 26, 'candidates': 5226, 'occurring': 3075, 'conditional_only': 51,
+        'without_checked_resolution': 2100, 'coverage_verified': True, 'incomplete': True,
     }
 
 
@@ -1011,13 +1019,14 @@ def test_grid_columns_are_grouped_by_study(built):
     groups = built.site.property_groups
     assert [g.id for g, _ in groups] == [
         SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, DOMAIN_THEORY_STUDY, WIP_STUDY, POLISH_SPACES_STUDY,
-        "further-separation", "further-countability", "further-compactness",
+        WEAK_STUDY, "further-separation", "further-countability", "further-compactness",
         "category-and-completeness", "extreme-connectedness", "cardinality"]
     assert len(groups[0][1]) == 30
-    assert len(groups[1][1]) == 6
-    assert len(groups[2][1]) == 1
+    assert len(groups[1][1]) == 9
+    assert len(groups[2][1]) == 4
     assert len(groups[3][1]) == 4
     assert len(groups[4][1]) == 1
+    assert groups[5][1] == ["unique-sequential-limits", "kc-square", "anticompact", "sequentially-discrete"]
     gdata = json.loads((built.out / "static" / "grid-data.js").read_text(encoding="utf-8")[len("window.TBX_GRID = "):-2])
     assert len(gdata["props"]) == len(built.site.grid_all_properties)
     assert sum(1 for p in gdata["props"] if p["m"] == 1) == len(built.site.property_order)
@@ -1201,3 +1210,22 @@ def test_generated_lean_modules_are_compact(built):
                 if frag not in shown[target]:
                     missed.append((rel, target, frag))
     assert followed > 1000 and missed == []
+
+
+@pytest.mark.integration
+def test_catalogue_answer_paths_have_live_lean_proofs(built):
+    site = built.site
+    assert site.answer_proofs
+    for key in (True, False):
+        seed = max((s for s in site.answer_paths if s.startswith('~') != key),
+                   key=lambda s: len(site.answer_paths[s]))
+        entry = site.catalogue.by_id[seed.lstrip('~')]
+        html = (built.out / entry.page_path).read_text()
+        assert f'If the answer is {"yes" if key else "no"}' in html
+        for answer, path in site.answer_paths[seed].items():
+            target = site.catalogue.by_id[answer.lstrip('~')]
+            assert target.page_path in html
+            assert not target.is_solved and target != entry
+            for edge in zip(path, path[1:]):
+                module, decl = site.lean_decl[site.answer_proofs[edge]]
+                assert module.page + '#' + site_build.fragment(decl.anchor) in html

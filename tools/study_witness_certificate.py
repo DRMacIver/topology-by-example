@@ -40,6 +40,7 @@ from topology_by_example.recipe_validation import validate_unconditional_recipe
 
 from topology_by_example.sparse_studies import (
     partition_witness_shards,
+    check_solution, solution_id, solution_literals,
     register_recipe,
 )
 
@@ -276,6 +277,9 @@ def _select_witnesses(content, inventory, *, ambient=()):
     def candidate(recipe, pattern):
         # Every proposed alternative must pass the same checks. An invalid
         # alternative is an error, not silently discarded during cost selection.
+        if problem_id := solution_id(recipe):
+            check_solution(content, problem_id, properties, pattern, ambient)
+            return recipe, None, None
         expression = parse_expr(recipe)
         validate_unconditional_recipe(scratch, expression)
         raw_row = evaluate(scratch, expression, ())
@@ -315,6 +319,9 @@ def _select_witnesses(content, inventory, *, ambient=()):
 
         def proof_cost(item):
             recipe, _, sid = item
+            if sid is None:
+                # Retain a named construction when an explicit alternative exists.
+                return (float('inf'), recipe)
             new = proof_facts(sid) - used_facts
             typ = scratch.spaces[sid].lean["type"]
             # Declaration overhead plus repeated carrier elaboration, charging
@@ -324,7 +331,8 @@ def _select_witnesses(content, inventory, *, ambient=()):
             return work, len(new), "Ordinal.{" in typ, len(typ), len(recipe), recipe
 
         recipe, expression, sid = min(candidates, key=proof_cost)
-        used_facts.update(proof_facts(sid))
+        if sid is not None:
+            used_facts.update(proof_facts(sid))
         selected.append((len(selected), pattern, recipe, expression, sid))
     return scratch, properties, selected
 
@@ -369,6 +377,37 @@ def _exists_row(scratch, properties, ambient, index, pattern, typ, names, amb_na
     return [statement[:-len(" :=")] + " := by", *small_copy_existence(typ, direct, row_proof)], True
 
 
+def _solution_witness(content, properties, ambient, index, pattern, recipe, *, sharded=False, rows=True):
+    """Reconstruct a single existential proof, keeping the carrier and topology together."""
+    from topology_by_example.reconstruction import conjunction, existence_proof
+    wanted = solution_literals(properties, pattern, ambient)
+    imports, helpers, proof = existence_proof(content, solution_id(recipe), wanted)
+    ns = f"Solution{index}"
+    lines = [f"-- {pattern}: {recipe}", f"namespace {ns}", "open TopologicalSpace"]
+    if sharded or not rows:
+        lines.append("universe u")
+    lines += [helpers, f"theorem profile : ∃ (X : Type) (_ : TopologicalSpace X),",
+              f"    {conjunction(content, wanted)} := {proof}", f"end {ns}"]
+    if not rows:
+        lines.append(f"assert_standard_axioms {ns}.profile")
+        return imports, lines
+
+    core = "Core." if sharded else ""
+    word = sum((bit == "1") << i for i, bit in enumerate(pattern))
+    statement = "∃ X : Type, ∃ t : TopologicalSpace X, "
+    guard = f"@{core}ambient X t ∧ " if ambient else ""
+    statement += f"{guard}@{core}studyRow X t = (fun i ↦ ({word} : Nat).testBit i.val)"
+    names = [f"h{j}" for j in range(len(wanted))]
+    amb_names = names[:len(ambient)]
+    amb = (amb_names[0] if len(amb_names) == 1 else "⟨" + ", ".join(amb_names) + "⟩")
+    args = _realises_args(pattern, names[len(ambient):])
+    lines += [f"theorem realises{index} : {statement} := by",
+              f"  obtain ⟨X, t, {', '.join(names)}⟩ := {ns}.profile",
+              f"  exact ⟨X, t, {amb + ', ' if ambient else ''}{core}mk_realises (X := X) {word} {args}⟩",
+              f"theorem existsRow{index} : {statement} := realises{index}"]
+    return imports, lines
+
+
 def render_parts(content, inventory, *, include_rows=False, ambient=(), small_copies=False):
     """Reconstruct witnesses and return source with an explicit structural import block."""
     ambient = tuple(ambient)
@@ -376,7 +415,15 @@ def render_parts(content, inventory, *, include_rows=False, ambient=(), small_co
     prover = SharedProof(scratch)
     bodies, witnesses = [], []
     uses_small_copy = False
+    solution_imports = set()
     for index, pattern, recipe, _, sid in selected:
+        if sid is None:
+            modules, lines = _solution_witness(content, properties, ambient, index, pattern, recipe,
+                                               rows=include_rows)
+            bodies.extend(lines)
+            solution_imports.update(modules)
+            witnesses.append(dict(pattern=pattern, recipe=recipe))
+            continue
         names = [prover.prove(sid, pid) for pid in properties]
         amb_names = [prover.prove(sid, pid) for pid in ambient]
         typ = scratch.spaces[sid].lean["type"]
@@ -405,6 +452,7 @@ def render_parts(content, inventory, *, include_rows=False, ambient=(), small_co
             uses_small_copy |= transported
         witnesses.append(dict(pattern=pattern, recipe=recipe))
     modules = [*_REQUIRED_IMPORTS, *([TRANSFER_INSTANCE_IMPORT] if uses_small_copy else []), *hand_written_modules()]
+    modules.extend(sorted(solution_imports - set(modules)))
     header = """/-!
 Generated proofs of the signed study properties for explicit witness spaces.
 
@@ -475,7 +523,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
         seen_in_shard: set[tuple[str, str]] = set()
         stack = [
             (sid, pid)
-            for _, _, _, _, sid in items
+            for _, _, _, _, sid in items if sid is not None
             for pid in (*properties, *ambient)
         ]
         while stack:
@@ -580,8 +628,15 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
         shard_bodies = []
         uses_small_copy = False
         extra_space_mods: set[str] = set()
+        solution_imports = set()
         for index, pattern, recipe, expression, sid in buckets[shard_idx]:
             witness_shard[index] = shard_idx
+            if sid is None:
+                modules, lines = _solution_witness(content, properties, ambient, index, pattern, recipe,
+                                                   sharded=True)
+                shard_bodies.extend(lines)
+                solution_imports.update(modules)
+                continue
             for s in expr_spaces(expression):
                 sp = scratch.spaces[s]
                 if sp.lean and sp.lean.get("module"):
@@ -616,7 +671,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
         shard_types = {
             scratch.spaces[s].lean["type"]
             for _, _, _, _, s in buckets[shard_idx]
-            if scratch.spaces[s].lean and scratch.spaces[s].lean.get("type")
+            if s is not None and scratch.spaces[s].lean and scratch.spaces[s].lean.get("type")
         }
         cand_types = sorted(
             (t for t in shard_types if " " in t and len(t) >= 24),
@@ -670,12 +725,14 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
             *([TRANSFER_INSTANCE_IMPORT] if uses_small_copy else []),
             "WitnessCore",
             *used_shared_mods,
+            *sorted(solution_imports),
             *needed_hand_written_modules(shard_body, extra_modules=extra_space_mods),
         ]
         shard_sig_lines = [line for line in shard_bodies if line.startswith("theorem ")]
         shard_public_mods = {
             "TopologyByExample.Prelude",
             "WitnessCore",
+            *solution_imports,
             *needed_hand_written_modules(
                 "\n".join(shard_sig_lines), extra_modules=extra_space_mods, include_core_instances=False,
             ),

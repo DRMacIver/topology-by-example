@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1652
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0718.aar
+notes: >-
+  Use a small retraction onto a finite hull of arcs as in TBE-OP-0058. Gluing extensions into the
+  constituent arcs gives an extension from the embedded dendroid to any ambient metric space. This
+  implements the implication in J. J. Charatonik, On an old problem of Knaster. The prescribed-tree
+  method is due to R. Cauty, Sur l'approximation interne des dendroïdes par des arbres (2007),
+  Theorem 1. Claude Opus 5.5 reviewed the Lean proof.

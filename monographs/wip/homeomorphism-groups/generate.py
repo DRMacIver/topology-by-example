@@ -224,6 +224,8 @@ def lean_code_tex(text: str) -> str:
 def extract_spaces(expr) -> set[str]:
     if isinstance(expr, str):
         return {expr}
+    if expr[0] == "solution":
+        return set()
     _, args = expr
     out: set[str] = set()
     for a in args:
@@ -235,6 +237,8 @@ def format_expr_tex(expr, space_names: dict[str, str], top: bool = True) -> str:
     if isinstance(expr, str):
         return tex_escape(space_names.get(expr, expr))
     op, args = expr
+    if op == "solution":
+        return f"Witness for {tex_escape(args[0].upper())}"
     if op == "sum":
         inner = format_expr_tex(args[0], space_names, False) + r" $\oplus$ " + format_expr_tex(args[1], space_names, False)
         return inner if top else "(" + inner + ")"

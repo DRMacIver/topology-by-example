@@ -44,6 +44,7 @@ public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
+public import TopologyByExample.Spaces.DoubleUltrafilter
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.Earring
 public import TopologyByExample.Spaces.ExtensionCardinality
@@ -54,6 +55,7 @@ public import TopologyByExample.Spaces.GolombSpace
 public import TopologyByExample.Spaces.HalfDisc
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IndiscreteSums
+public import TopologyByExample.Spaces.InjectiveMADCompact
 public import TopologyByExample.Spaces.KhalimskyLine
 public import TopologyByExample.Spaces.KhalimskySequenceInterval
 public import TopologyByExample.Spaces.LeftRay
@@ -64,6 +66,7 @@ public import TopologyByExample.Spaces.MisraPart02
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
+public import TopologyByExample.Spaces.NoetherianMAD
 public import TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePower
@@ -71,11 +74,14 @@ public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OscillatoryGraph
 public import TopologyByExample.Spaces.OscillatoryHomeoFixed
+public import TopologyByExample.Spaces.PuncturedFedorchuk
+public import TopologyByExample.Spaces.RankExtension
 public import TopologyByExample.Spaces.ReverseNatExtensionBernstein
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.RoyLattice
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
+public import TopologyByExample.Spaces.SmallFedorchuk
 public import TopologyByExample.Spaces.SplitOriginHewittCorkscrew
 public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
@@ -210,6 +216,7 @@ public import TopologyByExample.Theorems.TriageBatch3Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.UpperMetacompactness
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
 public import TopologyByExample.Theorems.WeightBounds
@@ -692,6 +699,26 @@ example : Nonempty (TopologyByExample.CofinitePoint TopologyByExample.Ultrafilte
 -- Condition nontrivial of cofinite-point-ultrafilter-cofinite
 example : Nontrivial (TopologyByExample.CofinitePoint TopologyByExample.UltrafilterCofinite) :=
     inferInstance
+-- compact-injective-mad
+noncomputable example : TopologicalSpace TopologyByExample.InjectiveMAD.Compactification := inferInstance
+-- compact-injective-mad: compact = true
+example : CompactSpace TopologyByExample.InjectiveMAD.Compactification :=
+    TopologyByExample.InjectiveMAD.compactSpace
+-- compact-injective-mad: countable-tightness = true
+example : TopologyByExample.CountablyTightSpace TopologyByExample.InjectiveMAD.Compactification :=
+    TopologyByExample.InjectiveMAD.countablyTightSpace
+-- compact-injective-mad: kc-space = true
+example : TopologyByExample.KCSpace TopologyByExample.InjectiveMAD.Compactification :=
+    TopologyByExample.InjectiveMAD.kcSpace
+-- compact-injective-mad: sequential = false
+example : ¬(SequentialSpace TopologyByExample.InjectiveMAD.Compactification) :=
+    TopologyByExample.InjectiveMAD.not_sequentialSpace
+-- compact-injective-mad: sequentially-discrete = false
+example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.InjectiveMAD.Compactification) :=
+    TopologyByExample.InjectiveMAD.not_sequentiallyDiscreteSpace
+-- compact-injective-mad: t2 = false
+example : ¬(T2Space TopologyByExample.InjectiveMAD.Compactification) :=
+    TopologyByExample.InjectiveMAD.not_t2Space
 -- connected-eberlein-comb
 noncomputable example : TopologicalSpace TopologyByExample.ConnectedEberleinComb.Space := inferInstance
 -- connected-eberlein-comb: compact = true
@@ -844,6 +871,46 @@ example : Nonempty TopologyByExample.DispersionTailNat :=
 -- Condition nontrivial of dispersion-tail-nat
 example : Nontrivial TopologyByExample.DispersionTailNat :=
     inferInstance
+-- double-small-fedorchuk
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.DoubleSmallFedorchuk.Space required_pos_diamond) := inferInstance
+-- double-small-fedorchuk: anticompact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.AnticompactSpace (TopologyByExample.DoubleSmallFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.DoubleSmallFedorchuk.anticompactSpace required_pos_diamond
+-- double-small-fedorchuk: countable-tightness = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.DoubleSmallFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.DoubleSmallFedorchuk.countablyTightSpace required_pos_diamond
+-- double-small-fedorchuk: countably-compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CountablyCompactSpace (TopologyByExample.DoubleSmallFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.DoubleSmallFedorchuk.countablyCompactSpace required_pos_diamond
+-- double-small-fedorchuk: finite = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Finite (TopologyByExample.DoubleSmallFedorchuk.Space required_pos_diamond)) :=
+    TopologyByExample.DoubleSmallFedorchuk.not_finite required_pos_diamond
+-- double-small-fedorchuk: t1 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T1Space (TopologyByExample.DoubleSmallFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.DoubleSmallFedorchuk.t1Space required_pos_diamond
+-- double-small-fedorchuk: t2 = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T2Space (TopologyByExample.DoubleSmallFedorchuk.Space required_pos_diamond)) :=
+    TopologyByExample.DoubleSmallFedorchuk.not_t2Space required_pos_diamond
+-- double-ultrafilter
+noncomputable example : TopologicalSpace TopologyByExample.DoubleUltrafilter.Space := inferInstance
+-- double-ultrafilter: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.DoubleUltrafilter.Space) :=
+    TopologyByExample.DoubleUltrafilter.not_coherentSpace
+-- double-ultrafilter: compact = true
+example : CompactSpace TopologyByExample.DoubleUltrafilter.Space :=
+    TopologyByExample.DoubleUltrafilter.compactSpace
+-- double-ultrafilter: contains-beta-nat = true
+example : TopologyByExample.ContainsBetaNat TopologyByExample.DoubleUltrafilter.Space :=
+    TopologyByExample.DoubleUltrafilter.containsBetaNat
+-- double-ultrafilter: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.DoubleUltrafilter.Space :=
+    TopologyByExample.DoubleUltrafilter.locallyCompactSpace
+-- double-ultrafilter: sequentially-discrete = true
+example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.DoubleUltrafilter.Space :=
+    TopologyByExample.DoubleUltrafilter.sequentiallyDiscreteSpace
+-- double-ultrafilter: t1 = true
+example : T1Space TopologyByExample.DoubleUltrafilter.Space :=
+    TopologyByExample.DoubleUltrafilter.t1Space
 -- duncan-space
 noncomputable example : TopologicalSpace TopologyByExample.DuncanSpace := inferInstance
 -- duncan-space: cardinality-c = true
@@ -1595,6 +1662,20 @@ assert_standard_axioms TopologyByExample.MisraAllPairs.exists_regularOpen_refine
 -- Condition nonempty of misra-all-pairs-limit
 example : Nonempty TopologyByExample.MisraAllPairs.Limit :=
     inferInstance
+-- noetherian-mad
+noncomputable example : TopologicalSpace TopologyByExample.NoetherianMAD.Space := inferInstance
+-- noetherian-mad: countable = true
+example : Countable TopologyByExample.NoetherianMAD.Space :=
+    TopologyByExample.NoetherianMAD.countable
+-- noetherian-mad: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.NoetherianMAD.Space :=
+    TopologyByExample.NoetherianMAD.noetherianSpace
+-- noetherian-mad: sequential = false
+example : ¬(SequentialSpace TopologyByExample.NoetherianMAD.Space) :=
+    TopologyByExample.NoetherianMAD.not_sequentialSpace
+-- noetherian-mad: t1 = true
+example : T1Space TopologyByExample.NoetherianMAD.Space :=
+    TopologyByExample.NoetherianMAD.t1Space
 -- omega-one-two-copies-alexandrov
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTwoCopiesAlexSpace := inferInstance
 -- omega-one-two-copies-alexandrov: alexandrov = true
@@ -1691,6 +1772,43 @@ example : Nonempty TopologyByExample.OscillatoryGraph.Space :=
 -- Condition nontrivial of oscillatory-punctiform-graph
 example : Nontrivial TopologyByExample.OscillatoryGraph.Space :=
     inferInstance
+-- punctured-fedorchuk
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.PuncturedFedorchuk.Space required_pos_diamond) := inferInstance
+-- punctured-fedorchuk: compact = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompactSpace (TopologyByExample.PuncturedFedorchuk.Space required_pos_diamond)) :=
+    TopologyByExample.PuncturedFedorchuk.not_compactSpace required_pos_diamond
+-- punctured-fedorchuk: countable-tightness = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.PuncturedFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.PuncturedFedorchuk.countablyTightSpace required_pos_diamond
+-- punctured-fedorchuk: countably-compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CountablyCompactSpace (TopologyByExample.PuncturedFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.PuncturedFedorchuk.countablyCompactSpace required_pos_diamond
+-- punctured-fedorchuk: locally-compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyCompactSpace (TopologyByExample.PuncturedFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.PuncturedFedorchuk.locallyCompactSpace required_pos_diamond
+-- punctured-fedorchuk: sequentially-discrete = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.SequentiallyDiscreteSpace (TopologyByExample.PuncturedFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.PuncturedFedorchuk.sequentiallyDiscreteSpace required_pos_diamond
+-- punctured-fedorchuk: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.PuncturedFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.PuncturedFedorchuk.t2Space required_pos_diamond
+-- rank-extension
+noncomputable example : TopologicalSpace TopologyByExample.RankExtension := inferInstance
+-- rank-extension: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.RankExtension) :=
+    TopologyByExample.RankExtension.not_coherentSpace
+-- rank-extension: compact = true
+example : CompactSpace TopologyByExample.RankExtension :=
+    TopologyByExample.RankExtension.compactSpace
+-- rank-extension: countable-tightness = true
+example : TopologyByExample.CountablyTightSpace TopologyByExample.RankExtension :=
+    TopologyByExample.RankExtension.countablyTightSpace
+-- rank-extension: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.RankExtension) :=
+    TopologyByExample.RankExtension.not_locallyCompactSpace
+-- rank-extension: unique-sequential-limits = true
+example : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.RankExtension :=
+    TopologyByExample.RankExtension.uniqueSequentialLimitsSpace
 -- reverse-nat-extension-bernstein
 noncomputable example : TopologicalSpace TopologyByExample.ReverseNatExtensionBernstein := inferInstance
 -- reverse-nat-extension-bernstein: arc-connected = false

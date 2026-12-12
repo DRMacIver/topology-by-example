@@ -44,6 +44,7 @@ public import TopologyByExample.Spaces.DisjointCubes
 public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.ExtensionCardinality
+public import TopologyByExample.Spaces.FedorchukSpine
 public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -705,6 +706,23 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of fedorchuk-cone-duplicate
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.FedorchukConeDuplicate.Space required_pos_diamond) :=
     TopologyByExample.FedorchukConeDuplicate.nontrivial
+-- fedorchuk-spine
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.FedorchukSpine.Space required_pos_diamond) := inferInstance
+-- fedorchuk-spine: compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (TopologyByExample.FedorchukSpine.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukSpine.compactSpace required_pos_diamond
+-- fedorchuk-spine: countable-tightness = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.FedorchukSpine.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukSpine.countablyTightSpace required_pos_diamond
+-- fedorchuk-spine: kc-space = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.KCSpace (TopologyByExample.FedorchukSpine.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukSpine.kcSpace required_pos_diamond
+-- fedorchuk-spine: sequentially-discrete = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.SequentiallyDiscreteSpace (TopologyByExample.FedorchukSpine.Space required_pos_diamond) :=
+    TopologyByExample.FedorchukSpine.sequentiallyDiscreteSpace required_pos_diamond
+-- fedorchuk-spine: t2 = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T2Space (TopologyByExample.FedorchukSpine.Space required_pos_diamond)) :=
+    TopologyByExample.FedorchukSpine.not_t2Space required_pos_diamond
 -- fortissimo-sierpinski
 noncomputable example : TopologicalSpace TopologyByExample.FortissimoSierpinski := inferInstance
 -- fortissimo-sierpinski: almost-discrete = true

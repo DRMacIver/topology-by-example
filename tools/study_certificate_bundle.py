@@ -300,7 +300,11 @@ def write_bundle(sources, manifest, output_dir):
     """Write precisely the UTF-8 bytes covered by the manifest's digests."""
     output_dir.mkdir(parents=True, exist_ok=True)
     for name, source in sources.items():
-        (output_dir / name).write_bytes(source.encode("utf-8"))
+        # Lake rejects even a byte-identical rewrite during a build.
+        path = output_dir / name
+        data = source.encode("utf-8")
+        if not path.is_file() or path.read_bytes() != data:
+            path.write_bytes(data)
     for stale in (
         list(output_dir.glob("WitnessShared*.lean"))
         + list(output_dir.glob("WitnessShard*.lean"))
