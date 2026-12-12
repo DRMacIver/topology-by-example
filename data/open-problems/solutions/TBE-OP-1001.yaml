@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1001
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SelectionObstruction.disproved1001
+notes: >-
+  For the exponent 1/2 in Repovš and Semenov, Continuous selections of multivalued mappings, Problem
+  3.1, p. 719, verify the defining metric and vector operations. Averages of small coordinate
+  vectors witness failure of local convexity, so the compact-domain obstruction applies. Claude Opus
+  5.5 reviewed the Lean proof.
