@@ -60,6 +60,9 @@ subspaces where the deleted trace need not be compact.
 The [trace orders](two-core-orders.md) put fixed linear orders on
 the two cores. Every nondegenerate connected subset contains a copy
 of the rational order on at least one of its two traces.
+The [successive refinement argument](two-core-both-orders.md) obtains
+this on both cores after at most two punctures, even for the trace
+of the closure of each nonempty clopen of the punctured connected set.
 The [affine cut obstruction](two-core-affine.md) rules out bounded
 finite endpoint words and some unbounded ones in a proposed
 infinite-subspace construction for the two-piece case.
