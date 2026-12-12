@@ -4,7 +4,7 @@ status: series
 volume: 2
 title: Compact Hausdorff Spaces
 subtitle: A Classification of Twenty-Eight Properties of Compacta
-version: "0.14.1"
+version: "0.15.1"
 date: "2026-12-12"
 slice: compact-hausdorff
 summary: >-
@@ -12,14 +12,14 @@ summary: >-
   convergence, hereditary, functional-analytic, Stone-duality, and structural
   properties under the ambient compact Hausdorff hypothesis. Unconditional
   implication theorems verified in Lean 4 reduce the universe to 598 candidate
-  profiles, of which 438 (73.2%) are formally resolved (186 in ZFC and 252
+  profiles, of which 438 (73.2%) are formally resolved (189 in ZFC and 249
   conditionally under explicit set-theoretic axioms), closing all 1,568
   combinations of size at most 2, ten complete structural layers, and every
   first-countable or Frechet-Urysohn profile outside the Corson and Eberlein
   sector. Conditional exclusions cover all 160 candidates without witnesses.
   Of these, 139 use the ordinary forcing models and 21 use the model obtained
-  from a supercompact cardinal. Of the 252 conditional witnesses, 181 also
+  from a supercompact cardinal. Of the 249 conditional witnesses, 181 also
   have exclusions in certified models. Published models cover another 32,
-  leaving 39 without an exclusion. The sequence-closure
+  leaving 36 without an exclusion. The sequence-closure
   argument applies the Dow–Juhász bound to separable subspaces and resolves
   the negative direction for all six non-ccc completely normal Efimov profiles.
