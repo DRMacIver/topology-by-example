@@ -50,9 +50,9 @@ After building the catalogue, run this from the repository root.
 uv run tools/gen_finite_t0_catalogue.py --check-sizes
 ```
 
-The latest enumeration checked 2,224 witnesses against the 1,000-point
-limit. Of these, 1,931 have fewer than 200 points. The 36 profiles
-outside the calculation consist of 22 sphere products, eight aspherical
+The latest enumeration checked 2,246 witnesses against the 1,000-point
+limit. Of these, 1,970 have fewer than 200 points. The 14 profiles
+outside the calculation consist of eight aspherical
 examples with torsion in homology and six punctured constructions.
 The coverage theorem includes all 2,260 profiles.
 
@@ -507,3 +507,32 @@ the permutation action attains it. In each case a nontrivial torsion
 element rules out asphericity. The automorphism checks are performed
 on the full orders. Reproduce the selected certificates with
 `uv run tools/gen_finite_t0_small_groups.py --check`.
+
+### Exchanged summands on a finite sphere
+
+Take the six- or eight-point sphere. At each of its two minima attach
+one copy of the same 32- or 45-point order. In the versions requiring
+torsion in integral homology, attach a 15-point Moore space to each
+copy. This gives seven families. Each family supplies four profiles
+by varying semiregularity and commutativity of the homeomorphism group.
+
+The gluing points are minima, so the proof reverses the orders to
+make both sides open. Every strict edge and every strict triangle
+then belongs to exactly one side. The edge labels on the two sides
+combine into a cocycle with values in the free product of their
+fundamental groups. Van Kampen gives an isomorphism. When both groups
+are nontrivial, the product of a nonidentity element of each has
+infinite order by the reduced word theorem. The torsion theorem
+for amalgamated products supplies the torsion-free case.
+
+The sphere is a retract, so higher homotopy and positive-degree
+rational homology survive. The splitting of positive-degree homology
+determines the remaining homology coordinates. At each stage Lean
+checks the two inclusions, coverage and intersection. Order reversal
+transports the nine homotopy coordinates back. Beat deletions connect
+the marked orders to the unmarked cores, while the symmetry checks
+run on each marked order itself.
+
+To reproduce the five constituent orders and the seven families, run
+`uv run tools/gen_finite_t0_paired_seeds.py --check` and
+`uv run tools/gen_finite_t0_paired_orders.py --check`.

@@ -6,6 +6,7 @@ Run with the project Python environment. No old Lean reference index is needed.
 from __future__ import annotations
 
 import argparse
+from functools import partial
 import json
 from pathlib import Path
 import subprocess
@@ -17,10 +18,12 @@ import gen_finite_t0_joined_row as joined
 import gen_finite_t0_split_sphere as split
 import gen_finite_t0_small_klein as small_klein
 import gen_finite_t0_small_groups as small_groups
+import gen_finite_t0_paired_orders as paired
 import gen_finite_t0_klein_circles as klein_circles
 
 LIMIT = 1000
 SMALL_ORDERS = {
+    **{f"PairedOrders{i}": partial(paired.rows, i) for i in range(len(paired.FAMILIES))},
     "SmallKlein": small_klein.rows,
     "SmallGroups": small_groups.rows,
     "KleinCircles": klein_circles.rows,

@@ -202,3 +202,29 @@ def test_small_groups():
     assert len(orders) == 10
     cores, _ = groups.cosets.reuse.torsion.partition(orders)
     assert sorted(map(len, cores)) == [64, 64, 88]
+
+
+def test_paired_seeds():
+    import gen_finite_t0_paired_seeds as seeds
+
+    assert seeds.OUTPUT.read_text() == seeds.generate()
+    for order in seeds.BLOCKS.values():
+        assert seeds.opposite(seeds.opposite(order)) == order
+
+
+def test_paired_orders():
+    import gen_finite_t0_paired_orders as pairs
+    from finite_t0_reduce import is_semiregular
+
+    words = set()
+    for index, (_, s, g, m) in enumerate(pairs.FAMILIES):
+        assert pairs.path(index).read_text() == pairs.generate(index)
+        core = list(pairs.steps(s, g, m))[-1][0]
+        assert len(core) == s + 2 * (g - 1) + 28 * m
+        for w, order in pairs.rows(index).items():
+            assert is_semiregular(order) == bool(w & 1024)
+            _, kept = pairs.projected.dismantle(order)
+            sub = pairs.projected.restrict(order, list(pairs.projected.bits(kept)))
+            assert pairs.projected.isomorphism(sub, core) is not None
+            words.add(w)
+    assert len(words) == 28

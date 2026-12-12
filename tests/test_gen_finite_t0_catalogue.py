@@ -13,8 +13,8 @@ def test_concrete_catalogue():
     initial = gen.plan()
     plan, costs = catalogue.smaller_plan(initial)
     assert initial.words() == plan.words()
-    assert len(costs) >= 2224
-    assert sum(n < 200 for n, _ in costs.values()) >= 1931
+    assert len(costs) >= 2246
+    assert sum(n < 200 for n, _ in costs.values()) >= 1970
     assert all(0 <= m <= n <= 1000 for n, m in costs.values())
     for w, down in catalogue.seifert.rows().items():
         assert plan.direct[w].namespace == "SeifertRows"
@@ -43,6 +43,10 @@ def test_concrete_catalogue():
     for w, down in catalogue.small_groups.rows().items():
         assert plan.direct[w].namespace == "SmallGroups"
         assert costs[w][0] == len(down)
+    for index in range(len(catalogue.paired.FAMILIES)):
+        for w, down in catalogue.paired.rows(index).items():
+            assert plan.direct[w].namespace == f"PairedOrders{index}"
+            assert costs[w][0] == len(down)
     assert costs[77079744] == (66, 34)
     assert costs[2224562368] == (23, 7)
     assert costs[2224563392] == (33, 17)
@@ -65,8 +69,8 @@ def test_concrete_catalogue():
     assert costs[337126592] == (983, 507)
     assert costs[337125568] == (984, 507)
     assert costs[345514176] == (878, 449)
-    assert costs[3221233664] == (450, 56)
-    assert costs[3221234688] == (844, 450)
+    assert costs[3221233664] == (98, 28)
+    assert costs[3221234688] == (150, 80)
     assert costs[34612416] == (928, 486)
     assert costs[2165318848] == (230, 126)
     assert costs[2760910016] == (88, 48)
@@ -221,8 +225,8 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=185, pair=688, double=275, twins=95, cap=148, rigid=11,
-                         fan=660, fence=7, product=135, wedge=31, structural=25)
+    assert kinds == dict(code=213, pair=704, double=260, twins=94, cap=139, rigid=11,
+                         fan=660, fence=7, product=116, wedge=31, structural=25)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)
 
