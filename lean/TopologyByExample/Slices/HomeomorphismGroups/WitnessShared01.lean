@@ -17,9 +17,9 @@ import TopologyByExample.Operators.ProductTransfers
 import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.HalfOpenInterval
-public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.RigidDendrite
 import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -28,7 +28,7 @@ import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
-import TopologyByExample.Theorems.CocountableTopology
+public import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
@@ -164,17 +164,17 @@ theorem fact7 : ¬(SecondCountableTopology TopologyByExample.CantorCubeTwoToC.Sp
 theorem fact8 : ¬(Finite TopologyByExample.CantorCubeTwoToC.Space) :=
   propLogic3 _ _ fact7 (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 theorem fact9 : ¬(TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.CantorCubeTwoToC.Space) :=
-  propLogic22 _ _ _ _ _ fact1 fact2 fact5 fact8 (fun _ _ _ _ ↦ «conditional_rule.compact-t2-homogeneous-abelian-homeo-implies-finite» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
+  propLogic29 _ _ _ _ _ fact1 fact2 fact5 fact8 (fun _ _ _ _ ↦ «conditional_rule.compact-t2-homogeneous-abelian-homeo-implies-finite» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 theorem fact10 : TopologyByExample.ContainsBetaNat TopologyByExample.CantorCubeTwoToC.Space := TopologyByExample.CantorCubeTwoToC.containsBetaNat
 theorem fact11 : ¬(CompletelyNormalSpace TopologyByExample.CantorCubeTwoToC.Space) :=
-  propLogic23 _ _ fact10 (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
+  propLogic30 _ _ fact10 (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 theorem fact12 : ZeroDimensionalSpace TopologyByExample.CantorCubeTwoToC.Space := TopologyByExample.CantorCubeTwoToC.zeroDimensionalSpace
 theorem fact13 : CompletelyRegularSpace TopologyByExample.CantorCubeTwoToC.Space :=
   propLogic0 _ _ fact12 (fun _ ↦ «conditional_rule.zero-dimensional-implies-completely-regular» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 theorem fact14 : ¬(IndiscreteTopology TopologyByExample.CantorCubeTwoToC.Space) :=
   propLogic3 _ _ fact7 (fun _ ↦ «conditional_rule.indiscrete-implies-second-countable» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 theorem fact15 : ¬(PreconnectedSpace TopologyByExample.CantorCubeTwoToC.Space) :=
-  propLogic24 _ _ _ fact12 fact14 (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
+  propLogic31 _ _ _ fact12 fact14 (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 theorem fact16 : ¬(Countable TopologyByExample.CantorCubeTwoToC.Space) :=
   propLogic3 _ _ fact6 (fun _ ↦ «conditional_rule.countable-implies-weight-at-most-c» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 theorem fact17 : ∀ S : Set (Set TopologyByExample.CantorCubeTwoToC.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
@@ -184,17 +184,17 @@ theorem fact18 : RegularSpace TopologyByExample.CantorCubeTwoToC.Space :=
 theorem fact19 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.CantorCubeTwoToC.Space) :=
   propLogic17 _ _ _ fact18 fact6 (fun _ _ ↦ «conditional_rule.separable-regular-implies-weight-at-most-c» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 theorem fact20 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CantorCubeTwoToC.Space :=
-  propLogic25 _ _ fact19 (fun h1 ↦ «conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (h1 := h1))
+  propLogic32 _ _ fact19 (fun h1 ↦ «conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (h1 := h1))
 theorem fact21 : ¬(TopologyByExample.CountableHomeomorphismGroup TopologyByExample.CantorCubeTwoToC.Space) :=
   propLogic18 _ _ _ fact5 fact16 (fun _ _ ↦ «conditional_rule.homogeneous-countable-homeo-implies-countable» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 theorem fact22 : ¬(DiscreteTopology TopologyByExample.CantorCubeTwoToC.Space) :=
-  propLogic26 _ _ _ fact17 fact16 (fun h1 _ ↦ «conditional_rule.countable-chain-condition-discrete-implies-countable» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (h1 := h1))
+  propLogic25 _ _ _ fact17 fact16 (fun h1 _ ↦ «conditional_rule.countable-chain-condition-discrete-implies-countable» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (h1 := h1))
 theorem fact23 : ¬(TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.CantorCubeTwoToC.Space) :=
   propLogic18 _ _ _ fact5 fact8 (fun _ _ ↦ «conditional_rule.homogeneous-finite-homeo-implies-finite» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 theorem fact24 : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.CantorCubeTwoToC.Space :=
   propLogic0 _ _ fact5 (fun _ ↦ «conditional_rule.homogeneous-implies-finitely-many-orbits» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 theorem fact25 : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.CantorCubeTwoToC.Space) :=
-  propLogic27 _ _ _ _ fact1 fact5 fact15 (fun _ _ _ ↦ «conditional_rule.compact-homogeneous-hfpp-implies-connected» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
+  propLogic33 _ _ _ _ fact1 fact5 fact15 (fun _ _ _ ↦ «conditional_rule.compact-homogeneous-hfpp-implies-connected» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 theorem fact26 : ¬(PerfectlyNormalSpace TopologyByExample.CantorCubeTwoToC.Space) :=
   propLogic2 _ _ fact11 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 theorem fact27 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CantorCubeTwoToC.Space) :=
@@ -204,60 +204,97 @@ theorem fact28 : TopologyByExample.OpenOrbitsSpace TopologyByExample.CantorCubeT
 theorem fact29 : ¬(TopologyByExample.RigidSpace TopologyByExample.CantorCubeTwoToC.Space) :=
   propLogic2 _ _ fact9 (fun _ ↦ «conditional_rule.rigid-implies-abelian-homeomorphism-group» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 theorem fact30 : TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.CantorCubeTwoToC.Space :=
-  propLogic28 _ _ _ fact12 fact28 (fun _ _ ↦ «conditional_rule.open-orbits-zero-dimensional-implies-strongly-locally-homogeneous» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
+  propLogic22 _ _ _ fact12 fact28 (fun _ _ ↦ «conditional_rule.open-orbits-zero-dimensional-implies-strongly-locally-homogeneous» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 theorem fact31 : T1Space TopologyByExample.CantorCubeTwoToC.Space :=
   propLogic0 _ _ fact2 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 theorem fact32 : T0Space TopologyByExample.CantorCubeTwoToC.Space :=
   propLogic0 _ _ fact31 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 theorem fact33 : TotallySeparatedSpace TopologyByExample.CantorCubeTwoToC.Space :=
-  propLogic28 _ _ _ fact12 fact32 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
+  propLogic22 _ _ _ fact12 fact32 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 theorem fact34 : TotallyDisconnectedSpace TopologyByExample.CantorCubeTwoToC.Space :=
   propLogic0 _ _ fact33 (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
-theorem fact35 : ¬(TopologyByExample.AbelianHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) := TopologyByExample.HomeoGroups.halfOpenInterval_not_abelian
-theorem fact36 : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.arcConnectedSpace_halfOpenInterval
-theorem fact37 : ¬(CompactSpace (Set.Ico (0 : ℝ) 1)) := TopologyByExample.HalfOpenInterval.not_compactSpace
-theorem fact38 : TopologyByExample.PathPreconnectedSpace (Set.Ico (0 : ℝ) 1) :=
-  propLogic4 _ _ fact36 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (Set.Ico (0 : ℝ) 1)))
-theorem fact39 : PreconnectedSpace (Set.Ico (0 : ℝ) 1) :=
-  propLogic0 _ _ fact38 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (Set.Ico (0 : ℝ) 1)))
-theorem fact40 : ¬(TopologyByExample.CountableHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) := TopologyByExample.HomeoGroups.halfOpenInterval_not_countableHomeo
-theorem fact41 : ¬(Finite (Set.Ico (0 : ℝ) 1)) :=
-  propLogic2 _ _ fact37 (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (Set.Ico (0 : ℝ) 1)))
-theorem fact42 : ¬(TopologyByExample.FiniteHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) :=
-  propLogic2 _ _ fact40 (fun _ ↦ «conditional_rule.finite-homeo-implies-countable-homeo» (X := (Set.Ico (0 : ℝ) 1)))
-theorem fact43 : TopologyByExample.FinitelyManyOrbitsSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.HomeoGroups.halfOpenInterval_finitelyManyOrbits
-theorem fact44 : TopologicalSpace.MetrizableSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.HalfOpenInterval.metrizableSpace
-theorem fact45 : RegularSpace (Set.Ico (0 : ℝ) 1) :=
-  propLogic4 _ _ fact44 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (Set.Ico (0 : ℝ) 1)))
-theorem fact46 : ¬(TopologyByExample.RigidSpace (Set.Ico (0 : ℝ) 1)) :=
-  propLogic2 _ _ fact35 (fun _ ↦ «conditional_rule.rigid-implies-abelian-homeomorphism-group» (X := (Set.Ico (0 : ℝ) 1)))
-theorem fact47 : SigmaCompactSpace (Set.Ico (0 : ℝ) 1) ∧ WeaklyLocallyCompactSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.HalfOpenInterval.sigmaLocallyCompact
-theorem fact48 : T2Space (Set.Ico (0 : ℝ) 1) :=
-  propLogic4 _ _ fact44 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (Set.Ico (0 : ℝ) 1)))
-theorem fact49 : T1Space (Set.Ico (0 : ℝ) 1) :=
-  propLogic0 _ _ fact48 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Set.Ico (0 : ℝ) 1)))
-theorem fact50 : T0Space (Set.Ico (0 : ℝ) 1) :=
-  propLogic0 _ _ fact49 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (Set.Ico (0 : ℝ) 1)))
-theorem fact51 : ¬(TopologyByExample.TorsionHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) := TopologyByExample.HomeoGroups.halfOpenInterval_not_torsion
-theorem fact52 : WeaklyLocallyCompactSpace (Set.Ico (0 : ℝ) 1) :=
-  propLogic4 _ _ fact47 (fun h1 ↦ «conditional_rule.sigma-locally-compact-implies-weakly-locally-compact» (X := (Set.Ico (0 : ℝ) 1)) (h1 := h1))
-theorem fact53 : TopologyByExample.RigidSpace TopologyByExample.RigidDendrite := TopologyByExample.RigidDendrite.rigidSpace
-theorem fact54 : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.RigidDendrite :=
-  propLogic0 _ _ fact53 (fun _ ↦ «conditional_rule.rigid-implies-abelian-homeomorphism-group» (X := (TopologyByExample.RigidDendrite)))
-theorem fact55 : CompactSpace TopologyByExample.RigidDendrite := TopologyByExample.RigidDendrite.compactSpace
-theorem fact56 : T2Space TopologyByExample.RigidDendrite := TopologyByExample.RigidDendrite.t2Space
-theorem fact57 : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.RigidDendrite :=
-  propLogic6 _ _ _ fact55 fact56 (fun _ _ ↦ «conditional_rule.compact-t2-implies-compact-open-homeo-group» (X := (TopologyByExample.RigidDendrite)))
-theorem fact58 : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.RigidDendrite := TopologyByExample.RigidDendrite.isCompletelyMetrizableSpace
-theorem fact59 : TopologyByExample.FixedPointProperty TopologyByExample.RigidDendrite := TopologyByExample.RigidDendrite.fixedPointProperty
-theorem fact60 : PreconnectedSpace TopologyByExample.RigidDendrite :=
-  propLogic0 _ _ fact59 (fun _ ↦ «conditional_rule.fixed-point-property-implies-connected» (X := (TopologyByExample.RigidDendrite)))
-theorem fact61 : SecondCountableTopology TopologyByExample.RigidDendrite := TopologyByExample.RigidDendrite.secondCountableTopology
-theorem fact62 : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.RigidDendrite) := TopologyByExample.RigidDendrite.not_embeddableInRealLine
+theorem fact35 : TopologyByExample.StronglyLocallyHomogeneousSpace (TopologyByExample.CocountableTopology ℝ) := TopologyByExample.HomeoGroups.cocountableReal_slh
+theorem fact36 : T1Space (TopologyByExample.CocountableTopology ℝ) :=
+  (by
+    let X := ℝ
+    exact (TopologyByExample.CocountableTopology.t1Space))
+theorem fact37 : T0Space (TopologyByExample.CocountableTopology ℝ) :=
+  propLogic0 _ _ fact36 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.CocountableTopology ℝ)))
+theorem fact38 : ¬(TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.CocountableTopology ℝ)) := TopologyByExample.HomeoGroups.cocountableReal_not_compactOpenHomeoGroup
+theorem fact39 : ¬(DiscreteTopology (TopologyByExample.CocountableTopology ℝ)) :=
+  propLogic2 _ _ fact38 (fun _ ↦ «conditional_rule.discrete-implies-compact-open-homeo-group» (X := (TopologyByExample.CocountableTopology ℝ)))
+theorem fact40 : ¬(TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.CocountableTopology ℝ)) :=
+  propLogic34 _ _ _ _ fact35 fact37 fact39 (fun _ _ _ ↦ «conditional_rule.slh-abelian-t0-implies-discrete» (X := (TopologyByExample.CocountableTopology ℝ)))
+theorem fact41 : TopologyByExample.StronglyTwoHomogeneousSpace (TopologyByExample.CocountableTopology ℝ) := TopologyByExample.HomeoGroups.cocountableReal_stronglyTwoHomogeneous
+theorem fact42 : TopologyByExample.BihomogeneousSpace (TopologyByExample.CocountableTopology ℝ) :=
+  propLogic0 _ _ fact41 (fun _ ↦ «conditional_rule.strongly-2-homogeneous-implies-bihomogeneous» (X := (TopologyByExample.CocountableTopology ℝ)))
+theorem fact43 : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.CocountableTopology ℝ)) :=
+  have h72 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
+  let : Uncountable ℝ := h72
+  (by
+    let X := ℝ
+    let h_uncountable := h72
+    exact (TopologyByExample.CocountableTopology.not_separableSpace))
+theorem fact44 : ¬(Countable (TopologyByExample.CocountableTopology ℝ)) :=
+  propLogic3 _ _ fact43 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.CocountableTopology ℝ)))
+theorem fact45 : TopologyByExample.HomogeneousSpace (TopologyByExample.CocountableTopology ℝ) :=
+  propLogic4 _ _ fact42 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (TopologyByExample.CocountableTopology ℝ)))
+theorem fact46 : ¬(TopologyByExample.CountableHomeomorphismGroup (TopologyByExample.CocountableTopology ℝ)) :=
+  propLogic18 _ _ _ fact45 fact44 (fun _ _ ↦ «conditional_rule.homogeneous-countable-homeo-implies-countable» (X := (TopologyByExample.CocountableTopology ℝ)))
+theorem fact47 : ¬(Finite (TopologyByExample.CocountableTopology ℝ)) :=
+  propLogic2 _ _ fact38 (fun _ ↦ «conditional_rule.finite-implies-compact-open-homeo-group» (X := (TopologyByExample.CocountableTopology ℝ)))
+theorem fact48 : ¬(TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.CocountableTopology ℝ)) := TopologyByExample.HomeoGroups.cocountableReal_not_torsion
+theorem fact49 : ¬(TopologyByExample.FiniteHomeomorphismGroup (TopologyByExample.CocountableTopology ℝ)) :=
+  propLogic3 _ _ fact48 (fun _ ↦ «conditional_rule.finite-homeo-implies-torsion-homeo» (X := (TopologyByExample.CocountableTopology ℝ)))
+theorem fact50 : TopologyByExample.FinitelyManyOrbitsSpace (TopologyByExample.CocountableTopology ℝ) :=
+  propLogic0 _ _ fact45 (fun _ ↦ «conditional_rule.homogeneous-implies-finitely-many-orbits» (X := (TopologyByExample.CocountableTopology ℝ)))
+theorem fact51 : ¬(TopologyByExample.RigidSpace (TopologyByExample.CocountableTopology ℝ)) :=
+  propLogic2 _ _ fact38 (fun _ ↦ «conditional_rule.rigid-implies-compact-open-homeo-group» (X := (TopologyByExample.CocountableTopology ℝ)))
+theorem fact52 : ¬(TopologyByExample.AbelianHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) := TopologyByExample.HomeoGroups.halfOpenInterval_not_abelian
+theorem fact53 : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.arcConnectedSpace_halfOpenInterval
+theorem fact54 : ¬(CompactSpace (Set.Ico (0 : ℝ) 1)) := TopologyByExample.HalfOpenInterval.not_compactSpace
+theorem fact55 : TopologyByExample.PathPreconnectedSpace (Set.Ico (0 : ℝ) 1) :=
+  propLogic4 _ _ fact53 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (Set.Ico (0 : ℝ) 1)))
+theorem fact56 : PreconnectedSpace (Set.Ico (0 : ℝ) 1) :=
+  propLogic0 _ _ fact55 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (Set.Ico (0 : ℝ) 1)))
+theorem fact57 : ¬(TopologyByExample.CountableHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) := TopologyByExample.HomeoGroups.halfOpenInterval_not_countableHomeo
+theorem fact58 : ¬(Finite (Set.Ico (0 : ℝ) 1)) :=
+  propLogic2 _ _ fact54 (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (Set.Ico (0 : ℝ) 1)))
+theorem fact59 : ¬(TopologyByExample.FiniteHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) :=
+  propLogic2 _ _ fact57 (fun _ ↦ «conditional_rule.finite-homeo-implies-countable-homeo» (X := (Set.Ico (0 : ℝ) 1)))
+theorem fact60 : TopologyByExample.FinitelyManyOrbitsSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.HomeoGroups.halfOpenInterval_finitelyManyOrbits
+theorem fact61 : TopologicalSpace.MetrizableSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.HalfOpenInterval.metrizableSpace
+theorem fact62 : RegularSpace (Set.Ico (0 : ℝ) 1) :=
+  propLogic4 _ _ fact61 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (Set.Ico (0 : ℝ) 1)))
+theorem fact63 : ¬(TopologyByExample.RigidSpace (Set.Ico (0 : ℝ) 1)) :=
+  propLogic2 _ _ fact52 (fun _ ↦ «conditional_rule.rigid-implies-abelian-homeomorphism-group» (X := (Set.Ico (0 : ℝ) 1)))
+theorem fact64 : SigmaCompactSpace (Set.Ico (0 : ℝ) 1) ∧ WeaklyLocallyCompactSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.HalfOpenInterval.sigmaLocallyCompact
+theorem fact65 : T2Space (Set.Ico (0 : ℝ) 1) :=
+  propLogic4 _ _ fact61 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (Set.Ico (0 : ℝ) 1)))
+theorem fact66 : T1Space (Set.Ico (0 : ℝ) 1) :=
+  propLogic0 _ _ fact65 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Set.Ico (0 : ℝ) 1)))
+theorem fact67 : T0Space (Set.Ico (0 : ℝ) 1) :=
+  propLogic0 _ _ fact66 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (Set.Ico (0 : ℝ) 1)))
+theorem fact68 : ¬(TopologyByExample.TorsionHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) := TopologyByExample.HomeoGroups.halfOpenInterval_not_torsion
+theorem fact69 : WeaklyLocallyCompactSpace (Set.Ico (0 : ℝ) 1) :=
+  propLogic4 _ _ fact64 (fun h1 ↦ «conditional_rule.sigma-locally-compact-implies-weakly-locally-compact» (X := (Set.Ico (0 : ℝ) 1)) (h1 := h1))
+theorem fact70 : TopologyByExample.RigidSpace TopologyByExample.RigidDendrite := TopologyByExample.RigidDendrite.rigidSpace
+theorem fact71 : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.RigidDendrite :=
+  propLogic0 _ _ fact70 (fun _ ↦ «conditional_rule.rigid-implies-abelian-homeomorphism-group» (X := (TopologyByExample.RigidDendrite)))
+theorem fact72 : CompactSpace TopologyByExample.RigidDendrite := TopologyByExample.RigidDendrite.compactSpace
+theorem fact73 : T2Space TopologyByExample.RigidDendrite := TopologyByExample.RigidDendrite.t2Space
+theorem fact74 : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.RigidDendrite :=
+  propLogic6 _ _ _ fact72 fact73 (fun _ _ ↦ «conditional_rule.compact-t2-implies-compact-open-homeo-group» (X := (TopologyByExample.RigidDendrite)))
+theorem fact75 : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.RigidDendrite := TopologyByExample.RigidDendrite.isCompletelyMetrizableSpace
+theorem fact76 : TopologyByExample.FixedPointProperty TopologyByExample.RigidDendrite := TopologyByExample.RigidDendrite.fixedPointProperty
+theorem fact77 : PreconnectedSpace TopologyByExample.RigidDendrite :=
+  propLogic0 _ _ fact76 (fun _ ↦ «conditional_rule.fixed-point-property-implies-connected» (X := (TopologyByExample.RigidDendrite)))
+theorem fact78 : SecondCountableTopology TopologyByExample.RigidDendrite := TopologyByExample.RigidDendrite.secondCountableTopology
+theorem fact79 : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.RigidDendrite) := TopologyByExample.RigidDendrite.not_embeddableInRealLine
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact63 : ¬(∃ o : LinearOrder TopologyByExample.RigidDendrite, @OrderTopology TopologyByExample.RigidDendrite _ o.toPreorder) := by
-  have h89 : (SecondCountableTopology TopologyByExample.RigidDendrite) → (∃ o : LinearOrder TopologyByExample.RigidDendrite, @OrderTopology TopologyByExample.RigidDendrite _ o.toPreorder) → (TopologyByExample.EmbeddableInRealLine TopologyByExample.RigidDendrite) := by
+theorem fact80 : ¬(∃ o : LinearOrder TopologyByExample.RigidDendrite, @OrderTopology TopologyByExample.RigidDendrite _ o.toPreorder) := by
+  have h114 : (SecondCountableTopology TopologyByExample.RigidDendrite) → (∃ o : LinearOrder TopologyByExample.RigidDendrite, @OrderTopology TopologyByExample.RigidDendrite _ o.toPreorder) → (TopologyByExample.EmbeddableInRealLine TopologyByExample.RigidDendrite) := by
     clear * -
     let X : Type _ := TopologyByExample.RigidDendrite
     intro h1 h2
@@ -265,104 +302,42 @@ theorem fact63 : ¬(∃ o : LinearOrder TopologyByExample.RigidDendrite, @OrderT
     first
     | exact («conditional_rule.second-countable-linearly-orderable-implies-embeddable-in-real-line» (X := X) (h2 := h2) : TopologyByExample.EmbeddableInRealLine TopologyByExample.RigidDendrite)
     | exact («conditional_rule.second-countable-linearly-orderable-implies-embeddable-in-real-line» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : TopologyByExample.EmbeddableInRealLine TopologyByExample.RigidDendrite)
-  have h88 : ¬(∃ o : LinearOrder TopologyByExample.RigidDendrite, @OrderTopology TopologyByExample.RigidDendrite _ o.toPreorder) := propLogic18 (TopologyByExample.EmbeddableInRealLine TopologyByExample.RigidDendrite) (∃ o : LinearOrder TopologyByExample.RigidDendrite, @OrderTopology TopologyByExample.RigidDendrite _ o.toPreorder) (SecondCountableTopology TopologyByExample.RigidDendrite) fact61 fact62 h89
-  exact h88
-theorem fact64 : ¬(Countable TopologyByExample.RigidDendrite) :=
-  propLogic29 _ _ _ _ fact55 fact56 fact63 (fun _ _ _ ↦ «conditional_rule.mazurkiewicz-sierpinski-countable-compact-t2-linearly-orderable» (X := (TopologyByExample.RigidDendrite)))
-theorem fact65 : TopologicalSpace.SeparableSpace TopologyByExample.RigidDendrite :=
-  propLogic4 _ _ fact61 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.RigidDendrite)))
-theorem fact66 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.RigidDendrite) :=
-  propLogic30 _ _ _ _ fact65 fact54 fact64 (fun _ _ _ ↦ «conditional_rule.separable-cdh-abelian-implies-countable» (X := (TopologyByExample.RigidDendrite)))
-theorem fact67 : TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.RigidDendrite :=
-  propLogic0 _ _ fact53 (fun _ ↦ «conditional_rule.rigid-implies-finite-homeomorphism-group» (X := (TopologyByExample.RigidDendrite)))
-theorem fact68 : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.RigidDendrite :=
-  propLogic0 _ _ fact67 (fun _ ↦ «conditional_rule.finite-homeo-implies-countable-homeo» (X := (TopologyByExample.RigidDendrite)))
-theorem fact69 : ¬(DiscreteTopology TopologyByExample.RigidDendrite) :=
-  propLogic3 _ _ fact63 (fun _ ↦ «conditional_rule.discrete-implies-linearly-orderable» (X := (TopologyByExample.RigidDendrite)))
-theorem fact70 : T1Space TopologyByExample.RigidDendrite :=
-  propLogic0 _ _ fact56 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.RigidDendrite)))
-theorem fact71 : ¬(Finite TopologyByExample.RigidDendrite) :=
-  propLogic24 _ _ _ fact70 fact63 (fun _ _ ↦ «conditional_rule.finite-t1-implies-linearly-orderable» (X := (TopologyByExample.RigidDendrite)))
-theorem fact72 : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RigidDendrite) :=
-  propLogic26 _ _ _ fact68 fact64 (fun _ _ ↦ «conditional_rule.countable-homeo-finitely-many-orbits-implies-countable» (X := (TopologyByExample.RigidDendrite)))
-theorem fact73 : ¬(Subsingleton TopologyByExample.RigidDendrite) :=
-  propLogic2 _ _ fact69 (fun _ ↦ «conditional_rule.subsingleton-implies-discrete» (X := (TopologyByExample.RigidDendrite)))
-theorem fact74 : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.RigidDendrite) :=
-  propLogic29 _ _ _ _ fact60 fact70 fact73 (fun _ _ _ ↦ «conditional_rule.connected-t1-has-isolated-point-implies-subsingleton» (X := (TopologyByExample.RigidDendrite)))
-theorem fact75 : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RigidDendrite :=
-  propLogic4 _ _ fact59 (fun _ ↦ «conditional_rule.fixed-point-property-implies-hfpp» (X := (TopologyByExample.RigidDendrite)))
-theorem fact76 : TopologicalSpace.MetrizableSpace TopologyByExample.RigidDendrite :=
-  propLogic4 _ _ fact58 (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.RigidDendrite)))
-theorem fact77 : ¬(TopologyByExample.OpenOrbitsSpace TopologyByExample.RigidDendrite) :=
-  propLogic31 _ _ _ _ fact67 fact70 fact69 (fun _ _ _ ↦ «conditional_rule.finite-homeo-t1-open-orbits-implies-discrete» (X := (TopologyByExample.RigidDendrite)))
-theorem fact78 : T0Space TopologyByExample.RigidDendrite :=
-  propLogic4 _ _ fact53 (fun _ ↦ «conditional_rule.rigid-implies-t0» (X := (TopologyByExample.RigidDendrite)))
-theorem fact79 : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.RigidDendrite :=
-  propLogic4 _ _ fact67 (fun _ ↦ «conditional_rule.finite-homeo-implies-torsion-homeo» (X := (TopologyByExample.RigidDendrite)))
-theorem fact80 : ¬(TotallyDisconnectedSpace TopologyByExample.RigidDendrite) :=
-  propLogic32 _ _ _ fact60 fact69 (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.RigidDendrite)))
-theorem fact81 : ¬(TotallySeparatedSpace TopologyByExample.RigidDendrite) :=
-  propLogic2 _ _ fact80 (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.RigidDendrite)))
-theorem fact82 : ¬(TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.ThreePointDiscrete) := TopologyByExample.ThreePointDiscrete.not_abelian
-theorem fact83 : Finite TopologyByExample.ThreePointDiscrete := inferInstance
-theorem fact84 : CompactSpace TopologyByExample.ThreePointDiscrete :=
-  propLogic0 _ _ fact83 (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (TopologyByExample.ThreePointDiscrete)))
-theorem fact85 : DiscreteTopology TopologyByExample.ThreePointDiscrete := inferInstance
-theorem fact86 : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.ThreePointDiscrete :=
-  propLogic0 _ _ fact85 (fun _ ↦ «conditional_rule.discrete-implies-compact-open-homeo-group» (X := (TopologyByExample.ThreePointDiscrete)))
-theorem fact87 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.ThreePointDiscrete :=
-  propLogic0 _ _ fact85 (fun _ ↦ «conditional_rule.discrete-implies-countable-dense-homogeneous» (X := (TopologyByExample.ThreePointDiscrete)))
-theorem fact88 : TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.ThreePointDiscrete :=
-  propLogic4 _ _ fact83 (fun _ ↦ «conditional_rule.finite-implies-finite-homeomorphism-group» (X := (TopologyByExample.ThreePointDiscrete)))
-theorem fact89 : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.ThreePointDiscrete :=
-  propLogic0 _ _ fact88 (fun _ ↦ «conditional_rule.finite-homeo-implies-countable-homeo» (X := (TopologyByExample.ThreePointDiscrete)))
-theorem fact90 : SecondCountableTopology TopologyByExample.ThreePointDiscrete :=
-  propLogic4 _ _ fact83 (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (TopologyByExample.ThreePointDiscrete)))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact91 : ∃ o : LinearOrder TopologyByExample.ThreePointDiscrete, @OrderTopology TopologyByExample.ThreePointDiscrete _ o.toPreorder := by
-  first
-  | infer_instance
-  | exact ⟨inferInstance, inferInstance⟩
-  |
-    have h139 : (DiscreteTopology TopologyByExample.ThreePointDiscrete) → (∃ o : LinearOrder TopologyByExample.ThreePointDiscrete, @OrderTopology TopologyByExample.ThreePointDiscrete _ o.toPreorder) := by
-      clear * -
-      let X : Type _ := TopologyByExample.ThreePointDiscrete
-      intro h1
-      let : DiscreteTopology TopologyByExample.ThreePointDiscrete := h1
-      exact («conditional_rule.discrete-implies-linearly-orderable» (X := X) : ∃ o : LinearOrder TopologyByExample.ThreePointDiscrete, @OrderTopology TopologyByExample.ThreePointDiscrete _ o.toPreorder)
-    have h138 : ∃ o : LinearOrder TopologyByExample.ThreePointDiscrete, @OrderTopology TopologyByExample.ThreePointDiscrete _ o.toPreorder := propLogic4 (DiscreteTopology TopologyByExample.ThreePointDiscrete) (∃ o : LinearOrder TopologyByExample.ThreePointDiscrete, @OrderTopology TopologyByExample.ThreePointDiscrete _ o.toPreorder) fact85 h139
-    exact h138
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact92 : TopologyByExample.EmbeddableInRealLine TopologyByExample.ThreePointDiscrete := by
-  first
-  | infer_instance
-  |
-    have h140 : (SecondCountableTopology TopologyByExample.ThreePointDiscrete) → (∃ o : LinearOrder TopologyByExample.ThreePointDiscrete, @OrderTopology TopologyByExample.ThreePointDiscrete _ o.toPreorder) → (TopologyByExample.EmbeddableInRealLine TopologyByExample.ThreePointDiscrete) := by
-      clear * -
-      let X : Type _ := TopologyByExample.ThreePointDiscrete
-      intro h1 h2
-      let : SecondCountableTopology TopologyByExample.ThreePointDiscrete := h1
-      first
-      | exact («conditional_rule.second-countable-linearly-orderable-implies-embeddable-in-real-line» (X := X) (h2 := h2) : TopologyByExample.EmbeddableInRealLine TopologyByExample.ThreePointDiscrete)
-      | exact («conditional_rule.second-countable-linearly-orderable-implies-embeddable-in-real-line» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : TopologyByExample.EmbeddableInRealLine TopologyByExample.ThreePointDiscrete)
-    have h135 : TopologyByExample.EmbeddableInRealLine TopologyByExample.ThreePointDiscrete := propLogic7 (TopologyByExample.EmbeddableInRealLine TopologyByExample.ThreePointDiscrete) (∃ o : LinearOrder TopologyByExample.ThreePointDiscrete, @OrderTopology TopologyByExample.ThreePointDiscrete _ o.toPreorder) (SecondCountableTopology TopologyByExample.ThreePointDiscrete) fact90 fact91 h140
-    exact h135
-theorem fact93 : TopologicalSpace.MetrizableSpace TopologyByExample.ThreePointDiscrete :=
-  propLogic4 _ _ fact85 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.ThreePointDiscrete)))
-theorem fact94 : ¬(TopologyByExample.RigidSpace TopologyByExample.ThreePointDiscrete) :=
-  propLogic2 _ _ fact82 (fun _ ↦ «conditional_rule.rigid-implies-abelian-homeomorphism-group» (X := (TopologyByExample.ThreePointDiscrete)))
-theorem fact95 : TopologyByExample.ScatteredSpace TopologyByExample.ThreePointDiscrete :=
-  propLogic4 _ _ fact85 (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (TopologyByExample.ThreePointDiscrete)))
-theorem fact96 : T0Space TopologyByExample.ThreePointDiscrete :=
-  propLogic4 _ _ fact95 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (TopologyByExample.ThreePointDiscrete)))
-theorem fact97 : T2Space TopologyByExample.ThreePointDiscrete :=
-  propLogic4 _ _ fact93 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.ThreePointDiscrete)))
-theorem fact98 : T1Space TopologyByExample.ThreePointDiscrete :=
-  propLogic0 _ _ fact97 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.ThreePointDiscrete)))
-theorem fact99 : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.ThreePointDiscrete :=
-  propLogic4 _ _ fact88 (fun _ ↦ «conditional_rule.finite-homeo-implies-torsion-homeo» (X := (TopologyByExample.ThreePointDiscrete)))
-theorem fact100 : TotallyDisconnectedSpace TopologyByExample.ThreePointDiscrete :=
-  propLogic33 _ _ _ _ fact84 fact92 fact87 (fun _ _ _ ↦ «conditional_rule.compact-embeddable-in-real-line-cdh-implies-td» (X := (TopologyByExample.ThreePointDiscrete)))
+  have h113 : ¬(∃ o : LinearOrder TopologyByExample.RigidDendrite, @OrderTopology TopologyByExample.RigidDendrite _ o.toPreorder) := propLogic18 (TopologyByExample.EmbeddableInRealLine TopologyByExample.RigidDendrite) (∃ o : LinearOrder TopologyByExample.RigidDendrite, @OrderTopology TopologyByExample.RigidDendrite _ o.toPreorder) (SecondCountableTopology TopologyByExample.RigidDendrite) fact78 fact79 h114
+  exact h113
+theorem fact81 : ¬(Countable TopologyByExample.RigidDendrite) :=
+  propLogic35 _ _ _ _ fact72 fact73 fact80 (fun _ _ _ ↦ «conditional_rule.mazurkiewicz-sierpinski-countable-compact-t2-linearly-orderable» (X := (TopologyByExample.RigidDendrite)))
+theorem fact82 : TopologicalSpace.SeparableSpace TopologyByExample.RigidDendrite :=
+  propLogic4 _ _ fact78 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.RigidDendrite)))
+theorem fact83 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.RigidDendrite) :=
+  propLogic36 _ _ _ _ fact82 fact71 fact81 (fun _ _ _ ↦ «conditional_rule.separable-cdh-abelian-implies-countable» (X := (TopologyByExample.RigidDendrite)))
+theorem fact84 : TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.RigidDendrite :=
+  propLogic0 _ _ fact70 (fun _ ↦ «conditional_rule.rigid-implies-finite-homeomorphism-group» (X := (TopologyByExample.RigidDendrite)))
+theorem fact85 : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.RigidDendrite :=
+  propLogic0 _ _ fact84 (fun _ ↦ «conditional_rule.finite-homeo-implies-countable-homeo» (X := (TopologyByExample.RigidDendrite)))
+theorem fact86 : ¬(DiscreteTopology TopologyByExample.RigidDendrite) :=
+  propLogic3 _ _ fact80 (fun _ ↦ «conditional_rule.discrete-implies-linearly-orderable» (X := (TopologyByExample.RigidDendrite)))
+theorem fact87 : T1Space TopologyByExample.RigidDendrite :=
+  propLogic0 _ _ fact73 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.RigidDendrite)))
+theorem fact88 : ¬(Finite TopologyByExample.RigidDendrite) :=
+  propLogic31 _ _ _ fact87 fact80 (fun _ _ ↦ «conditional_rule.finite-t1-implies-linearly-orderable» (X := (TopologyByExample.RigidDendrite)))
+theorem fact89 : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RigidDendrite) :=
+  propLogic25 _ _ _ fact85 fact81 (fun _ _ ↦ «conditional_rule.countable-homeo-finitely-many-orbits-implies-countable» (X := (TopologyByExample.RigidDendrite)))
+theorem fact90 : ¬(Subsingleton TopologyByExample.RigidDendrite) :=
+  propLogic2 _ _ fact86 (fun _ ↦ «conditional_rule.subsingleton-implies-discrete» (X := (TopologyByExample.RigidDendrite)))
+theorem fact91 : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.RigidDendrite) :=
+  propLogic35 _ _ _ _ fact77 fact87 fact90 (fun _ _ _ ↦ «conditional_rule.connected-t1-has-isolated-point-implies-subsingleton» (X := (TopologyByExample.RigidDendrite)))
+theorem fact92 : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RigidDendrite :=
+  propLogic4 _ _ fact76 (fun _ ↦ «conditional_rule.fixed-point-property-implies-hfpp» (X := (TopologyByExample.RigidDendrite)))
+theorem fact93 : TopologicalSpace.MetrizableSpace TopologyByExample.RigidDendrite :=
+  propLogic4 _ _ fact75 (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.RigidDendrite)))
+theorem fact94 : ¬(TopologyByExample.OpenOrbitsSpace TopologyByExample.RigidDendrite) :=
+  propLogic37 _ _ _ _ fact84 fact87 fact86 (fun _ _ _ ↦ «conditional_rule.finite-homeo-t1-open-orbits-implies-discrete» (X := (TopologyByExample.RigidDendrite)))
+theorem fact95 : T0Space TopologyByExample.RigidDendrite :=
+  propLogic4 _ _ fact70 (fun _ ↦ «conditional_rule.rigid-implies-t0» (X := (TopologyByExample.RigidDendrite)))
+theorem fact96 : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.RigidDendrite :=
+  propLogic4 _ _ fact84 (fun _ ↦ «conditional_rule.finite-homeo-implies-torsion-homeo» (X := (TopologyByExample.RigidDendrite)))
+theorem fact97 : ¬(TotallyDisconnectedSpace TopologyByExample.RigidDendrite) :=
+  propLogic28 _ _ _ fact77 fact86 (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.RigidDendrite)))
+theorem fact98 : ¬(TotallySeparatedSpace TopologyByExample.RigidDendrite) :=
+  propLogic2 _ _ fact97 (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.RigidDendrite)))
 end TopologyByExample.Slices.HomeomorphismGroups.Witnesses.Shared01

@@ -179,11 +179,11 @@ example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.witnessRows ⟨
 example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.witnessRows ⟨49, of_decide_eq_true rfl⟩ = (fun j : Fin 23 ↦ (1770528 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.witnessRows ⟨50, of_decide_eq_true rfl⟩ = (fun j : Fin 23 ↦ (1773631 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.witnessRows ⟨51, of_decide_eq_true rfl⟩ = (fun j : Fin 23 ↦ (1774624 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.witnessRows ⟨52, of_decide_eq_true rfl⟩ = (fun j : Fin 23 ↦ (1830368 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.witnessRows ⟨53, of_decide_eq_true rfl⟩ = (fun j : Fin 23 ↦ (2032672 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.witnessRows ⟨54, of_decide_eq_true rfl⟩ = (fun j : Fin 23 ↦ (2035775 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.witnessRows ⟨55, of_decide_eq_true rfl⟩ = (fun j : Fin 23 ↦ (2036768 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.witnessRows ⟨56, of_decide_eq_true rfl⟩ = (fun j : Fin 23 ↦ (2059744 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.witnessRows ⟨52, of_decide_eq_true rfl⟩ = (fun j : Fin 23 ↦ (1806072 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.witnessRows ⟨53, of_decide_eq_true rfl⟩ = (fun j : Fin 23 ↦ (1830368 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.witnessRows ⟨54, of_decide_eq_true rfl⟩ = (fun j : Fin 23 ↦ (2032672 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.witnessRows ⟨55, of_decide_eq_true rfl⟩ = (fun j : Fin 23 ↦ (2035775 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.witnessRows ⟨56, of_decide_eq_true rfl⟩ = (fun j : Fin 23 ↦ (2036768 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow ((TopologyByExample.RealProjectivePlane) ⊕ (TopologyByExample.CantorCubeTwoToC.Space)) = (fun j : Fin 23 ↦ (490528 : Nat).testBit j.val) := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realises73
 example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow (TopologyByExample.RightOrderIntegers) = (fun j : Fin 23 ↦ (527948 : Nat).testBit j.val) := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realises32
 example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow (Topology.WithUpper ℕᵒᵈ) = (fun j : Fin 23 ↦ (528447 : Nat).testBit j.val) := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realises48
@@ -197,11 +197,11 @@ example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow (Topol
 example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow (ℕ ⊕ unitInterval) = (fun j : Fin 23 ↦ (1250336 : Nat).testBit j.val) := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realises13
 example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow ((ℝ) ⊕ (ℕ)) = (fun j : Fin 23 ↦ (1272864 : Nat).testBit j.val) := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realises17
 example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow (ℝ ⊕ Unit) = (fun j : Fin 23 ↦ (1276960 : Nat).testBit j.val) := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realises19
-example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow (ℚ) = (fun j : Fin 23 ↦ (1289664 : Nat).testBit j.val) := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realises3
 example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow (ℝ) = (fun j : Fin 23 ↦ (1830368 : Nat).testBit j.val) := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realises27
 example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow (TopologyByExample.RigidDendrite) = (fun j : Fin 23 ↦ (2035775 : Nat).testBit j.val) := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realises53
 example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow (TopologyByExample.RealProjectivePlane) = (fun j : Fin 23 ↦ (2063840 : Nat).testBit j.val) := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realises74
 example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow ((TopologyByExample.SierpinskiCube) ⊕ (Bool)) = (fun j : Fin 23 ↦ (4461622 : Nat).testBit j.val) := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realises66
+example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow ((TopologyByExample.FourPointCrown) × (TopologyByExample.SierpinskiCube)) = (fun j : Fin 23 ↦ (4981814 : Nat).testBit j.val) := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realises65
 example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow (TopologyByExample.SierpinskiCube) = (fun j : Fin 23 ↦ (4985910 : Nat).testBit j.val) := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realises38
 end «sparse.homeomorphism-groups.shard02»
 

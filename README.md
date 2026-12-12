@@ -105,9 +105,9 @@ deployment to the site (`monographs/README.md`):
     Herrlich's orderability, Brouwer & Alexandroff–Urysohn characterisations, Hurewicz–Tumarkin,
     Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's homogeneity of the Hilbert cube, Bing's
     homogeneity of the pseudo-arc, Rubin–Schori–Walsh, and Pol's compactum.
-  - ***Homeomorphism Groups*** (`homeomorphism-groups`, v0.5.0): 23 properties of
+  - ***Homeomorphism Groups*** (`homeomorphism-groups`, v0.7.9): 23 properties of
     $\mathrm{Homeo}(X)$ for $T_0$ spaces (Arens's compact-open group theorems, Ford's strong
-    local homogeneity, CDH orbit and stabiliser obstructions, 62 ZFC witnesses among 4,655 candidates).
+    local homogeneity, CDH orbit and stabiliser obstructions, van Mill’s Boolean group, 76 ZFC witnesses among 3,499 candidates).
   - ***Other Properties*** (`other-properties`, v0.1.1): 26-property consolidation of the six
     earlier foundational studies (3,073 ZFC + 51 conditional out of 5,233 candidates).
 
