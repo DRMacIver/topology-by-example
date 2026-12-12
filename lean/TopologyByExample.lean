@@ -149,6 +149,7 @@ public import TopologyByExample.Spaces.AppertSpace
 public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
 public import TopologyByExample.Spaces.ArensFort
+public import TopologyByExample.Spaces.ArensHomeoFixed
 public import TopologyByExample.Spaces.ArensPlane
 public import TopologyByExample.Spaces.ArensSpace
 public import TopologyByExample.Spaces.ArensSquare
