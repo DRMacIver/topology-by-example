@@ -38,7 +38,10 @@ def test_continuous_image_has_empty_branch_and_no_embedding_transfers():
     image = next(e for e in MAPS if e.kind == 'image')
     assert not list(compose([image], FACTS, [t for t in TRANSFERS if t.kind != 'image']))
     rules = list(compose([image], FACTS, TRANSFERS))
-    assert {r.conclusion for r in rules} == {('separable', True), ('countable-chain-condition', True)}
+    assert {r.conclusion for r in rules} == {
+        ('separable', True), ('countable-chain-condition', True), ('lindelof', True),
+        ('cardinality-at-most-c', True),
+    }
     assert all('IsEmpty X' in r.proof and 'hsurj' in r.proof for r in rules)
     assert not list(compose([image], FACTS, [replace(t, on_empty=None) for t in TRANSFERS]))
 
@@ -55,3 +58,23 @@ def test_custom_transfer_uses_contrapositive_on_proper_endpoint():
         assert not list(compose([image], [bad], [rule]))
     with pytest.raises(ValueError, match='one variable endpoint'):
         list(compose([replace(image, target='X')], [failure], [rule]))
+
+
+def test_interval_witnesses_use_opposite_directions_and_distinct_guards():
+    rules = [r for r in implications() if 'unit-interval' in r.source]
+    small = {r.premises: r.proof for r in rules if r.conclusion == ('cardinality-less-than-c', False)}
+    assert len(small) == 2
+    arc = small[(('t2', True), ('totally-path-disconnected', False))]
+    assert 'closedArc h1' in arc and 'hf.isEmbedding' in arc and 'hf.injective' in arc
+    onto = small[(('functionally-hausdorff', True), ('totally-disconnected', False))]
+    assert 'ontoInterval h1' in onto and 'smallOfSurjective hsurj' in onto
+    assert all('closedArc' in r.proof for r in rules if r.conclusion == ('anticompact', False))
+
+
+def test_large_discrete_subspace_retains_closedness_for_lindelof():
+    edge = next(e for e in MAPS if e.source == 'large-discrete-subspace')
+    outcomes = {r.conclusion for r in compose([edge], FACTS, TRANSFERS)}
+    assert outcomes == {('hereditarily-separable', False), ('cardinality-less-than-c', False),
+                        ('lindelof', False)}
+    ordinary = replace(edge, kind='embedding')
+    assert ('lindelof', False) not in {r.conclusion for r in compose([ordinary], FACTS, TRANSFERS)}

@@ -94,9 +94,14 @@ theorem right (X : Type u) [TopologicalSpace X] : intermediate X ≤ weight X :=
 theorem guarded (X : Type u) [TopologicalSpace X] [T2Space X] : weight X ≤ card X := by
 theorem count [T2Space X] (hw : weight X ≤ (ℵ₀ : Cardinal.{u})) : card X ≤ (𝔠 : Cardinal.{u}) := by
 """))
-    assert len(rules) == 2
-    assert rules[0].source == 'right / left'
-    assert rules[1].premises == (('t2', True), ('second-countable', True))
+    assert {r.source for r in rules} == {'right / left', 'guarded', 'guarded / right / left', 'count'}
+    chain = next(r for r in rules if r.source == 'guarded / right / left')
+    assert chain.premises == (('countable', True), ('t2', True))
+    assert chain.conclusion == ('separable', True)
+    guarded = next(r for r in rules if r.source == 'guarded')
+    assert guarded.premises == (('countable', True), ('t2', True))
+    assert guarded.conclusion == ('second-countable', True)
+    assert rules[-1].premises == (('t2', True), ('second-countable', True))
 
 
 def test_cell_proposals_require_direction_and_checked_statement(monkeypatch, tmp_path):
@@ -129,3 +134,37 @@ def test_cell_proposals_require_direction_and_checked_statement(monkeypatch, tmp
     assert report['omitted'] == {'2': 'independent'}
     assert report['open_cells'] == {'3': ('s001', 'gamma')}
     assert report['facts']['1']['certificate'] is None
+
+
+def test_guarded_paths_keep_incomparable_hypotheses_and_terminate_on_cycles():
+    source = """
+theorem first (X : Type u) [TopologicalSpace X] [T1Space X] : middle X ≤ card X := by
+theorem alternate (X : Type u) [TopologicalSpace X] [RegularSpace X] : middle X ≤ card X := by
+theorem cycle (X : Type u) [TopologicalSpace X] : card X ≤ middle X := by
+theorem endPath (X : Type u) [TopologicalSpace X] : extent X ≤ middle X := by
+theorem ignore (X : Type u) [TopologicalSpace X] [Unknown X] : extent X ≤ card X := by
+"""
+    rules = list(cardinal_rules(source))
+    assert {r.premises for r in rules} == {
+        (('countable', True), ('t1', True)), (('countable', True), ('regular', True))}
+    assert all(r.conclusion == ('countable-extent', True) for r in rules)
+    source += 'theorem direct (X : Type u) [TopologicalSpace X] : extent X ≤ card X := by\n'
+    direct, = cardinal_rules(source)
+    assert direct.source == 'direct'
+
+
+def test_maxima_and_powers_respect_cutoffs_and_unknown_binders():
+    source = """
+theorem combine (X : Type u) [TopologicalSpace X] : weight X ≤ max (card X) (character X) := by
+theorem bound (X : Type u) [TopologicalSpace X] [T0Space X] : card X ≤ (2 : Cardinal.{u}) ^ weight X := by
+theorem twice (X : Type u) [TopologicalSpace X] [T2Space X] :
+    card X ≤ (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ density X) := by
+theorem bad (X : Type u) [TopologicalSpace X] (x : X) : card X ≤ (2 : Cardinal.{u}) ^ weight X := by
+"""
+    rules = list(cardinal_rules(source))
+    assert len(rules) == 5
+    large = next(r for r in rules if r.conclusion == ('weight-at-most-c', True))
+    assert large.premises == (('cardinality-at-most-c', True), ('first-countable', True))
+    assert 'max_le' in large.proof
+    assert {r.premises for r in rules if r.conclusion == ('cardinality-at-most-2-to-c', True)} == {
+        (('t0', True), ('weight-at-most-c', True)), (('t2', True), ('separable', True))}

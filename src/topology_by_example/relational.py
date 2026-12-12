@@ -133,6 +133,9 @@ _STONE = 'TopologyByExample.Spaces.StoneCechNaturals'
 _CH = 'TopologyByExample.CompactHausdorff.'
 _BETA = 'TopologyByExample.StoneCechNaturals.'
 
+_MAP = 'TopologyByExample.Theorems.MapConsequences'
+_M = 'TopologyByExample.MapConsequences.'
+
 MAPS = (
     Map('embedding', 'cantor-cube-omega-one', 'X', (('dyadic', True),),
         f'  obtain ⟨f, hf⟩ := {_CH}dyadic_not_metrizable_contains_cantorCube_omegaOne (X := X) hneg\n',
@@ -147,12 +150,32 @@ MAPS = (
         '  have : Nonempty X := not_isEmpty_iff.mp hempty\n'
         '  obtain ⟨f, hf, hsurj⟩ := TopologyByExample.CantorSet.exists_continuous_surjective_of_compactSpace X\n',
         _CANTOR),
+    Map('closed', 'large-discrete-subspace', 'X', (('closed-discrete-continuum', True),),
+        '  obtain ⟨s, hc, hd, hsize⟩ := h0\n'
+        '  have : DiscreteTopology s := isDiscrete_iff_discreteTopology.mp hd\n'
+        '  have hf := hc.isClosedEmbedding_subtypeVal\n', _MAP),
+    Map('closed', 'unit-interval', 'X', (('t2', True), ('totally-path-disconnected', False)),
+        f'  obtain ⟨f, hf⟩ := {_M}closedArc h1\n', _MAP),
+    Map('image', 'X', 'unit-interval', (('functionally-hausdorff', True), ('totally-disconnected', False)),
+        f'  obtain ⟨f, hf, hsurj⟩ := {_M}ontoInterval h1\n', _MAP),
 )
 
 _HEREDITARY = (('countable-tightness', 'countablyTight'), ('completely-normal', 'completelyNormal'),
                ('radial', 'radial'), ('scattered', 'scattered'))
 
 FACTS = (
+    Fact('large-discrete-subspace', 'cardinality-less-than-c', False, '(not_lt.mpr hsize)', _MAP),
+    Fact('large-discrete-subspace', 'lindelof', False, _M + 'largeDiscreteNotLindelof hsize', _MAP),
+    Fact('large-discrete-subspace', 'hereditarily-separable', False,
+         _M + 'largeDiscreteNotHereditarySeparable hsize', _MAP),
+    Fact('unit-interval', 'cardinality-less-than-c', False, _M + 'intervalNotSmall', _MAP),
+    Fact('unit-interval', 'anticompact', False, _M + 'intervalNotAnticompact', _MAP),
+    Fact('unit-interval', 'strongly-connected', False, _M + 'intervalNotStronglyConnected', _MAP),
+    Fact('stone-cech-naturals', 'hereditarily-separable', False, _M + 'betaNotHereditarySeparable', _MAP),
+    Fact('stone-cech-naturals', 'anticompact', False, _M + 'betaNotAnticompact', _MAP),
+    Fact('cantor-set', 'lindelof', True, '(inferInstance : LindelofSpace (ℕ → Bool))', _CANTOR),
+    Fact('cantor-set', 'cardinality-at-most-c', True,
+         '(show #(ℕ → Bool) ≤ 𝔠 by simp)', _CANTOR),
     *(Fact('cantor-cube-omega-one', prop, False, f'{_CH}not_{name}_cantorCube_omegaOne', _DYADIC)
       for prop, name in _HEREDITARY),
     Fact('stone-cech-naturals', 'compact', True, '(inferInstance : CompactSpace (Ultrafilter ℕ))', _STONE),
@@ -170,6 +193,24 @@ FACTS = (
 )
 
 TRANSFERS = (
+    Transfer('closed', 'lindelof', 'lindelof', 'hf.LindelofSpace',
+             'Mathlib.Topology.Compactness.Lindelof'),
+    Transfer('embedding', 'hereditarily-separable', 'hereditarily-separable',
+             _M + 'hereditarySeparable hf {hp}', _MAP),
+    Transfer('embedding', 'anticompact', 'anticompact',
+             _M + 'anticompactOfInjection hf.continuous hf.injective {hp}', _MAP),
+    Transfer('embedding', 'cardinality-less-than-c', 'cardinality-less-than-c',
+             _M + 'smallOfInjective hf.injective {hp}', _MAP),
+    Transfer('image', 'cardinality-less-than-c', 'cardinality-less-than-c',
+             _M + 'smallOfSurjective hsurj {hp}', _MAP),
+    Transfer('image', 'cardinality-at-most-c', 'cardinality-at-most-c',
+             _M + 'boundedOfSurjective hsurj {hp}', _MAP,
+             on_empty='by simp [Cardinal.mk_eq_zero]'),
+    Transfer('image', 'lindelof', 'lindelof', 'LindelofSpace.of_continuous_surjective hf hsurj',
+             'Mathlib.Topology.Compactness.Lindelof', on_empty='inferInstance'),
+    Transfer('image', 'strongly-connected', 'strongly-connected',
+             'TopologyByExample.stronglyConnectedSpace_of_surjective hsurj hf',
+             'TopologyByExample.Theorems.ConnectednessExtremes'),
     *(Transfer('embedding', prop, prop, f'{_CH}{name}_of_isEmbedding hf', _DYADIC)
       for prop, name in _HEREDITARY),
     Transfer('embedding', 'metrizable', 'metrizable', 'hf.metrizableSpace', 'Mathlib.Topology.Metrizable.Basic'),

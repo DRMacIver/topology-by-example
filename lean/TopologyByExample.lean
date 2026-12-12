@@ -23,6 +23,7 @@ public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.ClassicSix
 public import TopologyByExample.Cardinals.ClassicSixWitnesses
+public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.GchConsistency
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.Operators
@@ -1008,6 +1009,7 @@ public import TopologyByExample.Theorems.LocallyFiniteMap
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.LuzinSets
+public import TopologyByExample.Theorems.MapConsequences
 public import TopologyByExample.Theorems.MADDiagonal
 public import TopologyByExample.Theorems.MADLabelled
 public import TopologyByExample.Theorems.MADPCollection

@@ -27,33 +27,120 @@ LEAN = REPO_ROOT / 'lean'
 CARDINALS = 'TopologyByExample.Cardinals.Inequalities'
 BRIDGES = dict(card='countable', density='separable', weight='second-countable',
                character='first-countable', cellularity='countable-chain-condition',
-               tightness='countable-tightness', lindelofDegree='lindelof')
+               tightness='countable-tightness', lindelofDegree='lindelof',
+               hereditaryDensity='hereditarily-separable', hereditaryLindelof='hereditarily-lindelof',
+               extent='countable-extent')
+CARDINAL_MODULES = (CARDINALS, 'TopologyByExample.Cardinals.CountableExtent')
 BOUNDS = dict(card='cardinality-at-most-c', weight='weight-at-most-c')
 
 
+GUARDS = {'T0Space': 't0', 'T1Space': 't1', 'T2Space': 't2', 'RegularSpace': 'regular'}
+_CARD_HEADER = (r'^theorem (\w+) \(X : Type u\) \[TopologicalSpace X\]\s*'
+                r'(?:\[(T[012]Space|RegularSpace) X\]\s*)?:\s+')
+_OPEN = 'open TopologyByExample.Cardinals in '
+
+
+def _countable_bound(name, arg):
+    if name == 'hereditaryDensity':
+        arg += '.out'
+    if name == 'hereditaryLindelof':
+        arg = '(fun S ↦ isLindelof_iff_lindelofSpace.mp (HereditarilyLindelofSpace.isLindelof S))'
+    return f'({name}_eq_aleph0_iff.mpr {arg}).le'
+
+
+def _countable_result(name, term):
+    proof = f'{name}_eq_aleph0_iff.mp (le_antisymm {term} (aleph0_le_{name} X))'
+    if name == 'hereditaryDensity':
+        return f'⟨{proof}⟩'
+    if name == 'hereditaryLindelof':
+        return ('HereditarilyLindelofSpace.of_forall_isOpen fun S _ ↦ '
+                f'isLindelof_iff_lindelofSpace.mpr (({proof}) S)')
+    return proof
+
+
+def _nonlinear_bounds(source):
+    """Specialize maxima and powers at the two cutoffs represented in content."""
+    for lemma, guard, out, left, right in re.findall(
+            _CARD_HEADER + r'(\w+) X ≤ max \((\w+) X\) \((\w+) X\) :=', source, re.M):
+        if out not in BOUNDS or left not in BRIDGES or right not in BRIDGES:
+            continue
+        for continuum in (False, True):
+            table = BOUNDS if continuum else BRIDGES
+            premises = [(GUARDS[guard], True)] if guard else []
+            terms = []
+            for key in (left, right):
+                arg = f'h{len(premises)}'
+                premises.append((table.get(key, BRIDGES[key]), True))
+                term = _countable_bound(key, arg)
+                if continuum:
+                    term = (f'({key}_le_continuum_iff.mpr {arg})' if key in BOUNDS
+                            else f'({term}.trans Cardinal.aleph0_lt_continuum.le)')
+                terms.append(term)
+            if len(set(premises)) != len(premises) or (table[out], True) in premises:
+                continue
+            bound = f'(({lemma} X).trans (max_le {terms[0]} {terms[1]}))'
+            proof = (f'{out}_le_continuum_iff.mp {bound}' if continuum
+                     else _countable_result(out, bound))
+            yield Rule(lemma, tuple(premises), (table[out], True), _OPEN + proof, CARDINAL_MODULES, 'cardinal')
+
+    power = r'\(2 : Cardinal\.\{u\}\) \^ '
+    for lemma, guard, out, one, two in re.findall(
+            _CARD_HEADER + rf'(\w+) X ≤ {power}(?:(\w+) X|\({power}(\w+) X\)) :=', source, re.M):
+        key = one or two
+        if out not in BOUNDS or key not in BRIDGES:
+            continue
+        guards = ((GUARDS[guard], True),) if guard else ()
+        for large in (False, True):
+            if large and (out != 'card' or (one and key not in BOUNDS)):
+                continue
+            if not large and two:
+                continue
+            arg = f'h{len(guards)}'
+            if large and one:
+                premise = BOUNDS[key]
+                exponent = f'({key}_le_continuum_iff.mpr {arg})'
+            else:
+                premise = BRIDGES[key]
+                exponent = _countable_bound(key, arg)
+                if two:
+                    exponent = (f'((Cardinal.power_le_power_left (by norm_num : (2 : Cardinal.{{u}}) ≠ 0) '
+                                f'{exponent}).trans_eq Cardinal.two_power_aleph0)')
+            bound = f'(({lemma} X).trans (Cardinal.power_le_power_left (by norm_num) {exponent}))'
+            if large:
+                result = 'cardinality-at-most-2-to-c'
+                proof = f'(mk_le_card X).trans {bound}'
+            else:
+                result = BOUNDS[out]
+                proof = f'{out}_le_continuum_iff.mp ({bound}.trans_eq Cardinal.two_power_aleph0)'
+            yield Rule(lemma, guards + ((premise, True),), (result, True), _OPEN + proof,
+                       CARDINAL_MODULES, 'cardinal')
+
+
 def cardinal_rules(source):
-    """Compose monotone order paths, then specialize guarded continuum corollaries."""
+    """Retain incomparable guard sets, dropping cycles and strictly stronger paths."""
     graph = defaultdict(list)
-    for lemma, a, b in re.findall(
-            r'^theorem (\w+) \(X : Type u\) \[TopologicalSpace X\] :\s+(\w+) X ≤ (\w+) X :=',
-            source, re.M):
-        graph[b].append((a, lemma))
+    for lemma, guard, a, b in re.findall(_CARD_HEADER + r'(\w+) X ≤ (\w+) X :=', source, re.M):
+        graph[b].append((a, lemma, GUARDS.get(guard)))
     for start, prop in BRIDGES.items():
-        queue = deque([(start, f'({start}_eq_aleph0_iff.mpr h0).le', ())])
-        seen = {start}
+        queue = deque([(start, _countable_bound(start, 'h0'), (), frozenset())])
+        paths = defaultdict(dict)
         while queue:
-            b, term, path = queue.popleft()
-            for a, lemma in graph[b]:
-                if a in seen:
-                    continue
-                seen.add(a)
-                step = f'(({lemma} X).trans {term})'
-                edges = (*path, lemma)
-                queue.append((a, step, edges))
-                if a in BRIDGES:
-                    proof = f'{a}_eq_aleph0_iff.mp (le_antisymm {step} (aleph0_le_{a} X))'
-                    yield Rule(' / '.join(edges), ((prop, True),), (BRIDGES[a], True),
-                               'open TopologyByExample.Cardinals in ' + proof, (CARDINALS,), 'cardinal')
+            b, term, path, guards = queue.popleft()
+            if any(old <= guards for old in paths[b]):
+                continue
+            paths[b] = {old: proof for old, proof in paths[b].items() if not guards < old}
+            paths[b][guards] = term, path
+            for a, lemma, guard in graph[b]:
+                queue.append((a, f'(({lemma} X).trans {term})', (*path, lemma),
+                              guards | {guard} if guard else guards))
+        for a, alternatives in paths.items():
+            if a == start or a not in BRIDGES:
+                continue
+            for guards, (term, path) in alternatives.items():
+                premises = ((prop, True),) + tuple((g, True) for g in sorted(guards))
+                yield Rule(' / '.join(path), premises, (BRIDGES[a], True),
+                           _OPEN + _countable_result(a, term), CARDINAL_MODULES, 'cardinal')
+    yield from _nonlinear_bounds(source)
 
     # Require the exact shape of the binders. Any extra premise needs an adapter.
     for lemma, guard, args, output in re.findall(
@@ -66,14 +153,14 @@ def cardinal_rules(source):
         premises = [(guard[2:4].lower(), True)] if guard else []
         terms = []
         for a, bound in inputs:
-            step = f'({a}_eq_aleph0_iff.mpr h{len(premises)}).le'
+            step = _countable_bound(a, f'h{len(premises)}')
             if bound == '𝔠':
                 step = f'({step}.trans Cardinal.aleph0_lt_continuum.le)'
             premises.append((BRIDGES[a], True))
             terms.append(step)
         proof = f"{output}_le_continuum_iff.mp ({lemma} {' '.join(terms)})"
         yield Rule(lemma, tuple(premises), (BOUNDS[output], True),
-                   'open TopologyByExample.Cardinals in ' + proof, (CARDINALS,), 'cardinal')
+                   _OPEN + proof, CARDINAL_MODULES, 'cardinal')
 
 
 def candidates(content, cache_path, *, index=None):
