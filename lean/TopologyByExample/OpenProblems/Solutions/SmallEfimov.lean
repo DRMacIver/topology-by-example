@@ -141,6 +141,7 @@ abbrev profile := SmallTightProfiles.bits
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 3000000 in
+-- The kernel checks the distinguishing coordinates against all 598 candidates.
 private theorem word : ∀ i : Fin 598, Candidates.candidates i 2 = true →
     Candidates.candidates i 10 = true → Candidates.candidates i 13 = false →
     Candidates.candidates i 17 = false → Candidates.candidates i 18 = false →
