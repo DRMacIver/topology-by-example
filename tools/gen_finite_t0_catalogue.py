@@ -27,6 +27,7 @@ SMALL_ORDERS = {
 }
 # The wedge identifies a single maximum of each summand.
 SPLIT_WEDGES = {
+    77079744: ("FixedWedge.splitKlein", 34 + 33 - 1, 18 + 17 - 1),
     1687692480: ("FixedWedge.splitFree", 114 + 113 - 1, 42 + 41 - 1),
     1150821568: ("FixedWedge.splitTorsion", 214 + 113 - 1, 78 + 41 - 1),
     3836740800: ("FixedWedge.isolatedFree", 114 + 113, 42 + 41),

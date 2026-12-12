@@ -7,13 +7,14 @@ module
 
 public import TopologyByExample.Wip.FiniteT0FastDirectWedge
 public import TopologyByExample.Wip.FiniteT0FastPerfectWedge
+public import TopologyByExample.Wip.FiniteT0KleinMarked
 public import TopologyByExample.Wip.FiniteT0SplitMarked
 public import TopologyByExample.Wip.FiniteT0SplitJoinedRows
 public import TopologyByExample.Wip.FiniteT0CompactPart8
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
-# Rigid wedges of the split Seifert orders
+# Rigid wedges of the split Seifert and Klein bottle orders
 
 The two summands have different sizes. Their largest principal ideals
 become a single strictly largest ideal. Deleting its maximum leaves the
@@ -37,9 +38,11 @@ def splitWedge {a b : Code} {u v w : ℕ} (ha : a.RealisesWord32 u) (hb : b.Real
       u.testBit 10 = true ∧ v.testBit 10 = true ∧ b.n < a.n)
     (hc : u.testBit 13 = true ∧ v.testBit 13 = true ∧ u.testBit 19 = true ∧
       v.testBit 19 = true ∧ u.testBit 12 = false ∧ u.testBit 31 = true ∧ v.testBit 31 = true)
-    (tf : Bool) (hv : (values tf).Agrees a.Space) (hv' : (values true).Agrees b.Space)
-    (hw : ∀ i : Fin 32, markedProfile (values (tf && true)) false true true true true true i =
-      wordRow32 w i) : {z : Certified w // eulerNumber z.model.carrier = -1} := by
+    (tf tf' perfect : Bool) (hv : (values tf perfect).Agrees a.Space)
+    (hv' : (values tf' perfect).Agrees b.Space)
+    (hw : ∀ i : Fin 32,
+      markedProfile (values (tf && tf') perfect) false true true true true true i =
+        wordRow32 w i) : {z : Certified w // eulerNumber z.model.carrier = -1} := by
   obtain ⟨ca, cb, fa, fb, hd, ea, eb⟩ := hc
   have := connected ha ca fa
   have := connected hb cb fb
@@ -85,7 +88,8 @@ def freeNegative : {z : Certified 1687692480 // eulerNumber z.model.carrier = -1
     ⟨81, by decide +kernel⟩ ⟨81, by decide +kernel⟩
     (Code.uncut_sound _ ⟨0, by decide +kernel⟩ 3 (by decide +kernel) (by decide +kernel))
     (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-    true SplitMarked.row3835176128.data.agrees SplitRows.row3835176128.data.agrees
+    true true true
+    SplitMarked.row3835176128.data.agrees SplitRows.row3835176128.data.agrees
     (by decide +kernel)
 
 /-- A 326-point rigid wedge with torsion in homology. -/
@@ -94,7 +98,8 @@ def torsionNegative : {z : Certified 1150821568 // eulerNumber z.model.carrier =
     ⟨81, by decide +kernel⟩ ⟨81, by decide +kernel⟩
     (Code.uncut_sound _ ⟨0, by decide +kernel⟩ 7 (by decide +kernel) (by decide +kernel))
     (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-    false SplitJoinedRows.row3298305216.data.agrees SplitRows.row3835176128.data.agrees
+    false true true
+    SplitJoinedRows.row3298305216.data.agrees SplitRows.row3835176128.data.agrees
     (by decide +kernel)
 
 /-- Add a singleton to a connected order of Euler characteristic minus one. -/
@@ -136,6 +141,20 @@ def isolatedFree : Certified 3836740800 :=
 def isolatedTorsion : Certified 3299869888 :=
   withIsolated torsionNegative (by decide +kernel) (by decide +kernel)
 
+/-- A 66-point rigid wedge of two weak Klein bottle models. -/
+def kleinNegative : {z : Certified 77079744 // eulerNumber z.model.carrier = -1} :=
+  splitWedge KleinMarked.row2224563392 SmallKlein.row2224563392
+    ⟨22, by decide +kernel⟩ ⟨22, by decide +kernel⟩
+    (Code.uncut_sound _ ⟨0, by decide +kernel⟩ 4 (by decide +kernel) (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    false false false
+    KleinMarked.row2224563392.data.agrees SmallKlein.row2224563392.data.agrees
+    (by decide +kernel)
+
+/-- The Klein bottle wedge with nontrivial first homology. -/
+def splitKlein : Certified 77079744 := kleinNegative.val
+
+assert_standard_axioms splitKlein
 assert_standard_axioms isolatedFree
 assert_standard_axioms isolatedTorsion
 assert_standard_axioms splitFree

@@ -461,3 +461,8 @@ Adding ten maximal beat points gives a semiregular 33-point model.
 These two orders and four extensions cover six profiles, each on at
 most 36 points. Reproduce the comparison and fixed-point certificates
 with `uv run tools/gen_finite_t0_small_klein.py --check`.
+
+One more leaf distinguishes a 34-point variant. Identifying its point
+22 with point 22 in the 33-point order gives a rigid wedge of size 66
+and Euler characteristic −1. The wedge and its extensions give six
+more profiles, all on at most 70 points.

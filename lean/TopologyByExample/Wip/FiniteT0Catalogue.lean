@@ -773,6 +773,10 @@ def row3881317568 : Certified 3881317568 :=
 def row3884187623 : Certified 3884187623 :=
   .ofCode ReducedPointComponents.row3884187623
 
+/-- A finite model of profile 77079744. -/
+def row77079744 : Certified 77079744 :=
+  FixedWedge.splitKlein
+
 /-- A finite model of profile 1150821568. -/
 def row1150821568 : Certified 1150821568 :=
   FixedWedge.splitTorsion
@@ -1409,10 +1413,6 @@ def row75506816 : Certified 75506816 :=
 def row76555456 : Certified 76555456 :=
   PerfectWedge.rigidKleinModel
 
-/-- A finite model of profile 77079744. -/
-def row77079744 : Certified 77079744 :=
-  DoubleCylinder.JoinRows.kleinNegativeModel
-
 /-- A finite model of profile 337126592. -/
 def row337126592 : Certified 337126592 :=
   DoubleCylinder.KleinAttachment.wedgeModel ReducedMixedFixed.row1465398464
@@ -1938,6 +1938,18 @@ def row76555264 : Certified 76555264 :=
 /-- A finite model of profile 76555392. -/
 def row76555392 : Certified 76555392 :=
   Fan.certified 2 row76555456 (by decide +kernel)
+
+/-- A finite model of profile 77078720. -/
+def row77078720 : Certified 77078720 :=
+  Fan.certified 1 row77079744 (by decide +kernel)
+
+/-- A finite model of profile 77079552. -/
+def row77079552 : Certified 77079552 :=
+  Fan.certified 3 row77079744 (by decide +kernel)
+
+/-- A finite model of profile 77079680. -/
+def row77079680 : Certified 77079680 :=
+  Fan.certified 2 row77079744 (by decide +kernel)
 
 /-- A finite model of profile 84942848. -/
 def row84942848 : Certified 84942848 :=
@@ -3727,10 +3739,6 @@ def row67122176 : Certified 67122176 :=
 def row68170880 : Certified 68170880 :=
   .twins row68170944 (by decide +kernel)
 
-/-- A finite model of profile 77079680. -/
-def row77079680 : Certified 77079680 :=
-  .twins row77079744 (by decide +kernel)
-
 /-- A finite model of profile 83899392. -/
 def row83899392 : Certified 83899392 :=
   .twins row83899520 (by decide +kernel)
@@ -4014,14 +4022,6 @@ def row75505664 : Certified 75505664 :=
 /-- A finite model of profile 75505792. -/
 def row75505792 : Certified 75505792 :=
   .cap row75506816 (by decide +kernel)
-
-/-- A finite model of profile 77078656. -/
-def row77078656 : Certified 77078656 :=
-  .cap row77079680 (by decide +kernel)
-
-/-- A finite model of profile 77078720. -/
-def row77078720 : Certified 77078720 :=
-  .cap row77079744 (by decide +kernel)
 
 /-- A finite model of profile 83898368. -/
 def row83898368 : Certified 83898368 :=
@@ -7222,6 +7222,14 @@ def row76554240 : Certified 76554240 :=
 def row76554368 : Certified 76554368 :=
   Fan.certified 2 row76554432 (by decide +kernel)
 
+/-- A finite model of profile 77078528. -/
+def row77078528 : Certified 77078528 :=
+  Fan.certified 3 row77078720 (by decide +kernel)
+
+/-- A finite model of profile 77078656. -/
+def row77078656 : Certified 77078656 :=
+  Fan.certified 2 row77078720 (by decide +kernel)
+
 /-- A finite model of profile 84934656. -/
 def row84934656 : Certified 84934656 :=
   Fan.certified 3 row84934848 (by decide +kernel)
@@ -8830,10 +8838,6 @@ def row3877638272 : Certified 3877638272 :=
 def row68170752 : Certified 68170752 :=
   .twins row68170880 (by decide +kernel)
 
-/-- A finite model of profile 77079552. -/
-def row77079552 : Certified 77079552 :=
-  .twins row77079680 (by decide +kernel)
-
 /-- A finite model of profile 84947968. -/
 def row84947968 : Certified 84947968 :=
   .twins row84948096 (by decide +kernel)
@@ -8941,10 +8945,6 @@ def row3881317376 : Certified 3881317376 :=
 /-- A finite model of profile 68169728. -/
 def row68169728 : Certified 68169728 :=
   .cap row68170752 (by decide +kernel)
-
-/-- A finite model of profile 77078528. -/
-def row77078528 : Certified 77078528 :=
-  .cap row77079552 (by decide +kernel)
 
 /-- A finite model of profile 84946944. -/
 def row84946944 : Certified 84946944 :=

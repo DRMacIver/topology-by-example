@@ -177,3 +177,9 @@ def test_small_klein():
         for i, mask in enumerate(domain):
             assert all(target[labels[i]] >> labels[j] & 1
                        for j in range(len(domain)) if mask >> j & 1)
+
+
+def test_klein_marked():
+    import gen_finite_t0_split_marked as marked
+
+    assert marked.KLEIN_OUTPUT.read_text() == marked.generate(True)
