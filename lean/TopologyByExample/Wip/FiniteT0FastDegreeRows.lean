@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Wip.FiniteT0ConcreteCylinder
 public import TopologyByExample.Wip.FiniteT0FastDegreeHomology
 public import TopologyByExample.Wip.FiniteT0FastFixedRows
 public import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionFinite
@@ -29,10 +30,23 @@ namespace TopologyByExample.FinitePoset.DoubleCylinder.Degree
 
 open FiniteT0 UpperBound CWComplexes FixedWedge
 
+open Pi1Cert.Examples HigmanAspherical
+
+/-- The cylinder before marking, in target then source order. -/
+@[expose] def concrete : FinitePoset.Model :=
+  let a := FinitePoset.Model.ofCode circle4Code
+  let b := FinitePoset.Model.ofCode AsphericalCertExamples.circle8
+  let h := FinitePoset.Model.ofCode hopCode
+  let r := present (SphereProduct.product b h) (SphereProduct.product a a)
+    (SphereProduct.product b a) f g
+  present r h a attach FreeSeam.attachment
+
 private def data : HomotopyValues :=
   ⟨false, true, false, false, true, false, true, false, true⟩
 
-theorem witness : wordRow32 1419257024 ∈ realisedRows := by
+theorem agrees_marked :
+    (breakSymmetry concrete).Realises 1419257024 := by
+  unfold FinitePoset.Model.Realises
   obtain ⟨hq, h1, nt⟩ := homology
   have := model_connected
   have := t0Space_of_isUpperSet (α := Model)
@@ -56,8 +70,17 @@ theorem witness : wordRow32 1419257024 ∈ realisedRows := by
     funext i
     fin_cases i <;> rfl
   rw [← eq]
-  exact fixed_mem hd (fixedPointProperty_of_rationallyAcyclicSpace _) h rfl
-    (iff_of_false rationallyAcyclic_not_eulerCharacteristicZero Bool.false_ne_true)
+  have : PathConnectedSpace concrete.carrier := inferInstanceAs (PathConnectedSpace Model)
+  have hf := fixedPointProperty_of_rationallyAcyclicSpace Model
+  have he : ¬ EulerCharacteristicZeroSpace Model := rationallyAcyclic_not_eulerCharacteristicZero
+  exact marked_agrees concrete hd (iff_of_true hf rfl) h rfl
+    (iff_of_false he Bool.false_ne_true)
+
+/-- The labelled cylinder after marking. -/
+@[expose] def witnessModel : Certified 1419257024 :=
+  ⟨breakSymmetry concrete, agrees_marked⟩
+
+theorem witness : wordRow32 1419257024 ∈ realisedRows := witnessModel.mem
 
 assert_standard_axioms witness
 

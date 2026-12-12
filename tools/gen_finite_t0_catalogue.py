@@ -23,8 +23,17 @@ def recipes(p: compact.Plan) -> dict[int, str]:
             assert term.startswith("(pair_word ")
             entries[w] = term[1:-1].replace("pair_word ", "Certified.pair ", 1)
     for w, (module, term, _) in sorted(compact.STRUCTURAL.items()):
-        if module in {"FastFixedAbelian", "FastFixedCircle"}:
+        if module in {"FastFixedAbelian", "FastFixedCircle", "FastDegreeRows", "FastPuncturedRows"} or (
+            module == "FastJoinRows" and term.startswith("DoubleCylinder.JoinRows.circle")
+        ):
             entries[w] = term + "Model"
+        elif module == "FastAttachmentRows":
+            if term == "attachedWedge":
+                right = compact.row(p.direct[compact.ATTACHMENT_SUMMAND])
+                entries[w] = f"DoubleCylinder.KleinAttachment.wedgeModel {right}"
+            else:
+                assert term == "DoubleCylinder.KleinAttachment.asphericalRow"
+                entries[w] = "DoubleCylinder.KleinAttachment.asphericalModel"
     rigid = p.rigid | compact.MARKED_EXTENSIONS
     assert all(w & 1024 for w in rigid)
     while True:

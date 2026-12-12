@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.FiniteT0FastJoin
 public import TopologyByExample.Wip.FiniteT0FastDegreeRows
-import TopologyByExample.Wip.FiniteT0FastFixedCircle
+public import TopologyByExample.Wip.FiniteT0FastFixedCircle
 import TopologyByExample.Wip.FiniteT0FastKleinAttachment
 import TopologyByExample.Slices.FiniteT0.DimensionRules
 import TopologyByExample.Slices.FiniteT0.VanKampenCover
@@ -194,23 +194,28 @@ theorem kleinNegative : wordRow32 77079744 ∈ realisedRows := by
 
 open Pi1Cert.Examples MapSearch.FPPModels HigmanAspherical
 
-private theorem addCircle {X : Type} [PartialOrder X] [TopologicalSpace X]
-    [Topology.IsUpperSet X] [Finite X] [PathConnectedSpace X] [AsphericalSpace X]
-    [TorsionFreeHomologySpace X] {n : ℤ} (fp : FixedPointProperty X)
-    (na : ¬ AbelianFundamentalGroupSpace X) (nf : ¬ FiniteFundamentalGroupSpace X)
-    (eu : eulerNumber X = n) : Fixed true (n - 1) false := by
+/-- Join the chosen point to point eight of the fixed-point circle. -/
+@[expose] def withCircle (a : Model) (x : a.carrier) : Model :=
+  FixedWedge.joined (.ofCode fppCircleElevenCode) a ⟨8, by decide⟩ x
+
+private theorem addCircle (a : Model) (x : a.carrier) (hx : IsMax x)
+    [PathConnectedSpace a.carrier] [AsphericalSpace a.carrier]
+    [TorsionFreeHomologySpace a.carrier] {n : ℤ} (fp : FixedPointProperty a.carrier)
+    (na : ¬ AbelianFundamentalGroupSpace a.carrier) (nf : ¬ FiniteFundamentalGroupSpace a.carrier)
+    (eu : eulerNumber a.carrier = n) :
+    PerfectWedge.Piece (withCircle a x).carrier true (n - 1) false ∧
+      FixedPointProperty (withCircle a x).carrier := by
+  let X := a.carrier
   have := t0Space_of_isUpperSet (α := X)
   have := fppCircleEleven_pathConnectedSpace
-  obtain ⟨x, -, mx⟩ := Finite.exists_le_maximal (p := fun _ : X ↦ True)
-    (a := Classical.arbitrary X) trivial
-  have hx : IsMax x := fun _ h ↦ mx.2 trivial h
   let c : FixedCircle.C := ⟨8, by decide⟩
   have hc : IsMax c := by
     change ∀ ⦃y : FixedCircle.C⦄, c ≤ y → y ≤ c
     decide +kernel
   obtain ⟨ht, wide, U, V, p, hw, ⟨i⟩, ⟨j⟩⟩ := axes_data hc hx FixedCircle.wide
   have := t0Space_of_isUpperSet (α := axes c x)
-  refine ⟨axes c x, inferInstance, inferInstance, inferInstance, inferInstance,
+  change PerfectWedge.Piece (axes c x) true (n - 1) false ∧ FixedPointProperty (axes c x)
+  refine ⟨
     ⟨ht, ?_, by rw [PerfectWedge.euler hw i j, FixedCircle.number, eu, zero_add], wide⟩,
     FixedWedge.fixed hw i j fppCircleEleven_fixedPointProperty fp⟩
   have a := FixedCircle.agrees.of_homotopyEquiv i.toHomotopyEquiv
@@ -240,34 +245,65 @@ private theorem addCircle {X : Type} [PartialOrder X] [TopologicalSpace X]
     iff_of_false (fun _ ↦ nq acyclic_rationallyAcyclic) Bool.false_ne_true,
     iff_of_false nq Bool.false_ne_true, iff_of_true tf rfl, iff_of_false h1 Bool.false_ne_true⟩
 
-private theorem oneCircle : Fixed true 0 false := by
+/-- The Higman model with one fixed-point circle attached. -/
+@[expose] def first : Model :=
+  let a := Model.ofCode hopCode
+  have : Nonempty a.carrier := hop_acyclic.pathConnected.nonempty
+  withCircle a (FixedWedge.firstMax a).val
+
+theorem oneCircle : PerfectWedge.Piece first.carrier true 0 false ∧
+    FixedPointProperty first.carrier := by
   have := hop_acyclic
   have hq : RationallyAcyclicSpace hopCode.Space := acyclic_rationallyAcyclic
   have : TorsionFreeHomologySpace hopCode.Space := acyclic_torsionFreeHomology
-  exact addCircle (fixedPointProperty_of_rationallyAcyclicSpace hopCode.Space)
+  let a := Model.ofCode hopCode
+  have : PathConnectedSpace a.carrier := hop_acyclic.pathConnected
+  have : AsphericalSpace a.carrier := inferInstanceAs (AsphericalSpace hopCode.Space)
+  have : TorsionFreeHomologySpace a.carrier :=
+    inferInstanceAs (TorsionFreeHomologySpace hopCode.Space)
+  exact addCircle (n := 1) a _ (FixedWedge.firstMax a).property
+    (fixedPointProperty_of_rationallyAcyclicSpace hopCode.Space)
     (fun h ↦ Bool.false_ne_true (hop_pi1Values.abelianFundamentalGroup.mp h))
     (fun h ↦ Bool.false_ne_true (hop_pi1Values.finiteFundamentalGroup.mp h)) (rational_euler hq)
 
-private theorem twoCircles : Fixed true (-1) false := by
-  obtain ⟨X, _, _, _, _, h, fp⟩ := oneCircle
+/-- Attach a second fixed-point circle at the first maximum. -/
+@[expose] def second : Model :=
+  have : Nonempty first.carrier := oneCircle.1.connected.nonempty
+  withCircle first (FixedWedge.firstMax first).val
+
+theorem twoCircles : PerfectWedge.Piece second.carrier true (-1) false ∧
+    FixedPointProperty second.carrier := by
+  obtain ⟨h, fp⟩ := oneCircle
   have := h.connected
   have := h.homotopy.aspherical.mpr rfl
   have := h.homotopy.torsionFreeHomology.mpr rfl
-  exact addCircle fp
+  exact addCircle first _ (FixedWedge.firstMax first).property fp
     (fun t ↦ Bool.false_ne_true (h.homotopy.abelianFundamentalGroup.mp t))
     (fun t ↦ Bool.false_ne_true (h.homotopy.finiteFundamentalGroup.mp t)) h.number
 
-theorem circleZero : wordRow32 2761434304 ∈ realisedRows := by
-  have h := pack oneCircle
-  convert h using 1
-  funext i
-  fin_cases i <;> rfl
+/-- Mark the specified fixed-point model and certify its packed profile. -/
+@[expose] def certify (a : Model) {tf perfect : Bool} {n : ℤ} {w : ℕ}
+    (s : PerfectWedge.Piece a.carrier tf n perfect ∧ FixedPointProperty a.carrier)
+    (eq : FixedWedge.profile (values tf perfect) (decide (n = 0)) true true true = wordRow32 w) :
+    Certified w := by
+  refine ⟨FixedWedge.breakSymmetry a, ?_⟩
+  unfold Model.Realises
+  rw [← eq]
+  have := s.1.connected
+  exact FixedWedge.marked_agrees a s.1.wide (iff_of_true s.2 rfl) s.1.homotopy rfl (by
+    rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, s.1.number, decide_eq_true_iff])
 
-theorem circleNegative : wordRow32 613950656 ∈ realisedRows := by
-  have h := pack twoCircles
-  convert h using 1
-  funext i
-  fin_cases i <;> rfl
+/-- One circle gives Euler characteristic zero. -/
+@[expose] def circleZeroModel : Certified 2761434304 :=
+  certify first oneCircle (by funext i; fin_cases i <;> rfl)
+
+/-- Two circles give negative Euler characteristic. -/
+@[expose] def circleNegativeModel : Certified 613950656 :=
+  certify second twoCircles (by funext i; fin_cases i <;> rfl)
+
+theorem circleZero : wordRow32 2761434304 ∈ realisedRows := circleZeroModel.mem
+
+theorem circleNegative : wordRow32 613950656 ∈ realisedRows := circleNegativeModel.mem
 
 assert_standard_axioms circleZero
 assert_standard_axioms circleNegative

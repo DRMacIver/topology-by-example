@@ -39,7 +39,14 @@ def test_concrete_catalogue():
                 assert f"euler{x}\n    row{y} " in term
             kinds["wedge"] += 1
         elif w in gen.STRUCTURAL:
-            assert term == gen.STRUCTURAL[w][1] + "Model"
+            if w == 337126592:
+                x = gen.ATTACHMENT_SUMMAND
+                assert x in seen
+                assert term == f"DoubleCylinder.KleinAttachment.wedgeModel {gen.row(plan.direct[x])}"
+            elif w == 345515200:
+                assert term == "DoubleCylinder.KleinAttachment.asphericalModel"
+            else:
+                assert term == gen.STRUCTURAL[w][1] + "Model"
             kinds["structural"] += 1
         elif w in plan.direct:
             assert term == ".ofCode " + gen.row(plan.direct[w])
@@ -60,7 +67,7 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=144, pair=157, double=245, twins=416, cap=974, rigid=25,
-                         product=72, wedge=30, structural=3)
+    assert kinds == dict(code=144, pair=157, double=250, twins=428, cap=997, rigid=25,
+                         product=72, wedge=30, structural=9)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)

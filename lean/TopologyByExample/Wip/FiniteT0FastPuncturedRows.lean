@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Wip.FiniteT0ConcreteCylinder
 public import TopologyByExample.Wip.FiniteT0FastPuncturedAcyclic
 public import TopologyByExample.Wip.FiniteT0FastFixedRows
 public import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionFinite
@@ -28,6 +29,15 @@ public section
 namespace TopologyByExample.FinitePoset.DoubleCylinder.Punctured
 
 open FiniteT0 UpperBound CWComplexes FixedWedge Pi1Cert
+
+open Pi1Cert.Examples HigmanAspherical
+
+/-- The cylinder before marking, in target then source order. -/
+@[expose] def concrete : FinitePoset.Model :=
+  let a := FinitePoset.Model.ofCode circle4Code
+  let h := FinitePoset.Model.ofCode hopCode
+  present (SphereProduct.product h a) (SphereProduct.product a h)
+    (joined a a o o) (f.comp inclusion) (g.comp inclusion)
 
 private def data : HomotopyValues :=
   ⟨false, false, false, false, true, true, true, true, true⟩
@@ -71,7 +81,9 @@ private theorem facts {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     iff_of_true tf rfl, iff_of_true inferInstance rfl, iff_of_true hq rfl,
     iff_of_true acyclic_torsionFreeHomology rfl, iff_of_true h1 rfl⟩
 
-theorem witness : wordRow32 2081957056 ∈ realisedRows := by
+theorem agrees_marked :
+    (breakSymmetry concrete).Realises 2081957056 := by
+  unfold FinitePoset.Model.Realises
   have := Pi1Cert.Examples.circle4_pathConnectedSpace
   have := connected f g
   have := full_aspherical
@@ -85,8 +97,17 @@ theorem witness : wordRow32 2081957056 ∈ realisedRows := by
     funext i
     fin_cases i <;> rfl
   rw [← eq]
-  exact fixed_mem d (fixedPointProperty_of_rationallyAcyclicSpace _) h rfl
-    (iff_of_false rationallyAcyclic_not_eulerCharacteristicZero Bool.false_ne_true)
+  have : PathConnectedSpace concrete.carrier := inferInstanceAs (PathConnectedSpace Model)
+  have hf := fixedPointProperty_of_rationallyAcyclicSpace Model
+  have he : ¬ EulerCharacteristicZeroSpace Model := rationallyAcyclic_not_eulerCharacteristicZero
+  exact marked_agrees concrete d (iff_of_true hf rfl) h rfl
+    (iff_of_false he Bool.false_ne_true)
+
+/-- The labelled cylinder after marking. -/
+@[expose] def witnessModel : Certified 2081957056 :=
+  ⟨breakSymmetry concrete, agrees_marked⟩
+
+theorem witness : wordRow32 2081957056 ∈ realisedRows := witnessModel.mem
 
 assert_standard_axioms witness
 
