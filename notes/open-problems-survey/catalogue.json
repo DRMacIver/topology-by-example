@@ -17143,8 +17143,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 30 (Bellamy), Conjecture 5, p. 259",
-      "axioms_or_forcing_note": "ZFC (every metric HI continuum embeds in P^omega; finite power analogue of Menger-Nobeling embedding)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The bound of 2n + 1 factors for dimension at most n in TBE-OP-0930 gives the finite-dimensional case.",
       "rank": 506,
       "id": "TBE-OP-0506"
     },
@@ -29007,8 +29007,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 30 (Bellamy), Conjecture 6, p. 260",
-      "axioms_or_forcing_note": "ZFC (sharp Menger-Nobeling bound using pseudo-arcs)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "A hereditarily indecomposable metric continuum of covering dimension at most n embeds in a product of 2n + 1 pseudo-arcs.",
       "rank": 930,
       "id": "TBE-OP-0930"
     },
@@ -73317,8 +73317,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 134, p. 179",
-      "axioms_or_forcing_note": "ZFC (pseudo-arc analogue of Menger-Nobeling embedding)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every finite-dimensional HI continuum embeds into a finite power of the pseudo-arc.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The finite-dimensional result follows from TBE-OP-0930 with 2n + 1 factors for dimension at most n.",
       "rank": 2516,
       "id": "TBE-OP-2516"
     },
@@ -84824,8 +84824,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 135, p. 179",
-      "axioms_or_forcing_note": "ZFC (1-dimensional case of Bellamy's pseudo-arc product embedding problem)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every 1-dimensional HI continuum embeds in P^3.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The dimension-one case of TBE-OP-0930 gives an embedding in three pseudo-arcs.",
       "rank": 2926,
       "id": "TBE-OP-2926"
     },
