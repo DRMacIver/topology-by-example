@@ -43,3 +43,27 @@ def test_seifert_presentation_fresh():
     import gen_finite_t0_seifert_group as group
 
     assert group.OUTPUT.read_text() == group.generate()
+
+
+def test_seifert_links():
+    import gen_finite_t0_seifert_links as links
+
+    assert links.OUTPUT.read_text() == links.generate()
+    order = cores.relabel(cores.SEIFERT, cores.LOOP)[0]
+    ridges = links.incidence(order)
+    assert len(ridges) == 1080
+    assert len({t for pair in ridges.values() for t in pair}) == 540
+    for x in range(len(order)):
+        tree, complement = links.solve(ridges, x)
+        star = {r for r in ridges if x in r}
+        assert len(tree) + len(complement) == len(star)
+        remaining = {r for r, _ in tree}
+        for r, chamber in tree:
+            assert {s for s in remaining if chamber in ridges[s]} == {r}
+            remaining.remove(r)
+            star.remove(r)
+        for r, edge in complement:
+            assert x in edge
+            assert {s for s in star if set(edge) <= set(s)} == {r}
+            star.remove(r)
+        assert not star
