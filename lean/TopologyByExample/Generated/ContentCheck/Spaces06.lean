@@ -95,6 +95,7 @@ public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.ThomasPlank
+public import TopologyByExample.Spaces.TightNovak
 public import TopologyByExample.Spaces.TodorcevicStrongSResults
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
 public import TopologyByExample.Spaces.WheelAdditionalProperties
@@ -1740,6 +1741,23 @@ example : Nonempty TopologyByExample.SwingleArensLocal :=
 -- Condition nontrivial of swingle-arens-local
 example : Nontrivial TopologyByExample.SwingleArensLocal :=
     TopologyByExample.SwingleArensLocal.nontrivial
+-- tight-novak
+noncomputable example : TopologicalSpace TopologyByExample.TightNovak.Space := inferInstance
+-- tight-novak: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.TightNovak.Space :=
+    TopologyByExample.TightNovak.anticompactSpace
+-- tight-novak: countable-tightness = true
+example : TopologyByExample.CountablyTightSpace TopologyByExample.TightNovak.Space :=
+    TopologyByExample.TightNovak.countablyTightSpace
+-- tight-novak: countably-compact = true
+example : CountablyCompactSpace TopologyByExample.TightNovak.Space :=
+    TopologyByExample.TightNovak.countablyCompactSpace
+-- tight-novak: finite = false
+example : ¬(Finite TopologyByExample.TightNovak.Space) :=
+    TopologyByExample.TightNovak.not_finite
+-- tight-novak: t2 = true
+example : T2Space TopologyByExample.TightNovak.Space :=
+    TopologyByExample.TightNovak.t2Space
 -- ultrafilter-rudin-dowker
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterRudinDowker := inferInstance
 -- ultrafilter-rudin-dowker: biconnected = true

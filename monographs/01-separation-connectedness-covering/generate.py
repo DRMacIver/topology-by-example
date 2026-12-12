@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from topology_by_example.content import evaluate, load_content, parse_expr
 from topology_by_example.monograph_bib import BibliographyError, cited_entries
 from topology_by_example.recipe_validation import ConditionalRecipe, validate_unconditional_recipe
+from topology_by_example.sparse_studies import solution_id
 from topology_by_example.yaml_load import safe_load_yaml
 
 STUDY_ID = "connectedness-separation-covering"
@@ -211,6 +212,8 @@ def format_bitcode(pat: str) -> str:
 
 
 def extract_base_spaces(rec: str) -> list[str]:
+    if solution_id(rec):
+        return []
     out = []
     def _r(x: str):
         x = x.strip()
@@ -238,6 +241,8 @@ def format_recipe_tex(rec: str, space_names: dict[str, str], with_refs: bool = T
                       known_labels: set[str] | None = None) -> str:
     """Render a recipe expression cleanly in LaTeX with silent clickable \\hyperref[sp:...]."""
     rec = rec.strip()
+    if problem_id := solution_id(rec):
+        return f"Witness for {tex_escape(problem_id)}"
     if "(" not in rec:
         name = tex_escape(space_names.get(rec, rec))
         if with_refs and (known_labels is None or rec in known_labels):

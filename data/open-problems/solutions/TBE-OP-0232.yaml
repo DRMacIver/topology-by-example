@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0232
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0454.not_denseCountablyTightSubgroup
+notes: >-
+  Use a compact central extension indexed by a set larger than the continuum. In each dense
+  subgroup, central matrices with finitely many distinct rows approximate a certain square. Every
+  countable family of those matrices has two rows agreeing throughout the family but differing in
+  that square. Claude Opus 5.5 reviewed the Lean proof.

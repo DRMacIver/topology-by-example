@@ -75,7 +75,7 @@ jobs:
     name: Lean (lake build --wfail, lake lint)
     runs-on: ubuntu-latest
     # Clean runs also lint nearly 3,000 solution modules after a full build.
-    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.clean) && 360 || 90 }}
+    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.clean) && 360 || 180 }}
     env:
       # 'true' on the scheduled run and on a manual run with `clean` ticked.
       CLEAN: ${{ github.event_name == 'schedule' || inputs.clean == true }}
@@ -83,7 +83,7 @@ jobs:
       - uses: actions/checkout@v7
 
       # Branch protection requires this job by name, so we filter inside the job rather than at
-      # workflow level: on a pull request that touches no Lean files, crosswalk or workflow config,
+      # workflow level: on a pull request that touches no Lean or discovery inputs,
       # skip cache restores and Lean compilation while keeping the required status check green.
       # Pushes to main, scheduled clean builds and manual runs always execute in full.
       - name: Check whether Lean inputs changed
@@ -97,7 +97,7 @@ jobs:
             exit 0
           fi
           git fetch --no-tags --depth=1 origin "$BASE_SHA"
-          if git diff --name-only "$BASE_SHA" HEAD | grep -Eq '^(lean/|data/crosswalks/steen-seebach--mathlib/|\.github/workflows/checks\.yml$)'; then
+          if git diff --name-only "$BASE_SHA" HEAD | grep -Eq '^(lean/|content/|data/crosswalks/steen-seebach--mathlib/|data/open-problems/solutions/|notes/open-problems-survey/catalogue\.json|src/topology_by_example/|tools/(prune_lean_cache\.py|theory_pipeline\.py|lean_env_export\.lean)|\.github/workflows/checks\.yml$)'; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
@@ -192,16 +192,7 @@ jobs:
       # the cache does not keep them. Lake never uses them (an import of a missing module fails).
       - name: Prune outputs of deleted modules
         if: steps.scope.outputs.run == 'true' && steps.build-cache.outputs.cache-matched-key != ''
-        run: |
-          [ -d lean/.lake/build/lib/lean ] || exit 0
-          cd lean/.lake/build/lib/lean
-          find . -name '*.trace' | while read -r trace; do
-            module=${trace#./}; module=${module%.trace}
-            if [ ! -f "../../../../$module.lean" ]; then
-              echo "pruning $module"
-              rm -f "$module".* "../../ir/$module".*
-            fi
-          done
+        run: python3 tools/prune_lean_cache.py
 
       # Warnings, including Mathlib's standard linter set, are errors. Modules that are up to date
       # replay their stored messages, so an old warning fails the build as a new one does.
@@ -254,9 +245,8 @@ jobs:
       # to main we also lint every added or modified non-generated, non-Wip module under
       # `lean/TopologyByExample/` (catching OpenProblems/Solutions, Forcing, Axioms, etc.
       # immediately); on scheduled/manual clean runs we lint every OpenProblems/Solutions module as
-      # well. The root lint above the loop builds the pinned Batteries driver.
-      # Share Lake startup across the extra modules, keeping one environment per
-      # process and two workers on the four-CPU runner. xargs propagates failures.
+      # well. Clean runs amortize repeated imports across batches. Keep PR
+      # and push checks in each changed module's individual environment.
       - name: lake lint
         if: steps.scope.outputs.run == 'true'
         working-directory: lean
@@ -267,45 +257,34 @@ jobs:
         run: |
           if [ "$CLEAN" = true ]; then
             lake lint -- --no-build TopologyByExample
-          else
-            lake lint -- --no-build TopologyByExample.Core
+            lake env python3 ../tools/lean_solution_lint.py
+            exit 0
           fi
 
+          lake lint -- --no-build TopologyByExample.Core
           extra_mods=()
-          if [ "$CLEAN" = true ]; then
+          diff_base=""
+          if [ "$EVENT" = "pull_request" ] && [ -n "$BASE_SHA" ]; then
+            diff_base="$BASE_SHA"
+          elif [ "$EVENT" = "push" ] && [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            if git -C .. fetch --no-tags --depth=1 origin "$BEFORE_SHA" 2>/dev/null; then
+              diff_base="$BEFORE_SHA"
+            fi
+          fi
+          if [ -n "$diff_base" ]; then
             while IFS= read -r path; do
               [ -n "$path" ] || continue
-              mod="${path#./}"
+              [ -f "../$path" ] || continue
+              mod="${path#lean/}"
               mod="${mod%.lean}"
               mod="${mod//\//.}"
               extra_mods+=("$mod")
             done < <(
-              find TopologyByExample/OpenProblems/Solutions -name '*.lean' 2>/dev/null | sort || true
+              git -C .. diff --name-only --diff-filter=ACMR "$diff_base" HEAD -- 'lean/TopologyByExample/' \
+                | grep -E '^lean/TopologyByExample/.*\.lean$' \
+                | grep -Ev '^lean/TopologyByExample/(Generated|Wip)/|^lean/TopologyByExample/Core\.lean$' \
+                | sort -u || true
             )
-          else
-            diff_base=""
-            if [ "$EVENT" = "pull_request" ] && [ -n "$BASE_SHA" ]; then
-              diff_base="$BASE_SHA"
-            elif [ "$EVENT" = "push" ] && [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
-              if git -C .. fetch --no-tags --depth=1 origin "$BEFORE_SHA" 2>/dev/null; then
-                diff_base="$BEFORE_SHA"
-              fi
-            fi
-            if [ -n "$diff_base" ]; then
-              while IFS= read -r path; do
-                [ -n "$path" ] || continue
-                [ -f "../$path" ] || continue
-                mod="${path#lean/}"
-                mod="${mod%.lean}"
-                mod="${mod//\//.}"
-                extra_mods+=("$mod")
-              done < <(
-                git -C .. diff --name-only --diff-filter=ACMR "$diff_base" HEAD -- 'lean/TopologyByExample/' \
-                  | grep -E '^lean/TopologyByExample/.*\.lean$' \
-                  | grep -Ev '^lean/TopologyByExample/(Generated|Wip)/|^lean/TopologyByExample/Core\.lean$' \
-                  | sort -u || true
-              )
-            fi
           fi
 
           if [ "${#extra_mods[@]}" -gt 0 ]; then
@@ -327,6 +306,45 @@ jobs:
       - name: Mathlib Counterexamples declarations
         if: steps.scope.outputs.run == 'true'
         run: uv run pytest -n 0 tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations
+
+      # Cache only the query state. Re-read the declarations and recheck the
+      # applications on this commit even when every SAT model can be reused.
+      - name: Restore theory queries
+        if: steps.scope.outputs.run == 'true'
+        uses: actions/cache/restore@v6
+        with:
+          path: work/theory/state.sqlite
+          key: theory-v1-${{ runner.os }}-${{ github.sha }}
+          restore-keys: theory-v1-${{ runner.os }}-
+
+      - name: Harvest theorems and replay consequences
+        if: steps.scope.outputs.run == 'true'
+        run: |
+          flags=()
+          if [ "$CLEAN" = true ]; then flags+=(--audit); fi
+          uv run python tools/theory_pipeline.py update "${flags[@]}"
+          cat work/theory/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload discovery report and Lean certificates
+        if: always() && steps.scope.outputs.run == 'true' && hashFiles('work/theory/rules.json') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: theory-discovery
+          path: |
+            work/theory/rules.json
+            work/theory/summary.md
+            work/theory/report.json
+            work/theory/guidance.json
+            work/theory/transfers.json
+            work/theory/engine.json.gz
+            work/theory/proofs/
+
+      - name: Save theory queries
+        if: steps.scope.outputs.run == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v6
+        with:
+          path: work/theory/state.sqlite
+          key: theory-v1-${{ runner.os }}-${{ github.sha }}
 
   monograph:
     name: Monographs (LaTeX PDF builds)

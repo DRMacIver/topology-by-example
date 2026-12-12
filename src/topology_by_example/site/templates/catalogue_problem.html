@@ -73,6 +73,34 @@
   </dl>
 </section>
 
+{% set answers = site.catalogue_consequences(p.id, root) %}
+{% if answers %}
+<section class="op-section" aria-labelledby="consequences-h">
+  <h2 id="consequences-h">Consequences for other questions</h2>
+  <p>These implications concern the formal statements. For a consistency question,
+    the statement describes a witness in the same model of set theory.
+    Failure in one model leaves open whether a witness exists in another.</p>
+  {% for positive, targets in answers %}
+  <h3>If the answer is {{ "yes" if positive else "no" }}</h3>
+  <ul>
+  {% for other, negative, equivalent, steps in targets %}
+    <li><strong>{{ "No" if negative else "Yes" }}</strong> for
+      <a href="{{ root }}{{ other.page_path }}">{{ other.id }} · {{ other.title|notation }}</a>
+      {% if equivalent %}(the converse also holds){% endif %}
+      <details><summary>Proof{% if steps|length > 1 %} in {{ steps|length }} steps{% endif %}</summary>
+        <ol>{% for a, b, href in steps %}
+          <li>{{ a.lstrip('~') }} {{ "no" if a.startswith('~') else "yes" }} implies
+            {{ b.lstrip('~') }} {{ "no" if b.startswith('~') else "yes" }}.
+            <a href="{{ href }}">Lean theorem</a></li>
+        {% endfor %}</ol>
+      </details>
+    </li>
+  {% endfor %}
+  </ul>
+  {% endfor %}
+</section>
+{% endif %}
+
 <section class="op-section" aria-labelledby="history-h">
   <h2 id="history-h">History and significance</h2>
   <p>{{ hist.origin_summary|notation }}</p>

@@ -1,7 +1,6 @@
 ---
 name: Sequential
 aliases: []
-role: secondary
 cross_ids:
   pi-base: P000079
 lean: SequentialSpace X
