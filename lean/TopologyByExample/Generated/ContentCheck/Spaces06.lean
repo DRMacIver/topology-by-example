@@ -102,6 +102,7 @@ public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
+public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteHSpace
@@ -113,13 +114,20 @@ public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
+public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CoverGames
+public import TopologyByExample.Theorems.CozeroComplements
+public import TopologyByExample.Theorems.CozeroMore
+public import TopologyByExample.Theorems.CutMore
+public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DeletedAlmostDiscreteMetacompact
 public import TopologyByExample.Theorems.DenseFilterExpansion
+public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
@@ -129,13 +137,18 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
+public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.EmbeddedArcs
+public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
+public import TopologyByExample.Theorems.FixedFree
+public import TopologyByExample.Theorems.FixedPlanes
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
@@ -143,6 +156,10 @@ public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.HomogeneousMore
+public import TopologyByExample.Theorems.HomogeneousMoreNegative
+public import TopologyByExample.Theorems.HomotopyMore
+public import TopologyByExample.Theorems.HomotopyMoreCross
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
@@ -151,17 +168,23 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.MoreCompressions
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
 public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
 public import TopologyByExample.Theorems.Morita.Balogh.Setup
 public import TopologyByExample.Theorems.Morita.BingH
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
+public import TopologyByExample.Theorems.NetworkExtensions
+public import TopologyByExample.Theorems.NetworkValues
+public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -175,10 +198,12 @@ public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
+public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
+public import TopologyByExample.Theorems.SeparableCompression
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -188,6 +213,7 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.StationaryGraphTail
@@ -202,6 +228,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WithTopology
@@ -274,6 +301,10 @@ example (X : Type u) :
 example (X : Type u) [h_infinite : Infinite X] :
     PreconnectedSpace (CofiniteTopology X) :=
     inferInstance
+-- Family value cofinite-topology/contractible: contractible = true when continuum
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    ContractibleSpace (CofiniteTopology X) :=
+    TopologyByExample.HomotopyMore.cofinite h_continuum
 -- Family value cofinite-topology/countable: countable = true when countable
 example (X : Type u) [h_countable : Countable X] :
     Countable (CofiniteTopology X) :=
@@ -282,6 +313,10 @@ example (X : Type u) [h_countable : Countable X] :
 example (X : Type u) [h_infinite : Infinite X] :
     TopologyByExample.AdmitsHSpaceStructure (CofiniteTopology X) :=
     TopologyByExample.cofiniteTopology_admitsHSpace
+-- Family value cofinite-topology/has-cofinite-topology: has-cofinite-topology = true
+example (X : Type u) :
+    TopologyByExample.HasCofiniteTopology (CofiniteTopology X) :=
+    TopologyByExample.HasCofiniteTopology.canonical
 -- Family value cofinite-topology/hyperconnected: hyperconnected = true when infinite
 example (X : Type u) [h_infinite : Infinite X] :
     PreirreducibleSpace (CofiniteTopology X) :=
@@ -310,6 +345,10 @@ example (X : Type u) [h_infinite : Infinite X] :
 example (X : Type u) [h_infinite : Infinite X] :
     ¬(TopologyByExample.BiconnectedSpace (CofiniteTopology X)) :=
     TopologyByExample.CofiniteTopology.not_biconnected
+-- Family value cofinite-topology/not-embedded-arc-connected: embedded-arc-connected = false when infinite
+example (X : Type u) [h_infinite : Infinite X] :
+    ¬(TopologyByExample.EmbeddedArcs.Connected (CofiniteTopology X)) :=
+    TopologyByExample.EmbeddedArcs.cofinite
 -- Family value cofinite-topology/not-first-countable: first-countable = false when uncountable
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(FirstCountableTopology (CofiniteTopology X)) :=
@@ -318,6 +357,10 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_infinite : Infinite X] :
     ¬(T2Space (CofiniteTopology X)) :=
     TopologyByExample.CofiniteTopology.not_t2Space
+-- Family value cofinite-topology/not-locally-embedded-arc-connected: locally-embedded-arc-connected = false when infinite
+example (X : Type u) [h_infinite : Infinite X] :
+    ¬(TopologyByExample.EmbeddedArcs.Local (CofiniteTopology X)) :=
+    TopologyByExample.EmbeddedArcs.cofinite_local
 -- Family value cofinite-topology/not-path-connected: path-connected = false when countable, infinite
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
     ¬(TopologyByExample.PathPreconnectedSpace (CofiniteTopology X)) :=
@@ -338,6 +381,10 @@ example (X : Type u) :
 example (X : Type u) :
     SeqCompactSpace (CofiniteTopology X) :=
     TopologyByExample.CofiniteTopology.seqCompactSpace
+-- Family value cofinite-topology/strategically-rothberger: strategically-rothberger = true
+example (X : Type u) :
+    TopologyByExample.CoverGames.Wins .point .one .history (CofiniteTopology X) :=
+    TopologyByExample.CoverGames.cofinite_space
 -- Family value cofinite-topology/t1: t1 = true
 example (X : Type u) :
     T1Space (CofiniteTopology X) :=
@@ -488,6 +535,10 @@ example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
     TopologyByExample.AdmitsHSpaceStructure (CofiniteTopology X) := by
   exact TopologyByExample.cofiniteTopology_admitsHSpace
+-- cofinite-naturals: has-cofinite-topology = true, from cofinite-topology/has-cofinite-topology, for every parameter of the hypothesis
+example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
+    TopologyByExample.HasCofiniteTopology (CofiniteTopology X) := by
+  exact TopologyByExample.HasCofiniteTopology.canonical
 -- cofinite-naturals: hyperconnected = true, from cofinite-topology/hyperconnected, for every parameter of the hypothesis
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
     PreirreducibleSpace (CofiniteTopology X) := by
@@ -512,10 +563,18 @@ example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
     ¬(TopologyByExample.BiconnectedSpace (CofiniteTopology X)) := by
   exact TopologyByExample.CofiniteTopology.not_biconnected
+-- cofinite-naturals: embedded-arc-connected = false, from cofinite-topology/not-embedded-arc-connected, for every parameter of the hypothesis
+example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
+    ¬(TopologyByExample.EmbeddedArcs.Connected (CofiniteTopology X)) := by
+  exact TopologyByExample.EmbeddedArcs.cofinite
 -- cofinite-naturals: t2 = false, from cofinite-topology/not-hausdorff, for every parameter of the hypothesis
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
     ¬(T2Space (CofiniteTopology X)) := by
   exact TopologyByExample.CofiniteTopology.not_t2Space
+-- cofinite-naturals: locally-embedded-arc-connected = false, from cofinite-topology/not-locally-embedded-arc-connected, for every parameter of the hypothesis
+example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
+    ¬(TopologyByExample.EmbeddedArcs.Local (CofiniteTopology X)) := by
+  exact TopologyByExample.EmbeddedArcs.cofinite_local
 -- cofinite-naturals: path-connected = false, from cofinite-topology/not-path-connected, for every parameter of the hypothesis
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
     ¬(TopologyByExample.PathPreconnectedSpace (CofiniteTopology X)) := by
@@ -532,6 +591,10 @@ example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
     SeqCompactSpace (CofiniteTopology X) := by
   exact TopologyByExample.CofiniteTopology.seqCompactSpace
+-- cofinite-naturals: strategically-rothberger = true, from cofinite-topology/strategically-rothberger, for every parameter of the hypothesis
+example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
+    TopologyByExample.CoverGames.Wins .point .one .history (CofiniteTopology X) := by
+  exact TopologyByExample.CoverGames.cofinite_space
 -- cofinite-naturals: t1 = true, from cofinite-topology/t1, for every parameter of the hypothesis
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
     T1Space (CofiniteTopology X) := by
@@ -582,12 +645,20 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
   have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
   have h_infinite : Infinite X := inferInstance
   exact inferInstance
+-- cofinite-reals: contractible = true, from cofinite-topology/contractible, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    ContractibleSpace (CofiniteTopology X) := by
+  exact TopologyByExample.HomotopyMore.cofinite h_continuum
 -- cofinite-reals: h-space = true, from cofinite-topology/h-space, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
     TopologyByExample.AdmitsHSpaceStructure (CofiniteTopology X) := by
   have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
   have h_infinite : Infinite X := inferInstance
   exact TopologyByExample.cofiniteTopology_admitsHSpace
+-- cofinite-reals: has-cofinite-topology = true, from cofinite-topology/has-cofinite-topology, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    TopologyByExample.HasCofiniteTopology (CofiniteTopology X) := by
+  exact TopologyByExample.HasCofiniteTopology.canonical
 -- cofinite-reals: hyperconnected = true, from cofinite-topology/hyperconnected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
     PreirreducibleSpace (CofiniteTopology X) := by
@@ -626,6 +697,12 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
   have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
   have h_infinite : Infinite X := inferInstance
   exact TopologyByExample.CofiniteTopology.not_biconnected
+-- cofinite-reals: embedded-arc-connected = false, from cofinite-topology/not-embedded-arc-connected, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    ¬(TopologyByExample.EmbeddedArcs.Connected (CofiniteTopology X)) := by
+  have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
+  have h_infinite : Infinite X := inferInstance
+  exact TopologyByExample.EmbeddedArcs.cofinite
 -- cofinite-reals: first-countable = false, from cofinite-topology/not-first-countable, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
     ¬(FirstCountableTopology (CofiniteTopology X)) := by
@@ -637,6 +714,12 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
   have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
   have h_infinite : Infinite X := inferInstance
   exact TopologyByExample.CofiniteTopology.not_t2Space
+-- cofinite-reals: locally-embedded-arc-connected = false, from cofinite-topology/not-locally-embedded-arc-connected, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    ¬(TopologyByExample.EmbeddedArcs.Local (CofiniteTopology X)) := by
+  have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
+  have h_infinite : Infinite X := inferInstance
+  exact TopologyByExample.EmbeddedArcs.cofinite_local
 -- cofinite-reals: second-category = true, from cofinite-topology/second-category, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
     ¬ IsMeagre (Set.univ : Set (CofiniteTopology X)) := by
@@ -650,6 +733,10 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
     SeqCompactSpace (CofiniteTopology X) := by
   exact TopologyByExample.CofiniteTopology.seqCompactSpace
+-- cofinite-reals: strategically-rothberger = true, from cofinite-topology/strategically-rothberger, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    TopologyByExample.CoverGames.Wins .point .one .history (CofiniteTopology X) := by
+  exact TopologyByExample.CoverGames.cofinite_space
 -- cofinite-reals: t1 = true, from cofinite-topology/t1, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
     T1Space (CofiniteTopology X) := by
@@ -660,9 +747,15 @@ example : BaireSpace (CofiniteTopology ℝ) :=
 -- cofinite-reals: cardinality-c = true
 example : Cardinal.mk (CofiniteTopology ℝ) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.withTopology_real
+-- cofinite-reals: countable-network = true
+example : TopologyByExample.CountableNetwork (CofiniteTopology ℝ) :=
+    TopologyByExample.CofiniteReal.countableNetwork
 -- cofinite-reals: noetherian = true
 example : TopologicalSpace.NoetherianSpace (CofiniteTopology ℝ) :=
     TopologyByExample.DomainTheorySeedValues.cofiniteReal_noetherianSpace
+-- cofinite-reals: symmetrizable = true
+example : TopologyByExample.Develop.Symmetrizable (CofiniteTopology ℝ) :=
+    TopologyByExample.Develop.cofiniteReal
 -- cofinite-reals: weight-at-most-c = true
 example : TopologyByExample.WeightAtMostContinuum (CofiniteTopology ℝ) :=
     TopologyByExample.cofiniteReal_weightAtMostContinuum
@@ -718,15 +811,42 @@ example : TopologyByExample.ArcConnectedSpace TopologyByExample.CompactComplemen
 -- compact-complement: cardinality-c = true
 example : Cardinal.mk TopologyByExample.CompactComplement = Cardinal.continuum :=
     Cardinal.mk_real
+-- compact-complement: closed-retracts = false
+example : ¬(TopologyByExample.ClosedRetracts TopologyByExample.CompactComplement) :=
+    TopologyByExample.CompactComplement.not_closedRetracts
 -- compact-complement: compact = true
 example : CompactSpace TopologyByExample.CompactComplement :=
     TopologyByExample.CompactComplement.instCompactSpace
+-- compact-complement: contractible = true
+example : ContractibleSpace TopologyByExample.CompactComplement :=
+    TopologyByExample.HomotopyMore.compactComplement
+-- compact-complement: developable = true
+example : TopologyByExample.Develop.Developable TopologyByExample.CompactComplement :=
+    TopologyByExample.Develop.compactComplement
+-- compact-complement: embedded-arc-connected = true
+example : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.CompactComplement :=
+    TopologyByExample.EmbeddedArcs.compactComplement
+-- compact-complement: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.CompactComplement) :=
+    TopologyByExample.CompactComplement.not_fixedPointProperty
+-- compact-complement: homogeneous = true
+example : TopologyByExample.HomogeneousSpace TopologyByExample.CompactComplement :=
+    TopologyByExample.CompactComplement.homogeneous
 -- compact-complement: hyperconnected = true
 example : PreirreducibleSpace TopologyByExample.CompactComplement :=
     TopologyByExample.CompactComplement.instPreirreducibleSpace
+-- compact-complement: k3-space = false
+example : ¬(TopologyByExample.CompactTests.KThree TopologyByExample.CompactComplement) :=
+    TopologyByExample.CompactTests.complement_not_three
 -- compact-complement: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompactComplement :=
     TopologyByExample.CompactComplement.locallyArcConnectedSpace
+-- compact-complement: locally-embedded-arc-connected = false
+example : ¬(TopologyByExample.EmbeddedArcs.Local TopologyByExample.CompactComplement) :=
+    TopologyByExample.EmbeddedArcs.compactComplement_local
+-- compact-complement: rothberger = false
+example : ¬(TopologyByExample.CoverGames.Wins .point .one .sequence TopologyByExample.CompactComplement) :=
+    TopologyByExample.CoverGames.compact_complement
 -- compact-complement: second-category = false
 example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.CompactComplement)) :=
     TopologyByExample.CompactComplement.not_not_isMeagre_univ
@@ -831,6 +951,9 @@ example : Nontrivial TopologyByExample.DeletedCorkscrewBernsteinSpace :=
     inferInstance
 -- deleted-dieudonne-plank
 noncomputable example : TopologicalSpace TopologyByExample.DeletedDieudonnePlank := inferInstance
+-- deleted-dieudonne-plank: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.DeletedDieudonnePlank = Cardinal.aleph 1 :=
+    TopologyByExample.OrdinalCardinalities.deletedDieudonne
 -- deleted-dieudonne-plank: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.DeletedDieudonnePlank ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.OrdinalCardinalities.deletedDieudonne
@@ -858,6 +981,9 @@ example : ¬(∀ s : Set TopologyByExample.DeletedDieudonnePlank, ¬ s.Countable
 -- deleted-dieudonne-plank: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.DeletedDieudonnePlank) :=
     TopologyByExample.DeletedDieudonnePlank.not_countablyParacompactSpace
+-- deleted-dieudonne-plank: k1-space = false
+example : ¬(CompactlyCoherentSpace TopologyByExample.DeletedDieudonnePlank) :=
+    TopologyByExample.CompactTests.deleted
 -- deleted-dieudonne-plank: metacompact = true
 example : TopologyByExample.MetacompactSpace TopologyByExample.DeletedDieudonnePlank :=
     TopologyByExample.DeletedDieudonnePlank.metacompactSpace
@@ -876,12 +1002,21 @@ example : ¬(SequentialSpace TopologyByExample.DeletedDieudonnePlank) :=
 -- deleted-dieudonne-plank: sequentially-discrete = false
 example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.DeletedDieudonnePlank) :=
     TopologyByExample.DeletedDieudonnePlank.not_sequentiallyDiscreteSpace
+-- deleted-dieudonne-plank: strongly-kc = true
+example : TopologyByExample.StronglyKCSpace TopologyByExample.DeletedDieudonnePlank :=
+    TopologyByExample.DeletedDieudonnePlank.stronglyKC
+-- deleted-dieudonne-plank: weakly-lindelof = true
+example : TopologyByExample.WeaklyLindelofSpace TopologyByExample.DeletedDieudonnePlank :=
+    TopologyByExample.WeaklyLindelofSpace.deleted_plank TopologyByExample.Fortissimo.point
 -- deleted-dieudonne-plank: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.DeletedDieudonnePlank) :=
     TopologyByExample.DeletedDieudonnePlank.not_weaklyLocallyCompactSpace
 -- deleted-dieudonne-plank: weight-at-most-c = true
 example : TopologyByExample.WeightAtMostContinuum TopologyByExample.DeletedDieudonnePlank :=
     TopologyByExample.DeletedDieudonnePlank.weightAtMostContinuum
+-- deleted-dieudonne-plank: well-based = true
+example : TopologyByExample.RadialMore.WellBased TopologyByExample.DeletedDieudonnePlank :=
+    TopologyByExample.RadialMore.deletedD
 -- deleted-dieudonne-plank: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.DeletedDieudonnePlank :=
     TopologyByExample.DeletedDieudonnePlank.zeroDimensionalSpace
@@ -1142,6 +1277,9 @@ example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Er
 -- erdos-space: cardinality-c = true
 example : Cardinal.mk TopologyByExample.ErdosSpace = Cardinal.continuum :=
     TopologyByExample.ErdosSpace.cardinalityContinuum
+-- erdos-space: embeddable-in-euclidean-space = true
+example : TopologyByExample.EuclideanEmbeddable TopologyByExample.ErdosSpace :=
+    TopologyByExample.EuclideanEmbeddable.erdos
 -- erdos-space: has-isolated-point = false
 example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.ErdosSpace) :=
     TopologyByExample.ErdosSpace.not_hasIsolatedPoint
@@ -1332,6 +1470,15 @@ example : TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.OpenLo
 -- long-circle: countable-tightness = false
 example : ¬(TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.OpenLongRay)) :=
     TopologyByExample.CompactHausdorff.longCircle_not_countablyTight
+-- long-circle: cozero-complemented = false
+example : ¬(TopologyByExample.CozeroComplementedSpace (OnePoint TopologyByExample.OpenLongRay)) :=
+    TopologyByExample.CozeroMore.longCircle
+-- long-circle: has-cut-point = false
+example : ¬(TopologyByExample.HasCutPoint (OnePoint TopologyByExample.OpenLongRay)) :=
+    TopologyByExample.CutMore.longCircle
+-- long-circle: hereditarily-realcompact = false
+example : ¬(TopologyByExample.HereditarilyRealcompactSpace (OnePoint TopologyByExample.OpenLongRay)) :=
+    TopologyByExample.OpenLongRay.not_hereditarilyRealcompact
 -- long-circle: locally-connected = true
 example : LocallyConnectedSpace (OnePoint TopologyByExample.OpenLongRay) :=
     TopologyByExample.LongCircle.locallyConnectedSpace
@@ -1344,6 +1491,12 @@ example : TopologyByExample.RadialSpace (OnePoint TopologyByExample.OpenLongRay)
 -- long-circle: sequential = false
 example : ¬(SequentialSpace (OnePoint TopologyByExample.OpenLongRay)) :=
     TopologyByExample.LongCircle.not_sequentialSpace
+-- long-circle: strongly-kc = false
+example : ¬(TopologyByExample.StronglyKCSpace (OnePoint TopologyByExample.OpenLongRay)) :=
+    TopologyByExample.LongCircle.not_stronglyKC
+-- long-circle: well-based = false
+example : ¬(TopologyByExample.RadialMore.WellBased (OnePoint TopologyByExample.OpenLongRay)) :=
+    TopologyByExample.RadialMore.circle
 -- Result long-circle/closed-long-ray-quotient: The closed long ray with its end points identified
 noncomputable example := @TopologyByExample.LongCircle.exists_isQuotientMap_closedLongRay
 assert_standard_axioms TopologyByExample.LongCircle.exists_isQuotientMap_closedLongRay
@@ -1538,6 +1691,12 @@ example : Nontrivial TopologyByExample.OpenNatTychonoffPlank :=
     TopologyByExample.OpenNatTychonoffPlank.nontrivial
 -- point-plus-indiscrete-pair
 noncomputable example : TopologicalSpace (Unit ⊕ WithTopology Bool ⊤) := inferInstance
+-- point-plus-indiscrete-pair: at-least-four-points = false
+example : ¬(4 ≤ Cardinal.mk (Unit ⊕ WithTopology Bool ⊤)) :=
+    TopologyByExample.SmallCardinalities.not_four (TopologyByExample.SmallCardinalities.sum_three TopologyByExample.SmallCardinalities.pair)
+-- point-plus-indiscrete-pair: at-least-three-points = true
+example : 3 ≤ Cardinal.mk (Unit ⊕ WithTopology Bool ⊤) :=
+    (TopologyByExample.SmallCardinalities.sum_three TopologyByExample.SmallCardinalities.pair).ge
 -- point-plus-indiscrete-pair: countable = true
 example : Countable (Unit ⊕ WithTopology Bool ⊤) :=
     inferInstance
@@ -1590,9 +1749,15 @@ example : ∃ s : Set TopologyByExample.RationalExtensionPlane, IsClosed s ∧ I
 -- rational-extension-plane: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.RationalExtensionPlane :=
     TopologyByExample.RationalExtensionPlane.countablyMetacompactSpace
+-- rational-extension-plane: developable = true
+example : TopologyByExample.Develop.Developable TopologyByExample.RationalExtensionPlane :=
+    TopologyByExample.Develop.rationalPlane
 -- rational-extension-plane: first-countable = true
 example : FirstCountableTopology TopologyByExample.RationalExtensionPlane :=
     TopologyByExample.RationalExtensionPlane.firstCountableTopology
+-- rational-extension-plane: locally-countable = true
+example : TopologyByExample.LocallyCountableSpace TopologyByExample.RationalExtensionPlane :=
+    TopologyByExample.RationalExtensionPlane.locallyCountable
 -- rational-extension-plane: pseudocompact = false
 example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.RationalExtensionPlane) :=
     TopologyByExample.RationalExtensionPlane.not_pseudocompactSpace
@@ -1605,6 +1770,9 @@ example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.RationalExtens
 -- rational-extension-plane: separable = true
 example : TopologicalSpace.SeparableSpace TopologyByExample.RationalExtensionPlane :=
     TopologyByExample.RationalExtensionPlane.separableSpace
+-- rational-extension-plane: sigma-locally-finite-k-network = true
+example : TopologyByExample.SigmaLocallyFiniteKNetwork TopologyByExample.RationalExtensionPlane :=
+    TopologyByExample.RationalExtensionPlane.sigmaLocallyFiniteKNetwork
 -- rational-extension-plane: submetrizable = true
 example : TopologyByExample.SubmetrizableSpace TopologyByExample.RationalExtensionPlane :=
     TopologyByExample.RationalExtensionPlane.submetrizableSpace
@@ -1712,9 +1880,24 @@ example : ∃ s : Set TopologyByExample.WheelWithoutHub, IsClosed s ∧ IsDiscre
 -- wheel-without-hub: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.WheelWithoutHub :=
     inferInstance
+-- wheel-without-hub: cut-point-space = true
+example : TopologyByExample.CutPointSpace TopologyByExample.WheelWithoutHub :=
+    TopologyByExample.CutMore.noHub
+-- wheel-without-hub: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.WheelWithoutHub) :=
+    TopologyByExample.WheelWithoutHub.not_fixedPointProperty
 -- wheel-without-hub: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.WheelWithoutHub :=
     inferInstance
+-- wheel-without-hub: nowhere-locally-compact = false
+example : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.WheelWithoutHub) :=
+    TopologyByExample.WheelWithoutHub.not_nowhere
+-- wheel-without-hub: separable-compression = true
+example : TopologyByExample.SeparableCompression TopologyByExample.WheelWithoutHub :=
+    TopologyByExample.SeparableCompression.wheel
+-- wheel-without-hub: simply-connected = false
+example : ¬(SimplyConnectedSpace TopologyByExample.WheelWithoutHub) :=
+    TopologyByExample.HomotopyMore.wheel
 -- wheel-without-hub: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.WheelWithoutHub) :=
     TopologyByExample.WheelWithoutHub.not_weaklyLocallyCompactSpace
