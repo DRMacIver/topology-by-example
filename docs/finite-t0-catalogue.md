@@ -482,3 +482,11 @@ replace two larger constructions. The size planner now also covers
 the 84- and 140-point derivatives that previously needed separate
 enumeration. Check the orders with
 `uv run tools/gen_finite_t0_klein_circles.py --check`.
+
+### A rigid wedge without the fixed-point property
+
+Identify point 75 in the 211-point double cylinder extension with point
+81 in the 113-point split sphere extension. The same largest-ideal
+argument proves rigidity. The cylinder admits a fixed-point-free map
+and is a retract of the wedge, so the wedge fails the fixed-point
+property. This gives six witnesses of sizes 323 through 327.

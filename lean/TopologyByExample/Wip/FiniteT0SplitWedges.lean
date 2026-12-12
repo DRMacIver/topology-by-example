@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Wip.FiniteT0FastDirectWedge
 public import TopologyByExample.Wip.FiniteT0FastPerfectWedge
+public import TopologyByExample.Wip.FiniteT0JoinedRow
 public import TopologyByExample.Wip.FiniteT0KleinMarked
 public import TopologyByExample.Wip.FiniteT0SplitMarked
 public import TopologyByExample.Wip.FiniteT0SplitJoinedRows
@@ -30,21 +31,25 @@ namespace TopologyByExample.FinitePoset.FixedWedge
 
 open PerfectWedge FiniteT0
 
-/-- Wedge of two rigid, semiregular fixed-point orders of Euler characteristic zero. -/
+/-- Wedge of two rigid, semiregular orders of Euler characteristic zero. -/
 def splitWedge {a b : Code} {u v w : ℕ} (ha : a.RealisesWord32 u) (hb : b.RealisesWord32 v)
     (x : a.Space) (y : b.Space) (cut : Uncut x)
     (ta : a.tallest x.val = true) (tb : b.tallest y.val = true)
     (rig : u.testBit 6 = true ∧ v.testBit 6 = true ∧
       u.testBit 10 = true ∧ v.testBit 10 = true ∧ b.n < a.n)
-    (hc : u.testBit 13 = true ∧ v.testBit 13 = true ∧ u.testBit 19 = true ∧
-      v.testBit 19 = true ∧ u.testBit 12 = false ∧ u.testBit 31 = true ∧ v.testBit 31 = true)
+    (hc : u.testBit 13 = true ∧ v.testBit 13 = true ∧ v.testBit 19 = true ∧
+      u.testBit 12 = false ∧ u.testBit 31 = true ∧ v.testBit 31 = true)
     (tf tf' perfect : Bool) (hv : (values tf perfect).Agrees a.Space)
     (hv' : (values tf' perfect).Agrees b.Space)
     (hw : ∀ i : Fin 32,
-      markedProfile (values (tf && tf') perfect) false true true true true true i =
+      markedProfile (values (tf && tf') perfect) false true true true (u.testBit 19) true i =
         wordRow32 w i) : {z : Certified w // eulerNumber z.model.carrier = -1} := by
-  obtain ⟨ca, cb, fa, fb, hd, ea, eb⟩ := hc
-  have := connected ha ca fa
+  obtain ⟨ca, cb, fb, hd, ea, eb⟩ := hc
+  have : PathConnectedSpace a.Space := by
+    have : Nonempty a.Space := ⟨x⟩
+    have := FiniteT0.pathPreconnectedSpace_iff_preconnectedSpace.mpr
+      (show PreconnectedSpace a.Space from (ha 13).mpr ca)
+    exact PathPreconnectedSpace.pathConnectedSpace
   have := connected hb cb fb
   let l := Model.ofCode a
   let r := Model.ofCode b
@@ -64,7 +69,8 @@ def splitWedge {a b : Code} {u v w : ℕ} (ha : a.RealisesWord32 u) (hb : b.Real
     unfold Model.Realises
     rw [← funext hw]
     refine prepared_agrees (joined l r x y) wide
-      (iff_of_true (fixed h f g ((ha 19).mpr fa) ((hb 19).mpr fb)) rfl)
+      ((fixed_iff h f g).trans
+        ⟨fun d ↦ (ha 19).mp d.1, fun d ↦ ⟨(ha 19).mpr d, (hb 19).mpr fb⟩⟩)
       (PerfectWedge.agrees h f g hv hv') rfl ?_ true fun _ ↦ ?_
     · change EulerCharacteristicZeroSpace (axes x y) ↔ _
       rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, number]
@@ -154,6 +160,17 @@ def kleinNegative : {z : Certified 77079744 // eulerNumber z.model.carrier = -1}
 /-- The Klein bottle wedge with nontrivial first homology. -/
 def splitKlein : Certified 77079744 := kleinNegative.val
 
+/-- A rigid wedge retracting onto the cylinder with a fixed-point-free map. -/
+def splitMoving : Certified 1150297280 :=
+  (splitWedge (w := 1150297280) JoinedRow.row3297780928 SplitRows.row3835176128
+    ⟨75, by decide +kernel⟩ ⟨81, by decide +kernel⟩
+    (Code.uncut_sound _ ⟨0, by decide +kernel⟩ 7 (by decide +kernel) (by decide +kernel))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    false true true
+    JoinedRow.row3297780928.data.agrees SplitRows.row3835176128.data.agrees
+    (by decide +kernel)).val
+
+assert_standard_axioms splitMoving
 assert_standard_axioms splitKlein
 assert_standard_axioms isolatedFree
 assert_standard_axioms isolatedTorsion
