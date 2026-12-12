@@ -12089,8 +12089,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 1A.15, p. 321",
-      "axioms_or_forcing_note": "Consistent examples exist under extra axioms (Malykhin, Todorcevic); ZFC existence remains open.",
-      "status_notes": "Open in ZFC; consistent examples are known.",
+      "axioms_or_forcing_note": "ZFC. The construction uses simultaneous oscillations on finite blocks of countable ordinals.",
+      "status_notes": "A Hausdorff Boolean group of countable tightness whose square has uncountable tightness exists in ZFC.",
       "rank": 326,
       "id": "TBE-OP-0326"
     },
@@ -56959,7 +56959,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.2.8, Sec. 5.2, p. 302",
       "axioms_or_forcing_note": "ZFC (distinct from Comfort's topological group question since inversion need not be continuous).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "The Boolean group from TBE-OP-0326 works in ZFC, even with continuous inversion.",
       "rank": 1930,
       "id": "TBE-OP-1930"
     },
