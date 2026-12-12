@@ -25,7 +25,9 @@ open scoped unitInterval
 
 namespace TopologyByExample.CWComplexes
 
-variable {X : Type*} [TopologicalSpace X] [hX : CWComplexSpace X] [CompactSpace X]
+universe u
+
+variable {X : Type u} [TopologicalSpace X] [hX : CWComplexSpace X] [CompactSpace X]
 
 /-- A compact CW-complex of the homotopy type of a topological group is an H-space. -/
 theorem cw_compact_hSpace_of_group_homotopyEquiv {G : Type*} [Group G] [TopologicalSpace G]
@@ -137,14 +139,15 @@ theorem cw_compact_connected_dimAtMostOne_abelian_circle [Nonempty X]
       ((abelianFundamentalGroupSpace_iff_of_homotopyEquiv f).mp inferInstance)).elim
 
 /-- The empty graph and all rank-one graphs have Euler characteristic zero. -/
-theorem cw_compact_connected_dimAtMostOne_abelian_eulerZero {X : Type} [TopologicalSpace X]
-    [CWComplexSpace X] [CompactSpace X] [PreconnectedSpace X] [DimAtMostOneSpace X]
-    [AbelianFundamentalGroupSpace X]
+theorem cw_compact_connected_dimAtMostOne_abelian_eulerZero
     (hn : ¬ContractibleSpace X) : EulerCharacteristicZeroSpace X := by
   by_cases hx : Nonempty X
   · obtain ⟨f⟩ := cw_compact_connected_dimAtMostOne_abelian_circle hn
-    exact (eulerCharacteristicZeroSpace_iff_of_homotopyEquiv f).mpr
-      CWManifolds.circle_eulerCharacteristicZero
+    let e : ULift.{u} Circle ≃ₜ Circle := Homeomorph.ulift
+    exact (eulerCharacteristicZeroSpace_iff_of_homotopyEquiv
+      (f.trans e.symm.toHomotopyEquiv)).mpr
+      ((Homeomorph.eulerCharacteristicZeroSpace_iff e).mpr
+        CWManifolds.circle_eulerCharacteristicZero)
   · have := not_nonempty_iff.mp hx
     exact subsingleton_not_contractible_eulerCharacteristicZero hn
 
