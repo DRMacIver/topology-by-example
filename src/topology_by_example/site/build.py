@@ -52,7 +52,7 @@ from ..content import (
     space_row,
     validate_content,
 )
-from ..slices import (ImpossibleCombination, Independent, Open, Refuted, Unresolved, Witness, check_slice,
+from ..slices import (ImpossibleCombination, Independent, Open, Refuted, SolutionExpression, Unresolved, Witness, check_slice,
                       clause_theorems, conditional_results, except_rows, impossible_combinations, row_str,
                       study_clause)
 from ..content_references import ReferenceContext, RenderedReference, record_references
@@ -1553,6 +1553,8 @@ class Site:
 
     def _used_theorems(self, e: Expr) -> set[str]:
         """The theorems used at a witness's operator nodes."""
+        if isinstance(e, SolutionExpression):
+            return set()
         c = self.c
         axioms = sorted({a for x in expr_leaves(e) for a in space_requirements(self.full, x)})
         used: set[str] = set()
@@ -2421,6 +2423,10 @@ class Site:
         """A witness expression: a space by its name, linked; an argument of a construction (``arg``)
         by :meth:`arg_name` (a member by its example); sums and products infix ("A ⊔ B"), other
         constructions in words (:meth:`construction_html`), bracketed when not ``top``."""
+        if isinstance(e, SolutionExpression):
+            entry = self.catalogue.by_id.get(e.problem_id) if self.catalogue else None
+            label = Markup("the witness for {}").format(e.problem_id)
+            return Markup('<a href="{}">{}</a>').format(root + entry.page_path, label) if entry else label
         if isinstance(e, str):
             label = self.arg_name(e) if arg else None
             # a space this build does not list (an expected example) is named, not linked
@@ -4905,6 +4911,8 @@ def _expr_leaves_list(e: Expr) -> list[str]:
 
 
 def _expr_leaves(e: Expr) -> Iterable[str]:
+    if isinstance(e, SolutionExpression):
+        return
     if isinstance(e, str):
         yield e
     else:

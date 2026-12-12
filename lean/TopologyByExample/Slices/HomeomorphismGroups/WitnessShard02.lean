@@ -242,25 +242,25 @@ private theorem condition32 : Nonempty (Set.Ico (0 : ℝ) 1) := by
 private theorem fact33 : ¬(TopologyByExample.RigidSpace (ℝ × Set.Ico (0 : ℝ) 1)) :=
   have _h48 : Nonempty ℝ := condition31
   have _h50 : Nonempty (Set.Ico (0 : ℝ) 1) := condition32
-  propLogic72 _ _ _ Shared02.fact63 («conditional_rule.product-rigid-reflects» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
+  propLogic69 _ _ _ Shared02.fact63 («conditional_rule.product-rigid-reflects» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
 private theorem fact34 : ¬(TopologyByExample.FiniteHomeomorphismGroup (ℝ × Set.Ico (0 : ℝ) 1)) :=
   have _h53 : Nonempty ℝ := condition31
   have _h54 : Nonempty (Set.Ico (0 : ℝ) 1) := condition32
-  propLogic72 _ _ _ Shared02.fact59 («conditional_rule.product-finite-homeo-reflects» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
+  propLogic69 _ _ _ Shared02.fact59 («conditional_rule.product-finite-homeo-reflects» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
 private theorem fact35 : ¬(TopologyByExample.CountableHomeomorphismGroup (ℝ × Set.Ico (0 : ℝ) 1)) :=
   have _h57 : Nonempty ℝ := condition31
   have _h58 : Nonempty (Set.Ico (0 : ℝ) 1) := condition32
-  propLogic72 _ _ _ Shared02.fact57 («conditional_rule.product-countable-homeo-reflects» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
+  propLogic69 _ _ _ Shared02.fact57 («conditional_rule.product-countable-homeo-reflects» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
 private theorem fact36 : ¬(TopologyByExample.AbelianHomeomorphismGroup (ℝ × Set.Ico (0 : ℝ) 1)) :=
   have _h61 : Nonempty ℝ := condition31
   have _h62 : Nonempty (Set.Ico (0 : ℝ) 1) := condition32
-  propLogic72 _ _ _ Shared02.fact52 («conditional_rule.product-abelian-homeo-reflects» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
+  propLogic69 _ _ _ Shared02.fact52 («conditional_rule.product-abelian-homeo-reflects» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
 private theorem fact37 : ¬(TopologyByExample.TorsionHomeomorphismGroup (ℝ × Set.Ico (0 : ℝ) 1)) :=
   have _h65 : Nonempty ℝ := condition31
   have _h66 : Nonempty (Set.Ico (0 : ℝ) 1) := condition32
-  propLogic72 _ _ _ Shared02.fact68 («conditional_rule.product-torsion-homeo-reflects» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
+  propLogic69 _ _ _ Shared02.fact68 («conditional_rule.product-torsion-homeo-reflects» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
 private theorem fact38 : LocallyCompactSpace (Set.Ico (0 : ℝ) 1) :=
-  propLogic55 _ _ _ Shared02.fact62 Shared02.fact69 (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (Set.Ico (0 : ℝ) 1)))
+  propLogic52 _ _ _ Shared02.fact62 Shared02.fact69 (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (Set.Ico (0 : ℝ) 1)))
 private theorem fact39 : LocallyCompactSpace (ℝ × Set.Ico (0 : ℝ) 1) :=
   propLogic28 _ _ _ Shared00.fact42 fact38 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
 private theorem fact40 : TopologyByExample.CWComplexSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.CWManifolds.halfOpenInterval_cwComplexSpace
@@ -271,7 +271,7 @@ private theorem fact42 : LocallyConnectedSpace (ℝ × Set.Ico (0 : ℝ) 1) :=
 private theorem fact43 : T2Space (ℝ × Set.Ico (0 : ℝ) 1) :=
   propLogic28 _ _ _ Shared00.fact50 Shared02.fact65 (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
 private theorem fact44 : TopologyByExample.CompactOpenHomeoGroup (ℝ × Set.Ico (0 : ℝ) 1) :=
-  propLogic73 _ _ _ _ fact39 fact42 fact43 (fun _ _ _ ↦ «conditional_rule.locally-compact-locally-connected-t2-implies-compact-open-homeo-group» (X := (ℝ × Set.Ico (0 : ℝ) 1)))
+  propLogic70 _ _ _ _ fact39 fact42 fact43 (fun _ _ _ ↦ «conditional_rule.locally-compact-locally-connected-t2-implies-compact-open-homeo-group» (X := (ℝ × Set.Ico (0 : ℝ) 1)))
 private theorem fact45 : ¬(TopologyByExample.HomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1)) := TopologyByExample.PolishSpaces.closedHalfPlane_not_homogeneous
 private theorem fact46 : ¬(TopologyByExample.BihomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1)) :=
   propLogic12 _ _ fact45 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (ℝ × Set.Ico (0 : ℝ) 1)))
@@ -288,150 +288,154 @@ private theorem fact51 : ¬(TopologyByExample.OpenOrbitsSpace (ℝ × Set.Ico (0
 private theorem fact52 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (ℝ × Set.Ico (0 : ℝ) 1)) :=
   have _h93 : Nonempty ℝ := condition31
   have _h94 : Nonempty (Set.Ico (0 : ℝ) 1) := condition32
-  propLogic74 _ _ _ Shared00.fact41 («conditional_rule.product-hfpp-reflects» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
-private theorem fact53 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1)) :=
-  propLogic9 _ _ fact51 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (ℝ × Set.Ico (0 : ℝ) 1)))
-private theorem fact54 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1)) := TopologyByExample.PolishSpaces.closedHalfPlane_not_countableDenseHomogeneous
-private theorem fact55 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (ℝ × Set.Ico (0 : ℝ) 1)) :=
+  propLogic71 _ _ _ Shared00.fact41 («conditional_rule.product-hfpp-reflects» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
+private theorem fact53 : TopologicalSpace.IsCompletelyMetrizableSpace (Set.Ico (0 : ℝ) 1) :=
+  propLogic52 _ _ _ Shared02.fact61 Shared02.fact69 (fun _ _ ↦ «conditional_rule.metrizable-weakly-locally-compact-implies-completely-metrizable» (X := (Set.Ico (0 : ℝ) 1)))
+private theorem fact54 : TopologicalSpace.IsCompletelyMetrizableSpace (ℝ × Set.Ico (0 : ℝ) 1) :=
+  propLogic28 _ _ _ Shared00.fact25 fact53 (fun _ _ ↦ «conditional_rule.product-completely-metrizable.forward» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
+private theorem fact55 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1)) := TopologyByExample.PolishSpaces.closedHalfPlane_not_countableDenseHomogeneous
+private theorem fact56 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1)) :=
+  propLogic32 _ _ _ fact54 fact55 (fun _ _ ↦ «conditional_rule.completely-metrizable-strongly-locally-homogeneous-implies-cdh» (X := (ℝ × Set.Ico (0 : ℝ) 1)))
+private theorem fact57 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (ℝ × Set.Ico (0 : ℝ) 1)) :=
   propLogic12 _ _ fact46 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (ℝ × Set.Ico (0 : ℝ) 1)))
-private theorem fact56 : T1Space (ℝ × Set.Ico (0 : ℝ) 1) :=
+private theorem fact58 : T1Space (ℝ × Set.Ico (0 : ℝ) 1) :=
   propLogic28 _ _ _ Shared00.fact51 Shared02.fact66 (fun _ _ ↦ «conditional_rule.product-t1.forward» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
-private theorem fact57 : ¬(CompactSpace (ℝ × Set.Ico (0 : ℝ) 1)) :=
-  have _h103 : Nonempty ℝ := condition31
-  have _h104 : Nonempty (Set.Ico (0 : ℝ) 1) := condition32
-  propLogic75 _ _ _ Shared02.fact54 («conditional_rule.product-compact» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
-private theorem fact58 : TopologicalSpace.MetrizableSpace (ℝ × Set.Ico (0 : ℝ) 1) :=
+private theorem fact59 : ¬(CompactSpace (ℝ × Set.Ico (0 : ℝ) 1)) :=
+  have _h107 : Nonempty ℝ := condition31
+  have _h108 : Nonempty (Set.Ico (0 : ℝ) 1) := condition32
+  propLogic72 _ _ _ Shared02.fact54 («conditional_rule.product-compact» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
+private theorem fact60 : TopologicalSpace.MetrizableSpace (ℝ × Set.Ico (0 : ℝ) 1) :=
   propLogic28 _ _ _ Shared00.fact45 Shared02.fact61 (fun _ _ ↦ «conditional_rule.product-metrizable.forward» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
-private theorem fact59 : ¬(DiscreteTopology (ℝ × Set.Ico (0 : ℝ) 1)) :=
-  have _h109 : Nonempty (Set.Ico (0 : ℝ) 1) := condition32
-  propLogic1 _ _ Shared00.fact36 («conditional_rule.product-discrete-first-factor» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
-private theorem fact60 : ¬(Finite (ℝ × Set.Ico (0 : ℝ) 1)) :=
-  have _h112 : Nonempty ℝ := condition31
+private theorem fact61 : ¬(DiscreteTopology (ℝ × Set.Ico (0 : ℝ) 1)) :=
   have _h113 : Nonempty (Set.Ico (0 : ℝ) 1) := condition32
-  propLogic75 _ _ _ Shared02.fact58 («conditional_rule.product-finite» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
-private theorem fact61 : T0Space (ℝ × Set.Ico (0 : ℝ) 1) :=
+  propLogic1 _ _ Shared00.fact36 («conditional_rule.product-discrete-first-factor» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
+private theorem fact62 : ¬(Finite (ℝ × Set.Ico (0 : ℝ) 1)) :=
+  have _h116 : Nonempty ℝ := condition31
+  have _h117 : Nonempty (Set.Ico (0 : ℝ) 1) := condition32
+  propLogic72 _ _ _ Shared02.fact58 («conditional_rule.product-finite» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
+private theorem fact63 : T0Space (ℝ × Set.Ico (0 : ℝ) 1) :=
   propLogic28 _ _ _ Shared00.fact52 Shared02.fact67 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
-private theorem fact62 : ¬(TopologyByExample.CountableHomeomorphismGroup (CofiniteTopology ℕ)) := TopologyByExample.HomeoGroups.cofiniteNat_not_countableHomeo
-private theorem fact63 : ¬(TopologyByExample.FiniteHomeomorphismGroup (CofiniteTopology ℕ)) :=
-  propLogic9 _ _ fact62 (fun _ ↦ «conditional_rule.finite-homeo-implies-countable-homeo» (X := (CofiniteTopology ℕ)))
-private theorem fact64 : ¬(TopologyByExample.RigidSpace (CofiniteTopology ℕ)) :=
-  propLogic9 _ _ fact63 (fun _ ↦ «conditional_rule.rigid-implies-finite-homeomorphism-group» (X := (CofiniteTopology ℕ)))
-private theorem fact65 : TopologyByExample.StronglyLocallyHomogeneousSpace (CofiniteTopology ℕ) := TopologyByExample.HomeoGroups.cofiniteNat_slh
-private theorem fact66 : T1Space (CofiniteTopology ℕ) :=
+private theorem fact64 : ¬(TopologyByExample.CountableHomeomorphismGroup (CofiniteTopology ℕ)) := TopologyByExample.HomeoGroups.cofiniteNat_not_countableHomeo
+private theorem fact65 : ¬(TopologyByExample.FiniteHomeomorphismGroup (CofiniteTopology ℕ)) :=
+  propLogic9 _ _ fact64 (fun _ ↦ «conditional_rule.finite-homeo-implies-countable-homeo» (X := (CofiniteTopology ℕ)))
+private theorem fact66 : ¬(TopologyByExample.RigidSpace (CofiniteTopology ℕ)) :=
+  propLogic9 _ _ fact65 (fun _ ↦ «conditional_rule.rigid-implies-finite-homeomorphism-group» (X := (CofiniteTopology ℕ)))
+private theorem fact67 : TopologyByExample.StronglyLocallyHomogeneousSpace (CofiniteTopology ℕ) := TopologyByExample.HomeoGroups.cofiniteNat_slh
+private theorem fact68 : T1Space (CofiniteTopology ℕ) :=
   (by
     let X := ℕ
     exact (inferInstance))
-private theorem fact67 : T0Space (CofiniteTopology ℕ) :=
-  propLogic8 _ _ fact66 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (CofiniteTopology ℕ)))
-private theorem fact68 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (CofiniteTopology ℕ)) := TopologyByExample.HomeoGroups.cofiniteNat_not_cdh
-private theorem fact69 : ¬(DiscreteTopology (CofiniteTopology ℕ)) :=
-  propLogic9 _ _ fact68 (fun _ ↦ «conditional_rule.discrete-implies-countable-dense-homogeneous» (X := (CofiniteTopology ℕ)))
-private theorem fact70 : ¬(TopologyByExample.AbelianHomeomorphismGroup (CofiniteTopology ℕ)) :=
-  propLogic42 _ _ _ _ fact65 fact67 fact69 (fun _ _ _ ↦ «conditional_rule.slh-abelian-t0-implies-discrete» (X := (CofiniteTopology ℕ)))
-private theorem fact71 : ¬(TopologyByExample.TorsionHomeomorphismGroup (CofiniteTopology ℕ)) := TopologyByExample.HomeoGroups.cofiniteNat_not_torsion
-private theorem fact72 : TopologyByExample.CompactOpenHomeoGroup (CofiniteTopology ℕ) := TopologyByExample.HomeoGroups.cofiniteNat_compactOpenHomeoGroup
-private theorem fact73 : TopologyByExample.StronglyTwoHomogeneousSpace (CofiniteTopology ℕ) := TopologyByExample.HomeoGroups.cofiniteNat_stronglyTwoHomogeneous
-private theorem fact74 : TopologyByExample.BihomogeneousSpace (CofiniteTopology ℕ) :=
-  propLogic8 _ _ fact73 (fun _ ↦ «conditional_rule.strongly-2-homogeneous-implies-bihomogeneous» (X := (CofiniteTopology ℕ)))
-private theorem fact75 : TopologyByExample.HomogeneousSpace (CofiniteTopology ℕ) :=
-  propLogic3 _ _ fact74 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (CofiniteTopology ℕ)))
-private theorem fact76 : ¬(TopologyByExample.UniquelyHomogeneousSpace (CofiniteTopology ℕ)) :=
-  propLogic43 _ _ _ _ fact65 fact67 fact69 (fun _ _ _ ↦ «conditional_rule.slh-uniquely-homogeneous-t0-implies-discrete» (X := (CofiniteTopology ℕ)))
-private theorem fact77 : TopologyByExample.OpenOrbitsSpace (CofiniteTopology ℕ) :=
-  propLogic8 _ _ fact65 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (CofiniteTopology ℕ)))
-private theorem fact78 : CompactSpace (CofiniteTopology ℕ) :=
+private theorem fact69 : T0Space (CofiniteTopology ℕ) :=
+  propLogic8 _ _ fact68 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (CofiniteTopology ℕ)))
+private theorem fact70 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (CofiniteTopology ℕ)) := TopologyByExample.HomeoGroups.cofiniteNat_not_cdh
+private theorem fact71 : ¬(DiscreteTopology (CofiniteTopology ℕ)) :=
+  propLogic9 _ _ fact70 (fun _ ↦ «conditional_rule.discrete-implies-countable-dense-homogeneous» (X := (CofiniteTopology ℕ)))
+private theorem fact72 : ¬(TopologyByExample.AbelianHomeomorphismGroup (CofiniteTopology ℕ)) :=
+  propLogic42 _ _ _ _ fact67 fact69 fact71 (fun _ _ _ ↦ «conditional_rule.slh-abelian-t0-implies-discrete» (X := (CofiniteTopology ℕ)))
+private theorem fact73 : ¬(TopologyByExample.TorsionHomeomorphismGroup (CofiniteTopology ℕ)) := TopologyByExample.HomeoGroups.cofiniteNat_not_torsion
+private theorem fact74 : TopologyByExample.CompactOpenHomeoGroup (CofiniteTopology ℕ) := TopologyByExample.HomeoGroups.cofiniteNat_compactOpenHomeoGroup
+private theorem fact75 : TopologyByExample.StronglyTwoHomogeneousSpace (CofiniteTopology ℕ) := TopologyByExample.HomeoGroups.cofiniteNat_stronglyTwoHomogeneous
+private theorem fact76 : TopologyByExample.BihomogeneousSpace (CofiniteTopology ℕ) :=
+  propLogic8 _ _ fact75 (fun _ ↦ «conditional_rule.strongly-2-homogeneous-implies-bihomogeneous» (X := (CofiniteTopology ℕ)))
+private theorem fact77 : TopologyByExample.HomogeneousSpace (CofiniteTopology ℕ) :=
+  propLogic3 _ _ fact76 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (CofiniteTopology ℕ)))
+private theorem fact78 : ¬(TopologyByExample.UniquelyHomogeneousSpace (CofiniteTopology ℕ)) :=
+  propLogic43 _ _ _ _ fact67 fact69 fact71 (fun _ _ _ ↦ «conditional_rule.slh-uniquely-homogeneous-t0-implies-discrete» (X := (CofiniteTopology ℕ)))
+private theorem fact79 : TopologyByExample.OpenOrbitsSpace (CofiniteTopology ℕ) :=
+  propLogic8 _ _ fact67 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (CofiniteTopology ℕ)))
+private theorem fact80 : CompactSpace (CofiniteTopology ℕ) :=
   (by
     let X := ℕ
     exact (inferInstance))
-private theorem fact79 : TopologyByExample.FinitelyManyOrbitsSpace (CofiniteTopology ℕ) :=
-  propLogic33 _ _ _ fact77 fact78 (fun _ _ ↦ «conditional_rule.open-orbits-compact-implies-finitely-many-orbits» (X := (CofiniteTopology ℕ)))
-private theorem fact80 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (CofiniteTopology ℕ)) := TopologyByExample.HomeoGroups.cofiniteNat_not_hfpp
-private theorem fact81 : ¬(T2Space (CofiniteTopology ℕ)) :=
-  have h141 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h141
+private theorem fact81 : TopologyByExample.FinitelyManyOrbitsSpace (CofiniteTopology ℕ) :=
+  propLogic33 _ _ _ fact79 fact80 (fun _ _ ↦ «conditional_rule.open-orbits-compact-implies-finitely-many-orbits» (X := (CofiniteTopology ℕ)))
+private theorem fact82 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (CofiniteTopology ℕ)) := TopologyByExample.HomeoGroups.cofiniteNat_not_hfpp
+private theorem fact83 : ¬(T2Space (CofiniteTopology ℕ)) :=
+  have h145 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h145
   (by
     let X := ℕ
-    let h_infinite := h141
+    let h_infinite := h145
     exact (TopologyByExample.CofiniteTopology.not_t2Space))
-private theorem fact82 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (CofiniteTopology ℕ)) :=
-  propLogic0 _ _ _ fact67 fact81 (fun _ _ ↦ «conditional_rule.t0-admits-group-implies-t2» (X := (CofiniteTopology ℕ)))
-private theorem fact83 : PreconnectedSpace (CofiniteTopology ℕ) :=
-  have h144 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h144
+private theorem fact84 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (CofiniteTopology ℕ)) :=
+  propLogic0 _ _ _ fact69 fact83 (fun _ _ ↦ «conditional_rule.t0-admits-group-implies-t2» (X := (CofiniteTopology ℕ)))
+private theorem fact85 : PreconnectedSpace (CofiniteTopology ℕ) :=
+  have h148 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h148
   (by
     let X := ℕ
-    let h_infinite := h144
+    let h_infinite := h148
     exact (inferInstance))
-private theorem fact84 : ¬(TopologicalSpace.MetrizableSpace (CofiniteTopology ℕ)) :=
-  propLogic12 _ _ fact81 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (CofiniteTopology ℕ)))
-private theorem fact85 : ¬(Finite (CofiniteTopology ℕ)) :=
-  propLogic12 _ _ fact63 (fun _ ↦ «conditional_rule.finite-implies-finite-homeomorphism-group» (X := (CofiniteTopology ℕ)))
-private theorem fact86 : ¬(TopologyByExample.RigidSpace (sp0)) :=
-  propLogic46 _ _ fact1 («conditional_rule.open-extension-rigid» (X := (sp1)))
-private theorem fact87 : ¬(TopologyByExample.FiniteHomeomorphismGroup (sp0)) :=
-  propLogic46 _ _ fact3 («conditional_rule.open-extension-finite-homeo» (X := (sp1)))
-private theorem fact88 : ¬(TopologyByExample.CountableHomeomorphismGroup (sp0)) :=
-  propLogic46 _ _ fact9 («conditional_rule.open-extension-countable-homeo» (X := (sp1)))
-private theorem fact89 : ¬(TopologyByExample.AbelianHomeomorphismGroup (sp0)) :=
-  propLogic46 _ _ fact14 («conditional_rule.open-extension-abelian-homeo» (X := (sp1)))
-private theorem fact90 : ¬(TopologyByExample.TorsionHomeomorphismGroup (sp0)) :=
-  propLogic46 _ _ fact2 («conditional_rule.open-extension-torsion-homeo» (X := (sp1)))
-private theorem fact91 : ¬(TopologyByExample.CompactOpenHomeoGroup (sp0)) :=
-  propLogic46 _ _ fact0 («conditional_rule.open-extension-compact-open-homeo-group» (X := (sp1)))
+private theorem fact86 : ¬(TopologicalSpace.MetrizableSpace (CofiniteTopology ℕ)) :=
+  propLogic12 _ _ fact83 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (CofiniteTopology ℕ)))
+private theorem fact87 : ¬(Finite (CofiniteTopology ℕ)) :=
+  propLogic12 _ _ fact65 (fun _ ↦ «conditional_rule.finite-implies-finite-homeomorphism-group» (X := (CofiniteTopology ℕ)))
+private theorem fact88 : ¬(TopologyByExample.RigidSpace (sp0)) :=
+  propLogic44 _ _ fact1 («conditional_rule.open-extension-rigid» (X := (sp1)))
+private theorem fact89 : ¬(TopologyByExample.FiniteHomeomorphismGroup (sp0)) :=
+  propLogic44 _ _ fact3 («conditional_rule.open-extension-finite-homeo» (X := (sp1)))
+private theorem fact90 : ¬(TopologyByExample.CountableHomeomorphismGroup (sp0)) :=
+  propLogic44 _ _ fact9 («conditional_rule.open-extension-countable-homeo» (X := (sp1)))
+private theorem fact91 : ¬(TopologyByExample.AbelianHomeomorphismGroup (sp0)) :=
+  propLogic44 _ _ fact14 («conditional_rule.open-extension-abelian-homeo» (X := (sp1)))
+private theorem fact92 : ¬(TopologyByExample.TorsionHomeomorphismGroup (sp0)) :=
+  propLogic44 _ _ fact2 («conditional_rule.open-extension-torsion-homeo» (X := (sp1)))
+private theorem fact93 : ¬(TopologyByExample.CompactOpenHomeoGroup (sp0)) :=
+  propLogic44 _ _ fact0 («conditional_rule.open-extension-compact-open-homeo-group» (X := (sp1)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem condition92 : Nonempty (sp1) := by
-  have h163 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
-  let : Uncountable ℝ := h163
-  have h162 : Nonempty (sp1) := (by
+private theorem condition94 : Nonempty (sp1) := by
+  have h167 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
+  let : Uncountable ℝ := h167
+  have h166 : Nonempty (sp1) := (by
     let X := ℝ
-    let h_uncountable := h163
+    let h_uncountable := h167
     exact (TopologyByExample.CocountableTopology.nonempty))
-  exact h162
-private theorem fact93 : ¬(TopologyByExample.HomogeneousSpace (sp0)) :=
-  have _h164 : Nonempty (sp1) := condition92
-  propLogic76 _ _ («conditional_rule.open-extension-not-open-orbits» (X := (sp1)))
-private theorem fact94 : T0Space (sp0) :=
+  exact h166
+private theorem fact95 : ¬(TopologyByExample.HomogeneousSpace (sp0)) :=
+  have _h168 : Nonempty (sp1) := condition94
+  propLogic73 _ _ («conditional_rule.open-extension-not-open-orbits» (X := (sp1)))
+private theorem fact96 : T0Space (sp0) :=
   propLogic40 _ _ fact12 («conditional_rule.open-extension-t0» (X := (sp1)))
-private theorem fact95 : ¬(T1Space (sp0)) :=
-  have _h170 : Nonempty (sp1) := condition92
-  propLogic52 _ («conditional_rule.open-extension-not-t1» (X := (sp1)))
-private theorem fact96 : ¬(TopologyByExample.BihomogeneousSpace (sp0)) :=
-  propLogic0 _ _ _ fact94 fact95 (fun _ _ ↦ «conditional_rule.t0-bihomogeneous-implies-t1» (X := (sp0)))
-private theorem fact97 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (sp0)) :=
-  propLogic9 _ _ fact96 (fun _ ↦ «conditional_rule.strongly-2-homogeneous-implies-bihomogeneous» (X := (sp0)))
-private theorem fact98 : ¬(TopologyByExample.UniquelyHomogeneousSpace (sp0)) :=
-  propLogic9 _ _ fact93 (fun _ ↦ «conditional_rule.uniquely-homogeneous-implies-homogeneous» (X := (sp0)))
-private theorem fact99 : TopologyByExample.FinitelyManyOrbitsSpace (sp0) :=
+private theorem fact97 : ¬(T1Space (sp0)) :=
+  have _h174 : Nonempty (sp1) := condition94
+  propLogic49 _ («conditional_rule.open-extension-not-t1» (X := (sp1)))
+private theorem fact98 : ¬(TopologyByExample.BihomogeneousSpace (sp0)) :=
+  propLogic0 _ _ _ fact96 fact97 (fun _ _ ↦ «conditional_rule.t0-bihomogeneous-implies-t1» (X := (sp0)))
+private theorem fact99 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (sp0)) :=
+  propLogic9 _ _ fact98 (fun _ ↦ «conditional_rule.strongly-2-homogeneous-implies-bihomogeneous» (X := (sp0)))
+private theorem fact100 : ¬(TopologyByExample.UniquelyHomogeneousSpace (sp0)) :=
+  propLogic9 _ _ fact95 (fun _ ↦ «conditional_rule.uniquely-homogeneous-implies-homogeneous» (X := (sp0)))
+private theorem fact101 : TopologyByExample.FinitelyManyOrbitsSpace (sp0) :=
   propLogic40 _ _ fact16 («conditional_rule.open-extension-finitely-many-orbits» (X := (sp1)))
-private theorem fact100 : ¬(TopologyByExample.OpenOrbitsSpace (sp0)) :=
-  have _h180 : Nonempty (sp1) := condition92
-  propLogic77 _ _ («conditional_rule.open-extension-not-open-orbits» (X := (sp1)))
-private theorem fact101 : TopologyByExample.HomeomorphismFixedPointProperty (sp0) :=
-  propLogic78 _ («conditional_rule.open-extension-hfpp» (X := (sp1)))
-private theorem fact102 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (sp0)) :=
-  propLogic9 _ _ fact100 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (sp0)))
-private theorem fact103 : ¬(TopologicalSpace.SeparableSpace (sp0)) :=
-  propLogic46 _ _ fact7 («conditional_rule.open-extension-separable» (X := (sp1)))
-private theorem fact104 : TopologyByExample.CountableDenseHomogeneousSpace (sp0) :=
-  propLogic79 _ _ fact103 (fun h1 ↦ «conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := (sp0)) (h1 := h1))
-private theorem fact105 : ¬(T2Space (sp0)) :=
-  have _h192 : Nonempty (sp1) := condition92
-  propLogic52 _ («conditional_rule.open-extension-not-t2» (X := (sp1)))
-private theorem fact106 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp0)) :=
-  propLogic0 _ _ _ fact94 fact105 (fun _ _ ↦ «conditional_rule.t0-admits-group-implies-t2» (X := (sp0)))
-private theorem fact107 : CompactSpace (sp0) :=
-  propLogic78 _ («conditional_rule.open-extension-compact» (X := (sp1)))
-private theorem fact108 : PreconnectedSpace (sp0) :=
-  propLogic78 _ («conditional_rule.open-extension-connected» (X := (sp1)))
-private theorem fact109 : ¬(TopologicalSpace.MetrizableSpace (sp0)) :=
-  have _h200 : Nonempty (sp1) := condition92
-  propLogic52 _ («conditional_rule.open-extension-not-metrizable» (X := (sp1)))
-private theorem fact110 : ¬(DiscreteTopology (sp0)) :=
-  have _h203 : Nonempty (sp1) := condition92
-  propLogic52 _ («conditional_rule.open-extension-not-discrete» (X := (sp1)))
-private theorem fact111 : ¬(Finite (sp0)) :=
-  propLogic46 _ _ fact24 («conditional_rule.open-extension-finite» (X := (sp1)))
+private theorem fact102 : ¬(TopologyByExample.OpenOrbitsSpace (sp0)) :=
+  have _h184 : Nonempty (sp1) := condition94
+  propLogic74 _ _ («conditional_rule.open-extension-not-open-orbits» (X := (sp1)))
+private theorem fact103 : TopologyByExample.HomeomorphismFixedPointProperty (sp0) :=
+  propLogic75 _ («conditional_rule.open-extension-hfpp» (X := (sp1)))
+private theorem fact104 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (sp0)) :=
+  propLogic9 _ _ fact102 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (sp0)))
+private theorem fact105 : ¬(TopologicalSpace.SeparableSpace (sp0)) :=
+  propLogic44 _ _ fact7 («conditional_rule.open-extension-separable» (X := (sp1)))
+private theorem fact106 : TopologyByExample.CountableDenseHomogeneousSpace (sp0) :=
+  propLogic76 _ _ fact105 (fun h1 ↦ «conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := (sp0)) (h1 := h1))
+private theorem fact107 : ¬(T2Space (sp0)) :=
+  have _h196 : Nonempty (sp1) := condition94
+  propLogic49 _ («conditional_rule.open-extension-not-t2» (X := (sp1)))
+private theorem fact108 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp0)) :=
+  propLogic0 _ _ _ fact96 fact107 (fun _ _ ↦ «conditional_rule.t0-admits-group-implies-t2» (X := (sp0)))
+private theorem fact109 : CompactSpace (sp0) :=
+  propLogic75 _ («conditional_rule.open-extension-compact» (X := (sp1)))
+private theorem fact110 : PreconnectedSpace (sp0) :=
+  propLogic75 _ («conditional_rule.open-extension-connected» (X := (sp1)))
+private theorem fact111 : ¬(TopologicalSpace.MetrizableSpace (sp0)) :=
+  have _h204 : Nonempty (sp1) := condition94
+  propLogic49 _ («conditional_rule.open-extension-not-metrizable» (X := (sp1)))
+private theorem fact112 : ¬(DiscreteTopology (sp0)) :=
+  have _h207 : Nonempty (sp1) := condition94
+  propLogic49 _ («conditional_rule.open-extension-not-discrete» (X := (sp1)))
+private theorem fact113 : ¬(Finite (sp0)) :=
+  propLogic44 _ _ fact24 («conditional_rule.open-extension-finite» (X := (sp1)))
 -- 00000011101101101001000: cocountable-reals
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -447,37 +451,37 @@ theorem existsRow4 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t
 -- 00000100001000001101100: closed-half-plane
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness10 : (¬(TopologyByExample.RigidSpace (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.FiniteHomeomorphismGroup (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.CountableHomeomorphismGroup (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.AbelianHomeomorphismGroup (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.TorsionHomeomorphismGroup (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (TopologyByExample.CompactOpenHomeoGroup (ℝ × Set.Ico (0 : ℝ) 1)) ∧ (¬(TopologyByExample.HomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.BihomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.StronglyTwoHomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.UniquelyHomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (TopologyByExample.FinitelyManyOrbitsSpace (ℝ × Set.Ico (0 : ℝ) 1)) ∧ (¬(TopologyByExample.OpenOrbitsSpace (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.StronglyLocallyHomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (T1Space (ℝ × Set.Ico (0 : ℝ) 1)) ∧ (T2Space (ℝ × Set.Ico (0 : ℝ) 1)) ∧ (¬(CompactSpace (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (PreconnectedSpace (ℝ × Set.Ico (0 : ℝ) 1)) ∧ (TopologicalSpace.MetrizableSpace (ℝ × Set.Ico (0 : ℝ) 1)) ∧ (¬(DiscreteTopology (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(Finite (ℝ × Set.Ico (0 : ℝ) 1))) := ⟨fact33, fact34, fact35, fact36, fact37, fact44, fact45, fact46, fact47, fact48, fact49, fact51, fact52, fact53, fact54, fact55, fact56, fact43, fact57, fact50, fact58, fact59, fact60⟩
+theorem witness10 : (¬(TopologyByExample.RigidSpace (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.FiniteHomeomorphismGroup (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.CountableHomeomorphismGroup (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.AbelianHomeomorphismGroup (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.TorsionHomeomorphismGroup (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (TopologyByExample.CompactOpenHomeoGroup (ℝ × Set.Ico (0 : ℝ) 1)) ∧ (¬(TopologyByExample.HomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.BihomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.StronglyTwoHomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.UniquelyHomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (TopologyByExample.FinitelyManyOrbitsSpace (ℝ × Set.Ico (0 : ℝ) 1)) ∧ (¬(TopologyByExample.OpenOrbitsSpace (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.StronglyLocallyHomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (T1Space (ℝ × Set.Ico (0 : ℝ) 1)) ∧ (T2Space (ℝ × Set.Ico (0 : ℝ) 1)) ∧ (¬(CompactSpace (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (PreconnectedSpace (ℝ × Set.Ico (0 : ℝ) 1)) ∧ (TopologicalSpace.MetrizableSpace (ℝ × Set.Ico (0 : ℝ) 1)) ∧ (¬(DiscreteTopology (ℝ × Set.Ico (0 : ℝ) 1))) ∧ (¬(Finite (ℝ × Set.Ico (0 : ℝ) 1))) := ⟨fact33, fact34, fact35, fact36, fact37, fact44, fact45, fact46, fact47, fact48, fact49, fact51, fact52, fact56, fact55, fact57, fact58, fact43, fact59, fact50, fact60, fact61, fact62⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises10 : Core.studyRow (ℝ × Set.Ico (0 : ℝ) 1) = (fun i ↦ (1770528 : Nat).testBit i.val) :=
-  Core.mk_realises 1770528 (dec_false fact33) (dec_false fact34) (dec_false fact35) (dec_false fact36) (dec_false fact37) (dec_true fact44) (dec_false fact45) (dec_false fact46) (dec_false fact47) (dec_false fact48) (dec_true fact49) (dec_false fact51) (dec_false fact52) (dec_false fact53) (dec_false fact54) (dec_false fact55) (dec_true fact56) (dec_true fact43) (dec_false fact57) (dec_true fact50) (dec_true fact58) (dec_false fact59) (dec_false fact60)
+  Core.mk_realises 1770528 (dec_false fact33) (dec_false fact34) (dec_false fact35) (dec_false fact36) (dec_false fact37) (dec_true fact44) (dec_false fact45) (dec_false fact46) (dec_false fact47) (dec_false fact48) (dec_true fact49) (dec_false fact51) (dec_false fact52) (dec_false fact56) (dec_false fact55) (dec_false fact57) (dec_true fact58) (dec_true fact43) (dec_false fact59) (dec_true fact50) (dec_true fact60) (dec_false fact61) (dec_false fact62)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow10 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (1770528 : Nat).testBit i.val) :=
-  ⟨(ℝ × Set.Ico (0 : ℝ) 1), inferInstance, fact61, realises10⟩
+  ⟨(ℝ × Set.Ico (0 : ℝ) 1), inferInstance, fact63, realises10⟩
 -- 00000111101101001011000: cofinite-naturals
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness24 : (¬(TopologyByExample.RigidSpace (CofiniteTopology ℕ))) ∧ (¬(TopologyByExample.FiniteHomeomorphismGroup (CofiniteTopology ℕ))) ∧ (¬(TopologyByExample.CountableHomeomorphismGroup (CofiniteTopology ℕ))) ∧ (¬(TopologyByExample.AbelianHomeomorphismGroup (CofiniteTopology ℕ))) ∧ (¬(TopologyByExample.TorsionHomeomorphismGroup (CofiniteTopology ℕ))) ∧ (TopologyByExample.CompactOpenHomeoGroup (CofiniteTopology ℕ)) ∧ (TopologyByExample.HomogeneousSpace (CofiniteTopology ℕ)) ∧ (TopologyByExample.BihomogeneousSpace (CofiniteTopology ℕ)) ∧ (TopologyByExample.StronglyTwoHomogeneousSpace (CofiniteTopology ℕ)) ∧ (¬(TopologyByExample.UniquelyHomogeneousSpace (CofiniteTopology ℕ))) ∧ (TopologyByExample.FinitelyManyOrbitsSpace (CofiniteTopology ℕ)) ∧ (TopologyByExample.OpenOrbitsSpace (CofiniteTopology ℕ)) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty (CofiniteTopology ℕ))) ∧ (TopologyByExample.StronglyLocallyHomogeneousSpace (CofiniteTopology ℕ)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace (CofiniteTopology ℕ))) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure (CofiniteTopology ℕ))) ∧ (T1Space (CofiniteTopology ℕ)) ∧ (¬(T2Space (CofiniteTopology ℕ))) ∧ (CompactSpace (CofiniteTopology ℕ)) ∧ (PreconnectedSpace (CofiniteTopology ℕ)) ∧ (¬(TopologicalSpace.MetrizableSpace (CofiniteTopology ℕ))) ∧ (¬(DiscreteTopology (CofiniteTopology ℕ))) ∧ (¬(Finite (CofiniteTopology ℕ))) := ⟨fact64, fact63, fact62, fact70, fact71, fact72, fact75, fact74, fact73, fact76, fact79, fact77, fact80, fact65, fact68, fact82, fact66, fact81, fact78, fact83, fact84, fact69, fact85⟩
+theorem witness24 : (¬(TopologyByExample.RigidSpace (CofiniteTopology ℕ))) ∧ (¬(TopologyByExample.FiniteHomeomorphismGroup (CofiniteTopology ℕ))) ∧ (¬(TopologyByExample.CountableHomeomorphismGroup (CofiniteTopology ℕ))) ∧ (¬(TopologyByExample.AbelianHomeomorphismGroup (CofiniteTopology ℕ))) ∧ (¬(TopologyByExample.TorsionHomeomorphismGroup (CofiniteTopology ℕ))) ∧ (TopologyByExample.CompactOpenHomeoGroup (CofiniteTopology ℕ)) ∧ (TopologyByExample.HomogeneousSpace (CofiniteTopology ℕ)) ∧ (TopologyByExample.BihomogeneousSpace (CofiniteTopology ℕ)) ∧ (TopologyByExample.StronglyTwoHomogeneousSpace (CofiniteTopology ℕ)) ∧ (¬(TopologyByExample.UniquelyHomogeneousSpace (CofiniteTopology ℕ))) ∧ (TopologyByExample.FinitelyManyOrbitsSpace (CofiniteTopology ℕ)) ∧ (TopologyByExample.OpenOrbitsSpace (CofiniteTopology ℕ)) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty (CofiniteTopology ℕ))) ∧ (TopologyByExample.StronglyLocallyHomogeneousSpace (CofiniteTopology ℕ)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace (CofiniteTopology ℕ))) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure (CofiniteTopology ℕ))) ∧ (T1Space (CofiniteTopology ℕ)) ∧ (¬(T2Space (CofiniteTopology ℕ))) ∧ (CompactSpace (CofiniteTopology ℕ)) ∧ (PreconnectedSpace (CofiniteTopology ℕ)) ∧ (¬(TopologicalSpace.MetrizableSpace (CofiniteTopology ℕ))) ∧ (¬(DiscreteTopology (CofiniteTopology ℕ))) ∧ (¬(Finite (CofiniteTopology ℕ))) := ⟨fact66, fact65, fact64, fact72, fact73, fact74, fact77, fact76, fact75, fact78, fact81, fact79, fact82, fact67, fact70, fact84, fact68, fact83, fact80, fact85, fact86, fact71, fact87⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises24 : Core.studyRow (CofiniteTopology ℕ) = (fun i ↦ (863712 : Nat).testBit i.val) :=
-  Core.mk_realises 863712 (dec_false fact64) (dec_false fact63) (dec_false fact62) (dec_false fact70) (dec_false fact71) (dec_true fact72) (dec_true fact75) (dec_true fact74) (dec_true fact73) (dec_false fact76) (dec_true fact79) (dec_true fact77) (dec_false fact80) (dec_true fact65) (dec_false fact68) (dec_false fact82) (dec_true fact66) (dec_false fact81) (dec_true fact78) (dec_true fact83) (dec_false fact84) (dec_false fact69) (dec_false fact85)
+  Core.mk_realises 863712 (dec_false fact66) (dec_false fact65) (dec_false fact64) (dec_false fact72) (dec_false fact73) (dec_true fact74) (dec_true fact77) (dec_true fact76) (dec_true fact75) (dec_false fact78) (dec_true fact81) (dec_true fact79) (dec_false fact82) (dec_true fact67) (dec_false fact70) (dec_false fact84) (dec_true fact68) (dec_false fact83) (dec_true fact80) (dec_true fact85) (dec_false fact86) (dec_false fact71) (dec_false fact87)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow24 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (863712 : Nat).testBit i.val) :=
-  ⟨(CofiniteTopology ℕ), inferInstance, fact67, realises24⟩
+  ⟨(CofiniteTopology ℕ), inferInstance, fact69, realises24⟩
 -- 00000000001010100011000: open-extension(cocountable-reals)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness60 : (¬(TopologyByExample.RigidSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(TopologyByExample.FiniteHomeomorphismGroup (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(TopologyByExample.CountableHomeomorphismGroup (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(TopologyByExample.HomogeneousSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(TopologyByExample.BihomogeneousSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(TopologyByExample.StronglyTwoHomogeneousSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(TopologyByExample.UniquelyHomogeneousSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (TopologyByExample.FinitelyManyOrbitsSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ))) ∧ (¬(TopologyByExample.OpenOrbitsSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ))) ∧ (¬(TopologyByExample.StronglyLocallyHomogeneousSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ))) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(T1Space (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(T2Space (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (CompactSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ))) ∧ (PreconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(DiscreteTopology (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(Finite (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) := ⟨fact86, fact87, fact88, fact89, fact90, fact91, fact93, fact96, fact97, fact98, fact99, fact100, fact101, fact102, fact104, fact106, fact95, fact105, fact107, fact108, fact109, fact110, fact111⟩
+theorem witness60 : (¬(TopologyByExample.RigidSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(TopologyByExample.FiniteHomeomorphismGroup (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(TopologyByExample.CountableHomeomorphismGroup (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(TopologyByExample.HomogeneousSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(TopologyByExample.BihomogeneousSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(TopologyByExample.StronglyTwoHomogeneousSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(TopologyByExample.UniquelyHomogeneousSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (TopologyByExample.FinitelyManyOrbitsSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ))) ∧ (¬(TopologyByExample.OpenOrbitsSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ))) ∧ (¬(TopologyByExample.StronglyLocallyHomogeneousSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ))) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(T1Space (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(T2Space (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (CompactSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ))) ∧ (PreconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(DiscreteTopology (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) ∧ (¬(Finite (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)))) := ⟨fact88, fact89, fact90, fact91, fact92, fact93, fact95, fact98, fact99, fact100, fact101, fact102, fact103, fact104, fact106, fact108, fact97, fact107, fact109, fact110, fact111, fact112, fact113⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises60 : Core.studyRow (TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)) = (fun i ↦ (807936 : Nat).testBit i.val) :=
-  Core.mk_realises 807936 (dec_false fact86) (dec_false fact87) (dec_false fact88) (dec_false fact89) (dec_false fact90) (dec_false fact91) (dec_false fact93) (dec_false fact96) (dec_false fact97) (dec_false fact98) (dec_true fact99) (dec_false fact100) (dec_true fact101) (dec_false fact102) (dec_true fact104) (dec_false fact106) (dec_false fact95) (dec_false fact105) (dec_true fact107) (dec_true fact108) (dec_false fact109) (dec_false fact110) (dec_false fact111)
+  Core.mk_realises 807936 (dec_false fact88) (dec_false fact89) (dec_false fact90) (dec_false fact91) (dec_false fact92) (dec_false fact93) (dec_false fact95) (dec_false fact98) (dec_false fact99) (dec_false fact100) (dec_true fact101) (dec_false fact102) (dec_true fact103) (dec_false fact104) (dec_true fact106) (dec_false fact108) (dec_false fact97) (dec_false fact107) (dec_true fact109) (dec_true fact110) (dec_false fact111) (dec_false fact112) (dec_false fact113)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow60 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (807936 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)), inferInstance, fact94, realises60⟩
+  ⟨(TopologyByExample.OpenExtension (TopologyByExample.CocountableTopology ℝ)), inferInstance, fact96, realises60⟩
 end TopologyByExample.Slices.HomeomorphismGroups.Witnesses

@@ -133,6 +133,7 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GreedyAverage
 public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.HarvestedImplications
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
 public import TopologyByExample.Theorems.HereditarilyDecomposableInverseLimits
@@ -651,6 +652,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizab
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [LocallyConnectedSpace X] :
     LocallyPathConnectedSpace X :=
     TopologyByExample.locallyPathConnectedSpace_of_completelyMetrizable_locallyConnected
+-- completely-metrizable-strongly-locally-homogeneous-implies-cdh: Completely metrizable strongly locally homogeneous spaces are countable dense homogeneous
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] :
+    TopologyByExample.CountableDenseHomogeneousSpace X :=
+    TopologyByExample.HarvestedImplications.cdh_of_completelyMetrizable_stronglyLocallyHomogeneous
 -- completely-metrizable-union: A metrizable space that is the union of two completely metrizable subspaces is completely metrizable
 noncomputable example := @TopologyByExample.isCompletelyMetrizableSpace_of_union_eq_univ
 assert_standard_axioms TopologyByExample.isCompletelyMetrizableSpace_of_union_eq_univ
@@ -749,6 +754,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.CSpac
 -- countable-closed-refinement-countable-remainder: A countable closed refinement with a countable remainder
 noncomputable example := @TopologyByExample.pointFinite_refinement_of_countable_closed_refinement_countable_remainder
 assert_standard_axioms TopologyByExample.pointFinite_refinement_of_countable_closed_refinement_countable_remainder
+-- countable-core-compact-scott-implies-second-countable: Countable core-compact spaces with the Scott topology are second countable
+example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.CoreCompactSpace X] [TopologyByExample.ScottTopologySpace X] :
+    SecondCountableTopology X :=
+    TopologyByExample.HarvestedImplications.secondCountable_of_countable_coreCompact_scott
 -- countable-countably-compact-cover-implies-countable-extent: Countable covers by countably compact sets give countable extent
 noncomputable example := @TopologyByExample.countableExtent_of_countable_countablyCompact_cover
 assert_standard_axioms TopologyByExample.countableExtent_of_countable_countablyCompact_cover

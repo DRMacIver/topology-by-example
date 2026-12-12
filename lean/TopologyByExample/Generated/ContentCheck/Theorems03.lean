@@ -142,6 +142,7 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HahnMazurkiewicz
+public import TopologyByExample.Theorems.HarvestedImplications
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
 public import TopologyByExample.Theorems.HewittRealcompactification
@@ -920,6 +921,10 @@ example (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
 example (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
     TopologyByExample.SoberSpace X :=
     TopologyByExample.soberSpace_of_finite_of_t0Space
+-- first-countable-ccc-hausdorff-cardinality: First-countable ccc Hausdorff spaces have size at most the continuum
+example (X : Type u) [TopologicalSpace X] [T2Space X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) [FirstCountableTopology X] :
+    Cardinal.mk X ≤ Cardinal.continuum :=
+    TopologyByExample.HarvestedImplications.cardinal_le_continuum_of_ccc_firstCountable h2
 -- first-countable-unique-sequential-limits-implies-t2: First countable spaces with unique sequential limits are Hausdorff
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
     T2Space X :=
@@ -1126,6 +1131,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizab
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [TopologyByExample.EmbeddableInRealLine X] :
     LocallyCompactSpace X :=
     TopologyByExample.PolishSpaces.locallyConnected_embeddableInRealLine_locallyCompact
+-- locally-connected-zero-dimensional-lindelof-implies-second-countable: Locally connected zero-dimensional Lindelöf spaces are second countable
+example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] [LindelofSpace X] :
+    SecondCountableTopology X :=
+    TopologyByExample.HarvestedImplications.secondCountable_of_locallyConnected_zeroDimensional_lindelof
 -- ma-aleph-one-compact-t2-hereditarily-separable-implies-perfectly-normal: Under $\mathsf{MA}(\aleph_1)$, hereditarily separable compact Hausdorff spaces are perfectly normal
 noncomputable example := @TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_hereditarilySeparable_perfectlyNormal
 assert_standard_axioms TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_hereditarilySeparable_perfectlyNormal
@@ -1753,6 +1762,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.RigidSpace X] (h2 :
 -- same-closures-connected: A topology in which open sets have the same closures as in a connected topology is connected
 noncomputable example := @TopologyByExample.preconnectedSpace_of_closure_eq
 assert_standard_axioms TopologyByExample.preconnectedSpace_of_closure_eq
+-- scattered-open-orbits-implies-discrete: Scattered spaces with open homeomorphism orbits are discrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.OpenOrbitsSpace X] :
+    DiscreteTopology X :=
+    TopologyByExample.HarvestedImplications.discrete_of_scattered_openOrbits
 -- scattered-second-countable-implies-sigma-compact: Second countable scattered spaces are σ-compact
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [TopologyByExample.ScatteredSpace X] :
     SigmaCompactSpace X :=
@@ -2092,6 +2105,10 @@ example (X : Type u) [TopologicalSpace X] [T1Space X] :
 example (X : Type u) [TopologicalSpace X] [T1Space X] [Nonempty X] :
     TopologyByExample.HasClosedPoint X :=
     TopologyByExample.hasClosedPoint_of_t1Space
+-- t1-well-filtered-coherent-first-countable-implies-kc: First-countable well-filtered coherent T₁ spaces are KC
+example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.WellFilteredSpace X] [TopologyByExample.CoherentSpace X] [FirstCountableTopology X] :
+    TopologyByExample.KCSpace X :=
+    TopologyByExample.HarvestedImplications.kc_of_t1_wellFiltered_coherent_firstCountable
 -- t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional: Weakly locally compact, totally disconnected Hausdorff spaces are zero-dimensional
 example (X : Type u) [TopologicalSpace X] [T2Space X] [TotallyDisconnectedSpace X] [WeaklyLocallyCompactSpace X] :
     ZeroDimensionalSpace X :=

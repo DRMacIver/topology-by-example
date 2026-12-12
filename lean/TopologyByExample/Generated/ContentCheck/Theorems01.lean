@@ -162,6 +162,7 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GammaSelections
 public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.HarvestedImplications
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
 public import TopologyByExample.Theorems.HereditaryUnicoherence
@@ -946,8 +947,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.FinitelyManyOrbitsS
 noncomputable example := @TopologyByExample.firstCountableTopology_of_regularSpace_of_isGδ_closure
 assert_standard_axioms TopologyByExample.firstCountableTopology_of_regularSpace_of_isGδ_closure
 -- first-countable-lindelof-cardinality: First-countable Lindelöf Hausdorff spaces have size at most continuum
-noncomputable example := @TopologyByExample.CardinalFunctions.cardinal_le_continuum_of_firstCountable_lindelof
-assert_standard_axioms TopologyByExample.CardinalFunctions.cardinal_le_continuum_of_firstCountable_lindelof
+example (X : Type u) [TopologicalSpace X] [T2Space X] [FirstCountableTopology X] [LindelofSpace X] :
+    Cardinal.mk X ≤ Cardinal.continuum :=
+    TopologyByExample.CardinalFunctions.cardinal_le_continuum_of_firstCountable_lindelof
 -- first-countable-t2-countably-compact-implies-regular: First countable, countably compact Hausdorff spaces are regular
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [T2Space X] [CountablyCompactSpace X] :
     RegularSpace X :=
@@ -2202,6 +2204,10 @@ example (X : Type u) [TopologicalSpace X] [T1Space X] :
 example (X : Type u) [TopologicalSpace X] [T1Space X] (h2 : ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) :
     CountablyCompactSpace X :=
     TopologyByExample.countablyCompactSpace_of_limitPointCompact h2
+-- t1-scattered-implies-sober: Scattered T₁ spaces are sober
+example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.ScatteredSpace X] :
+    TopologyByExample.SoberSpace X :=
+    TopologyByExample.HarvestedImplications.sober_of_t1_scattered
 -- t2-sequential-weight-at-most-c-implies-cardinality-at-most-c: Hausdorff sequential spaces of weight at most continuum have cardinality at most continuum
 example (X : Type u) [TopologicalSpace X] [T2Space X] [SequentialSpace X] [TopologyByExample.WeightAtMostContinuum X] :
     Cardinal.mk X ≤ Cardinal.continuum :=

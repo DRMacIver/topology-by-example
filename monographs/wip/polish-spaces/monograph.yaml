@@ -3,8 +3,8 @@ series: Topology by Example
 status: wip
 title: Polish Spaces
 subtitle: A Work-in-Progress Partial Classification of Thirty-One Properties of Polish Spaces
-version: "0.4.2"
-date: "2026-12-09"
+version: "0.4.3"
+date: "2026-12-12"
 slice: polish-spaces
 summary: >-
   An unnumbered work-in-progress monograph classifying thirty-one connectedness,
@@ -17,11 +17,11 @@ summary: >-
   Whyburn's cut-point orderability theorem, and Ungar's Effros-based local
   connectedness and bihomogeneity theorems---restrict all Polish spaces to
   3,420 candidate profiles (completely closing the discrete, scattered, and
-  zero-dimensional strata), while 191 verified ZFC witnesses---including
+  zero-dimensional strata), while 194 verified ZFC witnesses---including
   Milnor's hairy-ball proof on S^2 and RP^2, Keller's homogeneity of the
   Hilbert cube, Bing's homogeneity of the pseudo-arc, Rubin--Schori--Walsh
   strongly infinite-dimensional totally separated spaces, Pol's weakly
   infinite-dimensional non-countable-dimensional compactum, and dense rigid
-  attachments---populate all six dimension strata and leave 3,229 unresolved
+  attachments---populate all six dimension strata and leave 3,226 unresolved
   candidates organised by descriptive-set-theoretic complexity and classical
   research frontiers.

@@ -573,3 +573,53 @@ def test_sparse_source_projection_respects_signed_coordinates_and_cap(tmp_path, 
     c.properties['alpha'].cross_ids['pi-base'] = '~P000003'
     diff = sparse.source_crosscheck(c, s, refs)
     assert diff[0]['kind'] == 'consistent-rows'
+
+
+def test_solution_witness_roundtrip_and_site(tmp_path, monkeypatch):
+    from topology_by_example import reconstruction
+    from gen_study_bundles import add_solution
+    from study_interface_check import render as render_guard
+    from study_witness_certificate import render_sharded_parts
+
+    root, c, _, old = fixture(tmp_path, monkeypatch, allow_unresolved=True)
+    s = c.slices["toy"]
+    inventory = sparse.selected_inventory(old)
+    facts = [('alpha', False), ('beta', False), ('gamma', True)]
+    monkeypatch.setattr(reconstruction, '_solution', lambda c, p: (facts, 'Example.result'))
+    monkeypatch.setattr(reconstruction, 'solution_module', lambda d: 'Example')
+    add_solution(c, s, inventory, "TBE-OP-0001", "001")
+    add_solution(c, s, inventory, "TBE-OP-0001", "001")
+    assert len(inventory["rows"]) == 2
+    with pytest.raises(ValueError, match='full study pattern'):
+        add_solution(c, s, inventory, "TBE-OP-0001", "000")
+    with pytest.raises(ValueError, match='full study pattern'):
+        sparse.check_solution(c, 'TBE-OP-0001', ['gamma'], '1', ('beta',))
+    sources, m = bundle.generate(c, list(s.properties), inventory, module_prefix=old['module_prefix'])
+    assert sparse.selected_inventory(m) == inventory
+    assert 'theorem realises1 : ∃ X : Type' in sources['AllWitnessRows.lean']
+    assert 'Example.result' in sources['AllWitnessRows.lean']
+    assert 'Witnesses.existsRow1' in render_guard(c, m, current_imports=[])
+    sharded, _ = render_sharded_parts(c, inventory, shard_count=2)
+    assert sum('Example.result' in source.body for source in sharded.values()) == 1
+    assert sparse.regenerate_bundle(c, m, generate=bundle.generate) == (sources, m)
+    dest = sparse.LEAN_DIR.joinpath(*m["module_prefix"].split("."))
+    bundle.write_bundle(sources, m, dest)
+    (root / "certificates/toy.json").write_text(json.dumps(m))
+    c = load_content(root)
+    s = c.slices['toy']
+    assert sparse.sparse_spaces(c, s) == ['s110']
+    assert result_json(decide(c, s, 4))['expression'] == {'solution': 'TBE-OP-0001'}
+    assert 'Witnesses.realises1' in '\n'.join(sparse.render_check(c, s))
+    result = build_site(tmp_path / 'site', root, SiteConfig(strict=True), with_sources=False)
+    model = result.site.decide_model('toy', '../')
+    assert model['answers']['001']['kind'] == 'witness'
+    assert 'TBE-OP-0001' in (result.out / 'monographs/toy.html').read_text()
+    facts.pop()
+    with pytest.raises(ValueError, match='full study pattern'):
+        decide(c, s, 4)
+
+
+@pytest.mark.parametrize('recipe', ['solution(foo)', 'solution(tbe-op-1)', 'solution(TBE-OP-0001)'])
+def test_malformed_solution_recipe(recipe):
+    with pytest.raises(ValueError, match='invalid solution recipe'):
+        sparse.solution_id(recipe)
