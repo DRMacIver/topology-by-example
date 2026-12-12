@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2865
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0322.not_lie_retract
+notes: >-
+  The group of matrices in SL₂(ℝ) with a lifted angle has two lifted one-parameter subgroups
+  satisfying a Weyl relation. The fourth power of their Weyl element has unbounded powers. In a
+  locally compact minimal group, analytic continuation and centrality of the common kernel of
+  continuous complex Banach algebra representations put that element in the centre of the identity
+  component. A coarsening using continuous characters then forces its powers to have compact
+  closure. The group has no small subgroups, so even allowing a locally compact minimal ambient
+  group in Question 5.26(b) does not suffice. Claude Opus 5.5 reviewed the Lean proof.
