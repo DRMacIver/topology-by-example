@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.Presentation.tbe_op_4973
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/417"
 notes: >-
   Take the mapping cone of the two relators for a² = b³ = (b⁻¹a)⁵.
   The exponent matrix has determinant one, giving acyclicity by
