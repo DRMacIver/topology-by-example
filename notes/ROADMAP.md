@@ -1,6 +1,6 @@
 # Roadmap: current state and outstanding work
 
-Maintained 11 December 2026. Read this after [`AGENTS.md`](../AGENTS.md). For monograph-series
+Maintained 12 December 2026. Read this after [`AGENTS.md`](../AGENTS.md). For monograph-series
 strategy and future volume prospectuses, see
 [the monograph series roadmap](monograph-series-roadmap.md).
 
@@ -28,9 +28,10 @@ cardinal functions, an open-problems desk, and two formalised foundational textb
    - **Complete** classification of 30 central properties over arbitrary topological spaces.
    - 104 exclusion theorems leave **1,467** candidate profiles: **1,448** realised in ZFC and **19** conditionally realised under $\mathsf{CH}$ or a normal binary Souslin tree.
    - Supersedes the earlier 28-property incomplete seventh study and includes the canonical CH complete metric biconnected construction (`Spaces/CompleteMetricBiconnected`).
-2. **Volume 2 — *Compact Hausdorff Spaces*** (`monographs/02-compact-hausdorff/`, `v0.14.0`, slice `compact-hausdorff`, `ambient: [compact, t2]`):
+2. **Volume 2 — *Compact Hausdorff Spaces*** (`monographs/02-compact-hausdorff/`, `v0.15.0`, slice `compact-hausdorff`, `ambient: [compact, t2]`):
    - Classifies 28 cardinal, convergence, hereditary, Banach-space (Corson, Eberlein, Rosenthal, Valdivia), Stone-duality ($F$-space, extremally disconnected), and structural properties.
-   - Of **598** candidates, **186** have unconditional witnesses (179 in the generated study and seven in `CompactExtraProfiles`). Of the **252** other witnessed profiles, **181** have opposing exclusions and **71** lack opposing exclusions in certified models. Models of Dow and of Dow and Tall give **32** further exclusions, including eleven via radiality of completely normal compacta (`CompactRadiality`). This leaves **39** conditional witnesses without exclusions. Model certificates concern the hypotheses, with topological implications proved separately.
+   - Of **598** candidates, **189** have unconditional witnesses (179 in the generated study and ten in `CompactExtraProfiles`). Of the **249** other witnessed profiles, **181** have opposing exclusions and **68** lack opposing exclusions in certified models. Models of Dow and of Dow and Tall give **32** further exclusions, including eleven via radiality of completely normal compacta (`CompactRadiality`). This leaves **36** conditional witnesses without exclusions. Model certificates concern the hypotheses, with topological implications proved separately.
+   - The separable continuum of `CompactOscillation` admits no nontrivial convergent sequence. Three pointed cones using it give unconditional connected profiles containing a copy of $\beta\mathbb{N}$.
    - All **160** unwitnessed candidates have conditional exclusions. Of these, 139 use ordinary forcing models and 21 use Model 12 relative to a supercompact cardinal, including six non-ccc completely normal Efimov profiles. The joint hypotheses of Model 12 also give sequentiality of countably tight compacta.
    - See [the v0.9.0 frontier audit](compact-hausdorff-study/frontier-audit-v0.9.0.md) and [the v0.3.0 handoff note](compact-hausdorff-study/handoff-v0.3.0.md) for historical progression.
 3. **Companion Work — *Set Theory by Example*** (`monographs/companions/set-theory-by-example/`, `v0.5.0`):

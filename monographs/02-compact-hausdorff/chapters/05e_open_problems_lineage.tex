@@ -2,9 +2,9 @@
 \label{ch:open-problems-lineage}
 
 \begin{summarybox}[Chapter Roadmap]
-Using only the models certified in Lean, of the $598$ candidates, $186$ have unconditional witnesses and $181$ have
-both a conditional witness and a conditional exclusion. The other $231$
-divide into $71$ with a witness only and $160$ with an exclusion only.
+Using only the models certified in Lean, of the $598$ candidates, $189$ have unconditional witnesses and $181$ have
+both a conditional witness and a conditional exclusion. The other $228$
+divide into $68$ with a witness only and $160$ with an exclusion only.
 The latter count uses Model~12 relative to a supercompact cardinal.
 Published models supply exclusions for another $32$ witnesses
 (\cref{prop:dow-radial,prop:dow-tall,thm:t5-radial}). We trace these questions in
@@ -15,7 +15,7 @@ seven sections:
     versus large-cardinal boundary, and the exclusion anatomy of all $160$
     unresolved rows (\cref{tab:anatomy-160}).
   \item \textbf{\Cref{sec:onesided-yes-frontier}:} the one-sided YES frontier
-    ($71$ conditional witnesses without formal exclusions).
+    ($68$ conditional witnesses without formal exclusions).
   \item \textbf{\Cref{sec:lineage-efimov}:} Efimov's problem~(1969) and its
     structured subfrontiers (Triples~1, 2, 4, and~5).
   \item \textbf{\Cref{sec:lineage-moore-mrowka}:} the Moore--Mr\'owka
@@ -61,9 +61,9 @@ proofs, as explained in \cref{ch:exclusions-frontier}.
 \toprule
 Tier & Evidence & Profiles & Share \\
 \midrule
-I. Unconditional & Witness in $\ZFC$ & $186$ & $31.1\%$ \\
+I. Unconditional & Witness in $\ZFC$ & $189$ & $31.6\%$ \\
 II. Two-sided & Conditional witness and exclusion & $181$ & $30.3\%$ \\
-III. One-sided YES & Conditional witness only & $71$ & $11.9\%$ \\
+III. One-sided YES & Conditional witness only & $68$ & $11.4\%$ \\
 IV. One-sided NO & Conditional exclusion only & $160$ & $26.8\%$ \\
 V. Doubly open & Neither direction covered & $0$ & $0.0\%$ \\
 \bottomrule
@@ -123,7 +123,7 @@ $\Tfive \implies \mathrm{SeqC}$ (\cref{thm:sequence-closure}) & Model~12 & $66$ 
 \label{sec:onesided-yes-frontier}
 % ============================================================================
 
-Of the $71$ witnesses in Tier~III, $32$ have opposing exclusions using
+Of the $68$ witnesses in Tier~III, $32$ have opposing exclusions using
 published models. The Lean modules \texttt{CompactModelReductions} and
 \texttt{CompactRadiality} verify the topological deductions from explicit
 hypotheses. The model constructions
@@ -241,9 +241,9 @@ for TBE-OP-1341 are recorded in
 another $11$ profiles in Tier~III, all of uncountable tightness.
 
 Counting these three groups separately from the forcing
-certificates gives $213$ profiles with two-sided evidence and $39$
-conditional witnesses still lacking an exclusion. These $39$ consist of
-$12$ large Efimov profiles, $15$ other large profiles failing sequential
+certificates gives $213$ profiles with two-sided evidence and $36$
+conditional witnesses still lacking an exclusion. These $36$ consist of
+$12$ large Efimov profiles, $12$ other large profiles failing sequential
 compactness, and $12$ sequentially compact profiles of uncountable
 tightness. The disjoint index in \cref{app:conditional} identifies the
 constructions in each exclusion group.

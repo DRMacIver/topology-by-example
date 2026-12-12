@@ -340,6 +340,9 @@ EXTRA_RECIPES = {
     201539468: r"Filled Corson tree $K$",
     201539340: r"$K$ $\vee$ compact uncountable star",
     201539328: r"$K$ $\vee$ compact supercontinuum star",
+    134234216: r"Oscillating cone over $\beta\N/(p\sim q)$",
+    134234184: r"Oscillating cone over $\beta\N/(p\sim q)\oplus S(\mathcal M)$",
+    134234176: r"Oscillating cone over $\beta\N/(p\sim q)\oplus S(\mathcal M_{2^{\cont}})$",
 }
 EXTRA_ZFC = {format(w, "028b")[::-1] for w in EXTRA_RECIPES}
 
@@ -744,7 +747,7 @@ def generate_zfc_appendix(c, m, space_names) -> str:
 
     lines = [
         "% Auto-generated table of the ZFC Compact Hausdorff witnesses",
-        f"This table lists the {len(rows) + len(EXTRA_ZFC)} distinct profiles realised in $\\ZFC$ by Lean-verified compact Hausdorff spaces and operator constructions, with the final seven constructions explained in \\cref{{sec:extra-zfc}}.",
+        f"This table lists the {len(rows) + len(EXTRA_ZFC)} distinct profiles realised in $\\ZFC$ by Lean-verified compact Hausdorff spaces and operator constructions, with the final ten constructions explained in \\cref{{sec:extra-zfc}}.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{7.4cm} >{\raggedright\arraybackslash}p{6.2cm}@{}}",
@@ -821,7 +824,7 @@ def exclusion_index(m, conditional):
               counts["thm:sequence-closure"], len(groups["thm:compact-sequentiality"]),
               len(groups["prop:dow-radial"]), len(groups["prop:dow-tall"]),
               len(groups["thm:t5-radial"]))
-    if totals != (179, 259, 39, 160, 0, 9, 18, 6, 23, 4, 17, 11):
+    if totals != (179, 259, 36, 160, 0, 9, 18, 6, 23, 4, 17, 11):
         raise ValueError(f"Review the exclusion counts in the frontier chapters: {totals}")
     order = ["sec:extra-zfc", *dict(tests), None]
     return {key: groups[key] for key in order if groups[key]}
@@ -839,7 +842,7 @@ def generate_conditional_appendix(c, m, cond_by_pat, space_names) -> str:
 
     lines = [
         "% Auto-generated table of all conditional Compact Hausdorff witnesses",
-        f"This appendix lists all {len(rows)} conditional constructions by axiom. Seven profiles also have unconditional witnesses (\\cref{{sec:extra-zfc}}).",
+        f"This appendix lists all {len(rows)} conditional constructions by axiom. Ten profiles also have unconditional witnesses (\\cref{{sec:extra-zfc}}).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{6.3cm} >{\raggedright\arraybackslash}p{4.6cm}@{}}",
