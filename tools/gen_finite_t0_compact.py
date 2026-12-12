@@ -382,6 +382,14 @@ def partition(roots: list[set[str]], shared: set[str], cost: dict[str, int],
     return [common, *parts]
 
 
+def scoped_opens(body: str, available: set[str]) -> str:
+    """Drop the optional weak-core namespace when it lives only in sibling parts."""
+    if any(k.startswith(PREFIX + "ReducedWeakCores.") for k in available):
+        return body
+    return body.replace("open MapSearch Pi1Cert.Examples ReducedWeakCores",
+                        "open MapSearch Pi1Cert.Examples")
+
+
 def extract(p: Plan, count: int = 0) -> tuple[list[str], list[str]]:
     """Read the Lean index from a previous build and slice back from the seed theorems."""
     src = doubles.DIRECTORY
@@ -446,6 +454,7 @@ def extract(p: Plan, count: int = 0) -> tuple[list[str], list[str]]:
             module, span = spans[decl]
             selected[module].update(span)
         body = "\n".join(prune(files[m], all_lines[m], selected[m]) for m in order if selected[m])
+        body = scoped_opens(body, group | groups[0])
         # AsphericalFree and Aspherical.Acyclicity are now in scope together.
         body = body.replace("(acyclic_of_simplyConnected_aspherical ha)",
                             "(TopologyByExample.acyclic_of_simplyConnected_aspherical ha)")

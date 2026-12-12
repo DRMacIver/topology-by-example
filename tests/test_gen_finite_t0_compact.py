@@ -84,6 +84,14 @@ def test_compact_plan():
     assert "withCap HigmanAspherical.double_twins" in text
 
 
+def test_part_opens_only_local_or_shared_namespaces():
+    line = "open MapSearch Pi1Cert.Examples ReducedWeakCores"
+    assert gen.scoped_opens(line, {gen.PREFIX + "ReducedCosets5.row1377313984"}) == (
+        "open MapSearch Pi1Cert.Examples"
+    )
+    assert gen.scoped_opens(line, {gen.PREFIX + "ReducedWeakCores.core"}) == line
+
+
 def test_scoped_options_stay_with_their_declarations():
     lines = [
         "@[expose] public section", "namespace A", "set_option maxHeartbeats 0 in",
