@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0602
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0602.ccc_separable
+notes: >-
+  For the compact case this follows from Todorčević’s dense metrizability theorem. See Dense
+  metrizability (Prague, July 25, 2022), first application. The direct proof for subspaces uses two
+  countable selections of families of open sets and the existence of points of continuity of Baire
+  class one functions on closed subspaces of a Polish space. Claude Opus 5.5 reviewed the Lean
+  proof.
