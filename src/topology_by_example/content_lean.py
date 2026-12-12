@@ -313,8 +313,20 @@ def needed_hand_written_modules(
     modules so typeclass synthesis always succeeds without coupling the file to unrelated spaces.
     """
     modules = hand_written_modules(lean_dir)
+    # Solution files are outside the general declaration index. A theorem can
+    # cite one by its full module-qualified name without pulling the entire
+    # solution library (and its unrelated instances) into a generated shard.
+    solutions = set()
+    for ref in _TBE_REF_RE.findall(text):
+        if not ref.startswith("TopologyByExample.OpenProblems.Solutions."):
+            continue
+        parts = ref.split(".")
+        for end in range(len(parts) - 1, 3, -1):
+            if lean_dir.joinpath(*parts[:end]).with_suffix(".lean").is_file():
+                solutions.add(".".join(parts[:end]))
+                break
     if not modules:
-        return []
+        return sorted(solutions)
     decl_to_mods, core_instance_mods, _, space_ext_instances = _hand_written_index(lean_dir)
     selected: set[str] = (set(core_instance_mods) if include_core_instances else set()) | set(extra_modules)
     for ref in _TBE_REF_RE.findall(text):
@@ -331,7 +343,7 @@ def needed_hand_written_modules(
     for mod in list(selected):
         if mod in space_ext_instances:
             selected.update(space_ext_instances[mod])
-    return [m for m in modules if m in selected]
+    return [m for m in modules if m in selected] + sorted(solutions)
 
 
 def _expr(c: Content, prop: str, term: str) -> str:

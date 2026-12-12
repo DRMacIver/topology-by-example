@@ -521,7 +521,7 @@ private theorem fact171 : ¬(FrechetUrysohnSpace TopologyByExample.MisraE0) :=
 private theorem fact172 : ¬(FrechetUrysohnSpace (sp11)) :=
   propLogic56 _ _ _ fact171 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.MisraE0)) (Y := (Ultrafilter ℕ)))
 private theorem fact173 : ¬(FirstCountableTopology TopologyByExample.MisraE0) :=
-  propLogic75 _ _ _ _ Shared03.fact109 Shared03.fact110 fact168 (fun _ _ _ ↦ «conditional_rule.p-space-first-countable-discrete» (X := (TopologyByExample.MisraE0)))
+  propLogic76 _ _ _ _ Shared03.fact109 Shared03.fact110 fact168 (fun _ _ _ ↦ «conditional_rule.p-space-first-countable-discrete» (X := (TopologyByExample.MisraE0)))
 private theorem fact174 : ¬(FirstCountableTopology (sp11)) :=
   propLogic56 _ _ _ fact173 («conditional_rule.sum-first-countable» (X := (TopologyByExample.MisraE0)) (Y := (Ultrafilter ℕ)))
 private theorem fact175 : TopologyByExample.SequentiallyDiscreteSpace (sp11) :=

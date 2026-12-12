@@ -248,7 +248,7 @@ private theorem fact37 : WeaklyLocallyCompactSpace TopologyByExample.RealScottSp
   propLogic0 _ _ fact36 (fun _ ↦ «conditional_rule.locally-compact-implies-weakly-locally-compact» (X := (TopologyByExample.RealScottSpace)))
 private theorem fact38 : ¬(Countable TopologyByExample.RealScottSpace) := TopologyByExample.RealScottSpace.not_countable
 private theorem fact39 : ¬(AlexandrovDiscrete TopologyByExample.RealScottSpace) :=
-  propLogic84 _ _ _ _ fact21 fact30 fact38 (fun _ _ _ ↦ «conditional_rule.t0-alexandrov-second-countable-implies-countable» (X := (TopologyByExample.RealScottSpace)))
+  propLogic85 _ _ _ _ fact21 fact30 fact38 (fun _ _ _ ↦ «conditional_rule.t0-alexandrov-second-countable-implies-countable» (X := (TopologyByExample.RealScottSpace)))
 private theorem fact40 : ¬(TopologyByExample.AnticompactSpace TopologyByExample.RealScottSpace) :=
   propLogic47 _ _ _ fact37 fact39 (fun _ _ ↦ «conditional_rule.anticompact-weakly-locally-compact-implies-alexandrov» (X := (TopologyByExample.RealScottSpace)))
 private theorem fact41 : ¬(TopologyByExample.AnticompactSpace (sp1)) :=
@@ -289,7 +289,7 @@ private theorem condition57 : Nonempty ℚ := by
   exact h103
 private theorem fact58 : ¬(T1Space (sp7)) :=
   have _h104 : Nonempty ℚ := condition57
-  propLogic76 _ («conditional_rule.open-extension-not-t1» (X := (ℚ)))
+  propLogic77 _ («conditional_rule.open-extension-not-t1» (X := (ℚ)))
 private theorem fact59 : ¬(T1Space (sp0)) :=
   propLogic55 _ _ _ fact58 («conditional_rule.sum-t1» (X := (TopologyByExample.FranklinCompact.Space)) (Y := (sp7)))
 private theorem fact60 : ¬(TopologyByExample.UniqueSequentialLimitsSpace (sp7)) :=
@@ -298,7 +298,7 @@ private theorem fact61 : ¬(TopologyByExample.UniqueSequentialLimitsSpace (sp0))
   propLogic55 _ _ _ fact60 («conditional_rule.sum-unique-sequential-limits» (X := (TopologyByExample.FranklinCompact.Space)) (Y := (sp7)))
 private theorem fact62 : ¬(TopologyByExample.KCSpace (sp7)) :=
   have _h113 : Nonempty ℚ := condition57
-  propLogic76 _ («conditional_rule.open-extension-not-kc-space» (X := (ℚ)))
+  propLogic77 _ («conditional_rule.open-extension-not-kc-space» (X := (ℚ)))
 private theorem fact63 : ¬(TopologyByExample.KCSpace (sp0)) :=
   propLogic55 _ _ _ fact62 («conditional_rule.sum-kc-space» (X := (TopologyByExample.FranklinCompact.Space)) (Y := (sp7)))
 private theorem fact64 : ¬(TopologyByExample.KCSquare (sp7)) :=
@@ -307,7 +307,7 @@ private theorem fact65 : ¬(TopologyByExample.KCSquare (sp0)) :=
   propLogic55 _ _ _ fact64 («conditional_rule.sum-kc-square» (X := (TopologyByExample.FranklinCompact.Space)) (Y := (sp7)))
 private theorem fact66 : ¬(T2Space (sp7)) :=
   have _h122 : Nonempty ℚ := condition57
-  propLogic76 _ («conditional_rule.open-extension-not-t2» (X := (ℚ)))
+  propLogic77 _ («conditional_rule.open-extension-not-t2» (X := (ℚ)))
 private theorem fact67 : ¬(T2Space (sp0)) :=
   propLogic55 _ _ _ fact66 («conditional_rule.sum-t2» (X := (TopologyByExample.FranklinCompact.Space)) (Y := (sp7)))
 private theorem fact68 : CompactSpace (sp7) :=
@@ -364,7 +364,7 @@ private theorem fact94 : ¬(TopologyByExample.AnticompactSpace (sp7)) :=
   propLogic9 _ _ _ fact68 fact93 (fun _ _ ↦ «conditional_rule.anticompact-compact-implies-finite» (X := (sp7)))
 private theorem fact95 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp7)) :=
   have _h177 : Nonempty ℚ := condition57
-  propLogic76 _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := (ℚ)))
+  propLogic77 _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := (ℚ)))
 private theorem fact96 : ¬(TopologyByExample.SequentiallyDiscreteSpace (sp7)) :=
   propLogic4 _ _ fact95 (fun _ ↦ «conditional_rule.sequentially-discrete-implies-totally-path-disconnected» (X := (sp7)))
 private theorem fact97 : T1Space (sp2) :=

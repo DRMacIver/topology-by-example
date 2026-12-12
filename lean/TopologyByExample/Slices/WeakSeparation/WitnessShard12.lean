@@ -264,35 +264,35 @@ private theorem fact43 : TopologyByExample.CountablyTightSpace TopologyByExample
 private theorem fact44 : TopologyByExample.CountablyTightSpace (sp8) :=
   propLogic57 _ _ _ Shared03.fact11 fact43 («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.Appert)) (Y := (TopologyByExample.Pseudocircle)))
 private theorem fact45 : ¬(T1Space (sp0)) :=
-  propLogic70 _ _ _ Shared03.fact194 («conditional_rule.sum-t1» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
+  propLogic71 _ _ _ Shared03.fact194 («conditional_rule.sum-t1» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
 private theorem fact46 : ¬(TopologyByExample.UniqueSequentialLimitsSpace (sp0)) :=
-  propLogic70 _ _ _ Shared03.fact196 («conditional_rule.sum-unique-sequential-limits» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
+  propLogic71 _ _ _ Shared03.fact196 («conditional_rule.sum-unique-sequential-limits» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
 private theorem fact47 : ¬(TopologyByExample.KCSpace (sp0)) :=
-  propLogic70 _ _ _ Shared03.fact185 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
+  propLogic71 _ _ _ Shared03.fact185 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
 private theorem fact48 : ¬(TopologyByExample.KCSquare (sp0)) :=
-  propLogic70 _ _ _ Shared03.fact186 («conditional_rule.sum-kc-square» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
+  propLogic71 _ _ _ Shared03.fact186 («conditional_rule.sum-kc-square» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
 private theorem fact49 : ¬(T2Space (sp0)) :=
-  propLogic70 _ _ _ Shared03.fact195 («conditional_rule.sum-t2» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
+  propLogic71 _ _ _ Shared03.fact195 («conditional_rule.sum-t2» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
 private theorem fact50 : ¬(CompactSpace (sp0)) :=
-  propLogic71 _ _ _ Shared01.fact198 («conditional_rule.sum-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
+  propLogic72 _ _ _ Shared01.fact198 («conditional_rule.sum-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
 private theorem fact51 : CountablyCompactSpace (sp0) :=
-  propLogic69 _ _ _ Shared03.fact181 Shared01.fact209 («conditional_rule.sum-countably-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
+  propLogic70 _ _ _ Shared03.fact181 Shared01.fact209 («conditional_rule.sum-countably-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
 private theorem fact52 : ¬(TopologyByExample.AnticompactSpace (sp0)) :=
-  propLogic70 _ _ _ Shared03.fact175 («conditional_rule.sum-anticompact» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
+  propLogic71 _ _ _ Shared03.fact175 («conditional_rule.sum-anticompact» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
 private theorem fact53 : LocallyCompactSpace (sp0) :=
-  propLogic69 _ _ _ Shared03.fact187 Shared01.fact220 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
+  propLogic70 _ _ _ Shared03.fact187 Shared01.fact220 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
 private theorem fact54 : ¬(TopologyByExample.CoherentSpace (sp0)) :=
-  propLogic70 _ _ _ Shared03.fact174 («conditional_rule.sum-coherent» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
+  propLogic71 _ _ _ Shared03.fact174 («conditional_rule.sum-coherent» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
 private theorem fact55 : SequentialSpace (sp0) :=
-  propLogic69 _ _ _ Shared03.fact191 Shared01.fact221 («conditional_rule.sum-sequential» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
+  propLogic70 _ _ _ Shared03.fact191 Shared01.fact221 («conditional_rule.sum-sequential» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
 private theorem fact56 : ¬(FrechetUrysohnSpace (sp0)) :=
-  propLogic71 _ _ _ Shared01.fact213 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
+  propLogic72 _ _ _ Shared01.fact213 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
 private theorem fact57 : ¬(FirstCountableTopology (sp0)) :=
-  propLogic71 _ _ _ Shared01.fact212 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
+  propLogic72 _ _ _ Shared01.fact212 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
 private theorem fact58 : ¬(TopologyByExample.SequentiallyDiscreteSpace (sp0)) :=
-  propLogic70 _ _ _ Shared03.fact193 («conditional_rule.sum-sequentially-discrete» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
+  propLogic71 _ _ _ Shared03.fact193 («conditional_rule.sum-sequentially-discrete» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
 private theorem fact59 : TopologyByExample.CountablyTightSpace (sp0) :=
-  propLogic69 _ _ _ Shared03.fact180 Shared01.fact205 («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
+  propLogic70 _ _ _ Shared03.fact180 Shared01.fact205 («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.PosetTwoZeros)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
 private theorem fact60 : ¬(TopologyByExample.AnticompactSpace (sp6)) :=
   propLogic56 _ _ _ Shared00.fact57 («conditional_rule.sum-anticompact» (X := (TopologyByExample.LongRay)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact61 : FirstCountableTopology (sp6) :=

@@ -9,6 +9,7 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
@@ -26,6 +27,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CHScatteredQuotients
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.ClosureComplementOriginal
+public import TopologyByExample.Spaces.CodedCylinderSpace
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
@@ -384,6 +386,14 @@ example : Nonempty TopologyByExample.CantorCubeContinuum.Space :=
 -- Condition nontrivial of cantor-cube-continuum
 example : Nontrivial TopologyByExample.CantorCubeContinuum.Space :=
     TopologyByExample.CantorCubeContinuum.nontrivial
+-- cofinite-point-coded-cylinder-space
+noncomputable example : TopologicalSpace (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point) := inferInstance
+-- Condition nonempty of cofinite-point-coded-cylinder-space
+example : Nonempty (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point) :=
+    inferInstance
+-- Condition nontrivial of cofinite-point-coded-cylinder-space
+example : Nontrivial (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point) :=
+    inferInstance
 -- complete-erdos-dispersion-space
 noncomputable example : TopologicalSpace TopologyByExample.CompleteErdosInfinity := inferInstance
 -- complete-erdos-dispersion-space: cardinality-c = true

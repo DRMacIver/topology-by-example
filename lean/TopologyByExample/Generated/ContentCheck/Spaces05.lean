@@ -101,6 +101,7 @@ public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableDimensionObstructions
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact
@@ -275,6 +276,10 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.CocountableTopology X)) :=
     TopologyByExample.CocountableTopology.not_biconnected
+-- Family value cocountable-topology/not-countable-dimensional: countable-dimensional = false when uncountable
+example (X : Type u) [h_uncountable : Uncountable X] :
+    ¬(TopologyByExample.CountableDimensionalSpace (TopologyByExample.CocountableTopology X)) :=
+    TopologyByExample.CocountableTopology.not_countableDimensional
 -- Family value cocountable-topology/not-separable: separable = false when uncountable
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(TopologicalSpace.SeparableSpace (TopologyByExample.CocountableTopology X)) :=
@@ -415,6 +420,10 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.CocountableTopology X)) := by
   exact TopologyByExample.CocountableTopology.not_biconnected
+-- cocountable-reals: countable-dimensional = false, from cocountable-topology/not-countable-dimensional, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    ¬(TopologyByExample.CountableDimensionalSpace (TopologyByExample.CocountableTopology X)) := by
+  exact TopologyByExample.CocountableTopology.not_countableDimensional
 -- cocountable-reals: separable = false, from cocountable-topology/not-separable, for every parameter of the hypothesis
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(TopologicalSpace.SeparableSpace (TopologyByExample.CocountableTopology X)) := by

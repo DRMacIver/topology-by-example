@@ -13,6 +13,7 @@ public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.DuplicateSeparation
 public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
@@ -134,6 +135,7 @@ public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DenseOpenRefinement
 public import TopologyByExample.Theorems.DenseSubspaces
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
+public import TopologyByExample.Theorems.DimensionOrigins
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
@@ -265,6 +267,7 @@ public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.ScaleRealExamples
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
+public import TopologyByExample.Theorems.SecondScottSobriety
 public import TopologyByExample.Theorems.SelectionCardinalResults
 public import TopologyByExample.Theorems.SelectionCovers
 public import TopologyByExample.Theorems.Separation
@@ -387,6 +390,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (T0Space (TopologyByExample.AlexandroffDuplicate X)) ↔ (T0Space X) :=
     TopologyByExample.AlexandroffDuplicate.t0Space_iff
+-- alexandroff-duplicate-well-filtered: An Alexandroff duplicate is well-filtered iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.WellFilteredSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.WellFilteredSpace X) :=
+    TopologyByExample.AlexandroffDuplicate.wellFilteredSpace_iff
 -- alexandrov-implies-first-countable: Alexandrov spaces are first countable
 example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
     FirstCountableTopology X :=
@@ -594,6 +601,14 @@ assert_standard_axioms TopologyByExample.isPreconnected_preimage_of_connectedFib
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CoreCompactSpace (TopologyByExample.CofinitePoint X)) ↔ (TopologyByExample.CoreCompactSpace X) :=
     TopologyByExample.CofinitePoint.coreCompactSpace_iff
+-- cofinite-point-countable-dimensional: Countable dimension of the cofinite-point extension
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.CountableDimensionalSpace (TopologyByExample.CofinitePoint X)) ↔ (TopologyByExample.CountableDimensionalSpace X) :=
+    TopologyByExample.CofinitePoint.countableDimensional_iff
+-- cofinite-point-finite-dimensional: Cofinite-point extensions preserve finite dimensionality
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteDimensionalSpace X] :
+    TopologyByExample.FiniteDimensionalSpace (TopologyByExample.CofinitePoint X) :=
+    TopologyByExample.CofinitePoint.finiteDimensional
 -- cofinite-point-finite: A cofinite-point extension is finite iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (Finite (TopologyByExample.CofinitePoint X)) ↔ (Finite X) :=
@@ -2025,6 +2040,10 @@ example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
     TopologicalSpace.SeparableSpace X :=
     inferInstance
+-- second-countable-locally-compact-scott-d-space-implies-sober: Second countable locally compact dcpos in the Scott topology are sober
+example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [TopologyByExample.ScottTopologySpace X] [TopologyByExample.DSpace X] :
+    TopologyByExample.SoberSpace X :=
+    TopologyByExample.SecondScott.soberSpace
 -- second-countable-t0-implies-cardinality-at-most-2-to-c: Every second countable T₀ space has cardinality at most $2^{\mathfrak{c}}$
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [T0Space X] :
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=

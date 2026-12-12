@@ -10,6 +10,7 @@ public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.OnePoint
@@ -32,6 +33,7 @@ public import TopologyByExample.Spaces.ClopenDispersionTree
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.ClosureComplementOriginal
+public import TopologyByExample.Spaces.CodedCylinderSpace
 public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CollapsedBernstein
@@ -611,6 +613,14 @@ assert_standard_axioms TopologyByExample.DeletedDiameter.isClosed_isDiscrete_mk_
 -- Condition nonempty of deleted-diameter
 example : Nonempty TopologyByExample.DeletedDiameter :=
     inferInstance
+-- duplicate-cofinite-point-coded-cylinder-space
+noncomputable example : TopologicalSpace (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point)) := inferInstance
+-- Condition nonempty of duplicate-cofinite-point-coded-cylinder-space
+example : Nonempty (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point)) :=
+    TopologyByExample.AlexandroffDuplicate.nonempty
+-- Condition nontrivial of duplicate-cofinite-point-coded-cylinder-space
+example : Nontrivial (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point)) :=
+    TopologyByExample.AlexandroffDuplicate.nontrivial
 -- duplicate-countable-branch-space
 noncomputable example : TopologicalSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point) := inferInstance
 -- Condition nonempty of duplicate-countable-branch-space

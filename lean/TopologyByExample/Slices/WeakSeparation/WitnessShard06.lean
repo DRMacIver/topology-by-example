@@ -532,35 +532,35 @@ private theorem fact164 : ¬(TopologyByExample.SequentiallyDiscreteSpace (sp1)) 
 private theorem fact165 : TopologyByExample.CountablyTightSpace (sp1) :=
   propLogic57 _ _ _ Shared03.fact222 fact147 («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.FranklinCompact.Space)) (Y := (sp10)))
 private theorem fact166 : T1Space (sp0) :=
-  propLogic69 _ _ _ Shared01.fact249 Shared02.fact195 («conditional_rule.sum-t1» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
+  propLogic70 _ _ _ Shared01.fact249 Shared02.fact195 («conditional_rule.sum-t1» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
 private theorem fact167 : ¬(TopologyByExample.UniqueSequentialLimitsSpace (sp0)) :=
-  propLogic70 _ _ _ Shared01.fact251 («conditional_rule.sum-unique-sequential-limits» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
+  propLogic71 _ _ _ Shared01.fact251 («conditional_rule.sum-unique-sequential-limits» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
 private theorem fact168 : ¬(TopologyByExample.KCSpace (sp0)) :=
-  propLogic70 _ _ _ Shared01.fact241 («conditional_rule.sum-kc-space» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
+  propLogic71 _ _ _ Shared01.fact241 («conditional_rule.sum-kc-space» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
 private theorem fact169 : ¬(TopologyByExample.KCSquare (sp0)) :=
-  propLogic70 _ _ _ Shared01.fact242 («conditional_rule.sum-kc-square» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
+  propLogic71 _ _ _ Shared01.fact242 («conditional_rule.sum-kc-square» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
 private theorem fact170 : ¬(T2Space (sp0)) :=
-  propLogic70 _ _ _ Shared01.fact250 («conditional_rule.sum-t2» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
+  propLogic71 _ _ _ Shared01.fact250 («conditional_rule.sum-t2» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
 private theorem fact171 : ¬(CompactSpace (sp0)) :=
-  propLogic71 _ _ _ Shared02.fact162 («conditional_rule.sum-compact» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
+  propLogic72 _ _ _ Shared02.fact162 («conditional_rule.sum-compact» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
 private theorem fact172 : CountablyCompactSpace (sp0) :=
-  propLogic69 _ _ _ Shared01.fact238 Shared02.fact174 («conditional_rule.sum-countably-compact» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
+  propLogic70 _ _ _ Shared01.fact238 Shared02.fact174 («conditional_rule.sum-countably-compact» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
 private theorem fact173 : ¬(TopologyByExample.AnticompactSpace (sp0)) :=
-  propLogic71 _ _ _ Shared02.fact160 («conditional_rule.sum-anticompact» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
+  propLogic72 _ _ _ Shared02.fact160 («conditional_rule.sum-anticompact» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
 private theorem fact174 : LocallyCompactSpace (sp0) :=
-  propLogic69 _ _ _ Shared01.fact243 Shared02.fact189 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
+  propLogic70 _ _ _ Shared01.fact243 Shared02.fact189 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
 private theorem fact175 : ¬(TopologyByExample.CoherentSpace (sp0)) :=
-  propLogic70 _ _ _ Shared01.fact231 («conditional_rule.sum-coherent» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
+  propLogic71 _ _ _ Shared01.fact231 («conditional_rule.sum-coherent» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
 private theorem fact176 : SequentialSpace (sp0) :=
-  propLogic69 _ _ _ Shared01.fact245 Shared02.fact190 («conditional_rule.sum-sequential» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
+  propLogic70 _ _ _ Shared01.fact245 Shared02.fact190 («conditional_rule.sum-sequential» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
 private theorem fact177 : FrechetUrysohnSpace (sp0) :=
-  propLogic69 _ _ _ Shared01.fact240 Shared02.fact180 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
+  propLogic70 _ _ _ Shared01.fact240 Shared02.fact180 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
 private theorem fact178 : ¬(FirstCountableTopology (sp0)) :=
-  propLogic71 _ _ _ Shared02.fact179 («conditional_rule.sum-first-countable» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
+  propLogic72 _ _ _ Shared02.fact179 («conditional_rule.sum-first-countable» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
 private theorem fact179 : ¬(TopologyByExample.SequentiallyDiscreteSpace (sp0)) :=
-  propLogic71 _ _ _ Shared02.fact193 («conditional_rule.sum-sequentially-discrete» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
+  propLogic72 _ _ _ Shared02.fact193 («conditional_rule.sum-sequentially-discrete» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
 private theorem fact180 : TopologyByExample.CountablyTightSpace (sp0) :=
-  propLogic69 _ _ _ Shared01.fact237 Shared02.fact170 («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
+  propLogic70 _ _ _ Shared01.fact237 Shared02.fact170 («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.Telophase)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FortTwoToC.Space))))
 private theorem fact181 : T1Space (sp6) :=
   propLogic24 _ _ _ Shared01.fact109 Shared03.fact272 («conditional_rule.sum-t1» (X := (sp9)) (Y := (CofiniteTopology ℕ)))
 private theorem fact182 : ¬(TopologyByExample.UniqueSequentialLimitsSpace (sp6)) :=
@@ -668,7 +668,7 @@ private theorem fact230 : ¬(TopologyByExample.HasNontrivialConvergentSequence T
 private theorem fact231 : ¬(AlexandrovDiscrete TopologyByExample.LexicographicIntegerOmegaOne) :=
   propLogic4 _ _ fact228 (fun _ ↦ «conditional_rule.alexandrov-implies-locally-compact» (X := (TopologyByExample.LexicographicIntegerOmegaOne)))
 private theorem fact232 : ¬(SequentialSpace TopologyByExample.LexicographicIntegerOmegaOne) :=
-  propLogic72 _ _ _ fact230 fact231 (fun _ h2 ↦ «conditional_rule.sequential-no-injective-convergent-sequence-implies-alexandrov» (X := (TopologyByExample.LexicographicIntegerOmegaOne)) (h2 := h2))
+  propLogic73 _ _ _ fact230 fact231 (fun _ h2 ↦ «conditional_rule.sequential-no-injective-convergent-sequence-implies-alexandrov» (X := (TopologyByExample.LexicographicIntegerOmegaOne)) (h2 := h2))
 private theorem fact233 : ¬(FrechetUrysohnSpace TopologyByExample.LexicographicIntegerOmegaOne) :=
   propLogic4 _ _ fact232 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.LexicographicIntegerOmegaOne)))
 private theorem fact234 : ¬(FirstCountableTopology TopologyByExample.LexicographicIntegerOmegaOne) :=
@@ -693,9 +693,9 @@ private theorem fact236 : TopologyByExample.RadialSpace TopologyByExample.Lexico
 private theorem fact237 : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.LexicographicIntegerOmegaOne) :=
   propLogic6 _ _ _ fact236 fact233 (fun _ _ ↦ «conditional_rule.radial-countable-tightness-implies-frechet-urysohn» (X := (TopologyByExample.LexicographicIntegerOmegaOne)))
 private theorem fact238 : TopologyByExample.KCSpace (sp9) :=
-  propLogic73 _ _ _ _ _ _ _ _ _ _ Shared03.fact154 Shared03.fact162 («conditional_rule.one-point-compactification-domain-transfers» (X := (TopologyByExample.OpenLongRay)))
+  propLogic74 _ _ _ _ _ _ _ _ _ _ Shared03.fact154 Shared03.fact162 («conditional_rule.one-point-compactification-domain-transfers» (X := (TopologyByExample.OpenLongRay)))
 private theorem fact239 : T2Space (sp9) :=
-  propLogic74 _ _ _ Shared03.fact154 Shared03.fact155 («conditional_rule.one-point-compactification-t2» (X := (TopologyByExample.OpenLongRay)))
+  propLogic75 _ _ _ Shared03.fact154 Shared03.fact155 («conditional_rule.one-point-compactification-t2» (X := (TopologyByExample.OpenLongRay)))
 private theorem fact240 : TopologyByExample.KCSquare (sp9) :=
   propLogic1 _ _ fact239 (fun _ ↦ «conditional_rule.t2-implies-kc-square» (X := (sp9)))
 -- 000000000000000: sum(johnstone-dcpo, double-ultrafilter)

@@ -186,15 +186,15 @@ private noncomputable abbrev sp10 := (TopologyByExample.TightNovak.Space) ⊕ (O
 private noncomputable abbrev sp11 := (ℝ × ℝ) ⊕ (OnePoint TopologyByExample.ArensFort)
 private noncomputable abbrev sp12 := (TopologyByExample.Appert) ⊕ (OnePoint ℚ)
 private theorem fact0 : ¬(T1Space (sp0)) :=
-  propLogic70 _ _ _ Shared03.fact194 («conditional_rule.sum-t1» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
+  propLogic71 _ _ _ Shared03.fact194 («conditional_rule.sum-t1» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
 private theorem fact1 : ¬(TopologyByExample.UniqueSequentialLimitsSpace (sp0)) :=
-  propLogic70 _ _ _ Shared03.fact196 («conditional_rule.sum-unique-sequential-limits» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
+  propLogic71 _ _ _ Shared03.fact196 («conditional_rule.sum-unique-sequential-limits» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
 private theorem fact2 : ¬(TopologyByExample.KCSpace (sp0)) :=
-  propLogic70 _ _ _ Shared03.fact185 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
+  propLogic71 _ _ _ Shared03.fact185 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
 private theorem fact3 : ¬(TopologyByExample.KCSquare (sp0)) :=
-  propLogic70 _ _ _ Shared03.fact186 («conditional_rule.sum-kc-square» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
+  propLogic71 _ _ _ Shared03.fact186 («conditional_rule.sum-kc-square» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
 private theorem fact4 : ¬(T2Space (sp0)) :=
-  propLogic70 _ _ _ Shared03.fact195 («conditional_rule.sum-t2» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
+  propLogic71 _ _ _ Shared03.fact195 («conditional_rule.sum-t2» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
 private theorem fact5 : TopologyByExample.KCSquare TopologyByExample.OrdinalFan := TopologyByExample.OrdinalFan.instKCSquare
 private theorem fact6 : ¬(T2Space TopologyByExample.OrdinalFan) := TopologyByExample.OrdinalFan.not_t2Space
 private theorem fact7 : ¬(CompactSpace TopologyByExample.OrdinalFan) :=
@@ -202,14 +202,14 @@ private theorem fact7 : ¬(CompactSpace TopologyByExample.OrdinalFan) :=
 private theorem fact8 : ¬(CompactSpace (sp4)) :=
   propLogic26 _ _ _ fact7 («conditional_rule.sum-compact» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.FranklinCompact.Space)))
 private theorem fact9 : ¬(CompactSpace (sp0)) :=
-  propLogic71 _ _ _ fact8 («conditional_rule.sum-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
+  propLogic72 _ _ _ fact8 («conditional_rule.sum-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
 private theorem fact10 : CountablyCompactSpace TopologyByExample.OrdinalFan := TopologyByExample.OrdinalFan.instCountablyCompactSpace
 private theorem fact11 : CountablyCompactSpace (sp4) :=
   propLogic24 _ _ _ fact10 Shared03.fact224 («conditional_rule.sum-countably-compact» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.FranklinCompact.Space)))
 private theorem fact12 : CountablyCompactSpace (sp0) :=
-  propLogic69 _ _ _ Shared03.fact181 fact11 («conditional_rule.sum-countably-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
+  propLogic70 _ _ _ Shared03.fact181 fact11 («conditional_rule.sum-countably-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
 private theorem fact13 : ¬(TopologyByExample.AnticompactSpace (sp0)) :=
-  propLogic70 _ _ _ Shared03.fact175 («conditional_rule.sum-anticompact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
+  propLogic71 _ _ _ Shared03.fact175 («conditional_rule.sum-anticompact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
 private theorem fact14 : TopologyByExample.KCSpace TopologyByExample.OrdinalFan :=
   propLogic1 _ _ fact5 (fun _ ↦ «conditional_rule.kc-square-implies-kc» (X := (TopologyByExample.OrdinalFan)))
 private theorem fact15 : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.OrdinalFan :=
@@ -225,32 +225,32 @@ private theorem fact19 : ¬(LocallyCompactSpace TopologyByExample.OrdinalFan) :=
 private theorem fact20 : ¬(LocallyCompactSpace (sp4)) :=
   propLogic26 _ _ _ fact19 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.FranklinCompact.Space)))
 private theorem fact21 : ¬(LocallyCompactSpace (sp0)) :=
-  propLogic71 _ _ _ fact20 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
+  propLogic72 _ _ _ fact20 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
 private theorem fact22 : ¬(TopologyByExample.CoherentSpace (sp0)) :=
-  propLogic70 _ _ _ Shared03.fact174 («conditional_rule.sum-coherent» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
+  propLogic71 _ _ _ Shared03.fact174 («conditional_rule.sum-coherent» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
 private theorem fact23 : FrechetUrysohnSpace TopologyByExample.OrdinalFan := TopologyByExample.OrdinalFan.instFrechetUrysohnSpace
 private theorem fact24 : SequentialSpace TopologyByExample.OrdinalFan :=
   propLogic0 _ _ fact23 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.OrdinalFan)))
 private theorem fact25 : SequentialSpace (sp4) :=
   propLogic24 _ _ _ fact24 Shared03.fact221 («conditional_rule.sum-sequential» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.FranklinCompact.Space)))
 private theorem fact26 : SequentialSpace (sp0) :=
-  propLogic69 _ _ _ Shared03.fact191 fact25 («conditional_rule.sum-sequential» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
+  propLogic70 _ _ _ Shared03.fact191 fact25 («conditional_rule.sum-sequential» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
 private theorem fact27 : ¬(FrechetUrysohnSpace (sp4)) :=
   propLogic30 _ _ _ Shared03.fact226 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.FranklinCompact.Space)))
 private theorem fact28 : ¬(FrechetUrysohnSpace (sp0)) :=
-  propLogic71 _ _ _ fact27 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
+  propLogic72 _ _ _ fact27 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
 private theorem fact29 : ¬(FirstCountableTopology (sp4)) :=
   propLogic30 _ _ _ Shared03.fact227 («conditional_rule.sum-first-countable» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.FranklinCompact.Space)))
 private theorem fact30 : ¬(FirstCountableTopology (sp0)) :=
-  propLogic71 _ _ _ fact29 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
+  propLogic72 _ _ _ fact29 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
 private theorem fact31 : ¬(TopologyByExample.SequentiallyDiscreteSpace (sp0)) :=
-  propLogic70 _ _ _ Shared03.fact193 («conditional_rule.sum-sequentially-discrete» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
+  propLogic71 _ _ _ Shared03.fact193 («conditional_rule.sum-sequentially-discrete» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
 private theorem fact32 : TopologyByExample.CountablyTightSpace TopologyByExample.OrdinalFan :=
   propLogic1 _ _ fact24 (fun _ ↦ «conditional_rule.sequential-implies-countable-tightness» (X := (TopologyByExample.OrdinalFan)))
 private theorem fact33 : TopologyByExample.CountablyTightSpace (sp4) :=
   propLogic24 _ _ _ fact32 Shared03.fact222 («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.FranklinCompact.Space)))
 private theorem fact34 : TopologyByExample.CountablyTightSpace (sp0) :=
-  propLogic69 _ _ _ Shared03.fact180 fact33 («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
+  propLogic70 _ _ _ Shared03.fact180 fact33 («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp4)))
 private theorem fact35 : ¬(T1Space (sp7)) :=
   propLogic55 _ _ _ Shared03.fact194 («conditional_rule.sum-t1» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact36 : ¬(TopologyByExample.UniqueSequentialLimitsSpace (sp7)) :=
@@ -514,7 +514,7 @@ private theorem fact164 : TopologyByExample.UniqueSequentialLimitsSpace (OnePoin
 private theorem fact165 : TopologyByExample.UniqueSequentialLimitsSpace (sp12) :=
   propLogic24 _ _ _ Shared03.fact20 fact164 («conditional_rule.sum-unique-sequential-limits» (X := (TopologyByExample.Appert)) (Y := (OnePoint ℚ)))
 private theorem fact166 : TopologyByExample.KCSpace (OnePoint ℚ) :=
-  propLogic73 _ _ _ _ _ _ _ _ _ _ Shared00.fact107 Shared00.fact105 («conditional_rule.one-point-compactification-domain-transfers» (X := (ℚ)))
+  propLogic74 _ _ _ _ _ _ _ _ _ _ Shared00.fact107 Shared00.fact105 («conditional_rule.one-point-compactification-domain-transfers» (X := (ℚ)))
 private theorem fact167 : TopologyByExample.KCSpace (sp12) :=
   propLogic24 _ _ _ Shared03.fact17 fact166 («conditional_rule.sum-kc-space» (X := (TopologyByExample.Appert)) (Y := (OnePoint ℚ)))
 private theorem fact168 : CompactSpace (OnePoint ℚ) :=

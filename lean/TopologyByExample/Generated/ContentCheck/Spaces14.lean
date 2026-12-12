@@ -117,6 +117,7 @@ public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DenseTraceBiconnected
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
+public import TopologyByExample.Theorems.DimensionOrigins
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
@@ -174,6 +175,7 @@ public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesClassic3
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
+public import TopologyByExample.Theorems.PowerDimensions
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
@@ -559,6 +561,12 @@ noncomputable example : TopologicalSpace (ℕ → TopologyByExample.LineWithOrig
 -- countable-power-line-two-origins: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace (ℕ → TopologyByExample.LineWithOrigins Bool) :=
     TopologyByExample.OpenProblemSpaceProperties.countablePower_lineTwoOrigins_arcConnected
+-- countable-power-line-two-origins: countable-dimensional = false
+example : ¬(TopologyByExample.CountableDimensionalSpace (ℕ → TopologyByExample.LineWithOrigins Bool)) :=
+    (TopologyByExample.LineWithOrigins.countablePower_dimensions (I := Bool)).2.1
+-- countable-power-line-two-origins: finite-dimensional = false
+example : ¬(TopologyByExample.FiniteDimensionalSpace (ℕ → TopologyByExample.LineWithOrigins Bool)) :=
+    (TopologyByExample.LineWithOrigins.countablePower_dimensions (I := Bool)).1
 -- Condition nonempty of countable-power-line-two-origins
 example : Nonempty (ℕ → TopologyByExample.LineWithOrigins Bool) :=
     inferInstance
@@ -584,6 +592,9 @@ noncomputable example : TopologicalSpace TopologyByExample.DoubleOriginPlane := 
 -- double-origin-plane: baire = true
 example : BaireSpace TopologyByExample.DoubleOriginPlane :=
     TopologyByExample.DoubleOriginPlane.baireSpace
+-- double-origin-plane: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.DoubleOriginPlane :=
+    TopologyByExample.DoubleOriginPlane.countableDimensional
 -- double-origin-plane: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DoubleOriginPlane :=
     TopologyByExample.DoubleOriginPlane.locallyArcConnectedSpace

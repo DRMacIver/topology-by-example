@@ -4480,7 +4480,7 @@ private theorem fact2009 : ¬(ZeroDimensionalSpace TopologyByExample.Ultrafilter
 private theorem fact2010 : ¬(ZeroDimensionalSpace (sp13)) :=
   propLogic208 _ _ _ fact1956 fact1956 fact2009 («conditional_rule.wedge-zero-dimensional» (X := (TopologyByExample.UltrafilterCantorChain)) (Y := (TopologyByExample.UltrafilterCantorChain)))
 private theorem fact2011 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.UltrafilterCantorChain) :=
-  propLogic262 _ _ _ _ fact1950 fact1951 fact1953 (fun _ h2 _ ↦ «conditional_rule.biconnected-not-dispersion-scattered-implies-finite» (X := (TopologyByExample.UltrafilterCantorChain)) (h2 := h2))
+  propLogic263 _ _ _ _ fact1950 fact1951 fact1953 (fun _ h2 _ ↦ «conditional_rule.biconnected-not-dispersion-scattered-implies-finite» (X := (TopologyByExample.UltrafilterCantorChain)) (h2 := h2))
 private theorem fact2012 : ¬(TopologyByExample.ScatteredSpace (sp13)) :=
   propLogic208 _ _ _ fact1956 fact1956 fact2011 («conditional_rule.wedge-scattered» (X := (TopologyByExample.UltrafilterCantorChain)) (Y := (TopologyByExample.UltrafilterCantorChain)))
 private theorem fact2013 : ¬(DiscreteTopology (sp13)) :=

@@ -212,7 +212,7 @@ private theorem fact10 : TopologyByExample.WellFilteredSpace (sp8) :=
   propLogic0 _ _ Shared00.fact202 (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (sp8)))
 private theorem fact11 : ¬(FirstCountableTopology (sp8)) := TopologyByExample.VanDouwen.not_firstCountableTopology TopologyByExample.MADSlicing.labelledFamily
 private theorem fact12 : ¬(LocallyCompactSpace (sp8)) :=
-  propLogic86 _ _ _ _ fact9 fact10 fact11 (fun _ _ _ ↦ «conditional_rule.countable-well-filtered-locally-compact-implies-first-countable» (X := (sp8)))
+  propLogic87 _ _ _ _ fact9 fact10 fact11 (fun _ _ _ ↦ «conditional_rule.countable-well-filtered-locally-compact-implies-first-countable» (X := (sp8)))
 private theorem fact13 : ¬(LocallyCompactSpace (sp3)) :=
   propLogic55 _ _ _ fact12 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (sp8)))
 private theorem fact14 : ¬(TopologyByExample.CoherentSpace (sp3)) :=

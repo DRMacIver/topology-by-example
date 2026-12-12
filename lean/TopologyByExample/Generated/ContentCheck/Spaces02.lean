@@ -107,6 +107,7 @@ public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
+public import TopologyByExample.Theorems.DimensionOrigins
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
@@ -305,10 +306,18 @@ example (I : Type u) [h_uncountable : Uncountable I] : Infinite I :=
 example (I : Type u) :
     BaireSpace (TopologyByExample.LineWithOrigins I) :=
     TopologyByExample.LineWithOrigins.baireSpace
+-- Family value lines-with-origins/countable-dimensional: countable-dimensional = true
+example (I : Type u) :
+    TopologyByExample.CountableDimensionalSpace (TopologyByExample.LineWithOrigins I) :=
+    TopologyByExample.LineWithOrigins.countableDimensional
 -- Family value lines-with-origins/countably-metacompact: countably-metacompact = true
 example (I : Type u) :
     TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LineWithOrigins I) :=
     TopologyByExample.LineWithOrigins.countablyMetacompactSpace
+-- Family value lines-with-origins/finite-dimensional: finite-dimensional = true when finite, nonempty
+example (I : Type u) [h_finite : Finite I] [h_nonempty : Nonempty I] :
+    TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I) :=
+    TopologyByExample.LineWithOrigins.finiteDimensional
 -- Family value lines-with-origins/first-countable: first-countable = true
 example (I : Type u) :
     FirstCountableTopology (TopologyByExample.LineWithOrigins I) :=
@@ -341,6 +350,10 @@ example (I : Type u) [h_uncountable : Uncountable I] :
 example (I : Type u) [h_infinite : Infinite I] :
     ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.LineWithOrigins I)) :=
     TopologyByExample.LineWithOrigins.not_countablyParacompactSpace
+-- Family value lines-with-origins/not-finite-dimensional: finite-dimensional = false when infinite
+example (I : Type u) [h_infinite : Infinite I] :
+    ¬(TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I)) :=
+    TopologyByExample.LineWithOrigins.not_finiteDimensional
 -- Family value lines-with-origins/not-locally-relatively-compact: locally-relatively-compact = false when infinite
 example (I : Type u) [h_infinite : Infinite I] :
     ¬(TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.LineWithOrigins I)) :=
@@ -1330,6 +1343,10 @@ example : Infinite ℕ :=
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     BaireSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.baireSpace
+-- line-countably-many-origins: countable-dimensional = true, from lines-with-origins/countable-dimensional, for every parameter of the hypothesis
+example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
+    TopologyByExample.CountableDimensionalSpace (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.LineWithOrigins.countableDimensional
 -- line-countably-many-origins: countably-metacompact = true, from lines-with-origins/countably-metacompact, for every parameter of the hypothesis
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LineWithOrigins I) := by
@@ -1361,6 +1378,10 @@ example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.LineWithOrigins I)) := by
   exact TopologyByExample.LineWithOrigins.not_countablyParacompactSpace
+-- line-countably-many-origins: finite-dimensional = false, from lines-with-origins/not-finite-dimensional, for every parameter of the hypothesis
+example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
+    ¬(TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I)) := by
+  exact TopologyByExample.LineWithOrigins.not_finiteDimensional
 -- line-countably-many-origins: locally-relatively-compact = false, from lines-with-origins/not-locally-relatively-compact, for every parameter of the hypothesis
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     ¬(TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.LineWithOrigins I)) := by
@@ -1401,6 +1422,10 @@ example : Uncountable (Set ℝ) :=
 example (I : Type u) [h_uncountable : Uncountable I] :
     BaireSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.baireSpace
+-- line-power-set-many-origins: countable-dimensional = true, from lines-with-origins/countable-dimensional, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    TopologyByExample.CountableDimensionalSpace (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.LineWithOrigins.countableDimensional
 -- line-power-set-many-origins: countably-metacompact = true, from lines-with-origins/countably-metacompact, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LineWithOrigins I) := by
@@ -1439,6 +1464,11 @@ example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.LineWithOrigins I)) := by
   have h_infinite : Infinite I := inferInstance
   exact TopologyByExample.LineWithOrigins.not_countablyParacompactSpace
+-- line-power-set-many-origins: finite-dimensional = false, from lines-with-origins/not-finite-dimensional, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  exact TopologyByExample.LineWithOrigins.not_finiteDimensional
 -- line-power-set-many-origins: locally-relatively-compact = false, from lines-with-origins/not-locally-relatively-compact, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.LineWithOrigins I)) := by
@@ -1492,10 +1522,19 @@ example : Nontrivial Bool :=
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     BaireSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.baireSpace
+-- line-two-origins: countable-dimensional = true, from lines-with-origins/countable-dimensional, for every parameter of the hypothesis
+example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
+    TopologyByExample.CountableDimensionalSpace (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.LineWithOrigins.countableDimensional
 -- line-two-origins: countably-metacompact = true, from lines-with-origins/countably-metacompact, for every parameter of the hypothesis
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.countablyMetacompactSpace
+-- line-two-origins: finite-dimensional = true, from lines-with-origins/finite-dimensional, for every parameter of the hypothesis
+example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
+    TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I) := by
+  have h_nonempty : Nonempty I := inferInstance
+  exact TopologyByExample.LineWithOrigins.finiteDimensional
 -- line-two-origins: first-countable = true, from lines-with-origins/first-countable, for every parameter of the hypothesis
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     FirstCountableTopology (TopologyByExample.LineWithOrigins I) := by
@@ -1569,6 +1608,10 @@ example : Uncountable ℝ :=
 example (I : Type u) [h_uncountable : Uncountable I] :
     BaireSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.baireSpace
+-- line-uncountably-many-origins: countable-dimensional = true, from lines-with-origins/countable-dimensional, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    TopologyByExample.CountableDimensionalSpace (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.LineWithOrigins.countableDimensional
 -- line-uncountably-many-origins: countably-metacompact = true, from lines-with-origins/countably-metacompact, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LineWithOrigins I) := by
@@ -1607,6 +1650,11 @@ example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.LineWithOrigins I)) := by
   have h_infinite : Infinite I := inferInstance
   exact TopologyByExample.LineWithOrigins.not_countablyParacompactSpace
+-- line-uncountably-many-origins: finite-dimensional = false, from lines-with-origins/not-finite-dimensional, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  exact TopologyByExample.LineWithOrigins.not_finiteDimensional
 -- line-uncountably-many-origins: locally-relatively-compact = false, from lines-with-origins/not-locally-relatively-compact, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.LineWithOrigins I)) := by
