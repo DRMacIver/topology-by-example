@@ -47990,8 +47990,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 20, Question 33 (?471), p. 310",
-      "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Lewis and Walsh constructed continuous decompositions of R^2 into pseudo-arcs; whether every such decomposition requires a hereditarily indecomposable fiber remains open.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Seaquist’s decomposition gives a negative answer. Every element contains a nondegenerate line segment and has connected complement.",
       "rank": 1608,
       "id": "TBE-OP-1608"
     },
@@ -60999,8 +60999,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 17, p. 167",
-      "axioms_or_forcing_note": "ZFC (Oversteegen-Tymchatyn showed some fiber contains arbitrarily small indecomposable subcontinua)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every continuous decomposition of the plane into nonseparating continua has a hereditarily indecomposable element.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The decomposition in Seaquist’s Theorem 1.1 answers the question negatively, even with nondegeneracy required of every element.",
       "rank": 2073,
       "id": "TBE-OP-2073"
     },
