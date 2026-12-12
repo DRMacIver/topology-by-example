@@ -183,3 +183,12 @@ def test_klein_marked():
     import gen_finite_t0_split_marked as marked
 
     assert marked.KLEIN_OUTPUT.read_text() == marked.generate(True)
+
+
+def test_klein_circles():
+    import gen_finite_t0_klein_circles as circles
+
+    assert circles.OUTPUT.read_text() == circles.generate()
+    for order in circles.rows().values():
+        _, remaining = circles.projected.dismantle(order)
+        assert remaining == (1 << len(circles.CORE)) - 1

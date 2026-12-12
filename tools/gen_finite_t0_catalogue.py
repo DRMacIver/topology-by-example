@@ -16,10 +16,12 @@ import gen_finite_t0_seifert_rows as seifert
 import gen_finite_t0_joined_row as joined
 import gen_finite_t0_split_sphere as split
 import gen_finite_t0_small_klein as small_klein
+import gen_finite_t0_klein_circles as klein_circles
 
 LIMIT = 1000
 SMALL_ORDERS = {
     "SmallKlein": small_klein.rows,
+    "KleinCircles": klein_circles.rows,
     "SeifertRows": seifert.rows,
     "JoinedRow": joined.rows,
     "SplitRows": split.rows,
@@ -480,9 +482,7 @@ set_option Elab.async true
 def check_sizes(p: compact.Plan) -> None:
     """Compare the planner with the built Lean enumerations, avoiding unbounded expansions."""
     plan, costs = smaller_plan(p)
-    # Check the Klein example and its cap outside the planner.
-    extra = {75506688, 75505664}
-    words = costs.keys() | extra
+    words = costs.keys()
     lean = compact.doubles.DIRECTORY.parents[1]
     export = lean.parent / "tools/export_finite_t0_catalogue.lean"
     result = subprocess.run(
@@ -501,7 +501,7 @@ def check_sizes(p: compact.Plan) -> None:
     skipped = len(plan.words() - words)
     print(f"Lean enumerated {len(words)} witnesses, {small} below 200, {within} at most {LIMIT}.")
     print(f"Skipped {skipped} witnesses outside the size model.")
-    if any(n > LIMIT for w, n in sizes.items() if w in costs):
+    if within != len(words):
         raise ValueError("A planned witness exceeded the point limit")
 
 

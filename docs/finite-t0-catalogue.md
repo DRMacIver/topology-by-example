@@ -466,3 +466,19 @@ One more leaf distinguishes a 34-point variant. Identifying its point
 22 with point 22 in the 33-point order gives a rigid wedge of size 66
 and Euler characteristic −1. The wedge and its extensions give six
 more profiles, all on at most 70 points.
+
+### Exchanging two circles
+
+Attach six-point circles at points 12 and 13 of the 16-point Klein
+bottle. The free involution exchanges these points and extends by
+exchanging the circles. Marking a single minimum on each circle with
+a leaf removes the independent reflections. Each attachment is checked
+as an open wedge. Folding three consecutive points of the six-point
+circle to one maximum compares it to the four-point circle by the
+lower fibre criterion.
+
+The resulting 28-point order and a 36-point semiregular extension
+replace two larger constructions. The size planner now also covers
+the 84- and 140-point derivatives that previously needed separate
+enumeration. Check the orders with
+`uv run tools/gen_finite_t0_klein_circles.py --check`.
