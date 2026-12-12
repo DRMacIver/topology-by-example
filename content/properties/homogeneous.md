@@ -2,6 +2,8 @@
 name: Homogeneous
 aliases: [topologically homogeneous]
 role: secondary
+cross_ids:
+  pi-base: P000086
 lean: TopologyByExample.HomogeneousSpace X
 lean_invariant: TopologyByExample.Homeomorph.homogeneousSpace_iff
 forms:

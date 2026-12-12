@@ -3,6 +3,7 @@ name: "Excluded point topologies"
 aliases: [excluded point topology]
 parameters: "a set $X$ of ordinary points"
 conditions:
+  - {id: infinite, statement: "$X$ is infinite", lean: Infinite X, property: "~finite"}
   - id: nonempty
     statement: "$X$ is nonempty"
     lean: Nonempty X

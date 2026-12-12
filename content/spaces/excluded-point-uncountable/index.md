@@ -4,7 +4,7 @@ aliases: [uncountable excluded point topology, excluded point topology on the re
 family: excluded-point-topologies
 hypothesis: [uncountable]
 hypothesis_phrase: "$X$ is uncountable"
-order: 2
+order: 3
 witness: {X: "WithDiscreteTopology ℝ"}
 witness_proofs:
   uncountable: "⟨TopologyByExample.DiscreteReals.not_countable⟩"

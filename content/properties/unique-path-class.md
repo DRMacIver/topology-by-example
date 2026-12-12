@@ -1,0 +1,28 @@
+---
+name: Unique path class
+aliases: [Simply connected or empty]
+role: secondary
+cross_ids:
+  pi-base: P000200
+lean: IsEmpty X ∨ SimplyConnectedSpace X
+lean_invariant: TopologyByExample.Homeomorph.uniquePathClass_iff
+definition_note:
+  note: >-
+    For a nonempty space, uniqueness with existence of a path class for every pair
+    is simple connectedness. For the empty space the condition is vacuous.
+  lean: [TopologyByExample.uniquePathClass_iff]
+forms:
+  noun: a unique path class for each pair of points
+  predicate: has a unique path class for each pair of points
+  negation: lacks a unique path class for some pair of points
+  plural: have a unique path class for each pair of points
+  plural_negation: lack a unique path class for some pair of points
+---
+## Definition
+
+A space $X$ has a **unique path class** for each pair of points if for every
+$x,y \in X$ there is a path from $x$ to $y$ and any two such paths are
+homotopic relative to their endpoints.
+
+This condition holds vacuously for the [empty space](../spaces/empty-space/index.md).
+For a nonempty space it is precisely [simple connectedness](simply-connected.md).
