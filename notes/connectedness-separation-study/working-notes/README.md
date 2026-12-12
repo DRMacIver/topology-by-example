@@ -54,6 +54,9 @@ The [finite bound argument](two-core-finite-packing.md) forces a
 free ultrafilter on one dispersion set if the number of disjoint
 countable dispersion sets is bounded across subcandidates. It rules
 out a P-point and describes the choices on the other sets.
+Under the same bound the [compact separator argument](two-core-compact-pruning.md)
+preserves connectedness under countable compact deletions even on
+subspaces where the deleted trace need not be compact.
 The [trace orders](two-core-orders.md) put fixed linear orders on
 the two cores. Every nondegenerate connected subset contains a copy
 of the rational order on at least one of its two traces.
