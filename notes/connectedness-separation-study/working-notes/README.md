@@ -5,7 +5,9 @@ including the colouring audit, the [shift construction](two-core-shift.md),
 its [extension to Polish carriers](two-core-carrier-shift.md) and
 the [marked-pair argument](two-core-marked-pairs.md). The
 [graph refinement](two-core-discrete-graph.md) makes both closed countable
-cores discrete while preserving every connected subset.
+cores discrete while preserving every connected subset. This extends
+to [scattered sets](two-core-scattered.md) and applies to the
+[single real function construction](two-core-single-height.md).
 
 The [research account](research-account.md) is the entry point: results,
 examples, unsuccessful constructions, corrected arguments, and remaining

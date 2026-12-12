@@ -19,6 +19,10 @@ The reductions below and the model calculation are informal.
 closed discrete on the same points while preserving exactly the
 connected subsets and the topology off the union. Thus the
 accumulation structure of the original cores can be set aside.
+Even two disjoint [scattered dispersion sets](two-core-scattered.md)
+suffice. This covers the [single real function case](two-core-single-height.md)
+where all fibres are totally disconnected and only countably many
+are uncountable.
 
 **One sufficient lemma to aim for.** In a nontrivial Polish space
 with two disjoint closed discrete dispersion sets and connected after every
