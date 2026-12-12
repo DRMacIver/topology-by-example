@@ -10,6 +10,7 @@ import pytest
 
 from topology_by_example.content import load_content
 from topology_by_example.expand_open_problems import (
+    ExistingOpenProblemsIndex,
     FRONTIER_MODULE,
     admit_triaged_batch,
     find_partial_profile_suspects,
@@ -115,6 +116,25 @@ def test_partial_profile_suspects_flags_one_missing_literal(toy_content):
     assert len(suspects) == 1
     assert suspects[0]["space"] == "s110"
     assert suspects[0]["missing"] == ["~gamma"]
+
+
+def test_compound_properties_do_not_shadow_their_first_predicate(toy_content, tmp_path):
+    props = toy_content.properties
+    props["alpha"] = replace(props["alpha"], lean="ToyBeta X ∧ ToyGamma X")
+    props["beta"] = replace(props["beta"], lean="ToyBeta X")
+    props["gamma"] = replace(props["gamma"], lean="IsEmpty X ∨ ToyGamma X")
+    query = synthesize_existence_prop(toy_content, [("alpha", True), ("gamma", True)])
+    assert "(IsEmpty X ∨ ToyGamma X)" in query
+    frontier = tmp_path / "FrontierMined.lean"
+    frontier.write_text(
+        f"def Both : Prop := {query}\n"
+        "def Single : Prop := ∃ (X : Type) (_ : TopologicalSpace X), ToyBeta X\n"
+    )
+    index = ExistingOpenProblemsIndex(toy_content, tmp_path / "catalogue.json", frontier)
+    assert index.existing_queries == [
+        ("Both", (("alpha", True), ("gamma", True))),
+        ("Single", (("beta", True),)),
+    ]
 
 
 def test_lean_prop_synthesizers(toy_content):

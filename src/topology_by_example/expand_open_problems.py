@@ -223,8 +223,8 @@ def synthesize_existence_prop(
     conjuncts: list[str] = [_lean_condition_expr(c, "X") for c in conditions]
     for pid, val in lits:
         expr = _lit(content, pid, val, "X")
-        # Parenthesize quantified or implicational expressions so `∧` never binds inside them.
-        if any(tok in expr for tok in ("∀", "∃", "→")) and not (
+        # Keep each compound property together, including when parsing it back.
+        if any(tok in expr for tok in ("∀", "∃", "→", "∧", "∨")) and not (
             expr.startswith("(") and expr.endswith(")")
         ):
             expr = f"({expr})"
@@ -375,7 +375,7 @@ def _parse_frontier_lean_defs(lean_file: Path) -> list[tuple[str, str]]:
 
 
 def _extract_query_from_lean_body(
-    content: Content,
+    expressions: Mapping[str, str],
     body: str,
     prop_head_to_id: Mapping[str, str],
 ) -> tuple[tuple[str, bool], ...] | None:
@@ -404,13 +404,14 @@ def _extract_query_from_lean_body(
                 s = s[1:].strip()
                 continue
             break
+        # Prefer the complete expression, including parameters and cardinal bounds.
+        if s in expressions:
+            return (expressions[s], not neg)
         # Special-case expanded expressions in FrontierMined.lean
         if "PairwiseDisjoint" in s and "IsOpen" in s and "Countable" in s:
             return ("countable-chain-condition", not neg)
         if "OrderTopology" in s and "LinearOrder" in s:
             return ("linearly-orderable", not neg)
-        if "Cardinal.mk" in s and "Cardinal.continuum" in s:
-            return ("cardinality-at-most-c", not neg)
         # Match property head identifier (possibly qualified)
         for head, pid in prop_head_to_id.items():
             if re.search(rf"(?:^|[\s.(]){re.escape(head)}(?:\s|$|\))", s):
@@ -500,12 +501,17 @@ class ExistingOpenProblemsIndex:
 
         # Build property Lean head -> canonical property id table
         prop_head_to_id: dict[str, str] = dict(_OPEN_PROBLEMS_LEAN_ALIASES)
+        expressions: dict[str, str] = {}
         for pid, prop in content.properties.items():
             if not prop.lean:
                 continue
-            head = prop.lean.split()[0].lstrip("(")
-            short_head = head.rsplit(".", 1)[-1]
-            if short_head and short_head not in ("∃", "∀", "¬", "Cardinal.mk"):
+            expression = " ".join(prop.lean.split())
+            expressions[expression] = pid
+            # A conjunction starting with SeparableSpace X, for example, must
+            # never register its first conjunct as an alias for the whole.
+            if match := re.fullmatch(r"([A-Z][\w.]*) X", expression):
+                head = match[1]
+                short_head = head.rsplit(".", 1)[-1]
                 prop_head_to_id.setdefault(head, pid)
                 prop_head_to_id.setdefault(short_head, pid)
 
@@ -533,7 +539,7 @@ class ExistingOpenProblemsIndex:
         definitions.extend(_parse_frontier_lean_defs(frontier_lean_path.with_name("CompactProfiles.lean")))
         for short_name, body in definitions:
             self.existing_short_names.add(short_name)
-            q = _extract_query_from_lean_body(content, body, prop_head_to_id)
+            q = _extract_query_from_lean_body(expressions, body, prop_head_to_id)
             if q is not None:
                 self.existing_queries.append((short_name, q))
             else:
