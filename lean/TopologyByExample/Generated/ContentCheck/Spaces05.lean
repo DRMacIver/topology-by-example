@@ -204,6 +204,8 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.WeightBounds
+public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -463,6 +465,9 @@ example : TopologyByExample.StronglyLocallyHomogeneousSpace (TopologyByExample.C
 -- cocountable-reals: torsion-homeomorphism-group = false
 example : ¬(TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.CocountableTopology ℝ)) :=
     TopologyByExample.HomeoGroups.cocountableReal_not_torsion
+-- cocountable-reals: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum (TopologyByExample.CocountableTopology ℝ) :=
+    TopologyByExample.cocountableReal_weightAtMostContinuum
 -- collapsed-spine
 noncomputable example : TopologicalSpace TopologyByExample.CollapsedSpine.Compactification := inferInstance
 -- collapsed-spine: compact = true
@@ -590,6 +595,9 @@ noncomputable example : TopologicalSpace TopologyByExample.DeletedTychonoffPlank
 -- deleted-tychonoff-plank: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.DeletedTychonoffPlank ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.OrdinalCardinalities.deletedTychonoff
+-- deleted-tychonoff-plank: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.DeletedTychonoffPlank ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.OrdinalCardinalities.deletedTychonoff
 -- Case 1 of deleted-tychonoff-plank/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.DeletedTychonoffPlank = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.deletedTychonoff
@@ -930,6 +938,9 @@ example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.HartM
 -- hart-modified-cocountable: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.HartModifiedCocountable) :=
     TopologyByExample.HartModifiedCocountable.not_weaklyLocallyCompactSpace
+-- hart-modified-cocountable: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.HartModifiedCocountable :=
+    TopologyByExample.HartModifiedCocountable.weightAtMostContinuum
 -- Result hart-modified-cocountable/closed-sequence: The attached convergent sequence is a closed subspace
 noncomputable example := @TopologyByExample.HartModifiedCocountable.isClosedEmbedding_right
 assert_standard_axioms TopologyByExample.HartModifiedCocountable.isClosedEmbedding_right

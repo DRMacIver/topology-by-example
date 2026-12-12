@@ -212,6 +212,7 @@ public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -1055,6 +1056,9 @@ example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.LeftRay) :=
 -- left-ray-omega-one: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.LeftRay ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CardinalityBoundCoverage.leftRay
+-- left-ray-omega-one: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.LeftRay ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.OrdinalCardinalities.leftRay
 -- Case 1 of left-ray-omega-one/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.leftRay

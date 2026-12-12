@@ -22,6 +22,7 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.CodedCylinderSpace
+public import TopologyByExample.Spaces.CofiniteLeftRayRat
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
@@ -32,6 +33,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
 public import TopologyByExample.Spaces.CompleteErdosInfinity
 public import TopologyByExample.Spaces.CompleteErdosSpace
 public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.ConvergentRows
 public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
 public import TopologyByExample.Spaces.DiscreteNat
@@ -201,6 +203,8 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.WeightBounds
+public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -424,6 +428,44 @@ example : Nonempty TopologyByExample.BridgeProfiles.BingH :=
 -- Condition nontrivial of bridge-tree-bing-h
 example : Nontrivial TopologyByExample.BridgeProfiles.BingH :=
     inferInstance
+-- cofinite-left-ray-rationals
+noncomputable example : TopologicalSpace TopologyByExample.CofiniteLeftRayRat := inferInstance
+-- cofinite-left-ray-rationals: compact-open-basis = false
+example : ¬(PrespectralSpace TopologyByExample.CofiniteLeftRayRat) :=
+    TopologyByExample.CofiniteLeftRayRat.not_prespectralSpace
+-- cofinite-left-ray-rationals: compact = false
+example : ¬(CompactSpace TopologyByExample.CofiniteLeftRayRat) :=
+    TopologyByExample.CofiniteLeftRayRat.not_compactSpace
+-- cofinite-left-ray-rationals: countable = true
+example : Countable TopologyByExample.CofiniteLeftRayRat :=
+    inferInstance
+-- cofinite-left-ray-rationals: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.CofiniteLeftRayRat :=
+    inferInstance
+-- cofinite-left-ray-rationals: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.CofiniteLeftRayRat :=
+    inferInstance
+-- cofinite-left-ray-rationals: second-countable = true
+example : SecondCountableTopology TopologyByExample.CofiniteLeftRayRat :=
+    inferInstance
+-- cofinite-left-ray-rationals: t1 = true
+example : T1Space TopologyByExample.CofiniteLeftRayRat :=
+    inferInstance
+-- Result cofinite-left-ray-rationals/compact-subsets: Compact subsets
+noncomputable example := @TopologyByExample.CofiniteLeftRayRat.isCompact_iff
+assert_standard_axioms TopologyByExample.CofiniteLeftRayRat.isCompact_iff
+-- Result cofinite-left-ray-rationals/open-subsets: Nonempty open subsets are noncompact
+noncomputable example := @TopologyByExample.CofiniteLeftRayRat.not_isCompact_of_open
+assert_standard_axioms TopologyByExample.CofiniteLeftRayRat.not_isCompact_of_open
+-- Result cofinite-left-ray-rationals/noncompact-intersection: A noncompact intersection of compact saturated sets
+noncomputable example := @TopologyByExample.CofiniteLeftRayRat.noncompact_intersection
+assert_standard_axioms TopologyByExample.CofiniteLeftRayRat.noncompact_intersection
+-- Condition nonempty of cofinite-left-ray-rationals
+example : Nonempty TopologyByExample.CofiniteLeftRayRat :=
+    inferInstance
+-- Condition nontrivial of cofinite-left-ray-rationals
+example : Nontrivial TopologyByExample.CofiniteLeftRayRat :=
+    inferInstance
 -- cofinite-naturals
 noncomputable example : TopologicalSpace (CofiniteTopology ℕ) := inferInstance
 -- member cofinite-naturals of cofinite-topology: hypothesis countable, infinite; witness X := ℕ
@@ -622,6 +664,9 @@ example : Cardinal.mk (CofiniteTopology ℝ) = Cardinal.continuum :=
 -- cofinite-reals: noetherian = true
 example : TopologicalSpace.NoetherianSpace (CofiniteTopology ℝ) :=
     TopologyByExample.DomainTheorySeedValues.cofiniteReal_noetherianSpace
+-- cofinite-reals: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum (CofiniteTopology ℝ) :=
+    TopologyByExample.cofiniteReal_weightAtMostContinuum
 -- cofinite-reals: well-filtered = false
 example : ¬(TopologyByExample.WellFilteredSpace (CofiniteTopology ℝ)) :=
     TopologyByExample.DomainTheorySeedValues.cofiniteReal_not_wellFilteredSpace
@@ -727,6 +772,35 @@ example : Nonempty TopologyByExample.CompactSupercontinuumStar.Space :=
 -- Condition nontrivial of compact-supercontinuum-star
 example : Nontrivial TopologyByExample.CompactSupercontinuumStar.Space :=
     TopologyByExample.CompactSupercontinuumStar.nontrivial
+-- convergent-rows
+noncomputable example : TopologicalSpace TopologyByExample.ConvergentRows.Point := inferInstance
+-- convergent-rows: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.ConvergentRows.Point :=
+    inferInstance
+-- convergent-rows: compact = true
+example : CompactSpace TopologyByExample.ConvergentRows.Point :=
+    inferInstance
+-- convergent-rows: countable = true
+example : Countable TopologyByExample.ConvergentRows.Point :=
+    inferInstance
+-- convergent-rows: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.ConvergentRows.Point :=
+    inferInstance
+-- convergent-rows: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.ConvergentRows.Point) :=
+    TopologyByExample.ConvergentRows.not_locallyCompactSpace
+-- convergent-rows: second-countable = true
+example : SecondCountableTopology TopologyByExample.ConvergentRows.Point :=
+    inferInstance
+-- convergent-rows: t1 = true
+example : T1Space TopologyByExample.ConvergentRows.Point :=
+    inferInstance
+-- Condition nonempty of convergent-rows
+example : Nonempty TopologyByExample.ConvergentRows.Point :=
+    inferInstance
+-- Condition nontrivial of convergent-rows
+example : Nontrivial TopologyByExample.ConvergentRows.Point :=
+    inferInstance
 -- deleted-corkscrew-bernstein-space
 noncomputable example : TopologicalSpace TopologyByExample.DeletedCorkscrewBernsteinSpace := inferInstance
 -- deleted-corkscrew-bernstein-space: completely-regular = false
@@ -761,6 +835,9 @@ noncomputable example : TopologicalSpace TopologyByExample.DeletedDieudonnePlank
 -- deleted-dieudonne-plank: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.DeletedDieudonnePlank ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.OrdinalCardinalities.deletedDieudonne
+-- deleted-dieudonne-plank: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.DeletedDieudonnePlank ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.OrdinalCardinalities.deletedDieudonne
 -- Case 1 of deleted-dieudonne-plank/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.DeletedDieudonnePlank = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.deletedDieudonne
@@ -803,6 +880,9 @@ example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.Delet
 -- deleted-dieudonne-plank: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.DeletedDieudonnePlank) :=
     TopologyByExample.DeletedDieudonnePlank.not_weaklyLocallyCompactSpace
+-- deleted-dieudonne-plank: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.DeletedDieudonnePlank :=
+    TopologyByExample.DeletedDieudonnePlank.weightAtMostContinuum
 -- deleted-dieudonne-plank: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.DeletedDieudonnePlank :=
     TopologyByExample.DeletedDieudonnePlank.zeroDimensionalSpace

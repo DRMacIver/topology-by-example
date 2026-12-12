@@ -199,6 +199,8 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.WeightBounds
+public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -776,6 +778,9 @@ noncomputable example : TopologicalSpace TopologyByExample.MisraE0 := inferInsta
 -- misra-e0: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.MisraE0 ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.MisraE0.cardinality
+-- misra-e0: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.MisraE0 ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.MisraE0.cardinality
 -- Case 1 of misra-e0/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.MisraE0 = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.MisraE0.cardinality
@@ -1300,6 +1305,9 @@ example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Re
 -- reals-cocountable-point: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.RealsCocountablePoint) :=
     TopologyByExample.RealsCocountablePoint.not_weaklyLocallyCompactSpace
+-- reals-cocountable-point: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.RealsCocountablePoint :=
+    TopologyByExample.RealsCocountablePoint.weightAtMostContinuum
 -- Result reals-cocountable-point/neighbourhoods-of-infinity-dense: Every neighbourhood of $\infty$ is dense
 noncomputable example := @TopologyByExample.RealsCocountablePoint.dense_of_mem_nhds_infty
 assert_standard_axioms TopologyByExample.RealsCocountablePoint.dense_of_mem_nhds_infty

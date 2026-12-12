@@ -38,6 +38,7 @@ public import TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
 public import TopologyByExample.Spaces.CompleteMetricBiconnectedSeparable
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.ContinuumCubeProducts
+public import TopologyByExample.Spaces.CopiesCoherence
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeRudin
 public import TopologyByExample.Spaces.CountableCoreExampleBranches
 public import TopologyByExample.Spaces.CountableCoreProfile
@@ -208,6 +209,8 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.WeightBounds
+public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -715,6 +718,9 @@ noncomputable example : TopologicalSpace TopologyByExample.FiniteSupportOrdinalP
 -- finite-support-ordinal-power: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.FiniteSupportOrdinalPower.Space ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.FiniteSupportOrdinalPower.cardinality
+-- finite-support-ordinal-power: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.FiniteSupportOrdinalPower.Space ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.FiniteSupportOrdinalPower.cardinality
 -- Case 1 of finite-support-ordinal-power/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.FiniteSupportOrdinalPower.Space = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.FiniteSupportOrdinalPower.cardinality
@@ -847,6 +853,9 @@ example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.HewittCondense
 -- hewitt-condensed-corkscrew: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.HewittCondensedCorkscrew.Space ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.HewittCondensedCorkscrew.cardinality
+-- hewitt-condensed-corkscrew: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.HewittCondensedCorkscrew.Space ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.HewittCondensedCorkscrew.cardinality
 -- Case 1 of hewitt-condensed-corkscrew/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.HewittCondensedCorkscrew.Space = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.HewittCondensedCorkscrew.cardinality
@@ -1222,6 +1231,9 @@ example : ¬(TopologyByExample.SemiregularSpace (TopologyByExample.ModifiedFort 
 -- modified-fort: t1 = true
 example : T1Space (TopologyByExample.ModifiedFort ℝ) :=
     TopologyByExample.ModifiedFort.t1Space
+-- modified-fort: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum (TopologyByExample.ModifiedFort ℝ) :=
+    TopologyByExample.ModifiedFort.weightAtMostContinuum
 -- Result modified-fort/injective-sequences-converge: Injective sequences converge to both new points
 noncomputable example := @TopologyByExample.ModifiedFort.tendsto_infty_of_injective
 assert_standard_axioms TopologyByExample.ModifiedFort.tendsto_infty_of_injective
@@ -1466,9 +1478,24 @@ example : T1Space TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonof
     inferInstance
 -- t1-core-compact-non-locally-compact
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact := inferInstance
+-- t1-core-compact-non-locally-compact: baire = false
+example : ¬(BaireSpace TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact) :=
+    TopologyByExample.CopiesCoherence.not_baireSpace
+-- t1-core-compact-non-locally-compact: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact) :=
+    TopologyByExample.CopiesCoherence.not_coherentSpace
+-- t1-core-compact-non-locally-compact: compact = false
+example : ¬(CompactSpace TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact) :=
+    TopologyByExample.CopiesCoherence.not_compactSpace
 -- t1-core-compact-non-locally-compact: core-compact = true
 example : TopologyByExample.CoreCompactSpace TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact :=
     inferInstance
+-- t1-core-compact-non-locally-compact: countable = false
+example : ¬(Countable TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact) :=
+    TopologyByExample.CopiesCoherence.not_countable
+-- t1-core-compact-non-locally-compact: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact) :=
+    TopologyByExample.CopiesCoherence.not_firstCountableTopology
 -- t1-core-compact-non-locally-compact: locally-compact = false
 example : ¬(LocallyCompactSpace TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact) :=
     TopologyByExample.OpenProblemLiteratureSpaces.t1CoreCompact_not_locallyCompact
