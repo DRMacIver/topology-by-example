@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0607
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0607.disproved
+notes: >-
+  Binary evaluation identifies a Hattori line with a section of a split Cantor space. A refinement
+  of the matching construction in Lucas Wiman’s TBE-OP-0149 preserves the section and yields
+  countable dense homogeneity. Every nonempty open set fails second countability, and the ordinary
+  part contains a Cantor set. These two facts exclude all seven types. Claude Opus 5.5 reviewed the
+  Lean proof.

@@ -19999,7 +19999,7 @@
       "source_id": "qagt-v39n2-p73-chatyrko",
       "locator": "Question 2.13, p. 6",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; posed in QAGT 39(2) (2021).",
+      "status_notes": "The seven types do not exhaust the countable dense homogeneous Hattori spaces. This gives an affirmative answer to the existence question in Chatyrko and Karassev, Question 2.13.",
       "rank": 607,
       "id": "TBE-OP-0607"
     },
@@ -41148,7 +41148,7 @@
       "source_id": "qagt-v39n2-p73-chatyrko",
       "locator": "Conjecture 2.22, p. 9",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; posed in QAGT 39(2) (2021).",
+      "status_notes": "The space in TBE-OP-0607 has a dense uncountable set of one-sided points and refutes Conjecture 2.22 of Chatyrko and Karassev.",
       "rank": 1364,
       "id": "TBE-OP-1364"
     },
@@ -53125,7 +53125,7 @@
       "source_id": "qagt-v39n2-p73-chatyrko",
       "locator": "Question 3.5, p. 10",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; posed in QAGT 39(2) (2021).",
+      "status_notes": "Disproved. A split Cantor space of Hernández-Gutiérrez, Hrušák and van Mill can be realized as a countable dense homogeneous K(A) which is not homeomorphic to the Cantor set.",
       "rank": 1792,
       "id": "TBE-OP-1792"
     },
@@ -109106,7 +109106,7 @@
       "source_id": "qagt-v39n2-p73-chatyrko",
       "locator": "Question 4.13, p. 13",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; posed in QAGT 39(2) (2021).",
+      "status_notes": "The small-set case includes the Sorgenfrey line and fails by TBE-OP-0412. The case of Bernstein sets alone is separate.",
       "rank": 3797,
       "id": "TBE-OP-3803"
     },
