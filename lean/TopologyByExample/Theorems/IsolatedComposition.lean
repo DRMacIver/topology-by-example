@@ -71,19 +71,19 @@ private theorem noncompact_exterior [RegularSpace X] (x : X)
   obtain ⟨y, _, hy⟩ := hK.ultrafilter_le_nhds' f hm
   exact ⟨y, trivial, hy⟩
 
-/-- In a regular Hausdorff Fréchet–Urysohn space with dense isolated points, continuity of
-the compact-open group operations forces every point to have a compact neighbourhood. -/
-theorem not_compactOpenHomeoGroup_of_dense_isolated [RegularSpace X] [FrechetUrysohnSpace X]
-    (hd : Dense {x : X | IsOpen ({x} : Set X)}) (hn : ¬WeaklyLocallyCompactSpace X) :
-    ¬CompactOpenHomeoGroup X := by
+/-- A point without a compact neighbourhood that is approached by a sequence of isolated
+points obstructs continuity of composition when isolated points are dense. -/
+theorem not_compactOpenHomeoGroup_of_isolated_limit [RegularSpace X]
+    (hd : Dense {x : X | IsOpen ({x} : Set X)}) (x : X)
+    (hx : ¬∃ K, IsCompact K ∧ K ∈ 𝓝 x)
+    (hseq : ∀ U : Set X, IsOpen U → x ∈ U →
+      ∃ u : ℕ → X, (∀ n, u n ∈ U ∩ {y : X | IsOpen ({y} : Set X)}) ∧
+        Tendsto u atTop (𝓝 x)) : ¬CompactOpenHomeoGroup X := by
   intro h
   let : TopologicalSpace (X ≃ₜ X) := compactOpenHomeoTopology X
-  have hn' : ¬∀ x : X, ∃ K, IsCompact K ∧ K ∈ 𝓝 x := fun he ↦ hn ⟨he⟩
-  obtain ⟨x, hx⟩ := not_forall.mp hn'
   obtain ⟨C, hC, hc, hCK⟩ := noncompact_exterior x hx
   have hxi := mem_interior_iff_mem_nhds.mpr hC
-  obtain ⟨u, hu, ht⟩ := mem_closure_iff_seq_limit.mp
-    (hd.open_subset_closure_inter isOpen_interior hxi)
+  obtain ⟨u, hu, ht⟩ := hseq _ isOpen_interior hxi
   let L := insert x (range u)
   have hL : IsCompact L := ht.isCompact_insert_range
   have hsub : L ⊆ interior C := insert_subset hxi (range_subset_iff.mpr fun n ↦ (hu n).1)
@@ -120,6 +120,17 @@ theorem not_compactOpenHomeoGroup_of_dense_isolated [RegularSpace X] [FrechetUry
   have hmem : g (f (u n)) ∈ C := interior_subset (hm (mem_insert_of_mem _ (mem_range_self n)))
   rw [hf, hg] at hmem
   exact hcC hmem
+
+/-- In a regular Hausdorff Fréchet–Urysohn space with dense isolated points, continuity of
+the compact-open group operations forces every point to have a compact neighbourhood. -/
+theorem not_compactOpenHomeoGroup_of_dense_isolated [RegularSpace X] [FrechetUrysohnSpace X]
+    (hd : Dense {x : X | IsOpen ({x} : Set X)}) (hn : ¬WeaklyLocallyCompactSpace X) :
+    ¬CompactOpenHomeoGroup X := by
+  intro h
+  have hn' : ¬∀ x : X, ∃ K, IsCompact K ∧ K ∈ 𝓝 x := fun he ↦ hn ⟨he⟩
+  obtain ⟨x, hx⟩ := not_forall.mp hn'
+  apply not_compactOpenHomeoGroup_of_isolated_limit hd x hx _ h
+  exact fun _ hU hu ↦ mem_closure_iff_seq_limit.mp (hd.open_subset_closure_inter hU hu)
 
 omit [T2Space X] in
 /-- In a regular scattered Fréchet–Urysohn space the compact-open group property

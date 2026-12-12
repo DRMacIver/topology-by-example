@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-  "input_sha256": "332a5cb874dc7dac39d302704eedb5be5c93a88a1c2eb4758b404ef1bc5dea04",
+  "input_sha256": "fdec29d1509957d71a9735691c321cd008123468c157424eb9fc416517bbf271",
   "properties": [
     "finite",
     "countable",
@@ -1547,29 +1547,29 @@
     "classify": "TopologyByExample.Slices.CompactHausdorff.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "3ee76b1bf16677922f3d5028131594ff3015a895825ce50ef134db5b85f00ea2",
-    "CandidateCoverage.lean": "ef3bcdba5ef05f1841eb8ed7474640456d21c8f78a44a9404e2dfc2c739e4482",
-    "WitnessCore.lean": "b27cb3454ee2b3014938e0cc1e3a99933c40a83b0803f9200b5510bedf76a78c",
-    "WitnessShared00.lean": "60b31f6caf8f9e678f61e5298947953f0633c7f7cd64c261ef22baaeddb54fc5",
-    "WitnessShared01.lean": "4ea30962923f6d7b1e9a9a1a6434b18a70687500ec6b5465ef09c0229deca6a1",
-    "WitnessShared02.lean": "5dc41b561315cbd89cd81121234e7ac024b75ed301872b6b84376466faf53e41",
-    "WitnessShared03.lean": "c54f4fc59db34a125ba6f8884e84d784ac102c7682634f8d63f60ae268858781",
-    "WitnessShard00.lean": "425a8e8c0d80fd7aecf3332dc569e2eea5dc54e2fced2f7c1016aa7e0a0bf144",
-    "WitnessShard01.lean": "76416d562d9e6afc0cdb90f3a48f33059e959c97944bdeb3bcb3ae706001bb70",
-    "WitnessShard02.lean": "87fa4deb6203c0d3c46188f2ab1f2690a6a2fc1cac763c74731bfcb38f37b419",
-    "WitnessShard03.lean": "412c364973d33f0ade865ea5d4644a9dc3e3184580de4b5601e681eadfa81749",
-    "WitnessShard04.lean": "8a01ce76a0dd4251e5f15599f033155d537649667b472a4b953cdf1866c6cdce",
-    "WitnessShard05.lean": "00cb4ba516c5d787cdf6fc27817bb64036b6c6ec7d333f96b87f8b29cd2695e6",
-    "WitnessShard06.lean": "e4e6e28736552820787403fe7b4ec7568b9751dcef2c00be3d54cc96ff0ee4a8",
-    "WitnessShard07.lean": "765f9ed1cc904d48e89f8e3b7173933302681b466a240cefd869677673999339",
-    "WitnessShard08.lean": "93fb00492ef2a07906ab658d517d70f5541b3c36590cdc73d0de559f59209c02",
-    "WitnessShard09.lean": "cc35b4c52a3584ab9f139a0100b0828e2f0db6addc56a724cc83b9ccfc530870",
-    "WitnessShard10.lean": "bbcaef080daa0fb2ec803e56e1f64affebebc648ea7e1d7e15a614f067009efa",
-    "WitnessShard11.lean": "a0e55876d4af15c941aeb53e18ddbb29b33a9c5b9f3222e6fb22bb1fd84ba037",
-    "WitnessShard12.lean": "b8fa54bc80b499a2fdedb7e8cf3878df9917aff0e964ca75a4b17a42e775228f",
-    "WitnessShard13.lean": "072ae54944a5fd900d239ee6d0d1cc8d822cc8a68a8cd512fa1d11ca0bcd5587",
-    "WitnessShard14.lean": "bae6d2f90cf5d86e5ffa46485338e727ab857f0004b21cf01137860959d4dbc6",
-    "WitnessShard15.lean": "93f05594e859fbe13f13f3c12a50e4d509122c9a69fa943ab36d1bc077f25541",
+    "CandidateTable.lean": "99835c49a442dd8790f06181e9838f9af3e09cd40db9c21da4a7e0a3d343ac6c",
+    "CandidateCoverage.lean": "ad86f5ba75570fbfb953735bf5cbf3fdf739931ce4e8983b657ae927f31e69e7",
+    "WitnessCore.lean": "0570f735f8f6d5afce81a019a4e2b19b6270b3b4082a756ed27bf19f29f278c8",
+    "WitnessShared00.lean": "eeaee3698d4038a7310c5852371b28feca3819b33658cddda307d6850cb50343",
+    "WitnessShared01.lean": "5fde3801fb49e9a391d5cd390ef1f036e980e53acc97788df185b7256025abf7",
+    "WitnessShared02.lean": "d712a111ba6a2cb1c12f54eee46bd528a27a07f7814381070e9cef3dcd0b9347",
+    "WitnessShared03.lean": "96b13258ad8d44627e7ff3131a714f63092f36c63397fb84fdc2c95c3cd4b1d1",
+    "WitnessShard00.lean": "97ffe39764c21990c9ff3681b872c59bf9640ba83ffeab169c43390ba72aab88",
+    "WitnessShard01.lean": "d88da953f7c28c0124311bcddc2a8da3bb5c730b999e07ccc3406c94fdf3cf25",
+    "WitnessShard02.lean": "0dfad8b168b6a1ea217b3504ccf3c4626b18fdd9725927de43fb1eca1b8f7b86",
+    "WitnessShard03.lean": "d9991dc5f9a03f322e04e1d0643e31aa146745aa19c28a31c0153997eab9a644",
+    "WitnessShard04.lean": "630063176d4353c214def5f21df22fa70ba278f6e083262e4fffc9e7d615484f",
+    "WitnessShard05.lean": "aa16fddf83fb5c05985c616c47a325891a2cad18d077d81e25f80296598815fe",
+    "WitnessShard06.lean": "54642f88576424049fd0b84a77ace043f7461796850f0dff1cf6512bc83ea662",
+    "WitnessShard07.lean": "25c314237cc140916e57eff7e4c17414e34138e758d774650a0c18c2d73ab7eb",
+    "WitnessShard08.lean": "0f916655e338f774162d89980d621fe80537b3df9eeb711edbd5c8c0e4bd66a4",
+    "WitnessShard09.lean": "b9be1c5e9161efeae674f9ffcfa2121c537b5a675d5f59efa190bf06674b4cdc",
+    "WitnessShard10.lean": "ec9be5d12cd3d2f7543817c8c74ae48c0399477d8942adb246606db12f79ee48",
+    "WitnessShard11.lean": "603a7623014090864bab08474c507d48c6c19fb312b40094067819bd62f50154",
+    "WitnessShard12.lean": "7ea821e926418bf4f1a1165409d46097df7bfa2c69e4ee1fafec33d24380cdc4",
+    "WitnessShard13.lean": "83be1e6d111cd3fbddf505738761fff0adb5e2feaa3b19f514f65b977903af35",
+    "WitnessShard14.lean": "3c01a0157f029fc6fa00618b7abb03d19c75840b9da737c2996fc98cf267f897",
+    "WitnessShard15.lean": "92c27144b22c1f6312373cc907454fb52f6aa47059ea3ac9c38af85b95561049",
     "AllWitnessRows.lean": "f83eff646c3c747a04d47b763777f13da7fd4604caa38936691a7a4cdb76b62d",
     "StudyClassification.lean": "0bc3273ec992d2647e8c6d5c839e1d70065c752bdf255b760e98113198bd8cff"
   },
@@ -1579,7 +1579,7 @@
   ],
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "7d0f148f74cd1532ef764c435eb0f666427755d21d6be82322947de5e7c08f93"
+    "source_sha256": "5ae9c0408ba8ec31776788d49c7df3a272bbbbf52e6b5a297536085e27c569f9"
   },
   "import_plan": {
     "format": 1,
@@ -1587,7 +1587,7 @@
       "CandidateTable.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "14022ac5c0f7ec56bd1d8e5f0ef233d1bedaa82f983f7058f0d2efb80f299a31",
+        "body_sha256": "8678646e9f6e5991b63bd24cea7ad7e3a20c0282b4bab3fa97d5f8f3fc3d478e",
         "imports": [
           {
             "kind": "public import",
@@ -1598,7 +1598,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "d00431fb56fc193a926a4be2f0c21d222f3389a02c7e3c8a92cf630d8282d46b",
+        "body_sha256": "e63d1dd6024a8e1cd75276c80c53b8bf4679aadb8014b5cf19159d263d23fdb6",
         "imports": [
           {
             "kind": "public import",
@@ -1625,7 +1625,7 @@
       "WitnessCore.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "8670eb1ea2abf6d2a66bd6697bc3306b710d21d3f99f8d66fa7220b8f74e0bda",
+        "body_sha256": "f36363a16100a39f5b7968dfd0aeb9fe4b866bc4600290074c2cc7aa2243445e",
         "imports": [
           {
             "kind": "public import",
@@ -1646,6 +1646,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.DomainPowers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.DuplicateTransfers"
           },
           {
             "kind": "import",
@@ -1696,6 +1700,14 @@
             "module": "TopologyByExample.Spaces.CompactHausdorffBatch7Track1"
           },
           {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.ConcentricCircles"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Spaces.StarMetrization"
+          },
+          {
             "kind": "import",
             "module": "TopologyByExample.Theorems.AlexandrovSpaces"
           },
@@ -1717,6 +1729,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.BinaryCW"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.BoundedClosedHausdorff"
           },
           {
@@ -1726,6 +1742,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.CWComplexProperties"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CWNormal"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CantorBendixsonRank"
           },
           {
             "kind": "import",
@@ -1817,6 +1841,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.CompactOrbitCounts"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.CompactParacompactTransfers"
           },
           {
@@ -1884,7 +1912,7 @@
             "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
           },
           {
-            "kind": "public import",
+            "kind": "import",
             "module": "TopologyByExample.Theorems.DomainTheoryProperties"
           },
           {
@@ -1902,6 +1930,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DuplicateCovering"
           },
           {
             "kind": "import",
@@ -2109,10 +2141,6 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Theorems.PolishSpacesSmallStrata"
-          },
-          {
-            "kind": "import",
             "module": "TopologyByExample.Theorems.PortAdjunction"
           },
           {
@@ -2128,12 +2156,16 @@
             "module": "TopologyByExample.Theorems.RayExtensions"
           },
           {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.RealEmbeddings"
+          },
+          {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.Realcompact"
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Theorems.ScottCompleteLattice"
+            "module": "TopologyByExample.Theorems.SeparatedActions"
           },
           {
             "kind": "import",
@@ -2280,7 +2312,7 @@
       "WitnessShared00.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "864a3ea6843dd4f5a817edb18e92404dc6b3580f8837cfb5a5bd2911b97f8d38",
+        "body_sha256": "1d9f167c87786beada35a04dd748bd29b9918295f2db2bfbd6e2e37ca68eb05d",
         "imports": [
           {
             "kind": "public import",
@@ -2336,10 +2368,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.AlexandroffSquare"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles"
           },
           {
@@ -2352,7 +2380,7 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces"
+            "module": "TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace"
           },
           {
             "kind": "public import",
@@ -2371,12 +2399,16 @@
             "module": "TopologyByExample.Spaces.DeletedTychonoffPlank"
           },
           {
+            "kind": "import",
+            "module": "TopologyByExample.Spaces.DiscreteReals"
+          },
+          {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.DiscreteSourceCardinalities"
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.DoubleArrow"
+            "module": "TopologyByExample.Spaces.FranklinRajagopalan"
           },
           {
             "kind": "public import",
@@ -2393,6 +2425,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.LeftRay"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.LexicographicSquare"
           },
           {
             "kind": "public import",
@@ -2416,19 +2452,15 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.OmegaOnePlusOne"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.OmegaOnePower"
           },
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.PowerCardinalities"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.RationalSequence"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.RationalSequenceCompactification"
           },
           {
             "kind": "public import",
@@ -2440,505 +2472,6 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Theorems.AlexandrovSpaces"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.ArcConnectedness"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.ArcTransfers"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.BoundedClosedHausdorff"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.CWComplexProperties"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.CardinalityBoundCoverage"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.CauchySequenceCompletion"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.ClosedSetMetricCollapse"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.CocountableTopology"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.CofiniteTopology"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.CoherentOpenUnion"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.CollectionwiseNormal"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.CompactHausdorffBatch3Harvest"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.CompactHausdorffExistingHarvest"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.CompactHausdorffProperties"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.CompactPathlessCone"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.CompactnessVariants"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.Connectedness"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.ConnectednessExtremes"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.CoordinateCardinalities"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.CountableDispersionSet"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiamondScatteredQuotient"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Disconnectedness"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteCompactExtension"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DispersionPoint"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DoubleJones"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Dowker"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.FilterAttachment"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.FortSpaces"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.FortissimoSpaces"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.FullNormality"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.GridProperties"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.HasClosedPoint"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.HewittRealcompactification"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.IndependentLinkedMatrix"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Indiscrete"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.IntervalGaps"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.LinesWithOrigins"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.LinkedFilterRecursion"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.LowerSetTopology"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Metacompactness"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Morita.BingH"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Morita.MichaelType"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.OnePointWithTop"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.OpenNatExtension"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.OrdinalCardinalities"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.PSpaces"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.PSpacesPermanence"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Paracompactness"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.PolishBiconnectedDispersion"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.PortAdjunction"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.ProdLex"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.PrueferPart01"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.RayExtensions"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Realcompact"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Separation"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SeparationQuotient"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SeparationVariants"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SeqCompactProduct"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SequentialInverseLimit"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SigmaDiscreteBase"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SigmaLocallyFiniteBase"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SingularHomologyMayerVietoris"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SlitCompletion"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SmallClasses"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.SquareConeArcs"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.StationaryGraphTail"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.StationaryOrdinal"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.StoneCechConstruction"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.StoneCechZeroSetConstruction"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.StoneFiniteCode"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Submetrizable"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SuslinCarrier"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.TwinPoints"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.UltraconnectedMetacompact"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.UniformCone"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.WeightBounds"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.WithTopology"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.ZeroSetCompactness"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.ZeroSets"
-          }
-        ]
-      },
-      "WitnessShared01.lean": {
-        "format": 1,
-        "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "097ef6385e76c82fa99340d02102c0c3246171e6406d6ece995561b1a21444af",
-        "imports": [
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Prelude"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Slices.CompactHausdorff.WitnessCore"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Axioms.TowerNumber"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.ClosedExtension"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.CountablePower"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.OnePoint"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.OpenExtension"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.Product"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.ProductTransfers"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.Sum"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.CantorSet"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.CompactHausdorffBatch6CorEb"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Spaces.DiscreteReals"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.DoubleArrow"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.FranklinRajagopalan"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.FranklinRajagopalanPowerNormal"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.FranklinRajagopalanSums"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.PowerCardinalities"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.SplitIntervalPseudoArc"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.SuslinCantorCone"
-          },
-          {
-            "kind": "import",
             "module": "TopologyByExample.Spaces.ThomasPlank"
           },
           {
@@ -2946,7 +2479,7 @@
             "module": "TopologyByExample.Theorems.AlexandrovSpaces"
           },
           {
-            "kind": "import",
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ArcConnectedness"
           },
           {
@@ -2960,6 +2493,14 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.CWComplexProperties"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CantorBendixsonRank"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CardinalityBoundCoverage"
           },
           {
             "kind": "public import",
@@ -3104,6 +2645,529 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.HasClosedPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.HewittRealcompactification"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.IndependentLinkedMatrix"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Indiscrete"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.IntervalGaps"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.LinesWithOrigins"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.LinkedFilterRecursion"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.LowerSetTopology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.OnePointWithTop"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.OpenNatExtension"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.OrderedOrbitCounts"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.OrdinalCardinalities"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PSpaces"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PSpacesPermanence"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Paracompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishBiconnectedDispersion"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PolishSpacesExamples"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PolishSpacesProperties"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.ProdLex"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PrueferPart01"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.RayExtensions"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.RealCardinalities"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Realcompact"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Separation"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SeparationQuotient"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SeparationVariants"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SeqCompactProduct"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SequentialInverseLimit"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SigmaDiscreteBase"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SigmaLocallyFiniteBase"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SingularHomologyMayerVietoris"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SlitCompletion"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.StoneCechConstruction"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.StoneCechZeroSetConstruction"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.StoneFiniteCode"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Submetrizable"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SuslinCarrier"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.TwinPoints"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.UltraconnectedMetacompact"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.UniformCone"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.WeightBounds"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.WithTopology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.ZeroSetCompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.ZeroSets"
+          }
+        ]
+      },
+      "WitnessShared01.lean": {
+        "format": 1,
+        "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
+        "body_sha256": "da14e07e47b14402b37b1589845bf6d177626bbfe0bdc51eb35ee030b1dfc9a2",
+        "imports": [
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Prelude"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Slices.CompactHausdorff.WitnessCore"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Axioms.TowerNumber"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.ClosedExtension"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.CountablePower"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.OnePoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.OpenExtension"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.Product"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.Sum"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.CantorSet"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.CompactHausdorffBatch6CorEb"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Spaces.DiscreteReals"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.DoubleArrow"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.FranklinRajagopalanPowerNormal"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.FranklinRajagopalanSums"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.PowerCardinalities"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.RationalSequence"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.RationalSequenceCompactification"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.SplitIntervalPseudoArc"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.SuslinCantorCone"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Spaces.ThomasPlank"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.AlexandrovSpaces"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.ArcConnectedness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.ArcTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.BoundedClosedHausdorff"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CWComplexProperties"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CardinalitySpaceCoverage"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CauchySequenceCompletion"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.ClosedSetMetricCollapse"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CocountableTopology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CofiniteTopology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CoherentOpenUnion"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CollectionwiseNormal"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactHausdorffExamples"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactHausdorffExistingHarvest"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactHausdorffProperties"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactOrbitExamples"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CompactPathlessCone"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CompactnessVariants"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.Connectedness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.ConnectednessExtremes"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CoordinateCardinalities"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CountableDispersionSet"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DiamondScatteredQuotient"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Disconnectedness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DiscreteCompactExtension"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DoubleJones"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Dowker"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.FilterAttachment"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.FortSpaces"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.FortissimoSpaces"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.FullNormality"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.GridProperties"
           },
           {
             "kind": "import",
@@ -3338,494 +3402,7 @@
       "WitnessShared02.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "4469ee6ba240a17c71a76a4dfb8d6951706a0ecdd38039925efbf3087ac780fb",
-        "imports": [
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Prelude"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Slices.CompactHausdorff.WitnessCore"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Axioms.TowerNumber"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.ClosedExtension"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.CountablePower"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.OnePoint"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.OpenExtension"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.Product"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.ProductTransfers"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Operators.Sum"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.CompactHausdorffBatch2Spaces"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.CompactHausdorffCorsonNonEberlein"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Spaces.DiscreteReals"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.FranklinRajagopalan"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.FranklinRajagopalanPowerNormal"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.FranklinRajagopalanSums"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.PowerCardinalities"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Spaces.ThomasPlank"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.AlexandrovSpaces"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.ArcConnectedness"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.ArcTransfers"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.BoundedClosedHausdorff"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.CWComplexProperties"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.CauchySequenceCompletion"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.ClosedSetMetricCollapse"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.CocountableTopology"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.CofiniteTopology"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.CoherentOpenUnion"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.CollectionwiseNormal"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.CompactHausdorffBatch3Harvest"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.CompactHausdorffExamples"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.CompactHausdorffProperties"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.CompactPathlessCone"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.CompactnessVariants"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.Connectedness"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.ConnectednessExtremes"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.CountableDispersionSet"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiamondScatteredQuotient"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Disconnectedness"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteCompactExtension"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DispersionPoint"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DoubleJones"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Dowker"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.FilterAttachment"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.FortSpaces"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.FortissimoSpaces"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.FullNormality"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.GridProperties"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.HasClosedPoint"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.HewittRealcompactification"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.IndependentLinkedMatrix"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Indiscrete"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.IntervalGaps"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.LinesWithOrigins"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.LinkedFilterRecursion"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.LowerSetTopology"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Metacompactness"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Morita.BingH"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Morita.MichaelType"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.OnePointWithTop"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.OpenNatExtension"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.PSpaces"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.PSpacesPermanence"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Paracompactness"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.PolishBiconnectedDispersion"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.PolishSpacesExamples"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.PolishSpacesProperties"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.PortAdjunction"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.ProdLex"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.PrueferPart01"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.RayExtensions"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.RealCardinalities"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.Realcompact"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Separation"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SeparationQuotient"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SeparationVariants"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SeqCompactProduct"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SequentialInverseLimit"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SigmaDiscreteBase"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SigmaLocallyFiniteBase"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SingularHomologyMayerVietoris"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SlitCompletion"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SmallClasses"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.StationaryGraphTail"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.StationaryOrdinal"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.StoneCechConstruction"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.StoneCechZeroSetConstruction"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.StoneFiniteCode"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.Submetrizable"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.SuslinCarrier"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.TwinPoints"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.UltraconnectedMetacompact"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.UniformCone"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.WithTopology"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.ZeroSetCompactness"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.ZeroSets"
-          }
-        ]
-      },
-      "WitnessShared03.lean": {
-        "format": 1,
-        "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "6036956f5a767d254312532a8bf94645f70efcadd9231b99d76a4938be800dfb",
+        "body_sha256": "11ae5c503c68a5230ddb2abf66947a0136b304f6c9c3764ccc80eb0ef2fc39d1",
         "imports": [
           {
             "kind": "public import",
@@ -3905,6 +3482,14 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.CompactHausdorffCorsonNonEberlein"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces"
           },
           {
@@ -3925,6 +3510,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.FranklinRajagopalan"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.FranklinRajagopalanPowerNormal"
           },
           {
@@ -3934,10 +3523,6 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.LeftRay"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.LexicographicSquare"
           },
           {
             "kind": "public import",
@@ -3961,10 +3546,6 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.OmegaOnePlusOne"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.OmegaOnePower"
           },
           {
@@ -3974,14 +3555,6 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.SplitIntervalPseudoArc"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.StoneCechRemainder"
           },
           {
             "kind": "public import",
@@ -3996,12 +3569,8 @@
             "module": "TopologyByExample.Theorems.AlexandrovSpaces"
           },
           {
-            "kind": "public import",
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ArcConnectedness"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.ArcPathTools"
           },
           {
             "kind": "import",
@@ -4017,7 +3586,7 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Theorems.CardinalityBoundCoverage"
+            "module": "TopologyByExample.Theorems.CantorBendixsonRank"
           },
           {
             "kind": "import",
@@ -4045,11 +3614,19 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactHausdorffBatch3Harvest"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.CompactHausdorffExamples"
           },
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.CompactHausdorffProperties"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactOrbitExamples"
           },
           {
             "kind": "import",
@@ -4229,7 +3806,546 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.OrderedOrbitCounts"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.OrdinalCardinalities"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PSpaces"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PSpacesPermanence"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Paracompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishBiconnectedDispersion"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PolishSpacesExamples"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PolishSpacesProperties"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PortAdjunction"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.ProdLex"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PrueferPart01"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.RayExtensions"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.Realcompact"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Separation"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SeparationQuotient"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SeparationVariants"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SeqCompactProduct"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SequentialInverseLimit"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SigmaDiscreteBase"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SigmaLocallyFiniteBase"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SingularHomologyMayerVietoris"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SlitCompletion"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTail"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.StationaryGraphTopology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.StationaryOrdinal"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.StoneCechConstruction"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.StoneCechZeroSetConstruction"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.StoneFiniteCode"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Submetrizable"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SuslinCarrier"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.TwinPoints"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.UltraconnectedMetacompact"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.UniformCone"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.WeightBounds"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.WithTopology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.ZeroSetCompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.ZeroSets"
+          }
+        ]
+      },
+      "WitnessShared03.lean": {
+        "format": 1,
+        "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
+        "body_sha256": "e26d785019fe6361d117b868d620b23a2cb00ea4bafd417bd2e6f24642852424",
+        "imports": [
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Prelude"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Slices.CompactHausdorff.WitnessCore"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Axioms.TowerNumber"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.ClosedExtension"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.CountablePower"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.OnePoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.OpenExtension"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.PointwiseFunctionSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.Product"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.ProductTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.Sum"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.AlexandroffSquare"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.CWManifoldLandmarks"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.Circle"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.CircleTwoOrigins"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.DoubleArrow"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.FranklinRajagopalanPowerNormal"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.FranklinRajagopalanSums"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.PowerCardinalities"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.RationalSequence"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.RationalSequenceCompactification"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.SplitIntervalPseudoArc"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.StoneCechRemainder"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.WheelAdditionalProperties"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.AlexandrovSpaces"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.ArcConnectedness"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.ArcPathTools"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.ArcTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.BoundedClosedHausdorff"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CWComplexProperties"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CardinalityBoundCoverage"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CauchySequenceCompletion"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.ClosedSetMetricCollapse"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CocountableTopology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CofiniteTopology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CoherentOpenUnion"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CollectionwiseNormal"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactHausdorffBatch3Harvest"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactHausdorffExamples"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactHausdorffExistingHarvest"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactHausdorffProperties"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CompactOrbitExamples"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CompactPathlessCone"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CompactnessVariants"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.Connectedness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.ConnectednessExtremes"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.CoordinateCardinalities"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CountableDispersionSet"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DenseFilterExpansion"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DiamondScatteredQuotient"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Disconnectedness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DiscreteCompactExtension"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DiscreteCompactExtensionTopology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DiscreteNaturalsPower"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DispersionPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryOperatorTransfers"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DomainTheoryProperties"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DoubleJones"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Dowker"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.FilterAttachment"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.FortSpaces"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.FortissimoSpaces"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.FullNormality"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.GridProperties"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.HasClosedPoint"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.HewittRealcompactification"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.IndependentLinkedMatrix"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Indiscrete"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.IntervalGaps"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.LinesWithOrigins"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.LinkedFilterRecursion"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.LowerSetTopology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.OnePointWithTop"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
             "kind": "import",
@@ -4280,7 +4396,7 @@
             "module": "TopologyByExample.Theorems.RayExtensions"
           },
           {
-            "kind": "import",
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.Realcompact"
           },
           {
@@ -4320,12 +4436,16 @@
             "module": "TopologyByExample.Theorems.SlitCompletion"
           },
           {
-            "kind": "import",
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.SmallClasses"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.SquareConeArcs"
           },
           {
             "kind": "import",
@@ -4368,12 +4488,8 @@
             "module": "TopologyByExample.Theorems.UltraconnectedMetacompact"
           },
           {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.UniformCone"
-          },
-          {
             "kind": "public import",
-            "module": "TopologyByExample.Theorems.WeightBounds"
+            "module": "TopologyByExample.Theorems.UniformCone"
           },
           {
             "kind": "import",
@@ -4392,7 +4508,7 @@
       "WitnessShard00.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "f54db530727e82bbf8eb91d20143f09895b47c18097e73cb2138e8d8c7daf494",
+        "body_sha256": "8e10069d104953c71b54b0cd22bf00d9aac8e6a3784bc2f353e7daaf1460e973",
         "imports": [
           {
             "kind": "public import",
@@ -4943,7 +5059,7 @@
       "WitnessShard01.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "c952a7f147f8742d09d25957f13857e5accb4dd0d7db3488daf903fc60b2840a",
+        "body_sha256": "d090ab38a63f4d3c58a56ad8466896f4144b34163e6ec8cdcd9dd80623cef35b",
         "imports": [
           {
             "kind": "public import",
@@ -5430,7 +5546,7 @@
       "WitnessShard02.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "dd8d5cc9e3dfb9678662ad0264aeae8fb63ff43e178ea57a265e65dbcdb1e854",
+        "body_sha256": "391f3563302002815e0a31e7e9a8e07f2afe0200dcb0a1b4a6bcb3afe5353f1c",
         "imports": [
           {
             "kind": "public import",
@@ -5439,6 +5555,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Slices.CompactHausdorff.WitnessCore"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared00"
           },
           {
             "kind": "import",
@@ -5909,7 +6029,7 @@
       "WitnessShard03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "88f1a79ee75de4904dbb814fb017b4c4f04a4cc18a84fd8b0cc276015fecf9cf",
+        "body_sha256": "2eb25a98918c15c4b27ff02c44599718187374e681d616bf106af98aa2b78a22",
         "imports": [
           {
             "kind": "public import",
@@ -6193,6 +6313,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.HomeomorphismGroupProperties"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.IndependentLinkedMatrix"
           },
           {
@@ -6222,10 +6346,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.LinkedFilterRecursion"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Theorems.LongOrderArcs"
           },
           {
             "kind": "import",
@@ -6266,6 +6386,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.OpenNatExtension"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.OrderedOrbitCounts"
           },
           {
             "kind": "import",
@@ -6412,7 +6536,7 @@
       "WitnessShard04.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "1cb89ad7ea5ad38b8b9dbfcd5c615b9f4351026dc0928a92930e38b028ec067b",
+        "body_sha256": "2d17f13ab73832f47228e33d5c12a1a6909b83b6422281a1d6d7701f38c35dba",
         "imports": [
           {
             "kind": "public import",
@@ -6684,6 +6808,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.HomeomorphismGroupProperties"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.IndependentLinkedMatrix"
           },
           {
@@ -6753,6 +6881,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.OpenNatExtension"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.OrderedOrbitCountsPlus"
           },
           {
             "kind": "import",
@@ -6899,7 +7031,7 @@
       "WitnessShard05.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "342c04c526f1696092b061f447bf42aba605cfd6362c39462e451546a5f4d746",
+        "body_sha256": "3c286a39fe912a61993d0236269fe9d8062874a1ec827add72caddb0b8317bb7",
         "imports": [
           {
             "kind": "public import",
@@ -6912,6 +7044,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared00"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared01"
           },
           {
             "kind": "import",
@@ -7402,7 +7538,7 @@
       "WitnessShard06.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "761d431e6dcfd1f51cd0b2415f1754b03e70b2888bf06b09eb039e50b9aefb04",
+        "body_sha256": "8ae828a690419cfa98d348848422067b3ebd9680f56c8a3808b1c6cd430a3cba",
         "imports": [
           {
             "kind": "public import",
@@ -7419,10 +7555,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared01"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared02"
           },
           {
             "kind": "import",
@@ -7933,7 +8065,7 @@
       "WitnessShard07.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "3142df76933486bfc9aa98a912e908a3a04a3b1797fc93b220c8c333593aad21",
+        "body_sha256": "09bd28f707f9b05aee3fb041428a2f47c0db7ef3f66274e57463afd0118a066b",
         "imports": [
           {
             "kind": "public import",
@@ -8396,7 +8528,7 @@
       "WitnessShard08.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "bab99f9bdf81863033d4db5b6fb77f820c3704a5850eff154e06a54eb419fc20",
+        "body_sha256": "9f1a75625074b206c8339b91cdf32a945641deb3a6822ad35dbac919041300ad",
         "imports": [
           {
             "kind": "public import",
@@ -8867,7 +8999,7 @@
       "WitnessShard09.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "7603e44472e9990cf382e35372befb6c4e1f4abda21cd3484c1f0438b8e4ad06",
+        "body_sha256": "1ef4c9d437e709232bbfe1643aa6549d7360590a494a4be7d7f5ec53178cba60",
         "imports": [
           {
             "kind": "public import",
@@ -9330,7 +9462,7 @@
       "WitnessShard10.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "33a232b13c3460fc9e03e51f0286f9b00612ac4bed5d9a675b311e37a38c1f5c",
+        "body_sha256": "36445dd3fec08899359cd0d4c5d8d884df71db38ca688b557c05f1e69012ac94",
         "imports": [
           {
             "kind": "public import",
@@ -9837,7 +9969,7 @@
       "WitnessShard11.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "f1d01b81decc1ba3fa7350f7adf790071edd17559ad0bcd4ba414655cf894fc6",
+        "body_sha256": "d48fa6ba35b45545908c5729a60595b4e95618991b2f8268b79518ba57bc85a1",
         "imports": [
           {
             "kind": "public import",
@@ -10121,6 +10253,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.HomeomorphismGroupProperties"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.IndependentLinkedMatrix"
           },
           {
@@ -10197,6 +10333,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.OpenProblemSpaceProperties"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.PSpaces"
           },
           {
@@ -10214,6 +10354,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.PolishSpacesBrouwerDim"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.PolishSpacesProperties"
           },
           {
             "kind": "import",
@@ -10340,7 +10484,7 @@
       "WitnessShard12.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "e7f1502a9be42a1159b2f044397814c0c545fc25e3e33ea38964466812327884",
+        "body_sha256": "4fa4ac8979585a78cfefbb4a2e9fb3bd2e58a2a7c1b610fa87ad734d51137bf3",
         "imports": [
           {
             "kind": "public import",
@@ -10863,7 +11007,7 @@
       "WitnessShard13.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "7d380aebaf57d0dc7173bafbca3b0eff155b61d7f51ab5a490aaf84ddcaab1de",
+        "body_sha256": "24a174de002e4fadd75b8e77269df6710cd627389dcb5c6466277a6249fe7bec",
         "imports": [
           {
             "kind": "public import",
@@ -11446,7 +11590,7 @@
       "WitnessShard14.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "3450c26838ffa70048273a5494cd559c05e2c3dfc9d98674fd5915c2a1992798",
+        "body_sha256": "81378dc5ab5b66b5cf283d5c4c3ffc6ada89128fc88196060e3f8a15ba395412",
         "imports": [
           {
             "kind": "public import",
@@ -11925,7 +12069,7 @@
       "WitnessShard15.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "2e468a22905166cb6a2fe25c8c05679a6f55321e93013f0029456572efc99671",
+        "body_sha256": "4b7ef5617810b9e430c68b38d75aa96b789b1a0f5bb9ee8dd8e66d25eea8f89d",
         "imports": [
           {
             "kind": "public import",
@@ -11934,10 +12078,6 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Slices.CompactHausdorff.WitnessCore"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.CompactHausdorff.WitnessShared00"
           },
           {
             "kind": "import",
@@ -11994,6 +12134,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Operators.Sum"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Spaces.CWManifoldLandmarks"
           },
           {
             "kind": "import",

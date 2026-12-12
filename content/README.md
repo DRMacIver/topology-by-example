@@ -699,6 +699,10 @@ countable").
   - `clauses`: a list of disjunctions of literals `[~]result.<property id>` or
     `[~]argN.<property id>`; the shorthands expand to these.
 
+  `lean_universe: shared` keeps all input carriers of a transfer in the same Lean universe
+  when generating conditional rules. Use this for proofs whose arguments share a universe
+  parameter. By default conditional rules allow independent universes.
+
   `forward_lean` (optional; only with `rule: iff-all`, side conditions and `status: lean`) records
   that the forward direction, "if every argument has the property, so does the result", holds with
   no side condition: it names the Lean declaration that proves it, or `instance` when instance search

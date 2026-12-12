@@ -1,6 +1,8 @@
 ---
 name: Compact $T_1$ non-compact-open homeomorphism space
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨.apex⟩"}
 lean:
   type: TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace.Point
   module: TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace

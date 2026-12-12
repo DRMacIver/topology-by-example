@@ -4,6 +4,8 @@ aliases: []
 construction:
   operator: countable-power
   args: [franklin-rajagopalan-space]
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "ℕ → TopologyByExample.FranklinRajagopalan"
   module: TopologyByExample.Spaces.FranklinRajagopalanPower

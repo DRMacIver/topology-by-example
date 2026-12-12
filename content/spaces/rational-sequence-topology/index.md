@@ -5,6 +5,8 @@ cross_ids:
   steen-seebach: [65]
   pi-base: S000057
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.RationalSequence
   module: TopologyByExample.Spaces.RationalSequence

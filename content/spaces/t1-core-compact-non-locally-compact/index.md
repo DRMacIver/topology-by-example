@@ -2,6 +2,8 @@
 name: '$T_1$ core-compact non-locally-compact space'
 aliases: [countably many copies of the Hofmann–Lawson space]
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.CopiesCoherence.not_compactSpace)"}
 lean:
   type: TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact
   module: TopologyByExample.Spaces.OpenProblemLiteratureSpaces

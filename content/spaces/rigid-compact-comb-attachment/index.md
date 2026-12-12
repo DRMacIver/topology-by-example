@@ -1,6 +1,8 @@
 ---
 name: Rigid compact comb attachment
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.Spaces.RigidCompactCombAttachment.not_locallyConnectedSpace)"}
 lean:
   type: TopologyByExample.Spaces.RigidCompactCombAttachment.Space
   module: TopologyByExample.Spaces.RigidCompactCombAttachment
