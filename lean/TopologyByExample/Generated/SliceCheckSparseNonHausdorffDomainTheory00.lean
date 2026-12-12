@@ -185,8 +185,8 @@ open Set Filter Topology Cardinal
 set_option maxRecDepth 20000
 
 example : Fin 1768 → Fin 23 → Bool := TopologyByExample.Slices.NonHausdorffDomainTheory.Candidates.candidates
-example : Fin 1185 → Fin 23 → Bool := TopologyByExample.Slices.NonHausdorffDomainTheory.Witnesses.witnessRows
-example : (Fin 23 → Bool) → TopologyByExample.Slices.Sparse.Outcome 1185 1768 := TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.classify
+example : Fin 1186 → Fin 23 → Bool := TopologyByExample.Slices.NonHausdorffDomainTheory.Witnesses.witnessRows
+example : (Fin 23 → Bool) → TopologyByExample.Slices.Sparse.Outcome 1186 1768 := TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.classify
 example (X : Type u) [TopologicalSpace X] :
     TopologyByExample.Slices.NonHausdorffDomainTheory.Witnesses.studyRow X ⟨0, by decide⟩ =
       @decide (TopologyByExample.TDSpace X) (Classical.propDecidable _) := rfl
@@ -286,7 +286,7 @@ example (r : Fin 23 → Bool) :
       TopologyByExample.Slices.NonHausdorffDomainTheory.Witnesses.witnessRows TopologyByExample.Slices.NonHausdorffDomainTheory.Candidates.candidates r (TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.classify r) := TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.classify_correct r
 example (X : Type u) [TopologicalSpace X] (h_amb_0 : T0Space X) :
     ∃ i, TopologyByExample.Slices.NonHausdorffDomainTheory.Witnesses.studyRow X = TopologyByExample.Slices.NonHausdorffDomainTheory.Candidates.candidates i := TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.topology_cover X h_amb_0
-example : TopologyByExample.Slices.NonHausdorffDomainTheory.Witnesses.realisedRows.ncard ∈ Set.Icc 1185 1768 := TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.bounds
+example : TopologyByExample.Slices.NonHausdorffDomainTheory.Witnesses.realisedRows.ncard ∈ Set.Icc 1186 1768 := TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.bounds
 assert_standard_axioms TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.classify_correct
 assert_standard_axioms TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.topology_cover
 assert_standard_axioms TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.bounds
