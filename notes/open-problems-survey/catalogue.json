@@ -9990,8 +9990,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 30 (Bellamy), Conjecture 1, p. 259",
-      "axioms_or_forcing_note": "ZFC (Bellamy's proposed fixed-point substitute for all tree-like continua after Bellamy's 1979 counterexample)",
-      "status_notes": "Open in ZFC as of 2026. Lean statement corrected on 2026-12-08: the conclusion required a nondegenerate indecomposable subcontinuum, so the arc with the identity map refuted it; a fixed point now also counts (a one-point continuum being indecomposable), as in the entry for Lewis Problem 25(1).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Every continuous self-map of a tree-like metric continuum fixes a point or maps a nondegenerate indecomposable subcontinuum to a set meeting it.",
       "rank": 250,
       "id": "TBE-OP-0250"
     },
