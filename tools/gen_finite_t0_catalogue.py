@@ -13,6 +13,7 @@ import textwrap
 
 import gen_finite_t0_compact as compact
 import gen_finite_t0_seifert_rows as seifert
+import gen_finite_t0_joined_row as joined
 
 LIMIT = 1000
 # A rigid acyclic Higman order joined to a fixed-point model of the circle.
@@ -137,10 +138,13 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
     queue = sorted(costs)
     # Replace oversized recipes only in the concrete catalogue. The original
     # coverage derivation continues to determine the full set of target words.
-    for w, down in sorted(seifert.rows().items()):
+    cylinders = joined.rows()
+    small = seifert.rows() | cylinders
+    for w, down in sorted(small.items()):
         n = len(down)
         m = sum(not any(b >> i & 1 for b in down[i + 1:]) for i in range(n))
-        offer(w, n, m, result.direct, compact.doubles.Source(n, w, "SeifertRows"))
+        name = "JoinedRow" if w in cylinders else "SeifertRows"
+        offer(w, n, m, result.direct, compact.doubles.Source(n, w, name))
     # Only pairs of original codes can use the order and Euler checks.
     data = compact.unions.metrics(sources)
     for w, (n, x, y) in sorted(compact.unions.candidates(data).items()):
@@ -384,6 +388,7 @@ def generate(p: compact.Plan, count: int = 12) -> str:
         f"public import TopologyByExample.Wip.FiniteT0CompactPart{i}" for i in range(count)
     ])
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0SeifertRows")
+    imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0JoinedRow")
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastFence")
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastFan")
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastProductLayers")

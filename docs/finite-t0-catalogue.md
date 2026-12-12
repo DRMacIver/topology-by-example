@@ -142,8 +142,8 @@ the Euler characteristic vanishes, it requires one summand to have Euler
 characteristic zero or both to be rationally acyclic.
 
 The planner adds cheaper sums back into the search, tracking both points
-and maxima for later constructions. For example, the 180-point model for
-word `1150288064` combines the 167-point model for `1419256000` with the
+and maxima for later constructions. For example, the 167-point model for
+word `1150288064` combines the 154-point model for `3297779904` with the
 13-point model for `2144871616`.
 
 ## What Lean checks
@@ -234,8 +234,10 @@ uv run tools/gen_finite_t0_seifert_group.py --check
 uv run tools/gen_finite_t0_seifert_links.py --check
 uv run tools/gen_finite_t0_seifert_pairs.py --check
 uv run tools/gen_finite_t0_seifert_rows.py --check
+uv run tools/gen_finite_t0_small_joined.py --check
+uv run tools/gen_finite_t0_joined_row.py --check
 cd lean
-lake build --wfail TopologyByExample.Wip.FiniteT0SmallOrders.{Free80,Bundle70}
+lake build --wfail TopologyByExample.Wip.FiniteT0{SmallOrders.Bundle70,SeifertRows,JoinedRow}
 lake lint -- --no-build TopologyByExample.Wip.FiniteT0{SeifertAspherical,SmallAspherical,SmallOrders.Free80,SmallOrders.Bundle70}
 ```
 
@@ -356,9 +358,23 @@ The detected loop in the 80-point order has infinite order by
 torsion-freeness. Combining the two asphericity theorems gives
 `SmallOrders.Seifert.joined_aspherical` for the 154-point gluing.
 
-The archived 146-point gluing identifies the circles directly.
-Transport to that order, the tree identifications and the remaining
-profile coordinates require additional checks.
+The catalogue keeps the four seam points. The archived 146-point model
+identifies the circles directly and would need a separate comparison.
+`SmallOrders.joinedIso` checks all nine types of comparison in the
+154-point order, labelled by the two component intervals followed by
+the seam. A direct integral homology certificate gives torsion, vanishing
+first homology and nonvanishing rational homology. The complete profile
+has word `3297779904`. Adding 57 upper leaves yields the rigid semiregular
+word `3297780928`. Both orders retract onto the 80-point order, so the
+free symmetry there gives a fixed-point-free self-map on each.
+
+For word `3297771520` take the 157-point three-tip extension of the
+double cylinder and the disjoint 80-point order. A retraction of the
+second summand onto the first would contradict torsion-freeness of
+homology. This gives a 237-point representative.
+The two double-cylinder seeds brought a further 16 words within the
+limit, bringing the verified count to 2,150, including 1,893 below
+200 points. The 110 other words retain their previous proofs.
 
 With cached imports, Lake reported 1.6 s for the orders and 2.2 s for the
 marked maps and cylinder. The additional permutation and loop proofs took

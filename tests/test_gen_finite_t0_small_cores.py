@@ -92,3 +92,20 @@ def test_seifert_rows():
     for down in rows.rows().values():
         assert down[:80] == rows.CORE
         assert all(mask ^ (1 << i) in rows.CORE for i, mask in enumerate(down[80:], 80))
+
+
+def test_joined_rows():
+    import gen_finite_t0_small_joined as joined
+    import gen_finite_t0_joined_row as rows
+
+    assert joined.OUTPUT.read_text() == joined.generate()
+    assert rows.OUTPUT.read_text() == rows.generate()
+    down = joined.cylinder()
+    f = rows.free_map()
+    assert len(down) == len(f) == 154
+    for i, mask in enumerate(down):
+        assert 0 <= f[i] < 80 and f[i] != i
+        assert all(down[f[i]] >> f[j] & 1 for j in range(154) if mask >> j & 1)
+    extended = rows.rows()[rows.WORD | 1024]
+    assert extended[:154] == down
+    assert all(mask ^ (1 << i) in down for i, mask in enumerate(extended[154:], 154))
