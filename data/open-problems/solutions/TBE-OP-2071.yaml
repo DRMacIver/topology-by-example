@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2071
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0718.inverseLimit
+notes: >-
+  Refine the construction in TBE-OP-0058 to preserve finitely many prescribed points and hence an
+  earlier arc hull. Control successive partial composites by a summable sequence of errors. Their
+  uniform limits yield the coordinates of a homeomorphism to the inverse limit. The nested
+  approximation was also announced by Cauty, W. J. Charatonik and Smith. The prescribed-tree method
+  is due to R. Cauty, Sur l'approximation interne des dendroïdes par des arbres (2007), Theorem 1.
+  Claude Opus 5.5 reviewed the Lean proof.

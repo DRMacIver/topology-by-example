@@ -131,3 +131,65 @@ def test_obligation_counts_indirect_gain_and_checks_the_correct_carrier():
     gaps = [dict(source=k, missing=B, goals=['both']) for k in ('x', 'y')]
     assert engine.obligations(engine.close(), gaps) == [
         dict(source='y', missing=B, goals=['both', 'indirect'], indirect=['indirect'])]
+
+
+def test_common_hypotheses_use_closure_and_ignore_indirect_carriers():
+    from topology_by_example.theory_engine import guidance, snapshot
+
+    # d implies c, which implies not e. f already follows from a alone.
+    # The two direct applications share c even though only P states it.
+    d, ne = ('d', True), ('e', False)
+    links = dict(checked=True, edges=[{'from': 'R', 'to': 'P'}], dual_relations=[])
+    data = snapshot(dict(VARS, d=4, e=5, f=6), [(-4, 3), (-3, -5), (-1, 6)],
+                    {'x': [A, d, C, ne, ('f', True)], 'y': [B, d, C, ne]},
+                    {'P': [A, B, C], 'Q': [A, B, d]}, {}, ['P', 'Q', 'R'], {}, links, {}, [])
+    report = guidance(data)
+    lead, = report['conjectures']
+    assert lead['forbid'] == ['a', 'b']
+    assert lead['answers'] == ['~P', '~Q', '~R']
+    assert lead['shared_hypotheses'] == [
+        dict(literal='c', explicit=1, inferred=1, implies=['~e']),
+        dict(literal='~e', explicit=0, inferred=2, implies=[]),
+    ]
+    assert lead['specialization'] == dict(forbid=['a', 'b', 'c'], applications_checked=False)
+    engine = Engine.load(data)
+    assert sorted(engine.close(forbidden=[A, B, C]).answers) == lead['answers']
+    comparison, = engine.compare_conjectures(report, limit=1, restrict=[d])['comparisons']
+    assert comparison['lost_goals'] == ['P']
+    assert comparison['lost_answers'] == ['~P', '~R']
+    assert comparison['retained_classes'] == 1
+
+
+def test_counterexample_screen_respects_partial_information_and_signed_links():
+    from topology_by_example.theory_engine import guidance, snapshot
+
+    # P is universal. Its affirmative answer implies the negative answer
+    # to Q and conversely. Dropping Q's direct route loses no class.
+    links = dict(checked=True, edges=[{'from': 'P', 'to': '~Q'}, {'from': '~Q', 'to': 'P'}],
+                 dual_relations=[])
+    data = snapshot(VARS, [], {'x': [A, C], 'y': [B, C]},
+                    {'P': [A, B, C], 'Q': [A, B]}, {}, ['P', 'Q'], {}, links, {}, [])
+    data['questions']['P']['counterexample'] = True
+    engine = Engine.load(data)
+    report = guidance(data)
+    lead, = report['conjectures']
+    assert lead['shared_hypotheses'] == []
+    assert lead['distinct_questions'] == 1
+
+    def trial(*screen, restrict=()):
+        return engine.compare_conjectures(report, limit=1, screen=screen,
+                                          restrict=restrict)['comparisons'][0]
+
+    assert trial(A)['screen'] == dict(status='unknown', conflicts=[], missing=['b'])
+    assert trial(A, ('b', False))['screen']['status'] == 'excluded'
+    nc = ('c', False)
+    hit = trial(A, B, nc)
+    assert hit['screen']['status'] == 'counterexample'
+    assert hit['restrictions'] == [dict(add_one_of=['c'], direct=1, distinct_questions=1)]
+    kept = trial(A, B, nc, restrict=[C])
+    assert kept['screen']['status'] == 'excluded'
+    assert kept['lost_goals'] == ['Q'] and kept['lost_answers'] == []
+    assert kept['retained_classes'] == 1
+    with pytest.raises(ValueError, match='Inconsistent'):
+        trial(A, B, restrict=[C, nc])
+    assert guidance(data) == report

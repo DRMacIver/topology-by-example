@@ -14,11 +14,11 @@ cardinal functions, an open-problems desk, and two formalised foundational textb
 | --- | --- |
 | Canonical spaces | **714** rows (670 individual spaces + 13 parameterised families covering 44 rows) |
 | Canonical properties | **148** (68 main, 80 supporting) |
-| Canonical theorems | **2,551** (all Lean-verified) |
+| Canonical theorems | **2,578** (all Lean-verified) |
 | Operators / axioms / consistency regimes | **16** operators / **21** set-theoretic axioms / **16** certified joint-consistency regimes |
 | Monographs | **10** (2 numbered volumes, 1 companion work, 7 WIP monographs) |
 | Pinned source differences | **86** (Steen & Seebach 2e and π-Base) |
-| Open problems desk | **6,316** formalized Lean 4 problems across 10 domains (**1,549** recorded solutions) |
+| Open problems desk | **6,416** formalized Lean 4 problems across 10 domains (**1,549** recorded solutions) |
 | Lean 4 library (`TopologyByExample`) | **2,291** files, **~1.82M** lines (`Forcing/`: 171k, `Cardinals/`: 12.6k, `OpenProblems/`: 183k, `Slices/`: 762k, `Spaces/`: 237k, `Theorems/`: 237k) |
 | Tier-2 formalised textbooks (`lean/Textbooks/`) | **Engelking** (87 files, 159k lines, 8,636 decls) + **Halbeisen** (67 files, 96k lines, 3,318 decls), 0 `sorry`/axioms |
 
@@ -32,11 +32,11 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 
 ### Monograph series status
 
-1. **Volume 1 — *Separation, Connectedness, and Covering*** (`monographs/01-separation-connectedness-covering/`, `v0.3.2`, slice `connectedness-separation-covering`):
+1. **Volume 1 — *Separation, Connectedness, and Covering*** (`monographs/01-separation-connectedness-covering/`, `v0.3.3`, slice `connectedness-separation-covering`):
    - **Complete** classification of 30 central properties over arbitrary topological spaces.
    - 104 exclusion theorems leave **1,467** candidate profiles: **1,448** realised in ZFC and **19** conditionally realised under $\mathsf{CH}$ or a normal binary Souslin tree.
    - Supersedes the earlier 28-property incomplete seventh study and includes the canonical CH complete metric biconnected construction (`Spaces/CompleteMetricBiconnected`).
-2. **Volume 2 — *Compact Hausdorff Spaces*** (`monographs/02-compact-hausdorff/`, `v0.17.2`, slice `compact-hausdorff`, `ambient: [compact, t2]`):
+2. **Volume 2 — *Compact Hausdorff Spaces*** (`monographs/02-compact-hausdorff/`, `v0.17.3`, slice `compact-hausdorff`, `ambient: [compact, t2]`):
    - Classifies 28 cardinal, convergence, hereditary, Banach-space (Corson, Eberlein, Rosenthal, Valdivia), Stone-duality ($F$-space, extremally disconnected), and structural properties.
    - Of **598** candidates, **189** have unconditional witnesses (179 in the generated study and ten in `CompactExtraProfiles`). Of the **273** other witnessed profiles, **205** have opposing exclusions and **68** lack opposing exclusions in certified models. Models of Dow and of Dow and Tall give **41** further exclusions, including eleven via radiality of completely normal compacta (`CompactRadiality`). Nine use the two-column matrix principle in the Cohen model (`CompactCohen`). This leaves **27** conditional witnesses without exclusions. Model certificates concern the hypotheses, with topological implications proved separately.
    - The separable continuum of `CompactOscillation` admits no nontrivial convergent sequence. Three pointed cones using it give unconditional connected profiles containing a copy of $\beta\mathbb{N}$.
@@ -51,10 +51,10 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 4. **Work-in-progress monographs (`monographs/wip/`):**
    - ***Cardinal Functions of Topological Spaces*** (`cardinal-invariants`, `v0.3.0`, `lean/TopologyByExample/Cardinals/`): 15 classical cardinal functions under the $\aleph_0$-floor convention, Hasse web, Pospíšil / Arhangel'skiĭ / Hajnal–Juhász theorems, tropical operator calculus, and the Classic Six classification on infinite Hausdorff spaces (2,862 ZFC-valid weak orders, 703 under $\mathsf{CH}$, 306 under $\mathsf{GCH}$; **174** ZFC witnesses, **677** gap witnesses under $\aleph_\omega \le \mathfrak{c}$, and **677** machine-checked strict ZFC-independence pairs).
    - ***Non-Hausdorff Topology and Domain Theory*** (`non-hausdorff-domain-theory`, `v0.7.1`, `ambient: [t0]`): 23 properties of $T_0$ spaces, **1,426 / 1,510 (94.4%)** witnessed in ZFC with **0** unresolved pairs and 6 complete layers (Hausdorff, Alexandroff, algebraic domains, continuous domains, spectral spaces, stably compact spaces), plus formalisations of Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's ABC, Day–Kelly, Nachbin–Hochster patch duality, and Kleene's fixed-point theorem.
-   - ***Polish Spaces*** (`polish-spaces`, `v0.4.4`, `ambient: [completely-metrizable, separable]`): 31 properties, **2,917** candidates, **230** ZFC witnesses across all 6 dimension strata (closing discrete, scattered, zero-dimensional, linearly orderable and real-embeddable strata), formalising Herrlich, Brouwer, Alexandroff–Urysohn, Hurewicz–Tumarkin, Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's Hilbert cube homogeneity, Bing's pseudo-arc homogeneity, Rubin–Schori–Walsh, and Pol's compactum.
-   - ***Homeomorphism Groups*** (`homeomorphism-groups`, `v0.10.0`, `ambient: [t0]`): 23 properties of $\mathrm{Homeo}(X)$, **3,302** candidates, **85** ZFC witnesses, formalising Arens's compact-open group theorems, Ford's strong local homogeneity, and orbit and stabiliser obstructions for CDH spaces.
+   - ***Polish Spaces*** (`polish-spaces`, `v0.5.1`, `ambient: [completely-metrizable, separable]`): 31 properties, **2,660** candidates, **262** ZFC witnesses across all 6 dimension strata (closing discrete, scattered, zero-dimensional, linearly orderable and real-embeddable strata), formalising Herrlich, Brouwer, Alexandroff–Urysohn, Hurewicz–Tumarkin, Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's Hilbert cube homogeneity, Bing's pseudo-arc homogeneity, Rubin–Schori–Walsh, and Pol's compactum.
+   - ***Homeomorphism Groups*** (`homeomorphism-groups`, `v0.13.0`, `ambient: [t0]`): 23 properties of $\mathrm{Homeo}(X)$, **3,257** candidates, **203** ZFC witnesses, formalising Arens's compact-open group theorems, Ford's strong local homogeneity, orbit and stabiliser obstructions for CDH spaces, and van Mill’s translation subgroup theorem. Both [van Mill’s group](../content/spaces/van-mill-boolean-group/index.md) and its [rigid puncture](../content/spaces/punctured-van-mill-group/index.md) have complete profiles for all 147 properties.
    - ***[Weak Separation and Compact Subsets](../monographs/wip/weak-separation/)*** (`weak-separation`, `v0.2.0`) covers all 249 candidate profiles of 15 properties under diamond. There are 218 ZFC constructions and 10 opposite outcomes under diamond versus PFA with $\mathfrak t=\mathfrak c$ (relative to a supercompact on the latter side). The 21 remaining conditional profiles [reduce to four by finite sums](weak-separation-overnight.md).
-   - ***Other Properties*** (`other-properties`, `v0.2.3`): 26-property merge of the six earlier smaller studies (**3,075** ZFC + **51** conditional out of **5,226** candidates).
+   - ***Other Properties*** (`other-properties`, `v0.3.1`): 26-property merge of the six earlier smaller studies (**3,171** ZFC + **51** conditional out of **5,226** candidates).
 
 ### Finite spaces study
 
@@ -71,7 +71,7 @@ rules, or to 2,093 when the three stated literature comparisons are supplied.
 
 ### Open problems desk & literature infrastructure
 
-- **Open Problems desk (`notes/open-problems-survey/`, `lean/TopologyByExample/OpenProblems/`, `data/open-problems/solutions/`):** 6,316 formalized open problems across 10 domains, with 1,549 recorded resolutions (387 literature formalisations, 742 proofs, 392 disproofs and 28 independence results), public leaderboard, Agent FAQ, and `tools/pick_problem.py` sampler.
+- **Open Problems desk (`notes/open-problems-survey/`, `lean/TopologyByExample/OpenProblems/`, `data/open-problems/solutions/`):** 6,416 formalized open problems across 10 domains, with 1,549 recorded resolutions (387 literature formalisations, 742 proofs, 392 disproofs and 28 independence results), public leaderboard, Agent FAQ, and `tools/pick_problem.py` sampler.
 - **Tier-2 Textbooks (`lean/Textbooks/`):** Consolidated Engelking (*General Topology*, Chapters 1–8) and Halbeisen (*Combinatorial Set Theory*, Chapters 1–29), built with `--wfail` in `.github/workflows/textbooks.yml` and indexed by `tools/lean_index.py`.
 - **Reference indexes:** The 2,828-entry textbook index (`notes/literature-index/README.md`) and wider 39,435-entry reference index across 47 sources (`notes/reference-index/README.md`; query via `uv run tools/reference_index.py find --text 'TERMS'`).
 

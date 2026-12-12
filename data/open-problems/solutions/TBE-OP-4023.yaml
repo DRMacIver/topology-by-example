@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4023
+resolution: literature_resolution
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.CoverTests.tbe_op_4023
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/587"
+notes: >-
+  A stability result of Fedorchuk and Osipov (2008). Merge two closed
+  sets and adjoin the frontier of a separating neighborhood to a third.
+  Splitting along this frontier lifts each disjoint open expansion and
+  preserves its union. The set of nonempty families is unchanged.

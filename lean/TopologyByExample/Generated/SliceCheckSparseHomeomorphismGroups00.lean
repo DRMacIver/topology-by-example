@@ -168,8 +168,8 @@ open Set Filter Topology Cardinal
 set_option maxRecDepth 20000
 
 example : Fin 3257 → Fin 23 → Bool := TopologyByExample.Slices.HomeomorphismGroups.Candidates.candidates
-example : Fin 202 → Fin 23 → Bool := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.witnessRows
-example : (Fin 23 → Bool) → TopologyByExample.Slices.Sparse.Outcome 202 3257 := TopologyByExample.Slices.HomeomorphismGroups.Classification.classify
+example : Fin 203 → Fin 23 → Bool := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.witnessRows
+example : (Fin 23 → Bool) → TopologyByExample.Slices.Sparse.Outcome 203 3257 := TopologyByExample.Slices.HomeomorphismGroups.Classification.classify
 example (X : Type u) [TopologicalSpace X] :
     TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow X ⟨0, by decide⟩ =
       @decide (TopologyByExample.RigidSpace X) (Classical.propDecidable _) := rfl
@@ -267,7 +267,7 @@ example (r : Fin 23 → Bool) :
       TopologyByExample.Slices.HomeomorphismGroups.Witnesses.witnessRows TopologyByExample.Slices.HomeomorphismGroups.Candidates.candidates r (TopologyByExample.Slices.HomeomorphismGroups.Classification.classify r) := TopologyByExample.Slices.HomeomorphismGroups.Classification.classify_correct r
 example (X : Type u) [TopologicalSpace X] (h_amb_0 : T0Space X) :
     ∃ i, TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow X = TopologyByExample.Slices.HomeomorphismGroups.Candidates.candidates i := TopologyByExample.Slices.HomeomorphismGroups.Classification.topology_cover X h_amb_0
-example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realisedRows.ncard ∈ Set.Icc 202 3257 := TopologyByExample.Slices.HomeomorphismGroups.Classification.bounds
+example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realisedRows.ncard ∈ Set.Icc 203 3257 := TopologyByExample.Slices.HomeomorphismGroups.Classification.bounds
 assert_standard_axioms TopologyByExample.Slices.HomeomorphismGroups.Classification.classify_correct
 assert_standard_axioms TopologyByExample.Slices.HomeomorphismGroups.Classification.topology_cover
 assert_standard_axioms TopologyByExample.Slices.HomeomorphismGroups.Classification.bounds

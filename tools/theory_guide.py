@@ -66,6 +66,12 @@ def _query(data, report, args):
     if args.want and not args.space:
         raise ValueError('--want requires --space')
     if args.rank:
+        if getattr(args, 'restrict', None) or getattr(args, 'screen', None):
+            engine = Engine.load(data)
+            return engine.compare_conjectures(
+                report, limit=args.limit,
+                restrict=literals(engine, args.restrict) if args.restrict else (),
+                screen=literals(engine, args.screen) if args.screen else ())
         return report[args.rank][:args.limit]
     engine = Engine.load(data)
     base = engine.close(preclosed=True)
@@ -126,6 +132,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT / 'work/theory', help='scan directory')
     parser.add_argument('--limit', type=int, default=5)
+    parser.add_argument('--restrict', help='compare conjecture coverage with extra signed hypotheses')
+    parser.add_argument('--screen', help='test a hypothetical example and suggest restrictions excluding it')
     parser.add_argument('--want', help='look up one property on --space including available proofs')
     parser.add_argument('--model', action='store_true', help='reason inside one model, including Type C formulas')
     parser.add_argument('--assuming', choices=sorted(ASSUMPTIONS), help='model satisfying this extra hypothesis')
@@ -137,6 +145,8 @@ def main():
     group.add_argument('--forbid', help='assume no space has these signed properties')
     group.add_argument('--witness', help='assume one space has these signed properties')
     args = parser.parse_args()
+    if (args.restrict or args.screen) and args.rank != 'conjectures':
+        parser.error('--restrict and --screen require --rank conjectures')
     try:
         with gzip.open(args.output / 'engine.json.gz', 'rt') as f:
             data = json.load(f)
