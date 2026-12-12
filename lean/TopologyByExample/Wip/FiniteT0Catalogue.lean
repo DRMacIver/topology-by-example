@@ -1512,6 +1512,18 @@ def row2778211520 : Certified 2778211520 :=
 def row3298305216 : Certified 3298305216 :=
   DoubleCylinder.JoinRows.torsionZeroModel
 
+/-- A finite model of profile 3833594880. -/
+def row3833594880 : Certified 3833594880 :=
+  HigmanAspherical.doubleTwinsModel
+
+/-- A finite model of profile 3833603072. -/
+def row3833603072 : Certified 3833603072 :=
+  HigmanAspherical.FreeSeam.witnessModel false
+
+/-- A finite model of profile 3833603200. -/
+def row3833603200 : Certified 3833603200 :=
+  HigmanAspherical.FreeSeam.witnessModel true
+
 /-- A finite model of profile 3835176128. -/
 def row3835176128 : Certified 3835176128 :=
   DoubleCylinder.JoinRows.freeZeroModel
@@ -5414,9 +5426,21 @@ def row3826786432 : Certified 3826786432 :=
 def row3826786496 : Certified 3826786496 :=
   .cap row3826787520 (by decide +kernel)
 
+/-- A finite model of profile 3833593856. -/
+def row3833593856 : Certified 3833593856 :=
+  .cap row3833594880 (by decide +kernel)
+
 /-- A finite model of profile 3833593984. -/
 def row3833593984 : Certified 3833593984 :=
   .cap row3833595008 (by decide +kernel)
+
+/-- A finite model of profile 3833602048. -/
+def row3833602048 : Certified 3833602048 :=
+  .cap row3833603072 (by decide +kernel)
+
+/-- A finite model of profile 3833602176. -/
+def row3833602176 : Certified 3833602176 :=
+  .cap row3833603200 (by decide +kernel)
 
 /-- A finite model of profile 3835175040. -/
 def row3835175040 : Certified 3835175040 :=
@@ -5549,6 +5573,14 @@ def row3255837888 : Certified 3255837888 :=
 /-- A finite model of profile 3344442560. -/
 def row3344442560 : Certified 3344442560 :=
   .rigid row3344441536 (by decide +kernel)
+
+/-- A finite model of profile 3834643648. -/
+def row3834643648 : Certified 3834643648 :=
+  .rigid row3833594880 (by decide +kernel)
+
+/-- A finite model of profile 3834651840. -/
+def row3834651840 : Certified 3834651840 :=
+  .rigid row3833603072 (by decide +kernel)
 
 /-- A finite model of profile 3878683840. -/
 def row3878683840 : Certified 3878683840 :=
@@ -6938,6 +6970,14 @@ def row3826787328 : Certified 3826787328 :=
 def row3828352128 : Certified 3828352128 :=
   .twins row3828352192 (by decide +kernel)
 
+/-- A finite model of profile 3834643584. -/
+def row3834643584 : Certified 3834643584 :=
+  .twins row3834643648 (by decide +kernel)
+
+/-- A finite model of profile 3834651776. -/
+def row3834651776 : Certified 3834651776 :=
+  .twins row3834651840 (by decide +kernel)
+
 /-- A finite model of profile 3835175936. -/
 def row3835175936 : Certified 3835175936 :=
   .twins row3835176064 (by decide +kernel)
@@ -8310,6 +8350,22 @@ def row3828351104 : Certified 3828351104 :=
 def row3828351168 : Certified 3828351168 :=
   .cap row3828352192 (by decide +kernel)
 
+/-- A finite model of profile 3834642560. -/
+def row3834642560 : Certified 3834642560 :=
+  .cap row3834643584 (by decide +kernel)
+
+/-- A finite model of profile 3834642624. -/
+def row3834642624 : Certified 3834642624 :=
+  .cap row3834643648 (by decide +kernel)
+
+/-- A finite model of profile 3834650752. -/
+def row3834650752 : Certified 3834650752 :=
+  .cap row3834651776 (by decide +kernel)
+
+/-- A finite model of profile 3834650816. -/
+def row3834650816 : Certified 3834650816 :=
+  .cap row3834651840 (by decide +kernel)
+
 /-- A finite model of profile 3835174912. -/
 def row3835174912 : Certified 3835174912 :=
   .cap row3835175936 (by decide +kernel)
@@ -8588,6 +8644,14 @@ def row3794797568 : Certified 3794797568 :=
 def row3828352000 : Certified 3828352000 :=
   .twins row3828352128 (by decide +kernel)
 
+/-- A finite model of profile 3834643456. -/
+def row3834643456 : Certified 3834643456 :=
+  .twins row3834643584 (by decide +kernel)
+
+/-- A finite model of profile 3834651648. -/
+def row3834651648 : Certified 3834651648 :=
+  .twins row3834651776 (by decide +kernel)
+
 /-- A finite model of profile 3880789120. -/
 def row3880789120 : Certified 3880789120 :=
   .twins row3880789184 (by decide +kernel)
@@ -8827,6 +8891,14 @@ def row3827302400 : Certified 3827302400 :=
 /-- A finite model of profile 3828350976. -/
 def row3828350976 : Certified 3828350976 :=
   .cap row3828352000 (by decide +kernel)
+
+/-- A finite model of profile 3834642432. -/
+def row3834642432 : Certified 3834642432 :=
+  .cap row3834643456 (by decide +kernel)
+
+/-- A finite model of profile 3834650624. -/
+def row3834650624 : Certified 3834650624 :=
+  .cap row3834651648 (by decide +kernel)
 
 /-- A finite model of profile 3880788096. -/
 def row3880788096 : Certified 3880788096 :=
@@ -11206,19 +11278,37 @@ def block51 : List (Σ w, Unit → Certified w) :=
    ⟨3828351104, fun _ ↦ row3828351104⟩,
    ⟨3828352192, fun _ ↦ row3828352192⟩,
    ⟨3828351168, fun _ ↦ row3828351168⟩,
+   ⟨3833594880, fun _ ↦ row3833594880⟩,
+   ⟨3833593856, fun _ ↦ row3833593856⟩,
    ⟨3833595008, fun _ ↦ row3833595008⟩,
    ⟨3833593984, fun _ ↦ row3833593984⟩,
+   ⟨3833603072, fun _ ↦ row3833603072⟩,
+   ⟨3833602048, fun _ ↦ row3833602048⟩,
+   ⟨3833603200, fun _ ↦ row3833603200⟩,
+   ⟨3833602176, fun _ ↦ row3833602176⟩,
+   ⟨3834643456, fun _ ↦ row3834643456⟩]
+
+/-- Block 52 of the enumeration. -/
+def block52 : List (Σ w, Unit → Certified w) :=
+  [⟨3834642432, fun _ ↦ row3834642432⟩,
+   ⟨3834643584, fun _ ↦ row3834643584⟩,
+   ⟨3834642560, fun _ ↦ row3834642560⟩,
+   ⟨3834643648, fun _ ↦ row3834643648⟩,
+   ⟨3834642624, fun _ ↦ row3834642624⟩,
+   ⟨3834651648, fun _ ↦ row3834651648⟩,
+   ⟨3834650624, fun _ ↦ row3834650624⟩,
+   ⟨3834651776, fun _ ↦ row3834651776⟩,
+   ⟨3834650752, fun _ ↦ row3834650752⟩,
+   ⟨3834651840, fun _ ↦ row3834651840⟩,
+   ⟨3834650816, fun _ ↦ row3834650816⟩,
    ⟨3835175936, fun _ ↦ row3835175936⟩,
    ⟨3835174912, fun _ ↦ row3835174912⟩,
    ⟨3835176064, fun _ ↦ row3835176064⟩,
    ⟨3835175040, fun _ ↦ row3835175040⟩,
    ⟨3835176128, fun _ ↦ row3835176128⟩,
    ⟨3835175104, fun _ ↦ row3835175104⟩,
-   ⟨3875537920, fun _ ↦ row3875537920⟩]
-
-/-- Block 52 of the enumeration. -/
-def block52 : List (Σ w, Unit → Certified w) :=
-  [⟨3875536896, fun _ ↦ row3875536896⟩,
+   ⟨3875537920, fun _ ↦ row3875537920⟩,
+   ⟨3875536896, fun _ ↦ row3875536896⟩,
    ⟨3875538048, fun _ ↦ row3875538048⟩,
    ⟨3875537024, fun _ ↦ row3875537024⟩,
    ⟨3875542016, fun _ ↦ row3875542016⟩,
@@ -11239,8 +11329,11 @@ def block52 : List (Σ w, Unit → Certified w) :=
    ⟨3876589760, fun _ ↦ row3876589760⟩,
    ⟨3877635072, fun _ ↦ row3877635072⟩,
    ⟨3877634048, fun _ ↦ row3877634048⟩,
-   ⟨3877635200, fun _ ↦ row3877635200⟩,
-   ⟨3877634176, fun _ ↦ row3877634176⟩,
+   ⟨3877635200, fun _ ↦ row3877635200⟩]
+
+/-- Block 53 of the enumeration. -/
+def block53 : List (Σ w, Unit → Certified w) :=
+  [⟨3877634176, fun _ ↦ row3877634176⟩,
    ⟨3877639168, fun _ ↦ row3877639168⟩,
    ⟨3877638144, fun _ ↦ row3877638144⟩,
    ⟨3877639296, fun _ ↦ row3877639296⟩,
@@ -11257,11 +11350,8 @@ def block52 : List (Σ w, Unit → Certified w) :=
    ⟨3878686848, fun _ ↦ row3878686848⟩,
    ⟨3878687936, fun _ ↦ row3878687936⟩,
    ⟨3878686912, fun _ ↦ row3878686912⟩,
-   ⟨3879740416, fun _ ↦ row3879740416⟩]
-
-/-- Block 53 of the enumeration. -/
-def block53 : List (Σ w, Unit → Certified w) :=
-  [⟨3879739392, fun _ ↦ row3879739392⟩,
+   ⟨3879740416, fun _ ↦ row3879740416⟩,
+   ⟨3879739392, fun _ ↦ row3879739392⟩,
    ⟨3879740544, fun _ ↦ row3879740544⟩,
    ⟨3879739520, fun _ ↦ row3879739520⟩,
    ⟨3879744512, fun _ ↦ row3879744512⟩,
@@ -11282,8 +11372,11 @@ def block53 : List (Σ w, Unit → Certified w) :=
    ⟨3880792256, fun _ ↦ row3880792256⟩,
    ⟨3881313280, fun _ ↦ row3881313280⟩,
    ⟨3881312256, fun _ ↦ row3881312256⟩,
-   ⟨3881313408, fun _ ↦ row3881313408⟩,
-   ⟨3881312384, fun _ ↦ row3881312384⟩,
+   ⟨3881313408, fun _ ↦ row3881313408⟩]
+
+/-- Block 54 of the enumeration. -/
+def block54 : List (Σ w, Unit → Certified w) :=
+  [⟨3881312384, fun _ ↦ row3881312384⟩,
    ⟨3881313472, fun _ ↦ row3881313472⟩,
    ⟨3881312448, fun _ ↦ row3881312448⟩,
    ⟨3881317376, fun _ ↦ row3881317376⟩,
@@ -11349,9 +11442,10 @@ def models : List (Σ w, Unit → Certified w) :=
     block50 ++
     block51 ++
     block52 ++
-    block53
+    block53 ++
+    block54
 
-theorem count : models.length = 2152 := by decide +kernel
+theorem count : models.length = 2170 := by decide +kernel
 
 theorem distinct : (models.map Sigma.fst).Nodup :=
   (Compact.orderedFrom_sound (lo := 0) (by decide +kernel)).1

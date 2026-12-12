@@ -28,6 +28,10 @@ def recipes(p: compact.Plan) -> dict[int, str]:
             "FastJoinRows",
         }:
             entries[w] = term + "Model"
+        elif module == "FastHigmanRows":
+            entries[w] = "HigmanAspherical.doubleTwinsModel"
+        elif module == "FastFreeCross":
+            entries[w] = term[1:-1].replace(".witness ", ".witnessModel ")
         elif module == "FastAttachmentRows":
             if term == "attachedWedge":
                 right = compact.row(p.direct[compact.ATTACHMENT_SUMMAND])

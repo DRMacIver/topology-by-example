@@ -38,8 +38,23 @@ local instance : PathConnectedSpace Model := acyclic.pathConnected
 local instance : PathConnectedSpace circle4Code.Space := circle4_pathConnectedSpace
 
 /-- Two cylinders over the open circle. -/
-def unionSpace : Set (Model × Model) :=
+@[expose] def unionSpace : Set (Model × Model) :=
   range rim ×ˢ univ ∪ univ ×ˢ range rim
+
+/-- The added circle and the original square, ordered by the cylinder relation. -/
+@[expose] def cylinderModel : FinitePoset.Model :=
+  let h := FinitePoset.Model.ofCode hopCode
+  let p := (FinitePoset.Model.ofCode circle4Code).sum (SphereProduct.product h h)
+  { carrier := Model
+    points := p.points
+    nodup := p.nodup
+    complete := p.complete
+    width := p.width
+    label := p.label }
+
+/-- The two strips of the cylinder square along the added circle. -/
+@[expose] def stripsModel : FinitePoset.Model :=
+  cylinderModel.strips (range rim) onRim
 
 private theorem connected : IsPathConnected (range rim) := by
   rw [isPathConnected_iff_pathConnectedSpace]
@@ -110,14 +125,17 @@ theorem block : PerfectWedge.Piece unionSpace true 0 := by
   exact ⟨inferInstance, hv,
     (FiniteT0.eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero _).mp eu, dim⟩
 
+/-- Apply the cylinder exchange to both factors. -/
+def rotation : Equiv.Perm unionSpace := ⟨rotate, rotate, twice, twice⟩
+
 theorem freeBlock : Free true 0 := by
   let e : Equiv.Perm unionSpace := ⟨rotate, rotate, twice, twice⟩
   have ho : PreservesOrder e := fun _ _ ↦ and_congr (exchange_order _ _) (exchange_order _ _)
   exact ⟨unionSpace, inferInstance, inferInstance, inferInstance, inferInstance, e,
     block, ho, moves, twice⟩
 
-theorem witness (ab : Bool) :
-    wordRow32 (if ab then 3833603200 else 3833603072) ∈ realisedRows := by
+theorem agrees_marked (ab : Bool) :
+    (symmetrise stripsModel rotation ab).Realises (if ab then 3833603200 else 3833603072) := by
   have hv := block.homotopy
   have eu := (FiniteT0.eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero _).mpr block.number
   have dim := block.wide
@@ -126,12 +144,25 @@ theorem witness (ab : Bool) :
     not_eulerCharacteristicZeroSpace_of_extremallyDisconnected eu
   let e : Equiv.Perm unionSpace := ⟨rotate, rotate, twice, twice⟩
   have ho : PreservesOrder e := fun _ _ ↦ and_congr (exchange_order _ _) (exchange_order _ _)
-  have h := free_mem hn he dim hv (iff_of_true eu (rfl : true = true)) e ho moves twice ab
+  have : PathConnectedSpace stripsModel.carrier := block.connected
+  have h := free_agrees stripsModel hn he dim hv (iff_of_true eu (rfl : true = true))
+    e ho moves twice ab
   have eq : profile ⟨false, true, false, false, true, false, false, true, true⟩ true ab true =
       wordRow32 (if ab then 3833603200 else 3833603072) := by
     funext i
     cases ab <;> fin_cases i <;> rfl
-  exact eq ▸ h
+  unfold FinitePoset.Model.Realises
+  rw [← eq]
+  exact h
+
+/-- Mark orbit pairs or attach twin leaves to this particular union. -/
+@[expose] def witnessModel (ab : Bool) :
+    Certified (if ab then 3833603200 else 3833603072) :=
+  ⟨symmetrise stripsModel rotation ab, agrees_marked ab⟩
+
+theorem witness (ab : Bool) :
+    wordRow32 (if ab then 3833603200 else 3833603072) ∈ realisedRows :=
+  (witnessModel ab).mem
 
 assert_standard_axioms witness
 

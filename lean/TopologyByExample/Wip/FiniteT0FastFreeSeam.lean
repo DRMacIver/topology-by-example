@@ -100,7 +100,7 @@ instance : TopologicalSpace Model := Topology.upperSet _
 instance : Topology.IsUpperSet Model := ⟨rfl⟩
 
 /-- The added circle. -/
-def rim : circle4Code.Space ↪o Model where
+@[expose] def rim : circle4Code.Space ↪o Model where
   toFun x := left diag x
   inj' := fun _ _ h ↦ Sum.inl.inj h
   map_rel_iff' := Iff.rfl
@@ -117,6 +117,30 @@ def rim : circle4Code.Space ↪o Model where
 private theorem casesModel {P : Model → Prop} (a : ∀ x, P (rim x))
     (b : ∀ y, P (project.i y)) (x : Model) : P x :=
   OrderCylinder.casesOn diag (motive := fun z ↦ P z) x a b
+
+instance : DecidableLE Model := fun x y ↦ by
+  change circle4Code.Space ⊕ (hopCode.Space × hopCode.Space) at x y
+  cases x with
+  | inl x =>
+    cases y with
+    | inl y => exact inferInstanceAs (Decidable (x ≤ y))
+    | inr _ => exact isFalse id
+  | inr x =>
+    cases y with
+    | inl y =>
+      let u := OrderDual.ofDual (diag (OrderDual.toDual y))
+      exact inferInstanceAs (Decidable (x.1 ≤ u.1 ∧ x.2 ≤ u.2))
+    | inr y => exact inferInstanceAs (Decidable (x.1 ≤ y.1 ∧ x.2 ≤ y.2))
+
+/-- Only the left summand belongs to the added circle. -/
+instance onRim : DecidablePred (· ∈ range rim) := fun x ↦ by
+  change circle4Code.Space ⊕ (hopCode.Space × hopCode.Space) at x
+  cases x with
+  | inl x => exact isTrue ⟨x, rfl⟩
+  | inr y =>
+    exact isFalse (by
+      rintro ⟨x, h⟩
+      exact Sum.inl_ne_inr h)
 
 theorem rim_open : IsOpen (range rim) := by
   apply IsUpperSet.isOpen_iff_isUpperSet.mpr
