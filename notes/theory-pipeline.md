@@ -87,5 +87,51 @@ the order topology now comes explicitly from the quantified complete linear
 order. On the double arrow, the proof can supply the order and its topology
 directly. The five affected monographs also built locally.
 
+## Embeddings, continuous images and cardinal inequalities
+
+The next scan used the mathematical inputs at `17f616762` and the index at
+`f363889fd` (Lean `27133f68`, content `39997fd3`, solutions `9be256c3`,
+catalogue `8ba9d1c9`). Repeating the twelve-clause comparison after integrating
+the updated studies gave exactly the same 120 exclusions. The Polish study
+now uses the named sum of the real line and the discrete natural numbers
+for the profile of TBE-OP-5490. We still check that the existential proof
+can supply the ambient assumptions and all 31 signs.
+
+Lean checked all 70 applications, comprising 12 from signatures, 23 from maps
+and 35 from cardinal inequalities. The index now respects a local
+`omit [PreconnectedSpace X] in` in the CW complex proof. Without it the
+proposed application had an extra argument and Lean rejected it.
+
+Of the 58 map and cardinal rules, nine individually extend the canonical
+implications. Two were already available to discovery. To measure the other
+seven, we kept the same harvested signatures, certified space facts and
+study manifests in every run. We included the earlier map and cardinal
+rules in the baseline and recomputed the source profiles for each group.
+
+| Extra rules | Profiles gaining facts | Additional signed facts |
+| --- | ---: | ---: |
+| Four embedding rules | 36 | 54 |
+| One continuous image rule | 46 | 88 |
+| Two cardinal rules | 44 | 52 |
+| All seven together | 95 | 145 |
+
+The groups overlap. The combined gain splits into 70 facts on 53 named
+spaces and 75 on 42 existential witnesses. For example, the half-disc
+gains both failure of hereditary separability and a weight bound of the
+continuum. The seven rules gave no additional exclusions or complete
+matches among the active goals.
+
+For comparison, the entire pipeline against the canonical baseline gained
+778 signed facts across 313 profiles. These comprise 210 certified inputs,
+433 further facts on named spaces and 135 on existential witnesses. The
+11,827 goals yielded 430 exclusions and 15 matches. All 317,293 cold
+checks agreed. We verified the file hashes for all 598 certificates and
+matched each predicted fact, exclusion and witness to a checked proof.
+These outputs are available for review without changing the published grid.
+
+The warning-free build completed 29,988 jobs. The root and both added
+modules passed lint. The Python suite passed 1,624 tests with the optional
+π-Base clone check skipped.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

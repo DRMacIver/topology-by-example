@@ -7,11 +7,11 @@ Topology*, with every published result proved in [Lean 4](https://lean-lang.org)
 [Mathlib](https://github.com/leanprover-community/mathlib4).
 
 What began as a formalised counterexample catalogue has grown into a multi-volume mathematical
-library and research programme spanning **654 topological spaces**, **147 properties**, **2,181
+library and research programme spanning **660 topological spaces**, **147 properties**, **2,189
 theorems**, **8 Lean-backed LaTeX monographs**, a **171,000-line countable-transitive-model
 forcing and independence library** (15 models of ZFC, including Gödel's $L$, Laver, and
 Baumgartner's $\mathsf{PFA}$ model), a **cardinal-functions classification library**, a public
-**5,892-problem formalized open-problems desk** (1,487 recorded solutions), and **two full
+**5,892-problem formalized open-problems desk** (1,530 recorded solutions), and **two full
 formalised textbooks** (Engelking's *General Topology* and Halbeisen's *Combinatorial Set Theory*).
 
 It builds on two earlier works: Steen & Seebach's book, and [π-Base](https://topology.pi-base.org),
@@ -71,13 +71,13 @@ deployment to the site (`monographs/README.md`):
   v0.3.1): **Complete** classification of 30 central properties of general topology. 104 exclusion
   theorems reduce the space of profiles to 1,467 realisable combinations — **1,448 realised in
   ZFC** and **19 conditional** under $\mathsf{CH}$ or a normal binary Souslin tree.
-- **Volume 2 — *Compact Hausdorff Spaces*** (`02-compact-hausdorff`, v0.16.1): Ambient compact
+- **Volume 2 — *Compact Hausdorff Spaces*** (`02-compact-hausdorff`, v0.17.1): Ambient compact
   Hausdorff classification of 28 cardinal, convergence, hereditary, Banach-space (Corson,
   Eberlein, Rosenthal, Valdivia), Stone-duality ($F$-space, extremally disconnected), and
-  structural properties. Unconditional ZFC implications leave 598 candidates: **438 (73.2%)
-  formally resolved** (189 ZFC + 249 conditional), closing all 1,568 size-$\le 2$ combinations
-  and 10 complete structural layers. All 160 candidates without certified witnesses have conditional
-  exclusions, including 21 relative to a supercompact cardinal.
+  structural properties. Unconditional ZFC implications leave 598 candidates: **462 (77.3%)
+  formally resolved** (189 ZFC + 273 conditional), closing all 1,568 size-$\le 2$ combinations
+  and 10 complete structural layers. All 136 candidates without certified witnesses have conditional
+  exclusions, including 9 relative to a supercompact cardinal.
 - **Companion Work — *Set Theory by Example*** (`companions/set-theory-by-example`, v0.5.0):
   Develops cardinal characteristics and van Douwen's diagram ($\mathfrak{p}, \mathfrak{t},
   \mathfrak{b}, \mathfrak{d}, \mathfrak{s}, \mathfrak{r}, \mathfrak{a}$), $\Delta$-systems,
@@ -115,8 +115,8 @@ deployment to the site (`monographs/README.md`):
 `content/` holds our canonical definitions, space studies, theorems, axioms, operators, and
 monograph-backed classifications (schema in [`content/README.md`](content/README.md)):
 
-- **654 spaces** (615 individual spaces + 12 parameterised families covering 39 rows), **147
-  properties** (58 main, 89 supporting), **2,181 theorems**, **13 constructions/operators**,
+- **660 spaces** (621 individual spaces + 12 parameterised families covering 39 rows), **147
+  properties** (58 main, 89 supporting), **2,189 theorems**, **13 constructions/operators**,
   **21 set-theoretic axioms** (with 15 formally certified joint-consistency regimes), **10
   in-depth grid/monograph open questions**, and **85 pinned source differences** against Steen &
   Seebach and π-Base.
@@ -137,8 +137,8 @@ site](https://topologybyexample.com/problems/)):
   invariants, selection principles, general & ordered topology, compacta & homogeneity, and
   automated frontier-mined conjectures) in `notes/open-problems-survey/catalogue.json` and
   `lean/TopologyByExample/OpenProblems/`.
-- **1,487 resolutions** recorded in `data/open-problems/solutions/` (370 literature
-  formalisations, 717 proofs, 373 disproofs and 27 independence results), aggregated automatically onto the public leaderboard.
+- **1,530 resolutions** recorded in `data/open-problems/solutions/` (380 literature
+  formalisations, 736 proofs, 386 disproofs and 28 independence results), aggregated automatically onto the public leaderboard.
 - Built-in CLI sampler for humans and AI agents:
   ```sh
   uv run tools/pick_problem.py --bias accessible --type zfc --format prompt

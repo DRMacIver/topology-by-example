@@ -38,6 +38,42 @@ to recheck a generated file run
 (cd lean && lake env lean -DwarningAsError=true ../work/theory/proofs/Consequences.lean)
 ```
 
+## Using maps and cardinal inequalities
+
+These examples use the same proof search as the automatic scan.
+
+```sh
+uv run tools/theory_pipeline.py prove --from t2,cardinality-less-than-c --want totally-path-disconnected
+uv run tools/theory_pipeline.py prove --from functionally-hausdorff,cardinality-less-than-c --want totally-disconnected
+uv run tools/theory_pipeline.py prove --from first-countable,cardinality-at-most-c --want weight-at-most-c
+uv run tools/theory_pipeline.py prove --from hereditarily-separable --want countable-extent
+```
+
+In the first example a path between distinct points would supply a closed
+embedding of the unit interval. In the second, a nontrivial connected subset
+would supply a continuous surjection onto the interval. The same cardinal
+obstruction works in opposite directions. The maps are proved in
+[MapConsequences](../lean/TopologyByExample/Theorems/MapConsequences.lean).
+For a large closed discrete subset the generator opens the existential and
+uses its subtype as the domain. Its cardinal bound and its discrete topology
+stay attached to that witness.
+
+The cardinal search follows inequalities through intermediate invariants
+without requiring a property ID at each step. It keeps the separation
+hypotheses along a path. For a given start and end it discards paths whose
+hypotheses include every hypothesis of a path already found. It also
+specializes bounds by maxima, powers of two and iterated powers of two at
+ℵ₀ and the continuum where the conclusion has a property ID. For example,
+the third query uses `weight_le_max_card_character`. The fourth follows
+extent ≤ spread ≤ hereditary density and converts the resulting bound
+using [the countable extent equivalence](../lean/TopologyByExample/Cardinals/CountableExtent.lean).
+
+The recognized theorem shapes are deliberately limited. An unfamiliar
+binder requires an explicit adapter. For a new map, register the witness,
+the fixed endpoint facts and the transport law in
+[relational.py](../src/topology_by_example/relational.py). A map obtained
+only for nonempty targets needs an empty-case proof for each conclusion.
+
 ## Reading an update
 
 * `rules.json` lists candidate rules, proof templates, imports, earlier SAT
@@ -92,7 +128,7 @@ SQL
    propositions can admit a rule. The parser can miss declarations, in particular
    ones requiring additional hypotheses or a fixed universe.
 2. [Cardinal adapters](../src/topology_by_example/harvesting.py) compose
-   unconditional order paths and specialize recognized bounds at ℵ₀ and the
+   guarded order paths and specialize recognized bounds at ℵ₀ and the
    continuum. [Map adapters](../src/topology_by_example/relational.py) join
    registered maps, endpoint facts and transfer lemmas. Extend those tables
    to teach the search another construction. Closedness, separation, compactness
