@@ -395,7 +395,7 @@ def generate_operator_table(c, m) -> str:
         "% Auto-generated operator usage table",
         r"\begin{table}[htbp]",
         r"\centering",
-        r"\caption{Topological operators used across the 3,073 $\ZFC$ witnesses of the 26-property classification.}",
+        rf"\caption{{Topological operators used across the {len(m['witnesses']):,} $\ZFC$ witnesses of the 26-property classification.}}",
         r"\label{tab:wip-operators}",
         r"\small",
         r"\begin{tabular}{@{}llrp{6.8cm}@{}}",
@@ -537,7 +537,7 @@ def generate_spaces_appendix(c, m, cond_by_pat, space_names) -> str:
     all_spaces = sorted(zfc_spaces | cond_spaces, key=lambda sid: (0 if sid in zfc_spaces else 1, space_names[sid].lower(), sid))
     lines = [
         "% Auto-generated base-space inventory",
-        f"This appendix lists all {len(all_spaces)} base spaces appearing in the 3,073 $\\ZFC$ witnesses ({len(zfc_spaces)} $\\ZFC$ base spaces) and 51 conditional-only witnesses ({len(extra_only)} additional spaces appearing only in conditional recipes: {n_cond_ax} requiring axioms beyond $\\ZFC$ and {n_cond_zfc} $\\ZFC$ spaces used as partners in conditional constructions), with their canonical Lean~4 identifiers.",
+        f"This appendix lists all {len(all_spaces)} base spaces appearing in the {len(m['witnesses']):,} $\\ZFC$ witnesses ({len(zfc_spaces)} $\\ZFC$ base spaces) and {len(cond_by_pat)} conditional-only witnesses ({len(extra_only)} additional spaces appearing only in conditional recipes: {n_cond_ax} requiring axioms beyond $\\ZFC$ and {n_cond_zfc} $\\ZFC$ spaces used as partners in conditional constructions), with their canonical Lean~4 identifiers.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r p{5.4cm} l p{5.5cm}@{}}",

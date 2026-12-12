@@ -250,7 +250,9 @@
     and $\{(1, 1/k) : k \ge 1\}$ are separated, but any open set containing $(2, 0)$
     contains $(2, 1/k)$ for all large $k$, while any open set containing the points
     $(1, 1/k)$ contains, with each, the whole ray $\{(n, 1/k) : n \ge 1\}$, so the
-    two meet. Checked on the page image of the book (p. 200). Verified in Lean (IntegerBroom.not_completelyNormalSpace).'
+    two meet. Checked on the page image of the book (p. 200). Verified in Lean (IntegerBroom.not_completelyNormalSpace).
+    This also precludes hereditary collectionwise normality, contrary to the
+    π-Base deduction for P000108.'
 - slice: null
   source: grid
   kind: cell
@@ -882,7 +884,8 @@
     set, as does each set of vectors with support size at most n. These countably
     many closed discrete sets cover Michael's space, so every subset is F-sigma and
     G-delta. Its inherited normality therefore makes it perfectly normal. Its T1 property
-    also satisfies the book's convention.
+    also satisfies the book's convention. Thus it also has P000067 and P000132,
+    contrary to the π-Base deductions.
 - slice: connectedness-separation-covering
   source: pi-base
   kind: consistent-rows
@@ -2179,6 +2182,7 @@
   - '00001111100100011011001001'
   - '00001110000110011011001001'
   - '00001111000110011011001001'
+  - '00001111100110011011001001'
   - '00001111100100011111001001'
   - '11111111100100001111101001'
   - '11111111110100001111101001'
@@ -2349,18 +2353,15 @@
   - '00001111100100011011011111'
   - '00001110000110011011011111'
   - '00001111000110011011011111'
+  - '00001111100110011011011111'
   - '00001111100100011111011111'
   - '11111111100100001111111111'
   - '11111111111100001111111111'
-  note: Our Lean-verified implication theory rules out 683 26-property combinations
-    that pi-Base allows (chiefly non-T0 zero-dimensional regularity obstructions and
-    compact metrizable locally connected non-locally-path-connected obstructions).
-    Conversely, pi-Base rules out 3 connected, weakly locally compact, non-sigma-compact
-    metrizable combinations not yet formalised here. After formalizing Alexandroff's
-    theorem (connected locally compact metrizable spaces are sigma-compact), finite
-    => F-space / hereditarily paracompact, and Alexandrov => P-space, our canonical
-    theory now rules out every combination π-Base rules out on other-properties plus
-    additional combinations π-Base leaves open.
+  note: Our Lean-verified implication theory rules out 685 combinations that
+    π-Base allows and excludes every combination π-Base rules out. Two further
+    exclusions follow because a locally connected zero-dimensional space has
+    a partition topology. Its components are open and indiscrete, so in a
+    Lindelöf space they give a countable base.
 - slice: compact-hausdorff
   source: pi-base
   kind: columns
