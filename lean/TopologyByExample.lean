@@ -98,6 +98,7 @@ public import TopologyByExample.OpenProblems.Conditional.UnderMartinsAxiom
 public import TopologyByExample.OpenProblems.Solutions
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
