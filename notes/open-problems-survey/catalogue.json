@@ -26235,7 +26235,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 63, p. 42",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "There is a nonseparable Tychonoff space whose pointwise function space has countable pseudocharacter on the closure of every discrete subset.",
       "rank": 831,
       "id": "TBE-OP-0831"
     },
