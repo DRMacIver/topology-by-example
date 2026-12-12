@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0028
+resolution: literature_resolution
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.HilbertSmith.effective
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/560"
+notes: >-
+  No such effective action exists. The compatible residue presentation is
+  topologically isomorphic to the additive p-adic integers. Transporting the
+  action gives a faithful action on a second-countable manifold, excluded by
+  Theorem 1.1 of Integral tail signatures and the Hilbert–Smith conjecture.
+  The proof uses a port of A. Dabrowski's HSFormal development.

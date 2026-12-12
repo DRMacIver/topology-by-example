@@ -57,9 +57,12 @@ from .open_problems import (
     DEFAULT_CATALOGUE_PATH,
     DEFAULT_SOLUTIONS_PATH,
     PROVENANCE_LABELS,
+    DIFFICULTY_DESCRIPTIONS,
+    TIER_DESCRIPTIONS,
     TIER_ORDER,
     TYPE_SLUGS,
     load_open_problems_catalogue,
+    validate_difficulty,
 )
 from .sharpness import _load_pibase_space_rows, analyze_sharpness
 
@@ -1513,11 +1516,11 @@ def format_triage_prompt(batch: Mapping[str, Any]) -> str:
         "2. **Estimate tier & metadata for the genuinely hard survivors (`\"decision\": \"admit\"`):**",
         "   - Verify that the Lean 4 `Prop` statement is faithful, nontrivial, and not already solved",
         "     by a routine textbook argument or duplicate of an existing problem in `catalogue.json`.",
-        "   - Assign an honest tier & importance score using the survey rubric:",
-        "     - **S (93–99):** Flagship open problem with broad downstream impact across topology.",
-        "     - **A (86–92):** Major open problem central to its subfield.",
-        "     - **B (76–85):** Substantial open problem from classic surveys/monographs or a major study boundary.",
-        "     - **C (55–75):** Focused frontier / sharpening / exploratory conjecture.",
+        "   - Assess importance by the consequences of a solution.",
+        *(f"     - **{tier}** — {desc}" for tier, desc in TIER_DESCRIPTIONS.items()),
+        "   - Estimate mathematical difficulty independently. Give evidence in `difficulty_reason`",
+        "     or `status_notes`. Omit the estimate when evidence is insufficient.",
+        *(f"     - **{level}** — {desc}" for level, desc in DIFFICULTY_DESCRIPTIONS.items()),
         "   - Choose `logical_type`: `\"Type A (ZFC)\"`, `\"Type B (Conditional)\"`, or `\"Type C (Consistency)\"`.",
         f"   - Choose `domain` from: `{', '.join(sorted(DOMAIN_LABELS))}`.",
         "   - Choose `provenance`: `\"frontier-mined\"` or `\"literature-and-frontier\"`.",
@@ -1525,10 +1528,10 @@ def format_triage_prompt(batch: Mapping[str, Any]) -> str:
         "## Output format for `tools/expand_open_problems.py admit`",
         "",
         "Return a JSON object `{ \"decisions\": [ ... ] }` where each `\"admit\"` item has:",
-        "`candidate_id`, `decision`, `tier`, `importance_score`, `logical_type`, `domain`,",
+        "`candidate_id`, `decision`, `tier`, `logical_type`, `domain`,",
         "`provenance`, `title`, `statement_prose`, `standing_assumptions`, `origin_authors`,",
         "`source_id`, `locator`, `axioms_or_forcing_note`, `status_notes`, `lean_name`, `lean_prop`,",
-        "and optional `extra_imports`.",
+        "and optional `difficulty`, `difficulty_reason` and `extra_imports`.",
         "",
         "## Candidates",
         "",
@@ -1601,7 +1604,6 @@ def _validate_admit_item(
         "title",
         "statement_prose",
         "tier",
-        "importance_score",
         "logical_type",
         "domain",
         "provenance",
@@ -1610,11 +1612,15 @@ def _validate_admit_item(
     ):
         if item.get(req) in (None, ""):
             errors.append(f"{cid}: missing required field '{req}'")
+    try:
+        validate_difficulty(item)
+    except ValueError as exc:
+        errors.append(f"{cid}: {exc}")
     tier = str(item.get("tier") or "")
     if tier not in TIER_ORDER:
         errors.append(f"{cid}: invalid tier {tier!r}")
     else:
-        score = item.get("importance_score")
+        score = item.get("importance_score", TIER_SCORE_BANDS[tier][0])
         if not isinstance(score, int):
             errors.append(f"{cid}: importance_score must be an integer, got {score!r}")
         else:
@@ -1795,7 +1801,7 @@ def admit_triaged_batch(
             "domain_label": DOMAIN_LABELS[dom],
             "provenance": str(item["provenance"]),
             "logical_type": str(item["logical_type"]),
-            "importance_score": int(item["importance_score"]),
+            "importance_score": item.get("importance_score", TIER_SCORE_BANDS[item["tier"]][0]),
             "tier": str(item["tier"]),
             "statement_prose": str(item["statement_prose"]).strip(),
             "standing_assumptions": list(item.get("standing_assumptions") or ["Arbitrary topological space"]),
@@ -1807,6 +1813,9 @@ def admit_triaged_batch(
             "rank": next_rank,
             "id": prob_id,
         }
+        for field in ("difficulty", "difficulty_reason"):
+            if field in item:
+                entry[field] = item[field]
         follow_up_to = str(item.get("follow_up_to") or "").strip()
         if follow_up_to:
             entry["follow_up_to"] = follow_up_to
