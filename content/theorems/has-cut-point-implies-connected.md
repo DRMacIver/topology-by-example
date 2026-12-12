@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [has-cut-point]
 conclusion: connected
 status: lean
-lean: TopologyByExample.HasCutPoint.toPreconnectedSpace
+lean: instance
 ---
 ## Statement
 
