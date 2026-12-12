@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4982
+resolution: proved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HSpaceObstruction.solve4982
+notes: >-
+  The product of the circle and the two-sphere is a compact connected
+  CW-complex with infinite cyclic fundamental group. An H-space
+  multiplication would induce one on the sphere by holding the circle
+  coordinate at the first component of the unit.

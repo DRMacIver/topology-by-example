@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4971
+resolution: disproved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HSpaceObstruction.solve4971
+notes: >-
+  No. A connected finite CW H-space with nonzero reduced integral homology
+  has Euler characteristic zero. This is the statement of Hatcher, Algebraic
+  Topology, §3.C, Exercise 9, p. 291. The proof here uses an alternating
+  trace calculation with a cap operator and multiplication by a cycle in
+  the first positive degree with nonzero homology. Comparing coefficient
+  fields covers the case of torsion homology.

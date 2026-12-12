@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5756
+resolution: disproved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HSpaceObstruction.solve5756
+notes: >-
+  No. The two-sphere has nonzero second integral homology and Euler
+  characteristic two. A connected finite CW H-space with nonzero reduced
+  integral homology has Euler characteristic zero.
