@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FastWedge
+public import TopologyByExample.Wip.FiniteT0FastSemi
 public import TopologyByExample.Wip.FiniteT0FullFixedPoint
 public import TopologyByExample.Slices.FiniteT0.UpperBoundMaps
 public import TopologyByExample.Slices.FiniteT0.Components
@@ -55,7 +55,8 @@ private theorem rigidWedge {m n : ℕ} {e f : List ℕ} (p : c.Space)
     (hcov : m ||| n = 2 ^ c.n - 1) (hpt : m &&& n = 2 ^ p.val)
     (hac : u.testBit 27 = true) (hB : PathConnectedSpace (↑(c.maskSet n) : Set c.Space))
     {d : HomotopyValues} (hg : d.Agrees c.Space) (hasp : d.aspherical = false)
-    (hcheap : c.cheapAgrees w = true) (hr : RigidSpace c.Space)
+    (sa : u.testBit 10 = true) (sb : v.testBit 10 = true)
+    (ho : c.checksExceptSemiregular w = true) (hr : RigidSpace c.Space)
     (heuler : (c.euler == 0) = bit w 31)
     (hrig : w.testBit 6 = true) (hab : w.testBit 7 = true)
     (hfpp : (u.testBit 19 && v.testBit 19) = w.testBit 19)
@@ -67,7 +68,8 @@ private theorem rigidWedge {m n : ℕ} {e f : List ℕ} (p : c.Space)
     rw [pathConnectedSpace_iff_univ, ← h.union_eq]
     exact (isPathConnected_iff_pathConnectedSpace.mpr hA.pathConnected).union
       (isPathConnected_iff_pathConnectedSpace.mpr inferInstance) ⟨p, h.mem_inter⟩
-  refine c.realisesWord32_of w hcheap (iff_of_true hr hrig)
+  have hs := semi_wedge p hea heb hu hv hcov hpt ((ha 10).mpr sa) ((hb 10).mpr sb)
+  refine c.realisesWord32_of w (cheap_of_semi hs ho) (iff_of_true hr hrig)
     (iff_of_true (UpperBound.abelianHomeomorphismGroup_of_rigidSpace _) hab) ?_
     (iff_of_true (UpperBound.homeomorphismFixedPointProperty_of_rigidSpace _) hhf)
     (iff_of_false ?_ (by simp [hh])) heuler hg hw
@@ -91,7 +93,8 @@ theorem realisesWedge {m n : ℕ} {e f : List ℕ} (p : c.Space)
     (hu : c.upperMask m = true) (hv : c.upperMask n = true)
     (hcov : m ||| n = 2 ^ c.n - 1) (hpt : m &&& n = 2 ^ p.val)
     (hac : u.testBit 27 = true) (hsc : v.testBit 22 = true) (hasp : v.testBit 23 = false)
-    (hcheap : c.cheapAgrees w = true) (hr : RigidSpace c.Space)
+    (sa : u.testBit 10 = true) (sb : v.testBit 10 = true)
+    (ho : c.checksExceptSemiregular w = true) (hr : RigidSpace c.Space)
     (heuler : (c.euler == 0) = bit w 31)
     (hrig : w.testBit 6 = true) (hab : w.testBit 7 = true)
     (hfpp : (u.testBit 19 && v.testBit 19) = w.testBit 19)
@@ -101,7 +104,7 @@ theorem realisesWedge {m n : ℕ} {e f : List ℕ} (p : c.Space)
   have hB := (agrees_of_embedding hb.data heb).simplyConnected.mpr hsc
   exact rigidWedge p ha hb hea heb hu hv hcov hpt hac inferInstance
     (ComponentHomotopyData.ofWedge ha.data hb.data p hea heb hu hv hcov hpt
-      hac hsc hasp).agrees rfl hcheap hr heuler hrig hab hfpp hhf hh hw
+      hac hsc hasp).agrees rfl sa sb ho hr heuler hrig hab hfpp hhf hh hw
 
 /-- A rigid wedge with nonabelian torsion on the left and an infinite group on the right. -/
 theorem realisesTorsionWedge {m n : ℕ} {e f : List ℕ} (p : c.Space)
@@ -112,7 +115,8 @@ theorem realisesTorsionWedge {m n : ℕ} {e f : List ℕ} (p : c.Space)
     (hac : u.testBit 27 = true) (hasp : u.testBit 23 = false)
     (hna : u.testBit 24 = false) (ht : u.testBit 26 = false)
     (hi : v.testBit 25 = false) (hconn : v.testBit 13 = true)
-    (hcheap : c.cheapAgrees w = true) (hr : RigidSpace c.Space)
+    (sa : u.testBit 10 = true) (sb : v.testBit 10 = true)
+    (ho : c.checksExceptSemiregular w = true) (hr : RigidSpace c.Space)
     (heuler : (c.euler == 0) = bit w 31)
     (hrig : w.testBit 6 = true) (hab : w.testBit 7 = true)
     (hfpp : (u.testBit 19 && v.testBit 19) = w.testBit 19)
@@ -132,6 +136,6 @@ theorem realisesTorsionWedge {m n : ℕ} {e f : List ℕ} (p : c.Space)
   have hB := j.surjective.pathConnectedSpace j.continuous
   exact rigidWedge p ha hb hea heb hu hv hcov hpt hac hB
     (h.agrees_torsion (agrees_of_embedding ha.data hea) (agrees_of_embedding hb.data heb)
-      hac hasp hna ht hi) rfl hcheap hr heuler hrig hab hfpp hhf hh hw
+      hac hasp hna ht hi) rfl sa sb ho hr heuler hrig hab hfpp hhf hh hw
 
 end TopologyByExample.FinitePoset.Code

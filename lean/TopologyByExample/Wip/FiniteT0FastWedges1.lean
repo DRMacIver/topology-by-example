@@ -103,7 +103,8 @@ theorem w1679303872_right : w1679303872.embedCheck right1679303872 [145, 146, 14
     157] 730706217175054397855559344921596213104954310656 = true :=
   Code.embedCheck_of_packed (by decide +kernel)
 
-theorem w1679303872_cheap : w1679303872.cheapAgrees 1679303872 = true := by decide +kernel
+theorem w1679303872_checks : w1679303872.checksExceptSemiregular 1679303872 = true := by
+  decide +kernel
 
 theorem w1679303872_rigid (h : right1679303872.RealisesWord32 1733829824) :
     RigidSpace w1679303872.Space :=
@@ -116,7 +117,8 @@ theorem row1679303872 (h : right1679303872.RealisesWord32 1733829824) :
   Code.realisesWedge ⟨158, by decide⟩ FastHigman.row2090345664 h
     w1679303872_left w1679303872_right (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel) rfl rfl rfl
-    w1679303872_cheap (w1679303872_rigid h) (by decide +kernel)
+    rfl rfl
+    w1679303872_checks (w1679303872_rigid h) (by decide +kernel)
     rfl rfl rfl rfl rfl rfl
 
 
@@ -207,7 +209,8 @@ theorem w1410868416_right : w1410868416.embedCheck right1410868416 [145, 146, 14
     168] 1496577632025354191179326985630037266830951912046592 = true :=
   Code.embedCheck_of_packed (by decide +kernel)
 
-theorem w1410868416_cheap : w1410868416.cheapAgrees 1410868416 = true := by decide +kernel
+theorem w1410868416_checks : w1410868416.checksExceptSemiregular 1410868416 = true := by
+  decide +kernel
 
 theorem w1410868416_rigid (h : right1410868416.RealisesWord32 1465398464) :
     RigidSpace w1410868416.Space :=
@@ -220,7 +223,8 @@ theorem row1410868416 (h : right1410868416.RealisesWord32 1465398464) :
   Code.realisesWedge ⟨169, by decide⟩ FastHigman.row2090345664 h
     w1410868416_left w1410868416_right (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel) rfl rfl rfl
-    w1410868416_cheap (w1410868416_rigid h) (by decide +kernel)
+    rfl rfl
+    w1410868416_checks (w1410868416_rigid h) (by decide +kernel)
     rfl rfl rfl rfl rfl rfl
 
 
@@ -326,7 +330,8 @@ theorem w1142432960_right : w1142432960.embedCheck right1142432960 [145, 146, 14
     181] 12259964326882509376469714970919402032404616254456856576 = true :=
   Code.embedCheck_of_packed (by decide +kernel)
 
-theorem w1142432960_cheap : w1142432960.cheapAgrees 1142432960 = true := by decide +kernel
+theorem w1142432960_checks : w1142432960.checksExceptSemiregular 1142432960 = true := by
+  decide +kernel
 
 theorem w1142432960_rigid (h : right1142432960.RealisesWord32 1196958912) :
     RigidSpace w1142432960.Space :=
@@ -339,7 +344,8 @@ theorem row1142432960 (h : right1142432960.RealisesWord32 1196958912) :
   Code.realisesWedge ⟨182, by decide⟩ FastHigman.row2090345664 h
     w1142432960_left w1142432960_right (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel) rfl rfl rfl
-    w1142432960_cheap (w1142432960_rigid h) (by decide +kernel)
+    rfl rfl
+    w1142432960_checks (w1142432960_rigid h) (by decide +kernel)
     rfl rfl rfl rfl rfl rfl
 
 end TopologyByExample.FinitePoset.FastWedges1

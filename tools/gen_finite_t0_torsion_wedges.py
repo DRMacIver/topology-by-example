@@ -47,7 +47,8 @@ theorem {n}_left : {n}.embedCheck base {nl(left)} {mask(left)} = true :=
 theorem {n}_right : {n}.embedCheck right{v} {nl(right)} {mask(right)} = true :=
   Code.embedCheck_of_packed (by decide +kernel)
 
-theorem {n}_cheap : {n}.cheapAgrees {v} = true := by decide +kernel
+theorem {n}_checks : {n}.checksExceptSemiregular {v} = true := by
+  decide +kernel
 
 theorem {n}_rigid (ha : RigidSpace base.Space) (hb : RigidSpace right{v}.Space) :
     RigidSpace {n}.Space :=
@@ -60,7 +61,8 @@ theorem row{v} (a : base.RealisesWord32 {LEFT})
   Code.realisesTorsionWedge ⟨{len(down)-1}, by decide⟩ a h
     {n}_left {n}_right (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel) rfl rfl rfl rfl rfl rfl
-    {n}_cheap ({n}_rigid ((a 6).mpr rfl) ((h 6).mpr rfl)) (by decide +kernel)
+    rfl rfl
+    {n}_checks ({n}_rigid ((a 6).mpr rfl) ((h 6).mpr rfl)) (by decide +kernel)
     rfl rfl rfl rfl rfl rfl
 """)
 

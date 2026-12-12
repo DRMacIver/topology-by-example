@@ -22,17 +22,51 @@ David R. MacIver, who reviews it and is responsible for it.
 
 namespace TopologyByExample.FinitePoset.Code
 
+/-- Count up to k set bits of m. -/
+def sparsePop : ℕ → ℕ → ℕ
+  | 0, _ => 0
+  | k + 1, m => if m = 0 then 0 else sparsePop k (m ^^^ 2 ^ m.log2) + 1
+
+private theorem count_bits {s : Finset ℕ} {k m : ℕ} (hk : s.card ≤ k)
+    (hs : ∀ i, i ∈ s ↔ m.testBit i = true) : sparsePop k m = s.card := by
+  induction k generalizing s m with
+  | zero => exact (Nat.eq_zero_of_le_zero hk).symm
+  | succ k ih =>
+    rw [sparsePop]
+    split_ifs with h
+    · have : s = ∅ := by ext i; simp [hs, h]
+      simp [this]
+    have ht := Nat.testBit_log2 h
+    have hl := (hs _).mpr ht
+    have hc := Finset.card_erase_add_one hl
+    rw [ih (s := s.erase m.log2) (by omega)]
+    · exact hc
+    intro i
+    by_cases e : i = m.log2
+    · simp [e, Nat.testBit_xor, ht]
+    · simp [Finset.mem_erase, e, Ne.symm e, hs, Nat.testBit_xor]
+
+theorem sparsePop_eq {n m : ℕ} (h : m < 2 ^ n) : sparsePop n m = popc n m := by
+  rw [popc_eq_card]
+  apply count_bits
+  · exact (Finset.card_filter_le _ _).trans (Finset.card_range n).le
+  · intro i
+    rw [Finset.mem_filter, Finset.mem_range]
+    exact ⟨And.right, fun hi ↦ ⟨lt_of_testBit_of_lt_two_pow h hi, hi⟩⟩
+
 variable {c k : Code}
 
 /-- The mask of points whose principal lower set has cardinality d. -/
 def degreeMask (c : Code) (d : ℕ) : ℕ :=
-  orIdx (fun i r ↦ if Nat.beq (popc c.n r) d then 2 ^ i else 0) c.rows 0
+  orIdx (fun i r ↦ if Nat.beq (sparsePop c.n r) d then 2 ^ i else 0) c.rows 0
 
 theorem degreeMask_bit {x : c.Space} {d : ℕ} :
     (c.degreeMask d).testBit x.val = true ↔ (Set.Iic x).ncard = d := by
-  have card : popc c.n (c.row x.val) = (Set.Iic x).ncard := by
+  have card : sparsePop c.n (c.row x.val) = (Set.Iic x).ncard := by
     have bits (y : c.Space) : (c.row x.val).testBit y.val = true ↔ y ≤ x := Iff.rfl
-    rw [popc_eq_card_filter bits, Set.ncard_eq_toFinset_card']
+    have hlt : c.row x.val < 2 ^ c.n :=
+      (c.wf_spec x.lt).2.1.trans_le (Nat.pow_le_pow_right (by decide) x.lt)
+    rw [sparsePop_eq hlt, popc_eq_card_filter bits, Set.ncard_eq_toFinset_card']
     congr 1
     ext y
     simp

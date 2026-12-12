@@ -120,7 +120,8 @@ theorem {n}_left : {n}.embedCheck FastHigman.w000 {nl(left)} {mask(left)} = true
 theorem {n}_right : {n}.embedCheck right{v} {nl(right)} {mask(right)} = true :=
   Code.embedCheck_of_packed (by decide +kernel)
 
-theorem {n}_cheap : {n}.cheapAgrees {v} = true := by decide +kernel
+theorem {n}_checks : {n}.checksExceptSemiregular {v} = true := by
+  decide +kernel
 
 theorem {n}_rigid (h : right{v}.RealisesWord32 {w}) :
     RigidSpace {n}.Space :=
@@ -133,7 +134,8 @@ theorem row{v} (h : right{v}.RealisesWord32 {w}) :
   Code.realisesWedge ⟨{len(down)-1}, by decide⟩ FastHigman.row2090345664 h
     {n}_left {n}_right (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel) rfl rfl rfl
-    {n}_cheap ({n}_rigid h) (by decide +kernel)
+    rfl rfl
+    {n}_checks ({n}_rigid h) (by decide +kernel)
     rfl rfl rfl rfl rfl rfl
 """)
 

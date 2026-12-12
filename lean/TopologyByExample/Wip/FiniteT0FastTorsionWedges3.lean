@@ -204,7 +204,8 @@ theorem w1611670720_right : w1611670720.embedCheck right1611670720 [44, 45, 46, 
     198] 1606938044258990275541962092341162602522202993765200649256960 = true :=
   Code.embedCheck_of_packed (by decide +kernel)
 
-theorem w1611670720_cheap : w1611670720.cheapAgrees 1611670720 = true := by decide +kernel
+theorem w1611670720_checks : w1611670720.checksExceptSemiregular 1611670720 = true := by
+  decide +kernel
 
 theorem w1611670720_rigid (ha : RigidSpace base.Space) (hb : RigidSpace right1611670720.Space) :
     RigidSpace w1611670720.Space :=
@@ -217,7 +218,8 @@ theorem row1611670720 (a : base.RealisesWord32 2048402624)
   Code.realisesTorsionWedge ⟨199, by decide⟩ a h
     w1611670720_left w1611670720_right (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel) rfl rfl rfl rfl rfl rfl
-    w1611670720_cheap (w1611670720_rigid ((a 6).mpr rfl) ((h 6).mpr rfl)) (by decide +kernel)
+    rfl rfl
+    w1611670720_checks (w1611670720_rigid ((a 6).mpr rfl) ((h 6).mpr rfl)) (by decide +kernel)
     rfl rfl rfl rfl rfl rfl
 
 
@@ -395,7 +397,8 @@ theorem w1612195008_right : w1612195008.embedCheck right1612195008 [44, 45, 46, 
     201] 12855504354071922204335696738729300820177623950244750496366592 = true :=
   Code.embedCheck_of_packed (by decide +kernel)
 
-theorem w1612195008_cheap : w1612195008.cheapAgrees 1612195008 = true := by decide +kernel
+theorem w1612195008_checks : w1612195008.checksExceptSemiregular 1612195008 = true := by
+  decide +kernel
 
 theorem w1612195008_rigid (ha : RigidSpace base.Space) (hb : RigidSpace right1612195008.Space) :
     RigidSpace w1612195008.Space :=
@@ -408,7 +411,8 @@ theorem row1612195008 (a : base.RealisesWord32 2048402624)
   Code.realisesTorsionWedge ⟨202, by decide⟩ a h
     w1612195008_left w1612195008_right (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel) rfl rfl rfl rfl rfl rfl
-    w1612195008_cheap (w1612195008_rigid ((a 6).mpr rfl) ((h 6).mpr rfl)) (by decide +kernel)
+    rfl rfl
+    w1612195008_checks (w1612195008_rigid ((a 6).mpr rfl) ((h 6).mpr rfl)) (by decide +kernel)
     rfl rfl rfl rfl rfl rfl
 
 
