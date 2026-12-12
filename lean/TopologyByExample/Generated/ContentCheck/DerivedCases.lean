@@ -26,6 +26,8 @@ public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DieudonnePlankCardinality
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DispersionCardinality
+public import TopologyByExample.Spaces.DispersionTailRudinDowker
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
@@ -334,34 +336,34 @@ private theorem propLogic3 (P1 P2 P3 : Prop) : (P2) → (P3) → ((((P2) → (P3
 private theorem propLogic4 (P1 P2 P3 : Prop) : (P3) → (P1) → ((P3) → (P1) → (P2)) → (P2) := by
   classical
   tauto
-private theorem propLogic5 (P1 P2 P3 : Prop) : (P1) → (P3) → ((((P1) → (P3) → (P2)))) → (P2) := by
+private theorem propLogic5 (P1 P2 P3 : Prop) : (¬(P3)) → (¬(P2)) → ((P1) → (¬(P3)) → (P2)) → (¬(P1)) := by
   classical
   tauto
-private theorem propLogic6 (P1 P2 P3 : Prop) : (P1) → (P3) → ((P1) → (P3) → (P2)) → (P2) := by
+private theorem propLogic6 (P1 P2 P3 : Prop) : (P1) → (P3) → ((((P1) → (P3) → (P2)))) → (P2) := by
   classical
   tauto
-private theorem propLogic7 (P1 : Prop) : ((((P1)))) → (P1) := by
+private theorem propLogic7 (P1 P2 P3 : Prop) : (P1) → (P3) → ((P1) → (P3) → (P2)) → (P2) := by
   classical
   tauto
-private theorem propLogic8 (P1 P2 : Prop) : (¬(P2)) → ((P1) → (P2)) → (¬(P1)) := by
+private theorem propLogic8 (P1 : Prop) : ((((P1)))) → (P1) := by
   classical
   tauto
-private theorem propLogic9 (P1 P2 P3 : Prop) : (P3) → (¬(P1)) → ((P3) → (P2) → (P1)) → (¬(P2)) := by
+private theorem propLogic9 (P1 P2 : Prop) : (¬(P2)) → ((P1) → (P2)) → (¬(P1)) := by
   classical
   tauto
-private theorem propLogic10 (P1 P2 P3 : Prop) : (P2) → (¬(P1)) → ((P2) → (P3) → (P1)) → (¬(P3)) := by
+private theorem propLogic10 (P1 P2 P3 : Prop) : (P3) → (¬(P1)) → ((P3) → (P2) → (P1)) → (¬(P2)) := by
   classical
   tauto
-private theorem propLogic11 (P1 P2 : Prop) : (¬(P2)) → ((((P1) → (P2)))) → (¬(P1)) := by
+private theorem propLogic11 (P1 P2 P3 : Prop) : (P2) → (¬(P1)) → ((P2) → (P3) → (P1)) → (¬(P3)) := by
   classical
   tauto
-private theorem propLogic12 (P1 P2 : Prop) : (¬(P1)) → ((P2) → (P1)) → (¬(P2)) := by
+private theorem propLogic12 (P1 P2 : Prop) : (¬(P2)) → ((((P1) → (P2)))) → (¬(P1)) := by
   classical
   tauto
-private theorem propLogic13 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((P2) → (P1) → (P3)) → (¬(P1)) := by
+private theorem propLogic13 (P1 P2 : Prop) : (¬(P1)) → ((P2) → (P1)) → (¬(P2)) := by
   classical
   tauto
-private theorem propLogic14 (P1 P2 P3 : Prop) : (¬(P3)) → (¬(P2)) → ((P1) → (¬(P3)) → (P2)) → (¬(P1)) := by
+private theorem propLogic14 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((P2) → (P1) → (P3)) → (¬(P1)) := by
   classical
   tauto
 private theorem propLogic15 (P1 P2 P3 : Prop) : (P2) → (P1) → ((P2) → (P1) → (P3)) → (P3) := by
@@ -385,7 +387,7 @@ example (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.continuum) : Ca
   classical
   have h2 : Cardinal.mk TopologyByExample.FranklinRajagopalan = Cardinal.continuum := (TopologyByExample.TowerCardinalityCases.continuum TopologyByExample.ResidualContinuumCardinalities.franklinRajagopalan_cardinal) branchAxiom1
   have h3 : (Cardinal.mk TopologyByExample.FranklinRajagopalan = Cardinal.continuum) → (Cardinal.mk TopologyByExample.CompactFranklinRajagopalan = Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.FranklinRajagopalan
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.CompactFranklinRajagopalan = Cardinal.continuum)
@@ -400,13 +402,13 @@ example (branchAxiom1 : ¬(TopologyByExample.towerNumber = Cardinal.continuum)) 
   classical
   have h3 : Cardinal.mk TopologyByExample.FranklinRajagopalan < Cardinal.continuum := (TopologyByExample.TowerCardinalityCases.less TopologyByExample.ResidualContinuumCardinalities.franklinRajagopalan_cardinal) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.FranklinRajagopalan < Cardinal.continuum) → (Cardinal.mk TopologyByExample.CompactFranklinRajagopalan < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.FranklinRajagopalan
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.CompactFranklinRajagopalan < Cardinal.continuum)
   have h2 : Cardinal.mk TopologyByExample.CompactFranklinRajagopalan < Cardinal.continuum := propLogic0 (Cardinal.mk TopologyByExample.CompactFranklinRajagopalan < Cardinal.continuum) (Cardinal.mk TopologyByExample.FranklinRajagopalan < Cardinal.continuum) h3 h4
   have h5 : (Cardinal.mk TopologyByExample.CompactFranklinRajagopalan = Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.CompactFranklinRajagopalan < Cardinal.continuum)) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.CompactFranklinRajagopalan
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk TopologyByExample.CompactFranklinRajagopalan < Cardinal.continuum))
@@ -421,13 +423,13 @@ example (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.continuum) : ¬
   classical
   have h3 : Cardinal.mk TopologyByExample.FranklinRajagopalan = Cardinal.continuum := (TopologyByExample.TowerCardinalityCases.continuum TopologyByExample.ResidualContinuumCardinalities.franklinRajagopalan_cardinal) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.FranklinRajagopalan = Cardinal.continuum) → (Cardinal.mk TopologyByExample.CompactFranklinRajagopalan = Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.FranklinRajagopalan
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.CompactFranklinRajagopalan = Cardinal.continuum)
   have h2 : Cardinal.mk TopologyByExample.CompactFranklinRajagopalan = Cardinal.continuum := propLogic0 (Cardinal.mk TopologyByExample.CompactFranklinRajagopalan = Cardinal.continuum) (Cardinal.mk TopologyByExample.FranklinRajagopalan = Cardinal.continuum) h3 h4
   have h5 : (Cardinal.mk TopologyByExample.CompactFranklinRajagopalan = Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.CompactFranklinRajagopalan < Cardinal.continuum)) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.CompactFranklinRajagopalan
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk TopologyByExample.CompactFranklinRajagopalan < Cardinal.continuum))
@@ -442,7 +444,7 @@ example (branchAxiom1 : ¬(TopologyByExample.towerNumber = Cardinal.continuum)) 
   classical
   have h2 : Cardinal.mk TopologyByExample.FranklinRajagopalan < Cardinal.continuum := (TopologyByExample.TowerCardinalityCases.less TopologyByExample.ResidualContinuumCardinalities.franklinRajagopalan_cardinal) branchAxiom1
   have h3 : (Cardinal.mk TopologyByExample.FranklinRajagopalan < Cardinal.continuum) → (Cardinal.mk TopologyByExample.CompactFranklinRajagopalan < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.FranklinRajagopalan
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.CompactFranklinRajagopalan < Cardinal.continuum)
@@ -462,7 +464,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   let h_countable := h5
   exact (inferInstance))
   have h6 : (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1
     let : Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h1
@@ -495,21 +497,21 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   let h_countable := h6
   exact (inferInstance))
   have h7 : (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1
     let : Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum)
   have h4 : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum := propLogic0 (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) h5 h7
   have h8 : (Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) < Cardinal.continuum) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) → (Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne
     let Y : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1 h2
     exact («conditional_rule.product-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum)
   have h2 : Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum := propLogic4 (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) (Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum) (Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) < Cardinal.continuum) h3 h4 h8
   have h9 : (Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank = Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum)) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.DieudonnePlankCardinality.AlephOnePlank
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum))
@@ -529,7 +531,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   let h_countable := h6
   exact (inferInstance))
   have h7 : (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1
     let : Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h1
@@ -548,7 +550,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
     exact («conditional_rule.product-cardinality-c-left-smaller-other» (X := X) (Y := Y) : ((Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) = Cardinal.continuum) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) → (Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank = Cardinal.continuum)))
   have h2 : Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank = Cardinal.continuum := propLogic3 (Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank = Cardinal.continuum) (Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) = Cardinal.continuum) (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) h3 h4 h10
   have h11 : (Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank = Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum)) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.DieudonnePlankCardinality.AlephOnePlank
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum))
@@ -568,19 +570,50 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
   let h_countable := h5
   exact (inferInstance))
   have h6 : (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1
     let : Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum)
   have h3 : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum := propLogic0 (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) h4 h6
   have h7 : (Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) < Cardinal.continuum) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) → (Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne
     let Y : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1 h2
     exact («conditional_rule.product-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum)
   have h1 : Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum := propLogic4 (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) (Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum) (Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) < Cardinal.continuum) h2 h3 h7
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of dispersion-tail-rudin-dowker/cardinality-at-most-c under continuum-at-least-aleph-omega: true
+example (branchAxiom1 : Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum) : Cardinal.mk TopologyByExample.DispersionTailRudinDowker ≤ Cardinal.continuum := by
+  classical
+  have h2 : Cardinal.mk TopologyByExample.DispersionTailRudinDowker = Cardinal.continuum := (TopologyByExample.DispersionCardinality.rudin_continuum) branchAxiom1
+  have h3 : (Cardinal.mk TopologyByExample.DispersionTailRudinDowker = Cardinal.continuum) → (Cardinal.mk TopologyByExample.DispersionTailRudinDowker ≤ Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.DispersionTailRudinDowker
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-cardinality-at-most-c» (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.DispersionTailRudinDowker ≤ Cardinal.continuum)
+  have h1 : Cardinal.mk TopologyByExample.DispersionTailRudinDowker ≤ Cardinal.continuum := propLogic0 (Cardinal.mk TopologyByExample.DispersionTailRudinDowker ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.DispersionTailRudinDowker = Cardinal.continuum) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of dispersion-tail-rudin-dowker/cardinality-at-most-c under ~continuum-at-least-aleph-omega: false
+example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum)) : ¬(Cardinal.mk TopologyByExample.DispersionTailRudinDowker ≤ Cardinal.continuum) := by
+  classical
+  have h2 : ¬(Cardinal.mk TopologyByExample.DispersionTailRudinDowker < Cardinal.continuum) := TopologyByExample.DispersionCardinality.rudin_not_lt_continuum
+  have h3 : ¬(Cardinal.mk TopologyByExample.DispersionTailRudinDowker = Cardinal.continuum) := (TopologyByExample.DispersionCardinality.rudin_not_continuum) branchAxiom1
+  have h4 : (Cardinal.mk TopologyByExample.DispersionTailRudinDowker ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.DispersionTailRudinDowker < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.DispersionTailRudinDowker = Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.DispersionTailRudinDowker
+    intro h1 h2
+    exact («conditional_rule.cardinality-at-most-c-not-less-implies-cardinality-c» (X := X) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.DispersionTailRudinDowker = Cardinal.continuum)
+  have h1 : ¬(Cardinal.mk TopologyByExample.DispersionTailRudinDowker ≤ Cardinal.continuum) := propLogic5 (Cardinal.mk TopologyByExample.DispersionTailRudinDowker ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.DispersionTailRudinDowker = Cardinal.continuum) (Cardinal.mk TopologyByExample.DispersionTailRudinDowker < Cardinal.continuum) h2 h3 h4
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -597,18 +630,18 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   let h_countable := h5
   exact (inferInstance))
   have h6 : (Countable ℕ) → (Cardinal.mk ℕ < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := ℕ
     intro h1
     let : Countable ℕ := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk ℕ < Cardinal.continuum)
   have h3 : Cardinal.mk ℕ < Cardinal.continuum := propLogic0 (Cardinal.mk ℕ < Cardinal.continuum) (Countable ℕ) h4 h6
   have h7 : (((Cardinal.mk TopologyByExample.FranklinRajagopalanInitial = Cardinal.continuum) → (Cardinal.mk ℕ < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum))) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.FranklinRajagopalanInitial
     let Y : Type _ := ℕ
     exact («conditional_rule.sum-cardinality-c-left-smaller-other» (X := X) (Y := Y) : ((Cardinal.mk TopologyByExample.FranklinRajagopalanInitial = Cardinal.continuum) → (Cardinal.mk ℕ < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum)))
-  have h1 : Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum := propLogic5 (Cardinal.mk TopologyByExample.FranklinRajagopalanInitial = Cardinal.continuum) (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum) (Cardinal.mk ℕ < Cardinal.continuum) h2 h3 h7
+  have h1 : Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum := propLogic6 (Cardinal.mk TopologyByExample.FranklinRajagopalanInitial = Cardinal.continuum) (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum) (Cardinal.mk ℕ < Cardinal.continuum) h2 h3 h7
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -625,21 +658,21 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   let h_countable := h6
   exact (inferInstance))
   have h7 : (Countable ℕ) → (Cardinal.mk ℕ < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := ℕ
     intro h1
     let : Countable ℕ := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk ℕ < Cardinal.continuum)
   have h4 : Cardinal.mk ℕ < Cardinal.continuum := propLogic0 (Cardinal.mk ℕ < Cardinal.continuum) (Countable ℕ) h5 h7
   have h8 : (Cardinal.mk TopologyByExample.FranklinRajagopalanInitial < Cardinal.continuum) → (Cardinal.mk ℕ < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.FranklinRajagopalanInitial
     let Y : Type _ := ℕ
     intro h1 h2
     exact («conditional_rule.sum-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum)
-  have h2 : Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum := propLogic6 (Cardinal.mk TopologyByExample.FranklinRajagopalanInitial < Cardinal.continuum) (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum) (Cardinal.mk ℕ < Cardinal.continuum) h3 h4 h8
+  have h2 : Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum := propLogic7 (Cardinal.mk TopologyByExample.FranklinRajagopalanInitial < Cardinal.continuum) (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum) (Cardinal.mk ℕ < Cardinal.continuum) h3 h4 h8
   have h9 : (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum)) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum))
@@ -660,20 +693,20 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   let h_countable := h6
   exact (inferInstance))
   have h7 : (Countable ℕ) → (Cardinal.mk ℕ < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := ℕ
     intro h1
     let : Countable ℕ := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk ℕ < Cardinal.continuum)
   have h4 : Cardinal.mk ℕ < Cardinal.continuum := propLogic0 (Cardinal.mk ℕ < Cardinal.continuum) (Countable ℕ) h5 h7
   have h8 : (((Cardinal.mk TopologyByExample.FranklinRajagopalanInitial = Cardinal.continuum) → (Cardinal.mk ℕ < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum))) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.FranklinRajagopalanInitial
     let Y : Type _ := ℕ
     exact («conditional_rule.sum-cardinality-c-left-smaller-other» (X := X) (Y := Y) : ((Cardinal.mk TopologyByExample.FranklinRajagopalanInitial = Cardinal.continuum) → (Cardinal.mk ℕ < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum)))
-  have h2 : Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum := propLogic5 (Cardinal.mk TopologyByExample.FranklinRajagopalanInitial = Cardinal.continuum) (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum) (Cardinal.mk ℕ < Cardinal.continuum) h3 h4 h8
+  have h2 : Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum := propLogic6 (Cardinal.mk TopologyByExample.FranklinRajagopalanInitial = Cardinal.continuum) (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum) (Cardinal.mk ℕ < Cardinal.continuum) h3 h4 h8
   have h9 : (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum)) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum))
@@ -694,19 +727,19 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
   let h_countable := h5
   exact (inferInstance))
   have h6 : (Countable ℕ) → (Cardinal.mk ℕ < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := ℕ
     intro h1
     let : Countable ℕ := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk ℕ < Cardinal.continuum)
   have h3 : Cardinal.mk ℕ < Cardinal.continuum := propLogic0 (Cardinal.mk ℕ < Cardinal.continuum) (Countable ℕ) h4 h6
   have h7 : (Cardinal.mk TopologyByExample.FranklinRajagopalanInitial < Cardinal.continuum) → (Cardinal.mk ℕ < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.FranklinRajagopalanInitial
     let Y : Type _ := ℕ
     intro h1 h2
     exact («conditional_rule.sum-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum)
-  have h1 : Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum := propLogic6 (Cardinal.mk TopologyByExample.FranklinRajagopalanInitial < Cardinal.continuum) (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum) (Cardinal.mk ℕ < Cardinal.continuum) h2 h3 h7
+  have h1 : Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum := propLogic7 (Cardinal.mk TopologyByExample.FranklinRajagopalanInitial < Cardinal.continuum) (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum) (Cardinal.mk ℕ < Cardinal.continuum) h2 h3 h7
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -717,7 +750,7 @@ example (branchAxiom1 : Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum
   classical
   have h2 : Cardinal.mk TopologyByExample.LexicographicDowkerCone = Cardinal.continuum := (TopologyByExample.LexicographicDowkerCone.cardinalityContinuum_of_alephOmega_le) branchAxiom1
   have h3 : (Cardinal.mk TopologyByExample.LexicographicDowkerCone = Cardinal.continuum) → (Cardinal.mk TopologyByExample.LexicographicDowkerCone ≤ Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.LexicographicDowkerCone
     intro h1
     exact («conditional_rule.cardinality-c-implies-cardinality-at-most-c» (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.LexicographicDowkerCone ≤ Cardinal.continuum)
@@ -731,14 +764,14 @@ set_option linter.unusedTactic false in
 example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum)) : ¬(Cardinal.mk TopologyByExample.LexicographicDowkerCone ≤ Cardinal.continuum) := by
   classical
   have h4 : (((PreconnectedSpace TopologyByExample.LexicographicDowkerCone))) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.RudinDowker.Space
     exact («conditional_rule.pathless-cone-connected» (X := X) : ((PreconnectedSpace TopologyByExample.LexicographicDowkerCone)))
-  have h3 : PreconnectedSpace TopologyByExample.LexicographicDowkerCone := propLogic7 (PreconnectedSpace TopologyByExample.LexicographicDowkerCone) h4
+  have h3 : PreconnectedSpace TopologyByExample.LexicographicDowkerCone := propLogic8 (PreconnectedSpace TopologyByExample.LexicographicDowkerCone) h4
   have h8 : NormalSpace TopologyByExample.RudinDowker.Space := inferInstance
   have h11 : T2Space TopologyByExample.RudinDowker.Space := inferInstance
   have h12 : (T2Space TopologyByExample.RudinDowker.Space) → (T1Space TopologyByExample.RudinDowker.Space) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.RudinDowker.Space
     intro h1
     let : T2Space TopologyByExample.RudinDowker.Space := h1
@@ -746,53 +779,53 @@ example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.contin
   have h10 : T1Space TopologyByExample.RudinDowker.Space := propLogic0 (T1Space TopologyByExample.RudinDowker.Space) (T2Space TopologyByExample.RudinDowker.Space) h11 h12
   have h14 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.RudinDowker.Space) := TopologyByExample.RudinDowker.not_countablyParacompactSpace
   have h15 : (CountablyCompactSpace TopologyByExample.RudinDowker.Space) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.RudinDowker.Space) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.RudinDowker.Space
     intro h1
     let : CountablyCompactSpace TopologyByExample.RudinDowker.Space := h1
     exact («conditional_rule.countably-compact-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.RudinDowker.Space)
-  have h13 : ¬(CountablyCompactSpace TopologyByExample.RudinDowker.Space) := propLogic8 (CountablyCompactSpace TopologyByExample.RudinDowker.Space) (TopologyByExample.CountablyParacompactSpace TopologyByExample.RudinDowker.Space) h14 h15
+  have h13 : ¬(CountablyCompactSpace TopologyByExample.RudinDowker.Space) := propLogic9 (CountablyCompactSpace TopologyByExample.RudinDowker.Space) (TopologyByExample.CountablyParacompactSpace TopologyByExample.RudinDowker.Space) h14 h15
   have h16 : (T1Space TopologyByExample.RudinDowker.Space) → (∀ s : Set TopologyByExample.RudinDowker.Space, s.Infinite → ∃ x, AccPt x (𝓟 s)) → (CountablyCompactSpace TopologyByExample.RudinDowker.Space) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.RudinDowker.Space
     intro h1 h2
     let : T1Space TopologyByExample.RudinDowker.Space := h1
     exact («conditional_rule.t1-limit-point-compact-implies-countably-compact» (X := X) (h2 := h2) : CountablyCompactSpace TopologyByExample.RudinDowker.Space)
-  have h9 : ¬(∀ s : Set TopologyByExample.RudinDowker.Space, s.Infinite → ∃ x, AccPt x (𝓟 s)) := propLogic9 (CountablyCompactSpace TopologyByExample.RudinDowker.Space) (∀ s : Set TopologyByExample.RudinDowker.Space, s.Infinite → ∃ x, AccPt x (𝓟 s)) (T1Space TopologyByExample.RudinDowker.Space) h10 h13 h16
+  have h9 : ¬(∀ s : Set TopologyByExample.RudinDowker.Space, s.Infinite → ∃ x, AccPt x (𝓟 s)) := propLogic10 (CountablyCompactSpace TopologyByExample.RudinDowker.Space) (∀ s : Set TopologyByExample.RudinDowker.Space, s.Infinite → ∃ x, AccPt x (𝓟 s)) (T1Space TopologyByExample.RudinDowker.Space) h10 h13 h16
   have h17 : (NormalSpace TopologyByExample.RudinDowker.Space) → (TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space) → (∀ s : Set TopologyByExample.RudinDowker.Space, s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.RudinDowker.Space
     intro h1 h2
     let : NormalSpace TopologyByExample.RudinDowker.Space := h1
     let : TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space := h2
     exact («conditional_rule.normal-pseudocompact-implies-limit-point-compact» (X := X) : ∀ s : Set TopologyByExample.RudinDowker.Space, s.Infinite → ∃ x, AccPt x (𝓟 s))
-  have h7 : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space) := propLogic10 (∀ s : Set TopologyByExample.RudinDowker.Space, s.Infinite → ∃ x, AccPt x (𝓟 s)) (NormalSpace TopologyByExample.RudinDowker.Space) (TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space) h8 h9 h17
+  have h7 : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space) := propLogic11 (∀ s : Set TopologyByExample.RudinDowker.Space, s.Infinite → ∃ x, AccPt x (𝓟 s)) (NormalSpace TopologyByExample.RudinDowker.Space) (TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space) h8 h9 h17
   have h18 : (((TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone) → (TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space))) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.RudinDowker.Space
     exact («conditional_rule.pathless-cone-pseudocompact-reflection» (X := X) : ((TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone) → (TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space)))
-  have h6 : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone) := propLogic11 (TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone) (TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space) h7 h18
+  have h6 : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone) := propLogic12 (TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone) (TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space) h7 h18
   have h19 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone) → (TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.LexicographicDowkerCone
     intro h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone := h1
     exact («conditional_rule.strongly-connected-implies-pseudocompact» (X := X) : TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone)
-  have h5 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone) := propLogic12 (TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone) (TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone) h6 h19
+  have h5 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone) := propLogic13 (TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone) (TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone) h6 h19
   have h20 : (PreconnectedSpace TopologyByExample.LexicographicDowkerCone) → (Cardinal.mk TopologyByExample.LexicographicDowkerCone < Cardinal.continuum) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.LexicographicDowkerCone
     intro h1 h2
     let : PreconnectedSpace TopologyByExample.LexicographicDowkerCone := h1
     exact («conditional_rule.connected-less-than-continuum-implies-strongly-connected» (X := X) (h2 := h2) : TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone)
-  have h2 : ¬(Cardinal.mk TopologyByExample.LexicographicDowkerCone < Cardinal.continuum) := propLogic13 (Cardinal.mk TopologyByExample.LexicographicDowkerCone < Cardinal.continuum) (PreconnectedSpace TopologyByExample.LexicographicDowkerCone) (TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone) h3 h5 h20
+  have h2 : ¬(Cardinal.mk TopologyByExample.LexicographicDowkerCone < Cardinal.continuum) := propLogic14 (Cardinal.mk TopologyByExample.LexicographicDowkerCone < Cardinal.continuum) (PreconnectedSpace TopologyByExample.LexicographicDowkerCone) (TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone) h3 h5 h20
   have h21 : ¬(Cardinal.mk TopologyByExample.LexicographicDowkerCone = Cardinal.continuum) := (TopologyByExample.LexicographicDowkerCone.not_cardinalityContinuum_of_not_alephOmega_le) branchAxiom1
   have h22 : (Cardinal.mk TopologyByExample.LexicographicDowkerCone ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.LexicographicDowkerCone < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.LexicographicDowkerCone = Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.LexicographicDowkerCone
     intro h1 h2
     exact («conditional_rule.cardinality-at-most-c-not-less-implies-cardinality-c» (X := X) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.LexicographicDowkerCone = Cardinal.continuum)
-  have h1 : ¬(Cardinal.mk TopologyByExample.LexicographicDowkerCone ≤ Cardinal.continuum) := propLogic14 (Cardinal.mk TopologyByExample.LexicographicDowkerCone ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.LexicographicDowkerCone = Cardinal.continuum) (Cardinal.mk TopologyByExample.LexicographicDowkerCone < Cardinal.continuum) h2 h21 h22
+  have h1 : ¬(Cardinal.mk TopologyByExample.LexicographicDowkerCone ≤ Cardinal.continuum) := propLogic5 (Cardinal.mk TopologyByExample.LexicographicDowkerCone ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.LexicographicDowkerCone = Cardinal.continuum) (Cardinal.mk TopologyByExample.LexicographicDowkerCone < Cardinal.continuum) h2 h21 h22
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -803,7 +836,7 @@ example (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continu
   classical
   have h2 : Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne = Cardinal.continuum := (TopologyByExample.CardinalArithmeticCases.lexicographic_continuum) branchAxiom1
   have h3 : (Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne = Cardinal.continuum) → (Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne ≤ Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.LexicographicIntegerOmegaOne
     intro h1
     exact («conditional_rule.cardinality-c-implies-cardinality-at-most-c» (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne ≤ Cardinal.continuum)
@@ -819,11 +852,11 @@ example (branchAxiom1 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.cont
   have h2 : ¬(Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne < Cardinal.continuum) := TopologyByExample.LexicographicIntegerOmegaOne.cardinality_not_less
   have h3 : ¬(Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne = Cardinal.continuum) := (TopologyByExample.CardinalArithmeticCases.lexicographic_not_continuum) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne = Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.LexicographicIntegerOmegaOne
     intro h1 h2
     exact («conditional_rule.cardinality-at-most-c-not-less-implies-cardinality-c» (X := X) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne = Cardinal.continuum)
-  have h1 : ¬(Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne ≤ Cardinal.continuum) := propLogic14 (Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne = Cardinal.continuum) (Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne < Cardinal.continuum) h2 h3 h4
+  have h1 : ¬(Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne ≤ Cardinal.continuum) := propLogic5 (Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne = Cardinal.continuum) (Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne < Cardinal.continuum) h2 h3 h4
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -834,7 +867,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   classical
   have h2 : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h3 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.closed-extension-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum)
@@ -849,13 +882,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   classical
   have h3 : Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.closed-extension-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum)
   have h2 : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum := propLogic0 (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) h3 h4
   have h5 : (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum)) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.ClosedExtension TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum))
@@ -870,13 +903,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   classical
   have h3 : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.closed-extension-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum)
   have h2 : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum := propLogic0 (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) h3 h4
   have h5 : (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum)) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.ClosedExtension TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum))
@@ -891,7 +924,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
   classical
   have h2 : Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h3 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.closed-extension-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum)
@@ -906,7 +939,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   classical
   have h2 : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h3 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum)
@@ -921,13 +954,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   classical
   have h3 : Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)
   have h2 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum := propLogic0 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) h3 h4
   have h5 : (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (¬(Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)) := by
-    clear * - 
+    clear * -
     let X : Type _ := OnePoint TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum))
@@ -942,13 +975,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   classical
   have h3 : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum)
   have h2 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum := propLogic0 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) h3 h4
   have h5 : (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (¬(Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)) := by
-    clear * - 
+    clear * -
     let X : Type _ := OnePoint TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum))
@@ -963,7 +996,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
   classical
   have h2 : Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h3 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)
@@ -978,13 +1011,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   classical
   have h2 : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum)
   have h3 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum := propLogic0 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) h2 h4
   have h5 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     let Y : Type _ := OnePoint TopologyByExample.OmegaOne
     intro h1 h2
@@ -1000,20 +1033,20 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   classical
   have h3 : Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h5 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)
   have h4 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum := propLogic0 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) h3 h5
   have h6 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     let Y : Type _ := OnePoint TopologyByExample.OmegaOne
     intro h1 h2
     exact («conditional_rule.product-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)
   have h2 : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum := propLogic15 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) h3 h4 h6
   have h7 : (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum))
@@ -1028,20 +1061,20 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   classical
   have h3 : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h5 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum)
   have h4 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum := propLogic0 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) h3 h5
   have h6 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     let Y : Type _ := OnePoint TopologyByExample.OmegaOne
     intro h1 h2
     exact («conditional_rule.product-cardinality-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum)
   have h2 : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum := propLogic15 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) h3 h4 h6
   have h7 : (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum))
@@ -1056,13 +1089,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
   classical
   have h2 : Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)
   have h3 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum := propLogic0 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) h2 h4
   have h5 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     let Y : Type _ := OnePoint TopologyByExample.OmegaOne
     intro h1 h2
@@ -1078,7 +1111,7 @@ example (branchAxiom1 : Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum
   classical
   have h2 : Cardinal.mk TopologyByExample.RudinDowker.Space = Cardinal.continuum := (TopologyByExample.RudinDowker.cardinalityContinuum_of_alephOmega_le) branchAxiom1
   have h3 : (Cardinal.mk TopologyByExample.RudinDowker.Space = Cardinal.continuum) → (Cardinal.mk TopologyByExample.RudinDowker.Space ≤ Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.RudinDowker.Space
     intro h1
     exact («conditional_rule.cardinality-c-implies-cardinality-at-most-c» (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.RudinDowker.Space ≤ Cardinal.continuum)
@@ -1094,11 +1127,11 @@ example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.contin
   have h2 : ¬(Cardinal.mk TopologyByExample.RudinDowker.Space < Cardinal.continuum) := TopologyByExample.RudinDowker.not_cardinality_less_than_continuum
   have h3 : ¬(Cardinal.mk TopologyByExample.RudinDowker.Space = Cardinal.continuum) := (TopologyByExample.RudinDowker.not_cardinalityContinuum_of_not_alephOmega_le) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.RudinDowker.Space ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.RudinDowker.Space < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.RudinDowker.Space = Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.RudinDowker.Space
     intro h1 h2
     exact («conditional_rule.cardinality-at-most-c-not-less-implies-cardinality-c» (X := X) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.RudinDowker.Space = Cardinal.continuum)
-  have h1 : ¬(Cardinal.mk TopologyByExample.RudinDowker.Space ≤ Cardinal.continuum) := propLogic14 (Cardinal.mk TopologyByExample.RudinDowker.Space ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.RudinDowker.Space = Cardinal.continuum) (Cardinal.mk TopologyByExample.RudinDowker.Space < Cardinal.continuum) h2 h3 h4
+  have h1 : ¬(Cardinal.mk TopologyByExample.RudinDowker.Space ≤ Cardinal.continuum) := propLogic5 (Cardinal.mk TopologyByExample.RudinDowker.Space ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.RudinDowker.Space = Cardinal.continuum) (Cardinal.mk TopologyByExample.RudinDowker.Space < Cardinal.continuum) h2 h3 h4
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -1109,7 +1142,7 @@ example (branchAxiom1 : Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum
   classical
   have h2 : Cardinal.mk TopologyByExample.RudinRealcompactification.Space = Cardinal.continuum := (TopologyByExample.RudinRealcompactification.cardinalityContinuum_of_alephOmega_le) branchAxiom1
   have h3 : (Cardinal.mk TopologyByExample.RudinRealcompactification.Space = Cardinal.continuum) → (Cardinal.mk TopologyByExample.RudinRealcompactification.Space ≤ Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.RudinRealcompactification.Space
     intro h1
     exact («conditional_rule.cardinality-c-implies-cardinality-at-most-c» (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.RudinRealcompactification.Space ≤ Cardinal.continuum)
@@ -1125,11 +1158,11 @@ example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.contin
   have h2 : ¬(Cardinal.mk TopologyByExample.RudinRealcompactification.Space < Cardinal.continuum) := TopologyByExample.RudinRealcompactification.not_cardinality_less_than_continuum
   have h3 : ¬(Cardinal.mk TopologyByExample.RudinRealcompactification.Space = Cardinal.continuum) := (TopologyByExample.RudinRealcompactification.not_cardinalityContinuum_of_not_alephOmega_le) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.RudinRealcompactification.Space ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.RudinRealcompactification.Space < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.RudinRealcompactification.Space = Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.RudinRealcompactification.Space
     intro h1 h2
     exact («conditional_rule.cardinality-at-most-c-not-less-implies-cardinality-c» (X := X) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.RudinRealcompactification.Space = Cardinal.continuum)
-  have h1 : ¬(Cardinal.mk TopologyByExample.RudinRealcompactification.Space ≤ Cardinal.continuum) := propLogic14 (Cardinal.mk TopologyByExample.RudinRealcompactification.Space ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.RudinRealcompactification.Space = Cardinal.continuum) (Cardinal.mk TopologyByExample.RudinRealcompactification.Space < Cardinal.continuum) h2 h3 h4
+  have h1 : ¬(Cardinal.mk TopologyByExample.RudinRealcompactification.Space ≤ Cardinal.continuum) := propLogic5 (Cardinal.mk TopologyByExample.RudinRealcompactification.Space ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.RudinRealcompactification.Space = Cardinal.continuum) (Cardinal.mk TopologyByExample.RudinRealcompactification.Space < Cardinal.continuum) h2 h3 h4
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -1144,7 +1177,7 @@ example (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continu
   have h8 : T2Space TopologyByExample.TychonoffCubeOmegaOne.Space := TopologyByExample.TychonoffCubeOmegaOne.t2Space
   have h10 : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.TychonoffCubeOmegaOne.Space := TopologyByExample.TychonoffCubeOmegaOne.hasNontrivialConvergentSequence
   have h11 : (Finite TopologyByExample.TychonoffCubeOmegaOne.Space) → (¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.TychonoffCubeOmegaOne.Space)) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
     intro h1
     let : Finite TopologyByExample.TychonoffCubeOmegaOne.Space := h1
@@ -1154,7 +1187,7 @@ example (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continu
   have h13 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := by tauto
   have h12 : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.TychonoffCubeOmegaOne.Space) := (TopologyByExample.TychonoffCubeOmegaOne.not_containsBetaNat_of_ne_ch) h13
   have h15 : (TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (CompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (T2Space TopologyByExample.TychonoffCubeOmegaOne.Space) → (¬(Finite TopologyByExample.TychonoffCubeOmegaOne.Space)) → (TopologyByExample.ContainsBetaNat TopologyByExample.TychonoffCubeOmegaOne.Space) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
     intro h1 h2 h3 h4
     let : TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h1
@@ -1163,21 +1196,21 @@ example (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continu
     exact («conditional_rule.f-space-compact-t2-infinite-implies-contains-beta-nat» (X := X) (h4 := h4) : TopologyByExample.ContainsBetaNat TopologyByExample.TychonoffCubeOmegaOne.Space)
   have h6 : ¬(TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := propLogic16 (CompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.ContainsBetaNat TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (Finite TopologyByExample.TychonoffCubeOmegaOne.Space) (T2Space TopologyByExample.TychonoffCubeOmegaOne.Space) h7 h8 h9 h12 h15
   have h16 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
     intro h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h1
     exact («conditional_rule.strongly-connected-implies-f-space» (X := X) : TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space)
-  have h5 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := propLogic12 (TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h6 h16
+  have h5 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := propLogic13 (TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h6 h16
   have h17 : (PreconnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
     intro h1 h2
     let : PreconnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h1
     exact («conditional_rule.connected-less-than-continuum-implies-strongly-connected» (X := X) (h2 := h2) : TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space)
-  have h3 : ¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) := propLogic13 (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) (PreconnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h4 h5 h17
+  have h3 : ¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) := propLogic14 (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) (PreconnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h4 h5 h17
   have h18 : (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
     intro h1 h2
     exact («conditional_rule.cardinality-at-most-c-not-less-implies-cardinality-c» (X := X) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum)
@@ -1192,11 +1225,11 @@ example (branchAxiom1 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.cont
   classical
   have h2 : ¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum) := (TopologyByExample.TychonoffCubeOmegaOne.not_cardinalityAtMostContinuum_of_two_pow_aleph_one_ne) branchAxiom1
   have h3 : (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) → (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
     intro h1
     exact («conditional_rule.cardinality-c-implies-cardinality-at-most-c» (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum)
-  have h1 : ¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) := propLogic12 (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) h2 h3
+  have h1 : ¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) := propLogic13 (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) h2 h3
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -1207,7 +1240,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   classical
   have h3 : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum)
@@ -1218,7 +1251,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   let h_countable := h7
   exact (inferInstance))
   have h8 : (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1
     let : Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h1
@@ -1235,7 +1268,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let Y : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     let : Nonempty (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h9
     exact («conditional_rule.product-cardinality-c-left-smaller-other» (X := X) (Y := Y) : ((Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum)))
-  have h1 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum := propLogic5 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum) (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) h2 h5 h11
+  have h1 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum := propLogic6 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum) (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) h2 h5 h11
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -1246,7 +1279,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   classical
   have h4 : Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h5 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)
@@ -1257,21 +1290,21 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   let h_countable := h8
   exact (inferInstance))
   have h9 : (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1
     let : Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum)
   have h6 : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum := propLogic0 (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) h7 h9
   have h10 : (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := OnePoint TopologyByExample.OmegaOne
     let Y : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1 h2
     exact («conditional_rule.product-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum)
-  have h2 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum := propLogic6 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum) (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) h3 h6 h10
+  have h2 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum := propLogic7 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum) (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) h3 h6 h10
   have h11 : (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum) → (¬(Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum)) := by
-    clear * - 
+    clear * -
     let X : Type _ := OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum))
@@ -1286,7 +1319,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   classical
   have h4 : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h5 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum)
@@ -1297,7 +1330,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   let h_countable := h8
   exact (inferInstance))
   have h9 : (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1
     let : Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h1
@@ -1314,9 +1347,9 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
     let Y : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     let : Nonempty (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h10
     exact («conditional_rule.product-cardinality-c-left-smaller-other» (X := X) (Y := Y) : ((Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum)))
-  have h2 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum := propLogic5 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum) (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) h3 h6 h12
+  have h2 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum := propLogic6 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum) (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) h3 h6 h12
   have h13 : (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum) → (¬(Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum)) := by
-    clear * - 
+    clear * -
     let X : Type _ := OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum))
@@ -1331,7 +1364,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
   classical
   have h3 : Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)
@@ -1342,19 +1375,19 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
   let h_countable := h7
   exact (inferInstance))
   have h8 : (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1
     let : Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum)
   have h5 : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum := propLogic0 (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) h6 h8
   have h9 : (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum) := by
-    clear * - 
+    clear * -
     let X : Type _ := OnePoint TopologyByExample.OmegaOne
     let Y : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1 h2
     exact («conditional_rule.product-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum)
-  have h1 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum := propLogic6 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum) (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) h2 h5 h9
+  have h1 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum := propLogic7 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum) (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) h2 h5 h9
   exact h1
 
 

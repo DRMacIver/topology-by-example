@@ -179,6 +179,7 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
+public import TopologyByExample.Theorems.RealEmbeddings
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.Separation
@@ -770,6 +771,9 @@ example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.ClosureCo
 -- fourteen-set-original: connected = false
 example : ¬(PreconnectedSpace TopologyByExample.ClosureComplementSubsets.OriginalSpace) :=
     TopologyByExample.ClosureComplementSubsets.not_preconnected_original
+-- fourteen-set-original: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine TopologyByExample.ClosureComplementSubsets.OriginalSpace :=
+    TopologyByExample.ClosureComplementSubsets.original_embeddable
 -- fourteen-set-original: has-isolated-point = true
 example : TopologyByExample.HasIsolatedPoint TopologyByExample.ClosureComplementSubsets.OriginalSpace :=
     TopologyByExample.ClosureComplementSubsets.hasIsolatedPoint_original
@@ -1440,6 +1444,9 @@ example : SeqCompactSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompact
 -- seq-compact-tychonoff-corkscrew: t1 = true
 example : T1Space TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew :=
     inferInstance
+-- Condition nonempty of seq-compact-tychonoff-corkscrew
+example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew :=
+    by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.seqCompactTychonoffCorkscrew_not_completelyRegular)
 -- t1-core-compact-non-locally-compact
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact := inferInstance
 -- t1-core-compact-non-locally-compact: baire = false
@@ -1466,6 +1473,9 @@ example : ¬(LocallyCompactSpace TopologyByExample.OpenProblemLiteratureSpaces.T
 -- t1-core-compact-non-locally-compact: t1 = true
 example : T1Space TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact :=
     inferInstance
+-- Condition nonempty of t1-core-compact-non-locally-compact
+example : Nonempty TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact :=
+    by nonempty_of_literal (TopologyByExample.CopiesCoherence.not_compactSpace)
 -- tangora-connected-space
 noncomputable example : TopologicalSpace TopologyByExample.Tangora := inferInstance
 -- tangora-connected-space: biconnected = false

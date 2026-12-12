@@ -3397,13 +3397,13 @@ theorem fact139 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) 
 theorem fact140 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.NyikosArcSpace branchAxiom1) (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.OpenLongRay) (TopologyByExample.UniformCone ((TopologyByExample.DoubleArrow) ⊕ (TopologyByExample.SineInsertionConstruction.Space)))))) :=
   propLogic36 _ _ _ _ _ (fact3 branchAxiom1) (fact4 branchAxiom1) (fact139 branchAxiom1) («conditional_rule.wedge-locally-arc-connected» (X := (TopologyByExample.NyikosArcSpace branchAxiom1)) (Y := (TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.OpenLongRay) (TopologyByExample.UniformCone ((TopologyByExample.DoubleArrow) ⊕ (TopologyByExample.SineInsertionConstruction.Space))))))
 @[nolint unusedArguments]
-theorem condition141 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty TopologyByExample.SineInsertionConstruction.Space := by
-  have h251 : Nonempty TopologyByExample.SineInsertionConstruction.Space := inferInstance
+theorem condition141 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty TopologyByExample.DoubleArrow := by
+  have h251 : Nonempty TopologyByExample.DoubleArrow := inferInstance
   exact h251
 @[nolint unusedArguments]
 theorem condition142 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty ((TopologyByExample.DoubleArrow) ⊕ (TopologyByExample.SineInsertionConstruction.Space)) := by
-  have h252 : Nonempty TopologyByExample.SineInsertionConstruction.Space := (condition141 branchAxiom1)
-  let : Nonempty TopologyByExample.SineInsertionConstruction.Space := h252
+  have h252 : Nonempty TopologyByExample.DoubleArrow := (condition141 branchAxiom1)
+  let : Nonempty TopologyByExample.DoubleArrow := h252
   have h250 : Nonempty ((TopologyByExample.DoubleArrow) ⊕ (TopologyByExample.SineInsertionConstruction.Space)) := inferInstance
   exact h250
 @[nolint unusedArguments]

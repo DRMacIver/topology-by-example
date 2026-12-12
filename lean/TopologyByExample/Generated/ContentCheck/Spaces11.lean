@@ -41,10 +41,12 @@ public import TopologyByExample.Spaces.DeletedRadius
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.Earring
+public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -75,6 +77,7 @@ public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.RoyLattice
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.SplitOriginHewittCorkscrew
+public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.Torus
@@ -734,6 +737,9 @@ example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.CountableS
 -- countable-star: fixed-point-property = true
 example : TopologyByExample.FixedPointProperty TopologyByExample.CountableStar :=
     TopologyByExample.CWStar.fixedPointProperty
+-- countable-star: frechet-urysohn = true
+example : FrechetUrysohnSpace TopologyByExample.CountableStar :=
+    TopologyByExample.CWComplexes.star_frechet
 -- countable-star: h-space = true
 example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.CountableStar :=
     TopologyByExample.CWStar.admitsHSpaceStructure
@@ -804,6 +810,9 @@ example : Nonempty TopologyByExample.DeletedRadius :=
     inferInstance
 -- dispersion-tail-nat
 noncomputable example : TopologicalSpace TopologyByExample.DispersionTailNat := inferInstance
+-- dispersion-tail-nat: countable = true
+example : Countable TopologyByExample.DispersionTailNat :=
+    TopologyByExample.DispersionCardinality.tailNat_countable
 -- dispersion-tail-nat: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.DispersionTailNat :=
     TopologyByExample.DispersionTailNat.countablyMetacompactSpace
@@ -1680,6 +1689,9 @@ example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.ReverseNatExt
 -- reverse-nat-extension-bernstein: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.ReverseNatExtensionBernstein) :=
     TopologyByExample.ReverseNatExtensionBernstein.not_biconnectedSpace
+-- reverse-nat-extension-bernstein: cardinality-c = true
+example : Cardinal.mk TopologyByExample.ReverseNatExtensionBernstein = Cardinal.continuum :=
+    TopologyByExample.ExtensionCardinality.reverse_bernstein
 -- reverse-nat-extension-bernstein: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.ReverseNatExtensionBernstein :=
     TopologyByExample.ReverseNatExtensionBernstein.completelyNormalSpace
@@ -2448,6 +2460,9 @@ noncomputable example : TopologicalSpace TopologyByExample.T1NonLocallyConnected
 -- ultrafilter-doubled-rationals: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals :=
     TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals.biconnectedSpace
+-- ultrafilter-doubled-rationals: countable = true
+example : Countable TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals :=
+    TopologyByExample.DispersionCardinality.doubledRationals_countable
 -- ultrafilter-doubled-rationals: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals :=
     TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals.countablyMetacompactSpace

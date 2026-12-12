@@ -14,6 +14,8 @@ cross_ids:
   steen-seebach: [3]
   pi-base: [S000003]
 construction: base
+conditions:
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   module: TopologyByExample.Spaces.DiscreteReals
 references:

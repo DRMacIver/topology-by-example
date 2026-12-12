@@ -689,6 +689,9 @@ example : TotallySeparatedSpace TopologyByExample.DoubleArrow :=
 -- Result double-arrow/projection: The projection onto the unit interval
 noncomputable example := @TopologyByExample.DoubleArrow.continuous_surjective_proj_and_fibres
 assert_standard_axioms TopologyByExample.DoubleArrow.continuous_surjective_proj_and_fibres
+-- Condition nonempty of double-arrow
+example : Nonempty TopologyByExample.DoubleArrow :=
+    inferInstance
 -- fedorchuk-duplicate
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.FedorchukDuplicate.Space required_pos_diamond) := inferInstance
 -- fedorchuk-duplicate: cardinality-at-most-c = false

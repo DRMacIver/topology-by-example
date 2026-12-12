@@ -41,7 +41,9 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch9MeasureFedorchuk
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DisjointCubes
+public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.EverywhereDoubledLine
+public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -1272,6 +1274,9 @@ example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatBernst
 -- open-nat-bernstein-indiscrete: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OpenNatBernsteinIndiscrete) :=
     TopologyByExample.OpenNatBernsteinIndiscrete.not_biconnectedSpace
+-- open-nat-bernstein-indiscrete: cardinality-c = true
+example : Cardinal.mk TopologyByExample.OpenNatBernsteinIndiscrete = Cardinal.continuum :=
+    TopologyByExample.ExtensionCardinality.open_bernstein
 -- open-nat-bernstein-indiscrete: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.OpenNatBernsteinIndiscrete :=
     TopologyByExample.OpenNatBernsteinIndiscrete.completelyNormalSpace
@@ -1623,6 +1628,24 @@ noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCorkscrewT
 -- ultrafilter-corkscrew-tree-irregular-lattice: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice :=
     TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice.biconnectedSpace
+-- ultrafilter-corkscrew-tree-irregular-lattice: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.DispersionCardinality.irregularTree_card
+-- Case 1 of ultrafilter-corkscrew-tree-irregular-lattice/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice = Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.DispersionCardinality.irregularTree_card
+-- Case 2 of ultrafilter-corkscrew-tree-irregular-lattice/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice = Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.DispersionCardinality.irregularTree_card
+-- Case 1 of ultrafilter-corkscrew-tree-irregular-lattice/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.DispersionCardinality.irregularTree_card
+-- Case 2 of ultrafilter-corkscrew-tree-irregular-lattice/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice < Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.DispersionCardinality.irregularTree_card
+-- ultrafilter-corkscrew-tree-irregular-lattice: countable = false
+example : ¬(Countable TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice) :=
+    TopologyByExample.DispersionCardinality.irregularTree_not_countable
 -- ultrafilter-corkscrew-tree-irregular-lattice: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice :=
     TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice.countablyMetacompactSpace
@@ -1644,6 +1667,9 @@ example : ¬(Subsingleton TopologyByExample.UltrafilterCorkscrewTreeIrregularLat
 -- ultrafilter-corkscrew-tree-irregular-lattice: urysohn = true
 example : T25Space TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice :=
     TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice.t25Space
+-- Result ultrafilter-corkscrew-tree-irregular-lattice/cardinality: Cardinality
+noncomputable example := @TopologyByExample.DispersionCardinality.irregularTree_card
+assert_standard_axioms TopologyByExample.DispersionCardinality.irregularTree_card
 -- Condition nonempty of ultrafilter-corkscrew-tree-irregular-lattice
 example : Nonempty TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice :=
     inferInstance

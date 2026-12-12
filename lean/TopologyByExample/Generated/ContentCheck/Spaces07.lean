@@ -23,6 +23,7 @@ public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ArensHomeoFixed
 public import TopologyByExample.Spaces.BaireSpace
+public import TopologyByExample.Spaces.BasicSeparation
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
@@ -56,6 +57,7 @@ public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.DuplicateBranchSpace
+public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -1022,6 +1024,9 @@ example : Nonempty TopologyByExample.MisraSubspace :=
     inferInstance
 -- moore-zfc-l-space
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace := inferInstance
+-- moore-zfc-l-space: compact = false
+example : ¬(CompactSpace TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace) :=
+    TopologyByExample.BasicSeparation.mooreZfcLSpace_not_compact
 -- moore-zfc-l-space: hereditarily-lindelof = true
 example : HereditarilyLindelofSpace TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace :=
     TopologyByExample.OpenProblemFrontierSpaces.mooreZfcLSpace_hereditarilyLindelof
@@ -1031,6 +1036,12 @@ example : PerfectlyNormalSpace TopologyByExample.OpenProblemFrontierSpaces.Moore
 -- moore-zfc-l-space: separable = false
 example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace) :=
     TopologyByExample.OpenProblemFrontierSpaces.mooreZfcLSpace_not_separable
+-- moore-zfc-l-space: t2 = true
+example : T2Space TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace :=
+    TopologyByExample.BasicSeparation.mooreZfcLSpace_t2
+-- moore-zfc-l-space: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace :=
+    TopologyByExample.BasicSeparation.mooreZfcLSpace_zeroDimensional
 -- Condition nonempty of moore-zfc-l-space
 example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace :=
     TopologyByExample.OpenProblemFrontierSpaces.mooreZfcLSpace_nonempty
@@ -1281,6 +1292,9 @@ example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OpenNatKhalims
 -- open-nat-khalimsky-omega-one: completely-normal = false
 example : ¬(CompletelyNormalSpace TopologyByExample.OpenNatKhalimskyOmegaOne) :=
     TopologyByExample.OpenNatKhalimskyOmegaOne.not_completelyNormalSpace
+-- open-nat-khalimsky-omega-one: countable = false
+example : ¬(Countable TopologyByExample.OpenNatKhalimskyOmegaOne) :=
+    TopologyByExample.ExtensionCardinality.open_khalimsky
 -- open-nat-khalimsky-omega-one: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.OpenNatKhalimskyOmegaOne) :=
     TopologyByExample.OpenNatKhalimskyOmegaOne.not_countablyMetacompactSpace
@@ -1316,6 +1330,9 @@ example : ¬(TopologyByExample.HereditarilySeparableSpace (OnePoint TopologyByEx
 -- rational-sequence-compactification: sequentially-compact = true
 example : SeqCompactSpace (OnePoint TopologyByExample.RationalSequence) :=
     TopologyByExample.RationalSequence.instSeqCompactSpaceOnePoint
+-- Condition nonempty of rational-sequence-compactification
+example : Nonempty (OnePoint TopologyByExample.RationalSequence) :=
+    inferInstance
 -- real-line
 noncomputable example : TopologicalSpace ℝ := inferInstance
 -- real-line: admits-topological-group-structure = true
@@ -1413,6 +1430,9 @@ example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.ReverseNatExt
 -- reverse-nat-extension-cantor: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.ReverseNatExtensionCantor) :=
     TopologyByExample.ReverseNatExtensionCantor.not_biconnectedSpace
+-- reverse-nat-extension-cantor: cardinality-c = true
+example : Cardinal.mk TopologyByExample.ReverseNatExtensionCantor = Cardinal.continuum :=
+    TopologyByExample.ExtensionCardinality.reverse_cantor
 -- reverse-nat-extension-cantor: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.ReverseNatExtensionCantor :=
     TopologyByExample.ReverseNatExtensionCantor.completelyNormalSpace

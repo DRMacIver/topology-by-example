@@ -154,6 +154,8 @@ public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.ExtensionHSpace
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FiniteArcCovers
+public import TopologyByExample.Theorems.FiniteDimensionalSobriety
+public import TopologyByExample.Theorems.FiniteOrbitsRank
 public import TopologyByExample.Theorems.FiniteSupportKernel
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
@@ -247,6 +249,7 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.ProductTransfersExtra
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
+public import TopologyByExample.Theorems.RealEmbeddings
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RegularSigmaBasis
 public import TopologyByExample.Theorems.RetractMetacompactness
@@ -395,6 +398,10 @@ assert_standard_axioms TopologyByExample.baireSpace_of_continuous_of_surjective
 -- baire-dense-open-subspace: A space with a dense open Baire subspace is a Baire space
 noncomputable example := @TopologyByExample.baireSpace_of_isOpen_of_dense
 assert_standard_axioms TopologyByExample.baireSpace_of_isOpen_of_dense
+-- baire-hyperconnected-countable-dimensional-t0-nonempty-implies-hfpp: A common fixed point in Baire hyperconnected countable-dimensional T₀ spaces
+example (X : Type u) [TopologicalSpace X] [BaireSpace X] [PreirreducibleSpace X] [TopologyByExample.CountableDimensionalSpace X] [T0Space X] [Nonempty X] :
+    TopologyByExample.HomeomorphismFixedPointProperty X :=
+    TopologyByExample.homeomorphismFixedPoint_of_baire_preirreducible_t0_countableDimensional
 -- baire-nonempty-implies-second-category: A nonempty Baire space is of second category
 example (X : Type u) [TopologicalSpace X] [BaireSpace X] [Nonempty X] :
     ¬ IsMeagre (Set.univ : Set X) :=
@@ -1014,6 +1021,10 @@ assert_standard_axioms TopologyByExample.totallyPathDisconnectedSpace_of_isTotal
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
     TopologyByExample.CompactHausdorff.dyadic_ccc
+-- embeddable-in-real-line-implies-metrizable: Subspaces of the real line are metrizable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] :
+    TopologicalSpace.MetrizableSpace X :=
+    TopologyByExample.embeddableInRealLine_metrizable
 -- embeddable-in-real-line-not-punctiform-implies-not-rigid: Non-punctiform spaces embeddable in the real line are not rigid
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] (h2 : ¬(TopologyByExample.PunctiformSpace X)) :
     ¬(TopologyByExample.RigidSpace X) :=
@@ -1969,6 +1980,10 @@ assert_standard_axioms TopologyByExample.preconnectedSpace_of_closure_eq
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.AnticompactSpace X] :
     TopologyByExample.CompactOpenHomeoGroup X :=
     TopologyByExample.HomeoGroups.scattered_anticompact_compactOpenHomeoGroup
+-- scattered-finitely-many-orbits-implies-finite-cantor-bendixson-rank: Scattered spaces with finitely many orbits have finite Cantor–Bendixson rank
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.FinitelyManyOrbitsSpace X] :
+    TopologyByExample.FiniteCantorBendixsonRankSpace X :=
+    TopologyByExample.finiteCantorBendixsonRankSpace_of_scattered_finitelyManyOrbits
 -- scattered-open-orbits-implies-discrete: Scattered spaces with open homeomorphism orbits are discrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.OpenOrbitsSpace X] :
     DiscreteTopology X :=

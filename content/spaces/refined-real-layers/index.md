@@ -3,6 +3,8 @@ name: Real layers with finite deletions
 construction:
   operator: cofinite-refinement
   args: [real-layered-space]
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨⟨⟨0, 0⟩⟩⟩"}
 lean:
   type: TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.RealLayeredSpace.X
   module: TopologyByExample.Spaces.RefinementOrder

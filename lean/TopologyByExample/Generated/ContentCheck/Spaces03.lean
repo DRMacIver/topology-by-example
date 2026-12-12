@@ -21,6 +21,7 @@ public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BaloghSpaces
+public import TopologyByExample.Spaces.BasicSeparation
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
@@ -45,12 +46,14 @@ public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
+public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FilippovDisk
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.HewittStarDoubledCircle
 public import TopologyByExample.Spaces.IndiscretePair
+public import TopologyByExample.Spaces.InterlaceCompact
 public import TopologyByExample.Spaces.IrrationalSlope
 public import TopologyByExample.Spaces.KnasterDeletedCorkscrewBouquet
 public import TopologyByExample.Spaces.KnasterRudinBouquet
@@ -550,6 +553,9 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.OpenProblemFrontierS
 -- complete-q-branching-tree: sigma-compact = false
 example : ¬(SigmaCompactSpace TopologyByExample.OpenProblemFrontierSpaces.CompleteQBranchingTree) :=
     TopologyByExample.OpenProblemFrontierSpaces.completeQBranchingTree_not_sigmaCompact
+-- Condition nonempty of complete-q-branching-tree
+example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.CompleteQBranchingTree :=
+    by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.completeQBranchingTree_not_sigmaCompact)
 -- cone-lexicographic-square
 noncomputable example : TopologicalSpace TopologyByExample.ConeLexicographicSquare := inferInstance
 -- cone-lexicographic-square: arc-connected = true
@@ -776,6 +782,9 @@ example : ¬(TopologyByExample.BiconnectedSpace (WithTopology (ℕ) ⊤)) :=
 -- indiscrete-naturals: countable = true
 example : Countable (WithTopology (ℕ) ⊤) :=
     TopologyByExample.IndiscreteCardinality.countable (ℕ)
+-- indiscrete-naturals: finite = false
+example : ¬(Finite (WithTopology (ℕ) ⊤)) :=
+    TopologyByExample.BasicSeparation.indiscreteNat_not_finite
 -- indiscrete-pair
 noncomputable example : TopologicalSpace (WithTopology Bool ⊤) := inferInstance
 -- member indiscrete-pair of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology Bool ⊤
@@ -904,6 +913,9 @@ example : SigmaCompactSpace TopologyByExample.PolishInterlace.Space :=
 -- interlaced-intervals: totally-disconnected = false
 example : ¬(TotallyDisconnectedSpace TopologyByExample.PolishInterlace.Space) :=
     TopologyByExample.PolishInterlace.not_totallyDisconnected
+-- interlaced-intervals: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.PolishInterlace.Space) :=
+    TopologyByExample.PolishInterlace.not_weaklyLocallyCompact
 -- Condition nonempty of interlaced-intervals
 example : Nonempty TopologyByExample.PolishInterlace.Space :=
     TopologyByExample.PolishInterlace.nonempty
@@ -1400,6 +1412,9 @@ example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatCantor
 -- open-nat-cantor-indiscrete: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OpenNatCantorIndiscrete) :=
     TopologyByExample.OpenNatCantorIndiscrete.not_biconnectedSpace
+-- open-nat-cantor-indiscrete: cardinality-c = true
+example : Cardinal.mk TopologyByExample.OpenNatCantorIndiscrete = Cardinal.continuum :=
+    TopologyByExample.ExtensionCardinality.open_cantor
 -- open-nat-cantor-indiscrete: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.OpenNatCantorIndiscrete :=
     TopologyByExample.OpenNatCantorIndiscrete.completelyNormalSpace
@@ -1484,6 +1499,9 @@ example : TopologicalSpace.SeparableSpace (TopologyByExample.CofiniteRefinement 
 -- refined-real-layers: uniquely-homogeneous = true
 example : TopologyByExample.UniquelyHomogeneousSpace (TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.RealLayeredSpace.X) :=
     TopologyByExample.Spaces.RealLayeredSpace.refined_unique
+-- Condition nonempty of refined-real-layers
+example : Nonempty (TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.RealLayeredSpace.X) :=
+    ⟨⟨⟨0, 0⟩⟩⟩
 -- roy-lattice-subspace
 noncomputable example : TopologicalSpace TopologyByExample.RoyLattice.Point := inferInstance
 -- roy-lattice-subspace: countable = true

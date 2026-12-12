@@ -39,6 +39,7 @@ public import TopologyByExample.Spaces.DeletedDieudonnePlank
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DisjointCubes
+public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DispersionDouble
 public import TopologyByExample.Spaces.DispersionTailOnePointNat
 public import TopologyByExample.Spaces.DoubledBridgePoint
@@ -52,6 +53,7 @@ public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.ErdosProperties
 public import TopologyByExample.Spaces.ErdosSigmaCompact
 public import TopologyByExample.Spaces.ErdosSpace
+public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
@@ -909,6 +911,9 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.OpenProblemFrontierS
 -- deleted-rational-bernstein-niemytzki-corkscrew: t2 = true
 example : T2Space TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew :=
     inferInstance
+-- Condition nonempty of deleted-rational-bernstein-niemytzki-corkscrew
+example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew :=
+    by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.deletedRatNiemytzkiCorkscrew_not_completelyRegular)
 -- disjoint-cubes
 noncomputable example : TopologicalSpace TopologyByExample.DisjointCubes := inferInstance
 -- disjoint-cubes: compact = false
@@ -970,6 +975,9 @@ noncomputable example : TopologicalSpace TopologyByExample.DispersionTailOnePoin
 -- dispersion-tail-one-point-nat: compact = true
 example : CompactSpace TopologyByExample.DispersionTailOnePointNat :=
     TopologyByExample.DispersionTailOnePointNat.compactSpace
+-- dispersion-tail-one-point-nat: countable = true
+example : Countable TopologyByExample.DispersionTailOnePointNat :=
+    TopologyByExample.DispersionCardinality.tailOnePointNat_countable
 -- dispersion-tail-one-point-nat: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.DispersionTailOnePointNat :=
     TopologyByExample.DispersionTailOnePointNat.hasDispersionPoint
@@ -1202,6 +1210,9 @@ example : NormalSpace (ℕ → TopologyByExample.FranklinRajagopalan) :=
 -- Result franklin-rajagopalan-power/closures-in-compactification-power: Points outside the closure of a closed set in the power of the one-point compactification
 noncomputable example := @TopologyByExample.FranklinRajagopalan.notMem_closure_image_of_isStationary
 assert_standard_axioms TopologyByExample.FranklinRajagopalan.notMem_closure_image_of_isStationary
+-- Condition nonempty of franklin-rajagopalan-power
+example : Nonempty (ℕ → TopologyByExample.FranklinRajagopalan) :=
+    inferInstance
 -- franklin-rajagopalan-power-plus-compactification
 noncomputable example : TopologicalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence) := inferInstance
 -- gap-grid
@@ -1534,6 +1545,9 @@ noncomputable example : TopologicalSpace (OnePoint TopologyByExample.Spaces.Wila
 -- opc-wilansky-ultrafilter-space: unique-sequential-limits = false
 example : ¬(TopologyByExample.UniqueSequentialLimitsSpace (OnePoint TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space)) :=
     TopologyByExample.Spaces.WilanskyUltrafilterSpace.not_uniqueSequentialLimits_onePoint
+-- Condition nonempty of opc-wilansky-ultrafilter-space
+example : Nonempty (OnePoint TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space) :=
+    inferInstance
 -- open-nat-tychonoff-plank
 noncomputable example : TopologicalSpace TopologyByExample.OpenNatTychonoffPlank := inferInstance
 -- open-nat-tychonoff-plank: biconnected = false
@@ -1542,6 +1556,9 @@ example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OpenNatTychono
 -- open-nat-tychonoff-plank: completely-normal = false
 example : ¬(CompletelyNormalSpace TopologyByExample.OpenNatTychonoffPlank) :=
     TopologyByExample.OpenNatTychonoffPlank.not_completelyNormalSpace
+-- open-nat-tychonoff-plank: countable = false
+example : ¬(Countable TopologyByExample.OpenNatTychonoffPlank) :=
+    TopologyByExample.ExtensionCardinality.open_plank
 -- open-nat-tychonoff-plank: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.OpenNatTychonoffPlank) :=
     TopologyByExample.OpenNatTychonoffPlank.not_countablyMetacompactSpace

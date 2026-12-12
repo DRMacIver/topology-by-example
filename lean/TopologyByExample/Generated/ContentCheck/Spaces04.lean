@@ -531,6 +531,9 @@ example : T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ
 -- free-ultrafilter-topology: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
     TopologyByExample.UltrafilterTopology.not_weaklyLocallyCompactSpace_hyperfilter
+-- Condition nonempty of free-ultrafilter-topology
+example : Nonempty (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
+    by nonempty_of_literal (TopologyByExample.UltrafilterTopology.not_weaklyLocallyCompactSpace_hyperfilter)
 -- indiscrete-pair-open-extension
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) := inferInstance
 -- indiscrete-pair-open-extension: biconnected = true
@@ -539,6 +542,9 @@ example : TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (W
 -- indiscrete-pair-open-extension: countable = true
 example : Countable (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) :=
     TopologyByExample.CardinalitySpaceCoverage.openExtensionPair_countable
+-- Condition nonempty of indiscrete-pair-open-extension
+example : Nonempty (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) :=
+    inferInstance
 -- interlaced-intervals-plus-baire-and-point
 noncomputable example : TopologicalSpace ((TopologyByExample.PolishInterlace.Space ⊕ (ℕ → ℕ)) ⊕ Unit) := inferInstance
 -- interlaced-intervals-plus-baire-and-point: linearly-orderable = false
@@ -1057,6 +1063,9 @@ assert_standard_axioms TopologyByExample.RationalSequence.finite_inter_irrationa
 -- Result rational-sequence-topology/compact-sets-covered-by-basic-neighbourhoods: Compact sets lie in finitely many basic neighbourhoods
 noncomputable example := @TopologyByExample.RationalSequence.exists_finite_subset_biUnion_basicNhd_of_isCompact
 assert_standard_axioms TopologyByExample.RationalSequence.exists_finite_subset_biUnion_basicNhd_of_isCompact
+-- Condition nonempty of rational-sequence-topology
+example : Nonempty TopologyByExample.RationalSequence :=
+    inferInstance
 -- rigid-compact-comb-attachment
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space := inferInstance
 -- rigid-compact-comb-attachment: compact = true
@@ -1077,6 +1086,9 @@ example : TopologyByExample.RigidSpace TopologyByExample.Spaces.RigidCompactComb
 -- rigid-compact-comb-attachment: separable = true
 example : TopologicalSpace.SeparableSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space :=
     TopologyByExample.Spaces.RigidCompactCombAttachment.separableSpace
+-- Condition nonempty of rigid-compact-comb-attachment
+example : Nonempty TopologyByExample.Spaces.RigidCompactCombAttachment.Space :=
+    by nonempty_of_literal (TopologyByExample.Spaces.RigidCompactCombAttachment.not_locallyConnectedSpace)
 -- sphere
 noncomputable example : TopologicalSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := inferInstance
 -- sphere: admits-topological-group-structure = false

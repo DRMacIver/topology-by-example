@@ -31,6 +31,7 @@ public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.ClosureComplementOriginal
+public import TopologyByExample.Spaces.CoarseSeparation
 public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CofinitePointExamples
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
@@ -52,6 +53,7 @@ public import TopologyByExample.Spaces.DeletedOrdinalFunctions
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DieudonnePlankCardinality
+public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DispersionTailRudinDowker
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
@@ -101,6 +103,7 @@ public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.ClopenExamples
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
@@ -456,6 +459,9 @@ example : ¬(TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.Cofinite
 -- cofinite-refinement-gap-grid: hyperconnected = true
 example : PreirreducibleSpace (TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.GapGrid.X) :=
     TopologyByExample.Spaces.GapGrid.refined_hyperconnected
+-- Condition nonempty of cofinite-refinement-gap-grid
+example : Nonempty (TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.GapGrid.X) :=
+    ⟨⟨⟨0, 0⟩⟩⟩
 -- compact-uncountable-star
 noncomputable example : TopologicalSpace TopologyByExample.CompactUncountableStar := inferInstance
 -- compact-uncountable-star: arc-connected = true
@@ -628,6 +634,9 @@ example : T2Space TopologyByExample.OpenProblemFrontierSpaces.CountableCofinalit
 -- countable-cofinality-ordinals-omega1-omega: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.OpenProblemFrontierSpaces.CountableCofinalityOrdinalsSpace) :=
     TopologyByExample.OpenProblemFrontierSpaces.countableCofinalityOrdinals_not_wlc
+-- countable-cofinality-ordinals-omega1-omega: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.OpenProblemFrontierSpaces.CountableCofinalityOrdinalsSpace :=
+    TopologyByExample.countableCofinality_zeroDimensional
 -- Condition nonempty of countable-cofinality-ordinals-omega1-omega
 example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.CountableCofinalityOrdinalsSpace :=
     inferInstance
@@ -798,6 +807,21 @@ noncomputable example := @TopologyByExample.DieudonnePlankCardinality.alephOne_c
 assert_standard_axioms TopologyByExample.DieudonnePlankCardinality.alephOne_cardinality
 -- dispersion-tail-rudin-dowker
 noncomputable example : TopologicalSpace TopologyByExample.DispersionTailRudinDowker := inferInstance
+-- Case 1 of dispersion-tail-rudin-dowker/cardinality-at-most-2-to-c: power-continuum-at-least-aleph-omega → cardinality-at-most-2-to-c = true
+example : (Cardinal.aleph.{0} Ordinal.omega0 ≤ 2 ^ Cardinal.continuum) → (Cardinal.mk TopologyByExample.DispersionTailRudinDowker ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.DispersionCardinality.rudin_power
+-- Case 2 of dispersion-tail-rudin-dowker/cardinality-at-most-2-to-c: ~power-continuum-at-least-aleph-omega → cardinality-at-most-2-to-c = false
+example : (¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ 2 ^ Cardinal.continuum)) → (¬(Cardinal.mk TopologyByExample.DispersionTailRudinDowker ≤ 2 ^ Cardinal.continuum)) :=
+    TopologyByExample.DispersionCardinality.rudin_not_power
+-- Case 1 of dispersion-tail-rudin-dowker/cardinality-c: continuum-at-least-aleph-omega → cardinality-c = true
+example : (Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum) → (Cardinal.mk TopologyByExample.DispersionTailRudinDowker = Cardinal.continuum) :=
+    TopologyByExample.DispersionCardinality.rudin_continuum
+-- Case 2 of dispersion-tail-rudin-dowker/cardinality-c: ~continuum-at-least-aleph-omega → cardinality-c = false
+example : (¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum)) → (¬(Cardinal.mk TopologyByExample.DispersionTailRudinDowker = Cardinal.continuum)) :=
+    TopologyByExample.DispersionCardinality.rudin_not_continuum
+-- dispersion-tail-rudin-dowker: cardinality-less-than-c = false
+example : ¬(Cardinal.mk TopologyByExample.DispersionTailRudinDowker < Cardinal.continuum) :=
+    TopologyByExample.DispersionCardinality.rudin_not_lt_continuum
 -- dispersion-tail-rudin-dowker: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.DispersionTailRudinDowker) :=
     TopologyByExample.DispersionTailRudinDowker.not_countablyMetacompactSpace
@@ -819,6 +843,9 @@ example : TopologyByExample.StronglyConnectedSpace TopologyByExample.DispersionT
 -- dispersion-tail-rudin-dowker: t1 = false
 example : ¬(T1Space TopologyByExample.DispersionTailRudinDowker) :=
     TopologyByExample.DispersionTailRudinDowker.not_t1Space
+-- Result dispersion-tail-rudin-dowker/cardinality: Cardinality
+noncomputable example := @TopologyByExample.DispersionCardinality.rudin_card
+assert_standard_axioms TopologyByExample.DispersionCardinality.rudin_card
 -- Condition nonempty of dispersion-tail-rudin-dowker
 example : Nonempty TopologyByExample.DispersionTailRudinDowker :=
     inferInstance
@@ -1381,9 +1408,15 @@ example : Nonempty TopologyByExample.NonUrysohn :=
     ⟨TopologyByExample.NonUrysohn.pole false⟩
 -- novak-cofinite-extension-square
 noncomputable example : TopologicalSpace (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space) := inferInstance
+-- novak-cofinite-extension-square: baire = true
+example : BaireSpace (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
+    TopologyByExample.Spaces.NovakCofiniteExtension.baireSpace_square
 -- novak-cofinite-extension-square: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space)) :=
     TopologyByExample.Spaces.NovakCofiniteExtension.not_countablyMetacompactSpace_square
+-- Condition nonempty of novak-cofinite-extension-square
+example : Nonempty (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
+    inferInstance
 -- omega-one-tail-long-circle
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailLongCircle := inferInstance
 -- omega-one-tail-long-circle: arc-connected = true
@@ -1623,6 +1656,9 @@ assert_standard_axioms Rat.interior_compact_eq_empty
 -- Condition nonempty of rationals
 example : Nonempty ℚ :=
     inferInstance
+-- Condition nontrivial of rationals
+example : Nontrivial ℚ :=
+    inferInstance
 -- real-scott
 noncomputable example : TopologicalSpace TopologyByExample.RealScottSpace := inferInstance
 -- real-scott: baire = false
@@ -1730,6 +1766,9 @@ example : T2Space TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUryso
 -- seq-compact-non-urysohn-hausdorff: urysohn = false
 example : ¬(T25Space TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) :=
     TopologyByExample.OpenProblemFrontierSpaces.seqCompactNonUrysohnHausdorff_not_urysohn
+-- Condition nonempty of seq-compact-non-urysohn-hausdorff
+example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff :=
+    by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.seqCompactNonUrysohnHausdorff_not_urysohn)
 -- spec-reals
 noncomputable example : TopologicalSpace TopologyByExample.SpecRealSpace := inferInstance
 -- spec-reals: baire = true
@@ -2029,6 +2068,9 @@ noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCantorChai
 -- ultrafilter-cantor-chain: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCantorChain :=
     TopologyByExample.UltrafilterCantorChain.biconnectedSpace
+-- ultrafilter-cantor-chain: cardinality-c = true
+example : Cardinal.mk TopologyByExample.UltrafilterCantorChain = Cardinal.continuum :=
+    TopologyByExample.DispersionCardinality.ultrafilterCantor_card
 -- ultrafilter-cantor-chain: compact = false
 example : ¬(CompactSpace TopologyByExample.UltrafilterCantorChain) :=
     TopologyByExample.UltrafilterCantorChain.not_compactSpace

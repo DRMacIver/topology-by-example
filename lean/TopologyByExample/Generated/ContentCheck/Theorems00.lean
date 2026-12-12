@@ -37,6 +37,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.GenericLuzinSelection
 public import TopologyByExample.Spaces.HewittBands
+public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlmostDisjointFamily
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -54,6 +55,7 @@ public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexOperators
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CantorAvoidance
+public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CardinalityTransfers
@@ -149,6 +151,9 @@ public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.ExtensionHSpace
 public import TopologyByExample.Theorems.FilterAttachment
+public import TopologyByExample.Theorems.FiniteDimensionalSobriety
+public import TopologyByExample.Theorems.FiniteOrbitsRank
+public import TopologyByExample.Theorems.FirstLocalOrder
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
@@ -432,6 +437,18 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [FirstCou
 -- baire-dense-subspace: A space with a dense Baire subspace is a Baire space
 noncomputable example := @TopologyByExample.baireSpace_of_dense
 assert_standard_axioms TopologyByExample.baireSpace_of_dense
+-- baire-hyperconnected-countable-dimensional-nonempty-implies-contractible: Nonempty Baire hyperconnected countable-dimensional spaces are contractible
+example (X : Type u) [TopologicalSpace X] [BaireSpace X] [PreirreducibleSpace X] [TopologyByExample.CountableDimensionalSpace X] [Nonempty X] :
+    ContractibleSpace X :=
+    TopologyByExample.contractible_of_baire_preirreducible_countableDimensional
+-- baire-hyperconnected-countable-dimensional-t1-implies-subsingleton: Baire hyperconnected countable-dimensional T₁ spaces have at most one point
+example (X : Type u) [TopologicalSpace X] [BaireSpace X] [PreirreducibleSpace X] [TopologyByExample.CountableDimensionalSpace X] [T1Space X] :
+    Subsingleton X :=
+    TopologyByExample.subsingleton_of_baire_preirreducible_t1_countableDimensional
+-- baire-hyperconnected-countable-dimensional-td-nonempty-implies-isolated-point: An isolated point in Baire hyperconnected countable-dimensional $T_D$ spaces
+example (X : Type u) [TopologicalSpace X] [BaireSpace X] [PreirreducibleSpace X] [TopologyByExample.CountableDimensionalSpace X] [TopologyByExample.TDSpace X] [Nonempty X] :
+    TopologyByExample.HasIsolatedPoint X :=
+    TopologyByExample.isolated_of_baire_preirreducible_td_countableDimensional
 -- basic-selection-implications: Implications between covering selections
 noncomputable example := @TopologyByExample.SelectionPrinciples.basic_selection_implications
 assert_standard_axioms TopologyByExample.SelectionPrinciples.basic_selection_implications
@@ -1101,10 +1118,22 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [LocallyCompactSpace X] (h4 : ¬(CompactSpace X)) :
     ¬(TopologyByExample.FixedPointProperty X) :=
     TopologyByExample.CWComplexes.cw_connected_locallyCompact_noncompact_not_fixedPointProperty h4
+-- cw-complex-finite-dimensional-implies-baire: Finite-dimensional CW-complexes are Baire spaces
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [TopologyByExample.FiniteDimensionalSpace X] :
+    BaireSpace X :=
+    TopologyByExample.CWComplexes.cw_finiteDimensional_baire
+-- cw-complex-first-countable-implies-locally-compact: First-countable CW-complexes are locally compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [FirstCountableTopology X] :
+    LocallyCompactSpace X :=
+    TopologyByExample.CWComplexes.cw_firstCountable_locallyCompact
 -- cw-complex-implies-locally-path-connected: CW-complexes are locally path connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
     LocallyPathConnectedSpace X :=
     TopologyByExample.CWComplexes.cw_locallyPathConnected
+-- cw-complex-implies-sequential: CW-complexes are sequential
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
+    SequentialSpace X :=
+    TopologyByExample.CWComplexes.cw_sequential
 -- cw-connected-abelian-pi1-torsion-free-homology-not-subsingleton-implies-torsion-free-pi1: Connected CW-complexes with abelian fundamental group and torsion-free homology have torsion-free fundamental group
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] [TopologyByExample.TorsionFreeHomologySpace X] (h5 : ¬(Subsingleton X)) :
     TopologyByExample.TorsionFreeFundamentalGroupSpace X :=
@@ -1203,6 +1232,14 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLin
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
     TotallyDisconnectedSpace X :=
     TopologyByExample.PolishSpaces.embeddableInRealLine_totallyPathDisconnected_totallyDisconnected
+-- finite-cantor-bendixson-rank-implies-countable-dimensional: Spaces of finite Cantor–Bendixson rank are countable-dimensional
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteCantorBendixsonRankSpace X] :
+    TopologyByExample.CountableDimensionalSpace X :=
+    TopologyByExample.countableDimensionalSpace_of_finiteCantorBendixsonRank
+-- finite-dimensional-t1-implies-sober: Finite-dimensional T₁ spaces are sober
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteDimensionalSpace X] [T1Space X] :
+    TopologyByExample.SoberSpace X :=
+    TopologyByExample.soberSpace_of_t1_finiteDimensional
 -- finite-homeo-finitely-many-orbits-implies-finite: Spaces with finite homeomorphism group and finitely many orbits are finite
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteHomeomorphismGroup X] [TopologyByExample.FinitelyManyOrbitsSpace X] :
     Finite X :=
@@ -1238,6 +1275,10 @@ example (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
     FrechetUrysohnSpace X :=
     inferInstance
+-- first-countable-t2-slh-torsion-implies-finite: First-countable Hausdorff strongly locally homogeneous spaces with a torsion homeomorphism group are finite
+example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [T2Space X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] [TopologyByExample.TorsionHomeomorphismGroup X] :
+    Finite X :=
+    TopologyByExample.HomeoGroups.finite_of_firstCountable_slh_torsion
 -- first-countable-zero-dimensional-t1-implies-h-space: Nonempty first-countable zero-dimensional T₁ spaces admit H-space structures
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [ZeroDimensionalSpace X] [T1Space X] [Nonempty X] :
     TopologyByExample.AdmitsHSpaceStructure X :=

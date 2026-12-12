@@ -1316,184 +1316,198 @@ theorem fact30 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
 theorem fact31 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(PerfectlyNormalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
   propLogic61 _ _ _ (fact30 branchAxiom1) («conditional_rule.sum-perfectly-normal» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact32 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TotallySeparatedSpace TopologyByExample.FranklinRajagopalan := TopologyByExample.FranklinRajagopalan.instTotallySeparatedSpace
+theorem condition32 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : Nonempty (ℕ → TopologyByExample.FranklinRajagopalan) := by
+  have h55 : Nonempty (ℕ → TopologyByExample.FranklinRajagopalan) := inferInstance
+  exact h55
 @[nolint unusedArguments]
-theorem fact33 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TotallyDisconnectedSpace TopologyByExample.FranklinRajagopalan :=
-  propLogic0 _ _ (fact32 branchAxiom1) (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem condition33 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : Nonempty (WithTopology Bool ⊤) := by
+  have h58 : Nontrivial (WithTopology Bool ⊤) := inferInstance
+  let : Nontrivial (WithTopology Bool ⊤) := h58
+  have h57 : Nonempty (WithTopology Bool ⊤) := (by
+    let X := WithTopology Bool ⊤
+    let h_nontrivial := h58
+    exact (inferInstance))
+  exact h57
 @[nolint unusedArguments]
-theorem fact34 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ZeroDimensionalSpace TopologyByExample.FranklinRajagopalan :=
-  propLogic62 _ _ _ _ (fact13 branchAxiom1) (fact33 branchAxiom1) (fact14 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact34 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(PreconnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
+  have _h56 : Nonempty (ℕ → TopologyByExample.FranklinRajagopalan) := (condition32 branchAxiom1)
+  have _h59 : Nonempty (WithTopology Bool ⊤) := (condition33 branchAxiom1)
+  propLogic11 _ («conditional_rule.sum-not-connected» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact35 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ZeroDimensionalSpace (ℕ → TopologyByExample.FranklinRajagopalan) :=
-  propLogic29 _ _ (fact34 branchAxiom1) («conditional_rule.countable-power-zero-dimensional» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact35 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TopologyByExample.PathPreconnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
+  have _h62 : Nonempty (ℕ → TopologyByExample.FranklinRajagopalan) := (condition32 branchAxiom1)
+  have _h63 : Nonempty (WithTopology Bool ⊤) := (condition33 branchAxiom1)
+  propLogic11 _ («conditional_rule.sum-not-path-connected» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact36 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ZeroDimensionalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)) :=
-  propLogic60 _ _ _ (fact35 branchAxiom1) (fact17 branchAxiom1) («conditional_rule.sum-zero-dimensional» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
+theorem fact36 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TotallySeparatedSpace TopologyByExample.FranklinRajagopalan := TopologyByExample.FranklinRajagopalan.instTotallySeparatedSpace
 @[nolint unusedArguments]
-theorem fact37 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(IndiscreteTopology ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic18 _ _ (fact31 branchAxiom1) (fun _ ↦ «conditional_rule.indiscrete-perfectly-normal» (X := ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))))
+theorem fact37 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TotallyDisconnectedSpace TopologyByExample.FranklinRajagopalan :=
+  propLogic0 _ _ (fact36 branchAxiom1) (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact38 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(PreconnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic41 _ _ _ (fact36 branchAxiom1) (fact37 branchAxiom1) (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))))
+theorem fact38 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(PerfectlyNormalSpace TopologyByExample.FranklinRajagopalan) := TopologyByExample.FranklinRajagopalan.not_perfectlyNormalSpace
 @[nolint unusedArguments]
-theorem fact39 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TopologyByExample.PathPreconnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic3 _ _ (fact38 branchAxiom1) (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))))
+theorem fact39 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.FranklinRajagopalan) :=
+  propLogic18 _ _ (fact38 branchAxiom1) (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact40 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(PerfectlyNormalSpace TopologyByExample.FranklinRajagopalan) := TopologyByExample.FranklinRajagopalan.not_perfectlyNormalSpace
+theorem fact40 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(DiscreteTopology TopologyByExample.FranklinRajagopalan) :=
+  propLogic18 _ _ (fact39 branchAxiom1) (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact41 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.FranklinRajagopalan) :=
-  propLogic18 _ _ (fact40 branchAxiom1) (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact41 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(PreconnectedSpace TopologyByExample.FranklinRajagopalan) :=
+  propLogic41 _ _ _ (fact37 branchAxiom1) (fact40 branchAxiom1) (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact42 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(DiscreteTopology TopologyByExample.FranklinRajagopalan) :=
-  propLogic18 _ _ (fact41 branchAxiom1) (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact42 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LocallyConnectedSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
+  propLogic49 _ _ _ (fact41 branchAxiom1) («conditional_rule.countable-power-locally-connected» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact43 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(PreconnectedSpace TopologyByExample.FranklinRajagopalan) :=
-  propLogic41 _ _ _ (fact33 branchAxiom1) (fact42 branchAxiom1) (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact43 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LocallyConnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
+  propLogic61 _ _ _ (fact42 branchAxiom1) («conditional_rule.sum-locally-connected» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact44 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LocallyConnectedSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
-  propLogic49 _ _ _ (fact43 branchAxiom1) («conditional_rule.countable-power-locally-connected» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact44 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.FranklinRajagopalan :=
+  propLogic4 _ _ (fact37 branchAxiom1) (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact45 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LocallyConnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic61 _ _ _ (fact44 branchAxiom1) («conditional_rule.sum-locally-connected» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
+theorem fact45 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(CompactSpace TopologyByExample.FranklinRajagopalan) := TopologyByExample.FranklinRajagopalan.not_compactSpace
 @[nolint unusedArguments]
-theorem fact46 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.FranklinRajagopalan :=
-  propLogic4 _ _ (fact33 branchAxiom1) (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact46 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(Finite TopologyByExample.FranklinRajagopalan) :=
+  propLogic3 _ _ (fact45 branchAxiom1) (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact47 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(CompactSpace TopologyByExample.FranklinRajagopalan) := TopologyByExample.FranklinRajagopalan.not_compactSpace
+theorem fact47 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(Subsingleton TopologyByExample.FranklinRajagopalan) :=
+  propLogic3 _ _ (fact46 branchAxiom1) (fun _ ↦ «conditional_rule.subsingleton-implies-finite» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact48 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(Finite TopologyByExample.FranklinRajagopalan) :=
-  propLogic3 _ _ (fact47 branchAxiom1) (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact48 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.FranklinRajagopalan) :=
+  propLogic19 _ _ _ (fact44 branchAxiom1) (fact47 branchAxiom1) (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact49 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(Subsingleton TopologyByExample.FranklinRajagopalan) :=
-  propLogic3 _ _ (fact48 branchAxiom1) (fun _ ↦ «conditional_rule.subsingleton-implies-finite» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact49 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LocallyPathConnectedSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
+  propLogic50 _ _ _ (fact48 branchAxiom1) («conditional_rule.countable-power-locally-path-connected» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact50 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.FranklinRajagopalan) :=
-  propLogic19 _ _ _ (fact46 branchAxiom1) (fact49 branchAxiom1) (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact50 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LocallyPathConnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
+  propLogic61 _ _ _ (fact49 branchAxiom1) («conditional_rule.sum-locally-path-connected» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact51 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LocallyPathConnectedSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
-  propLogic50 _ _ _ (fact50 branchAxiom1) («conditional_rule.countable-power-locally-path-connected» (X := (TopologyByExample.FranklinRajagopalan)))
-@[nolint unusedArguments]
-theorem fact52 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LocallyPathConnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic61 _ _ _ (fact51 branchAxiom1) («conditional_rule.sum-locally-path-connected» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
-@[nolint unusedArguments]
-theorem fact53 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : PreconnectedSpace (WithTopology Bool ⊤) :=
+theorem fact51 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : PreconnectedSpace (WithTopology Bool ⊤) :=
   propLogic0 _ _ (fact0 branchAxiom1) (fun _ ↦ «conditional_rule.indiscrete-connected» (X := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact54 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(DiscreteTopology (WithTopology Bool ⊤)) :=
-  propLogic63 _ _ _ (fact0 branchAxiom1) (fact1 branchAxiom1) (fun _ _ ↦ «conditional_rule.discrete-indiscrete-implies-subsingleton» (X := (WithTopology Bool ⊤)))
+theorem fact52 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(DiscreteTopology (WithTopology Bool ⊤)) :=
+  propLogic62 _ _ _ (fact0 branchAxiom1) (fact1 branchAxiom1) (fun _ _ ↦ «conditional_rule.discrete-indiscrete-implies-subsingleton» (X := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact55 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TotallyDisconnectedSpace (WithTopology Bool ⊤)) :=
-  propLogic30 _ _ _ (fact53 branchAxiom1) (fact54 branchAxiom1) (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (WithTopology Bool ⊤)))
+theorem fact53 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TotallyDisconnectedSpace (WithTopology Bool ⊤)) :=
+  propLogic30 _ _ _ (fact51 branchAxiom1) (fact52 branchAxiom1) (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact56 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TotallyDisconnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic59 _ _ _ (fact55 branchAxiom1) («conditional_rule.sum-totally-disconnected» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
+theorem fact54 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TotallyDisconnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
+  propLogic59 _ _ _ (fact53 branchAxiom1) («conditional_rule.sum-totally-disconnected» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact57 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TotallySeparatedSpace (WithTopology Bool ⊤)) :=
+theorem fact55 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TotallySeparatedSpace (WithTopology Bool ⊤)) :=
   propLogic3 _ _ (fact9 branchAxiom1) (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact58 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TotallySeparatedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic59 _ _ _ (fact57 branchAxiom1) («conditional_rule.sum-totally-separated» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
+theorem fact56 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TotallySeparatedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
+  propLogic59 _ _ _ (fact55 branchAxiom1) («conditional_rule.sum-totally-separated» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact59 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) :=
+theorem fact57 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ZeroDimensionalSpace TopologyByExample.FranklinRajagopalan :=
+  propLogic63 _ _ _ _ (fact13 branchAxiom1) (fact37 branchAxiom1) (fact14 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional» (X := (TopologyByExample.FranklinRajagopalan)))
+@[nolint unusedArguments]
+theorem fact58 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ZeroDimensionalSpace (ℕ → TopologyByExample.FranklinRajagopalan) :=
+  propLogic29 _ _ (fact57 branchAxiom1) («conditional_rule.countable-power-zero-dimensional» (X := (TopologyByExample.FranklinRajagopalan)))
+@[nolint unusedArguments]
+theorem fact59 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ZeroDimensionalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)) :=
+  propLogic60 _ _ _ (fact58 branchAxiom1) (fact17 branchAxiom1) («conditional_rule.sum-zero-dimensional» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
+@[nolint unusedArguments]
+theorem fact60 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) :=
   (TopologyByExample.FranklinRajagopalanPower.firstCountableTopology_of_towerNumber_eq) branchAxiom1
 @[nolint unusedArguments]
-theorem fact60 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : SecondCountableTopology (WithTopology Bool ⊤) :=
+theorem fact61 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : SecondCountableTopology (WithTopology Bool ⊤) :=
   (by
     let X := WithTopology Bool ⊤
     exact (inferInstance))
 @[nolint unusedArguments]
-theorem fact61 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : FirstCountableTopology (WithTopology Bool ⊤) :=
-  propLogic0 _ _ (fact60 branchAxiom1) (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (WithTopology Bool ⊤)))
+theorem fact62 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : FirstCountableTopology (WithTopology Bool ⊤) :=
+  propLogic0 _ _ (fact61 branchAxiom1) (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact62 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : FirstCountableTopology ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)) :=
-  propLogic60 _ _ _ (fact59 branchAxiom1) (fact61 branchAxiom1) («conditional_rule.sum-first-countable» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
+theorem fact63 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : FirstCountableTopology ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)) :=
+  propLogic60 _ _ _ (fact60 branchAxiom1) (fact62 branchAxiom1) («conditional_rule.sum-first-countable» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact63 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TopologyByExample.HereditarilySeparableSpace TopologyByExample.FranklinRajagopalan) := TopologyByExample.franklinRajagopalan_not_hereditarilySeparable
+theorem fact64 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TopologyByExample.HereditarilySeparableSpace TopologyByExample.FranklinRajagopalan) := TopologyByExample.franklinRajagopalan_not_hereditarilySeparable
 @[nolint unusedArguments]
-theorem fact64 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(SecondCountableTopology TopologyByExample.FranklinRajagopalan) :=
-  propLogic3 _ _ (fact63 branchAxiom1) (fun _ ↦ «conditional_rule.second-countable-implies-hereditarily-separable» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact65 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(SecondCountableTopology TopologyByExample.FranklinRajagopalan) :=
+  propLogic3 _ _ (fact64 branchAxiom1) (fun _ ↦ «conditional_rule.second-countable-implies-hereditarily-separable» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact65 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(SecondCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) :=
-  propLogic33 _ _ (fact64 branchAxiom1) («conditional_rule.countable-power-second-countable» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact66 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(SecondCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) :=
+  propLogic33 _ _ (fact65 branchAxiom1) («conditional_rule.countable-power-second-countable» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact66 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(SecondCountableTopology ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic61 _ _ _ (fact65 branchAxiom1) («conditional_rule.sum-second-countable» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
+theorem fact67 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(SecondCountableTopology ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
+  propLogic61 _ _ _ (fact66 branchAxiom1) («conditional_rule.sum-second-countable» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact67 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace TopologyByExample.FranklinRajagopalan := TopologyByExample.FranklinRajagopalan.instSeparableSpace
+theorem fact68 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace TopologyByExample.FranklinRajagopalan := TopologyByExample.FranklinRajagopalan.instSeparableSpace
 @[nolint unusedArguments]
-theorem fact68 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace (ℕ → TopologyByExample.FranklinRajagopalan) :=
-  propLogic29 _ _ (fact67 branchAxiom1) («conditional_rule.countable-power-separable» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact69 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace (ℕ → TopologyByExample.FranklinRajagopalan) :=
+  propLogic29 _ _ (fact68 branchAxiom1) («conditional_rule.countable-power-separable» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact69 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace (WithTopology Bool ⊤) :=
-  propLogic4 _ _ (fact60 branchAxiom1) (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (WithTopology Bool ⊤)))
+theorem fact70 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace (WithTopology Bool ⊤) :=
+  propLogic4 _ _ (fact61 branchAxiom1) (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact70 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)) :=
-  propLogic60 _ _ _ (fact68 branchAxiom1) (fact69 branchAxiom1) («conditional_rule.sum-separable» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
+theorem fact71 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)) :=
+  propLogic60 _ _ _ (fact69 branchAxiom1) (fact70 branchAxiom1) («conditional_rule.sum-separable» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact71 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : SeqCompactSpace TopologyByExample.FranklinRajagopalan := TopologyByExample.FranklinRajagopalan.instSeqCompactSpace
+theorem fact72 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : SeqCompactSpace TopologyByExample.FranklinRajagopalan := TopologyByExample.FranklinRajagopalan.instSeqCompactSpace
 @[nolint unusedArguments]
-theorem fact72 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : CountablyCompactSpace TopologyByExample.FranklinRajagopalan :=
-  propLogic0 _ _ (fact71 branchAxiom1) (fun _ ↦ «conditional_rule.sequentially-compact-implies-countably-compact» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact73 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : CountablyCompactSpace TopologyByExample.FranklinRajagopalan :=
+  propLogic0 _ _ (fact72 branchAxiom1) (fun _ ↦ «conditional_rule.sequentially-compact-implies-countably-compact» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact73 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LindelofSpace TopologyByExample.FranklinRajagopalan) :=
-  propLogic52 _ _ _ (fact72 branchAxiom1) (fact47 branchAxiom1) (fun _ _ ↦ «conditional_rule.lindelof-countably-compact-implies-compact» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact74 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LindelofSpace TopologyByExample.FranklinRajagopalan) :=
+  propLogic52 _ _ _ (fact73 branchAxiom1) (fact45 branchAxiom1) (fun _ _ ↦ «conditional_rule.lindelof-countably-compact-implies-compact» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact74 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LindelofSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
-  propLogic31 _ _ (fact73 branchAxiom1) («conditional_rule.countable-power-lindelof» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact75 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LindelofSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
+  propLogic31 _ _ (fact74 branchAxiom1) («conditional_rule.countable-power-lindelof» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact75 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LindelofSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic61 _ _ _ (fact74 branchAxiom1) («conditional_rule.sum-lindelof» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
+theorem fact76 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(LindelofSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
+  propLogic61 _ _ _ (fact75 branchAxiom1) («conditional_rule.sum-lindelof» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact76 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TopologicalSpace.MetrizableSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
-  propLogic33 _ _ (fact41 branchAxiom1) («conditional_rule.countable-power-metrizable» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact77 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TopologicalSpace.MetrizableSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
+  propLogic33 _ _ (fact39 branchAxiom1) («conditional_rule.countable-power-metrizable» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact77 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TopologicalSpace.MetrizableSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic61 _ _ _ (fact76 branchAxiom1) («conditional_rule.sum-metrizable» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
+theorem fact78 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(TopologicalSpace.MetrizableSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
+  propLogic61 _ _ _ (fact77 branchAxiom1) («conditional_rule.sum-metrizable» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact78 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(CompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
-  propLogic33 _ _ (fact47 branchAxiom1) («conditional_rule.countable-power-compact» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact79 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(CompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
+  propLogic33 _ _ (fact45 branchAxiom1) («conditional_rule.countable-power-compact» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact79 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(CompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic61 _ _ _ (fact78 branchAxiom1) («conditional_rule.sum-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
+theorem fact80 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(CompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
+  propLogic61 _ _ _ (fact79 branchAxiom1) («conditional_rule.sum-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact80 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(SigmaCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
-  propLogic53 _ _ (fact47 branchAxiom1) («conditional_rule.countable-power-sigma-compact» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact81 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(SigmaCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
+  propLogic53 _ _ (fact45 branchAxiom1) («conditional_rule.countable-power-sigma-compact» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact81 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(SigmaCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic61 _ _ _ (fact80 branchAxiom1) («conditional_rule.sum-sigma-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
+theorem fact82 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(SigmaCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
+  propLogic61 _ _ _ (fact81 branchAxiom1) («conditional_rule.sum-sigma-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact82 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : SeqCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan) :=
-  propLogic29 _ _ (fact71 branchAxiom1) («conditional_rule.countable-power-sequentially-compact» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact83 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : SeqCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan) :=
+  propLogic29 _ _ (fact72 branchAxiom1) («conditional_rule.countable-power-sequentially-compact» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact83 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : CountablyCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan) :=
-  propLogic0 _ _ (fact82 branchAxiom1) (fun _ ↦ «conditional_rule.sequentially-compact-implies-countably-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)))
+theorem fact84 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : CountablyCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan) :=
+  propLogic0 _ _ (fact83 branchAxiom1) (fun _ ↦ «conditional_rule.sequentially-compact-implies-countably-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact84 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : CompactSpace (WithTopology Bool ⊤) :=
+theorem fact85 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : CompactSpace (WithTopology Bool ⊤) :=
   (by
     let X := WithTopology Bool ⊤
     exact (inferInstance))
 @[nolint unusedArguments]
-theorem fact85 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : CountablyCompactSpace (WithTopology Bool ⊤) :=
-  propLogic4 _ _ (fact84 branchAxiom1) (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (WithTopology Bool ⊤)))
+theorem fact86 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : CountablyCompactSpace (WithTopology Bool ⊤) :=
+  propLogic4 _ _ (fact85 branchAxiom1) (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact86 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : CountablyCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)) :=
-  propLogic60 _ _ _ (fact83 branchAxiom1) (fact85 branchAxiom1) («conditional_rule.sum-countably-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
+theorem fact87 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : CountablyCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)) :=
+  propLogic60 _ _ _ (fact84 branchAxiom1) (fact86 branchAxiom1) («conditional_rule.sum-countably-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact87 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : SeqCompactSpace (WithTopology Bool ⊤) :=
-  propLogic36 _ _ _ (fact84 branchAxiom1) (fact7 branchAxiom1) (fun _ _ ↦ «conditional_rule.compact-countable-implies-sequentially-compact» (X := (WithTopology Bool ⊤)))
+theorem fact88 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : SeqCompactSpace (WithTopology Bool ⊤) :=
+  propLogic36 _ _ _ (fact85 branchAxiom1) (fact7 branchAxiom1) (fun _ _ ↦ «conditional_rule.compact-countable-implies-sequentially-compact» (X := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact88 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : SeqCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)) :=
-  propLogic60 _ _ _ (fact82 branchAxiom1) (fact87 branchAxiom1) («conditional_rule.sum-sequentially-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
+theorem fact89 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : SeqCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)) :=
+  propLogic60 _ _ _ (fact83 branchAxiom1) (fact88 branchAxiom1) («conditional_rule.sum-sequentially-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
 @[nolint unusedArguments]
-theorem fact89 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(WeaklyLocallyCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
-  propLogic53 _ _ (fact47 branchAxiom1) («conditional_rule.countable-power-weakly-locally-compact» (X := (TopologyByExample.FranklinRajagopalan)))
+theorem fact90 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(WeaklyLocallyCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
+  propLogic53 _ _ (fact45 branchAxiom1) («conditional_rule.countable-power-weakly-locally-compact» (X := (TopologyByExample.FranklinRajagopalan)))
 @[nolint unusedArguments]
-theorem fact90 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(WeaklyLocallyCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
-  propLogic61 _ _ _ (fact89 branchAxiom1) («conditional_rule.sum-weakly-locally-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
+theorem fact91 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(WeaklyLocallyCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) :=
+  propLogic61 _ _ _ (fact90 branchAxiom1) («conditional_rule.sum-weakly-locally-compact» (X := (ℕ → TopologyByExample.FranklinRajagopalan)) (Y := (WithTopology Bool ⊤)))
 end conditionalProof27
 open conditionalProof27 in
 theorem conditionalWitness27 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : (¬(T0Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(T1Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(T2Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(T25Space ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (RegularSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ∧ (CompletelyRegularSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ∧ (NormalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ∧ (¬(CompletelyNormalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(PerfectlyNormalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(PreconnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(LocallyConnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(LocallyPathConnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(TotallyDisconnectedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(TotallySeparatedSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (ZeroDimensionalSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ∧ (FirstCountableTopology ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ∧ (¬(SecondCountableTopology ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (TopologicalSpace.SeparableSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ∧ (¬(LindelofSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(CompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (¬(SigmaCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) ∧ (CountablyCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ∧ (SeqCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤))) ∧ (¬(WeaklyLocallyCompactSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ (WithTopology Bool ⊤)))) :=
-  ⟨(fact3 branchAxiom1), (fact5 branchAxiom1), (fact10 branchAxiom1), (fact12 branchAxiom1), (fact20 branchAxiom1), (fact23 branchAxiom1), (fact27 branchAxiom1), (fact29 branchAxiom1), (fact31 branchAxiom1), (fact38 branchAxiom1), (fact39 branchAxiom1), (fact45 branchAxiom1), (fact52 branchAxiom1), (fact56 branchAxiom1), (fact58 branchAxiom1), (fact36 branchAxiom1), (fact62 branchAxiom1), (fact66 branchAxiom1), (fact70 branchAxiom1), (fact75 branchAxiom1), (fact77 branchAxiom1), (fact79 branchAxiom1), (fact81 branchAxiom1), (fact86 branchAxiom1), (fact88 branchAxiom1), (fact90 branchAxiom1)⟩
+  ⟨(fact3 branchAxiom1), (fact5 branchAxiom1), (fact10 branchAxiom1), (fact12 branchAxiom1), (fact20 branchAxiom1), (fact23 branchAxiom1), (fact27 branchAxiom1), (fact29 branchAxiom1), (fact31 branchAxiom1), (fact34 branchAxiom1), (fact35 branchAxiom1), (fact43 branchAxiom1), (fact50 branchAxiom1), (fact54 branchAxiom1), (fact56 branchAxiom1), (fact59 branchAxiom1), (fact63 branchAxiom1), (fact67 branchAxiom1), (fact71 branchAxiom1), (fact76 branchAxiom1), (fact78 branchAxiom1), (fact80 branchAxiom1), (fact82 branchAxiom1), (fact87 branchAxiom1), (fact89 branchAxiom1), (fact91 branchAxiom1)⟩
 
 namespace conditionalProof36
 @[nolint unusedArguments]
@@ -1531,7 +1545,7 @@ theorem fact11 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1)
   propLogic59 _ _ _ (fact10 branchAxiom1) («conditional_rule.sum-urysohn» (X := (TopologyByExample.UniformCone (ℕ → TopologyByExample.FranklinRajagopalan))) (Y := (Prop)))
 @[nolint unusedArguments]
 theorem fact12 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(R0Space Prop) :=
-  propLogic63 _ _ _ (fact4 branchAxiom1) (fact6 branchAxiom1) (fun _ _ ↦ «conditional_rule.r0-t0-implies-t1» (X := (Prop)))
+  propLogic62 _ _ _ (fact4 branchAxiom1) (fact6 branchAxiom1) (fun _ _ ↦ «conditional_rule.r0-t0-implies-t1» (X := (Prop)))
 @[nolint unusedArguments]
 theorem fact13 (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ¬(RegularSpace Prop) :=
   propLogic3 _ _ (fact12 branchAxiom1) (fun _ ↦ «conditional_rule.regular-implies-r0» (X := (Prop)))

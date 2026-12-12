@@ -18,6 +18,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.BasicSeparation
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
@@ -75,6 +76,7 @@ public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
 public import TopologyByExample.Spaces.SorgenfreyHomogeneous
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
+public import TopologyByExample.Spaces.SparseGapGrid
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.WheelAdditionalProperties
@@ -676,6 +678,9 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Co
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] :
     TopologyByExample.UltraconnectedSpace (TopologyByExample.OpenExtension X) := by
   exact inferInstance
+-- excluded-point-countable: finite = true
+example : Finite (TopologyByExample.OpenExtension Bool) :=
+    TopologyByExample.BasicSeparation.excludedPoint_finite
 -- excluded-point-uncountable
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) := inferInstance
 -- member excluded-point-uncountable of excluded-point-topologies: hypothesis uncountable; witness X := WithDiscreteTopology ℝ
@@ -736,6 +741,9 @@ example : TopologyByExample.DSpace (TopologyByExample.OpenExtension (WithDiscret
 -- excluded-point-uncountable: noetherian = false
 example : ¬(TopologicalSpace.NoetherianSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) :=
     TopologyByExample.DomainTheorySeedValues.excludedPointUncountable_not_noetherianSpace
+-- Condition nontrivial of excluded-point-uncountable
+example : Nontrivial (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) :=
+    inferInstance
 -- fedorchuk-cone-partial-duplicate
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.FedorchukConePartialDuplicate.Space required_pos_diamond) := inferInstance
 -- fedorchuk-cone-partial-duplicate: cardinality-at-most-c = false
@@ -1163,6 +1171,9 @@ example : TopologyByExample.RigidSpace TopologyByExample.Spaces.RigidNowhereLoca
 -- rigid-nowhere-locally-compact-polish: separable = true
 example : TopologicalSpace.SeparableSpace TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.Space :=
     TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.separableSpace
+-- Condition nonempty of rigid-nowhere-locally-compact-polish
+example : Nonempty TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.Space :=
+    by nonempty_of_literal (TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.not_discreteTopology)
 -- rp3-stick
 noncomputable example : TopologicalSpace TopologyByExample.RP3Stick := inferInstance
 -- rp3-stick: abelian-fundamental-group = true
@@ -1301,6 +1312,35 @@ assert_standard_axioms TopologyByExample.SorgenfreyLine.exists_countable_biUnion
 -- Condition nonempty of sorgenfrey-line
 example : Nonempty TopologyByExample.SorgenfreyLine :=
     inferInstance
+-- Condition nontrivial of sorgenfrey-line
+example : Nontrivial TopologyByExample.SorgenfreyLine :=
+    inferInstance
+-- sparse-gap-grid
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.SparseGapGrid.X := inferInstance
+-- sparse-gap-grid: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X :=
+    TopologyByExample.Spaces.SparseGapGrid.abelian
+-- sparse-gap-grid: compact-open-homeo-group = true
+example : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.SparseGapGrid.X :=
+    TopologyByExample.Spaces.SparseGapGrid.compactOpen
+-- sparse-gap-grid: compact = false
+example : ¬(CompactSpace TopologyByExample.Spaces.SparseGapGrid.X) :=
+    TopologyByExample.Spaces.SparseGapGrid.not_compact
+-- sparse-gap-grid: countable = true
+example : Countable TopologyByExample.Spaces.SparseGapGrid.X :=
+    inferInstance
+-- sparse-gap-grid: homogeneous = true
+example : TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X :=
+    TopologyByExample.Spaces.SparseGapGrid.homogeneous
+-- sparse-gap-grid: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.Spaces.SparseGapGrid.X :=
+    TopologyByExample.Spaces.SparseGapGrid.hyperconnected
+-- sparse-gap-grid: t1 = true
+example : T1Space TopologyByExample.Spaces.SparseGapGrid.X :=
+    inferInstance
+-- sparse-gap-grid: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) :=
+    TopologyByExample.Spaces.SparseGapGrid.not_torsion
 -- stone-cech-uncountable
 noncomputable example : TopologicalSpace TopologyByExample.StoneCechUncountable.Space := inferInstance
 -- stone-cech-uncountable: compact = true
@@ -1384,8 +1424,23 @@ noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSp
 -- van-mill-pol-baire-space: baire = true
 example : BaireSpace TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace :=
     TopologyByExample.OpenProblemFrontierSpaces.vanMillPolBaireSpace_baire
+-- van-mill-pol-baire-space: completely-metrizable = false
+example : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace) :=
+    TopologyByExample.BasicSeparation.vanMillPol_not_completelyMetrizable
+-- van-mill-pol-baire-space: metrizable = true
+example : TopologicalSpace.MetrizableSpace TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace :=
+    TopologyByExample.BasicSeparation.vanMillPol_metrizable
+-- van-mill-pol-baire-space: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace) :=
+    TopologyByExample.BasicSeparation.vanMillPol_not_separable
 -- van-mill-pol-baire-space: subsingleton = false
 example : ¬(Subsingleton TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace) :=
     by intro h; apply TopologyByExample.OpenProblemFrontierSpaces.vanMillPolBaireSpace_countablePower_not_baire; infer_instance
+-- van-mill-pol-baire-space: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace :=
+    TopologyByExample.BasicSeparation.vanMillPol_zeroDimensional
+-- Condition nontrivial of van-mill-pol-baire-space
+example : Nontrivial TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace :=
+    by by_contra! h; exact TopologyByExample.OpenProblemFrontierSpaces.vanMillPolBaireSpace_countablePower_not_baire inferInstance
 
 end TopologyByExample.Generated.ContentCheck.Spaces05

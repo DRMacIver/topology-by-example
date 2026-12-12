@@ -128,6 +128,7 @@ def test_branch_proofs_generated_and_rendered(conditional_sum, tmp_path):
     assert '-- Derived case of pair/beta under toy-axiom:' in text
     assert '-- Derived case of pair/beta under ~toy-axiom:' in text
     assert 'Toy.decl' in text and 'clear * -' in text
+    assert all(line == line.rstrip() for line in text.splitlines() if 'clear * -' in line)
     result = build_site(tmp_path / 'site', conditional_sum, SiteConfig(strict=True), with_sources=False)
     html = (result.out / 'spaces/pair.html').read_text()
     assert 'Independent of ZFC. Its value in each case:' in html
