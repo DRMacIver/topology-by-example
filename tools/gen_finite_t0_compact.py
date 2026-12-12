@@ -60,6 +60,9 @@ FIXED_WEDGES = {
 # The mapping cylinder has 16 + 4 + 161 points before marking.
 ATTACHMENT_SUMMAND = 1465398464
 STRUCTURAL = {
+    # The degree-two torus cylinder and the final Higman attachment.
+    1419257024: ("FastDegreeRows", "DoubleCylinder.Degree.witness",
+                 symmetry_cost(8 * 161 + 16 + 32 + 161 + 4, True)),
     # Two products of the Higman model with a circle and the seven-point overlap.
     2081957056: ("FastPuncturedRows", "DoubleCylinder.Punctured.witness",
                  symmetry_cost(2 * 161 * 4 + 7, True)),
