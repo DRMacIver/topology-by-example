@@ -23,9 +23,10 @@ class Question:
     facts: tuple[Literal, ...] = ()
     carrier: str | None = None
     counterexample: bool = False
+    necessary_only: bool = False
 
     def __post_init__(self):
-        if self.counterexample and (self.carrier is not None or not self.facts):
+        if (self.counterexample or self.necessary_only) and (self.carrier is not None or not self.facts):
             raise ValueError('A counterexample requires a witness profile')
         if self.carrier is not None and len(self.facts) != 1:
             raise ValueError('A cell requires exactly one literal')
@@ -34,6 +35,8 @@ class Question:
     def kind(self):
         if self.carrier is not None:
             return 'cell'
+        if self.necessary_only:
+            return 'projection'
         return 'existence' if self.facts else 'opaque'
 
 
@@ -79,7 +82,8 @@ class Engine:
 
     @classmethod
     def load(cls, data):
-        questions = [Question(k, tuple(map(tuple, v['facts'])), v.get('carrier'), v.get('counterexample', False))
+        questions = [Question(k, tuple(map(tuple, v['facts'])), v.get('carrier'),
+                              v.get('counterexample', False), v.get('necessary_only', False))
                      for k, v in data['questions'].items()]
         return cls(data['variables'], data['clauses'], data['profiles'], questions,
                    graph_from_checked(data['links']), data['known'],
@@ -142,7 +146,7 @@ class Engine:
                     if q.key not in sources:
                         sources[q.key] = frozenset(q.facts)
                         dirty = True
-                else:
+                elif not q.necessary_only:
                     c = clause(self.variables, q.facts)
                     if c not in clauses:
                         clauses.add(c)
@@ -170,7 +174,7 @@ class Engine:
                     elif q.facts:
                         if sat.model(q.facts) is None:
                             learn(answer_id(q.key, q.counterexample), dict(exclusion=q.facts), False)
-                        elif bits := index.containing(q.facts):
+                        elif not q.necessary_only and (bits := index.containing(q.facts)):
                             learn(answer_id(q.key, not q.counterexample), dict(witness=next(index.members(bits))), False)
 
     def open_rows(self, baseline):
@@ -215,6 +219,8 @@ class Engine:
         if not limit:
             return []
         rows = {k: v for k, v in self.open_rows(baseline).items() if '/' not in k}
+        rows.update({k: q.facts for k, q in self.questions.items() if q.necessary_only
+                     and k not in baseline.answers and negate(k) not in baseline.answers})
         with closing(IncrementalSAT(self.variables, baseline.clauses)) as sat:
             targets = Support({k: sat.closure(v, self.properties) for k, v in rows.items()})
         known = Support({**baseline.profiles, **self.guarded})
@@ -341,7 +347,7 @@ def guidance(data, *, limit=12, gaps=()):
     coverage = defaultdict(list)
     for key, q in sorted(engine.questions.items()):
         kind = 'study' if '/' in key else q.kind
-        if q.counterexample:
+        if q.counterexample and not q.necessary_only:
             kind = 'counterexample'
         if kind == 'opaque' and key in connected:
             kind = 'links_only'

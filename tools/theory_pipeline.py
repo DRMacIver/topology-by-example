@@ -162,7 +162,7 @@ def refutations(content, checker, extra, requests):
     return accepted, records
 
 
-def check_conjectures(guide, content, rows, names, extra, checker, questions):
+def check_conjectures(guide, content, rows, names, extra, checker, questions, projections=None):
     """Check the payoff of a hypothetical lemma, without assuming it in discovery."""
     batch = []
     for i, lead in enumerate(guide['conjectures']):
@@ -175,7 +175,8 @@ def check_conjectures(guide, content, rows, names, extra, checker, questions):
                 row = rows[key] if key in rows else question['facts']
                 cert, deps = conditional_exclusion(
                     content, row, names[key], forbidden, extra, label,
-                    counterexample=question.get('counterexample', False))
+                    counterexample=question.get('counterexample', False),
+                    projection=(projections or {})[key] if question.get('necessary_only') else None)
             except ValueError as err:
                 lead['proofs'][key] = dict(error=str(err))
                 continue
@@ -214,7 +215,8 @@ def build_guide(out, models, profiles, goals, cells, known, ranking, view, conte
     data = activate(data, report['items'], records)
     guide = guidance(data, gaps=ranking)
     guide['transfer_counts'] = {k: v for k, v in report['cohort'].items() if k != 'outside'}
-    check_conjectures(guide, vocabulary, rows, names, extra, checker, data['questions'])
+    projections = {i['key']: i['lemma'] for i in report['items'] if i['kind'] == 'projection'}
+    check_conjectures(guide, vocabulary, rows, names, extra, checker, data['questions'], projections)
     path = out / 'engine.json.gz'
     tmp = out / 'engine.tmp'
     tmp.write_bytes(gzip.compress(json.dumps(data, separators=(',', ':')).encode(), compresslevel=3, mtime=0))

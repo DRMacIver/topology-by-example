@@ -116,18 +116,27 @@ def plan(content, rows, goals, sources, report, extra, *, limit, catalogue=None)
     return items, unsupported
 
 
-def conditional_exclusion(content, row, goal_name, forbidden, extra, label, *, counterexample=False):
+def conditional_exclusion(content, row, goal_name, forbidden, extra, label, *, counterexample=False,
+                          projection=None):
     """Exclude the witness, proving a universal or refuting an existential."""
     args = [f'a{i}' for i in range(len(row))]
     base = [(tuple(lit), arg) for lit, arg in zip(row, args) if lit[0] in content.properties]
     imports, text, deps = reconstruct(content, [lit for lit, _ in base], forbidden, extra=extra)
     target = '∃ (X : Type) (_ : TopologicalSpace X), ' + conjunction(content, forbidden)
+    if projection:
+        text += '\n' + projection.replace('theorem result (', 'theorem projectWitness (', 1)
     text += f'\ntheorem result (obstruction : ¬ ({target})) :\n    '
-    if counterexample:
-        text += f"{goal_name} := by\n  intro X t {' '.join(args[:-1])}\n"
+    if projection:
+        if counterexample:
+            text += f'{goal_name} := by\n  apply Classical.byContradiction\n'
+        else:
+            text += f'¬ {goal_name} := by\n'
+        text += f"  intro h\n  obtain ⟨X, t, {', '.join(args)}⟩ := projectWitness h\n"
+    elif counterexample:
+        binders = args if row[-1][1] else args[:-1]
+        text += f"{goal_name} := by\n  intro X t {' '.join(binders)}\n"
         if not row[-1][1]:
-            text += '  apply Classical.byContradiction\n'
-        text += f'  intro {args[-1]}\n'
+            text += f'  apply Classical.byContradiction\n  intro {args[-1]}\n'
     else:
         text += f"¬ {goal_name} := by\n  rintro ⟨X, t, {', '.join(args)}⟩\n"
     text += f"  exact obstruction ⟨X, t, deriveProfile X {' '.join(a for _, a in base)}⟩\n"

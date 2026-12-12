@@ -14,6 +14,7 @@ from .content_lean import _lit
 from .discovery import IncrementalSAT, signed
 from .harvesting import Certificate
 from .problem_terms import Dictionary, Shape, fingerprint
+from .problem_projections import project, projection
 from .reconstruction import generated_targets, reconstruct
 
 
@@ -158,6 +159,8 @@ def proposals(content, extra, data, records, terms, probes, active, *, view=None
             yield item('translate-' + k, bridges[k],
                        dict(kind='translation', key=k, universal=s.universal, facts=s.literals),
                        'bridge' + k[7:])
+        elif spec := projection(terms[k], dictionary, content.properties):
+            yield project(content, k, names[k], spec)
     with closing(IncrementalSAT(data['variables'], data['clauses'])) as sat:
         for a, b, kind in candidates(shapes, active, sat, content.properties):
             try:
@@ -182,7 +185,8 @@ def verified(pairs, checker):
     if len(set(labels)) != len(labels) or set(labels).intersection(checker.files):
         raise ValueError('Duplicate transfer certificate labels')
     checker.check([cert for cert, _ in pairs], 'Transfers')
-    return [dict(info, certificate=checker.files[cert.label])
+    return [dict(info, certificate=checker.files[cert.label],
+                 **({'lemma': cert.body} if info['kind'] == 'projection' else {}))
             for cert, info in pairs if cert.label in checker.files]
 
 
@@ -190,10 +194,12 @@ def coverage(items, records, cohort):
     """Measure the union on fixed IDs, counting distinct endpoints only."""
     from collections import Counter
 
-    translations, linked, ordinary = set(), set(), set()
+    translations, projected, linked, ordinary = set(), set(), set(), set()
     for item in items:
         if item['kind'] == 'translation':
             translations.add(item['key'])
+        elif item['kind'] == 'projection':
+            projected.add(item['key'])
         else:
             endpoints = {item[key].removeprefix('~') for key in ('source', 'target')}
             linked.update(endpoints)
@@ -202,7 +208,9 @@ def coverage(items, records, cohort):
     return dict(statements=dict(Counter(item['kind'] for item in items)),
                 translated=len(cohort & translations), linked=len(cohort & linked),
                 zfc_linked=len(cohort & ordinary), union=len(cohort & (translations | linked)),
-                outside=sorted(cohort - translations - linked))
+                projected=len(cohort & projected),
+                including_partial=len(cohort & (translations | projected | linked)),
+                outside=sorted(cohort - translations - projected - linked))
 
 
 def scan(content, extra, data, records, active, checker, *, view=None):
@@ -234,7 +242,7 @@ def activate(data, items, records):
     evidence = defaultdict(list)
     for item in items:
         cert = item['certificate']
-        if item['kind'] == 'translation':
+        if item['kind'] in ('translation', 'projection'):
             k = item['key']
             evidence[k].append(item)
             if not context(k).startswith('Type A'):
@@ -242,7 +250,8 @@ def activate(data, items, records):
             for p, sign in item['facts']:
                 if p.startswith('@') and p not in variables:
                     variables[p] = max(variables.values(), default=0) + 1
-            questions[k] = dict(facts=item['facts'], counterexample=item['universal'])
+            questions[k] = dict(facts=item['facts'], counterexample=item['universal'],
+                                necessary_only=item['kind'] == 'projection')
             continue
         a, b = item['source'], item['target']
         for key in (a, b):

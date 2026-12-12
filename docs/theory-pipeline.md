@@ -144,6 +144,25 @@ Countable cellularity can be expressed by the countable chain condition
 and implies the continuum bound. The reverse inequality would require
 additional information. These coordinates are local to the theory scan.
 
+### Necessary conditions on a witness
+
+The projection pass proves only one direction. An affirmative answer to
+an existence problem (or a negative answer to a universal one) supplies
+a space satisfying the projected conjunction. Ruling out the conjunction
+settles the question in the opposite direction. An example with those
+properties alone cannot settle the question. Accordingly, projections
+participate in obstruction search but are excluded from witness matching
+and the single-fact obligations list.
+
+For a quantified topological group the operation and its compatibility proof
+supply `admits-topological-group-structure` on the same space. The operation
+is retained inside that witness. Facts referring to the chosen multiplication
+cannot be projected as facts about an arbitrary compatible operation.
+Inspect 0016 with `--problem` for a group example. The cohort count
+`union` includes exact translations and transfers. The larger
+`including_partial` also includes one-way projections, many of which
+leave most of the work of the problem untouched.
+
 ### Extend the engine
 
 The [query inventory](../src/topology_by_example/discovery.py) includes all
