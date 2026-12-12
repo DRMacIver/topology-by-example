@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.Lefschetz.tbe_op_4968
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/421"
 notes: >-
   No. The Lefschetz number of every self-map is one. The only
   contribution is the trace on zeroth rational homology, where

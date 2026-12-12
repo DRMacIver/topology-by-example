@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.Lefschetz.tbe_op_4989
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/421"
 notes: >-
   No. Integral acyclicity implies rational acyclicity. Local contractions,
   a finite cover of bounded order and subdivision of singular chains

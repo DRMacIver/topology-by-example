@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.Lefschetz.tbe_op_4978
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/421"
 notes: >-
   No. Every continuous self-map of a rationally acyclic compact CW
   complex has Lefschetz number one and therefore fixes a point.
