@@ -653,6 +653,7 @@ public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Spaces.WheelWithoutHub
 public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
+public import TopologyByExample.Theorems.AbelianMinimal
 public import TopologyByExample.Theorems.AbelianOrbitCore
 public import TopologyByExample.Theorems.AdjoinIsolatedPoint
 public import TopologyByExample.Theorems.AlexandroffCountablyMetacompact
