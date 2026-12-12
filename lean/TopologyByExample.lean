@@ -422,6 +422,7 @@ public import TopologyByExample.Spaces.LeftRayOmegaPlusOne
 public import TopologyByExample.Spaces.LexOmegaOneIntTop
 public import TopologyByExample.Spaces.LexicographicDowkerCone
 public import TopologyByExample.Spaces.LexicographicHilbertCube
+public import TopologyByExample.Spaces.LexicographicHomogeneous
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.LongCircle
