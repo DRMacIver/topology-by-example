@@ -1473,6 +1473,9 @@ compact regular second-countable second factor.
 selectivity, finite Ramsey properties and topological P-points.
 `Theorems/DistanceRamsey.lean` proves that on free ultrafilters on ℕ, two-colour
 tests on distances alone characterize selectivity and hence imply the P-point property.
+It also proves selectivity on ℤ by passage to a half-line.
+`Theorems/TallIdeal/Main.lean` gives Mira's obstruction to tall analytic Ramsey ideals.
+`Theorems/SelectiveAvoidance.lean` applies it to nowhere dense families of selective points.
 `Theorems/SpecialPoints.lean` treats P-points, weak P-points and punctures.
 `Theorems/Mathias{Cones,Decision,Sigma,Envelope,Analytic}.lean` prove the
 analytic/coanalytic partition theorem for free selective ultrafilters on

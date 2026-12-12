@@ -179,7 +179,16 @@ their text is not reproduced.
   adapts `Foundations/KrullDimension.lean` and `Dimension/ClosedSubset.lean` with updated
   imports, namespaces and Mathlib syntax, adding finite-space criteria.
 
-- **Mira, [ℤ-Ramsey ultrafilters, distinct distances, and selectivity](https://github.com/Mira-Cult/math/tree/8bc23435450aedaf8129b23060f337bc13eb6cc9/notes/set-theory/z-ramsey-ultrafilters)**.
+- **Mira, [No tall analytic ideal is Ramsey](https://github.com/Mira-Cult/math/tree/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/set-theory/tall-analytic-ideals/lean)**.
+  Copyright (c) 2026 Mira and the respective contributors. The 14 proof modules in
+  [TallIdeal](lean/TopologyByExample/Theorems/TallIdeal/) incorporate the original Lean
+  source under the [MIT licence](lean/TopologyByExample/Theorems/TallIdeal/MIT.txt).
+  Our changes relocate imports, rename the entry module, update the analytic-set,
+  induction and closed-set proofs for the pinned Mathlib, and adjust formatting.
+  The application in [SelectiveAvoidance.lean](lean/TopologyByExample/Theorems/SelectiveAvoidance.lean)
+  is local.
+
+- **Mira, [ℤ-Ramsey ultrafilters, distinct distances, and selectivity](https://github.com/Mira-Cult/math/tree/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/set-theory/z-ramsey-ultrafilters)**.
   [DistanceRamsey.lean](lean/TopologyByExample/Theorems/DistanceRamsey.lean) independently
   formalizes Mira’s natural-number argument. No upstream code or prose is incorporated.
 

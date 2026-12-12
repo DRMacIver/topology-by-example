@@ -1381,6 +1381,7 @@ public import TopologyByExample.Theorems.ScottLimit
 public import TopologyByExample.Theorems.ScottRanks
 public import TopologyByExample.Theorems.SecondCountable
 public import TopologyByExample.Theorems.SecondScottSobriety
+public import TopologyByExample.Theorems.SelectiveAvoidance
 public import TopologyByExample.Theorems.SelectiveDiagonal
 public import TopologyByExample.Theorems.SelectivePoints
 public import TopologyByExample.Theorems.SelectiveUltrafilters
