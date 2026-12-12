@@ -12,13 +12,13 @@ cardinal functions, an open-problems desk, and two formalised foundational textb
 
 | Component | Current verified scale |
 | --- | --- |
-| Canonical spaces | **666** rows (627 individual spaces + 12 parameterised families covering 39 rows) |
+| Canonical spaces | **689** rows (650 individual spaces + 12 parameterised families covering 39 rows) |
 | Canonical properties | **147** (58 main, 89 supporting) |
-| Canonical theorems | **2,308** (all Lean-verified) |
-| Operators / axioms / consistency regimes | **15** operators / **21** set-theoretic axioms / **15** certified joint-consistency regimes |
+| Canonical theorems | **2,410** (all Lean-verified) |
+| Operators / axioms / consistency regimes | **16** operators / **21** set-theoretic axioms / **15** certified joint-consistency regimes |
 | Monographs | **8** (2 numbered volumes, 1 companion work, 5 WIP monographs) |
 | Pinned source differences | **85** (Steen & Seebach 2e and π-Base) |
-| Open problems desk | **6,035** formalized Lean 4 problems across 10 domains (**1,537** recorded solutions) |
+| Open problems desk | **6,216** formalized Lean 4 problems across 10 domains (**1,545** recorded solutions) |
 | Lean 4 library (`TopologyByExample`) | **2,291** files, **~1.82M** lines (`Forcing/`: 171k, `Cardinals/`: 12.6k, `OpenProblems/`: 183k, `Slices/`: 762k, `Spaces/`: 237k, `Theorems/`: 237k) |
 | Tier-2 formalised textbooks (`lean/Textbooks/`) | **Engelking** (87 files, 159k lines, 8,636 decls) + **Halbeisen** (67 files, 96k lines, 3,318 decls), 0 `sorry`/axioms |
 
@@ -50,9 +50,9 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - Constructs **15 flagship countable transitive models of ZFC** (including Gödel's $L \models \diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV model, the Laver model, and Baumgartner's full $\mathsf{PFA}$ model from a supercompact cardinal), verifies **257 / 330** simultaneous-satisfiability cells, proves syntactic ZFC independence for **19 core axioms** plus syntactic relative consistency of $\mathsf{PFA}$ from a supercompact cardinal, and certifies **15 / 15 (100%)** of `content/consistency.yaml`.
 4. **Work-in-progress monographs (`monographs/wip/`):**
    - ***Cardinal Functions of Topological Spaces*** (`cardinal-invariants`, `v0.1.0`, `lean/TopologyByExample/Cardinals/`): 15 classical cardinal functions under the $\aleph_0$-floor convention, Hasse web, Pospíšil / Arhangel'skiĭ / Hajnal–Juhász theorems, tropical operator calculus, and the Classic Six classification on infinite Hausdorff spaces (2,862 ZFC-valid weak orders, 703 under $\mathsf{CH}$, 306 under $\mathsf{GCH}$; **174** ZFC witnesses, **677** gap witnesses under $\aleph_\omega \le \mathfrak{c}$, and **677** machine-checked strict ZFC-independence pairs).
-   - ***Non-Hausdorff Topology and Domain Theory*** (`non-hausdorff-domain-theory`, `v0.5.1`, `ambient: [t0]`): 23 properties of $T_0$ spaces, **1,233 / 1,618 (76.2%)** witnessed in ZFC with **0** unresolved pairs and 6 complete layers (Hausdorff, Alexandroff, algebraic domains, continuous domains, spectral spaces, stably compact spaces), plus formalisations of Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's ABC, Day–Kelly, Nachbin–Hochster patch duality, and Kleene's fixed-point theorem.
+   - ***Non-Hausdorff Topology and Domain Theory*** (`non-hausdorff-domain-theory`, `v0.7.1`, `ambient: [t0]`): 23 properties of $T_0$ spaces, **1,426 / 1,510 (94.4%)** witnessed in ZFC with **0** unresolved pairs and 6 complete layers (Hausdorff, Alexandroff, algebraic domains, continuous domains, spectral spaces, stably compact spaces), plus formalisations of Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's ABC, Day–Kelly, Nachbin–Hochster patch duality, and Kleene's fixed-point theorem.
    - ***Polish Spaces*** (`polish-spaces`, `v0.4.3`, `ambient: [completely-metrizable, separable]`): 31 properties, **2,927** candidates, **230** ZFC witnesses across all 6 dimension strata (closing discrete, scattered, zero-dimensional, linearly orderable and real-embeddable strata), formalising Herrlich, Brouwer, Alexandroff–Urysohn, Hurewicz–Tumarkin, Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's Hilbert cube homogeneity, Bing's pseudo-arc homogeneity, Rubin–Schori–Walsh, and Pol's compactum.
-   - ***Homeomorphism Groups*** (`homeomorphism-groups`, `v0.7.7`, `ambient: [t0]`): 23 properties of $\mathrm{Homeo}(X)$, **3,772** candidates, **75** ZFC witnesses, formalising Arens's compact-open group theorems, Ford's strong local homogeneity, and orbit and stabiliser obstructions for CDH spaces.
+   - ***Homeomorphism Groups*** (`homeomorphism-groups`, `v0.8.1`, `ambient: [t0]`): 23 properties of $\mathrm{Homeo}(X)$, **3,467** candidates, **79** ZFC witnesses, formalising Arens's compact-open group theorems, Ford's strong local homogeneity, and orbit and stabiliser obstructions for CDH spaces.
    - ***Other Properties*** (`other-properties`, `v0.2.3`): 26-property merge of the six earlier smaller studies (**3,075** ZFC + **51** conditional out of **5,226** candidates).
 
 ### Finite spaces study
@@ -70,7 +70,7 @@ rules, or to 2,093 when the three stated literature comparisons are supplied.
 
 ### Open problems desk & literature infrastructure
 
-- **Open Problems desk (`notes/open-problems-survey/`, `lean/TopologyByExample/OpenProblems/`, `data/open-problems/solutions/`):** 6,035 formalized open problems across 10 domains, with 1,537 recorded resolutions (381 literature formalisations, 741 proofs, 387 disproofs and 28 independence results), public leaderboard, Agent FAQ, and `tools/pick_problem.py` sampler.
+- **Open Problems desk (`notes/open-problems-survey/`, `lean/TopologyByExample/OpenProblems/`, `data/open-problems/solutions/`):** 6,216 formalized open problems across 10 domains, with 1,545 recorded resolutions (387 literature formalisations, 741 proofs, 389 disproofs and 28 independence results), public leaderboard, Agent FAQ, and `tools/pick_problem.py` sampler.
 - **Tier-2 Textbooks (`lean/Textbooks/`):** Consolidated Engelking (*General Topology*, Chapters 1–8) and Halbeisen (*Combinatorial Set Theory*, Chapters 1–29), built with `--wfail` in `.github/workflows/textbooks.yml` and indexed by `tools/lean_index.py`.
 - **Reference indexes:** The 2,828-entry textbook index (`notes/literature-index/README.md`) and wider 39,435-entry reference index across 47 sources (`notes/reference-index/README.md`; query via `uv run tools/reference_index.py find --text 'TERMS'`).
 

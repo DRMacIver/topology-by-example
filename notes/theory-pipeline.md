@@ -285,5 +285,47 @@ on 1,920,758 queries. The Python suite passed 1,650 tests with the optional
 π-Base checkout test skipped (source tree `d9a6898d`). The Lean tree
 `bdd74e6d` is identical to the verified build above.
 
+### Expanded studies at 05d910193
+
+On the 6,216-question catalogue the leading obstruction was
+
+> If the action of the full homeomorphism group has finitely many orbits
+> and every homeomorphism has finite order, the group is countable.
+
+Under this hypothesis Lean checked negative answers to 113 distinct Type A
+questions, starting with 6024. Run `uv run tools/theory_guide.py --rank
+conjectures --limit 1` after a strict update. The first entry lists the
+targets and the certificate for each in `proofs/Conjectures.lean`. The
+search found witnesses to each two-literal subset of the forbidden triple
+in 5084, 5015 and 4986. The hypothesis remains a research lead. The score
+reflects the many related profiles in this catalogue.
+
+All 1,106 pilot obligations replayed. Two pilot translations had left the
+active set because the repository had acquired proofs for
+[4885](../data/open-problems/solutions/TBE-OP-4885.yaml) and
+[4889](../data/open-problems/solutions/TBE-OP-4889.yaml).
+Both were checked on the original inputs. Four other baseline IDs had
+also gained solution records (0879, 1414, 3567 and 3568). This leaves 3,897
+active baseline questions. Of these, 352 have exact translations, 193 have
+links, 443 have at least one of the two, and 1,702 have some checked
+evidence including projections. That leaves 2,195 active IDs without a
+reduction. The default view supports 1,477 Type A questions and four
+Type B questions, with another 166 in the model view only. No new
+unconditional catalogue answer followed.
+
+The wider search saw 5,738 constructions, 32 study witnesses and 760 SAT
+exclusions among 10,412 active goals. The cold solver agreed on 2,013,434
+queries. All 4,735 proposed declarations passed Lean, including 1,047
+applications conditional on conjectures. The combined study manifests
+preserved all 6,453 selected witness recipes from `0acc13a64` and eliminated
+seven more homeomorphism profiles and four more in Other Properties.
+
+Verification used Lean tree `1f0f8678` and Python tree `dfb0c2a6`.
+The warning-free build completed 30,370 jobs. Lint passed on the library
+root, Core and the changed handwritten modules. The Python suite passed
+1,661 tests with the optional π-Base clone check skipped. These measurements
+precede the subsequent Hilbert–Smith solution records for 0028 and 0114
+and the difficulty metadata migration. Neither ID had a reduction.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
