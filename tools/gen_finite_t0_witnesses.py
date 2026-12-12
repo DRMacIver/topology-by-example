@@ -850,7 +850,7 @@ class Generator:
     def emit(self, index: int, w: Witness, *, direct_maps: bool = False,
              try_squares: bool = False, reuse_free_aut: bool = False,
              sat_maps: bool = False, reverse_domains: bool = False,
-             compact_maps: bool = False) -> Emitted:
+             compact_maps: bool = False, core_maps: dict[Order, Order] | None = None) -> Emitted:
         n = f"w{index:03d}"
         p = cert.Poset(w.downs)
         ups = ups_of(w.downs)
@@ -919,7 +919,9 @@ class Generator:
         else:
             kept = bits(t)
             sub = restrict(w.downs, kept)
-            if sat_maps:
+            if core_maps is not None and sub in core_maps:
+                g = core_maps[sub]
+            elif sat_maps:
                 from finite_t0_fpp_models import fixed_point_free_map_model
 
                 g = fixed_point_free_map_model(sub)

@@ -224,7 +224,7 @@ The two small orders have checked nine-coordinate homotopy profiles.
 The generator retains the original downsets and transports the marked maps
 through the same linear extension. The homology certificates identify their
 orders with the checked-in orders by reflexivity. Each final agreement
-theorem includes a standard-axiom audit. These are standalone targets.
+theorem includes a standard-axiom audit.
 The catalogue uses the bundle's asphericity proof in the cone calculation
 above.
 
@@ -233,6 +233,7 @@ uv run tools/gen_finite_t0_small_cores.py --check --homology lean/TopologyByExam
 uv run tools/gen_finite_t0_seifert_group.py --check
 uv run tools/gen_finite_t0_seifert_links.py --check
 uv run tools/gen_finite_t0_seifert_pairs.py --check
+uv run tools/gen_finite_t0_seifert_rows.py --check
 cd lean
 lake build --wfail TopologyByExample.Wip.FiniteT0SmallOrders.{Free80,Bundle70}
 lake lint -- --no-build TopologyByExample.Wip.FiniteT0{SeifertAspherical,SmallAspherical,SmallOrders.Free80,SmallOrders.Bundle70}
@@ -308,6 +309,22 @@ oppositely incident cofaces of each of 1,080 triangles, coverage of vertices
 and edges, connectivity of every vertex and edge star, and the forest
 eliminations at all 80 vertices. This uses only the actual order and its
 fundamental group. It requires no identification with a named manifold.
+
+### Catalogue entries from the 80-point order
+
+The catalogue uses the original order for word `3833602176`. Six more
+explicit orders add upper leaves. A single leaf breaks the cyclic
+symmetry, two at the same point admit a transposition, and paired leaves
+around an orbit retain a free action. For semiregular orders we add leaves
+above points 40 through 69, then vary their multiplicities or mark a
+further point. All seven certificates check the full profile and identify
+the common core after beat deletions. Composing the retraction onto the
+core with its free symmetry gives a fixed-point-free map even when the
+decorated order is rigid.
+
+Including the sums and other derived constructions, these seeds brought
+16 further profiles within the size limit. Lean enumerated 2,134 witnesses
+within the limit, of which 1,890 had fewer than 200 points.
 
 ### Gluing the two small orders
 

@@ -83,3 +83,12 @@ def test_small_homotopy_fresh(tmp_path):
     cores.homology(tmp_path)
     for name in ("Free80.lean", "Bundle70.lean"):
         assert (cores.OUTPUT.with_suffix("") / name).read_bytes() == (tmp_path / name).read_bytes()
+
+
+def test_seifert_rows():
+    import gen_finite_t0_seifert_rows as rows
+
+    assert rows.OUTPUT.read_text() == rows.generate()
+    for down in rows.rows().values():
+        assert down[:80] == rows.CORE
+        assert all(mask ^ (1 << i) in rows.CORE for i, mask in enumerate(down[80:], 80))

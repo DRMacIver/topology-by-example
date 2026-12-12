@@ -776,7 +776,7 @@ def row_body(body: list[str], namespace: str, cores: list[tuple[str, Order]],
              rows: dict[int, Order], words: list[int], *, try_squares: bool = False,
              fixed: tuple[projected.CoreClass, ...] = (), reuse_free_aut: bool = False,
              sat_maps: bool = False, reverse_domains: bool = False,
-             compact_maps: bool = False) -> str:
+             compact_maps: bool = False, core_maps: dict[Order, Order] | None = None) -> str:
     claims = []
     gen = projected.Generator([])
     gen.cores.extend(fixed)
@@ -786,7 +786,7 @@ def row_body(body: list[str], namespace: str, cores: list[tuple[str, Order]],
         item = gen.emit(i, projected.Witness(u, f"reduced {word}", down),
                         direct_maps=True, try_squares=try_squares, reuse_free_aut=reuse_free_aut,
                         sat_maps=sat_maps, reverse_domains=reverse_domains,
-                        compact_maps=compact_maps)
+                        compact_maps=compact_maps, core_maps=core_maps)
         assert len(gen.cores) == len(fixed), f"missing fixed-point core for {word}"
         # Packed search tables can span hundreds of lines.
         body.append("\n\n".join(pi.gc.no_long_decl(block) for block in item.text.split("\n\n")))

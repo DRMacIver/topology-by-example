@@ -13,9 +13,16 @@ def test_concrete_catalogue():
     initial = gen.plan()
     plan, costs = catalogue.smaller_plan(initial)
     assert initial.words() == plan.words()
-    assert len(costs) >= 2116
-    assert sum(n < 200 for n, _ in costs.values()) >= 1832
+    assert len(costs) >= 2132
+    assert sum(n < 200 for n, _ in costs.values()) >= 1889
     assert all(0 <= m <= n <= 1000 for n, m in costs.values())
+    for w, down in catalogue.seifert.rows().items():
+        assert plan.direct[w].namespace == "SeifertRows"
+        assert costs[w] == (len(down), sum(not any(i != j and mask >> i & 1
+                                                   for j, mask in enumerate(down))
+                                          for i in range(len(down))))
+    assert costs[3833602176] == (80, 10)
+    assert costs[3834651776] == (113, 42)
     assert costs[2776642688] == (6, 4)
     assert costs[2776641664] == (10, 4)
     direct = catalogue.direct_wedges(plan)
@@ -146,7 +153,7 @@ def test_concrete_catalogue():
                 assert term.startswith(f"FixedWedge.markedCertified {gen.row(plan.direct[x])} ")
                 assert f"euler{x}\n    row{y} " in term
             kinds["wedge"] += 1
-        elif w in gen.STRUCTURAL and w in plan.direct:
+        elif w in gen.STRUCTURAL and w in plan.direct and plan.direct[w].namespace != "SeifertRows":
             if w == 3833594880:
                 assert term == "HigmanAspherical.doubleTwinsModel"
             elif gen.STRUCTURAL[w][1].startswith("("):
@@ -188,8 +195,8 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=158, pair=622, double=310, twins=121, cap=201, rigid=19,
-                         fan=619, fence=7, product=138, wedge=31, structural=34)
+    assert kinds == dict(code=165, pair=678, double=277, twins=118, cap=193, rigid=18,
+                         fan=604, fence=7, product=138, wedge=31, structural=31)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)
 

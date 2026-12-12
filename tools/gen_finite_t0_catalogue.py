@@ -12,6 +12,7 @@ import subprocess
 import textwrap
 
 import gen_finite_t0_compact as compact
+import gen_finite_t0_seifert_rows as seifert
 
 LIMIT = 1000
 # A rigid acyclic Higman order joined to a fixed-point model of the circle.
@@ -134,6 +135,12 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
         x, y = WEDGES[w]
         wedges.setdefault(y, []).append((w, x))
     queue = sorted(costs)
+    # Replace oversized recipes only in the concrete catalogue. The original
+    # coverage derivation continues to determine the full set of target words.
+    for w, down in sorted(seifert.rows().items()):
+        n = len(down)
+        m = sum(not any(b >> i & 1 for b in down[i + 1:]) for i in range(n))
+        offer(w, n, m, result.direct, compact.doubles.Source(n, w, "SeifertRows"))
     # Only pairs of original codes can use the order and Euler checks.
     data = compact.unions.metrics(sources)
     for w, (n, x, y) in sorted(compact.unions.candidates(data).items()):
@@ -209,6 +216,7 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
 def recipes(p: compact.Plan) -> dict[int, str]:
     """Build in dependency order, retaining only fully concrete derivations."""
     roots = p.direct.keys() - compact.MARKED - compact.STRUCTURAL.keys() - compact.FIXED_WEDGES.keys()
+    roots.update(w for w, source in p.direct.items() if source.namespace == "SeifertRows")
     entries = {w: f".ofCode {compact.row(p.direct[w])}" for w in sorted(roots)}
     for w, (x, y) in sorted(p.pairs.items()):
         if x in roots and y in roots and distinct_sum(x, y) != w:
@@ -216,7 +224,7 @@ def recipes(p: compact.Plan) -> dict[int, str]:
             assert term.startswith("(pair_word ")
             entries[w] = term[1:-1].replace("pair_word ", "Certified.pair ", 1)
     for w, (module, term, _) in sorted(compact.STRUCTURAL.items()):
-        if w not in p.direct or w in ACYCLIC_WEDGES:
+        if w not in p.direct or w in ACYCLIC_WEDGES or w in roots:
             continue
         if (w in compact.FENCED_SEEDS and module != "FastAttachmentRows") or module in {
             "FastFixedAbelian", "FastFixedCircle", "FastPuncturedRows",
@@ -375,6 +383,7 @@ def generate(p: compact.Plan, count: int = 12) -> str:
     imports = compact.table_imports([
         f"public import TopologyByExample.Wip.FiniteT0CompactPart{i}" for i in range(count)
     ])
+    imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0SeifertRows")
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastFence")
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastFan")
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastProductLayers")
