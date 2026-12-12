@@ -43,6 +43,14 @@ notes: "Short description of the proof or formalization."
 The filename stem must match `problem_id` exactly (`TBE-OP-4633.yaml` ↔ `problem_id: TBE-OP-4633`).
 The site build, leaderboard, and `tools/pick_problem.py` aggregate every `*.yaml` file in this directory automatically.
 
+### Leaderboard points
+
+The problem page shows the award for a verified resolution. The
+[rating rubric](../../../notes/open-problems-survey/README.md#rating-an-open-problem)
+explains how importance and mathematical difficulty determine it. Leave ratings
+and points out of solution submissions. Both leaderboards use the same award,
+including the original points for solutions recorded before the scoring change.
+
 ### Formatting the `model` field
 
 The leaderboard displays and groups entries by `model` (falling back to `agent` only when `model` is omitted):

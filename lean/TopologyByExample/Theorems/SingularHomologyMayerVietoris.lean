@@ -247,6 +247,30 @@ theorem concreteBoundary_comp_mapChain (R : Type) [CommRing R] {X : Type u} {Y :
   simp only [LinearMap.comp_apply, Finsupp.lsingle_apply, concreteMapChain_single,
     concreteBoundary_single, map_sum, map_smul, ContinuousMap.comp_assoc]
 
+-- Pair the two orders of deleting the same vertices. The remaining face is unchanged,
+-- while the sum of the deletion indices changes by one.
+private theorem alternating_faces_cancel (R : Type) [CommRing R] {M : Type*}
+    [AddCommGroup M] [Module R M] (n : ℕ) (f : Fin (n + 3) → Fin (n + 2) → M)
+    (h : ∀ i j, f (i.succAbove j) (j.predAbove i) = f i j) :
+    ∑ i, (-1 : R) ^ i.val • ∑ j, (-1 : R) ^ j.val • f i j = 0 := by
+  simp_rw [Finset.smul_sum, smul_smul, ← pow_add]
+  rw [← Fintype.sum_prod_type']
+  refine Finset.sum_ninvolution (fun p ↦ (p.1.succAbove p.2, p.2.predAbove p.1))
+    ?_ (fun p _ he ↦ Fin.succAbove_ne p.1 p.2 (congrArg Prod.fst he))
+    (fun _ ↦ Finset.mem_univ _) ?_
+  · rintro ⟨i, j⟩
+    dsimp only
+    rw [h]
+    rcases lt_or_ge j.castSucc i with hij | hij
+    · rw [Fin.succAbove_of_castSucc_lt _ _ hij, Fin.predAbove_of_castSucc_lt _ _ hij,
+        Fin.val_castSucc, Fin.val_pred, show i.val + j.val = j.val + (i.val - 1) + 1 by omega,
+        pow_succ, mul_neg_one, neg_smul, neg_add_cancel]
+    · rw [Fin.succAbove_of_le_castSucc _ _ hij, Fin.predAbove_of_le_castSucc _ _ hij,
+        Fin.val_succ, Fin.coe_castPred, show j.val + 1 + i.val = i.val + j.val + 1 by omega,
+        pow_succ, mul_neg_one, neg_smul, add_neg_cancel]
+  · exact fun p ↦ Prod.ext (Fin.succAbove_succAbove_predAbove p.1 p.2)
+      (Fin.predAbove_predAbove_succAbove p.1 p.2)
+
 /-- The simplicial identity `∂_n ∘ ∂_{n+1} = 0` on concrete singular chains. -/
 theorem concreteBoundary_comp_concreteBoundary (R : Type) [CommRing R]
     (X : Type u) [TopologicalSpace X] (n : ℕ) :
@@ -260,114 +284,13 @@ theorem concreteBoundary_comp_concreteBoundary (R : Type) [CommRing R]
     intro i j
     ext t
     simp [stdFaceMap, StdSimplex.map_comp]
-  have hsum :
-      ∑ i : Fin (n + 3), (-1 : R) ^ i.val •
-        ∑ j : Fin (n + 2), (-1 : R) ^ j.val •
-          Finsupp.single ((s.comp (stdFaceMap i)).comp (stdFaceMap j)) r =
-      ∑ p : Fin (n + 3) × Fin (n + 2),
-        ((-1 : R) ^ (p.1.val + p.2.val)) •
-          Finsupp.single ((s.comp (stdFaceMap p.1)).comp (stdFaceMap p.2)) r := by
-    rw [Fintype.sum_prod_type]
-    refine Finset.sum_congr rfl fun i _ ↦ ?_
-    rw [Finset.smul_sum]
-    refine Finset.sum_congr rfl fun j _ ↦ ?_
-    rw [smul_smul, pow_add]
-  rw [hsum]
-  let S₁ : Finset (Fin (n + 3) × Fin (n + 2)) :=
-    Finset.univ.filter fun p ↦ p.2.val < p.1.val
-  let S₂ : Finset (Fin (n + 3) × Fin (n + 2)) :=
-    Finset.univ.filter fun p ↦ p.1.val ≤ p.2.val
-  have hdisj : Disjoint S₁ S₂ := by
-    rw [Finset.disjoint_left]
-    intro p hp₁ hp₂
-    simp only [S₁, S₂, Finset.mem_filter, Finset.mem_univ, true_and] at hp₁ hp₂
-    omega
-  have hunion : S₁ ∪ S₂ = Finset.univ := by
-    ext p
-    simp only [S₁, S₂, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and, iff_true]
-    omega
-  rw [← hunion, Finset.sum_union hdisj]
-  have hbij :
-      ∑ p ∈ S₁, ((-1 : R) ^ (p.1.val + p.2.val)) •
-        Finsupp.single ((s.comp (stdFaceMap p.1)).comp (stdFaceMap p.2)) r =
-      - ∑ q ∈ S₂, ((-1 : R) ^ (q.1.val + q.2.val)) •
-        Finsupp.single ((s.comp (stdFaceMap q.1)).comp (stdFaceMap q.2)) r := by
-    rw [← Finset.sum_neg_distrib]
-    refine Finset.sum_bij
-      (fun p hp ↦ (p.2.castSucc, p.1.pred (by
-        simp only [S₁, Finset.mem_filter, Finset.mem_univ, true_and] at hp
-        intro h0
-        rw [h0] at hp
-        simp at hp)))
-      ?_ ?_ ?_ ?_
-    · intro p hp
-      simp only [S₁, S₂, Finset.mem_filter, Finset.mem_univ, true_and] at hp ⊢
-      simp only [Fin.val_castSucc, Fin.val_pred]
-      omega
-    · intro p₁ hp₁ p₂ hp₂ heq
-      simp only [Prod.mk.injEq] at heq
-      rcases heq with ⟨h2, h1⟩
-      have h2' : p₁.2 = p₂.2 := Fin.castSucc_injective _ h2
-      have h1' : p₁.1 = p₂.1 := by
-        apply Fin.ext
-        have := congrArg Fin.val h1
-        simp only [Fin.val_pred] at this
-        simp only [S₁, Finset.mem_filter, Finset.mem_univ, true_and] at hp₁ hp₂
-        omega
-      exact Prod.ext h1' h2'
-    · intro q hq
-      simp only [S₂, Finset.mem_filter, Finset.mem_univ, true_and] at hq
-      refine ⟨(q.2.succ, q.1.castPred (by
-        intro hlast
-        have : q.1.val = n + 2 := by rw [hlast]; rfl
-        have := q.2.isLt
-        omega)), ?_, ?_⟩
-      · simp only [S₁, Finset.mem_filter, Finset.mem_univ, true_and, Fin.val_succ,
-          Fin.coe_castPred]
-        omega
-      · ext
-        · simp
-        · simp
-    · intro p hp
-      simp only [S₁, Finset.mem_filter, Finset.mem_univ, true_and] at hp
-      have hsign : (-1 : R) ^ (p.1.val + p.2.val) =
-          - ((-1 : R) ^ (p.2.val + (p.1.val - 1))) := by
-        have heq : p.1.val + p.2.val = (p.2.val + (p.1.val - 1)) + 1 := by omega
-        rw [heq, pow_succ, mul_neg_one]
-      have hface : (s.comp (stdFaceMap p.1)).comp (stdFaceMap p.2) =
-          (s.comp (stdFaceMap p.2.castSucc)).comp
-            (stdFaceMap (p.1.pred (by intro h0; rw [h0] at hp; simp at hp))) := by
-        rw [hpair, hpair]
-        congr 1
-        apply ContinuousMap.ext
-        intro t
-        dsimp
-        congr 1
-        funext k
-        simp only [Function.comp_apply]
-        by_cases h1 : k.val < p.2.val
-        · have hk1 : k.castSucc < p.2 := by simpa [Fin.lt_def] using h1
-          have hk2 : k.castSucc < p.1.pred (by intro h0; rw [h0] at hp; simp at hp) := by
-            simp only [Fin.lt_def, Fin.val_castSucc, Fin.val_pred]; omega
-          rw [Fin.succAbove_of_castSucc_lt _ _ hk1, Fin.succAbove_of_castSucc_lt _ _ hk2,
-            Fin.succAbove_of_castSucc_lt _ _ (by simp [Fin.lt_def]; omega),
-            Fin.succAbove_of_castSucc_lt _ _ (by simp [Fin.lt_def]; omega)]
-        · by_cases h2 : k.val < p.1.val - 1
-          · have hk1 : p.2 ≤ k.castSucc := by simp [Fin.le_def]; omega
-            have hk2 : k.castSucc < p.1.pred (by intro h0; rw [h0] at hp; simp at hp) := by
-              simp only [Fin.lt_def, Fin.val_castSucc, Fin.val_pred]; omega
-            rw [Fin.succAbove_of_le_castSucc _ _ hk1, Fin.succAbove_of_castSucc_lt _ _ hk2,
-              Fin.succAbove_of_castSucc_lt _ _ (by simp [Fin.lt_def]; omega),
-              Fin.succAbove_of_le_castSucc _ _ (by simp [Fin.le_def]; omega)]
-            ext; simp
-          · have hk1 : p.2 ≤ k.castSucc := by simp [Fin.le_def]; omega
-            have hk2 : p.1.pred (by intro h0; rw [h0] at hp; simp at hp) ≤ k.castSucc := by
-              simp only [Fin.le_def, Fin.val_castSucc, Fin.val_pred]; omega
-            rw [Fin.succAbove_of_le_castSucc _ _ hk1, Fin.succAbove_of_le_castSucc _ _ hk2,
-              Fin.succAbove_of_le_castSucc _ _ (by simp [Fin.le_def]; omega),
-              Fin.succAbove_of_le_castSucc _ _ (by simp [Fin.le_def]; omega)]
-      rw [hface, Fin.val_castSucc, Fin.val_pred, hsign, neg_smul]
-  rw [hbij, neg_add_cancel]
+  refine alternating_faces_cancel R n
+    (fun i j ↦ Finsupp.single ((s.comp (stdFaceMap i)).comp (stdFaceMap j)) r) ?_
+  intro i j
+  rw [hpair, hpair]
+  have he : (i.succAbove j).succAbove ∘ (j.predAbove i).succAbove =
+      i.succAbove ∘ j.succAbove := funext (Fin.succAbove_succAbove_succAbove_predAbove i j)
+  simp only [he]
 
 /-- The concrete `Finsupp`-based singular chain complex of `X` with coefficients in `R`. -/
 abbrev concreteSingularChainComplex (R : Type) [CommRing R] (X : Type u) [TopologicalSpace X] :
@@ -1569,105 +1492,11 @@ theorem affineBoundary_comp_affineBoundary (R : Type) [CommRing R] (m n : ℕ) :
   refine Finsupp.lhom_ext' fun w ↦ LinearMap.ext fun r ↦ ?_
   simp only [LinearMap.comp_apply, LinearMap.zero_apply, Finsupp.lsingle_apply,
     affineBoundary_single, map_sum, map_smul]
-  have hsum :
-      ∑ i : Fin (n + 3), (-1 : R) ^ i.val •
-        ∑ j : Fin (n + 2), (-1 : R) ^ j.val •
-          Finsupp.single ((w ∘ i.succAbove) ∘ j.succAbove) r =
-      ∑ p : Fin (n + 3) × Fin (n + 2),
-        ((-1 : R) ^ (p.1.val + p.2.val)) •
-          Finsupp.single ((w ∘ p.1.succAbove) ∘ p.2.succAbove) r := by
-    rw [Fintype.sum_prod_type]
-    refine Finset.sum_congr rfl fun i _ ↦ ?_
-    rw [Finset.smul_sum]
-    refine Finset.sum_congr rfl fun j _ ↦ ?_
-    rw [smul_smul, pow_add]
-  rw [hsum]
-  let S₁ : Finset (Fin (n + 3) × Fin (n + 2)) :=
-    Finset.univ.filter fun p ↦ p.2.val < p.1.val
-  let S₂ : Finset (Fin (n + 3) × Fin (n + 2)) :=
-    Finset.univ.filter fun p ↦ p.1.val ≤ p.2.val
-  have hdisj : Disjoint S₁ S₂ := by
-    rw [Finset.disjoint_left]
-    intro p hp₁ hp₂
-    simp only [S₁, S₂, Finset.mem_filter, Finset.mem_univ, true_and] at hp₁ hp₂
-    omega
-  have hunion : S₁ ∪ S₂ = Finset.univ := by
-    ext p
-    simp only [S₁, S₂, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and, iff_true]
-    omega
-  rw [← hunion, Finset.sum_union hdisj]
-  have hbij :
-      ∑ p ∈ S₁, ((-1 : R) ^ (p.1.val + p.2.val)) •
-        Finsupp.single ((w ∘ p.1.succAbove) ∘ p.2.succAbove) r =
-      - ∑ q ∈ S₂, ((-1 : R) ^ (q.1.val + q.2.val)) •
-        Finsupp.single ((w ∘ q.1.succAbove) ∘ q.2.succAbove) r := by
-    rw [← Finset.sum_neg_distrib]
-    refine Finset.sum_bij
-      (fun p hp ↦ (p.2.castSucc, p.1.pred (by
-        simp only [S₁, Finset.mem_filter, Finset.mem_univ, true_and] at hp
-        intro h0; rw [h0] at hp; simp at hp)))
-      ?_ ?_ ?_ ?_
-    · intro p hp
-      simp only [S₁, S₂, Finset.mem_filter, Finset.mem_univ, true_and, Fin.val_castSucc,
-        Fin.val_pred] at hp ⊢
-      omega
-    · intro p₁ hp₁ p₂ hp₂ heq
-      simp only [Prod.mk.injEq] at heq
-      rcases heq with ⟨h2, h1⟩
-      have h2' : p₁.2 = p₂.2 := Fin.castSucc_injective _ h2
-      have h1' : p₁.1 = p₂.1 := by
-        apply Fin.ext
-        have := congrArg Fin.val h1
-        simp only [Fin.val_pred] at this
-        simp only [S₁, Finset.mem_filter, Finset.mem_univ, true_and] at hp₁ hp₂
-        omega
-      exact Prod.ext h1' h2'
-    · intro q hq
-      simp only [S₂, Finset.mem_filter, Finset.mem_univ, true_and] at hq
-      refine ⟨(q.2.succ, q.1.castPred (by
-        intro hlast
-        have : q.1.val = n + 2 := by rw [hlast]; rfl
-        have := q.2.isLt
-        omega)), ?_, ?_⟩
-      · simp only [S₁, Finset.mem_filter, Finset.mem_univ, true_and, Fin.val_succ,
-          Fin.coe_castPred]
-        omega
-      · ext <;> simp
-    · intro p hp
-      simp only [S₁, Finset.mem_filter, Finset.mem_univ, true_and] at hp
-      have hsign : (-1 : R) ^ (p.1.val + p.2.val) =
-          - ((-1 : R) ^ (p.2.val + (p.1.val - 1))) := by
-        have heq : p.1.val + p.2.val = (p.2.val + (p.1.val - 1)) + 1 := by omega
-        rw [heq, pow_succ, mul_neg_one]
-      have hface : (w ∘ p.1.succAbove) ∘ p.2.succAbove =
-          (w ∘ p.2.castSucc.succAbove) ∘
-            (p.1.pred (by intro h0; rw [h0] at hp; simp at hp)).succAbove := by
-        funext k
-        simp only [Function.comp_apply]
-        congr 1
-        by_cases h1 : k.val < p.2.val
-        · have hk1 : k.castSucc < p.2 := by simpa [Fin.lt_def] using h1
-          have hk2 : k.castSucc < p.1.pred (by intro h0; rw [h0] at hp; simp at hp) := by
-            simp only [Fin.lt_def, Fin.val_castSucc, Fin.val_pred]; omega
-          rw [Fin.succAbove_of_castSucc_lt _ _ hk1, Fin.succAbove_of_castSucc_lt _ _ hk2,
-            Fin.succAbove_of_castSucc_lt _ _ (by simp [Fin.lt_def]; omega),
-            Fin.succAbove_of_castSucc_lt _ _ (by simp [Fin.lt_def]; omega)]
-        · by_cases h2 : k.val < p.1.val - 1
-          · have hk1 : p.2 ≤ k.castSucc := by simp [Fin.le_def]; omega
-            have hk2 : k.castSucc < p.1.pred (by intro h0; rw [h0] at hp; simp at hp) := by
-              simp only [Fin.lt_def, Fin.val_castSucc, Fin.val_pred]; omega
-            rw [Fin.succAbove_of_le_castSucc _ _ hk1, Fin.succAbove_of_castSucc_lt _ _ hk2,
-              Fin.succAbove_of_castSucc_lt _ _ (by simp [Fin.lt_def]; omega),
-              Fin.succAbove_of_le_castSucc _ _ (by simp [Fin.le_def]; omega)]
-            ext; simp
-          · have hk1 : p.2 ≤ k.castSucc := by simp [Fin.le_def]; omega
-            have hk2 : p.1.pred (by intro h0; rw [h0] at hp; simp at hp) ≤ k.castSucc := by
-              simp only [Fin.le_def, Fin.val_castSucc, Fin.val_pred]; omega
-            rw [Fin.succAbove_of_le_castSucc _ _ hk1, Fin.succAbove_of_le_castSucc _ _ hk2,
-              Fin.succAbove_of_le_castSucc _ _ (by simp [Fin.le_def]; omega),
-              Fin.succAbove_of_le_castSucc _ _ (by simp [Fin.le_def]; omega)]
-      rw [hface, Fin.val_castSucc, Fin.val_pred, hsign, neg_smul]
-  rw [hbij, neg_add_cancel]
+  refine alternating_faces_cancel R n
+    (fun i j ↦ Finsupp.single ((w ∘ i.succAbove) ∘ j.succAbove) r) ?_
+  intro i j
+  exact congrArg (fun g ↦ Finsupp.single (w ∘ g) r)
+    (funext (Fin.succAbove_succAbove_succAbove_predAbove i j))
 
 /-- Realize formal affine chains in `Δ^m` as concrete singular chains in `Δ^m`. -/
 def evalAffine (R : Type) [CommRing R] (m n : ℕ) :
