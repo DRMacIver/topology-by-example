@@ -22391,8 +22391,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 66, Question 1.7, p. 713",
-      "axioms_or_forcing_note": "Classical problem of Mishchenko highlighted in the Moscow open problem list.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC. The target group need not be completely metrizable.",
+      "status_notes": "Negative for covering dimension. Kulesza, Topology and its Applications 50 (1993), pp. 139–145, gives a nonembedding theorem for the metric hedgehog with ℵ₁ spines. The proof here uses the hedgehog with continuum many spines.",
       "rank": 692,
       "id": "TBE-OP-0692"
     },
@@ -71636,8 +71636,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41, Question 6, p. 390",
-      "axioms_or_forcing_note": "Topological-group analogue of the Menger-Nobeling embedding theorem.",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by T. Banakh, L. Zdomskyy, Closed locally path-connected subspaces of finite-dimensional groups are locally compact, arXiv:1510.03604 (2015); Key Lemma 1.1 and Theorem 1.2 (p. 2), Corollary 1.4 (p. 3), Dimension Lemma 2.1 (p. 4), proof in Sec. 3 (pp. 4-5); full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC. The countable metric hedgehog cannot be embedded as a closed subspace even if the finite dimension of the group is unrestricted.",
+      "status_notes": "Negative by Banakh and Zdomskyy, Closed locally path-connected subspaces of finite-dimensional groups are locally compact, Corollary 1.4.",
       "rank": 2454,
       "id": "TBE-OP-2454"
     },

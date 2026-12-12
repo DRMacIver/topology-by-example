@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2454
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0692.not_dikranjanShakhmatovSeparableMetricClosedEmbedDim2nPlus1
+notes: >-
+  Take the countable metric hedgehog, which is separable and has covering dimension at most one.
+  Closedness of the embedding would make the inverse image of each compact set compact. Such an
+  inverse image cannot contain a neighbourhood of the vertex. Using Banakh and Zdomskyy’s product of
+  paths, one obtains a map of the four-dimensional cube separating opposite faces, contradicting the
+  dimension bound three. Claude Opus 5.5 reviewed the Lean proof.
