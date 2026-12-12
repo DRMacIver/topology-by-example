@@ -4524,6 +4524,11 @@
       "proof_index": 1200
     },
     {
+      "pattern": "11001000000100000000001",
+      "recipe": "sum(duplicate-countable-branch-space, plane)",
+      "proof_index": 1204
+    },
+    {
       "pattern": "00000000000010000000001",
       "recipe": "closed-extension(open-extension(sum(misra-e0, product(real-scott, cantor-two-origins))))",
       "proof_index": 513
@@ -7735,8 +7740,8 @@
     }
   ],
   "candidate_count": 1682,
-  "witness_count": 1204,
-  "unresolved_candidate_count": 478,
+  "witness_count": 1205,
+  "unresolved_candidate_count": 477,
   "lean": {
     "module": "TopologyByExample.Slices.NonHausdorffDomainTheory.StudyClassification",
     "correctness": "TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.classify_correct",
@@ -7753,29 +7758,29 @@
   "source_sha256": {
     "CandidateTable.lean": "03c756bbd02840a56ce25739fa9201d0f3f8aaa1634f24cd84141df41215f589",
     "CandidateCoverage.lean": "0dc71b767ad73894738e1334c3ee902917fd080517d4064bd8927f07f4e9d217",
-    "WitnessCore.lean": "e88bd57f27424cb7e214d56747d4ac7e326bb987ae946f7974ffab85cca1776c",
-    "WitnessShared00.lean": "452fb32e62c74fb94aef285275f7ef205f6c91d39fba026ffa7e4b209dc952ac",
-    "WitnessShared01.lean": "c5fb6d6b31cc6f0c2462523e5f87d5929f079d66a62d9259eed787076c6c06b9",
-    "WitnessShared02.lean": "d9442bcc6de82299631e233cfbec42faa73ebb2344cae14da94ba1f117dda54e",
-    "WitnessShared03.lean": "286a4f8e3de50ccfc18ed79c94f9a61c3b7775f358990da3c99aba501f201110",
-    "WitnessShard00.lean": "3180bc5ce93ed32824c3aaee25f0b31761eeaed09cb8061d2e2775b50f1cc2ab",
-    "WitnessShard01.lean": "24d9a627bee83ec7fc6bf253e55c48dc96560bc58d5112d8e7c44c03fd77a13d",
-    "WitnessShard02.lean": "307fa83770307a6a3d76c78c496516f9fdac17dabf1b5b339b7c8bca7711cd72",
-    "WitnessShard03.lean": "19653cbe782be09004fa7a3ae9c73f7039c4c802964272679929c795d288d347",
-    "WitnessShard04.lean": "903b03e7242b81070e4817f4827b77b42d092bb8bf638ad7838860da82a01ebe",
-    "WitnessShard05.lean": "f01dbc42a9fce5c49fda0e116c1bf4beacbeef596fbb9c315c1737a03a9a06a7",
-    "WitnessShard06.lean": "a6b0ec68b119b0de625514e0e917392bedfb51e0b650cbb9718ed346bba5baa8",
-    "WitnessShard07.lean": "b13032e7fe3e0ddf619ed6e9fbc391d04057a4d0253991269e4ea2d891bb17c7",
-    "WitnessShard08.lean": "4d716f7dbb92f57174bf834a4f0320c5f985f1c066d1feb4e66a7dfe872d8baf",
-    "WitnessShard09.lean": "b3f0b64ae24346cdffe79269f7d010eda3971a0a311377be900b1ebdf690410d",
-    "WitnessShard10.lean": "0910921cd3d121dec7f1f74fef3e30d3a970c3fe2d3868809fbd2972bd95ac69",
-    "WitnessShard11.lean": "973fabb0b3e4d5b2ca6269151beeb48e5d37bc7d25c4958c71888dca46d96505",
-    "WitnessShard12.lean": "8eda924bf259ecd923373cf74081356e25d8adf7fc3f00eceacf09ab2282835d",
-    "WitnessShard13.lean": "dbfab735cb51e478093505b9b8a471a5b24dd4328370f92a9caf666e3c0ec03f",
-    "WitnessShard14.lean": "90f7486e2af910ba2a12111d790a18ff7cdeaa90d14a62f889327adf880eba7c",
-    "WitnessShard15.lean": "1de857e77d2ee3b3b35b147a269791e99d6a9e1e660c423eef41a068d406082e",
-    "AllWitnessRows.lean": "aec63c4df7331d17e0ced4b23d2d9899684dd5bbc8cfe4fae8b921e7cc02126d",
-    "StudyClassification.lean": "3ea18c616117555eb1b1577d18262ad815487c83917c2fd7b575792c8635b7aa"
+    "WitnessCore.lean": "d597e0fab3b75349e88150f252dc9d6309a499f97a37899c965f0c3bf7403858",
+    "WitnessShared00.lean": "fae31fe026e50bc22b91a6ec2b8a670435a0273df29e0e36d48f1ac8b2f2f17c",
+    "WitnessShared01.lean": "c3e994fe072b676d3114e4e3a306898fa43ab0646cf1710fee6ab7198cf83c2d",
+    "WitnessShared02.lean": "ee7847b57b5a2dae866c64a3dbbde9dd55fab67591150fb7731e25d08a9d7142",
+    "WitnessShared03.lean": "7efb25c6f9015b451d258ed9fa0c5e70dbcec95a8ab719e14209e8da68f525ea",
+    "WitnessShard00.lean": "644a6d5f7a55ee096a242c01426f8ee1b84ef7288110649028fe9f6f6844c1a2",
+    "WitnessShard01.lean": "ab1c588be7f4d7587b653c441185942e17f4a428fadc5ad1f8e37c7d2845aefe",
+    "WitnessShard02.lean": "e8cd3f401e9a3686814a0eb46f9fa558311301e911152065e9e6d3e59a09ccac",
+    "WitnessShard03.lean": "999f94802b9f9d932fd487d0faf972cc43ec9809855038e1845fee0efe252280",
+    "WitnessShard04.lean": "76e4cfb5062d11088e5a27f1ab43fdbd80402da731a449329b6befaebc3a115f",
+    "WitnessShard05.lean": "791952d7197c22de52fe035654243ad81d0da2b809858d952e15f36f078a17c5",
+    "WitnessShard06.lean": "03f29132a8e4b4f07b2fc3805d3b9af342d2d697a68c201fca1d140910df2110",
+    "WitnessShard07.lean": "bf5dff22637cfb27d90878fcf752de54cef3ef4debc8643ed56a79bd82667c83",
+    "WitnessShard08.lean": "70cd8c1460fda8343b9125e03098265210f3b40d43b48077c1575b0e589fa234",
+    "WitnessShard09.lean": "907962d23b66541f3dff60e8514945754f34b5a664a5e8798620d6ebe06d071e",
+    "WitnessShard10.lean": "58084897f4223bc00bad500bce2c5a3adba93ce704c28d8b5b65f22dfb3e7220",
+    "WitnessShard11.lean": "a11dce7103e31cf580abe425ed3a3055096ae953ce08257cb1b14332ac0c9103",
+    "WitnessShard12.lean": "dcf9df9abb26b124c45fe8352c8b075651b7215af50b40db7d1f8447e757e357",
+    "WitnessShard13.lean": "ca83c068760428a402a7a7346173bba2154564db5d97ba1947997b8f365b0e71",
+    "WitnessShard14.lean": "63beeea1cfb23a174e69b461045f37d1bcb42ea52bb47e6f174822b3e69d8cf7",
+    "WitnessShard15.lean": "1d70549bd40e75a23e32923a4dee77e88c11ec598a02642126ab600202918103",
+    "AllWitnessRows.lean": "68cb24c09f34dbad0663af282f82ef9791bcf6a93d88e6e865524172400180f9",
+    "StudyClassification.lean": "2b3650738ac42511d30673eb9683602cb544413a20a6655fe51a2b7603bc4956"
   },
   "ambient": [
     "t0"
