@@ -31,6 +31,11 @@ for all such cuts at once and for their pairwise intersections.
 The [countable rank argument](two-core-rank.md) iterates this on
 closed subsets and obtains one choice of core across the stages
 of a candidate of least rank.
+The [avoidance argument](two-core-avoidance.md) identifies the pairs
+that can be separated while avoiding any prescribed countable set.
+It gives disjoint countable deletions with the same quasicomponent
+relation on surviving points and disjoint stage closures covering
+the whole space for cuts outside one countable set.
 The [affine cut obstruction](two-core-affine.md) rules out bounded
 finite endpoint words and some unbounded ones in a proposed
 infinite-subspace construction for the two-piece case.
