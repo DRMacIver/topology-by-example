@@ -25,6 +25,7 @@ from pathlib import Path
 import re
 
 import gen_finite_t0_doubles as doubles
+import gen_finite_t0_extensions as extensions
 import gen_finite_t0_unions as unions
 import gen_finite_t0_wedges as wedges
 
@@ -109,6 +110,12 @@ def sources() -> dict[int, doubles.Source]:
             assert v not in base
             n = base[wedges.LEFT].points + base[w].points - 1
             base[v] = doubles.Source(n, v, f"FastWedges{i}")
+    for i, group in enumerate(extensions.GROUPS):
+        for w in group:
+            v = extensions.target(w)
+            assert v not in base
+            down, _, _ = extensions.extend(wedges.source_code(base[w]), extensions.PATHS[w])
+            base[v] = doubles.Source(len(down), v, f"FastExtensions{i}")
     return base
 
 
@@ -124,6 +131,7 @@ def plan() -> Plan:
     seeds = connected - unions.caps(connected).keys() - {twin(w) for w in connected if twin(w) != w}
     # Each wedge theorem takes the row of the right summand as an argument.
     seeds.update(w for group in wedges.RIGHT for w in group)
+    seeds.update(extensions.PATHS)
     mandatory = seeds.copy()
     primary = {w: data[w] for w in sorted(seeds & data.keys())}
     missing = target - closure(seeds | unions.candidates(primary).keys())
@@ -157,8 +165,8 @@ def plan() -> Plan:
 
 
 def row(source: doubles.Source) -> str:
-    if source.namespace.startswith("FastWedges"):
-        return f"wedge{source.word}"
+    if source.namespace.startswith(("FastWedges", "FastExtensions")):
+        return f"derived{source.word}"
     return f"{source.namespace}.row{source.word}"
 
 
@@ -183,13 +191,13 @@ def aggregate(p: Plan) -> str:
     sources = sorted(p.words() - p.caps.keys())
     parts = []
     out = [f"namespace {PREFIX}Compact", ""]
-    for group in wedges.RIGHT:
-        for w in group:
-            v = wedges.target(w)
+    for groups, target in ((wedges.RIGHT, wedges.target), (extensions.GROUPS, extensions.target)):
+        for w in (x for group in groups for x in group):
+            v = target(w)
             if v not in p.direct:
                 continue
             ns = p.direct[v].namespace
-            out.extend([f"private theorem wedge{v} : {ns}.w{v}.RealisesWord32 {v} :=",
+            out.extend([f"private theorem derived{v} : {ns}.w{v}.RealisesWord32 {v} :=",
                         f"  {ns}.row{v} {row(p.direct[w])}", ""])
     shared = set()
     def share(w: int) -> None:
@@ -453,6 +461,8 @@ def table(p: Plan, imports: list[str], body: str = "") -> str:
         "public import TopologyByExample.Wip.FiniteT0FastHigman",
         *(f"public import TopologyByExample.Wip.FiniteT0FastWedges{i}"
           for i in range(len(wedges.RIGHT))),
+        *(f"public import TopologyByExample.Wip.FiniteT0FastExtensions{i}"
+          for i in range(len(extensions.GROUPS))),
         "import TopologyByExample.Crosswalk.AssertDecl",
     ], body + "\n" + aggregate(p))
 
