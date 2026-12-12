@@ -979,6 +979,7 @@ public import TopologyByExample.Theorems.GapExtension
 public import TopologyByExample.Theorems.GdeltaSplitting
 public import TopologyByExample.Theorems.GreedyAverage
 public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.HSpaceProducts
 public import TopologyByExample.Theorems.HahnMazurkiewicz
 public import TopologyByExample.Theorems.HalfDiscArcs
 public import TopologyByExample.Theorems.HarmonicSequenceIllustrations
