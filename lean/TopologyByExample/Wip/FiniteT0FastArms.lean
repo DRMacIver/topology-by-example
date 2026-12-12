@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0FastEdge
+public import TopologyByExample.Wip.FiniteT0Concrete
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -28,7 +29,7 @@ open Set Stretch McCord.Realization
 variable {X : Type} [PartialOrder X] {a b c z : X}
 
 /-- Endpoints already secured by a cut that survives either next subdivision. -/
-private def secured (a b c z : X) : Set X :=
+@[expose] def secured (a b c z : X) : Set X :=
   {x | x ≤ z ∧ ∃ u v : X, ∃ e : u ⋖ v, Critical e ∧ u ≠ b ∧ u ≠ c ∧
     v ≠ a ∧ v ≠ b ∧ v ≠ c ∧ (x = u ∨ x = v)}
 
@@ -82,7 +83,8 @@ private theorem slow (h : a ⋖ b) (y : X) (hy : ¬ b < y) :
   exact (ncard_le_ncard sub).trans ((ncard_insert_le _ _).trans (Nat.add_le_add_right
     ncard_image_le 1))
 
-private structure Ready (a b c z : X) (m n t : ℕ) : Prop where
+/-- Two critical edges and bounds on the principal ideals after subdivision. -/
+structure Ready (a b c z : X) (m n t : ℕ) : Prop where
   left : a ⋖ b
   right : a ⋖ c
   first : Critical left
@@ -99,7 +101,7 @@ private structure Ready (a b c z : X) (m n t : ℕ) : Prop where
 
 variable {m n t : ℕ}
 
-private theorem Ready.step (r : Ready a b c z m n t) :
+theorem Ready.step (r : Ready a b c z m n t) :
     Ready (old a : Stretch r.left) (old c) peak (old z) (n + 2) (m + 1) (t + 2) := by
   have ca := r.right.1.ne'
   have cb := Ne.symm r.diff
@@ -129,12 +131,46 @@ private theorem Ready.step (r : Ready a b c z m n t) :
     · exact (bound r.left valley a (fun w h ↦ (show w < a from h).le)).trans
         (r.small.trans (by omega))
 
-/-- A finite model with the fixed-point property and the same realization up to homotopy. -/
-@[expose] def HasFixedModel (X : Type) [PartialOrder X] [Finite X] : Prop :=
-  ∃ (Y : Type) (_ : PartialOrder Y) (_ : Finite Y), OrderFixedPointProperty Y ∧
-    Nonempty (ContinuousMap.HomotopyEquiv (OfFinite Y) (OfFinite X))
+/-- The new peak and valley follow the original points in the enumeration. -/
+@[expose] def subdivide (p : Model) {a b : p.carrier} (h : a ⋖ b) : Model :=
+  let e : Stretch h ≃ p.carrier ⊕ Bool :=
+    { toFun := by rintro (u | _ | _); exacts [Sum.inl u, Sum.inr true, Sum.inr false]
+      invFun := Sum.elim old (fun i ↦ if i then peak else valley)
+      left_inv := by rintro (x | _ | _) <;> rfl
+      right_inv := by rintro (x | (_ | _)) <;> rfl }
+  letI : TopologicalSpace (Stretch h) := Topology.upperSet _
+  letI : DecidableEq p.carrier := fun x y ↦
+    decidable_of_iff (p.label x = p.label y) p.label.injective.eq_iff
+  letI : DecidableLT p.carrier := fun x y ↦
+    decidable_of_iff (x ≤ y ∧ ¬ y ≤ x) lt_iff_le_not_ge.symm
+  { carrier := Stretch h
+    topology := Topology.upperSet _
+    upper := ⟨rfl⟩
+    width := p.width + 2
+    label := e.toEmbedding.trans ((p.label.sumMap finTwoEquiv.symm.toEmbedding).trans
+      finSumFinEquiv.toEmbedding)
+    points := p.points.map old ++ [peak, valley]
+    nodup := by
+      refine List.nodup_append.mpr ⟨p.nodup.map old_injective, by simp, ?_⟩
+      simp
+    complete := by rintro (x | _ | _) <;> simp [p.complete]
+    compareLE := fun x y ↦ by
+      cases x <;> cases y <;> change Decidable (rel _ _) <;> simp only [rel]
+      · exact inferInstanceAs (Decidable (_ ≤ _ ∧ (_ = a → _ ≠ b)))
+      all_goals infer_instance }
 
-private theorem Ready.done (r : Ready a b c z m n t) (hm : m < t) (hn : n < t) :
+/-- A specified order with the fixed-point property and the original homotopy type. -/
+structure FixedModel (p : Model) where
+  /-- The enumerated subdivision. -/
+  model : Model
+  /-- A maximal point available for further attachments. -/
+  anchor : {x : model.carrier // IsMax x}
+  /-- Every monotone endomorphism has a fixed point. -/
+  fixed : OrderFixedPointProperty model.carrier
+  /-- Subdivision leaves the realization homotopy equivalent to the input. -/
+  same : Nonempty (ContinuousMap.HomotopyEquiv (OfFinite model.carrier) (OfFinite p.carrier))
+
+theorem Ready.done (r : Ready a b c z m n t) (hm : m < t) (hn : n < t) :
     OrderFixedPointProperty X := by
   apply orderFixedPointProperty_of_forced z (secured a b c z)
   · rintro x ⟨_, u, v, e, he, _, _, _, _, _, rfl | rfl⟩
@@ -146,29 +182,46 @@ private theorem Ready.done (r : Ready a b c z m n t) (hm : m < t) (hn : n < t) :
     · exact lt_of_le_of_lt (r.two y (fun hc ↦ hy (r.unique y hb hc))) (hn.trans_le r.size)
     · exact lt_of_le_of_lt (r.one y hb) (hm.trans_le r.size)
 
-private theorem Ready.iterate (i : ℕ) (r : Ready a b c z m n t) (hm : m < t + i)
-    (hn : n < t + i) : HasFixedModel X := by
-  induction i generalizing X m n t with
-  | zero =>
-    exact ⟨X, _, _, r.done hm hn, ⟨ContinuousMap.HomotopyEquiv.refl _⟩⟩
-  | succ i ih =>
-    obtain ⟨Y, o, f, fp, ⟨e⟩⟩ := ih r.step.step (by omega) (by omega)
-    exact ⟨Y, o, f, fp, ⟨(e.trans (Stretch.equiv r.step.left)).trans
-      (Stretch.equiv r.left)⟩⟩
+/-- A method that suffices when both ideals are within the given number of rounds. -/
+abbrev Solver (i : ℕ) := ∀ (p : Model) {a b c z : p.carrier} {m n t : ℕ},
+  Ready a b c z m n t → m < t + i → n < t + i → FixedModel p
 
-theorem hasFixedModel (h : a ⋖ b) (k : a ⋖ c) (hb : Critical h) (hc : Critical k)
-    (ne : b ≠ c) (bz : b < z) (cz : c < z) (unique : ∀ y, b < y → c < y → y = z) :
-    HasFixedModel X := by
-  let n := (univ : Set X).ncard + 2
+/-- Extend first one arm and then the other. -/
+@[expose] def round (i : ℕ) (next : Solver i) : Solver (i + 1) := by
+  intro p a b c z m n t r hm hn
+  let q := subdivide p (a := a) (b := b) r.left
+  let u := subdivide q (a := old a) (b := old c) r.step.left
+  let y := next u (a := old (old a)) (b := old peak) (c := peak) (z := old (old z))
+    (m := m + 1 + 2) (n := n + 2 + 1) (t := t + 2 + 2) r.step.step (by omega) (by omega)
+  refine ⟨y.model, y.anchor, y.fixed, ?_⟩
+  obtain ⟨e⟩ := y.same
+  exact ⟨(e.trans (Stretch.equiv r.step.left)).trans (Stretch.equiv r.left)⟩
+
+/-- Subdivide both edges once per round, alternating the two arms. -/
+@[expose] def iterate : (i : ℕ) → Solver i
+  | 0 => by
+    intro p a b c z m n t r hm hn
+    refine ⟨p, ⟨z, ?_⟩, r.done hm hn, ⟨ContinuousMap.HomotopyEquiv.refl _⟩⟩
+    intro y hy
+    exact le_of_eq (r.unique y (r.bz.trans_le hy) (r.cz.trans_le hy))
+  | i + 1 => round i (iterate i)
+
+/-- Three rounds beyond the original size suffice for both ideal bounds. -/
+@[expose] def fixedModel (p : Model) {a b c z : p.carrier}
+    (edges : ∃ (h : a ⋖ b) (k : a ⋖ c), Critical h ∧ Critical k ∧ b ≠ c ∧ b < z ∧ c < z ∧
+      ∀ y, b < y → c < y → y = z) : FixedModel p := by
+  let n := p.size + 2
+  have card : (univ : Set p.carrier).ncard = p.size := by rw [Set.ncard_univ, p.card]
   have small : (Iic a).ncard + 2 ≤ n :=
-    Nat.add_le_add_right (ncard_le_ncard (subset_univ _)) 2
-  have all (y : X) : (Iic y).ncard ≤ n :=
-    (ncard_le_ncard (subset_univ _)).trans (Nat.le_add_right _ 2)
-  have r : Ready a b c z n n 0 :=
-    ⟨h, k, hb, hc, ne, bz, cz, unique, Nat.zero_le _, small, small,
+    Nat.add_le_add_right ((ncard_le_ncard (subset_univ _)).trans_eq card) 2
+  have all (y : p.carrier) : (Iic y).ncard ≤ n :=
+    ((ncard_le_ncard (subset_univ _)).trans_eq card).trans (Nat.le_add_right _ 2)
+  have r : Ready a b c z n n 0 := by
+    obtain ⟨h, k, hb, hc, ne, bz, cz, unique⟩ := edges
+    exact ⟨h, k, hb, hc, ne, bz, cz, unique, Nat.zero_le _, small, small,
       fun y _ ↦ all y, fun y _ ↦ all y⟩
-  exact r.iterate (n + 1) (by omega) (by omega)
+  exact iterate (n + 1) p r (by omega) (by omega)
 
-assert_standard_axioms hasFixedModel
+assert_standard_axioms fixedModel
 
 end TopologyByExample.FinitePoset.Edge

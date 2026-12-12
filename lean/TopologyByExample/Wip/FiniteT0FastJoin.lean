@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0FastArms
+public import TopologyByExample.Wip.FiniteT0ConcreteCylinder
+public import TopologyByExample.Wip.FiniteT0FastSphereRows
 public import TopologyByExample.Wip.FiniteT0FastPuncturedAcyclic
 public import TopologyByExample.Wip.FiniteT0FastJoinCuts
 import TopologyByExample.Crosswalk.AssertDecl
@@ -142,11 +144,27 @@ private theorem critical {x : T} (e : origin ⋖ x) {d : Code}
     exact ((compare (forgetCut e) n).trans m).injective.subsingleton
   exact acyclic_rationallyAcyclic (h := ha)
 
-theorem full_fixedModel : HasFixedModel Full := by
+open Pi1Cert.Examples HigmanAspherical
+
+/-- The cylinder with the complete torus as its common source. -/
+@[expose] def fullOrderModel : FinitePoset.Model :=
+  let a := FinitePoset.Model.ofCode circle4Code
+  let h := FinitePoset.Model.ofCode hopCode
+  present (SphereProduct.product h a) (SphereProduct.product a h)
+    (SphereProduct.product a a) f g
+
+/-- The two edges based at a minimal point of the torus meet the subdivision criterion. -/
+theorem full_edges :
+    let a : Full := mid (o, o)
+    let b : Full := mid (⟨2, by decide⟩, o)
+    let c : Full := mid (o, ⟨2, by decide⟩)
+    let z : Full := mid (⟨2, by decide⟩, ⟨2, by decide⟩)
+    ∃ (h : a ⋖ b) (k : a ⋖ c), Critical h ∧ Critical k ∧ b ≠ c ∧ b < z ∧ c < z ∧
+      ∀ y, b < y → c < y → y = z := by
   have h := critical firstEdge firstOrder (JoinFirst.agrees.acyclic.mpr rfl)
   have k := critical secondEdge secondOrder (JoinSecond.agrees.acyclic.mpr rfl)
-  refine hasFixedModel (z := mid (p, p)) (middle firstEdge) (middle secondEdge) h k
-    (fun e ↦ (by decide +kernel : e₁ ≠ e₂) (mid.inj e)) ?_ ?_ ?_
+  refine ⟨middle firstEdge, middle secondEdge, h, k,
+    fun e ↦ (by decide +kernel : e₁ ≠ e₂) (mid.inj e), ?_, ?_, ?_⟩
   · exact lt_of_le_of_ne (show e₁ ≤ (p, p) by decide +kernel)
       (fun e ↦ (by decide +kernel : e₁ ≠ (p, p)) (mid.inj e))
   · exact lt_of_le_of_ne (show e₂ ≤ (p, p) by decide +kernel)
@@ -156,6 +174,15 @@ theorem full_fixedModel : HasFixedModel Full := by
     · exact False.elim i.le
     · exact congrArg mid ((show ∀ x : T, e₁ ≤ x → e₂ ≤ x → x = (p, p) by decide +kernel)
         w i.le j.le)
+
+/-- The double cylinder after alternating subdivisions of the two critical edges. -/
+@[expose] def fullFixedModel : FixedModel fullOrderModel := by
+  let a : Full := mid (o, o)
+  let b : Full := mid (⟨2, by decide⟩, o)
+  let c : Full := mid (o, ⟨2, by decide⟩)
+  let z : Full := mid (⟨2, by decide⟩, ⟨2, by decide⟩)
+  exact fixedModel fullOrderModel (a := a) (b := b) (c := c) (z := z)
+    full_edges
 
 theorem full_homology : TrivialFirstHomologySpace Full ∧ TorsionFreeHomologySpace Full := by
   let m (n : ℕ) : SingularHomology ℤ Full n ≃ₗ[ℤ] SingularHomology ℤ JoinFull.code.Space n :=
@@ -168,7 +195,7 @@ theorem full_homology : TrivialFirstHomologySpace Full ∧ TorsionFreeHomologySp
   rw [map_zero]
   exact tf.out n _ k hk (by rw [← map_nsmul, hky, map_zero])
 
-assert_standard_axioms full_fixedModel
+assert_standard_axioms fullFixedModel
 assert_standard_axioms full_homology
 
 end TopologyByExample.FinitePoset.DoubleCylinder.Punctured

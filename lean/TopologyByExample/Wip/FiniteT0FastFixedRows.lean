@@ -47,24 +47,46 @@ open FiniteT0 UpperBound PerfectWedge CWComplexes
     exact List.ne_nil_of_mem (show (⟨y, hm⟩ : {x // IsMax x}) ∈ ys from
       (List.mem_attachWith _ _).mpr (List.mem_filter.mpr ⟨p.complete _, decide_eq_true hm⟩)))
 
-/-- Keep just the two axes through the specified points of a product. -/
+/-- Enumerate both axes, skipping the common point on the second axis. -/
 @[expose] def joined (a b : Model) (x : a.carrier) (y : b.carrier) : Model :=
-  letI : DecidableEq a.carrier := fun u v ↦
-    decidable_of_iff (u ≤ v ∧ v ≤ u) le_antisymm_iff.symm
   letI : DecidableEq b.carrier := fun u v ↦
-    decidable_of_iff (u ≤ v ∧ v ≤ u) le_antisymm_iff.symm
-  let p := SphereProduct.product a b
-  letI : DecidablePred (· ∈ axes x y) := fun z ↦
-    inferInstanceAs (Decidable (z.2 = y ∨ z.1 = x))
-  let xs := p.points.filter fun z ↦ decide (z ∈ axes x y)
+    decidable_of_iff (b.label u = b.label v) b.label.injective.eq_iff
+  let l : a.carrier → axes x y := fun z ↦ ⟨(z, y), Or.inl rfl⟩
+  let r : b.carrier → axes x y := fun z ↦ ⟨(x, z), Or.inr rfl⟩
+  let part : axes x y ↪ a.carrier ⊕ b.carrier :=
+    ⟨fun z ↦ if z.val.2 = y then Sum.inl z.val.1 else Sum.inr z.val.2, by
+      apply Function.LeftInverse.injective (g := Sum.elim l r)
+      rintro ⟨⟨u, v⟩, h⟩
+      change v = y ∨ u = x at h
+      by_cases hv : v = y
+      · subst v
+        simp [l]
+      · obtain rfl := h.resolve_left hv
+        simp [hv, r]⟩
   { carrier := axes x y
-    width := p.width
-    label := (Function.Embedding.subtype _).trans p.label
-    points := xs.attachWith (· ∈ axes x y) (fun _ h ↦ of_decide_eq_true (List.mem_filter.mp h).2)
-    nodup := List.nodup_attachWith.mpr (p.nodup.filter _)
-    complete := fun z ↦ (List.mem_attachWith _ _).mpr
-      (List.mem_filter.mpr ⟨p.complete _, decide_eq_true z.property⟩)
-    compareLE := fun z w ↦ p.compareLE z.val w.val }
+    width := a.width + b.width
+    label := part.trans ((a.label.sumMap b.label).trans finSumFinEquiv.toEmbedding)
+    points := a.points.map l ++ (b.points.filter fun z ↦ decide (z ≠ y)).map r
+    nodup := by
+      have hl : Function.Injective l := fun _ _ h ↦ congrArg (fun z ↦ z.val.1) h
+      have hr : Function.Injective r := fun _ _ h ↦ congrArg (fun z ↦ z.val.2) h
+      refine List.nodup_append.mpr ⟨a.nodup.map hl, (b.nodup.filter _).map hr, ?_⟩
+      intro z hz w hz' hzw
+      subst w
+      obtain ⟨u, _, rfl⟩ := List.mem_map.mp hz
+      obtain ⟨v, hv, eq⟩ := List.mem_map.mp hz'
+      exact (of_decide_eq_true (List.mem_filter.mp hv).2) (congrArg (fun z ↦ z.val.2) eq)
+    complete := by
+      rintro ⟨⟨u, v⟩, h⟩
+      change v = y ∨ u = x at h
+      by_cases hv : v = y
+      · subst v
+        exact List.mem_append_left _ (List.mem_map_of_mem (f := l) (a.complete u))
+      · obtain rfl := h.resolve_left hv
+        exact List.mem_append_right _ (List.mem_map_of_mem (f := r)
+          (List.mem_filter.mpr ⟨b.complete v, decide_eq_true hv⟩))
+    compareLE := fun z w ↦
+      decidable_of_iff (z.val.1 ≤ w.val.1 ∧ z.val.2 ≤ w.val.2) Iff.rfl }
 
 /-- Mark all points with distinct labels and make the result semiregular. -/
 @[expose] def breakSymmetry (p : Model) : Model := Rigidify.semi p (Equiv.refl _)

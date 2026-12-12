@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Wip.FiniteT0FastJoin
 public import TopologyByExample.Wip.FiniteT0FastDegreeRows
 public import TopologyByExample.Wip.FiniteT0FastFixedCircle
-import TopologyByExample.Wip.FiniteT0FastKleinAttachment
+public import TopologyByExample.Wip.FiniteT0FastAttachmentRows
 import TopologyByExample.Slices.FiniteT0.DimensionRules
 import TopologyByExample.Slices.FiniteT0.VanKampenCover
 import TopologyByExample.Crosswalk.AssertDecl
@@ -32,14 +32,21 @@ namespace TopologyByExample.FinitePoset.DoubleCylinder.JoinRows
 
 open FiniteT0 UpperBound CWComplexes PerfectWedge Module Topology
 
-private def Fixed (tf : Bool) (n : ℤ) (perfect : Bool := true) : Prop :=
-  ∃ (X : Type) (_ : PartialOrder X) (_ : TopologicalSpace X) (_ : Topology.IsUpperSet X)
-    (_ : Finite X), PerfectWedge.Piece X tf n perfect ∧ FixedPointProperty X
+/-- A fixed-point space with a distinguished maximal point for the next attachment. -/
+structure Fixed (tf : Bool) (n : ℤ) (perfect : Bool := true) where
+  /-- Enumerated order. -/
+  model : Model
+  /-- Maximal point for the next wedge. -/
+  anchor : {x : model.carrier // IsMax x}
+  /-- Homotopy, Euler, dimension and fixed-point properties. -/
+  facts : PerfectWedge.Piece model.carrier tf n perfect ∧ FixedPointProperty model.carrier
 
-private theorem start : Fixed true 0 := by
-  obtain ⟨X, o, f, fp, ⟨e⟩⟩ := Punctured.full_fixedModel
-  let : TopologicalSpace X := Topology.upperSet _
-  have : Topology.IsUpperSet X := ⟨rfl⟩
+/-- Start from the prescribed pair of critical edges in the full cylinder. -/
+theorem fromCylinder (p : Edge.FixedModel Punctured.fullOrderModel) :
+    PerfectWedge.Piece p.model.carrier true 0 ∧ FixedPointProperty p.model.carrier := by
+  let X := p.model.carrier
+  have fp : OrderFixedPointProperty X := p.fixed
+  obtain ⟨e⟩ := p.same
   have := t0Space_of_isUpperSet (α := X)
   have := Pi1Cert.Examples.circle4_pathConnectedSpace
   have := connected Punctured.f Punctured.g
@@ -71,7 +78,7 @@ private theorem start : Fixed true 0 := by
     fun _ ↦ ns simplyConnectedSpace_of_aspherical_of_finiteFundamentalGroup
   have na : ¬ AbelianFundamentalGroupSpace X :=
     fun _ ↦ nf finiteFundamentalGroup_of_abelian_of_trivialFirstHomology
-  refine ⟨X, o, inferInstance, inferInstance, f,
+  refine ⟨
     ⟨inferInstance, ?_, (eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero X).mp hz,
       fun _ ↦ nf (dimAtMostOneSpace_trivialFirstHomology_finiteFundamentalGroup
       doubleOverlapCoverFreeFundamentalGroup)⟩, fixedPointProperty_iff.mpr fp⟩
@@ -81,35 +88,39 @@ private theorem start : Fixed true 0 := by
     iff_of_false nh Bool.false_ne_true, iff_of_false nq Bool.false_ne_true,
     iff_of_true tf rfl, iff_of_true h1 rfl⟩
 
-private theorem add {l r q : Bool} {n m : ℤ} (a : Fixed l n)
-    {Y : Type} [PartialOrder Y] [TopologicalSpace Y] [Topology.IsUpperSet Y]
-    [Finite Y] [PathConnectedSpace Y] [AsphericalSpace Y]
-    (first : TrivialFirstHomologySpace Y ↔ q = true)
-    (b : FixedPointProperty Y) (tf : TorsionFreeHomologySpace Y ↔ r = true)
-    (eu : eulerNumber Y = m) : Fixed (l && r) (n + m - 1) q := by
-  obtain ⟨X, _, _, _, _, h, fp⟩ := a
+/-- Subdivide the two chosen edges before attaching any further spaces. -/
+@[expose] def start : Fixed true 0 :=
+  let p := Punctured.fullFixedModel
+  ⟨p.model, p.anchor, fromCylinder p⟩
+
+/-- Attach the second space at two given maximal points. -/
+@[expose] def add {l r q : Bool} {n m d : ℤ} (a : Fixed l n) (b : Model)
+    (y : {z : b.carrier // IsMax z})
+    [PathConnectedSpace b.carrier] [AsphericalSpace b.carrier]
+    (first : TrivialFirstHomologySpace b.carrier ↔ q = true)
+    (fixed : FixedPointProperty b.carrier) (tf : TorsionFreeHomologySpace b.carrier ↔ r = true)
+    (eu : eulerNumber b.carrier = m) (eq : n + m - 1 = d) : Fixed (l && r) d q := by
+  let x := a.anchor
+  let w := FixedWedge.joined a.model b x.val y.val
+  let z : axes x.val y.val := ⟨(x.val, y.val), Or.inl rfl⟩
+  have hz : IsMax z := fun _ h ↦ ⟨x.property h.1, y.property h.2⟩
+  refine ⟨w, ⟨z, hz⟩, ?_⟩
+  obtain ⟨h, fp⟩ := a.facts
   have := h.connected
-  have := t0Space_of_isUpperSet (α := X)
-  have := t0Space_of_isUpperSet (α := Y)
-  obtain ⟨x, -, mx⟩ := Finite.exists_le_maximal (p := fun _ : X ↦ True)
-    (a := Classical.arbitrary X) trivial
-  obtain ⟨y, -, my⟩ := Finite.exists_le_maximal (p := fun _ : Y ↦ True)
-    (a := Classical.arbitrary Y) trivial
-  have hx : IsMax x := fun _ h ↦ mx.2 trivial h
-  have hy : IsMax y := fun _ h ↦ my.2 trivial h
-  obtain ⟨ht, wide, U, V, p, hw, ⟨i⟩, ⟨j⟩⟩ := axes_data hx hy h.wide
-  have := t0Space_of_isUpperSet (α := axes x y)
-  refine ⟨axes x y, inferInstance, inferInstance, inferInstance, inferInstance,
-    ⟨ht, ?_, by rw [PerfectWedge.euler hw i j, h.number, eu], wide⟩,
-    FixedWedge.fixed hw i j fp b⟩
+  obtain ⟨ht, wide, U, V, p, hw, ⟨i⟩, ⟨j⟩⟩ := axes_data x.property y.property h.wide
+  have := t0Space_of_isUpperSet (α := axes x.val y.val)
+  change PerfectWedge.Piece (axes x.val y.val) _ _ _ ∧ FixedPointProperty (axes x.val y.val)
+  refine ⟨⟨ht, ?_, by rw [PerfectWedge.euler hw i j, h.number, eu, eq], wide⟩,
+    FixedWedge.fixed hw i j fp fixed⟩
   exact agreesRight hw i j h.homotopy inferInstance first tf
 
-private theorem twice : Fixed true (-1) := by
-  obtain ⟨X, _, _, _, _, h, fp⟩ := start
+/-- Join two copies of the subdivided cylinder at the distinguished points. -/
+@[expose] def twice : Fixed true (-1) := by
+  have h := start.facts.1
   have := h.connected
   have := h.homotopy.aspherical.mpr rfl
-  have := h.homotopy.trivialFirstHomology.mpr rfl
-  exact add start h.homotopy.trivialFirstHomology fp h.homotopy.torsionFreeHomology h.number
+  exact add (l := true) (r := true) start start.model start.anchor h.homotopy.trivialFirstHomology
+    start.facts.2 h.homotopy.torsionFreeHomology h.number rfl
 
 theorem rational_euler {Y : Type} [TopologicalSpace Y] [Finite Y] [T0Space Y]
     (hq : RationallyAcyclicSpace Y) : eulerNumber Y = 1 := by
@@ -127,70 +138,81 @@ theorem rational_euler {Y : Type} [TopologicalSpace Y] [Finite Y] [T0Space Y]
     exact finrank_zero_of_subsingleton
   simp [h0, hpos]
 
-private theorem torsion {n : ℤ} (a : Fixed true n) : Fixed false n := by
-  obtain ⟨hq, h1, nt⟩ := Degree.homology
-  have := hq.pathConnected
-  have := Degree.model_aspherical
-  have := t0Space_of_isUpperSet (α := Degree.Model)
-  have fp : FixedPointProperty Degree.Model := fixedPointProperty_of_rationallyAcyclicSpace _
-  simpa using add (r := false) (q := true) a (iff_of_true h1 rfl) fp
-    (iff_of_false nt Bool.false_ne_true) (rational_euler hq)
+/-- Attach the Degree cylinder at its first maximum. -/
+@[expose] def torsion {n : ℤ} (a : Fixed true n) : Fixed false n true := by
+  let b := Degree.concrete
+  have : PathConnectedSpace b.carrier := Degree.homology.1.pathConnected
+  have : AsphericalSpace b.carrier := Degree.model_aspherical
+  have hq : RationallyAcyclicSpace b.carrier := Degree.homology.1
+  have fp := fixedPointProperty_of_rationallyAcyclicSpace b.carrier
+  exact add (r := false) a b (FixedWedge.firstMax b) (iff_of_true Degree.homology.2.1 rfl)
+    fp (iff_of_false Degree.homology.2.2 Bool.false_ne_true) (rational_euler hq) (by omega)
 
-private theorem klein {n : ℤ} (a : Fixed true n) : Fixed false n false := by
-  obtain ⟨hq, nh⟩ := KleinAttachment.homology
-  have := hq.pathConnected
-  have := KleinAttachment.model_aspherical
-  have := t0Space_of_isUpperSet (α := KleinAttachment.Model)
-  have nt : ¬ TorsionFreeHomologySpace KleinAttachment.Model :=
+/-- Attach the KleinAttachment cylinder at its first maximum. -/
+@[expose] def klein {n : ℤ} (a : Fixed true n) : Fixed false n false := by
+  let b := KleinAttachment.concrete
+  have : PathConnectedSpace b.carrier := KleinAttachment.homology.1.pathConnected
+  have : AsphericalSpace b.carrier := KleinAttachment.model_aspherical
+  have hq : RationallyAcyclicSpace b.carrier := KleinAttachment.homology.1
+  have fp := fixedPointProperty_of_rationallyAcyclicSpace b.carrier
+  have nh : ¬ TrivialFirstHomologySpace b.carrier := KleinAttachment.homology.2
+  have nt : ¬ TorsionFreeHomologySpace b.carrier :=
     fun _ ↦ nh trivialFirstHomology_of_rationallyAcyclic_of_torsionFreeHomology
-  have fp : FixedPointProperty KleinAttachment.Model :=
-    fixedPointProperty_of_rationallyAcyclicSpace _
-  simpa using add (r := false) (q := false) a (iff_of_false nh Bool.false_ne_true) fp
-    (iff_of_false nt Bool.false_ne_true) (rational_euler hq)
+  exact add (r := false) a b (FixedWedge.firstMax b) (iff_of_false nh Bool.false_ne_true)
+    fp (iff_of_false nt Bool.false_ne_true) (rational_euler hq) (by omega)
 
-private theorem pack {tf perfect : Bool} {n : ℤ} (a : Fixed tf n perfect) :
-    FixedWedge.profile (values tf perfect) (decide (n = 0)) true true true ∈ realisedRows := by
-  obtain ⟨X, _, _, _, _, h, fp⟩ := a
-  have := h.connected
-  have := t0Space_of_isUpperSet (α := X)
-  exact FixedWedge.fixed_mem h.wide fp h.homotopy rfl (by
-    rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, h.number, decide_eq_true_iff])
+/-- Mark the specified fixed-point model and certify its packed profile. -/
+@[expose] def certify (a : Model) {tf perfect : Bool} {n : ℤ} {w : ℕ}
+    (s : PerfectWedge.Piece a.carrier tf n perfect ∧ FixedPointProperty a.carrier)
+    (eq : FixedWedge.profile (values tf perfect) (decide (n = 0)) true true true = wordRow32 w) :
+    Certified w := by
+  refine ⟨FixedWedge.breakSymmetry a, ?_⟩
+  unfold Model.Realises
+  rw [← eq]
+  have := s.1.connected
+  exact FixedWedge.marked_agrees a s.1.wide (iff_of_true s.2 rfl) s.1.homotopy rfl (by
+    rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, s.1.number, decide_eq_true_iff])
 
-theorem freeZero : wordRow32 3835176128 ∈ realisedRows := by
-  have h := pack (start)
-  convert h using 1
-  funext i
-  fin_cases i <;> rfl
+/-- Certify the marked version of a fixed-point order. -/
+@[expose] def pack {tf perfect : Bool} {n : ℤ} {w : ℕ} (a : Fixed tf n perfect)
+    (eq : FixedWedge.profile (values tf perfect) (decide (n = 0)) true true true = wordRow32 w) :
+    Certified w := certify a.model a.facts eq
 
-theorem freeNegative : wordRow32 1687692480 ∈ realisedRows := by
-  have h := pack (twice)
-  convert h using 1
-  funext i
-  fin_cases i <;> rfl
+/-- The marked order for profile 3835176128. -/
+@[expose] def freeZeroModel : Certified 3835176128 :=
+  pack (start) (by funext i; fin_cases i <;> rfl)
 
-theorem torsionZero : wordRow32 3298305216 ∈ realisedRows := by
-  have h := pack (torsion start)
-  convert h using 1
-  funext i
-  fin_cases i <;> rfl
+theorem freeZero : wordRow32 3835176128 ∈ realisedRows := freeZeroModel.mem
 
-theorem torsionNegative : wordRow32 1150821568 ∈ realisedRows := by
-  have h := pack (torsion twice)
-  convert h using 1
-  funext i
-  fin_cases i <;> rfl
+/-- The marked order for profile 1687692480. -/
+@[expose] def freeNegativeModel : Certified 1687692480 :=
+  pack (twice) (by funext i; fin_cases i <;> rfl)
 
-theorem kleinZero : wordRow32 2224563392 ∈ realisedRows := by
-  have h := pack (klein start)
-  convert h using 1
-  funext i
-  fin_cases i <;> rfl
+theorem freeNegative : wordRow32 1687692480 ∈ realisedRows := freeNegativeModel.mem
 
-theorem kleinNegative : wordRow32 77079744 ∈ realisedRows := by
-  have h := pack (klein twice)
-  convert h using 1
-  funext i
-  fin_cases i <;> rfl
+/-- The marked order for profile 3298305216. -/
+@[expose] def torsionZeroModel : Certified 3298305216 :=
+  pack (torsion start) (by funext i; fin_cases i <;> rfl)
+
+theorem torsionZero : wordRow32 3298305216 ∈ realisedRows := torsionZeroModel.mem
+
+/-- The marked order for profile 1150821568. -/
+@[expose] def torsionNegativeModel : Certified 1150821568 :=
+  pack (torsion twice) (by funext i; fin_cases i <;> rfl)
+
+theorem torsionNegative : wordRow32 1150821568 ∈ realisedRows := torsionNegativeModel.mem
+
+/-- The marked order for profile 2224563392. -/
+@[expose] def kleinZeroModel : Certified 2224563392 :=
+  pack (klein start) (by funext i; fin_cases i <;> rfl)
+
+theorem kleinZero : wordRow32 2224563392 ∈ realisedRows := kleinZeroModel.mem
+
+/-- The marked order for profile 77079744. -/
+@[expose] def kleinNegativeModel : Certified 77079744 :=
+  pack (klein twice) (by funext i; fin_cases i <;> rfl)
+
+theorem kleinNegative : wordRow32 77079744 ∈ realisedRows := kleinNegativeModel.mem
 
 open Pi1Cert.Examples MapSearch.FPPModels HigmanAspherical
 
@@ -280,18 +302,6 @@ theorem twoCircles : PerfectWedge.Piece second.carrier true (-1) false ∧
   exact addCircle first _ (FixedWedge.firstMax first).property fp
     (fun t ↦ Bool.false_ne_true (h.homotopy.abelianFundamentalGroup.mp t))
     (fun t ↦ Bool.false_ne_true (h.homotopy.finiteFundamentalGroup.mp t)) h.number
-
-/-- Mark the specified fixed-point model and certify its packed profile. -/
-@[expose] def certify (a : Model) {tf perfect : Bool} {n : ℤ} {w : ℕ}
-    (s : PerfectWedge.Piece a.carrier tf n perfect ∧ FixedPointProperty a.carrier)
-    (eq : FixedWedge.profile (values tf perfect) (decide (n = 0)) true true true = wordRow32 w) :
-    Certified w := by
-  refine ⟨FixedWedge.breakSymmetry a, ?_⟩
-  unfold Model.Realises
-  rw [← eq]
-  have := s.1.connected
-  exact FixedWedge.marked_agrees a s.1.wide (iff_of_true s.2 rfl) s.1.homotopy rfl (by
-    rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, s.1.number, decide_eq_true_iff])
 
 /-- One circle gives Euler characteristic zero. -/
 @[expose] def circleZeroModel : Certified 2761434304 :=

@@ -23,9 +23,10 @@ def recipes(p: compact.Plan) -> dict[int, str]:
             assert term.startswith("(pair_word ")
             entries[w] = term[1:-1].replace("pair_word ", "Certified.pair ", 1)
     for w, (module, term, _) in sorted(compact.STRUCTURAL.items()):
-        if module in {"FastFixedAbelian", "FastFixedCircle", "FastDegreeRows", "FastPuncturedRows"} or (
-            module == "FastJoinRows" and term.startswith("DoubleCylinder.JoinRows.circle")
-        ):
+        if module in {
+            "FastFixedAbelian", "FastFixedCircle", "FastDegreeRows", "FastPuncturedRows",
+            "FastJoinRows",
+        }:
             entries[w] = term + "Model"
         elif module == "FastAttachmentRows":
             if term == "attachedWedge":
