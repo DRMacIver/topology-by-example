@@ -15,13 +15,19 @@ def test_compact_plan():
     previous = gen.unions.OUTPUT.read_text()
     additions = previous.split("def additional : List ℕ :=", 1)[1].split("]", 1)[0]
     known.update(map(int, re.findall(r"\d+", additions)))
-    earlier = gen.closure(known)
+    earlier = gen.closure(known, connected_only=True)
     assert len(earlier) == 1617
     assert earlier <= p.words()
     before = {w: s for w, s in gen.sources().items() if not s.namespace.startswith("FastWedges")}
-    prev = gen.closure(before.keys() | gen.unions.candidates(gen.unions.metrics(before)).keys())
+    prev = gen.closure(before.keys() | gen.unions.candidates(gen.unions.metrics(before)).keys(),
+                       connected_only=True)
     assert prev <= p.words()
-    extra = p.words() - prev
+    base = gen.sources()
+    wedges = gen.closure(base.keys() | gen.unions.candidates(gen.unions.metrics(base)).keys(),
+                         connected_only=True)
+    assert wedges <= p.words()
+    assert len(p.words() - wedges) == 41
+    extra = wedges - prev
     assert len(extra) == 94
     assert all((w >> 22) & 511 in (272, 336, 400) for w in extra)
     new = prev - earlier
@@ -31,9 +37,8 @@ def test_compact_plan():
     assert sum((w >> 22) & 511 in (272, 400, 402) for w in new) == 40
     assert p.words() <= gen.doubles.allowed()
     assert len(p.direct) <= 217
-    base = gen.sources()
     assert all(base[w] == s for w, s in p.direct.items())
-    assert all(gen.doubles.double(x) == w for w, x in p.copies.items())
+    assert all(gen.doubles.double(x, connected_only=False) == w for w, x in p.copies.items())
     assert all(gen.twin(x) == w for w, x in p.twins.items())
     edges = p.caps | p.copies | p.twins
     for w in p.words():

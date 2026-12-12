@@ -59,9 +59,9 @@ theorem withCap {w v : ℕ} {l : List ℕ} (h : wordRow32 w ∈ realisedRows)
   .cons h (.cons (FastCap.cap_word h hc.1 hc.2.1 (hc.2.2 ▸ cap_eq w)) hl)
 
 theorem double_word {w v : ℕ} (h : wordRow32 w ∈ realisedRows)
-    (hd : w.testBit 13 = true ∧ w.testBit 0 = false ∧ double w = v) :
+    (hd : w.testBit 0 = false ∧ double w = v) :
     wordRow32 v ∈ realisedRows :=
-  FastSum.double_word h hd.1 hd.2.1 (hd.2.2 ▸ double_eq w)
+  (funext (hd.2 ▸ double_eq w)) ▸ FastSum.double_mem h hd.1
 
 theorem pair_word {a b : Code} {w v t : ℕ}
     (h : a.RealisesWord32 w) (k : b.RealisesWord32 v)

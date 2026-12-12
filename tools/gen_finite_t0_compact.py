@@ -53,13 +53,13 @@ def twin(w: int) -> int | None:
     return (w & ~192) | 1024 | ((w & 64) << 1)
 
 
-def closure(words: set[int]) -> set[int]:
+def closure(words: set[int], *, connected_only: bool = False) -> set[int]:
     """Close under the unary constructions, including iterated twins."""
     seen = set(words)
     queue = list(seen)
     while queue:
         w = queue.pop()
-        for v in (doubles.double(w), twin(w)):
+        for v in (doubles.double(w, connected_only=connected_only), twin(w)):
             if v is not None and v not in seen:
                 seen.add(v)
                 queue.append(v)
@@ -76,7 +76,7 @@ def compose(direct: dict[int, doubles.Source], data: dict[int, tuple[int, int]])
 
     def expand(roots: list[int]) -> None:
         for w in roots:
-            for child, edges in [(doubles.double(w), p.copies), (twin(w), p.twins)]:
+            for child, edges in [(doubles.double(w, connected_only=False), p.copies), (twin(w), p.twins)]:
                 if child is None or child in reached:
                     continue
                 edges[child] = w

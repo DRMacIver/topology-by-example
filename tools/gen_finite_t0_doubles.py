@@ -24,9 +24,9 @@ class Source:
     namespace: str
 
 
-def double(word: int) -> int | None:
-    """Mirror FastSum.doubleRow on connected nondiscrete rows."""
-    if not word & (1 << 13) or word & 1:
+def double(word: int, *, connected_only: bool = True) -> int | None:
+    """Mirror FastSum.doubleRow on nondiscrete rows, optionally restricting the seed list."""
+    if (connected_only and not word & (1 << 13)) or word & 1:
         return None
     return (word & sum(1 << i for i in PRESERVED)) | ((word & (1 << 6)) << 1)
 

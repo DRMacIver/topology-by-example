@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Slices.FiniteT0.ConstructionsSum
 public import TopologyByExample.Wip.FiniteT0FullCode
+public import TopologyByExample.Wip.FiniteT0FastReturn
 
 /-!
 # Reusing components in finite space witnesses
@@ -14,7 +15,7 @@ public import TopologyByExample.Wip.FiniteT0FullCode
 Every chain above a point in a disjoint sum lies in the same summand as the point.
 Consequently the Euler weights are unchanged and the Euler numbers add.
 The homotopy invariants follow from the two clopen embeddings. For two copies of a
-connected space the swap commutes with every automorphism exactly when the original
+finite space the swap commutes with every automorphism exactly when the original
 space is rigid. This determines the automorphism coordinates without a new search.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
@@ -120,15 +121,16 @@ theorem agrees_sum [Nonempty X] [Nonempty Y] {a b : HomotopyValues}
     and_congr hl.torsionFreeHomology hr.torsionFreeHomology,
     and_congr hl.trivialFirstHomology hr.trivialFirstHomology]
 
-theorem abelian_double_iff [PartialOrder X] [Topology.IsUpperSet X] [PreconnectedSpace X] :
+theorem abelian_double_iff [PartialOrder X] [Topology.IsUpperSet X] [Finite X] :
     AbelianHomeomorphismGroup (X ⊕ X) ↔ RigidSpace X := by
-  refine ⟨fun h ↦ ⟨fun f ↦ ?_⟩, fun _ ↦ abelianHomeomorphismGroup_sum_self⟩
+  refine ⟨fun h ↦ ⟨fun f ↦ ?_⟩,
+    fun hr ↦ abelianHomeomorphismGroup_iff.2 (FastReturn.commute (rigidSpace_iff.1 hr))⟩
   ext x
   have hc := DFunLike.congr_fun
     (h.out (f.sumCongr (Homeomorph.refl X)) (Homeomorph.sumComm X X)) (inl x)
   exact inr_injective (show (inr (f x) : X ⊕ X) = inr x from hc)
 
-/-- Row of the sum of two copies of a preconnected nondiscrete space. -/
+/-- Row of the sum of two copies of a nondiscrete space. -/
 def doubleRow (r : Slices.Row 32) : Slices.Row 32 :=
   ![false, false, false, false, false, false, false, r 6, r 8, r 9, r 10, r 11, r 12,
     false, false, false, false, false, false, false, false, r 21, false, r 23, r 24,
@@ -149,12 +151,11 @@ private theorem doubled_homotopy {X : Type} [TopologicalSpace X] [Nonempty X]
     ⟨h 22, h 23, h 24, h 25, h 26, h 27, h 28, h 29, h 30⟩
   simpa only [combine, Bool.and_self] using agrees_sum ha ha
 
-theorem double_mem {r : Slices.Row 32} (hr : r ∈ realisedRows) (hc : r 13 = true)
+theorem double_mem {r : Slices.Row 32} (hr : r ∈ realisedRows)
     (hd : r 0 = false) : doubleRow r ∈ realisedRows := by
   obtain ⟨A, _, _, _, h⟩ := hr
   let : PartialOrder A := specializationOrder A
   let : Topology.IsUpperSet A := FiniteT0.isUpperSet_specializationOrder A
-  have : PreconnectedSpace A := (h 13).mpr hc
   have hn : ¬ DiscreteTopology A := fun d ↦ Bool.false_ne_true (hd.symm.trans ((h 0).mp d))
   rw [FiniteT0.discreteTopology_iff_le_eq] at hn
   push Not at hn
@@ -203,8 +204,8 @@ theorem double_mem {r : Slices.Row 32} (hr : r ∈ realisedRows) (hc : r 13 = tr
     hh.trivialFirstHomology, doubled_euler.trans (h 31)]
 
 theorem double_word {w v : ℕ} (hw : wordRow32 w ∈ realisedRows)
-    (hc : w.testBit 13 = true) (hd : w.testBit 0 = false)
+    (_hc : w.testBit 13 = true) (hd : w.testBit 0 = false)
     (he : ∀ i, doubleRow (wordRow32 w) i = wordRow32 v i) : wordRow32 v ∈ realisedRows :=
-  (funext he) ▸ double_mem hw hc hd
+  (funext he) ▸ double_mem hw hd
 
 end TopologyByExample.FinitePoset.FastSum
