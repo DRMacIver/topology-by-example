@@ -323,17 +323,17 @@ private theorem fact60 : ¬(Finite (ℝ × Set.Ico (0 : ℝ) 1)) :=
 private theorem fact61 : T0Space (ℝ × Set.Ico (0 : ℝ) 1) :=
   propLogic15 _ _ _ Shared01.fact71 Shared02.fact82 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
 private theorem fact62 : ¬(TopologyByExample.RigidSpace (sp0)) :=
-  propLogic50 _ _ fact1 («conditional_rule.open-extension-rigid» (X := (sp2)))
+  propLogic49 _ _ fact1 («conditional_rule.open-extension-rigid» (X := (sp2)))
 private theorem fact63 : ¬(TopologyByExample.FiniteHomeomorphismGroup (sp0)) :=
-  propLogic50 _ _ fact3 («conditional_rule.open-extension-finite-homeo» (X := (sp2)))
+  propLogic49 _ _ fact3 («conditional_rule.open-extension-finite-homeo» (X := (sp2)))
 private theorem fact64 : ¬(TopologyByExample.CountableHomeomorphismGroup (sp0)) :=
-  propLogic50 _ _ fact9 («conditional_rule.open-extension-countable-homeo» (X := (sp2)))
+  propLogic49 _ _ fact9 («conditional_rule.open-extension-countable-homeo» (X := (sp2)))
 private theorem fact65 : ¬(TopologyByExample.AbelianHomeomorphismGroup (sp0)) :=
-  propLogic50 _ _ fact14 («conditional_rule.open-extension-abelian-homeo» (X := (sp2)))
+  propLogic49 _ _ fact14 («conditional_rule.open-extension-abelian-homeo» (X := (sp2)))
 private theorem fact66 : ¬(TopologyByExample.TorsionHomeomorphismGroup (sp0)) :=
-  propLogic50 _ _ fact2 («conditional_rule.open-extension-torsion-homeo» (X := (sp2)))
+  propLogic49 _ _ fact2 («conditional_rule.open-extension-torsion-homeo» (X := (sp2)))
 private theorem fact67 : ¬(TopologyByExample.CompactOpenHomeoGroup (sp0)) :=
-  propLogic50 _ _ fact0 («conditional_rule.open-extension-compact-open-homeo-group» (X := (sp2)))
+  propLogic49 _ _ fact0 («conditional_rule.open-extension-compact-open-homeo-group» (X := (sp2)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition68 : Nonempty (sp2) := by
@@ -351,7 +351,7 @@ private theorem fact70 : T0Space (sp0) :=
   propLogic35 _ _ fact12 («conditional_rule.open-extension-t0» (X := (sp2)))
 private theorem fact71 : ¬(T1Space (sp0)) :=
   have _h138 : Nonempty (sp2) := condition68
-  propLogic56 _ («conditional_rule.open-extension-not-t1» (X := (sp2)))
+  propLogic55 _ («conditional_rule.open-extension-not-t1» (X := (sp2)))
 private theorem fact72 : ¬(TopologyByExample.BihomogeneousSpace (sp0)) :=
   propLogic22 _ _ _ fact70 fact71 (fun _ _ ↦ «conditional_rule.t0-bihomogeneous-implies-t1» (X := (sp0)))
 private theorem fact73 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (sp0)) :=
@@ -368,43 +368,43 @@ private theorem fact77 : TopologyByExample.HomeomorphismFixedPointProperty (sp0)
 private theorem fact78 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (sp0)) :=
   propLogic11 _ _ fact76 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (sp0)))
 private theorem fact79 : ¬(TopologicalSpace.SeparableSpace (sp0)) :=
-  propLogic50 _ _ fact7 («conditional_rule.open-extension-separable» (X := (sp2)))
+  propLogic49 _ _ fact7 («conditional_rule.open-extension-separable» (X := (sp2)))
 private theorem fact80 : TopologyByExample.CountableDenseHomogeneousSpace (sp0) :=
   propLogic7 _ _ fact79 (fun h1 ↦ «conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := (sp0)) (h1 := h1))
 private theorem fact81 : ¬(CompletelyRegularSpace (sp0)) :=
   have _h160 : Nonempty (sp2) := condition68
-  propLogic56 _ («conditional_rule.open-extension-not-completely-regular» (X := (sp2)))
+  propLogic55 _ («conditional_rule.open-extension-not-completely-regular» (X := (sp2)))
 private theorem fact82 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp0)) :=
   propLogic2 _ _ fact81 (fun _ ↦ «conditional_rule.admits-group-implies-completely-regular» (X := (sp0)))
 private theorem fact83 : ¬(T2Space (sp0)) :=
   have _h164 : Nonempty (sp2) := condition68
-  propLogic56 _ («conditional_rule.open-extension-not-t2» (X := (sp2)))
+  propLogic55 _ («conditional_rule.open-extension-not-t2» (X := (sp2)))
 private theorem fact84 : CompactSpace (sp0) :=
   propLogic100 _ («conditional_rule.open-extension-compact» (X := (sp2)))
 private theorem fact85 : PreconnectedSpace (sp0) :=
   propLogic100 _ («conditional_rule.open-extension-connected» (X := (sp2)))
 private theorem fact86 : ¬(TopologicalSpace.MetrizableSpace (sp0)) :=
   have _h171 : Nonempty (sp2) := condition68
-  propLogic56 _ («conditional_rule.open-extension-not-metrizable» (X := (sp2)))
+  propLogic55 _ («conditional_rule.open-extension-not-metrizable» (X := (sp2)))
 private theorem fact87 : ¬(DiscreteTopology (sp0)) :=
   have _h174 : Nonempty (sp2) := condition68
-  propLogic56 _ («conditional_rule.open-extension-not-discrete» (X := (sp2)))
+  propLogic55 _ («conditional_rule.open-extension-not-discrete» (X := (sp2)))
 private theorem fact88 : ¬(Finite (sp0)) :=
-  propLogic50 _ _ fact24 («conditional_rule.open-extension-finite» (X := (sp2)))
+  propLogic49 _ _ fact24 («conditional_rule.open-extension-finite» (X := (sp2)))
 private theorem fact89 : ¬(TopologyByExample.RigidSpace (sp3)) :=
-  propLogic71 _ _ _ Shared02.fact32 («conditional_rule.sum-not-rigid-clauses» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
+  propLogic70 _ _ _ Shared02.fact32 («conditional_rule.sum-not-rigid-clauses» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
 private theorem fact90 : ¬(TopologyByExample.FiniteHomeomorphismGroup (sp3)) :=
-  propLogic71 _ _ _ Shared02.fact21 («conditional_rule.sum-finite-homeo-reflects» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
+  propLogic70 _ _ _ Shared02.fact21 («conditional_rule.sum-finite-homeo-reflects» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
 private theorem fact91 : ¬(TopologyByExample.CountableHomeomorphismGroup (sp3)) :=
-  propLogic71 _ _ _ Shared02.fact18 («conditional_rule.sum-countable-homeo-reflects» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
+  propLogic70 _ _ _ Shared02.fact18 («conditional_rule.sum-countable-homeo-reflects» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
 private theorem fact92 : ¬(TopologyByExample.AbelianHomeomorphismGroup (sp3)) :=
-  propLogic71 _ _ _ Shared02.fact7 («conditional_rule.sum-abelian-homeo-reflects» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
+  propLogic70 _ _ _ Shared02.fact7 («conditional_rule.sum-abelian-homeo-reflects» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
 private theorem fact93 : ¬(TopologyByExample.TorsionHomeomorphismGroup (sp3)) :=
-  propLogic71 _ _ _ Shared02.fact20 («conditional_rule.sum-torsion-homeo-reflects» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
+  propLogic70 _ _ _ Shared02.fact20 («conditional_rule.sum-torsion-homeo-reflects» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
 private theorem fact94 : CompactSpace (sp3) :=
-  propLogic73 _ _ _ Shared02.fact10 Shared00.fact61 («conditional_rule.sum-compact» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
+  propLogic72 _ _ _ Shared02.fact10 Shared00.fact61 («conditional_rule.sum-compact» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
 private theorem fact95 : T2Space (sp3) :=
-  propLogic73 _ _ _ Shared02.fact36 Shared00.fact80 («conditional_rule.sum-t2» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
+  propLogic72 _ _ _ Shared02.fact36 Shared00.fact80 («conditional_rule.sum-t2» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
 private theorem fact96 : TopologyByExample.CompactOpenHomeoGroup (sp3) :=
   propLogic16 _ _ _ fact94 fact95 (fun _ _ ↦ «conditional_rule.compact-t2-implies-compact-open-homeo-group» (X := (sp3)))
 private theorem fact97 : ¬(LocallyConnectedSpace (ℕ → Bool)) :=
@@ -448,55 +448,55 @@ private theorem fact106 : ¬(TopologyByExample.BihomogeneousSpace (sp3)) :=
 private theorem fact107 : ¬(PreconnectedSpace (sp3)) :=
   have _h216 : Nonempty (ℕ → Bool) := condition101
   have _h217 : Nonempty (Circle × unitInterval) := condition104
-  propLogic56 _ («conditional_rule.sum-not-connected» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
+  propLogic55 _ («conditional_rule.sum-not-connected» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
 private theorem fact108 : ¬(TotallySeparatedSpace (Circle × unitInterval)) :=
   have _h221 : Nonempty Circle := condition102
   have _h222 : Nonempty unitInterval := condition103
   propLogic92 _ _ _ Shared00.fact59 («conditional_rule.product-totally-separated» (X := (Circle)) (Y := (unitInterval)))
 private theorem fact109 : ¬(TotallySeparatedSpace (sp3)) :=
-  propLogic75 _ _ _ fact108 («conditional_rule.sum-totally-separated» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
+  propLogic74 _ _ _ fact108 («conditional_rule.sum-totally-separated» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
 private theorem fact110 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (sp3)) :=
-  propLogic58 _ _ _ fact107 fact109 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (sp3)) (h2 := h2))
+  propLogic57 _ _ _ fact107 fact109 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (sp3)) (h2 := h2))
 private theorem fact111 : ¬(DiscreteTopology (sp3)) :=
-  propLogic76 _ _ _ Shared02.fact6 («conditional_rule.sum-discrete» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
+  propLogic75 _ _ _ Shared02.fact6 («conditional_rule.sum-discrete» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
 private theorem fact112 : ¬(TopologyByExample.UniquelyHomogeneousSpace (sp3)) :=
-  propLogic51 _ _ _ fact107 fact111 (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (sp3)) (h2 := h2))
+  propLogic50 _ _ _ fact107 fact111 (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (sp3)) (h2 := h2))
 private theorem fact113 : TopologyByExample.FinitelyManyOrbitsSpace (sp3) :=
   propLogic44 _ _ _ Shared02.fact22 Shared00.fact65 (fun _ _ ↦ «conditional_rule.sum-finitely-many-orbits» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
 private theorem fact114 : ¬(TopologyByExample.OpenOrbitsSpace (sp3)) :=
-  propLogic75 _ _ _ Shared00.fact71 («conditional_rule.sum-open-orbits» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
+  propLogic74 _ _ _ Shared00.fact71 («conditional_rule.sum-open-orbits» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
 private theorem fact115 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (sp3)) :=
-  propLogic77 _ _ _ Shared02.fact24 Shared00.fact67 («conditional_rule.sum-hfpp-reflects» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
+  propLogic76 _ _ _ Shared02.fact24 Shared00.fact67 («conditional_rule.sum-hfpp-reflects» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
 private theorem fact116 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (sp3)) :=
   propLogic11 _ _ fact114 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (sp3)))
 private theorem fact117 : SecondCountableTopology (sp3) :=
-  propLogic73 _ _ _ Shared02.fact31 Shared00.fact74 («conditional_rule.sum-second-countable» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
+  propLogic72 _ _ _ Shared02.fact31 Shared00.fact74 («conditional_rule.sum-second-countable» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
 private theorem fact118 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp3)) :=
   propLogic29 _ _ _ fact117 fact114 (fun _ _ ↦ «conditional_rule.second-countable-cdh-implies-open-orbits» (X := (sp3)))
 private theorem fact119 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp3)) :=
   propLogic2 _ _ fact106 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (sp3)))
 private theorem fact120 : T1Space (sp3) :=
-  propLogic73 _ _ _ Shared02.fact35 Shared00.fact79 («conditional_rule.sum-t1» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
+  propLogic72 _ _ _ Shared02.fact35 Shared00.fact79 («conditional_rule.sum-t1» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
 private theorem fact121 : TopologicalSpace.MetrizableSpace (sp3) :=
-  propLogic73 _ _ _ Shared02.fact26 Shared00.fact70 («conditional_rule.sum-metrizable» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
+  propLogic72 _ _ _ Shared02.fact26 Shared00.fact70 («conditional_rule.sum-metrizable» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
 private theorem fact122 : ¬(Finite (sp3)) :=
-  propLogic76 _ _ _ Shared02.fact19 («conditional_rule.sum-finite» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
+  propLogic75 _ _ _ Shared02.fact19 («conditional_rule.sum-finite» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
 private theorem fact123 : T0Space (sp3) :=
-  propLogic73 _ _ _ Shared02.fact4 Shared00.fact78 («conditional_rule.sum-t0» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
+  propLogic72 _ _ _ Shared02.fact4 Shared00.fact78 («conditional_rule.sum-t0» (X := (ℕ → Bool)) (Y := (Circle × unitInterval)))
 private theorem fact124 : ¬(TopologyByExample.RigidSpace (sp1)) :=
-  propLogic71 _ _ _ Shared00.fact29 («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
+  propLogic70 _ _ _ Shared00.fact29 («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
 private theorem fact125 : ¬(TopologyByExample.FiniteHomeomorphismGroup (sp1)) :=
-  propLogic71 _ _ _ Shared00.fact23 («conditional_rule.sum-finite-homeo-reflects» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
+  propLogic70 _ _ _ Shared00.fact23 («conditional_rule.sum-finite-homeo-reflects» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
 private theorem fact126 : ¬(TopologyByExample.CountableHomeomorphismGroup (sp1)) :=
-  propLogic71 _ _ _ Shared00.fact21 («conditional_rule.sum-countable-homeo-reflects» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
+  propLogic70 _ _ _ Shared00.fact21 («conditional_rule.sum-countable-homeo-reflects» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
 private theorem fact127 : ¬(TopologyByExample.AbelianHomeomorphismGroup (sp1)) :=
-  propLogic71 _ _ _ Shared00.fact9 («conditional_rule.sum-abelian-homeo-reflects» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
+  propLogic70 _ _ _ Shared00.fact9 («conditional_rule.sum-abelian-homeo-reflects» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
 private theorem fact128 : ¬(TopologyByExample.TorsionHomeomorphismGroup (sp1)) :=
-  propLogic72 _ _ _ Shared00.fact81 («conditional_rule.sum-torsion-homeo-reflects» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
+  propLogic71 _ _ _ Shared00.fact81 («conditional_rule.sum-torsion-homeo-reflects» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
 private theorem fact129 : CompactSpace (sp1) :=
-  propLogic73 _ _ _ Shared00.fact1 Shared00.fact61 («conditional_rule.sum-compact» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
+  propLogic72 _ _ _ Shared00.fact1 Shared00.fact61 («conditional_rule.sum-compact» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
 private theorem fact130 : T2Space (sp1) :=
-  propLogic73 _ _ _ Shared00.fact2 Shared00.fact80 («conditional_rule.sum-t2» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
+  propLogic72 _ _ _ Shared00.fact2 Shared00.fact80 («conditional_rule.sum-t2» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
 private theorem fact131 : TopologyByExample.CompactOpenHomeoGroup (sp1) :=
   propLogic16 _ _ _ fact129 fact130 (fun _ _ ↦ «conditional_rule.compact-t2-implies-compact-open-homeo-group» (X := (sp1)))
 private theorem fact132 : ¬(LocallyConnectedSpace TopologyByExample.CantorCubeTwoToC.Space) :=
@@ -515,37 +515,37 @@ private theorem fact135 : ¬(TopologyByExample.BihomogeneousSpace (sp1)) :=
 private theorem fact136 : ¬(PreconnectedSpace (sp1)) :=
   have _h279 : Nonempty TopologyByExample.CantorCubeTwoToC.Space := condition133
   have _h280 : Nonempty (Circle × unitInterval) := condition104
-  propLogic56 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
+  propLogic55 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
 private theorem fact137 : ¬(TotallySeparatedSpace (sp1)) :=
-  propLogic75 _ _ _ fact108 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
+  propLogic74 _ _ _ fact108 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
 private theorem fact138 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (sp1)) :=
-  propLogic58 _ _ _ fact136 fact137 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (sp1)) (h2 := h2))
+  propLogic57 _ _ _ fact136 fact137 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (sp1)) (h2 := h2))
 private theorem fact139 : ¬(DiscreteTopology (sp1)) :=
-  propLogic76 _ _ _ Shared00.fact22 («conditional_rule.sum-discrete» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
+  propLogic75 _ _ _ Shared00.fact22 («conditional_rule.sum-discrete» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
 private theorem fact140 : ¬(TopologyByExample.UniquelyHomogeneousSpace (sp1)) :=
-  propLogic51 _ _ _ fact136 fact139 (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (sp1)) (h2 := h2))
+  propLogic50 _ _ _ fact136 fact139 (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (sp1)) (h2 := h2))
 private theorem fact141 : TopologyByExample.FinitelyManyOrbitsSpace (sp1) :=
   propLogic44 _ _ _ Shared00.fact24 Shared00.fact65 (fun _ _ ↦ «conditional_rule.sum-finitely-many-orbits» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
 private theorem fact142 : ¬(TopologyByExample.OpenOrbitsSpace (sp1)) :=
-  propLogic75 _ _ _ Shared00.fact71 («conditional_rule.sum-open-orbits» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
+  propLogic74 _ _ _ Shared00.fact71 («conditional_rule.sum-open-orbits» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
 private theorem fact143 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (sp1)) :=
-  propLogic77 _ _ _ Shared00.fact25 Shared00.fact67 («conditional_rule.sum-hfpp-reflects» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
+  propLogic76 _ _ _ Shared00.fact25 Shared00.fact67 («conditional_rule.sum-hfpp-reflects» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
 private theorem fact144 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (sp1)) :=
   propLogic11 _ _ fact142 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (sp1)))
 private theorem fact145 : ¬(TopologicalSpace.SeparableSpace (sp1)) :=
-  propLogic76 _ _ _ Shared00.fact19 («conditional_rule.sum-separable» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
+  propLogic75 _ _ _ Shared00.fact19 («conditional_rule.sum-separable» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
 private theorem fact146 : TopologyByExample.CountableDenseHomogeneousSpace (sp1) :=
   propLogic7 _ _ fact145 (fun h1 ↦ «conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := (sp1)) (h1 := h1))
 private theorem fact147 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp1)) :=
   propLogic2 _ _ fact135 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (sp1)))
 private theorem fact148 : T1Space (sp1) :=
-  propLogic73 _ _ _ Shared00.fact31 Shared00.fact79 («conditional_rule.sum-t1» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
+  propLogic72 _ _ _ Shared00.fact31 Shared00.fact79 («conditional_rule.sum-t1» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
 private theorem fact149 : ¬(TopologicalSpace.MetrizableSpace (sp1)) :=
-  propLogic76 _ _ _ Shared00.fact27 («conditional_rule.sum-metrizable» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
+  propLogic75 _ _ _ Shared00.fact27 («conditional_rule.sum-metrizable» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
 private theorem fact150 : ¬(Finite (sp1)) :=
-  propLogic76 _ _ _ Shared00.fact8 («conditional_rule.sum-finite» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
+  propLogic75 _ _ _ Shared00.fact8 («conditional_rule.sum-finite» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
 private theorem fact151 : T0Space (sp1) :=
-  propLogic73 _ _ _ Shared00.fact32 Shared00.fact78 («conditional_rule.sum-t0» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
+  propLogic72 _ _ _ Shared00.fact32 Shared00.fact78 («conditional_rule.sum-t0» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
 -- 00000011101101101001000: cocountable-reals
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.

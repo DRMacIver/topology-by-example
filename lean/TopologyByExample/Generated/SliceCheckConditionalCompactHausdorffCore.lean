@@ -30,6 +30,7 @@ public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CWNormal
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.ChartCardinality
@@ -1492,12 +1493,6 @@ theorem «conditional_rule.hereditarily-lindelof-implies-countable-chain-conditi
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-theorem «conditional_rule.hereditarily-lindelof-regular-implies-hereditarily-paracompact» (X : Type _) [TopologicalSpace X] [HereditarilyLindelofSpace X] [RegularSpace X] :
-    TopologyByExample.HereditarilyParacompactSpace X :=
-  TopologyByExample.CompactHausdorff.hereditarilyLindelof_regular_hereditarilyParacompact
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
 theorem «conditional_rule.hereditarily-paracompact-ccc-normal-t1-implies-perfectly-normal» (X : Type _) [TopologicalSpace X] [TopologyByExample.HereditarilyParacompactSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) [NormalSpace X] [T1Space X] :
     PerfectlyNormalSpace X :=
   TopologyByExample.CompactHausdorff.hereditarilyParacompact_ccc_normal_t1_perfectlyNormal h2
@@ -2005,6 +2000,12 @@ theorem «conditional_rule.paracompact-implies-countably-paracompact» (X : Type
 theorem «conditional_rule.paracompact-implies-metacompact» (X : Type _) [TopologicalSpace X] [ParacompactSpace X] :
     TopologyByExample.MetacompactSpace X :=
   inferInstance
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.paracompact-perfectly-normal-implies-hereditarily-paracompact» (X : Type _) [TopologicalSpace X] [ParacompactSpace X] [PerfectlyNormalSpace X] :
+    TopologyByExample.HereditarilyParacompactSpace X :=
+  TopologyByExample.hereditarilyParacompact_of_paracompact_perfectlyNormal
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -2888,12 +2889,6 @@ theorem «conditional_rule.uniform-cone-hereditarily-separable» (X : Type _) [T
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-theorem «conditional_rule.uniform-cone-lindelof» (X : Type _) [TopologicalSpace X] :
-    (LindelofSpace (TopologyByExample.UniformCone X)) ↔ (LindelofSpace X) :=
-  TopologyByExample.UniformCone.lindelofSpace_iff
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
 theorem «conditional_rule.uniform-cone-locally-connected-reflection» (X : Type _) [TopologicalSpace X] :
     ((LocallyConnectedSpace (TopologyByExample.UniformCone X)) → (LocallyConnectedSpace X)) :=
   fun _ ↦ TopologyByExample.UniformCone.locallyConnectedSpace_of
@@ -2948,6 +2943,12 @@ theorem «conditional_rule.uniform-cone-not-zero-dimensional» (X : Type _) [Top
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+theorem «conditional_rule.uniform-cone-paracompact» (X : Type _) [TopologicalSpace X] :
+    (ParacompactSpace (TopologyByExample.UniformCone X)) ↔ (ParacompactSpace X) :=
+  TopologyByExample.UniformCone.paracompactSpace_iff
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 theorem «conditional_rule.uniform-cone-path-connected» (X : Type _) [TopologicalSpace X] :
     ((TopologyByExample.PathPreconnectedSpace (TopologyByExample.UniformCone X))) :=
   inferInstance
@@ -2963,12 +2964,6 @@ theorem «conditional_rule.uniform-cone-perfectly-normal» (X : Type _) [Topolog
 theorem «conditional_rule.uniform-cone-radial-reflection» (X : Type _) [TopologicalSpace X] :
     ((TopologyByExample.RadialSpace (TopologyByExample.UniformCone X)) → (TopologyByExample.RadialSpace X)) :=
   fun h ↦ by let := h; exact TopologyByExample.CompactHausdorff.uniformCone_radial_mp
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-theorem «conditional_rule.uniform-cone-regular» (X : Type _) [TopologicalSpace X] [RegularSpace X] :
-    RegularSpace (TopologyByExample.UniformCone X) :=
-  inferInstance
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]

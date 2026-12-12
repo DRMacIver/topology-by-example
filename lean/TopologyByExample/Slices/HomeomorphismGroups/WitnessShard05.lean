@@ -187,7 +187,7 @@ private theorem fact15 : ¬(Subsingleton (Set.Ico (0 : ℝ) 1)) :=
 private theorem fact16 : ¬(DiscreteTopology (Set.Ico (0 : ℝ) 1)) :=
   propLogic20 _ _ _ fact6 fact15 (fun _ _ ↦ «conditional_rule.discrete-hfpp-implies-subsingleton» (X := (Set.Ico (0 : ℝ) 1)))
 private theorem fact17 : ¬(TopologyByExample.RigidSpace (sp2)) :=
-  propLogic72 _ _ _ Shared03.fact20 («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
+  propLogic71 _ _ _ Shared03.fact20 («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition18 : Nontrivial TopologyByExample.FourPointCrown := by
@@ -228,9 +228,9 @@ private theorem fact25 : ¬(TopologyByExample.HomogeneousSpace (sp2)) :=
   have _h52 : Nonempty Bool := condition19
   propLogic118 _ _ _ _ _ _ _ _ _ _ _ Shared03.fact39 Shared03.fact28 («conditional_rule.sum-connected-td-symmetry» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
 private theorem fact26 : T0Space (sp2) :=
-  propLogic73 _ _ _ Shared03.fact34 Shared03.fact24 («conditional_rule.sum-t0» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
+  propLogic72 _ _ _ Shared03.fact34 Shared03.fact24 («conditional_rule.sum-t0» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
 private theorem fact27 : ¬(T1Space (sp2)) :=
-  propLogic76 _ _ _ Shared03.fact35 («conditional_rule.sum-t1» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
+  propLogic75 _ _ _ Shared03.fact35 («conditional_rule.sum-t1» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
 private theorem fact28 : ¬(TopologyByExample.BihomogeneousSpace (sp2)) :=
   propLogic22 _ _ _ fact26 fact27 (fun _ _ ↦ «conditional_rule.t0-bihomogeneous-implies-t1» (X := (sp2)))
 set_option maxHeartbeats 0 in
@@ -241,39 +241,39 @@ private theorem condition29 : Nonempty TopologyByExample.FourPointCrown := by
 private theorem fact30 : ¬(PreconnectedSpace (sp2)) :=
   have _h63 : Nonempty TopologyByExample.FourPointCrown := condition29
   have _h64 : Nonempty Bool := condition19
-  propLogic56 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
+  propLogic55 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
 private theorem fact31 : ¬(TotallySeparatedSpace (sp2)) :=
-  propLogic76 _ _ _ Shared03.fact52 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
+  propLogic75 _ _ _ Shared03.fact52 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
 private theorem fact32 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (sp2)) :=
-  propLogic58 _ _ _ fact30 fact31 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (sp2)) (h2 := h2))
+  propLogic57 _ _ _ fact30 fact31 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (sp2)) (h2 := h2))
 private theorem fact33 : ¬(DiscreteTopology (sp2)) :=
-  propLogic76 _ _ _ Shared03.fact44 («conditional_rule.sum-discrete» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
+  propLogic75 _ _ _ Shared03.fact44 («conditional_rule.sum-discrete» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
 private theorem fact34 : ¬(TopologyByExample.UniquelyHomogeneousSpace (sp2)) :=
-  propLogic51 _ _ _ fact30 fact33 (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (sp2)) (h2 := h2))
+  propLogic50 _ _ _ fact30 fact33 (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (sp2)) (h2 := h2))
 private theorem fact35 : TopologyByExample.FinitelyManyOrbitsSpace (sp2) :=
   propLogic44 _ _ _ Shared03.fact45 Shared03.fact14 (fun _ _ ↦ «conditional_rule.sum-finitely-many-orbits» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
 private theorem fact36 : ¬(TopologyByExample.OpenOrbitsSpace (sp2)) :=
-  propLogic76 _ _ _ Shared03.fact47 («conditional_rule.sum-open-orbits» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
+  propLogic75 _ _ _ Shared03.fact47 («conditional_rule.sum-open-orbits» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
 private theorem fact37 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (sp2)) :=
-  propLogic77 _ _ _ Shared03.fact46 Shared03.fact15 («conditional_rule.sum-hfpp-reflects» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
+  propLogic76 _ _ _ Shared03.fact46 Shared03.fact15 («conditional_rule.sum-hfpp-reflects» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
 private theorem fact38 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (sp2)) :=
   propLogic11 _ _ fact36 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (sp2)))
 private theorem fact39 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp2)) :=
   propLogic119 _ _ _ _ _ _ _ Shared03.fact50 Shared03.fact22 Shared03.fact49 Shared03.fact44 («conditional_rule.sum-not-cdh-scattered-not-discrete» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
 private theorem fact40 : ¬(CompletelyRegularSpace (sp2)) :=
-  propLogic76 _ _ _ Shared03.fact38 («conditional_rule.sum-completely-regular» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
+  propLogic75 _ _ _ Shared03.fact38 («conditional_rule.sum-completely-regular» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
 private theorem fact41 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp2)) :=
   propLogic2 _ _ fact40 (fun _ ↦ «conditional_rule.admits-group-implies-completely-regular» (X := (sp2)))
 private theorem fact42 : ¬(T2Space (sp2)) :=
-  propLogic76 _ _ _ Shared03.fact42 («conditional_rule.sum-t2» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
+  propLogic75 _ _ _ Shared03.fact42 («conditional_rule.sum-t2» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
 private theorem fact43 : CompactSpace (sp2) :=
-  propLogic73 _ _ _ Shared03.fact32 Shared03.fact4 («conditional_rule.sum-compact» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
+  propLogic72 _ _ _ Shared03.fact32 Shared03.fact4 («conditional_rule.sum-compact» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
 private theorem fact44 : ¬(TopologicalSpace.MetrizableSpace (sp2)) :=
-  propLogic76 _ _ _ Shared03.fact43 («conditional_rule.sum-metrizable» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
+  propLogic75 _ _ _ Shared03.fact43 («conditional_rule.sum-metrizable» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
 private theorem fact45 : Finite (sp2) :=
-  propLogic73 _ _ _ Shared03.fact31 Shared03.fact3 («conditional_rule.sum-finite» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
+  propLogic72 _ _ _ Shared03.fact31 Shared03.fact3 («conditional_rule.sum-finite» (X := (TopologyByExample.FourPointCrown)) (Y := (Bool)))
 private theorem fact46 : ¬(TopologyByExample.RigidSpace (sp3)) :=
-  propLogic64 _ _ _ Shared03.fact48 («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
+  propLogic63 _ _ _ Shared03.fact48 («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition47 : Nonempty Unit := by
@@ -290,7 +290,7 @@ private theorem fact49 : TopologyByExample.CountableHomeomorphismGroup (sp3) :=
 private theorem fact50 : TopologyByExample.AbelianHomeomorphismGroup (sp3) :=
   have _h107 : Nontrivial TopologyByExample.FourPointCrown := condition18
   have _h108 : Nonempty Unit := condition47
-  propLogic54 _ _ _ _ _ Shared03.fact39 Shared03.fact78 Shared03.fact30 Shared03.fact54 («conditional_rule.sum-ctd-abelian-homeo» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
+  propLogic53 _ _ _ _ _ Shared03.fact39 Shared03.fact78 Shared03.fact30 Shared03.fact54 («conditional_rule.sum-ctd-abelian-homeo» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
 private theorem fact51 : TopologyByExample.TorsionHomeomorphismGroup (sp3) :=
   have _h111 : Nontrivial TopologyByExample.FourPointCrown := condition18
   have _h112 : Nonempty Unit := condition47
@@ -298,53 +298,53 @@ private theorem fact51 : TopologyByExample.TorsionHomeomorphismGroup (sp3) :=
 private theorem fact52 : TopologyByExample.CompactOpenHomeoGroup (sp3) :=
   have _h115 : Nontrivial TopologyByExample.FourPointCrown := condition18
   have _h116 : Nonempty Unit := condition47
-  propLogic54 _ _ _ _ _ Shared03.fact39 Shared03.fact78 Shared03.fact33 Shared03.fact58 («conditional_rule.sum-ctd-compact-open» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
+  propLogic53 _ _ _ _ _ Shared03.fact39 Shared03.fact78 Shared03.fact33 Shared03.fact58 («conditional_rule.sum-ctd-compact-open» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
 private theorem fact53 : ¬(TopologyByExample.HomogeneousSpace (sp3)) :=
   have _h119 : Nontrivial TopologyByExample.FourPointCrown := condition18
   have _h120 : Nonempty Unit := condition47
-  propLogic55 _ _ _ _ _ _ _ _ _ _ _ Shared03.fact39 Shared03.fact78 («conditional_rule.sum-connected-td-symmetry» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
+  propLogic54 _ _ _ _ _ _ _ _ _ _ _ Shared03.fact39 Shared03.fact78 («conditional_rule.sum-connected-td-symmetry» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
 private theorem fact54 : T0Space (sp3) :=
-  propLogic63 _ _ _ Shared03.fact34 Shared03.fact74 («conditional_rule.sum-t0» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
+  propLogic62 _ _ _ Shared03.fact34 Shared03.fact74 («conditional_rule.sum-t0» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
 private theorem fact55 : ¬(T1Space (sp3)) :=
-  propLogic57 _ _ _ Shared03.fact35 («conditional_rule.sum-t1» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
+  propLogic56 _ _ _ Shared03.fact35 («conditional_rule.sum-t1» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
 private theorem fact56 : ¬(TopologyByExample.BihomogeneousSpace (sp3)) :=
   propLogic22 _ _ _ fact54 fact55 (fun _ _ ↦ «conditional_rule.t0-bihomogeneous-implies-t1» (X := (sp3)))
 private theorem fact57 : ¬(PreconnectedSpace (sp3)) :=
   have _h130 : Nonempty TopologyByExample.FourPointCrown := condition29
   have _h131 : Nonempty Unit := condition47
-  propLogic56 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
+  propLogic55 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
 private theorem fact58 : ¬(TotallySeparatedSpace (sp3)) :=
-  propLogic57 _ _ _ Shared03.fact52 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
+  propLogic56 _ _ _ Shared03.fact52 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
 private theorem fact59 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (sp3)) :=
-  propLogic58 _ _ _ fact57 fact58 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (sp3)) (h2 := h2))
+  propLogic57 _ _ _ fact57 fact58 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (sp3)) (h2 := h2))
 private theorem fact60 : ¬(DiscreteTopology (sp3)) :=
-  propLogic57 _ _ _ Shared03.fact44 («conditional_rule.sum-discrete» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
+  propLogic56 _ _ _ Shared03.fact44 («conditional_rule.sum-discrete» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
 private theorem fact61 : ¬(TopologyByExample.UniquelyHomogeneousSpace (sp3)) :=
-  propLogic51 _ _ _ fact57 fact60 (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (sp3)) (h2 := h2))
+  propLogic50 _ _ _ fact57 fact60 (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (sp3)) (h2 := h2))
 private theorem fact62 : TopologyByExample.FinitelyManyOrbitsSpace (sp3) :=
   propLogic81 _ _ _ Shared03.fact45 Shared03.fact66 (fun _ _ ↦ «conditional_rule.sum-finitely-many-orbits» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
 private theorem fact63 : ¬(TopologyByExample.OpenOrbitsSpace (sp3)) :=
-  propLogic57 _ _ _ Shared03.fact47 («conditional_rule.sum-open-orbits» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
+  propLogic56 _ _ _ Shared03.fact47 («conditional_rule.sum-open-orbits» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
 private theorem fact64 : TopologyByExample.HomeomorphismFixedPointProperty (sp3) :=
   have _h145 : Nontrivial TopologyByExample.FourPointCrown := condition18
   have _h146 : Nonempty Unit := condition47
-  propLogic61 _ _ _ _ Shared03.fact39 Shared03.fact78 Shared03.fact67 («conditional_rule.sum-ctd-hfpp-right» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
+  propLogic60 _ _ _ _ Shared03.fact39 Shared03.fact78 Shared03.fact67 («conditional_rule.sum-ctd-hfpp-right» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
 private theorem fact65 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (sp3)) :=
   propLogic11 _ _ fact63 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (sp3)))
 private theorem fact66 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp3)) :=
   propLogic121 _ _ _ _ _ _ _ Shared03.fact50 Shared03.fact71 Shared03.fact49 Shared03.fact44 («conditional_rule.sum-not-cdh-scattered-not-discrete» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
 private theorem fact67 : ¬(CompletelyRegularSpace (sp3)) :=
-  propLogic57 _ _ _ Shared03.fact38 («conditional_rule.sum-completely-regular» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
+  propLogic56 _ _ _ Shared03.fact38 («conditional_rule.sum-completely-regular» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
 private theorem fact68 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp3)) :=
   propLogic2 _ _ fact67 (fun _ ↦ «conditional_rule.admits-group-implies-completely-regular» (X := (sp3)))
 private theorem fact69 : ¬(T2Space (sp3)) :=
-  propLogic57 _ _ _ Shared03.fact42 («conditional_rule.sum-t2» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
+  propLogic56 _ _ _ Shared03.fact42 («conditional_rule.sum-t2» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
 private theorem fact70 : CompactSpace (sp3) :=
-  propLogic63 _ _ _ Shared03.fact32 Shared03.fact57 («conditional_rule.sum-compact» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
+  propLogic62 _ _ _ Shared03.fact32 Shared03.fact57 («conditional_rule.sum-compact» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
 private theorem fact71 : ¬(TopologicalSpace.MetrizableSpace (sp3)) :=
-  propLogic57 _ _ _ Shared03.fact43 («conditional_rule.sum-metrizable» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
+  propLogic56 _ _ _ Shared03.fact43 («conditional_rule.sum-metrizable» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
 private theorem fact72 : Finite (sp3) :=
-  propLogic63 _ _ _ Shared03.fact31 Shared03.fact64 («conditional_rule.sum-finite» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
+  propLogic62 _ _ _ Shared03.fact31 Shared03.fact64 («conditional_rule.sum-finite» (X := (TopologyByExample.FourPointCrown)) (Y := (Unit)))
 private theorem fact73 : ¬(TopologyByExample.TorsionHomeomorphismGroup (sp1)) :=
   have h167 : ∃ g : TopologyByExample.Spaces.Incidence.cyclic.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1 := TopologyByExample.Spaces.Incidence.cyclic_order
   (by

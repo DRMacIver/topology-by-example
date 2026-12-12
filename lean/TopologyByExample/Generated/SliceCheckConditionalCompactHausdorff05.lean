@@ -8333,11 +8333,11 @@ theorem fact53 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Ca
 theorem fact54 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (unitInterval))) :=
   propLogic29 _ _ _ (fact51 branchAxiom1 branchAxiom2) (fact53 branchAxiom1 branchAxiom2) («conditional_rule.sum-contains-beta-nat» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (unitInterval)))
 @[nolint unusedArguments]
-theorem fact55 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : CountablyCompactSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) :=
-  propLogic4 _ _ (fact0 branchAxiom1 branchAxiom2) (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)))
+theorem fact55 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ParacompactSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) :=
+  propLogic4 _ _ (fact0 branchAxiom1 branchAxiom2) (fun _ ↦ «conditional_rule.compact-implies-paracompact» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact56 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(PerfectlyNormalSpace (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) :=
-  propLogic31 _ _ _ (fact55 branchAxiom1 branchAxiom2) (fact32 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)))
+  propLogic44 _ _ _ (fact55 branchAxiom1 branchAxiom2) (fact7 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.paracompact-perfectly-normal-implies-hereditarily-paracompact» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact57 (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ¬(PerfectlyNormalSpace ((TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2) ⊕ (unitInterval))) :=
   propLogic20 _ _ _ (fact56 branchAxiom1 branchAxiom2) («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.NsvGammaNCompact.Space branchAxiom1 branchAxiom2)) (Y := (unitInterval)))

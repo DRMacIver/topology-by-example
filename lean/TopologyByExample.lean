@@ -292,6 +292,7 @@ public import TopologyByExample.Spaces.CorkscrewDispersionTreeNonUrysohnRudin
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeRudin
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeTwoLimitRudin
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
+public import TopologyByExample.Spaces.CorkscrewFunctions
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.CountableCofinalityOrdinals
 public import TopologyByExample.Spaces.CountableCofinalityTopology
@@ -476,6 +477,8 @@ public import TopologyByExample.Spaces.Kulesza.Defs
 public import TopologyByExample.Spaces.Kulesza.Metrizable
 public import TopologyByExample.Spaces.Kulesza.NotClopenSeparated
 public import TopologyByExample.Spaces.Kulesza.Orderable
+public import TopologyByExample.Spaces.KuleszaComplete
+public import TopologyByExample.Spaces.KuleszaComposition
 public import TopologyByExample.Spaces.LambdaHomeoFixed
 public import TopologyByExample.Spaces.LambdaProfile
 public import TopologyByExample.Spaces.LeftRay
@@ -780,6 +783,7 @@ public import TopologyByExample.Theorems.BrownMonotoneUnion
 public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.ButterflyNonextension
 public import TopologyByExample.Theorems.CHPunctureNonnormal
+public import TopologyByExample.Theorems.CWNormal
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalClosingOff
@@ -926,6 +930,7 @@ public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
 public import TopologyByExample.Theorems.CountableBaireCoherence
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableClopenExtension
+public import TopologyByExample.Theorems.CountableClopens
 public import TopologyByExample.Theorems.CountableClosedMetacompactCover
 public import TopologyByExample.Theorems.CountableCoherentDirected
 public import TopologyByExample.Theorems.CountableCompactBasis
@@ -940,6 +945,7 @@ public import TopologyByExample.Theorems.CountableExtentCover
 public import TopologyByExample.Theorems.CountableExtentEmbeddings
 public import TopologyByExample.Theorems.CountableExtentRemainders
 public import TopologyByExample.Theorems.CountableExtentSum
+public import TopologyByExample.Theorems.CountableLocalOrder
 public import TopologyByExample.Theorems.CountableOpenOrbits
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableRemainderMetacompact

@@ -167,7 +167,7 @@ private theorem fact10 : ¬(Subsingleton TopologyByExample.SierpinskiCube) :=
 private theorem fact11 : ¬(DiscreteTopology TopologyByExample.SierpinskiCube) :=
   propLogic6 _ _ _ fact9 fact10 (fun _ _ ↦ «conditional_rule.discrete-connected-implies-subsingleton» (X := (TopologyByExample.SierpinskiCube)))
 private theorem fact12 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.SierpinskiCube) :=
-  propLogic47 _ _ _ fact8 fact11 (fun _ _ ↦ «conditional_rule.homogeneous-scattered-implies-discrete» (X := (TopologyByExample.SierpinskiCube)))
+  propLogic78 _ _ _ fact8 fact11 (fun _ _ ↦ «conditional_rule.homogeneous-scattered-implies-discrete» (X := (TopologyByExample.SierpinskiCube)))
 private theorem fact13 : ¬(T1Space TopologyByExample.SierpinskiCube) := TopologyByExample.SierpinskiCube.not_t1Space
 private theorem fact14 : ¬(TopologyByExample.BihomogeneousSpace TopologyByExample.SierpinskiCube) :=
   propLogic22 _ _ _ fact7 fact13 (fun _ _ ↦ «conditional_rule.t0-bihomogeneous-implies-t1» (X := (TopologyByExample.SierpinskiCube)))
@@ -228,7 +228,7 @@ private theorem fact43 : ¬(DiscreteTopology (Prop × Prop)) :=
   have _h66 : Nonempty Prop := condition42
   propLogic23 _ _ fact41 («conditional_rule.product-discrete-first-factor» (X := (Prop)) (Y := (Prop)))
 private theorem fact44 : ¬(TopologyByExample.HomogeneousSpace (Prop × Prop)) :=
-  propLogic47 _ _ _ fact37 fact43 (fun _ _ ↦ «conditional_rule.homogeneous-scattered-implies-discrete» (X := (Prop × Prop)))
+  propLogic78 _ _ _ fact37 fact43 (fun _ _ ↦ «conditional_rule.homogeneous-scattered-implies-discrete» (X := (Prop × Prop)))
 private theorem fact45 : T0Space (Prop × Prop) :=
   propLogic135 _ _ fact35 fact35 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (Prop)) (Y := (Prop)))
 private theorem fact46 : ¬(T1Space (Prop × Prop)) :=
@@ -335,7 +335,7 @@ private theorem condition90 : Nonempty TopologyByExample.SierpinskiCube := by
 private theorem fact91 : ¬(TopologyByExample.RigidSpace (sp0)) :=
   have _h160 : Nonempty TopologyByExample.FourPointCrown := condition89
   have _h162 : Nonempty TopologyByExample.SierpinskiCube := condition90
-  propLogic64 _ _ _ Shared03.fact48 («conditional_rule.product-rigid-reflects» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.SierpinskiCube)))
+  propLogic63 _ _ _ Shared03.fact48 («conditional_rule.product-rigid-reflects» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.SierpinskiCube)))
 private theorem fact92 : Finite (sp0) :=
   propLogic81 _ _ _ Shared03.fact31 fact2 (fun _ _ ↦ «conditional_rule.product-finite.forward» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.SierpinskiCube)))
 private theorem fact93 : TopologyByExample.FiniteHomeomorphismGroup (sp0) :=
@@ -345,7 +345,7 @@ private theorem fact94 : TopologyByExample.CountableHomeomorphismGroup (sp0) :=
 private theorem fact95 : ¬(TopologyByExample.AbelianHomeomorphismGroup (sp0)) :=
   have _h171 : Nonempty TopologyByExample.FourPointCrown := condition89
   have _h172 : Nonempty TopologyByExample.SierpinskiCube := condition90
-  propLogic53 _ _ _ fact0 («conditional_rule.product-abelian-homeo-reflects» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.SierpinskiCube)))
+  propLogic52 _ _ _ fact0 («conditional_rule.product-abelian-homeo-reflects» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.SierpinskiCube)))
 private theorem fact96 : TopologyByExample.TorsionHomeomorphismGroup (sp0) :=
   propLogic1 _ _ fact93 (fun _ ↦ «conditional_rule.finite-homeo-implies-torsion-homeo» (X := (sp0)))
 private theorem fact97 : TopologyByExample.CompactOpenHomeoGroup (sp0) :=
@@ -356,13 +356,13 @@ private theorem fact99 : ¬(DiscreteTopology (sp0)) :=
   have _h182 : Nonempty TopologyByExample.SierpinskiCube := condition90
   propLogic89 _ _ Shared03.fact44 («conditional_rule.product-discrete-first-factor» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.SierpinskiCube)))
 private theorem fact100 : ¬(TopologyByExample.HomogeneousSpace (sp0)) :=
-  propLogic47 _ _ _ fact98 fact99 (fun _ _ ↦ «conditional_rule.homogeneous-scattered-implies-discrete» (X := (sp0)))
+  propLogic78 _ _ _ fact98 fact99 (fun _ _ ↦ «conditional_rule.homogeneous-scattered-implies-discrete» (X := (sp0)))
 private theorem fact101 : T0Space (sp0) :=
   propLogic81 _ _ _ Shared03.fact34 fact7 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.SierpinskiCube)))
 private theorem fact102 : ¬(T1Space (sp0)) :=
   have _h189 : Nonempty TopologyByExample.FourPointCrown := condition89
   have _h190 : Nonempty TopologyByExample.SierpinskiCube := condition90
-  propLogic57 _ _ _ Shared03.fact35 («conditional_rule.product-t1» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.SierpinskiCube)))
+  propLogic56 _ _ _ Shared03.fact35 («conditional_rule.product-t1» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.SierpinskiCube)))
 private theorem fact103 : ¬(TopologyByExample.BihomogeneousSpace (sp0)) :=
   propLogic22 _ _ _ fact101 fact102 (fun _ _ ↦ «conditional_rule.t0-bihomogeneous-implies-t1» (X := (sp0)))
 private theorem fact104 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (sp0)) :=
@@ -376,7 +376,7 @@ private theorem fact107 : ¬(TopologyByExample.OpenOrbitsSpace (sp0)) :=
 private theorem fact108 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (sp0)) :=
   have _h202 : Nonempty TopologyByExample.FourPointCrown := condition89
   have _h203 : Nonempty TopologyByExample.SierpinskiCube := condition90
-  propLogic64 _ _ _ Shared03.fact46 («conditional_rule.product-hfpp-reflects» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.SierpinskiCube)))
+  propLogic63 _ _ _ Shared03.fact46 («conditional_rule.product-hfpp-reflects» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.SierpinskiCube)))
 private theorem fact109 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (sp0)) :=
   propLogic11 _ _ fact107 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (sp0)))
 private theorem fact110 : Countable TopologyByExample.FourPointCrown :=
@@ -388,13 +388,13 @@ private theorem fact112 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (s
 private theorem fact113 : ¬(CompletelyRegularSpace (sp0)) :=
   have _h215 : Nonempty TopologyByExample.FourPointCrown := condition89
   have _h216 : Nonempty TopologyByExample.SierpinskiCube := condition90
-  propLogic57 _ _ _ Shared03.fact38 («conditional_rule.product-completely-regular» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.SierpinskiCube)))
+  propLogic56 _ _ _ Shared03.fact38 («conditional_rule.product-completely-regular» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.SierpinskiCube)))
 private theorem fact114 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp0)) :=
   propLogic2 _ _ fact113 (fun _ ↦ «conditional_rule.admits-group-implies-completely-regular» (X := (sp0)))
 private theorem fact115 : ¬(T2Space (sp0)) :=
   have _h220 : Nonempty TopologyByExample.FourPointCrown := condition89
   have _h221 : Nonempty TopologyByExample.SierpinskiCube := condition90
-  propLogic57 _ _ _ Shared03.fact42 («conditional_rule.product-t2» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.SierpinskiCube)))
+  propLogic56 _ _ _ Shared03.fact42 («conditional_rule.product-t2» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.SierpinskiCube)))
 private theorem fact116 : CompactSpace (sp0) :=
   propLogic81 _ _ _ Shared03.fact32 fact19 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.SierpinskiCube)))
 private theorem fact117 : PreconnectedSpace (sp0) :=
@@ -402,9 +402,9 @@ private theorem fact117 : PreconnectedSpace (sp0) :=
 private theorem fact118 : ¬(TopologicalSpace.MetrizableSpace (sp0)) :=
   have _h228 : Nonempty TopologyByExample.FourPointCrown := condition89
   have _h229 : Nonempty TopologyByExample.SierpinskiCube := condition90
-  propLogic57 _ _ _ Shared03.fact43 («conditional_rule.product-metrizable» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.SierpinskiCube)))
+  propLogic56 _ _ _ Shared03.fact43 («conditional_rule.product-metrizable» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.SierpinskiCube)))
 private theorem fact119 : ¬(TopologyByExample.RigidSpace (sp1)) :=
-  propLogic72 _ _ _ Shared03.fact20 («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
+  propLogic71 _ _ _ Shared03.fact20 («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition120 : Nontrivial TopologyByExample.SierpinskiCube := by
@@ -429,7 +429,7 @@ private theorem fact123 : TopologyByExample.CountableHomeomorphismGroup (sp1) :=
   have _h242 : Nonempty Bool := condition121
   propLogic116 _ _ _ _ _ fact9 Shared03.fact28 fact4 Shared03.fact12 («conditional_rule.sum-ctd-countable-homeo» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
 private theorem fact124 : ¬(TopologyByExample.AbelianHomeomorphismGroup (sp1)) :=
-  propLogic71 _ _ _ fact0 («conditional_rule.sum-abelian-homeo-reflects» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
+  propLogic70 _ _ _ fact0 («conditional_rule.sum-abelian-homeo-reflects» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
 private theorem fact125 : TopologyByExample.TorsionHomeomorphismGroup (sp1) :=
   have _h247 : Nontrivial TopologyByExample.SierpinskiCube := condition120
   have _h248 : Nonempty Bool := condition121
@@ -443,33 +443,33 @@ private theorem fact127 : ¬(TopologyByExample.HomogeneousSpace (sp1)) :=
   have _h256 : Nonempty Bool := condition121
   propLogic118 _ _ _ _ _ _ _ _ _ _ _ fact9 Shared03.fact28 («conditional_rule.sum-connected-td-symmetry» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
 private theorem fact128 : T0Space (sp1) :=
-  propLogic73 _ _ _ fact7 Shared03.fact24 («conditional_rule.sum-t0» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
+  propLogic72 _ _ _ fact7 Shared03.fact24 («conditional_rule.sum-t0» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
 private theorem fact129 : ¬(T1Space (sp1)) :=
-  propLogic76 _ _ _ fact13 («conditional_rule.sum-t1» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
+  propLogic75 _ _ _ fact13 («conditional_rule.sum-t1» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
 private theorem fact130 : ¬(TopologyByExample.BihomogeneousSpace (sp1)) :=
   propLogic22 _ _ _ fact128 fact129 (fun _ _ ↦ «conditional_rule.t0-bihomogeneous-implies-t1» (X := (sp1)))
 private theorem fact131 : ¬(PreconnectedSpace (sp1)) :=
   have _h266 : Nonempty TopologyByExample.SierpinskiCube := condition90
   have _h267 : Nonempty Bool := condition121
-  propLogic56 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
+  propLogic55 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
 private theorem fact132 : ¬(TotallySeparatedSpace TopologyByExample.SierpinskiCube) :=
   propLogic11 _ _ fact24 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.SierpinskiCube)))
 private theorem fact133 : ¬(TotallySeparatedSpace (sp1)) :=
-  propLogic76 _ _ _ fact132 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
+  propLogic75 _ _ _ fact132 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
 private theorem fact134 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (sp1)) :=
-  propLogic58 _ _ _ fact131 fact133 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (sp1)) (h2 := h2))
+  propLogic57 _ _ _ fact131 fact133 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (sp1)) (h2 := h2))
 private theorem fact135 : ¬(DiscreteTopology (sp1)) :=
-  propLogic76 _ _ _ fact11 («conditional_rule.sum-discrete» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
+  propLogic75 _ _ _ fact11 («conditional_rule.sum-discrete» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
 private theorem fact136 : ¬(TopologyByExample.UniquelyHomogeneousSpace (sp1)) :=
-  propLogic51 _ _ _ fact131 fact135 (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (sp1)) (h2 := h2))
+  propLogic50 _ _ _ fact131 fact135 (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (sp1)) (h2 := h2))
 private theorem fact137 : TopologyByExample.FinitelyManyOrbitsSpace (sp1) :=
   propLogic44 _ _ _ fact18 Shared03.fact14 (fun _ _ ↦ «conditional_rule.sum-finitely-many-orbits» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
 private theorem fact138 : ¬(TopologyByExample.OpenOrbitsSpace (sp1)) :=
-  propLogic76 _ _ _ fact20 («conditional_rule.sum-open-orbits» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
+  propLogic75 _ _ _ fact20 («conditional_rule.sum-open-orbits» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
 private theorem fact139 : TopologyByExample.HomeomorphismFixedPointProperty (sp1) :=
   have _h283 : Nontrivial TopologyByExample.SierpinskiCube := condition120
   have _h284 : Nonempty Bool := condition121
-  propLogic61 _ _ _ _ fact9 Shared03.fact28 fact16 («conditional_rule.sum-ctd-hfpp-left» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
+  propLogic60 _ _ _ _ fact9 Shared03.fact28 fact16 («conditional_rule.sum-ctd-hfpp-left» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
 private theorem fact140 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (sp1)) :=
   propLogic11 _ _ fact138 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (sp1)))
 private theorem fact141 : SecondCountableTopology TopologyByExample.SierpinskiCube :=
@@ -483,17 +483,17 @@ private theorem fact144 : ¬(RegularSpace TopologyByExample.SierpinskiCube) :=
 private theorem fact145 : ¬(CompletelyRegularSpace TopologyByExample.SierpinskiCube) :=
   propLogic2 _ _ fact144 (fun _ ↦ «conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.SierpinskiCube)))
 private theorem fact146 : ¬(CompletelyRegularSpace (sp1)) :=
-  propLogic76 _ _ _ fact145 («conditional_rule.sum-completely-regular» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
+  propLogic75 _ _ _ fact145 («conditional_rule.sum-completely-regular» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
 private theorem fact147 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp1)) :=
   propLogic2 _ _ fact146 (fun _ ↦ «conditional_rule.admits-group-implies-completely-regular» (X := (sp1)))
 private theorem fact148 : ¬(T2Space (sp1)) :=
-  propLogic76 _ _ _ fact24 («conditional_rule.sum-t2» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
+  propLogic75 _ _ _ fact24 («conditional_rule.sum-t2» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
 private theorem fact149 : CompactSpace (sp1) :=
-  propLogic73 _ _ _ fact19 Shared03.fact4 («conditional_rule.sum-compact» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
+  propLogic72 _ _ _ fact19 Shared03.fact4 («conditional_rule.sum-compact» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
 private theorem fact150 : ¬(TopologicalSpace.MetrizableSpace (sp1)) :=
-  propLogic76 _ _ _ fact26 («conditional_rule.sum-metrizable» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
+  propLogic75 _ _ _ fact26 («conditional_rule.sum-metrizable» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
 private theorem fact151 : Finite (sp1) :=
-  propLogic73 _ _ _ fact2 Shared03.fact3 («conditional_rule.sum-finite» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
+  propLogic72 _ _ _ fact2 Shared03.fact3 («conditional_rule.sum-finite» (X := (TopologyByExample.SierpinskiCube)) (Y := (Bool)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition152 : Nontrivial Prop := by
@@ -519,7 +519,7 @@ private theorem fact156 : TopologyByExample.CountableHomeomorphismGroup ((Prop) 
 private theorem fact157 : TopologyByExample.AbelianHomeomorphismGroup ((Prop) ⊕ (Unit)) :=
   have _h325 : Nontrivial Prop := condition152
   have _h326 : Nonempty Unit := condition153
-  propLogic54 _ _ _ _ _ fact67 Shared03.fact78 fact73 Shared03.fact54 («conditional_rule.sum-ctd-abelian-homeo» (X := (Prop)) (Y := (Unit)))
+  propLogic53 _ _ _ _ _ fact67 Shared03.fact78 fact73 Shared03.fact54 («conditional_rule.sum-ctd-abelian-homeo» (X := (Prop)) (Y := (Unit)))
 private theorem fact158 : TopologyByExample.TorsionHomeomorphismGroup ((Prop) ⊕ (Unit)) :=
   have _h329 : Nontrivial Prop := condition152
   have _h330 : Nonempty Unit := condition153
@@ -527,55 +527,55 @@ private theorem fact158 : TopologyByExample.TorsionHomeomorphismGroup ((Prop) �
 private theorem fact159 : TopologyByExample.CompactOpenHomeoGroup ((Prop) ⊕ (Unit)) :=
   have _h333 : Nontrivial Prop := condition152
   have _h334 : Nonempty Unit := condition153
-  propLogic54 _ _ _ _ _ fact67 Shared03.fact78 fact75 Shared03.fact58 («conditional_rule.sum-ctd-compact-open» (X := (Prop)) (Y := (Unit)))
+  propLogic53 _ _ _ _ _ fact67 Shared03.fact78 fact75 Shared03.fact58 («conditional_rule.sum-ctd-compact-open» (X := (Prop)) (Y := (Unit)))
 private theorem fact160 : ¬(TopologyByExample.HomogeneousSpace ((Prop) ⊕ (Unit))) :=
   have _h337 : Nontrivial Prop := condition152
   have _h338 : Nonempty Unit := condition153
-  propLogic55 _ _ _ _ _ _ _ _ _ _ _ fact67 Shared03.fact78 («conditional_rule.sum-connected-td-symmetry» (X := (Prop)) (Y := (Unit)))
+  propLogic54 _ _ _ _ _ _ _ _ _ _ _ fact67 Shared03.fact78 («conditional_rule.sum-connected-td-symmetry» (X := (Prop)) (Y := (Unit)))
 private theorem fact161 : T0Space ((Prop) ⊕ (Unit)) :=
-  propLogic63 _ _ _ fact35 Shared03.fact74 («conditional_rule.sum-t0» (X := (Prop)) (Y := (Unit)))
+  propLogic62 _ _ _ fact35 Shared03.fact74 («conditional_rule.sum-t0» (X := (Prop)) (Y := (Unit)))
 private theorem fact162 : ¬(T1Space ((Prop) ⊕ (Unit))) :=
-  propLogic57 _ _ _ fact38 («conditional_rule.sum-t1» (X := (Prop)) (Y := (Unit)))
+  propLogic56 _ _ _ fact38 («conditional_rule.sum-t1» (X := (Prop)) (Y := (Unit)))
 private theorem fact163 : ¬(TopologyByExample.BihomogeneousSpace ((Prop) ⊕ (Unit))) :=
   propLogic22 _ _ _ fact161 fact162 (fun _ _ ↦ «conditional_rule.t0-bihomogeneous-implies-t1» (X := ((Prop) ⊕ (Unit))))
 private theorem fact164 : ¬(PreconnectedSpace ((Prop) ⊕ (Unit))) :=
   have _h348 : Nonempty Prop := condition42
   have _h349 : Nonempty Unit := condition153
-  propLogic56 _ («conditional_rule.sum-not-connected» (X := (Prop)) (Y := (Unit)))
+  propLogic55 _ («conditional_rule.sum-not-connected» (X := (Prop)) (Y := (Unit)))
 private theorem fact165 : ¬(TotallySeparatedSpace Prop) :=
   propLogic11 _ _ fact39 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (Prop)))
 private theorem fact166 : ¬(TotallySeparatedSpace ((Prop) ⊕ (Unit))) :=
-  propLogic57 _ _ _ fact165 («conditional_rule.sum-totally-separated» (X := (Prop)) (Y := (Unit)))
+  propLogic56 _ _ _ fact165 («conditional_rule.sum-totally-separated» (X := (Prop)) (Y := (Unit)))
 private theorem fact167 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace ((Prop) ⊕ (Unit))) :=
-  propLogic58 _ _ _ fact164 fact166 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := ((Prop) ⊕ (Unit))) (h2 := h2))
+  propLogic57 _ _ _ fact164 fact166 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := ((Prop) ⊕ (Unit))) (h2 := h2))
 private theorem fact168 : ¬(DiscreteTopology ((Prop) ⊕ (Unit))) :=
-  propLogic57 _ _ _ fact41 («conditional_rule.sum-discrete» (X := (Prop)) (Y := (Unit)))
+  propLogic56 _ _ _ fact41 («conditional_rule.sum-discrete» (X := (Prop)) (Y := (Unit)))
 private theorem fact169 : ¬(TopologyByExample.UniquelyHomogeneousSpace ((Prop) ⊕ (Unit))) :=
-  propLogic51 _ _ _ fact164 fact168 (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := ((Prop) ⊕ (Unit))) (h2 := h2))
+  propLogic50 _ _ _ fact164 fact168 (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := ((Prop) ⊕ (Unit))) (h2 := h2))
 private theorem fact170 : TopologyByExample.FinitelyManyOrbitsSpace ((Prop) ⊕ (Unit)) :=
   propLogic81 _ _ _ fact50 Shared03.fact66 (fun _ _ ↦ «conditional_rule.sum-finitely-many-orbits» (X := (Prop)) (Y := (Unit)))
 private theorem fact171 : ¬(TopologyByExample.OpenOrbitsSpace ((Prop) ⊕ (Unit))) :=
-  propLogic57 _ _ _ fact76 («conditional_rule.sum-open-orbits» (X := (Prop)) (Y := (Unit)))
+  propLogic56 _ _ _ fact76 («conditional_rule.sum-open-orbits» (X := (Prop)) (Y := (Unit)))
 private theorem fact172 : TopologyByExample.HomeomorphismFixedPointProperty ((Prop) ⊕ (Unit)) :=
   have _h365 : Nontrivial Prop := condition152
   have _h366 : Nonempty Unit := condition153
-  propLogic61 _ _ _ _ fact67 Shared03.fact78 fact84 («conditional_rule.sum-ctd-hfpp-left» (X := (Prop)) (Y := (Unit)))
+  propLogic60 _ _ _ _ fact67 Shared03.fact78 fact84 («conditional_rule.sum-ctd-hfpp-left» (X := (Prop)) (Y := (Unit)))
 private theorem fact173 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace ((Prop) ⊕ (Unit))) :=
   propLogic11 _ _ fact171 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := ((Prop) ⊕ (Unit))))
 private theorem fact174 : ¬(TopologyByExample.CountableDenseHomogeneousSpace ((Prop) ⊕ (Unit))) :=
   propLogic121 _ _ _ _ _ _ _ fact86 Shared03.fact71 fact36 fact41 («conditional_rule.sum-not-cdh-scattered-not-discrete» (X := (Prop)) (Y := (Unit)))
 private theorem fact175 : ¬(CompletelyRegularSpace ((Prop) ⊕ (Unit))) :=
-  propLogic57 _ _ _ fact60 («conditional_rule.sum-completely-regular» (X := (Prop)) (Y := (Unit)))
+  propLogic56 _ _ _ fact60 («conditional_rule.sum-completely-regular» (X := (Prop)) (Y := (Unit)))
 private theorem fact176 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure ((Prop) ⊕ (Unit))) :=
   propLogic2 _ _ fact175 (fun _ ↦ «conditional_rule.admits-group-implies-completely-regular» (X := ((Prop) ⊕ (Unit))))
 private theorem fact177 : ¬(T2Space ((Prop) ⊕ (Unit))) :=
-  propLogic57 _ _ _ fact39 («conditional_rule.sum-t2» (X := (Prop)) (Y := (Unit)))
+  propLogic56 _ _ _ fact39 («conditional_rule.sum-t2» (X := (Prop)) (Y := (Unit)))
 private theorem fact178 : CompactSpace ((Prop) ⊕ (Unit)) :=
-  propLogic63 _ _ _ fact64 Shared03.fact57 («conditional_rule.sum-compact» (X := (Prop)) (Y := (Unit)))
+  propLogic62 _ _ _ fact64 Shared03.fact57 («conditional_rule.sum-compact» (X := (Prop)) (Y := (Unit)))
 private theorem fact179 : ¬(TopologicalSpace.MetrizableSpace ((Prop) ⊕ (Unit))) :=
-  propLogic57 _ _ _ fact40 («conditional_rule.sum-metrizable» (X := (Prop)) (Y := (Unit)))
+  propLogic56 _ _ _ fact40 («conditional_rule.sum-metrizable» (X := (Prop)) (Y := (Unit)))
 private theorem fact180 : Finite ((Prop) ⊕ (Unit)) :=
-  propLogic63 _ _ _ fact28 Shared03.fact64 («conditional_rule.sum-finite» (X := (Prop)) (Y := (Unit)))
+  propLogic62 _ _ _ fact28 Shared03.fact64 («conditional_rule.sum-finite» (X := (Prop)) (Y := (Unit)))
 -- 01101100001010000011001: sierpinski-cube
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.

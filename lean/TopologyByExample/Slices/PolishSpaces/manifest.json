@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-  "input_sha256": "b1403c23e81defa3252fdb15f7a3796ff709111c7bd472b0767469d9859143c7",
+  "input_sha256": "18eca69599b6e681d6a3abd1dbd4e910ca804872ff032dab5e28a6767c4873c0",
   "properties": [
     "connected",
     "path-connected",
@@ -4134,9 +4134,9 @@
     "classify": "TopologyByExample.Slices.PolishSpaces.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "bbf2bdd3b844c6ee193f7ab46f065d347b6d4939fe8399a32459e17fcf5b95ac",
-    "CandidateCoverage.lean": "626ad2c4b4ee38519078f826faeaa7aff2098156b7f72758364f7a0b1d794658",
-    "WitnessCore.lean": "c5dde6ed174c5772f15818a1bdaa1833b94961380b7024354382f7cccaa5f1c2",
+    "CandidateTable.lean": "510e0adb379ea350a72de8241bd9a15e4290b0b179f7511c3cecd57a0045debd",
+    "CandidateCoverage.lean": "5db2ef687ea8df9e9e5eda89c4c57dc6f8ee451b692be15d36ea371ee7d40de8",
+    "WitnessCore.lean": "ab73c856d391c33e85bce8af2509cd89d245456660a575b8eb68213f4e2d48bc",
     "WitnessShared00.lean": "20f718dcc969b5c408afbcabd35b8cdf264ff34d76af97d1cce1157ec891e9a1",
     "WitnessShared01.lean": "faa166e3b4f4d33a8408bddaa1005f41030c461164cbdf4cda1235ae624993fc",
     "WitnessShared02.lean": "7708e9eac9ecf86077614c2f77ee66d5ca5c9282348f535a321fbd1115912789",
@@ -4147,7 +4147,7 @@
     "WitnessShard03.lean": "be337a99aba1933ceb4f7f6404835c846dad603c9bc1d1c6143f246d6cbd5376",
     "WitnessShard04.lean": "7aa1093aec18742287e6ac842f6277ee7e2d89ad2519eb13dcf9f7bc57d9a682",
     "WitnessShard05.lean": "01cff1c29cc62382cbc638ffd43aefa5a07c1bbb24e553bbe88de318c977c24f",
-    "WitnessShard06.lean": "1ab0982e4fa932d2cd9766f377bca642ba1bda6c2c37893839e1d0260a7d6ea5",
+    "WitnessShard06.lean": "3a631804121b91c546a520da3a70980f89ebd4d9d2d832265df75cf84061ef06",
     "WitnessShard07.lean": "d7224081ba19fd3a7adf7cee9de651516f383d857f7f0ccd4a7c9cf5734945da",
     "WitnessShard08.lean": "3d0529da4a2665fc82904743875fa87846faa0106599d0b56af7f21ff959f5ad",
     "WitnessShard09.lean": "882ac61c92d46368b88744fa7da77badad5b6124d53ce374997c831db104f769",
@@ -4166,7 +4166,7 @@
   ],
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "edf4756d08b4b09cbcdf8ff82ae32b9932eb71b0a5fd455899b8ced8909a63b6"
+    "source_sha256": "b28a79995d75989ff14c8ee5c01700d9fe870ad4de308c465ec3419e6e5378fa"
   },
   "import_plan": {
     "format": 1,
@@ -4174,7 +4174,7 @@
       "CandidateTable.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "36aeb99957a4ca68269205bd831eb7748d96b2292261a04fa692fd00a8b8100b",
+        "body_sha256": "ae50db351462519d11daed4b35aebccbfa1713926026d2d63c76f47db6c82e9e",
         "imports": [
           {
             "kind": "public import",
@@ -4185,7 +4185,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "f0439a88f7bc9ced1d627c624cda931d8dc3f8b21425389f8e6808ea8c9a4086",
+        "body_sha256": "f249a3376d2af6db4988a512c98a4837d0f6b86e8ba4482ceaf5c76f386ed653",
         "imports": [
           {
             "kind": "public import",
@@ -4212,7 +4212,7 @@
       "WitnessCore.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "74aaaba06f9846c1ef21b95ee3f9c690dc1d7255dadac9779e2bd251ca29a72c",
+        "body_sha256": "3f5f9f89983c732d9c714e2428701bd66641bb690ed51a1d4dd5f37aaf6c1500",
         "imports": [
           {
             "kind": "public import",
@@ -4313,6 +4313,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.CWComplexProperties"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CWNormal"
           },
           {
             "kind": "import",
@@ -10497,7 +10501,7 @@
       "WitnessShard06.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "9fc264c0cbbb978a74b5a4cc128595d6015d511985be95c281907d1890f1f66f",
+        "body_sha256": "86b8a17baf71d7d8328e8b9a5eb823acb07a7d81165c09ff6dbf117e4529a57d",
         "imports": [
           {
             "kind": "public import",

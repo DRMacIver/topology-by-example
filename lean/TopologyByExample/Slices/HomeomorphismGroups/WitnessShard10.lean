@@ -187,15 +187,15 @@ private theorem fact9 : ¬(TopologyByExample.BihomogeneousSpace (ℕ ⊕ unitInt
 private theorem fact10 : ¬(PreconnectedSpace (ℕ ⊕ unitInterval)) :=
   have _h26 : Nonempty ℕ := condition5
   have _h27 : Nonempty unitInterval := condition6
-  propLogic56 _ («conditional_rule.sum-not-connected» (X := (ℕ)) (Y := (unitInterval)))
+  propLogic55 _ («conditional_rule.sum-not-connected» (X := (ℕ)) (Y := (unitInterval)))
 private theorem fact11 : ¬(TotallySeparatedSpace (ℕ ⊕ unitInterval)) :=
   propLogic97 _ _ _ Shared01.fact124 («conditional_rule.sum-totally-separated» (X := (ℕ)) (Y := (unitInterval)))
 private theorem fact12 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (ℕ ⊕ unitInterval)) :=
-  propLogic58 _ _ _ fact10 fact11 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (ℕ ⊕ unitInterval)) (h2 := h2))
+  propLogic57 _ _ _ fact10 fact11 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (ℕ ⊕ unitInterval)) (h2 := h2))
 private theorem fact13 : ¬(DiscreteTopology (ℕ ⊕ unitInterval)) :=
   propLogic97 _ _ _ Shared01.fact110 («conditional_rule.sum-discrete» (X := (ℕ)) (Y := (unitInterval)))
 private theorem fact14 : ¬(TopologyByExample.UniquelyHomogeneousSpace (ℕ ⊕ unitInterval)) :=
-  propLogic51 _ _ _ fact10 fact13 (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (ℕ ⊕ unitInterval)) (h2 := h2))
+  propLogic50 _ _ _ fact10 fact13 (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (ℕ ⊕ unitInterval)) (h2 := h2))
 private theorem fact15 : TopologyByExample.FinitelyManyOrbitsSpace (ℕ ⊕ unitInterval) :=
   propLogic15 _ _ _ Shared02.fact51 Shared01.fact112 (fun _ _ ↦ «conditional_rule.sum-finitely-many-orbits» (X := (ℕ)) (Y := (unitInterval)))
 private theorem fact16 : ¬(TopologyByExample.OpenOrbitsSpace (ℕ ⊕ unitInterval)) :=
@@ -255,7 +255,7 @@ private theorem fact42 : T0Space (sp1) :=
   propLogic25 _ _ fact41 («conditional_rule.closed-extension-t0» (X := (TopologyByExample.RightOrderIntegers)))
 private theorem fact43 : ¬(T1Space (sp1)) :=
   have _h86 : Nonempty TopologyByExample.RightOrderIntegers := condition39
-  propLogic56 _ («conditional_rule.closed-extension-not-t1» (X := (TopologyByExample.RightOrderIntegers)))
+  propLogic55 _ («conditional_rule.closed-extension-not-t1» (X := (TopologyByExample.RightOrderIntegers)))
 private theorem fact44 : ¬(TopologyByExample.BihomogeneousSpace (sp1)) :=
   propLogic22 _ _ _ fact42 fact43 (fun _ _ ↦ «conditional_rule.t0-bihomogeneous-implies-t1» (X := (sp1)))
 private theorem fact45 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (sp1)) :=
@@ -278,10 +278,10 @@ private theorem fact53 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (s
   propLogic11 _ _ fact51 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (sp1)))
 private theorem fact54 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp1)) :=
   have _h107 : Nonempty TopologyByExample.RightOrderIntegers := condition39
-  propLogic56 _ («conditional_rule.closed-extension-not-cdh» (X := (TopologyByExample.RightOrderIntegers)))
+  propLogic55 _ («conditional_rule.closed-extension-not-cdh» (X := (TopologyByExample.RightOrderIntegers)))
 private theorem fact55 : ¬(T2Space (sp1)) :=
   have _h111 : Nonempty TopologyByExample.RightOrderIntegers := condition39
-  propLogic56 _ («conditional_rule.closed-extension-not-t2» (X := (TopologyByExample.RightOrderIntegers)))
+  propLogic55 _ («conditional_rule.closed-extension-not-t2» (X := (TopologyByExample.RightOrderIntegers)))
 private theorem fact56 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp1)) :=
   propLogic22 _ _ _ fact42 fact55 (fun _ _ ↦ «conditional_rule.t0-admits-group-implies-t2» (X := (sp1)))
 private theorem fact57 : ¬(CompactSpace TopologyByExample.RightOrderIntegers) := TopologyByExample.RightOrderIntegers.not_compact
@@ -295,7 +295,7 @@ private theorem fact61 : ¬(TopologicalSpace.MetrizableSpace (sp1)) :=
   propLogic2 _ _ fact55 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (sp1)))
 private theorem fact62 : ¬(ZeroDimensionalSpace (sp1)) :=
   have _h124 : Nonempty TopologyByExample.RightOrderIntegers := condition39
-  propLogic56 _ («conditional_rule.closed-extension-not-zero-dimensional» (X := (TopologyByExample.RightOrderIntegers)))
+  propLogic55 _ («conditional_rule.closed-extension-not-zero-dimensional» (X := (TopologyByExample.RightOrderIntegers)))
 private theorem fact63 : ¬(DiscreteTopology (sp1)) :=
   propLogic2 _ _ fact62 (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (sp1)))
 private theorem fact64 : ¬(Finite TopologyByExample.RightOrderIntegers) :=
@@ -321,12 +321,12 @@ private theorem fact73 : T0Space (sp2) :=
   propLogic25 _ _ fact41 («conditional_rule.open-extension-t0» (X := (TopologyByExample.RightOrderIntegers)))
 private theorem fact74 : ¬(T1Space (sp2)) :=
   have _h150 : Nonempty TopologyByExample.RightOrderIntegers := condition39
-  propLogic56 _ («conditional_rule.open-extension-not-t1» (X := (TopologyByExample.RightOrderIntegers)))
+  propLogic55 _ («conditional_rule.open-extension-not-t1» (X := (TopologyByExample.RightOrderIntegers)))
 private theorem fact75 : ¬(TopologyByExample.BihomogeneousSpace (sp2)) :=
   propLogic22 _ _ _ fact73 fact74 (fun _ _ ↦ «conditional_rule.t0-bihomogeneous-implies-t1» (X := (sp2)))
 private theorem fact76 : ¬(DiscreteTopology (sp2)) :=
   have _h155 : Nonempty TopologyByExample.RightOrderIntegers := condition39
-  propLogic56 _ («conditional_rule.open-extension-not-discrete» (X := (TopologyByExample.RightOrderIntegers)))
+  propLogic55 _ («conditional_rule.open-extension-not-discrete» (X := (TopologyByExample.RightOrderIntegers)))
 private theorem fact77 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (sp2)) :=
   propLogic109 _ _ _ _ fact69 fact73 fact76 (fun _ _ _ ↦ «conditional_rule.strongly-2-homogeneous-abelian-t0-implies-discrete» (X := (sp2)))
 private theorem fact78 : ¬(TopologyByExample.UniquelyHomogeneousSpace (sp2)) :=
@@ -348,19 +348,19 @@ private theorem fact85 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp
   propLogic133 _ _ fact84 («conditional_rule.open-extension-not-cdh» (X := (TopologyByExample.RightOrderIntegers)))
 private theorem fact86 : ¬(CompletelyRegularSpace (sp2)) :=
   have _h176 : Nonempty TopologyByExample.RightOrderIntegers := condition39
-  propLogic56 _ («conditional_rule.open-extension-not-completely-regular» (X := (TopologyByExample.RightOrderIntegers)))
+  propLogic55 _ («conditional_rule.open-extension-not-completely-regular» (X := (TopologyByExample.RightOrderIntegers)))
 private theorem fact87 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp2)) :=
   propLogic2 _ _ fact86 (fun _ ↦ «conditional_rule.admits-group-implies-completely-regular» (X := (sp2)))
 private theorem fact88 : ¬(T2Space (sp2)) :=
   have _h180 : Nonempty TopologyByExample.RightOrderIntegers := condition39
-  propLogic56 _ («conditional_rule.open-extension-not-t2» (X := (TopologyByExample.RightOrderIntegers)))
+  propLogic55 _ («conditional_rule.open-extension-not-t2» (X := (TopologyByExample.RightOrderIntegers)))
 private theorem fact89 : CompactSpace (sp2) :=
   propLogic100 _ («conditional_rule.open-extension-compact» (X := (TopologyByExample.RightOrderIntegers)))
 private theorem fact90 : PreconnectedSpace (sp2) :=
   propLogic100 _ («conditional_rule.open-extension-connected» (X := (TopologyByExample.RightOrderIntegers)))
 private theorem fact91 : ¬(TopologicalSpace.MetrizableSpace (sp2)) :=
   have _h187 : Nonempty TopologyByExample.RightOrderIntegers := condition39
-  propLogic56 _ («conditional_rule.open-extension-not-metrizable» (X := (TopologyByExample.RightOrderIntegers)))
+  propLogic55 _ («conditional_rule.open-extension-not-metrizable» (X := (TopologyByExample.RightOrderIntegers)))
 private theorem fact92 : ¬(Finite (sp2)) :=
   propLogic106 _ _ fact64 («conditional_rule.open-extension-finite» (X := (TopologyByExample.RightOrderIntegers)))
 private theorem fact93 : ¬(T1Space TopologyByExample.RightOrderIntegers) := TopologyByExample.RightOrderIntegers.not_t1

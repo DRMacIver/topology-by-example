@@ -54,6 +54,7 @@ public import TopologyByExample.Theorems.CWCompactTheorems
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexOperators
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CWNormal
 public import TopologyByExample.Theorems.CantorAvoidance
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
@@ -110,6 +111,7 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CoreCompactPower
 public import TopologyByExample.Theorems.CoreCompactTransfers
+public import TopologyByExample.Theorems.CountableClopens
 public import TopologyByExample.Theorems.CountableDimensionObstructions
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableExtent
@@ -1071,6 +1073,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] [T1Space X] :
 example (X : Type u) [TopologicalSpace X] [Countable X] [T1Space X] [NormalSpace X] :
     PerfectlyNormalSpace X :=
     TopologyByExample.perfectlyNormalSpace_of_countable
+-- countable-t2-slh-countable-homeo-implies-finite: Countable Hausdorff strongly locally homogeneous spaces with countably many homeomorphisms are finite
+example (X : Type u) [TopologicalSpace X] [Countable X] [T2Space X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] [TopologyByExample.CountableHomeomorphismGroup X] :
+    Finite X :=
+    TopologyByExample.HomeoGroups.finite_of_countable_slh_countableHomeo X
 -- countable-well-filtered-locally-compact-implies-first-countable: Countable well-filtered locally compact spaces are first countable
 example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.WellFilteredSpace X] [LocallyCompactSpace X] :
     FirstCountableTopology X :=
@@ -1848,6 +1854,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [T2Space 
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [T1Space X] [WeaklyLocallyCompactSpace X] :
     DiscreteTopology X :=
     TopologyByExample.PSpace.discreteTopology_of_weaklyLocallyCompactSpace
+-- paracompact-perfectly-normal-implies-hereditarily-paracompact: Paracompactness is hereditary in perfectly normal spaces
+example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [PerfectlyNormalSpace X] :
+    TopologyByExample.HereditarilyParacompactSpace X :=
+    TopologyByExample.hereditarilyParacompact_of_paracompact_perfectlyNormal
 -- parovicenko-characterization: Parovičenko's characterization under CH
 noncomputable example := @TopologyByExample.ClopenPatterns.parovicenko_iff
 assert_standard_axioms TopologyByExample.ClopenPatterns.parovicenko_iff

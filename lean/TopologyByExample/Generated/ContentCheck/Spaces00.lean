@@ -67,6 +67,8 @@ public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.KirchSpace
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
+public import TopologyByExample.Spaces.KuleszaComplete
+public import TopologyByExample.Spaces.KuleszaComposition
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.ManyChainsTop
@@ -1267,6 +1269,12 @@ example : Nonempty TopologyByExample.KirchSpace :=
     inferInstance
 -- kulesza-space
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace := inferInstance
+-- kulesza-space: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace) :=
+    TopologyByExample.OpenProblems.Solutions.Kulesza.not_compactOpen
+-- kulesza-space: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace :=
+    TopologyByExample.OpenProblems.Solutions.Kulesza.completelyMetrizable
 -- kulesza-space: linearly-orderable = false
 example : ¬(∃ o : LinearOrder TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace, @OrderTopology TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace _ o.toPreorder) :=
     TopologyByExample.OpenProblemFrontierSpaces.kuleszaSpace_not_linearlyOrderable

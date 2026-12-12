@@ -62,6 +62,7 @@ public import TopologyByExample.Theorems.CWCompact1D
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexOperators
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CWNormal
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityBounds
@@ -949,6 +950,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
     LocallyConnectedSpace X :=
     TopologyByExample.CWComplexes.cw_locallyConnected
+-- cw-complex-implies-perfectly-normal: CW-complexes are perfectly normal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
+    PerfectlyNormalSpace X :=
+    TopologyByExample.CWComplexes.cw_perfectlyNormal
 -- cw-complex-implies-t2: CW-complexes are Hausdorff
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
     T2Space X :=

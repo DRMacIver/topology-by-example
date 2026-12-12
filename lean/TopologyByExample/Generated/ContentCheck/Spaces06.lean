@@ -34,6 +34,7 @@ public import TopologyByExample.Spaces.CompleteErdosInfinity
 public import TopologyByExample.Spaces.CompleteErdosSpace
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ConvergentRows
+public import TopologyByExample.Spaces.CorkscrewFunctions
 public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
 public import TopologyByExample.Spaces.DiscreteNat
@@ -69,6 +70,7 @@ public import TopologyByExample.Spaces.IndiscreteSums
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.MADPsiSpace
+public import TopologyByExample.Spaces.MillerCorkscrewAttachments
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
 public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakPair
@@ -210,6 +212,7 @@ public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
+public import TopologyByExample.OpenProblems.Solutions.TbeOp5970
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -896,9 +899,15 @@ example : Nonempty TopologyByExample.DeletedDieudonnePlank :=
     inferInstance
 -- deleted-rational-bernstein-niemytzki-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew := inferInstance
+-- deleted-rational-bernstein-niemytzki-corkscrew: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew) :=
+    TopologyByExample.OpenProblems.Solutions.TbeOp5970.disproved
 -- deleted-rational-bernstein-niemytzki-corkscrew: completely-regular = false
 example : ¬(CompletelyRegularSpace TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew) :=
     TopologyByExample.OpenProblemFrontierSpaces.deletedRatNiemytzkiCorkscrew_not_completelyRegular
+-- deleted-rational-bernstein-niemytzki-corkscrew: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew :=
+    TopologyByExample.S2MillerRefinements.DeletedRatNiemytzkiCorkscrew.countablyMetacompactSpace
 -- deleted-rational-bernstein-niemytzki-corkscrew: first-countable = true
 example : FirstCountableTopology TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew :=
     TopologyByExample.OpenProblemFrontierSpaces.deletedRatNiemytzkiCorkscrew_firstCountable
@@ -911,6 +920,9 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.OpenProblemFrontierS
 -- deleted-rational-bernstein-niemytzki-corkscrew: t2 = true
 example : T2Space TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew :=
     inferInstance
+-- deleted-rational-bernstein-niemytzki-corkscrew: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew :=
+    TopologyByExample.CorkscrewFunctions.deleted_totallySeparated
 -- Condition nonempty of deleted-rational-bernstein-niemytzki-corkscrew
 example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew :=
     by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.deletedRatNiemytzkiCorkscrew_not_completelyRegular)
