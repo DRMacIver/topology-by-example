@@ -67,3 +67,13 @@ def test_seifert_links():
             assert {s for s in star if set(edge) <= set(s)} == {r}
             star.remove(r)
         assert not star
+
+
+def test_seifert_pairs():
+    import gen_finite_t0_seifert_pairs as pairs
+
+    assert pairs.OUTPUT.read_text() == pairs.generate()
+    ridges = pairs.incidence(cores.relabel(cores.SEIFERT, cores.LOOP)[0])
+    positive = set(pairs.positive_flags(ridges))
+    assert len(positive) == 270
+    assert all(len(positive.intersection(pair)) == 1 for pair in ridges.values())
