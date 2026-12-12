@@ -9476,7 +9476,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.1.4 (countable tightness subgroup), Sec. 4.1, p. 225",
       "axioms_or_forcing_note": "ZFC (strengthening of Problem 4.1.1 requiring a dense subgroup).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Disproved in ZFC. A compact nonabelian group obtained as a central extension of binary cubes has no dense subgroup of countable tightness.",
       "rank": 232,
       "id": "TBE-OP-0232"
     },
@@ -15723,7 +15723,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.1.4 (sequential subgroup), Sec. 4.1, p. 225",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Disproved in ZFC. The compact group used for TBE-OP-0232 has no dense sequential subgroup, since every sequential space is countably tight.",
       "rank": 454,
       "id": "TBE-OP-0454"
     },
@@ -17065,8 +17065,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 20, Question 7 (?445), p. 306",
-      "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Bellamy's fixed-point-free tree-like continuum is not hereditarily indecomposable. Literature check 2026-12-09: reported resolved (no, in ZFC) by Piotr Minc, A hereditarily indecomposable tree-like continuum without the fixed point property, arXiv:math/9806092 (1998); Trans. Amer. Math. Soc. 352 (2000), no. 2. Theorem 1.1 (and its proof at the end of Section 3); full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC. Only the fixed-point case of Minc's theorem is used.",
+      "status_notes": "Disproved in ZFC by P. Minc, A hereditarily indecomposable tree-like continuum without the fixed point property, Trans. Amer. Math. Soc. 352 (2000), Theorem 1.1, arXiv:math/9806092. The formalization gives a fixed-point-free homeomorphism.",
       "rank": 502,
       "id": "TBE-OP-0502"
     },
@@ -19999,7 +19999,7 @@
       "source_id": "qagt-v39n2-p73-chatyrko",
       "locator": "Question 2.13, p. 6",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; posed in QAGT 39(2) (2021).",
+      "status_notes": "The seven types do not exhaust the countable dense homogeneous Hattori spaces. This gives an affirmative answer to the existence question in Chatyrko and Karassev, Question 2.13.",
       "rank": 607,
       "id": "TBE-OP-0607"
     },
@@ -21290,7 +21290,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.1.4 (countably compact monolithic subgroup), Sec. 4.1, p. 225",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Disproved in ZFC by the counterexample to TBE-OP-0232, which rules out countable tightness alone.",
       "rank": 653,
       "id": "TBE-OP-0653"
     },
@@ -23110,7 +23110,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Prajs, p. 185; Charatonik, On an old problem of Knaster, p. 195",
       "axioms_or_forcing_note": "ZFC (known for smooth dendroids and fans by Fugate)",
-      "status_notes": "Open in ZFC as of 2026. Classic 1958 problem of Knaster on small retractions of dendroids onto finite subtrees.",
+      "status_notes": "The small-fibre retractions of TBE-OP-0058 also give the required displacement bound.",
       "rank": 718,
       "id": "TBE-OP-0718"
     },
@@ -25148,7 +25148,7 @@
       "source_id": "qagt-v35n2-p89-a-v",
       "locator": "Problem 6.5, p. 98",
       "axioms_or_forcing_note": "ZFC. Weight-preserving strengthening of Problem 6.4.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Disproved by the obstruction in Arhangel'skii and van Mill, Topological homogeneity (2014), Corollary 5.2. A homogeneous compact space mapping onto βℕ must have weight greater than the continuum.",
       "rank": 791,
       "id": "TBE-OP-0791"
     },
@@ -34760,7 +34760,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 9, §9.8, Open Problem 9.8.2 (second part), p. 633",
       "axioms_or_forcing_note": "ZFC (compact topological groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Disproved in ZFC by the compact group in TBE-OP-0232. This answers the subgroup part of Problem 9.8.2.",
       "rank": 1135,
       "id": "TBE-OP-1135"
     },
@@ -34788,7 +34788,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 9, §9.8, Open Problem 9.8.1, p. 633",
       "axioms_or_forcing_note": "ZFC (compact topological groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Disproved in ZFC. The compact group for TBE-OP-0454 already rules out sequentiality alone for dense subgroups.",
       "rank": 1136,
       "id": "TBE-OP-1136"
     },
@@ -41148,7 +41148,7 @@
       "source_id": "qagt-v39n2-p73-chatyrko",
       "locator": "Conjecture 2.22, p. 9",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; posed in QAGT 39(2) (2021).",
+      "status_notes": "The space in TBE-OP-0607 has a dense uncountable set of one-sided points and refutes Conjecture 2.22 of Chatyrko and Karassev.",
       "rank": 1364,
       "id": "TBE-OP-1364"
     },
@@ -49214,7 +49214,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Charatonik, On an old problem of Knaster, p. 195",
       "axioms_or_forcing_note": "ZFC (weaker than Knaster's small-retraction problem onto trees)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every dendroid is an approximative absolute retract.",
+      "status_notes": "Every dendroid is an approximative absolute retract. This follows by extending the small retractions of TBE-OP-0718.",
       "rank": 1652,
       "id": "TBE-OP-1652"
     },
@@ -53125,7 +53125,7 @@
       "source_id": "qagt-v39n2-p73-chatyrko",
       "locator": "Question 3.5, p. 10",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; posed in QAGT 39(2) (2021).",
+      "status_notes": "Disproved. A split Cantor space of Hernández-Gutiérrez, Hrušák and van Mill can be realized as a countable dense homogeneous K(A) which is not homeomorphic to the Cantor set.",
       "rank": 1792,
       "id": "TBE-OP-1792"
     },
@@ -59534,8 +59534,8 @@
       ],
       "source_id": "encyclopedia-general-topology",
       "locator": "Section f-1, Problem 8, p. 289",
-      "axioms_or_forcing_note": "Open in ZFC; true for smooth dendroids and fans in many cases, open for arbitrary dendroids.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The small retractions of TBE-OP-0058 can have nondegenerate finite tree images with real charts off a finite set.",
       "rank": 2020,
       "id": "TBE-OP-2020"
     },
@@ -60943,7 +60943,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Charatonik, On an old problem of Knaster, p. 195",
       "axioms_or_forcing_note": "ZFC (closely related to Knaster's small-retraction problem)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every dendroid is an inverse limit of nested finite trees with retractions as bonding maps.",
+      "status_notes": "Every dendroid admits an inverse limit presentation by nested finite trees with retractions as bonding maps.",
       "rank": 2071,
       "id": "TBE-OP-2071"
     },
@@ -71439,8 +71439,8 @@
       ],
       "source_id": "spm-bulletin-21",
       "locator": "Problem 4.1",
-      "axioms_or_forcing_note": "Conditional on CH; tracked as Unsolved Issue 21 throughout SPM Bulletin.",
-      "status_notes": "Open through SPM Bulletin Issue 34+.",
+      "axioms_or_forcing_note": "ZFC implication assuming CH, as in the question.",
+      "status_notes": "Under CH there is a subgroup of the countable power of the integers which is Rothberger as a space and whose square fails to be Menger-bounded.",
       "rank": 2447,
       "id": "TBE-OP-2447"
     },
@@ -88296,7 +88296,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 1 (Arhangel'skii-van Mill), Problem 13.13 (left-topological), p. 51",
       "axioms_or_forcing_note": "ZFC relaxation of the semitopological coset space question.",
-      "status_notes": "Open in ZFC as of 2026. Formalization corrected on 2026-12-11 (issue #46). The homogeneous space is nonempty.",
+      "status_notes": "Every nonempty homogeneous Hausdorff space is an open quotient of a Hausdorff left-topological group by a closed subgroup. The quotient admits a continuous section. This addresses the left-topological part of Problem 13.13.",
       "rank": 3049,
       "id": "TBE-OP-3049"
     },
@@ -109106,7 +109106,7 @@
       "source_id": "qagt-v39n2-p73-chatyrko",
       "locator": "Question 4.13, p. 13",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; posed in QAGT 39(2) (2021).",
+      "status_notes": "The small-set case includes the Sorgenfrey line and fails by TBE-OP-0412. The case of Bernstein sets alone is separate.",
       "rank": 3797,
       "id": "TBE-OP-3803"
     },
