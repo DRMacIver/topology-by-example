@@ -1201,3 +1201,22 @@ def test_generated_lean_modules_are_compact(built):
                 if frag not in shown[target]:
                     missed.append((rel, target, frag))
     assert followed > 1000 and missed == []
+
+
+@pytest.mark.integration
+def test_catalogue_answer_paths_have_live_lean_proofs(built):
+    site = built.site
+    assert site.answer_proofs
+    for key in (True, False):
+        seed = max((s for s in site.answer_paths if s.startswith('~') != key),
+                   key=lambda s: len(site.answer_paths[s]))
+        entry = site.catalogue.by_id[seed.lstrip('~')]
+        html = (built.out / entry.page_path).read_text()
+        assert f'If the answer is {"yes" if key else "no"}' in html
+        for answer, path in site.answer_paths[seed].items():
+            target = site.catalogue.by_id[answer.lstrip('~')]
+            assert target.page_path in html
+            assert not target.is_solved and target != entry
+            for edge in zip(path, path[1:]):
+                module, decl = site.lean_decl[site.answer_proofs[edge]]
+                assert module.page + '#' + site_build.fragment(decl.anchor) in html

@@ -67,6 +67,7 @@ from ..open_problems import (
     format_agent_prompt,
     load_open_problems_catalogue,
 )
+from ..problem_links import consequences, link_proofs, negate, read_links
 from .check import check_output
 from .hierarchy import consequence as hierarchy_consequence
 from .hierarchy import statement as hierarchy_statement
@@ -643,6 +644,16 @@ class Site:
         self.pages: dict[str, str] = {}
         self.exclusions = Exclusions()
         self._load_lean()
+        self.answer_paths = {}
+        self.answer_proofs = {}
+        if self.catalogue and cat_cfg == 'auto' and self.lean_dir:
+            names = {p.id: p.lean_name for p in self.catalogue.problems}
+            report = read_links(names, (d for _, d in self.lean_decl.values()))
+            records = {s.problem_id: s.resolution for s in self.catalogue.solutions}
+            self.answer_proofs = link_proofs(report)
+            for hub in consequences(report, records)['hubs']:
+                self.answer_paths[hub['id']] = hub['if_proved']
+                self.answer_paths[negate(hub['id'])] = hub['if_disproved']
         self._compute()
         self._compute_citations()
         self._resolve_lean_links()
@@ -3828,6 +3839,22 @@ class Site:
     def catalogue_citation(self, entry: OpenProblemEntry) -> str:
         assert self.catalogue is not None
         return self.catalogue.source_citation(entry.source_id).formatted(entry.locator)
+
+    def catalogue_consequences(self, pid, root):
+        """Group by the assumed answer. Each step links to the exact theorem used."""
+        groups = []
+        for seed in (pid, negate(pid)):
+            targets = []
+            for end, path in self.answer_paths.get(seed, {}).items():
+                steps = []
+                for a, b in zip(path, path[1:]):
+                    module, decl = self.lean_decl[self.answer_proofs[a, b]]
+                    steps.append((a, b, root + module.page + '#' + fragment(decl.anchor)))
+                targets.append((self.catalogue.by_id[end.lstrip('~')], end.startswith('~'),
+                                seed in self.answer_paths.get(end, {}), steps))
+            if targets:
+                groups.append((seed == pid, targets))
+        return groups
 
     def catalogue_lean_href(self, entry: OpenProblemEntry, root: str) -> str | None:
         target = self.lean_decl.get(entry.lean_name)

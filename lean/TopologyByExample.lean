@@ -96,6 +96,7 @@ public import TopologyByExample.OpenProblems
 public import TopologyByExample.OpenProblems.Conditional.Splits
 public import TopologyByExample.OpenProblems.Conditional.UnderDiamond
 public import TopologyByExample.OpenProblems.Conditional.UnderMartinsAxiom
+public import TopologyByExample.OpenProblems.Links
 public import TopologyByExample.OpenProblems.Solutions
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
