@@ -1479,6 +1479,9 @@ example : Nonempty TopologyByExample.Niemytzki :=
     inferInstance
 -- novak-cofinite-extension
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.NovakCofiniteExtension.Space := inferInstance
+-- novak-cofinite-extension: baire = true
+example : BaireSpace TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
+    @TopologyByExample.baireSpace_of_prod_left TopologyByExample.Spaces.NovakCofiniteExtension.Space TopologyByExample.Spaces.NovakCofiniteExtension.Space _ _ inferInstance TopologyByExample.Spaces.NovakCofiniteExtension.baireSpace_square
 -- novak-cofinite-extension: compact = false
 example : ¬(CompactSpace TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
     TopologyByExample.Spaces.NovakCofiniteExtension.not_compactSpace
