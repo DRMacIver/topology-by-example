@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5717
+resolution: disproved
+date: '2026-12-12'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5717.disproved
+notes: >-
+  A deck transformation of the universal cover of an H-space is homotopic to the
+  identity. For the antipodal map of the two-sphere, such a homotopy would give
+  a nonvanishing tangent vector field by quaternionic transport, contradicting
+  the hairy ball theorem.
