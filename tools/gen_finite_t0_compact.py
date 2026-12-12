@@ -90,6 +90,7 @@ FIXED_TORUS = TORUS_SIZE + 4 * (TORUS_SIZE + 3)
 FENCED_SEEDS = {
     18359488: (158, 84), 2165843136: (221, 117), 2778211520: (63, 33),
     613950656: (121, 63), 76555456: (179, 93),
+    345515200: (877, 449), 337126592: (983, 507),
 }
 STRUCTURAL = {
     18359488: ("FastFixedAbelian", "FixedAbelian.nonzero", FENCED_SEEDS[18359488][0]),
@@ -114,8 +115,8 @@ STRUCTURAL = {
     2081957056: ("FastPuncturedRows", "DoubleCylinder.Punctured.witness",
                  symmetry_cost(2 * 161 * 4 + 7, True)),
     345515200: ("FastAttachmentRows", "DoubleCylinder.KleinAttachment.asphericalRow",
-                symmetry_cost(181, True)),
-    337126592: ("FastAttachmentRows", "attachedWedge", symmetry_cost(181 + 25 - 1, True)),
+                FENCED_SEEDS[345515200][0]),
+    337126592: ("FastAttachmentRows", "attachedWedge", FENCED_SEEDS[337126592][0]),
     **{word + (128 if ab else 0): (
         "FastTorsionRows", f"(PerfectWedge.torsion{name} {str(eu).lower()} {str(ab).lower()})",
         symmetry_cost(size, ab))
@@ -471,7 +472,8 @@ def aggregate(p: Plan) -> str:
                     f"  FixedWedge.wedge_word {row(p.direct[x])} {row(p.direct[y])}",
                     f"    {CHECK} {CHECK}", ""])
     out.extend(["private theorem attachedWedge : wordRow32 337126592 ∈ realisedRows :=",
-                f"  DoubleCylinder.KleinAttachment.wedgeRow {row(p.direct[ATTACHMENT_SUMMAND])}", ""])
+                f"  DoubleCylinder.KleinAttachment.wedgeRow {row(p.direct[ATTACHMENT_SUMMAND])}",
+                f"    {CHECK} {CHECK}", ""])
     shared = set()
     unary = p.unary()
     def share(w: int) -> None:

@@ -176,7 +176,7 @@ def recipes(p: compact.Plan) -> dict[int, str]:
     for w, (module, term, _) in sorted(compact.STRUCTURAL.items()):
         if w not in p.direct or w in ACYCLIC_WEDGES:
             continue
-        if w in compact.FENCED_SEEDS or module in {
+        if (w in compact.FENCED_SEEDS and module != "FastAttachmentRows") or module in {
             "FastFixedAbelian", "FastFixedCircle", "FastDegreeRows", "FastPuncturedRows",
             "FastJoinRows",
         }:
@@ -190,7 +190,8 @@ def recipes(p: compact.Plan) -> dict[int, str]:
         elif module == "FastAttachmentRows":
             if term == "attachedWedge":
                 right = compact.row(p.direct[compact.ATTACHMENT_SUMMAND])
-                entries[w] = f"DoubleCylinder.KleinAttachment.wedgeModel {right}"
+                entries[w] = (f"DoubleCylinder.KleinAttachment.wedgeModel {right}\n"
+                              f"    {compact.CHECK} {compact.CHECK}")
             else:
                 assert term == "DoubleCylinder.KleinAttachment.asphericalRow"
                 entries[w] = "DoubleCylinder.KleinAttachment.asphericalModel"

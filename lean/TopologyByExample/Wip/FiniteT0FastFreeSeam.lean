@@ -30,7 +30,8 @@ namespace TopologyByExample.FinitePoset.HigmanAspherical.FreeSeam
 
 open Pi1Cert.Examples OrderCylinder FastCap AsphericalUnion Wedge Wedge.IsOpenWedge
 
-private def inc (x : circle4Code.Space) : circle6Code.Space :=
+/-- Include the four-point circle in the six-point circle. -/
+@[expose] def inc (x : circle4Code.Space) : circle6Code.Space :=
   ⟨if x.val < 2 then x.val else x.val + 2,
     (show ∀ i : circle4Code.Space, (if i.val < 2 then i.val else i.val + 2) < circle6Code.n
       by decide +kernel) x⟩
@@ -43,7 +44,7 @@ private def back (x : circle6Code.Space) : circle4Code.Space :=
 private def flip (x : circle4Code.Space) : circle4Code.Space :=
   ⟨x.val ^^^ 1, (show ∀ i : circle4Code.Space, i.val ^^^ 1 < circle4Code.n by decide +kernel) x⟩
 
-private theorem inc_mono : Monotone inc := by unfold Monotone; decide +kernel
+theorem inc_mono : Monotone inc := by unfold Monotone; decide +kernel
 private theorem back_mono : Monotone back := by unfold Monotone; decide +kernel
 private theorem back_inc : ∀ x, back (inc x) = x := by decide +kernel
 private theorem flip_mono : Monotone flip := by unfold Monotone; decide +kernel
@@ -51,7 +52,7 @@ private theorem twice : ∀ x, flip (flip x) = x := by decide +kernel
 private theorem free : ∀ x, flip x ≠ x := by decide +kernel
 
 /-- A four-point attaching circle in the acyclic model. -/
-def attachment : circle4Code.Space →o hopCode.Space where
+@[expose] def attachment : circle4Code.Space →o hopCode.Space where
   toFun x := seam (inc x)
   monotone' := seam.monotone.comp inc_mono
 

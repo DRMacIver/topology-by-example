@@ -13,7 +13,7 @@ def test_concrete_catalogue():
     initial = gen.plan()
     plan, costs = catalogue.smaller_plan(initial)
     assert initial.words() == plan.words()
-    assert len(costs) >= 2040
+    assert len(costs) >= 2046
     assert sum(n < 200 for n, _ in costs.values()) >= 1702
     assert all(0 <= m <= n <= 1000 for n, m in costs.values())
     assert costs[2776642688] == (6, 4)
@@ -22,6 +22,8 @@ def test_concrete_catalogue():
     assert direct.keys() == gen.MARKED_WEDGES.keys() | {270017728, 2761434304}
     assert costs[2761434304][0] == 208
     assert costs[613950656] == (121, 63)
+    assert costs[345515200] == (877, 449)
+    assert costs[337126592] == (983, 507)
     assert costs[76555456] == (179, 93)
     assert costs[270017728][0] == 166
     assert costs[1410868416][0] == 170
@@ -118,7 +120,9 @@ def test_concrete_catalogue():
             elif w == 337126592:
                 x = gen.ATTACHMENT_SUMMAND
                 assert x in seen
-                assert term == f"DoubleCylinder.KleinAttachment.wedgeModel {gen.row(plan.direct[x])}"
+                right = gen.row(plan.direct[x])
+                assert term == (f"DoubleCylinder.KleinAttachment.wedgeModel {right}\n"
+                                f"    {gen.CHECK} {gen.CHECK}")
             elif w == 345515200:
                 assert term == "DoubleCylinder.KleinAttachment.asphericalModel"
             else:
@@ -143,8 +147,8 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=158, pair=307, double=421, twins=173, cap=699, rigid=25,
-                         fan=273, fence=7, product=134, wedge=31, structural=32)
+    assert kinds == dict(code=158, pair=307, double=421, twins=169, cap=699, rigid=25,
+                         fan=277, fence=7, product=134, wedge=31, structural=32)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)
 

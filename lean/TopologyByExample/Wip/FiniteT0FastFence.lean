@@ -11,8 +11,9 @@ import TopologyByExample.Crosswalk.AssertDecl
 /-!
 # Making finite orders rigid with a path
 
-Place a zigzag path below the order. Every peak is labelled by its least
-original upper bound, and every original point occurs as a label. The
+Place a zigzag path below the order. Each path point is labelled by its
+least original upper bound. Every original point occurs as a label, and
+each minimum occurs as a peak label. The
 valleys are the minimal points, the peaks are exactly one level higher,
 and the original points are above these two levels. An automorphism fixes
 the path starting at the unique peak above just one valley, and hence fixes
@@ -78,14 +79,14 @@ private theorem pathRigid (f g : Equiv.Perm (Fin n))
 
 variable {X : Type} [PartialOrder X]
 
-/-- Labels of a path whose peaks visit all the original points. -/
+/-- A path visiting every point, with each minimum visited by a peak. -/
 structure Walk (X : Type) [PartialOrder X] (n : ℕ) where
   /-- The label above each peak. -/
   peak : Fin n → X
   /-- A common lower bound for adjacent peak labels. -/
   valley : Fin n → X
   steps : ∀ i j, edge i j → valley i ≤ peak j
-  covers : Function.Surjective peak
+  covers : ∀ x, ∃ i j, peak i ≤ x ∧ (peak j = x ∨ valley j = x)
 
 /-- The original order, with the two levels of the path underneath. -/
 inductive Point (w : Walk X n)
@@ -151,6 +152,16 @@ variable {e : Equiv.Perm (Point w)}
 private theorem strict (h : PreservesOrder e) (x y : Point w) : e x < e y ↔ x < y := by
   rw [lt_iff_le_not_ge, lt_iff_le_not_ge, h, h]
 
+private theorem belowPeak (w : Walk X n) (x : X) : ∃ j, (high j : Point w) < old x := by
+  obtain ⟨i, _, le, _⟩ := w.covers x
+  exact ⟨i, (peak_lt i).trans_le (show (old (w.peak i) : Point w) ≤ old x from le)⟩
+
+private theorem abovePeak (w : Walk X n) (x : X) (hx : IsMax x) : ∃ i, w.peak i = x := by
+  obtain ⟨_, i, _, h | h⟩ := w.covers x
+  · exact ⟨i, h⟩
+  · subst x
+    exact ⟨i, (hx.eq_of_le (w.steps i i (Or.inl rfl))).symm⟩
+
 private theorem mapsLow (h : PreservesOrder e) (i : Fin n) : ∃ j, e (low i) = low j := by
   have m : IsMin (e (low i)) := isMax_apply_iff_of_preservesOrder
     (P := (Point w)ᵒᵈ) (σ := e) (fun a b ↦ h b a) _ |>.mpr (low_min _)
@@ -160,9 +171,9 @@ private theorem mapsLow (h : PreservesOrder e) (i : Fin n) : ∃ j, e (low i) = 
     rw [he] at m
     exact ((edge_lt j).not_ge (m (edge_lt j).le)).elim
   | old x =>
-    obtain ⟨j, rfl⟩ := w.covers x
+    obtain ⟨j, lt⟩ := belowPeak w x
     rw [he] at m
-    exact ((peak_lt j).not_ge (m (peak_lt j).le)).elim
+    exact (lt.not_ge (m lt.le)).elim
 
 private theorem mapsHigh (h : PreservesOrder e) (i : Fin n) : ∃ j, e (high i) = high j := by
   have a := (strict h _ _).mpr (edge_lt i)
@@ -172,8 +183,8 @@ private theorem mapsHigh (h : PreservesOrder e) (i : Fin n) : ∃ j, e (high i) 
     rw [he] at a
     exact (a.not_ge (low_min j a.le)).elim
   | old x =>
-    obtain ⟨j, rfl⟩ := w.covers x
-    have t := (strict h.symm _ _).mpr (peak_lt j)
+    obtain ⟨j, lt⟩ := belowPeak w x
+    have t := (strict h.symm _ _).mpr lt
     rw [← he, e.symm_apply_apply] at t
     have u := (strict h.symm _ _).mpr (edge_lt j)
     generalize e.symm (high j) = z at t u
@@ -199,26 +210,34 @@ private theorem rigid : OrderRigid (Point w) := by
     rw [hf,hg] at t
     exact t)
   have fixed (i : Fin n) : e (high i) = high i := (hg i).trans (congrArg high (path i).1)
+  have lows (i : Fin n) : e (low i) = low i := (hf i).trans (congrArg low (path i).2)
   have grows {e : Equiv.Perm (Point w)} (h : PreservesOrder e)
-      (fixed : ∀ i, e (high i) = high i) (x : X) : (old x : Point w) ≤ e (old x) := by
-    obtain ⟨i,rfl⟩ := w.covers x
-    have t := (strict h _ _).mpr (peak_lt i)
+      (fixed : ∀ i, e (high i) = high i) (lows : ∀ i, e (low i) = low i)
+      (x : X) : (old x : Point w) ≤ e (old x) := by
+    obtain ⟨i, lt⟩ := belowPeak w x
+    have t := (strict h _ _).mpr lt
     rw [fixed] at t
-    generalize e (old (w.peak i)) = z at t ⊢
-    cases z with
+    obtain ⟨z, hz, ez⟩ : ∃ z : Point w, tag z = x ∧ e z = z := by
+      obtain ⟨_, j, _, hj | hj⟩ := w.covers x
+      · exact ⟨high j, hj, fixed j⟩
+      · exact ⟨low j, hj, lows j⟩
+    have le := (h _ _).mpr ((le_old z x).mpr hz.le)
+    rw [ez] at le
+    generalize e (old x) = u at t le ⊢
+    cases u with
     | low j => exact False.elim t.le
-    | old y => exact t.le
+    | old y => exact (le_old _ _).mpr (hz.ge.trans ((le_old z y).mp le))
     | high j => exact (t.ne (congrArg high (show i = j from t.le))).elim
   intro a
   cases a with
-  | low i => exact (hf i).trans (congrArg low (path i).2)
+  | low i => exact lows i
   | high i => exact fixed i
   | old x =>
     have inv (i : Fin n) : e.symm (high i) = high i :=
       e.symm_apply_eq.mpr (fixed i).symm
-    have le := (h _ _).mpr (grows h.symm inv x)
+    have le := (h _ _).mpr (grows h.symm inv (fun i ↦ e.symm_apply_eq.mpr (lows i).symm) x)
     rw [e.apply_symm_apply] at le
-    exact le_antisymm le (grows h fixed x)
+    exact le_antisymm le (grows h fixed lows x)
 
 open FastCap FiniteT0 Rigidify Set
 
@@ -241,7 +260,7 @@ theorem old_max (x : X) : IsMax (old x : Point w) ↔ IsMax x := by
 private theorem noBeat (hn : ∀ x : X, IsMax x → ¬ IsMin x) :
     ∀ y : Point w, IsMax y → ¬ IsDownBeatPoint y := by
   rintro (x | i | i) hx
-  · obtain ⟨i, rfl⟩ := w.covers x
+  · obtain ⟨i, rfl⟩ := abovePeak w x ((old_max _).mp hx)
     rintro ⟨z,hz,big⟩
     have hl := big _ (peak_lt i)
     apply hn _ ((old_max _).mp hx)
@@ -280,19 +299,19 @@ theorem agrees (w : Walk X n) {r : Slices.Row 32}
     ∀ i, (coordinate i).holds (Decoration (Point w) {x | ¬ IsMax x}) ↔
       decoratedRow r true true true true i = true := by
   classical
-  choose f hf using w.covers
+  choose f hf using (fun x ↦ (w.covers x).imp fun _ h ↦ h.choose_spec.1)
   let leaf (x : X) : Point w := low (f x)
-  have inj : Function.Injective leaf := fun a b h ↦
-    (hf a).symm.trans ((congrArg w.peak (low.inj h)).trans (hf b))
+  have inj {a b : X} (ma : IsMin a) (mb : IsMin b) (h : leaf a = leaf b) : a = b :=
+    (ma.eq_of_ge (hf a)).trans ((congrArg w.peak (low.inj h)).trans (mb.eq_of_ge (hf b)).symm)
   have below {a x : X} (ha : a ≤ x) : leaf a ≤ old x :=
-    le_trans (edge_lt (f a)).le ((le_old _ _).mpr (show w.peak (f a) ≤ x by rwa [hf]))
+    le_trans (edge_lt (f a)).le ((le_old _ _).mpr ((hf a).trans ha))
   have nn : ¬ NormalSpace X := fun hh ↦ Bool.false_ne_true (hn.symm.trans ((h 8).mp hh))
   have nn' : ¬ NormalSpace (Point w) := by
     intro hh
     apply nn
     apply normalSpace_iff_unique_minimum_below.mpr
-    intro x a b _ _ ax bx
-    exact inj (normalSpace_iff_unique_minimum_below.mp hh (old x) _ _
+    intro x a b ma mb ax bx
+    exact inj ma mb (normalSpace_iff_unique_minimum_below.mp hh (old x) _ _
       (low_min _) (low_min _) (below ax) (below bx))
   have ne : ¬ ExtremallyDisconnected (Point w) := by
     intro hh
@@ -307,7 +326,8 @@ theorem agrees (w : Walk X n) {r : Slices.Row 32}
     apply FinitePoset.dimAtMostOneSpace_iff.mpr
     intro x
     refine le_trans ?_ (FinitePoset.dimAtMostOneSpace_iff.mp hh (old x))
-    exact ncard_le_ncard_of_injOn leaf (fun a ha ↦ ⟨low_min _, below ha.2⟩) inj.injOn
+    exact ncard_le_ncard_of_injOn leaf (fun a ha ↦ ⟨low_min _, below ha.2⟩)
+      (fun _ ha _ hb ↦ inj ha.1 hb.1)
   have mid := (collapse (w := w)).row h nn' ne (iff_of_false nd (by simp [hd]))
     decide_eq_true_iff.symm decide_eq_true_iff.symm decide_eq_true_iff.symm decide_eq_true_iff.symm
   have : PreconnectedSpace X := (h 13).mpr hc
@@ -382,8 +402,10 @@ def Data.walk (d : Data c n) (hc : 0 < c.n) (hn : 0 < n)
     · rw [← h]; exact (steps i).1
     · rw [← h]; exact (steps i).2 (h.symm ▸ j.isLt)
   covers x := by
-    refine ⟨⟨_, Nat.mod_lt (d.visits[x.val]?.getD 0) hn⟩, ?_⟩
-    exact Code.equivFin.injective (Fin.ext (covers (Code.equivFin x)))
+    let i : Fin n := ⟨_, Nat.mod_lt (d.visits[x.val]?.getD 0) hn⟩
+    have eq : readPoint hc d.peaks i = x :=
+      Code.equivFin.injective (Fin.ext (covers (Code.equivFin x)))
+    exact ⟨i, i, eq.le, Or.inl eq⟩
 
 /-- A path below the input followed by leaves above the nonmaximal points. -/
 def certified {u v : ℕ} (h : c.RealisesWord32 u) (d : Data c n)
@@ -409,10 +431,14 @@ def index (p : Model) (hp : 0 < p.size) (s : List ℕ) (i : ℕ) : Fin p.size :=
   ⟨s[i]?.getD 0 % p.size, Nat.mod_lt _ hp⟩
 
 /-- Check a path against an arbitrary model using indices in its enumeration. -/
-def modelWalk (p : Model) (peaks valleys visits : List ℕ) (hp : 0 < p.size) (hn : 0 < n)
+def flexibleWalk (p : Model) (peaks valleys visits below : List ℕ)
+    (hp : 0 < p.size) (hn : 0 < n)
     (adj : ∀ i : Fin n, p.point (index p hp valleys i) ≤ p.point (index p hp peaks i) ∧
       (i.val + 1 < n → p.point (index p hp valleys i) ≤ p.point (index p hp peaks (i.val + 1))))
-    (all : ∀ j : Fin p.size, index p hp peaks (visits[j.val]?.getD 0 % n) = j) :
+    (all : ∀ j : Fin p.size,
+      (index p hp peaks (visits[j.val]?.getD 0 % n) = j ∨
+        index p hp valleys (visits[j.val]?.getD 0 % n) = j) ∧
+      p.point (index p hp peaks (below[j.val]?.getD 0 % n)) ≤ p.point j) :
     Walk p.carrier n where
   peak i := p.point (index p hp peaks i)
   valley i := p.point (index p hp valleys i)
@@ -422,6 +448,17 @@ def modelWalk (p : Model) (peaks valleys visits : List ℕ) (hp : 0 < p.size) (h
     · rw [← h]; exact (adj i).2 (h.symm ▸ j.isLt)
   covers x := by
     obtain ⟨j, rfl⟩ := p.bijective_point.surjective x
-    exact ⟨⟨_, Nat.mod_lt (visits[j.val]?.getD 0) hn⟩, congrArg p.point (all j)⟩
+    let i : Fin n := ⟨_, Nat.mod_lt (visits[j.val]?.getD 0) hn⟩
+    let k : Fin n := ⟨_, Nat.mod_lt (below[j.val]?.getD 0) hn⟩
+    exact ⟨k, i, (all j).2, (all j).1.imp (congrArg p.point) (congrArg p.point)⟩
+
+/-- Check a path against an arbitrary model using indices in its enumeration. -/
+def modelWalk (p : Model) (peaks valleys visits : List ℕ) (hp : 0 < p.size) (hn : 0 < n)
+    (adj : ∀ i : Fin n, p.point (index p hp valleys i) ≤ p.point (index p hp peaks i) ∧
+      (i.val + 1 < n → p.point (index p hp valleys i) ≤ p.point (index p hp peaks (i.val + 1))))
+    (all : ∀ j : Fin p.size, index p hp peaks (visits[j.val]?.getD 0 % n) = j) :
+    Walk p.carrier n :=
+  flexibleWalk p peaks valleys visits visits hp hn adj
+    (fun j ↦ ⟨Or.inl (all j), (congrArg p.point (all j)).le⟩)
 
 end TopologyByExample.FinitePoset.Fence
