@@ -582,6 +582,7 @@ public import TopologyByExample.Spaces.SolomonScattered
 public import TopologyByExample.Spaces.SolomonTopology
 public import TopologyByExample.Spaces.SolomonVariantDouble
 public import TopologyByExample.Spaces.SolomonZeroDimension
+public import TopologyByExample.Spaces.SorgenfreyHomogeneous
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SpecialLuzinSpace
