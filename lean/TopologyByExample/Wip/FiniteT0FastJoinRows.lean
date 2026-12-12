@@ -7,18 +7,20 @@ module
 
 public import TopologyByExample.Wip.FiniteT0FastJoin
 public import TopologyByExample.Wip.FiniteT0FastDegreeRows
+import TopologyByExample.Wip.FiniteT0FastFixedCircle
 import TopologyByExample.Wip.FiniteT0FastKleinAttachment
 import TopologyByExample.Slices.FiniteT0.DimensionRules
 import TopologyByExample.Slices.FiniteT0.VanKampenCover
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
-# Fixed-point aspherical spaces with perfect fundamental group
+# Fixed-point aspherical spaces with prescribed first homology
 
 The two critical edges give a fixed-point model of Euler characteristic zero.
 Wedging two copies gives characteristic minus one. In either case the
 degree-two attachment adds higher torsion, while the Klein bottle attachment
 adds first homology torsion. Both preserve the Euler number.
+One or two circles attached to the Higman model give free first homology.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -190,6 +192,85 @@ theorem kleinNegative : wordRow32 77079744 ∈ realisedRows := by
   funext i
   fin_cases i <;> rfl
 
+open Pi1Cert.Examples MapSearch.FPPModels HigmanAspherical
+
+private theorem addCircle {X : Type} [PartialOrder X] [TopologicalSpace X]
+    [Topology.IsUpperSet X] [Finite X] [PathConnectedSpace X] [AsphericalSpace X]
+    [TorsionFreeHomologySpace X] {n : ℤ} (fp : FixedPointProperty X)
+    (na : ¬ AbelianFundamentalGroupSpace X) (nf : ¬ FiniteFundamentalGroupSpace X)
+    (eu : eulerNumber X = n) : Fixed true (n - 1) false := by
+  have := t0Space_of_isUpperSet (α := X)
+  have := fppCircleEleven_pathConnectedSpace
+  obtain ⟨x, -, mx⟩ := Finite.exists_le_maximal (p := fun _ : X ↦ True)
+    (a := Classical.arbitrary X) trivial
+  have hx : IsMax x := fun _ h ↦ mx.2 trivial h
+  let c : FixedCircle.C := ⟨8, by decide⟩
+  have hc : IsMax c := by
+    change ∀ ⦃y : FixedCircle.C⦄, c ≤ y → y ≤ c
+    decide +kernel
+  obtain ⟨ht, wide, U, V, p, hw, ⟨i⟩, ⟨j⟩⟩ := axes_data hc hx FixedCircle.wide
+  have := t0Space_of_isUpperSet (α := axes c x)
+  refine ⟨axes c x, inferInstance, inferInstance, inferInstance, inferInstance,
+    ⟨ht, ?_, by rw [PerfectWedge.euler hw i j, FixedCircle.number, eu, zero_add], wide⟩,
+    FixedWedge.fixed hw i j fppCircleEleven_fixedPointProperty fp⟩
+  have a := FixedCircle.agrees.of_homotopyEquiv i.toHomotopyEquiv
+  have asp := hw.asphericalSpace_iff_finite.mpr ⟨a.aspherical.mpr rfl,
+    (asphericalSpace_iff_of_homotopyEquiv j.toHomotopyEquiv).mpr inferInstance⟩
+  have ab : ¬ AbelianFundamentalGroupSpace (axes c x) := fun h ↦ na
+    ((abelianFundamentalGroupSpace_iff_of_homotopyEquiv j.toHomotopyEquiv).mp
+      (hw.symm.abelian_left h))
+  have fin : ¬ FiniteFundamentalGroupSpace (axes c x) := fun h ↦ nf
+    ((finiteFundamentalGroupSpace_iff_of_homotopyEquiv j.toHomotopyEquiv).mp
+      (hw.symm.finite_left h))
+  have tf := (PerfectWedge.torsion hw i j).mpr
+    ⟨FixedCircle.agrees.torsionFreeHomology.mpr rfl, inferInstance⟩
+  have h1 : ¬ TrivialFirstHomologySpace (axes c x) := by
+    intro h
+    have := h.out
+    have := (PerfectWedge.split hw i j ℤ 0).symm.toEquiv.subsingleton
+    apply Bool.false_ne_true
+    apply FixedCircle.agrees.trivialFirstHomology.mp
+    exact ⟨⟨fun u v ↦ congrArg Prod.fst (Subsingleton.elim
+      ((u, 0) : SingularHomology ℤ FixedCircle.C 1 × SingularHomology ℤ X 1) (v, 0))⟩⟩
+  have nq : ¬ RationallyAcyclicSpace (axes c x) :=
+    fun _ ↦ h1 trivialFirstHomology_of_rationallyAcyclic_of_torsionFreeHomology
+  exact ⟨iff_of_false (fun _ ↦ ab ⟨fun _ _ _ ↦ Subsingleton.elim _ _⟩) Bool.false_ne_true,
+    iff_of_true asp rfl, iff_of_false ab Bool.false_ne_true, iff_of_false fin Bool.false_ne_true,
+    iff_of_true torsionFreeFundamentalGroupSpace_of_aspherical rfl,
+    iff_of_false (fun _ ↦ nq acyclic_rationallyAcyclic) Bool.false_ne_true,
+    iff_of_false nq Bool.false_ne_true, iff_of_true tf rfl, iff_of_false h1 Bool.false_ne_true⟩
+
+private theorem oneCircle : Fixed true 0 false := by
+  have := hop_acyclic
+  have hq : RationallyAcyclicSpace hopCode.Space := acyclic_rationallyAcyclic
+  have : TorsionFreeHomologySpace hopCode.Space := acyclic_torsionFreeHomology
+  exact addCircle (fixedPointProperty_of_rationallyAcyclicSpace hopCode.Space)
+    (fun h ↦ Bool.false_ne_true (hop_pi1Values.abelianFundamentalGroup.mp h))
+    (fun h ↦ Bool.false_ne_true (hop_pi1Values.finiteFundamentalGroup.mp h)) (rational_euler hq)
+
+private theorem twoCircles : Fixed true (-1) false := by
+  obtain ⟨X, _, _, _, _, h, fp⟩ := oneCircle
+  have := h.connected
+  have := h.homotopy.aspherical.mpr rfl
+  have := h.homotopy.torsionFreeHomology.mpr rfl
+  exact addCircle fp
+    (fun t ↦ Bool.false_ne_true (h.homotopy.abelianFundamentalGroup.mp t))
+    (fun t ↦ Bool.false_ne_true (h.homotopy.finiteFundamentalGroup.mp t)) h.number
+
+theorem circleZero : wordRow32 2761434304 ∈ realisedRows := by
+  have h := pack oneCircle
+  convert h using 1
+  funext i
+  fin_cases i <;> rfl
+
+theorem circleNegative : wordRow32 613950656 ∈ realisedRows := by
+  have h := pack twoCircles
+  convert h using 1
+  funext i
+  fin_cases i <;> rfl
+
+assert_standard_axioms circleZero
+assert_standard_axioms circleNegative
 assert_standard_axioms kleinZero
 assert_standard_axioms kleinNegative
 assert_standard_axioms freeZero

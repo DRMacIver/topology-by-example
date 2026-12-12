@@ -36,13 +36,15 @@ open FiniteT0 UpperBound PerfectWedge CWComplexes
 theorem fixed_mem {P : Type} [PartialOrder P] [TopologicalSpace P] [Topology.IsUpperSet P]
     [Finite P] [PathConnectedSpace P] (hd : ¬ DimAtMostOneSpace P)
     (hf : FixedPointProperty P) {v : HomotopyValues} (hh : v.Agrees P)
-    (na : v.abelianFundamentalGroup = false) {eu : Bool}
+    (ns : v.simplyConnected = false) {eu : Bool}
     (he : EulerCharacteristicZeroSpace P ↔ eu = true) :
     profile v eu true true true ∈ realisedRows := by
   classical
   have := t0Space_of_isUpperSet (α := P)
-  have nh : ¬ AdmitsHSpaceStructure P := fun _ ↦ Bool.false_ne_true (na.symm.trans
-    (hh.abelianFundamentalGroup.mp pathPreconnected_admitsHSpaceStructure_abelianFundamentalGroup))
+  have nh : ¬ AdmitsHSpaceStructure P := by
+    intro h
+    have := contractibleSpace_of_admitsHSpaceStructure' h
+    exact Bool.false_ne_true (ns.symm.trans (hh.simplyConnected.mp inferInstance))
   have n8 : ¬ NormalSpace P := fun _ ↦ nh admitsHSpaceStructure_of_normalSpace
   have n11 : ¬ ExtremallyDisconnected P := fun _ ↦
     nh admitsHSpaceStructure_of_extremallyDisconnected

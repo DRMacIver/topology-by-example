@@ -64,8 +64,11 @@ TORUS_SIZE = 2 * 161 * 4 + 16
 FIXED_TORUS = TORUS_SIZE + 4 * (TORUS_SIZE + 3)
 DEGREE_SIZE = 8 * 161 + 16 + 32 + 161 + 4
 STRUCTURAL = {
+    2778211520: ("FastFixedCircle", "FixedCircle.witness", symmetry_cost(11, True)),
     **{word: ("FastJoinRows", f"DoubleCylinder.JoinRows.{name}", symmetry_cost(size, True))
        for word, name, size in [
+           (2761434304, "circleZero", 161 + 10),
+           (613950656, "circleNegative", 161 + 20),
            (2224563392, "kleinZero", FIXED_TORUS + 181 - 1),
            (77079744, "kleinNegative", 2 * FIXED_TORUS + 181 - 2),
            (3835176128, "freeZero", FIXED_TORUS),
