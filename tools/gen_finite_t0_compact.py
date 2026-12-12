@@ -40,6 +40,10 @@ CHECK = "(by decide +kernel)"
 # at most doubles its size at each bit and at four additional decorations.
 FREE_UNION = 2 * (161**2 + 4) * 4 - 4**2
 PAIRED = 3 * FREE_UNION - 2
+# At most three Higman attachments, then at most two pairs of
+# homology spheres to bring the Euler characteristic back to zero.
+TORSION_ZERO = 5 * (FREE_UNION - 1) + 2 * (4 * 16 + 3 * (161 + 4) - 1) + 1
+TORSION_NEGATIVE = TORSION_ZERO + 2 * (FREE_UNION - 1)
 
 
 def symmetry_cost(n: int, abelian: bool) -> int:
@@ -47,6 +51,15 @@ def symmetry_cost(n: int, abelian: bool) -> int:
 
 
 STRUCTURAL = {
+    **{word + (128 if ab else 0): (
+        "FastTorsionRows", f"(PerfectWedge.torsion{name} {str(eu).lower()} {str(ab).lower()})",
+        symmetry_cost(size, ab))
+       for word, name, eu, size in [
+           (1149248512, "Connected", False, TORSION_NEGATIVE),
+           (3296732160, "Connected", True, TORSION_ZERO),
+           (1151337472, "Isolated", False, TORSION_ZERO + 2),
+           (3298821120, "Isolated", True, TORSION_NEGATIVE + 2)]
+       for ab in (False, True)},
     **{75506688 + (128 if ab else 0): ("FastKleinRows",
                                       f"(PerfectWedge.kleinRow {str(ab).lower()})",
                                       symmetry_cost(3 * 16 - 2, ab))
