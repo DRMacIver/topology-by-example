@@ -1251,6 +1251,7 @@ public import TopologyByExample.Theorems.Sapirovskii.Dyadic
 public import TopologyByExample.Theorems.Sapirovskii.Mapping
 public import TopologyByExample.Theorems.Sapirovskii.PiCharacterTightness
 public import TopologyByExample.Theorems.Sapirovskii.Splitting
+public import TopologyByExample.Theorems.ScatteredAnticompact
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredObstructions
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
