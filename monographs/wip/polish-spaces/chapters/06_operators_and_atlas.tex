@@ -316,3 +316,27 @@ $x$ contained in $[a,x]$. This contradicts density of $S$ on the right
 of $x$ in the usual real order. The two sums thus realise the two
 $\sigma$-compact profiles embeddable in $\R$ that are neither locally compact
 nor linearly orderable, distinguished by the presence of an isolated point.
+
+To drop $\sigma$-compactness we want to add Baire space. We therefore
+need an obstruction that survives the addition of an arbitrary summand.
+Put $r_n=8^{-n}$ for $n\ge 0$ and let
+\[
+  K=[-1,0]\cup\bigcup_{n\ge0}[r_n,2r_n],
+  \qquad T=K\cup\bigcup_{n\ge0}(3r_n,5r_n).
+\]
+Here $K$ is compact, and $T$ is a $G_\delta$ as the union of a closed
+set and an open set. Suppose $T\sqcup Y$ has a compatible order
+$\prec$, oriented so that $-1\prec 0$. Take a convex open neighbourhood
+$V$ of zero inside $T$ above $-1$ in this order. The order on $[-1,0]$
+is the usual one by convexity of its subintervals. Hence the positive
+reals in $V$ are exactly its points following zero.
+
+Choose a positive $c\in K\cap V$. The part of $V$ preceding $c$ is still
+a neighbourhood of zero, so contains a positive $q\notin K$. The first
+point of $K$ after $q$ exists by compactness and belongs to $V$ since
+it is at most $c$ in the order $\prec$. It is positive and hence interior
+to $K$ relative to the sum. As before, it has an immediate predecessor
+in $V\setminus K$. This is impossible by the same interval argument,
+since this predecessor lies in one of the open intervals of $T$.
+Taking $Y$ to be Baire space, with or without an extra isolated point,
+gives the two remaining profiles embeddable in the real line.

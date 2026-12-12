@@ -26,6 +26,8 @@ hilbert-cube
 hilbert-cube-with-tail
 hyperbolic-region
 infinite-broom
+interlaced-intervals-plus-baire
+interlaced-intervals-plus-baire-and-point
 metric-fan
 one-point-compactification(discrete-naturals)
 one-point-space
