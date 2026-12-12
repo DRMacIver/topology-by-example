@@ -190,7 +190,7 @@ def recipes(p: compact.Plan) -> dict[int, str]:
         if w not in p.direct or w in ACYCLIC_WEDGES:
             continue
         if (w in compact.FENCED_SEEDS and module != "FastAttachmentRows") or module in {
-            "FastFixedAbelian", "FastFixedCircle", "FastDegreeRows", "FastPuncturedRows",
+            "FastFixedAbelian", "FastFixedCircle", "FastPuncturedRows",
             "FastJoinRows",
         }:
             entries[w] = term + "Model"

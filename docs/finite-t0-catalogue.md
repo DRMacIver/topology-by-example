@@ -149,20 +149,41 @@ site rendering are outside the Lean proof.
 
 ## Reproducing the table
 
-From the repository root, the first command checks the generated catalogue
-and classification against the construction plan. Omit `--check` to regenerate
-both from the checked-in seed modules. The last command measures a cold build
+From the repository root, check the bundle certificates and then the generated
+catalogue and classification. Omit `--check` to regenerate them in that order.
+The last command measures a cold build
 of the table with unrelated dependencies cached. Choose a fresh output directory.
 
 ```sh
+uv run tools/gen_finite_t0_bundle_attachment.py --check
 uv run tools/gen_finite_t0_catalogue.py --check
 uv run pytest tests/test_gen_finite_t0_catalogue.py tests/test_gen_finite_t0_compact.py tests/test_lean_build_profile.py
 python3 tools/lean_build_profile.py --cold-table --threads 9 --output work/catalogue-profile
 ```
 
+## The bundle attachment
+
+The catalogue uses the 70-point torus bundle directly. Attach its marked
+circle to a circle in the 161-point acyclic Higman space by a double mapping
+cylinder. Both circle maps induce injections on fundamental groups, so the
+235-point cylinder is aspherical. The generated transfer certificate checks
+the order and the beat deletions down to a rigid 167-point core.
+
+For homology we can collapse the acyclic summand to a point. This leaves
+a 75-point mapping cone, including the four seam points. Checking chains
+on the cone reduced the homology module's local build time from 68 to 20
+seconds with imports cached.
+
+The core realises word `1419256000`. Its 25 maxima are free of down beat
+points, so adding just 142 upper leaves gives a rigid semiregular space
+for `1419257024`. Together with variants obtained by adding two or three
+points and taking disjoint unions, these seeds bring twelve more witnesses
+under the cap. See [the profile proofs](../lean/TopologyByExample/Wip/FiniteT0FastBundleRows.lean).
+
 ## Small candidate orders
 
-The following experimental modules are independent of the catalogue build.
+The standalone homology checks below are optional. The catalogue imports
+the bundle's asphericity proof and uses the cone calculation above.
 The generator retains the original downsets and transports the marked maps
 through the same linear extension. The optional homology certificates prove
 equality with the checked-in orders by reflexivity and check the axioms of

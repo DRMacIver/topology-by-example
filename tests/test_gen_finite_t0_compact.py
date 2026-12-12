@@ -75,7 +75,7 @@ def test_compact_plan():
            if w not in gen.low_dim.ROWS and s.namespace not in {
                                "FastFreeCross", "FastPerfectRows", "FastKleinRows",
                                "FastTorsionRows", "FastFixedRows", "FastAttachmentRows",
-                               "FastPuncturedRows", "FastDegreeRows", "FastJoinRows",
+                               "FastPuncturedRows", "FastBundleRows", "FastJoinRows",
                                "FastFixedCircle", "FastFixedAbelian"}}
     prior = legacy(old.keys() | gen.unions.candidates(gen.unions.metrics(old)).keys())
     assert len(prior - extended - spheres) == 72
@@ -116,7 +116,8 @@ def test_compact_plan():
     attached = gen.closure({345515200, 337126592}) - klein - torsion - fixed
     punctured = gen.closure({2081957056}) - klein - torsion - fixed - attached
     prior = klein | torsion | fixed | attached | punctured
-    degree = gen.closure({1419257024}) - prior
+    degree = gen.closure({1419256000}) - prior
+    assert len(degree) == 6
     assert degree <= p.words()
     remaining = p.words() - prior - degree
     circle_rows = {w for w in gen.doubles.allowed()

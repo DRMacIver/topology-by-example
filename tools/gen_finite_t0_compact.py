@@ -86,8 +86,9 @@ ATTACHMENT_SUMMAND = 1465398464
 # Each of the N + 3 rounds subdivides two edges, adding four points.
 TORUS_SIZE = 2 * 161 * 4 + 16
 FIXED_TORUS = TORUS_SIZE + 4 * (TORUS_SIZE + 3)
-# Point and maximum counts after the certified path and upper leaves.
+# Point and maximum counts of small structural seeds.
 FENCED_SEEDS = {
+    1419256000: (167, 25), 1419257024: (309, 167),
     18359488: (158, 84), 2165843136: (221, 117), 2778211520: (63, 33),
     613950656: (121, 63), 76555456: (179, 93),
     345515200: (877, 449), 337126592: (983, 507),
@@ -108,9 +109,8 @@ STRUCTURAL = {
            (3298305216, "torsionZero", FIXED_TORUS + DEGREE_SIZE - 1),
            (1150821568, "torsionNegative", 2 * FIXED_TORUS + DEGREE_SIZE - 2),
        ]},
-    # The degree-two torus cylinder and the final Higman attachment.
-    1419257024: ("FastDegreeRows", "DoubleCylinder.Degree.witness",
-                 symmetry_cost(DEGREE_SIZE, True)),
+    1419256000: ("FastBundleRows", "BundleAttachment.witness", FENCED_SEEDS[1419256000][0]),
+    1419257024: ("FastBundleRows", "BundleAttachment.semi", FENCED_SEEDS[1419257024][0]),
     # Two products of the Higman model with a circle and the seven-point overlap.
     2081957056: ("FastPuncturedRows", "DoubleCylinder.Punctured.witness",
                  symmetry_cost(2 * 161 * 4 + 7, True)),

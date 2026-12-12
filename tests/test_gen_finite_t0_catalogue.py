@@ -13,8 +13,8 @@ def test_concrete_catalogue():
     initial = gen.plan()
     plan, costs = catalogue.smaller_plan(initial)
     assert initial.words() == plan.words()
-    assert len(costs) >= 2080
-    assert sum(n < 200 for n, _ in costs.values()) >= 1799
+    assert len(costs) >= 2092
+    assert sum(n < 200 for n, _ in costs.values()) >= 1802
     assert all(0 <= m <= n <= 1000 for n, m in costs.values())
     assert costs[2776642688] == (6, 4)
     assert costs[2776641664] == (10, 4)
@@ -22,6 +22,9 @@ def test_concrete_catalogue():
     assert direct.keys() == gen.MARKED_WEDGES.keys() | {270017728, 2761434304, 2216174784}
     assert costs[2761434304][0] == 208
     assert costs[613950656] == (121, 63)
+    assert costs[1419256000] == (167, 25)
+    assert costs[1419257024] == (309, 167)
+    assert costs[1149239424] == (334, 50)
     assert costs[345515200] == (877, 449)
     assert costs[337126592] == (983, 507)
     assert costs[337125568] == (984, 507)
@@ -172,8 +175,8 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=158, pair=278, double=442, twins=158, cap=291, rigid=22,
-                         fan=703, fence=7, product=138, wedge=31, structural=32)
+    assert kinds == dict(code=158, pair=278, double=444, twins=155, cap=285, rigid=22,
+                         fan=709, fence=7, product=138, wedge=31, structural=33)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)
 
@@ -216,3 +219,11 @@ def test_fence_can_revisit_a_peak():
     assert [peaks[i] for i in visits] == list(range(4))
     with pytest.raises(ValueError, match="components"):
         catalogue.fence((1, 2))
+
+
+def test_bundle_attachment_certificates():
+    import gen_finite_t0_bundle_attachment as attachment
+
+    for suffix, text in attachment.generate().items():
+        path = catalogue.compact.doubles.DIRECTORY / f"FiniteT0FastBundle{suffix}.lean"
+        assert path.read_text() == text
