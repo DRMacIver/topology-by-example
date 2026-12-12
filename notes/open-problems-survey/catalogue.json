@@ -15366,8 +15366,8 @@
       ],
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.4.13, p. 545",
-      "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1989); generalizes the countable case to arbitrary cardinals.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. The hereditary Lindelöf degree of a pointwise function space can be at most ℵ₁ while that of its square is at least ℵ₂.",
       "rank": 441,
       "id": "TBE-OP-0441"
     },
@@ -15393,8 +15393,8 @@
       ],
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.4.14, p. 545",
-      "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1989); generalizes the countable spread problem to arbitrary cardinals.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. A nonempty Tychonoff space X has s(Cₚ(X)) ≤ ℵ₁ while its square Cₚ(X)² has spread at least ℵ₂.",
       "rank": 442,
       "id": "TBE-OP-0442"
     },
@@ -100885,8 +100885,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 31, Problem 18 higher-cardinal remark, p. 608",
-      "axioms_or_forcing_note": "Consistent positive answer at kappa = aleph_0 under Todorcevic's axiom SA (Arhangel'skii 1989); general higher-cardinal version remains open.",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. The implication fails for κ = ℵ₁ and n = 2.",
       "rank": 3502,
       "id": "TBE-OP-3502"
     },
@@ -100913,8 +100913,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 31, Problem 19 higher-cardinal remark, p. 608",
-      "axioms_or_forcing_note": "Consistent positive answer at kappa = aleph_0 under Todorcevic's axiom SA; general higher-cardinal version remains open.",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. Already the second power can violate the bound at κ = ℵ₁.",
       "rank": 3503,
       "id": "TBE-OP-3503"
     },
