@@ -26469,8 +26469,8 @@
       ],
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.3.1, p. 450",
-      "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Attributed to Arhangel'skii in Ciesielski (1993), who proved consistency of linear subspaces of R^kappa lacking dense totally disconnected subspaces.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. There is a Tychonoff subspace X of a cube for which no dense subspace of Cₚ(X) has a clopen base.",
       "rank": 838,
       "id": "TBE-OP-0838"
     },
