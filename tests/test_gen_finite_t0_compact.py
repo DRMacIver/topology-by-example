@@ -95,3 +95,29 @@ def test_partition_reuses_local_transpose():
     external = local.replace("w013", "Witnesses.w013")
     assert "Bool.and_intro w013_ups" in gen.reuse_upper_sets(local)
     assert gen.reuse_upper_sets(external) == external
+
+
+def test_partition_keeps_shared_subproofs_together():
+    roots = [{"a", "u", "base"}, {"b", "u", "base"}, {"c", "base"}, {"d", "base"}]
+    shared = {"bound"}
+    costs = {k: 1 for k in shared.union(*roots)}
+    common, left, right = gen.partition(roots, shared, costs, 2, limit=2)
+    assert common == {"base", "bound"}
+    assert left == {"a", "b", "u"}
+    assert right == {"c", "d"}
+    assert all(root <= common | left or root <= common | right for root in roots)
+    assert not (left & right or common & (left | right))
+
+
+def test_partition_keeps_heartbeat_explanation():
+    lines = ["@[expose] public section", "set_option maxHeartbeats 0 in",
+             "-- Large table.", "theorem x : True := trivial"]
+    assert gen.prune(lines, {3}, {3}) == "\n".join(lines[1:])
+    assert gen.prune(lines, {3}, set()) == ""
+
+
+def test_long_literal():
+    src = "def x : Pres := ⟨2, [[" + ", ".join(["1"] * 25) + "]]⟩\n"
+    out = gen.group_literals(src)
+    assert max(map(len, out.splitlines())) <= 100
+    assert "".join(out.split()) == 'defx:Pres:=groupCert%"[2,[[' + ",".join(["1"] * 25) + ']]]"'

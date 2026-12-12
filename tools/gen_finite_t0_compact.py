@@ -9,11 +9,16 @@ From lean/ after building the original certificates and the Fast modules:
 
     python ../tools/gen_finite_t0_compact.py ../work/Compact.lean --seeds
     lake env lean -R ../work ../work/Compact.lean
+
+For independent compilation units use --parts 8 instead of --seeds. For example,
+with output TopologyByExample/Wip/Compact.lean and --prefix TopologyByExample.Wip,
+Lake can build TopologyByExample.Wip.Compact and schedule its parts in parallel.
 """
 
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from dataclasses import dataclass
 import json
 from pathlib import Path
@@ -221,6 +226,9 @@ def prune(lines: list[str], declarations: set[int], selected: set[int]) -> str:
             options = []
         elif line.startswith("set_option ") and line.endswith(" in"):
             options.append(line)
+        elif options and line.startswith("--"):
+            # In particular preserve the required explanation for maxHeartbeats.
+            options.append(line)
         elif line.startswith(("namespace ", "end ", "open ", "variable ", "set_option ")):
             out.append(line)
         elif line.startswith("  ") and out and out[-1].startswith("variable "):
@@ -239,7 +247,12 @@ def group_literals(text: str) -> str:
         prefix, tree = m.groups()
         literal = tree.replace("⟨", "[").replace("⟩", "]")
         json.loads(literal)  # Only the generator's literal fragment is supported.
-        return f'{prefix}groupCert% "{literal}"'
+        lines = f'{prefix}groupCert% "{literal}"'.splitlines()
+        for i, line in enumerate(lines):
+            if len(line) > 100:
+                cut = line.rindex(", ", 0, 100)
+                lines[i] = line[:cut + 1] + "\n    " + line[cut + 2:]
+        return "\n".join(lines)
 
     return re.sub(r"(def \w+ : (?:Pres|Derivation|Tietze) :=\s*)(⟨.*?⟩)(?=\n)",
                   encode, text, flags=re.S)
@@ -273,7 +286,38 @@ def column_checks(text: str) -> str:
         r"((?:\s+\(by decide \+kernel\))+)", replace, text)
 
 
-def extract(p: Plan) -> tuple[list[str], str]:
+def partition(roots: list[set[str]], shared: set[str], cost: dict[str, int],
+              count: int, limit: int = 4) -> list[set[str]]:
+    """Split dependency-closed sets into common declarations and independent parts.
+
+    A dependency of a declaration used by more than limit roots is itself used
+    by at least that many roots. Thus the common module is dependency-closed.
+    Keep less widely shared proofs with their users by merging overlapping sets.
+    """
+    if count < 1:
+        raise ValueError("expected a positive number of parts")
+    uses = Counter(k for group in roots for k in group)
+    common = shared | {k for k, n in uses.items() if n > limit}
+    clusters: list[set[str]] = []
+    for root in roots:
+        group = root - common
+        if not group:
+            continue
+        for i in reversed(range(len(clusters))):
+            if not group.isdisjoint(clusters[i]):
+                group.update(clusters.pop(i))
+        clusters.append(group)
+
+    def weight(group: set[str]) -> int:
+        return sum(cost[k] for k in group)
+
+    parts: list[set[str]] = [set() for _ in range(count)]
+    for group in sorted(clusters, key=weight, reverse=True):
+        min(parts, key=weight).update(group)
+    return [common, *parts]
+
+
+def extract(p: Plan, count: int = 0) -> tuple[list[str], list[str]]:
     """Read the Lean index from a previous build and slice back from the seed theorems."""
     src = doubles.DIRECTORY
     idx = src.parents[1] / ".lake/build/lib/lean/TopologyByExample/Wip"
@@ -308,42 +352,49 @@ def extract(p: Plan) -> tuple[list[str], str]:
                         deps[use[4]].add(key[2])
 
     visit("TopologyByExample.Wip.FiniteT0" + doubles.BASE)
-    used: set[str] = set()
+    def require(decl: str) -> set[str]:
+        used = set()
+        todo = [decl]
+        while todo:
+            key = todo.pop()
+            if key not in used:
+                used.add(key)
+                todo.extend(deps[key])
+        return used
 
-    def require(decl: str) -> None:
-        if decl in used:
-            return
-        used.add(decl)
-        for dep in deps[decl]:
-            require(dep)
-
-    for source in p.direct.values():
-        if source.namespace.startswith("Reduced"):
-            require(PREFIX + row(source))
-    require(PREFIX + "ReducedBuckets.lowerBound_of_checks")
-    all_lines = {m: set() for m in order}
-    selected = {m: set() for m in order}
-    for decl, (module, span) in spans.items():
+    roots = [require(PREFIX + row(s)) for s in p.direct.values()
+             if s.namespace.startswith("Reduced")]
+    shared = require(PREFIX + "ReducedBuckets.lowerBound_of_checks")
+    needed = shared.union(*roots)
+    groups = [needed]
+    if count:
+        cost = {k: sum(len(files[m][i]) for i in span)
+                for k, (m, span) in spans.items() if k in needed}
+        groups = partition(roots, shared, cost, count)
+    all_lines: dict[str, set[int]] = {m: set() for m in order}
+    for module, span in spans.values():
         all_lines[module].update(span)
-        if decl in used:
+
+    def render(group: set[str]) -> str:
+        selected: dict[str, set[int]] = {m: set() for m in order}
+        for decl in group:
+            module, span = spans[decl]
             selected[module].update(span)
-    return sorted(imports), "\n".join(
-        prune(files[m], all_lines[m], selected[m]) for m in order if selected[m])
-
-
-def generate(p: Plan, seeds: bool) -> str:
-    if seeds:
-        imports, body = extract(p)
-        imports.append("public import TopologyByExample.Wip.FiniteT0FastPerm")
+        body = "\n".join(prune(files[m], all_lines[m], selected[m]) for m in order if selected[m])
         # AsphericalFree and Aspherical.Acyclicity are now in scope together.
         body = body.replace("(acyclic_of_simplyConnected_aspherical ha)",
                             "(TopologyByExample.acyclic_of_simplyConnected_aspherical ha)")
-        imports.append("import TopologyByExample.Wip.FiniteT0FastLiteral")
-        body = group_literals(reuse_upper_sets(column_checks(body)))
-    else:
-        imports = ["public import TopologyByExample.Wip.FiniteT0" + doubles.BASE,
-                   "public import " + MODULE + "Buckets"]
-        body = ""
+        return group_literals(reuse_upper_sets(column_checks(body)))
+
+    imports.add("public import TopologyByExample.Wip.FiniteT0FastPerm")
+    imports.add(LITERAL)
+    return sorted(imports), [render(group) for group in groups]
+
+
+LITERAL = "import TopologyByExample.Wip.FiniteT0FastLiteral"
+
+
+def module_text(p: Plan, imports: list[str], body: str) -> str:
     return f"""/-
 Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -352,10 +403,6 @@ Authors: David R. MacIver
 module
 
 {chr(10).join(imports)}
-public import TopologyByExample.Wip.FiniteT0FastTwins
-public import TopologyByExample.Wip.FiniteT0FastKlein
-public import TopologyByExample.Wip.FiniteT0FastHigman
-import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # Finite space witnesses by composition
@@ -371,18 +418,60 @@ David R. MacIver, who reviews this work and is responsible for it.
 
 @[expose] public section
 
-{body}
-{aggregate(p)}"""
+{body.rstrip()}
+"""
+
+
+def table(p: Plan, imports: list[str], body: str = "") -> str:
+    return module_text(p, imports + [
+        "public import TopologyByExample.Wip.FiniteT0FastTwins",
+        "public import TopologyByExample.Wip.FiniteT0FastKlein",
+        "public import TopologyByExample.Wip.FiniteT0FastHigman",
+        "import TopologyByExample.Crosswalk.AssertDecl",
+    ], body + "\n" + aggregate(p))
+
+
+def generate(p: Plan, seeds: bool) -> str:
+    if seeds:
+        imports, (body,) = extract(p)
+        return table(p, imports, body)
+    return table(p, ["public import TopologyByExample.Wip.FiniteT0" + doubles.BASE,
+                     "public import " + MODULE + "Buckets"])
+
+
+def modules(p: Plan, stem: str, count: int, prefix: str = "") -> dict[str, str]:
+    """Return sibling Lean files in dependency order."""
+    imports, (common, *parts) = extract(p, count)
+    base = prefix + "." if prefix else ""
+    name = stem + "Common"
+    result = {name: module_text(p, imports, common)}
+    parents = ["public import " + base + name, LITERAL]
+    children = []
+    for i, part in enumerate(parts):
+        child = f"{stem}Part{i}"
+        result[child] = module_text(p, parents, part)
+        children.append("public import " + base + child)
+    result[stem] = table(p, children)
+    return result
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--seeds", action="store_true",
-                        help="include selected seed proofs instead of importing the old build")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--seeds", action="store_true",
+                      help="include selected seed proofs instead of importing the old build")
+    mode.add_argument("--parts", type=int, help="split the selected proofs across N modules")
+    parser.add_argument("--prefix", default="", help="module prefix for sibling imports")
     args = parser.parse_args()
     p = plan()
-    args.output.write_text(generate(p, args.seeds))
+    if args.parts is not None:
+        if args.parts < 1 or args.output.suffix != ".lean":
+            parser.error("--parts needs a positive count and a .lean output")
+        for name, text in modules(p, args.output.stem, args.parts, args.prefix).items():
+            args.output.with_name(name + ".lean").write_text(text)
+    else:
+        args.output.write_text(generate(p, args.seeds))
     print(f"{len(p.direct)} seeds, {len(p.copies)} doubles, {len(p.pairs)} sums, "
           f"{len(p.twins)} twins, {len(p.caps)} caps, {len(p.words())} rows")
 
