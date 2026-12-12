@@ -9258,8 +9258,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 3, Problem 11, p. 19",
-      "axioms_or_forcing_note": "Open in ZFC; consistent examples exist (Bouziad, Costantini-Watson).",
-      "status_notes": "OPIT II Ch. 3 Problem 11; every Cech-complete space is consonant (Dolecki-Greco-Lechicki), and consistent non-complete metrizable consonant spaces are known, while a ZFC example remains open.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes. Delete one cofinal ladder for each nonzero countable limit ordinal from the countable power of the discrete space of countable ordinals. The resulting metrizable space is consonant and admits no complete compatible metric.",
       "rank": 224,
       "id": "TBE-OP-0224"
     },
