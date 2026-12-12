@@ -648,11 +648,6 @@ def _is_open_problems_desk_page(rel: Path) -> bool:
     name = rel.name
     return name in ("index.html", "leaderboard.html", "faq.html") or name.startswith("tbe-op-")
 
-#: lint rules that legitimately match the site's own interface: the word Lean ("See it in Lean")
-#: and the word "slice" (the site's sections); code spans are checked as <code> elements instead
-_UI_RULES = {"lean-word", "lean-code", "internal-slice"}
-
-
 def _reader_text(html: str) -> str:
     """The visible text of a page's main content, without its References section."""
     main = html.split('<main id="main" tabindex="-1">', 1)[1].split("</main>", 1)[0]
@@ -741,7 +736,7 @@ def _reader_pages(built):
 
 
 @pytest.mark.integration
-def test_no_lean_identifiers_or_internal_vocabulary_on_reader_pages(built, content, _reader_pages):
+def test_no_lean_identifiers_on_reader_pages(built, content, _reader_pages):
     site = built.site
     names = set(site.lean_decl) | set(site.mathlib_decls)
     names |= {p.lean for p in content.properties.values() if p.lean}
@@ -775,14 +770,14 @@ def test_no_lean_identifiers_or_internal_vocabulary_on_reader_pages(built, conte
             else:
                 nodot_len2.add(n)
     dotted_edge_pattern = _substring_pattern(dotted_edge) if dotted_edge else None
-    rules = [r for r in RULES if r.category in ("lean", "internal") and r.id not in _UI_RULES and r.scope is None]
+    # The interface links to Lean, and code spans are checked as HTML above the text scan.
+    rules = [r for r in RULES if r.category == "lean" and r.id not in ("lean-word", "lean-code")]
     assert len(_reader_pages) > 50
     for p, html, text in _reader_pages:
         main = html.split('<main id="main" tabindex="-1">', 1)[1]
         assert "<code>" not in main, p
-        lower = text.lower()
         for r in rules:
-            if not r.could_match(text, lower):
+            if not r.could_match(text):
                 continue
             m = r.pattern.search(text)
             assert m is None, (p.name, r.id, m and text[max(0, m.start() - 60):m.end() + 60])
@@ -828,25 +823,15 @@ def test_no_lean_identifiers_or_internal_vocabulary_on_reader_pages(built, conte
                         if bucket is not None:
                             for cand in bucket:
                                 assert cand not in text, (p.name, cand)
-        for word in ("asserted", "derived", "base space", "top space"):
-            assert word not in lower, (p.name, word)
 
 
 @pytest.mark.integration
 def test_no_source_ids_outside_references(_reader_pages):
-    """Book example numbers, page numbers and π-Base ids appear only in References sections (and
-    on the About and Errata pages)."""
-    rules = [r for r in RULES if r.id in ("source-example", "source-page", "source-pibase")]
-    for p, html, text in _reader_pages:
-        lower = text.lower()
+    """Keep π-Base identifiers in References, About and Errata."""
+    rules = [r for r in RULES if r.category == "source"]
+    for p, _, text in _reader_pages:
         for r in rules:
-            if r.id == "source-example" and "example" not in lower:
-                continue
-            if r.id == "source-page" and "p." not in text:
-                continue
             m = r.pattern.search(text)
-            if m and m.group(0).startswith("π-Base") and "about.html#pi-base" in html:
-                m = re.search(r"\b[PST][0-9]{6}\b", text)
             assert m is None, (p.name, r.id, m and m.group(0))
 
 

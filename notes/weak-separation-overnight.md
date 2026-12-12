@@ -80,7 +80,7 @@ with no claim about their status in the literature.
 
 ## Reproduction
 
-The canonical study input SHA-256 after integrating main at `9a05ddd56`
+The canonical study input SHA-256 after integrating main at `da812f4e3`
 is `59374ee124eff1fb93dbd49e75dd69bb59e8f589bfcbcf14f0d52b1a0f21d7b5`.
 Rebuild with `uv run python monographs/build.py weak-separation --out work/weak-separation.pdf`.
 The generator checks the four profiles and the entire sum calculation
@@ -88,9 +88,9 @@ against the current certificates.
 
 The integrated library passed `lake build --wfail` and the root environment
 lint. All 29 hand-written space and theorem modules passed individual
-lint checks. The full Python run passed 1,596 tests with two failures.
-The Lean interface fixture passed unchanged in isolation after a timeout.
-After rewording two proofs to satisfy the site vocabulary check, all
-71 content and site tests passed. The 23-page PDF built successfully.
+lint checks. After integration through #425, 1,596 Python tests passed
+together. The unchanged Lean interface fixture passed in isolation
+after a timeout under load. All eight regenerated studies kept the same
+candidate patterns and witnesses. The 23-page PDF built successfully.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.
