@@ -5040,6 +5040,11 @@
       "proof_index": 607
     },
     {
+      "pattern": "00001110100010010000001",
+      "recipe": "sum(sum(unit-interval-scott, two-omega-one-top-scott), closed-extension(open-extension(smyth-powerdomain-rationals)))",
+      "proof_index": 1184
+    },
+    {
       "pattern": "00000000000110010000001",
       "recipe": "closed-extension(open-extension(sum(spec-reals, hofmann-lawson-space)))",
       "proof_index": 608
@@ -7721,8 +7726,8 @@
     }
   ],
   "candidate_count": 1768,
-  "witness_count": 1184,
-  "unresolved_candidate_count": 584,
+  "witness_count": 1185,
+  "unresolved_candidate_count": 583,
   "lean": {
     "module": "TopologyByExample.Slices.NonHausdorffDomainTheory.StudyClassification",
     "correctness": "TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.classify_correct",
@@ -7759,9 +7764,9 @@
     "WitnessShard12.lean": "eea2140f967584653d192399e9f76db88d5f31aa444d67e5230dd28a9edeeab8",
     "WitnessShard13.lean": "03e25b64a8e0ddf71745cee7acc36b99ca424aeeada6ed88bc0344fc7449da96",
     "WitnessShard14.lean": "b6df1c22e7a470baada8c6993eda06bb0e1b17514f909d84666ebdf74cfc4963",
-    "WitnessShard15.lean": "3bf1f77b74577c4b1750666c62773f6168f64a78cb96c0a33f2c0a3f99cbb0b6",
-    "AllWitnessRows.lean": "eb6e10886a86f0988b88e18bb775ca8c8f6b84ed1175d3e07c1ae85132e8e345",
-    "StudyClassification.lean": "99b39bde9ecbea4e046acb582b3a96afbad9fa8e73555cd2a892f7941413e834"
+    "WitnessShard15.lean": "58041ee285d182d0e67360c07755d21ae1ad00acd1aefab5ddaa41c0eeb8838c",
+    "AllWitnessRows.lean": "2fa9dd1a9c071108bde36da56c1e45a62c52d92e4fbe32c4ad4d35c6e624e9ec",
+    "StudyClassification.lean": "b4e01b3b94ca1ff19ce610673acefe47aceeaab9ddbf2e2ca35af47b92b3c263"
   },
   "ambient": [
     "t0"
