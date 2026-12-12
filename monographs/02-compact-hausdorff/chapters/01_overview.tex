@@ -167,17 +167,17 @@ theorems (\cref{app:theorems}) together with their auxiliary-property chains
 proved in Part~\ref{part:theorems} (including the collapse
 $\Tthreehalf \land F \land \mathrm{ccc} \Rightarrow \mathrm{ED}$ of
 \cref{thm:f-ccc-ed}) reduce the universe of possible profiles to a certified
-cover of $598$ candidates. Of these $598$ candidates, $186$ ($31.1\%$) are
-witnessed unconditionally in $\ZFC$ and $252$ ($42.1\%$) are witnessed
-conditionally only under $\Diam$ ($133$), $\mathfrak{s}/2^{\aleph_1}$ ($44$,
-including $10$ combined with $\ST$), $\CH$ ($32$), $\ST$ ($19$),
+cover of $598$ candidates. Of these $598$ candidates, $189$ ($31.6\%$) are
+witnessed unconditionally in $\ZFC$ and $273$ ($45.7\%$) are witnessed
+conditionally only under $\Diam$ ($154$), $\mathfrak{s}/2^{\aleph_1}$ ($44$,
+including $10$ combined with $\ST$), $\CH$ ($29$), $\ST$ ($19$),
 $\mathfrak{b}=\aleph_1$ ($11$), $\mathsf{MA}(\sigma\text{-centred}) +
 \neg\CH$ ($11$, including $3$ combined with $\ST$), or
 $\mathsf{NSV}/\mathsf{NSV}_\sigma$ ($5$: $3$ under $\mathsf{MA}(\aleph_1) +
 \mathsf{NSV}$ via Model~6 and $2$ under $\ST +
 \mathsf{MA}(\sigma\text{-centred}) + \neg\CH + \mathsf{NSV}_\sigma$ via
-Model~6b of our forcing library), giving $438$ resolved profiles ($73.2\%$) and
-leaving $160$ unresolved candidates ($26.8\%$). Across all witness recipes,
+Model~6b of our forcing library), giving $462$ resolved profiles ($77.3\%$) and
+leaving $136$ unresolved candidates ($22.7\%$). For the catalogue recipes,
 \cref{app:spaces} indexes $110$ base spaces in total ($50$ $\ZFC$ base spaces
 plus $60$ additional spaces appearing only in conditional recipes: $57$
 requiring axioms beyond $\ZFC$ and $3$ $\ZFC$ partner spaces).
@@ -199,7 +199,7 @@ the compact Hausdorff universe:
   \item \textbf{Ten completely resolved structural layers and near-complete
     classes.} Seven non-metrizable layers stand at $100\%$ alongside
     $\mathrm{Fin}$, $\mathrm{Cnt}$, and $\mathrm{Met}$: spaces containing
-    $\beta\N$ ($47/47$: $40$ $\ZFC$, $7$ conditional); perfectly normal
+    $\beta\N$ ($47/47$: $43$ $\ZFC$, $4$ conditional); perfectly normal
     compacta $\Tsix$ ($25/25$: $13$ $\ZFC$, $12$ conditional); hereditarily
     paracompact compacta $\mathrm{hPar}$ ($57/57$: $42$ $\ZFC$, $15$
     conditional); linearly orderable compacta $\mathrm{LO}$ ($25/25$: $22$
@@ -216,16 +216,16 @@ the compact Hausdorff universe:
     $\mathrm{Rad}$ ($190/218$, $87.2\%$), Fr\'echet--Urysohn compacta
     $\mathrm{FU}$ ($145/171$, $84.8\%$, with all $26$ remaining rows inside
     $\mathrm{Cor}/\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$),
-    sequentially compact spaces $\mathrm{SeqC}$ ($287/353$, $81.3\%$),
-    hereditarily separable compacta $\mathrm{hSep}$ ($51/69$, $73.9\%$, with
+    sequentially compact spaces $\mathrm{SeqC}$ ($311/353$, $88.1\%$),
+    hereditarily separable compacta $\mathrm{hSep}$ ($57/69$, $82.6\%$, with
     every remaining row excluded under $\mathsf{MA}(\aleph_1)$ by
     \cref{thm:ma-szentmiklossy-s}), Eberlein compacta $\mathrm{Eb}$ ($30/41$,
     $73.2\%$, all $\ZFC$, with all $11$ remaining candidates in
     $\mathrm{Eb} \land \Tfive \land \neg\mathrm{hPar}$ formally refuted in
     Lean~4 under $\diamondsuit_{\mathrm{stat}}$ in $L$ by
     \cref{thm:watson-fleissner-corson}), countably tight compacta $t\le\omega$
-    ($255/360$, $70.8\%$), connected compacta $\mathrm{C}$ ($130/184$,
-    $70.7\%$), and Corson compacta $\mathrm{Cor}$ ($57/83$, $68.7\%$, with all
+    ($279/360$, $77.5\%$), connected compacta $\mathrm{C}$ ($138/184$,
+    $75.0\%$), and Corson compacta $\mathrm{Cor}$ ($57/83$, $68.7\%$, with all
     $26$ remaining rows formally refuted in Lean~4 under
     $\diamondsuit_{\mathrm{stat}}$ in $L$ by \cref{thm:watson-fleissner-corson},
     and all $6$ remaining $\mathrm{ccc}$ rows additionally excluded under both
@@ -233,15 +233,15 @@ the compact Hausdorff universe:
     \cref{thm:ma-corson-ccc,thm:not-two-pow-corson-ccc-t5}).
   \item \textbf{Where set-theoretic axioms concentrate.} Conditional witnesses
     are strongly concentrated in specific structural regimes. For $\mathrm{hSep}$,
-    $38$ of the $51$ resolved profiles ($13$ $\ZFC$, $38$ conditional, out of
+    $44$ of the $57$ resolved profiles ($13$ $\ZFC$, $44$ conditional, out of
     $69$ candidates) require an axiom beyond $\ZFC$ ($\mathfrak{b}=\aleph_1$,
     $\CH$, or $\Diam$), reflecting compact $S$-spaces, Luzin compacta, Ivanov
-    squares, and Fedorchuk's compacta; similarly, $160$ of the $255$ resolved
+    squares, and Fedorchuk's compacta; similarly, $184$ of the $279$ resolved
     countably tight profiles and $17$ of the $39$ resolved scattered profiles
-    rely on axioms beyond $\ZFC$. By axiom family: $\Diam$ supplies $133$
+    rely on axioms beyond $\ZFC$. By axiom family: $\Diam$ supplies $154$
     profiles (Ostaszewski compacta, Fedorchuk's $1975$ compactum and its
     connected, duplicated, measure-carrying, non-tight, and pointed-cone
-    variants, plus cross-axiom combinations); $\mathfrak{s}/2^{\aleph_1}$
+    variants, the terminal-fibre construction of \cref{sec:terminal}, plus cross-axiom combinations); $\mathfrak{s}/2^{\aleph_1}$
     supplies $44$ profiles (the weight-$\aleph_1$ cubes, $\beta D(\omega_1)$,
     Fedorchuk's $1977$ small-cardinality Efimov spaces, and the irreducible
     Suslin--Fedorchuk product); $\CH$ supplies $29$ profiles (Kunen's Corson
@@ -261,13 +261,14 @@ the compact Hausdorff universe:
     contrast, all $30$ resolved Eberlein profiles---along with $\mathrm{Fin}$,
     $\mathrm{Cnt}$, and $\mathrm{Met}$---are witnessed unconditionally in
     $\ZFC$.
-  \item \textbf{Unresolved bulk and the seven-triple size-$3$ frontier.} The
-    $160$ remaining unresolved candidates concentrate inside broad
-    non-metrizable regions such as $w \le \cont$ ($490$ candidates, $340$
-    resolved), $\mathrm{ccc}$ ($327$ candidates, $217$ resolved), $\Tfive$
-    ($294$ candidates, $174$ resolved), and $\neg\mathrm{SeqC}$ ($245$
-    candidates, $151$ resolved). All $160$ have conditional exclusions.
-    Of these, $139$ use the ordinary models and $21$ use Model~12
+  \item \textbf{Unresolved bulk and the six-triple size-$3$ frontier.} The
+    $136$ remaining unresolved candidates concentrate inside broad
+    non-metrizable regions such as $w \le \cont$ ($490$ candidates, $364$
+    resolved), $\mathrm{ccc}$ ($327$ candidates, $235$ resolved), $\Tfive$
+    ($294$ candidates, $186$ resolved), and $\neg\mathrm{SeqC}$ ($245$
+    candidates, $151$ resolved). All $136$ have conditional exclusions.
+    Of these, $127$ use the ordinary models and $9$ use Model~12
     (\cref{ch:exclusions-frontier}). The minimal unresolved assignments are
-    the seven triples of \cref{tab:ch-frontier-size2}.
+    the six triples of \cref{tab:ch-frontier-size2} in the certified inventory.
+    With published models included, four remain.
 \end{itemize}

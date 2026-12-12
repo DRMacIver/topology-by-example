@@ -147,6 +147,15 @@ their text is not reproduced.
   of David R. MacIver, following Lucas Wiman's (`lucaswiman`) identification of the formalization;
   the upstream author has not reviewed it.
 
+- **Ackerman, Freer and Knight, *A counterexample to Vaught's conjecture for infinitary logic***
+  (formalization by Cameron Freer, Apache-2.0, [upstream source](https://github.com/cameronfreer/vaught-conjecture-palomar/tree/032ccb7a25b0ff6227128aa0aeba549c5901ea9a)):
+  the 910 Lean modules reachable from `Palomar.Solution`, including that module, are
+  adapted in [lean/Vaught/](lean/Vaught/). The [license](lean/Vaught/LICENSE) and
+  [port description](lean/Vaught/README.md) accompany the code. Changes include removing
+  blueprint annotations, updating imports and API names, adjusting proof terms and
+  instance parameters for the Lean and Mathlib versions used here, and revising layout.
+  The topological applications are separate modules in `OpenProblems/Solutions/`.
+
 - **OpenAI, *Fixed Points of Nonexpansive Maps in Reflexive Banach Spaces*** (Copyright (c)
   2026 OpenAI, Apache-2.0; <https://github.com/openai/math>, commit
   `231fff3d84657fd4e36282e32c099d048bbe6b68`): the 86 Lean files reachable from

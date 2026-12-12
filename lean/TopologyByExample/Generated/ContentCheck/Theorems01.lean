@@ -228,6 +228,7 @@ public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneClosedCover
 public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishHomogeneousCut
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCompactDim
@@ -1547,6 +1548,10 @@ assert_standard_axioms TopologyByExample.not_countablyMetacompactSpace_of_plane_
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((CompletelyRegularSpace Y) → (CompletelyRegularSpace (TopologyByExample.PointwiseFunctionSpace X Y))) :=
     TopologyByExample.PointwiseFunctionSpace.completelyRegularSpace
+-- polish-homogeneous-cds-locally-connected-implies-locally-compact: Local compactness from homogeneity, local connectedness and a countable dispersion set
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.HasCountableDispersionSet X] :
+    LocallyCompactSpace X :=
+    TopologyByExample.PolishSpaces.locallyCompact_of_homogeneous_locallyConnected_cds
 -- product-b-space: A product of two nonempty spaces is $B$-space iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (TopologyByExample.BSpace (X × Y)) ↔ (TopologyByExample.BSpace X) ∧ (TopologyByExample.BSpace Y) :=

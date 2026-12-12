@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0654
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0654.disproved
+notes: >-
+  Use Boolean functions on the countable subsets of an index set of size 2^𝔠, each depending only on
+  intersection with some countable support. The group is ω-bounded. On a countably tight dense
+  subspace, evaluation extends to arbitrary subsets with clopen fibers. These clopens would encode
+  too many subsets for the Hewitt–Marczewski–Pondiczery density bound. Claude Opus 5.5 reviewed the
+  Lean proof.

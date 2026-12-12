@@ -1249,9 +1249,6 @@ example : TopologyByExample.AdmitsTopologicalGroupStructure (ℝ ⊕ ℝ) :=
 -- punctured-open-interval: countable-dense-homogeneous = true
 example : TopologyByExample.CountableDenseHomogeneousSpace (ℝ ⊕ ℝ) :=
     TopologyByExample.PolishSpaces.puncturedOpenInterval_countableDenseHomogeneous
--- punctured-open-interval: linearly-orderable = true
-example : ∃ o : LinearOrder (ℝ ⊕ ℝ), @OrderTopology (ℝ ⊕ ℝ) _ o.toPreorder :=
-    TopologyByExample.PolishSpaces.puncturedOpenInterval_linearlyOrderable
 -- Result punctured-open-interval/ambient-operations: Interior and closure in the real line
 noncomputable example := @TopologyByExample.BookIntervals.punctured_operation_table
 assert_standard_axioms TopologyByExample.BookIntervals.punctured_operation_table

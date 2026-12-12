@@ -67,6 +67,7 @@ public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenNatSierpinskiCircle
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.ParacompactCantorChains
+public import TopologyByExample.Spaces.PolishLineGap
 public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.Rationals
@@ -1602,6 +1603,29 @@ example : T0Space TopologyByExample.RealScottSpace :=
 -- Condition nonempty of real-scott
 example : Nonempty TopologyByExample.RealScottSpace :=
     inferInstance
+-- reciprocal-deletion
+noncomputable example : TopologicalSpace TopologyByExample.PolishLineGap.Space := inferInstance
+-- reciprocal-deletion: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.PolishLineGap.Space :=
+    TopologyByExample.PolishLineGap.completelyMetrizable
+-- reciprocal-deletion: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine TopologyByExample.PolishLineGap.Space :=
+    TopologyByExample.PolishLineGap.embeddableInRealLine
+-- reciprocal-deletion: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.PolishLineGap.Space) :=
+    TopologyByExample.PolishLineGap.not_hasIsolatedPoint
+-- reciprocal-deletion: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.PolishLineGap.Space) :=
+    TopologyByExample.PolishLineGap.not_locallyCompact
+-- reciprocal-deletion: sigma-compact = true
+example : SigmaCompactSpace TopologyByExample.PolishLineGap.Space :=
+    TopologyByExample.PolishLineGap.sigmaCompact
+-- reciprocal-deletion: totally-disconnected = false
+example : ¬(TotallyDisconnectedSpace TopologyByExample.PolishLineGap.Space) :=
+    TopologyByExample.PolishLineGap.not_totallyDisconnected
+-- Condition nonempty of reciprocal-deletion
+example : Nonempty TopologyByExample.PolishLineGap.Space :=
+    TopologyByExample.PolishLineGap.nonempty
 -- refined-erdos-infinity
 noncomputable example : TopologicalSpace TopologyByExample.RefinedErdosInfinity := inferInstance
 -- refined-erdos-infinity: baire = true
