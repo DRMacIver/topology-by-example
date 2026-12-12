@@ -82,6 +82,22 @@ def fence(down: tuple[int, ...]) -> tuple[list[int], list[int], list[int]]:
     return peaks, valleys, [peaks.index(i) for i in range(len(down))]
 
 
+# Properties inherited by retracts: abelian, finite and torsion-free fundamental
+# group, torsion-free homology and trivial first homology.
+RETRACT_MASK = sum(1 << i for i in (24, 25, 26, 29, 30))
+
+
+def distinct_sum(x: int, y: int) -> int | None:
+    """Mirror FastSum.distinctSum for two nondiscrete certified models."""
+    if x & 8193 != 8192 or y & 1:
+        return None
+    if not (y & ~x & RETRACT_MASK):
+        return None
+    if not ((x | y) & (1 << 31) or x & y & (1 << 28)):
+        return None
+    return (x & y & (compact.unions.BOTH | (1 << 31))) | ((x | y) & compact.unions.EITHER)
+
+
 def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, int]]]:
     """Find short derivations with known point and maximum counts.
 
@@ -122,21 +138,34 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
     data = compact.unions.metrics(sources)
     for w, (n, x, y) in sorted(compact.unions.candidates(data).items()):
         offer(w, n, costs[x][1] + costs[y][1], result.pairs, (x, y))
-    # Sums involving a wedge use the group obstruction instead of code checks.
-    partners: dict[int, list[tuple[int, int, int]]] = {}
-    for w, (x, y) in sorted(p.pairs.items()):
-        if x in compact.MARKED or y in compact.MARKED:
-            for z in (x, y):
-                partners.setdefault(z, []).append((w, x, y))
+    # Keep a cheapest representative per combination of relevant coordinates.
+    # The left summand must be connected. Either side can improve.
+    connected: dict[int, tuple[int, int, int]] = {}
+    partners: dict[int, tuple[int, int, int]] = {}
+    relevant = compact.unions.BOTH | compact.unions.EITHER | (1 << 28) | (1 << 31)
+
+    def combine(a: int, b: int) -> None:
+        w = distinct_sum(a, b)
+        if w is not None:
+            offer(w, costs[a][0] + costs[b][0], costs[a][1] + costs[b][1], result.pairs, (a, b))
+
     # Improvements append to the queue, including improvements of previous inputs.
     for x in queue:
         n, m = costs[x]
         for w, left in wedges.get(x, []):
             a, b = costs[left]
             offer(w, n + a - 1, m + b - 1, result.direct, p.direct[w])
-        for w, a, b in partners.get(x, []):
-            if a in costs and b in costs:
-                offer(w, costs[a][0] + costs[b][0], costs[a][1] + costs[b][1], result.pairs, (a, b))
+        if not x & 1:
+            key = x & relevant
+            candidate = n, m, x
+            if x & 8192 and (key not in connected or candidate < connected[key]):
+                connected[key] = candidate
+                for _, _, y in partners.values():
+                    combine(x, y)
+            if key not in partners or candidate < partners[key]:
+                partners[key] = candidate
+                for _, _, y in connected.values():
+                    combine(y, x)
         for w in compact.unions.caps({x}):
             if x & 64 and not x & 4096:
                 offer(w, n + 1, m, result.fans, (x, 1))
@@ -182,7 +211,7 @@ def recipes(p: compact.Plan) -> dict[int, str]:
     roots = p.direct.keys() - compact.MARKED - compact.STRUCTURAL.keys() - compact.FIXED_WEDGES.keys()
     entries = {w: f".ofCode {compact.row(p.direct[w])}" for w in sorted(roots)}
     for w, (x, y) in sorted(p.pairs.items()):
-        if x in roots and y in roots:
+        if x in roots and y in roots and distinct_sum(x, y) != w:
             term = compact.proof(p, w)
             assert term.startswith("(pair_word ")
             entries[w] = term[1:-1].replace("pair_word ", "Certified.pair ", 1)
@@ -280,9 +309,8 @@ def recipes(p: compact.Plan) -> dict[int, str]:
                     entries[w] = f"{op} row{x} {compact.CHECK}"
         for w, (x, y) in sorted(p.pairs.items()):
             if w not in entries and x in entries and y in entries:
-                assert x in compact.MARKED or y in compact.MARKED
-                entries[w] = (f"FastSum.distinctSum row{x} row{y}\n"
-                              f"    {compact.CHECK} {compact.CHECK}")
+                assert distinct_sum(x, y) == w
+                entries[w] = f"FastSum.distinctSum row{x} row{y} {compact.CHECK}"
         for circle, edges in [(True, p.circles), (False, p.spheres)]:
             for w, x in sorted(edges.items()):
                 if x in entries and w not in entries:

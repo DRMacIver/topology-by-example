@@ -131,6 +131,21 @@ The 1,000-point limit is still a work in progress. The command reports how
 many witnesses it skips because constructing them could exhaust memory.
 A successful comparison only covers the planned sizes.
 
+For disjoint sums $X \\sqcup Y$, the planner also considers a connected
+$X$ and a possibly disconnected $Y$, both nondiscrete. A homeomorphism
+moving $X$ into $Y$ would make $X$ a retract of $Y$. To rule this out,
+the planner looks for a property of $Y$ that passes to retracts and
+fails on $X$. It tests whether the fundamental groups are abelian,
+finite or torsion-free, whether integral homology is torsion-free, and
+whether the first integral homology group vanishes. To determine whether
+the Euler characteristic vanishes, it requires one summand to have Euler
+characteristic zero or both to be rationally acyclic.
+
+The planner adds cheaper sums back into the search, tracking both points
+and maxima for later constructions. For example, the 180-point model for
+word `1150288064` combines the 167-point model for `1419256000` with the
+13-point model for `2144871616`.
+
 ## What Lean checks
 
 In the namespace `TopologyByExample.FinitePoset`, the declaration

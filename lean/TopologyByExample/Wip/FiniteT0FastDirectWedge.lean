@@ -460,7 +460,6 @@ def fixedDirect {a b : Code} {u v w : ℕ} (ha : a.RealisesWord32 u) (hb : b.Rea
 
 assert_standard_axioms fixedDirect
 
-open CategoryTheory in
 theorem homologyObstruction {X Y : Type} [PartialOrder X] [PartialOrder Y]
     [TopologicalSpace X] [TopologicalSpace Y] [Topology.IsUpperSet X] [Topology.IsUpperSet Y]
     (nx : ¬ TorsionFreeHomologySpace X) (ty : TorsionFreeHomologySpace Y) :
@@ -468,17 +467,7 @@ theorem homologyObstruction {X Y : Type} [PartialOrder X] [PartialOrder Y]
   intro i r mi mr inv
   let f : C(X, Y) := ⟨i, Topology.IsUpperSet.monotone_iff_continuous.mp mi⟩
   let g : C(Y, X) := ⟨r, Topology.IsUpperSet.monotone_iff_continuous.mp mr⟩
-  have comp : g.comp f = ContinuousMap.id X := ContinuousMap.ext inv
-  apply nx
-  refine ⟨fun n ↦ ?_⟩
-  have undo (x : SingularHomology ℤ X n) :
-      singularHomologyMap ℤ g n (singularHomologyMap ℤ f n x) = x := by
-    rw [← ConcreteCategory.comp_apply, ← singularHomologyMap_comp, comp,
-      singularHomologyMap_id, ConcreteCategory.id_apply]
-  intro x k hk h
-  have z : singularHomologyMap ℤ f n x = 0 :=
-    ty.out n _ k hk (by rw [← map_nsmul, h, map_zero])
-  rw [← undo x, z, map_zero]
+  exact nx (FastSum.torsionFreeHomology_retract f g inv ty)
 
 theorem rigidSwap {X Y : Type} [PartialOrder X] [PartialOrder Y] {x : X} {y : Y}
     (hr : OrderRigid (axes y x)) : OrderRigid (axes x y) := by

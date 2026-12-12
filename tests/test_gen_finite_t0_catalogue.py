@@ -13,8 +13,8 @@ def test_concrete_catalogue():
     initial = gen.plan()
     plan, costs = catalogue.smaller_plan(initial)
     assert initial.words() == plan.words()
-    assert len(costs) >= 2102
-    assert sum(n < 200 for n, _ in costs.values()) >= 1806
+    assert len(costs) >= 2116
+    assert sum(n < 200 for n, _ in costs.values()) >= 1832
     assert all(0 <= m <= n <= 1000 for n, m in costs.values())
     assert costs[2776642688] == (6, 4)
     assert costs[2776641664] == (10, 4)
@@ -22,6 +22,9 @@ def test_concrete_catalogue():
     assert direct.keys() == gen.MARKED_WEDGES.keys() | {270017728, 2761434304, 2216174784}
     assert costs[2761434304][0] == 208
     assert costs[613950656] == (121, 63)
+    assert costs[1150288064] == (180, 32)
+    assert costs[1152385216] == (169, 26)
+    assert costs[1151337600] == (632, 342)
     assert costs[1686118528] == (190, 32)
     assert costs[1686119552] == (348, 190)
     assert costs[1687167168] == (191, 32)
@@ -143,7 +146,7 @@ def test_concrete_catalogue():
                 assert term.startswith(f"FixedWedge.markedCertified {gen.row(plan.direct[x])} ")
                 assert f"euler{x}\n    row{y} " in term
             kinds["wedge"] += 1
-        elif w in gen.STRUCTURAL:
+        elif w in gen.STRUCTURAL and w in plan.direct:
             if w == 3833594880:
                 assert term == "HigmanAspherical.doubleTwinsModel"
             elif gen.STRUCTURAL[w][1].startswith("("):
@@ -167,8 +170,13 @@ def test_concrete_catalogue():
         elif w in plan.pairs:
             x, y = plan.pairs[w]
             assert x in seen and y in seen
-            if x in gen.MARKED or y in gen.MARKED:
-                assert term.startswith(f"FastSum.distinctSum row{x} row{y}")
+            if catalogue.distinct_sum(x, y) == w:
+                assert x & 8192 and not (x | y) & 1
+                assert any((y & ~x) & (1 << bit) for bit in (24, 25, 26, 29, 30))
+                assert (x | y) & (1 << 31) or x & y & (1 << 28)
+                if w in costs:
+                    assert costs[w] == tuple(a + b for a, b in zip(costs[x], costs[y]))
+                assert term == f"FastSum.distinctSum row{x} row{y} {gen.CHECK}"
             else:
                 assert term.startswith(f"Certified.pair (t := {w})")
                 assert gen.row(plan.direct[x]) in term and gen.row(plan.direct[y]) in term
@@ -180,8 +188,8 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=158, pair=278, double=444, twins=154, cap=281, rigid=21,
-                         fan=712, fence=7, product=138, wedge=31, structural=36)
+    assert kinds == dict(code=158, pair=622, double=310, twins=121, cap=201, rigid=19,
+                         fan=619, fence=7, product=138, wedge=31, structural=34)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)
 
@@ -240,3 +248,17 @@ def test_higman_double_certificates():
     for suffix, text in attachment.generate_double().items():
         path = catalogue.compact.doubles.DIRECTORY / f"FiniteT0FastDouble{suffix}.lean"
         assert path.read_text() == text
+
+
+def test_distinct_sum_obstructions():
+    # The rationally acyclic pair has Euler number two. Mixing zero and nonzero also
+    # guarantees a nonzero sum. Two unspecified nonzero numbers may cancel.
+    x = 1419256000
+    y = 2144871616
+    assert catalogue.distinct_sum(x, y) == 1150288064
+    assert catalogue.distinct_sum(y, x) is None
+    assert catalogue.distinct_sum(x, x) is None
+    assert catalogue.distinct_sum(x, y | 1) is None
+    assert catalogue.distinct_sum(x ^ 8192, y) is None
+    assert catalogue.distinct_sum(x ^ (1 << 28), y) is None
+    assert catalogue.distinct_sum(x, 2200962240) == 3145920
