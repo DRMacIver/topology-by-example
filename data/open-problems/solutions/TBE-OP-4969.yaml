@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4969
+resolution: proved
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.ComplexPlane.tbe_op_4969
+notes: >-
+  Yes. The complex projective plane has rational homology of rank one in
+  degrees zero, two and four, and zero in the remaining degrees.
+  Multiplication of linear forms detects the square of a degree-two class.
+  A self-map of trace d on second homology has Lefschetz number
+  1 + d + d², which is positive.
