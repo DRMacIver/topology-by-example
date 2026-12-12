@@ -115,11 +115,13 @@ achieves two closed discrete dispersion sets and finite-deletion
 connectedness. Two disjoint sets independently protect connectedness,
 so the sufficient lemma applies to this model. In the more general
 homeomorphism model every surviving obstruction to this proof is concentrated on fixed ports.
-The next question is whether a countably infinite set of fixed
-ports can support invariant colour discontinuities that resist
-splitting while none can be supported on finitely many ports.
-This would still leave biconnectedness to prove for arbitrary
-subspaces.
+The [carrier construction](two-core-carrier-shift.md) shows that
+these ports can encode the separators contained in any countable
+subset of a connected Polish space. Thus solving the sufficient
+lemma with $W=X$ would split every such family on every carrier
+connected after finite deletions. A carrier on which every pair
+of nondegenerate connected sets meets on the marked set would
+instead yield a counterexample, provided it survives finite deletions.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

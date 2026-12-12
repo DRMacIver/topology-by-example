@@ -150,7 +150,9 @@ finite removal in a candidate.
 Thus the outstanding construction problem in this model is to
 make countably many fixed ports essential collectively without
 introducing a finite cut or two disjoint connected subspaces.
-The shift example gives no such construction.
+The shift example gives no such construction. The
+[carrier construction](two-core-carrier-shift.md) identifies how
+general the separator problem at fixed ports can be.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
