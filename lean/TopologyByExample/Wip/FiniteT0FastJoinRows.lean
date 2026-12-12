@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Wip.FiniteT0FastJoin
 public import TopologyByExample.Wip.FiniteT0FastDegreeRows
+import TopologyByExample.Wip.FiniteT0FastKleinAttachment
 import TopologyByExample.Slices.FiniteT0.DimensionRules
 import TopologyByExample.Slices.FiniteT0.VanKampenCover
 import TopologyByExample.Crosswalk.AssertDecl
@@ -16,7 +17,8 @@ import TopologyByExample.Crosswalk.AssertDecl
 
 The two critical edges give a fixed-point model of Euler characteristic zero.
 Wedging two copies gives characteristic minus one. In either case the
-degree-two attachment adds integral torsion without changing the Euler number.
+degree-two attachment adds higher torsion, while the Klein bottle attachment
+adds first homology torsion. Both preserve the Euler number.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -28,9 +30,9 @@ namespace TopologyByExample.FinitePoset.DoubleCylinder.JoinRows
 
 open FiniteT0 UpperBound CWComplexes PerfectWedge Module Topology
 
-private def Fixed (tf : Bool) (n : ℤ) : Prop :=
+private def Fixed (tf : Bool) (n : ℤ) (perfect : Bool := true) : Prop :=
   ∃ (X : Type) (_ : PartialOrder X) (_ : TopologicalSpace X) (_ : Topology.IsUpperSet X)
-    (_ : Finite X), PerfectWedge.Piece X tf n ∧ FixedPointProperty X
+    (_ : Finite X), PerfectWedge.Piece X tf n perfect ∧ FixedPointProperty X
 
 private theorem start : Fixed true 0 := by
   obtain ⟨X, o, f, fp, ⟨e⟩⟩ := Punctured.full_fixedModel
@@ -77,11 +79,12 @@ private theorem start : Fixed true 0 := by
     iff_of_false nh Bool.false_ne_true, iff_of_false nq Bool.false_ne_true,
     iff_of_true tf rfl, iff_of_true h1 rfl⟩
 
-private theorem add {l r : Bool} {n m : ℤ} (a : Fixed l n)
+private theorem add {l r q : Bool} {n m : ℤ} (a : Fixed l n)
     {Y : Type} [PartialOrder Y] [TopologicalSpace Y] [Topology.IsUpperSet Y]
-    [Finite Y] [PathConnectedSpace Y] [AsphericalSpace Y] [TrivialFirstHomologySpace Y]
+    [Finite Y] [PathConnectedSpace Y] [AsphericalSpace Y]
+    (first : TrivialFirstHomologySpace Y ↔ q = true)
     (b : FixedPointProperty Y) (tf : TorsionFreeHomologySpace Y ↔ r = true)
-    (eu : eulerNumber Y = m) : Fixed (l && r) (n + m - 1) := by
+    (eu : eulerNumber Y = m) : Fixed (l && r) (n + m - 1) q := by
   obtain ⟨X, _, _, _, _, h, fp⟩ := a
   have := h.connected
   have := t0Space_of_isUpperSet (α := X)
@@ -97,28 +100,27 @@ private theorem add {l r : Bool} {n m : ℤ} (a : Fixed l n)
   refine ⟨axes x y, inferInstance, inferInstance, inferInstance, inferInstance,
     ⟨ht, ?_, by rw [PerfectWedge.euler hw i j, h.number, eu], wide⟩,
     FixedWedge.fixed hw i j fp b⟩
-  exact agreesRight hw i j h.homotopy inferInstance (fun _ ↦ inferInstance) tf
+  exact agreesRight hw i j h.homotopy inferInstance first tf
 
 private theorem twice : Fixed true (-1) := by
   obtain ⟨X, _, _, _, _, h, fp⟩ := start
   have := h.connected
   have := h.homotopy.aspherical.mpr rfl
   have := h.homotopy.trivialFirstHomology.mpr rfl
-  exact add start fp h.homotopy.torsionFreeHomology h.number
+  exact add start h.homotopy.trivialFirstHomology fp h.homotopy.torsionFreeHomology h.number
 
-private theorem degree_euler : eulerNumber Degree.Model = 1 := by
-  have hq := Degree.homology.1
+private theorem rational_euler {Y : Type} [TopologicalSpace Y] [Finite Y] [T0Space Y]
+    (hq : RationallyAcyclicSpace Y) : eulerNumber Y = 1 := by
   have := hq.pathConnected
-  have := t0Space_of_isUpperSet (α := Degree.Model)
   rw [← ratEulerSum_card_eq_eulerNumber]
   obtain ⟨n, hn⟩ := Nat.exists_eq_add_of_le'
-    (show 1 ≤ Nat.card Degree.Model from Nat.card_pos)
+    (show 1 ≤ Nat.card Y from Nat.card_pos)
   rw [hn]
   unfold ratEulerSum
   rw [Finset.sum_range_succ']
-  have h0 : finrank ℚ (SingularHomology ℚ Degree.Model 0) = 1 := by
-    rw [(pathConnectedSingularHomologyZeroEquiv ℚ (X := Degree.Model)).finrank_eq, finrank_self]
-  have hpos (m : ℕ) : finrank ℚ (SingularHomology ℚ Degree.Model (m + 1)) = 0 := by
+  have h0 : finrank ℚ (SingularHomology ℚ Y 0) = 1 := by
+    rw [(pathConnectedSingularHomologyZeroEquiv ℚ (X := Y)).finrank_eq, finrank_self]
+  have hpos (m : ℕ) : finrank ℚ (SingularHomology ℚ Y (m + 1)) = 0 := by
     have := hq.vanish (m + 1) (by omega)
     exact finrank_zero_of_subsingleton
   simp [h0, hpos]
@@ -129,10 +131,23 @@ private theorem torsion {n : ℤ} (a : Fixed true n) : Fixed false n := by
   have := Degree.model_aspherical
   have := t0Space_of_isUpperSet (α := Degree.Model)
   have fp : FixedPointProperty Degree.Model := fixedPointProperty_of_rationallyAcyclicSpace _
-  simpa using add (r := false) a fp (iff_of_false nt Bool.false_ne_true) degree_euler
+  simpa using add (r := false) (q := true) a (iff_of_true h1 rfl) fp
+    (iff_of_false nt Bool.false_ne_true) (rational_euler hq)
 
-private theorem pack {tf : Bool} {n : ℤ} (a : Fixed tf n) :
-    FixedWedge.profile (values tf) (decide (n = 0)) true true true ∈ realisedRows := by
+private theorem klein {n : ℤ} (a : Fixed true n) : Fixed false n false := by
+  obtain ⟨hq, nh⟩ := KleinAttachment.homology
+  have := hq.pathConnected
+  have := KleinAttachment.model_aspherical
+  have := t0Space_of_isUpperSet (α := KleinAttachment.Model)
+  have nt : ¬ TorsionFreeHomologySpace KleinAttachment.Model :=
+    fun _ ↦ nh trivialFirstHomology_of_rationallyAcyclic_of_torsionFreeHomology
+  have fp : FixedPointProperty KleinAttachment.Model :=
+    fixedPointProperty_of_rationallyAcyclicSpace _
+  simpa using add (r := false) (q := false) a (iff_of_false nh Bool.false_ne_true) fp
+    (iff_of_false nt Bool.false_ne_true) (rational_euler hq)
+
+private theorem pack {tf perfect : Bool} {n : ℤ} (a : Fixed tf n perfect) :
+    FixedWedge.profile (values tf perfect) (decide (n = 0)) true true true ∈ realisedRows := by
   obtain ⟨X, _, _, _, _, h, fp⟩ := a
   have := h.connected
   have := t0Space_of_isUpperSet (α := X)
@@ -163,6 +178,20 @@ theorem torsionNegative : wordRow32 1150821568 ∈ realisedRows := by
   funext i
   fin_cases i <;> rfl
 
+theorem kleinZero : wordRow32 2224563392 ∈ realisedRows := by
+  have h := pack (klein start)
+  convert h using 1
+  funext i
+  fin_cases i <;> rfl
+
+theorem kleinNegative : wordRow32 77079744 ∈ realisedRows := by
+  have h := pack (klein twice)
+  convert h using 1
+  funext i
+  fin_cases i <;> rfl
+
+assert_standard_axioms kleinZero
+assert_standard_axioms kleinNegative
 assert_standard_axioms freeZero
 assert_standard_axioms freeNegative
 assert_standard_axioms torsionZero

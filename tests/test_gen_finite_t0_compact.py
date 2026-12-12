@@ -87,8 +87,8 @@ def test_compact_plan():
     assert degree <= p.words()
     joins = p.words() - prior - degree
     assert joins == {w for w in gen.doubles.allowed()
-                     if (w >> 22 & 511) in {274, 402} and w & (1 << 19)}
-    assert len(joins) == 24
+                     if (w >> 22 & 511) in {18, 274, 402} and w & (1 << 19)}
+    assert len(joins) == 36
     assert len(degree) == 6
     assert all(w & (1 << 19) and w >> 22 == 338 for w in degree)
     assert len(punctured) == 6
@@ -112,7 +112,7 @@ def test_compact_plan():
     assert sum((w >> 22) & 511 == 498 for w in new) == 6
     assert sum((w >> 22) & 511 in (272, 400, 402) for w in new) == 40
     assert p.words() <= gen.doubles.allowed()
-    join_seeds = {3835176128, 1687692480, 3298305216, 1150821568}
+    join_seeds = {2224563392, 77079744, 3835176128, 1687692480, 3298305216, 1150821568}
     assert p.direct.keys() & joins == join_seeds
     assert len(p.direct.keys() - join_seeds) <= 198
     assert {2181047424, 33563776} <= p.spheres.keys()

@@ -89,10 +89,10 @@ theorem torsion (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y) :
 variable [Finite T] [T0Space T]
 
 theorem agreesRight (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y)
-    {l r perfect : Bool} (hx : (values l perfect).Agrees X) (hy : AsphericalSpace Y)
-    (h1y : perfect = true → TrivialFirstHomologySpace Y)
+    {l r perfect q : Bool} (hx : (values l perfect).Agrees X) (hy : AsphericalSpace Y)
+    (h1y : TrivialFirstHomologySpace Y ↔ q = true)
     (ty : TorsionFreeHomologySpace Y ↔ r = true) :
-    (values (l && r) perfect).Agrees T := by
+    (values (l && r) (perfect && q)).Agrees T := by
   have hu := hx.of_homotopyEquiv a.toHomotopyEquiv
   have hv := (asphericalSpace_iff_of_homotopyEquiv b.toHomotopyEquiv).mpr hy
   have ha := h.asphericalSpace_iff_finite.mpr
@@ -111,18 +111,20 @@ theorem agreesRight (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y)
     have := (split h a b ℚ m).symm.toEquiv.subsingleton
     exact ⟨fun x y ↦ congrArg Prod.fst (Subsingleton.elim
       ((x, 0) : SingularHomology ℚ X (m + 1) × SingularHomology ℚ Y (m + 1)) (y, 0))⟩
-  have h1 : TrivialFirstHomologySpace T ↔ perfect = true := by
+  have h1 : TrivialFirstHomologySpace T ↔ (perfect && q) = true := by
+    rw [Bool.and_eq_true]
     constructor
     · intro ht
-      apply hx.trivialFirstHomology.mp
       have := ht.out
       have := (split h a b ℤ 0).symm.toEquiv.subsingleton
-      exact ⟨⟨fun x y ↦ congrArg Prod.fst (Subsingleton.elim
-        ((x, 0) : SingularHomology ℤ X 1 × SingularHomology ℤ Y 1) (y, 0))⟩⟩
-    intro he
-    subst perfect
-    have := (hx.trivialFirstHomology.mpr rfl).out
-    have := (h1y rfl).out
+      refine ⟨hx.trivialFirstHomology.mp ?_, h1y.mp ?_⟩
+      · exact ⟨⟨fun x y ↦ congrArg Prod.fst (Subsingleton.elim
+          ((x, 0) : SingularHomology ℤ X 1 × SingularHomology ℤ Y 1) (y, 0))⟩⟩
+      · exact ⟨⟨fun x y ↦ congrArg Prod.snd (Subsingleton.elim
+          ((0, x) : SingularHomology ℤ X 1 × SingularHomology ℤ Y 1) (0, y))⟩⟩
+    rintro ⟨hp, hq⟩
+    have := (hx.trivialFirstHomology.mpr hp).out
+    have := (h1y.mpr hq).out
     exact ⟨(split h a b ℤ 0).toEquiv.subsingleton⟩
   exact ⟨iff_of_false (fun _ ↦ nab ⟨fun _ _ _ ↦ Subsingleton.elim _ _⟩) Bool.false_ne_true,
     iff_of_true ha rfl, iff_of_false nab Bool.false_ne_true, iff_of_false nf Bool.false_ne_true,
@@ -135,8 +137,8 @@ theorem agreesRight (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y)
 theorem agrees (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y)
     {l r perfect : Bool} (hx : (values l perfect).Agrees X) (hy : (values r perfect).Agrees Y) :
     (values (l && r) perfect).Agrees T := by
-  exact agreesRight h a b hx (hy.aspherical.mpr rfl) hy.trivialFirstHomology.mpr
-    hy.torsionFreeHomology
+  simpa only [Bool.and_self] using agreesRight (q := perfect) (r := r) h a b hx
+    (hy.aspherical.mpr rfl) hy.trivialFirstHomology hy.torsionFreeHomology
 
 theorem euler [Finite X] [Finite Y] [T0Space X] [T0Space Y]
     (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y) :

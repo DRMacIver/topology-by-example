@@ -66,6 +66,8 @@ DEGREE_SIZE = 8 * 161 + 16 + 32 + 161 + 4
 STRUCTURAL = {
     **{word: ("FastJoinRows", f"DoubleCylinder.JoinRows.{name}", symmetry_cost(size, True))
        for word, name, size in [
+           (2224563392, "kleinZero", FIXED_TORUS + 181 - 1),
+           (77079744, "kleinNegative", 2 * FIXED_TORUS + 181 - 2),
            (3835176128, "freeZero", FIXED_TORUS),
            (1687692480, "freeNegative", 2 * FIXED_TORUS - 1),
            (3298305216, "torsionZero", FIXED_TORUS + DEGREE_SIZE - 1),
