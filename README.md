@@ -7,7 +7,7 @@ Topology*, with every published result proved in [Lean 4](https://lean-lang.org)
 [Mathlib](https://github.com/leanprover-community/mathlib4).
 
 What began as a formalised counterexample catalogue has grown into a multi-volume mathematical
-library and research programme spanning **673 topological spaces**, **148 properties**, **2,188
+library and research programme spanning **673 topological spaces**, **148 properties**, **2,189
 theorems**, **10 Lean-backed LaTeX monographs**, a **171,000-line countable-transitive-model
 forcing and independence library** (15 models of ZFC, including Gödel's $L$, Laver, and
 Baumgartner's $\mathsf{PFA}$ model), a **cardinal-functions classification library**, a public
@@ -122,7 +122,7 @@ deployment to the site (`monographs/README.md`):
 monograph-backed classifications (schema in [`content/README.md`](content/README.md)):
 
 - **673 spaces** (634 individual spaces + 12 parameterised families covering 39 rows), **148
-  properties** (68 main, 80 supporting), **2,188 theorems**, **13 constructions/operators**,
+  properties** (68 main, 80 supporting), **2,189 theorems**, **13 constructions/operators**,
   **21 set-theoretic axioms** (with 16 formally certified joint-consistency regimes), **10
   in-depth grid/monograph open questions**, and **86 pinned source differences** against Steen &
   Seebach and π-Base.

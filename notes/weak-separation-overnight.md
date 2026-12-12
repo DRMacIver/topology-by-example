@@ -80,8 +80,8 @@ with no claim about their status in the literature.
 
 ## Reproduction
 
-The canonical study input SHA-256 after integrating main at `4fdf346df`
-is `a9382ca3a42a4796cde1472486b7643a7544984361f2f3a2f107c709621d5739`.
+The canonical study input SHA-256 after integrating main at `9a05ddd56`
+is `59374ee124eff1fb93dbd49e75dd69bb59e8f589bfcbcf14f0d52b1a0f21d7b5`.
 Rebuild with `uv run python monographs/build.py weak-separation --out work/weak-separation.pdf`.
 The generator checks the four profiles and the entire sum calculation
 against the current certificates.

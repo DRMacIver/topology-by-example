@@ -14,7 +14,7 @@ cardinal functions, an open-problems desk, and two formalised foundational textb
 | --- | --- |
 | Canonical spaces | **673** rows (634 individual spaces + 12 parameterised families covering 39 rows) |
 | Canonical properties | **148** (68 main, 80 supporting) |
-| Canonical theorems | **2,188** (all Lean-verified) |
+| Canonical theorems | **2,189** (all Lean-verified) |
 | Operators / axioms / consistency regimes | **13** operators / **21** set-theoretic axioms / **16** certified joint-consistency regimes |
 | Monographs | **10** (2 numbered volumes, 1 companion work, 7 WIP monographs) |
 | Pinned source differences | **86** (Steen & Seebach 2e and π-Base) |
@@ -28,12 +28,13 @@ cardinal functions, an open-problems desk, and two formalised foundational textb
    - **Complete** classification of 30 central properties over arbitrary topological spaces.
    - 104 exclusion theorems leave **1,467** candidate profiles: **1,448** realised in ZFC and **19** conditionally realised under $\mathsf{CH}$ or a normal binary Souslin tree.
    - Supersedes the earlier 28-property incomplete seventh study and includes the canonical CH complete metric biconnected construction (`Spaces/CompleteMetricBiconnected`).
-2. **Volume 2 — *Compact Hausdorff Spaces*** (`monographs/02-compact-hausdorff/`, `v0.16.0`, slice `compact-hausdorff`, `ambient: [compact, t2]`):
+2. **Volume 2 — *Compact Hausdorff Spaces*** (`monographs/02-compact-hausdorff/`, `v0.17.0`, slice `compact-hausdorff`, `ambient: [compact, t2]`):
    - Classifies 28 cardinal, convergence, hereditary, Banach-space (Corson, Eberlein, Rosenthal, Valdivia), Stone-duality ($F$-space, extremally disconnected), and structural properties.
-   - Of **598** candidates, **189** have unconditional witnesses (179 in the generated study and ten in `CompactExtraProfiles`). Of the **249** other witnessed profiles, **181** have opposing exclusions and **68** lack opposing exclusions in certified models. Models of Dow and of Dow and Tall give **32** further exclusions, including eleven via radiality of completely normal compacta (`CompactRadiality`). This leaves **36** conditional witnesses without exclusions. Model certificates concern the hypotheses, with topological implications proved separately.
+   - Of **598** candidates, **189** have unconditional witnesses (179 in the generated study and ten in `CompactExtraProfiles`). Of the **273** other witnessed profiles, **205** have opposing exclusions and **68** lack opposing exclusions in certified models. Models of Dow and of Dow and Tall give **41** further exclusions, including eleven via radiality of completely normal compacta (`CompactRadiality`). Nine use the two-column matrix principle in the Cohen model (`CompactCohen`). This leaves **27** conditional witnesses without exclusions. Model certificates concern the hypotheses, with topological implications proved separately.
    - The separable continuum of `CompactOscillation` admits no nontrivial convergent sequence. Three pointed cones using it give unconditional connected profiles containing a copy of $\beta\mathbb{N}$.
-   - All **160** candidates without certified witnesses have conditional exclusions. Of these, 139 use ordinary forcing models and 21 use Model 12 relative to a supercompact cardinal, including six non-ccc completely normal Efimov profiles. The joint hypotheses of Model 12 also give sequentiality of countably tight compacta.
-   - Dow's random-real model gives external witnesses for triples 1 and 5 (TBE-OP-4522 and TBE-OP-4836). The topological reductions in `SmallTightProfiles` cover twelve complete profiles. Including published models gives **225** two-sided, **36** witness-only and **148** exclusion-only cases. Five triples still lack witnesses.
+   - All **136** candidates without certified witnesses have conditional exclusions. Of these, 127 use ordinary forcing models and 9 use Model 12 relative to a supercompact cardinal, including six non-ccc completely normal Efimov profiles. The joint hypotheses of Model 12 also give sequentiality of countably tight compacta.
+   - Reserving one terminal child at each split in the Fedorchuk system yields a large hereditarily separable sequentially compact space under diamond. The opposite implication uses MA(ℵ₁). LargeSequentialProfiles checks TBE-OP-4844 (former triple 7) and all twenty-four large, countably tight, sequentially compact profiles of weight at most the continuum, including the connected completely normal ones via the interval construction.
+   - Dow's random-real model gives external witnesses for triples 1 and 5 (TBE-OP-4522 and TBE-OP-4836). The topological reductions in `SmallTightProfiles` and `SmallEfimov` cover fourteen complete profiles. Including published models gives **260** two-sided, **27** witness-only and **122** exclusion-only cases. Four triples still lack witnesses.
    - See [the v0.9.0 frontier audit](compact-hausdorff-study/frontier-audit-v0.9.0.md) and [the v0.3.0 handoff note](compact-hausdorff-study/handoff-v0.3.0.md) for historical progression.
 3. **Companion Work — *Set Theory by Example*** (`monographs/companions/set-theory-by-example/`, `v0.5.0`):
    - Backed by `lean/TopologyByExample/Forcing/` (49 files, 171,226 lines) and `lean/TopologyByExample/Axioms/` (15 files, 6,507 lines).
