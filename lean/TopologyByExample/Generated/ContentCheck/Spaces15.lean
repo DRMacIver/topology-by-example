@@ -56,6 +56,7 @@ public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicHomogeneous
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.ManyChainsTop
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
@@ -202,9 +203,12 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.WeightBounds
+public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
+public import TopologyByExample.OpenProblems.Solutions.TbeOp5131
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -661,6 +665,9 @@ example : ¬(TopologyByExample.ArcConnectedSpace (Topology.WithUpperSet Topology
 -- closed-ray-omega-one: cardinality-at-most-2-to-c = true
 example : Cardinal.mk (Topology.WithUpperSet TopologyByExample.OmegaOne) ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CardinalityBoundCoverage.closedRayOmegaOne
+-- closed-ray-omega-one: cardinality-at-most-c = true
+example : Cardinal.mk (Topology.WithUpperSet TopologyByExample.OmegaOne) ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.OrdinalCardinalities.closedRay
 -- Case 1 of closed-ray-omega-one/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk (Topology.WithUpperSet TopologyByExample.OmegaOne) = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.closedRay
@@ -699,6 +706,9 @@ example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.CofiniteRightR
 -- cofinite-right-ray-omega-one-plus-one: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.CofiniteRightRayOmegaOnePlusOne ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CofiniteRightRayOmegaOnePlusOne.atMost
+-- cofinite-right-ray-omega-one-plus-one: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.CofiniteRightRayOmegaOnePlusOne ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.CofiniteRightRayOmegaOnePlusOne.cardinality
 -- Case 1 of cofinite-right-ray-omega-one-plus-one/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.CofiniteRightRayOmegaOnePlusOne = Cardinal.continuum) :=
     TopologyByExample.CofiniteRightRayOmegaOnePlusOne.continuum_of_ch
@@ -729,6 +739,9 @@ example : SeqCompactSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
 -- cofinite-right-ray-omega-one-plus-one: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
     TopologyByExample.CofiniteRightRayOmegaOnePlusOne.totallyPathDisconnected
+-- cofinite-right-ray-omega-one-plus-one: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
+    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.weightAtMostContinuum
 -- Result cofinite-right-ray-omega-one-plus-one/open-tails: Tails in open sets
 noncomputable example := @TopologyByExample.CofiniteRightRayOmegaOnePlusOne.contains_tail
 assert_standard_axioms TopologyByExample.CofiniteRightRayOmegaOnePlusOne.contains_tail
@@ -1068,6 +1081,38 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of luzin-compact-s-space
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.LuzinCompactS.Space required_pos_ch) :=
     TopologyByExample.LuzinCompactS.nontrivial
+-- many-chains-top-scott
+noncomputable example : TopologicalSpace TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop := inferInstance
+-- many-chains-top-scott: baire = true
+example : BaireSpace TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop :=
+    TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.baire
+-- many-chains-top-scott: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop :=
+    TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.coherent
+-- many-chains-top-scott: compact = false
+example : ¬(CompactSpace TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop) :=
+    TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.not_compact
+-- many-chains-top-scott: core-compact = false
+example : ¬(TopologyByExample.CoreCompactSpace TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop) :=
+    TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.not_coreCompactSpace
+-- many-chains-top-scott: countable = true
+example : Countable TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop :=
+    inferInstance
+-- many-chains-top-scott: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop :=
+    TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.hyperconnected
+-- many-chains-top-scott: scott = true
+example : TopologyByExample.ScottTopologySpace TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop :=
+    TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.scottTopologySpace
+-- many-chains-top-scott: sober = true
+example : TopologyByExample.SoberSpace TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop :=
+    TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.sober
+-- Condition nonempty of many-chains-top-scott
+example : Nonempty TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop :=
+    inferInstance
+-- Condition nontrivial of many-chains-top-scott
+example : Nontrivial TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop :=
+    inferInstance
 -- metric-port-bouquet-balogh
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHBouquet.BaloghOnly required_pos_ch) := inferInstance
 -- metric-port-bouquet-balogh: biconnected = true
@@ -1128,6 +1173,9 @@ noncomputable example : TopologicalSpace TopologyByExample.OmegaOne := inferInst
 -- omega-one: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.OmegaOne ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.omegaOne_cardinalityAtMostTwoToContinuum
+-- omega-one: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.OmegaOne ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.OrdinalCardinalities.omegaOne
 -- Case 1 of omega-one/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne

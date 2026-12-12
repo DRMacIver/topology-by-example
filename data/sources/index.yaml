@@ -1285,3 +1285,18 @@
   year: 2020
   publisher: Non-Hausdorff Topology and Domain Theory
   url: https://topology.lmf.cnrs.fr/x-jias-well-filtered-non-sober-dcpo/
+- id: miao-xi-li-zhao-2023-countable-lattice
+  kind: reference
+  authors: [Hualin Miao, Xiaoyong Xi, Qingguo Li, Dongsheng Zhao]
+  title: Not every countable complete distributive lattice is sober
+  year: 2023
+  journal: Mathematical Structures in Computer Science
+  volume: 33
+  number: 9
+  pages: 809–831
+  url: https://arxiv.org/abs/2205.00250
+  notes: >-
+    Published as doi:10.1017/S0960129523000269. The preprint is titled
+    Not every countable complete lattice is sober. The example here uses
+    a variant of the preprint's Example 4.1 with recursively indexed rows
+    and a Dedekind–MacNeille completion.
