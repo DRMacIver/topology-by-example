@@ -272,8 +272,9 @@ class Checker:
         if 'object file' in log and 'does not exist' in log:
             raise RuntimeError(log[:2000])
         if proc.returncode == 0:
+            digest = sha256(source.encode()).hexdigest()
             for i, cert in enumerate(batch):
-                self.files[cert.label] = dict(file=path.name, sha256=sha256(source.encode()).hexdigest(),
+                self.files[cert.label] = dict(file=path.name, sha256=digest,
                                               theorem=f'Discovery.Proof{i}.{cert.theorem}')
         elif proc.returncode < 0:
             raise RuntimeError(f'Lean terminated by signal {-proc.returncode}, see {path}')

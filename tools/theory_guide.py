@@ -63,7 +63,7 @@ def query(data, report, args):
         return dict(source=args.space, facts=sorted(map(signed, base.profiles[args.space])))
     if args.problem:
         key = args.problem
-        if key not in engine.questions and not any(a in base.answers for a in (key, negate(key))):
+        if key not in data.get('reductions', {}) and key not in engine.questions and not any(a in base.answers for a in (key, negate(key))):
             raise ValueError(f'Unknown problem or no unconditional direction: {key}')
         info = next((h for h in report['hubs'] if h['id'] == key), {})
         proofs = link_proofs(data['links'])
@@ -73,6 +73,7 @@ def query(data, report, args):
         return dict(question=key, evidence=list(evidence(args.output, key=key)), routes=routes,
                     consistency_question=key in engine.consistency, model=data['questions'].get(key),
                     answers={a: base.answers[a] for a in (key, negate(key)) if a in base.answers},
+                    reductions=data.get('reductions', {}).get(key, []),
                     transfers=info)
     trial = engine.close(assume=[args.answer] if args.answer else (),
                          forbidden=literals(engine, args.forbid) if args.forbid else (),
@@ -82,8 +83,10 @@ def query(data, report, args):
     changes = {k: sorted(map(signed, facts - base.profiles[k])) for k, facts in trial.profiles.items()
                if k in base.profiles and facts - base.profiles[k]}
     caution = None
-    if args.answer and args.answer.startswith('~'):
-        caution = engine.conditional_witnesses.get(untag(args.answer))
+    if args.answer:
+        key = untag(args.answer)
+        if args.answer.startswith('~') != engine.questions[key].counterexample:
+            caution = engine.conditional_witnesses.get(key)
     return dict(hypothetical=True, conditional_counterexample=caution, assumption=args.answer or args.forbid or args.witness,
                 mode='answer' if args.answer else 'forbid' if args.forbid else 'witness',
                 additional_catalogue_answers=sum('/' not in k for k in gains),

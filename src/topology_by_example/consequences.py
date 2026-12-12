@@ -116,13 +116,20 @@ def plan(content, rows, goals, sources, report, extra, *, limit, catalogue=None)
     return items, unsupported
 
 
-def conditional_exclusion(content, row, goal_name, forbidden, extra, label):
-    """If a conjectured obstruction holds, this exact catalogue statement fails."""
-    imports, text, deps = reconstruct(content, row, forbidden, extra=extra)
+def conditional_exclusion(content, row, goal_name, forbidden, extra, label, *, counterexample=False):
+    """Exclude the witness, proving a universal or refuting an existential."""
     args = [f'a{i}' for i in range(len(row))]
+    base = [(tuple(lit), arg) for lit, arg in zip(row, args) if not lit[0].startswith('@')]
+    imports, text, deps = reconstruct(content, [lit for lit, _ in base], forbidden, extra=extra)
     target = '∃ (X : Type) (_ : TopologicalSpace X), ' + conjunction(content, forbidden)
-    text += (f'\ntheorem result (obstruction : ¬ ({target})) :\n    ¬ {goal_name} := by\n'
-             f"  rintro ⟨X, t, {', '.join(args)}⟩\n"
-             f"  exact obstruction ⟨X, t, deriveProfile X {' '.join(args)}⟩\n")
-    imports.append(goal_name.rsplit('.', 1)[0])
+    text += f'\ntheorem result (obstruction : ¬ ({target})) :\n    '
+    if counterexample:
+        text += f"{goal_name} := by\n  intro X t {' '.join(args[:-1])}\n"
+        if not row[-1][1]:
+            text += '  apply Classical.byContradiction\n'
+        text += f'  intro {args[-1]}\n'
+    else:
+        text += f"¬ {goal_name} := by\n  rintro ⟨X, t, {', '.join(args)}⟩\n"
+    text += f"  exact obstruction ⟨X, t, deriveProfile X {' '.join(a for _, a in base)}⟩\n"
+    imports.append('TopologyByExample')
     return Certificate(label, tuple(imports), text, 'result'), deps

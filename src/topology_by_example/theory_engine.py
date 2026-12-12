@@ -22,8 +22,11 @@ class Question:
     key: str
     facts: tuple[Literal, ...] = ()
     carrier: str | None = None
+    counterexample: bool = False
 
     def __post_init__(self):
+        if self.counterexample and (self.carrier is not None or not self.facts):
+            raise ValueError('A counterexample requires a witness profile')
         if self.carrier is not None and len(self.facts) != 1:
             raise ValueError('A cell requires exactly one literal')
 
@@ -76,7 +79,7 @@ class Engine:
 
     @classmethod
     def load(cls, data):
-        questions = [Question(k, tuple(map(tuple, v['facts'])), v.get('carrier'))
+        questions = [Question(k, tuple(map(tuple, v['facts'])), v.get('carrier'), v.get('counterexample', False))
                      for k, v in data['questions'].items()]
         return cls(data['variables'], data['clauses'], data['profiles'], questions,
                    graph_from_checked(data['links']), data['known'],
@@ -134,7 +137,7 @@ class Engine:
                     if fact not in sources[q.carrier]:
                         sources[q.carrier] = sources[q.carrier] | {fact}
                         dirty = True
-                elif a == q.key:
+                elif (a == q.key) != q.counterexample:
                     # Never combine two different existential witnesses.
                     if q.key not in sources:
                         sources[q.key] = frozenset(q.facts)
@@ -166,9 +169,9 @@ class Engine:
                                 learn(answer_id(q.key, yes), dict(carrier=q.carrier, fact=fact), False)
                     elif q.facts:
                         if sat.model(q.facts) is None:
-                            learn(negate(q.key), dict(exclusion=q.facts), False)
+                            learn(answer_id(q.key, q.counterexample), dict(exclusion=q.facts), False)
                         elif bits := index.containing(q.facts):
-                            learn(q.key, dict(witness=next(index.members(bits))), False)
+                            learn(answer_id(q.key, not q.counterexample), dict(witness=next(index.members(bits))), False)
 
     def open_rows(self, baseline):
         return {k: q.facts for k, q in self.questions.items()
@@ -202,19 +205,21 @@ class Engine:
             result.append(dict(gap, goals=goals, indirect=extra))
         return sorted(result, key=lambda item: (-len(item['goals']), item['source'], item['missing']))
 
-    def conjectures(self, baseline, *, width=3, limit=12):
+    def conjectures(self, baseline, *, width=3, limit=12, hubs=(), classes=None):
         """Rank minimal absent conjunctions drawn from open catalogue rows.
 
         For consistent G, adding ¬C excludes G iff G entails every literal
         of C. The very same criterion screens all existing sources. Ranking
-        counts distinct direct catalogue exclusions, before secondary gains.
+        counts distinct equivalence classes including signed transfers.
         """
+        if not limit:
+            return []
         rows = {k: v for k, v in self.open_rows(baseline).items() if '/' not in k}
         with closing(IncrementalSAT(self.variables, baseline.clauses)) as sat:
             targets = Support({k: sat.closure(v, self.properties) for k, v in rows.items()})
         known = Support({**baseline.profiles, **self.guarded})
         candidates = {c for facts in rows.values() for n in range(1, width + 1)
-                      for c in combinations(sorted(set(facts)), n)}
+                      for c in combinations(sorted({lit for lit in facts if not lit[0].startswith('@')}), n)}
         groups = defaultdict(list)
         for c in sorted(candidates, key=lambda t: (len(t), t)):
             if known.containing(c):
@@ -225,11 +230,22 @@ class Engine:
             hits = targets.containing(c)
             if hits:
                 groups[hits].append(c)
-        ranked = sorted(groups, key=lambda b: (-b.bit_count(), len(groups[b][0]), groups[b][0]))
+        by_id = {h['id']: h for h in hubs}
+        classes = classes or {}
+        impact = {}
+        for mask in groups:
+            answers = set()
+            for key in targets.members(mask):
+                yes = self.questions[key].counterexample
+                answers.add(answer_id(key, yes))
+                answers.update(by_id.get(key, {}).get('if_proved' if yes else 'if_disproved', {}))
+            distinct = {classes.get(untag(a), untag(a)) for a in answers}
+            impact[mask] = dict(answers=sorted(answers), distinct_questions=len(distinct))
+        ranked = sorted(groups, key=lambda b: (-impact[b]['distinct_questions'], len(groups[b][0]), groups[b][0]))
         result = []
         for mask in ranked[:limit]:
             first, *others = groups[mask]
-            result.append(dict(forbid=list(map(signed, first)), goals=list(targets.members(mask)),
+            result.append(dict(forbid=list(map(signed, first)), goals=list(targets.members(mask)), **impact[mask],
                                alternatives=[list(map(signed, c)) for c in others],
                                counterexamples_to_weaker=[
                                    dict(drop=signed(lit), source=next(known.members(
@@ -303,17 +319,30 @@ def guidance(data, *, limit=12, gaps=()):
         hub['equivalent_to'] = sorted(a for a in hub['if_proved'] if negate(a) in hub['if_disproved'])
         if hub['id'] in engine.conditional_witnesses:
             hub['conditional_witness'] = engine.conditional_witnesses[hub['id']]
+    classes = {h['id']: min([h['id'], *map(untag, h['equivalent_to'])]) for h in hubs}
+    for hub in hubs:
+        key = hub['id']
+        hub['representative'] = classes[key]
+        for direction in ('if_proved', 'if_disproved'):
+            targets = {classes.get(untag(k), untag(k)) for k in hub[direction]}
+            hub[direction + '_distinct'] = len(targets - {classes[key]})
     # A model with a witness rules out an unconditional exclusion as a
     # research strategy. Retain the logical path for either truth value.
     def score(hub):
-        yes = len(hub['if_proved'])
-        no = 0 if 'conditional_witness' in hub else len(hub['if_disproved'])
+        yes, no = hub['if_proved_distinct'], hub['if_disproved_distinct']
+        if 'conditional_witness' in hub:
+            if engine.questions[hub['id']].counterexample:
+                yes = 0
+            else:
+                no = 0
         return (-max(yes, no), -min(yes, no), hub['id'])
     hubs.sort(key=score)
     connected = {k['id'] for k in hubs}
     coverage = defaultdict(list)
     for key, q in sorted(engine.questions.items()):
         kind = 'study' if '/' in key else q.kind
+        if q.counterexample:
+            kind = 'counterexample'
         if kind == 'opaque' and key in connected:
             kind = 'links_only'
         coverage[kind].append(key)
@@ -321,4 +350,4 @@ def guidance(data, *, limit=12, gaps=()):
                 obligations=engine.obligations(baseline, gaps),
                 conditional_matches=engine.conditional, guarded_profiles=len(engine.guarded),
                 derived={k: baseline.answers[k] for k in sorted(baseline.answers.keys() - set(engine.known))},
-                conjectures=engine.conjectures(baseline, limit=limit))
+                conjectures=engine.conjectures(baseline, limit=limit, hubs=hubs, classes=classes))

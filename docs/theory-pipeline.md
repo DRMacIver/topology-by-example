@@ -88,8 +88,41 @@ other consequences may differ. Use `--forbid` for a full simulation with
 study effects and changes to individual profiles. The same pattern can occur
 both as a catalogue question and in a study. The counts are separate.
 `proofs/Conjectures.lean` checks the implications from the proposed
-obstructions to the exact negated catalogue statements. The obstruction
+obstructions to the corresponding signed catalogue answers. The obstruction
 remains a hypothesis throughout.
+
+### Partial statements and checked reductions
+
+The update reads compiled catalogue bodies and elaborates the property
+dictionary in the same environment. It compares expressions up to binder
+names and universe levels for search only. Lean checks the actual theorem
+before its use. Each certificate records a file, SHA-256 digest and declaration.
+Rejected candidates are isolated by splitting the batch and are excluded from
+the graph. See `transfers.json` for checked items, rejected applications,
+per-question classifications and counts against the fixed audit cohort.
+[The cohort](../notes/theory-cohort.txt) lists the numeric suffixes of
+`guidance.coverage.opaque` at 3b59270d1 in inclusive ranges. It is used
+only for measurement. The active search follows the current inventory.
+
+A universal question can be represented by its counterexample. A witness
+answers it negatively and a proof of exclusion answers it positively.
+Predicates prefixed with `@` travel with that witness. A residual expression
+prefixed with `$` stays intact within its original binding context.
+For example, inspect `--problem TBE-OP-0755` to see the reduction to
+0214, its proof dependencies and the unused countable tightness hypothesis.
+Try `--answer '~TBE-OP-0214'` for the contrapositive.
+
+The `reductions` index retains evidence about the underlying propositions
+even across logical types. The extra links used for unconditional propagation
+stay within the same non-consistency type. A proof of an implication between
+the propositions alone does not turn consistency into truth. In particular
+the count of IDs with checked evidence can exceed the drop in opaque IDs.
+
+For a conjecture, `goals` lists direct applications, `answers` includes
+signed transfers and `distinct_questions` counts equivalence classes.
+Equivalent statements with opposite signs share a representative.
+`if_proved_distinct` and `if_disproved_distinct` count other classes.
+The complete paths remain available under the original IDs.
 
 ### Extend the engine
 

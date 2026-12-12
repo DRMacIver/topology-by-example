@@ -33,6 +33,7 @@ from topology_by_example.harvesting import LEAN, Checker, candidates, certificat
 from topology_by_example.lean_index import LeanIndex
 from topology_by_example.open_problems import DEFAULT_CATALOGUE_PATH
 from topology_by_example.problem_links import library_links
+from topology_by_example.problem_transfers import activate, scan
 from topology_by_example.theory_engine import guidance, guarded_profiles, snapshot
 from topology_by_example.reconstruction import (
     canonical_rules, catalogue_targets, _solution, failed_literal, propagate,
@@ -159,7 +160,7 @@ def refutations(content, checker, extra, requests):
     return accepted, records
 
 
-def check_conjectures(guide, content, rows, names, extra, checker):
+def check_conjectures(guide, content, rows, names, extra, checker, questions):
     """Check the payoff of a hypothetical lemma, without assuming it in discovery."""
     batch = []
     for i, lead in enumerate(guide['conjectures']):
@@ -168,7 +169,11 @@ def check_conjectures(guide, content, rows, names, extra, checker):
         for key in lead['goals']:
             label = f'conjecture-{i}-{key}'
             try:
-                cert, deps = conditional_exclusion(content, rows[key], names[key], forbidden, extra, label)
+                question = questions[key]
+                row = rows[key] if key in rows else question['facts']
+                cert, deps = conditional_exclusion(
+                    content, row, names[key], forbidden, extra, label,
+                    counterexample=question.get('counterexample', False))
             except ValueError as err:
                 lead['proofs'][key] = dict(error=str(err))
                 continue
@@ -191,8 +196,16 @@ def build_guide(out, models, profiles, goals, cells, known, ranking, view, conte
     links = library_links(names, LEAN / 'TopologyByExample/OpenProblems/Links.lean')
     data = snapshot(models['variables'], models['clauses'], profiles, goals,
                     cells['open_cells'], names, known, links, guarded, consistency)
+    records = {p['id']: p for p in problems}
+    # Measure the original opaque population before admitting reductions.
+    active = set(guidance(data, limit=0)['coverage'].get('opaque', ()))
+    print(f'Checking reductions for {len(active)} opaque questions', flush=True)
+    report = scan(content, extra, data, records, active, checker)
+    save(out / 'transfers.json', report)
+    data = activate(data, report['items'], records)
     guide = guidance(data, gaps=ranking)
-    check_conjectures(guide, content, rows, names, extra, checker)
+    guide['transfer_counts'] = {k: v for k, v in report['cohort'].items() if k != 'outside'}
+    check_conjectures(guide, content, rows, names, extra, checker, data['questions'])
     path = out / 'engine.json.gz'
     tmp = out / 'engine.tmp'
     tmp.write_bytes(gzip.compress(json.dumps(data, separators=(',', ':')).encode(), compresslevel=3, mtime=0))

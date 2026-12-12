@@ -135,17 +135,17 @@ def conjunction(content, wanted):
     return ' ∧\n    '.join(f"({_lit(content, *l, 'X')})" for l in wanted)
 
 
-def reconstruct(content, seed, wanted, *, extra=(), name='deriveProfile', universe=''):
+def reconstruct(content, seed, wanted, *, extra=(), name='deriveProfile', universe='', used_inputs=None):
     """Produce a self-contained implication, its imports and dependency list.
 
     Explicit arguments to wrappers avoid depending on unrelated local instances.
     Helper names are local to this block and stable under unrelated additions.
     """
     facts = propagate([*canonical_rules(content), *extra], seed)
-    return _render_derivation(content, seed, wanted, facts, name, universe)
+    return _render_derivation(content, seed, wanted, facts, name, universe, used_inputs=used_inputs)
 
 
-def _render_derivation(content, seed, wanted, facts, name, universe, conflict=None):
+def _render_derivation(content, seed, wanted, facts, name, universe, conflict=None, used_inputs=None):
     names = {lit: f'h{i}' for i, lit in enumerate(seed)}
     helpers, steps, modules = {}, [], set()
 
@@ -198,6 +198,8 @@ def _render_derivation(content, seed, wanted, facts, name, universe, conflict=No
     body += f'    {result} := by\n'
     body += ''.join(step + '\n' for step in steps) + f'  exact {terms}\n'
     modules.update(needed_hand_written_modules(body))
+    if used_inputs is not None:
+        used_inputs.update(used.intersection(seed))
     return sorted(modules), body, [r.source for r in helpers]
 
 

@@ -51,6 +51,7 @@ class IncrementalSAT:
     def __init__(self, variables, clauses, previous=None):
         self.variables = variables
         self.clauses = set(map(tuple, clauses))
+        self.constrained = {abs(i) for clause in self.clauses for i in clause}
         self.solver = Solver(name='g4', bootstrap_with=sorted(self.clauses))
         self.calls = self.hits = 0
         self.cache = {}
@@ -104,6 +105,10 @@ class IncrementalSAT:
         fixed = dict(facts)
         varying = 0
         for p in properties:
+            # A fresh predicate carried through unchanged has no implications
+            # until a clause mentions it. Explicit facts are already in fixed.
+            if self.variables[p] not in self.constrained:
+                continue
             bit = 1 << self.variables[p]
             if p in fixed or varying & bit:
                 continue
