@@ -7475,8 +7475,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.1.1, Sec. 4.1, p. 225",
-      "axioms_or_forcing_note": "ZFC (true for every compact Abelian group via Sigma-products; open for general non-Abelian compact groups).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes. Every compact Hausdorff group has a dense countably tight subspace.",
       "rank": 161,
       "id": "TBE-OP-0161"
     },
@@ -11705,8 +11705,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.1.2, Sec. 4.1, p. 225",
-      "axioms_or_forcing_note": "ZFC (true for compact Abelian groups).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes. Every compact Hausdorff group contains a dense Fréchet–Urysohn subspace and hence a dense sequential subspace.",
       "rank": 311,
       "id": "TBE-OP-0311"
     },
@@ -46807,8 +46807,8 @@
       ],
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 10.21(b), p. 44",
-      "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; holds for compact abelian and compact Lie-product groups, open for general compact Hausdorff groups.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes. Every compact Hausdorff group contains a dense Fréchet–Urysohn subspace.",
       "rank": 1565,
       "id": "TBE-OP-1565"
     },
@@ -82514,8 +82514,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, From §2.2, p. 125",
-      "axioms_or_forcing_note": "ZFC (holds for abelian compact groups; non-abelian case open)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every infinite compact Hausdorff group contains a dense sequential subspace.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes. Every infinite compact Hausdorff group contains a dense sequential subspace.",
       "rank": 2842,
       "id": "TBE-OP-2842"
     },
