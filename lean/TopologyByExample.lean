@@ -617,6 +617,7 @@ public import TopologyByExample.Spaces.TodorcevicStrongSResults
 public import TopologyByExample.Spaces.TopologistsSineCurveChain
 public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
 public import TopologyByExample.Spaces.Torus
+public import TopologyByExample.Spaces.TranslationHomeoFixed
 public import TopologyByExample.Spaces.TwoLimitLattice
 public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffCorkscrew
