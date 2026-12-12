@@ -1,4 +1,4 @@
-"""The compressed table must prove the same rows from strictly fewer inputs."""
+"""The compressed table must cover the original rows from strictly fewer inputs."""
 
 from pathlib import Path
 import re
@@ -15,20 +15,28 @@ def test_compact_plan():
     previous = gen.unions.OUTPUT.read_text()
     additions = previous.split("def additional : List ℕ :=", 1)[1].split("]", 1)[0]
     known.update(map(int, re.findall(r"\d+", additions)))
-    assert p.words() == known
+    assert len(p.words() - known) == 14
+    assert p.words() == gen.closure(known)
     assert p.words() <= gen.doubles.allowed()
-    assert len(p.direct) <= 384
+    assert len(p.direct) <= 219
     assert all(base[w] == s for w, s in p.direct.items())
-    assert all(x in p.direct and gen.doubles.double(x) == w for w, x in p.copies.items())
+    assert all(gen.doubles.double(x) == w for w, x in p.copies.items())
+    assert all(gen.twin(x) == w for w, x in p.twins.items())
+    for w in p.words():
+        path = set()
+        while w not in p.direct and w not in p.pairs:
+            assert w not in path
+            path.add(w)
+            w = (p.caps | p.copies | p.twins)[w]
     data = gen.unions.metrics(p.direct)
     for w, (x, y) in p.pairs.items():
         assert w in gen.unions.candidates({x: data[x], y: data[y]})
     for w, v in p.caps.items():
-        assert v in p.direct or v in p.pairs or v in p.copies
+        assert v in p.words() and v not in p.caps
         assert gen.unions.caps({v}) == {w: v}
     text = gen.generate(p, seeds=False)
     parts = re.findall(r"def part\d+ : List ℕ :=\s*\[([\d\s,]+)\]", text)
-    assert sorted(int(w) for part in parts for w in part.split(",")) == sorted(known)
+    assert sorted(int(w) for part in parts for w in part.split(",")) == sorted(p.words())
     assert {int(w) for w in re.findall(r"\.row(\d+)", text)} == p.direct.keys()
 
 

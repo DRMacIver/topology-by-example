@@ -5,7 +5,7 @@ With --seeds, also extract the transitive dependencies of the selected declarati
 from the old build's Lean reference index. Build the old certificates once before
 extraction. The index only selects source lines. Lean checks every retained proof.
 
-From lean/ after building the original certificates and FiniteT0FastPacked:
+From lean/ after building the original certificates and FiniteT0FastTwins:
 
     python ../tools/gen_finite_t0_compact.py ../work/Compact.lean --seeds
     lake env lean -R ../work ../work/Compact.lean
@@ -33,30 +33,76 @@ class Plan:
     copies: dict[int, int]
     pairs: dict[int, tuple[int, int]]
     caps: dict[int, int]
+    twins: dict[int, int]
 
     def words(self) -> set[int]:
-        return self.direct.keys() | self.copies.keys() | self.pairs.keys() | self.caps.keys()
+        return (self.direct.keys() | self.copies.keys() | self.pairs.keys() |
+                self.caps.keys() | self.twins.keys())
+
+
+def twin(w: int) -> int | None:
+    """Mirror Twins.word on spaces that are neither normal nor extremally disconnected."""
+    if w & ((1 << 8) | (1 << 11)):
+        return None
+    return (w & ~192) | 1024 | ((w & 64) << 1)
+
+
+def closure(words: set[int]) -> set[int]:
+    """Close under the unary constructions, including iterated twins."""
+    seen = set(words)
+    queue = list(seen)
+    while queue:
+        w = queue.pop()
+        for v in (doubles.double(w), twin(w)):
+            if v is not None and v not in seen:
+                seen.add(v)
+                queue.append(v)
+    # A cap can always be applied last. Twins ignore the semiregularity
+    # coordinate and doubling commutes with capping on the eligible words.
+    return seen | unions.caps(seen).keys()
+
+
+def compose(direct: dict[int, doubles.Source], data: dict[int, tuple[int, int]]) -> Plan:
+    """Build a proof forest, reusing earlier roots and sharing intermediate rows."""
+    p = Plan(direct, {}, {}, {}, {})
+    pairs = unions.candidates({w: data[w] for w in direct if w in data})
+    reached = set(direct)
+
+    def expand(roots: list[int]) -> None:
+        for w in roots:
+            for child, edges in [(doubles.double(w), p.copies), (twin(w), p.twins)]:
+                if child is None or child in reached:
+                    continue
+                edges[child] = w
+                reached.add(child)
+                roots.append(child)
+
+    expand(sorted(direct, key=lambda x: (direct[x].points, x)))
+    # A pair proof may involve an Euler calculation. Prefer deriving
+    # the same word from an existing root or a cap if possible.
+    for w in sorted(pairs, key=lambda x: (not x & 1024, pairs[x], x)):
+        if w in reached or (not w & 3328 and (w | 1024) in reached):
+            continue
+        _, x, y = pairs[w]
+        p.pairs[w] = (x, y)
+        reached.add(w)
+        expand([w])
+    p.caps = {w: v for w, v in unions.caps(reached).items() if w not in reached}
+    return p
 
 
 def plan() -> Plan:
     base = doubles.sources()
     data = unions.metrics(base)
-    target = (base.keys() | doubles.additions(base).keys() |
-              unions.candidates(data).keys() | unions.caps(set(base)).keys())
+    target = closure(base.keys() | unions.candidates(data).keys())
     assert target <= doubles.allowed()
 
-    # Connected rows cannot result from a sum. Take the semiregular source
-    # wherever possible and keep exceptional connected rows directly.
+    # Start with connected rows that cannot be obtained by a cap or
+    # twins. Leave cycles of mutually derivable words to the greedy step.
     connected = {w for w in base if w & (1 << 13)}
-    seeds = connected - unions.caps(connected).keys()
+    seeds = connected - unions.caps(connected).keys() - {twin(w) for w in connected if twin(w) != w}
     primary = {w: data[w] for w in sorted(seeds & data.keys())}
-    copies = {}
-    for w in sorted(seeds, key=lambda x: (base[x].points, x)):
-        t = doubles.double(w)
-        if t is not None:
-            copies.setdefault(t, w)
-    reached = seeds | copies.keys() | unions.candidates(primary).keys()
-    missing = target - reached - unions.caps(reached).keys()
+    missing = target - closure(seeds | unions.candidates(primary).keys())
 
     # A disconnected seed can serve many targets when paired with a
     # connected one. Prefer many new rows and small certificates.
@@ -65,8 +111,8 @@ def plan() -> Plan:
         gains = {w}
         for x in primary:
             gains.update(unions.candidates({w: data[w], x: data[x]}))
-        options[w] = missing & (gains | unions.caps(gains).keys())
-    while missing:
+        options[w] = missing & closure(gains)
+    while missing and options:
         best = max(options, key=lambda w: (len(options[w] & missing) / data[w][0] ** 0.7, -w))
         if not options[best] & missing:
             break
@@ -74,14 +120,7 @@ def plan() -> Plan:
         missing -= options.pop(best)
     # Some older proofs refer to external codes with no local size data.
     seeds.update(missing)
-    direct = {w: base[w] for w in sorted(seeds)}
-    pairs = unions.candidates({w: data[w] for w in direct if w in data})
-    caps = unions.caps(seeds | copies.keys() | pairs.keys())
-    capped = {w: v for w, v in caps.items() if w not in direct}
-    keep = target - seeds - capped.keys()
-    result = Plan(direct, {w: v for w, v in copies.items() if w in keep},
-                  {w: (x, y) for w, (_, x, y) in pairs.items() if w in keep - copies.keys()},
-                  capped)
+    result = compose({w: base[w] for w in sorted(seeds)}, data)
     assert result.words() == target
     return result
 
@@ -93,8 +132,13 @@ def row(source: doubles.Source) -> str:
 def proof(p: Plan, w: int) -> str:
     if w in p.direct:
         return row(p.direct[w]) + ".mem"
-    if w in p.copies:
-        return f"(double_word (v := {w}) {row(p.direct[p.copies[w]])}.mem\n      {CHECK})"
+    if w in p.copies or w in p.twins:
+        if w in p.copies:
+            op, x = "double_word", p.copies[w]
+        else:
+            op, x = "Twins.twin_word", p.twins[w]
+        source = row(p.direct[x]) + ".mem" if x in p.direct else f"built{x}"
+        return f"({op} (v := {w}) {source}\n      {CHECK})"
     x, y = p.pairs[w]
     return (f"(pair_word (t := {w})\n      {row(p.direct[x])} {row(p.direct[y])}\n"
             f"      {CHECK})")
@@ -106,15 +150,30 @@ def aggregate(p: Plan) -> str:
     sources = sorted(p.words() - p.caps.keys())
     parts = []
     out = [f"namespace {PREFIX}Compact", ""]
+    shared = set()
+    def share(w: int) -> None:
+        if w in p.direct or w in shared:
+            return
+        if w in p.copies:
+            share(p.copies[w])
+        elif w in p.twins:
+            share(p.twins[w])
+        out.extend([f"private theorem built{w} : wordRow32 {w} ∈ realisedRows :=",
+                    "  " + proof(p, w), ""])
+        shared.add(w)
+
+    for w in sorted(set(p.copies.values()) | set(p.twins.values())):
+        share(w)
     for i in range(0, len(sources), 30):
         words, args = [], []
         for w in sources[i:i + 30]:
+            term = f"built{w}" if w in shared else proof(p, w)
             words.append(w)
             if w in targets:
                 words.append(targets[w])
-                args.append(f"  withCap {proof(p, w)}\n    {CHECK} <|")
+                args.append(f"  withCap {term}\n    {CHECK} <|")
             else:
-                args.append(f"  .cons {proof(p, w)} <|")
+                args.append(f"  .cons {term} <|")
         part = f"part{len(parts)}"
         parts.append(part)
         lits = ",\n   ".join(", ".join(map(str, words[j:j + 6]))
@@ -253,14 +312,14 @@ Authors: David R. MacIver
 module
 
 {chr(10).join(imports)}
-public import TopologyByExample.Wip.FiniteT0FastPacked
+public import TopologyByExample.Wip.FiniteT0FastTwins
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
 # Finite space witnesses by composition
 
 The {len(p.direct)} starting proofs yield {len(p.words())} rows by doubling,
-taking disjoint sums and adjoining successors to maximal points.
+taking disjoint sums and adjoining one or two maximal successors.
 
 Generated by `tools/gen_finite_t0_compact.py` from the reduced witnesses.
 The generator was written by Codex (OpenAI's AI model) using certificates by
@@ -283,7 +342,7 @@ def main() -> None:
     p = plan()
     args.output.write_text(generate(p, args.seeds))
     print(f"{len(p.direct)} seeds, {len(p.copies)} doubles, {len(p.pairs)} sums, "
-          f"{len(p.caps)} caps, {len(p.words())} rows")
+          f"{len(p.twins)} twins, {len(p.caps)} caps, {len(p.words())} rows")
 
 
 if __name__ == "__main__":
