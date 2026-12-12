@@ -16,7 +16,7 @@ Lean~4 certificate:
     pairs across the twenty-three properties is either excluded by a
     Lean-verified theorem or realised by a Lean-verified $\Tzero$ space
     (\DTNumUnresolvedPairs{} unresolved pairs).
-  \item \textbf{Seven headline layers at $100\%$:}
+  \item \textbf{Eight headline layers at $100\%$:}
     \begin{enumerate}
       \item Finite $\Tzero$ spaces: $2/2$;
       \item Hausdorff spaces: $\DTNumTtwoWit/\DTNumTtwoTot$;
@@ -27,10 +27,9 @@ Lean~4 certificate:
         $\DTNumSpecWit/\DTNumSpecTot$;
       \item Stably compact spaces ($\Sob \land \Cmp \land \LCmp \land \Coh$):
         $\DTNumStabCmpWit/\DTNumStabCmpTot$.
+      \item Noetherian spaces ($\Noeth$) have
+        $\DTNumNoethWit/\DTNumNoethTot$ profiles realised.
     \end{enumerate}
-  \item \textbf{Noetherian spaces at $\DTNumNoethWit/\DTNumNoethTot$:} Every
-    sober Noetherian profile, every Alexandrov Noetherian profile, and every
-    $\Tone$ Noetherian profile is completely settled.
 \end{itemize}
 
 \section{Stratification of the Unresolved Frontier}
@@ -40,22 +39,21 @@ unresolved candidates into disjoint mathematical regimes.
 
 \input{generated/frontier_table}
 
-\subsection{The Noetherian Non-Sober Frontier}
+\subsection{Why the Noetherian classification closes}
 
-All $\DTNumNoethMiss$ unresolved Noetherian profiles are uncountable,
-non-sober $d$-spaces. Four have the Scott topology, with first countability
-and the Baire property each taking either value. The two remaining profiles
-are first countable without the Scott topology and differ on the Baire
-property.
+Two restrictions account for the last six candidates. First, a
+first-countable Noetherian $d$-space must be countable. Otherwise a
+minimal uncountable closed subspace contains a strictly increasing
+specialisation chain of length $\omega_1$. Every neighbourhood of its
+supremum contains a tail of this chain, which precludes a countable
+neighbourhood base there.
 
-The countability restriction has a concrete explanation in the Scott case.
-Every Noetherian space has a basis of compact open sets, so is core-compact.
-In a countable Scott space this gives a countable base by finite
-approximations in the specialisation order. With directed completeness it
-also yields sobriety. In contrast, local compactness alone does not imply
-sobriety for arbitrary Scott dcpos, as shown by He~\cite{he-2026-locally-compact-dcpo}.
-The countable case is therefore settled, while the four uncountable
-Noetherian Scott profiles still require separate arguments.
+Second, a dcpo whose Scott topology has a basis of compact open sets
+is sober. Indeed, each compact open set is generated as an upper set
+by finitely many minimal points. These finite approximations allow
+one to find a dense directed subset of every irreducible closed set.
+This applies to Noetherian Scott spaces with directed suprema since
+all their open sets are compact.
 
 \subsection{Well-Filtered Non-Sober Spaces}
 
@@ -65,6 +63,18 @@ ultrafilter topology on $\N$ and the cocountable topology on $\R$.
 The uncountable Johnstone dcpo gives a well-filtered non-sober example
 with the Scott topology. Its disjoint sum with the Smyth powerdomain of
 the rationals also fails coherence.
+
+The well-filtered profiles are now all settled. For example, the
+Dedekind--MacNeille completion of a suitable countable poset gives a
+countable complete lattice with a non-sober Scott topology. To see why
+coherence holds, let $K$ be compact and $U$ Scott open. The condition
+$x\vee y\in U$ for every $y\in K$ is Scott open in $x$. Indeed, for
+a directed family with supremum satisfying this condition, the open
+sets of $y$ satisfying it for individual members form a directed cover
+of $K$. Compactness selects a single member. Applying this argument
+to both factors shows that the joins of points from two compact sets
+form a compact set. For upper sets the set of joins is exactly the
+intersection.
 
 \subsection{Core-Compact Non-Locally-Compact Variations (\texorpdfstring{$\Core \land \neg\LCmp$}{Core and not LCmp})}
 
@@ -91,8 +101,12 @@ no finite family of lower rays with cutoffs strictly below the limiting
 height covers the sequence. Every compact set is bounded above by the
 open cover of all lower rays. Thus every compact set has empty interior.
 
-The proof is recorded as the solution to TBE-OP-4885. Further questions
-concern the local character and coherence of countable examples.
+A second construction, the coded cylinder space, gives a countable
+second-countable $T_1$ example. Its points are finite binary words.
+Each infinite binary path codes a subset of the space. The path coding a
+proposed compact neighbourhood of the empty word determines a closed set
+on which heights in the neighbourhood cannot attain a maximum. Thus
+even a countable base does not suffice for local compactness here.
 
 \section{Further Directions}
 
@@ -105,6 +119,19 @@ to find one such summand where that property fails. This reduces a search
 over sums of arbitrary length to a finite covering problem whenever the
 list of available examples is finite.
 
-The Noetherian profiles above and the distinction between coherence and
-local compactness in countable core-compact spaces give two ways to extend
-the classification.
+The remaining cases divide into four groups. The largest consists
+of $56$ coherent core-compact spaces sought without local compactness.
+For $d$-spaces, either countability or first countability together with
+coherence and core compactness forces local compactness. Removing the
+$d$-space assumption leaves even some countable cases unsettled.
+
+A further eight profiles ask for countable coherent locally compact
+$T_D$ spaces without a compact open basis. Eight more ask for
+first-countable coherent Scott dcpos that fail both core compactness
+and well-filteredness.
+
+The last twelve ask for locally compact non-sober Scott dcpos.
+He's example is neither coherent nor first countable. Its variants
+realise all four choices of compactness and the Baire property in
+that case. The unresolved profiles require coherence, first
+countability, or both. Second countability would imply sobriety.

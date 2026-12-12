@@ -10,6 +10,7 @@ public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.OnePoint
@@ -32,6 +33,7 @@ public import TopologyByExample.Spaces.ClopenDispersionTree
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.ClosureComplementOriginal
+public import TopologyByExample.Spaces.CodedCylinderSpace
 public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CollapsedBernstein
@@ -228,6 +230,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -437,6 +440,9 @@ noncomputable example : TopologicalSpace TopologyByExample.CohenModifiedPlank :=
 -- cohen-modified-plank: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.CohenModifiedPlank ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CohenModifiedPlank.cardinalityAtMostTwoToContinuum
+-- cohen-modified-plank: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.CohenModifiedPlank ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.CohenModifiedPlank.cardinality
 -- Case 1 of cohen-modified-plank/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.CohenModifiedPlank = Cardinal.continuum) :=
     TopologyByExample.CohenModifiedPlank.cardinalityContinuum_of_ch
@@ -608,6 +614,14 @@ assert_standard_axioms TopologyByExample.DeletedDiameter.isClosed_isDiscrete_mk_
 -- Condition nonempty of deleted-diameter
 example : Nonempty TopologyByExample.DeletedDiameter :=
     inferInstance
+-- duplicate-cofinite-point-coded-cylinder-space
+noncomputable example : TopologicalSpace (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point)) := inferInstance
+-- Condition nonempty of duplicate-cofinite-point-coded-cylinder-space
+example : Nonempty (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point)) :=
+    TopologyByExample.AlexandroffDuplicate.nonempty
+-- Condition nontrivial of duplicate-cofinite-point-coded-cylinder-space
+example : Nontrivial (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point)) :=
+    TopologyByExample.AlexandroffDuplicate.nontrivial
 -- duplicate-countable-branch-space
 noncomputable example : TopologicalSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point) := inferInstance
 -- Condition nonempty of duplicate-countable-branch-space
@@ -958,6 +972,9 @@ noncomputable example : TopologicalSpace TopologyByExample.MisraSubspace := infe
 -- misra-subspace: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.MisraSubspace ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.MisraSubspace.cardinality
+-- misra-subspace: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.MisraSubspace ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.MisraSubspace.cardinality
 -- Case 1 of misra-subspace/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.MisraSubspace = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.MisraSubspace.cardinality
@@ -1150,6 +1167,9 @@ noncomputable example : TopologicalSpace TopologyByExample.OmegaOnePlusOneDouble
 -- omega-one-plus-one-doubled-endpoint: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.OmegaOnePlusOneDoubledEndpoint ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.OrdinalCardinalityRemainder.doubledEndpoint
+-- omega-one-plus-one-doubled-endpoint: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.OmegaOnePlusOneDoubledEndpoint ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.OrdinalCardinalityRemainder.doubledEndpoint
 -- Case 1 of omega-one-plus-one-doubled-endpoint/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.OmegaOnePlusOneDoubledEndpoint = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalityRemainder.doubledEndpoint

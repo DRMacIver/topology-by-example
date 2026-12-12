@@ -23,6 +23,7 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.AlteredLongRay
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
+public import TopologyByExample.Spaces.BranchingChains
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.Circle
@@ -106,6 +107,7 @@ public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
+public import TopologyByExample.Theorems.DimensionOrigins
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
@@ -199,6 +201,7 @@ public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -304,10 +307,18 @@ example (I : Type u) [h_uncountable : Uncountable I] : Infinite I :=
 example (I : Type u) :
     BaireSpace (TopologyByExample.LineWithOrigins I) :=
     TopologyByExample.LineWithOrigins.baireSpace
+-- Family value lines-with-origins/countable-dimensional: countable-dimensional = true
+example (I : Type u) :
+    TopologyByExample.CountableDimensionalSpace (TopologyByExample.LineWithOrigins I) :=
+    TopologyByExample.LineWithOrigins.countableDimensional
 -- Family value lines-with-origins/countably-metacompact: countably-metacompact = true
 example (I : Type u) :
     TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LineWithOrigins I) :=
     TopologyByExample.LineWithOrigins.countablyMetacompactSpace
+-- Family value lines-with-origins/finite-dimensional: finite-dimensional = true when finite, nonempty
+example (I : Type u) [h_finite : Finite I] [h_nonempty : Nonempty I] :
+    TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I) :=
+    TopologyByExample.LineWithOrigins.finiteDimensional
 -- Family value lines-with-origins/first-countable: first-countable = true
 example (I : Type u) :
     FirstCountableTopology (TopologyByExample.LineWithOrigins I) :=
@@ -340,6 +351,10 @@ example (I : Type u) [h_uncountable : Uncountable I] :
 example (I : Type u) [h_infinite : Infinite I] :
     ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.LineWithOrigins I)) :=
     TopologyByExample.LineWithOrigins.not_countablyParacompactSpace
+-- Family value lines-with-origins/not-finite-dimensional: finite-dimensional = false when infinite
+example (I : Type u) [h_infinite : Infinite I] :
+    ¬(TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I)) :=
+    TopologyByExample.LineWithOrigins.not_finiteDimensional
 -- Family value lines-with-origins/not-locally-relatively-compact: locally-relatively-compact = false when infinite
 example (I : Type u) [h_infinite : Infinite I] :
     ¬(TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.LineWithOrigins I)) :=
@@ -430,6 +445,38 @@ noncomputable example := @TopologyByExample.AlteredLongRay.not_regular_at_infty
 assert_standard_axioms TopologyByExample.AlteredLongRay.not_regular_at_infty
 -- Condition nonempty of altered-long-ray
 example : Nonempty TopologyByExample.AlteredLongRay :=
+    inferInstance
+-- branching-chains-scott
+noncomputable example : TopologicalSpace TopologyByExample.BranchingChains.Point := inferInstance
+-- branching-chains-scott: baire = false
+example : ¬(BaireSpace TopologyByExample.BranchingChains.Point) :=
+    TopologyByExample.BranchingChains.not_baire
+-- branching-chains-scott: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.BranchingChains.Point :=
+    inferInstance
+-- branching-chains-scott: compact = false
+example : ¬(CompactSpace TopologyByExample.BranchingChains.Point) :=
+    TopologyByExample.BranchingChains.not_compact
+-- branching-chains-scott: core-compact = false
+example : ¬(TopologyByExample.CoreCompactSpace TopologyByExample.BranchingChains.Point) :=
+    TopologyByExample.BranchingChains.not_coreCompact
+-- branching-chains-scott: countable = true
+example : Countable TopologyByExample.BranchingChains.Point :=
+    inferInstance
+-- branching-chains-scott: scott = true
+example : TopologyByExample.ScottTopologySpace TopologyByExample.BranchingChains.Point :=
+    inferInstance
+-- branching-chains-scott: sober = true
+example : TopologyByExample.SoberSpace TopologyByExample.BranchingChains.Point :=
+    inferInstance
+-- Result branching-chains-scott/separating-tips: Separating the tips
+noncomputable example := @TopologyByExample.BranchingChains.separate_tips
+assert_standard_axioms TopologyByExample.BranchingChains.separate_tips
+-- Condition nonempty of branching-chains-scott
+example : Nonempty TopologyByExample.BranchingChains.Point :=
+    inferInstance
+-- Condition nontrivial of branching-chains-scott
+example : Nontrivial TopologyByExample.BranchingChains.Point :=
     inferInstance
 -- bridge-tree-balogh
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.BaloghOnly := inferInstance
@@ -746,6 +793,9 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 -- discrete-ordinal-limit-successors: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.DiscreteSourceCardinalities.ordinalSpace_atMost
+-- discrete-ordinal-limit-successors: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.DiscreteSourceCardinalities.ordinalSpace_cardinal
 -- Case 1 of discrete-ordinal-limit-successors/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace = Cardinal.continuum) :=
     TopologyByExample.DiscreteSourceCardinalities.ordinalSpace_continuum_of_ch
@@ -1329,6 +1379,10 @@ example : Infinite ℕ :=
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     BaireSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.baireSpace
+-- line-countably-many-origins: countable-dimensional = true, from lines-with-origins/countable-dimensional, for every parameter of the hypothesis
+example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
+    TopologyByExample.CountableDimensionalSpace (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.LineWithOrigins.countableDimensional
 -- line-countably-many-origins: countably-metacompact = true, from lines-with-origins/countably-metacompact, for every parameter of the hypothesis
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LineWithOrigins I) := by
@@ -1360,6 +1414,10 @@ example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.LineWithOrigins I)) := by
   exact TopologyByExample.LineWithOrigins.not_countablyParacompactSpace
+-- line-countably-many-origins: finite-dimensional = false, from lines-with-origins/not-finite-dimensional, for every parameter of the hypothesis
+example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
+    ¬(TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I)) := by
+  exact TopologyByExample.LineWithOrigins.not_finiteDimensional
 -- line-countably-many-origins: locally-relatively-compact = false, from lines-with-origins/not-locally-relatively-compact, for every parameter of the hypothesis
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     ¬(TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.LineWithOrigins I)) := by
@@ -1400,6 +1458,10 @@ example : Uncountable (Set ℝ) :=
 example (I : Type u) [h_uncountable : Uncountable I] :
     BaireSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.baireSpace
+-- line-power-set-many-origins: countable-dimensional = true, from lines-with-origins/countable-dimensional, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    TopologyByExample.CountableDimensionalSpace (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.LineWithOrigins.countableDimensional
 -- line-power-set-many-origins: countably-metacompact = true, from lines-with-origins/countably-metacompact, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LineWithOrigins I) := by
@@ -1438,6 +1500,11 @@ example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.LineWithOrigins I)) := by
   have h_infinite : Infinite I := inferInstance
   exact TopologyByExample.LineWithOrigins.not_countablyParacompactSpace
+-- line-power-set-many-origins: finite-dimensional = false, from lines-with-origins/not-finite-dimensional, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  exact TopologyByExample.LineWithOrigins.not_finiteDimensional
 -- line-power-set-many-origins: locally-relatively-compact = false, from lines-with-origins/not-locally-relatively-compact, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.LineWithOrigins I)) := by
@@ -1477,6 +1544,9 @@ example : ¬(Cardinal.mk (TopologyByExample.LineWithOrigins (Set ℝ)) = Cardina
 -- line-power-set-many-origins: cardinality-less-than-c = false
 example : ¬(Cardinal.mk (TopologyByExample.LineWithOrigins (Set ℝ)) < Cardinal.continuum) :=
     TopologyByExample.ManyOriginsCardinality.not_less
+-- line-power-set-many-origins: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum (TopologyByExample.LineWithOrigins (Set ℝ))) :=
+    TopologyByExample.ManyOriginsCardinality.not_weightAtMostContinuum
 -- Result line-power-set-many-origins/cardinality: Cardinality
 noncomputable example := @TopologyByExample.ManyOriginsCardinality.cardinal
 assert_standard_axioms TopologyByExample.ManyOriginsCardinality.cardinal
@@ -1491,10 +1561,19 @@ example : Nontrivial Bool :=
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     BaireSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.baireSpace
+-- line-two-origins: countable-dimensional = true, from lines-with-origins/countable-dimensional, for every parameter of the hypothesis
+example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
+    TopologyByExample.CountableDimensionalSpace (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.LineWithOrigins.countableDimensional
 -- line-two-origins: countably-metacompact = true, from lines-with-origins/countably-metacompact, for every parameter of the hypothesis
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.countablyMetacompactSpace
+-- line-two-origins: finite-dimensional = true, from lines-with-origins/finite-dimensional, for every parameter of the hypothesis
+example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
+    TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I) := by
+  have h_nonempty : Nonempty I := inferInstance
+  exact TopologyByExample.LineWithOrigins.finiteDimensional
 -- line-two-origins: first-countable = true, from lines-with-origins/first-countable, for every parameter of the hypothesis
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     FirstCountableTopology (TopologyByExample.LineWithOrigins I) := by
@@ -1568,6 +1647,10 @@ example : Uncountable ℝ :=
 example (I : Type u) [h_uncountable : Uncountable I] :
     BaireSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.baireSpace
+-- line-uncountably-many-origins: countable-dimensional = true, from lines-with-origins/countable-dimensional, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    TopologyByExample.CountableDimensionalSpace (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.LineWithOrigins.countableDimensional
 -- line-uncountably-many-origins: countably-metacompact = true, from lines-with-origins/countably-metacompact, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LineWithOrigins I) := by
@@ -1606,6 +1689,11 @@ example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.LineWithOrigins I)) := by
   have h_infinite : Infinite I := inferInstance
   exact TopologyByExample.LineWithOrigins.not_countablyParacompactSpace
+-- line-uncountably-many-origins: finite-dimensional = false, from lines-with-origins/not-finite-dimensional, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  exact TopologyByExample.LineWithOrigins.not_finiteDimensional
 -- line-uncountably-many-origins: locally-relatively-compact = false, from lines-with-origins/not-locally-relatively-compact, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.LineWithOrigins I)) := by
@@ -1909,12 +1997,27 @@ example : Nontrivial (OnePoint ℚ) :=
     TopologyByExample.OpcRationals.nontrivial
 -- real-layered-space
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.RealLayeredSpace.X := inferInstance
+-- real-layered-space: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.RealLayeredSpace.X :=
+    TopologyByExample.Spaces.RealLayeredSpace.abelian
+-- real-layered-space: alexandrov = true
+example : AlexandrovDiscrete TopologyByExample.Spaces.RealLayeredSpace.X :=
+    inferInstance
 -- real-layered-space: countable-homeomorphism-group = false
 example : ¬(TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.RealLayeredSpace.X) :=
     TopologyByExample.Spaces.RealLayeredSpace.not_countableHomeomorphismGroup
+-- real-layered-space: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.Spaces.RealLayeredSpace.X :=
+    TopologyByExample.Spaces.RealLayeredSpace.hyperconnected
+-- real-layered-space: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.Spaces.RealLayeredSpace.X :=
+    TopologyByExample.Spaces.RealLayeredSpace.separable
 -- real-layered-space: t0 = true
 example : T0Space TopologyByExample.Spaces.RealLayeredSpace.X :=
     TopologyByExample.Spaces.RealLayeredSpace.t0Space
+-- real-layered-space: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X :=
+    TopologyByExample.Spaces.RealLayeredSpace.ultraconnected
 -- real-layered-space: uniquely-homogeneous = true
 example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.RealLayeredSpace.X :=
     TopologyByExample.Spaces.RealLayeredSpace.unique
@@ -2250,6 +2353,9 @@ noncomputable example : TopologicalSpace TopologyByExample.TychonoffCorkscrew.Sp
 -- tychonoff-corkscrew: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.TychonoffCorkscrew.Space ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.TychonoffCorkscrew.cardinality
+-- tychonoff-corkscrew: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.TychonoffCorkscrew.Space ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.TychonoffCorkscrew.cardinality
 -- Case 1 of tychonoff-corkscrew/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.TychonoffCorkscrew.Space = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.TychonoffCorkscrew.cardinality
