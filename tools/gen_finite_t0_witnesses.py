@@ -554,6 +554,34 @@ def isomorphism(a: Order, b: Order) -> list[int] | None:
             sig_a, sig_b = sa, sb
             if len(set(sa)) == len(palette):
                 break
+    if n >= 60:
+        # A fixed assignment order can spend most of the search permuting
+        # incomparable minima before examining any of their upper bounds.
+        # Choose a smallest domain and propagate both order directions.
+        full = (1 << n) - 1
+        initial = [sum(1 << j for j, t in enumerate(sig_b) if t == s) for s in sig_a]
+        result = [-1] * n
+
+        def match(todo: int, domains: list[int]) -> bool:
+            if not todo:
+                return True
+            x = min(bits(todo), key=lambda i: domains[i].bit_count())
+            rest = todo ^ (1 << x)
+            for v in bits(domains[x]):
+                new = domains.copy()
+                for i in bits(rest):
+                    allowed = (b[v] if a[x] >> i & 1 else full ^ b[v])
+                    allowed &= (ub[v] if ua[x] >> i & 1 else full ^ ub[v])
+                    new[i] &= allowed & ~(1 << v)
+                    if not new[i]:
+                        break
+                else:
+                    result[x] = v
+                    if match(rest, new):
+                        return True
+            return False
+
+        return result if match(full, initial) else None
     image: list[int] = []
     used = 0
 
@@ -621,15 +649,16 @@ def noncommuting_pair(p: cert.Poset, auts: list[Order]) -> tuple[Order, Order] |
     return None
 
 
-def forced_squares(p: cert.Poset) -> bool:
-    """Mirror Problem.forcedSquares. Failure is inconclusive."""
+def forced_squares(p: cert.Poset, *, allow_empty: bool = False) -> bool:
+    """Mirror Problem.forcedSquares or Problem.reverseDomains. Failure is inconclusive."""
     stats = cert.Stats()
     domains = cert.propagate(p, cert.degree_domains(p), True, stats)
     for x, mask in enumerate(domains):
         for y in bits(mask & ~(1 << x)):
             pinned = domains.copy()
             pinned[x] = 1 << y
-            if cert.propagate(p, pinned, True, stats)[y] != 1 << x:
+            reverse = cert.propagate(p, pinned, True, stats)[y]
+            if reverse != 1 << x and not (allow_empty and reverse == 0):
                 return False
     return True
 
@@ -804,7 +833,8 @@ class Generator:
         return core, kept
 
     def emit(self, index: int, w: Witness, *, direct_maps: bool = False,
-             try_squares: bool = False, reuse_free_aut: bool = False) -> Emitted:
+             try_squares: bool = False, reuse_free_aut: bool = False,
+             sat_maps: bool = False, reverse_domains: bool = False) -> Emitted:
         n = f"w{index:03d}"
         p = cert.Poset(w.downs)
         ups = ups_of(w.downs)
@@ -868,7 +898,13 @@ class Generator:
                 f"    {DK} {DK})"])
         else:
             kept = bits(t)
-            g = cert.fixed_point_free_map(cert.Poset(restrict(w.downs, kept)))
+            sub = restrict(w.downs, kept)
+            if sat_maps:
+                from finite_t0_fpp_models import fixed_point_free_map_model
+
+                g = fixed_point_free_map_model(sub)
+            else:
+                g = cert.fixed_point_free_map(cert.Poset(sub))
             assert g is not None, (w.label, "fpp")
             r = retraction(w.n, steps)
             index_of = {x: a for a, x in enumerate(kept)}
@@ -894,7 +930,8 @@ class Generator:
                   ["Code.not_hfpp_of_n_eq_zero rfl"])
         else:
             auts: list[Order] | None = None
-            forced = try_squares and abel and not rigid and hfpp and forced_squares(p)
+            forced = try_squares and abel and not rigid and hfpp and forced_squares(
+                p, allow_empty=reverse_domains)
             tree = (rigid or abel) and not forced
             if tree or not direct_maps:
                 try:
@@ -927,9 +964,10 @@ class Generator:
                     f"  (Code.not_orderRigid_of_lists (g := {n}Moving) {DK} {DK}",
                     f"    {DK} {DK})"])
             if forced:
+                rule = "reverseDomains" if reverse_domains else "forcedSquares"
                 prove("abel", "AbelianHomeomorphismGroup", True, [
                     "Code.abelian_of_orderAutomorphismsCommute",
-                    f"  (MapSearch.Code.orderAutomorphismsCommute_of_forcedSquares {n}_hfppMatches",
+                    f"  (MapSearch.Code.orderAutomorphismsCommute_of_{rule} {n}_hfppMatches",
                     f"    {DK} rfl {DK})"])
             elif abel:
                 if direct_maps and all(g[g[x]] == x for g in auts for x in range(w.n)):

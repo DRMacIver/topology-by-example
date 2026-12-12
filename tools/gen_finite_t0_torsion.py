@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from collections.abc import Callable
 from pathlib import Path
 import sys
 
@@ -263,12 +264,12 @@ A permutation action detects both the involution and a noncommuting pair."""))
     return em.render()
 
 
-def partition() -> tuple[list[Order], dict[int, int]]:
+def partition(rows: dict[int, Order] = ROWS) -> tuple[list[Order], dict[int, int]]:
     from finite_t0_reduce import canonical
 
     classes = {}
     keys = {}
-    for word, down in ROWS.items():
+    for word, down in rows.items():
         core = max((c for _, _, _, c in higher.reduced.components(down)), key=len)
         key = canonical(core).down
         classes.setdefault(key, core)
@@ -285,12 +286,9 @@ def target(c: Order) -> pi.Target:
     raise ValueError(pi.raw_relators(sim))
 
 
-def generate_part(index: int, cores: list[Order], labels: dict[int, int]) -> str:
-    chunk = list(enumerate(cores))[index::PARTS]
-    words = [w for w, i in labels.items() if i % PARTS == index]
-    em = gc.Emitter()
-    em.add(header([PREFIX + "Groups"], f"Infinite groups with torsion, part {index + 1}",
-                  "Torsion in a fundamental group rules out asphericity."))
+def emit_components(em: gc.Emitter, chunk: list[tuple[int, Order]], prefix: str,
+                    classify: Callable[[Order], pi.Target]) -> None:
+    """Emit a component proof when fundamental group torsion excludes asphericity."""
     em.add("""namespace TopologyByExample.FinitePoset.HomologyCert
 
 open Code
@@ -298,7 +296,7 @@ open Code
 set_option linter.longDeclaration false
 """)
     for i, c in chunk:
-        text, _ = higher.hom.lean_fast_certificate(f"TorsionPi{i}", c, f"Component {i}.")
+        text, _ = higher.hom.lean_fast_certificate(f"{prefix}{i}", c, f"Component {i}.")
         em.add(text)
     em.add("""end TopologyByExample.FinitePoset.HomologyCert
 
@@ -307,10 +305,10 @@ namespace TopologyByExample.FinitePoset.Pi1Cert.Examples
 open TopologyByExample.GroupCert TopologyByExample.GroupCert.Examples
 """)
     for i, c in chunk:
-        name = f"torsionPi{i}"
-        tg = target(c)
+        name = f"{prefix[0].lower()}{prefix[1:]}{i}"
+        tg = classify(c)
         cert = pi.certify(pi.Model(name, "", f"component {i}", c, tg.lean), tg)
-        assert cert.order == c
+        assert cert.order == c and not tg.values[3]
         pi.emit_body(em, cert)
         values = ", ".join(map(pi.lean_bool, tg.values))
         em.add(f"""/-- The nine homotopy coordinates of component {i}. -/
@@ -319,9 +317,18 @@ def {name}Data : ComponentHomotopyData {name}Code :=
     (iff_of_false (fun _h ↦ Bool.false_ne_true
       ({name}_pi1Values.torsionFreeFundamentalGroup.mp
         torsionFreeFundamentalGroupSpace_of_aspherical)) Bool.false_ne_true)
-    HomologyCert.TorsionPi{i}.ok HomologyCert.TorsionPi{i}.low_ok
+    HomologyCert.{prefix}{i}.ok HomologyCert.{prefix}{i}.low_ok
 """)
     em.add(pi.FOOTER)
+
+
+def generate_part(index: int, cores: list[Order], labels: dict[int, int]) -> str:
+    chunk = list(enumerate(cores))[index::PARTS]
+    words = [w for w, i in labels.items() if i % PARTS == index]
+    em = gc.Emitter()
+    em.add(header([PREFIX + "Groups"], f"Infinite groups with torsion, part {index + 1}",
+                  "Torsion in a fundamental group rules out asphericity."))
+    emit_components(em, chunk, "TorsionPi", target)
     namespace = f"TopologyByExample.FinitePoset.{PREFIX}{index}"
     body = [em.render(), f"""namespace {namespace}
 
