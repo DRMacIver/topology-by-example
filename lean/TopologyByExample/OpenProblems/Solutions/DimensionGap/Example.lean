@@ -40,13 +40,15 @@ theorem exists_gap (n : ℕ) (hn : 0 < n) :
     ∃ (X : Type) (_ : TopologicalSpace X), MetrizableSpace X ∧
       SmallInductiveDimLe 0 X ∧ CoveringDimLe n X ∧ ¬ CoveringDimLe (n - 1) X ∧
       LargeInductiveDimLe n X ∧ ¬ LargeInductiveDimLe (n - 1) X := by
-  obtain ⟨X, _, hm, h0, hcov, hl⟩ := exists_cube_lift exists_step n
+  obtain ⟨X, _, hm, h0, hcov, hl⟩ := exists_cube_lift (exists_step Unit) n
   have hi : LargeInductiveDimLe n X := hcov.ind_le
   have hd : ¬ CoveringDimLe (n - 1) X := by
     intro h
     apply cube_not_le (n - 1)
     rw [Nat.sub_add_cancel hn]
-    exact hl _ h
+    exact Solutions.TbeOp1242.coveringDimLe_of_homeomorph (Homeomorph.prodUnique _ Unit)
+      (hl _ (Solutions.TbeOp1242.coveringDimLe_of_homeomorph
+        (Homeomorph.prodUnique X Unit).symm h))
   exact ⟨X, _, hm, h0, coveringDimLe_of_largeInductiveDimLe hi, hd, hi,
     fun h ↦ hd (coveringDimLe_of_largeInductiveDimLe h)⟩
 

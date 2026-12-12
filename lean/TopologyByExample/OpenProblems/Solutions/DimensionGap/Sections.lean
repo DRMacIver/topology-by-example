@@ -14,7 +14,8 @@ At a point on the current frontier all later labels vary continuously, since
 their recording vectors vanish. Thus a closed obstacle cuts out a closed
 relation between the current label and the freely varying tail. The alphabet
 ensures a choice avoiding all those relations at once. The choices need only
-be made in the ordinary order of the natural numbers.
+be made in the ordinary order of the natural numbers. Including a parameter
+space `Z` among the indices makes the choice uniform in this parameter.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Lucas Wiman.
 -/
@@ -83,26 +84,29 @@ private theorem allowed_fill (a : ℕ → ↥Bᶜ) {n : ℕ} {x : X}
   · exact ⟨fun hj ↦ (s.later hx h (subset_closure hj)).elim,
       fun hj ↦ (s.later hx h (frontier_subset_closure hj)).elim⟩
 
-private theorem next_label (ha : Avoids X B) {F : Set (Ambient X C)}
-    (hf : IsClosed F) (hm : Disjoint F (s.model B)) (n : ℕ) (a : ℕ → ↥Bᶜ) :
-    ∃ c : ↥Bᶜ, ∀ x ∈ frontier (s.U n), ∀ k : ℕ → C,
-      s.point x (fill B a n (c.val, k)) ∉ F := by
-  let R (x : X) := {p : C × (ℕ → C) | x ∈ frontier (s.U n) ∧
-    s.point x (fill B a n p) ∈ F}
-  have hR (x : X) : IsClosed (R x) := by
-    by_cases hx : x ∈ frontier (s.U n)
-    · simp only [R, hx, true_and]
-      exact hf.preimage (s.continuous_fill B a hx)
-    · simp [R, hx]
-  obtain ⟨c, hc, h⟩ := ha R hR fun x c k hp hb ↦
-    disjoint_left.mp hm hp.2 ⟨s.allowed_fill B a hp.1 hb k, rfl⟩
-  exact ⟨⟨c, hc⟩, fun x hx k hk ↦ h x k ⟨hx, hk⟩⟩
+variable {Z : Type} [TopologicalSpace Z]
 
-/-- Every open neighborhood of the model in the ambient product contains
-a continuous section over the whole base. -/
-theorem sections (ha : Avoids X B) (F : Set (Ambient X C))
-    (hf : IsClosed F) (hm : Disjoint F (s.model B)) :
-    ∃ f : X → Ambient X C, Continuous f ∧ (∀ x, (f x).1 = x) ∧ ∀ x, f x ∉ F := by
+private theorem next_label (ha : Avoids (X × Z) B) {F : Set (Ambient X C × Z)}
+    (hf : IsClosed F) (hm : Disjoint F (s.model B ×ˢ univ)) (n : ℕ) (a : ℕ → ↥Bᶜ) :
+    ∃ c : ↥Bᶜ, ∀ x ∈ frontier (s.U n), ∀ t : Z, ∀ k : ℕ → C,
+      (s.point x (fill B a n (c.val, k)), t) ∉ F := by
+  let R (u : X × Z) := {p : C × (ℕ → C) | u.1 ∈ frontier (s.U n) ∧
+    (s.point u.1 (fill B a n p), u.2) ∈ F}
+  have hR (u : X × Z) : IsClosed (R u) := by
+    by_cases hx : u.1 ∈ frontier (s.U n)
+    · simp only [R, hx, true_and]
+      exact hf.preimage ((s.continuous_fill B a hx).prodMk continuous_const)
+    · simp [R, hx]
+  obtain ⟨c, hc, h⟩ := ha R hR fun u c k hp hb ↦
+    disjoint_left.mp hm hp.2 ⟨⟨s.allowed_fill B a hp.1 hb k, rfl⟩, mem_univ _⟩
+  exact ⟨⟨c, hc⟩, fun x hx t k hk ↦ h (x, t) k ⟨hx, hk⟩⟩
+
+/-- Every open neighborhood of the model times the parameter space
+contains a continuous section over the base times the parameter space. -/
+theorem sections (ha : Avoids (X × Z) B) (F : Set (Ambient X C × Z))
+    (hf : IsClosed F) (hm : Disjoint F (s.model B ×ˢ univ)) :
+    ∃ f : X × Z → Ambient X C × Z, Continuous f ∧ (∀ u, ((f u).1.1, (f u).2) = u) ∧
+      ∀ u, f u ∉ F := by
   classical
   obtain ⟨c, hc, -⟩ := ha (fun _ ↦ ∅) (fun _ ↦ isClosed_empty) (by simp)
   choose next hn using s.next_label B ha hf hm
@@ -117,7 +121,9 @@ theorem sections (ha : Avoids X B) (F : Set (Ambient X C))
       · exact Function.update_self ..
       · rw [Function.update_of_ne h'.ne, ih h']
   let z : ℕ → C := fun n ↦ (next n (a n)).val
-  refine ⟨fun x ↦ s.point x z, s.continuous_point z, fun _ ↦ rfl, fun x hx ↦ ?_⟩
+  refine ⟨fun u ↦ (s.point u.1 z, u.2),
+    ((s.continuous_point z).comp continuous_fst).prodMk continuous_snd, fun _ ↦ rfl, ?_⟩
+  rintro ⟨x, t⟩ hx
   by_cases he : ∃ n, x ∈ frontier (s.U n)
   · obtain ⟨n, hu⟩ := he
     have heq : fill B (a n) n ((next n (a n)).val, z) = z := by
@@ -128,9 +134,9 @@ theorem sections (ha : Avoids X B) (F : Set (Ambient X C))
       · subst j
         rfl
       · rfl
-    exact hn n (a n) x hu z (by rwa [heq])
-  · exact disjoint_left.mp hm hx ⟨fun n ↦ ⟨fun _ ↦ (next n (a n)).property,
-      fun hu ↦ (he ⟨n, hu⟩).elim⟩, rfl⟩
+    exact hn n (a n) x hu t z (by rwa [heq])
+  · exact disjoint_left.mp hm hx ⟨⟨fun n ↦ ⟨fun _ ↦ (next n (a n)).property,
+      fun hu ↦ (he ⟨n, hu⟩).elim⟩, rfl⟩, mem_univ _⟩
 
 end Supports
 

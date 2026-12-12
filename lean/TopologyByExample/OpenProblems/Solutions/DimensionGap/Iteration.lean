@@ -17,6 +17,7 @@ corresponding extension, its relative clopen cuts lift to unions of clopen
 sets, a property preserved by subsequent pullbacks. Two sequences for each
 coordinate suffice to give the final space a clopen basis. Throughout the
 iteration the finite cover by spaces with discrete codes also persists.
+For the lower bound we allow a fixed auxiliary factor `Z` in the product.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Lucas Wiman.
 -/
@@ -28,7 +29,7 @@ open Set Topology TopologicalSpace
 namespace TopologyByExample.OpenProblems.DimensionGap
 
 /-- One lifting step. -/
-def LiftStep : Prop :=
+def LiftStep (Z : Type) [TopologicalSpace Z] : Prop :=
   ∀ (X : Type) [TopologicalSpace X] [MetrizableSpace X] (U : ℕ → Set X),
     (∀ n, IsOpen (U n)) →
       (∀ i j, i < j → Disjoint (frontier (U i)) (closure (U j))) →
@@ -36,10 +37,12 @@ def LiftStep : Prop :=
           Continuous p ∧ RelativeClopens p ∧
           (∀ n V W, IsOpen V → IsOpen W → Disjoint V W → V ∪ W = U n →
             ∀ y, p y ∈ V → ∃ S, IsClopen S ∧ y ∈ S ∧ S ⊆ p ⁻¹' V) ∧
-          (∀ d, CoveringDimLe d Y → CoveringDimLe d X) ∧
+          (∀ d, CoveringDimLe d (Y × Z) → CoveringDimLe d (X × Z)) ∧
           (∀ m, CodedCover X m → CodedCover Y m)
 
-private theorem lift_finset (step : LiftStep)
+variable {Z : Type} [TopologicalSpace Z]
+
+private theorem lift_finset (step : LiftStep Z)
     {I X : Type} [TopologicalSpace X] [MetrizableSpace X] (U : I → ℕ → Set X)
     (ho : ∀ a n, IsOpen (U a n))
     (hd : ∀ a i j, i < j → Disjoint (frontier (U a i)) (closure (U a j))) (s : Finset I) :
@@ -47,8 +50,8 @@ private theorem lift_finset (step : LiftStep)
       Continuous p ∧ RelativeClopens p ∧
       (∀ a ∈ s, ∀ n V W, IsOpen V → IsOpen W → Disjoint V W → V ∪ W = U a n →
         ∀ y, p y ∈ V → ∃ S, IsClopen S ∧ y ∈ S ∧ S ⊆ p ⁻¹' V) ∧
-      (∀ d, CoveringDimLe d Y → CoveringDimLe d X) ∧
-          (∀ m, CodedCover X m → CodedCover Y m) := by
+      (∀ d, CoveringDimLe d (Y × Z) → CoveringDimLe d (X × Z)) ∧
+      (∀ m, CodedCover X m → CodedCover Y m) := by
   classical
   induction s using Finset.induction_on with
   | empty =>
@@ -69,12 +72,12 @@ private theorem lift_finset (step : LiftStep)
     · obtain ⟨S, hS, hzS, hsub⟩ := hcuts b hb n V W hv hw hvw he (q z) hz
       exact ⟨q ⁻¹' S, hS.preimage hq, hzS, preimage_mono hsub⟩
 
-/-- A metrizable space with a clopen basis whose covering dimension is at least
-that of the `k`-cube. -/
-theorem exists_cube_lift (step : LiftStep) (k : ℕ) :
+/-- Replace the cube in a product by a metrizable space with a clopen basis
+without decreasing the covering dimension of the product. -/
+theorem exists_cube_lift (step : LiftStep Z) (k : ℕ) :
     ∃ (Y : Type) (_ : TopologicalSpace Y), MetrizableSpace Y ∧ SmallInductiveDimLe 0 Y ∧
       CodedCover Y (k + 1) ∧
-      ∀ d, CoveringDimLe d Y → CoveringDimLe d (Fin k → unitInterval) := by
+      ∀ d, CoveringDimLe d (Y × Z) → CoveringDimLe d ((Fin k → unitInterval) × Z) := by
   obtain ⟨U, ho, hd, hsep⟩ := exists_interval_system
   let e (i : Fin k) (x : Fin k → unitInterval) := x i
   have hc (i : Fin k) : Continuous (e i) := continuous_apply i
