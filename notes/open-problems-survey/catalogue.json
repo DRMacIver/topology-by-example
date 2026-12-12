@@ -27584,8 +27584,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 44 (Pestov), Question 13, p. 442",
-      "axioms_or_forcing_note": "ZFC open; Rosendal and Solecki proved this remarkable property for discrete Aut(Q, <=) and discrete Homeo_+([0, 1]).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC. No continuity in the group variable is assumed.",
+      "status_notes": "Yes in ZFC. Tsankov, Automatic continuity for the unitary group (2013), p. 3674, gives the fixed-point conclusion for compact metrizable spaces. The Lean proof derives the required continuity and proves the fixed-point property by concentration.",
       "rank": 879,
       "id": "TBE-OP-0879"
     },
