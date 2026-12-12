@@ -4,6 +4,7 @@ and Left-to-Solve-style site pages (index, domain listings, per-problem pages, l
 from __future__ import annotations
 
 import importlib.util
+import hashlib
 import json
 import subprocess
 import sys
@@ -15,6 +16,8 @@ import yaml
 from topology_by_example.open_problems import (
     DEFAULT_CATALOGUE_PATH,
     DEFAULT_SOLUTIONS_PATH,
+    compute_weights,
+    problem_points,
     describe_history_and_significance,
     filter_problems,
     load_open_problems_catalogue,
@@ -101,6 +104,8 @@ def _make_fixture_catalogue(tmp_path: Path) -> tuple[Path, Path]:
                 "provenance": "literature",
                 "logical_type": "Type C (Consistency)",
                 "importance_score": 99,
+                "difficulty": "D5",
+                "difficulty_reason": "The obstacle persists.",
                 "tier": "S",
                 # the catalogue's informal notation, with no math delimiters (rendered by render.notation_html)
                 "title": "Efimov's problem on ∏_{i ∈ I} X_i and 2^{aleph_0}",
@@ -225,6 +230,13 @@ def test_real_catalogue_and_solutions_load():
     assert DEFAULT_SOLUTIONS_PATH.is_dir()
     assert not (DEFAULT_SOLUTIONS_PATH.parent / "solutions.yaml").exists()
     cat = load_open_problems_catalogue(DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH)
+    # Freeze every award at fd5a72a89, including the ID-to-points association.
+    frozen = {p.id: p.points for p in cat.problems if p.legacy_points is not None}
+    assert all(cat.by_id[pid].is_solved for pid in frozen)
+    assert len(frozen) == 1545
+    assert hashlib.sha256(json.dumps(frozen, sort_keys=True).encode()).hexdigest() == (
+        "29b366915edacf6f45cc21f0d34a6ca6404a42145ce248f43b44ccaf1f549bd7"
+    )
     assert cat.total >= 4830
     yaml_files = sorted(DEFAULT_SOLUTIONS_PATH.glob("*.yaml"))
     entries = [yaml.safe_load(f.read_text(encoding="utf-8")) for f in yaml_files]
@@ -322,7 +334,7 @@ def test_leaderboard_aggregation_and_filtering(tmp_path):
     assert len(board) == 1
     assert board[0].contributor == "Ada Lovelace"
     assert board[0].solved == 2
-    assert board[0].points == 70 + 88
+    assert board[0].points == 20 + 180
     assert board[0].tier_a == 1 and board[0].tier_c == 1
 
     agents = cat.agent_leaderboard()
@@ -349,6 +361,8 @@ lean_declaration: "TopologyByExample.OpenProblems.Solutions.toy_efimov"
     )
     cat2 = load_open_problems_catalogue(cat_path, sol_path)
     board2 = cat2.contributor_leaderboard()
+    assert board2[0].points == 200 + 2160
+    assert sum(a.points for a in cat2.agent_leaderboard()) == board2[0].points
     assert board2[0].agents == ("Claude Fable 5.2", "Claude Opus", "GPT-5")
     (sol_path / "TBE-OP-0001.yaml").unlink()
 
@@ -358,13 +372,36 @@ lean_declaration: "TopologyByExample.OpenProblems.Solutions.toy_efimov"
     zfc_all = filter_problems(cat, logical_types=["zfc"], status="all")
     assert {p.id for p in zfc_all} == {"TBE-OP-0002", "TBE-OP-0003"}
 
-    # Flagship bias strongly prefers TBE-OP-0001 (99) over TBE-OP-0002 (78)
+    # Flagship bias strongly prefers Tier S to Tier B.
     picks = [sample_problems(open_pool, count=1, bias="flagship", seed=i)[0].id for i in range(40)]
     assert picks.count("TBE-OP-0001") > picks.count("TBE-OP-0002")
 
     # Frontier bias strongly prefers frontier-mined TBE-OP-0002 over literature TBE-OP-0001
     fpicks = [sample_problems(open_pool, count=1, bias="frontier", seed=i)[0].id for i in range(40)]
     assert fpicks.count("TBE-OP-0002") > fpicks.count("TBE-OP-0001")
+
+
+def test_difficulty_and_points(tmp_path):
+    from dataclasses import replace
+
+    cat_path, sol_path = _make_fixture_catalogue(tmp_path)
+    data = json.loads(cat_path.read_text())
+    data["legacy_points"] = {"TBE-OP-0003": 70}
+    cat_path.write_text(json.dumps(data))
+    cat = load_open_problems_catalogue(cat_path, sol_path)
+    assert cat.contributor_leaderboard()[0].points == 70 + 180
+    assert sorted(a.points for a in cat.agent_leaderboard()) == [70, 180]
+    hard, unrated = cat.problems[:2]
+    assert filter_problems(cat, difficulties=["d5"]) == [hard]
+    assert filter_problems(cat, difficulties=["unknown"]) == [unrated]
+    assert [problem_points("B", f"D{i}") for i in range(1, 6)] == [15, 30, 60, 120, 240]
+    easy = replace(hard, difficulty="D1")
+    weights = compute_weights([easy, replace(unrated, difficulty="D1"), hard, unrated], "accessible")
+    assert weights[0] == weights[1] > weights[3] > weights[2]
+    data["problems"][0]["difficulty"] = "D6"
+    cat_path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="invalid difficulty"):
+        load_open_problems_catalogue(cat_path, sol_path)
 
 
 def test_pick_problem_cli_formats(tmp_path, capsys):
@@ -379,17 +416,20 @@ def test_pick_problem_cli_formats(tmp_path, capsys):
     out = json.loads(capsys.readouterr().out)
     assert out["problems"][0]["id"] == "TBE-OP-0001"
     assert "lean_source" in out["problems"][0]
+    assert out["problems"][0]["points"] == 2160
+    assert out["problems"][0]["difficulty"] == "D5"
 
     rc = pick_problem.main([
         "--catalogue", str(cat_path),
         "--solutions", str(sol_path),
         "--bias", "accessible",
+        "--difficulty", "D5",
         "--seed", "1",
         "--format", "prompt",
     ])
     assert rc == 0
     prompt_out = capsys.readouterr().out
-    assert "Work on open problem TBE-OP-" in prompt_out
+    assert "Work on open problem TBE-OP-0001" in prompt_out
     assert "lake build --wfail" in prompt_out
 
 
@@ -441,6 +481,8 @@ def test_open_problems_site_fixture_build(tmp_path):
 
     # Open Type C problem shows forcing policy, current Status notes label, and Lean statement block.
     p1 = (out_dir / "problems" / "tbe-op-0001.html").read_text(encoding="utf-8")
+    assert "Difficulty D5" in p1 and "2160 points" in p1
+    assert "The obstacle persists." in p1
     assert "Forcing policy" in p1
     assert "<strong>Status notes:</strong>" in p1
     assert "TopologyByExample.OpenProblems.SetTheoreticFlagship.EfimovProblem" in p1
@@ -461,14 +503,17 @@ def test_open_problems_site_fixture_build(tmp_path):
 
     # Problems index includes both top and bottom numbered pagination containers.
     prob_idx = (out_dir / "problems" / "index.html").read_text(encoding="utf-8")
+    assert 'id="op-difficulty"' in prob_idx
     assert 'id="op-pager"' in prob_idx
+    faq = (out_dir / "problems" / "faq.html").read_text()
+    assert 'id="ratings"' in faq and "<td>2160</td>" in faq
     assert 'id="op-pager-bottom"' in prob_idx
 
     # Leaderboard renders contributor and agent standings, and links out to the resolved log
     # rather than inlining the full chronological table.
     lb = (out_dir / "problems" / "leaderboard.html").read_text(encoding="utf-8")
     assert "Ada Lovelace" in lb
-    assert "158" in lb
+    assert "<strong>200</strong>" in lb
     assert "Claude Opus" in lb
     assert "Claude Code / Claude Opus" not in lb
     assert 'href="../problems/resolved/index.html"' in lb
@@ -665,10 +710,16 @@ def test_site_js_open_problems_helpers():
     script = f"""
     const s = require({json.dumps(str(js_path))});
     const list = [
-      {{i:"TBE-OP-0001", t:"Efimov", d:"set-theoretic-topology", dl:"Set", g:"S", sc:99, ty:"consistency", p:"literature", st:"open", au:"Efimov", src:"s", ln:"Efimov"}},
-      {{i:"TBE-OP-0002", t:"Boundary", d:"compacta-homogeneity", dl:"Comp", g:"B", sc:78, ty:"zfc", p:"frontier-mined", st:"open", au:"", src:"s", ln:"Bnd"}},
-      {{i:"TBE-OP-0003", t:"Solved one", d:"frontier-mined", dl:"Front", g:"C", sc:70, ty:"zfc", p:"frontier-mined", st:"solved", au:"", src:"s", ln:"Slv"}}
+      {{i:"TBE-OP-0001", t:"Efimov", d:"set-theoretic-topology", dl:"Set", g:"S", difficulty:"D5", accessible:0.1, flagship:540, ty:"consistency", p:"literature", st:"open", au:"Efimov", src:"s", ln:"Efimov"}},
+      {{i:"TBE-OP-0002", t:"Boundary", d:"compacta-homogeneity", dl:"Comp", g:"B", difficulty:"D2", accessible:100, flagship:60, ty:"zfc", p:"frontier-mined", st:"open", au:"", src:"s", ln:"Bnd"}},
+      {{i:"TBE-OP-0003", t:"Solved one", d:"frontier-mined", dl:"Front", g:"C", difficulty:"unknown", ty:"zfc", p:"frontier-mined", st:"solved", au:"", src:"s", ln:"Slv"}}
     ];
+    const easy = s.filterOpenProblems(list, {{status:"all", order:"easy"}});
+    const hard = s.filterOpenProblems(list, {{status:"all", order:"hard"}});
+    if (easy[0] !== list[1] || hard[0] !== list[0] || hard[2] !== list[2]) throw new Error("difficulty order");
+    const rated = s.filterOpenProblems(list, {{difficulty:"D5"}});
+    if (rated.length !== 1 || rated[0] !== list[0]) throw new Error("difficulty filter failed");
+    if (s.pickWeightedProblem(list.slice(0, 2), "accessible", () => 0.01) !== list[1]) throw new Error("bias");
     const f1 = s.filterOpenProblems(list, {{status:"open", tier:"S"}});
     if (f1.length !== 1 || f1[0].i !== "TBE-OP-0001") throw new Error("tier filter failed");
     const f2 = s.filterOpenProblems(list, {{status:"all", prov:"frontier-mined"}});
