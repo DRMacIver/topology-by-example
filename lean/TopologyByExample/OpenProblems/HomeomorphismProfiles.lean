@@ -7434,4 +7434,2204 @@ def HomeomorphismProfile00111100001110001100000 : Prop :=
       ¬(TopologyByExample.HomogeneousSpace X) ∧
       TopologyByExample.OpenOrbitsSpace X
 
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, no COG, no HFPP, no SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00001000000100001000000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism group, does not
+have an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, is not homogeneous, does not have finitely many
+homeomorphism orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001000000100001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, no COG, no HFPP, no SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00001000000100001100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, has a torsion homeomorphism group, does not have a compact-open
+topological homeomorphism group, is not homogeneous, does not have finitely many homeomorphism
+orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point property, is
+not strongly locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001000000100001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, no COG, no HFPP, no SLH, CDH [Topology by Example, Homeomorphism
+Groups, profile 00001000000100101000000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism group, does not
+have an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, is not homogeneous, does not have finitely many
+homeomorphism orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001000000100101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, no COG, no HFPP, no SLH, CDH [Topology by Example, Homeomorphism
+Groups, profile 00001000000100101100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, has a torsion homeomorphism group, does not have a compact-open
+topological homeomorphism group, is not homogeneous, does not have finitely many homeomorphism
+orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point property, is
+not strongly locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001000000100101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, no COG, no HFPP, SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00001000000101001000000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism group, does not
+have an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, is not homogeneous, does not have finitely many
+homeomorphism orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point
+property, is strongly locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001000000101001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, no COG, no HFPP, SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00001000000101001100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, has a torsion homeomorphism group, does not have a compact-open
+topological homeomorphism group, is not homogeneous, does not have finitely many homeomorphism
+orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point property, is
+strongly locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001000000101001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, no COG, no HFPP, SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001000000101101000000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+non-Hausdorff T₁ space that does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, has a torsion homeomorphism group, does not have a compact-open
+topological homeomorphism group, is not homogeneous, does not have finitely many homeomorphism
+orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point property, is
+strongly locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001000000101101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, no COG, no HFPP, SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001000000101101100000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+Hausdorff space that does not have a countable homeomorphism group, does not have an abelian
+homeomorphism group, has a torsion homeomorphism group, does not have a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, does not have the homeomorphism fixed-point property, is strongly
+locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001000000101101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, no COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00001000000110001000000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism group, does not
+have an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, is not homogeneous, does not have finitely many
+homeomorphism orbits, has open homeomorphism orbits, has the homeomorphism fixed-point property,
+is not strongly locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001000000110001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, no COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00001000000110001100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, has a torsion homeomorphism group, does not have a compact-open
+topological homeomorphism group, is not homogeneous, does not have finitely many homeomorphism
+orbits, has open homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001000000110001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, no COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001000000110101000000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+non-Hausdorff T₁ space that does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, has a torsion homeomorphism group, does not have a compact-open
+topological homeomorphism group, is not homogeneous, does not have finitely many homeomorphism
+orbits, has open homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001000000110101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, no COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001000000110101100000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+Hausdorff space that does not have a countable homeomorphism group, does not have an abelian
+homeomorphism group, has a torsion homeomorphism group, does not have a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001000000110101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, no COG, HFPP, SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001000000111001000000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+non-Hausdorff T₁ space that does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, has a torsion homeomorphism group, does not have a compact-open
+topological homeomorphism group, is not homogeneous, does not have finitely many homeomorphism
+orbits, has open homeomorphism orbits, has the homeomorphism fixed-point property, is strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001000000111001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, no COG, HFPP, SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001000000111001100000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+Hausdorff space that does not have a countable homeomorphism group, does not have an abelian
+homeomorphism group, has a torsion homeomorphism group, does not have a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, has the homeomorphism fixed-point property, is strongly locally
+homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001000000111001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, no COG, HFPP, SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001000000111101000000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+non-Hausdorff T₁ space that does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, has a torsion homeomorphism group, does not have a compact-open
+topological homeomorphism group, is not homogeneous, does not have finitely many homeomorphism
+orbits, has open homeomorphism orbits, has the homeomorphism fixed-point property, is strongly
+locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001000000111101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, no COG, HFPP, SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001000000111101100000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+Hausdorff space that does not have a countable homeomorphism group, does not have an abelian
+homeomorphism group, has a torsion homeomorphism group, does not have a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, has the homeomorphism fixed-point property, is strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001000000111101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, no HFPP, no SLH, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00001000001100001000000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, does not
+have a compact-open topological homeomorphism group, is not homogeneous, has finitely many
+homeomorphism orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001000001100001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, no HFPP, no SLH, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00001000001100001100000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does
+not have an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, is not homogeneous, has finitely many homeomorphism
+orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point property, is
+not strongly locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001000001100001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, no HFPP, no SLH, CDH [Topology by Example,
+Homeomorphism Groups, profile 00001000001100101000000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, does not
+have a compact-open topological homeomorphism group, is not homogeneous, has finitely many
+homeomorphism orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001000001100101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, no HFPP, no SLH, CDH [Topology by Example,
+Homeomorphism Groups, profile 00001000001100101100000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does
+not have an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, is not homogeneous, has finitely many homeomorphism
+orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point property, is
+not strongly locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001000001100101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, no HFPP, SLH, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00001000001101001000000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, does not
+have a compact-open topological homeomorphism group, is not homogeneous, has finitely many
+homeomorphism orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point
+property, is strongly locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001000001101001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, no HFPP, SLH, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00001000001101001100000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does
+not have an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, is not homogeneous, has finitely many homeomorphism
+orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point property, is
+strongly locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001000001101001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, no HFPP, SLH, CDH [Topology by Example,
+Homeomorphism Groups, profile 00001000001101101000000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, does not
+have a compact-open topological homeomorphism group, is not homogeneous, has finitely many
+homeomorphism orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point
+property, is strongly locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001000001101101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, no HFPP, SLH, CDH [Topology by Example,
+Homeomorphism Groups, profile 00001000001101101100000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does
+not have an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, is not homogeneous, has finitely many homeomorphism
+orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point property, is
+strongly locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001000001101101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, HFPP, no SLH, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00001000001110001000000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, does not
+have a compact-open topological homeomorphism group, is not homogeneous, has finitely many
+homeomorphism orbits, has open homeomorphism orbits, has the homeomorphism fixed-point property,
+is not strongly locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001000001110001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, HFPP, no SLH, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00001000001110001100000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does
+not have an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, is not homogeneous, has finitely many homeomorphism
+orbits, has open homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001000001110001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, HFPP, no SLH, CDH [Topology by Example,
+Homeomorphism Groups, profile 00001000001110101000000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, does not
+have a compact-open topological homeomorphism group, is not homogeneous, has finitely many
+homeomorphism orbits, has open homeomorphism orbits, has the homeomorphism fixed-point property,
+is not strongly locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001000001110101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, HFPP, no SLH, CDH [Topology by Example,
+Homeomorphism Groups, profile 00001000001110101100000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does
+not have an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, is not homogeneous, has finitely many homeomorphism
+orbits, has open homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001000001110101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, HFPP, SLH, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00001000001111001000000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, does not
+have a compact-open topological homeomorphism group, is not homogeneous, has finitely many
+homeomorphism orbits, has open homeomorphism orbits, has the homeomorphism fixed-point property,
+is strongly locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001000001111001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, HFPP, SLH, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00001000001111001100000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does
+not have an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, is not homogeneous, has finitely many homeomorphism
+orbits, has open homeomorphism orbits, has the homeomorphism fixed-point property, is strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001000001111001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, HFPP, SLH, CDH [Topology by Example, Homeomorphism
+Groups, profile 00001000001111101000000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism group, does not
+have an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, is not homogeneous, has finitely many homeomorphism
+orbits, has open homeomorphism orbits, has the homeomorphism fixed-point property, is strongly
+locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001000001111101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, HFPP, SLH, CDH [Topology by Example, Homeomorphism
+Groups, profile 00001000001111101100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, has a torsion homeomorphism group, does not have a compact-open
+topological homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has
+open homeomorphism orbits, has the homeomorphism fixed-point property, is strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001000001111101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, COG, no HFPP, no SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00001100000100001100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, does not have the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100000100001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, COG, no HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001100000100101100000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+Hausdorff space that does not have a countable homeomorphism group, does not have an abelian
+homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, does not have the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100000100101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, COG, no HFPP, SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001100000101001000000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+non-Hausdorff T₁ space that does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, does not have the homeomorphism fixed-point property, is strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100000101001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, COG, no HFPP, SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001100000101001100000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+Hausdorff space that does not have a countable homeomorphism group, does not have an abelian
+homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, does not have the homeomorphism fixed-point property, is strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100000101001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, COG, no HFPP, SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001100000101101000000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+non-Hausdorff T₁ space that does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, does not have the homeomorphism fixed-point property, is strongly
+locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100000101101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, COG, no HFPP, SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001100000101101100000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+Hausdorff space that does not have a countable homeomorphism group, does not have an abelian
+homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, does not have the homeomorphism fixed-point property, is strongly
+locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100000101101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001100000110001100000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+Hausdorff space that does not have a countable homeomorphism group, does not have an abelian
+homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100000110001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001100000110101100000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+Hausdorff space that does not have a countable homeomorphism group, does not have an abelian
+homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100000110101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, COG, HFPP, SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001100000111001000000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+non-Hausdorff T₁ space that does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, has the homeomorphism fixed-point property, is strongly locally
+homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100000111001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, COG, HFPP, SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001100000111001100000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+Hausdorff space that does not have a countable homeomorphism group, does not have an abelian
+homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, has the homeomorphism fixed-point property, is strongly locally
+homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100000111001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, COG, HFPP, SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001100000111101000000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+non-Hausdorff T₁ space that does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, has the homeomorphism fixed-point property, is strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100000111101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+infinitely many open orbits, COG, HFPP, SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001100000111101100000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+Hausdorff space that does not have a countable homeomorphism group, does not have an abelian
+homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, has the homeomorphism fixed-point property, is strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100000111101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, no HFPP, no SLH, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00001100001100001000000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, has a
+compact-open topological homeomorphism group, is not homogeneous, has finitely many homeomorphism
+orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point property, is
+not strongly locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100001100001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, no HFPP, no SLH, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00001100001100001100000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does
+not have an abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has
+open homeomorphism orbits, does not have the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100001100001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, no HFPP, no SLH, CDH [Topology by Example,
+Homeomorphism Groups, profile 00001100001100101000000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, has a
+compact-open topological homeomorphism group, is not homogeneous, has finitely many homeomorphism
+orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point property, is
+not strongly locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100001100101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, no HFPP, no SLH, CDH [Topology by Example,
+Homeomorphism Groups, profile 00001100001100101100000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does
+not have an abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has
+open homeomorphism orbits, does not have the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100001100101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, no HFPP, SLH, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00001100001101001000000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, has a
+compact-open topological homeomorphism group, is not homogeneous, has finitely many homeomorphism
+orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point property, is
+strongly locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100001101001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, no HFPP, SLH, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00001100001101001100000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does
+not have an abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has
+open homeomorphism orbits, does not have the homeomorphism fixed-point property, is strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100001101001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, no HFPP, SLH, CDH [Topology by Example, Homeomorphism
+Groups, profile 00001100001101101000000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism group, does not
+have an abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has
+open homeomorphism orbits, does not have the homeomorphism fixed-point property, is strongly
+locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100001101101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, no HFPP, SLH, CDH [Topology by Example, Homeomorphism
+Groups, profile 00001100001101101100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has open
+homeomorphism orbits, does not have the homeomorphism fixed-point property, is strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100001101101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, HFPP, no SLH, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00001100001110001000000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism
+group, does not have an abelian homeomorphism group, has a torsion homeomorphism group, has a
+compact-open topological homeomorphism group, is not homogeneous, has finitely many homeomorphism
+orbits, has open homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100001110001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, HFPP, no SLH, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00001100001110001100000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does
+not have an abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has
+open homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100001110001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism
+Groups, profile 00001100001110101000000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism group, does not
+have an abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has
+open homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100001110101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism
+Groups, profile 00001100001110101100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has open
+homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100001110101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, HFPP, SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00001100001111001000000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism group, does not
+have an abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has
+open homeomorphism orbits, has the homeomorphism fixed-point property, is strongly locally
+homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100001111001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, HFPP, SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00001100001111001100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has open
+homeomorphism orbits, has the homeomorphism fixed-point property, is strongly locally homogeneous,
+and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100001111001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, HFPP, SLH, CDH [Topology by Example, Homeomorphism
+Groups, profile 00001100001111101000000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism group, does not
+have an abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has
+open homeomorphism orbits, has the homeomorphism fixed-point property, is strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100001111101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable nonabelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, HFPP, SLH, CDH [Topology by Example, Homeomorphism
+Groups, profile 00001100001111101100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, does not have an
+abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has open
+homeomorphism orbits, has the homeomorphism fixed-point property, is strongly locally homogeneous,
+and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100001111101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable abelian torsion homeomorphism group,
+infinitely many open orbits, no COG, no HFPP, no SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00011000000100001000000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism group, has an
+abelian homeomorphism group, has a torsion homeomorphism group, does not have a compact-open
+topological homeomorphism group, is not homogeneous, does not have finitely many homeomorphism
+orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point property, is
+not strongly locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011000000100001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable abelian torsion homeomorphism group,
+infinitely many open orbits, no COG, no HFPP, no SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00011000000100001100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, has an abelian
+homeomorphism group, has a torsion homeomorphism group, does not have a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, does not have the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011000000100001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable abelian torsion homeomorphism group,
+infinitely many open orbits, no COG, no HFPP, no SLH, CDH [Topology by Example, Homeomorphism
+Groups, profile 00011000000100101000000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism group, has an
+abelian homeomorphism group, has a torsion homeomorphism group, does not have a compact-open
+topological homeomorphism group, is not homogeneous, does not have finitely many homeomorphism
+orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point property, is
+not strongly locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011000000100101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable abelian torsion homeomorphism group,
+infinitely many open orbits, no COG, no HFPP, no SLH, CDH [Topology by Example, Homeomorphism
+Groups, profile 00011000000100101100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, has an abelian
+homeomorphism group, has a torsion homeomorphism group, does not have a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, does not have the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011000000100101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable abelian torsion homeomorphism group,
+infinitely many open orbits, no COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00011000000110001000000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism group, has an
+abelian homeomorphism group, has a torsion homeomorphism group, does not have a compact-open
+topological homeomorphism group, is not homogeneous, does not have finitely many homeomorphism
+orbits, has open homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011000000110001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable abelian torsion homeomorphism group,
+infinitely many open orbits, no COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00011000000110001100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, has an abelian
+homeomorphism group, has a torsion homeomorphism group, does not have a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011000000110001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable abelian torsion homeomorphism group,
+infinitely many open orbits, no COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00011000000110101000000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+non-Hausdorff T₁ space that does not have a countable homeomorphism group, has an abelian
+homeomorphism group, has a torsion homeomorphism group, does not have a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011000000110101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable abelian torsion homeomorphism group,
+infinitely many open orbits, no COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00011000000110101100000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+Hausdorff space that does not have a countable homeomorphism group, has an abelian homeomorphism
+group, has a torsion homeomorphism group, does not have a compact-open topological homeomorphism
+group, is not homogeneous, does not have finitely many homeomorphism orbits, has open
+homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011000000110101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable abelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, no HFPP, no SLH, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00011000001100001000000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism
+group, has an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, is not homogeneous, has finitely many homeomorphism
+orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point property, is
+not strongly locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011000001100001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable abelian torsion homeomorphism group, multiple
+but finitely many open orbits, no COG, no HFPP, no SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00011000001100001100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, has an abelian
+homeomorphism group, has a torsion homeomorphism group, does not have a compact-open topological
+homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has open
+homeomorphism orbits, does not have the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011000001100001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable abelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, no HFPP, no SLH, CDH [Topology by Example,
+Homeomorphism Groups, profile 00011000001100101000000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism
+group, has an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, is not homogeneous, has finitely many homeomorphism
+orbits, has open homeomorphism orbits, does not have the homeomorphism fixed-point property, is
+not strongly locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011000001100101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable abelian torsion homeomorphism group, multiple
+but finitely many open orbits, no COG, no HFPP, no SLH, CDH [Topology by Example, Homeomorphism
+Groups, profile 00011000001100101100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, has an abelian
+homeomorphism group, has a torsion homeomorphism group, does not have a compact-open topological
+homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has open
+homeomorphism orbits, does not have the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011000001100101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable abelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, HFPP, no SLH, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00011000001110001000000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism
+group, has an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, is not homogeneous, has finitely many homeomorphism
+orbits, has open homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011000001110001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable abelian torsion homeomorphism group, multiple
+but finitely many open orbits, no COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00011000001110001100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, has an abelian
+homeomorphism group, has a torsion homeomorphism group, does not have a compact-open topological
+homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has open
+homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011000001110001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable abelian torsion homeomorphism group,
+multiple but finitely many open orbits, no COG, HFPP, no SLH, CDH [Topology by Example,
+Homeomorphism Groups, profile 00011000001110101000000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism
+group, has an abelian homeomorphism group, has a torsion homeomorphism group, does not have a
+compact-open topological homeomorphism group, is not homogeneous, has finitely many homeomorphism
+orbits, has open homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011000001110101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable abelian torsion homeomorphism group, multiple
+but finitely many open orbits, no COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism
+Groups, profile 00011000001110101100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, has an abelian
+homeomorphism group, has a torsion homeomorphism group, does not have a compact-open topological
+homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has open
+homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011000001110101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable abelian torsion homeomorphism group,
+infinitely many open orbits, COG, no HFPP, no SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00011100000100001100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, has an abelian
+homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, does not have finitely many homeomorphism orbits, has
+open homeomorphism orbits, does not have the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011100000100001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable abelian torsion homeomorphism group,
+infinitely many open orbits, COG, no HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00011100000100101100000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+Hausdorff space that does not have a countable homeomorphism group, has an abelian homeomorphism
+group, has a torsion homeomorphism group, has a compact-open topological homeomorphism group, is
+not homogeneous, does not have finitely many homeomorphism orbits, has open homeomorphism orbits,
+does not have the homeomorphism fixed-point property, is not strongly locally homogeneous, and is
+countable dense homogeneous? -/
+def HomeomorphismProfile00011100000100101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable abelian torsion homeomorphism group,
+infinitely many open orbits, COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00011100000110001100000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+Hausdorff space that does not have a countable homeomorphism group, has an abelian homeomorphism
+group, has a torsion homeomorphism group, has a compact-open topological homeomorphism group, is
+not homogeneous, does not have finitely many homeomorphism orbits, has open homeomorphism orbits,
+has the homeomorphism fixed-point property, is not strongly locally homogeneous, and is not
+countable dense homogeneous? -/
+def HomeomorphismProfile00011100000110001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable abelian torsion homeomorphism group,
+infinitely many open orbits, COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00011100000110101100000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+Hausdorff space that does not have a countable homeomorphism group, has an abelian homeomorphism
+group, has a torsion homeomorphism group, has a compact-open topological homeomorphism group, is
+not homogeneous, does not have finitely many homeomorphism orbits, has open homeomorphism orbits,
+has the homeomorphism fixed-point property, is not strongly locally homogeneous, and is countable
+dense homogeneous? -/
+def HomeomorphismProfile00011100000110101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.FinitelyManyOrbitsSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable abelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, no HFPP, no SLH, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00011100001100001000000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism
+group, has an abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has
+open homeomorphism orbits, does not have the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011100001100001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable abelian torsion homeomorphism group, multiple
+but finitely many open orbits, COG, no HFPP, no SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00011100001100001100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, has an abelian
+homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has open
+homeomorphism orbits, does not have the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011100001100001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable abelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, no HFPP, no SLH, CDH [Topology by Example,
+Homeomorphism Groups, profile 00011100001100101000000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism
+group, has an abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has
+open homeomorphism orbits, does not have the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011100001100101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable abelian torsion homeomorphism group, multiple
+but finitely many open orbits, COG, no HFPP, no SLH, CDH [Topology by Example, Homeomorphism
+Groups, profile 00011100001100101100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, has an abelian
+homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has open
+homeomorphism orbits, does not have the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011100001100101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable abelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, HFPP, no SLH, no CDH [Topology by Example,
+Homeomorphism Groups, profile 00011100001110001000000; Type A (ZFC)]. Does there exist a
+noncompact, nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism
+group, has an abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open
+topological homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has
+open homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011100001110001000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable abelian torsion homeomorphism group, multiple
+but finitely many open orbits, COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00011100001110001100000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable Hausdorff space that does not have a countable homeomorphism group, has an abelian
+homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has open
+homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011100001110001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Noncompact nonmetrizable non-Hausdorff T₁, uncountable abelian torsion homeomorphism group,
+multiple but finitely many open orbits, COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism
+Groups, profile 00011100001110101000000; Type A (ZFC)]. Does there exist a noncompact,
+nonmetrizable non-Hausdorff T₁ space that does not have a countable homeomorphism group, has an
+abelian homeomorphism group, has a torsion homeomorphism group, has a compact-open topological
+homeomorphism group, is not homogeneous, has finitely many homeomorphism orbits, has open
+homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011100001110101000000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      ¬(T2Space X) ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Noncompact nonmetrizable Hausdorff, uncountable abelian torsion homeomorphism group, multiple
+but finitely many open orbits, COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00011100001110101100000; Type A (ZFC)]. Does there exist a noncompact, nonmetrizable
+Hausdorff space that does not have a countable homeomorphism group, has an abelian homeomorphism
+group, has a torsion homeomorphism group, has a compact-open topological homeomorphism group, is
+not homogeneous, has finitely many homeomorphism orbits, has open homeomorphism orbits, has the
+homeomorphism fixed-point property, is not strongly locally homogeneous, and is countable dense
+homogeneous? -/
+def HomeomorphismProfile00011100001110101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T1Space X ∧
+      T2Space X ∧
+      ¬(CompactSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
 end TopologyByExample.OpenProblems.HomeomorphismProfiles

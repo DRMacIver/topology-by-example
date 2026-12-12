@@ -11,6 +11,7 @@ public import TopologyByExample.OpenProblems.FrontierMined
 public import TopologyByExample.OpenProblems.CompactProfiles
 public import TopologyByExample.OpenProblems.CompactOpenQuestions
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
+public import TopologyByExample.OpenProblems.PolishProfiles
 public import TopologyByExample.OpenProblems.DomainProfiles
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.OpenProblems.BetaNatAndUltrafilters

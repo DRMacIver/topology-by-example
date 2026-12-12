@@ -65,6 +65,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.HyperbolicRegion
 public import TopologyByExample.Spaces.HyperbolicRegionProperties
+public import TopologyByExample.Spaces.IncidenceBases
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.KnasterNonUrysohnBouquet
 public import TopologyByExample.Spaces.LeftRay
@@ -96,6 +97,7 @@ public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatKhalimskyOmegaOne
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+public import TopologyByExample.Spaces.PeriodicComponents
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.RationalSequence
@@ -118,10 +120,14 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
+public import TopologyByExample.Theorems.BingSupport
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BoundedMetricExamples
+public import TopologyByExample.Theorems.BouquetClassicalProfiles
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CWOrderedRegions
 public import TopologyByExample.Theorems.CantorBendixsonRank
+public import TopologyByExample.Theorems.CantorDoubleLimits
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
@@ -181,6 +187,7 @@ public import TopologyByExample.Theorems.Morita.Balogh.Setup
 public import TopologyByExample.Theorems.Morita.BingH
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
+public import TopologyByExample.Theorems.MultipleLimits
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
@@ -189,6 +196,7 @@ public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.ParaIsolated
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
@@ -438,6 +446,9 @@ example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CofiniteW
 -- cofinite-with-discrete-tail: t1 = true
 example : T1Space TopologyByExample.CofiniteWithDiscreteTail :=
     TopologyByExample.CofiniteWithDiscreteTail.t1Space
+-- cofinite-with-discrete-tail: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.CofiniteWithDiscreteTail) :=
+    TopologyByExample.MultipleLimits.tail
 -- Condition nonempty of cofinite-with-discrete-tail
 example : Nonempty TopologyByExample.CofiniteWithDiscreteTail :=
     inferInstance
@@ -541,6 +552,9 @@ example : Countable TopologyByExample.ColumnLimitGrid :=
 -- column-limit-grid: first-countable = true
 example : FirstCountableTopology TopologyByExample.ColumnLimitGrid :=
     inferInstance
+-- column-limit-grid: paracompact = false
+example : ¬(ParacompactSpace TopologyByExample.ColumnLimitGrid) :=
+    TopologyByExample.ColumnLimitGrid.not_paracompactSpace
 -- column-limit-grid: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.ColumnLimitGrid :=
     TopologyByExample.ColumnLimitGrid.scatteredSpace
@@ -570,6 +584,9 @@ example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltra
 -- compact-ultrafilter-cantor: strongly-connected = false
 example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterCantor) :=
     TopologyByExample.CompactUltrafilterCantor.not_stronglyConnectedSpace
+-- compact-ultrafilter-cantor: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.CompactUltrafilterCantor) :=
+    TopologyByExample.CantorDoubleLimits.ultra
 -- Condition nonempty of compact-ultrafilter-cantor
 example : Nonempty TopologyByExample.CompactUltrafilterCantor :=
     inferInstance
@@ -754,6 +771,9 @@ example : ¬(PreconnectedSpace TopologyByExample.HyperbolicRegion) :=
 -- hyperbolic-region: countable-dense-homogeneous = false
 example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.HyperbolicRegion) :=
     TopologyByExample.PolishSpaces.hyperbolicRegion_not_countableDenseHomogeneous
+-- hyperbolic-region: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.HyperbolicRegion :=
+    TopologyByExample.CWComplexes.hyperbolicRegion_cw
 -- hyperbolic-region: dim-at-most-one = false
 example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.HyperbolicRegion) :=
     TopologyByExample.PolishSpaces.hyperbolicRegion_not_dimAtMostOne
@@ -848,6 +868,9 @@ example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.E
     TopologyByExample.IrredSuslinFedorchuk77.nontrivial required_pos_binary_2d_souslin_2d_tree required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
 -- knaster-bing-h-bouquet
 noncomputable example : TopologicalSpace TopologyByExample.KnasterBingHBouquet := inferInstance
+-- knaster-bing-h-bouquet: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.KnasterBingHBouquet) :=
+    TopologyByExample.BingSupport.bouquet_not_tight
 -- knaster-bing-h-bouquet: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.KnasterBingHBouquet :=
     TopologyByExample.KnasterBingHBouquet.hasDispersionPoint
@@ -857,6 +880,9 @@ example : ¬(ParacompactSpace TopologyByExample.KnasterBingHBouquet) :=
 -- knaster-bing-h-bouquet: perfectly-normal = true
 example : PerfectlyNormalSpace TopologyByExample.KnasterBingHBouquet :=
     TopologyByExample.KnasterBingHBouquet.perfectlyNormalSpace
+-- knaster-bing-h-bouquet: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.KnasterBingHBouquet) :=
+    TopologyByExample.BingSupport.bouquet_not_radial
 -- knaster-bing-h-bouquet: t2 = true
 example : T2Space TopologyByExample.KnasterBingHBouquet :=
     TopologyByExample.KnasterBingHBouquet.t2Space
@@ -868,12 +894,24 @@ example : Nontrivial TopologyByExample.KnasterBingHBouquet :=
     inferInstance
 -- knaster-non-urysohn-bouquet
 noncomputable example : TopologicalSpace TopologyByExample.KnasterNonUrysohnBouquet := inferInstance
+-- knaster-non-urysohn-bouquet: baire = true
+example : BaireSpace TopologyByExample.KnasterNonUrysohnBouquet :=
+    TopologyByExample.BouquetClassical.non_baire
+-- knaster-non-urysohn-bouquet: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.KnasterNonUrysohnBouquet :=
+    TopologyByExample.BouquetClassical.non_dim
 -- knaster-non-urysohn-bouquet: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.KnasterNonUrysohnBouquet :=
     TopologyByExample.KnasterNonUrysohnBouquet.countablyMetacompactSpace
 -- knaster-non-urysohn-bouquet: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.KnasterNonUrysohnBouquet :=
     TopologyByExample.KnasterNonUrysohnBouquet.hasDispersionPoint
+-- knaster-non-urysohn-bouquet: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.KnasterNonUrysohnBouquet :=
+    TopologyByExample.BouquetClassical.non_sequence
+-- knaster-non-urysohn-bouquet: second-countable = true
+example : SecondCountableTopology TopologyByExample.KnasterNonUrysohnBouquet :=
+    TopologyByExample.BouquetClassical.second
 -- knaster-non-urysohn-bouquet: strongly-connected = false
 example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.KnasterNonUrysohnBouquet) :=
     TopologyByExample.KnasterNonUrysohnBouquet.not_stronglyConnectedSpace
@@ -1368,6 +1406,68 @@ example : Nonempty TopologyByExample.OpenNatKhalimskyOmegaOne :=
 -- Condition nontrivial of open-nat-khalimsky-omega-one
 example : Nontrivial TopologyByExample.OpenNatKhalimskyOmegaOne :=
     TopologyByExample.OpenNatKhalimskyOmegaOne.nontrivial
+-- periodic-incidence-sum
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.Incidence.Periodic.Y := inferInstance
+-- periodic-incidence-sum: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.Incidence.Periodic.Y :=
+    TopologyByExample.Spaces.Incidence.Periodic.System.commutative TopologyByExample.Spaces.Incidence.Periodic.sequence
+-- periodic-incidence-sum: compact-open-basis = true
+example : PrespectralSpace TopologyByExample.Spaces.Incidence.Periodic.Y :=
+    TopologyByExample.Spaces.Incidence.Periodic.basis TopologyByExample.Spaces.Incidence.Periodic.sequence
+-- periodic-incidence-sum: compact-open-homeo-group = true
+example : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.Incidence.Periodic.Y :=
+    TopologyByExample.Spaces.Incidence.Periodic.System.compactOpenGroup TopologyByExample.Spaces.Incidence.Periodic.sequence
+-- periodic-incidence-sum: countable-homeomorphism-group = false
+example : ¬(TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.Incidence.Periodic.Y) :=
+    TopologyByExample.Spaces.Incidence.Periodic.System.large TopologyByExample.Spaces.Incidence.Periodic.sequence
+-- periodic-incidence-sum: countable = true
+example : Countable TopologyByExample.Spaces.Incidence.Periodic.Y :=
+    TopologyByExample.Spaces.Incidence.Periodic.small
+-- periodic-incidence-sum: extremally-disconnected = true
+example : ExtremallyDisconnected TopologyByExample.Spaces.Incidence.Periodic.Y :=
+    TopologyByExample.Spaces.Incidence.Periodic.ed TopologyByExample.Spaces.Incidence.Periodic.sequence
+-- periodic-incidence-sum: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Spaces.Incidence.Periodic.Y) :=
+    TopologyByExample.Spaces.Incidence.Periodic.System.many TopologyByExample.Spaces.Incidence.Periodic.sequence
+-- periodic-incidence-sum: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.Spaces.Incidence.Periodic.Y) :=
+    TopologyByExample.Spaces.Incidence.Periodic.System.crowded TopologyByExample.Spaces.Incidence.Periodic.sequence
+-- periodic-incidence-sum: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Spaces.Incidence.Periodic.Y) :=
+    TopologyByExample.Spaces.Incidence.Periodic.System.moves TopologyByExample.Spaces.Incidence.Periodic.sequence
+-- periodic-incidence-sum: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.Spaces.Incidence.Periodic.Y :=
+    TopologyByExample.Spaces.Incidence.Periodic.System.localCompact TopologyByExample.Spaces.Incidence.Periodic.sequence
+-- periodic-incidence-sum: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.Spaces.Incidence.Periodic.Y :=
+    TopologyByExample.Spaces.Incidence.Periodic.lc TopologyByExample.Spaces.Incidence.Periodic.sequence
+-- periodic-incidence-sum: locally-relatively-compact = true
+example : TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.Spaces.Incidence.Periodic.Y :=
+    TopologyByExample.Spaces.Incidence.Periodic.relativelyCompact TopologyByExample.Spaces.Incidence.Periodic.sequence
+-- periodic-incidence-sum: open-orbits = true
+example : TopologyByExample.OpenOrbitsSpace TopologyByExample.Spaces.Incidence.Periodic.Y :=
+    TopologyByExample.Spaces.Incidence.Periodic.System.orbits TopologyByExample.Spaces.Incidence.Periodic.sequence
+-- periodic-incidence-sum: paracompact = true
+example : ParacompactSpace TopologyByExample.Spaces.Incidence.Periodic.Y :=
+    TopologyByExample.Spaces.Incidence.Periodic.para TopologyByExample.Spaces.Incidence.Periodic.sequence
+-- periodic-incidence-sum: punctiform = false
+example : ¬(TopologyByExample.PunctiformSpace TopologyByExample.Spaces.Incidence.Periodic.Y) :=
+    TopologyByExample.Spaces.Incidence.Periodic.notPunctiform TopologyByExample.Spaces.Incidence.Periodic.sequence
+-- periodic-incidence-sum: second-countable = true
+example : SecondCountableTopology TopologyByExample.Spaces.Incidence.Periodic.Y :=
+    TopologyByExample.Spaces.Incidence.Periodic.sequenceSecond
+-- periodic-incidence-sum: t1 = true
+example : T1Space TopologyByExample.Spaces.Incidence.Periodic.Y :=
+    TopologyByExample.Spaces.Incidence.Periodic.System.separated TopologyByExample.Spaces.Incidence.Periodic.sequence
+-- periodic-incidence-sum: t2 = false
+example : ¬(T2Space TopologyByExample.Spaces.Incidence.Periodic.Y) :=
+    TopologyByExample.Spaces.Incidence.Periodic.System.notT2 TopologyByExample.Spaces.Incidence.Periodic.sequence
+-- periodic-incidence-sum: torsion-homeomorphism-group = true
+example : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.Incidence.Periodic.Y :=
+    TopologyByExample.Spaces.Incidence.Periodic.System.periodic TopologyByExample.Spaces.Incidence.Periodic.sequence
+-- Condition nonempty of periodic-incidence-sum
+example : Nonempty TopologyByExample.Spaces.Incidence.Periodic.Y :=
+    TopologyByExample.Spaces.Incidence.Periodic.System.inhabitedSum TopologyByExample.Spaces.Incidence.Periodic.sequence
 -- rational-sequence-compactification
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.RationalSequence) := inferInstance
 -- rational-sequence-compactification: first-countable = false

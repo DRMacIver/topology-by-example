@@ -131,7 +131,12 @@ class ConditionalProof:
                 if v.value == 'independent':
                     cs = next(cs for cs in v.cases if cs.value == d.value
                               and set(cs.axioms) <= axiom_closure(c, self.axioms))
-                    term = '(' + _proof(cs.lean, cs.lean_proof) + ') ' + ' '.join(self.axiom(a) for a in cs.axioms)
+                    proof = _proof(cs.lean, cs.lean_proof)
+                    if cs.lean_proof:
+                        # In function position a tactic block has no expected type.
+                        hypotheses = ' → '.join(f'({axiom_statement(c, a)})' for a in cs.axioms)
+                        proof = f'show {hypotheses} → ({target}) from {proof}'
+                    term = f'({proof}) ' + ' '.join(self.axiom(a) for a in cs.axioms)
                 else:
                     term = _proof(v.lean, v.lean_proof)
             self.lines.append(f'have {name} : {target} := {term}')

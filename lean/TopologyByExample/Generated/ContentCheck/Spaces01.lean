@@ -46,6 +46,7 @@ public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DispersionDouble
+public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
@@ -102,7 +103,9 @@ public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
+public import TopologyByExample.Theorems.BingSupport
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BouquetClassical
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
@@ -138,6 +141,7 @@ public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.EmbeddedDoubleLimits
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -163,12 +167,15 @@ public import TopologyByExample.Theorems.Morita.BingH
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.NaturalsPowerMetacompact
+public import TopologyByExample.Theorems.NoetherianValues
+public import TopologyByExample.Theorems.NormalityObstructions
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.ParaIsolated
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
@@ -187,6 +194,7 @@ public import TopologyByExample.Theorems.RealIntervalOperations
 public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
+public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -196,6 +204,7 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineCurveArcs
 public import TopologyByExample.Theorems.SineOrbits
+public import TopologyByExample.Theorems.SinglePointUnique
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
@@ -383,12 +392,21 @@ example : Countable TopologyByExample.CompactUltrafilterTopology :=
 -- compact-ultrafilter-topology: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology) :=
     TopologyByExample.CompactUltrafilterTopology.not_hasDispersionPoint
+-- compact-ultrafilter-topology: kc-space = false
+example : ¬(TopologyByExample.KCSpace TopologyByExample.CompactUltrafilterTopology) :=
+    TopologyByExample.SinglePointUnique.not_kc
 -- compact-ultrafilter-topology: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.CompactUltrafilterTopology :=
     TopologyByExample.CompactUltrafilterTopology.locallyConnectedSpace
+-- compact-ultrafilter-topology: noetherian = false
+example : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.CompactUltrafilterTopology) :=
+    TopologyByExample.NoetherianValues.ultrafilter
 -- compact-ultrafilter-topology: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactUltrafilterTopology :=
     TopologyByExample.CompactUltrafilterTopology.totallyPathDisconnectedSpace
+-- compact-ultrafilter-topology: unique-sequential-limits = true
+example : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.CompactUltrafilterTopology :=
+    TopologyByExample.SinglePointUnique.ultra
 -- Condition nonempty of compact-ultrafilter-topology
 example : Nonempty TopologyByExample.CompactUltrafilterTopology :=
     inferInstance
@@ -525,6 +543,9 @@ example : CompletelyRegularSpace TopologyByExample.SolomonVariantDouble.Space :=
 -- double-solomon-repeated-isolated-levels: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SolomonVariantDouble.Space :=
     TopologyByExample.SolomonVariantDouble.countablyMetacompactSpace
+-- double-solomon-repeated-isolated-levels: normal = false
+example : ¬(NormalSpace TopologyByExample.SolomonVariantDouble.Space) :=
+    TopologyByExample.SolomonVariantDouble.not_normalSpace
 -- double-solomon-repeated-isolated-levels: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.SolomonVariantDouble.Space :=
     TopologyByExample.SolomonVariantDouble.scatteredSpace
@@ -644,6 +665,9 @@ example : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Knas
 -- knaster-kuratowski-fan: connected = true
 example : PreconnectedSpace TopologyByExample.KnasterKuratowskiFan :=
     TopologyByExample.KnasterKuratowskiFan.preconnectedSpace
+-- knaster-kuratowski-fan: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.KnasterKuratowskiFan :=
+    TopologyByExample.KnasterDowkerBouquet.fan_dimension
 -- knaster-kuratowski-fan: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.KnasterKuratowskiFan :=
     TopologyByExample.DispersionExamples.knasterKuratowski_hasDispersionPoint
@@ -717,6 +741,9 @@ example : ∃ s : Set TopologyByExample.BingExampleG.Michael, IsClosed s ∧ IsD
 -- michael-bing-subspace: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.BingExampleG.Michael), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.BingExampleG.michael_not_countableChainCondition
+-- michael-bing-subspace: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.BingExampleG.Michael) :=
+    TopologyByExample.BingSupport.michael_not_tight
 -- michael-bing-subspace: extremally-disconnected = false
 example : ¬(ExtremallyDisconnected TopologyByExample.BingExampleG.Michael) :=
     TopologyByExample.BingExampleG.michael_not_extremallyDisconnected
@@ -732,6 +759,9 @@ example : TopologyByExample.MetacompactSpace TopologyByExample.BingExampleG.Mich
 -- michael-bing-subspace: perfectly-normal = true
 example : PerfectlyNormalSpace TopologyByExample.BingExampleG.Michael :=
     inferInstance
+-- michael-bing-subspace: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.BingExampleG.Michael) :=
+    TopologyByExample.BingSupport.michael_not_radial
 -- michael-bing-subspace: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.BingExampleG.Michael :=
     inferInstance
@@ -1771,6 +1801,9 @@ example : ¬(Countable TopologyByExample.UnitIntervalScottSpace) :=
 -- unit-interval-scott: d-space = true
 example : TopologyByExample.DSpace TopologyByExample.UnitIntervalScottSpace :=
     inferInstance
+-- unit-interval-scott: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.UnitIntervalScottSpace :=
+    TopologyByExample.UnitIntervalScottSpace.preirreducibleSpace
 -- unit-interval-scott: noetherian = false
 example : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.UnitIntervalScottSpace) :=
     TopologyByExample.UnitIntervalScottSpace.not_noetherianSpace
@@ -1783,6 +1816,9 @@ example : ¬(TopologyByExample.TDSpace TopologyByExample.UnitIntervalScottSpace)
 -- unit-interval-scott: t0 = true
 example : T0Space TopologyByExample.UnitIntervalScottSpace :=
     inferInstance
+-- unit-interval-scott: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.UnitIntervalScottSpace :=
+    TopologyByExample.UnitIntervalScottSpace.ultraconnectedSpace
 -- Condition nonempty of unit-interval-scott
 example : Nonempty TopologyByExample.UnitIntervalScottSpace :=
     inferInstance
@@ -1897,6 +1933,15 @@ example : ¬(Cardinal.mk TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space
 -- wilansky-ultrafilter-space: compact = false
 example : ¬(CompactSpace TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space) :=
     TopologyByExample.Spaces.WilanskyUltrafilterSpace.not_compact
+-- wilansky-ultrafilter-space: kc-space = false
+example : ¬(TopologyByExample.KCSpace TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space) :=
+    TopologyByExample.EmbeddedDoubleLimits.wilansky
+-- wilansky-ultrafilter-space: paracompact = false
+example : ¬(ParacompactSpace TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space) :=
+    TopologyByExample.Spaces.WilanskyUltrafilterSpace.not_paracompactSpace
+-- wilansky-ultrafilter-space: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space :=
+    TopologyByExample.ScatteredGaps.wilansky
 -- wilansky-ultrafilter-space: separable = true
 example : TopologicalSpace.SeparableSpace TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space :=
     TopologyByExample.Spaces.WilanskyUltrafilterSpace.separable

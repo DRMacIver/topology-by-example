@@ -45,9 +45,11 @@ public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
 public import TopologyByExample.Spaces.DiscreteNat
+public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.ExtensionCardinality
+public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.FilippovDisk
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
@@ -101,6 +103,8 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BouquetClassical
+public import TopologyByExample.Theorems.BouquetClassicalProfiles
 public import TopologyByExample.Theorems.BroomOrbits
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
@@ -138,6 +142,7 @@ public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.EmbeddedDoubleLimits
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -153,6 +158,8 @@ public import TopologyByExample.Theorems.IndiscreteCardinality
 public import TopologyByExample.Theorems.IndiscreteFactorArcs
 public import TopologyByExample.Theorems.IntervalGaps
 public import TopologyByExample.Theorems.IrrationalSlopeBiconnected
+public import TopologyByExample.Theorems.KCSquare
+public import TopologyByExample.Theorems.KCSquareAttachments
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -167,6 +174,7 @@ public import TopologyByExample.Theorems.Morita.Balogh.Setup
 public import TopologyByExample.Theorems.Morita.BingH
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
+public import TopologyByExample.Theorems.MultipleLimits
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenLongRayMetacompact
@@ -191,6 +199,7 @@ public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RightOrderLeftRay
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
+public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -444,6 +453,9 @@ example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.CircleDo
 -- circle-doubled-sequence: t1 = true
 example : T1Space TopologyByExample.CircleDoubledSequence :=
     TopologyByExample.CircleDoubledSequence.t1Space
+-- circle-doubled-sequence: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.CircleDoubledSequence) :=
+    TopologyByExample.EmbeddedDoubleLimits.circleBase
 -- Condition nonempty of circle-doubled-sequence
 example : Nonempty TopologyByExample.CircleDoubledSequence :=
     inferInstance
@@ -543,6 +555,9 @@ example : TopologyByExample.StronglyConnectedSpace TopologyByExample.CofiniteRea
 -- cofinite-real-chain: t1 = true
 example : T1Space TopologyByExample.CofiniteRealChain :=
     TopologyByExample.CofiniteRealChain.t1Space
+-- cofinite-real-chain: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.CofiniteRealChain) :=
+    TopologyByExample.MultipleLimits.chain ℝ
 -- Condition nonempty of cofinite-real-chain
 example : Nonempty TopologyByExample.CofiniteRealChain :=
     inferInstance
@@ -557,6 +572,9 @@ example : TopologyByExample.CoherentSpace TopologyByExample.CoherentFan :=
 -- coherent-fan: compact = true
 example : CompactSpace TopologyByExample.CoherentFan :=
     TopologyByExample.CoherentFan.instCompactSpace
+-- coherent-fan: countable = true
+example : Countable TopologyByExample.CoherentFan :=
+    TopologyByExample.CoherentFan.countable
 -- coherent-fan: first-countable = true
 example : FirstCountableTopology TopologyByExample.CoherentFan :=
     TopologyByExample.CoherentFan.instFirstCountableTopology
@@ -1001,9 +1019,27 @@ example : Nonempty TopologyByExample.IrrationalSlope :=
     inferInstance
 -- knaster-deleted-corkscrew-bouquet
 noncomputable example : TopologicalSpace TopologyByExample.KnasterDeletedCorkscrewBouquet := inferInstance
+-- knaster-deleted-corkscrew-bouquet: baire = true
+example : BaireSpace TopologyByExample.KnasterDeletedCorkscrewBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.baire
+-- knaster-deleted-corkscrew-bouquet: cardinality-c = true
+example : Cardinal.mk TopologyByExample.KnasterDeletedCorkscrewBouquet = Cardinal.continuum :=
+    TopologyByExample.BouquetClassical.deleted_cork_card
 -- knaster-deleted-corkscrew-bouquet: completely-regular = false
 example : ¬(CompletelyRegularSpace TopologyByExample.KnasterDeletedCorkscrewBouquet) :=
     TopologyByExample.KnasterDeletedCorkscrewBouquet.not_completelyRegularSpace
+-- knaster-deleted-corkscrew-bouquet: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.KnasterDeletedCorkscrewBouquet), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    by have := TopologyByExample.BouquetClassical.deleted_cork_un; exact TopologyByExample.KnasterDowkerBouquet.not_ccc
+-- knaster-deleted-corkscrew-bouquet: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.KnasterDeletedCorkscrewBouquet :=
+    TopologyByExample.BouquetClassical.deleted_cork_bouquet_dim
+-- knaster-deleted-corkscrew-bouquet: countable-extent = false
+example : ¬(∀ s : Set TopologyByExample.KnasterDeletedCorkscrewBouquet, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+    by have := TopologyByExample.BouquetClassical.deleted_cork_un; exact TopologyByExample.KnasterDowkerBouquet.not_extent
+-- knaster-deleted-corkscrew-bouquet: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.KnasterDeletedCorkscrewBouquet) :=
+    TopologyByExample.BouquetClassical.deleted_cork_not_tight
 -- knaster-deleted-corkscrew-bouquet: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.KnasterDeletedCorkscrewBouquet :=
     TopologyByExample.KnasterDeletedCorkscrewBouquet.countablyMetacompactSpace
@@ -1013,6 +1049,12 @@ example : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Knaster
 -- knaster-deleted-corkscrew-bouquet: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.KnasterDeletedCorkscrewBouquet :=
     TopologyByExample.KnasterDeletedCorkscrewBouquet.hasDispersionPoint
+-- knaster-deleted-corkscrew-bouquet: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.KnasterDeletedCorkscrewBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.sequence
+-- knaster-deleted-corkscrew-bouquet: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.KnasterDeletedCorkscrewBouquet) :=
+    TopologyByExample.BouquetClassical.deleted_cork_not_radial
 -- knaster-deleted-corkscrew-bouquet: regular = true
 example : RegularSpace TopologyByExample.KnasterDeletedCorkscrewBouquet :=
     TopologyByExample.KnasterDeletedCorkscrewBouquet.regularSpace
@@ -1024,18 +1066,51 @@ example : Nontrivial TopologyByExample.KnasterDeletedCorkscrewBouquet :=
     inferInstance
 -- knaster-rudin-bouquet
 noncomputable example : TopologicalSpace TopologyByExample.KnasterRudinBouquet := inferInstance
+-- knaster-rudin-bouquet: baire = true
+example : BaireSpace TopologyByExample.KnasterRudinBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.baire
+-- Case 1 of knaster-rudin-bouquet/cardinality-at-most-2-to-c: power-continuum-at-least-aleph-omega → cardinality-at-most-2-to-c = true
+example : (Cardinal.aleph.{0} Ordinal.omega0 ≤ 2 ^ Cardinal.continuum) → (Cardinal.mk TopologyByExample.KnasterRudinBouquet ≤ 2 ^ Cardinal.continuum) :=
+    by rw [TopologyByExample.BouquetClassical.rudin_card]; exact TopologyByExample.RudinDowker.cardinalityAtMostPowerContinuum_of_alephOmega_le
+-- Case 2 of knaster-rudin-bouquet/cardinality-at-most-2-to-c: ~power-continuum-at-least-aleph-omega → cardinality-at-most-2-to-c = false
+example : (¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ 2 ^ Cardinal.continuum)) → (¬(Cardinal.mk TopologyByExample.KnasterRudinBouquet ≤ 2 ^ Cardinal.continuum)) :=
+    by rw [TopologyByExample.BouquetClassical.rudin_card]; exact TopologyByExample.RudinDowker.not_cardinalityAtMostPowerContinuum_of_not_alephOmega_le
+-- Case 1 of knaster-rudin-bouquet/cardinality-c: continuum-at-least-aleph-omega → cardinality-c = true
+example : (Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum) → (Cardinal.mk TopologyByExample.KnasterRudinBouquet = Cardinal.continuum) :=
+    by rw [TopologyByExample.BouquetClassical.rudin_card]; exact TopologyByExample.RudinDowker.cardinalityContinuum_of_alephOmega_le
+-- Case 2 of knaster-rudin-bouquet/cardinality-c: ~continuum-at-least-aleph-omega → cardinality-c = false
+example : (¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum)) → (¬(Cardinal.mk TopologyByExample.KnasterRudinBouquet = Cardinal.continuum)) :=
+    by rw [TopologyByExample.BouquetClassical.rudin_card]; exact TopologyByExample.RudinDowker.not_cardinalityContinuum_of_not_alephOmega_le
+-- knaster-rudin-bouquet: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.KnasterRudinBouquet, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.KnasterDowkerBouquet.closed_discrete TopologyByExample.RudinDowker.continuum_le_cardinal
 -- knaster-rudin-bouquet: completely-normal = false
 example : ¬(CompletelyNormalSpace TopologyByExample.KnasterRudinBouquet) :=
     TopologyByExample.KnasterRudinBouquet.not_completelyNormalSpace
+-- knaster-rudin-bouquet: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.KnasterRudinBouquet), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    by have := TopologyByExample.BouquetClassical.rudin_un; exact TopologyByExample.KnasterDowkerBouquet.not_ccc
+-- knaster-rudin-bouquet: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.KnasterRudinBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.dim_zero
+-- knaster-rudin-bouquet: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.KnasterRudinBouquet) :=
+    TopologyByExample.BouquetClassical.rudin_not_tight
 -- knaster-rudin-bouquet: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.KnasterRudinBouquet) :=
     TopologyByExample.KnasterRudinBouquet.not_countablyMetacompactSpace
 -- knaster-rudin-bouquet: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.KnasterRudinBouquet :=
     TopologyByExample.KnasterRudinBouquet.hasDispersionPoint
+-- knaster-rudin-bouquet: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.KnasterRudinBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.sequence
 -- knaster-rudin-bouquet: normal = true
 example : NormalSpace TopologyByExample.KnasterRudinBouquet :=
     TopologyByExample.KnasterRudinBouquet.normalSpace
+-- knaster-rudin-bouquet: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.KnasterRudinBouquet) :=
+    TopologyByExample.BouquetClassical.rudin_not_radial
 -- knaster-rudin-bouquet: t2 = true
 example : T2Space TopologyByExample.KnasterRudinBouquet :=
     TopologyByExample.KnasterRudinBouquet.t2Space
@@ -1322,6 +1397,21 @@ example : TopologyByExample.DSpace TopologyByExample.NonCoherentAlexandrovSpace 
 -- non-coherent-alexandrov: finite = false
 example : ¬(Finite TopologyByExample.NonCoherentAlexandrovSpace) :=
     TopologyByExample.NonCoherentAlexandrovSpace.not_finite
+-- non-coherent-alexandrov: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.NonCoherentAlexandrovSpace :=
+    TopologyByExample.NonCoherentAlexandrovSpace.hasIsolatedPoint
+-- non-coherent-alexandrov: hyperconnected = false
+example : ¬(PreirreducibleSpace TopologyByExample.NonCoherentAlexandrovSpace) :=
+    TopologyByExample.NonCoherentAlexandrovSpace.not_preirreducibleSpace
+-- non-coherent-alexandrov: normal = false
+example : ¬(NormalSpace TopologyByExample.NonCoherentAlexandrovSpace) :=
+    TopologyByExample.NonCoherentAlexandrovSpace.not_normalSpace
+-- non-coherent-alexandrov: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.NonCoherentAlexandrovSpace :=
+    TopologyByExample.NonCoherentAlexandrovSpace.pathPreconnectedSpace
+-- non-coherent-alexandrov: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.NonCoherentAlexandrovSpace :=
+    TopologyByExample.ScatteredGaps.alex
 -- non-coherent-alexandrov: t0 = true
 example : T0Space TopologyByExample.NonCoherentAlexandrovSpace :=
     inferInstance
@@ -1893,6 +1983,9 @@ example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.Ultrafil
 -- ultrafilter-attachment-punctured-fan-point: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCap.fanPoint) :=
     TopologyByExample.UltrafilterCap.not_hasDispersionPoint
+-- ultrafilter-attachment-punctured-fan-point: kc-square = true
+example : TopologyByExample.KCSquare TopologyByExample.UltrafilterCap.fanPoint :=
+    TopologyByExample.KCSquareAttachments.fan_point
 -- ultrafilter-attachment-punctured-fan-point: paracompact = false
 example : ¬(ParacompactSpace TopologyByExample.UltrafilterCap.fanPoint) :=
     TopologyByExample.CompactParacompactProfiles.ultrafilterAttachmentPuncturedFanPoint_not_paracompactSpace

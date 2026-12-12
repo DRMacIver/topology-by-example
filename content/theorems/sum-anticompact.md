@@ -1,20 +1,18 @@
 ---
-name: Anticompactness in disjoint sums
+name: Anticompactness and disjoint sums
 kind: transfer
 operator: sum
+lean_universe: shared
 rule: iff-all
 property: anticompact
 status: lean
-lean: TopologyByExample.anticompactSpace_sum_iff
+lean: TopologyByExample.Factors.ClosedCover.anti_iff
+lean_proof: (TopologyByExample.Factors.ClosedCover.sum (X := X) (Y := Y)).anti_iff
 ---
 ## Statement
 
-[Anticompactness](../properties/anticompact.md) holds for $X \sqcup Y$ if and only if it holds
-for both $X$ and $Y$.
+The [disjoint sum](../operators/sum.md) $X\sqcup Y$ is [anticompact](../properties/anticompact.md) if and only if both $X$ and $Y$ are anticompact.
 
 ## Proof
 
-*If both summands are anticompact.* A compact set meets each clopen summand in a compact set. If both summands are
-anticompact, the union of these two intersections is finite.
-
-*From the sum to its summands.* Every compact subset of a summand remains compact in the sum. $\blacksquare$
+The two summands are closed subspaces covering the whole space. Anticompactness passes to subspaces, since compact subsets stay compact under inclusion. Conversely a compact set intersects each closed summand in a compact subset. If these two intersections are finite so is the original set. $\blacksquare$

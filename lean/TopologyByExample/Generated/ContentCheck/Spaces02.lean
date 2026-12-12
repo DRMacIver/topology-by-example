@@ -41,7 +41,9 @@ public import TopologyByExample.Spaces.DeletedIntegerContinuum
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
+public import TopologyByExample.Spaces.ErdosStars
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -82,6 +84,7 @@ public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
+public import TopologyByExample.Spaces.TorsionNormal
 public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.UniformCorkscrewCone
@@ -91,8 +94,13 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BouquetClassical
+public import TopologyByExample.Theorems.BouquetClassicalProfiles
+public import TopologyByExample.Theorems.BridgeClassical
+public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CWPunctures
 public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -125,6 +133,7 @@ public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.EmbeddedDoubleLimits
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -158,6 +167,7 @@ public import TopologyByExample.Theorems.Morita.BingH
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.MultipleOriginArcs
+public import TopologyByExample.Theorems.NoetherianValues
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
@@ -165,6 +175,7 @@ public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OriginsMetacompact
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.ParaClosures
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
@@ -181,6 +192,7 @@ public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
+public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -208,6 +220,7 @@ public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
@@ -472,6 +485,9 @@ example : ¬(TopologyByExample.CoreCompactSpace TopologyByExample.BranchingChain
 -- branching-chains-scott: countable = true
 example : Countable TopologyByExample.BranchingChains.Point :=
     inferInstance
+-- branching-chains-scott: paracompact = false
+example : ¬(ParacompactSpace TopologyByExample.BranchingChains.Point) :=
+    TopologyByExample.BranchingChains.not_paracompactSpace
 -- branching-chains-scott: scott = true
 example : TopologyByExample.ScottTopologySpace TopologyByExample.BranchingChains.Point :=
     inferInstance
@@ -492,18 +508,42 @@ noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.Balogh
 -- bridge-tree-balogh: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.BaloghOnly :=
     TopologyByExample.BridgeProfiles.BaloghOnly.biconnectedSpace
+-- bridge-tree-balogh: cardinality-c = true
+example : Cardinal.mk TopologyByExample.BridgeProfiles.BaloghOnly = Cardinal.continuum :=
+    TopologyByExample.BridgeProfiles.BaloghOnly.treeCard
+-- bridge-tree-balogh: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.BridgeProfiles.BaloghOnly, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.BiconnectedBridgeTree.closed_discrete
 -- bridge-tree-balogh: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.BridgeProfiles.BaloghOnly :=
     TopologyByExample.BridgeProfiles.BaloghOnly.completelyNormalSpace
+-- bridge-tree-balogh: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.BaloghOnly), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BiconnectedBridgeTree.not_ccc
 -- bridge-tree-balogh: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.BaloghOnly) :=
     TopologyByExample.BridgeProfiles.BaloghOnly.not_countablyMetacompactSpace
+-- bridge-tree-balogh: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.BaloghOnly :=
+    TopologyByExample.BiconnectedBridgeTree.countable_dispersion
 -- bridge-tree-balogh: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BaloghOnly) :=
     TopologyByExample.BridgeProfiles.BaloghOnly.not_hasDispersionPoint
+-- bridge-tree-balogh: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.BridgeProfiles.BaloghOnly :=
+    TopologyByExample.BiconnectedBridgeTree.has_sequence
 -- bridge-tree-balogh: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.BaloghOnly :=
     TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
+-- bridge-tree-balogh: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.BridgeProfiles.BaloghOnly) :=
+    TopologyByExample.BiconnectedBridgeTree.not_radial
+-- bridge-tree-balogh: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.BridgeProfiles.BaloghOnly)) :=
+    fun h => h TopologyByExample.BiconnectedBridgeTree.meagre
+-- bridge-tree-balogh: sequential = false
+example : ¬(SequentialSpace TopologyByExample.BridgeProfiles.BaloghOnly) :=
+    TopologyByExample.BiconnectedBridgeTree.not_sequential
 -- bridge-tree-balogh: t2 = true
 example : T2Space TopologyByExample.BridgeProfiles.BaloghOnly :=
     TopologyByExample.BridgeProfiles.BaloghOnly.t2Space
@@ -518,21 +558,45 @@ noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.Corksc
 -- bridge-tree-corkscrew: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew :=
     TopologyByExample.BridgeProfiles.Corkscrew.biconnectedSpace
+-- bridge-tree-corkscrew: cardinality-c = true
+example : Cardinal.mk TopologyByExample.BridgeProfiles.Corkscrew = Cardinal.continuum :=
+    TopologyByExample.BridgeProfiles.Corkscrew.treeCard
+-- bridge-tree-corkscrew: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.BridgeProfiles.Corkscrew, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.BiconnectedBridgeTree.closed_discrete
+-- bridge-tree-corkscrew: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.Corkscrew), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BiconnectedBridgeTree.not_ccc
+-- bridge-tree-corkscrew: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+    TopologyByExample.BridgeProfiles.Corkscrew.not_tightness
 -- bridge-tree-corkscrew: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew :=
     TopologyByExample.BridgeProfiles.Corkscrew.countablyMetacompactSpace
 -- bridge-tree-corkscrew: functionally-hausdorff = false
 example : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
     TopologyByExample.BridgeProfiles.Corkscrew.not_functionallyHausdorffSpace
+-- bridge-tree-corkscrew: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.Corkscrew :=
+    TopologyByExample.BridgeProfiles.Corkscrew.dispersion
 -- bridge-tree-corkscrew: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew) :=
     TopologyByExample.BridgeProfiles.Corkscrew.not_hasDispersionPoint
+-- bridge-tree-corkscrew: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.BridgeProfiles.Corkscrew :=
+    TopologyByExample.BiconnectedBridgeTree.has_sequence
 -- bridge-tree-corkscrew: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.Corkscrew :=
     TopologyByExample.BridgeProfiles.Corkscrew.homeomorphismFixedPointProperty
+-- bridge-tree-corkscrew: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+    TopologyByExample.BiconnectedBridgeTree.not_radial
 -- bridge-tree-corkscrew: regular = true
 example : RegularSpace TopologyByExample.BridgeProfiles.Corkscrew :=
     TopologyByExample.BridgeProfiles.Corkscrew.regularSpace
+-- bridge-tree-corkscrew: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.BridgeProfiles.Corkscrew)) :=
+    fun h => h TopologyByExample.BiconnectedBridgeTree.meagre
 -- bridge-tree-corkscrew: strongly-connected = false
 example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
     TopologyByExample.BridgeProfiles.Corkscrew.not_stronglyConnectedSpace
@@ -634,6 +698,9 @@ example : TopologyByExample.HomogeneousSpace TopologyByExample.OpenProblemFronti
 -- compact-t1-homogeneous-non-bihomogeneous-int: hyperconnected = true
 example : PreirreducibleSpace TopologyByExample.OpenProblemFrontierSpaces.CompactT1HomogeneousNonBihomogeneousInt :=
     TopologyByExample.OpenProblems.Solutions.TbeOp4927.preirreducibleSpace
+-- compact-t1-homogeneous-non-bihomogeneous-int: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.OpenProblemFrontierSpaces.CompactT1HomogeneousNonBihomogeneousInt :=
+    TopologyByExample.NoetherianValues.integers
 -- compact-t1-homogeneous-non-bihomogeneous-int: t1 = true
 example : T1Space TopologyByExample.OpenProblemFrontierSpaces.CompactT1HomogeneousNonBihomogeneousInt :=
     inferInstance
@@ -950,6 +1017,29 @@ example : Cardinal.mk (WithDiscreteTopology ℝ) = Cardinal.continuum :=
 -- Condition nontrivial of discrete-reals
 example : Nontrivial (WithDiscreteTopology ℝ) :=
     inferInstance
+-- erdos-star
+noncomputable example : TopologicalSpace TopologyByExample.ErdosStar.Space := inferInstance
+-- erdos-star: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ErdosStar.Space :=
+    TopologyByExample.ErdosStar.isCompletelyMetrizableSpace
+-- erdos-star: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.ErdosStar.Space :=
+    TopologyByExample.ErdosStar.fixedPointProperty
+-- erdos-star: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.ErdosStar.Space :=
+    TopologyByExample.ErdosStar.hasDispersionPoint
+-- erdos-star: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.ErdosStar.Space) :=
+    TopologyByExample.ErdosStar.not_rigid
+-- erdos-star: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.ErdosStar.Space :=
+    TopologyByExample.ErdosStar.separableSpace
+-- erdos-star: weakly-infinite-dimensional = false
+example : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.ErdosStar.Space) :=
+    TopologyByExample.ErdosStar.not_weaklyInfiniteDimensional
+-- Condition nonempty of erdos-star
+example : Nonempty TopologyByExample.ErdosStar.Space :=
+    ⟨TopologyByExample.ErdosStar.tip⟩
 -- extended-topologists-sine-curve
 noncomputable example : TopologicalSpace TopologyByExample.ExtendedTopologistsSineCurve := inferInstance
 -- extended-topologists-sine-curve: arc-connected = true
@@ -1212,6 +1302,9 @@ example : T1Space TopologyByExample.HewittStarDoubledCircle :=
 -- hewitt-star-doubled-circle: t2 = false
 example : ¬(T2Space TopologyByExample.HewittStarDoubledCircle) :=
     TopologyByExample.HewittStarDoubledCircle.not_t2Space
+-- hewitt-star-doubled-circle: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.HewittStarDoubledCircle) :=
+    TopologyByExample.EmbeddedDoubleLimits.circle
 -- Condition nonempty of hewitt-star-doubled-circle
 example : Nonempty TopologyByExample.HewittStarDoubledCircle :=
     inferInstance
@@ -1351,18 +1444,42 @@ example : Nonempty TopologyByExample.KTopology :=
     inferInstance
 -- knaster-deleted-plank-bouquet
 noncomputable example : TopologicalSpace TopologyByExample.KnasterDeletedPlankBouquet := inferInstance
+-- knaster-deleted-plank-bouquet: baire = true
+example : BaireSpace TopologyByExample.KnasterDeletedPlankBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.baire
+-- knaster-deleted-plank-bouquet: cardinality-c = true
+example : Cardinal.mk TopologyByExample.KnasterDeletedPlankBouquet = Cardinal.continuum :=
+    TopologyByExample.BouquetClassical.deleted_card
 -- knaster-deleted-plank-bouquet: completely-regular = true
 example : CompletelyRegularSpace TopologyByExample.KnasterDeletedPlankBouquet :=
     TopologyByExample.KnasterDeletedPlankBouquet.completelyRegularSpace
+-- knaster-deleted-plank-bouquet: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.KnasterDeletedPlankBouquet), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    by have := TopologyByExample.BouquetClassical.deleted_un; exact TopologyByExample.KnasterDowkerBouquet.not_ccc
+-- knaster-deleted-plank-bouquet: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.KnasterDeletedPlankBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.dim_zero
+-- knaster-deleted-plank-bouquet: countable-extent = false
+example : ¬(∀ s : Set TopologyByExample.KnasterDeletedPlankBouquet, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+    by have := TopologyByExample.BouquetClassical.deleted_un; exact TopologyByExample.KnasterDowkerBouquet.not_extent
+-- knaster-deleted-plank-bouquet: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.KnasterDeletedPlankBouquet) :=
+    TopologyByExample.BouquetClassical.deleted_not_tight
 -- knaster-deleted-plank-bouquet: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.KnasterDeletedPlankBouquet :=
     TopologyByExample.KnasterDeletedPlankBouquet.countablyMetacompactSpace
 -- knaster-deleted-plank-bouquet: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.KnasterDeletedPlankBouquet :=
     TopologyByExample.KnasterDeletedPlankBouquet.hasDispersionPoint
+-- knaster-deleted-plank-bouquet: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.KnasterDeletedPlankBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.sequence
 -- knaster-deleted-plank-bouquet: normal = false
 example : ¬(NormalSpace TopologyByExample.KnasterDeletedPlankBouquet) :=
     TopologyByExample.KnasterDeletedPlankBouquet.not_normalSpace
+-- knaster-deleted-plank-bouquet: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.KnasterDeletedPlankBouquet) :=
+    TopologyByExample.BouquetClassical.deleted_not_radial
 -- knaster-deleted-plank-bouquet: t2 = true
 example : T2Space TopologyByExample.KnasterDeletedPlankBouquet :=
     TopologyByExample.KnasterDeletedPlankBouquet.t2Space
@@ -1374,15 +1491,36 @@ example : Nontrivial TopologyByExample.KnasterDeletedPlankBouquet :=
     inferInstance
 -- knaster-omega-one-tychonoff-bouquet
 noncomputable example : TopologicalSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet := inferInstance
+-- knaster-omega-one-tychonoff-bouquet: baire = true
+example : BaireSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.baire
+-- knaster-omega-one-tychonoff-bouquet: cardinality-c = true
+example : Cardinal.mk TopologyByExample.KnasterOmegaOneTychonoffBouquet = Cardinal.continuum :=
+    TopologyByExample.BouquetClassical.sum_card
 -- knaster-omega-one-tychonoff-bouquet: completely-normal = false
 example : ¬(CompletelyNormalSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet) :=
     TopologyByExample.KnasterOmegaOneTychonoffBouquet.not_completelyNormalSpace
+-- knaster-omega-one-tychonoff-bouquet: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.KnasterOmegaOneTychonoffBouquet), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    by have := TopologyByExample.BouquetClassical.sum_un; exact TopologyByExample.KnasterDowkerBouquet.not_ccc
+-- knaster-omega-one-tychonoff-bouquet: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.dim_zero
+-- knaster-omega-one-tychonoff-bouquet: countable-extent = false
+example : ¬(∀ s : Set TopologyByExample.KnasterOmegaOneTychonoffBouquet, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+    by have := TopologyByExample.BouquetClassical.sum_un; exact TopologyByExample.KnasterDowkerBouquet.not_extent
+-- knaster-omega-one-tychonoff-bouquet: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet) :=
+    TopologyByExample.BouquetClassical.sum_not_tight
 -- knaster-omega-one-tychonoff-bouquet: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet :=
     TopologyByExample.KnasterOmegaOneTychonoffBouquet.countablyMetacompactSpace
 -- knaster-omega-one-tychonoff-bouquet: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.KnasterOmegaOneTychonoffBouquet :=
     TopologyByExample.KnasterOmegaOneTychonoffBouquet.hasDispersionPoint
+-- knaster-omega-one-tychonoff-bouquet: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.KnasterOmegaOneTychonoffBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.sequence
 -- knaster-omega-one-tychonoff-bouquet: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet) :=
     TopologyByExample.KnasterOmegaOneTychonoffBouquet.not_locallyConnectedSpace
@@ -1392,6 +1530,9 @@ example : NormalSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet :=
 -- knaster-omega-one-tychonoff-bouquet: paracompact = false
 example : ¬(ParacompactSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet) :=
     TopologyByExample.KnasterOmegaOneTychonoffBouquet.not_paracompactSpace
+-- knaster-omega-one-tychonoff-bouquet: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet) :=
+    TopologyByExample.BouquetClassical.sum_not_radial
 -- knaster-omega-one-tychonoff-bouquet: strongly-connected = false
 example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet) :=
     TopologyByExample.KnasterOmegaOneTychonoffBouquet.not_stronglyConnectedSpace
@@ -2308,9 +2449,27 @@ example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.To
 -- torsion-homeo-non-compact-open-space: compact = true
 example : CompactSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point :=
     TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.compact
+-- torsion-homeo-non-compact-open-space: connected = true
+example : PreconnectedSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.preconnectedSpace
 -- torsion-homeo-non-compact-open-space: countable = true
 example : Countable TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point :=
     TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.countable
+-- torsion-homeo-non-compact-open-space: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.hasIsolatedPoint
+-- torsion-homeo-non-compact-open-space: hyperconnected = false
+example : ¬(PreirreducibleSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point) :=
+    TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.not_preirreducibleSpace
+-- torsion-homeo-non-compact-open-space: noetherian = false
+example : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point) :=
+    TopologyByExample.NoetherianValues.leaves
+-- torsion-homeo-non-compact-open-space: normal = false
+example : ¬(NormalSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point) :=
+    TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.not_normalSpace
+-- torsion-homeo-non-compact-open-space: scattered = false
+example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point) :=
+    TopologyByExample.ScatteredGaps.markers
 -- torsion-homeo-non-compact-open-space: t-d = true
 example : TopologyByExample.TDSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point :=
     TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.td
@@ -2443,6 +2602,9 @@ example : TopologyByExample.DSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
 -- two-omega-one-top-scott: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.TwoOmegaOneTopScottSpace) :=
     TopologyByExample.TwoOmegaOneTopScottSpace.not_firstCountableTopology
+-- two-omega-one-top-scott: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.preirreducibleSpace
 -- two-omega-one-top-scott: noetherian = true
 example : TopologicalSpace.NoetherianSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
     TopologyByExample.TwoOmegaOneTopScottSpace.instNoetherianSpace
@@ -2458,6 +2620,9 @@ example : ¬(TopologyByExample.TDSpace TopologyByExample.TwoOmegaOneTopScottSpac
 -- two-omega-one-top-scott: t0 = true
 example : T0Space TopologyByExample.TwoOmegaOneTopScottSpace :=
     TopologyByExample.TwoOmegaOneTopScottSpace.instT0Space
+-- two-omega-one-top-scott: ultraconnected = false
+example : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.TwoOmegaOneTopScottSpace) :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.not_ultraconnectedSpace
 -- Condition nonempty of two-omega-one-top-scott
 example : Nonempty TopologyByExample.TwoOmegaOneTopScottSpace :=
     inferInstance
@@ -2484,6 +2649,9 @@ example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk Topol
 -- tychonoff-corkscrew: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.TychonoffCorkscrew.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.TychonoffCorkscrew.not_countableChainCondition
+-- tychonoff-corkscrew: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.TychonoffCorkscrew.Space :=
+    TopologyByExample.BouquetClassical.cork_dim
 -- tychonoff-corkscrew: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.TychonoffCorkscrew.Space :=
     TopologyByExample.TychonoffCorkscrew.countablyMetacompactSpace
@@ -2543,6 +2711,9 @@ example : ContractibleSpace TopologyByExample.UniversalDendriteConstruction.Spac
 -- wazewski-universal-dendrite: countable-dense-homogeneous = false
 example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space) :=
     TopologyByExample.PolishSpaces.universalDendrite_not_countableDenseHomogeneous
+-- wazewski-universal-dendrite: cw-complex = false
+example : ¬(TopologyByExample.CWComplexSpace TopologyByExample.UniversalDendriteConstruction.Space) :=
+    TopologyByExample.CWComplexes.universalDendrite_not_cw
 -- wazewski-universal-dendrite: dim-at-most-one = true
 example : TopologyByExample.DimAtMostOneSpace TopologyByExample.UniversalDendriteConstruction.Space :=
     TopologyByExample.PolishSpaces.universalDendrite_dimAtMostOne

@@ -55,6 +55,7 @@ public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.ErdosProperties
 public import TopologyByExample.Spaces.ErdosSigmaCompact
 public import TopologyByExample.Spaces.ErdosSpace
+public import TopologyByExample.Spaces.ErdosStars
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
@@ -96,6 +97,7 @@ public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TightNovak
+public import TopologyByExample.Spaces.TightNovakSeparation
 public import TopologyByExample.Spaces.TodorcevicStrongSResults
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
 public import TopologyByExample.Spaces.WheelAdditionalProperties
@@ -105,9 +107,13 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcTransfers
+public import TopologyByExample.Theorems.BingSupport
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BridgeClassical
+public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CWSums
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -141,6 +147,7 @@ public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.ErdosInfinityFixed
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
@@ -149,11 +156,15 @@ public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HewittSequential
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KCSquare
+public import TopologyByExample.Theorems.KCSquareAttachments
+public import TopologyByExample.Theorems.KCSquareBridge
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -187,6 +198,7 @@ public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
+public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -410,12 +422,30 @@ noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.BingH 
 -- bridge-tree-bing-h: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.BingH :=
     TopologyByExample.BridgeProfiles.BingH.biconnectedSpace
+-- bridge-tree-bing-h: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.BridgeProfiles.BingH ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.BridgeProfiles.BingH.not_power
+-- bridge-tree-bing-h: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.BridgeProfiles.BingH, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.BiconnectedBridgeTree.closed_discrete
+-- bridge-tree-bing-h: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.BingH), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BiconnectedBridgeTree.not_ccc
+-- bridge-tree-bing-h: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.BridgeProfiles.BingH) :=
+    TopologyByExample.BingSupport.bridge_not_tight
 -- bridge-tree-bing-h: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.BingH :=
     TopologyByExample.BridgeProfiles.BingH.countablyMetacompactSpace
+-- bridge-tree-bing-h: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.BingH :=
+    TopologyByExample.BiconnectedBridgeTree.countable_dispersion
 -- bridge-tree-bing-h: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH) :=
     TopologyByExample.BridgeProfiles.BingH.not_hasDispersionPoint
+-- bridge-tree-bing-h: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.BridgeProfiles.BingH :=
+    TopologyByExample.BiconnectedBridgeTree.has_sequence
 -- bridge-tree-bing-h: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.BingH :=
     TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
@@ -428,6 +458,12 @@ example : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.BingH) :=
 -- bridge-tree-bing-h: perfectly-normal = true
 example : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.BingH :=
     TopologyByExample.BridgeProfiles.BingH.perfectlyNormalSpace
+-- bridge-tree-bing-h: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.BridgeProfiles.BingH) :=
+    TopologyByExample.BiconnectedBridgeTree.not_radial
+-- bridge-tree-bing-h: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.BridgeProfiles.BingH)) :=
+    fun h => h TopologyByExample.BiconnectedBridgeTree.meagre
 -- bridge-tree-bing-h: t2 = true
 example : T2Space TopologyByExample.BridgeProfiles.BingH :=
     TopologyByExample.BridgeProfiles.BingH.t2Space
@@ -690,6 +726,9 @@ example : Cardinal.mk TopologyByExample.CollapsedErdosInfinity = Cardinal.contin
 -- collapsed-erdos-dispersion-space: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.CollapsedErdosInfinity) :=
     TopologyByExample.CollapsedErdosInfinity.not_firstCountableTopology
+-- collapsed-erdos-dispersion-space: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.CollapsedErdosInfinity :=
+    TopologyByExample.CompleteErdosInfinity.collapsed_fixedPointProperty
 -- collapsed-erdos-dispersion-space: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.CollapsedErdosInfinity :=
     inferInstance
@@ -918,6 +957,9 @@ example : FirstCountableTopology TopologyByExample.OpenProblemFrontierSpaces.Del
 -- deleted-rational-bernstein-niemytzki-corkscrew: regular = true
 example : RegularSpace TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew :=
     inferInstance
+-- deleted-rational-bernstein-niemytzki-corkscrew: scattered = false
+example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew) :=
+    TopologyByExample.ScatteredGaps.corkscrew
 -- deleted-rational-bernstein-niemytzki-corkscrew: separable = true
 example : TopologicalSpace.SeparableSpace TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew :=
     inferInstance
@@ -947,6 +989,9 @@ example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.
 -- disjoint-cubes: countable-dimensional = true
 example : TopologyByExample.CountableDimensionalSpace TopologyByExample.DisjointCubes :=
     TopologyByExample.DisjointCubes.countableDimensionalSpace
+-- disjoint-cubes: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.DisjointCubes :=
+    TopologyByExample.CWComplexes.disjointCubes_cw
 -- disjoint-cubes: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.DisjointCubes) :=
     TopologyByExample.DisjointCubes.not_embeddableInRealLine
@@ -1023,6 +1068,9 @@ example : ¬(CompactSpace TopologyByExample.DoubledBridgePoint) :=
 -- doubled-bridge-point: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) :=
     TopologyByExample.DoubledBridgePoint.not_hasDispersionPoint
+-- doubled-bridge-point: kc-square = true
+example : TopologyByExample.KCSquare TopologyByExample.DoubledBridgePoint :=
+    TopologyByExample.DoubledBridgePoint.kcSquare
 -- doubled-bridge-point: paracompact = true
 example : ParacompactSpace TopologyByExample.DoubledBridgePoint :=
     inferInstance
@@ -1206,6 +1254,32 @@ example : Nonempty TopologyByExample.ErdosSpace :=
 -- Condition nontrivial of erdos-space
 example : Nontrivial TopologyByExample.ErdosSpace :=
     inferInstance
+-- finite-erdos-star
+noncomputable example : TopologicalSpace TopologyByExample.FiniteErdosStar.Space := inferInstance
+-- finite-erdos-star: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.FiniteErdosStar.Space :=
+    TopologyByExample.FiniteErdosStar.isCompletelyMetrizableSpace
+-- finite-erdos-star: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.FiniteErdosStar.Space) :=
+    TopologyByExample.FiniteErdosStar.not_dimAtMostOne
+-- finite-erdos-star: finite-dimensional = true
+example : TopologyByExample.FiniteDimensionalSpace TopologyByExample.FiniteErdosStar.Space :=
+    TopologyByExample.FiniteErdosStar.finiteDimensional
+-- finite-erdos-star: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.FiniteErdosStar.Space :=
+    TopologyByExample.FiniteErdosStar.fixedPointProperty
+-- finite-erdos-star: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.FiniteErdosStar.Space :=
+    TopologyByExample.FiniteErdosStar.hasDispersionPoint
+-- finite-erdos-star: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.FiniteErdosStar.Space) :=
+    TopologyByExample.FiniteErdosStar.not_rigid
+-- finite-erdos-star: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.FiniteErdosStar.Space :=
+    TopologyByExample.FiniteErdosStar.separableSpace
+-- Condition nonempty of finite-erdos-star
+example : Nonempty TopologyByExample.FiniteErdosStar.Space :=
+    ⟨TopologyByExample.FiniteErdosStar.tip⟩
 -- franklin-rajagopalan-power
 noncomputable example : TopologicalSpace (ℕ → TopologyByExample.FranklinRajagopalan) := inferInstance
 -- franklin-rajagopalan-power: cardinality-c = true
@@ -1320,6 +1394,9 @@ example : TopologyByExample.PathPreconnectedSpace TopologyByExample.HewittConden
 -- hewitt-condensed-comb: regular = true
 example : RegularSpace TopologyByExample.HewittCondensedComb :=
     TopologyByExample.HewittCondensedComb.regularSpace
+-- hewitt-condensed-comb: sequential = true
+example : SequentialSpace TopologyByExample.HewittCondensedComb :=
+    TopologyByExample.HewittBaseCondensation.sequential_comb
 -- hewitt-condensed-comb: strongly-connected = true
 example : TopologyByExample.StronglyConnectedSpace TopologyByExample.HewittCondensedComb :=
     TopologyByExample.HewittCondensedComb.stronglyConnectedSpace
@@ -1746,18 +1823,39 @@ noncomputable example : TopologicalSpace TopologyByExample.TightNovak.Space := i
 -- tight-novak: anticompact = true
 example : TopologyByExample.AnticompactSpace TopologyByExample.TightNovak.Space :=
     TopologyByExample.TightNovak.anticompactSpace
+-- tight-novak: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.TightNovak.Space ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.TightNovak.cardinality.le
+-- tight-novak: cardinality-at-most-c = false
+example : ¬(Cardinal.mk TopologyByExample.TightNovak.Space ≤ Cardinal.continuum) :=
+    TopologyByExample.TightNovak.not_cardinalityAtMostContinuum
 -- tight-novak: countable-tightness = true
 example : TopologyByExample.CountablyTightSpace TopologyByExample.TightNovak.Space :=
     TopologyByExample.TightNovak.countablyTightSpace
 -- tight-novak: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.TightNovak.Space :=
     TopologyByExample.TightNovak.countablyCompactSpace
+-- tight-novak: extremally-disconnected = true
+example : ExtremallyDisconnected TopologyByExample.TightNovak.Space :=
+    TopologyByExample.TightNovak.extremallyDisconnected
 -- tight-novak: finite = false
 example : ¬(Finite TopologyByExample.TightNovak.Space) :=
     TopologyByExample.TightNovak.not_finite
+-- tight-novak: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.TightNovak.Space :=
+    TopologyByExample.TightNovak.hasIsolatedPoint
+-- tight-novak: regular = false
+example : ¬(RegularSpace TopologyByExample.TightNovak.Space) :=
+    TopologyByExample.TightNovak.not_regularSpace
+-- tight-novak: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.TightNovak.Space :=
+    TopologyByExample.TightNovak.separableSpace
 -- tight-novak: t2 = true
 example : T2Space TopologyByExample.TightNovak.Space :=
     TopologyByExample.TightNovak.t2Space
+-- tight-novak: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.TightNovak.Space :=
+    TopologyByExample.TightNovak.totallySeparatedSpace
 -- ultrafilter-rudin-dowker
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterRudinDowker := inferInstance
 -- ultrafilter-rudin-dowker: biconnected = true
@@ -1772,6 +1870,9 @@ example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterR
 -- ultrafilter-rudin-dowker: hyperconnected = true
 example : PreirreducibleSpace TopologyByExample.UltrafilterRudinDowker :=
     TopologyByExample.UltrafilterRudinDowker.preirreducibleSpace
+-- ultrafilter-rudin-dowker: kc-square = true
+example : TopologyByExample.KCSquare TopologyByExample.UltrafilterRudinDowker :=
+    TopologyByExample.KCSquareAttachments.rudin
 -- ultrafilter-rudin-dowker: t1 = true
 example : T1Space TopologyByExample.UltrafilterRudinDowker :=
     TopologyByExample.UltrafilterRudinDowker.t1Space

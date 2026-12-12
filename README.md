@@ -68,10 +68,10 @@ and bibliographies are generated directly from the verified data and built into 
 deployment to the site (`monographs/README.md`):
 
 - **Volume 1 — *Separation, Connectedness, and Covering*** (`01-separation-connectedness-covering`,
-  v0.3.2): **Complete** classification of 30 central properties of general topology. 104 exclusion
+  v0.3.3): **Complete** classification of 30 central properties of general topology. 104 exclusion
   theorems reduce the space of profiles to 1,467 realisable combinations — **1,448 realised in
   ZFC** and **19 conditional** under $\mathsf{CH}$ or a normal binary Souslin tree.
-- **Volume 2 — *Compact Hausdorff Spaces*** (`02-compact-hausdorff`, v0.17.2): Ambient compact
+- **Volume 2 — *Compact Hausdorff Spaces*** (`02-compact-hausdorff`, v0.17.3): Ambient compact
   Hausdorff classification of 28 cardinal, convergence, hereditary, Banach-space (Corson,
   Eberlein, Rosenthal, Valdivia), Stone-duality ($F$-space, extremally disconnected), and
   structural properties. Unconditional ZFC implications leave 598 candidates: **462 (77.3%)
@@ -100,20 +100,20 @@ deployment to the site (`monographs/README.md`):
     properties of $T_0$ spaces (1,426 / 1,510 candidates witnessed in ZFC, 0 unresolved pairs,
     6 complete layers), formalising Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's ABC,
     Day–Kelly exponentiability, Nachbin–Hochster patch duality, and Kleene's fixed-point theorem.
-  - ***Polish Spaces*** (`polish-spaces`, v0.4.5): 31 properties under the ambient Polish
-    hypothesis (2,917 candidates, 230 ZFC witnesses across all 6 dimension strata), formalising
+  - ***Polish Spaces*** (`polish-spaces`, v0.5.1): 31 properties under the ambient Polish
+    hypothesis (2,660 candidates, 262 ZFC witnesses across all 6 dimension strata), formalising
     Herrlich's orderability, Brouwer & Alexandroff–Urysohn characterisations, Hurewicz–Tumarkin,
     Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's homogeneity of the Hilbert cube, Bing's
     homogeneity of the pseudo-arc, Rubin–Schori–Walsh, and Pol's compactum.
-  - ***Homeomorphism Groups*** (`homeomorphism-groups`, v0.11.2): 23 properties of
+  - ***Homeomorphism Groups*** (`homeomorphism-groups`, v0.13.0): 23 properties of
     $\mathrm{Homeo}(X)$ for $T_0$ spaces (Arens's compact-open group theorems, Ford's strong
-    local homogeneity, CDH orbit and stabiliser obstructions, van Mill’s Boolean group, 93 ZFC witnesses among 3,286 candidates).
+    local homogeneity, CDH orbit and stabiliser obstructions, van Mill’s Boolean group, 203 ZFC witnesses among 3,257 candidates).
   - ***[Weak Separation and Compact Subsets](monographs/wip/weak-separation/)*** (v0.2.0)
     studies 15 properties of arbitrary spaces. All 420 signed pairs are decided.
     Of 249 candidate profiles, 218 have ZFC constructions. Diamond supplies all 31 others,
     ten of which are excluded under PFA together with $\mathfrak t=\mathfrak c$.
-  - ***Other Properties*** (`other-properties`, v0.2.3): 26-property consolidation of the six
-    earlier foundational studies (3,075 ZFC + 51 conditional out of 5,226 candidates).
+  - ***Other Properties*** (`other-properties`, v0.3.1): 26-property consolidation of the six
+    earlier foundational studies (3,171 ZFC + 51 conditional out of 5,226 candidates).
 
 ### 2. The Canonical Catalogue (`content/`)
 
