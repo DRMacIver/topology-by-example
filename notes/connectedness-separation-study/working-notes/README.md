@@ -41,6 +41,10 @@ $\aleph_1$ disjoint cuts between fixed points into a continuous
 function separating them with countable fibres outside countably
 many levels. It arranges countably many such functions to vary on
 pairwise disjoint closed sets avoiding the original cores.
+The [component intersection argument](two-core-intersection.md) gives
+a common closed set in a single real-function class if no subcandidate
+admits a further disjoint closed core. It localizes the countable
+deletions so they can accumulate only on that set.
 The [affine cut obstruction](two-core-affine.md) rules out bounded
 finite endpoint words and some unbounded ones in a proposed
 infinite-subspace construction for the two-piece case.
