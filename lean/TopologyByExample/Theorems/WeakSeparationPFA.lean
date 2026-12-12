@@ -87,4 +87,27 @@ theorem anticompact_of_pfa_tower_kcSquare [h : KCSquare X] [CountablyTightSpace 
 
 end CompactHausdorff
 
+namespace Forcing
+
+/-- The two hypotheses used for the negative direction hold together in a countable
+transitive model, relative to a countable transitive ground model with a supercompact.
+This projects the joint model certificate used for sequence closures. -/
+def weakSeparationModel : ConsistentRelativeToSupercompact
+    (SetTheory.PFA ∧ towerNumber = 𝔠) where
+  sentence := .and pfaSentence towerNumberEqContinuumSentence
+  isSentence := by
+    change max _ _ = 0
+    rw [isSentence_pfaSentence, isSentence_towerNumberEqContinuumSentence]
+    rfl
+  faithful := and_congr satisfies_pfaSentence_univ_iff
+    satisfies_towerNumberEqContinuumSentence_univ_iff
+  model := by
+    intro M κ hκ
+    obtain ⟨N, _, hp, _, _, _, _, _, _, _, _, _, _, ht, _⟩ :=
+      exists_ctm_model12_pfa_of_supercompact M hκ
+    have : TransitiveModel N.carrier := N.model
+    exact ⟨N, hp, satisfies_towerNumberEqContinuumSentence_iff.mpr ht⟩
+
+end Forcing
+
 end TopologyByExample

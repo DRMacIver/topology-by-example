@@ -52,6 +52,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.Helly
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
+public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.TodorcevicStrongS
@@ -230,7 +231,7 @@ theorem fact11 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
 theorem fact12 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology (TopologyByExample.SuslinDoubleArrow.ConditionalSpace branchAxiom1) := TopologyByExample.SuslinDoubleArrow.Conditional.firstCountableTopology
 @[nolint unusedArguments]
 theorem fact13 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Cardinal.mk (TopologyByExample.SuslinDoubleArrow.ConditionalSpace branchAxiom1) ≤ Cardinal.continuum :=
-  propLogic128 _ _ _ _ (fact0 branchAxiom1) (fact3 branchAxiom1) (fact12 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := (TopologyByExample.SuslinDoubleArrow.ConditionalSpace branchAxiom1)))
+  propLogic129 _ _ _ _ (fact0 branchAxiom1) (fact3 branchAxiom1) (fact12 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := (TopologyByExample.SuslinDoubleArrow.ConditionalSpace branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact14 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Cardinal.mk TopologyByExample.FranklinCompact.Space ≤ Cardinal.continuum := TopologyByExample.FranklinCompact.cardinalityAtMostContinuum
 @[nolint unusedArguments]
@@ -336,7 +337,7 @@ theorem fact46 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
   propLogic25 _ _ _ (fact44 branchAxiom1) (fact7 branchAxiom1) (fun _ h2 ↦ «conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := (TopologyByExample.FranklinCompact.Space)) (h2 := h2))
 @[nolint unusedArguments]
 theorem fact47 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinDoubleArrow.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)) :=
-  propLogic98 _ _ _ (fact46 branchAxiom1) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.SuslinDoubleArrow.ConditionalSpace branchAxiom1)) (Y := (TopologyByExample.FranklinCompact.Space)))
+  propLogic99 _ _ _ (fact46 branchAxiom1) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.SuslinDoubleArrow.ConditionalSpace branchAxiom1)) (Y := (TopologyByExample.FranklinCompact.Space)))
 @[nolint unusedArguments]
 theorem fact48 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PerfectlyNormalSpace (TopologyByExample.SuslinDoubleArrow.ConditionalSpace branchAxiom1) := TopologyByExample.SuslinDoubleArrow.Conditional.perfectlyNormalSpace
 @[nolint unusedArguments]
@@ -469,7 +470,7 @@ theorem fact5 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTr
 theorem fact6 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology (TopologyByExample.SuslinDoubleArrow.ConditionalSpace branchAxiom1) := TopologyByExample.SuslinDoubleArrow.Conditional.firstCountableTopology
 @[nolint unusedArguments]
 theorem fact7 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Cardinal.mk (TopologyByExample.SuslinDoubleArrow.ConditionalSpace branchAxiom1) ≤ Cardinal.continuum :=
-  propLogic128 _ _ _ _ (fact0 branchAxiom1) (fact1 branchAxiom1) (fact6 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := (TopologyByExample.SuslinDoubleArrow.ConditionalSpace branchAxiom1)))
+  propLogic129 _ _ _ _ (fact0 branchAxiom1) (fact1 branchAxiom1) (fact6 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := (TopologyByExample.SuslinDoubleArrow.ConditionalSpace branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact8 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.SuslinDoubleArrow.ConditionalSpace branchAxiom1) :=
   propLogic17 _ _ _ _ (fact0 branchAxiom1) (fact1 branchAxiom1) (fact7 branchAxiom1) (fun _ _ h3 ↦ «conditional_rule.compact-t2-cardinality-at-most-c-implies-weight-at-most-c» (X := (TopologyByExample.SuslinDoubleArrow.ConditionalSpace branchAxiom1)) (h3 := h3))
@@ -860,7 +861,7 @@ theorem fact89 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
   propLogic10 _ _ _ (fact85 branchAxiom1) («conditional_rule.sum-countable-tightness» (X := ((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space))) (Y := (TopologyByExample.CompactFranklinRajagopalan)))
 @[nolint unusedArguments]
 theorem fact90 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.UniformCone (((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)) ⊕ (TopologyByExample.CompactFranklinRajagopalan)))) :=
-  propLogic120 _ _ _ _ (fact4 branchAxiom1) (fact26 branchAxiom1) (fact89 branchAxiom1) («conditional_rule.uniform-cone-countable-tightness» (X := (((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)) ⊕ (TopologyByExample.CompactFranklinRajagopalan))))
+  propLogic121 _ _ _ _ (fact4 branchAxiom1) (fact26 branchAxiom1) (fact89 branchAxiom1) («conditional_rule.uniform-cone-countable-tightness» (X := (((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)) ⊕ (TopologyByExample.CompactFranklinRajagopalan))))
 @[nolint unusedArguments]
 theorem fact91 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.RadialSpace (TopologyByExample.UniformCone (((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)) ⊕ (TopologyByExample.CompactFranklinRajagopalan)))) :=
   propLogic57 _ _ (fact89 branchAxiom1) («conditional_rule.uniform-cone-not-radial-non-countably-tight» (X := (((TopologyByExample.SuslinCantorCone.ConditionalSpace branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)) ⊕ (TopologyByExample.CompactFranklinRajagopalan))))
@@ -1065,7 +1066,7 @@ theorem fact17 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
   propLogic3 _ _ (fact16 branchAxiom1) (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.SuslinParovicenkoZeroDim.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact18 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Cardinal.mk (TopologyByExample.SuslinParovicenkoZeroDim.Space branchAxiom1) ≤ Cardinal.continuum :=
-  propLogic127 _ _ _ _ _ (fact0 branchAxiom1) (fact3 branchAxiom1) (fact15 branchAxiom1) (fact17 branchAxiom1) (fun _ _ _ h4 ↦ «conditional_rule.compact-t2-frechet-urysohn-ccc-implies-cardinality-at-most-c» (X := (TopologyByExample.SuslinParovicenkoZeroDim.Space branchAxiom1)) (h4 := h4))
+  propLogic128 _ _ _ _ _ (fact0 branchAxiom1) (fact3 branchAxiom1) (fact15 branchAxiom1) (fact17 branchAxiom1) (fun _ _ _ h4 ↦ «conditional_rule.compact-t2-frechet-urysohn-ccc-implies-cardinality-at-most-c» (X := (TopologyByExample.SuslinParovicenkoZeroDim.Space branchAxiom1)) (h4 := h4))
 @[nolint unusedArguments]
 theorem fact19 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Cardinal.mk (TopologyByExample.UniformCone (TopologyByExample.SuslinParovicenkoZeroDim.Space branchAxiom1)) ≤ Cardinal.continuum :=
   propLogic54 _ _ (fact18 branchAxiom1) («conditional_rule.uniform-cone-cardinality-at-most-c» (X := (TopologyByExample.SuslinParovicenkoZeroDim.Space branchAxiom1)))
@@ -1365,7 +1366,7 @@ theorem fact54 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.boundin
   propLogic46 _ _ _ (fact51 branchAxiom1) (fact53 branchAxiom1) (fun _ h2 ↦ «conditional_rule.not-has-nontrivial-convergent-sequence-t1-implies-sequentially-discrete» (X := (TopologyByExample.ConcentricCircles)) (h2 := h2))
 @[nolint unusedArguments]
 theorem fact55 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.OnePointTodorcevicStrongS) ⊕ (TopologyByExample.ConcentricCircles)) :=
-  propLogic98 _ _ _ (fact54 branchAxiom1) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.OnePointTodorcevicStrongS)) (Y := (TopologyByExample.ConcentricCircles)))
+  propLogic99 _ _ _ (fact54 branchAxiom1) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.OnePointTodorcevicStrongS)) (Y := (TopologyByExample.ConcentricCircles)))
 @[nolint unusedArguments]
 theorem fact56 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.TodorcevicStrongSSpace) :=
   propLogic27 _ _ (fact13 branchAxiom1) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-cardinality-at-most-c» (X := (TopologyByExample.TodorcevicStrongSSpace)))
@@ -1549,13 +1550,13 @@ theorem fact11 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(C
 theorem fact12 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : FirstCountableTopology (TopologyByExample.CHCompactSSpace.Space branchAxiom1) := TopologyByExample.CHCompactSSpace.firstCountableTopology
 @[nolint unusedArguments]
 theorem fact13 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.CHCompactSSpace.Space branchAxiom1) ≤ Cardinal.continuum :=
-  propLogic128 _ _ _ _ (fact0 branchAxiom1) (fact3 branchAxiom1) (fact12 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := (TopologyByExample.CHCompactSSpace.Space branchAxiom1)))
+  propLogic129 _ _ _ _ (fact0 branchAxiom1) (fact3 branchAxiom1) (fact12 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := (TopologyByExample.CHCompactSSpace.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact14 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : FirstCountableTopology Circle :=
   propLogic3 _ _ (fact4 branchAxiom1) (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (Circle)))
 @[nolint unusedArguments]
 theorem fact15 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk Circle ≤ Cardinal.continuum :=
-  propLogic128 _ _ _ _ (fact1 branchAxiom1) (fact5 branchAxiom1) (fact14 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := (Circle)))
+  propLogic129 _ _ _ _ (fact1 branchAxiom1) (fact5 branchAxiom1) (fact14 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := (Circle)))
 @[nolint unusedArguments]
 theorem fact16 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk ((TopologyByExample.CHCompactSSpace.Space branchAxiom1) ⊕ (Circle)) ≤ Cardinal.continuum :=
   propLogic0 _ _ _ (fact13 branchAxiom1) (fact15 branchAxiom1) («conditional_rule.sum-cardinality-at-most-c» (X := (TopologyByExample.CHCompactSSpace.Space branchAxiom1)) (Y := (Circle)))
@@ -1716,7 +1717,7 @@ theorem fact68 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T
 theorem fact69 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) := TopologyByExample.CompactHausdorff.circle_not_linearlyOrderable
 @[nolint unusedArguments]
 theorem fact70 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ZeroDimensionalSpace Circle) :=
-  propLogic131 _ _ _ _ _ (fact1 branchAxiom1) (fact5 branchAxiom1) (fact4 branchAxiom1) (fact69 branchAxiom1) (fun _ _ _ _ ↦ «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (Circle)))
+  propLogic132 _ _ _ _ _ (fact1 branchAxiom1) (fact5 branchAxiom1) (fact4 branchAxiom1) (fact69 branchAxiom1) (fun _ _ _ _ ↦ «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (Circle)))
 @[nolint unusedArguments]
 theorem fact71 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ZeroDimensionalSpace ((TopologyByExample.CHCompactSSpace.Space branchAxiom1) ⊕ (Circle))) :=
   propLogic31 _ _ _ (fact70 branchAxiom1) («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.CHCompactSSpace.Space branchAxiom1)) (Y := (Circle)))
@@ -1842,7 +1843,7 @@ theorem fact15 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(C
 theorem fact16 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : FirstCountableTopology (TopologyByExample.CHCompactSSpace.Space branchAxiom1) := TopologyByExample.CHCompactSSpace.firstCountableTopology
 @[nolint unusedArguments]
 theorem fact17 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.CHCompactSSpace.Space branchAxiom1) ≤ Cardinal.continuum :=
-  propLogic128 _ _ _ _ (fact0 branchAxiom1) (fact3 branchAxiom1) (fact16 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := (TopologyByExample.CHCompactSSpace.Space branchAxiom1)))
+  propLogic129 _ _ _ _ (fact0 branchAxiom1) (fact3 branchAxiom1) (fact16 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := (TopologyByExample.CHCompactSSpace.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact18 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.UniformCone (TopologyByExample.CHCompactSSpace.Space branchAxiom1)) ≤ Cardinal.continuum :=
   propLogic54 _ _ (fact17 branchAxiom1) («conditional_rule.uniform-cone-cardinality-at-most-c» (X := (TopologyByExample.CHCompactSSpace.Space branchAxiom1)))
@@ -2018,7 +2019,7 @@ theorem fact10 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(C
 theorem fact11 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : FirstCountableTopology (TopologyByExample.KunenChCorsonCube.Space branchAxiom1) := TopologyByExample.KunenChCorsonCube.firstCountableTopology
 @[nolint unusedArguments]
 theorem fact12 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.KunenChCorsonCube.Space branchAxiom1) ≤ Cardinal.continuum :=
-  propLogic128 _ _ _ _ (fact0 branchAxiom1) (fact3 branchAxiom1) (fact11 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := (TopologyByExample.KunenChCorsonCube.Space branchAxiom1)))
+  propLogic129 _ _ _ _ (fact0 branchAxiom1) (fact3 branchAxiom1) (fact11 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := (TopologyByExample.KunenChCorsonCube.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact13 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.UniformCone (TopologyByExample.KunenChCorsonCube.Space branchAxiom1)) ≤ Cardinal.continuum :=
   propLogic54 _ _ (fact12 branchAxiom1) («conditional_rule.uniform-cone-cardinality-at-most-c» (X := (TopologyByExample.KunenChCorsonCube.Space branchAxiom1)))
@@ -2188,7 +2189,7 @@ theorem fact12 (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.
   propLogic73 _ _ _ _ (fact0 branchAxiom1) (fact11 branchAxiom1) (fact8 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.compact-first-countable-t1-implies-cardinality-at-most-c» (X := (TopologyByExample.StoneCechOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact13 (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.StoneCechOmegaOne.Space) :=
-  propLogic134 _ _ (fact7 branchAxiom1) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-countable-tightness» (X := (TopologyByExample.StoneCechOmegaOne.Space)))
+  propLogic135 _ _ (fact7 branchAxiom1) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-countable-tightness» (X := (TopologyByExample.StoneCechOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact14 (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(SequentialSpace TopologyByExample.StoneCechOmegaOne.Space) :=
   propLogic8 _ _ (fact13 branchAxiom1) (fun _ ↦ «conditional_rule.sequential-implies-countable-tightness» (X := (TopologyByExample.StoneCechOmegaOne.Space)))
@@ -2197,10 +2198,10 @@ theorem fact15 (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.
   propLogic11 _ _ (fact14 branchAxiom1) (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.StoneCechOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact16 (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(SeqCompactSpace TopologyByExample.StoneCechOmegaOne.Space) :=
-  propLogic139 _ _ _ (fact7 branchAxiom1) (fact1 branchAxiom1) (fun _ _ ↦ «conditional_rule.contains-beta-nat-t2-implies-not-sequentially-compact» (X := (TopologyByExample.StoneCechOmegaOne.Space)))
+  propLogic140 _ _ _ (fact7 branchAxiom1) (fact1 branchAxiom1) (fun _ _ ↦ «conditional_rule.contains-beta-nat-t2-implies-not-sequentially-compact» (X := (TopologyByExample.StoneCechOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact17 (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.RadialSpace TopologyByExample.StoneCechOmegaOne.Space) :=
-  propLogic106 _ _ _ _ (fact0 branchAxiom1) (fact1 branchAxiom1) (fact16 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.radial-compact-t2-implies-sequentially-compact» (X := (TopologyByExample.StoneCechOmegaOne.Space)))
+  propLogic107 _ _ _ _ (fact0 branchAxiom1) (fact1 branchAxiom1) (fact16 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.radial-compact-t2-implies-sequentially-compact» (X := (TopologyByExample.StoneCechOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact18 (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ExtremallyDisconnected TopologyByExample.StoneCechOmegaOne.Space := TopologyByExample.StoneCechOmegaOne.extremallyDisconnected
 @[nolint unusedArguments]
@@ -2223,7 +2224,7 @@ theorem fact24 (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.
   propLogic11 _ _ (fact5 branchAxiom1) (fun _ ↦ «conditional_rule.hereditarily-separable-implies-separable» (X := (TopologyByExample.StoneCechOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact25 (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.ScatteredSpace TopologyByExample.StoneCechOmegaOne.Space) :=
-  propLogic105 _ _ _ (fact0 branchAxiom1) (fact16 branchAxiom1) (fun _ _ ↦ «conditional_rule.compact-scattered-implies-sequentially-compact» (X := (TopologyByExample.StoneCechOmegaOne.Space)))
+  propLogic106 _ _ _ (fact0 branchAxiom1) (fact16 branchAxiom1) (fun _ _ ↦ «conditional_rule.compact-scattered-implies-sequentially-compact» (X := (TopologyByExample.StoneCechOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact26 (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : TotallySeparatedSpace TopologyByExample.StoneCechOmegaOne.Space :=
   propLogic24 _ _ _ (fact18 branchAxiom1) (fact1 branchAxiom1) (fun _ _ ↦ «conditional_rule.extremally-disconnected-t2-implies-totally-separated» (X := (TopologyByExample.StoneCechOmegaOne.Space)))
@@ -2235,7 +2236,7 @@ theorem fact28 (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.
   propLogic4 _ _ (fact0 branchAxiom1) (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.StoneCechOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact29 (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ZeroDimensionalSpace TopologyByExample.StoneCechOmegaOne.Space :=
-  propLogic102 _ _ _ _ (fact1 branchAxiom1) (fact27 branchAxiom1) (fact28 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional» (X := (TopologyByExample.StoneCechOmegaOne.Space)))
+  propLogic103 _ _ _ _ (fact1 branchAxiom1) (fact27 branchAxiom1) (fact28 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional» (X := (TopologyByExample.StoneCechOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact30 (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : TopologyByExample.FSpace TopologyByExample.StoneCechOmegaOne.Space :=
   propLogic4 _ _ (fact18 branchAxiom1) (fun _ ↦ «conditional_rule.extremally-disconnected-implies-f-space» (X := (TopologyByExample.StoneCechOmegaOne.Space)))
@@ -2625,10 +2626,10 @@ theorem fact3 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
 theorem fact4 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.ContainsBetaNat (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1) := TopologyByExample.FedorchukConeBetaNat.containsBetaNat
 @[nolint unusedArguments]
 theorem fact5 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(SeqCompactSpace (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)) :=
-  propLogic139 _ _ _ (fact4 branchAxiom1) (fact1 branchAxiom1) (fun _ _ ↦ «conditional_rule.contains-beta-nat-t2-implies-not-sequentially-compact» (X := (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)))
+  propLogic140 _ _ _ (fact4 branchAxiom1) (fact1 branchAxiom1) (fun _ _ ↦ «conditional_rule.contains-beta-nat-t2-implies-not-sequentially-compact» (X := (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact6 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Countable (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)) :=
-  propLogic105 _ _ _ (fact0 branchAxiom1) (fact5 branchAxiom1) (fun _ _ ↦ «conditional_rule.compact-countable-implies-sequentially-compact» (X := (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)))
+  propLogic106 _ _ _ (fact0 branchAxiom1) (fact5 branchAxiom1) (fun _ _ ↦ «conditional_rule.compact-countable-implies-sequentially-compact» (X := (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact7 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Cardinal.mk (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1) ≤ Cardinal.continuum) :=
   propLogic92 _ _ (fact4 branchAxiom1) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-cardinality-at-most-c» (X := (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)))
@@ -2655,16 +2656,16 @@ theorem fact15 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic73 _ _ _ _ (fact0 branchAxiom1) (fact14 branchAxiom1) (fact7 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.compact-first-countable-t1-implies-cardinality-at-most-c» (X := (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact16 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(FrechetUrysohnSpace (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)) :=
-  propLogic126 _ _ _ _ _ (fact0 branchAxiom1) (fact1 branchAxiom1) (fact13 branchAxiom1) (fact7 branchAxiom1) (fun _ _ _ h4 ↦ «conditional_rule.compact-t2-frechet-urysohn-ccc-implies-cardinality-at-most-c» (X := (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)) (h4 := h4))
+  propLogic127 _ _ _ _ _ (fact0 branchAxiom1) (fact1 branchAxiom1) (fact13 branchAxiom1) (fact7 branchAxiom1) (fun _ _ _ h4 ↦ «conditional_rule.compact-t2-frechet-urysohn-ccc-implies-cardinality-at-most-c» (X := (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)) (h4 := h4))
 @[nolint unusedArguments]
 theorem fact17 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)) :=
-  propLogic134 _ _ (fact4 branchAxiom1) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-countable-tightness» (X := (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)))
+  propLogic135 _ _ (fact4 branchAxiom1) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-countable-tightness» (X := (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact18 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(SequentialSpace (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)) :=
   propLogic8 _ _ (fact17 branchAxiom1) (fun _ ↦ «conditional_rule.sequential-implies-countable-tightness» (X := (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact19 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.RadialSpace (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)) :=
-  propLogic106 _ _ _ _ (fact0 branchAxiom1) (fact1 branchAxiom1) (fact5 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.radial-compact-t2-implies-sequentially-compact» (X := (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)))
+  propLogic107 _ _ _ _ (fact0 branchAxiom1) (fact1 branchAxiom1) (fact5 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.radial-compact-t2-implies-sequentially-compact» (X := (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact20 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)) := TopologyByExample.FedorchukConeBetaNat.not_hasNontrivialConvergentSequence
 @[nolint unusedArguments]
@@ -2675,7 +2676,7 @@ theorem fact22 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic8 _ _ (fact17 branchAxiom1) (fun _ ↦ «conditional_rule.hereditarily-separable-implies-countable-tightness» (X := (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact23 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)) :=
-  propLogic105 _ _ _ (fact0 branchAxiom1) (fact5 branchAxiom1) (fun _ _ ↦ «conditional_rule.compact-scattered-implies-sequentially-compact» (X := (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)))
+  propLogic106 _ _ _ (fact0 branchAxiom1) (fact5 branchAxiom1) (fun _ _ ↦ «conditional_rule.compact-scattered-implies-sequentially-compact» (X := (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact24 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : PreconnectedSpace (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1) := TopologyByExample.FedorchukConeBetaNat.preconnectedSpace
 @[nolint unusedArguments]
@@ -2700,7 +2701,7 @@ theorem fact28 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   exact h39
 @[nolint unusedArguments]
 theorem fact29 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.DyadicSpace (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)) :=
-  propLogic137 _ _ _ (fact3 branchAxiom1) (fact20 branchAxiom1) (fun _ h2 ↦ «conditional_rule.dyadic-infinite-implies-has-nontrivial-convergent-sequence» (X := (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)) (h2 := h2))
+  propLogic138 _ _ _ (fact3 branchAxiom1) (fact20 branchAxiom1) (fun _ h2 ↦ «conditional_rule.dyadic-infinite-implies-has-nontrivial-convergent-sequence» (X := (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)) (h2 := h2))
 @[nolint unusedArguments]
 theorem fact30 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)) :=
   propLogic38 _ _ _ (fact8 branchAxiom1) (fact7 branchAxiom1) (fun _ _ ↦ «conditional_rule.corson-compact-weight-at-most-c-implies-cardinality-at-most-c» (X := (TopologyByExample.FedorchukConeBetaNat.Space branchAxiom1)))
@@ -2933,7 +2934,7 @@ theorem fact35 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic3 _ _ (fact34 branchAxiom1) (fun _ ↦ «conditional_rule.hereditarily-separable-implies-countable-tightness» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact36 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace ((TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1) × (TopologyByExample.Fedorchuk.Space branchAxiom1)) :=
-  propLogic141 _ _ _ _ _ _ _ (fact0 branchAxiom1) (fact3 branchAxiom1) (fact33 branchAxiom1) (fact35 branchAxiom1) («conditional_rule.product-countable-tightness-compact-t2» (X := (TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1)) (Y := (TopologyByExample.Fedorchuk.Space branchAxiom1)))
+  propLogic142 _ _ _ _ _ _ _ (fact0 branchAxiom1) (fact3 branchAxiom1) (fact33 branchAxiom1) (fact35 branchAxiom1) («conditional_rule.product-countable-tightness-compact-t2» (X := (TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1)) (Y := (TopologyByExample.Fedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact37 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(FrechetUrysohnSpace (TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1)) :=
   propLogic85 _ _ _ (fact27 branchAxiom1) (fact29 branchAxiom1) (fun _ _ ↦ «conditional_rule.sequentially-discrete-frechet-urysohn-implies-discrete» (X := (TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1)))
@@ -2954,7 +2955,7 @@ theorem fact41 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic30 _ _ _ (fact26 branchAxiom1) (fact40 branchAxiom1) («conditional_rule.product-has-nontrivial-convergent-sequence» (X := (TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1)) (Y := (TopologyByExample.Fedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact42 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(SeqCompactSpace ((TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1) × (TopologyByExample.Fedorchuk.Space branchAxiom1))) :=
-  propLogic142 _ _ _ (fact11 branchAxiom1) (fact41 branchAxiom1) (fun _ h2 ↦ «conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := ((TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1) × (TopologyByExample.Fedorchuk.Space branchAxiom1))) (h2 := h2))
+  propLogic143 _ _ _ (fact11 branchAxiom1) (fact41 branchAxiom1) (fun _ h2 ↦ «conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := ((TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1) × (TopologyByExample.Fedorchuk.Space branchAxiom1))) (h2 := h2))
 @[nolint unusedArguments]
 theorem fact43 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1) × (TopologyByExample.Fedorchuk.Space branchAxiom1))) :=
   propLogic78 _ _ (fact36 branchAxiom1) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-countable-tightness» (X := ((TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1) × (TopologyByExample.Fedorchuk.Space branchAxiom1))))
@@ -2989,7 +2990,7 @@ theorem fact52 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic32 _ _ _ (fact49 branchAxiom1) (fact51 branchAxiom1) (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact53 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompletelyNormalSpace ((TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1) × (TopologyByExample.Fedorchuk.Space branchAxiom1))) :=
-  propLogic143 _ _ _ _ _ _ _ _ _ (fact0 branchAxiom1) (fact25 branchAxiom1) (fact8 branchAxiom1) (fact52 branchAxiom1) («conditional_rule.product-completely-normal-compact-t1-infinite» (X := (TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1)) (Y := (TopologyByExample.Fedorchuk.Space branchAxiom1)))
+  propLogic144 _ _ _ _ _ _ _ _ _ (fact0 branchAxiom1) (fact25 branchAxiom1) (fact8 branchAxiom1) (fact52 branchAxiom1) («conditional_rule.product-completely-normal-compact-t1-infinite» (X := (TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1)) (Y := (TopologyByExample.Fedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact54 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1)) :=
   propLogic11 _ _ (fact13 branchAxiom1) (fun _ ↦ «conditional_rule.hereditarily-separable-implies-separable» (X := (TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1)))
@@ -3003,7 +3004,7 @@ theorem fact56 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic4 _ _ (fact0 branchAxiom1) (fun _ ↦ «conditional_rule.compact-implies-paracompact» (X := (TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact57 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1)) :=
-  propLogic136 _ _ _ _ (fact56 branchAxiom1) (fact3 branchAxiom1) (fact28 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.paracompact-t2-scattered-implies-zero-dimensional» (X := (TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1)))
+  propLogic137 _ _ _ _ (fact56 branchAxiom1) (fact3 branchAxiom1) (fact28 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.paracompact-t2-scattered-implies-zero-dimensional» (X := (TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact58 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1) × (TopologyByExample.Fedorchuk.Space branchAxiom1))) :=
   have _h114 : Nonempty (TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1) := (condition9 branchAxiom1)
@@ -3059,7 +3060,7 @@ theorem fact69 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
 theorem fact70 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∃ o : LinearOrder ((TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1) × (TopologyByExample.Fedorchuk.Space branchAxiom1)), @OrderTopology ((TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1) × (TopologyByExample.Fedorchuk.Space branchAxiom1)) _ o.toPreorder) :=
   have _h143 : Nonempty (TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1) := (condition9 branchAxiom1)
   have _h144 : Nonempty (TopologyByExample.Fedorchuk.Space branchAxiom1) := (condition10 branchAxiom1)
-  propLogic104 _ _ _ _ _ (fact0 branchAxiom1) (fact69 branchAxiom1) («conditional_rule.product-linearly-orderable-compact-factors» (X := (TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1)) (Y := (TopologyByExample.Fedorchuk.Space branchAxiom1)))
+  propLogic105 _ _ _ _ _ (fact0 branchAxiom1) (fact69 branchAxiom1) («conditional_rule.product-linearly-orderable-compact-factors» (X := (TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1)) (Y := (TopologyByExample.Fedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact71 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.DyadicSpace (TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1)) :=
   propLogic8 _ _ (fact12 branchAxiom1) (fun _ ↦ «conditional_rule.dyadic-implies-ccc» (X := (TopologyByExample.ConnectedFedorchukDuplicate.Space branchAxiom1)))
@@ -3203,7 +3204,7 @@ theorem fact31 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
 theorem fact32 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1) := TopologyByExample.FedorchukPartialDuplicate.countablyTightSpace
 @[nolint unusedArguments]
 theorem fact33 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace ((TopologyByExample.Fedorchuk.Space branchAxiom1) × (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1)) :=
-  propLogic141 _ _ _ _ _ _ _ (fact0 branchAxiom1) (fact3 branchAxiom1) (fact31 branchAxiom1) (fact32 branchAxiom1) («conditional_rule.product-countable-tightness-compact-t2» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)) (Y := (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1)))
+  propLogic142 _ _ _ _ _ _ _ (fact0 branchAxiom1) (fact3 branchAxiom1) (fact31 branchAxiom1) (fact32 branchAxiom1) («conditional_rule.product-countable-tightness-compact-t2» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)) (Y := (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact34 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace.SeparableSpace (TopologyByExample.Fedorchuk.Space branchAxiom1) :=
   propLogic4 _ _ (fact30 branchAxiom1) (fun _ ↦ «conditional_rule.hereditarily-separable-implies-separable» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)))
@@ -3226,7 +3227,7 @@ theorem fact39 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic30 _ _ _ (fact37 branchAxiom1) (fact38 branchAxiom1) («conditional_rule.product-has-nontrivial-convergent-sequence» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)) (Y := (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact40 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(SeqCompactSpace ((TopologyByExample.Fedorchuk.Space branchAxiom1) × (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1))) :=
-  propLogic142 _ _ _ (fact12 branchAxiom1) (fact39 branchAxiom1) (fun _ h2 ↦ «conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := ((TopologyByExample.Fedorchuk.Space branchAxiom1) × (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1))) (h2 := h2))
+  propLogic143 _ _ _ (fact12 branchAxiom1) (fact39 branchAxiom1) (fun _ h2 ↦ «conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := ((TopologyByExample.Fedorchuk.Space branchAxiom1) × (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1))) (h2 := h2))
 @[nolint unusedArguments]
 theorem fact41 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Fedorchuk.Space branchAxiom1) × (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1))) :=
   propLogic78 _ _ (fact33 branchAxiom1) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-countable-tightness» (X := ((TopologyByExample.Fedorchuk.Space branchAxiom1) × (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1))))
@@ -3267,7 +3268,7 @@ theorem fact52 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic32 _ _ _ (fact49 branchAxiom1) (fact51 branchAxiom1) (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact53 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompletelyNormalSpace ((TopologyByExample.Fedorchuk.Space branchAxiom1) × (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1))) :=
-  propLogic143 _ _ _ _ _ _ _ _ _ (fact0 branchAxiom1) (fact48 branchAxiom1) (fact9 branchAxiom1) (fact52 branchAxiom1) («conditional_rule.product-completely-normal-compact-t1-infinite» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)) (Y := (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1)))
+  propLogic144 _ _ _ _ _ _ _ _ _ (fact0 branchAxiom1) (fact48 branchAxiom1) (fact9 branchAxiom1) (fact52 branchAxiom1) («conditional_rule.product-completely-normal-compact-t1-infinite» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)) (Y := (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact54 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1)) :=
   propLogic11 _ _ (fact23 branchAxiom1) (fun _ ↦ «conditional_rule.hereditarily-separable-implies-separable» (X := (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1)))
@@ -3327,7 +3328,7 @@ theorem fact67 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
 theorem fact68 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∃ o : LinearOrder ((TopologyByExample.Fedorchuk.Space branchAxiom1) × (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1)), @OrderTopology ((TopologyByExample.Fedorchuk.Space branchAxiom1) × (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1)) _ o.toPreorder) :=
   have _h131 : Nonempty (TopologyByExample.Fedorchuk.Space branchAxiom1) := (condition10 branchAxiom1)
   have _h132 : Nonempty (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1) := (condition11 branchAxiom1)
-  propLogic104 _ _ _ _ _ (fact0 branchAxiom1) (fact67 branchAxiom1) («conditional_rule.product-linearly-orderable-compact-factors» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)) (Y := (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1)))
+  propLogic105 _ _ _ _ _ (fact0 branchAxiom1) (fact67 branchAxiom1) («conditional_rule.product-linearly-orderable-compact-factors» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)) (Y := (TopologyByExample.FedorchukPartialDuplicate.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact69 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.DyadicSpace (TopologyByExample.Fedorchuk.Space branchAxiom1)) :=
   propLogic39 _ _ _ (fact61 branchAxiom1) (fact20 branchAxiom1) (fun _ _ ↦ «conditional_rule.dyadic-completely-normal-implies-metrizable» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)))
@@ -3417,7 +3418,7 @@ theorem fact12 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
 theorem fact13 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : FirstCountableTopology (TopologyByExample.CHCompactSSpace.Space (conditional72_contextAxiom1 branchAxiom1)) := TopologyByExample.CHCompactSSpace.firstCountableTopology
 @[nolint unusedArguments]
 theorem fact14 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : Cardinal.mk (TopologyByExample.CHCompactSSpace.Space (conditional72_contextAxiom1 branchAxiom1)) ≤ Cardinal.continuum :=
-  propLogic128 _ _ _ _ (fact0 branchAxiom1) (fact3 branchAxiom1) (fact13 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := (TopologyByExample.CHCompactSSpace.Space (conditional72_contextAxiom1 branchAxiom1))))
+  propLogic129 _ _ _ _ (fact0 branchAxiom1) (fact3 branchAxiom1) (fact13 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := (TopologyByExample.CHCompactSSpace.Space (conditional72_contextAxiom1 branchAxiom1))))
 @[nolint unusedArguments]
 theorem fact15 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : Cardinal.mk TopologyByExample.TodorcevicStrongSSpace ≤ Cardinal.continuum := TopologyByExample.todorcevicStrongS_cardinalityAtMostContinuum
 @[nolint unusedArguments]
@@ -3547,7 +3548,7 @@ theorem fact59 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic46 _ _ _ (fact56 branchAxiom1) (fact58 branchAxiom1) (fun _ h2 ↦ «conditional_rule.not-has-nontrivial-convergent-sequence-t1-implies-sequentially-discrete» (X := (TopologyByExample.CHCompactSSpace.Space (conditional72_contextAxiom1 branchAxiom1))) (h2 := h2))
 @[nolint unusedArguments]
 theorem fact60 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.CHCompactSSpace.Space (conditional72_contextAxiom1 branchAxiom1)) ⊕ (TopologyByExample.OnePointTodorcevicStrongS)) :=
-  propLogic107 _ _ _ (fact59 branchAxiom1) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.CHCompactSSpace.Space (conditional72_contextAxiom1 branchAxiom1))) (Y := (TopologyByExample.OnePointTodorcevicStrongS)))
+  propLogic108 _ _ _ (fact59 branchAxiom1) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.CHCompactSSpace.Space (conditional72_contextAxiom1 branchAxiom1))) (Y := (TopologyByExample.OnePointTodorcevicStrongS)))
 @[nolint unusedArguments]
 theorem fact61 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.CHCompactSSpace.Space (conditional72_contextAxiom1 branchAxiom1))) :=
   propLogic78 _ _ (fact45 branchAxiom1) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-countable-tightness» (X := (TopologyByExample.CHCompactSSpace.Space (conditional72_contextAxiom1 branchAxiom1))))
@@ -3589,7 +3590,7 @@ theorem fact73 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
 theorem fact74 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ZeroDimensionalSpace TopologyByExample.TodorcevicStrongSSpace := TopologyByExample.TodorcevicStrongSSpace.zeroDimensionalSpace (conditional72_contextAxiom0 branchAxiom1)
 @[nolint unusedArguments]
 theorem fact75 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ZeroDimensionalSpace TopologyByExample.OnePointTodorcevicStrongS :=
-  propLogic103 _ _ _ (fact74 branchAxiom1) (fact5 branchAxiom1) («conditional_rule.one-point-compactification-zero-dimensional-weakly-locally-compact» (X := (TopologyByExample.TodorcevicStrongSSpace)))
+  propLogic104 _ _ _ (fact74 branchAxiom1) (fact5 branchAxiom1) («conditional_rule.one-point-compactification-zero-dimensional-weakly-locally-compact» (X := (TopologyByExample.TodorcevicStrongSSpace)))
 @[nolint unusedArguments]
 theorem fact76 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ZeroDimensionalSpace ((TopologyByExample.CHCompactSSpace.Space (conditional72_contextAxiom1 branchAxiom1)) ⊕ (TopologyByExample.OnePointTodorcevicStrongS)) :=
   propLogic2 _ _ _ (fact73 branchAxiom1) (fact75 branchAxiom1) («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.CHCompactSSpace.Space (conditional72_contextAxiom1 branchAxiom1))) (Y := (TopologyByExample.OnePointTodorcevicStrongS)))
@@ -3729,7 +3730,7 @@ theorem fact24 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic31 _ _ _ (fact15 branchAxiom1) («conditional_rule.sum-separable» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)) (Y := (TopologyByExample.CompactSupercontinuumStar.Space)))
 @[nolint unusedArguments]
 theorem fact25 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∀ S : Set (Set TopologyByExample.CompactSupercontinuumStar.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
-  propLogic112 _ _ _ _ _ (fact3 branchAxiom1) (fact6 branchAxiom1) (fact12 branchAxiom1) (fact14 branchAxiom1) (fun _ _ _ h4 ↦ «conditional_rule.compact-t2-frechet-urysohn-ccc-implies-cardinality-at-most-c» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (h4 := h4))
+  propLogic113 _ _ _ _ _ (fact3 branchAxiom1) (fact6 branchAxiom1) (fact12 branchAxiom1) (fact14 branchAxiom1) (fun _ _ _ h4 ↦ «conditional_rule.compact-t2-frechet-urysohn-ccc-implies-cardinality-at-most-c» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (h4 := h4))
 @[nolint unusedArguments]
 theorem fact26 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∀ S : Set (Set ((TopologyByExample.Fedorchuk.Space branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
   propLogic31 _ _ _ (fact25 branchAxiom1) («conditional_rule.sum-countable-chain-condition» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)) (Y := (TopologyByExample.CompactSupercontinuumStar.Space)))
@@ -3809,7 +3810,7 @@ theorem fact52 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic46 _ _ _ (fact20 branchAxiom1) (fact51 branchAxiom1) (fun _ h2 ↦ «conditional_rule.not-has-nontrivial-convergent-sequence-t1-implies-sequentially-discrete» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (h2 := h2))
 @[nolint unusedArguments]
 theorem fact53 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Fedorchuk.Space branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space)) :=
-  propLogic98 _ _ _ (fact52 branchAxiom1) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)) (Y := (TopologyByExample.CompactSupercontinuumStar.Space)))
+  propLogic99 _ _ _ (fact52 branchAxiom1) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)) (Y := (TopologyByExample.CompactSupercontinuumStar.Space)))
 @[nolint unusedArguments]
 theorem fact54 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.Fedorchuk.Space branchAxiom1) := TopologyByExample.Fedorchuk.completelyNormalSpace
 @[nolint unusedArguments]
@@ -3863,7 +3864,7 @@ theorem fact71 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic32 _ _ _ (fact69 branchAxiom1) (fact70 branchAxiom1) (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.CompactSupercontinuumStar.Space)))
 @[nolint unusedArguments]
 theorem fact72 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CompactSupercontinuumStar.Space) :=
-  propLogic136 _ _ _ _ (fact68 branchAxiom1) (fact6 branchAxiom1) (fact71 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.paracompact-t2-scattered-implies-zero-dimensional» (X := (TopologyByExample.CompactSupercontinuumStar.Space)))
+  propLogic137 _ _ _ _ (fact68 branchAxiom1) (fact6 branchAxiom1) (fact71 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.paracompact-t2-scattered-implies-zero-dimensional» (X := (TopologyByExample.CompactSupercontinuumStar.Space)))
 @[nolint unusedArguments]
 theorem fact73 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Fedorchuk.Space branchAxiom1) ⊕ (TopologyByExample.CompactSupercontinuumStar.Space))) :=
   propLogic31 _ _ _ (fact72 branchAxiom1) («conditional_rule.sum-scattered» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)) (Y := (TopologyByExample.CompactSupercontinuumStar.Space)))
@@ -4054,7 +4055,7 @@ theorem fact43 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic25 _ _ _ (fact41 branchAxiom1) (fact8 branchAxiom1) (fun _ h2 ↦ «conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := (TopologyByExample.AlexandroffSquare)) (h2 := h2))
 @[nolint unusedArguments]
 theorem fact44 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare)) :=
-  propLogic98 _ _ _ (fact43 branchAxiom1) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) (Y := (TopologyByExample.AlexandroffSquare)))
+  propLogic99 _ _ _ (fact43 branchAxiom1) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) (Y := (TopologyByExample.AlexandroffSquare)))
 @[nolint unusedArguments]
 theorem fact45 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) := TopologyByExample.Ostaszewski.completelyNormalSpace_ostaszewskiCompact branchAxiom1
 @[nolint unusedArguments]
@@ -4101,7 +4102,7 @@ theorem fact60 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic8 _ _ (fact59 branchAxiom1) (fun _ ↦ «conditional_rule.subsingleton-implies-discrete» (X := (TopologyByExample.AlexandroffSquare)))
 @[nolint unusedArguments]
 theorem fact61 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace TopologyByExample.AlexandroffSquare) :=
-  propLogic105 _ _ _ (fact57 branchAxiom1) (fact60 branchAxiom1) (fun _ _ ↦ «conditional_rule.arc-connected-scattered-implies-subsingleton» (X := (TopologyByExample.AlexandroffSquare)))
+  propLogic106 _ _ _ (fact57 branchAxiom1) (fact60 branchAxiom1) (fun _ _ ↦ «conditional_rule.arc-connected-scattered-implies-subsingleton» (X := (TopologyByExample.AlexandroffSquare)))
 @[nolint unusedArguments]
 theorem fact62 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.AlexandroffSquare))) :=
   propLogic31 _ _ _ (fact61 branchAxiom1) («conditional_rule.sum-scattered» (X := (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) (Y := (TopologyByExample.AlexandroffSquare)))
@@ -4269,7 +4270,7 @@ theorem fact24 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     first
     | exact («conditional_rule.linearly-orderable-ccc-implies-first-countable» (X := X) (h1 := h1) (h2 := h2) : FirstCountableTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space)
     | exact («conditional_rule.linearly-orderable-ccc-implies-first-countable» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) (h2 := h2) : FirstCountableTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space)
-  have h32 : ¬(∀ S : Set (Set TopologyByExample.ConnectedLexicographicCubeKappa.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := propLogic101 (∀ S : Set (Set TopologyByExample.ConnectedLexicographicCubeKappa.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (FirstCountableTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space) (∃ o : LinearOrder TopologyByExample.ConnectedLexicographicCubeKappa.Space, @OrderTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space _ o.toPreorder) (fact20 branchAxiom1) (fact17 branchAxiom1) h33
+  have h32 : ¬(∀ S : Set (Set TopologyByExample.ConnectedLexicographicCubeKappa.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := propLogic102 (∀ S : Set (Set TopologyByExample.ConnectedLexicographicCubeKappa.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (FirstCountableTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space) (∃ o : LinearOrder TopologyByExample.ConnectedLexicographicCubeKappa.Space, @OrderTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space _ o.toPreorder) (fact20 branchAxiom1) (fact17 branchAxiom1) h33
   exact h32
 @[nolint unusedArguments]
 theorem fact25 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∀ S : Set (Set ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConnectedLexicographicCubeKappa.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
@@ -4299,7 +4300,7 @@ theorem fact31 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     first
     | exact («conditional_rule.linearly-orderable-countable-tightness-implies-first-countable» (X := X) (h1 := h1) : FirstCountableTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space)
     | exact («conditional_rule.linearly-orderable-countable-tightness-implies-first-countable» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : FirstCountableTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space)
-  have h46 : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.ConnectedLexicographicCubeKappa.Space) := propLogic101 (TopologyByExample.CountablyTightSpace TopologyByExample.ConnectedLexicographicCubeKappa.Space) (FirstCountableTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space) (∃ o : LinearOrder TopologyByExample.ConnectedLexicographicCubeKappa.Space, @OrderTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space _ o.toPreorder) (fact20 branchAxiom1) (fact17 branchAxiom1) h47
+  have h46 : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.ConnectedLexicographicCubeKappa.Space) := propLogic102 (TopologyByExample.CountablyTightSpace TopologyByExample.ConnectedLexicographicCubeKappa.Space) (FirstCountableTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space) (∃ o : LinearOrder TopologyByExample.ConnectedLexicographicCubeKappa.Space, @OrderTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space _ o.toPreorder) (fact20 branchAxiom1) (fact17 branchAxiom1) h47
   exact h46
 @[nolint unusedArguments]
 theorem fact32 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CountablyTightSpace ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConnectedLexicographicCubeKappa.Space))) :=
@@ -4345,7 +4346,7 @@ theorem fact42 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic0 _ _ _ (fact39 branchAxiom1) (fact41 branchAxiom1) («conditional_rule.sum-sequentially-compact» (X := (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) (Y := (TopologyByExample.ConnectedLexicographicCubeKappa.Space)))
 @[nolint unusedArguments]
 theorem fact43 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) ⊕ (TopologyByExample.ConnectedLexicographicCubeKappa.Space)) :=
-  propLogic98 _ _ _ (fact6 branchAxiom1) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) (Y := (TopologyByExample.ConnectedLexicographicCubeKappa.Space)))
+  propLogic99 _ _ _ (fact6 branchAxiom1) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1)) (Y := (TopologyByExample.ConnectedLexicographicCubeKappa.Space)))
 @[nolint unusedArguments]
 theorem fact44 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact branchAxiom1) := TopologyByExample.Ostaszewski.completelyNormalSpace_ostaszewskiCompact branchAxiom1
 @[nolint unusedArguments]
@@ -4834,7 +4835,7 @@ theorem fact109 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) 
     first
     | exact («conditional_rule.corson-compact-linearly-orderable-implies-metrizable» (X := X) (h2 := h2) : TopologicalSpace.MetrizableSpace (TopologyByExample.KunenChCorson.Space (conditional122_contextAxiom0 branchAxiom1)))
     | exact («conditional_rule.corson-compact-linearly-orderable-implies-metrizable» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : TopologicalSpace.MetrizableSpace (TopologyByExample.KunenChCorson.Space (conditional122_contextAxiom0 branchAxiom1)))
-  have h178 : ¬(∃ o : LinearOrder (TopologyByExample.KunenChCorson.Space (conditional122_contextAxiom0 branchAxiom1)), @OrderTopology (TopologyByExample.KunenChCorson.Space (conditional122_contextAxiom0 branchAxiom1)) _ o.toPreorder) := propLogic105 (TopologyByExample.CorsonCompactSpace (TopologyByExample.KunenChCorson.Space (conditional122_contextAxiom0 branchAxiom1))) (∃ o : LinearOrder (TopologyByExample.KunenChCorson.Space (conditional122_contextAxiom0 branchAxiom1)), @OrderTopology (TopologyByExample.KunenChCorson.Space (conditional122_contextAxiom0 branchAxiom1)) _ o.toPreorder) (TopologicalSpace.MetrizableSpace (TopologyByExample.KunenChCorson.Space (conditional122_contextAxiom0 branchAxiom1))) (fact58 branchAxiom1) (fact31 branchAxiom1) h179
+  have h178 : ¬(∃ o : LinearOrder (TopologyByExample.KunenChCorson.Space (conditional122_contextAxiom0 branchAxiom1)), @OrderTopology (TopologyByExample.KunenChCorson.Space (conditional122_contextAxiom0 branchAxiom1)) _ o.toPreorder) := propLogic106 (TopologyByExample.CorsonCompactSpace (TopologyByExample.KunenChCorson.Space (conditional122_contextAxiom0 branchAxiom1))) (∃ o : LinearOrder (TopologyByExample.KunenChCorson.Space (conditional122_contextAxiom0 branchAxiom1)), @OrderTopology (TopologyByExample.KunenChCorson.Space (conditional122_contextAxiom0 branchAxiom1)) _ o.toPreorder) (TopologicalSpace.MetrizableSpace (TopologyByExample.KunenChCorson.Space (conditional122_contextAxiom0 branchAxiom1))) (fact58 branchAxiom1) (fact31 branchAxiom1) h179
   exact h178
 @[nolint unusedArguments]
 theorem fact110 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∃ o : LinearOrder (((TopologyByExample.Fedorchuk.Space branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)) ⊕ (TopologyByExample.KunenChCorson.Space (conditional122_contextAxiom0 branchAxiom1))), @OrderTopology (((TopologyByExample.Fedorchuk.Space branchAxiom1) ⊕ (TopologyByExample.FranklinCompact.Space)) ⊕ (TopologyByExample.KunenChCorson.Space (conditional122_contextAxiom0 branchAxiom1))) _ o.toPreorder) :=
@@ -4948,7 +4949,7 @@ theorem fact17 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic3 _ _ (fact16 branchAxiom1) (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.SuslinParovicenkoInterval.Space (conditional128_contextAxiom0 branchAxiom1))))
 @[nolint unusedArguments]
 theorem fact18 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : Cardinal.mk (TopologyByExample.SuslinParovicenkoInterval.Space (conditional128_contextAxiom0 branchAxiom1)) ≤ Cardinal.continuum :=
-  propLogic127 _ _ _ _ _ (fact0 branchAxiom1) (fact3 branchAxiom1) (fact15 branchAxiom1) (fact17 branchAxiom1) (fun _ _ _ h4 ↦ «conditional_rule.compact-t2-frechet-urysohn-ccc-implies-cardinality-at-most-c» (X := (TopologyByExample.SuslinParovicenkoInterval.Space (conditional128_contextAxiom0 branchAxiom1))) (h4 := h4))
+  propLogic128 _ _ _ _ _ (fact0 branchAxiom1) (fact3 branchAxiom1) (fact15 branchAxiom1) (fact17 branchAxiom1) (fun _ _ _ h4 ↦ «conditional_rule.compact-t2-frechet-urysohn-ccc-implies-cardinality-at-most-c» (X := (TopologyByExample.SuslinParovicenkoInterval.Space (conditional128_contextAxiom0 branchAxiom1))) (h4 := h4))
 @[nolint unusedArguments]
 theorem fact19 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : Cardinal.mk TopologyByExample.TodorcevicStrongSSpace ≤ Cardinal.continuum := TopologyByExample.todorcevicStrongS_cardinalityAtMostContinuum
 @[nolint unusedArguments]
@@ -5073,7 +5074,7 @@ theorem fact61 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic3 _ _ (fact60 branchAxiom1) (fun _ ↦ «conditional_rule.one-point-compactification-has-nontrivial-convergent-sequence» (X := (TopologyByExample.TodorcevicStrongSSpace)))
 @[nolint unusedArguments]
 theorem fact62 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.SuslinParovicenkoInterval.Space (conditional128_contextAxiom0 branchAxiom1)) ⊕ (TopologyByExample.OnePointTodorcevicStrongS)) :=
-  propLogic98 _ _ _ (fact61 branchAxiom1) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.SuslinParovicenkoInterval.Space (conditional128_contextAxiom0 branchAxiom1))) (Y := (TopologyByExample.OnePointTodorcevicStrongS)))
+  propLogic99 _ _ _ (fact61 branchAxiom1) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.SuslinParovicenkoInterval.Space (conditional128_contextAxiom0 branchAxiom1))) (Y := (TopologyByExample.OnePointTodorcevicStrongS)))
 @[nolint unusedArguments]
 theorem fact63 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : PerfectlyNormalSpace (TopologyByExample.SuslinParovicenkoInterval.Space (conditional128_contextAxiom0 branchAxiom1)) := TopologyByExample.SuslinParovicenkoInterval.perfectlyNormalSpace
 @[nolint unusedArguments]
@@ -5278,7 +5279,7 @@ theorem fact16 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
 theorem fact17 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : FirstCountableTopology (TopologyByExample.CHCompactSSpace.Space (conditional130_contextAxiom1 branchAxiom1)) := TopologyByExample.CHCompactSSpace.firstCountableTopology
 @[nolint unusedArguments]
 theorem fact18 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : Cardinal.mk (TopologyByExample.CHCompactSSpace.Space (conditional130_contextAxiom1 branchAxiom1)) ≤ Cardinal.continuum :=
-  propLogic128 _ _ _ _ (fact0 branchAxiom1) (fact5 branchAxiom1) (fact17 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := (TopologyByExample.CHCompactSSpace.Space (conditional130_contextAxiom1 branchAxiom1))))
+  propLogic129 _ _ _ _ (fact0 branchAxiom1) (fact5 branchAxiom1) (fact17 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := (TopologyByExample.CHCompactSSpace.Space (conditional130_contextAxiom1 branchAxiom1))))
 @[nolint unusedArguments]
 theorem fact19 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : Cardinal.mk (TopologyByExample.UniformCone (TopologyByExample.CHCompactSSpace.Space (conditional130_contextAxiom1 branchAxiom1))) ≤ Cardinal.continuum :=
   propLogic54 _ _ (fact18 branchAxiom1) («conditional_rule.uniform-cone-cardinality-at-most-c» (X := (TopologyByExample.CHCompactSSpace.Space (conditional130_contextAxiom1 branchAxiom1))))
@@ -5435,7 +5436,7 @@ theorem fact72 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic3 _ _ (fact71 branchAxiom1) (fun _ ↦ «conditional_rule.one-point-compactification-has-nontrivial-convergent-sequence» (X := (TopologyByExample.TodorcevicStrongSSpace)))
 @[nolint unusedArguments]
 theorem fact73 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.UniformCone (TopologyByExample.CHCompactSSpace.Space (conditional130_contextAxiom1 branchAxiom1))) ⊕ (TopologyByExample.OnePointTodorcevicStrongS)) :=
-  propLogic98 _ _ _ (fact72 branchAxiom1) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.UniformCone (TopologyByExample.CHCompactSSpace.Space (conditional130_contextAxiom1 branchAxiom1)))) (Y := (TopologyByExample.OnePointTodorcevicStrongS)))
+  propLogic99 _ _ _ (fact72 branchAxiom1) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.UniformCone (TopologyByExample.CHCompactSSpace.Space (conditional130_contextAxiom1 branchAxiom1)))) (Y := (TopologyByExample.OnePointTodorcevicStrongS)))
 @[nolint unusedArguments]
 theorem fact74 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.CHCompactSSpace.Space (conditional130_contextAxiom1 branchAxiom1))) :=
   propLogic78 _ _ (fact54 branchAxiom1) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-countable-tightness» (X := (TopologyByExample.CHCompactSSpace.Space (conditional130_contextAxiom1 branchAxiom1))))
@@ -5778,7 +5779,7 @@ theorem fact65 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic95 _ _ _ (fact64 branchAxiom1) (fact15 branchAxiom1) (fun _ h2 ↦ «conditional_rule.dyadic-infinite-implies-has-nontrivial-convergent-sequence» (X := (TopologyByExample.SineInsertionConstruction.Space)) (h2 := h2))
 @[nolint unusedArguments]
 theorem fact66 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1)) ⊕ (TopologyByExample.SineInsertionConstruction.Space)) :=
-  propLogic98 _ _ _ (fact65 branchAxiom1) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1))) (Y := (TopologyByExample.SineInsertionConstruction.Space)))
+  propLogic99 _ _ _ (fact65 branchAxiom1) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1))) (Y := (TopologyByExample.SineInsertionConstruction.Space)))
 @[nolint unusedArguments]
 theorem fact67 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.Fedorchuk.Space branchAxiom1) := TopologyByExample.Fedorchuk.completelyNormalSpace
 @[nolint unusedArguments]
@@ -6488,7 +6489,7 @@ theorem fact29 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic43 _ _ _ _ _ (fact0 branchAxiom1) (fact6 branchAxiom1) (fact28 branchAxiom1) («conditional_rule.wedge-metrizable» (X := (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1))) (Y := (TopologyByExample.CompactSupercontinuumStar.Space)))
 @[nolint unusedArguments]
 theorem fact30 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∀ S : Set (Set TopologyByExample.CompactSupercontinuumStar.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
-  propLogic112 _ _ _ _ _ (fact10 branchAxiom1) (fact3 branchAxiom1) (fact19 branchAxiom1) (fact21 branchAxiom1) (fun _ _ _ h4 ↦ «conditional_rule.compact-t2-frechet-urysohn-ccc-implies-cardinality-at-most-c» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (h4 := h4))
+  propLogic113 _ _ _ _ _ (fact10 branchAxiom1) (fact3 branchAxiom1) (fact19 branchAxiom1) (fact21 branchAxiom1) (fun _ _ _ h4 ↦ «conditional_rule.compact-t2-frechet-urysohn-ccc-implies-cardinality-at-most-c» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (h4 := h4))
 @[nolint unusedArguments]
 theorem fact31 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∀ S : Set (Set (TopologyByExample.ClosedPointWedge (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1)) (TopologyByExample.CompactSupercontinuumStar.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
   propLogic49 _ _ _ _ _ (fact0 branchAxiom1) (fact6 branchAxiom1) (fact30 branchAxiom1) («conditional_rule.wedge-countable-chain-condition» (X := (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1))) (Y := (TopologyByExample.CompactSupercontinuumStar.Space)))
@@ -6510,7 +6511,7 @@ theorem fact37 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic57 _ _ (fact36 branchAxiom1) («conditional_rule.uniform-cone-frechet-urysohn-reflection» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact38 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(FrechetUrysohnSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1)) (TopologyByExample.CompactSupercontinuumStar.Space))) :=
-  propLogic133 _ _ _ _ _ (fact0 branchAxiom1) (fact6 branchAxiom1) (fact37 branchAxiom1) («conditional_rule.wedge-frechet-urysohn» (X := (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1))) (Y := (TopologyByExample.CompactSupercontinuumStar.Space)))
+  propLogic134 _ _ _ _ _ (fact0 branchAxiom1) (fact6 branchAxiom1) (fact37 branchAxiom1) («conditional_rule.wedge-frechet-urysohn» (X := (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1))) (Y := (TopologyByExample.CompactSupercontinuumStar.Space)))
 @[nolint unusedArguments]
 theorem fact39 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(SequentialSpace (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1))) :=
   propLogic59 _ _ (fact35 branchAxiom1) («conditional_rule.uniform-cone-sequential» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)))
@@ -6632,7 +6633,7 @@ theorem fact79 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic44 _ _ _ _ _ (fact0 branchAxiom1) (fact6 branchAxiom1) (fact78 branchAxiom1) («conditional_rule.wedge-hereditarily-paracompact» (X := (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1))) (Y := (TopologyByExample.CompactSupercontinuumStar.Space)))
 @[nolint unusedArguments]
 theorem fact80 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1)) (TopologyByExample.CompactSupercontinuumStar.Space))) :=
-  propLogic133 _ _ _ _ _ (fact0 branchAxiom1) (fact6 branchAxiom1) (fact77 branchAxiom1) («conditional_rule.wedge-completely-normal» (X := (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1))) (Y := (TopologyByExample.CompactSupercontinuumStar.Space)))
+  propLogic134 _ _ _ _ _ (fact0 branchAxiom1) (fact6 branchAxiom1) (fact77 branchAxiom1) («conditional_rule.wedge-completely-normal» (X := (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1))) (Y := (TopologyByExample.CompactSupercontinuumStar.Space)))
 @[nolint unusedArguments]
 theorem fact81 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HereditarilySeparableSpace TopologyByExample.CompactSupercontinuumStar.Space) :=
   propLogic11 _ _ (fact22 branchAxiom1) (fun _ ↦ «conditional_rule.hereditarily-separable-implies-separable» (X := (TopologyByExample.CompactSupercontinuumStar.Space)))
@@ -6652,7 +6653,7 @@ theorem fact86 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic32 _ _ _ (fact84 branchAxiom1) (fact85 branchAxiom1) (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.CompactSupercontinuumStar.Space)))
 @[nolint unusedArguments]
 theorem fact87 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CompactSupercontinuumStar.Space) :=
-  propLogic136 _ _ _ _ (fact83 branchAxiom1) (fact3 branchAxiom1) (fact86 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.paracompact-t2-scattered-implies-zero-dimensional» (X := (TopologyByExample.CompactSupercontinuumStar.Space)))
+  propLogic137 _ _ _ _ (fact83 branchAxiom1) (fact3 branchAxiom1) (fact86 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.paracompact-t2-scattered-implies-zero-dimensional» (X := (TopologyByExample.CompactSupercontinuumStar.Space)))
 @[nolint unusedArguments]
 theorem fact88 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1)) (TopologyByExample.CompactSupercontinuumStar.Space))) :=
   propLogic43 _ _ _ _ _ (fact0 branchAxiom1) (fact6 branchAxiom1) (fact87 branchAxiom1) («conditional_rule.wedge-scattered» (X := (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1))) (Y := (TopologyByExample.CompactSupercontinuumStar.Space)))
@@ -6702,13 +6703,13 @@ theorem fact100 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) 
   propLogic59 _ _ (fact99 branchAxiom1) («conditional_rule.uniform-cone-eberlein-compact» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact101 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1)) (TopologyByExample.CompactSupercontinuumStar.Space))) :=
-  propLogic133 _ _ _ _ _ (fact0 branchAxiom1) (fact6 branchAxiom1) (fact100 branchAxiom1) («conditional_rule.wedge-eberlein-compact» (X := (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1))) (Y := (TopologyByExample.CompactSupercontinuumStar.Space)))
+  propLogic134 _ _ _ _ _ (fact0 branchAxiom1) (fact6 branchAxiom1) (fact100 branchAxiom1) («conditional_rule.wedge-eberlein-compact» (X := (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1))) (Y := (TopologyByExample.CompactSupercontinuumStar.Space)))
 @[nolint unusedArguments]
 theorem fact102 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1))) :=
   propLogic59 _ _ (fact98 branchAxiom1) («conditional_rule.uniform-cone-corson-compact» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact103 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1)) (TopologyByExample.CompactSupercontinuumStar.Space))) :=
-  propLogic133 _ _ _ _ _ (fact0 branchAxiom1) (fact6 branchAxiom1) (fact102 branchAxiom1) («conditional_rule.wedge-corson-compact» (X := (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1))) (Y := (TopologyByExample.CompactSupercontinuumStar.Space)))
+  propLogic134 _ _ _ _ _ (fact0 branchAxiom1) (fact6 branchAxiom1) (fact102 branchAxiom1) («conditional_rule.wedge-corson-compact» (X := (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1))) (Y := (TopologyByExample.CompactSupercontinuumStar.Space)))
 @[nolint unusedArguments]
 theorem fact104 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.PathPreconnectedSpace (TopologyByExample.UniformCone (TopologyByExample.Fedorchuk.Space branchAxiom1)) :=
   propLogic1 _ («conditional_rule.uniform-cone-path-connected» (X := (TopologyByExample.Fedorchuk.Space branchAxiom1)))
@@ -6925,7 +6926,7 @@ theorem fact65 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic1 _ («conditional_rule.uniform-cone-has-nontrivial-convergent-sequence» (X := (TopologyByExample.SuslinParovicenkoZeroDim.Space (conditional152_contextAxiom0 branchAxiom1))))
 @[nolint unusedArguments]
 theorem fact66 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.ClosedPointWedge (TopologyByExample.UniformCone (TopologyByExample.SuslinParovicenkoZeroDim.Space (conditional152_contextAxiom0 branchAxiom1))) (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
-  propLogic144 _ _ _ _ _ (fact0 branchAxiom1) (fact4 branchAxiom1) (fact65 branchAxiom1) («conditional_rule.wedge-has-nontrivial-convergent-sequence» (X := (TopologyByExample.UniformCone (TopologyByExample.SuslinParovicenkoZeroDim.Space (conditional152_contextAxiom0 branchAxiom1)))) (Y := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
+  propLogic145 _ _ _ _ _ (fact0 branchAxiom1) (fact4 branchAxiom1) (fact65 branchAxiom1) («conditional_rule.wedge-has-nontrivial-convergent-sequence» (X := (TopologyByExample.UniformCone (TopologyByExample.SuslinParovicenkoZeroDim.Space (conditional152_contextAxiom0 branchAxiom1)))) (Y := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact67 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : PerfectlyNormalSpace (TopologyByExample.SuslinParovicenkoZeroDim.Space (conditional152_contextAxiom0 branchAxiom1)) := TopologyByExample.SuslinParovicenkoZeroDim.perfectlyNormalSpace
 @[nolint unusedArguments]
@@ -7090,7 +7091,7 @@ theorem fact10 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
   (TopologyByExample.CantorCubeOmegaOne.not_seqCompactSpace_of_splittingNumber_eq_aleph_one) branchAxiom1
 @[nolint unusedArguments]
 theorem fact11 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(Countable TopologyByExample.CantorCubeOmegaOne.Space) :=
-  propLogic105 _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact10 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.compact-countable-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
+  propLogic106 _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact10 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.compact-countable-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact12 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(Countable ((TopologyByExample.CantorCubeOmegaOne.Space) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space))) :=
   propLogic21 _ _ _ (fact11 branchAxiom1 branchAxiom2) («conditional_rule.sum-countable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.ClosedOrdinalCPlus.Space)))
@@ -7134,7 +7135,7 @@ theorem fact21 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
     first
     | exact («conditional_rule.linearly-orderable-ccc-implies-first-countable» (X := X) (h1 := h1) (h2 := h2) : FirstCountableTopology TopologyByExample.ClosedOrdinalCPlus.Space)
     | exact («conditional_rule.linearly-orderable-ccc-implies-first-countable» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) (h2 := h2) : FirstCountableTopology TopologyByExample.ClosedOrdinalCPlus.Space)
-  have h26 : ¬(∀ S : Set (Set TopologyByExample.ClosedOrdinalCPlus.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := propLogic101 (∀ S : Set (Set TopologyByExample.ClosedOrdinalCPlus.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (FirstCountableTopology TopologyByExample.ClosedOrdinalCPlus.Space) (∃ o : LinearOrder TopologyByExample.ClosedOrdinalCPlus.Space, @OrderTopology TopologyByExample.ClosedOrdinalCPlus.Space _ o.toPreorder) (fact4 branchAxiom1 branchAxiom2) (fact20 branchAxiom1 branchAxiom2) h29
+  have h26 : ¬(∀ S : Set (Set TopologyByExample.ClosedOrdinalCPlus.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := propLogic102 (∀ S : Set (Set TopologyByExample.ClosedOrdinalCPlus.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (FirstCountableTopology TopologyByExample.ClosedOrdinalCPlus.Space) (∃ o : LinearOrder TopologyByExample.ClosedOrdinalCPlus.Space, @OrderTopology TopologyByExample.ClosedOrdinalCPlus.Space _ o.toPreorder) (fact4 branchAxiom1 branchAxiom2) (fact20 branchAxiom1 branchAxiom2) h29
   exact h26
 @[nolint unusedArguments]
 theorem fact22 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologicalSpace.SeparableSpace TopologyByExample.ClosedOrdinalCPlus.Space) :=
@@ -7149,13 +7150,13 @@ theorem fact24 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact25 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : TopologyByExample.DyadicSpace TopologyByExample.CantorCubeOmegaOne.Space := TopologyByExample.CantorCubeOmegaOne.dyadicSpace
 @[nolint unusedArguments]
 theorem fact26 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(FirstCountableTopology TopologyByExample.CantorCubeOmegaOne.Space) :=
-  propLogic105 _ _ _ (fact25 branchAxiom1 branchAxiom2) (fact17 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.dyadic-first-countable-implies-metrizable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
+  propLogic106 _ _ _ (fact25 branchAxiom1 branchAxiom2) (fact17 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.dyadic-first-countable-implies-metrizable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact27 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(FirstCountableTopology ((TopologyByExample.CantorCubeOmegaOne.Space) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space))) :=
   propLogic21 _ _ _ (fact26 branchAxiom1 branchAxiom2) («conditional_rule.sum-first-countable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.ClosedOrdinalCPlus.Space)))
 @[nolint unusedArguments]
 theorem fact28 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.RadialSpace TopologyByExample.CantorCubeOmegaOne.Space) :=
-  propLogic106 _ _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact3 branchAxiom1 branchAxiom2) (fact10 branchAxiom1 branchAxiom2) (fun _ _ _ ↦ «conditional_rule.radial-compact-t2-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
+  propLogic107 _ _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact3 branchAxiom1 branchAxiom2) (fact10 branchAxiom1 branchAxiom2) (fun _ _ _ ↦ «conditional_rule.radial-compact-t2-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact29 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(FrechetUrysohnSpace TopologyByExample.CantorCubeOmegaOne.Space) :=
   propLogic11 _ _ (fact28 branchAxiom1 branchAxiom2) (fun _ ↦ «conditional_rule.frechet-urysohn-implies-radial» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
@@ -7182,7 +7183,7 @@ theorem fact36 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
   propLogic21 _ _ _ (fact10 branchAxiom1 branchAxiom2) («conditional_rule.sum-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.ClosedOrdinalCPlus.Space)))
 @[nolint unusedArguments]
 theorem fact37 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.CantorCubeOmegaOne.Space) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space)) :=
-  propLogic107 _ _ _ (fact7 branchAxiom1 branchAxiom2) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.ClosedOrdinalCPlus.Space)))
+  propLogic108 _ _ _ (fact7 branchAxiom1 branchAxiom2) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.ClosedOrdinalCPlus.Space)))
 @[nolint unusedArguments]
 theorem fact38 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.CantorCubeOmegaOne.Space) :=
   have _h61 : (2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) → (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) := TopologyByExample.CardinalArithmeticCases.power_aleph_one_implies_not_ch
@@ -7236,7 +7237,7 @@ theorem fact49 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
   propLogic21 _ _ _ (fact48 branchAxiom1 branchAxiom2) («conditional_rule.sum-hereditarily-separable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.ClosedOrdinalCPlus.Space)))
 @[nolint unusedArguments]
 theorem fact50 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CantorCubeOmegaOne.Space) :=
-  propLogic105 _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact10 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.compact-scattered-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
+  propLogic106 _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact10 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.compact-scattered-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact51 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.CantorCubeOmegaOne.Space) ⊕ (TopologyByExample.ClosedOrdinalCPlus.Space))) :=
   propLogic21 _ _ _ (fact50 branchAxiom1 branchAxiom2) («conditional_rule.sum-scattered» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.ClosedOrdinalCPlus.Space)))
@@ -7344,7 +7345,7 @@ theorem fact4 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittin
   (TopologyByExample.CantorCubeOmegaOne.not_seqCompactSpace_of_splittingNumber_eq_aleph_one) branchAxiom1
 @[nolint unusedArguments]
 theorem fact5 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(Countable TopologyByExample.CantorCubeOmegaOne.Space) :=
-  propLogic105 _ _ _ (fact0 branchAxiom1 branchAxiom2 branchAxiom3) (fact4 branchAxiom1 branchAxiom2 branchAxiom3) (fun _ _ ↦ «conditional_rule.compact-countable-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
+  propLogic106 _ _ _ (fact0 branchAxiom1 branchAxiom2 branchAxiom3) (fact4 branchAxiom1 branchAxiom2 branchAxiom3) (fun _ _ ↦ «conditional_rule.compact-countable-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact6 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(Cardinal.mk TopologyByExample.CantorCubeOmegaOne.Space ≤ Cardinal.continuum) :=
   (TopologyByExample.CantorCubeOmegaOne.not_cardinalityAtMostContinuum_of_two_pow_aleph_one_ne) branchAxiom3
@@ -7361,7 +7362,7 @@ theorem fact10 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact11 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : TopologyByExample.DyadicSpace TopologyByExample.CantorCubeOmegaOne.Space := TopologyByExample.CantorCubeOmegaOne.dyadicSpace
 @[nolint unusedArguments]
 theorem fact12 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(FirstCountableTopology TopologyByExample.CantorCubeOmegaOne.Space) :=
-  propLogic105 _ _ _ (fact11 branchAxiom1 branchAxiom2 branchAxiom3) (fact8 branchAxiom1 branchAxiom2 branchAxiom3) (fun _ _ ↦ «conditional_rule.dyadic-first-countable-implies-metrizable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
+  propLogic106 _ _ _ (fact11 branchAxiom1 branchAxiom2 branchAxiom3) (fact8 branchAxiom1 branchAxiom2 branchAxiom3) (fun _ _ ↦ «conditional_rule.dyadic-first-countable-implies-metrizable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact13 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(SequentialSpace TopologyByExample.CantorCubeOmegaOne.Space) :=
   propLogic89 _ _ _ _ (fact1 branchAxiom1 branchAxiom2 branchAxiom3) (fact7 branchAxiom1 branchAxiom2 branchAxiom3) (fact6 branchAxiom1 branchAxiom2 branchAxiom3) (fun _ _ _ ↦ «conditional_rule.t2-sequential-weight-at-most-c-implies-cardinality-at-most-c» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
@@ -7373,7 +7374,7 @@ theorem fact15 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
   propLogic69 _ _ _ (fact11 branchAxiom1 branchAxiom2 branchAxiom3) (fact8 branchAxiom1 branchAxiom2 branchAxiom3) (fun _ _ ↦ «conditional_rule.dyadic-countable-tightness-implies-metrizable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact16 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(TopologyByExample.RadialSpace TopologyByExample.CantorCubeOmegaOne.Space) :=
-  propLogic106 _ _ _ _ (fact0 branchAxiom1 branchAxiom2 branchAxiom3) (fact1 branchAxiom1 branchAxiom2 branchAxiom3) (fact4 branchAxiom1 branchAxiom2 branchAxiom3) (fun _ _ _ ↦ «conditional_rule.radial-compact-t2-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
+  propLogic107 _ _ _ _ (fact0 branchAxiom1 branchAxiom2 branchAxiom3) (fact1 branchAxiom1 branchAxiom2 branchAxiom3) (fact4 branchAxiom1 branchAxiom2 branchAxiom3) (fun _ _ _ ↦ «conditional_rule.radial-compact-t2-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact17 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.CantorCubeOmegaOne.Space) :=
   (TopologyByExample.CantorCubeOmegaOne.not_containsBetaNat_of_ne_ch) branchAxiom2
@@ -7391,7 +7392,7 @@ theorem fact21 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
   propLogic8 _ _ (fact15 branchAxiom1 branchAxiom2 branchAxiom3) (fun _ ↦ «conditional_rule.hereditarily-separable-implies-countable-tightness» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact22 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CantorCubeOmegaOne.Space) :=
-  propLogic105 _ _ _ (fact0 branchAxiom1 branchAxiom2 branchAxiom3) (fact4 branchAxiom1 branchAxiom2 branchAxiom3) (fun _ _ ↦ «conditional_rule.compact-scattered-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
+  propLogic106 _ _ _ (fact0 branchAxiom1 branchAxiom2 branchAxiom3) (fact4 branchAxiom1 branchAxiom2 branchAxiom3) (fun _ _ ↦ «conditional_rule.compact-scattered-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact23 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ZeroDimensionalSpace TopologyByExample.CantorCubeOmegaOne.Space := TopologyByExample.CantorCubeOmegaOne.zeroDimensionalSpace
 @[nolint unusedArguments]
@@ -7458,7 +7459,7 @@ theorem fact9 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittin
   (TopologyByExample.CantorCubeOmegaOne.not_seqCompactSpace_of_splittingNumber_eq_aleph_one) branchAxiom1
 @[nolint unusedArguments]
 theorem fact10 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(Countable TopologyByExample.CantorCubeOmegaOne.Space) :=
-  propLogic105 _ _ _ (fact0 branchAxiom1 branchAxiom2 branchAxiom3) (fact9 branchAxiom1 branchAxiom2 branchAxiom3) (fun _ _ ↦ «conditional_rule.compact-countable-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
+  propLogic106 _ _ _ (fact0 branchAxiom1 branchAxiom2 branchAxiom3) (fact9 branchAxiom1 branchAxiom2 branchAxiom3) (fun _ _ ↦ «conditional_rule.compact-countable-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact11 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(Countable ((TopologyByExample.CantorCubeOmegaOne.Space) ⊕ (TopologyByExample.Helly.Space))) :=
   propLogic21 _ _ _ (fact10 branchAxiom1 branchAxiom2 branchAxiom3) («conditional_rule.sum-countable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.Helly.Space)))
@@ -7506,7 +7507,7 @@ theorem fact26 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact27 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : TopologyByExample.DyadicSpace TopologyByExample.CantorCubeOmegaOne.Space := TopologyByExample.CantorCubeOmegaOne.dyadicSpace
 @[nolint unusedArguments]
 theorem fact28 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(FirstCountableTopology TopologyByExample.CantorCubeOmegaOne.Space) :=
-  propLogic105 _ _ _ (fact27 branchAxiom1 branchAxiom2 branchAxiom3) (fact19 branchAxiom1 branchAxiom2 branchAxiom3) (fun _ _ ↦ «conditional_rule.dyadic-first-countable-implies-metrizable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
+  propLogic106 _ _ _ (fact27 branchAxiom1 branchAxiom2 branchAxiom3) (fact19 branchAxiom1 branchAxiom2 branchAxiom3) (fun _ _ ↦ «conditional_rule.dyadic-first-countable-implies-metrizable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact29 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(FirstCountableTopology ((TopologyByExample.CantorCubeOmegaOne.Space) ⊕ (TopologyByExample.Helly.Space))) :=
   propLogic21 _ _ _ (fact28 branchAxiom1 branchAxiom2 branchAxiom3) («conditional_rule.sum-first-countable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.Helly.Space)))
@@ -7530,7 +7531,7 @@ theorem fact35 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
   propLogic21 _ _ _ (fact34 branchAxiom1 branchAxiom2 branchAxiom3) («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.Helly.Space)))
 @[nolint unusedArguments]
 theorem fact36 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(TopologyByExample.RadialSpace TopologyByExample.CantorCubeOmegaOne.Space) :=
-  propLogic106 _ _ _ _ (fact0 branchAxiom1 branchAxiom2 branchAxiom3) (fact3 branchAxiom1 branchAxiom2 branchAxiom3) (fact9 branchAxiom1 branchAxiom2 branchAxiom3) (fun _ _ _ ↦ «conditional_rule.radial-compact-t2-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
+  propLogic107 _ _ _ _ (fact0 branchAxiom1 branchAxiom2 branchAxiom3) (fact3 branchAxiom1 branchAxiom2 branchAxiom3) (fact9 branchAxiom1 branchAxiom2 branchAxiom3) (fun _ _ _ ↦ «conditional_rule.radial-compact-t2-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact37 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(TopologyByExample.RadialSpace ((TopologyByExample.CantorCubeOmegaOne.Space) ⊕ (TopologyByExample.Helly.Space))) :=
   propLogic21 _ _ _ (fact36 branchAxiom1 branchAxiom2 branchAxiom3) («conditional_rule.sum-radial» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.Helly.Space)))
@@ -7539,7 +7540,7 @@ theorem fact38 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
   propLogic21 _ _ _ (fact9 branchAxiom1 branchAxiom2 branchAxiom3) («conditional_rule.sum-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.Helly.Space)))
 @[nolint unusedArguments]
 theorem fact39 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.CantorCubeOmegaOne.Space) ⊕ (TopologyByExample.Helly.Space)) :=
-  propLogic107 _ _ _ (fact6 branchAxiom1 branchAxiom2 branchAxiom3) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic108 _ _ _ (fact6 branchAxiom1 branchAxiom2 branchAxiom3) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.Helly.Space)))
 @[nolint unusedArguments]
 theorem fact40 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.CantorCubeOmegaOne.Space) :=
   (TopologyByExample.CantorCubeOmegaOne.not_containsBetaNat_of_ne_ch) branchAxiom2
@@ -7575,7 +7576,7 @@ theorem fact50 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
   propLogic21 _ _ _ (fact49 branchAxiom1 branchAxiom2 branchAxiom3) («conditional_rule.sum-hereditarily-separable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.Helly.Space)))
 @[nolint unusedArguments]
 theorem fact51 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CantorCubeOmegaOne.Space) :=
-  propLogic105 _ _ _ (fact0 branchAxiom1 branchAxiom2 branchAxiom3) (fact9 branchAxiom1 branchAxiom2 branchAxiom3) (fun _ _ ↦ «conditional_rule.compact-scattered-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
+  propLogic106 _ _ _ (fact0 branchAxiom1 branchAxiom2 branchAxiom3) (fact9 branchAxiom1 branchAxiom2 branchAxiom3) (fun _ _ ↦ «conditional_rule.compact-scattered-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact52 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.CantorCubeOmegaOne.Space) ⊕ (TopologyByExample.Helly.Space))) :=
   propLogic21 _ _ _ (fact51 branchAxiom1 branchAxiom2 branchAxiom3) («conditional_rule.sum-scattered» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.Helly.Space)))
@@ -7678,12 +7679,12 @@ namespace conditionalProof189
 theorem fact0 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : CompactSpace (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := TopologyByExample.Fedorchuk77Conn.compactSpace branchAxiom1 branchAxiom2
 @[nolint unusedArguments]
 theorem fact1 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : CompactSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) :=
-  propLogic145 _ _ (fact0 branchAxiom1 branchAxiom2) (fact0 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic146 _ _ (fact0 branchAxiom1 branchAxiom2) (fact0 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact2 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : T2Space (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := TopologyByExample.Fedorchuk77Conn.t2Space branchAxiom1 branchAxiom2
 @[nolint unusedArguments]
 theorem fact3 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : T2Space ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) :=
-  propLogic145 _ _ (fact2 branchAxiom1 branchAxiom2) (fact2 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic146 _ _ (fact2 branchAxiom1 branchAxiom2) (fact2 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact4 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(∀ S : Set (Set (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.Fedorchuk77Conn.not_ccc branchAxiom1 branchAxiom2
 @[nolint unusedArguments]
@@ -7700,7 +7701,7 @@ theorem condition7 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.spl
 theorem fact8 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(Finite ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
   have _h11 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h12 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic146 _ _ (fact6 branchAxiom1 branchAxiom2) («conditional_rule.product-finite» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic147 _ _ (fact6 branchAxiom1 branchAxiom2) («conditional_rule.product-finite» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact9 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) :=
   propLogic8 _ _ (fact4 branchAxiom1 branchAxiom2) (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
@@ -7711,17 +7712,17 @@ theorem fact10 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact11 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(Countable ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
   have _h19 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h20 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic146 _ _ (fact10 branchAxiom1 branchAxiom2) («conditional_rule.product-countable» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic147 _ _ (fact10 branchAxiom1 branchAxiom2) («conditional_rule.product-countable» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact12 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : Cardinal.mk (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) ≤ Cardinal.continuum := TopologyByExample.Fedorchuk77Conn.cardinalityAtMostContinuum branchAxiom1 branchAxiom2
 @[nolint unusedArguments]
 theorem fact13 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : Cardinal.mk ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) ≤ Cardinal.continuum :=
-  propLogic145 _ _ (fact12 branchAxiom1 branchAxiom2) (fact12 branchAxiom1 branchAxiom2) (fun h1 h2 ↦ «conditional_rule.product-cardinality-at-most-c.forward» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (h1 := h1) (h2 := h2))
+  propLogic146 _ _ (fact12 branchAxiom1 branchAxiom2) (fact12 branchAxiom1 branchAxiom2) (fun h1 h2 ↦ «conditional_rule.product-cardinality-at-most-c.forward» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (h1 := h1) (h2 := h2))
 @[nolint unusedArguments]
 theorem fact14 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := TopologyByExample.Fedorchuk77Conn.weightAtMostContinuum branchAxiom1 branchAxiom2
 @[nolint unusedArguments]
 theorem fact15 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) :=
-  propLogic145 _ _ (fact14 branchAxiom1 branchAxiom2) (fact14 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.product-weight-at-most-c.forward» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic146 _ _ (fact14 branchAxiom1 branchAxiom2) (fact14 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.product-weight-at-most-c.forward» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact16 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) :=
   propLogic32 _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact5 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.compact-metrizable-implies-dyadic» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
@@ -7729,7 +7730,7 @@ theorem fact16 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact17 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
   have _h29 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h30 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic146 _ _ (fact16 branchAxiom1 branchAxiom2) («conditional_rule.product-metrizable» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic147 _ _ (fact16 branchAxiom1 branchAxiom2) («conditional_rule.product-metrizable» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact18 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologicalSpace.SeparableSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
   have _h33 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
@@ -7757,7 +7758,7 @@ theorem fact24 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact25 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(SequentialSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
   have _h49 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h50 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic147 _ _ (fact21 branchAxiom1 branchAxiom2) («conditional_rule.product-sequential-factors» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic148 _ _ (fact21 branchAxiom1 branchAxiom2) («conditional_rule.product-sequential-factors» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact26 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(FrechetUrysohnSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
   propLogic11 _ _ (fact25 branchAxiom1 branchAxiom2) (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))))
@@ -7765,7 +7766,7 @@ theorem fact26 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact27 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.CountablyTightSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
   have _h54 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h55 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic147 _ _ (fact20 branchAxiom1 branchAxiom2) («conditional_rule.product-countable-tightness-factors» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic148 _ _ (fact20 branchAxiom1 branchAxiom2) («conditional_rule.product-countable-tightness-factors» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact28 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : T1Space (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) :=
   propLogic3 _ _ (fact2 branchAxiom1 branchAxiom2) (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
@@ -7779,20 +7780,20 @@ theorem fact31 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
   propLogic85 _ _ _ (fact30 branchAxiom1 branchAxiom2) (fact6 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.sequentially-discrete-sequentially-compact-implies-finite» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact32 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.RadialSpace (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) :=
-  propLogic106 _ _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact2 branchAxiom1 branchAxiom2) (fact31 branchAxiom1 branchAxiom2) (fun _ _ _ ↦ «conditional_rule.radial-compact-t2-implies-sequentially-compact» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic107 _ _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact2 branchAxiom1 branchAxiom2) (fact31 branchAxiom1 branchAxiom2) (fun _ _ _ ↦ «conditional_rule.radial-compact-t2-implies-sequentially-compact» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact33 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.RadialSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
   have _h66 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h67 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic147 _ _ (fact32 branchAxiom1 branchAxiom2) («conditional_rule.product-radial-factors» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic148 _ _ (fact32 branchAxiom1 branchAxiom2) («conditional_rule.product-radial-factors» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact34 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
   have _h71 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h72 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic148 _ _ (fact29 branchAxiom1 branchAxiom2) (fact29 branchAxiom1 branchAxiom2) («conditional_rule.product-has-nontrivial-convergent-sequence» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic149 _ _ (fact29 branchAxiom1 branchAxiom2) (fact29 branchAxiom1 branchAxiom2) («conditional_rule.product-has-nontrivial-convergent-sequence» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact35 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(SeqCompactSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
-  propLogic142 _ _ _ (fact8 branchAxiom1 branchAxiom2) (fact34 branchAxiom1 branchAxiom2) (fun _ h2 ↦ «conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) (h2 := h2))
+  propLogic143 _ _ _ (fact8 branchAxiom1 branchAxiom2) (fact34 branchAxiom1 branchAxiom2) (fun _ h2 ↦ «conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) (h2 := h2))
 @[nolint unusedArguments]
 theorem fact36 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
   propLogic27 _ _ (fact13 branchAxiom1 branchAxiom2) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-cardinality-at-most-c» (X := ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))))
@@ -7819,10 +7820,10 @@ theorem fact42 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact43 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
   have _h91 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h92 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic147 _ _ (fact42 branchAxiom1 branchAxiom2) («conditional_rule.product-hereditarily-paracompact-factors» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic148 _ _ (fact42 branchAxiom1 branchAxiom2) («conditional_rule.product-hereditarily-paracompact-factors» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact44 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(CompletelyNormalSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
-  propLogic149 _ _ _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact28 branchAxiom1 branchAxiom2) (fact6 branchAxiom1 branchAxiom2) (fact40 branchAxiom1 branchAxiom2) («conditional_rule.product-completely-normal-compact-t1-infinite» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic150 _ _ _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact28 branchAxiom1 branchAxiom2) (fact6 branchAxiom1 branchAxiom2) (fact40 branchAxiom1 branchAxiom2) («conditional_rule.product-completely-normal-compact-t1-infinite» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact45 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) :=
   propLogic8 _ _ (fact20 branchAxiom1 branchAxiom2) (fun _ ↦ «conditional_rule.hereditarily-separable-implies-countable-tightness» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
@@ -7830,15 +7831,15 @@ theorem fact45 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact46 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
   have _h99 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h100 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic147 _ _ (fact45 branchAxiom1 branchAxiom2) («conditional_rule.product-hereditarily-separable-factors» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic148 _ _ (fact45 branchAxiom1 branchAxiom2) («conditional_rule.product-hereditarily-separable-factors» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact47 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) :=
-  propLogic105 _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact31 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.compact-scattered-implies-sequentially-compact» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic106 _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact31 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.compact-scattered-implies-sequentially-compact» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact48 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
   have _h105 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h106 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic146 _ _ (fact47 branchAxiom1 branchAxiom2) («conditional_rule.product-scattered» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic147 _ _ (fact47 branchAxiom1 branchAxiom2) («conditional_rule.product-scattered» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact49 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : PreconnectedSpace (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := TopologyByExample.Fedorchuk77Conn.preconnectedSpace branchAxiom1 branchAxiom2
 @[nolint unusedArguments]
@@ -7854,7 +7855,7 @@ theorem fact52 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact53 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(ZeroDimensionalSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
   have _h115 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h116 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic146 _ _ (fact52 branchAxiom1 branchAxiom2) («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic147 _ _ (fact52 branchAxiom1 branchAxiom2) («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact54 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(ExtremallyDisconnected (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) :=
   propLogic39 _ _ _ (fact49 branchAxiom1 branchAxiom2) (fact50 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.extremally-disconnected-connected-implies-hyperconnected» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
@@ -7871,7 +7872,7 @@ theorem fact57 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact58 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.FSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
   have _h126 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h127 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic147 _ _ (fact57 branchAxiom1 branchAxiom2) («conditional_rule.product-f-space-factors» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic148 _ _ (fact57 branchAxiom1 branchAxiom2) («conditional_rule.product-f-space-factors» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact59 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : CountablyCompactSpace (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) :=
   propLogic4 _ _ (fact0 branchAxiom1 branchAxiom2) (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
@@ -7891,12 +7892,12 @@ theorem fact60 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact61 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(∃ o : LinearOrder ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)), @OrderTopology ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) _ o.toPreorder) :=
   have _h134 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h135 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic150 _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact60 branchAxiom1 branchAxiom2) («conditional_rule.product-linearly-orderable-compact-factors» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic151 _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact60 branchAxiom1 branchAxiom2) («conditional_rule.product-linearly-orderable-compact-factors» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact62 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.DyadicSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
   have _h138 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h139 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic146 _ _ (fact5 branchAxiom1 branchAxiom2) («conditional_rule.product-dyadic» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic147 _ _ (fact5 branchAxiom1 branchAxiom2) («conditional_rule.product-dyadic» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact63 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) :=
   propLogic11 _ _ (fact22 branchAxiom1 branchAxiom2) (fun _ ↦ «conditional_rule.corson-compact-implies-frechet-urysohn» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
@@ -7907,15 +7908,15 @@ theorem fact64 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact65 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
   have _h146 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h147 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic146 _ _ (fact64 branchAxiom1 branchAxiom2) («conditional_rule.product-eberlein-compact» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic147 _ _ (fact64 branchAxiom1 branchAxiom2) («conditional_rule.product-eberlein-compact» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact66 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
   have _h150 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h151 : Nonempty (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic146 _ _ (fact63 branchAxiom1 branchAxiom2) («conditional_rule.product-corson-compact» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic147 _ _ (fact63 branchAxiom1 branchAxiom2) («conditional_rule.product-corson-compact» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact67 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : PreconnectedSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) :=
-  propLogic145 _ _ (fact49 branchAxiom1 branchAxiom2) (fact49 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.product-connected.forward» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
+  propLogic146 _ _ (fact49 branchAxiom1 branchAxiom2) (fact49 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.product-connected.forward» (X := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))
 end conditionalProof189
 open conditionalProof189 in
 theorem conditionalWitness189 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : (CompactSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) ∧ (T2Space ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) ∧ (¬(Finite ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(Countable ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (Cardinal.mk ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(SequentialSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.CountablyTightSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(SeqCompactSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)), @OrderTopology ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2)))) ∧ (PreconnectedSpace ((TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Conn.Space branchAxiom1 branchAxiom2))) :=
@@ -7926,12 +7927,12 @@ namespace conditionalProof192
 theorem fact0 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : CompactSpace (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := TopologyByExample.Fedorchuk77Zd.compactSpace branchAxiom1 branchAxiom2
 @[nolint unusedArguments]
 theorem fact1 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : CompactSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) :=
-  propLogic145 _ _ (fact0 branchAxiom1 branchAxiom2) (fact0 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic146 _ _ (fact0 branchAxiom1 branchAxiom2) (fact0 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact2 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : T2Space (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := TopologyByExample.Fedorchuk77Zd.t2Space branchAxiom1 branchAxiom2
 @[nolint unusedArguments]
 theorem fact3 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : T2Space ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) :=
-  propLogic145 _ _ (fact2 branchAxiom1 branchAxiom2) (fact2 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic146 _ _ (fact2 branchAxiom1 branchAxiom2) (fact2 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact4 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(∀ S : Set (Set (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.Fedorchuk77Zd.not_ccc branchAxiom1 branchAxiom2
 @[nolint unusedArguments]
@@ -7948,7 +7949,7 @@ theorem condition7 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.spl
 theorem fact8 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(Finite ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
   have _h11 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h12 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic146 _ _ (fact6 branchAxiom1 branchAxiom2) («conditional_rule.product-finite» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic147 _ _ (fact6 branchAxiom1 branchAxiom2) («conditional_rule.product-finite» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact9 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) :=
   propLogic8 _ _ (fact4 branchAxiom1 branchAxiom2) (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
@@ -7959,17 +7960,17 @@ theorem fact10 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact11 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(Countable ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
   have _h19 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h20 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic146 _ _ (fact10 branchAxiom1 branchAxiom2) («conditional_rule.product-countable» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic147 _ _ (fact10 branchAxiom1 branchAxiom2) («conditional_rule.product-countable» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact12 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : Cardinal.mk (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) ≤ Cardinal.continuum := TopologyByExample.Fedorchuk77Zd.cardinalityAtMostContinuum branchAxiom1 branchAxiom2
 @[nolint unusedArguments]
 theorem fact13 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : Cardinal.mk ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) ≤ Cardinal.continuum :=
-  propLogic145 _ _ (fact12 branchAxiom1 branchAxiom2) (fact12 branchAxiom1 branchAxiom2) (fun h1 h2 ↦ «conditional_rule.product-cardinality-at-most-c.forward» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (h1 := h1) (h2 := h2))
+  propLogic146 _ _ (fact12 branchAxiom1 branchAxiom2) (fact12 branchAxiom1 branchAxiom2) (fun h1 h2 ↦ «conditional_rule.product-cardinality-at-most-c.forward» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (h1 := h1) (h2 := h2))
 @[nolint unusedArguments]
 theorem fact14 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := TopologyByExample.Fedorchuk77Zd.weightAtMostContinuum branchAxiom1 branchAxiom2
 @[nolint unusedArguments]
 theorem fact15 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) :=
-  propLogic145 _ _ (fact14 branchAxiom1 branchAxiom2) (fact14 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.product-weight-at-most-c.forward» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic146 _ _ (fact14 branchAxiom1 branchAxiom2) (fact14 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.product-weight-at-most-c.forward» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact16 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) :=
   propLogic32 _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact5 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.compact-metrizable-implies-dyadic» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
@@ -7977,7 +7978,7 @@ theorem fact16 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact17 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
   have _h29 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h30 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic146 _ _ (fact16 branchAxiom1 branchAxiom2) («conditional_rule.product-metrizable» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic147 _ _ (fact16 branchAxiom1 branchAxiom2) («conditional_rule.product-metrizable» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact18 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologicalSpace.SeparableSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
   have _h33 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
@@ -8005,7 +8006,7 @@ theorem fact24 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact25 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(SequentialSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
   have _h49 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h50 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic147 _ _ (fact21 branchAxiom1 branchAxiom2) («conditional_rule.product-sequential-factors» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic148 _ _ (fact21 branchAxiom1 branchAxiom2) («conditional_rule.product-sequential-factors» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact26 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(FrechetUrysohnSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
   propLogic11 _ _ (fact25 branchAxiom1 branchAxiom2) (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))))
@@ -8013,7 +8014,7 @@ theorem fact26 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact27 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.CountablyTightSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
   have _h54 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h55 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic147 _ _ (fact20 branchAxiom1 branchAxiom2) («conditional_rule.product-countable-tightness-factors» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic148 _ _ (fact20 branchAxiom1 branchAxiom2) («conditional_rule.product-countable-tightness-factors» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact28 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : T1Space (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) :=
   propLogic3 _ _ (fact2 branchAxiom1 branchAxiom2) (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
@@ -8027,20 +8028,20 @@ theorem fact31 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
   propLogic85 _ _ _ (fact30 branchAxiom1 branchAxiom2) (fact6 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.sequentially-discrete-sequentially-compact-implies-finite» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact32 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.RadialSpace (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) :=
-  propLogic106 _ _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact2 branchAxiom1 branchAxiom2) (fact31 branchAxiom1 branchAxiom2) (fun _ _ _ ↦ «conditional_rule.radial-compact-t2-implies-sequentially-compact» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic107 _ _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact2 branchAxiom1 branchAxiom2) (fact31 branchAxiom1 branchAxiom2) (fun _ _ _ ↦ «conditional_rule.radial-compact-t2-implies-sequentially-compact» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact33 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.RadialSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
   have _h66 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h67 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic147 _ _ (fact32 branchAxiom1 branchAxiom2) («conditional_rule.product-radial-factors» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic148 _ _ (fact32 branchAxiom1 branchAxiom2) («conditional_rule.product-radial-factors» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact34 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
   have _h71 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h72 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic148 _ _ (fact29 branchAxiom1 branchAxiom2) (fact29 branchAxiom1 branchAxiom2) («conditional_rule.product-has-nontrivial-convergent-sequence» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic149 _ _ (fact29 branchAxiom1 branchAxiom2) (fact29 branchAxiom1 branchAxiom2) («conditional_rule.product-has-nontrivial-convergent-sequence» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact35 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(SeqCompactSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
-  propLogic142 _ _ _ (fact8 branchAxiom1 branchAxiom2) (fact34 branchAxiom1 branchAxiom2) (fun _ h2 ↦ «conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) (h2 := h2))
+  propLogic143 _ _ _ (fact8 branchAxiom1 branchAxiom2) (fact34 branchAxiom1 branchAxiom2) (fun _ h2 ↦ «conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) (h2 := h2))
 @[nolint unusedArguments]
 theorem fact36 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
   propLogic27 _ _ (fact13 branchAxiom1 branchAxiom2) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-cardinality-at-most-c» (X := ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))))
@@ -8067,10 +8068,10 @@ theorem fact42 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact43 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
   have _h91 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h92 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic147 _ _ (fact42 branchAxiom1 branchAxiom2) («conditional_rule.product-hereditarily-paracompact-factors» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic148 _ _ (fact42 branchAxiom1 branchAxiom2) («conditional_rule.product-hereditarily-paracompact-factors» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact44 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(CompletelyNormalSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
-  propLogic149 _ _ _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact28 branchAxiom1 branchAxiom2) (fact6 branchAxiom1 branchAxiom2) (fact40 branchAxiom1 branchAxiom2) («conditional_rule.product-completely-normal-compact-t1-infinite» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic150 _ _ _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact28 branchAxiom1 branchAxiom2) (fact6 branchAxiom1 branchAxiom2) (fact40 branchAxiom1 branchAxiom2) («conditional_rule.product-completely-normal-compact-t1-infinite» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact45 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) :=
   propLogic8 _ _ (fact20 branchAxiom1 branchAxiom2) (fun _ ↦ «conditional_rule.hereditarily-separable-implies-countable-tightness» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
@@ -8078,20 +8079,20 @@ theorem fact45 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact46 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
   have _h99 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h100 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic147 _ _ (fact45 branchAxiom1 branchAxiom2) («conditional_rule.product-hereditarily-separable-factors» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic148 _ _ (fact45 branchAxiom1 branchAxiom2) («conditional_rule.product-hereditarily-separable-factors» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact47 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) :=
-  propLogic105 _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact31 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.compact-scattered-implies-sequentially-compact» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic106 _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact31 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.compact-scattered-implies-sequentially-compact» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact48 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
   have _h105 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h106 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic146 _ _ (fact47 branchAxiom1 branchAxiom2) («conditional_rule.product-scattered» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic147 _ _ (fact47 branchAxiom1 branchAxiom2) («conditional_rule.product-scattered» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact49 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ZeroDimensionalSpace (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := TopologyByExample.Fedorchuk77Zd.zeroDimensionalSpace branchAxiom1 branchAxiom2
 @[nolint unusedArguments]
 theorem fact50 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ZeroDimensionalSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) :=
-  propLogic145 _ _ (fact49 branchAxiom1 branchAxiom2) (fact49 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.product-zero-dimensional.forward» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic146 _ _ (fact49 branchAxiom1 branchAxiom2) (fact49 branchAxiom1 branchAxiom2) (fun _ _ ↦ «conditional_rule.product-zero-dimensional.forward» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact51 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) := TopologyByExample.Fedorchuk77Zd.not_containsBetaNat branchAxiom1 branchAxiom2
 @[nolint unusedArguments]
@@ -8108,7 +8109,7 @@ theorem fact54 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact55 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.FSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
   have _h118 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h119 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic147 _ _ (fact52 branchAxiom1 branchAxiom2) («conditional_rule.product-f-space-factors» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic148 _ _ (fact52 branchAxiom1 branchAxiom2) («conditional_rule.product-f-space-factors» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact56 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : CountablyCompactSpace (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) :=
   propLogic4 _ _ (fact0 branchAxiom1 branchAxiom2) (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
@@ -8128,12 +8129,12 @@ theorem fact57 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact58 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(∃ o : LinearOrder ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)), @OrderTopology ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) _ o.toPreorder) :=
   have _h126 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h127 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic150 _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact57 branchAxiom1 branchAxiom2) («conditional_rule.product-linearly-orderable-compact-factors» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic151 _ _ _ (fact0 branchAxiom1 branchAxiom2) (fact57 branchAxiom1 branchAxiom2) («conditional_rule.product-linearly-orderable-compact-factors» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact59 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.DyadicSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
   have _h130 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h131 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic146 _ _ (fact5 branchAxiom1 branchAxiom2) («conditional_rule.product-dyadic» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic147 _ _ (fact5 branchAxiom1 branchAxiom2) («conditional_rule.product-dyadic» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact60 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) :=
   propLogic11 _ _ (fact22 branchAxiom1 branchAxiom2) (fun _ ↦ «conditional_rule.corson-compact-implies-frechet-urysohn» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
@@ -8144,12 +8145,12 @@ theorem fact61 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact62 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
   have _h138 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h139 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic146 _ _ (fact61 branchAxiom1 branchAxiom2) («conditional_rule.product-eberlein-compact» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic147 _ _ (fact61 branchAxiom1 branchAxiom2) («conditional_rule.product-eberlein-compact» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact63 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
   have _h142 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h143 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic146 _ _ (fact60 branchAxiom1 branchAxiom2) («conditional_rule.product-corson-compact» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic147 _ _ (fact60 branchAxiom1 branchAxiom2) («conditional_rule.product-corson-compact» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 @[nolint unusedArguments]
 theorem fact64 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(PreirreducibleSpace (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) :=
   propLogic8 _ _ (fact4 branchAxiom1 branchAxiom2) (fun _ ↦ «conditional_rule.hyperconnected-implies-countable-chain-condition» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
@@ -8163,7 +8164,7 @@ theorem fact66 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splitti
 theorem fact67 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ¬(PreconnectedSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) :=
   have _h152 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
   have _h153 : Nonempty (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) := (condition7 branchAxiom1 branchAxiom2)
-  propLogic146 _ _ (fact66 branchAxiom1 branchAxiom2) («conditional_rule.product-connected» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
+  propLogic147 _ _ (fact66 branchAxiom1 branchAxiom2) («conditional_rule.product-connected» (X := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) (Y := (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))
 end conditionalProof192
 open conditionalProof192 in
 theorem conditionalWitness192 (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : (CompactSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) ∧ (T2Space ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) ∧ (¬(Finite ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(Countable ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (Cardinal.mk ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologicalSpace.SeparableSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(∀ S : Set (Set ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(FrechetUrysohnSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(SequentialSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.CountablyTightSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.RadialSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(SeqCompactSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.ContainsBetaNat ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (ZeroDimensionalSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2))) ∧ (¬(ExtremallyDisconnected ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.FSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(∃ o : LinearOrder ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)), @OrderTopology ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.EberleinCompactSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(TopologyByExample.CorsonCompactSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2) × (TopologyByExample.Fedorchuk77Zd.Space branchAxiom1 branchAxiom2)))) :=
@@ -8197,7 +8198,7 @@ theorem fact9 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTr
   (TopologyByExample.CantorCubeOmegaOne.not_seqCompactSpace_of_splittingNumber_eq_aleph_one) branchAxiom2
 @[nolint unusedArguments]
 theorem fact10 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(Countable TopologyByExample.CantorCubeOmegaOne.Space) :=
-  propLogic105 _ _ _ (fact0 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact9 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fun _ _ ↦ «conditional_rule.compact-countable-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
+  propLogic106 _ _ _ (fact0 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact9 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fun _ _ ↦ «conditional_rule.compact-countable-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact11 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(Countable ((TopologyByExample.CantorCubeOmegaOne.Space) ⊕ (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) :=
   propLogic21 _ _ _ (fact10 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) («conditional_rule.sum-countable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
@@ -8263,7 +8264,7 @@ theorem fact32 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
 theorem fact33 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : TopologyByExample.DyadicSpace TopologyByExample.CantorCubeOmegaOne.Space := TopologyByExample.CantorCubeOmegaOne.dyadicSpace
 @[nolint unusedArguments]
 theorem fact34 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(FirstCountableTopology TopologyByExample.CantorCubeOmegaOne.Space) :=
-  propLogic105 _ _ _ (fact33 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact22 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fun _ _ ↦ «conditional_rule.dyadic-first-countable-implies-metrizable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
+  propLogic106 _ _ _ (fact33 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact22 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fun _ _ ↦ «conditional_rule.dyadic-first-countable-implies-metrizable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact35 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(FirstCountableTopology ((TopologyByExample.CantorCubeOmegaOne.Space) ⊕ (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) :=
   propLogic21 _ _ _ (fact34 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) («conditional_rule.sum-first-countable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
@@ -8287,7 +8288,7 @@ theorem fact41 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
   propLogic21 _ _ _ (fact40 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact42 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(TopologyByExample.RadialSpace TopologyByExample.CantorCubeOmegaOne.Space) :=
-  propLogic106 _ _ _ _ (fact0 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact3 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact9 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fun _ _ _ ↦ «conditional_rule.radial-compact-t2-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
+  propLogic107 _ _ _ _ (fact0 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact3 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact9 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fun _ _ _ ↦ «conditional_rule.radial-compact-t2-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact43 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(TopologyByExample.RadialSpace ((TopologyByExample.CantorCubeOmegaOne.Space) ⊕ (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) :=
   propLogic21 _ _ _ (fact42 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) («conditional_rule.sum-radial» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
@@ -8296,7 +8297,7 @@ theorem fact44 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
   propLogic21 _ _ _ (fact9 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) («conditional_rule.sum-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact45 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : TopologyByExample.HasNontrivialConvergentSequence ((TopologyByExample.CantorCubeOmegaOne.Space) ⊕ (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) :=
-  propLogic107 _ _ _ (fact6 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
+  propLogic108 _ _ _ (fact6 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact46 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.CantorCubeOmegaOne.Space) :=
   (TopologyByExample.CantorCubeOmegaOne.not_containsBetaNat_of_ne_ch) branchAxiom3
@@ -8335,7 +8336,7 @@ theorem fact57 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
   propLogic21 _ _ _ (fact56 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) («conditional_rule.sum-hereditarily-separable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact58 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CantorCubeOmegaOne.Space) :=
-  propLogic105 _ _ _ (fact0 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact9 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fun _ _ ↦ «conditional_rule.compact-scattered-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
+  propLogic106 _ _ _ (fact0 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact9 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fun _ _ ↦ «conditional_rule.compact-scattered-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact59 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.CantorCubeOmegaOne.Space) ⊕ (TopologyByExample.SuslinProductCone.Interval branchAxiom1))) :=
   propLogic21 _ _ _ (fact58 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) («conditional_rule.sum-scattered» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
@@ -8467,7 +8468,7 @@ theorem fact10 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
 theorem fact11 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CantorCubeOmegaOne.Space) := TopologyByExample.CantorCubeOmegaOne.not_metrizableSpace
 @[nolint unusedArguments]
 theorem fact12 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(FirstCountableTopology TopologyByExample.CantorCubeOmegaOne.Space) :=
-  propLogic105 _ _ _ (fact10 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact11 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fun _ _ ↦ «conditional_rule.dyadic-first-countable-implies-metrizable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
+  propLogic106 _ _ _ (fact10 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact11 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fun _ _ ↦ «conditional_rule.dyadic-first-countable-implies-metrizable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
 @[nolint unusedArguments]
 theorem fact13 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(SecondCountableTopology TopologyByExample.CantorCubeOmegaOne.Space) :=
   propLogic8 _ _ (fact12 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.CantorCubeOmegaOne.Space)))
@@ -8586,7 +8587,7 @@ theorem fact52 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
   propLogic21 _ _ _ (fact51 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.CantorCubeOmegaOne.Space)) (Y := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact53 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.UniformCone ((TopologyByExample.CantorCubeOmegaOne.Space) ⊕ (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))) :=
-  propLogic120 _ _ _ _ (fact2 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact8 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact52 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) («conditional_rule.uniform-cone-countable-tightness» (X := ((TopologyByExample.CantorCubeOmegaOne.Space) ⊕ (TopologyByExample.SuslinProductCone.Interval branchAxiom1))))
+  propLogic121 _ _ _ _ (fact2 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact8 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact52 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) («conditional_rule.uniform-cone-countable-tightness» (X := ((TopologyByExample.CantorCubeOmegaOne.Space) ⊕ (TopologyByExample.SuslinProductCone.Interval branchAxiom1))))
 @[nolint unusedArguments]
 theorem fact54 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ¬(TopologyByExample.RadialSpace (TopologyByExample.UniformCone ((TopologyByExample.CantorCubeOmegaOne.Space) ⊕ (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))) :=
   propLogic57 _ _ (fact52 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) («conditional_rule.uniform-cone-not-radial-non-countably-tight» (X := ((TopologyByExample.CantorCubeOmegaOne.Space) ⊕ (TopologyByExample.SuslinProductCone.Interval branchAxiom1))))
@@ -8853,59 +8854,59 @@ theorem fact45 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
 theorem fact46 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : SeqCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)) :=
   propLogic56 _ _ _ _ _ (fact3 branchAxiom1) (fact7 branchAxiom1) (fact44 branchAxiom1) (fact45 branchAxiom1) («conditional_rule.wedge-sequentially-compact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact47 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(DiscreteTopology TopologyByExample.CompactUncountableStar) :=
-  propLogic11 _ _ (fact27 branchAxiom1) (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.CompactUncountableStar)))
+theorem fact47 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(AlexandrovDiscrete TopologyByExample.CompactUncountableStar) :=
+  propLogic11 _ _ (fact12 branchAxiom1) (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (TopologyByExample.CompactUncountableStar)))
 @[nolint unusedArguments]
-theorem fact48 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CompactUncountableStar) :=
-  propLogic22 _ _ _ (fact36 branchAxiom1) (fact47 branchAxiom1) (fun _ _ ↦ «conditional_rule.sequentially-discrete-frechet-urysohn-implies-discrete» (X := (TopologyByExample.CompactUncountableStar)))
+theorem fact48 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CompactUncountableStar :=
+  propLogic98 _ _ _ (fact37 branchAxiom1) (fact47 branchAxiom1) (fun _ h2 ↦ «conditional_rule.sequential-no-injective-convergent-sequence-implies-alexandrov» (X := (TopologyByExample.CompactUncountableStar)) (h2 := h2))
 @[nolint unusedArguments]
-theorem fact49 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CompactUncountableStar :=
-  propLogic46 _ _ _ (fact1 branchAxiom1) (fact48 branchAxiom1) (fun _ h2 ↦ «conditional_rule.not-has-nontrivial-convergent-sequence-t1-implies-sequentially-discrete» (X := (TopologyByExample.CompactUncountableStar)) (h2 := h2))
+theorem fact49 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)) :=
+  propLogic125 _ _ _ _ _ (fact3 branchAxiom1) (fact7 branchAxiom1) (fact48 branchAxiom1) («conditional_rule.wedge-has-nontrivial-convergent-sequence» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact50 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)) :=
-  propLogic124 _ _ _ _ _ (fact3 branchAxiom1) (fact7 branchAxiom1) (fact49 branchAxiom1) («conditional_rule.wedge-has-nontrivial-convergent-sequence» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))
+theorem fact50 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace TopologyByExample.CompactUncountableStar := TopologyByExample.CompactUncountableStar.completelyNormalSpace
 @[nolint unusedArguments]
-theorem fact51 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace TopologyByExample.CompactUncountableStar := TopologyByExample.CompactUncountableStar.completelyNormalSpace
+theorem fact51 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.CompactUncountableStar) :=
+  propLogic27 _ _ (fact50 branchAxiom1) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (TopologyByExample.CompactUncountableStar)))
 @[nolint unusedArguments]
-theorem fact52 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.CompactUncountableStar) :=
-  propLogic27 _ _ (fact51 branchAxiom1) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (TopologyByExample.CompactUncountableStar)))
+theorem fact52 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1) := TopologyByExample.ConnectedOstaszewski.completelyNormalSpace
 @[nolint unusedArguments]
-theorem fact53 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1) := TopologyByExample.ConnectedOstaszewski.completelyNormalSpace
+theorem fact53 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)) :=
+  propLogic27 _ _ (fact52 branchAxiom1) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact54 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)) :=
-  propLogic27 _ _ (fact53 branchAxiom1) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))
+theorem fact54 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) :=
+  propLogic63 _ _ _ _ _ (fact3 branchAxiom1) (fact7 branchAxiom1) (fact51 branchAxiom1) (fact53 branchAxiom1) («conditional_rule.wedge-contains-beta-nat» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact55 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) :=
-  propLogic63 _ _ _ _ _ (fact3 branchAxiom1) (fact7 branchAxiom1) (fact52 branchAxiom1) (fact54 branchAxiom1) («conditional_rule.wedge-contains-beta-nat» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))
-@[nolint unusedArguments]
-theorem fact56 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) :=
+theorem fact55 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) :=
   propLogic58 _ _ _ _ _ (fact3 branchAxiom1) (fact7 branchAxiom1) (fact26 branchAxiom1) («conditional_rule.wedge-perfectly-normal» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact57 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)) :=
+theorem fact56 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)) :=
   propLogic79 _ _ _ _ (fact9 branchAxiom1) (fact4 branchAxiom1) (fact32 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.compact-t2-hereditarily-paracompact-implies-frechet-urysohn» (X := (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact58 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) :=
-  propLogic37 _ _ _ _ _ (fact3 branchAxiom1) (fact7 branchAxiom1) (fact57 branchAxiom1) («conditional_rule.wedge-hereditarily-paracompact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))
+theorem fact57 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) :=
+  propLogic37 _ _ _ _ _ (fact3 branchAxiom1) (fact7 branchAxiom1) (fact56 branchAxiom1) («conditional_rule.wedge-hereditarily-paracompact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact59 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)) :=
-  propLogic55 _ _ _ _ _ (fact3 branchAxiom1) (fact7 branchAxiom1) (fact51 branchAxiom1) (fact53 branchAxiom1) («conditional_rule.wedge-completely-normal» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))
+theorem fact58 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)) :=
+  propLogic55 _ _ _ _ _ (fact3 branchAxiom1) (fact7 branchAxiom1) (fact50 branchAxiom1) (fact52 branchAxiom1) («conditional_rule.wedge-completely-normal» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact60 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HereditarilySeparableSpace TopologyByExample.CompactUncountableStar) :=
+theorem fact59 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HereditarilySeparableSpace TopologyByExample.CompactUncountableStar) :=
   propLogic11 _ _ (fact17 branchAxiom1) (fun _ ↦ «conditional_rule.hereditarily-separable-implies-separable» (X := (TopologyByExample.CompactUncountableStar)))
 @[nolint unusedArguments]
-theorem fact61 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) :=
-  propLogic58 _ _ _ _ _ (fact3 branchAxiom1) (fact7 branchAxiom1) (fact60 branchAxiom1) («conditional_rule.wedge-hereditarily-separable» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))
+theorem fact60 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) :=
+  propLogic58 _ _ _ _ _ (fact3 branchAxiom1) (fact7 branchAxiom1) (fact59 branchAxiom1) («conditional_rule.wedge-hereditarily-separable» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact62 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompactUncountableStar := TopologyByExample.CompactUncountableStar.locallyArcConnectedSpace
+theorem fact61 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompactUncountableStar := TopologyByExample.CompactUncountableStar.locallyArcConnectedSpace
+@[nolint unusedArguments]
+theorem fact62 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(DiscreteTopology TopologyByExample.CompactUncountableStar) :=
+  propLogic11 _ _ (fact27 branchAxiom1) (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.CompactUncountableStar)))
 @[nolint unusedArguments]
 theorem fact63 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CompactUncountableStar) :=
-  propLogic45 _ _ _ (fact62 branchAxiom1) (fact47 branchAxiom1) (fun _ _ ↦ «conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := (TopologyByExample.CompactUncountableStar)))
+  propLogic45 _ _ _ (fact61 branchAxiom1) (fact62 branchAxiom1) (fun _ _ ↦ «conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := (TopologyByExample.CompactUncountableStar)))
 @[nolint unusedArguments]
 theorem fact64 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) :=
   propLogic58 _ _ _ _ _ (fact3 branchAxiom1) (fact7 branchAxiom1) (fact63 branchAxiom1) («conditional_rule.wedge-scattered» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact65 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyPathConnectedSpace TopologyByExample.CompactUncountableStar :=
-  propLogic4 _ _ (fact62 branchAxiom1) (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (TopologyByExample.CompactUncountableStar)))
+  propLogic4 _ _ (fact61 branchAxiom1) (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (TopologyByExample.CompactUncountableStar)))
 @[nolint unusedArguments]
 theorem fact66 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyConnectedSpace TopologyByExample.CompactUncountableStar :=
   propLogic3 _ _ (fact65 branchAxiom1) (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.CompactUncountableStar)))
@@ -8925,7 +8926,7 @@ theorem fact71 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic3 _ _ (fact70 branchAxiom1) (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.CompactUncountableStar)))
 @[nolint unusedArguments]
 theorem fact72 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallyDisconnectedSpace TopologyByExample.CompactUncountableStar) :=
-  propLogic32 _ _ _ (fact71 branchAxiom1) (fact47 branchAxiom1) (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.CompactUncountableStar)))
+  propLogic32 _ _ _ (fact71 branchAxiom1) (fact62 branchAxiom1) (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.CompactUncountableStar)))
 @[nolint unusedArguments]
 theorem fact73 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallySeparatedSpace TopologyByExample.CompactUncountableStar) :=
   propLogic8 _ _ (fact72 branchAxiom1) (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.CompactUncountableStar)))
@@ -8940,10 +8941,10 @@ theorem fact76 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic11 _ _ (fact13 branchAxiom1) (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (TopologyByExample.CompactUncountableStar)))
 @[nolint unusedArguments]
 theorem fact77 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.FSpace TopologyByExample.CompactUncountableStar) :=
-  propLogic51 _ _ _ _ _ (fact8 branchAxiom1) (fact0 branchAxiom1) (fact76 branchAxiom1) (fact52 branchAxiom1) (fun _ _ _ h4 ↦ «conditional_rule.f-space-compact-t2-infinite-implies-contains-beta-nat» (X := (TopologyByExample.CompactUncountableStar)) (h4 := h4))
+  propLogic51 _ _ _ _ _ (fact8 branchAxiom1) (fact0 branchAxiom1) (fact76 branchAxiom1) (fact51 branchAxiom1) (fun _ _ _ h4 ↦ «conditional_rule.f-space-compact-t2-infinite-implies-contains-beta-nat» (X := (TopologyByExample.CompactUncountableStar)) (h4 := h4))
 @[nolint unusedArguments]
 theorem fact78 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.FSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) :=
-  propLogic125 _ _ _ _ _ (fact3 branchAxiom1) (fact7 branchAxiom1) (fact77 branchAxiom1) («conditional_rule.wedge-f-space-reflection» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))
+  propLogic126 _ _ _ _ _ (fact3 branchAxiom1) (fact7 branchAxiom1) (fact77 branchAxiom1) («conditional_rule.wedge-f-space-reflection» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact79 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∃ o : LinearOrder (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)), @OrderTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)) _ o.toPreorder) := by
   have h122 : (∃ o : LinearOrder (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)), @OrderTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)) _ o.toPreorder) → (TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) → (FirstCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) := by
@@ -8979,7 +8980,7 @@ theorem fact86 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
 end conditionalProof238
 open conditionalProof238 in
 theorem conditionalWitness238 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) ∧ (T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) ∧ (¬(Finite (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))) ∧ (¬(Countable (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))) ∧ (Cardinal.mk (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)) ≤ Cardinal.continuum) ∧ (TopologyByExample.WeightAtMostContinuum (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))) ∧ (¬(TopologicalSpace.SeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))) ∧ (¬(∀ S : Set (Set (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧ (¬(FirstCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))) ∧ (¬(FrechetUrysohnSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))) ∧ (¬(SequentialSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))) ∧ (TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) ∧ (¬(TopologyByExample.RadialSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))) ∧ (SeqCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) ∧ (¬(TopologyByExample.ContainsBetaNat (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))) ∧ (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) ∧ (¬(TopologyByExample.HereditarilySeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))) ∧ (¬(ExtremallyDisconnected (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))) ∧ (¬(TopologyByExample.FSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))) ∧ (¬(∃ o : LinearOrder (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)), @OrderTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))) ∧ (¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))) ∧ (¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1)))) ∧ (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1))) :=
-  ⟨(fact10 branchAxiom1), (fact11 branchAxiom1), (fact15 branchAxiom1), (fact19 branchAxiom1), (fact22 branchAxiom1), (fact25 branchAxiom1), (fact28 branchAxiom1), (fact18 branchAxiom1), (fact29 branchAxiom1), (fact30 branchAxiom1), (fact33 branchAxiom1), (fact34 branchAxiom1), (fact40 branchAxiom1), (fact42 branchAxiom1), (fact46 branchAxiom1), (fact50 branchAxiom1), (fact55 branchAxiom1), (fact56 branchAxiom1), (fact58 branchAxiom1), (fact59 branchAxiom1), (fact61 branchAxiom1), (fact64 branchAxiom1), (fact68 branchAxiom1), (fact75 branchAxiom1), (fact78 branchAxiom1), (fact79 branchAxiom1), (fact80 branchAxiom1), (fact83 branchAxiom1), (fact84 branchAxiom1), (fact86 branchAxiom1)⟩
+  ⟨(fact10 branchAxiom1), (fact11 branchAxiom1), (fact15 branchAxiom1), (fact19 branchAxiom1), (fact22 branchAxiom1), (fact25 branchAxiom1), (fact28 branchAxiom1), (fact18 branchAxiom1), (fact29 branchAxiom1), (fact30 branchAxiom1), (fact33 branchAxiom1), (fact34 branchAxiom1), (fact40 branchAxiom1), (fact42 branchAxiom1), (fact46 branchAxiom1), (fact49 branchAxiom1), (fact54 branchAxiom1), (fact55 branchAxiom1), (fact57 branchAxiom1), (fact58 branchAxiom1), (fact60 branchAxiom1), (fact64 branchAxiom1), (fact68 branchAxiom1), (fact75 branchAxiom1), (fact78 branchAxiom1), (fact79 branchAxiom1), (fact80 branchAxiom1), (fact83 branchAxiom1), (fact84 branchAxiom1), (fact86 branchAxiom1)⟩
 
 namespace conditionalProof241
 @[nolint unusedArguments]
@@ -9082,7 +9083,7 @@ theorem fact28 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     first
     | exact («conditional_rule.linearly-orderable-ccc-implies-first-countable» (X := X) (h1 := h1) (h2 := h2) : FirstCountableTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space)
     | exact («conditional_rule.linearly-orderable-ccc-implies-first-countable» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) (h2 := h2) : FirstCountableTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space)
-  have h42 : ¬(∀ S : Set (Set TopologyByExample.ConnectedLexicographicCubeKappa.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := propLogic101 (∀ S : Set (Set TopologyByExample.ConnectedLexicographicCubeKappa.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (FirstCountableTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space) (∃ o : LinearOrder TopologyByExample.ConnectedLexicographicCubeKappa.Space, @OrderTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space _ o.toPreorder) (fact17 branchAxiom1) (fact13 branchAxiom1) h43
+  have h42 : ¬(∀ S : Set (Set TopologyByExample.ConnectedLexicographicCubeKappa.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := propLogic102 (∀ S : Set (Set TopologyByExample.ConnectedLexicographicCubeKappa.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (FirstCountableTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space) (∃ o : LinearOrder TopologyByExample.ConnectedLexicographicCubeKappa.Space, @OrderTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space _ o.toPreorder) (fact17 branchAxiom1) (fact13 branchAxiom1) h43
   exact h42
 @[nolint unusedArguments]
 theorem fact29 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∀ S : Set (Set (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1) (TopologyByExample.ConnectedLexicographicCubeKappa.Space))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
@@ -9112,7 +9113,7 @@ theorem fact35 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
     first
     | exact («conditional_rule.linearly-orderable-countable-tightness-implies-first-countable» (X := X) (h1 := h1) : FirstCountableTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space)
     | exact («conditional_rule.linearly-orderable-countable-tightness-implies-first-countable» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : FirstCountableTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space)
-  have h56 : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.ConnectedLexicographicCubeKappa.Space) := propLogic101 (TopologyByExample.CountablyTightSpace TopologyByExample.ConnectedLexicographicCubeKappa.Space) (FirstCountableTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space) (∃ o : LinearOrder TopologyByExample.ConnectedLexicographicCubeKappa.Space, @OrderTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space _ o.toPreorder) (fact17 branchAxiom1) (fact13 branchAxiom1) h57
+  have h56 : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.ConnectedLexicographicCubeKappa.Space) := propLogic102 (TopologyByExample.CountablyTightSpace TopologyByExample.ConnectedLexicographicCubeKappa.Space) (FirstCountableTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space) (∃ o : LinearOrder TopologyByExample.ConnectedLexicographicCubeKappa.Space, @OrderTopology TopologyByExample.ConnectedLexicographicCubeKappa.Space _ o.toPreorder) (fact17 branchAxiom1) (fact13 branchAxiom1) h57
   exact h56
 @[nolint unusedArguments]
 theorem fact36 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedOstaszewski.Space branchAxiom1) (TopologyByExample.ConnectedLexicographicCubeKappa.Space))) :=
@@ -9398,7 +9399,7 @@ theorem fact35 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
   propLogic11 _ _ (fact34 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fun _ ↦ «conditional_rule.countable-implies-hereditarily-separable» (X := (TopologyByExample.NsvGammaNCompactSigmaCentred.Space branchAxiom2 branchAxiom3 branchAxiom4)))
 @[nolint unusedArguments]
 theorem fact36 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) : ¬(FirstCountableTopology (TopologyByExample.NsvGammaNCompactSigmaCentred.Space branchAxiom2 branchAxiom3 branchAxiom4)) :=
-  propLogic130 _ _ _ _ _ (fact1 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact4 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact33 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact35 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fun _ _ _ _ ↦ «conditional_rule.compact-t2-scattered-first-countable-implies-countable» (X := (TopologyByExample.NsvGammaNCompactSigmaCentred.Space branchAxiom2 branchAxiom3 branchAxiom4)))
+  propLogic131 _ _ _ _ _ (fact1 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact4 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact33 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fact35 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) (fun _ _ _ _ ↦ «conditional_rule.compact-t2-scattered-first-countable-implies-countable» (X := (TopologyByExample.NsvGammaNCompactSigmaCentred.Space branchAxiom2 branchAxiom3 branchAxiom4)))
 @[nolint unusedArguments]
 theorem fact37 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) : ¬(FirstCountableTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (TopologyByExample.NsvGammaNCompactSigmaCentred.Space branchAxiom2 branchAxiom3 branchAxiom4))) :=
   propLogic31 _ _ _ (fact36 branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) («conditional_rule.sum-first-countable» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Y := (TopologyByExample.NsvGammaNCompactSigmaCentred.Space branchAxiom2 branchAxiom3 branchAxiom4)))

@@ -75,6 +75,7 @@ public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StrongUltrafilter
 public import TopologyByExample.Spaces.Telophase
+public import TopologyByExample.Spaces.TightNovak
 public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Spaces.TodorcevicStrongSResults
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
@@ -771,6 +772,26 @@ example : Nonempty TopologyByExample.DispersionTailRudinDowker :=
 -- Condition nontrivial of dispersion-tail-rudin-dowker
 example : Nontrivial TopologyByExample.DispersionTailRudinDowker :=
     inferInstance
+-- double-tight-novak
+noncomputable example : TopologicalSpace TopologyByExample.DoubleTightNovak.Space := inferInstance
+-- double-tight-novak: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.DoubleTightNovak.Space :=
+    TopologyByExample.DoubleTightNovak.anticompactSpace
+-- double-tight-novak: countable-tightness = true
+example : TopologyByExample.CountablyTightSpace TopologyByExample.DoubleTightNovak.Space :=
+    TopologyByExample.DoubleTightNovak.countablyTightSpace
+-- double-tight-novak: countably-compact = true
+example : CountablyCompactSpace TopologyByExample.DoubleTightNovak.Space :=
+    TopologyByExample.DoubleTightNovak.countablyCompactSpace
+-- double-tight-novak: finite = false
+example : ¬(Finite TopologyByExample.DoubleTightNovak.Space) :=
+    TopologyByExample.DoubleTightNovak.not_finite
+-- double-tight-novak: t1 = true
+example : T1Space TopologyByExample.DoubleTightNovak.Space :=
+    TopologyByExample.DoubleTightNovak.t1Space
+-- double-tight-novak: t2 = false
+example : ¬(T2Space TopologyByExample.DoubleTightNovak.Space) :=
+    TopologyByExample.DoubleTightNovak.not_t2Space
 -- efimov-non-tight-ord-ad-prod-conn
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.EfimovNonTightOrdADProdConn.Space required_pos_diamond) := inferInstance
 -- efimov-non-tight-ord-ad-prod-conn: compact = true

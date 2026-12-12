@@ -7,7 +7,7 @@ Topology*, with every published result proved in [Lean 4](https://lean-lang.org)
 [Mathlib](https://github.com/leanprover-community/mathlib4).
 
 What began as a formalised counterexample catalogue has grown into a multi-volume mathematical
-library and research programme spanning **673 topological spaces**, **148 properties**, **2,182
+library and research programme spanning **673 topological spaces**, **148 properties**, **2,187
 theorems**, **10 Lean-backed LaTeX monographs**, a **171,000-line countable-transitive-model
 forcing and independence library** (15 models of ZFC, including Gödel's $L$, Laver, and
 Baumgartner's $\mathsf{PFA}$ model), a **cardinal-functions classification library**, a public
@@ -89,7 +89,8 @@ deployment to the site (`monographs/README.md`):
   the Souslin-preserving $\sigma$-centred NSV model, the Laver model, and Baumgartner's full
   $\mathsf{PFA}$ model from a supercompact cardinal), verifies **257/330 cells** of their
   simultaneous-satisfiability matrix, proves syntactic ZFC independence for **19 core axioms**, and
-  certifies **all 15/15 joint consistency regimes** in `content/consistency.yaml`.
+  certifies **all 16 joint consistency regimes** in `content/consistency.yaml`, including the
+  joint PFA and tower-number regime relative to a supercompact cardinal.
 - **Work-in-progress monographs (`monographs/wip/`):**
   - ***Cardinal Functions of Topological Spaces*** (`cardinal-invariants`, v0.1.0): 15 classical
     cardinal functions under the $\aleph_0$-floor convention, Hasse web, Pospíšil / Arhangel'skiĭ
@@ -105,7 +106,7 @@ deployment to the site (`monographs/README.md`):
     Herrlich's orderability, Brouwer & Alexandroff–Urysohn characterisations, Hurewicz–Tumarkin,
     Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's homogeneity of the Hilbert cube, Bing's
     homogeneity of the pseudo-arc, Rubin–Schori–Walsh, and Pol's compactum.
-  - ***Homeomorphism Groups*** (`homeomorphism-groups`, v0.4.0): 23 properties of
+  - ***Homeomorphism Groups*** (`homeomorphism-groups`, v0.5.0): 23 properties of
     $\mathrm{Homeo}(X)$ for $T_0$ spaces (Arens's compact-open group theorems, Ford's strong
     local homogeneity, CDH orbit and stabiliser obstructions, 62 ZFC witnesses among 4,655 candidates).
   - ***[Weak Separation and Compact Subsets](monographs/wip/weak-separation/)*** (v0.2.0)
@@ -121,8 +122,8 @@ deployment to the site (`monographs/README.md`):
 monograph-backed classifications (schema in [`content/README.md`](content/README.md)):
 
 - **673 spaces** (634 individual spaces + 12 parameterised families covering 39 rows), **148
-  properties** (68 main, 80 supporting), **2,182 theorems**, **13 constructions/operators**,
-  **21 set-theoretic axioms** (with 15 formally certified joint-consistency regimes), **10
+  properties** (68 main, 80 supporting), **2,187 theorems**, **13 constructions/operators**,
+  **21 set-theoretic axioms** (with 16 formally certified joint-consistency regimes), **10
   in-depth grid/monograph open questions**, and **86 pinned source differences** against Steen &
   Seebach and π-Base.
 - Every theorem and asserted value carries a verification status (`claimed`, `proved`, or `lean`);

@@ -50,6 +50,7 @@ public import TopologyByExample.Spaces.GolombSpace
 public import TopologyByExample.Spaces.HalfDisc
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IndiscreteSums
+public import TopologyByExample.Spaces.InjectiveMADCompact
 public import TopologyByExample.Spaces.KhalimskyLine
 public import TopologyByExample.Spaces.KhalimskySequenceInterval
 public import TopologyByExample.Spaces.LeftRay
@@ -68,6 +69,7 @@ public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OscillatoryGraph
 public import TopologyByExample.Spaces.PuncturedFedorchuk
+public import TopologyByExample.Spaces.RankExtension
 public import TopologyByExample.Spaces.ReverseNatExtensionBernstein
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidAttachments
@@ -200,6 +202,7 @@ public import TopologyByExample.Theorems.TriageBatch3Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.UpperMetacompactness
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
 public import TopologyByExample.Theorems.WithTopology
@@ -650,6 +653,26 @@ assert_standard_axioms TopologyByExample.CircleTwoOrigins.nonempty_homeomorph_on
 -- Condition nonempty of circle-two-origins
 example : Nonempty TopologyByExample.CircleTwoOrigins :=
     inferInstance
+-- compact-injective-mad
+noncomputable example : TopologicalSpace TopologyByExample.InjectiveMAD.Compactification := inferInstance
+-- compact-injective-mad: compact = true
+example : CompactSpace TopologyByExample.InjectiveMAD.Compactification :=
+    TopologyByExample.InjectiveMAD.compactSpace
+-- compact-injective-mad: countable-tightness = true
+example : TopologyByExample.CountablyTightSpace TopologyByExample.InjectiveMAD.Compactification :=
+    TopologyByExample.InjectiveMAD.countablyTightSpace
+-- compact-injective-mad: kc-space = true
+example : TopologyByExample.KCSpace TopologyByExample.InjectiveMAD.Compactification :=
+    TopologyByExample.InjectiveMAD.kcSpace
+-- compact-injective-mad: sequential = false
+example : ¬(SequentialSpace TopologyByExample.InjectiveMAD.Compactification) :=
+    TopologyByExample.InjectiveMAD.not_sequentialSpace
+-- compact-injective-mad: sequentially-discrete = false
+example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.InjectiveMAD.Compactification) :=
+    TopologyByExample.InjectiveMAD.not_sequentiallyDiscreteSpace
+-- compact-injective-mad: t2 = false
+example : ¬(T2Space TopologyByExample.InjectiveMAD.Compactification) :=
+    TopologyByExample.InjectiveMAD.not_t2Space
 -- connected-eberlein-comb
 noncomputable example : TopologicalSpace TopologyByExample.ConnectedEberleinComb.Space := inferInstance
 -- connected-eberlein-comb: compact = true
@@ -1681,6 +1704,23 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- punctured-fedorchuk: t2 = true
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.PuncturedFedorchuk.Space required_pos_diamond) :=
     TopologyByExample.PuncturedFedorchuk.t2Space required_pos_diamond
+-- rank-extension
+noncomputable example : TopologicalSpace TopologyByExample.RankExtension := inferInstance
+-- rank-extension: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.RankExtension) :=
+    TopologyByExample.RankExtension.not_coherentSpace
+-- rank-extension: compact = true
+example : CompactSpace TopologyByExample.RankExtension :=
+    TopologyByExample.RankExtension.compactSpace
+-- rank-extension: countable-tightness = true
+example : TopologyByExample.CountablyTightSpace TopologyByExample.RankExtension :=
+    TopologyByExample.RankExtension.countablyTightSpace
+-- rank-extension: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.RankExtension) :=
+    TopologyByExample.RankExtension.not_locallyCompactSpace
+-- rank-extension: unique-sequential-limits = true
+example : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.RankExtension :=
+    TopologyByExample.RankExtension.uniqueSequentialLimitsSpace
 -- reverse-nat-extension-bernstein
 noncomputable example : TopologicalSpace TopologyByExample.ReverseNatExtensionBernstein := inferInstance
 -- reverse-nat-extension-bernstein: arc-connected = false

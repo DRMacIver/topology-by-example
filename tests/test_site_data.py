@@ -243,7 +243,7 @@ def test_front_page_lists(built, content):
             assert "21 further combinations have conditional examples" in block
             assert "0 candidates remain unresolved" in block
             assert "Incomplete classification" not in block
-            assert built.site.study_summary(sid)["independent"] == 10
+            assert "10 combinations have opposite answers under different axioms" in block
         else:
             assert "3075 combinations have examples in ZFC" in block
             assert "51 further combinations have conditional examples" in block
