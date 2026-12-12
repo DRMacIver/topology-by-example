@@ -22502,8 +22502,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 35 (Charatonik et al.), Problem 27, p. 326",
-      "axioms_or_forcing_note": "ZFC open; Borsuk (1954) proved every dendroid X itself has FPP",
-      "status_notes": "Open in ZFC; known for smooth dendroids and fans with various regularity conditions.",
+      "axioms_or_forcing_note": "ZFC. The proof uses small tree retractions as in TBE-OP-0718.",
+      "status_notes": "The hyperspace of nonempty subcontinua of any dendroid has the fixed-point property. See R. Cauty, Sur l'approximation interne des dendroïdes par des arbres (preprint, 2007), Corollary 1.",
       "rank": 696,
       "id": "TBE-OP-0696"
     },
@@ -35964,8 +35964,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 35 (Charatonik et al.), Problem 27, p. 326",
-      "axioms_or_forcing_note": "ZFC open; companion to the C(X) fixed-point problem for dendroids",
-      "status_notes": "Open in ZFC; open alongside the C(X) and F_n(X) fixed-point problems for dendroids. Literature check 2026-12-09: reported resolved (yes, in ZFC) by Robert Cauty, 'Sur l'approximation interne des dendroïdes par des arbres', 29-page preprint (TeX dated 2007-10-15), Université Paris 6; full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC. The same method also applies to the subcontinuum hyperspace in TBE-OP-0696.",
+      "status_notes": "The Vietoris hyperspace of nonempty closed subsets of any dendroid has the fixed-point property. See R. Cauty, Sur l'approximation interne des dendroïdes par des arbres (preprint, 2007), Corollary 1.",
       "rank": 1178,
       "id": "TBE-OP-1178"
     },
