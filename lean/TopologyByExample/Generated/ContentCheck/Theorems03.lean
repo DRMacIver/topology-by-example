@@ -60,6 +60,7 @@ public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.CdhGerms
 public import TopologyByExample.Theorems.CdhStabilizers
 public import TopologyByExample.Theorems.ClosedExtensionObstructions
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -383,9 +384,15 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CSpace X] :
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ Cardinal.continuum) :
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CompactHausdorff.cardinalityAtMostContinuum_le_two_to_c h1
+-- cdh-convergent-sequence-stabiliser: Fixing a convergent sequence in a disconnected second-countable CDH space without isolated points
+noncomputable example := @TopologyByExample.HomeoGroups.mk_pointwiseStabilizer_convergent_of_disconnected
+assert_standard_axioms TopologyByExample.HomeoGroups.mk_pointwiseStabilizer_convergent_of_disconnected
 -- cdh-hausdorff-finite-stabiliser: Pointwise stabilisers of finite sets in separable Hausdorff CDH spaces
 noncomputable example := @TopologyByExample.HomeoGroups.mk_pointwiseStabilizer
 assert_standard_axioms TopologyByExample.HomeoGroups.mk_pointwiseStabilizer
+-- cdh-zero-dimensional-stabiliser: Density determines pointwise stabiliser size in crowded zero-dimensional second-countable CDH spaces
+noncomputable example := @TopologyByExample.HomeoGroups.mk_pointwiseStabilizer_zeroDimensional
+assert_standard_axioms TopologyByExample.HomeoGroups.mk_pointwiseStabilizer_zeroDimensional
 -- clopen-countable-shrinking-refinement: A countable shrinking cover on a clopen subset
 noncomputable example := @TopologyByExample.clopen_countable_shrinking_refinement
 assert_standard_axioms TopologyByExample.clopen_countable_shrinking_refinement

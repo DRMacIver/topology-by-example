@@ -51,6 +51,7 @@ public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.CdhGerms
 public import TopologyByExample.Theorems.CdhOrbits
 public import TopologyByExample.Theorems.CdhStabilizers
 public import TopologyByExample.Theorems.ChainFullNormality
@@ -439,6 +440,12 @@ assert_standard_axioms TopologyByExample.CauchySequenceCompletion.distance_limit
 -- cauchy-sequence-completion: Cauchy sequences give a complete metric space with dense isometric embedding
 noncomputable example := @TopologyByExample.CauchySequenceCompletion.completion_spec
 assert_standard_axioms TopologyByExample.CauchySequenceCompletion.completion_spec
+-- cdh-clopen-germs: Continuum many germs inside a clopen neighbourhood of a non-isolated point
+noncomputable example := @TopologyByExample.HomeoGroups.mk_germsFixing_clopen
+assert_standard_axioms TopologyByExample.HomeoGroups.mk_germsFixing_clopen
+-- cdh-finite-stabiliser-germs: Continuum many germs survive finite pointwise constraints in second-countable CDH spaces
+noncomputable example := @TopologyByExample.HomeoGroups.mk_germsFixing_finite
+assert_standard_axioms TopologyByExample.HomeoGroups.mk_germsFixing_finite
 -- cdh-rigid-separable-implies-subsingleton: Separable rigid countable dense homogeneous spaces have at most one point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.RigidSpace X] [TopologicalSpace.SeparableSpace X] :
     Subsingleton X :=

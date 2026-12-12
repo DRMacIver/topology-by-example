@@ -71,14 +71,13 @@ deployment to the site (`monographs/README.md`):
   v0.3.1): **Complete** classification of 30 central properties of general topology. 104 exclusion
   theorems reduce the space of profiles to 1,467 realisable combinations — **1,448 realised in
   ZFC** and **19 conditional** under $\mathsf{CH}$ or a normal binary Souslin tree.
-- **Volume 2 — *Compact Hausdorff Spaces*** (`02-compact-hausdorff`, v0.11.1): Ambient compact
+- **Volume 2 — *Compact Hausdorff Spaces*** (`02-compact-hausdorff`, v0.14.1): Ambient compact
   Hausdorff classification of 28 cardinal, convergence, hereditary, Banach-space (Corson,
   Eberlein, Rosenthal, Valdivia), Stone-duality ($F$-space, extremally disconnected), and
   structural properties. Unconditional ZFC implications leave 598 candidates: **438 (73.2%)
-  formally resolved** (179 ZFC + 259 conditional), closing all 1,568 size-$\le 2$ combinations
-  and 10 complete structural layers; **154 of the remaining 160 candidates (96.2%)** are formally
-  refuted in Lean 4 by conditional exclusion theorems ($\diamondsuit_{\mathrm{stat}}$,
-  $\mathsf{OCA}$, and $\mathsf{PFA}$ via Dow–Juhász 2023), leaving 6 doubly open Efimov profiles.
+  formally resolved** (186 ZFC + 252 conditional), closing all 1,568 size-$\le 2$ combinations
+  and 10 complete structural layers. All 160 unwitnessed candidates have conditional
+  exclusions, including 21 relative to a supercompact cardinal.
 - **Companion Work — *Set Theory by Example*** (`companions/set-theory-by-example`, v0.5.0):
   Develops cardinal characteristics and van Douwen's diagram ($\mathfrak{p}, \mathfrak{t},
   \mathfrak{b}, \mathfrak{d}, \mathfrak{s}, \mathfrak{r}, \mathfrak{a}$), $\Delta$-systems,
@@ -96,20 +95,20 @@ deployment to the site (`monographs/README.md`):
     / Hajnal–Juhász exponential inequalities, tropical witness calculus, and Classic Six
     classification (174 ZFC witnesses, 677 gap witnesses under $\aleph_\omega \le \mathfrak{c}$,
     and 677 machine-checked strict ZFC-independence pairs).
-  - ***Non-Hausdorff Topology and Domain Theory*** (`non-hausdorff-domain-theory`, v0.1.0): 23
-    properties of $T_0$ spaces (1,117 / 1,897 candidates witnessed in ZFC, 0 unresolved pairs,
+  - ***Non-Hausdorff Topology and Domain Theory*** (`non-hausdorff-domain-theory`, v0.2.4): 23
+    properties of $T_0$ spaces (1,123 / 1,700 candidates witnessed in ZFC, 0 unresolved pairs,
     6 complete layers), formalising Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's ABC,
     Day–Kelly exponentiability, Nachbin–Hochster patch duality, and Kleene's fixed-point theorem.
-  - ***Polish Spaces*** (`polish-spaces`, v0.3.0): 31 properties under the ambient Polish
-    hypothesis (3,420 candidates, 191 ZFC witnesses across all 6 dimension strata), formalising
+  - ***Polish Spaces*** (`polish-spaces`, v0.4.3): 31 properties under the ambient Polish
+    hypothesis (3,420 candidates, 194 ZFC witnesses across all 6 dimension strata), formalising
     Herrlich's orderability, Brouwer & Alexandroff–Urysohn characterisations, Hurewicz–Tumarkin,
     Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's homogeneity of the Hilbert cube, Bing's
     homogeneity of the pseudo-arc, Rubin–Schori–Walsh, and Pol's compactum.
-  - ***Homeomorphism Groups*** (`homeomorphism-groups`, v0.4.0): 23 properties of
+  - ***Homeomorphism Groups*** (`homeomorphism-groups`, v0.5.1): 23 properties of
     $\mathrm{Homeo}(X)$ for $T_0$ spaces (Arens's compact-open group theorems, Ford's strong
-    local homogeneity, CDH orbit and stabiliser obstructions, 62 ZFC witnesses among 4,655 candidates).
-  - ***Other Properties*** (`other-properties`, v0.1.1): 26-property consolidation of the six
-    earlier foundational studies (3,073 ZFC + 51 conditional out of 5,233 candidates).
+    local homogeneity, CDH orbit and stabiliser obstructions, 62 ZFC witnesses among 4,607 candidates).
+  - ***Other Properties*** (`other-properties`, v0.2.3): 26-property consolidation of the six
+    earlier foundational studies (3,075 ZFC + 51 conditional out of 5,226 candidates).
 
 ### 2. The Canonical Catalogue (`content/`)
 
@@ -256,6 +255,9 @@ Common additional commands:
 uv run python monographs/build.py --all --out-dir work/monographs    # compile all monograph PDFs
 uv run python -m topology_by_example.site build --strict --out _site --monographs-dir work/monographs
 uv run tools/pick_problem.py --bias accessible --format prompt       # sample a formalized open problem
+# After the Lean build, discover and replay consequences (docs/theory-pipeline.md)
+uv run tools/theory_pipeline.py update --audit
+uv run tools/theory_pipeline.py prove --from dyadic,radial --want metrizable
 uv run tools/lean_index.py build && uv run tools/lean_index.py search --concludes paracompact
 (cd lean/Textbooks && lake build --wfail)                            # build Engelking & Halbeisen
 uv run python -m topology_by_example.content decide --slice compact-hausdorff --row ...

@@ -2170,6 +2170,7 @@
   - '00001111100100011001001001'
   - '00001110000110011001001001'
   - '00001111000110011001001001'
+  - '00001111100110011001001001'
   - '00001110000100010011001001'
   - '00001111000100010011001001'
   - '00001110000110010011001001'
@@ -2179,6 +2180,7 @@
   - '00001111100100011011001001'
   - '00001110000110011011001001'
   - '00001111000110011011001001'
+  - '00001111100110011011001001'
   - '00001111100100011111001001'
   - '11111111100100001111101001'
   - '11111111110100001111101001'
@@ -2340,6 +2342,7 @@
   - '00001111100100011001011111'
   - '00001110000110011001011111'
   - '00001111000110011001011111'
+  - '00001111100110011001011111'
   - '00001110000100010011011111'
   - '00001111000100010011011111'
   - '00001110000110010011011111'
@@ -2349,18 +2352,15 @@
   - '00001111100100011011011111'
   - '00001110000110011011011111'
   - '00001111000110011011011111'
+  - '00001111100110011011011111'
   - '00001111100100011111011111'
   - '11111111100100001111111111'
   - '11111111111100001111111111'
-  note: Our Lean-verified implication theory rules out 683 26-property combinations
-    that pi-Base allows (chiefly non-T0 zero-dimensional regularity obstructions and
-    compact metrizable locally connected non-locally-path-connected obstructions).
-    Conversely, pi-Base rules out 3 connected, weakly locally compact, non-sigma-compact
-    metrizable combinations not yet formalised here. After formalizing Alexandroff's
-    theorem (connected locally compact metrizable spaces are sigma-compact), finite
-    => F-space / hereditarily paracompact, and Alexandrov => P-space, our canonical
-    theory now rules out every combination π-Base rules out on other-properties plus
-    additional combinations π-Base leaves open.
+  note: Our Lean-verified implication theory rules out every combination excluded
+    by the pinned π-Base projection and 687 additional combinations. Four of these
+    violate second countability of locally connected zero-dimensional Lindelöf
+    spaces. Other obstructions use regularity without T0 and local path
+    connectedness of locally connected compact metrizable spaces.
 - slice: compact-hausdorff
   source: pi-base
   kind: columns

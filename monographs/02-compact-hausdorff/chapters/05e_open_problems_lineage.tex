@@ -6,8 +6,8 @@ Using only the models certified in Lean, of the $598$ candidates, $186$ have unc
 both a conditional witness and a conditional exclusion. The other $231$
 divide into $71$ with a witness only and $160$ with an exclusion only.
 The latter count uses Model~12 relative to a supercompact cardinal.
-Two published models supply exclusions for another $21$ witnesses
-(\cref{prop:dow-radial,prop:dow-tall}). We trace these questions in
+Published models supply exclusions for another $32$ witnesses
+(\cref{prop:dow-radial,prop:dow-tall,thm:t5-radial}). We trace these questions in
 seven sections:
 \begin{enumerate}
   \item \textbf{\Cref{sec:anatomy-160}:} the five-tier epistemic stratification
@@ -123,9 +123,10 @@ $\Tfive \implies \mathrm{SeqC}$ (\cref{thm:sequence-closure}) & Model~12 & $66$ 
 \label{sec:onesided-yes-frontier}
 % ============================================================================
 
-Of the $71$ witnesses in Tier~III, $21$ have opposing exclusions in the
-literature. The Lean module \texttt{CompactModelReductions} verifies the
-implications below from explicit hypotheses. The model constructions
+Of the $71$ witnesses in Tier~III, $32$ have opposing exclusions using
+published models. The Lean modules \texttt{CompactModelReductions} and
+\texttt{CompactRadiality} verify the topological deductions from explicit
+hypotheses. The model constructions
 themselves are external to the forcing library.
 
 \begin{proposition}[Dow's radial model]
@@ -162,11 +163,88 @@ in Tier~III satisfy $\Tfive\land\neg\mathrm{hPar}$. Sequentiality gives
 countable tightness, so the proposition excludes them all, including
 the four with weight above $\cont$.
 
-Counting the two published exclusions separately from the forcing
-certificates gives $202$ profiles with two-sided evidence and $50$
-conditional witnesses still lacking an exclusion. These $50$ consist of
+\begin{theorem}\label{thm:t5-radial}
+Suppose every locally compact normal Hausdorff space is
+$\aleph_1$-collectionwise Hausdorff and every separable completely normal
+compact Hausdorff space is first countable. Then every completely normal
+compact Hausdorff space is radial.
+\end{theorem}
+\begin{proof}
+Fix such a compactum $X$. We first record an expansion argument, following
+the idea of the super-density lemma in~\cite[Lemma~1]{nssv-1992}.
+If $D$ is discrete of size at most $\aleph_1$, then $D$ is closed discrete
+in the open subspace $X\setminus(\overline D\setminus D)$. There we can
+choose pairwise disjoint open neighbourhoods $V_d$ of its points. Shrink
+their union about $D$ by normality, so that the closure in this subspace
+of the smaller open set lies in the union. Intersecting each $V_d$ with
+the smaller set gives open neighbourhoods $U_d$ such that every compact
+set disjoint from $\overline D$ meets only finitely many $U_d$.
+
+Consequently, for any $A\subseteq X$, every infinite closed
+$F\subseteq\overline A$ meets $\overline B$ for some countable $B\subseteq A$.
+Indeed, take a countably infinite discrete $D\subseteq F$ and select one
+point of $A$ from each $U_d$. If the closure of this sample missed $F$,
+it would be a compact set meeting infinitely many $U_d$ and missing
+$\overline D$.
+
+Let $x\in\overline A$. If $x$ lies in the closure of a countable subset
+of $A$, first countability of that closure supplies a sequence. Assume
+henceforth that no such subset exists. Every intersection of countably
+many closed neighbourhoods of $x$ then contains a point of the closure
+of some countable subset of $A$. Indeed, its intersection with
+$\overline A$ must be infinite. Otherwise one further closed neighbourhood
+would isolate $x$ in the intersection, and choosing a point of $A$ in
+each successive finite intersection would give a sequence converging to
+$x$ by compactness.
+
+We claim that $A$ cannot be covered by countably many closed sets $K_n$
+missing $x$. Otherwise fix closed neighbourhoods of $x$ missing the
+respective $K_n$, with intersection $H$. Recursively for $\alpha<\omega_1$
+choose $d_\alpha\in H\cap\overline{B_\alpha}$ with $B_\alpha\subseteq A$
+countable. At each step impose two further kinds of closed neighbourhood
+conditions. Avoid the closure of the union of all earlier samples and
+the closures of the previously chosen open neighbourhoods of the
+$d_\xi$. This is possible by the preceding paragraph. Give $d_\alpha$
+an open neighbourhood missing the earlier sample closures and with
+closure missing $x$. The resulting uncountable discrete set has closure
+inside $H$. Each $K_n$ meets only finitely many of its expanded
+neighbourhoods $U_d$, yet each $U_d$ meets $A$, a contradiction.
+
+Choose the least cardinal $\kappa$ for which there are
+$A_i\subseteq A$ for $i<\kappa$ with $x\notin\overline{A_i}$ but
+$x\in\overline B$ for $B=\bigcup_{i<\kappa}A_i$. Singletons suffice
+for existence. The preceding claim applied to $B$ shows that $\kappa$
+is uncountable. By minimality,
+$L_i=\overline{\bigcup_{j\le i}A_j}$ misses $x$ for each $i<\kappa$.
+There is no countable cofinal set of indices, since its $L_i$ would
+cover $B$. Thus every countable subset of $B$ lies in some $L_i$.
+
+Choose closed neighbourhoods $C_i$ of $x$ disjoint from $L_i$.
+The closed set $\overline B\cap\bigcap_{i<\kappa}C_i$ is finite by the
+sample argument. Intersect each $C_i$ with one further closed
+neighbourhood so that only $x$ remains in this intersection.
+For each $i$ choose $b_i\in B\cap\bigcap_{j\le i} C_j$. Otherwise the
+sets $B\setminus C_j$ for $j\le i$ would witness a smaller cardinal.
+Every cluster point of the resulting net belongs to all $C_i$ and
+to $\overline B$, so compactness gives $b_i\to x$.
+\end{proof}
+
+Dow and Tall~\cite[Lemma~2.7 and Theorem~4.5]{dow-tall-2018} supply
+both hypotheses in a model of the form $\mathsf{MM}(S)[S]$.
+Indeed, the lemma gives hereditary Lindel\"ofness, so the complement of
+each point in a separable completely normal compactum is Lindel\"of.
+Consequently each point is a $G_\delta$ and hence first countable.
+In the opposite direction, $\Diam$ gives the non-radial completely
+normal compactum $O^*$ of \cref{subsec:ostaszewski}. The two implications
+for TBE-OP-1341 are recorded in
+\texttt{CompactRadiality} as \texttt{radialitySplit}. This excludes
+another $11$ profiles in Tier~III, all of uncountable tightness.
+
+Counting these three groups separately from the forcing
+certificates gives $213$ profiles with two-sided evidence and $39$
+conditional witnesses still lacking an exclusion. These $39$ consist of
 $12$ large Efimov profiles, $15$ other large profiles failing sequential
-compactness, and $23$ sequentially compact profiles of uncountable
+compactness, and $12$ sequentially compact profiles of uncountable
 tightness. The disjoint index in \cref{app:conditional} identifies the
 constructions in each exclusion group.
 
