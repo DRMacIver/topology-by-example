@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-  "input_sha256": "996dfd0614935fd081de6c7b61731823e18fccb7700af8ea2072b86c17326ac2",
+  "input_sha256": "95fa049a175b4aa7dc8f5b0bbcce1301e9c5160d1498f2ad91772cb21b5a1b30",
   "properties": [
     "finite",
     "countable",
@@ -1547,29 +1547,29 @@
     "classify": "TopologyByExample.Slices.CompactHausdorff.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "b174d871f07489773086c79f6f3addd00c546d7e2be3fa5896526a366beaf4e1",
-    "CandidateCoverage.lean": "3c9fc0c5f1535f99c1988a9eb3954187f8b1ca0bfdb29d67c8d730c39aee4649",
-    "WitnessCore.lean": "7cbbd629955214b569fa6e3ab7fb86c6f58c8d35348879af0dfad86e342b0f55",
-    "WitnessShared00.lean": "7ab27c608cccdaef36cf7f42e562e1d2eebf4ff41d476f0a31f488215edcf918",
-    "WitnessShared01.lean": "cc8d3ab75be4daf211ac2732028b5e8dedf118db3f51e1399a01788a47c0b7d1",
-    "WitnessShared02.lean": "f9e09e652065426502103b63e5d455002a5de38ffa991626cb843e0cdac939ef",
-    "WitnessShared03.lean": "f19e8cc2f76687db445b0efa6ef4264eafa9736c4c1e7eba836c401802b49fc1",
-    "WitnessShard00.lean": "672b4e3d9a930dea8bd089c3ba5f2bf80176042a33055750bf7542bedc22ee66",
-    "WitnessShard01.lean": "e7e56ef5daa6e7cef6e47d42f600298afa842e3c0120c373b20af34455c47596",
-    "WitnessShard02.lean": "1171d99ffe714f7e87e9060b90a5d34bd04cfacf17e786a43e5ebb403a181c69",
-    "WitnessShard03.lean": "7a53883826f22e686452fb5130302c997ebd798797e330762928539e81936ab1",
-    "WitnessShard04.lean": "a67f9ee7f3b2061e39d20a8005cb757148840596a9a04a7d878c07aadeca0619",
-    "WitnessShard05.lean": "3ba46290e229a20671283daf5a6c10503642a5098db2f621a0c6ab6b3b2c1c9c",
-    "WitnessShard06.lean": "46b89e7710e76d42550a6a51b385003e04a92bbef176585fc72db949f949e4a6",
-    "WitnessShard07.lean": "668e71635a35a9f59d3494bd190a85f32ffafad34ade6d357f28df12a66774bd",
-    "WitnessShard08.lean": "c7e4c412eb2202c2edc3aff73b908904a89aaa0e84375c0121b98f5b72a78cce",
-    "WitnessShard09.lean": "3b4d1b7e770bdf362b31f9d6ed4c953f7aa7ef15eedbcd07c5acb9de565b9e4c",
-    "WitnessShard10.lean": "bb970bfde94149352752150894bffb340509b992af39fd7f49134b1a3d93b4b9",
-    "WitnessShard11.lean": "b1800cce35af86021ca792d6668e150bece3d88b2005453f202dd5324bb01c77",
-    "WitnessShard12.lean": "5811f5cb9deb108a3cdb386046bb3e787229dddc73617a4bc60e1a7e92674222",
-    "WitnessShard13.lean": "6babb99f654edb5f7567c32d2512cb18633253f76a0cbae57547289c12054247",
-    "WitnessShard14.lean": "72cd0ecbce79dbbc8f5dfd56eab809fe813a8c05661b3dbd645999b570cc94af",
-    "WitnessShard15.lean": "bd62733353f8abb595a18544d43590e4c0f4a3535d0954591ac236c221b94eff",
+    "CandidateTable.lean": "b42603591634afdbbd6885780a6ae56df5e86be547b4a6ac28eafbf90e7c24e5",
+    "CandidateCoverage.lean": "2e647d1df5690adfcb803eb60b987c536dfda4dff2aa7c14ebe1ce3cfabfd592",
+    "WitnessCore.lean": "fe0e04087dd573fd29b8d52af0ba72b72092a16b6a40e0b8fcc98c7b0a04356f",
+    "WitnessShared00.lean": "7fff21eeb383deb75a9b6abe98865ac5e0f5c95225524c510e83dc15695b22fc",
+    "WitnessShared01.lean": "9496370efb333f4a889c78d6fb863459a4afbe97cc953e0a8a5624a7323c9844",
+    "WitnessShared02.lean": "6ca942b44ea9c809bb16d2f30b1a1f64e900b87883b7c0b002fc18bbe2cd4b90",
+    "WitnessShared03.lean": "ac25a056752c6563720df9c570e2da2a73befa557d70d5952932811162c423c1",
+    "WitnessShard00.lean": "a82219027be99f03ca603cb0f5fab34f9e14437ad7236fca98b471ef4aa6632d",
+    "WitnessShard01.lean": "51cfb5186309b89764598f28324e7fe8a791a85731899e4451fdf73d051d9bf8",
+    "WitnessShard02.lean": "5e3de412079db49aeb0a789ca3f8d32cb916f18028770b8a5e1eff4cd987d81e",
+    "WitnessShard03.lean": "2a5d217fd8b5df86d0dc4a0378f37138daee71a52d5a9399ee52cdfa5b59e0de",
+    "WitnessShard04.lean": "9d5a2009e61ef4b29aeabd0c0830071a48f7695995bf901f94bce9e6b8ac6dbe",
+    "WitnessShard05.lean": "1a316e86fb1fed24037693797e997f86e830ff3cf00f3c6a684433110bbe577f",
+    "WitnessShard06.lean": "9d09279ddc33c30653b53ccd2518db9bf7e77252c1313527589c1b75912bee35",
+    "WitnessShard07.lean": "6f3aede67471b4ea890709eeef2b749b2040cd077b33acafa6f16d47cb77033f",
+    "WitnessShard08.lean": "56b94d1d0ce29bf8dd32578db648679dc01ce496f6c6dd73ae882a3d92c649cc",
+    "WitnessShard09.lean": "d625d97ec014295034061ca2417a02f475ffa3106e6ccd43842ff29e9468cf7c",
+    "WitnessShard10.lean": "f2525073ed033031231ff806ef5ab64d1a89e5a0027ec1f491f2e1aa82963dde",
+    "WitnessShard11.lean": "072bfa8c77e00af8b9c26e7da76feee79df8da5ddcb4594d236a22832b016511",
+    "WitnessShard12.lean": "3ae7740ce0c4facb5345d443fde773777e3cc05b929dc241f995604705fb8588",
+    "WitnessShard13.lean": "f4c38f0f99d0c101042fb0102566d0855461c7008c85cecdd2127a67589288ba",
+    "WitnessShard14.lean": "2d8313b9b7183b315f4b448c347725fefcaadcdae35fff88f04de289c43fc7d6",
+    "WitnessShard15.lean": "0b93cc64c41bd86cae4cd4ab3ae80dd50ca3bf4d16e3daaa6ad22f351b876346",
     "AllWitnessRows.lean": "f83eff646c3c747a04d47b763777f13da7fd4604caa38936691a7a4cdb76b62d",
     "StudyClassification.lean": "0bc3273ec992d2647e8c6d5c839e1d70065c752bdf255b760e98113198bd8cff"
   },
@@ -1579,7 +1579,7 @@
   ],
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "8735dd191271aa4e0d0ef499523b036fa279efd164b88c4deed87d3d4b3db49d"
+    "source_sha256": "55831e889cdddb91233cd0ee6407b446583ae1d721197527fc186495c246aa70"
   },
   "import_plan": {
     "format": 1,
@@ -1587,7 +1587,7 @@
       "CandidateTable.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "c8e1ce8b66e98b5efe781468091576f5171b4cf0dc6e3c11c8f804fcbb861dfd",
+        "body_sha256": "5f0dbbfd92fbb972c84af3cb4ec6b574b687d2f83c294277e1e2f2a1f71b03ef",
         "imports": [
           {
             "kind": "public import",
@@ -1598,7 +1598,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "0ea7f17d4f9880ce7acd0d45fbc4abdc12e82c13b68b5a2315fc2cda2198aa0a",
+        "body_sha256": "6ea0fd000c42b88a078cf331bacd2bc5f7189abbbfb283320349aca07c8f1c16",
         "imports": [
           {
             "kind": "public import",
@@ -1665,7 +1665,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -1889,6 +1893,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.EngelkingIntegration"
           },
           {
@@ -1953,6 +1965,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.KatetovSequence"
           },
           {
@@ -1974,6 +1998,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -2121,6 +2169,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.StationaryGraphTail"
           },
           {
@@ -2260,7 +2312,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -2432,6 +2488,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -2476,6 +2540,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -2489,6 +2565,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -2589,6 +2689,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "public import",
@@ -2699,7 +2803,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -2943,6 +3051,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -2987,6 +3103,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -3000,6 +3128,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -3100,6 +3252,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -3206,7 +3362,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -3454,6 +3614,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -3498,6 +3666,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -3511,6 +3691,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -3607,6 +3811,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -3713,7 +3921,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -3921,6 +4133,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -3965,6 +4185,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -3978,6 +4210,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -4078,6 +4334,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -4200,7 +4460,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -4432,6 +4696,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -4476,6 +4748,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -4489,6 +4773,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -4577,6 +4885,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -4699,7 +5011,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -4859,6 +5175,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -4903,6 +5227,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -4916,6 +5252,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -5012,6 +5372,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -5134,7 +5498,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -5298,6 +5666,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -5338,6 +5714,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -5351,6 +5739,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -5443,6 +5855,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -5565,7 +5981,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -5749,6 +6169,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -5789,6 +6217,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -5806,6 +6246,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -5894,6 +6358,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -6012,7 +6480,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -6184,6 +6656,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -6224,6 +6704,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -6237,6 +6729,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -6325,6 +6841,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -6447,7 +6967,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -6635,6 +7159,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -6679,6 +7211,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -6692,6 +7236,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -6780,6 +7348,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -6898,7 +7470,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -7102,6 +7678,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -7142,6 +7726,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -7155,6 +7751,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -7251,6 +7871,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -7377,7 +8001,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -7525,6 +8153,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -7565,6 +8201,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -7578,6 +8226,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -7666,6 +8338,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -7788,7 +8464,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -7944,6 +8624,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -7984,6 +8672,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -7997,6 +8697,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -8085,6 +8809,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -8203,7 +8931,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -8351,6 +9083,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -8391,6 +9131,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -8404,6 +9156,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -8492,6 +9268,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -8614,7 +9394,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -8806,6 +9590,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -8846,6 +9638,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -8859,6 +9663,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -8947,6 +9775,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -9069,7 +9901,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -9245,6 +10081,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -9293,6 +10137,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -9310,6 +10166,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -9398,6 +10278,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -9520,7 +10404,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -9728,6 +10616,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -9768,6 +10664,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -9781,6 +10689,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -9869,6 +10801,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -9991,7 +10927,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -10247,6 +11187,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -10287,6 +11235,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -10300,6 +11260,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -10396,6 +11380,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -10522,7 +11510,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -10686,6 +11678,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -10726,6 +11726,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -10739,6 +11751,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -10827,6 +11863,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
@@ -10949,7 +11989,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Operators.SmythPowerdomain"
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Operators.SmythPowerdomain.Rat"
           },
           {
             "kind": "import",
@@ -11141,6 +12185,14 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Ordinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -11189,6 +12241,18 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Cardinals"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.KappaDowker.Normal"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.LinesWithOrigins"
           },
           {
@@ -11202,6 +12266,30 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.Metacompactness"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Basic"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Omega1Top"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.Balogh.Setup"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.BingH"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.Morita.MichaelType"
           },
           {
             "kind": "import",
@@ -11298,6 +12386,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.SmallClasses"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo"
           },
           {
             "kind": "import",
