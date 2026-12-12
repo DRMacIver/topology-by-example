@@ -19435,8 +19435,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 60 (Banakh-Bokalo-Guran-Radul-Zarichnyi), Question 5.1, p. 664",
-      "axioms_or_forcing_note": "ZFC (solved affirmatively for normal functors of finite degree; open in general since Shchepin 1981).",
-      "status_notes": "Open in ZFC as of 2026. One of the oldest flagship open problems in Shchepin's theory of normal functors on compacta.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The normal bicommutative functor of two nonempty compact sets sharing a sequence of marked points fails to preserve an open surjection from three points onto two.",
       "rank": 587,
       "id": "TBE-OP-0587"
     },
@@ -88155,7 +88155,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 60 (Banakh-Bokalo-Guran-Radul-Zarichnyi), Question 5.2, p. 664",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "The normal open functor of a nonempty compact set with a sequence of marked points fails to preserve open bicommutativity, even on a square of finite discrete spaces.",
       "rank": 3044,
       "id": "TBE-OP-3044"
     },
