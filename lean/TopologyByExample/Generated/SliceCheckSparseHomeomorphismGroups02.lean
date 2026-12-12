@@ -202,6 +202,7 @@ example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow (ℝ �
 example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow (ℚ) = (fun j : Fin 23 ↦ (1289664 : Nat).testBit j.val) := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realises3
 example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow (ℝ) = (fun j : Fin 23 ↦ (1830368 : Nat).testBit j.val) := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realises27
 example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow (TopologyByExample.RigidDendrite) = (fun j : Fin 23 ↦ (2035775 : Nat).testBit j.val) := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realises53
+example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow (TopologyByExample.RealProjectivePlane) = (fun j : Fin 23 ↦ (2063840 : Nat).testBit j.val) := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realises74
 example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow ((TopologyByExample.SierpinskiCube) ⊕ (Bool)) = (fun j : Fin 23 ↦ (4461622 : Nat).testBit j.val) := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realises66
 example : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.studyRow (TopologyByExample.SierpinskiCube) = (fun j : Fin 23 ↦ (4985910 : Nat).testBit j.val) := TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realises38
 end «sparse.homeomorphism-groups.shard02»
