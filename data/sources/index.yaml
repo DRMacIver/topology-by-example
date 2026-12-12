@@ -1300,3 +1300,27 @@
     Not every countable complete lattice is sober. The example here uses
     a variant of the preprint's Example 4.1 with recursively indexed rows
     and a Dedekind–MacNeille completion.
+
+- id: kannan-rajagopalan-1978-rigid-i
+  kind: reference
+  authors: [V. Kannan, M. Rajagopalan]
+  title: Constructions and Applications of Rigid Spaces, I
+  year: 1978
+  publisher: Advances in Mathematics 29, 89–130
+  url: https://doi.org/10.1016/0001-8708(78)90006-3
+
+- id: hart-countable-endomorphisms
+  kind: reference
+  authors: [K. P. Hart]
+  title: Answer to “Is there an infinite topological space with only countably many continuous functions to itself?”
+  publisher: MathOverflow
+  year: 2022
+  url: https://mathoverflow.net/a/434266
+
+- id: rudin-1990-two-manifolds
+  kind: reference
+  authors: [Mary Ellen Rudin]
+  title: Two nonmetrizable manifolds
+  year: 1990
+  publisher: Topology and its Applications 35, 137–152
+  url: https://doi.org/10.1016/0166-8641(90)90099-N
