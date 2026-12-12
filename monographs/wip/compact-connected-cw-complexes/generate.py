@@ -274,6 +274,7 @@ def generate_meta(m: dict) -> str:
         f"\\newcommand{{\\MonographDate}}{{{date_fmt}}}",
         f"\\newcommand{{\\MonographYear}}{{{date_obj.year}}}",
         f"\\newcommand{{\\CwCandCount}}{{{n_cands:,}}}",
+        f"\\newcommand{{\\CwExcludedCount}}{{{2 ** len(m['properties']) - n_cands:,}}}",
         f"\\newcommand{{\\CwZfcCount}}{{{n_zfc:,}}}",
         f"\\newcommand{{\\CwUnresCount}}{{{n_unres:,}}}",
         "",
@@ -481,37 +482,37 @@ def generate_frontier_triage(m) -> str:
     buckets = [
         (
             r"1-dimensional finite graphs ($\dim\le 1$)",
-            r"Residual finite-graph combinations ($1$-complexes without abelian $\pi_1$ or special orbits)",
+            r"All eight profiles realised",
             lambda p: p[idx["dim-at-most-one"]] == "1",
         ),
         (
             r"Contractible ($\mathrm{Ctr}$)",
-            r"Higher-dimensional contractible finite complexes (Lefschetz FPP, wild orbit structure)",
+            r"Homogeneity and local homology of closed manifolds",
             lambda p: p[idx["contractible"]] == "1",
         ),
         (
             r"Simply connected, non-contractible ($\pi_1{=}0 \land \neg\mathrm{Ctr}$)",
-            r"Higher spheres ($S^2, S^4$), $\mathbb{C}P^n$, Whitehead and Hopf H-space obstructions",
+            r"Complex projective spaces and suspensions with torsion homology",
             lambda p: p[idx["simply-connected"]] == "1",
         ),
         (
             r"Non-trivial finite $\pi_1$ ($\mathrm{Fin}\pi_1$)",
-            r"$\mathbb{R}P^2$, lens spaces, finite-group covering complexes, Smith theory on $\mathrm{Asph}$",
+            r"Lens spaces and homology spheres with finite fundamental group",
             lambda p: p[idx["finite-fundamental-group"]] == "1",
         ),
         (
             r"Aspherical ($\mathrm{Asph}$)",
-            r"Closed surfaces $\Sigma_g$, higher-dimensional $K(G, 1)$ manifolds, finite-dim Smith theory",
+            r"Closed surfaces and higher-dimensional $K(G, 1)$ manifolds",
             lambda p: p[idx["aspherical"]] == "1",
         ),
         (
             r"H-spaces ($\mathrm{HSp}$)",
-            r"Compact Lie groups, $S^7$, Hopf--Browder rational cohomology and $\chi{=}0$ obstructions",
+            r"Compact Lie groups and the octonionic multiplication on $S^7$",
             lambda p: p[idx["h-space"]] == "1",
         ),
         (
             r"Homogeneous non-H-space ($\mathrm{Hom}$)",
-            r"Homogeneous finite CW manifolds lacking H-space structures ($S^2$, $\mathbb{R}P^2$, $\Sigma_g$)",
+            r"Higher-genus surfaces and projective spaces",
             lambda p: p[idx["homogeneous"]] == "1",
         ),
         (

@@ -202,7 +202,7 @@ class ConditionalProof:
             rule = self.fresh()
             self.lines.append(f'have {rule} : {statement} := by')
             keep = [pair[0][0] for pair in conds] + axiom_args
-            self.lines.append('  clear * - ' + ' '.join(keep))
+            self.lines.append(' '.join(['  clear * -', *keep]))
             self.lines += ['  '+line for line in local]
             if hyps:
                 self.lines.append('  intro '+' '.join('h'+str(i) for i in range(1,len(hyps)+1)))
@@ -299,8 +299,11 @@ def render_rules(c, ids, *, private=True):
             if not line.startswith('example '):
                 continue
             binders = line.removeprefix('example ').removesuffix(' :')
-            binders = re.sub(r'\(([XYZW ]+) : Type u\)',
-                             lambda m: ' '.join(f'({v} : Type _)' for v in m[1].split()), binders)
+            # The homology equivalences for a contractible product factor
+            # require the two carriers to live in the same universe.
+            if not (tid.startswith('product-') and tid.endswith('-contractible-factor')):
+                binders = re.sub(r'\(([XYZW ]+) : Type u\)',
+                                 lambda m: ' '.join(f'({v} : Type _)' for v in m[1].split()), binders)
             conclusion = lines[offset+1].strip().removesuffix(' :=')
             proof = lines[offset+2].strip()
             if private:

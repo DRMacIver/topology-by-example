@@ -40,6 +40,8 @@ public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BiconnectedStrong
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.ButterflyNonextension
+public import TopologyByExample.Theorems.CWAbelian
+public import TopologyByExample.Theorems.CWAspherical
 public import TopologyByExample.Theorems.CWCompact1D
 public import TopologyByExample.Theorems.CWCompactTheorems
 public import TopologyByExample.Theorems.CWComplexExclusions
@@ -915,6 +917,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [LocallyCompactSpace X] :
     TopologicalSpace.IsCompletelyMetrizableSpace X :=
     (TopologyByExample.CWComplexes.cw_connected_locallyCompact_polish (X := X)).1
+-- cw-simply-connected-aspherical-implies-contractible: Simply connected aspherical CW-complexes are contractible
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [SimplyConnectedSpace X] [TopologyByExample.AsphericalSpace X] :
+    ContractibleSpace X :=
+    TopologyByExample.CWComplexes.cw_simplyConnected_aspherical_contractible
 -- decreasing-compact-connected-intersection: Decreasing intersections of compact connected sets
 noncomputable example := @TopologyByExample.CompactLimits.isConnected_iInter
 assert_standard_axioms TopologyByExample.CompactLimits.isConnected_iInter
@@ -1945,6 +1951,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
 -- pseudo-intersection-number-continuum-compact-t2-card-at-most-c-implies-sequentially-compact: Under $\mathfrak{p} = \mathfrak{c}$, compact Hausdorff spaces of cardinality at most continuum are sequentially compact
 noncomputable example := @TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
 assert_standard_axioms TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
+-- rationally-acyclic-fg-homology-abelian-pi1-implies-finite-pi1: Finiteness of the abelian fundamental group of a rationally acyclic space
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.RationallyAcyclicSpace X] [TopologyByExample.FinitelyGeneratedHomologySpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] :
+    TopologyByExample.FiniteFundamentalGroupSpace X :=
+    TopologyByExample.CWComplexes.rationallyAcyclic_fgHomology_abelian_finiteFundamentalGroup
 -- realcompactification-evaluation-criterion: Identifying a realcompactification by real functions
 noncomputable example := @TopologyByExample.HewittRealcompactification.homeomorph
 assert_standard_axioms TopologyByExample.HewittRealcompactification.homeomorph

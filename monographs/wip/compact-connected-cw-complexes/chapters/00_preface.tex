@@ -47,7 +47,7 @@ $\mathrm{CW} \land \mathrm{C} \land \mathrm{Cmp}$:
     $\mathrm{SLH} \Leftrightarrow \mathrm{Hom}$).
   \item \textbf{Exclusion theory ($2^{19} \to \CwCandCount$ candidates):} the canonical Lean~4
     implication library eliminates over $99.7\%$ of the $524{,}288$ raw truth assignments, yielding
-    a certified cover of \CwCandCount\ $\ZFC$-consistent candidate profiles. Highlights include the
+    a certified cover of \CwCandCount\ candidate profiles. Highlights include the
     Eckmann--Hilton theorem \cite{eckmann-hilton-1962}, the Hurewicz theorem in degree~$1$
     \cite{hurewicz-1935}, rational flatness and $\chi{=}0$ obstructions, the homotopy-extension
     H-space theorem for compact contractible CW-complexes, and a complete structural classification
@@ -56,24 +56,17 @@ $\mathrm{CW} \land \mathrm{C} \land \mathrm{Cmp}$:
     and $H_*$, $H_1{=}0 \Rightarrow \mathrm{Ctr}$, and $\chi{=}0 \Rightarrow \mathrm{Ab}\pi_1 \land
     \neg(\pi_1{=}0)$), the tree-versus-cycle fixed-point dichotomy, and the characterisation of
     non-subsingleton homogeneous finite graphs as $S^1$.
-  \item \textbf{Operator calculus and witness atlas (\CwZfcCount\ verified $\ZFC$ profiles):}
-    Whitehead's CW product theorem \cite{whitehead-1949}, homotopy and contractible-factor homology
-    product transfers, the split Mayer--Vietoris homology theorem for products with $S^1$, and a
-    generic cut-point stick-attachment construction $X \vee [0, 1]$ combine with compact connected
-    CW landmarks---$\emptyset$, $*$, $[0, 1]$, $[0, 1]^2$, $S^1$, $S^1 \vee [0, 1]$, $S^1 \vee S^1$,
-    $T^2$, $S^1 \times [0, 1]$, $T^2 \vee [0, 1]$, $S^3$, $S^3 \vee [0, 1]$, $\R P^3$,
-    $\R P^3 \vee [0, 1]$, $S^1 \times S^3$, and $S^1 \times \R P^3$ (plus $S^2$ and $\R P^2$, each
-    complete on $18/19$ properties awaiting Hopf's H-space obstruction)---to certify \CwZfcCount\
-    distinct $\ZFC$ profiles.
-  \item \textbf{Structured research frontier:} stratum tables across homotopy, dimension, and
-    symmetry axes, together with a disjoint priority triage of all \CwUnresCount\ unresolved
-    candidates, map the road toward future versions adding Whitehead's theorem, Smith theory,
-    Lefschetz fixed-point theory \cite{lefschetz-1926}, and Hopf--Browder H-space obstructions
-    \cite{hopf-1941,adams-1960}.
+  \item \textbf{Euler characteristic and fixed points.} Rationally acyclic compact
+    CW-complexes have the fixed-point property. A compact connected CW H-space
+    is contractible or has Euler characteristic zero. The two-sphere and real
+    projective plane therefore admit no H-space structure.
+  \item \textbf{Examples.} The graph classification is complete. In higher
+    dimensions, an oscillating mapping cylinder supplies a contractible finite
+    CW-complex with infinitely many homeomorphism orbits. Attaching it at a
+    vertex gives further examples without changing the homotopy type.
 \end{itemize}
 \end{summarybox}
 
 Every implication theorem, base-space property evaluation, operator transfer, witness construction,
 and candidate cover bound presented as verified in this monograph is machine-checked in Lean~4
-against a pinned snapshot of Mathlib. Classical algebraic-topology theorems discussed in
-\Cref{chap:frontier} are explicitly distinguished as unformalised research background.
+against a pinned snapshot of Mathlib. \Cref{chap:frontier} outlines several of these proofs and ends with suggestions for further examples.

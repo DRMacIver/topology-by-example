@@ -1,5 +1,5 @@
 % Auto-generated base-space inventory
-This appendix lists the 16 compact connected CW-complexes appearing in the 16 verified $\ZFC$ witnesses, together with their canonical Lean~4 carrier types.
+This appendix lists the 87 compact connected CW-complexes appearing in the 87 verified $\ZFC$ witnesses, together with their canonical Lean~4 carrier types.
 
 \begingroup\scriptsize
 \begin{longtable}{@{}r >{\raggedright\arraybackslash}p{5.2cm} l >{\raggedright\arraybackslash}p{5.5cm}@{}}
@@ -16,18 +16,89 @@ This appendix lists the 16 compact connected CW-complexes appearing in the 16 ve
 1 & Circle & $\ZFC$ & \texttt{Circle} \\
 2 & Closed annulus & $\ZFC$ & \texttt{Circle $\times$ unit\allowbreak{}Interval} \\
 3 & Closed unit square & $\ZFC$ & \texttt{unit\allowbreak{}Interval $\times$ unit\allowbreak{}Interval} \\
-4 & Empty space & $\ZFC$ & \texttt{Empty} \\
-5 & Figure-eight & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Figure\allowbreak{}Eight} \\
-6 & One-point space & $\ZFC$ & \texttt{Unit} \\
-7 & Product of the circle and real projective 3-space & $\ZFC$ & \texttt{Circle $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Three\allowbreak{}Space} \\
-8 & Product of the circle and the three-sphere & $\ZFC$ & \texttt{Circle $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Three\allowbreak{}Sphere} \\
-9 & Real projective 3-space with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}RP3Stick} \\
-10 & Real projective three-space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Three\allowbreak{}Space} \\
-11 & Tadpole & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Tadpole} \\
-12 & Three-sphere & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Three\allowbreak{}Sphere} \\
-13 & Three-sphere with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Three\allowbreak{}Sphere\allowbreak{}Stick} \\
-14 & Torus & $\ZFC$ & \texttt{Circle $\times$ Circle} \\
-15 & Torus with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Torus\allowbreak{}Stick} \\
-16 & Unit interval & $\ZFC$ & \texttt{unit\allowbreak{}Interval} \\
+4 & Cylinder on the Klein bottle & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Klein\allowbreak{}Bottle $\times$ unit\allowbreak{}Interval} \\
+5 & Cylinder on the product of the circle and the real projective plane & $\ZFC$ & \texttt{(Circle $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Plane) $\times$ unit\allowbreak{}Interval} \\
+6 & Cylinder on the product of the circle and the real projective three-space & $\ZFC$ & \texttt{(Circle $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Three\allowbreak{}Space) $\times$ unit\allowbreak{}Interval} \\
+7 & Cylinder on the product of the circle and the sphere & $\ZFC$ & \texttt{(Circle $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Eucl\allowbreak{}Sphere 2) $\times$ unit\allowbreak{}Interval} \\
+8 & Cylinder on the product of the circle and the three-sphere & $\ZFC$ & \texttt{(Circle $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Three\allowbreak{}Sphere) $\times$ unit\allowbreak{}Interval} \\
+9 & Cylinder on the product of the Klein bottle and the two-sphere & $\ZFC$ & \texttt{(Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Klein\allowbreak{}Bottle $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Eucl\allowbreak{}Sphere 2) $\times$ unit\allowbreak{}Interval} \\
+10 & Cylinder on the product of the two-sphere and the real projective plane & $\ZFC$ & \texttt{(Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Eucl\allowbreak{}Sphere 2 $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Plane) $\times$ unit\allowbreak{}Interval} \\
+11 & Cylinder on the product of the two-sphere and the real projective three-space & $\ZFC$ & \texttt{(Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Eucl\allowbreak{}Sphere 2 $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Three\allowbreak{}Space) $\times$ unit\allowbreak{}Interval} \\
+12 & Cylinder on the product of the two-sphere and the three-sphere & $\ZFC$ & \texttt{(Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Eucl\allowbreak{}Sphere 2 $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Three\allowbreak{}Sphere) $\times$ unit\allowbreak{}Interval} \\
+13 & Cylinder on the real projective three-space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Three\allowbreak{}Space $\times$ unit\allowbreak{}Interval} \\
+14 & Cylinder on the sphere & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Eucl\allowbreak{}Sphere 2 $\times$ unit\allowbreak{}Interval} \\
+15 & Cylinder on the theta graph & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Theta\allowbreak{}Graph $\times$ unit\allowbreak{}Interval} \\
+16 & Cylinder on the theta graph with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Graph\allowbreak{}Stick.\allowbreak{}Cylinder} \\
+17 & Cylinder on the theta graph with an oscillating mapping cylinder & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}WTheta} \\
+18 & Cylinder on the theta graph with paired oscillating cylinders & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}PTheta} \\
+19 & Cylinder on the three-sphere & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Three\allowbreak{}Sphere $\times$ unit\allowbreak{}Interval} \\
+20 & Empty space & $\ZFC$ & \texttt{Empty} \\
+21 & Figure-eight & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Figure\allowbreak{}Eight} \\
+22 & Klein bottle & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Klein\allowbreak{}Bottle} \\
+23 & Klein bottle prism with paired oscillating cylinders & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Klein\allowbreak{}Bottle.\allowbreak{}Double} \\
+24 & Klein bottle with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Klein\allowbreak{}Bottle.\allowbreak{}Stick} \\
+25 & Klein bottle with an oscillating mapping cylinder & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Klein\allowbreak{}Bottle.\allowbreak{}Single} \\
+26 & One-point space & $\ZFC$ & \texttt{Unit} \\
+27 & Oscillating mapping cylinder & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Oscillating\allowbreak{}Cylinder} \\
+28 & Prism over the product of the circle and real projective three-space with paired oscillating cylinders & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}PTube\allowbreak{}P3} \\
+29 & Prism over the product of the circle and the real projective plane with paired oscillating cylinders & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}PTube\allowbreak{}P} \\
+30 & Prism over the product of the circle and the sphere with paired oscillating cylinders & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}PTube} \\
+31 & Prism over the product of the circle and the tailed figure-eight with paired oscillating cylinders & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}PLoops} \\
+32 & Prism over the product of the circle and the three-sphere with paired oscillating cylinders & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}PTube3} \\
+33 & Prism over the real projective three-space with paired oscillating cylinders & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}PRP3} \\
+34 & Prism over the sphere with paired oscillating cylinders & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}PSphere} \\
+35 & Prism over the three-sphere with paired oscillating cylinders & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}PThree} \\
+36 & Prism over the torus with paired oscillating cylinders & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}PTorus} \\
+37 & Product of the circle and real projective 3-space & $\ZFC$ & \texttt{Circle $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Three\allowbreak{}Space} \\
+38 & Product of the circle and real projective three-space with an oscillating mapping cylinder & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}WTube\allowbreak{}P3} \\
+39 & Product of the circle and the figure-eight with a tail & $\ZFC$ & \texttt{Circle $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Tailed\allowbreak{}Figure\allowbreak{}Eight} \\
+40 & Product of the circle and the real projective plane & $\ZFC$ & \texttt{Circle $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Plane} \\
+41 & Product of the circle and the real projective plane with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Circle\allowbreak{}RP2Stick} \\
+42 & Product of the circle and the real projective plane with an oscillating mapping cylinder & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}WTube\allowbreak{}P} \\
+43 & Product of the circle and the sphere & $\ZFC$ & \texttt{Circle $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Eucl\allowbreak{}Sphere 2} \\
+44 & Product of the circle and the sphere with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Circle\allowbreak{}Sphere\allowbreak{}Stick} \\
+45 & Product of the circle and the sphere with an oscillating mapping cylinder & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}WTube} \\
+46 & Product of the circle and the tailed figure-eight with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Graph\allowbreak{}Stick.\allowbreak{}Loops} \\
+47 & Product of the circle and the tailed figure-eight with an oscillating mapping cylinder & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}WLoops} \\
+48 & Product of the circle and the three-sphere & $\ZFC$ & \texttt{Circle $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Three\allowbreak{}Sphere} \\
+49 & Product of the circle and the three-sphere with an oscillating mapping cylinder & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}WTube3} \\
+50 & Product of the cylinder on the theta graph and the real projective plane & $\ZFC$ & \texttt{(Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Theta\allowbreak{}Graph $\times$ unit\allowbreak{}Interval) $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Plane} \\
+51 & Product of the cylinder on the theta graph and the real projective plane with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Graph\allowbreak{}Manifold\allowbreak{}Sticks.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Plane.\allowbreak{}Stick} \\
+52 & Product of the figure-eight and the real projective three-space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Figure\allowbreak{}Eight $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Three\allowbreak{}Space} \\
+53 & Product of the figure-eight and the real projective three-space with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Graph\allowbreak{}Manifold\allowbreak{}Sticks.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Three\allowbreak{}Space.\allowbreak{}Stick} \\
+54 & Product of the figure-eight and the sphere & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Figure\allowbreak{}Eight $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Eucl\allowbreak{}Sphere 2} \\
+55 & Product of the figure-eight and the sphere with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Graph\allowbreak{}Manifold\allowbreak{}Sticks.\allowbreak{}Sphere.\allowbreak{}Stick} \\
+56 & Product of the figure-eight and the three-sphere & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Figure\allowbreak{}Eight $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Three\allowbreak{}Sphere} \\
+57 & Product of the figure-eight and the three-sphere with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Graph\allowbreak{}Manifold\allowbreak{}Sticks.\allowbreak{}Three\allowbreak{}Sphere.\allowbreak{}Stick} \\
+58 & Product of the Klein bottle and the real projective plane & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Klein\allowbreak{}Bottle $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Plane} \\
+59 & Product of the Klein bottle and the two-sphere & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Klein\allowbreak{}Bottle $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Eucl\allowbreak{}Sphere 2} \\
+60 & Product of the Klein bottle and the two-sphere with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Klein\allowbreak{}Products.\allowbreak{}Sphere.\allowbreak{}Stick} \\
+61 & Product of the two-sphere and the real projective plane & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Eucl\allowbreak{}Sphere 2 $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Plane} \\
+62 & Product of the two-sphere and the real projective plane with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Sphere\allowbreak{}Manifolds.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Plane.\allowbreak{}Stick} \\
+63 & Product of the two-sphere and the real projective three-space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Eucl\allowbreak{}Sphere 2 $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Three\allowbreak{}Space} \\
+64 & Product of the two-sphere and the real projective three-space with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Sphere\allowbreak{}Manifolds.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Three\allowbreak{}Space.\allowbreak{}Stick} \\
+65 & Product of the two-sphere and the three-sphere & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Eucl\allowbreak{}Sphere 2 $\times$ Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Three\allowbreak{}Sphere} \\
+66 & Product of the two-sphere and the three-sphere with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Sphere\allowbreak{}Manifolds.\allowbreak{}Three\allowbreak{}Sphere.\allowbreak{}Stick} \\
+67 & Real projective 3-space with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}RP3Stick} \\
+68 & Real projective plane & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Plane} \\
+69 & Real projective plane with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}RP2Stick} \\
+70 & Real projective plane with an oscillating mapping cylinder & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}WRP2} \\
+71 & Real projective three-space & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Real\allowbreak{}Projective\allowbreak{}Three\allowbreak{}Space} \\
+72 & Real projective three-space with an oscillating mapping cylinder & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}WRP3} \\
+73 & Sphere & $\ZFC$ & \texttt{Metric.\allowbreak{}sphere (0 : Euclidean\allowbreak{}Space $\mathbb{R}$ (Fin 3)) 1} \\
+74 & Sphere with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Sphere\allowbreak{}Stick} \\
+75 & Sphere with an oscillating mapping cylinder & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}WSphere} \\
+76 & Suspension of the real projective plane & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Suspended\allowbreak{}Plane} \\
+77 & Suspension of the real projective plane with an oscillating mapping cylinder & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}WSuspended\allowbreak{}Plane} \\
+78 & Tadpole & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Tadpole} \\
+79 & Theta graph & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Theta\allowbreak{}Graph} \\
+80 & Three-sphere & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Three\allowbreak{}Sphere} \\
+81 & Three-sphere with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Three\allowbreak{}Sphere\allowbreak{}Stick} \\
+82 & Three-sphere with an oscillating mapping cylinder & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}WThree} \\
+83 & Torus & $\ZFC$ & \texttt{Circle $\times$ Circle} \\
+84 & Torus with an attached interval & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Torus\allowbreak{}Stick} \\
+85 & Torus with an oscillating mapping cylinder & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Wild.\allowbreak{}WTorus} \\
+86 & Twin-tailed circle & $\ZFC$ & \texttt{Topology\allowbreak{}By\allowbreak{}Example.\allowbreak{}Twin\allowbreak{}Tailed\allowbreak{}Circle} \\
+87 & Unit interval & $\ZFC$ & \texttt{unit\allowbreak{}Interval} \\
 \end{longtable}
 \endgroup

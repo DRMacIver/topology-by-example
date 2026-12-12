@@ -25,6 +25,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWTheta
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosureComplementClosure
@@ -2061,6 +2062,29 @@ example : Nonempty TopologyByExample.SwingleArensGlobal :=
 -- Condition nontrivial of swingle-arens-global
 example : Nontrivial TopologyByExample.SwingleArensGlobal :=
     TopologyByExample.SwingleArensGlobal.nontrivial
+-- theta-graph
+noncomputable example : TopologicalSpace TopologyByExample.ThetaGraph := inferInstance
+-- theta-graph: abelian-fundamental-group = false
+example : ¬(TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThetaGraph) :=
+    TopologyByExample.ThetaGraph.not_abelianFundamentalGroupSpace
+-- theta-graph: compact = true
+example : CompactSpace TopologyByExample.ThetaGraph :=
+    TopologyByExample.ThetaGraph.compactSpace
+-- theta-graph: connected = true
+example : PreconnectedSpace TopologyByExample.ThetaGraph :=
+    TopologyByExample.ThetaGraph.preconnectedSpace
+-- theta-graph: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.ThetaGraph :=
+    TopologyByExample.ThetaGraph.cwComplexSpace
+-- theta-graph: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace TopologyByExample.ThetaGraph :=
+    TopologyByExample.ThetaGraph.dimAtMostOneSpace
+-- theta-graph: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThetaGraph) :=
+    TopologyByExample.ThetaGraph.not_homeomorphismFixedPointProperty
+-- Condition nonempty of theta-graph
+example : Nonempty TopologyByExample.ThetaGraph :=
+    inferInstance
 -- torsion-homeo-non-compact-open-space
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point := inferInstance
 -- torsion-homeo-non-compact-open-space: compact-open-homeo-group = false

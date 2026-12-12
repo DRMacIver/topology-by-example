@@ -25,6 +25,7 @@ public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWTwinCircle
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
@@ -1189,6 +1190,32 @@ example : TopologyByExample.FiniteHomeomorphismGroup (TopologyByExample.OpenRigi
 -- three-open-rigid-dendrites: homeomorphism-fixed-point-property = false
 example : ¬(TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite))) :=
     TopologyByExample.HomeoGroups.threeOpenRigidDendrites_not_hfpp
+-- twin-tailed-circle
+noncomputable example : TopologicalSpace TopologyByExample.TwinTailedCircle := inferInstance
+-- twin-tailed-circle: compact = true
+example : CompactSpace TopologyByExample.TwinTailedCircle :=
+    inferInstance
+-- twin-tailed-circle: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.TwinTailedCircle :=
+    TopologyByExample.TwinTailedCircle.cwComplexSpace
+-- twin-tailed-circle: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace TopologyByExample.TwinTailedCircle :=
+    TopologyByExample.TwinTailedCircle.dimAtMostOneSpace
+-- twin-tailed-circle: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.TwinTailedCircle :=
+    TopologyByExample.TwinTailedCircle.eulerCharacteristicZeroSpace
+-- twin-tailed-circle: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.TwinTailedCircle) :=
+    TopologyByExample.TwinTailedCircle.not_homeomorphismFixedPointProperty
+-- twin-tailed-circle: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.TwinTailedCircle) :=
+    TopologyByExample.TwinTailedCircle.not_homogeneousSpace
+-- twin-tailed-circle: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.TwinTailedCircle :=
+    inferInstance
+-- Condition nonempty of twin-tailed-circle
+example : Nonempty TopologyByExample.TwinTailedCircle :=
+    inferInstance
 -- two-closed-rays-interval-and-point
 noncomputable example : TopologicalSpace (TopologyByExample.ClosedRealRaySums.Space ⊕ Unit) := inferInstance
 -- two-closed-rays-interval-and-point: countable-dense-homogeneous = false

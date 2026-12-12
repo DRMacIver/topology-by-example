@@ -1,0 +1,22 @@
+---
+value: false
+status: lean
+lean: TopologyByExample.Wild.WSuspendedPlane.orbits
+---
+Deleting a pole from the suspension leaves an open cone.
+Deleting any other point leaves a continuous image of a cylinder with
+one interior point removed, which is path connected. Indeed, the
+horizontal and vertical slices missing the deleted point form a
+path-connected cover of the punctured product.
+
+In the oscillating cylinder, removing a point above height zero
+leaves a continuous image of a punctured square. Removing a base
+point leaves the connected positive-height part dense. Thus neither
+summand has a cut point, and the common vertex is the unique cut
+point of the wedge.
+
+A homeomorphism taking a point of the punctured cylinder to another
+such point preserves this component of the complement of the common
+vertex. It therefore restricts to a homeomorphism of the cylinder.
+The [infinitely many cylinder orbits](../oscillating-cylinder/finitely-many-orbits.md)
+remain distinct. $\blacksquare$

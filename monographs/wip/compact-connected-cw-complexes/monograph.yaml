@@ -3,8 +3,8 @@ series: Topology by Example
 status: wip
 title: Compact Connected CW-Complexes
 subtitle: A Work-in-Progress Partial Classification of Nineteen Algebraic, Dimensional, and Symmetry Properties of Finite Connected CW-Complexes
-version: "0.1.0"
-date: "2026-12-09"
+version: "0.2.0"
+date: "2026-12-12"
 slice: compact-connected-cw-complexes
 summary: >-
   An unnumbered work-in-progress monograph classifying nineteen algebraic,
@@ -28,5 +28,7 @@ summary: >-
   CW) classification via bouquet homotopy equivalences, tree vs. cycle
   fixed-point dichotomies, and the characterisation of homogeneous finite graphs
   as the circle---restrict all compact connected CW-complexes from 524,288 truth
-  assignments to 1,228 candidate profiles, of which 16 are currently realised in
-  ZFC and 1,212 remain unresolved.
+  assignments to 501 candidate profiles. Examples in ZFC realise 87 of these,
+  leaving 414 unresolved. The classification is complete in covering dimension
+  at most one. Higher-dimensional examples include a contractible finite
+  complex with infinitely many homeomorphism orbits.

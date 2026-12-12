@@ -28,7 +28,7 @@ Let $X$ and $Y$ be topological spaces.
     $\mathrm{TF}H_*$, $\mathrm{FG}H_*$, and $\chi{=}0$ each hold on $X \times Y$ if and only if
     they hold on $X$.
   \item \textbf{Split Mayer--Vietoris theorem for $S^1 \times Y$:} covering $S^1 = U_+ \cup U_-$
-    by two open arcs whose intersection is $S^0$ and splitting the Mayer--Vietoris sequence via
+    by two open arcs whose intersection deformation retracts onto $S^0$ and splitting the Mayer--Vietoris sequence via
     the projection retraction $S^1 \times Y \to Y$ yields $H_0(S^1 \times Y; R) \cong H_0(Y; R)$
     and short exact sequences
     \[
@@ -71,44 +71,31 @@ $X \vee [0, 1]$ is a compact connected CW-complex satisfying:
 
 \section{The Compact Connected CW Landmark Atlas}
 
-Applying these constructions to our base spaces produces \CwZfcCount\ distinct Lean~4-verified
-$19$-bit profiles (listed in full in \Cref{app:zfc} and indexed with Lean declarations in
-\Cref{app:spaces}), organised into five natural geometric families:
+The \CwZfcCount\ profiles in \Cref{app:zfc} illustrate three ways in which
+the algebraic and symmetry properties can vary independently.
 
-\begin{enumerate}
-  \item \textbf{Subsingletons (2 profiles, stratum complete):} the \emph{empty space} $\emptyset$
-    and the \emph{one-point space} $*$, realising both subsingleton candidates.
-  \item \textbf{Contractible cells (2 profiles):} the \emph{unit interval} $[0, 1]$ ($\dim \le 1$,
-    $\mathrm{FPP}$, $\mathrm{HFPP}$, $\mathrm{FinO}$, $\neg\mathrm{Hom}$) and the \emph{closed unit
-    square} $[0, 1]^2 \simeq D^2$ ($\neg(\dim \le 1)$, $\mathrm{FPP}$ by Brouwer's theorem in
-    dimension~$2$, $\neg\mathrm{Hom}$ via local punctured-loop invariants, and $2$ orbits).
-  \item \textbf{Non-contractible finite connected graphs (3 profiles):} the \emph{circle} $S^1$
-    (compact Lie group, $\pi_1 \cong \Z$, $\mathrm{Asph}$, $\chi{=}0$, $\neg\mathrm{HFPP}$), the
-    \emph{tadpole} $S^1 \vee [0, 1]$ (homotopy equivalent to $S^1$ with $\mathrm{HFPP}$ forced by
-    its trivalent branch point), and the \emph{figure-eight} $S^1 \vee S^1$ ($\pi_1 \cong F_2$,
-    $\neg\mathrm{Ab}\pi_1$, $\neg\mathrm{HSp}$, $\mathrm{Asph}$, $\chi = -1 \ne 0$, $\mathrm{HFPP}$).
-  \item \textbf{Higher-dimensional compact Lie groups (5 profiles):} the \emph{torus}
-    $T^2 = S^1 \times S^1$ ($\pi_1 \cong \Z^2$, $\mathrm{Asph}$, $\chi{=}0$), the
-    \emph{three-sphere} $S^3 \cong \mathrm{SU}(2)$ ($\pi_1{=}0$, $\neg\mathrm{Ctr}$,
-    $\neg\mathrm{Asph}$, $\mathrm{TF}H_*$, $\chi{=}0$), \emph{real projective $3$-space}
-    $\R P^3 \cong \mathrm{SO}(3)$ ($\pi_1 \cong \Z/2\Z$, $\mathrm{Fin}\pi_1$, $\neg\mathrm{TF}\pi_1$,
-    $\neg\mathrm{Asph}$, $\neg\mathrm{TF}H_*$, $\chi{=}0$), the \emph{product} $S^1 \times S^3$
-    ($\pi_1 \cong \Z$, $\neg\mathrm{Asph}$, $\mathrm{TF}H_*$, $\chi{=}0$), and the \emph{product}
-    $S^1 \times \R P^3$ ($\pi_1 \cong \Z \times \Z/2\Z$, abelian yet neither finite nor
-    torsion-free, $\neg\mathrm{Asph}$, $\neg\mathrm{TF}H_*$, $\chi{=}0$).
-  \item \textbf{Manifolds with boundary and stick attachments (4 profiles):} the \emph{closed
-    annulus} $S^1 \times [0, 1]$ ($\neg(\dim \le 1)$, $\neg\mathrm{Hom}$, $\neg\mathrm{HFPP}$, $2$
-    orbits, $S^1$ homotopy type) and the three stick attachments $T^2 \vee [0, 1]$,
-    $S^3 \vee [0, 1]$, and $\R P^3 \vee [0, 1]$ (each preserving all algebraic invariants of its
-    base Lie group while switching $\mathrm{Hom} \land \mathrm{Grp} \land \neg\mathrm{HFPP}$ to
-    $\neg\mathrm{Hom} \land \neg\mathrm{Grp} \land \mathrm{HFPP}$).
-\end{enumerate}
+\paragraph{Graphs.}
+The empty space, the point, the closed interval and the circle each give
+one profile. A circle with a single tail has a unique branch point.
+Attaching tails at opposite points instead permits a half-turn exchanging
+the tails. For nonabelian fundamental groups, the figure-eight has a unique
+branch point, whereas the theta graph admits a homeomorphism exchanging its
+vertices and cyclically permuting its three edges. These eight examples exhaust
+the candidates of covering dimension at most one.
 
-Two additional classical compact connected CW landmarks are already formalised in the repository
-on $18$ of the $19$ properties: the \emph{two-sphere} $S^2$ ($\pi_1{=}0$, $\neg\mathrm{Asph}$,
-$\mathrm{TF}H_*$, $\chi = 2 \ne 0$, $\neg\mathrm{FPP}$, $\mathrm{Hom}$, $\neg\mathrm{Grp}$,
-$\neg\mathrm{HFPP}$) and the \emph{real projective plane} $\R P^2$ ($\pi_1 \cong \Z/2\Z$,
-$\Q\mathrm{Ac}$, $\neg\mathrm{Acyc}$, $\neg\mathrm{TF}H_*$, $\chi = 1 \ne 0$, $\mathrm{FPP}$,
-$\mathrm{Hom}$, $\neg\mathrm{Grp}$, $\mathrm{HFPP}$). Both await only a formal proof of
-$\neg\mathrm{HSp}$ (via Hopf's theorem or the Lefschetz/cup-product obstruction) to enter the
-certified $19$-bit witness list.
+\paragraph{Manifolds and products.}
+The two-sphere and real projective plane are homogeneous and have nonzero
+Euler characteristic. Neither admits an H-space structure. Their fixed-point
+behaviour differs. The antipodal map moves every point of the sphere, whereas
+every continuous self-map of the projective plane has a fixed point.
+Taking a product with the circle supplies a fixed-point-free rotation in
+both cases. Neither product is an H-space, since the corresponding factor
+would inherit a multiplication by restriction and projection.
+
+\paragraph{Changing the orbits.}
+The torus is a topological group. Attaching an interval to it produces a
+distinguished cut point, while retaining its homotopy type and the finiteness
+of its orbit set. Attaching the oscillating cylinder instead retains the same
+homotopy type and again forces a fixed point for every homeomorphism, but now
+the orbit set is infinite. Both attachments still allow fixed-point-free
+continuous maps obtained by retracting to the torus and translating there.
