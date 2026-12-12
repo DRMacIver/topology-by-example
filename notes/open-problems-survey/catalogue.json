@@ -35204,8 +35204,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 42 (Galindo-Hernandez-Wu), Question 4, p. 413",
-      "axioms_or_forcing_note": "ZFC open; originally asserted by Chu (1966) with an incomplete proof.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "For the group used in TBE-OP-0464, evaluation does not induce a compatible isomorphism of the two Bohr compactifications.",
       "rank": 1151,
       "id": "TBE-OP-1151"
     },
