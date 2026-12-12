@@ -160,9 +160,10 @@ private lemma unique_cell (n m : ℕ) (c : cells G n) (d : cells G m) (x : G.Spa
 
 /-- Every finite multigraph, including graphs with loops and isolated vertices, has
 a CW realization with one cell for each vertex and one for each edge. -/
-theorem cwComplexSpace (G : FinGraph) : CWComplexSpace G.Space := by
-  refine ⟨inferInstance, ⟨Topology.CWComplex.mkFinite univ (cells G) (characteristic G)
-    ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩⟩
+theorem markedVertices (G : FinGraph) :
+    ∃ c : Topology.CWComplex (univ : Set G.Space), ∀ u : G.V, ∃ i, c.map 0 i 0 = Space.vtx u := by
+  refine ⟨Topology.CWComplex.mkFinite univ (cells G) (characteristic G)
+    ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_, fun u ↦ ⟨u, rfl⟩⟩
   · filter_upwards [eventually_ge_atTop 2] with n hn
     obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
     rw [Nat.add_comm]
@@ -206,5 +207,9 @@ theorem cwComplexSpace (G : FinGraph) : CWComplexSpace G.Space := by
       have hx : Space.edgePt e r ∈ (edgeCell (G := G) e).target := ⟨r, rfl⟩
       exact ⟨1, e, _, ball_subset_closedBall ((edgeCell e).map_target hx),
         (edgeCell e).right_inv hx⟩
+
+/-- The realization of every finite multigraph is a CW-complex. -/
+theorem cwComplexSpace (G : FinGraph) : CWComplexSpace G.Space :=
+  ⟨inferInstance, ⟨G.markedVertices.choose⟩⟩
 
 end TopologyByExample.CWComplexes.FinGraph

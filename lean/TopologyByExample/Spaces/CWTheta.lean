@@ -123,16 +123,24 @@ private def turnHomeomorph (p : Equiv.Perm (Fin 3)) : ThetaGraph ≃ₜ ThetaGra
     exact (continuous_edge _).comp unitInterval.continuous_symm
 
 /-- Swap the vertices while rotating the three edges. No open edge maps to itself. -/
-theorem not_homeomorphismFixedPointProperty : ¬HomeomorphismFixedPointProperty ThetaGraph := by
-  intro h
+theorem exists_swapping :
+    ∃ e : ThetaGraph ≃ₜ ThetaGraph, e (.vtx false) = .vtx true ∧ e (.vtx true) = .vtx false ∧
+      ∀ x, e x ≠ x := by
   let p := Equiv.addRight (1 : Fin 3)
-  obtain ⟨x, hx⟩ := h.out (turnHomeomorph p)
+  refine ⟨turnHomeomorph p, rfl, rfl, fun x hx ↦ ?_⟩
   change turn p x = x at hx
   cases x with
   | vtx v => cases v <;> cases hx
   | edgePt e r =>
     have hne : ∀ a : Fin 3, p a ≠ a := by decide
     exact hne e (Space.edgePt.inj hx).1
+
+/-- A simultaneous swap of vertices and rotation of edges has no fixed point. -/
+theorem not_homeomorphismFixedPointProperty : ¬HomeomorphismFixedPointProperty ThetaGraph := by
+  intro h
+  obtain ⟨e, _, _, he⟩ := exists_swapping
+  obtain ⟨x, hx⟩ := h.out e
+  exact he x hx
 
 end ThetaGraph
 

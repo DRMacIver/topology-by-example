@@ -110,10 +110,56 @@ variable [Nontrivial X] [Nontrivial Y] [PreconnectedSpace X] [PreconnectedSpace 
   (hx : ∀ z : X, IsPreconnected ({z}ᶜ : Set X))
   (hy : ∀ z : Y, IsPreconnected ({z}ᶜ : Set Y))
 
-include hx hy in
-/-- In a wedge of connected nontrivial spaces without cut points, the gluing point
-is fixed by every homeomorphism. -/
-theorem fixes (e : WedgeAt X Y x y ≃ₜ WedgeAt X Y x y) : e glue = glue := by
+
+omit [Nontrivial X] [Nontrivial Y] [T1Space X] [T1Space Y] in
+/-- A cut point of a wedge is either the gluing point or a cut point on one side. -/
+theorem cut_cases (z₀ : WedgeAt X Y x y)
+    (hc : ¬IsPreconnected ({z₀}ᶜ : Set (WedgeAt X Y x y))) :
+    z₀ = glue ∨ (∃ a : X, z₀ = inl a ∧ ¬IsPreconnected ({a}ᶜ : Set X)) ∨
+      (∃ b : Y, z₀ = inr b ∧ ¬IsPreconnected ({b}ᶜ : Set Y)) := by
+  by_cases he : z₀ = glue
+  · exact Or.inl he
+  have hm : z₀ ∈ L x y ∪ R x y := by rw [sides]; exact he
+  rcases hm with ⟨a, ha, heq⟩ | ⟨b, hb, heq⟩
+  · refine Or.inr (Or.inl ⟨a, heq.symm, fun ha' ↦ hc ?_⟩)
+    rw [← heq]
+    have he' : ({inl a}ᶜ : Set (WedgeAt X Y x y)) = inl '' {a}ᶜ ∪ inr '' univ := by
+      ext z
+      constructor
+      · intro hz
+        have hz' : z ∈ range inl ∪ range inr := by rw [WedgeAt.range_inl_union_range_inr]; trivial
+        rcases hz' with ⟨u, rfl⟩ | ⟨v, rfl⟩
+        · exact Or.inl ⟨u, fun h ↦ hz (congrArg inl h), rfl⟩
+        · exact Or.inr ⟨v, trivial, rfl⟩
+      rintro (⟨_, hu, rfl⟩ | ⟨_, _, rfl⟩) hz
+      · exact hu (inl_injective hz)
+      · exact ha (inl_eq_inr_iff.mp hz.symm).1
+    rw [he']
+    exact (ha'.image _ WedgeAt.continuous_inl.continuousOn).union'
+      ⟨glue, ⟨x, Ne.symm ha, inl_base⟩, ⟨y, trivial, inr_base⟩⟩
+      (isPreconnected_univ.image _ WedgeAt.continuous_inr.continuousOn)
+  · refine Or.inr (Or.inr ⟨b, heq.symm, fun hb' ↦ hc ?_⟩)
+    rw [← heq]
+    have he' : ({inr b}ᶜ : Set (WedgeAt X Y x y)) = inl '' univ ∪ inr '' {b}ᶜ := by
+      ext z
+      constructor
+      · intro hz
+        have hz' : z ∈ range inl ∪ range inr := by rw [WedgeAt.range_inl_union_range_inr]; trivial
+        rcases hz' with ⟨u, rfl⟩ | ⟨v, rfl⟩
+        · exact Or.inl ⟨u, trivial, rfl⟩
+        · exact Or.inr ⟨v, fun h ↦ hz (congrArg inr h), rfl⟩
+      rintro (⟨_, _, rfl⟩ | ⟨_, hv, rfl⟩) hz
+      · exact hb (inl_eq_inr_iff.mp hz).2
+      · exact hv (inr_injective hz)
+    rw [he']
+    exact (isPreconnected_univ.image _ WedgeAt.continuous_inl.continuousOn).union'
+      ⟨glue, ⟨x, trivial, inl_base⟩, ⟨y, Ne.symm hb, inr_base⟩⟩
+      (hb'.image _ WedgeAt.continuous_inr.continuousOn)
+
+/-- A displaced gluing point must map to a cut point of one of the summands. -/
+theorem glue_cut (e : WedgeAt X Y x y ≃ₜ WedgeAt X Y x y) :
+    e glue = glue ∨ (∃ a : X, e glue = inl a ∧ ¬IsPreconnected ({a}ᶜ : Set X)) ∨
+      (∃ b : Y, e glue = inr b ∧ ¬IsPreconnected ({b}ᶜ : Set Y)) := by
   have hg : ¬IsPreconnected ({glue}ᶜ : Set (WedgeAt X Y x y)) := by
     intro h
     rw [← sides] at h
@@ -131,48 +177,22 @@ theorem fixes (e : WedgeAt X Y x y ≃ₜ WedgeAt X Y x y) : e glue = glue := by
     change IsPreconnected (e.symm.toEquiv '' _ ) at hi
     rw [Equiv.image_compl, image_singleton] at hi
     simpa using hi
-  by_contra he
-  apply hc
-  have hm : e glue ∈ L x y ∪ R x y := by rw [sides]; exact he
-  rcases hm with ⟨a, ha, heq⟩ | ⟨b, hb, heq⟩
-  · rw [← heq]
-    have he' : ({inl a}ᶜ : Set (WedgeAt X Y x y)) = inl '' {a}ᶜ ∪ inr '' univ := by
-      ext z
-      constructor
-      · intro hz
-        have hz' : z ∈ range inl ∪ range inr := by rw [WedgeAt.range_inl_union_range_inr]; trivial
-        rcases hz' with ⟨u, rfl⟩ | ⟨v, rfl⟩
-        · exact Or.inl ⟨u, fun h ↦ hz (congrArg inl h), rfl⟩
-        · exact Or.inr ⟨v, trivial, rfl⟩
-      rintro (⟨_, hu, rfl⟩ | ⟨_, _, rfl⟩) hz
-      · exact hu (inl_injective hz)
-      · exact ha (inl_eq_inr_iff.mp hz.symm).1
-    rw [he']
-    exact ((hx a).image _ WedgeAt.continuous_inl.continuousOn).union'
-      ⟨glue, ⟨x, Ne.symm ha, inl_base⟩, ⟨y, trivial, inr_base⟩⟩
-      (isPreconnected_univ.image _ WedgeAt.continuous_inr.continuousOn)
-  · rw [← heq]
-    have he' : ({inr b}ᶜ : Set (WedgeAt X Y x y)) = inl '' univ ∪ inr '' {b}ᶜ := by
-      ext z
-      constructor
-      · intro hz
-        have hz' : z ∈ range inl ∪ range inr := by rw [WedgeAt.range_inl_union_range_inr]; trivial
-        rcases hz' with ⟨u, rfl⟩ | ⟨v, rfl⟩
-        · exact Or.inl ⟨u, trivial, rfl⟩
-        · exact Or.inr ⟨v, fun h ↦ hz (congrArg inr h), rfl⟩
-      rintro (⟨_, _, rfl⟩ | ⟨_, hv, rfl⟩) hz
-      · exact hb (inl_eq_inr_iff.mp hz).2
-      · exact hv (inr_injective hz)
-    rw [he']
-    exact (isPreconnected_univ.image _ WedgeAt.continuous_inl.continuousOn).union'
-      ⟨glue, ⟨x, trivial, inl_base⟩, ⟨y, Ne.symm hb, inr_base⟩⟩
-      ((hy b).image _ WedgeAt.continuous_inr.continuousOn)
+  exact cut_cases _ hc
 
 include hx hy in
+/-- In a wedge of connected nontrivial spaces without cut points, the gluing point
+is fixed by every homeomorphism. -/
+theorem fixes (e : WedgeAt X Y x y ≃ₜ WedgeAt X Y x y) : e glue = glue := by
+  rcases glue_cut e with he | ⟨z, _, h⟩ | ⟨z, _, h⟩
+  · exact he
+  · exact (h (hx z)).elim
+  · exact (h (hy z)).elim
+
+omit [Nontrivial X] [Nontrivial Y] [PreconnectedSpace X] [PreconnectedSpace Y] in
+include hy in
 private theorem preserves_side (e : WedgeAt X Y x y ≃ₜ WedgeAt X Y x y)
-    {u v : Y} (he : e (inr u) = inr v) (hv : v ≠ y) (z : Y) :
+    (hg : e glue = glue) {u v : Y} (he : e (inr u) = inr v) (hv : v ≠ y) (z : Y) :
     inr (retractRight (e (inr z))) = e (inr z) := by
-  have hg := fixes hx hy e
   have hu : u ≠ y := by
     rintro rfl
     rw [inr_base, hg] at he
@@ -192,10 +212,11 @@ private theorem preserves_side (e : WedgeAt X Y x y ≃ₜ WedgeAt X Y x y)
   obtain ⟨t, _, ht⟩ := hr (mem_image_of_mem e (show inr z ∈ R x y from ⟨z, h, rfl⟩))
   rw [← ht, retractRight_inr]
 
-include hx hy in
-private theorem restrict_orbit (e : WedgeAt X Y x y ≃ₜ WedgeAt X Y x y)
-    {u v : Y} (he : e (inr u) = inr v) : ∃ h : Y ≃ₜ Y, h u = v := by
-  have hg := fixes hx hy e
+omit [Nontrivial X] [Nontrivial Y] [PreconnectedSpace X] [PreconnectedSpace Y] in
+include hy in
+/-- A homeomorphism fixing the gluing point cannot merge distinct orbits on the right. -/
+theorem restrict_orbit (e : WedgeAt X Y x y ≃ₜ WedgeAt X Y x y)
+    (hg : e glue = glue) {u v : Y} (he : e (inr u) = inr v) : ∃ h : Y ≃ₜ Y, h u = v := by
   by_cases hu : u = y
   · rw [hu, inr_base, hg] at he
     exact ⟨Homeomorph.refl _, hu.trans (inr_injective (inr_base.trans he))⟩
@@ -208,10 +229,11 @@ private theorem restrict_orbit (e : WedgeAt X Y x y ≃ₜ WedgeAt X Y x y)
     invFun := fun z ↦ retractRight (e.symm (inr z))
     left_inv := fun z ↦ by
       dsimp only
-      rw [preserves_side hx hy e he hv, e.symm_apply_apply, retractRight_inr]
+      rw [preserves_side hy e hg he hv, e.symm_apply_apply, retractRight_inr]
     right_inv := fun z ↦ by
       dsimp only
-      rw [preserves_side hx hy e.symm (e.symm_apply_eq.mpr he.symm) hu,
+      rw [preserves_side hy e.symm (e.symm_apply_eq.mpr hg.symm)
+        (e.symm_apply_eq.mpr he.symm) hu,
         e.apply_symm_apply, retractRight_inr]
     continuous_toFun := continuous_retractRight.comp (e.continuous.comp WedgeAt.continuous_inr)
     continuous_invFun := continuous_retractRight.comp
@@ -232,7 +254,44 @@ theorem wedge_infinite_orbits (hinf : ¬FinitelyManyOrbitsSpace Y) :
   intro p q he
   obtain ⟨e, he⟩ := Quotient.exact he
   have h' : Quotient.mk (homeoOrbitSetoid Y) p.out = Quotient.mk _ q.out :=
-    Quotient.sound (restrict_orbit hx hy e he)
+    Quotient.sound (restrict_orbit hy e (fixes hx hy e) he)
+  simpa using h'
+
+include hy in
+/-- If the left summand has only finitely many cut points, infinitely many orbits on
+the right still force infinitely many orbits on the wedge. -/
+theorem infinite_of_finite_cuts (hX : {a : X | ¬IsPreconnected ({a}ᶜ : Set X)}.Finite)
+    (hinf : ¬FinitelyManyOrbitsSpace Y) : ¬FinitelyManyOrbitsSpace (WedgeAt X Y x y) := by
+  intro h
+  obtain ⟨S, hS, hrep⟩ := finitelyManyOrbitsSpace_iff_exists_finite_set.mp h
+  let T : Set (WedgeAt X Y x y) := insert glue (inl '' {a : X | ¬IsPreconnected ({a}ᶜ : Set X)})
+  have ht : T.Finite := (hX.image inl).insert _
+  have hm (e : WedgeAt X Y x y ≃ₜ WedgeAt X Y x y) : e glue ∈ T := by
+    rcases glue_cut e with he | ⟨a, he, ha⟩ | ⟨b, he, hb⟩
+    · exact Or.inl he
+    · exact Or.inr ⟨a, ha, he.symm⟩
+    · exact (hb (hy b)).elim
+  have hs (q : Quotient (homeoOrbitSetoid Y)) :
+      ∃ p : S, ∃ e : WedgeAt X Y x y ≃ₜ WedgeAt X Y x y, e p.val = inr q.out := by
+    obtain ⟨p, hp, e, he⟩ := hrep (inr q.out)
+    exact ⟨⟨p, hp⟩, e, he⟩
+  choose p e he using hs
+  let F : Quotient (homeoOrbitSetoid Y) → S × T :=
+    fun q ↦ (p q, ⟨(e q).symm glue, hm (e q).symm⟩)
+  have := hS.to_subtype
+  have := ht.to_subtype
+  apply hinf
+  refine ⟨Finite.of_injective F ?_⟩
+  intro u v huv
+  have hp : p u = p v := congrArg Prod.fst huv
+  have hg : (e u).symm glue = (e v).symm glue := congrArg (fun z ↦ z.2.val) huv
+  let g := (e u).symm.trans (e v)
+  have hfix : g glue = glue := by simp [g, hg]
+  have hmap : g (inr u.out) = inr v.out := by
+    rw [← he u]
+    simp [g, hp, he]
+  have h' : Quotient.mk (homeoOrbitSetoid Y) u.out = Quotient.mk _ v.out :=
+    Quotient.sound (restrict_orbit hy g hfix hmap)
   simpa using h'
 
 end TopologyByExample.Wild

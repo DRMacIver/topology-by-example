@@ -79,15 +79,16 @@ private lemma chartW_disjoint (n : ℕ) (i : a.cell n) (m : ℕ)
   have hd := b.pairwiseDisjoint' (mem_univ _) (mem_univ _) j.property
   exact Set.disjoint_left.mp hd ⟨w, hw, h⟩ ⟨0, by simp, rfl⟩
 
-/-- The wedge of two compact CW-complexes at vertices is a CW-complex. -/
-theorem wedge_cw [T2Space X] [T2Space Y] [CompactSpace X] [CompactSpace Y] :
-    CWComplexSpace (WedgeAt X Y (a.map 0 u 0) (b.map 0 v 0)) := by
+/-- The wedge construction retains every vertex on the left. -/
+theorem wedge_marked [T2Space X] [T2Space Y] [CompactSpace X] [CompactSpace Y] :
+    ∃ c : CWComplex (univ : Set (WedgeAt X Y (a.map 0 u 0) (b.map 0 v 0))),
+      ∀ i, ∃ j, c.map 0 j 0 = inl (a.map 0 i 0) := by
   let := a
   let := b
   have fa : CWComplex.Finite (univ : Set X) := cw_compact_finiteCells
   have fb : CWComplex.Finite (univ : Set Y) := cw_compact_finiteCells
-  refine ⟨(t2Space_iff isClosed_singleton isClosed_singleton).mpr ⟨inferInstance, inferInstance⟩,
-    ⟨CWComplex.mkFinite univ (cellsW a b v) (chartW a b u v) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩⟩
+  refine ⟨CWComplex.mkFinite univ (cellsW a b v) (chartW a b u v) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_,
+    fun i ↦ ⟨.inl i, rfl⟩⟩
   · filter_upwards [fa.eventually_isEmpty_cell, fb.eventually_isEmpty_cell] with n h k
     exact ⟨fun z ↦ z.elim (fun i ↦ h.false i) (fun i ↦ k.false i.val)⟩
   · intro n
@@ -156,5 +157,11 @@ theorem wedge_cw [T2Space X] [T2Space Y] [CompactSpace X] [CompactSpace Y] :
       simp only [mem_iUnion] at hy
       obtain ⟨n, i, w, hw, rfl⟩ := hy
       exact ⟨n, lift_right a b u v n i w hw⟩
+
+/-- The wedge of two compact CW-complexes at vertices is a CW-complex. -/
+theorem wedge_cw [T2Space X] [T2Space Y] [CompactSpace X] [CompactSpace Y] :
+    CWComplexSpace (WedgeAt X Y (a.map 0 u 0) (b.map 0 v 0)) :=
+  ⟨(t2Space_iff isClosed_singleton isClosed_singleton).mpr ⟨inferInstance, inferInstance⟩,
+    ⟨(wedge_marked a b u v).choose⟩⟩
 
 end TopologyByExample.Wild

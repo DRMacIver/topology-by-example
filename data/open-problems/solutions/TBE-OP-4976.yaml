@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4976
+resolution: proved
+date: '2026-12-12'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4976.proved
+notes: >-
+  The unreduced suspension of the real projective plane is a simply connected
+  compact CW-complex. The two cones give a Mayer–Vietoris isomorphism carrying
+  the order-two class in first homology of the plane to second homology.
