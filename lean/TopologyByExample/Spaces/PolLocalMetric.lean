@@ -28,8 +28,8 @@ namespace TopologyByExample.Pol
 
 noncomputable section
 
-local instance : TopologicalSpace Level := ⊥
-local instance : DiscreteTopology Level := ⟨rfl⟩
+local instance levelTopologyForCode : TopologicalSpace Level := ⊥
+local instance discreteLevelForCode : DiscreteTopology Level := ⟨rfl⟩
 
 private theorem continuous_coord : Continuous Space.coord :=
   continuous_inf_dom_left (t₂ := generateFrom (Set.range initial))
