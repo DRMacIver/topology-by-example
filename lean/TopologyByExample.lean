@@ -270,6 +270,7 @@ public import TopologyByExample.Spaces.CountableCofinalityOrdinals
 public import TopologyByExample.Spaces.CountableCofinalityTopology
 public import TopologyByExample.Spaces.CountableComplementExtension
 public import TopologyByExample.Spaces.CountableMetricHedgehog
+public import TopologyByExample.Spaces.CubeIsolatedPoint
 public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.DeletedDiameter
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
