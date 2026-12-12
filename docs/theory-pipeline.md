@@ -31,9 +31,9 @@ uv run tools/theory_guide.py --forbid 'completely-normal,corson-compact,~heredit
 uv run tools/theory_guide.py --witness 'compact,locally-connected,~locally-path-connected,perfectly-normal,separable,t0'
 ```
 
-The sign always refers to the exact formal proposition. A positive answer
-to a profile question introduces one witness satisfying every literal.
-A negative answer forbids that conjunction on every carrier. A named
+The sign always refers to the exact formal proposition. For an exact existence profile, a positive answer
+introduces one witness satisfying every literal. A negative answer forbids
+that conjunction on every carrier. A universal profile reverses these signs. A named
 cell changes just that space. Questions without a property translation
 can still participate through checked logical links. An undetermined property
 on a known space yields `null`. The lookup includes existing replay
@@ -59,12 +59,51 @@ unconditional witness. Conditional screening uses the sparse study recipes,
 named space requirements and explicit value cases with recorded consistency.
 It does not search all possible sets of axioms.
 
+### Parameters and contexts
+
+The default graph compares ZFC questions with ZFC questions and conditional
+statements with conditional statements. A conditional statement retains its
+antecedent. See `direct_links` for checked relations to settled questions too.
+A link marked `model_only` relates the underlying propositions across contexts
+or involves a consistency question.
+
+For a calculation in a single model, run
+
+```sh
+uv run tools/theory_guide.py --model --problem TBE-OP-4813
+uv run tools/theory_guide.py --model --rank conjectures
+uv run tools/theory_guide.py --assuming ch --problem TBE-OP-0048
+uv run tools/theory_guide.py --assuming '~ch' --problem TBE-OP-0048
+```
+
+An answer simulation starting from a Type C ID automatically selects
+`--model`. Both signs refer to the proposition inside the model. Neither
+sign is an instruction to assume a consistency or independence result.
+Model answers, scores and witnesses remain local to the query. Model
+rankings are exploratory. The update replays conjectures from the default
+ranking only.
+
+A projection from a statement universally quantified over parameters
+admits the parameters of a counterexample. An existence requirement for
+every parameter value can be specialised to one admissible value to obtain
+a necessary condition. The current search tries 5 for natural numbers
+and ℵ₀ for cardinals, checking the bounds in Lean. The `instance` field
+records those choices. Transfers between two statements can instead
+reuse all the same parameters, checking the exact dependent hypotheses.
+The `requires` field identifies projections using an extra axiom.
+For example, the projection from 0048 to an existence question requires
+CH. A query with `--assuming ch` can also use the individually verified
+recipe profiles labelled with CH. Queries admit one context at a time.
+`ma-not-ch` and `bounding-equals-dominating` enable their respective
+catalogue projections. Conditional recipes are activated only for an
+exact CH or non-CH label.
+
 ### Reading a ranking
 
 * `hubs` counts distinct further questions reachable from each sign along
   theorem links. Paths include intermediate answers. Mutual reachability
   is recorded under `equivalent_to`. A conditional witness discounts the
-  negative direction in the ranking. It remains available for inspection.
+  direction that would rule it out. It remains available for inspection.
 * `obligations` asks for one missing literal on one source. On a named
   space it asks for a fact. On an existential it asks for a strengthened
   witness. Each trial closes the strengthened profile before counting

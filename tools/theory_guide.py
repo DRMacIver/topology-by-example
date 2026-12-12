@@ -12,7 +12,8 @@ sys.path.insert(0, str(ROOT / 'src'))
 
 from topology_by_example.discovery import signed
 from topology_by_example.problem_links import link_proofs, negate
-from topology_by_example.theory_engine import Engine, untag
+from topology_by_example.theory_engine import Engine, guidance, untag
+from topology_by_example.problem_parameters import ASSUMPTIONS, in_model
 
 
 def literals(engine, text):
@@ -44,6 +45,24 @@ def evidence(directory, *, key=None, source=None, lit=None):
 
 
 def query(data, report, args):
+    assumption = getattr(args, 'assuming', None)
+    model = getattr(args, 'model', False) or bool(assumption)
+    if args.answer and untag(args.answer) in data.get('consistency', []):
+        model = True
+    if model:
+        if 'model_links' not in data:
+            raise ValueError('Run a new scan to enable model-level queries')
+        data = in_model(data, assumption)
+        if args.problem or args.rank:
+            report = guidance(data, limit=args.limit if args.rank == 'conjectures' else 0,
+                              gaps=None if args.rank == 'obligations' else ())
+        return dict(context=data['model_context'], assumption=ASSUMPTIONS.get(assumption),
+                    interpretation='Truth of propositions in this model only',
+                    result=_query(data, report, args))
+    return _query(data, report, args)
+
+
+def _query(data, report, args):
     if args.want and not args.space:
         raise ValueError('--want requires --space')
     if args.rank:
@@ -63,21 +82,30 @@ def query(data, report, args):
         return dict(source=args.space, facts=sorted(map(signed, base.profiles[args.space])))
     if args.problem:
         key = args.problem
-        if key not in data.get('reductions', {}) and key not in engine.questions and not any(a in base.answers for a in (key, negate(key))):
+        if (key not in data.get('logical_types', {}) and key not in engine.questions
+                and not any(a in base.answers for a in (key, negate(key)))):
             raise ValueError(f'Unknown problem or no unconditional direction: {key}')
         info = next((h for h in report['hubs'] if h['id'] == key), {})
         proofs = link_proofs(data['links'])
         routes = {target: [proofs[edge] for edge in zip(path, path[1:])]
                   for direction in ('if_proved', 'if_disproved')
                   for target, path in info.get(direction, {}).items()}
-        return dict(question=key, evidence=list(evidence(args.output, key=key)), routes=routes,
+        # Keep direct checked relations to settled questions visible even
+        # when the impact report has nothing left to resolve.
+        historical = [dict(source=a, target=b, proof=proof,
+                           model_only=(a, b) not in proofs)
+                      for (a, b), proof in sorted(link_proofs(data.get('model_links', data['links'])).items())
+                      if untag(a) == key]
+        return dict(question=key, logical_type=data.get('logical_types', {}).get(key),
+                    direct_links=historical, evidence=list(evidence(args.output, key=key)), routes=routes,
                     consistency_question=key in engine.consistency, model=data['questions'].get(key),
                     answers={a: base.answers[a] for a in (key, negate(key)) if a in base.answers},
-                    reductions=data.get('reductions', {}).get(key, []),
+                    reductions=[{k: v for k, v in item.items() if k != 'lemma'}
+                                for item in data.get('reductions', {}).get(key, [])],
                     transfers=info)
     trial = engine.close(assume=[args.answer] if args.answer else (),
                          forbidden=literals(engine, args.forbid) if args.forbid else (),
-                         witness=literals(engine, args.witness) if args.witness else ())
+                         witness=literals(engine, args.witness) if args.witness else (), preclosed=True)
     gains = trial.delta(base)
     gains.pop(args.answer, None)
     changes = {k: sorted(map(signed, facts - base.profiles[k])) for k, facts in trial.profiles.items()
@@ -99,6 +127,8 @@ def main():
     parser.add_argument('--output', type=Path, default=ROOT / 'work/theory', help='scan directory')
     parser.add_argument('--limit', type=int, default=5)
     parser.add_argument('--want', help='look up one property on --space including available proofs')
+    parser.add_argument('--model', action='store_true', help='reason inside one model, including Type C formulas')
+    parser.add_argument('--assuming', choices=sorted(ASSUMPTIONS), help='model satisfying this extra hypothesis')
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument('--rank', choices=['hubs', 'conjectures', 'obligations'])
     group.add_argument('--problem', help='inspect a catalogue ID or study/pattern')

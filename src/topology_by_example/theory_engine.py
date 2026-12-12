@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from itertools import combinations
 
 from .content import Literal
-from .discovery import IncrementalSAT, Support, signed
+from .discovery import IncrementalSAT, Support, join, signed
 from .problem_links import graph_from_checked, negate, paths, path_to
 from .reconstruction import opposite
 
@@ -126,7 +126,8 @@ class Engine:
                 learn(negate(a), dict(contradiction=path_to(parents, negate(a))))
 
         rounds = 0
-        dirty = not preclosed or bool(forbidden or witness)
+        refresh_all = not preclosed or bool(forbidden)
+        modified = {'$witness'} if witness else set()
         while True:
             while pending:
                 a, apply = pending.popleft()
@@ -140,30 +141,32 @@ class Engine:
                     fact = lit if a == q.key else opposite(lit)
                     if fact not in sources[q.carrier]:
                         sources[q.carrier] = sources[q.carrier] | {fact}
-                        dirty = True
+                        modified.add(q.carrier)
                 elif (a == q.key) != q.counterexample:
                     # Never combine two different existential witnesses.
                     if q.key not in sources:
                         sources[q.key] = frozenset(q.facts)
-                        dirty = True
+                        modified.add(q.key)
                 elif not q.necessary_only:
                     c = clause(self.variables, q.facts)
                     if c not in clauses:
                         clauses.add(c)
-                        dirty = True
-            if rounds and not dirty:
+                        refresh_all = True
+            if rounds and not refresh_all and not modified:
                 return Closure(answers, sources, clauses, rounds)
             rounds += 1
             with closing(IncrementalSAT(self.variables, clauses)) as sat:
                 if sat.model(()) is None:
                     raise ValueError('Inconsistent theory')
-                if dirty:
-                    for key, facts in sources.items():
+                if refresh_all or modified:
+                    for key in sources if refresh_all else sorted(modified):
+                        facts = sources[key]
                         try:
                             sources[key] = frozenset(sat.closure(facts, self.properties))
                         except ValueError as exc:
                             raise ValueError(f'Contradiction on {key}') from exc
-                dirty = False
+                refresh_all = False
+                modified.clear()
                 index = Support(sources)
                 for q in self.questions.values():
                     if q.carrier is not None:
@@ -190,10 +193,16 @@ class Engine:
             guarded[key].update(facts)
         targets = self.open_rows(baseline)
         trials = {}
+        if gaps is None:
+            # Wait until all checked translations and profile extensions
+            # have landed. A projection cannot be filled by a near-witness.
+            _, gaps = join(baseline.profiles, targets, self.properties)
         with closing(IncrementalSAT(self.variables, baseline.clauses)) as sat:
             for i, gap in enumerate(gaps):
                 key, lit = gap['source'], tuple(gap['missing'])
                 facts = baseline.profiles[key]
+                if lit[0].startswith('@'):
+                    continue
                 if lit in facts or opposite(lit) in facts or opposite(lit) in guarded[key]:
                     continue
                 trials[i] = sat.closure(facts | {lit}, self.properties)
@@ -347,13 +356,21 @@ def guidance(data, *, limit=12, gaps=()):
     coverage = defaultdict(list)
     for key, q in sorted(engine.questions.items()):
         kind = 'study' if '/' in key else q.kind
+        if (key in engine.consistency and 'model_context' not in data
+                and key in data.get('model_questions', {}) and data['model_questions'][key]['facts']):
+            kind = 'model_only'
         if q.counterexample and not q.necessary_only:
             kind = 'counterexample'
         if kind == 'opaque' and key in connected:
             kind = 'links_only'
         coverage[kind].append(key)
+    obligations = engine.obligations(baseline, gaps)
+    for gap in obligations:
+        gap['answers'] = [answer_id(k, not engine.questions[k].counterexample) for k in gap['goals']]
+        gap['distinct_questions'] = len({classes.get(k, k) for k in gap['goals']})
+    obligations.sort(key=lambda item: -item['distinct_questions'])
     return dict(coverage=dict(coverage), rounds=baseline.rounds, hubs=hubs,
-                obligations=engine.obligations(baseline, gaps),
+                obligations=obligations,
                 conditional_matches=engine.conditional, guarded_profiles=len(engine.guarded),
                 derived={k: baseline.answers[k] for k in sorted(baseline.answers.keys() - set(engine.known))},
                 conjectures=engine.conjectures(baseline, limit=limit, hubs=hubs, classes=classes))

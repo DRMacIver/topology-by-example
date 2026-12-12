@@ -191,7 +191,7 @@ def check_conjectures(guide, content, rows, names, extra, checker, questions, pr
                     item['error'] = checker.errors[item['label']]
 
 
-def build_guide(out, models, profiles, goals, cells, known, ranking, view, content, rows, extra, checker):
+def build_guide(out, models, profiles, goals, cells, known, view, content, rows, extra, checker):
     problems = json.loads(DEFAULT_CATALOGUE_PATH.read_text())['problems']
     names = {p['id']: p['lean_name'] for p in problems}
     consistency = [p['id'] for p in problems if p['logical_type'].startswith('Type C')]
@@ -213,7 +213,7 @@ def build_guide(out, models, profiles, goals, cells, known, ranking, view, conte
     report['dictionary'] = proofs
     save(out / 'transfers.json', report)
     data = activate(data, report['items'], records)
-    guide = guidance(data, gaps=ranking)
+    guide = guidance(data, gaps=None)
     guide['transfer_counts'] = {k: v for k, v in report['cohort'].items() if k != 'outside'}
     projections = {i['key']: i['lemma'] for i in report['items'] if i['kind'] == 'projection'}
     check_conjectures(guide, vocabulary, rows, names, extra, checker, data['questions'], projections)
@@ -276,7 +276,7 @@ def update(content, enriched, cells, checker, extra, args, catalogue, known):
         old_matches = previous.get('matches', {})
         report['since_last']['new_matches'] = sorted(current['matches'].keys() - old_matches.keys())
         report['since_last']['removed_matches'] = sorted(old_matches.keys() - current['matches'].keys())
-        guide = build_guide(out, models, all_profiles, goals, cells, known, ranking, view,
+        guide = build_guide(out, models, all_profiles, goals, cells, known, view,
                             content, rows, extra, checker)
         store.save({'baseline': base_models, 'expanded': models,
                     'constructions': construction_models, 'results': current}, ranking)
@@ -308,7 +308,7 @@ def update(content, enriched, cells, checker, extra, args, catalogue, known):
     ]
     for gap in guide['obligations'][:10]:
         summary.append(f"- {gap['source']} with `{signed(gap['missing'])}` would cover "
-                       + ', '.join(gap['goals']))
+                       + ', '.join(gap['answers']))
     for item in report['proofs']:
         if item['kind'] == 'sufficient condition' and item['certificate']:
             summary.append('\nA witness with ' + ', '.join(map(signed, item['premises'])) +
@@ -317,13 +317,13 @@ def update(content, enriched, cells, checker, extra, args, catalogue, known):
     for hub in guide['hubs'][:5]:
         caveat = (f" A conditional witness is {hub['conditional_witness']}."
                   if 'conditional_witness' in hub else '')
-        summary.append(f"- {hub['id']} implies {len(hub['if_proved'])} further answers "
-                       f"if true and {len(hub['if_disproved'])} if false." + caveat)
+        summary.append(f"- {hub['id']} settles {hub['if_proved_distinct']} other question classes "
+                       f"if true and {hub['if_disproved_distinct']} if false." + caveat)
     summary += ['', '## Conjectures to test', '',
                 'These exclusions are hypothetical. Each survived screening against the known profiles.', '']
     for lead in guide['conjectures'][:5]:
-        summary.append(f"- Ruling out `{','.join(lead['forbid'])}` would exclude "
-                       f"{len(lead['goals'])} open catalogue profiles.")
+        summary.append(f"- Ruling out `{','.join(lead['forbid'])}` would settle "
+                       f"{lead['distinct_questions']} distinct question classes.")
     (out / 'summary.md').write_text('\n'.join(summary) + '\n')
     print('\n'.join(summary[:7]))
 

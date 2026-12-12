@@ -353,6 +353,7 @@ jobs:
             work/theory/summary.md
             work/theory/report.json
             work/theory/guidance.json
+            work/theory/transfers.json
             work/theory/engine.json.gz
             work/theory/proofs/
 

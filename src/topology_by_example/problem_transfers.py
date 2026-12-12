@@ -13,8 +13,9 @@ from itertools import combinations
 from .content_lean import _lit
 from .discovery import IncrementalSAT, signed
 from .harvesting import Certificate
-from .problem_terms import Dictionary, Shape, fingerprint
-from .problem_projections import project, projection
+from .problem_terms import Dictionary, Shape, fingerprint, head
+from .problem_parameters import split_prefix
+from .problem_projections import parameter_projection, project, projection
 from .reconstruction import generated_targets, reconstruct
 
 
@@ -75,10 +76,10 @@ def candidates(shapes, active, sat, properties):
                     yield a, b, 'residual'
 
 
-def transfer(content, extra, names, shapes, a, b, kind, bridges):
+def transfer(content, extra, names, shapes, a, b, kind, bridges, *, binders=(), use=0):
     """Compile a proof and record its actual premises and unused inputs."""
     x, y = shapes[a], shapes[b]
-    direct = kind == 'residual' and x.universal
+    direct = kind in ('residual', 'parameter') and x.universal
     seed = x.literals[:-1] if direct else x.literals
     wanted = y.literals[:-1] if direct else y.literals
     inputs = [f'a{i}' for i in range(len(seed))]
@@ -100,7 +101,10 @@ def transfer(content, extra, names, shapes, a, b, kind, bridges):
     give = ['X', 't', *(args[v] for v in wanted)]
     source, target = (b, a) if direct else (a, b)
     left, right = names[source], names[target]
-    premise = 'h'
+    params = [f'p{i}' for i in range(len(binders))]
+    take = params + take if direct else take
+    give = params[:use] + give if direct else give
+    premise = ' '.join(['@h', *params[:use]]) if use else 'h'
     term = '⟨' + ', '.join(give) + '⟩'
     if kind == 'profile':
         if x.universal:
@@ -117,12 +121,59 @@ def transfer(content, extra, names, shapes, a, b, kind, bridges):
     if direct:
         proof += '  intro ' + ' '.join(take) + '\n' + step + '  exact @h ' + ' '.join(give)
     else:
+        if params:
+            proof += '  intro ' + ' '.join(params) + '\n'
         if x.universal:
             proof += f'  have w : w{a[7:]} := {premise}\n'
             premise = 'w'
         proof += '  obtain ⟨' + ', '.join(take) + '⟩ := ' + premise + '\n' + step + '  exact ' + term
     return proof, dict(kind=kind, source=source, target=target, dependencies=deps,
                        inputs_from=a, unused=[signed(v) for v in seed if v not in used])
+
+
+def parameter_transfers(content, extra, names, shapes, terms, dictionary, sat):
+    """Reuse a statement in the same parameter context, or a stronger one.
+
+    Compare the entire leading telescope including dependent bounds. The
+    source is instantiated only with its matching prefix. A new hypothesis
+    in the target is introduced locally, never made a global assumption.
+    """
+    domains, rows = {}, {}
+    for k, shape in shapes.items():
+        if shape.category == 'guarded':
+            prefix, body = split_prefix(terms[k])
+            domains[k] = prefix
+            rows[k] = dictionary.describe(body)
+        elif shape.literals:
+            domains[k] = []
+            rows[k] = shape
+    targets = [k for k in rows if domains[k]]
+    closures = {}
+    for target in targets:
+        for source in rows:
+            x, y = rows[source], rows[target]
+            if source == target or x.universal != y.universal:
+                continue
+            prefix = domains[source]
+            if prefix != domains[target][:len(prefix)]:
+                continue
+            if x.universal and x.literals[-1] != y.literals[-1]:
+                continue
+            a, b = (target, source) if x.universal else (source, target)
+            if a not in closures:
+                seed = rows[a].literals[:-1] if x.universal else rows[a].literals
+                base = recognised(seed, content.properties)
+                closures[a] = (set(seed) | sat.closure(base, content.properties)
+                               if sat.model(base) is not None else set())
+            wanted = rows[b].literals[:-1] if x.universal else rows[b].literals
+            if not closures[a].issuperset(wanted):
+                continue
+            try:
+                proof, info = transfer(content, extra, names, rows, a, b, 'parameter', {},
+                                       binders=domains[target], use=len(prefix))
+            except ValueError:
+                continue
+            yield proof, dict(info, binders=list(map(head, domains[target])), instantiated=len(prefix))
 
 
 def topology_arguments(term):
@@ -161,7 +212,13 @@ def proposals(content, extra, data, records, terms, probes, active, *, view=None
                        'bridge' + k[7:])
         elif spec := projection(terms[k], dictionary, content.properties):
             yield project(content, k, names[k], spec)
+        elif s.category == 'guarded':
+            guarded = parameter_projection(content, k, names[k], terms[k], dictionary)
+            if guarded:
+                yield guarded
     with closing(IncrementalSAT(data['variables'], data['clauses'])) as sat:
+        for proof, info in parameter_transfers(content, extra, names, shapes, terms, dictionary, sat):
+            yield item(f"parameter-{info['source']}-{info['target']}", proof, info)
         for a, b, kind in candidates(shapes, active, sat, content.properties):
             try:
                 proof, info = transfer(content, extra, names, shapes, a, b, kind, bridges)
@@ -227,39 +284,50 @@ def scan(content, extra, data, records, active, checker, *, view=None):
 
 
 def activate(data, items, records):
-    """Extend the ZFC snapshot only with successfully replayed reductions.
+    """Keep a separate view of the propositions inside a single model.
 
-    Conditional statements retain their antecedents. Cross-context transfers,
-    especially implications from consistency problems, stay in the evidence
-    index for separate model-level queries.
+    The truth of an underlying Type C formula in one model is never a
+    premise for an unconditional answer. A Type B formula includes its
+    antecedent. Its consequent alone needs a separate assumption.
     """
-    def context(key):
-        return records[key.removeprefix('~')]['logical_type']
+    kinds = {k: r['logical_type'].split()[1] for k, r in records.items()}
+
+    def unconditional(a, b):
+        x, y = (kinds[k.removeprefix('~')] for k in (a, b))
+        return x == y and x != 'C'
 
     variables = dict(data['variables'])
-    questions = dict(data['questions'])
+    model = dict(data['questions'])
+    questions = {k: (dict(facts=[]) if kinds.get(k) == 'C' else q) for k, q in model.items()}
     edges = list(data['links']['edges'])
     evidence = defaultdict(list)
+    conditional = defaultdict(dict)
     for item in items:
         cert = item['certificate']
         if item['kind'] in ('translation', 'projection'):
             k = item['key']
             evidence[k].append(item)
-            if not context(k).startswith('Type A'):
-                continue
             for p, sign in item['facts']:
                 if p.startswith('@') and p not in variables:
                     variables[p] = max(variables.values(), default=0) + 1
-            questions[k] = dict(facts=item['facts'], counterexample=item['universal'],
-                                necessary_only=item['kind'] == 'projection')
+            q = dict(facts=item['facts'], counterexample=item['universal'],
+                     necessary_only=item['kind'] == 'projection')
+            if guard := item.get('requires'):
+                conditional[guard][k] = q
+                continue
+            model[k] = q
+            if kinds[k] == 'A':
+                questions[k] = q
             continue
         a, b = item['source'], item['target']
         for key in (a, b):
             evidence[key.removeprefix('~')].append(item)
-        if context(a) != context(b) or context(a).startswith('Type C'):
-            continue
         edges.append({'from': a, 'to': b, 'proof': cert})
         if item['kind'] == 'identity':
             edges.append({'from': b, 'to': a, 'proof': cert})
-    return dict(data, variables=variables, questions=questions,
-                links=dict(data['links'], edges=edges), reductions=dict(evidence))
+    links = dict(data['links'], edges=[e for e in edges if unconditional(e['from'], e['to'])],
+                 dual_relations=[e for e in data['links']['dual_relations']
+                                 if unconditional(e['universal'], e['existential'])])
+    return dict(data, variables=variables, questions=questions, logical_types=kinds, links=links,
+                model_links=dict(data['links'], edges=edges), model_questions=model,
+                conditional_questions=dict(conditional), reductions=dict(evidence))

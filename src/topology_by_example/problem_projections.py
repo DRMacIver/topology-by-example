@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from .content_lean import _lit
 from .harvesting import Certificate
+from .problem_parameters import ASSUMPTIONS, specialise, split_prefix
 from .problem_terms import head, lower, quantifier, space_body
 
 GROUPABLE = 'admits-topological-group-structure'
@@ -75,9 +76,27 @@ def projection(term, dictionary, properties):
     return group, universal, facts, count, final
 
 
-def project(content, key, name, spec):
+def parameter_projection(content, key, name, term, dictionary):
+    domains, body = split_prefix(term)
+    if not domains:
+        return None
+    spec = projection(body, dictionary, content.properties)
+    if not spec:
+        return None
+    if spec[1]:
+        # A counterexample to ∀ g, ∀ X, ... supplies its own parameter values.
+        return project(content, key, name, spec, prefix=len(domains))
+    instance = specialise(domains)
+    if instance:
+        args, guard = instance
+        return project(content, key, name, spec, instance=args, guard=guard)
+    return None
+
+
+def project(content, key, name, spec, *, prefix=0, instance=(), guard=None):
     group, universal, facts, count, final = spec
     args = ['X', 'g', 't'] if group else ['X', 't']
+    args = [f'p{i}' for i in range(prefix)] + args
     args += [f'a{i}' for i in range(count)]
     prop = ' ∧ '.join('(' + _lit(content, *lit, 'X') + ')' for lit in facts)
     target = '∃ (X : Type) (_ : TopologicalSpace X), ' + prop
@@ -96,7 +115,10 @@ def project(content, key, name, spec):
             code += f'  intro {last}\n'
         code += '  exact False.elim (missing ' + witness + ')'
     else:
-        code += f'theorem result (h : {name}) : {target} := by\n'
-        code += '  obtain ⟨' + ', '.join(args) + '⟩ := h\n  exact ' + witness
+        binder = f'(guard : {ASSUMPTIONS[guard]}) ' if guard else ''
+        source = '@h ' + ' '.join(instance) if instance else 'h'
+        code += f'theorem result {binder}(h : {name}) : {target} := by\n'
+        code += '  obtain ⟨' + ', '.join(args) + '⟩ := ' + source + '\n  exact ' + witness
     return (Certificate('project-' + key, ('TopologyByExample',), code, 'result'),
-            dict(key=key, kind='projection', universal=universal, group=group, facts=list(facts)))
+            dict(key=key, kind='projection', universal=universal, group=group, facts=list(facts),
+                 parameters=prefix, instance=list(instance), requires=guard))
