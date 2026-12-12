@@ -451,4 +451,88 @@ def fixedDirect {a b : Code} {u v w : ℕ} (ha : a.RealisesWord32 u) (hb : b.Rea
 
 assert_standard_axioms fixedDirect
 
+open CategoryTheory in
+theorem homologyObstruction {X Y : Type} [PartialOrder X] [PartialOrder Y]
+    [TopologicalSpace X] [TopologicalSpace Y] [Topology.IsUpperSet X] [Topology.IsUpperSet Y]
+    (nx : ¬ TorsionFreeHomologySpace X) (ty : TorsionFreeHomologySpace Y) :
+    NoRetraction X Y := by
+  intro i r mi mr inv
+  let f : C(X, Y) := ⟨i, Topology.IsUpperSet.monotone_iff_continuous.mp mi⟩
+  let g : C(Y, X) := ⟨r, Topology.IsUpperSet.monotone_iff_continuous.mp mr⟩
+  have comp : g.comp f = ContinuousMap.id X := ContinuousMap.ext inv
+  apply nx
+  refine ⟨fun n ↦ ?_⟩
+  have undo (x : SingularHomology ℤ X n) :
+      singularHomologyMap ℤ g n (singularHomologyMap ℤ f n x) = x := by
+    rw [← ConcreteCategory.comp_apply, ← singularHomologyMap_comp, comp,
+      singularHomologyMap_id, ConcreteCategory.id_apply]
+  intro x k hk h
+  have z : singularHomologyMap ℤ f n x = 0 :=
+    ty.out n _ k hk (by rw [← map_nsmul, h, map_zero])
+  rw [← undo x, z, map_zero]
+
+theorem rigidSwap {X Y : Type} [PartialOrder X] [PartialOrder Y] {x : X} {y : Y}
+    (hr : OrderRigid (axes y x)) : OrderRigid (axes x y) := by
+  let i : axes y x → axes x y := fun z ↦ ⟨z.val.swap, z.property.symm⟩
+  let p : axes x y → axes y x := fun z ↦ ⟨z.val.swap, z.property.symm⟩
+  intro f hf a
+  exact fixImage (i := i) (p := p) (fun _ ↦ rfl) (by exact fun _ _ h ↦ And.intro h.2 h.1)
+    (by exact fun _ _ h ↦ And.intro h.2 h.1) hr f hf (fun _ ↦ rfl) (fun _ ↦ rfl) (p a)
+
+/-- Join a torsion-free homology model of Euler number zero to a simply connected
+order of Euler number one with torsion. The latter is the uncut summand. -/
+def homologyWedge {b : Code} (a : Pointed 2753045696) (hb : b.RealisesWord32 1465398464)
+    (y : b.Space) (cut : Uncut y) (tall : b.tallest y.val = true) (eu : b.euler = 1) :
+    Certified 2216174784 := by
+  let x := a.point
+  let A := a.space.model.carrier
+  have ha := a.space.correct
+  have : PreconnectedSpace A := (ha 13).mpr rfl
+  have : Nonempty A := ⟨x⟩
+  have : PathPreconnectedSpace A := pathPreconnectedSpace_iff_preconnectedSpace.mpr inferInstance
+  have : PathConnectedSpace A := PathPreconnectedSpace.pathConnectedSpace
+  have := connected hb rfl rfl
+  have := t0Space_of_isUpperSet (α := A)
+  obtain ⟨hx, dx, lx⟩ := a.spec
+  obtain ⟨hy, dy, ly⟩ := Code.tallest_sound (x := y) tall
+  let q := joined a.space.model (.ofCode b) x y
+  refine ⟨q, ?_⟩
+  let l : HomotopyValues := ⟨false, false, false, false, true, false, false, true, false⟩
+  have ah : l.Agrees A :=
+    ⟨ha 22, ha 23, ha 24, ha 25, ha 26, ha 27, ha 28, ha 29, ha 30⟩
+  let r : HomotopyValues := ⟨true, false, true, true, true, false, true, false, true⟩
+  have bh : r.Agrees b.Space :=
+    ⟨hb 22, hb 23, hb 24, hb 25, hb 26, hb 27, hb 28, hb 29, hb 30⟩
+  have hd : ¬ DimAtMostOneSpace A := fun d ↦ Bool.false_ne_true ((ha 12).mp d)
+  obtain ⟨ht, wide, U, V, p, h, ⟨f⟩, ⟨g⟩⟩ := axes_data hx hy hd
+  have := t0Space_of_isUpperSet (α := axes x y)
+  have : PathConnectedSpace q.carrier := ht
+  have eq : profile (combine l r) true true true true = wordRow32 2216174784 := by
+    funext i
+    fin_cases i <;> rfl
+  unfold Model.Realises
+  rw [← eq]
+  refine prepared_agrees q wide
+    (iff_of_true (fixed h f g ((ha 19).mpr rfl) ((hb 19).mpr rfl)) rfl)
+    (agrees h f g ah bh rfl rfl rfl rfl (Or.inl rfl)) rfl (by
+      change EulerCharacteristicZeroSpace (axes x y) ↔ _
+      have zero := (eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero A).mp ((ha 31).mpr rfl)
+      rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, euler h f g,
+        Code.eulerNumber_space, eu, zero]
+      simp) true fun _ ↦ ?_
+  change RigidSpace (axes x y) ∧ SemiregularSpace (axes x y)
+  constructor
+  · have big : NoRetraction b.Space A :=
+      homologyObstruction (fun h ↦ Bool.false_ne_true ((hb 29).mp h)) ((ha 29).mpr rfl)
+    exact rigidSpace_iff.mpr (rigidSwap (rigidAxes hy hx dy dx ly lx cut big
+      (rigidSpace_iff.mp ((hb 6).mpr rfl)) (rigidSpace_iff.mp ((ha 6).mpr rfl))))
+  apply semiregularSpace_iff_common_upper_bounds.mpr
+  intro i j hj
+  by_cases hu : j ∈ U
+  · exact Code.semi_side h ((Homeomorph.semiregularSpace_iff f).mpr ((ha 10).mpr rfl)) i j hu hj
+  · exact Code.semi_side h.symm ((Homeomorph.semiregularSpace_iff g).mpr ((hb 10).mpr rfl)) i j
+      (h.mem_right_of_notMem_left hu) hj
+
+assert_standard_axioms homologyWedge
+
 end TopologyByExample.FinitePoset.FixedWedge

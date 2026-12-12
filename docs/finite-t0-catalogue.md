@@ -80,8 +80,10 @@ automorphism therefore fixes it. If deleting the chosen point
 leaves the first summand connected, an automorphism moving it into the
 second summand would exhibit the first as a retract of the second. This
 is impossible if the first has more points, or if its fundamental group
-has torsion and the second has torsion-free fundamental group. The latter
-test works even when the second space is itself a large wedge. The resulting
+has torsion and the second has torsion-free fundamental group. The same
+obstruction applies to integral homology because a retraction induces a
+split injection on homology in each degree. This distinguishes the two
+summands of sizes 25 and 131 in the 155-point example. The resulting
 rigid wedge has $n_1+n_2-1$ points. See
 [the wedge proof](../lean/TopologyByExample/Wip/FiniteT0FastDirectWedge.lean).
 
@@ -114,6 +116,14 @@ each nonmaximal point makes it semiregular while preserving the free
 involution and whether the automorphism group is abelian. For a first
 factor of size $f$ and a second with $n$ points and $m$ maxima, the two
 constructions give $fn$ and $2fn-2m$ points, respectively. See [the product proof](../lean/TopologyByExample/Wip/FiniteT0FastProductLayers.lean).
+
+For a rigid product variant, put one lower leaf below one member of
+each pair before adding the upper leaves. The new minimal points are
+exactly those whose strict upper set has a least element. Every
+automorphism therefore preserves the marked subset of the original
+product. This rules out every swap. The lower leaves raise the size
+to $3fn/2$ without changing the maxima, so the final semiregular order
+has $3fn-2m$ points. See [the separation proof](../lean/TopologyByExample/Wip/FiniteT0FastSeparate.lean).
 
 The command compares predicted sizes with the lengths of the actual Lean
 enumerations. It also samples some structural witnesses outside the planner.

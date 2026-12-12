@@ -16,6 +16,9 @@ import gen_finite_t0_compact as compact
 LIMIT = 1000
 # A rigid acyclic Higman order joined to a fixed-point model of the circle.
 ACYCLIC_WEDGES = compact.MARKED_WEDGES | {2761434304: (2090345664, 2778211520)}
+# Use the uncut torsion summand first and the semiregular completion second.
+HOMOLOGY_WEDGES = {2216174784: (1465398464, 2753045696)}
+WEDGES = ACYCLIC_WEDGES | compact.FIXED_WEDGES | HOMOLOGY_WEDGES
 OUTPUT = compact.doubles.DIRECTORY / "FiniteT0Catalogue.lean"
 
 
@@ -23,11 +26,11 @@ def direct_wedges(p: compact.Plan) -> dict[int, tuple[int, int, int]]:
     """Choose two largest principal ideals and certify connectivity off the left point."""
     roots = p.direct.keys() - compact.MARKED - compact.STRUCTURAL.keys() - compact.FIXED_WEDGES.keys()
     result = {}
-    for w, (x, y) in sorted((ACYCLIC_WEDGES | compact.FIXED_WEDGES).items()):
+    for w, (x, y) in sorted(WEDGES.items()):
         if w not in p.direct or (x & y & 1088) != 1088 or y & 256:
             continue
         a = compact.wedges.source_code(p.direct[x])
-        if not (y & ~x & (1 << 26)) and (
+        if w not in HOMOLOGY_WEDGES and not (y & ~x & (1 << 26)) and (
                 y not in roots | compact.FENCED_SEEDS.keys() or len(a) <= p.direct[y].points):
             continue
         i = max(range(len(a)), key=lambda k: a[k].bit_count())
@@ -112,7 +115,7 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
     allowed = p.words()
     wedges: dict[int, list[tuple[int, int]]] = {}
     for w in direct_wedges(p):
-        x, y = (ACYCLIC_WEDGES | compact.FIXED_WEDGES)[w]
+        x, y = WEDGES[w]
         wedges.setdefault(y, []).append((w, x))
     queue = sorted(costs)
     # Only pairs of original codes can use the order and Euler checks.
@@ -165,6 +168,10 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
                 if (w := op(x, bool(x & 128))) is not None:
                     offer(w & ~1024, f * n, 2 * m, edges, x)
                     offer(w, 2 * f * n - 2 * m, f * n, edges, x)
+                    if x & 64:
+                        # One lower leaf per pair, then upper leaves on nonmaxima.
+                        base = 3 * f * n // 2
+                        offer(compact.rigid(w), 2 * base - 2 * m, base, edges, x)
         offer(compact.circle(x, False), 12 * n, 8 * n, result.circles, x)
         offer(compact.sphere(x, False), 18 * n, 12 * n, result.spheres, x)
     return result, costs
@@ -215,6 +222,17 @@ def recipes(p: compact.Plan) -> dict[int, str]:
     while True:
         before = len(entries)
         for w, (x, y) in sorted(compact.FIXED_WEDGES.items()):
+            if w in HOMOLOGY_WEDGES and w in direct:
+                code, other = HOMOLOGY_WEDGES[w]
+                if other in entries and w not in entries:
+                    i, start, steps = direct[w]
+                    check = compact.CHECK
+                    entries[w] = (
+                        f"FixedWedge.homologyWedge (FixedWedge.choosePoint row{other} {check})\n"
+                        f"    {compact.row(p.direct[code])} ⟨{i}, {check}⟩\n"
+                        f"    (Code.uncut_sound _ ⟨{start}, {check}⟩ {steps} {check} {check})\n"
+                        f"    {check} {check}")
+                continue
             if w in p.direct and x in roots and y in roots:
                 if w in direct:
                     i, start, steps = direct[w]
@@ -269,6 +287,10 @@ def recipes(p: compact.Plan) -> dict[int, str]:
             for w, x in sorted(edges.items()):
                 if x in entries and w not in entries:
                     args = f"{str(circle).lower()} {str(bool(w & 128)).lower()}"
+                    if w & 64:
+                        op = f"SphereProduct.separatedCertified {str(circle).lower()}"
+                        entries[w] = f"{op} row{x} {compact.CHECK}"
+                        continue
                     if (x & 1088 == 1088 if w & 128 else not x & 128):
                         op = f"SphereProduct.layeredCertified {args} {str(bool(w & 1024)).lower()}"
                         entries[w] = f"{op} row{x} {compact.CHECK}"

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0FastSphereRows
+public import TopologyByExample.Wip.FiniteT0FastSeparate
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -80,6 +81,7 @@ private structure Layers (F : Frame A) : Prop where
   same : ∀ a : A, F.a < a ↔ F.b < a
   orbit : ∀ a b : A, (IsMin b ↔ IsMin a) → (IsMax b ↔ IsMax a) → b = a ∨ b = F.swap a
   beat : ∀ a : A, IsMax a → ¬ IsDownBeatPoint a
+  up : ∀ a : A, IsMin a → (∃ b, a < b) ∧ ¬ ∃ b, a < b ∧ ∀ c, a < c → b ≤ c
 
 variable {F : Frame A}
 
@@ -365,5 +367,72 @@ theorem layer_agrees (circle abelian regular : Bool) {w v : ℕ} (p : Model)
   ⟨layered circle regular h.model, layer_agrees circle abelian regular h.model h.correct hc.1 hc.2⟩
 
 assert_standard_axioms layeredCertified
+
+omit [TopologicalSpace Y] [Topology.IsUpperSet Y] [Finite A] [Finite Y] in
+private theorem noUp (l : Layers F) (p : (A × Y)ᵒᵈ) (hp : IsMax p) : ¬ IsDownBeatPoint p := by
+  let q := OrderDual.ofDual p
+  obtain ⟨ha, _⟩ := Prod.isMin_iff.mp (show IsMin q from hp)
+  obtain ⟨⟨b, hb⟩, beat⟩ := l.up _ ha
+  rintro ⟨z, hz, greatest⟩
+  let t := OrderDual.ofDual z
+  have above (a : A) (h : q.1 < a) : t ≤ (a, q.2) :=
+    greatest (OrderDual.toDual (a, q.2))
+      (show q < (a, q.2) from lt_of_le_not_ge ⟨h.le, le_rfl⟩ fun e ↦ h.not_ge e.1)
+  apply beat
+  have lt : q < t := hz
+  exact ⟨t.1, lt_of_le_not_ge lt.le.1 (fun h ↦ lt.not_ge ⟨h, (above _ hb).2⟩),
+    fun a h ↦ (above a h).1⟩
+
+/-- Attach lower leaves on the selected half of a product before spreading. -/
+@[expose] def half (a y : Model) (choose : a.carrier → Bool) : Model :=
+  Separate.model (product a y) {x | choose (OrderDual.ofDual x).1 = true}
+    (fun x ↦ inferInstanceAs (Decidable (choose (OrderDual.ofDual x).1 = true)))
+
+private theorem half_agrees (a y : Model) (f : Frame a.carrier) (l : Layers f)
+    (choose : a.carrier → Bool) (swap : ∀ x, choose (f.swap x) = true ↔ choose x ≠ true)
+    (hs : SemiregularSpace y.carrier) (hr : OrderRigid y.carrier)
+    {u : ℕ} (h : (product a y).Realises u)
+    (ok : u.testBit 8 = false ∧ u.testBit 11 = false ∧ u.testBit 12 = false ∧
+      u.testBit 13 = true) :
+    (half a y choose).Realises (1024 ||| Rigidify.word u) := by
+  have pc : PreconnectedSpace (product a y).carrier := (h 13).mpr ok.2.2.2
+  unfold Model.Realises
+  rw [← semi_eq]
+  exact Separate.agrees (S := {x | choose (OrderDual.ofDual x).1 = true})
+    h ok.1 ok.2.1 ok.2.2.1 (marking l hs hr) (fun x ↦ swap (OrderDual.ofDual x).1)
+    (noBeat l) (noUp l)
+
+/-- Mark one of the two points at every level, over every point of the second factor. -/
+@[expose] def separated (circle : Bool) (y : Model) : Model :=
+  if circle then half (.ofCode circle4Code) y (fun x ↦ x.val.testBit 0)
+  else half (.ofCode sphereCode) y (fun x ↦ x.val.testBit 0)
+
+/-- Rigid semiregular product obtained by separating the two points at each level. -/
+def separatedCertified (circle : Bool) {w v : ℕ} (h : Certified w)
+    (hc : w.testBit 6 = true ∧ w.testBit 10 = true ∧ w.testBit 8 = false ∧
+      w.testBit 13 = true ∧ (circle = true ∨ w.testBit 23 = false) ∧
+      (1024 ||| Rigidify.word (layerWord circle true false w)) = v) : Certified v := by
+  obtain ⟨rig, semi, nn, pc, hw, rfl⟩ := hc
+  refine ⟨separated circle h.model, ?_⟩
+  have hr := rigidSpace_iff.mp ((h.correct 6).mpr rig)
+  have hs : SemiregularSpace h.model.carrier := (h.correct 10).mpr semi
+  have raw := layer_agrees circle true false h.model h.correct ⟨rig, semi⟩ ⟨nn, pc, hw, rfl⟩
+  let u := layerWord circle true false w
+  have ok : u.testBit 8 = false ∧ u.testBit 11 = false ∧ u.testBit 12 = false ∧
+      u.testBit 13 = true := by
+    cases circle <;> simp only [u, layerWord, Bool.false_eq_true, ite_true, ite_false,
+      Nat.testBit_or, Nat.testBit_and] <;>
+      exact ⟨rfl, rfl, rfl, rfl⟩
+  cases circle
+  · exact half_agrees (.ofCode sphereCode) h.model sphereFrame sphereLayers
+      (fun x ↦ x.val.testBit 0)
+      (show ∀ x : sphereCode.Space, (sphereFrame.swap x).val.testBit 0 = true ↔
+        x.val.testBit 0 ≠ true by decide +kernel) hs hr raw ok
+  · exact half_agrees (.ofCode circle4Code) h.model circleFrame circleLayers
+      (fun x ↦ x.val.testBit 0)
+      (show ∀ x : circle4Code.Space, (circleFrame.swap x).val.testBit 0 = true ↔
+        x.val.testBit 0 ≠ true by decide +kernel) hs hr raw ok
+
+assert_standard_axioms separatedCertified
 
 end TopologyByExample.FinitePoset.SphereProduct

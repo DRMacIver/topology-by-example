@@ -104,7 +104,7 @@ private theorem beat {e : Equiv.Perm X} (he : PreservesOrder e) {x : X}
   exact ⟨y, (lt y).mp ha, fun z hz ↦ (he _ _).mp (hmax _ ((lt z).mpr hz))⟩
 
 private theorem semi_old (hb : ∀ x : X, IsMax x → ¬ IsDownBeatPoint x)
-    {g : Equiv.Perm (Decoration X {x | ¬ IsMax x})} (hg : PreservesOrder g) (x : X) :
+    {g : Equiv.Perm (Decoration X S)} (hg : PreservesOrder g) (x : X) :
     ∃ y : X, g (of x) = of y := by
   cases hy : g (of x) with
   | of y => exact ⟨y, rfl⟩
@@ -190,13 +190,36 @@ def Marking.semi (m : Marking X b []) (hb : ∀ x : X, IsMax x → ¬ IsDownBeat
     (fun _ h ↦ h) (fun _ _ _ h ↦ h)
 
 /-- Reverse the order after all the labels have been encoded. -/
-def Marking.dual (m : Marking X b []) : Marking Xᵒᵈ b [] where
+@[expose] def Marking.dual (m : Marking X b []) : Marking Xᵒᵈ b [] where
   e := m.e
   order := fun x y ↦ m.order y x
   twice := m.twice
   fixed := m.fixed
   keeps := by simp
   orbit := fun f hf _ ↦ m.orbit f (fun x y ↦ hf y x) (by simp)
+
+/-- Marking one member of each pair forces the extended order to be rigid.
+The hypothesis on maxima distinguishes the new leaves from old points. -/
+def Marking.separate (m : Marking X false []) (hb : ∀ x : X, IsMax x → ¬ IsDownBeatPoint x)
+    (hs : ∀ x, m.e x ∈ S ↔ x ∉ S) : Marking (Decoration X S) true [] := by
+  let marked : Marking X true [S] := {
+    e := Equiv.refl _
+    order := fun _ _ ↦ Iff.rfl
+    twice := fun _ ↦ rfl
+    fixed := fun _ ↦ iff_of_true rfl rfl
+    keeps := fun _ _ _ ↦ Iff.rfl
+    orbit := by
+      intro f hf h x
+      left
+      rcases m.orbit f hf (by simp) x with eq | eq
+      · exact eq
+      · have hx := h S (by simp) x
+        rw [eq, hs] at hx
+        exact (not_iff_self hx).elim }
+  exact marked.add [] (semi_old hb) (fun _ ↦ Iff.rfl) (by simp) (by
+    intro f hf keep _ u hu
+    obtain rfl := List.mem_singleton.mp hu
+    exact keep)
 
 theorem Marking.commutes (m : Marking X b []) : OrderAutomorphismsCommute X := by
   have eq (f : Equiv.Perm X) (hf : PreservesOrder f) (x : X) : f (m.e x) = m.e (f x) := by
