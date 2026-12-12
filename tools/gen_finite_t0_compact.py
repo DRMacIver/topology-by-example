@@ -63,10 +63,10 @@ def twin(w: int) -> int | None:
 
 
 def rigid(w: int) -> int | None:
-    """Mirror Rigidify.word after marking the points and capping the result."""
+    """Use the semiregular construction when dimension is greater than one."""
     if w & ((1 << 8) | (1 << 11)):
         return None
-    return (w & 4293406720) | 192 | (1 << 20)
+    return (w & 4293406720) | 192 | (1 << 20) | (0 if w & 4096 else 1024)
 
 
 def closure(words: set[int], *, connected_only: bool = False, rigidify: bool = True) -> set[int]:
@@ -145,12 +145,16 @@ def plan() -> Plan:
     connected = {w for w in base if w & (1 << 13)}
     seeds = connected - unions.caps(connected).keys() - {twin(w) for w in connected if twin(w) != w}
     # Each wedge theorem takes the row of the right summand as an argument.
-    seeds.update(w for group in wedges.RIGHT for w in group)
-    seeds.update(extensions.PATHS)
-    seeds.update(torsion.SITES)
-    seeds.add(torsion.LEFT)
-    seeds.update(STRUCTURAL)
-    mandatory = seeds.copy()
+    # Rigid semiregular rows can also come from marking nonrigid witnesses.
+    # Try removing their standalone certificates. Keep the arguments of the
+    # wedge proofs and the rows whose modules are imported in full anyway.
+    required = {w for group in wedges.RIGHT for w in group}
+    required.update(extensions.PATHS)
+    required.update(torsion.SITES)
+    required.add(torsion.LEFT)
+    seeds.update(required, STRUCTURAL)
+    mandatory = seeds - {w for w in seeds - required
+                         if base[w].namespace.startswith("Reduced") and rigid(w) == w}
     primary = {w: data[w] for w in sorted(seeds & data.keys())}
     missing = target - closure(seeds | unions.candidates(primary).keys())
 
@@ -197,7 +201,8 @@ def proof(p: Plan, w: int) -> str:
         if w in p.copies:
             op, x = "double_word", p.copies[w]
         elif w in p.rigid:
-            op, x = "Rigidify.rigid_word", p.rigid[w]
+            op = "Rigidify.semi_word" if w & 1024 else "Rigidify.rigid_word"
+            x = p.rigid[w]
         else:
             op, x = "Twins.twin_word", p.twins[w]
         source = proof(p, x) if x in p.direct else f"built{x}"
@@ -487,7 +492,7 @@ def table(p: Plan, imports: list[str], body: str = "") -> str:
         *(f"public import TopologyByExample.Wip.FiniteT0{ns}"
           for ns in sorted({ns for ns, _, _ in STRUCTURAL.values()})),
         "public import TopologyByExample.Wip.FiniteT0FastTwins",
-        "public import TopologyByExample.Wip.FiniteT0FastRigidify",
+        "public import TopologyByExample.Wip.FiniteT0FastRigidSemi",
         "public import TopologyByExample.Wip.FiniteT0FastKlein",
         "public import TopologyByExample.Wip.FiniteT0FastHigman",
         *(f"public import TopologyByExample.Wip.FiniteT0FastWedges{i}"

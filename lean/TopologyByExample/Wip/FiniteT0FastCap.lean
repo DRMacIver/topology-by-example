@@ -122,8 +122,8 @@ theorem hfpp_iff : OrderAutomorphismFixedPointProperty (Cap X) ↔
     obtain ⟨x, hx⟩ := h f hf
     exact ⟨of x, congrArg of hx⟩
 
-/-- A monotone retraction whose composite with the inclusion moves points down. -/
-structure DownRetraction (Y X : Type*) [PartialOrder Y] [PartialOrder X] where
+/-- A monotone retraction whose composite with the inclusion is comparable with the identity. -/
+structure ComparableRetraction (Y X : Type*) [PartialOrder Y] [PartialOrder X] where
   /-- Projection onto the smaller order. -/
   r : Y → X
   /-- Embedding of the smaller order. -/
@@ -131,11 +131,11 @@ structure DownRetraction (Y X : Type*) [PartialOrder Y] [PartialOrder X] where
   mr : Monotone r
   mi : Monotone i
   fix : ∀ x, r (i x) = x
-  down : ∀ y, i (r y) ≤ y
+  comparable : (∀ y, i (r y) ≤ y) ∨ (∀ y, y ≤ i (r y))
 
-namespace DownRetraction
+namespace ComparableRetraction
 
-variable {Y : Type*} [PartialOrder Y] (d : DownRetraction Y X)
+variable {Y : Type*} [PartialOrder Y] (d : ComparableRetraction Y X)
 
 include d in
 theorem fpp [Finite Y] : OrderFixedPointProperty Y ↔ OrderFixedPointProperty X := by
@@ -145,17 +145,20 @@ theorem fpp [Finite Y] : OrderFixedPointProperty Y ↔ OrderFixedPointProperty X
     exact ⟨d.r y, (d.fix _).symm.trans (congrArg d.r hy)⟩
   · intro h f hf
     obtain ⟨x, hx⟩ := h (fun x ↦ d.r (f (d.i x))) (fun _ _ h ↦ d.mr (hf _ _ (d.mi h)))
-    exact exists_apply_eq_of_le_apply (fun _ _ h ↦ hf _ _ h) (a := d.i x)
-      ((congrArg d.i hx).symm.le.trans (d.down _))
+    rcases d.comparable with h | h
+    · exact exists_apply_eq_of_le_apply (fun _ _ h ↦ hf _ _ h) (a := d.i x)
+        ((congrArg d.i hx).symm.le.trans (h _))
+    · exact exists_apply_eq_of_apply_le (fun _ _ h ↦ hf _ _ h) (a := d.i x)
+        ((h _).trans (congrArg d.i hx).le)
 
 /-- Restrict to the full preimage of a set in the smaller order. -/
-def onSet (s : Set X) : DownRetraction (d.r ⁻¹' s) s where
+def onSet (s : Set X) : ComparableRetraction (d.r ⁻¹' s) s where
   r y := ⟨d.r y, y.property⟩
   i x := ⟨d.i x, show d.r (d.i x) ∈ s by rw [d.fix]; exact x.property⟩
   mr := fun _ _ h ↦ d.mr h
   mi := fun _ _ h ↦ d.mi h
   fix x := Subtype.ext (d.fix x)
-  down y := d.down y
+  comparable := d.comparable.imp (fun h y ↦ h y) (fun h y ↦ h y)
 
 variable [TopologicalSpace X] [Topology.IsUpperSet X] [TopologicalSpace Y]
   [Topology.IsUpperSet Y]
@@ -164,17 +167,21 @@ variable [TopologicalSpace X] [Topology.IsUpperSet X] [TopologicalSpace Y]
 def equiv : ContinuousMap.HomotopyEquiv Y X where
   toFun := ⟨d.r, Topology.IsUpperSet.monotone_iff_continuous.mp d.mr⟩
   invFun := ⟨d.i, Topology.IsUpperSet.monotone_iff_continuous.mp d.mi⟩
-  left_inv := (homotopicRel_of_le (fun y ↦ d.down y)).homotopic.symm
+  left_inv := by
+    rcases d.comparable with h | h
+    · exact (homotopicRel_of_le (fun y ↦ h y)).homotopic.symm
+    · exact (homotopicRel_of_le (fun y ↦ h y)).homotopic
   right_inv := (homotopicRel_of_le (fun x ↦ (d.fix x).le)).homotopic.symm
 
 omit [TopologicalSpace X] [Topology.IsUpperSet X] in
 theorem clopen {s : Set Y} (hs : IsClopen s) : d.r ⁻¹' (d.i ⁻¹' s) = s := by
   ext y
   change d.i (d.r y) ∈ s ↔ y ∈ s
-  exact ⟨fun h ↦ Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hs.2 (d.down y) h,
-    fun h ↦ Classical.byContradiction fun hn ↦
-      Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hs.1.isOpen_compl
-        (d.down y) hn h⟩
+  have mem {a b : Y} (hab : a ≤ b) : a ∈ s ↔ b ∈ s :=
+    ⟨Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hs.2 hab,
+     fun h ↦ Classical.byContradiction fun hn ↦
+       Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hs.1.isOpen_compl hab hn h⟩
+  exact d.comparable.elim (fun h ↦ mem (h y)) (fun h ↦ (mem (h y)).symm)
 
 include d in
 theorem connected : PreconnectedSpace Y ↔ PreconnectedSpace X := by
@@ -218,10 +225,10 @@ theorem hSpace [Finite X] [Finite Y] : AdmitsHSpaceStructure Y ↔ AdmitsHSpaceS
     exact ⟨d.r ⁻¹' s, hs.preimage d.equiv.toFun.continuous,
       (d.onSet s).equiv.contractibleSpace_iff.mpr hc⟩
 
-end DownRetraction
+end ComparableRetraction
 
 /-- Collapse every new point to the point supporting it. -/
-def collapse (S : Set X) : DownRetraction (Decoration X S) X where
+def collapse (S : Set X) : ComparableRetraction (Decoration X S) X where
   r
     | of x => x
     | top t => t
@@ -235,10 +242,10 @@ def collapse (S : Set X) : DownRetraction (Decoration X S) X where
       exact le_rfl
   mi := fun _ _ h ↦ of_le_of.mpr h
   fix _ := rfl
-  down := by
+  comparable := Or.inl (by
     rintro (x | t)
     · exact le_rfl
-    · exact of_le_top.mpr le_rfl
+    · exact of_le_top.mpr le_rfl)
 
 open UpperBound in
 private theorem negative {A : Type} [TopologicalSpace A] [Finite A] [T0Space A]
@@ -277,6 +284,41 @@ def decoratedRow (r : Slices.Row 32) (rig ab semi hf : Bool) : Slices.Row 32 :=
     r 13, false, false, false, false, false, r 19, hf, r 21, r 22, r 23, r 24, r 25,
     r 26, r 27, r 28, r 29, r 30, r 31]
 
+theorem ComparableRetraction.row {A B : Type} [PartialOrder A] [TopologicalSpace A]
+    [Topology.IsUpperSet A] [Finite A] [PartialOrder B] [TopologicalSpace B]
+    [Topology.IsUpperSet B] [Finite B] (d : ComparableRetraction B A)
+    {r : Slices.Row 32} {rig ab semi hf : Bool}
+    (h : ∀ i, (coordinate i).holds A ↔ r i = true)
+    (nn : ¬ NormalSpace B) (ne : ¬ ExtremallyDisconnected B)
+    (dim : DimAtMostOneSpace B ↔ r 12 = true)
+    (hr : OrderRigid B ↔ rig = true)
+    (ha : OrderAutomorphismsCommute B ↔ ab = true)
+    (hs : SemiregularSpace B ↔ semi = true)
+    (hfpp : OrderAutomorphismFixedPointProperty B ↔ hf = true) :
+    ∀ i, (coordinate i).holds B ↔ decoratedRow r rig ab semi hf i = true := by
+  have := t0Space_of_isUpperSet (α := B)
+  obtain ⟨n0, n1, n2, n3, n4, n5, n9, n14, n15, n16, n17, n18⟩ := negative nn ne
+  have hx : (⟨r 22, r 23, r 24, r 25, r 26, r 27, r 28, r 29, r 30⟩ :
+      HomotopyValues).Agrees A := ⟨h 22, h 23, h 24, h 25, h 26, h 27, h 28, h 29, h 30⟩
+  have hh := hx.of_homotopyEquiv d.equiv
+  intro i
+  fin_cases i
+  exacts [iff_of_false n0 Bool.false_ne_true, iff_of_false n1 Bool.false_ne_true,
+    iff_of_false n2 Bool.false_ne_true, iff_of_false n3 Bool.false_ne_true,
+    iff_of_false n4 Bool.false_ne_true, iff_of_false n5 Bool.false_ne_true,
+    rigidSpace_iff.trans hr, abelianHomeomorphismGroup_iff.trans ha,
+    iff_of_false nn Bool.false_ne_true, iff_of_false n9 Bool.false_ne_true,
+    hs, iff_of_false ne Bool.false_ne_true, dim,
+    d.connected.trans (h 13), iff_of_false n14 Bool.false_ne_true,
+    iff_of_false n15 Bool.false_ne_true, iff_of_false n16 Bool.false_ne_true,
+    iff_of_false n17 Bool.false_ne_true, iff_of_false n18 Bool.false_ne_true,
+    fixedPointProperty_iff.trans (d.fpp.trans (fixedPointProperty_iff.symm.trans (h 19))),
+    homeomorphismFixedPointProperty_iff.trans hfpp, d.hSpace.trans (h 21),
+    hh.simplyConnected, hh.aspherical, hh.abelianFundamentalGroup, hh.finiteFundamentalGroup,
+    hh.torsionFreeFundamentalGroup, hh.acyclic, hh.rationallyAcyclic, hh.torsionFreeHomology,
+    hh.trivialFirstHomology,
+    (CWComplexes.eulerCharacteristicZeroSpace_iff_of_homotopyEquiv d.equiv).trans (h 31)]
+
 theorem decorated {A : Type} [PartialOrder A] [TopologicalSpace A] [Topology.IsUpperSet A]
     [Finite A] {S : Set A} {r : Slices.Row 32} {rig ab semi hf : Bool}
     (h : ∀ i, (coordinate i).holds A ↔ r i = true)
@@ -307,28 +349,7 @@ theorem decorated {A : Type} [PartialOrder A] [TopologicalSpace A] [Topology.IsU
       (fun _ hle ↦ hpm.2 trivial hle) (fun _ hle ↦ hqm.2 trivial hle)
       ((of_le_of.mpr xa).trans hp) ((of_le_of.mpr xb).trans hq)
     exact (a'.eq_of_le (d.mr hp)).trans ((congrArg d.r eq).trans (b'.eq_of_le (d.mr hq)).symm)
-  obtain ⟨n0, n1, n2, n3, n4, n5, n9, n14, n15, n16, n17, n18⟩ := negative nn ne
-  let d := collapse S
-  have hx : (⟨r 22, r 23, r 24, r 25, r 26, r 27, r 28, r 29, r 30⟩ :
-      HomotopyValues).Agrees A := ⟨h 22, h 23, h 24, h 25, h 26, h 27, h 28, h 29, h 30⟩
-  have hh := hx.of_homotopyEquiv d.equiv
-  intro i
-  fin_cases i
-  exacts [iff_of_false n0 Bool.false_ne_true, iff_of_false n1 Bool.false_ne_true,
-    iff_of_false n2 Bool.false_ne_true, iff_of_false n3 Bool.false_ne_true,
-    iff_of_false n4 Bool.false_ne_true, iff_of_false n5 Bool.false_ne_true,
-    rigidSpace_iff.trans hr, abelianHomeomorphismGroup_iff.trans ha,
-    iff_of_false nn Bool.false_ne_true, iff_of_false n9 Bool.false_ne_true,
-    hs, iff_of_false ne Bool.false_ne_true, Decoration.dimAtMostOneSpace_iff.trans (h 12),
-    d.connected.trans (h 13), iff_of_false n14 Bool.false_ne_true,
-    iff_of_false n15 Bool.false_ne_true, iff_of_false n16 Bool.false_ne_true,
-    iff_of_false n17 Bool.false_ne_true, iff_of_false n18 Bool.false_ne_true,
-    fixedPointProperty_iff.trans (d.fpp.trans (fixedPointProperty_iff.symm.trans (h 19))),
-    homeomorphismFixedPointProperty_iff.trans hfpp, d.hSpace.trans (h 21),
-    hh.simplyConnected, hh.aspherical, hh.abelianFundamentalGroup, hh.finiteFundamentalGroup,
-    hh.torsionFreeFundamentalGroup, hh.acyclic, hh.rationallyAcyclic, hh.torsionFreeHomology,
-    hh.trivialFirstHomology,
-    (CWComplexes.eulerCharacteristicZeroSpace_iff_of_homotopyEquiv d.equiv).trans (h 31)]
+  exact (collapse S).row h nn ne (Decoration.dimAtMostOneSpace_iff.trans (h 12)) hr ha hs hfpp
 
 /-- The cap leaves the symmetry coordinates unchanged. -/
 def capRow (r : Slices.Row 32) := decoratedRow r (r 6) (r 7) false (r 20)

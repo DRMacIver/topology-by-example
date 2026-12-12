@@ -61,12 +61,14 @@ private theorem leaves {e : Equiv.Perm (Decoration X S)} (he : PreservesOrder e)
     rw [← he, ho, hu, hx]
     exact of_le_top.mpr le_rfl
 
-private theorem restrict (h : ∀ x, IsMax x → x ∈ S)
+private theorem restrict
+    (h : ∀ {g : Equiv.Perm (Decoration X S)}, PreservesOrder g →
+      ∀ x : X, ∃ y : X, g (of x) = of y)
     {e : Equiv.Perm (Decoration X S)} (he : PreservesOrder e) :
     ∃ f : Equiv.Perm X, PreservesOrder f ∧ (∀ x, e (of x) = of (f x)) ∧
       (∀ x, f x ∈ S ↔ x ∈ S) ∧ ((∀ x, f x = x) → ∀ y, e y = y) := by
-  choose g hg using maps_old h he
-  choose j hj using maps_old h he.symm
+  choose g hg using h he
+  choose j hj using h he.symm
   let f : Equiv.Perm X := ⟨g, j,
     fun x ↦ of_injective (S := S) (by rw [← hj, ← hg, e.symm_apply_apply]),
     fun x ↦ of_injective (S := S) (by rw [← hg, ← hj, e.apply_symm_apply])⟩
@@ -96,6 +98,41 @@ private theorem restrict (h : ∀ x, IsMax x → x ∈ S)
     · obtain ⟨u, hu, hf'⟩ := ht t
       exact hu.trans (congrArg top (Subtype.ext (hf'.symm.trans (fix t))))
 
+theorem all_rigid (hr : OrderRigid X) : OrderRigid (Decoration X univ) := by
+  intro e he
+  obtain ⟨f, hf, _, _, h⟩ := restrict (maps_old fun _ _ ↦ trivial) he
+  exact h (hr f hf)
+
+private theorem beat {e : Equiv.Perm X} (he : PreservesOrder e) {x : X}
+    (h : IsDownBeatPoint (e x)) : IsDownBeatPoint x := by
+  obtain ⟨a, ha, hmax⟩ := h
+  obtain ⟨y, rfl⟩ := e.surjective a
+  have lt (z : X) : e z < e x ↔ z < x := by rw [lt_iff_le_not_ge, he, he, lt_iff_le_not_ge]
+  exact ⟨y, (lt y).mp ha, fun z hz ↦ (he _ _).mp (hmax _ ((lt z).mpr hz))⟩
+
+theorem semi_rigid (hr : OrderRigid X) (hb : ∀ x : X, IsMax x → ¬ IsDownBeatPoint x) :
+    OrderRigid (Decoration X {x | ¬ IsMax x}) := by
+  let S := {x : X | ¬ IsMax x}
+  have keep {g : Equiv.Perm (Decoration X S)} (hg : PreservesOrder g) (x : X) :
+      ∃ y : X, g (of x) = of y := by
+    cases hy : g (of x) with
+    | of y => exact ⟨y, rfl⟩
+    | top t =>
+      have mx := (isMax_apply_iff_of_preservesOrder hg _).mp (hy.symm ▸ isMax_top t)
+      have h := beat hg (x := of x) (hy.symm ▸ isDownBeatPoint_top t)
+      exfalso
+      apply hb x (fun _ h ↦ of_le_of.mp (mx (of_le_of.mpr h)))
+      obtain ⟨y, hlt, greatest⟩ := h
+      cases y with
+      | top u => exact (not_top_le_of _ _ hlt.le).elim
+      | of y =>
+        refine ⟨y, lt_of_le_not_ge (of_le_of.mp hlt.le) (fun h ↦ hlt.not_ge (of_le_of.mpr h)),
+          fun z hz ↦ of_le_of.mp (greatest (of z) ?_)⟩
+        exact lt_of_le_not_ge (of_le_of.mpr hz.le) (fun h ↦ hz.not_ge (of_le_of.mp h))
+  intro e he
+  obtain ⟨f, hf, _, _, h⟩ := restrict keep he
+  exact h (hr f hf)
+
 /-- A finite sequence of decorations, viewed as operations on orders. -/
 inductive Steps (A : Type) [PartialOrder A] : (B : Type) → [PartialOrder B] → Prop
   | refl : Steps A A
@@ -123,7 +160,7 @@ private theorem mark {A : Type} [PartialOrder A] (n : ℕ) (s : List (Set X))
         obtain ⟨y, _, rfl⟩ := hx
         exact old hm y
       intro e he hfix
-      obtain ⟨f, hf, ho, hu, hend⟩ := restrict hm he
+      obtain ⟨f, hf, ho, hu, hend⟩ := restrict (maps_old hm) he
       apply hend
       apply fix f hf
       intro t ht x
@@ -153,7 +190,7 @@ theorem exists_rigid (A : Type) [PartialOrder A] [Finite A] :
     obtain ⟨y, _, rfl⟩ := hx
     exact old hm y
   intro e he hfix
-  obtain ⟨f, _, ho, _, hend⟩ := restrict hm he
+  obtain ⟨f, _, ho, _, hend⟩ := restrict (maps_old hm) he
   apply hend
   intro x
   apply l.injective
@@ -176,7 +213,7 @@ open FastCap
 
 /-- Making the order rigid forces every homeomorphism to have a fixed point.
 The final cap ensures failure of semiregularity. -/
-def rigidRow (r : Slices.Row 32) := decoratedRow r true true false true
+@[expose] def rigidRow (r : Slices.Row 32) := decoratedRow r true true false true
 
 private theorem transfer {A : Type} [PartialOrder A] [TopologicalSpace A]
     [Topology.IsUpperSet A] [Finite A] {r : Slices.Row 32}
@@ -194,8 +231,10 @@ private theorem transfer {A : Type} [PartialOrder A] [TopologicalSpace A]
       decide_eq_true_iff.symm decide_eq_true_iff.symm
     exact ⟨inferInstance, inferInstance, inferInstance, _, h', rfl, rfl, eq⟩
 
-theorem rigid_mem {r : Slices.Row 32} (hr : r ∈ realisedRows) (hn : r 8 = false)
-    (he : r 11 = false) : rigidRow r ∈ realisedRows := by
+theorem exists_capped {r : Slices.Row 32} (hr : r ∈ realisedRows) (hn : r 8 = false)
+    (he : r 11 = false) :
+    ∃ (Y : Type) (_ : PartialOrder Y) (_ : Finite Y),
+      ∀ i, (coordinate i).holds (Cap Y) ↔ rigidRow r i = true := by
   obtain ⟨A, _, _, _, h⟩ := hr
   let : PartialOrder A := specializationOrder A
   let : Topology.IsUpperSet A := FiniteT0.isUpperSet_specializationOrder A
@@ -212,9 +251,14 @@ theorem rigid_mem {r : Slices.Row 32} (hr : r ∈ realisedRows) (hn : r 8 = fals
     intro f hf
     exact ⟨of (Classical.arbitrary Y), rig f hf _⟩
   rw [← eq]
-  exact ⟨Cap Y, inferInstance, inferInstance, inferInstance, decorated hs h8 h11
+  exact ⟨Y, inferInstance, inferInstance, decorated hs h8 h11
     (iff_of_true rig rfl) (iff_of_true ab rfl) (iff_of_false not_semiregular Bool.false_ne_true)
     (iff_of_true fp rfl)⟩
+
+theorem rigid_mem {r : Slices.Row 32} (hr : r ∈ realisedRows) (hn : r 8 = false)
+    (he : r 11 = false) : rigidRow r ∈ realisedRows := by
+  obtain ⟨Y, _, _, h⟩ := exists_capped hr hn he
+  exact ⟨Cap Y, inferInstance, inferInstance, inferInstance, h⟩
 
 assert_standard_axioms rigid_mem
 

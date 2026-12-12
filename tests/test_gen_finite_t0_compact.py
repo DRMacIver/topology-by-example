@@ -43,7 +43,8 @@ def test_compact_plan():
     prior = legacy(base.keys() | gen.unions.candidates(gen.unions.metrics(base)).keys())
     assert len(prior - extended - spheres) == 72
     assert prior <= p.words()
-    assert len(p.words() - prior) == 6
+    assert len(p.words() - prior) == 8
+    assert {3834643648, 3833595008} <= p.words() - prior
     assert all(w >> 22 & 511 == 402 for w in p.words() - prior)
     extra = wedges - prev
     assert len(extra) == 94
@@ -54,12 +55,15 @@ def test_compact_plan():
     assert sum((w >> 22) & 511 == 498 for w in new) == 6
     assert sum((w >> 22) & 511 in (272, 400, 402) for w in new) == 40
     assert p.words() <= gen.doubles.allowed()
-    assert len(p.direct) <= 206
+    assert len(p.direct) <= 190
     assert all(base[w] == s for w, s in p.direct.items())
     assert all(gen.doubles.double(x, connected_only=False) == w for w, x in p.copies.items())
     assert all(gen.twin(x) == w for w, x in p.twins.items())
     assert all(gen.rigid(x) == w for w, x in p.rigid.items())
-    assert not (prior & p.rigid.keys())
+    # Former standalone certificates for these rigid witnesses cost a
+    # separate homology and automorphism check on at least 100 vertices.
+    assert {2182096064, 3222283456} <= p.rigid.keys()
+    assert all(not (x & 4096) for w, x in p.rigid.items() if w & 1024)
     edges = p.caps | p.copies | p.twins | p.rigid
     for w in p.words():
         path = set()
