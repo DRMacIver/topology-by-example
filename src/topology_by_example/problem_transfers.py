@@ -17,8 +17,8 @@ from .problem_terms import Dictionary, Shape, fingerprint
 from .reconstruction import generated_targets, reconstruct
 
 
-def canonical(facts):
-    return [f for f in facts if not f[0].startswith(('@', '$'))]
+def recognised(facts, properties):
+    return [f for f in facts if f[0] in properties]
 
 
 def bridge(content, name, shape, topological, tag):
@@ -60,7 +60,7 @@ def candidates(shapes, active, sat, properties):
     rows = {k: s for k, s in shapes.items() if s.literals}
     wanted = {k: set(s.literals) for k, s in rows.items()}
     for a, x in rows.items():
-        base = canonical(x.literals)
+        base = recognised(x.literals, properties)
         if sat.model(base) is None:
             continue
         available = wanted[a] | sat.closure(base, properties)
@@ -83,12 +83,12 @@ def transfer(content, extra, names, shapes, a, b, kind, bridges):
     inputs = [f'a{i}' for i in range(len(seed))]
     args = dict(zip(seed, inputs))
     missing = [v for v in wanted if v not in args]
-    if missing != canonical(missing):
+    if missing != recognised(missing, content.properties):
         raise ValueError('Residual mismatch')
     deps, proof, step = [], '', ''
     used = set(wanted)
     if missing:
-        base = canonical(seed)
+        base = recognised(seed, content.properties)
         _, proof, deps = reconstruct(content, base, missing, extra=extra, name='derive',
                                      used_inputs=used)
         outputs = [f'n{i}' for i in range(len(missing))]
@@ -133,7 +133,7 @@ def topology_arguments(term):
             yield from topology_arguments(child)
 
 
-def proposals(content, extra, data, records, terms, probes, active):
+def proposals(content, extra, data, records, terms, probes, active, *, view=None):
     """Emit independent Lean certificates. Never infer from these until checked."""
     dictionary = Dictionary(probes)
     names = {k: p['lean_name'] for k, p in records.items()}
@@ -143,6 +143,7 @@ def proposals(content, extra, data, records, terms, probes, active):
     for k in sorted(ordered.keys() & data['questions'].keys() - active):
         if data['questions'][k]['facts']:
             shapes[k] = Shape('exact', False, tuple(ordered[k]))
+    content = view or content
     topological = {p for k, s in shapes.items() if s.flat for p in topology_arguments(terms[k])}
     bridges = {}
 
@@ -204,14 +205,14 @@ def coverage(items, records, cohort):
                 outside=sorted(cohort - translations - linked))
 
 
-def scan(content, extra, data, records, active, checker):
+def scan(content, extra, data, records, active, checker, *, view=None):
     from .problem_terms import audit_cohort, extract
 
     terms, probes = extract(content, records)
     cohort = set(audit_cohort())
     dictionary = Dictionary(probes)
     categories = {k: dictionary.describe(terms[k]).category for k in sorted(cohort & terms.keys())}
-    items = verified(proposals(content, extra, data, records, terms, probes, active), checker)
+    items = verified(proposals(content, extra, data, records, terms, probes, active, view=view), checker)
     errors = {k: v for k, v in checker.errors.items() if v['file'].startswith('Transfers')}
     return dict(items=items, errors=errors, categories=categories,
                 cohort=coverage(items, records, cohort))

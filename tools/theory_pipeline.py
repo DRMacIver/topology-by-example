@@ -34,6 +34,7 @@ from topology_by_example.lean_index import LeanIndex
 from topology_by_example.open_problems import DEFAULT_CATALOGUE_PATH
 from topology_by_example.problem_links import library_links
 from topology_by_example.problem_transfers import activate, scan
+from topology_by_example.problem_dictionary import check_dictionary, extend
 from topology_by_example.theory_engine import guidance, guarded_profiles, snapshot
 from topology_by_example.reconstruction import (
     canonical_rules, catalogue_targets, _solution, failed_literal, propagate,
@@ -200,12 +201,16 @@ def build_guide(out, models, profiles, goals, cells, known, ranking, view, conte
     # Measure the original opaque population before admitting reductions.
     active = set(guidance(data, limit=0)['coverage'].get('opaque', ()))
     print(f'Checking reductions for {len(active)} opaque questions', flush=True)
-    report = scan(content, extra, data, records, active, checker)
+    vocabulary, definitions, proofs = check_dictionary(content, checker)
+    data = extend(data, definitions, proofs)
+    extra = [*extra, *definitions]
+    report = scan(content, extra, data, records, active, checker, view=vocabulary)
+    report['dictionary'] = proofs
     save(out / 'transfers.json', report)
     data = activate(data, report['items'], records)
     guide = guidance(data, gaps=ranking)
     guide['transfer_counts'] = {k: v for k, v in report['cohort'].items() if k != 'outside'}
-    check_conjectures(guide, content, rows, names, extra, checker, data['questions'])
+    check_conjectures(guide, vocabulary, rows, names, extra, checker, data['questions'])
     path = out / 'engine.json.gz'
     tmp = out / 'engine.tmp'
     tmp.write_bytes(gzip.compress(json.dumps(data, separators=(',', ':')).encode(), compresslevel=3, mtime=0))

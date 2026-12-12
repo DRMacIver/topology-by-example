@@ -119,7 +119,7 @@ def plan(content, rows, goals, sources, report, extra, *, limit, catalogue=None)
 def conditional_exclusion(content, row, goal_name, forbidden, extra, label, *, counterexample=False):
     """Exclude the witness, proving a universal or refuting an existential."""
     args = [f'a{i}' for i in range(len(row))]
-    base = [(tuple(lit), arg) for lit, arg in zip(row, args) if not lit[0].startswith('@')]
+    base = [(tuple(lit), arg) for lit, arg in zip(row, args) if lit[0] in content.properties]
     imports, text, deps = reconstruct(content, [lit for lit, _ in base], forbidden, extra=extra)
     target = '∃ (X : Type) (_ : TopologicalSpace X), ' + conjunction(content, forbidden)
     text += f'\ntheorem result (obstruction : ¬ ({target})) :\n    '
