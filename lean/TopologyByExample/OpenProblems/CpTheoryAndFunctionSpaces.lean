@@ -681,7 +681,7 @@ def CompactFrechetPuncturedSquareFuncCountableSeparable : Prop :=
 X, is the local sequence-selection property S_1(Gamma_0, Gamma_0) (Arhangel'skii's alpha_2
 property at 0) in C_p(X) equivalent to the covering selection principle S_1(Gamma, Gamma) on X? -/
 def CpSelectionS1GammaZeroEquivS1Gamma : Prop :=
-  ∀ (X : Type) [TopologicalSpace X], T35Space X → Infinite X →
+  ∀ X : Set {x : ℝ // ∀ q : ℚ, x ≠ (q : ℝ)}, Infinite ↥X →
     let zero : CpSpace X := ⟨fun _ => (0 : ℝ), continuous_const⟩
     ((∀ f : ℕ → ℕ → CpSpace X,
         (∀ n, Tendsto (f n) atTop (𝓝 zero)) →
@@ -694,7 +694,7 @@ X, is the local selection property S_1(Gamma_0, Omega_0) at 0 in C_p(X) (from ev
 nonzero sequences converging to 0, one can select one term from each whose range has 0 in its
 closure) equivalent to S_1(Gamma, Omega) on X? -/
 def CpSelectionS1GammaZeroOmegaZeroEquiv : Prop :=
-  ∀ (X : Type) [TopologicalSpace X], T35Space X → Infinite X →
+  ∀ X : Set {x : ℝ // ∀ q : ℚ, x ≠ (q : ℝ)}, Infinite ↥X →
     let zero : CpSpace X := ⟨fun _ => (0 : ℝ), continuous_const⟩
     ((∀ f : ℕ → ℕ → CpSpace X,
         (∀ n m, f n m ≠ zero) →

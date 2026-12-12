@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5170
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5170.proved
+notes: We prove the row using `LongLexicographicRay × Prop`. The long lexicographic ray is linearly orderable
+  (hence normal and, being connected, locally connected), connected, totally path disconnected and nontrivial
+  (hence not path connected), and ω-bounded noncompact (hence not Lindelöf); multiplying by `Prop` destroys
+  regularity while preserving these properties. Not checked by a human. Not claimed as new.

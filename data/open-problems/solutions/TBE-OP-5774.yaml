@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5774
+resolution: proved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5774.proved
+notes: >-
+  Removing the joints and a countable dispersion set in every block leaves a totally
+  disconnected subspace. A connected set avoiding the joints lies in a single open block
+  interior.

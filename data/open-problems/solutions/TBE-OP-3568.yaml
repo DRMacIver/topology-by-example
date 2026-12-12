@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3568
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3567.action_locally_pseudocompact
+notes: >-
+  Apply the extension theorem from TBE-OP-3567 to a complete compatible uniformity on the space
+  acted on. Continuity of the extended orbits and density of the original group suffice to prove
+  joint continuity and the action law. No reduction from local pseudocompactness to the k_R
+  condition is needed. Claude Opus 5.5 reviewed the Lean proof.

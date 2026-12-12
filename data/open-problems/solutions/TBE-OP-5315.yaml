@@ -1,0 +1,10 @@
+problem_id: TBE-OP-5315
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5315.proved
+notes: Proves `FrontierMined.OtherPropertiesRowMUA8x201T0AndNormalAndNotConnectedAndLocallyPathConnectH27D6F5`
+  using the disjoint union `(ℕ → LeftRay) ⊕ Unit`. Not checked by a human. Not claimed as new.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5497
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5497.proved
+notes: We prove `FrontierMined.PolishSpacesRowMUA4x146NotLocallyConnectedAndContractibleAndNotFixedPointH5E5455`
+  using `ℝ × CombSpace`. Both factors are contractible countable-dimensional Polish spaces; `ℝ` lacks
+  the fixed-point property and `CombSpace` is not locally connected. Not checked by a human. Not claimed
+  as new.

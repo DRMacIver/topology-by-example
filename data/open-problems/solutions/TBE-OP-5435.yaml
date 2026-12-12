@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5435
+resolution: proved
+date: "2026-12-11"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5435.proved
+notes: "The square of the oscillatory graph is countable-dimensional and hence weakly infinite-dimensional. It is punctiform and has no countable dispersion set."

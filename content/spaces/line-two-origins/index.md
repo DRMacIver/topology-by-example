@@ -11,6 +11,8 @@ example_name: the line with two origins
 cross_ids:
   pi-base: S000083
 construction: base
+conditions:
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "(TopologyByExample.WithOrigins.chart_injective (p := (0 : ℝ)) false).nontrivial"}
 lean:
   module: TopologyByExample.Theorems.LinesWithOrigins
 forms:

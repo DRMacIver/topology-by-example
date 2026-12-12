@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4964
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4964.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. The product of the figure eight and real projective three-space is a compact connected CW-complex
+  with nonabelian fundamental group, coming from the figure eight factor, and dimension above one, coming
+  from real projective three-space. Not checked by a human. Not claimed as new.

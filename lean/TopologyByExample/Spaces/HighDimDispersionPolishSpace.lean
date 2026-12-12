@@ -31,7 +31,9 @@ found. It is not claimed as new.
 
 This file was written by OpenAI's Codex (GPT-6.2 Astra) and revised by Claude (Anthropic's AI
 model), working under the direction of Lucas Wiman (lucaswiman); the proof was checked by Claude
-agents and by Lean.
+agents and by Lean. Codex (OpenAI's AI model), working under the direction of David R. MacIver,
+revised the exported space to expose the metric collapse and its closed Rubin–Schori–Walsh–Pol
+subspace.
 -/
 open Set Metric Topology TopologicalSpace
 
@@ -63,52 +65,69 @@ private theorem closed_slice {Y Z : Type} [MetricSpace Y] [MetricSpace Z] [Compl
       (h.trans_le (min_le_min_left ε (hl z)))
     simpa [Prod.dist_eq] using hd
 
-private theorem exists_collapsed {Y Z : Type} [TopologicalSpace Y] [PolishSpace Y]
-    [TotallyDisconnectedSpace Y] [TopologicalSpace Z] [PolishSpace Z]
-    [TotallyDisconnectedSpace Z] (z : Z) (hz : ¬ DimAtMostOneSpace Z)
-    {T : Set Y} (hT : IsClosed T) {b : Y} (hb : b ∉ T)
-    (hit : ∀ U : Set Y, IsClopen U → U.Nonempty → (U ∩ T).Nonempty) :
-    ∃ (X : Type) (_ : TopologicalSpace X),
-      PolishSpace X ∧ HasDispersionPoint X ∧ ¬ DimAtMostOneSpace X := by
-  let : MetricSpace Y := completelyMetrizableMetric Y
-  let : CompleteSpace Y := complete_completelyMetrizableMetric Y
-  let : MetricSpace Z := completelyMetrizableMetric Z
-  let : CompleteSpace Z := complete_completelyMetrizableMetric Z
-  let S : Set (Y × Z) := Prod.fst ⁻¹' T
-  obtain ⟨t, -, ht⟩ := hit univ isClopen_univ ⟨b, trivial⟩
-  have hS : S.Nonempty := ⟨(t, z), ht⟩
-  have hdisp : HasDispersionPoint (ClosedSetMetricCollapse.Space S) := by
-    apply hasDispersionPoint_of_transversal S (hT.preimage continuous_fst) hS
-    rintro U hU ⟨⟨y, w⟩, hy⟩
-    have hslice : Continuous (fun x : Y ↦ (x, w)) := continuous_id.prodMk continuous_const
-    obtain ⟨a, haU, haT⟩ := hit _ (hU.preimage hslice) ⟨y, hy⟩
-    exact ⟨(a, w), haU, haT⟩
-  have hpol : PolishSpace (ClosedSetMetricCollapse.Space S) := polishSpace S hS
-  refine ⟨ClosedSetMetricCollapse.Space S, inferInstance, hpol, hdisp, fun h ↦ ?_⟩
-  exact hz (PolishSpaces.dimAtMostOneSpace_of_isClosedEmbedding
-    (closed_slice hT ⟨t, ht⟩ hb hS))
+local instance : IsCompletelyMetrizableSpace RSWSpace := rswSpace_completelyMetrizable
+local instance : TotallyDisconnectedSpace RSWSpace := rswSpace_totallyDisconnected
 
-/-- Existence of a Polish space with a dispersion point and covering dimension greater than one. -/
-public theorem exists_space :
-    ∃ (X : Type) (_ : TopologicalSpace X),
-      PolishSpace X ∧ HasDispersionPoint X ∧ ¬ DimAtMostOneSpace X := by
-  let := rswSpace_completelyMetrizable
-  let := rswSpace_totallyDisconnected
+/-- The complete metric used on the clopen-transversal seed. -/
+@[expose, instance_reducible] public noncomputable def seedMetric :
+    MetricSpace ClopenTransversalSeed.Space := completelyMetrizableMetric _
+
+/-- The complete metric used on the Rubin–Schori–Walsh–Pol factor. -/
+@[expose, instance_reducible] public noncomputable def rswMetric : MetricSpace RSWSpace :=
+  @completelyMetrizableMetric RSWSpace _ rswSpace_completelyMetrizable
+
+attribute [local instance high] seedMetric rswMetric
+
+noncomputable local instance (priority := high) : UniformSpace ClopenTransversalSeed.Space :=
+  seedMetric.toUniformSpace
+
+noncomputable local instance (priority := high) : UniformSpace RSWSpace :=
+  rswMetric.toUniformSpace
+
+local instance : CompleteSpace ClopenTransversalSeed.Space :=
+  complete_completelyMetrizableMetric _
+
+local instance : CompleteSpace RSWSpace := complete_completelyMetrizableMetric _
+
+/-- The product of the clopen transversal with the Rubin–Schori–Walsh–Pol factor. -/
+@[expose] public noncomputable def collapsedSet : Set (ClopenTransversalSeed.Space × RSWSpace) :=
+  Prod.fst ⁻¹' ClopenTransversalSeed.transversal
+
+private theorem collapsedSet_nonempty : collapsedSet.Nonempty := by
+  obtain ⟨t, -, ht⟩ := ClopenTransversalSeed.clopen_meets_transversal isClopen_univ
+    ⟨ClopenTransversalSeed.pointOutsideTransversal, mem_univ _⟩
   obtain ⟨z, _⟩ := rswSpace_hasIsolatedPoint.exists_isOpen_singleton
-  exact exists_collapsed z rswSpace_not_dimAtMostOne
-    ClopenTransversalSeed.isCompact_transversal.isClosed
-    ClopenTransversalSeed.boundary_notMem_transversal fun _ ↦
-      ClopenTransversalSeed.clopen_meets_transversal
+  exact ⟨(t, z), ht⟩
 
 /-- The Polish space obtained by collapsing `T × RSWSpace` to a point in
 `ClopenTransversalSeed.Space × RSWSpace`, where `T` is a compact clopen transversal. -/
-public noncomputable abbrev Space : Type := exists_space.choose
+@[expose] public noncomputable def Space : Type :=
+  @ClosedSetMetricCollapse.Space _ (@Prod.metricSpaceMax _ _ seedMetric rswMetric) collapsedSet
+
+/-- The topology induced by the collapsed metric. -/
+@[expose, instance_reducible] public noncomputable def spaceTopology : TopologicalSpace Space :=
+  (inferInstance : MetricSpace (ClosedSetMetricCollapse.Space collapsedSet)).toPseudoMetricSpace
+    |>.toUniformSpace.toTopologicalSpace
 
 /-- Topology on `Space`. -/
-public noncomputable instance : TopologicalSpace Space := exists_space.choose_spec.choose
+public noncomputable instance : TopologicalSpace Space := spaceTopology
+
+/-- The copy of the Rubin–Schori–Walsh–Pol space over a boundary port outside the transversal. -/
+@[expose] public noncomputable def rswEmbedding (z : RSWSpace) : Space :=
+  @ClosedSetMetricCollapse.mk _ (@Prod.metricSpaceMax _ _ seedMetric rswMetric) collapsedSet
+    (ClopenTransversalSeed.pointOutsideTransversal, z)
+
+private theorem transversal_nonempty : ClopenTransversalSeed.transversal.Nonempty := by
+  obtain ⟨⟨t, _⟩, ht⟩ := collapsedSet_nonempty
+  exact ⟨t, ht⟩
+
+/-- The surviving copy of the Rubin–Schori–Walsh–Pol space is closed. -/
+public theorem isClosedEmbedding_rswEmbedding : IsClosedEmbedding rswEmbedding :=
+  closed_slice ClopenTransversalSeed.isCompact_transversal.isClosed transversal_nonempty
+    ClopenTransversalSeed.pointOutsideTransversal_notMem collapsedSet_nonempty
 
 /-- `Space` is Polish. -/
-public theorem polishSpace_space : PolishSpace Space := exists_space.choose_spec.choose_spec.1
+public theorem polishSpace_space : PolishSpace Space := polishSpace _ collapsedSet_nonempty
 
 /-- `Space` is separable. -/
 public theorem separableSpace : SeparableSpace Space :=
@@ -119,11 +138,29 @@ public theorem isCompletelyMetrizableSpace : IsCompletelyMetrizableSpace Space :
   let := polishSpace_space; inferInstance
 
 /-- `Space` has a dispersion point. -/
-public theorem hasDispersionPoint : HasDispersionPoint Space :=
-  exists_space.choose_spec.choose_spec.2.1
+public theorem hasDispersionPoint : HasDispersionPoint Space := by
+  change HasDispersionPoint (ClosedSetMetricCollapse.Space collapsedSet)
+  apply hasDispersionPoint_of_transversal collapsedSet
+    (ClopenTransversalSeed.isCompact_transversal.isClosed.preimage continuous_fst)
+    collapsedSet_nonempty
+  rintro U hU ⟨⟨y, w⟩, hy⟩
+  have hslice : Continuous (fun x : ClopenTransversalSeed.Space ↦ (x, w)) :=
+    continuous_id.prodMk continuous_const
+  obtain ⟨a, haU, haT⟩ :=
+    ClopenTransversalSeed.clopen_meets_transversal (hU.preimage hslice) ⟨y, hy⟩
+  exact ⟨(a, w), haU, haT⟩
 
 /-- `Space` has covering dimension greater than one. -/
 public theorem not_dimAtMostOneSpace : ¬ DimAtMostOneSpace Space :=
-  exists_space.choose_spec.choose_spec.2.2
+  fun h ↦
+    letI := h
+    rswSpace_not_dimAtMostOne
+      (PolishSpaces.dimAtMostOneSpace_of_isClosedEmbedding isClosedEmbedding_rswEmbedding)
+
+/-- Existence of a Polish space with a dispersion point and covering dimension greater than one. -/
+public theorem exists_space :
+    ∃ (X : Type) (_ : TopologicalSpace X),
+      PolishSpace X ∧ HasDispersionPoint X ∧ ¬ DimAtMostOneSpace X :=
+  ⟨Space, inferInstance, polishSpace_space, hasDispersionPoint, not_dimAtMostOneSpace⟩
 
 end TopologyByExample.Spaces.HighDimDispersionPolishSpace

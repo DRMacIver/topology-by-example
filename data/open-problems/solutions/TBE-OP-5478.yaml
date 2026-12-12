@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5478
+resolution: proved
+date: "2026-12-11"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5478.proved
+notes: "The oscillatory graph is finite-dimensional and its square countable-dimensional. Compact connected subsets project to points, and any countable set misses a connected slice."

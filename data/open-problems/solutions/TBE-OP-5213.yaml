@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5213
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5213.proved
+notes: We prove the row using `(WedgeAt ContinuumCube LongRay 0 ⊥) × Prop`. The wedge of `ContinuumCube`
+  and `LongRay` is normal, connected, countably compact, and weakly locally compact; `ContinuumCube` contains
+  a copy of `βℕ` (so it is not sequentially compact) and `LongRay` is not Lindelöf. Multiplying by `Prop`
+  destroys regularity while preserving all other properties. Not checked by a human. Not claimed as new.

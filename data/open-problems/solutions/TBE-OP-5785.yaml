@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5785
+resolution: independent
+date: "2026-12-11"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.IndependentSpaceCells.op5785
+forcing_declaration: TopologyByExample.Forcing.splittingNumberEqAleph1IndependentOfZFC
+notes: >-
+  The Tychonoff cube on ω₁ is sequentially compact exactly when the splitting number is greater
+  than ℵ₁. The forcing certificate checks the corresponding cardinal sentence in two countable
+  transitive models of ZFC. Its equivalence with the topological statement is proved in Lean’s
+  ambient set universe.

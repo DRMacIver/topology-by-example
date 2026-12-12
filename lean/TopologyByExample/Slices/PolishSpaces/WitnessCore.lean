@@ -24,13 +24,19 @@ import TopologyByExample.Theorems.ArcScattered
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BiconnectedObstructions
 import TopologyByExample.Theorems.BiconnectedProducts
+import TopologyByExample.Theorems.BinaryCW
+import TopologyByExample.Theorems.BinaryHomology
+import TopologyByExample.Theorems.BinaryHomotopy
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexExclusions
 import TopologyByExample.Theorems.CWComplexOperators
 public import TopologyByExample.Theorems.CWComplexProperties
+import TopologyByExample.Theorems.CWNormal
 import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.CauchySequenceCompletion
 import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
+import TopologyByExample.Theorems.CdhOrbits
+import TopologyByExample.Theorems.ChartCardinality
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
 import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
@@ -45,24 +51,32 @@ import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CompactHausdorffExamples
 import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+import TopologyByExample.Theorems.CompactInterior
+import TopologyByExample.Theorems.CompactOrbitCounts
 import TopologyByExample.Theorems.CompactParacompactTransfers
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactScatteredAndT1Biconnected
 import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompatibleGroupSeparation
 import TopologyByExample.Theorems.CompleteLocallyConnected
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CoreCompactTransfers
 import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.CountableDimension
 public import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
+import TopologyByExample.Theorems.DimensionOrigins
 import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.DiscreteCompactExtension
 import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 import TopologyByExample.Theorems.DiscreteNaturalsPower
 import TopologyByExample.Theorems.DispersionCriteria
+import TopologyByExample.Theorems.DispersionHomeoFixed
 public import TopologyByExample.Theorems.DispersionPoint
+import TopologyByExample.Theorems.DomainProducts
 import TopologyByExample.Theorems.DomainTheoryCore
 import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
@@ -70,16 +84,19 @@ import TopologyByExample.Theorems.DoubleJones
 import TopologyByExample.Theorems.Dowker
 import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+import TopologyByExample.Theorems.DowkerCompactProduct
 import TopologyByExample.Theorems.ExcludedPointTopologies
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
-import TopologyByExample.Theorems.FullNormality
+public import TopologyByExample.Theorems.FullNormality
+import TopologyByExample.Theorems.FunctionHomeoFixed
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HasClosedPoint
 import TopologyByExample.Theorems.HewittRealcompactification
 import TopologyByExample.Theorems.HomeomorphismGroupBoost
 import TopologyByExample.Theorems.HomeomorphismGroupCore
+import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 import TopologyByExample.Theorems.IndependentLinkedMatrix
 import TopologyByExample.Theorems.Indiscrete
@@ -89,7 +106,6 @@ import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
-import TopologyByExample.Theorems.LocallyConnectedZeroDimensional
 import TopologyByExample.Theorems.LowerSetTopology
 import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.MetricSigmaBasis
@@ -99,16 +115,22 @@ import TopologyByExample.Theorems.Morita.Balogh.Setup
 import TopologyByExample.Theorems.Morita.BingH
 import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
+import TopologyByExample.Theorems.NormalDimension
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
 import TopologyByExample.Theorems.OpenProblemTheorems
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.PathDispersion
 import TopologyByExample.Theorems.PathDispersionUltraconnected
 import TopologyByExample.Theorems.PathToArc
-import TopologyByExample.Theorems.PerfectlyNormalCompact
+import TopologyByExample.Theorems.PathlessDegreeZero
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishCdhPunctiform
+import TopologyByExample.Theorems.PolishHomogeneousDispersion
+import TopologyByExample.Theorems.PolishLineCompact
+import TopologyByExample.Theorems.PolishLineSums
 import TopologyByExample.Theorems.PolishSpacesAtlasV3
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PolishSpacesCompactDim
@@ -116,7 +138,6 @@ import TopologyByExample.Theorems.PolishSpacesCore
 import TopologyByExample.Theorems.PolishSpacesDimDecomp
 import TopologyByExample.Theorems.PolishSpacesExamples
 import TopologyByExample.Theorems.PolishSpacesExclusionsV3
-import TopologyByExample.Theorems.PolishSpacesGlue
 import TopologyByExample.Theorems.PolishSpacesOperators
 import TopologyByExample.Theorems.PolishSpacesOperators2
 import TopologyByExample.Theorems.PolishSpacesOrderDim
@@ -125,10 +146,16 @@ import TopologyByExample.Theorems.PolishSpacesSmallStrata
 import TopologyByExample.Theorems.PolishSpacesZeroDimChar
 import TopologyByExample.Theorems.PolishSpacesZeroDimClose
 import TopologyByExample.Theorems.PortAdjunction
+import TopologyByExample.Theorems.PowerDimensions
+import TopologyByExample.Theorems.PowerGroups
+import TopologyByExample.Theorems.PrespectralPower
 import TopologyByExample.Theorems.ProdLex
+import TopologyByExample.Theorems.ProductTransfersExtra
 import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
-public import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RealEmbeddings
+import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.ScatteredActions
 import TopologyByExample.Theorems.ScatteredMetricGDelta
 import TopologyByExample.Theorems.ScatteredObstructions
 import TopologyByExample.Theorems.ScatteredStudyObstructions
@@ -138,13 +165,16 @@ import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
+import TopologyByExample.Theorems.SigmaBasisProduct
 import TopologyByExample.Theorems.SigmaCompactZeroDimensional
 import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SigmaLocallyFiniteNormal
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
+import TopologyByExample.Theorems.SpecializationContractions
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
 import TopologyByExample.Theorems.StationaryOrdinal
@@ -154,11 +184,13 @@ import TopologyByExample.Theorems.StoneFiniteCode
 import TopologyByExample.Theorems.Submetrizable
 import TopologyByExample.Theorems.SuslinCarrier
 import TopologyByExample.Theorems.T1BiconnectedTPD
+import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
 import TopologyByExample.Theorems.TriageBatch10Theorems
 import TopologyByExample.Theorems.TriageBatch2Theorems
 import TopologyByExample.Theorems.TriageBatch4Theorems
 import TopologyByExample.Theorems.TriageBatch5Theorems
 import TopologyByExample.Theorems.TriageBatch6Theorems
+import TopologyByExample.Theorems.TriageBatch9Theorems
 import TopologyByExample.Theorems.TwinPoints
 import TopologyByExample.Theorems.UltraconnectedDispersion
 import TopologyByExample.Theorems.UltraconnectedMetacompact
@@ -227,462 +259,462 @@ theorem propLogic0 (P1 P2 : Prop) : (P2) → ((P2) → (P1)) → (P1) := by
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic1 (P1 P2 : Prop) : (¬(P2)) → ((P1) → (P2)) → (¬(P1)) := by
+theorem propLogic1 (P1 P2 : Prop) : (P1) → (((P2) ↔ (P1))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic2 (P1 P2 : Prop) : (P1) → ((P1) → (P2)) → (P2) := by
+theorem propLogic2 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((P2) → (P1) → (P3)) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic3 (P1 P2 : Prop) : (¬(P1)) → ((P2) → (P1)) → (¬(P2)) := by
+theorem propLogic3 (P1 P2 : Prop) : (¬(P1)) → (((P2) ↔ (P1))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic4 (P1 P2 P3 : Prop) : (P3) → (¬(P2)) → ((P1) → (P3) → (P2)) → (¬(P1)) := by
+theorem propLogic4 (P1 P2 : Prop) : (¬(P1)) → ((P2) → (P1)) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic5 (P1 P2 P3 : Prop) : (P2) → (¬(P1)) → ((P3) → (P2) → (P1)) → (¬(P3)) := by
+theorem propLogic5 (P1 P2 : Prop) : (¬(P2)) → ((P1) → (P2)) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic6 (P1 P2 P3 P4 : Prop) : (P1) → (¬(P2)) → (¬(P4)) → ((P3) → (P1) → (¬(P2)) → (P4)) → (¬(P3)) := by
+theorem propLogic6 (P1 P2 : Prop) : (P1) → ((P1) → (P2)) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic7 (P1 P2 P3 P4 : Prop) : (P2) → (P4) → (P3) → ((P2) → (P4) → (P3) → (P1)) → (P1) := by
+theorem propLogic7 (P1 P2 : Prop) : (¬(P2)) → ((((P1) → (P2)) ∧ ((P2) → (P1)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic8 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((P2) → (P1) → (P3)) → (¬(P1)) := by
+theorem propLogic8 (P1 P2 P3 : Prop) : (P3) → (¬(P1)) → ((P3) → (P2) → (P1)) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic9 (P1 P2 P3 P4 : Prop) : (P1) → (P4) → (¬(P3)) → ((P1) → (P4) → (P2) → (P3)) → (¬(P2)) := by
+theorem propLogic9 (P1 P2 P3 P4 P5 P6 : Prop) : (P1) → (P6) → (P4) → (P5) → (¬(P3)) → ((P1) → (P6) → (P4) → (P5) → (¬(P3)) → (P2)) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic10 (P1 P2 P3 P4 : Prop) : (P1) → (P4) → (¬(P3)) → ((P2) → (P1) → (P4) → (P3)) → (¬(P2)) := by
+theorem propLogic10 (P1 P2 P3 : Prop) : (P1) → (¬(P3)) → ((P1) → (P2) → (P3)) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic11 (P1 P2 P3 : Prop) : (P1) → (¬(P2)) → ((P1) → (P3) → (P2)) → (¬(P3)) := by
+theorem propLogic11 (P1 P2 P3 P4 : Prop) : (¬(P2)) → ((((P1) ∨ (P4)) ∧ ((P3) → (P2)))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic12 (P1 P2 P3 P4 : Prop) : (P4) → (P1) → (¬(P2)) → ((P4) → (P3) → (P1) → (P2)) → (¬(P3)) := by
+theorem propLogic12 (P1 P2 : Prop) : (¬(P1)) → ((((P2) → (P1)))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic13 (P1 P2 P3 : Prop) : (P3) → (P1) → ((P3) → (P1) → (P2)) → (P2) := by
+theorem propLogic13 (P1 P2 P3 : Prop) : (P2) → (P1) → ((((P3) → (P2)) ∧ ((P3) → (P1)) ∧ ((P2) → (P1) → (P3)))) → (P3) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic14 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P5) → (P3) → (¬(P4)) → ((P1) → (P5) → (P3) → (¬(P2)) → (P4)) → (P2) := by
+theorem propLogic14 (P1 P2 P3 : Prop) : (¬(P1)) → ((((P3) → (P2)) ∧ ((P3) → (P1)) ∧ ((P2) → (P1) → (P3)))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic15 (P1 P2 P3 : Prop) : (P1) → (P2) → ((P1) → (P2) → (P3)) → (P3) := by
+theorem propLogic15 (P1 P2 : Prop) : (P1) → ((((P2) → (P1)) ∧ ((P1) → (P2)))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic16 (P1 P2 P3 P4 : Prop) : (P3) → (P1) → (P2) → ((P3) → (P1) → (P2) → (P4)) → (P4) := by
+theorem propLogic16 (P1 P2 : Prop) : (P2) → ((P2) → (¬(P1))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic17 (P1 P2 P3 : Prop) : (P2) → (P3) → ((P2) → (P3) → (P1)) → (P1) := by
+theorem propLogic17 (P1 P2 P3 P4 : Prop) : (P1) → (P3) → (P2) → ((P1) → (P3) → (P2) → (P4)) → (P4) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic18 (P1 P2 P3 P4 P5 : Prop) : (P5) → (P1) → (P3) → (¬(P4)) → ((P5) → (P1) → (P3) → (P2) → (P4)) → (¬(P2)) := by
+theorem propLogic18 (P1 P2 P3 P4 P5 : Prop) : (P5) → (P1) → (P4) → (¬(P2)) → ((P5) → (P1) → (P4) → (P3) → (P2)) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic19 (P1 P2 P3 : Prop) : (P1) → (¬(P2)) → ((P3) → (P1) → (P2)) → (¬(P3)) := by
+theorem propLogic19 (P1 P2 P3 : Prop) : (P2) → (¬(P1)) → ((P2) → (¬(P1)) → (P3)) → (P3) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic20 (P1 P2 P3 : Prop) : (P1) → (¬(P3)) → ((P1) → (P2) → (P3)) → (¬(P2)) := by
+theorem propLogic20 (P1 P2 P3 P4 : Prop) : (P3) → (P1) → (P2) → ((P3) → (P1) → (P2) → (P4)) → (P4) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic21 (P1 P2 P3 : Prop) : (¬(P2)) → (((P1) ↔ (P3) ∧ (P2))) → (¬(P1)) := by
+theorem propLogic21 (P1 P2 P3 : Prop) : (P2) → (P3) → ((P2) → (P3) → (P1)) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic22 (P1 P2 : Prop) : (P1) → (((P2) ↔ (P1))) → (P2) := by
+theorem propLogic22 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((P1) → (P2) → (P3)) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic23 (P1 P2 P3 : Prop) : (P3) → (P2) → ((P3) → (P2) → (P1)) → (P1) := by
+theorem propLogic23 (P1 P2 P3 : Prop) : (P2) → (¬(P1)) → ((P2) → (P3) → (P1)) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic24 (P1 P2 : Prop) : (P1) → ((((P2) → (P1)) ∧ ((P1) → (P2)))) → (P2) := by
+theorem propLogic24 (P1 P2 P3 P4 : Prop) : (P3) → (P1) → (¬(P4)) → ((P3) → (P1) → (P2) → (P4)) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic25 (P1 P2 P3 : Prop) : (¬(P2)) → ((((P1) → (P3)) ∧ ((P1) → (P2)))) → (¬(P1)) := by
+theorem propLogic25 (P1 P2 P3 : Prop) : (P1) → (P3) → ((P1) → (P3) → (P2)) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic26 (P1 P2 P3 P4 P5 : Prop) : (P4) → (P3) → (P5) → (¬(P2)) → ((P4) → (P3) → (P5) → (P1) → (P2)) → (¬(P1)) := by
+theorem propLogic26 (P1 P2 P3 : Prop) : (¬(P3)) → ((((P2) → (P3)) ∧ ((P1) → (P3)))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic27 (P1 P2 P3 : Prop) : (P2) → (P1) → ((P2) → (P1) → (P3)) → (P3) := by
+theorem propLogic27 (P1 P2 : Prop) : ((((P1) → False) ∧ ((P2) → False))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic28 (P1 P2 P3 P4 P5 : Prop) : (P2) → (P4) → ((((P5) → (P1) → (P3)) ∧ ((P2) → (P4) → (P3)))) → (P3) := by
+theorem propLogic28 (P1 P2 : Prop) : ((((P1) → False) ∧ ((P2) → False))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic29 (P1 P2 : Prop) : (¬(P2)) → ((((P1) → (P2)) ∧ ((P2) → (P1)))) → (¬(P1)) := by
+theorem propLogic29 (P1 P2 P3 : Prop) : (P3) → (P1) → ((P3) → (P1) → (P2)) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic30 (P1 P2 : Prop) : (¬(P2)) → ((((P1) → (P2)))) → (¬(P1)) := by
+theorem propLogic30 (P1 P2 P3 : Prop) : (P2) → (¬(P1)) → ((P3) → (P2) → (P1)) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic31 (P1 P2 P3 : Prop) : (P3) → (¬(P1)) → ((P3) → (P2) → (P1)) → (¬(P2)) := by
+theorem propLogic31 (P1 P2 P3 : Prop) : (P3) → (P1) → ((P3) → (¬(P2)) → (¬(P1))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic32 (P1 P2 P3 : Prop) : (¬(P3)) → (((P1) ↔ (P3) ∧ (P2))) → (¬(P1)) := by
+theorem propLogic32 (P1 P2 P3 : Prop) : (P1) → (P2) → ((P1) → (P2) → (P3)) → (P3) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic33 (P1 P2 P3 : Prop) : (¬(P1)) → ((((P3) → (P2)) ∧ ((P3) → (P1)) ∧ ((P2) → (P1) → (P3)))) → (¬(P3)) := by
+theorem propLogic33 (P1 P2 P3 : Prop) : (P2) → (P1) → ((P2) → (P1) → (P3)) → (P3) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic34 (P1 P2 P3 P4 P5 : Prop) : (P5) → (P2) → (P4) → (P1) → ((P5) → (P2) → (P4) → (P3) → (¬(P1))) → (¬(P3)) := by
+theorem propLogic34 (P1 P2 P3 : Prop) : (P3) → (¬(P1)) → ((P2) → (P3) → (P1)) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic35 (P1 P2 P3 : Prop) : (¬(P3)) → (¬(P2)) → ((((P3) → (P1)) ∧ ((P2) → (P1)) ∧ ((P1) → (P3) ∨ (P2)))) → (¬(P1)) := by
+theorem propLogic35 (P1 P2 P3 P4 P5 : Prop) : (P3) → (¬(P4)) → ((((P3) → (P2) → (P4)) ∧ ((P3) → (P1) → (P4)) ∧ ((P3) → (P5) → (P4)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic36 (P1 P2 P3 P4 P5 : Prop) : (P5) → (P1) → (P4) → (¬(P2)) → ((P5) → (P1) → (P4) → (P3) → (P2)) → (¬(P3)) := by
+theorem propLogic36 (P1 P2 P3 P4 P5 : Prop) : (P3) → (¬(P4)) → ((((P3) → (P2) → (P4)) ∧ ((P3) → (P1) → (P4)) ∧ ((P3) → (P5) → (P4)))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic37 (P1 P2 P3 : Prop) : (¬(P3)) → ((((P1) → (P3)) ∧ ((P1) → (P2)))) → (¬(P1)) := by
+theorem propLogic37 (P1 P2 : Prop) : (¬(P1)) → ((¬(P2)) → (P1)) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic38 (P1 P2 P3 P4 : Prop) : (P1) → (P3) → (P2) → ((P1) → (P3) → (P2) → (P4)) → (P4) := by
+theorem propLogic38 (P1 P2 P3 : Prop) : (P1) → (¬(P2)) → ((P3) → (P1) → (P2)) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic39 (P1 P2 P3 P4 : Prop) : (P3) → (P1) → (¬(P4)) → ((P3) → (P1) → (P2) → (P4)) → (¬(P2)) := by
+theorem propLogic39 (P1 P2 P3 : Prop) : (P3) → (P2) → ((P3) → (P2) → (P1)) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic40 (P1 P2 P3 P4 : Prop) : (P4) → (P3) → (¬(P1)) → ((P2) → (P4) → (P3) → (P1)) → (¬(P2)) := by
+theorem propLogic40 (P1 P2 : Prop) : (P1) → ((P1) → (¬(P2))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic41 (P1 P2 P3 : Prop) : (P2) → (P1) → ((((P3) → (P2)) ∧ ((P3) → (P1)) ∧ ((P2) → (P1) → (P3)))) → (P3) := by
+theorem propLogic41 (P1 P2 P3 : Prop) : (P1) → (P3) → ((P1) → (¬(P2)) → (¬(P3))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic42 (P1 P2 P3 P4 P5 : Prop) : (P5) → (P1) → (P4) → (P2) → ((P5) → (P1) → (P4) → (P3) → (¬(P2))) → (¬(P3)) := by
+theorem propLogic42 (P1 P2 P3 P4 : Prop) : (P4) → (P1) → (¬(P2)) → ((P4) → (P3) → (P1) → (P2)) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic43 (P1 P2 : Prop) : (¬(P1)) → (((P2) ↔ (P1))) → (¬(P2)) := by
+theorem propLogic43 (P1 P2 P3 P4 : Prop) : (P1) → (P3) → (¬(P4)) → ((P1) → (P2) → (P3) → (P4)) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic44 (P1 P2 : Prop) : (¬(P1)) → ((¬(P2)) → (P1)) → (P2) := by
+theorem propLogic44 (P1 P2 P3 : Prop) : (P1) → (¬(P2)) → ((P1) → (P3) → (P2)) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic45 (P1 P2 P3 : Prop) : (P1) → (P3) → ((P1) → (P3) → (P2)) → (P2) := by
+theorem propLogic45 (P1 P2 P3 : Prop) : (¬(P3)) → (((P1) ↔ (P2) ∧ (P3))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic46 (P1 P2 P3 P4 P5 P6 : Prop) : (P1) → (P6) → (P2) → (P4) → (¬(P5)) → ((P1) → (P6) → (P2) → (P4) → (P3) → (P5)) → (¬(P3)) := by
+theorem propLogic46 (P1 P2 P3 P4 P5 P6 P7 P8 : Prop) : (P4) → (P1) → ((((P8) → False) ∧ ((P7) → (P6)) ∧ ((P3) → (P2)) ∧ ((P4) → (P1) → (P5)))) → (P5) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic47 (P1 P2 P3 : Prop) : (P1) → (¬(P3)) → ((P2) → (P1) → (P3)) → (¬(P2)) := by
+theorem propLogic47 (P1 : Prop) : ((((P1)))) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic48 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((P1) → (P2) → (P3)) → (¬(P1)) := by
+theorem propLogic48 (P1 P2 P3 : Prop) : (P2) → (P3) → (((P1) ↔ (P2) ∧ (P3))) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic49 (P1 P2 P3 P4 : Prop) : (P2) → (P3) → (¬(P1)) → ((P4) → (P2) → (P3) → (P1)) → (¬(P4)) := by
+theorem propLogic49 (P1 P2 : Prop) : (P2) → ((((P2) → (P1)) ∧ ((P1) → (P2)))) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic50 (P1 P2 : Prop) : (P1) → (P1) → (((P2) ↔ (P1) ∧ (P1))) → (P2) := by
+theorem propLogic50 (P1 P2 P3 P4 : Prop) : (P3) → (P4) → (P2) → ((((P3) → (P4) → (P2) → (P1)))) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic51 (P1 P2 : Prop) : (¬(P1)) → (¬(P1)) → ((((P1) → (P2)) ∧ ((P1) → (P2)) ∧ ((P2) → (P1) ∨ (P1)))) → (¬(P2)) := by
+theorem propLogic51 (P1 P2 P3 : Prop) : (¬(P2)) → (((P1) ↔ (P2) ∧ (P3))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic52 (P1 P2 : Prop) : (¬(P1)) → (((P2) ↔ (P1) ∧ (P1))) → (¬(P2)) := by
+theorem propLogic52 (P1 P2 P3 P4 P5 P6 P7 P8 : Prop) : (P7) → ((((P8) → False) ∧ ((P7) → (P6)) ∧ ((P3) → (P2)) ∧ ((P4) → (P1) → (P5)))) → (P6) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic53 (P1 P2 P3 P4 P5 : Prop) : (P3) → (P4) → (P5) → (¬(P2)) → ((P3) → (P4) → (P1) → (P5) → (P2)) → (¬(P1)) := by
+theorem propLogic53 (P1 P2 P3 : Prop) : (P3) → ((((P2) → (P1)) ∧ ((P3) → (P1)) ∧ ((P1) → (P2) ∨ (P3)))) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic54 (P1 P2 P3 P4 P5 : Prop) : (P4) → (P3) → (P5) → (P2) → ((P4) → (P3) → (P5) → (P2) → (P1)) → (P1) := by
+theorem propLogic54 (P1 P2 P3 : Prop) : (P3) → (P1) → ((((P3) → (P1) → (P2)))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic55 (P1 P2 P3 P4 P5 : Prop) : (P3) → (P2) → (P4) → (¬(P5)) → ((P3) → (P2) → (P4) → (P1) → (P5)) → (¬(P1)) := by
+theorem propLogic55 (P1 P2 : Prop) : (P2) → (((P1) ↔ (P2))) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic56 (P1 P2 P3 : Prop) : (P3) → (P2) → (((P1) ↔ (P3) ∧ (P2))) → (P1) := by
+theorem propLogic56 (P1 P2 P3 P4 : Prop) : (P4) → (P2) → (P3) → ((P4) → (P2) → (P3) → (P1)) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic57 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 : Prop) : (P10) → (P9) → (¬(P5)) → (P4) → (¬(P3)) → ((((P10) → (P9) → (P4) → (P1) → (P5) ∨ (P3)) ∧ ((P10) → (P9) → (P4) → (P1) → (P5) ∨ (P2)) ∧ ((P4) → (P8) → (P7) → (P5) ∨ (P6)))) → (¬(P1)) := by
+theorem propLogic57 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 : Prop) : (P9) → ((((P9) → (P8)) ∧ ((P9) → (P10)) ∧ ((P9) → (P3)) ∧ ((P9) → (P4) → (P5)) ∧ ((P6) → (P7)) ∧ ((P1) → (P2)))) → (P8) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic58 (P1 P2 P3 : Prop) : (P3) → (P1) → ((P3) → (¬(P2)) → (¬(P1))) → (P2) := by
+theorem propLogic58 (P1 P2 P3 P4 : Prop) : (P4) → (P3) → ((((P2) → (P3)) ∧ ((P1) → (P3) → (P2)) ∧ ((P4) → (P3) → (P2)))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic59 (P1 P2 P3 : Prop) : (P2) → ((((P3) → (P1)) ∧ ((P2) → (P1)) ∧ ((P1) → (P3) ∨ (P2)))) → (P1) := by
+theorem propLogic59 (P1 P2 P3 P4 : Prop) : (P1) → (P4) → (P3) → ((((P1) → (P4) → (P3) → (P2)))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic60 (P1 P2 P3 : Prop) : (¬(P3)) → (((P1) ↔ (P2) ∧ (P3))) → (¬(P1)) := by
+theorem propLogic60 (P1 P2 P3 : Prop) : (¬(P2)) → (((P1) ↔ (P3) ∧ (P2))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic61 (P1 P2 P3 P4 : Prop) : (P3) → (P4) → ((((P2) → (P1) → (P3)) ∧ ((P2) → (P1) → (P4)) ∧ ((P3) → (P4) → (P1)))) → (P1) := by
+theorem propLogic61 (P1 P2 P3 : Prop) : (¬(P3)) → (((P1) ↔ (P3) ∧ (P2))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic62 (P1 P2 P3 : Prop) : (P2) → (P3) → ((((P1) → (P2)) ∧ ((P1) → (P3)) ∧ ((P2) → (P3) → (P1)))) → (P1) := by
+theorem propLogic62 (P1 P2 P3 : Prop) : (¬(P2)) → (¬(P3)) → ((((P2) → (P1)) ∧ ((P3) → (P1)) ∧ ((P1) → (P2) ∨ (P3)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic63 (P1 P2 P3 P4 P5 P6 P7 P8 : Prop) : (P4) → (P1) → ((((P8) → False) ∧ ((P7) → (P6)) ∧ ((P3) → (P2)) ∧ ((P4) → (P1) → (P5)))) → (P5) := by
+theorem propLogic63 (P1 P2 : Prop) : (P1) → (P1) → (((P2) ↔ (P1) ∧ (P1))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic64 (P1 : Prop) : ((((P1)))) → (P1) := by
+theorem propLogic64 (P1 P2 P3 P4 : Prop) : (P1) → (P4) → (¬(P3)) → ((P1) → (P4) → (P2) → (P3)) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic65 (P1 P2 P3 : Prop) : (P2) → (P3) → (((P1) ↔ (P2) ∧ (P3))) → (P1) := by
+theorem propLogic65 (P1 P2 : Prop) : (¬(P1)) → (¬(P1)) → ((((P1) → (P2)) ∧ ((P1) → (P2)) ∧ ((P2) → (P1) ∨ (P1)))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic66 (P1 P2 : Prop) : (P2) → ((((P2) → (P1)) ∧ ((P1) → (P2)))) → (P1) := by
+theorem propLogic66 (P1 P2 P3 : Prop) : (P1) → (P1) → (P2) → (P2) → ((((P1) → (P1) → (P2) → (P2) → (P3)) ∧ ((P1) → (P1) → (P3) → (P2)) ∧ ((P1) → (P1) → (P3) → (P2)))) → (P3) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic67 (P1 P2 P3 P4 : Prop) : (P3) → (P4) → (P2) → ((((P3) → (P4) → (P2) → (P1)))) → (P1) := by
+theorem propLogic67 (P1 P2 : Prop) : (¬(P1)) → (((P2) ↔ (P1) ∧ (P1))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic68 (P1 P2 : Prop) : (¬(P1)) → ((((P2) → (P1)))) → (¬(P2)) := by
+theorem propLogic68 (P1 P2 P3 P4 P5 P6 : Prop) : (P1) → (P6) → (P2) → (P4) → (¬(P5)) → ((P1) → (P6) → (P2) → (P4) → (P3) → (P5)) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic69 (P1 P2 P3 : Prop) : (¬(P2)) → (((P1) ↔ (P2) ∧ (P3))) → (¬(P1)) := by
+theorem propLogic69 (P1 P2 P3 P4 P5 : Prop) : (P4) → (P3) → (P5) → (P2) → ((P4) → (P3) → (P5) → (P2) → (P1)) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic70 (P1 P2 P3 P4 P5 P6 P7 P8 : Prop) : (P7) → ((((P8) → False) ∧ ((P7) → (P6)) ∧ ((P3) → (P2)) ∧ ((P4) → (P1) → (P5)))) → (P6) := by
+theorem propLogic70 (P1 P2 P3 P4 : Prop) : (P2) → (P4) → (P3) → ((P2) → (P4) → (P3) → (P1)) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic71 (P1 P2 P3 : Prop) : (P3) → ((((P2) → (P1)) ∧ ((P3) → (P1)) ∧ ((P1) → (P2) ∨ (P3)))) → (P1) := by
+theorem propLogic71 (P1 P2 P3 P4 P5 P6 P7 P8 : Prop) : (P8) → (P6) → (P7) → (P1) → (P2) → (¬(P5)) → (¬(P4)) → ((P8) → (P6) → (P7) → (P1) → (P3) → (P2) → (¬(P5)) → (P4)) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic72 (P1 P2 : Prop) : (P2) → (((P1) ↔ (P2))) → (P1) := by
+theorem propLogic72 (P1 P2 P3 : Prop) : (P1) → (¬(P3)) → ((P2) → (P1) → (P3)) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic73 (P1 P2 P3 : Prop) : (P3) → (¬(P1)) → ((P2) → (P3) → (P1)) → (¬(P2)) := by
+theorem propLogic73 (P1 P2 P3 P4 : Prop) : (P2) → (P3) → (¬(P1)) → ((P4) → (P2) → (P3) → (P1)) → (¬(P4)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic74 (P1 P2 P3 : Prop) : (P3) → (P1) → ((((P3) → (P1) → (P2)))) → (P2) := by
+theorem propLogic74 (P1 P2 : Prop) : (P1) → ((P2) → (¬(P1))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic75 (P1 P2 P3 P4 : Prop) : (P1) → (P4) → (P3) → ((((P1) → (P4) → (P3) → (P2)))) → (P2) := by
+theorem propLogic75 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P4) → (P3) → (¬(P2)) → ((P1) → (P4) → (P3) → (P5) → (P2)) → (¬(P5)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic76 (P1 P2 P3 : Prop) : (P2) → (¬(P1)) → ((P2) → (P3) → (P1)) → (¬(P3)) := by
+theorem propLogic76 (P1 P2 P3 : Prop) : (P2) → (P2) → (¬(P1)) → (¬(P1)) → ((((P2) → (P2) → (P1) ∨ (P1) ∨ (P3)))) → (P3) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic77 (P1 P2 P3 P4 : Prop) : (¬(P1)) → ((((P1) ∨ (P4)) ∧ ((P3) → (P2)))) → (P4) := by
+theorem propLogic77 (P1 P2 P3 : Prop) : (¬(P3)) → ((((P1) → (P2)) ∧ ((P1) → (P3)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic78 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P4) → (P5) → (P3) → ((P1) → (P4) → (P5) → (P3) → (P2)) → (P2) := by
+theorem propLogic78 (P1 P2 P3 : Prop) : (P3) → (P2) → (((P1) ↔ (P3) ∧ (P2))) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic79 (P1 P2 P3 P4 : Prop) : (P4) → (P2) → (P3) → ((P4) → (P2) → (P3) → (P1)) → (P1) := by
+theorem propLogic79 (P1 : Prop) : ((((P1) → False))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic80 (P1 P2 P3 P4 : Prop) : (¬(P2)) → ((((P1) ∨ (P4)) ∧ ((P3) → (P2)))) → (¬(P3)) := by
+theorem propLogic80 (P1 P2 P3 : Prop) : (P2) → ((((P3) → (P1)) ∧ ((P2) → (P1)) ∧ ((P1) → (P3) ∨ (P2)))) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic81 (P1 P2 : Prop) : (P2) → ((P1) → (¬(P2))) → (¬(P1)) := by
+theorem propLogic81 (P1 P2 P3 : Prop) : (¬(P3)) → (¬(P2)) → ((((P3) → (P1)) ∧ ((P2) → (P1)) ∧ ((P1) → (P3) ∨ (P2)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic82 (P1 P2 : Prop) : (¬(P1)) → ((((P2) → (P1)) ∧ ((P1) → (P2)))) → (¬(P2)) := by
+theorem propLogic82 (P1 P2 : Prop) : (P1) → (P1) → ((P1) → (P1) → (P2)) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic83 (P1 P2 P3 P4 P5 P6 : Prop) : (P1) → (P6) → (P4) → (P5) → (¬(P3)) → ((P1) → (P6) → (P4) → (P5) → (¬(P3)) → (P2)) → (P2) := by
+theorem propLogic83 (P1 P2 : Prop) : (¬(P1)) → ((((P2) → (P1)) ∧ ((P2) → (P1)))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic84 (P1 P2 P3 : Prop) : (P2) → (¬(P1)) → ((P2) → (¬(P1)) → (P3)) → (P3) := by
+theorem propLogic84 (P1 P2 P3 : Prop) : (¬(P2)) → (P1) → ((P3) → (¬(P2)) → (¬(P1))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic85 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P4) → (P3) → (¬(P2)) → ((P1) → (P4) → (P3) → (P5) → (P2)) → (¬(P5)) := by
+theorem propLogic85 (P1 P2 : Prop) : (¬(P2)) → (((P1) ↔ (P2))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic86 (P1 P2 : Prop) : (P1) → ((P1) → (¬(P2))) → (¬(P2)) := by
+theorem propLogic86 (P1 P2 P3 P4 P5 P6 P7 P8 : Prop) : ((((P8) → False) ∧ ((P7) → (P6)) ∧ ((P3) → (P2)) ∧ ((P4) → (P1) → (P5)))) → (¬(P8)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic87 (P1 P2 P3 : Prop) : (P1) → (P3) → ((P1) → (¬(P2)) → (¬(P3))) → (P2) := by
+theorem propLogic87 (P1 P2 P3 : Prop) : (P3) → (¬(P2)) → ((P3) → (¬(P1)) → (P2)) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic88 (P1 P2 : Prop) : (P1) → (P1) → ((P1) → (P1) → (P2)) → (P2) := by
+theorem propLogic88 (P1 P2 P3 : Prop) : (P1) → (P2) → ((((P1) → (P2) → (P3)))) → (P3) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic89 (P1 P2 : Prop) : (¬(P1)) → ((((P2) → (P1)) ∧ ((P2) → (P1)))) → (¬(P2)) := by
+theorem propLogic89 (P1 P2 P3 P4 : Prop) : (P3) → (P4) → ((((P2) → (P1) → (P3)) ∧ ((P2) → (P1) → (P4)) ∧ ((P3) → (P4) → (P1)))) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic90 (P1 P2 P3 : Prop) : (P3) → (¬(P2)) → ((P3) → (P1) → (P2)) → (¬(P1)) := by
+theorem propLogic90 (P1 P2 : Prop) : (¬(P2)) → ((((P1) → (P2)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic91 (P1 P2 P3 P4 : Prop) : (P4) → (P1) → (¬(P3)) → ((P2) → (P4) → (P1) → (P3)) → (¬(P2)) := by
+theorem propLogic91 (P1 P2 P3 : Prop) : (P2) → (P3) → ((((P1) → (P2)) ∧ ((P1) → (P3)) ∧ ((P2) → (P3) → (P1)))) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic92 (P1 P2 P3 P4 P5 : Prop) : (P4) → (P3) → (P5) → (¬(P1)) → ((P4) → (P3) → (P5) → (P2) → (P1)) → (¬(P2)) := by
+theorem propLogic92 (P1 P2 P3 P4 : Prop) : (P4) → (P1) → (¬(P2)) → ((P3) → (P4) → (P1) → (P2)) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
@@ -692,57 +724,57 @@ theorem propLogic93 (P1 P2 P3 : Prop) : (P1) → (¬(P2)) → ((P1) → (¬(P2))
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic94 (P1 P2 : Prop) : (¬(P2)) → (((P1) ↔ (P2))) → (¬(P1)) := by
+theorem propLogic94 (P1 P2 P3 P4 : Prop) : (P4) → (P3) → (¬(P1)) → ((P2) → (P4) → (P3) → (P1)) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic95 (P1 P2 P3 : Prop) : (P3) → (P1) → ((((P2) → (P3)) ∧ ((P2) → (P1)) ∧ ((P3) → (P1) → (P2)))) → (P2) := by
+theorem propLogic95 (P1 P2 P3 P4 P5 : Prop) : (P4) → (P3) → (P5) → (¬(P1)) → ((P4) → (P3) → (P5) → (P2) → (P1)) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic96 (P1 : Prop) : ((((P1) → False))) → (¬(P1)) := by
+theorem propLogic96 (P1 P2 : Prop) : (P2) → ((P1) → (¬(P2))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic97 (P1 P2 P3 : Prop) : (¬(P2)) → (¬(P3)) → ((((P2) → (P1)) ∧ ((P3) → (P1)) ∧ ((P1) → (P2) ∨ (P3)))) → (¬(P1)) := by
+theorem propLogic97 (P1 P2 P3 : Prop) : (¬(P1)) → ((((P2) → (P3)) ∧ ((P2) → (P1)) ∧ ((P3) → (P1) → (P2)))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic98 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P2) → (¬(P4)) → ((((P1) → (P2) → (P4) → (P5) → (P3)) ∧ ((P1) → (P2) → (P3) → (P4)) ∧ ((P1) → (P2) → (P3) → (P5)))) → (¬(P3)) := by
+theorem propLogic98 (P1 P2 P3 : Prop) : (P3) → (P1) → ((((P2) → (P3)) ∧ ((P2) → (P1)) ∧ ((P3) → (P1) → (P2)))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic99 (P1 P2 P3 : Prop) : (¬(P2)) → (P1) → ((P3) → (¬(P2)) → (¬(P1))) → (¬(P3)) := by
+theorem propLogic99 (P1 P2 : Prop) : (¬(P1)) → ((((P2) → (P1)) ∧ ((P1) → (P2)))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic100 (P1 P2 P3 P4 P5 P6 P7 P8 : Prop) : ((((P8) → False) ∧ ((P7) → (P6)) ∧ ((P3) → (P2)) ∧ ((P4) → (P1) → (P5)))) → (¬(P8)) := by
+theorem propLogic100 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P2) → (¬(P4)) → ((((P1) → (P2) → (P4) → (P5) → (P3)) ∧ ((P1) → (P2) → (P3) → (P4)) ∧ ((P1) → (P2) → (P3) → (P5)))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic101 (P1 P2 P3 : Prop) : (P3) → (¬(P2)) → ((P3) → (¬(P1)) → (P2)) → (P1) := by
+theorem propLogic101 (P1 P2 P3 P4 : Prop) : (¬(P1)) → ((((P1) ∨ (P4)) ∧ ((P3) → (P2)))) → (P4) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic102 (P1 P2 P3 P4 : Prop) : (P3) → (P4) → (¬(P1)) → ((P3) → (P4) → (P2) → (P1)) → (¬(P2)) := by
+theorem propLogic102 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P4) → (P5) → (P3) → ((P1) → (P4) → (P5) → (P3) → (P2)) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic103 (P1 P2 P3 P4 P5 P6 P7 P8 : Prop) : (P2) → (P8) → (P5) → (P1) → (P7) → (P4) → (P6) → ((((P2) → (P8) → (P5) → (P1) → (P7) → (P4) → (P6) → (P3)))) → (P3) := by
+theorem propLogic103 (P1 P2 P3 : Prop) : (P3) → (¬(P2)) → ((P3) → (P1) → (P2)) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic104 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 : Prop) : (P12) → (P10) → (P1) → (P7) → (¬(P5)) → ((((P12) → (P1) → (P4) → (P5)) ∧ ((P2) → (P11) → (P4) → (P6)) ∧ ((P12) → (P10) → (P1) → (P7) → (P3) → (P5)) ∧ ((P2) → (P8) → (P11) → (P9) → (P3) → (P6)))) → (¬(P3)) := by
+theorem propLogic104 (P1 P2 P3 : Prop) : (P3) → (¬(P2)) → ((P1) → (P3) → (P2)) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
@@ -762,7 +794,7 @@ theorem propLogic107 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (P2) 
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic108 (P1 P2 P3 P4 P5 : Prop) : (P1) → (¬(P4)) → ((((P2) → (P3) → (P5)) ∧ ((P1) → (P3) → (P4)))) → (¬(P3)) := by
+theorem propLogic108 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P2) → (P9) → (P11) → (P6) → (P3) → ((((P7) → (P4) → (P1) → (P8) → (P10) → (P5)) ∧ ((P2) → (P9) → (P11) → (P6) → (P3) → (P5)))) → (P5) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
@@ -777,744 +809,912 @@ theorem propLogic110 (P1 P2 P3 P4 P5 : Prop) : (P3) → (P4) → ((((P5) → (P2
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic111 (P1 P2 P3 P4 : Prop) : (P2) → (P3) → (¬(P4)) → ((P1) → (P2) → (P3) → (P4)) → (¬(P1)) := by
+theorem propLogic111 (P1 P2 P3 P4 P5 : Prop) : (P2) → (P4) → ((((P5) → (P1) → (P3)) ∧ ((P2) → (P4) → (P3)))) → (P3) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic112 (P1 P2 P3 P4 : Prop) : (P1) → (P3) → (¬(P4)) → ((P1) → (P2) → (P3) → (P4)) → (¬(P2)) := by
+theorem propLogic112 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (P7) → (P3) → (P12) → ((((P2) → (P11) → (P5) → (P9) ∨ (P12)) ∧ ((P1) → (P10) → (P5) → (P13) ∨ (P8)) ∧ ((P4) → (P13) → (P6) → (P5)) ∧ ((P7) → (P3) → (P12) → (P5)))) → (P5) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic113 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P5) → (P3) → (¬(P2)) → ((P1) → (P5) → (P4) → (P3) → (P2)) → (¬(P4)) := by
+theorem propLogic113 (P1 P2 P3 : Prop) : (¬(P3)) → ((((P1) → (P3)) ∧ ((P1) → (P2)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic114 (P1 P2 P3 : Prop) : (P1) → (P1) → (P2) → (P2) → ((((P1) → (P1) → (P2) → (P2) → (P3)) ∧ ((P1) → (P1) → (P3) → (P2)) ∧ ((P1) → (P1) → (P3) → (P2)))) → (P3) := by
+theorem propLogic114 (P1 P2 P3 : Prop) : (¬(P2)) → ((((P1) → (P3)) ∧ ((P1) → (P2)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic115 (P1 P2 P3 : Prop) : (¬(P2)) → (¬(P3)) → ((((P1) → (P2) ∨ (P3)))) → (¬(P1)) := by
+theorem propLogic115 (P1 P2 P3 P4 P5 : Prop) : (P4) → (P3) → (P5) → (¬(P2)) → ((P4) → (P3) → (P5) → (P1) → (P2)) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic116 (P1 P2 P3 : Prop) : (¬(P2)) → ((((P1) → (P2)) ∧ ((P1) → (P3)))) → (¬(P1)) := by
+theorem propLogic116 (P1 P2 P3 : Prop) : (¬(P3)) → (¬(P2)) → ((((P1) → (P3) ∨ (P2)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic117 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (P1) → (P10) → (¬(P8)) → (¬(P13)) → ((((P1) → (P10) → (P5) → (P8) ∨ (P13)) ∧ ((P2) → (P11) → (P5) → (P12) ∨ (P9)) ∧ ((P3) → (P12) → (P7) → (P5)) ∧ ((P6) → (P4) → (P13) → (P5)))) → (¬(P5)) := by
+theorem propLogic117 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 : Prop) : (P10) → (P9) → (P5) → (P4) → (¬(P2)) → ((((P10) → (P9) → (P5) → (P4) → (P1) → (P3)) ∧ ((P10) → (P9) → (P5) → (P4) → (P1) → (P2)) ∧ ((P5) → (P4) → (P8) → (P7) → (P6)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic118 (P1 P2 P3 : Prop) : (¬(P3)) → ((((P1) → (P2)) ∧ ((P1) → (P3)))) → (¬(P1)) := by
+theorem propLogic118 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 : Prop) : (P10) → (P9) → (¬(P5)) → (P4) → (¬(P3)) → ((((P10) → (P9) → (P4) → (P1) → (P5) ∨ (P3)) ∧ ((P10) → (P9) → (P4) → (P1) → (P5) ∨ (P2)) ∧ ((P4) → (P8) → (P7) → (P5) ∨ (P6)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic119 (P1 P2 P3 : Prop) : (¬(P3)) → (¬(P2)) → ((P1) → (¬(P3)) → (P2)) → (¬(P1)) := by
+theorem propLogic119 (P1 P2 P3 : Prop) : (¬(P2)) → (¬(P3)) → ((((P1) → (P2) ∨ (P3)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic120 (P1 P2 P3 P4 P5 : Prop) : (P2) → (P5) → (P1) → (¬(P4)) → ((P2) → (P5) → (P1) → (P3) → (P4)) → (¬(P3)) := by
+theorem propLogic120 (P1 P2 P3 : Prop) : (¬(P2)) → ((((P1) → (P2)) ∧ ((P1) → (P3)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic121 (P1 P2 P3 P4 P5 : Prop) : (P1) → (¬(P4)) → ((((P1) → (P3) → (P4)) ∧ ((P2) → (P3) → (P5)))) → (¬(P3)) := by
+theorem propLogic121 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (P1) → (P10) → (¬(P8)) → (¬(P13)) → ((((P1) → (P10) → (P5) → (P8) ∨ (P13)) ∧ ((P2) → (P11) → (P5) → (P12) ∨ (P9)) ∧ ((P3) → (P12) → (P7) → (P5)) ∧ ((P6) → (P4) → (P13) → (P5)))) → (¬(P5)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic122 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P1) → (P11) → ((((P10) → (P9) → (P1) → (P11) → (P2) → (P4)) ∧ ((P10) → (P9) → (P1) → (P11) → (P2) → (P3)) ∧ ((P1) → (P11) → (P8) → (P7) → (P6)) ∧ ((P1) → (P11) → (P5) → False))) → (¬(P5)) := by
+theorem propLogic122 (P1 P2 P3 : Prop) : (¬(P3)) → (¬(P2)) → ((P1) → (¬(P3)) → (P2)) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic123 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P10) → (P9) → (P1) → (P11) → (¬(P4)) → ((((P10) → (P9) → (P1) → (P11) → (P2) → (P4)) ∧ ((P10) → (P9) → (P1) → (P11) → (P2) → (P3)) ∧ ((P1) → (P11) → (P8) → (P7) → (P6)) ∧ ((P1) → (P11) → (P5) → False))) → (¬(P2)) := by
+theorem propLogic123 (P1 P2 P3 P4 P5 : Prop) : (P2) → (P5) → (P1) → (¬(P4)) → ((P2) → (P5) → (P1) → (P3) → (P4)) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic124 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P1) → (P11) → ((((P9) → (P10) → (P1) → (P11) → (P2) → (P3)) ∧ ((P9) → (P10) → (P1) → (P11) → (P2) → (P4)) ∧ ((P1) → (P11) → (P7) → (P8) → (P6)) ∧ ((P1) → (P11) → (P5) → False))) → (¬(P5)) := by
+theorem propLogic124 (P1 P2 P3 P4 P5 : Prop) : (P1) → (¬(P4)) → ((((P1) → (P3) → (P4)) ∧ ((P2) → (P3) → (P5)))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic125 (P1 P2 P3 : Prop) : (¬(P2)) → (P3) → ((((P2) → (P1) → (P3)) ∧ ((P3) → (P1) → (P2)))) → (¬(P1)) := by
+theorem propLogic125 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P1) → (P11) → ((((P10) → (P9) → (P1) → (P11) → (P2) → (P4)) ∧ ((P10) → (P9) → (P1) → (P11) → (P2) → (P3)) ∧ ((P1) → (P11) → (P8) → (P7) → (P6)) ∧ ((P1) → (P11) → (P5) → False))) → (¬(P5)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic126 (P1 P2 : Prop) : (P1) → ((((P1) → (P2)))) → (P2) := by
+theorem propLogic126 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P10) → (P9) → (P1) → (P11) → (¬(P4)) → ((((P10) → (P9) → (P1) → (P11) → (P2) → (P4)) ∧ ((P10) → (P9) → (P1) → (P11) → (P2) → (P3)) ∧ ((P1) → (P11) → (P8) → (P7) → (P6)) ∧ ((P1) → (P11) → (P5) → False))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic127 (P1 P2 P3 P4 P5 : Prop) : (P4) → (P5) → (¬(P3)) → ((((P4) → (P5) → (P2) → (P3) → (P1)) ∧ ((P4) → (P5) → (P1) → (P2)) ∧ ((P4) → (P5) → (P1) → (P3)))) → (¬(P1)) := by
+theorem propLogic127 (P1 P2 : Prop) : (P1) → ((((P1) → (P2)))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic128 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P2) → (¬(P5)) → ((((P1) → (P2) → (P4) → (P5) → (P3)) ∧ ((P1) → (P2) → (P3) → (P4)) ∧ ((P1) → (P2) → (P3) → (P5)))) → (¬(P3)) := by
+theorem propLogic128 (P1 P2 P3 P4 P5 : Prop) : (P4) → (P5) → (¬(P3)) → ((((P4) → (P5) → (P2) → (P3) → (P1)) ∧ ((P4) → (P5) → (P1) → (P2)) ∧ ((P4) → (P5) → (P1) → (P3)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic129 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P2) → (P4) → (P5) → ((((P1) → (P2) → (P4) → (P5) → (P3)) ∧ ((P1) → (P2) → (P3) → (P4)) ∧ ((P1) → (P2) → (P3) → (P5)))) → (P3) := by
+theorem propLogic129 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P2) → (¬(P5)) → ((((P1) → (P2) → (P4) → (P5) → (P3)) ∧ ((P1) → (P2) → (P3) → (P4)) ∧ ((P1) → (P2) → (P3) → (P5)))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic130 (P1 P2 P3 P4 P5 : Prop) : (P4) → (P5) → (¬(P3)) → ((((P4) → (P5) → (P1) → (P2)) ∧ ((P4) → (P5) → (P1) → (P3)))) → (¬(P1)) := by
+theorem propLogic130 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P2) → (P4) → (P5) → ((((P1) → (P2) → (P4) → (P5) → (P3)) ∧ ((P1) → (P2) → (P3) → (P4)) ∧ ((P1) → (P2) → (P3) → (P5)))) → (P3) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic131 (P1 P2 P3 P4 P5 P6 : Prop) : (P1) → (P2) → (P6) → (P4) → (¬(P3)) → ((((P1) → (P2) → (P6) → (P4) → (P5) → (P3)))) → (¬(P5)) := by
+theorem propLogic131 (P1 P2 P3 P4 P5 : Prop) : (P4) → (P5) → (¬(P3)) → ((((P4) → (P5) → (P1) → (P2)) ∧ ((P4) → (P5) → (P1) → (P3)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic132 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P2) → (¬(P4)) → (¬(P5)) → ((((P1) → (P2) → (P3) → (P4) ∨ (P5)))) → (¬(P3)) := by
+theorem propLogic132 (P1 P2 P3 P4 P5 P6 : Prop) : (P1) → (P2) → (P6) → (P4) → (¬(P3)) → ((((P1) → (P2) → (P6) → (P4) → (P5) → (P3)))) → (¬(P5)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic133 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P1) → (P2) → (P7) → (P5) → (¬(P3)) → (P6) → ((((P1) → (P2) → (P7) → (P5) → (P6) → (P4) → (P3)))) → (¬(P4)) := by
+theorem propLogic133 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P2) → (¬(P4)) → (¬(P5)) → ((((P1) → (P2) → (P3) → (P4) ∨ (P5)))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic134 (P1 P2 P3 P4 P5 P6 P7 P8 : Prop) : (P2) → (P3) → (P8) → (P7) → (P5) → (¬(P4)) → (P6) → ((((P2) → (P3) → (P8) → (P7) → (P5) → (P6) → (P1) → (P4)))) → (¬(P1)) := by
+theorem propLogic134 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P1) → (P2) → (P7) → (P5) → (¬(P3)) → (P6) → ((((P1) → (P2) → (P7) → (P5) → (P6) → (P4) → (P3)))) → (¬(P4)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic135 (P1 P2 P3 P4 P5 : Prop) : (P4) → (P5) → (P2) → (P3) → ((((P4) → (P5) → (P2) → (P3) → (P1)) ∧ ((P4) → (P5) → (P1) → (P2)) ∧ ((P4) → (P5) → (P1) → (P3)))) → (P1) := by
+theorem propLogic135 (P1 P2 P3 P4 P5 P6 P7 P8 : Prop) : (P2) → (P3) → (P8) → (P7) → (P5) → (¬(P4)) → (P6) → ((((P2) → (P3) → (P8) → (P7) → (P5) → (P6) → (P1) → (P4)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic136 (P1 P2 P3 : Prop) : (P2) → (P3) → ((((P2) → (P3) → (P1) → False))) → (¬(P1)) := by
+theorem propLogic136 (P1 P2 P3 P4 P5 : Prop) : (P4) → (P5) → (P2) → (P3) → ((((P4) → (P5) → (P2) → (P3) → (P1)) ∧ ((P4) → (P5) → (P1) → (P2)) ∧ ((P4) → (P5) → (P1) → (P3)))) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic137 (P1 P2 P3 : Prop) : (¬(P3)) → (P2) → ((((P3) → (P1) → (P2)) ∧ ((P2) → (P1) → (P3)))) → (¬(P1)) := by
+theorem propLogic137 (P1 P2 P3 : Prop) : (P2) → (P3) → ((((P2) → (P3) → (P1) → False))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic138 (P1 P2 P3 P4 : Prop) : (P2) → (P4) → (¬(P3)) → ((P2) → (P1) → (P4) → (P3)) → (¬(P1)) := by
+theorem propLogic138 (P1 P2 P3 : Prop) : (¬(P3)) → (P2) → ((((P3) → (P1) → (P2)) ∧ ((P2) → (P1) → (P3)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic139 (P1 P2 P3 : Prop) : (¬(P3)) → (¬(P2)) → ((((P1) → (P3) ∨ (P2)))) → (¬(P1)) := by
+theorem propLogic139 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P1) → (P11) → ((((P9) → (P10) → (P1) → (P11) → (P2) → (P3)) ∧ ((P9) → (P10) → (P1) → (P11) → (P2) → (P4)) ∧ ((P1) → (P11) → (P7) → (P8) → (P6)) ∧ ((P1) → (P11) → (P5) → False))) → (¬(P5)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic140 (P1 P2 P3 : Prop) : (¬(P1)) → (((P3) ↔ (P2) ∧ (P1))) → (¬(P3)) := by
+theorem propLogic140 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P9) → (P10) → (P1) → (P11) → (¬(P3)) → ((((P9) → (P10) → (P1) → (P11) → (P2) → (P3)) ∧ ((P9) → (P10) → (P1) → (P11) → (P2) → (P4)) ∧ ((P1) → (P11) → (P7) → (P8) → (P6)) ∧ ((P1) → (P11) → (P5) → False))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic141 (P1 P2 P3 : Prop) : (¬(P1)) → ((((P3) → (P2)) ∧ ((P3) → (P1)))) → (¬(P3)) := by
+theorem propLogic141 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (P6) → (P4) → (P13) → ((((P1) → (P10) → (P5) → (P8) ∨ (P13)) ∧ ((P2) → (P11) → (P5) → (P12) ∨ (P9)) ∧ ((P3) → (P12) → (P7) → (P5)) ∧ ((P6) → (P4) → (P13) → (P5)))) → (P5) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic142 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P2) → (P6) → (P7) → ((((P3) → (P2)) ∧ ((P3) → (P1)) ∧ ((P2) → (P4) → (P3)) ∧ ((P5) → (P1) → (P3)) ∧ ((P2) → (P6) → (P7) → (P3)))) → (P3) := by
+theorem propLogic142 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 : Prop) : (P1) → (¬(P5)) → (P12) → ((((P11) → (P2) → (P4) → (P6)) ∧ ((P1) → (P12) → (P4) → (P5)) ∧ ((P11) → (P9) → (P2) → (P8) → (P3) → (P6)) ∧ ((P1) → (P7) → (P12) → (P10) → (P3) → (P5)))) → (¬(P4)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic143 (P1 P2 P3 : Prop) : (¬(P2)) → (¬(P1)) → ((((P2) → (P3)) ∧ ((P1) → (P3)) ∧ ((P3) → (P2) ∨ (P1)))) → (¬(P3)) := by
+theorem propLogic143 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 : Prop) : (P1) → (P7) → (¬(P5)) → (P12) → (P10) → ((((P11) → (P2) → (P4) → (P6)) ∧ ((P1) → (P12) → (P4) → (P5)) ∧ ((P11) → (P9) → (P2) → (P8) → (P3) → (P6)) ∧ ((P1) → (P7) → (P12) → (P10) → (P3) → (P5)))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic144 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 : Prop) : (P9) → (P10) → (P5) → (P4) → (¬(P3)) → ((((P9) → (P10) → (P5) → (P4) → (P1) → (P2)) ∧ ((P9) → (P10) → (P5) → (P4) → (P1) → (P3)) ∧ ((P5) → (P4) → (P7) → (P8) → (P6)))) → (¬(P1)) := by
+theorem propLogic144 (P1 P2 P3 P4 P5 : Prop) : (P2) → (P1) → (¬(P5)) → ((((P2) → (P1) → (P5) → (P4) → (P3)) ∧ ((P2) → (P1) → (P3) → (P5)) ∧ ((P2) → (P1) → (P3) → (P4)))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic145 (P1 P2 P3 P4 P5 : Prop) : (¬(P5)) → (P4) → ((((P3) → (P1) → (P2)) ∧ ((P2) → (P1) → (P3)) ∧ ((P5) → (P1) → (P4)) ∧ ((P4) → (P1) → (P5)))) → (¬(P1)) := by
+theorem propLogic145 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 : Prop) : (P2) → (¬(P6)) → (P11) → ((((P12) → (P1) → (P4) → (P5)) ∧ ((P2) → (P11) → (P4) → (P6)) ∧ ((P12) → (P10) → (P1) → (P7) → (P3) → (P5)) ∧ ((P2) → (P8) → (P11) → (P9) → (P3) → (P6)))) → (¬(P4)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic146 (P1 P2 P3 P4 P5 : Prop) : (P2) → (P1) → (¬(P5)) → ((((P2) → (P1) → (P5) → (P4) → (P3)) ∧ ((P2) → (P1) → (P3) → (P5)) ∧ ((P2) → (P1) → (P3) → (P4)))) → (¬(P3)) := by
+theorem propLogic146 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 : Prop) : (P2) → (P8) → (¬(P6)) → (P11) → (P9) → ((((P12) → (P1) → (P4) → (P5)) ∧ ((P2) → (P11) → (P4) → (P6)) ∧ ((P12) → (P10) → (P1) → (P7) → (P3) → (P5)) ∧ ((P2) → (P8) → (P11) → (P9) → (P3) → (P6)))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic147 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (P6) → (P4) → (P13) → ((((P1) → (P10) → (P5) → (P8) ∨ (P13)) ∧ ((P2) → (P11) → (P5) → (P12) ∨ (P9)) ∧ ((P3) → (P12) → (P7) → (P5)) ∧ ((P6) → (P4) → (P13) → (P5)))) → (P5) := by
+theorem propLogic147 (P1 P2 P3 P4 P5 : Prop) : (P2) → (¬(P5)) → ((((P2) → (P3) → (P5)) ∧ ((P1) → (P3) → (P4)))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic148 (P1 P2 P3 P4 P5 : Prop) : (P2) → (P5) → ((((P4) → (P3) → (P1)) ∧ ((P2) → (P5) → (P1)))) → (P1) := by
+theorem propLogic148 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P7) → (P6) → (P4) → (¬(P2)) → ((((P7) → (P6) → (P5) → (P1) → (P3)) ∧ ((P7) → (P6) → (P4) → (P1) → (P2)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic149 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (P7) → (P3) → (P12) → ((((P2) → (P11) → (P5) → (P9) ∨ (P12)) ∧ ((P1) → (P10) → (P5) → (P13) ∨ (P8)) ∧ ((P4) → (P13) → (P6) → (P5)) ∧ ((P7) → (P3) → (P12) → (P5)))) → (P5) := by
+theorem propLogic149 (P1 P2 P3 : Prop) : (¬(P2)) → (P3) → ((((P2) → (P1) → (P3)) ∧ ((P3) → (P1) → (P2)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic150 (P1 P2 P3 P4 P5 : Prop) : (P2) → (¬(P5)) → ((((P2) → (P3) → (P5)) ∧ ((P1) → (P3) → (P4)))) → (¬(P3)) := by
+theorem propLogic150 (P1 P2 P3 P4 P5 : Prop) : (P2) → (P5) → ((((P4) → (P3) → (P1)) ∧ ((P2) → (P5) → (P1)))) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic151 (P1 P2 P3 : Prop) : (¬(P1)) → (((P2) ↔ (P1) ∧ (P3))) → (¬(P2)) := by
+theorem propLogic151 (P1 P2 P3 P4 P5 : Prop) : (P3) → (P2) → (P5) → ((((P3) → (P2) → (P5) → (P1)) ∧ ((P3) → (P2) → (P4) → (P1)))) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic152 (P1 P2 P3 : Prop) : (¬(P1)) → ((((P2) → (P1)) ∧ ((P2) → (P3)))) → (¬(P2)) := by
+theorem propLogic152 (P1 P2 P3 : Prop) : (¬(P3)) → (((P2) ↔ (P3) ∧ (P1))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic153 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (P1) → (P10) → (¬(P8)) → (¬(P13)) → ((((P1) → (P10) → (P6) → (P8) ∨ (P13)) ∧ ((P2) → (P11) → (P6) → (P12) ∨ (P9)) ∧ ((P3) → (P12) → (P7) → (P6)) ∧ ((P5) → (P4) → (P13) → (P6)))) → (¬(P6)) := by
+theorem propLogic153 (P1 P2 P3 : Prop) : (P3) → (P1) → (((P2) ↔ (P3) ∧ (P1))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic154 (P1 P2 P3 : Prop) : (¬(P1)) → (¬(P3)) → ((((P1) → (P2)) ∧ ((P3) → (P2)) ∧ ((P2) → (P1) ∨ (P3)))) → (¬(P2)) := by
+theorem propLogic154 (P1 P2 P3 : Prop) : (¬(P1)) → (((P2) ↔ (P3) ∧ (P1))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic155 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P1) → (P6) → (P7) → ((((P2) → (P1)) ∧ ((P2) → (P3)) ∧ ((P1) → (P5) → (P2)) ∧ ((P4) → (P3) → (P2)) ∧ ((P1) → (P6) → (P7) → (P2)))) → (P2) := by
+theorem propLogic155 (P1 P2 P3 : Prop) : (P1) → ((((P3) → (P2)) ∧ ((P1) → (P2)) ∧ ((P2) → (P3) ∨ (P1)))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic156 (P1 P2 P3 P4 P5 : Prop) : (P1) → (¬(P3)) → ((((P1) → (P4) → (P3)) ∧ ((P2) → (P4) → (P5)))) → (¬(P4)) := by
+theorem propLogic156 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (¬(P5)) → (P6) → ((((P13) → (P12) → (P5) → (P2) → (P6) ∨ (P3)) ∧ ((P13) → (P12) → (P5) → (P2) → (P6) ∨ (P1)) ∧ ((P5) → (P11) → (P9) → (P6) ∨ (P10)) ∧ ((P7) → (P8) → (P4)) ∧ ((P6) → (P8) → (P5)))) → (¬(P8)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic157 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P3) → (P4) → ((((P1) → (P3) → (P4) → (P2)) ∧ ((P1) → (P3) → (P5) → (P2)))) → (P2) := by
+theorem propLogic157 (P1 P2 P3 : Prop) : (¬(P3)) → ((((P2) → (P3)) ∧ ((P2) → (P1)))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic158 (P1 P2 P3 P4 P5 P6 P7 P8 : Prop) : (P1) → (P7) → (P3) → (P2) → (P8) → (P5) → (P6) → ((((P1) → (P7) → (P3) → (P2) → (P8) → (P5) → (P6) → (P4)))) → (P4) := by
+theorem propLogic158 (P1 P2 P3 P4 P5 : Prop) : (P2) → (P1) → (P5) → (P4) → ((((P2) → (P1) → (P5) → (P4) → (P3)) ∧ ((P2) → (P1) → (P3) → (P5)) ∧ ((P2) → (P1) → (P3) → (P4)))) → (P3) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic159 (P1 P2 P3 : Prop) : (P3) → (P1) → (((P2) ↔ (P3) ∧ (P1))) → (P2) := by
+theorem propLogic159 (P1 P2 P3 : Prop) : (¬(P3)) → ((((P2) → (P1)) ∧ ((P2) → (P3)) ∧ ((P1) → (P3) → (P2)))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic160 (P1 P2 P3 : Prop) : (¬(P3)) → (((P2) ↔ (P3) ∧ (P1))) → (¬(P2)) := by
+theorem propLogic160 (P1 P2 P3 P4 : Prop) : (P2) → (P3) → (¬(P4)) → ((P2) → (P3) → (P1) → (P4)) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic161 (P1 P2 P3 : Prop) : (¬(P1)) → (((P2) ↔ (P3) ∧ (P1))) → (¬(P2)) := by
+theorem propLogic161 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (¬(P5)) → (P6) → ((((P13) → (P12) → (P5) → (P1) → (P6) ∨ (P3)) ∧ ((P13) → (P12) → (P5) → (P1) → (P6) ∨ (P2)) ∧ ((P5) → (P11) → (P10) → (P6) ∨ (P9)) ∧ ((P7) → (P8) → (P4)) ∧ ((P6) → (P8) → (P5)))) → (¬(P8)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic162 (P1 P2 P3 : Prop) : (P1) → ((((P3) → (P2)) ∧ ((P1) → (P2)) ∧ ((P2) → (P3) ∨ (P1)))) → (P2) := by
+theorem propLogic162 (P1 P2 P3 : Prop) : (¬(P1)) → (((P3) ↔ (P2) ∧ (P1))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic163 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (¬(P5)) → (P6) → ((((P13) → (P12) → (P5) → (P1) → (P6) ∨ (P3)) ∧ ((P13) → (P12) → (P5) → (P1) → (P6) ∨ (P2)) ∧ ((P5) → (P11) → (P10) → (P6) ∨ (P9)) ∧ ((P7) → (P8) → (P4)) ∧ ((P6) → (P8) → (P5)))) → (¬(P8)) := by
+theorem propLogic163 (P1 P2 P3 : Prop) : (¬(P1)) → ((((P3) → (P2)) ∧ ((P3) → (P1)))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic164 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 : Prop) : (P10) → (P9) → (P5) → (P4) → (¬(P2)) → ((((P10) → (P9) → (P5) → (P4) → (P1) → (P3)) ∧ ((P10) → (P9) → (P5) → (P4) → (P1) → (P2)) ∧ ((P5) → (P4) → (P8) → (P7) → (P6)))) → (¬(P1)) := by
+theorem propLogic164 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P2) → (P6) → (P7) → ((((P3) → (P2)) ∧ ((P3) → (P1)) ∧ ((P2) → (P4) → (P3)) ∧ ((P5) → (P1) → (P3)) ∧ ((P2) → (P6) → (P7) → (P3)))) → (P3) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic165 (P1 P2 P3 : Prop) : (¬(P1)) → ((((P2) → (P3)) ∧ ((P2) → (P1)))) → (¬(P2)) := by
+theorem propLogic165 (P1 P2 P3 : Prop) : (¬(P2)) → (¬(P1)) → ((((P2) → (P3)) ∧ ((P1) → (P3)) ∧ ((P3) → (P2) ∨ (P1)))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic166 (P1 P2 P3 : Prop) : (P2) → ((((P2) → (P1)) ∧ ((P3) → (P1)) ∧ ((P1) → (P2) ∨ (P3)))) → (P1) := by
+theorem propLogic166 (P1 P2 P3 : Prop) : (¬(P1)) → ((((P2) → (P3)) ∧ ((P2) → (P1)))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic167 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (P6) → (¬(P5)) → ((((P12) → (P13) → (P4) → (P1) → (P7) ∨ (P2)) ∧ ((P12) → (P13) → (P4) → (P1) → (P7) ∨ (P3)) ∧ ((P4) → (P10) → (P11) → (P7) ∨ (P9)) ∧ ((P6) → (P8) → (P5)) ∧ ((P7) → (P8) → (P4)))) → (¬(P8)) := by
+theorem propLogic167 (P1 P2 P3 P4 P5 : Prop) : (P3) → (P4) → (P1) → (¬(P2)) → ((((P3) → (P4) → (P1) → (P5) → (P2)))) → (¬(P5)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic168 (P1 P2 P3 P4 P5 : Prop) : (¬(P4)) → (P5) → ((((P2) → (P1) → (P3)) ∧ ((P3) → (P1) → (P2)) ∧ ((P4) → (P1) → (P5)) ∧ ((P5) → (P1) → (P4)))) → (¬(P1)) := by
+theorem propLogic168 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 : Prop) : (P9) → (P10) → (P5) → (P4) → (¬(P3)) → ((((P9) → (P10) → (P5) → (P4) → (P1) → (P2)) ∧ ((P9) → (P10) → (P5) → (P4) → (P1) → (P3)) ∧ ((P5) → (P4) → (P7) → (P8) → (P6)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic169 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 : Prop) : (P9) → (P10) → (P4) → (P5) → (¬(P2)) → ((((P9) → (P10) → (P4) → (P5) → (P1) → (P2)) ∧ ((P9) → (P10) → (P4) → (P5) → (P1) → (P3)) ∧ ((P4) → (P5) → (P7) → (P8) → (P6)))) → (¬(P1)) := by
+theorem propLogic169 (P1 P2 P3 : Prop) : (P2) → ((((P2) → (P1)) ∧ ((P3) → (P1)) ∧ ((P1) → (P2) ∨ (P3)))) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic170 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 : Prop) : (P12) → (P1) → (¬(P5)) → ((((P12) → (P1) → (P4) → (P5)) ∧ ((P2) → (P11) → (P4) → (P6)) ∧ ((P12) → (P10) → (P1) → (P7) → (P3) → (P5)) ∧ ((P2) → (P8) → (P11) → (P9) → (P3) → (P6)))) → (¬(P4)) := by
+theorem propLogic170 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (P6) → (¬(P5)) → ((((P12) → (P13) → (P4) → (P1) → (P7) ∨ (P2)) ∧ ((P12) → (P13) → (P4) → (P1) → (P7) ∨ (P3)) ∧ ((P4) → (P10) → (P11) → (P7) ∨ (P9)) ∧ ((P6) → (P8) → (P5)) ∧ ((P7) → (P8) → (P4)))) → (¬(P8)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic171 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 : Prop) : (P9) → (P10) → (¬(P5)) → (P4) → (¬(P2)) → ((((P9) → (P10) → (P4) → (P1) → (P5) ∨ (P2)) ∧ ((P9) → (P10) → (P4) → (P1) → (P5) ∨ (P3)) ∧ ((P4) → (P7) → (P8) → (P5) ∨ (P6)))) → (¬(P1)) := by
+theorem propLogic171 (P1 P2 P3 P4 P5 : Prop) : (¬(P5)) → (P4) → ((((P3) → (P1) → (P2)) ∧ ((P2) → (P1) → (P3)) ∧ ((P5) → (P1) → (P4)) ∧ ((P4) → (P1) → (P5)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic172 (P1 P2 P3 P4 : Prop) : (P1) → (P3) → (¬(P4)) → ((P1) → (P3) → (P2) → (P4)) → (¬(P2)) := by
+theorem propLogic172 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P1) → (P8) → (P10) → (P7) → (P4) → ((((P6) → (P3) → (P2) → (P9) → (P11) → (P5)) ∧ ((P1) → (P8) → (P10) → (P7) → (P4) → (P5)))) → (P5) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic173 (P1 P2 P3 P4 P5 : Prop) : (P2) → (P1) → (P5) → (P3) → ((((P2) → (P1) → (P5) → (P3) → (P4)) ∧ ((P2) → (P1) → (P4) → (P5)) ∧ ((P2) → (P1) → (P4) → (P3)))) → (P4) := by
+theorem propLogic173 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P6) → (P7) → (P5) → (¬(P3)) → ((((P6) → (P7) → (P4) → (P1) → (P2)) ∧ ((P6) → (P7) → (P5) → (P1) → (P3)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic174 (P1 P2 : Prop) : (¬(P2)) → (¬(P2)) → ((((P1) → (P2) ∨ (P2)))) → (¬(P1)) := by
+theorem propLogic174 (P1 P2 P3 P4 P5 : Prop) : (P2) → (P1) → (P5) → (P3) → ((((P2) → (P1) → (P5) → (P3) → (P4)) ∧ ((P2) → (P1) → (P4) → (P5)) ∧ ((P2) → (P1) → (P4) → (P3)))) → (P4) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic175 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P1) → (P6) → (¬(P5)) → (¬(P7)) → ((((P1) → (P6) → (P4) → (P5) ∨ (P7)) ∧ ((P1) → (P6) → (P4) → (P7) ∨ (P5)) ∧ ((P2) → (P7) → (P3) → (P4)) ∧ ((P3) → (P2) → (P7) → (P4)))) → (¬(P4)) := by
+theorem propLogic175 (P1 P2 P3 : Prop) : (¬(P1)) → (((P2) ↔ (P1) ∧ (P3))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic176 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P4) → (P5) → ((((P2) → (P1)) ∧ ((P2) → (P1)) ∧ ((P1) → (P3) → (P2)) ∧ ((P3) → (P1) → (P2)) ∧ ((P1) → (P4) → (P5) → (P2)))) → (P2) := by
+theorem propLogic176 (P1 P2 P3 : Prop) : (¬(P1)) → ((((P2) → (P1)) ∧ ((P2) → (P3)))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic177 (P1 P2 P3 : Prop) : (P1) → (P1) → (P3) → ((((P1) → (P1) → (P3) → (P2)) ∧ ((P1) → (P1) → (P3) → (P2)))) → (P2) := by
+theorem propLogic177 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (P1) → (P10) → (¬(P8)) → (¬(P13)) → ((((P1) → (P10) → (P6) → (P8) ∨ (P13)) ∧ ((P2) → (P11) → (P6) → (P12) ∨ (P9)) ∧ ((P3) → (P12) → (P7) → (P6)) ∧ ((P5) → (P4) → (P13) → (P6)))) → (¬(P6)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic178 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P5) → (P2) → (P1) → (P5) → (P2) → (P4) → ((((P1) → (P5) → (P2) → (P1) → (P5) → (P2) → (P4) → (P3)))) → (P3) := by
+theorem propLogic178 (P1 P2 P3 : Prop) : (¬(P1)) → (¬(P3)) → ((((P1) → (P2)) ∧ ((P3) → (P2)) ∧ ((P2) → (P1) ∨ (P3)))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic179 (P1 P2 P3 P4 P5 : Prop) : (P5) → (¬(P4)) → ((((P3) → (P1) → (P2)) ∧ ((P2) → (P1) → (P3)) ∧ ((P5) → (P1) → (P4)) ∧ ((P4) → (P1) → (P5)))) → (¬(P1)) := by
+theorem propLogic179 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P1) → (P6) → (P7) → ((((P2) → (P1)) ∧ ((P2) → (P3)) ∧ ((P1) → (P5) → (P2)) ∧ ((P4) → (P3) → (P2)) ∧ ((P1) → (P6) → (P7) → (P2)))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic180 (P1 P2 P3 : Prop) : (P3) → ((((P3) → (P1)) ∧ ((P2) → (P1)) ∧ ((P1) → (P3) ∨ (P2)))) → (P1) := by
+theorem propLogic180 (P1 P2 P3 P4 P5 : Prop) : (P1) → (¬(P3)) → ((((P1) → (P4) → (P3)) ∧ ((P2) → (P4) → (P5)))) → (¬(P4)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic181 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P7) → (P6) → (P5) → (¬(P3)) → ((((P7) → (P6) → (P5) → (P1) → (P3)) ∧ ((P7) → (P6) → (P4) → (P1) → (P2)))) → (¬(P1)) := by
+theorem propLogic181 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P3) → (P4) → ((((P1) → (P3) → (P4) → (P2)) ∧ ((P1) → (P3) → (P5) → (P2)))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic182 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 : Prop) : (P10) → (P9) → (P4) → (P5) → (¬(P2)) → ((((P10) → (P9) → (P4) → (P5) → (P1) → (P3)) ∧ ((P10) → (P9) → (P4) → (P5) → (P1) → (P2)) ∧ ((P4) → (P5) → (P8) → (P7) → (P6)))) → (¬(P1)) := by
+theorem propLogic182 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P1) → (P8) → (P10) → (P7) → (P4) → ((((P5) → (P3) → (P2) → (P9) → (P11) → (P6)) ∧ ((P1) → (P8) → (P10) → (P7) → (P4) → (P6)))) → (P6) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic183 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (P4) → (P13) → (P6) → ((((P2) → (P11) → (P5) → (P9) ∨ (P12)) ∧ ((P1) → (P10) → (P5) → (P13) ∨ (P8)) ∧ ((P4) → (P13) → (P6) → (P5)) ∧ ((P7) → (P3) → (P12) → (P5)))) → (P5) := by
+theorem propLogic183 (P1 P2 : Prop) : (¬(P2)) → (¬(P2)) → ((((P1) → (P2) ∨ (P2)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic184 (P1 P2 P3 P4 P5 P6 P7 P8 : Prop) : (P5) → (P4) → ((((P5) → (P4) → (P3)) ∧ ((P5) → (P7) → (P6)) ∧ ((P2) → (P8) → (P1) → (P4) → (P3)) ∧ ((P2) → (P8) → (P1) → (P7) → (P6)))) → (P3) := by
+theorem propLogic184 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P1) → (P6) → (¬(P5)) → (¬(P7)) → ((((P1) → (P6) → (P4) → (P5) ∨ (P7)) ∧ ((P1) → (P6) → (P4) → (P7) ∨ (P5)) ∧ ((P2) → (P7) → (P3) → (P4)) ∧ ((P3) → (P2) → (P7) → (P4)))) → (¬(P4)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic185 (P1 P2 P3 P4 P5 P6 P7 P8 : Prop) : (P5) → (P7) → ((((P5) → (P4) → (P3)) ∧ ((P5) → (P7) → (P6)) ∧ ((P2) → (P8) → (P1) → (P4) → (P3)) ∧ ((P2) → (P8) → (P1) → (P7) → (P6)))) → (P6) := by
+theorem propLogic185 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P4) → (P5) → ((((P2) → (P1)) ∧ ((P2) → (P1)) ∧ ((P1) → (P3) → (P2)) ∧ ((P3) → (P1) → (P2)) ∧ ((P1) → (P4) → (P5) → (P2)))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic186 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (¬(P13)) → (P1) → (P10) → (¬(P8)) → ((((P2) → (P11) → (P5) → (P9) ∨ (P12)) ∧ ((P1) → (P10) → (P5) → (P13) ∨ (P8)) ∧ ((P4) → (P13) → (P6) → (P5)) ∧ ((P7) → (P3) → (P12) → (P5)))) → (¬(P5)) := by
+theorem propLogic186 (P1 P2 P3 : Prop) : (P1) → (P1) → (P3) → ((((P1) → (P1) → (P3) → (P2)) ∧ ((P1) → (P1) → (P3) → (P2)))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic187 (P1 P2 P3 P4 P5 : Prop) : (¬(P2)) → (P3) → ((((P2) → (P1) → (P3)) ∧ ((P3) → (P1) → (P2)) ∧ ((P4) → (P1) → (P5)) ∧ ((P5) → (P1) → (P4)))) → (¬(P1)) := by
+theorem propLogic187 (P1 P2 P3 P4 P5 P6 : Prop) : (P1) → (P5) → (P6) → (P3) → (P2) → ((((P3) → (P2) → (P1) → (P5) → (P6) → (P4)) ∧ ((P1) → (P5) → (P6) → (P3) → (P2) → (P4)))) → (P4) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic188 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 : Prop) : (P2) → (P8) → (¬(P6)) → (P11) → (P9) → ((((P12) → (P1) → (P4) → (P5)) ∧ ((P2) → (P11) → (P4) → (P6)) ∧ ((P12) → (P10) → (P1) → (P7) → (P3) → (P5)) ∧ ((P2) → (P8) → (P11) → (P9) → (P3) → (P6)))) → (¬(P3)) := by
+theorem propLogic188 (P1 P2 P3 P4 : Prop) : (P4) → (P1) → (¬(P3)) → ((P2) → (P4) → (P1) → (P3)) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic189 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 : Prop) : (P9) → (P10) → (P5) → (P4) → (¬(P2)) → ((((P9) → (P10) → (P5) → (P4) → (P1) → (P2)) ∧ ((P9) → (P10) → (P5) → (P4) → (P1) → (P3)) ∧ ((P5) → (P4) → (P7) → (P8) → (P6)))) → (¬(P1)) := by
+theorem propLogic189 (P1 P2 P3 P4 : Prop) : (P3) → (P1) → (¬(P2)) → ((P4) → (P3) → (P1) → (P2)) → (¬(P4)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic190 (P1 P2 P3 : Prop) : (¬(P3)) → (¬(P1)) → ((((P3) → (P2)) ∧ ((P1) → (P2)) ∧ ((P2) → (P3) ∨ (P1)))) → (¬(P2)) := by
+theorem propLogic190 (P1 P2 P3 P4 P5 : Prop) : (P5) → (P2) → (P1) → (¬(P4)) → ((P3) → (P5) → (P2) → (P1) → (P4)) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic191 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 : Prop) : (P10) → (P9) → (P4) → (P5) → (¬(P1)) → ((((P10) → (P9) → (P4) → (P5) → (P2) → (P3)) ∧ ((P10) → (P9) → (P4) → (P5) → (P2) → (P1)) ∧ ((P4) → (P5) → (P8) → (P6) → (P7)))) → (¬(P2)) := by
+theorem propLogic191 (P1 P2 P3 P4 : Prop) : (P1) → (P4) → (¬(P3)) → ((P2) → (P1) → (P4) → (P3)) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic192 (P1 P2 P3 : Prop) : (¬(P3)) → ((((P2) → (P3)) ∧ ((P2) → (P1)))) → (¬(P2)) := by
+theorem propLogic192 (P1 P2 P3 P4 P5 : Prop) : (P5) → (¬(P4)) → ((((P3) → (P1) → (P2)) ∧ ((P2) → (P1) → (P3)) ∧ ((P5) → (P1) → (P4)) ∧ ((P4) → (P1) → (P5)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic193 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 : Prop) : (P2) → (¬(P6)) → (P11) → ((((P12) → (P1) → (P4) → (P5)) ∧ ((P2) → (P11) → (P4) → (P6)) ∧ ((P12) → (P10) → (P1) → (P7) → (P3) → (P5)) ∧ ((P2) → (P8) → (P11) → (P9) → (P3) → (P6)))) → (¬(P4)) := by
+theorem propLogic193 (P1 P2 P3 P4 P5 : Prop) : (¬(P4)) → (P5) → ((((P2) → (P1) → (P3)) ∧ ((P3) → (P1) → (P2)) ∧ ((P4) → (P1) → (P5)) ∧ ((P5) → (P1) → (P4)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic194 (P1 P2 P3 P4 P5 : Prop) : (P4) → (¬(P5)) → ((((P2) → (P1) → (P3)) ∧ ((P3) → (P1) → (P2)) ∧ ((P4) → (P1) → (P5)) ∧ ((P5) → (P1) → (P4)))) → (¬(P1)) := by
+theorem propLogic194 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 : Prop) : (P12) → (P10) → (P1) → (P7) → (¬(P5)) → ((((P12) → (P1) → (P4) → (P5)) ∧ ((P2) → (P11) → (P4) → (P6)) ∧ ((P12) → (P10) → (P1) → (P7) → (P3) → (P5)) ∧ ((P2) → (P8) → (P11) → (P9) → (P3) → (P6)))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic195 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P6) → (P7) → (P4) → (¬(P2)) → ((((P6) → (P7) → (P4) → (P1) → (P2)) ∧ ((P6) → (P7) → (P5) → (P1) → (P3)))) → (¬(P1)) := by
+theorem propLogic195 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 : Prop) : (P9) → (P10) → (P4) → (P5) → (¬(P2)) → ((((P9) → (P10) → (P4) → (P5) → (P1) → (P2)) ∧ ((P9) → (P10) → (P4) → (P5) → (P1) → (P3)) ∧ ((P4) → (P5) → (P7) → (P8) → (P6)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic196 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P7) → (P6) → (P4) → (¬(P2)) → ((((P7) → (P6) → (P5) → (P1) → (P3)) ∧ ((P7) → (P6) → (P4) → (P1) → (P2)))) → (¬(P1)) := by
+theorem propLogic196 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 : Prop) : (P12) → (P1) → (¬(P5)) → ((((P12) → (P1) → (P4) → (P5)) ∧ ((P2) → (P11) → (P4) → (P6)) ∧ ((P12) → (P10) → (P1) → (P7) → (P3) → (P5)) ∧ ((P2) → (P8) → (P11) → (P9) → (P3) → (P6)))) → (¬(P4)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic197 (P1 P2 P3 P4 : Prop) : (P1) → (P2) → (¬(P4)) → ((P1) → (P2) → (P3) → (P4)) → (¬(P3)) := by
+theorem propLogic197 (P1 P2 P3 P4 P5 : Prop) : (P1) → (¬(P4)) → ((((P2) → (P3) → (P5)) ∧ ((P1) → (P3) → (P4)))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic198 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (¬(P5)) → (P6) → ((((P13) → (P12) → (P5) → (P2) → (P6) ∨ (P3)) ∧ ((P13) → (P12) → (P5) → (P2) → (P6) ∨ (P1)) ∧ ((P5) → (P11) → (P9) → (P6) ∨ (P10)) ∧ ((P7) → (P8) → (P4)) ∧ ((P6) → (P8) → (P5)))) → (¬(P8)) := by
+theorem propLogic198 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 : Prop) : (P9) → (P10) → (¬(P5)) → (P4) → (¬(P2)) → ((((P9) → (P10) → (P4) → (P1) → (P5) ∨ (P2)) ∧ ((P9) → (P10) → (P4) → (P1) → (P5) ∨ (P3)) ∧ ((P4) → (P7) → (P8) → (P5) ∨ (P6)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic199 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (¬(P4)) → (P7) → ((((P12) → (P13) → (P4) → (P1) → (P7) ∨ (P2)) ∧ ((P12) → (P13) → (P4) → (P1) → (P7) ∨ (P3)) ∧ ((P4) → (P10) → (P11) → (P7) ∨ (P9)) ∧ ((P6) → (P8) → (P5)) ∧ ((P7) → (P8) → (P4)))) → (¬(P8)) := by
+theorem propLogic199 (P1 P2 P3 P4 : Prop) : (P1) → (P3) → (¬(P4)) → ((P1) → (P3) → (P2) → (P4)) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic200 (P1 P2 P3 : Prop) : (P1) → (P2) → ((((P1) → (P2) → (P3)))) → (P3) := by
+theorem propLogic200 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (¬(P13)) → (P1) → (P10) → (¬(P8)) → ((((P2) → (P11) → (P5) → (P9) ∨ (P12)) ∧ ((P1) → (P10) → (P5) → (P13) ∨ (P8)) ∧ ((P4) → (P13) → (P6) → (P5)) ∧ ((P7) → (P3) → (P12) → (P5)))) → (¬(P5)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic201 (P1 P2 P3 P4 P5 : Prop) : (P2) → (P1) → (P5) → (P4) → ((((P2) → (P1) → (P5) → (P4) → (P3)) ∧ ((P2) → (P1) → (P3) → (P5)) ∧ ((P2) → (P1) → (P3) → (P4)))) → (P3) := by
+theorem propLogic201 (P1 P2 P3 P4 P5 : Prop) : (¬(P2)) → (P3) → ((((P2) → (P1) → (P3)) ∧ ((P3) → (P1) → (P2)) ∧ ((P4) → (P1) → (P5)) ∧ ((P5) → (P1) → (P4)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic202 (P1 P2 P3 : Prop) : (¬(P3)) → ((((P2) → (P1)) ∧ ((P2) → (P3)) ∧ ((P1) → (P3) → (P2)))) → (¬(P2)) := by
+theorem propLogic202 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P5) → (P3) → (¬(P4)) → ((P1) → (P5) → (P3) → (¬(P2)) → (P4)) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic203 (P1 P2 P3 P4 : Prop) : (P2) → (P3) → (¬(P4)) → ((P2) → (P3) → (P1) → (P4)) → (¬(P1)) := by
+theorem propLogic203 (P1 P2 P3 : Prop) : (P3) → ((((P3) → (P1)) ∧ ((P2) → (P1)) ∧ ((P1) → (P3) ∨ (P2)))) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic204 (P1 P2 P3 P4 : Prop) : (P2) → (P4) → (¬(P3)) → ((P2) → (P4) → (P1) → (P3)) → (¬(P1)) := by
+theorem propLogic204 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 : Prop) : (P9) → (P10) → (P5) → (P4) → (¬(P2)) → ((((P9) → (P10) → (P5) → (P4) → (P1) → (P2)) ∧ ((P9) → (P10) → (P5) → (P4) → (P1) → (P3)) ∧ ((P5) → (P4) → (P7) → (P8) → (P6)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic205 (P1 P2 P3 : Prop) : (P1) → (¬(P3)) → ((P1) → (¬(P3)) → (¬(P2))) → (¬(P2)) := by
+theorem propLogic205 (P1 P2 P3 : Prop) : (¬(P3)) → (¬(P1)) → ((((P3) → (P2)) ∧ ((P1) → (P2)) ∧ ((P2) → (P3) ∨ (P1)))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic206 (P1 P2 P3 : Prop) : (¬(P2)) → ((((P3) → (P2)) ∧ ((P3) → (P1)) ∧ ((P2) → (P1) → (P3)))) → (¬(P3)) := by
+theorem propLogic206 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 : Prop) : (P10) → (P9) → (P4) → (P5) → (¬(P1)) → ((((P10) → (P9) → (P4) → (P5) → (P2) → (P3)) ∧ ((P10) → (P9) → (P4) → (P5) → (P2) → (P1)) ∧ ((P4) → (P5) → (P8) → (P6) → (P7)))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic207 (P1 P2 P3 : Prop) : (¬(P3)) → ((((P2) → (P3)) ∧ ((P1) → (P3)))) → (¬(P2)) := by
+theorem propLogic207 (P1 P2 P3 P4 : Prop) : (P1) → (¬(P2)) → (¬(P4)) → ((P3) → (P1) → (¬(P2)) → (P4)) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic208 (P1 P2 : Prop) : ((((P1) → False) ∧ ((P2) → False))) → (¬(P1)) := by
+theorem propLogic208 (P1 P2 P3 P4 P5 : Prop) : (P4) → (¬(P5)) → ((((P2) → (P1) → (P3)) ∧ ((P3) → (P1) → (P2)) ∧ ((P4) → (P1) → (P5)) ∧ ((P5) → (P1) → (P4)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic209 (P1 P2 : Prop) : ((((P1) → False) ∧ ((P2) → False))) → (¬(P2)) := by
+theorem propLogic209 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P6) → (P7) → (P4) → (¬(P2)) → ((((P6) → (P7) → (P4) → (P1) → (P2)) ∧ ((P6) → (P7) → (P5) → (P1) → (P3)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic210 (P1 P2 P3 : Prop) : (¬(P3)) → ((((P2) → (P3)) ∧ ((P1) → (P3)))) → (¬(P1)) := by
+theorem propLogic210 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P7) → (P6) → (P5) → (¬(P3)) → ((((P7) → (P6) → (P5) → (P1) → (P3)) ∧ ((P7) → (P6) → (P4) → (P1) → (P2)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic211 (P1 P2 P3 : Prop) : (P1) → (¬(P2)) → ((((P1) → (P3) → (P2)))) → (¬(P3)) := by
+theorem propLogic211 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 : Prop) : (P10) → (P9) → (P4) → (P5) → (¬(P2)) → ((((P10) → (P9) → (P4) → (P5) → (P1) → (P3)) ∧ ((P10) → (P9) → (P4) → (P5) → (P1) → (P2)) ∧ ((P4) → (P5) → (P8) → (P7) → (P6)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic212 (P1 P2 P3 P4 P5 : Prop) : (P2) → (¬(P3)) → ((((P2) → (P1) → (P3)) ∧ ((P3) → (P1) → (P2)) ∧ ((P4) → (P1) → (P5)) ∧ ((P5) → (P1) → (P4)))) → (¬(P1)) := by
+theorem propLogic212 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (P4) → (P13) → (P6) → ((((P2) → (P11) → (P5) → (P9) ∨ (P12)) ∧ ((P1) → (P10) → (P5) → (P13) ∨ (P8)) ∧ ((P4) → (P13) → (P6) → (P5)) ∧ ((P7) → (P3) → (P12) → (P5)))) → (P5) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic213 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P11) → (P1) → ((((P9) → (P10) → (P11) → (P1) → (P2) → (P3)) ∧ ((P9) → (P10) → (P11) → (P1) → (P2) → (P4)) ∧ ((P11) → (P1) → (P7) → (P8) → (P6)) ∧ ((P11) → (P1) → (P5) → False))) → (¬(P5)) := by
+theorem propLogic213 (P1 P2 P3 P4 P5 P6 P7 P8 : Prop) : (P5) → (P4) → ((((P5) → (P4) → (P3)) ∧ ((P5) → (P7) → (P6)) ∧ ((P2) → (P8) → (P1) → (P4) → (P3)) ∧ ((P2) → (P8) → (P1) → (P7) → (P6)))) → (P3) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic214 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P9) → (P10) → (P11) → (P1) → (¬(P3)) → ((((P9) → (P10) → (P11) → (P1) → (P2) → (P3)) ∧ ((P9) → (P10) → (P11) → (P1) → (P2) → (P4)) ∧ ((P11) → (P1) → (P7) → (P8) → (P6)) ∧ ((P11) → (P1) → (P5) → False))) → (¬(P2)) := by
+theorem propLogic214 (P1 P2 P3 P4 P5 P6 P7 P8 : Prop) : (P5) → (P7) → ((((P5) → (P4) → (P3)) ∧ ((P5) → (P7) → (P6)) ∧ ((P2) → (P8) → (P1) → (P4) → (P3)) ∧ ((P2) → (P8) → (P1) → (P7) → (P6)))) → (P6) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic215 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P9) → (P10) → (P1) → (P11) → (¬(P4)) → ((((P9) → (P10) → (P1) → (P11) → (P2) → (P3)) ∧ ((P9) → (P10) → (P1) → (P11) → (P2) → (P4)) ∧ ((P1) → (P11) → (P7) → (P8) → (P6)) ∧ ((P1) → (P11) → (P5) → False))) → (¬(P2)) := by
+theorem propLogic215 (P1 P2 P3 : Prop) : (P1) → (P3) → ((((P1) → (P3) → (P2)) ∧ ((P1) → (P2) → (P3)))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic216 (P1 P2 P3 P4 : Prop) : (P2) → (P3) → (¬(P1)) → ((P2) → (P3) → (¬(P4)) → (P1)) → (P4) := by
+theorem propLogic216 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P11) → (P1) → ((((P9) → (P10) → (P11) → (P1) → (P2) → (P3)) ∧ ((P9) → (P10) → (P11) → (P1) → (P2) → (P4)) ∧ ((P11) → (P1) → (P7) → (P8) → (P6)) ∧ ((P11) → (P1) → (P5) → False))) → (¬(P5)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic217 (P1 P2 P3 P4 : Prop) : (P4) → (P2) → (¬(P3)) → ((P1) → (P4) → (P2) → (P3)) → (¬(P1)) := by
+theorem propLogic217 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P9) → (P10) → (P11) → (P1) → (¬(P3)) → ((((P9) → (P10) → (P11) → (P1) → (P2) → (P3)) ∧ ((P9) → (P10) → (P11) → (P1) → (P2) → (P4)) ∧ ((P11) → (P1) → (P7) → (P8) → (P6)) ∧ ((P11) → (P1) → (P5) → False))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic218 (P1 P2 P3 : Prop) : (P3) → (¬(P2)) → ((((P3) → (P1) → (P2)) ∧ ((P2) → (P1) → (P3)))) → (¬(P1)) := by
+theorem propLogic218 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P9) → (P10) → (P1) → (P11) → (¬(P4)) → ((((P9) → (P10) → (P1) → (P11) → (P2) → (P3)) ∧ ((P9) → (P10) → (P1) → (P11) → (P2) → (P4)) ∧ ((P1) → (P11) → (P7) → (P8) → (P6)) ∧ ((P1) → (P11) → (P5) → False))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic219 (P1 P2 : Prop) : (P2) → (P2) → (((P1) ↔ (P2) ∧ (P2))) → (P1) := by
+theorem propLogic219 (P1 P2 P3 P4 : Prop) : (P3) → (P4) → (¬(P1)) → ((P3) → (P4) → (P2) → (P1)) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic220 (P1 P2 : Prop) : (¬(P2)) → (((P1) ↔ (P2) ∧ (P2))) → (¬(P1)) := by
+theorem propLogic220 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (¬(P4)) → (P7) → ((((P12) → (P13) → (P4) → (P1) → (P7) ∨ (P2)) ∧ ((P12) → (P13) → (P4) → (P1) → (P7) ∨ (P3)) ∧ ((P4) → (P10) → (P11) → (P7) ∨ (P9)) ∧ ((P6) → (P8) → (P5)) ∧ ((P7) → (P8) → (P4)))) → (¬(P8)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic221 (P1 P2 : Prop) : (¬(P2)) → (¬(P2)) → ((((P2) → (P1)) ∧ ((P2) → (P1)) ∧ ((P1) → (P2) ∨ (P2)))) → (¬(P1)) := by
+theorem propLogic221 (P1 P2 P3 P4 : Prop) : (P2) → (P4) → (¬(P3)) → ((P2) → (P4) → (P1) → (P3)) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic222 (P1 P2 : Prop) : (P2) → (P2) → ((P2) → (P2) → (P1)) → (P1) := by
+theorem propLogic222 (P1 P2 P3 : Prop) : (P1) → (¬(P3)) → ((P1) → (¬(P3)) → (¬(P2))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic223 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P3) → (P2) → (¬(P5)) → ((P1) → (P3) → (P2) → (¬(P5)) → (P4)) → (P4) := by
+theorem propLogic223 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((((P2) → (P3) ∨ (P1)))) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic224 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 : Prop) : (P11) → (P2) → (¬(P6)) → ((((P11) → (P2) → (P4) → (P6)) ∧ ((P1) → (P12) → (P4) → (P5)) ∧ ((P11) → (P9) → (P2) → (P8) → (P3) → (P6)) ∧ ((P1) → (P7) → (P12) → (P10) → (P3) → (P5)))) → (¬(P4)) := by
+theorem propLogic224 (P1 P2 P3 : Prop) : (¬(P2)) → ((((P3) → (P2)) ∧ ((P3) → (P1)) ∧ ((P2) → (P1) → (P3)))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic225 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 : Prop) : (P11) → (P9) → (P2) → (P8) → (¬(P6)) → ((((P11) → (P2) → (P4) → (P6)) ∧ ((P1) → (P12) → (P4) → (P5)) ∧ ((P11) → (P9) → (P2) → (P8) → (P3) → (P6)) ∧ ((P1) → (P7) → (P12) → (P10) → (P3) → (P5)))) → (¬(P3)) := by
+theorem propLogic225 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((((P2) → (P1) → (P3)) ∧ ((P3) → (P1) → (P2)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic226 (P1 P2 P3 P4 P5 : Prop) : (P2) → (¬(P5)) → ((((P1) → (P3) → (P4)) ∧ ((P2) → (P3) → (P5)))) → (¬(P3)) := by
+theorem propLogic226 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (P12) → (P13) → (P4) → (¬(P7)) → (¬(P3)) → ((((P12) → (P13) → (P4) → (P1) → (P7) ∨ (P2)) ∧ ((P12) → (P13) → (P4) → (P1) → (P7) ∨ (P3)) ∧ ((P4) → (P10) → (P11) → (P7) ∨ (P9)) ∧ ((P6) → (P8) → (P5)) ∧ ((P7) → (P8) → (P4)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic227 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P11) → (P1) → ((((P10) → (P9) → (P11) → (P1) → (P2) → (P4)) ∧ ((P10) → (P9) → (P11) → (P1) → (P2) → (P3)) ∧ ((P11) → (P1) → (P8) → (P7) → (P6)) ∧ ((P11) → (P1) → (P5) → False))) → (¬(P5)) := by
+theorem propLogic227 (P1 P2 P3 : Prop) : (¬(P3)) → ((((P2) → (P3)) ∧ ((P1) → (P3)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic228 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P10) → (P9) → (P11) → (P1) → (¬(P3)) → ((((P10) → (P9) → (P11) → (P1) → (P2) → (P4)) ∧ ((P10) → (P9) → (P11) → (P1) → (P2) → (P3)) ∧ ((P11) → (P1) → (P8) → (P7) → (P6)) ∧ ((P11) → (P1) → (P5) → False))) → (¬(P2)) := by
+theorem propLogic228 (P1 P2 P3 P4 P5 : Prop) : (P3) → (¬(P4)) → ((((P3) → (P2) → (P4)) ∧ ((P3) → (P1) → (P4)) ∧ ((P3) → (P5) → (P4)))) → (¬(P5)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic229 (P1 P2 P3 P4 P5 : Prop) : (P2) → (P1) → (¬(P4)) → ((((P2) → (P1) → (P5) → (P4) → (P3)) ∧ ((P2) → (P1) → (P3) → (P5)) ∧ ((P2) → (P1) → (P3) → (P4)))) → (¬(P3)) := by
+theorem propLogic229 (P1 P2 P3 P4 P5 : Prop) : (P2) → (¬(P3)) → ((((P2) → (P1) → (P3)) ∧ ((P3) → (P1) → (P2)) ∧ ((P4) → (P1) → (P5)) ∧ ((P5) → (P1) → (P4)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic230 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P9) → (P10) → (P11) → (P1) → (¬(P4)) → ((((P9) → (P10) → (P11) → (P1) → (P2) → (P3)) ∧ ((P9) → (P10) → (P11) → (P1) → (P2) → (P4)) ∧ ((P11) → (P1) → (P7) → (P8) → (P6)) ∧ ((P11) → (P1) → (P5) → False))) → (¬(P2)) := by
+theorem propLogic230 (P1 P2 P3 P4 : Prop) : (P3) → (¬(P2)) → (¬(P4)) → ((P3) → (P1) → (¬(P2)) → (P4)) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic231 (P1 P2 P3 P4 P5 : Prop) : (P2) → (P1) → (¬(P5)) → ((((P2) → (P1) → (P5) → (P3) → (P4)) ∧ ((P2) → (P1) → (P4) → (P5)) ∧ ((P2) → (P1) → (P4) → (P3)))) → (¬(P4)) := by
+theorem propLogic231 (P1 P2 : Prop) : (P2) → (P2) → (((P1) ↔ (P2) ∧ (P2))) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic232 (P1 P2 P3 P4 P5 : Prop) : (P4) → (P5) → (P1) → (¬(P3)) → ((P2) → (P4) → (P5) → (P1) → (P3)) → (¬(P2)) := by
+theorem propLogic232 (P1 P2 : Prop) : (¬(P2)) → (((P1) ↔ (P2) ∧ (P2))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic233 (P1 P2 P3 P4 : Prop) : (¬(P3)) → (P4) → (¬(P2)) → ((P1) → (¬(P3)) → (P4) → (P2)) → (¬(P1)) := by
+theorem propLogic233 (P1 P2 : Prop) : (¬(P2)) → (¬(P2)) → ((((P2) → (P1)) ∧ ((P2) → (P1)) ∧ ((P1) → (P2) ∨ (P2)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic234 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P11) → (P1) → (P8) → (P7) → ((((P10) → (P9) → (P11) → (P1) → (P2) → (P4)) ∧ ((P10) → (P9) → (P11) → (P1) → (P2) → (P3)) ∧ ((P11) → (P1) → (P8) → (P7) → (P6)) ∧ ((P11) → (P1) → (P5) → False))) → (P6) := by
+theorem propLogic234 (P1 P2 : Prop) : (P2) → (P2) → ((P2) → (P2) → (P1)) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic235 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P6) → (P7) → (P5) → (¬(P3)) → ((((P6) → (P7) → (P4) → (P1) → (P2)) ∧ ((P6) → (P7) → (P5) → (P1) → (P3)))) → (¬(P1)) := by
+theorem propLogic235 (P1 P2 P3 : Prop) : (P3) → (P3) → (¬(P1)) → (¬(P1)) → ((((P3) → (P3) → (P1) ∨ (P1) ∨ (P2)))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic236 (P1 P2 P3 P4 : Prop) : (P4) → (P3) → (¬(P2)) → ((P4) → (P3) → (P1) → (P2)) → (¬(P1)) := by
+theorem propLogic236 (P1 P2 P3 P4 P5 : Prop) : (P5) → (P4) → (¬(P2)) → (¬(P1)) → ((((P5) → (P4) → (P2) ∨ (P1) ∨ (P3)))) → (P3) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic237 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((P2) → (¬(P1)) → (P3)) → (P1) := by
+theorem propLogic237 (P1 P2 P3 P4 : Prop) : (P2) → (P3) → (¬(P1)) → ((P2) → (P3) → (¬(P4)) → (P1)) → (P4) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic238 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P9) → (P10) → (P1) → (P11) → (¬(P3)) → ((((P9) → (P10) → (P1) → (P11) → (P2) → (P3)) ∧ ((P9) → (P10) → (P1) → (P11) → (P2) → (P4)) ∧ ((P1) → (P11) → (P7) → (P8) → (P6)) ∧ ((P1) → (P11) → (P5) → False))) → (¬(P2)) := by
+theorem propLogic238 (P1 P2 P3 : Prop) : (P3) → (¬(P2)) → ((((P3) → (P1) → (P2)) ∧ ((P2) → (P1) → (P3)))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic239 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P1) → (P11) → (P7) → (P8) → ((((P9) → (P10) → (P1) → (P11) → (P2) → (P3)) ∧ ((P9) → (P10) → (P1) → (P11) → (P2) → (P4)) ∧ ((P1) → (P11) → (P7) → (P8) → (P6)) ∧ ((P1) → (P11) → (P5) → False))) → (P6) := by
+theorem propLogic239 (P1 P2 P3 P4 P5 : Prop) : (P4) → (P5) → (¬(P1)) → (¬(P2)) → ((((P4) → (P5) → (P1) ∨ (P2) ∨ (P3)))) → (P3) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic240 (P1 P2 P3 P4 P5 : Prop) : (P4) → (P3) → ((((P4) → (P3) → (P1)) ∧ ((P2) → (P5) → (P1)))) → (P1) := by
+theorem propLogic240 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 : Prop) : (P11) → (P2) → (¬(P6)) → ((((P11) → (P2) → (P4) → (P6)) ∧ ((P1) → (P12) → (P4) → (P5)) ∧ ((P11) → (P9) → (P2) → (P8) → (P3) → (P6)) ∧ ((P1) → (P7) → (P12) → (P10) → (P3) → (P5)))) → (¬(P4)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic241 (P1 P2 P3 P4 P5 P6 P7 P8 : Prop) : (P5) → (P7) → ((((P5) → (P4) → (P3)) ∧ ((P5) → (P7) → (P6)) ∧ ((P1) → (P8) → (P2) → (P4) → (P3)) ∧ ((P1) → (P8) → (P2) → (P7) → (P6)))) → (P6) := by
+theorem propLogic241 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 : Prop) : (P11) → (P9) → (P2) → (P8) → (¬(P6)) → ((((P11) → (P2) → (P4) → (P6)) ∧ ((P1) → (P12) → (P4) → (P5)) ∧ ((P11) → (P9) → (P2) → (P8) → (P3) → (P6)) ∧ ((P1) → (P7) → (P12) → (P10) → (P3) → (P5)))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic242 (P1 P2 P3 P4 P5 : Prop) : (P3) → (¬(P2)) → ((((P3) → (P1) → (P2)) ∧ ((P2) → (P1) → (P3)) ∧ ((P5) → (P1) → (P4)) ∧ ((P4) → (P1) → (P5)))) → (¬(P1)) := by
+theorem propLogic242 (P1 P2 P3 P4 P5 : Prop) : (P2) → (¬(P5)) → ((((P1) → (P3) → (P4)) ∧ ((P2) → (P3) → (P5)))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic243 (P1 P2 P3 P4 : Prop) : (P1) → (P4) → (¬(P2)) → ((P1) → (P3) → (P4) → (P2)) → (¬(P3)) := by
+theorem propLogic243 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P11) → (P1) → ((((P10) → (P9) → (P11) → (P1) → (P2) → (P4)) ∧ ((P10) → (P9) → (P11) → (P1) → (P2) → (P3)) ∧ ((P11) → (P1) → (P8) → (P7) → (P6)) ∧ ((P11) → (P1) → (P5) → False))) → (¬(P5)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic244 (P1 P2 : Prop) : (P1) → ((P2) → (¬(P1))) → (¬(P2)) := by
+theorem propLogic244 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P10) → (P9) → (P11) → (P1) → (¬(P3)) → ((((P10) → (P9) → (P11) → (P1) → (P2) → (P4)) ∧ ((P10) → (P9) → (P11) → (P1) → (P2) → (P3)) ∧ ((P11) → (P1) → (P8) → (P7) → (P6)) ∧ ((P11) → (P1) → (P5) → False))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic245 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P5) → (¬(P4)) → (¬(P2)) → ((P3) → (P1) → (P5) → (¬(P4)) → (P2)) → (¬(P3)) := by
+theorem propLogic245 (P1 P2 P3 P4 P5 : Prop) : (P2) → (P1) → (¬(P4)) → ((((P2) → (P1) → (P5) → (P4) → (P3)) ∧ ((P2) → (P1) → (P3) → (P5)) ∧ ((P2) → (P1) → (P3) → (P4)))) → (¬(P3)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic246 (P1 P2 P3 P4 : Prop) : (¬(P3)) → ((((P1) ∨ (P4)) ∧ ((P2) → (P3)))) → (¬(P2)) := by
+theorem propLogic246 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P9) → (P10) → (P11) → (P1) → (¬(P4)) → ((((P9) → (P10) → (P11) → (P1) → (P2) → (P3)) ∧ ((P9) → (P10) → (P11) → (P1) → (P2) → (P4)) ∧ ((P11) → (P1) → (P7) → (P8) → (P6)) ∧ ((P11) → (P1) → (P5) → False))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic247 (P1 P2 P3 : Prop) : (P2) → (P1) → (((P3) ↔ (P2) ∧ (P1))) → (P3) := by
+theorem propLogic247 (P1 P2 P3 P4 : Prop) : (P4) → (P2) → (¬(P3)) → ((P1) → (P4) → (P2) → (P3)) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic248 (P1 P2 P3 : Prop) : (¬(P2)) → (((P3) ↔ (P2) ∧ (P1))) → (¬(P3)) := by
+theorem propLogic248 (P1 P2 P3 P4 P5 : Prop) : (P2) → (P1) → (¬(P5)) → ((((P2) → (P1) → (P5) → (P3) → (P4)) ∧ ((P2) → (P1) → (P4) → (P5)) ∧ ((P2) → (P1) → (P4) → (P3)))) → (¬(P4)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic249 (P1 P2 P3 : Prop) : (P1) → ((((P2) → (P3)) ∧ ((P1) → (P3)) ∧ ((P3) → (P2) ∨ (P1)))) → (P3) := by
+theorem propLogic249 (P1 P2 P3 P4 P5 : Prop) : (P4) → (P5) → (P1) → (¬(P3)) → ((P2) → (P4) → (P5) → (P1) → (P3)) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic250 (P1 P2 P3 : Prop) : (¬(P2)) → ((((P3) → (P2)) ∧ ((P3) → (P1)))) → (¬(P3)) := by
+theorem propLogic250 (P1 P2 P3 P4 P5 : Prop) : (P5) → (P1) → (P3) → (¬(P4)) → ((P5) → (P1) → (P3) → (P2) → (P4)) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic251 (P1 P2 P3 : Prop) : (P2) → ((((P2) → (P3)) ∧ ((P1) → (P3)) ∧ ((P3) → (P2) ∨ (P1)))) → (P3) := by
+theorem propLogic251 (P1 P2 P3 P4 : Prop) : (¬(P3)) → (P4) → (¬(P2)) → ((P1) → (¬(P3)) → (P4) → (P2)) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic252 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (P13) → (P12) → (P5) → (¬(P6)) → (¬(P1)) → ((((P13) → (P12) → (P5) → (P3) → (P6) ∨ (P2)) ∧ ((P13) → (P12) → (P5) → (P3) → (P6) ∨ (P1)) ∧ ((P5) → (P10) → (P9) → (P6) ∨ (P11)) ∧ ((P7) → (P8) → (P4)) ∧ ((P6) → (P8) → (P5)))) → (¬(P3)) := by
+theorem propLogic252 (P1 P2 P3 : Prop) : (¬(P3)) → (((P2) ↔ (P1) ∧ (P3))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic253 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P3) → (P4) → (¬(P5)) → ((P1) → (P3) → (P2) → (P4) → (P5)) → (¬(P2)) := by
+theorem propLogic253 (P1 P2 P3 : Prop) : (P1) → (P3) → (((P2) ↔ (P1) ∧ (P3))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic254 (P1 P2 P3 P4 P5 : Prop) : (¬(P3)) → (P2) → ((((P3) → (P1) → (P2)) ∧ ((P2) → (P1) → (P3)) ∧ ((P5) → (P1) → (P4)) ∧ ((P4) → (P1) → (P5)))) → (¬(P1)) := by
+theorem propLogic254 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P3) → (¬(P5)) → (¬(P4)) → ((P1) → (P3) → (P2) → (¬(P5)) → (P4)) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic255 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P2) → (P6) → (P7) → ((((P1) → (P2)) ∧ ((P1) → (P3)) ∧ ((P2) → (P5) → (P1)) ∧ ((P4) → (P3) → (P1)) ∧ ((P2) → (P6) → (P7) → (P1)))) → (P1) := by
+theorem propLogic255 (P1 P2 P3 : Prop) : (¬(P3)) → ((((P2) → (P1)) ∧ ((P2) → (P3)))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic256 (P1 P2 P3 : Prop) : (P1) → (¬(P2)) → ((((P1) → (P3) → (P2)) ∧ ((P1) → (P3) → (P2)))) → (¬(P3)) := by
+theorem propLogic256 (P1 P2 P3 P4 P5 : Prop) : (P4) → (P3) → ((((P4) → (P3) → (P1)) ∧ ((P2) → (P5) → (P1)))) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic257 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((((P2) → (P1) → (P3)) ∧ ((P3) → (P1) → (P2)))) → (¬(P1)) := by
+theorem propLogic257 (P1 P2 P3 P4 P5 P6 P7 P8 : Prop) : (P5) → (P7) → ((((P5) → (P4) → (P3)) ∧ ((P5) → (P7) → (P6)) ∧ ((P1) → (P8) → (P2) → (P4) → (P3)) ∧ ((P1) → (P8) → (P2) → (P7) → (P6)))) → (P6) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic258 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P4) → (¬(P1)) → (P5) → (P6) → (¬(P3)) → (¬(P2)) → ((P4) → (¬(P1)) → (P7) → (P5) → (P6) → (¬(P3)) → (P2)) → (¬(P7)) := by
+theorem propLogic258 (P1 P2 P3 P4 : Prop) : (P2) → (P3) → (¬(P4)) → ((P1) → (P2) → (P3) → (P4)) → (¬(P1)) := by
   classical
   tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic259 (P1 P2 P3 P4 : Prop) : (P4) → (P3) → (¬(P2)) → ((P4) → (P3) → (P1) → (P2)) → (¬(P1)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic260 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((P2) → (¬(P1)) → (P3)) → (P1) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic261 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P11) → (P1) → (P8) → (P7) → ((((P10) → (P9) → (P11) → (P1) → (P2) → (P4)) ∧ ((P10) → (P9) → (P11) → (P1) → (P2) → (P3)) ∧ ((P11) → (P1) → (P8) → (P7) → (P6)) ∧ ((P11) → (P1) → (P5) → False))) → (P6) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic262 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P5) → (¬(P4)) → (¬(P2)) → ((P3) → (P1) → (P5) → (¬(P4)) → (P2)) → (¬(P3)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic263 (P1 P2 P3 P4 P5 : Prop) : (P3) → (¬(P2)) → ((((P3) → (P1) → (P2)) ∧ ((P2) → (P1) → (P3)) ∧ ((P5) → (P1) → (P4)) ∧ ((P4) → (P1) → (P5)))) → (¬(P1)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic264 (P1 P2 P3 P4 : Prop) : (P1) → (P4) → (¬(P2)) → ((P1) → (P3) → (P4) → (P2)) → (¬(P3)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic265 (P1 P2 P3 P4 P5 : Prop) : (P5) → (P3) → (¬(P2)) → (¬(P1)) → ((((P5) → (P3) → (P2) ∨ (P1) ∨ (P4)))) → (P4) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic266 (P1 P2 P3 P4 : Prop) : (¬(P3)) → ((((P1) ∨ (P4)) ∧ ((P2) → (P3)))) → (¬(P2)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic267 (P1 P2 P3 : Prop) : (P2) → (P1) → (((P3) ↔ (P2) ∧ (P1))) → (P3) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic268 (P1 P2 P3 : Prop) : (¬(P2)) → (((P3) ↔ (P2) ∧ (P1))) → (¬(P3)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic269 (P1 P2 P3 : Prop) : (P1) → ((((P2) → (P3)) ∧ ((P1) → (P3)) ∧ ((P3) → (P2) ∨ (P1)))) → (P3) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic270 (P1 P2 P3 : Prop) : (¬(P2)) → ((((P3) → (P2)) ∧ ((P3) → (P1)))) → (¬(P3)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic271 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P3) → (P2) → (¬(P5)) → ((P1) → (P3) → (P2) → (¬(P5)) → (P4)) → (P4) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic272 (P1 P2 P3 P4 P5 P6 : Prop) : (P1) → (P6) → (P2) → (P5) → (¬(P4)) → ((P1) → (P6) → (P2) → (P3) → (P5) → (P4)) → (¬(P3)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic273 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (P3) → (P12) → (P7) → ((((P1) → (P10) → (P5) → (P8) ∨ (P13)) ∧ ((P2) → (P11) → (P5) → (P12) ∨ (P9)) ∧ ((P3) → (P12) → (P7) → (P5)) ∧ ((P6) → (P4) → (P13) → (P5)))) → (P5) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic274 (P1 P2 P3 P4 P5 : Prop) : (P4) → (P2) → ((((P4) → (P2) → (P3)) ∧ ((P1) → (P5) → (P3)))) → (P3) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic275 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P6) → (P3) → (P2) → (P9) → (P11) → ((((P6) → (P3) → (P2) → (P9) → (P11) → (P5)) ∧ ((P1) → (P8) → (P10) → (P7) → (P4) → (P5)))) → (P5) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic276 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P5) → (P3) → (¬(P2)) → ((P1) → (P5) → (P4) → (P3) → (P2)) → (¬(P4)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic277 (P1 P2 P3 P4 P5 : Prop) : (P3) → (P2) → (P4) → (¬(P5)) → ((P3) → (P2) → (P4) → (P1) → (P5)) → (¬(P1)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic278 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 : Prop) : (P1) → (P11) → (P7) → (P8) → ((((P9) → (P10) → (P1) → (P11) → (P2) → (P3)) ∧ ((P9) → (P10) → (P1) → (P11) → (P2) → (P4)) ∧ ((P1) → (P11) → (P7) → (P8) → (P6)) ∧ ((P1) → (P11) → (P5) → False))) → (P6) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic279 (P1 P2 P3 : Prop) : (P2) → ((((P2) → (P3)) ∧ ((P1) → (P3)) ∧ ((P3) → (P2) ∨ (P1)))) → (P3) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic280 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 : Prop) : (P13) → (P12) → (P5) → (¬(P6)) → (¬(P1)) → ((((P13) → (P12) → (P5) → (P3) → (P6) ∨ (P2)) ∧ ((P13) → (P12) → (P5) → (P3) → (P6) ∨ (P1)) ∧ ((P5) → (P10) → (P9) → (P6) ∨ (P11)) ∧ ((P7) → (P8) → (P4)) ∧ ((P6) → (P8) → (P5)))) → (¬(P3)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic281 (P1 P2 P3 : Prop) : (¬(P1)) → (¬(P3)) → ((P2) → (¬(P1)) → (P3)) → (¬(P2)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic282 (P1 P2 P3 : Prop) : (P3) → ((((P1) → (P2)) ∧ ((P3) → (P2)) ∧ ((P2) → (P1) ∨ (P3)))) → (P2) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic283 (P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 : Prop) : (P9) → (P10) → (¬(P5)) → (P4) → (¬(P1)) → ((((P9) → (P10) → (P4) → (P2) → (P5) ∨ (P1)) ∧ ((P9) → (P10) → (P4) → (P2) → (P5) ∨ (P3)) ∧ ((P4) → (P6) → (P8) → (P5) ∨ (P7)))) → (¬(P2)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic284 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P3) → (P4) → (¬(P5)) → ((P1) → (P3) → (P2) → (P4) → (P5)) → (¬(P2)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic285 (P1 P2 P3 P4 : Prop) : (P1) → (P2) → (¬(P4)) → ((P1) → (P2) → (P3) → (P4)) → (¬(P3)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic286 (P1 P2 P3 P4 P5 : Prop) : (P5) → (P1) → (P4) → (P2) → ((P5) → (P1) → (P4) → (P3) → (¬(P2))) → (¬(P3)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic287 (P1 P2 P3 P4 P5 : Prop) : (¬(P3)) → (P2) → ((((P3) → (P1) → (P2)) ∧ ((P2) → (P1) → (P3)) ∧ ((P5) → (P1) → (P4)) ∧ ((P4) → (P1) → (P5)))) → (¬(P1)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic288 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P2) → (P6) → (P7) → ((((P1) → (P2)) ∧ ((P1) → (P3)) ∧ ((P2) → (P5) → (P1)) ∧ ((P4) → (P3) → (P1)) ∧ ((P2) → (P6) → (P7) → (P1)))) → (P1) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic289 (P1 P2 P3 : Prop) : (P1) → (¬(P2)) → ((((P1) → (P3) → (P2)) ∧ ((P1) → (P3) → (P2)))) → (¬(P3)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogic290 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P4) → (¬(P1)) → (P5) → (P6) → (¬(P3)) → (¬(P2)) → ((P4) → (¬(P1)) → (P7) → (P5) → (P6) → (¬(P3)) → (P2)) → (¬(P7)) := by
+  classical
+  tauto
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.acyclic-implies-finitely-generated-homology» (X : Type _) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] :
+    TopologyByExample.FinitelyGeneratedHomologySpace X :=
+  TopologyByExample.CWComplexes.acyclic_finitelyGeneratedHomology
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -1523,6 +1723,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.admits-group-hfpp-implies-subsingleton» (X : Type _) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
     Subsingleton X :=
   TopologyByExample.HomeoGroups.admitsGroup_hfpp_subsingleton
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.admits-group-implies-completely-regular» (X : Type _) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
+    CompletelyRegularSpace X :=
+  TopologyByExample.completelyRegularSpace_of_admitsGroup
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -1555,6 +1763,22 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.almost-discrete-implies-completely-normal» (X : Type _) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
     CompletelyNormalSpace X :=
   TopologyByExample.AlmostDiscreteSpace.completelyNormalSpace
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.almost-discrete-implies-hfpp» (X : Type _) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
+    TopologyByExample.HomeomorphismFixedPointProperty X :=
+  TopologyByExample.almostDiscrete_hfpp
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.almost-discrete-implies-not-open-orbits» (X : Type _) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
+    ¬(TopologyByExample.OpenOrbitsSpace X) :=
+  TopologyByExample.almostDiscrete_not_openOrbits
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -1643,6 +1867,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X : Type _) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [T2Space X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
   TopologyByExample.BiconnectedSpace.totallyPathDisconnectedSpace
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.biconnected-t2-locally-connected-implies-subsingleton» (X : Type _) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [T2Space X] [LocallyConnectedSpace X] :
+    Subsingleton X :=
+  TopologyByExample.BiconnectedSpace.subsingleton_of_locallyConnectedSpace
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -1768,6 +2000,14 @@ theorem «conditional_rule.compact-t2-scattered-first-countable-implies-countabl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.compact-ultraconnected-nonempty-implies-contractible» (X : Type _) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.UltraconnectedSpace X] [Nonempty X] :
+    ContractibleSpace X :=
+  TopologyByExample.SpecializationContractions.compact_ultraconnected_contractible
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.compact-zero-dim-2nd-t1-no-iso-nonempty-implies-cdh» (X : Type _) [TopologicalSpace X] [CompactSpace X] [ZeroDimensionalSpace X] [SecondCountableTopology X] [T1Space X] (h5 : ¬(TopologyByExample.HasIsolatedPoint X)) [Nonempty X] :
     TopologyByExample.CountableDenseHomogeneousSpace X :=
   TopologyByExample.PolishSpaces.compact_zeroDimensional_secondCountable_t1_noIsolatedPoint_countableDenseHomogeneous h5
@@ -1819,6 +2059,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.connected-embeddable-in-real-line-implies-locally-compact» (X : Type _) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.EmbeddableInRealLine X] :
     LocallyCompactSpace X :=
   TopologyByExample.PolishSpaces.connected_embeddableInRealLine_locallyCompact
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.connected-embeddable-in-real-line-implies-locally-connected» (X : Type _) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.EmbeddableInRealLine X] :
+    LocallyConnectedSpace X :=
+  TopologyByExample.PolishSpaces.connected_embeddableInRealLine_locallyConnected
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -1888,6 +2136,14 @@ theorem «conditional_rule.connected-totally-disconnected-implies-discrete» (X 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.connected-totally-disconnected-implies-subsingleton» (X : Type _) [TopologicalSpace X] [PreconnectedSpace X] [TotallyDisconnectedSpace X] :
+    Subsingleton X :=
+  subsingleton_of_preconnected_totallyDisconnected
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X : Type _) [TopologicalSpace X] [PreconnectedSpace X] [ZeroDimensionalSpace X] :
     IndiscreteTopology X :=
   TopologyByExample.indiscreteTopology_of_preconnectedSpace
@@ -1899,6 +2155,22 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X : Type _) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
     ¬(CompletelyNormalSpace X) :=
   TopologyByExample.CompactHausdorff.containsBetaNat_not_completelyNormal
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.contractible-implies-acyclic» (X : Type _) [TopologicalSpace X] [ContractibleSpace X] :
+    TopologyByExample.AcyclicSpace X :=
+  TopologyByExample.CWComplexes.contractible_acyclic
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.contractible-implies-aspherical» (X : Type _) [TopologicalSpace X] [ContractibleSpace X] :
+    TopologyByExample.AsphericalSpace X :=
+  TopologyByExample.CWComplexes.contractible_aspherical
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -1931,6 +2203,22 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.countable-first-countable-implies-second-countable» (X : Type _) [TopologicalSpace X] [Countable X] [FirstCountableTopology X] :
     SecondCountableTopology X :=
   inferInstance
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.countable-implies-cardinality-less-than-c» (X : Type _) [TopologicalSpace X] [Countable X] :
+    Cardinal.mk X < Cardinal.continuum :=
+  TopologyByExample.countable_cardinalityLessThanContinuum
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.countable-implies-countable-dimensional» (X : Type _) [TopologicalSpace X] [Countable X] :
+    TopologyByExample.CountableDimensionalSpace X :=
+  TopologyByExample.countableDimensionalSpace_of_countable
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -1976,9 +2264,25 @@ theorem «conditional_rule.countable-not-discrete-not-cdh» (X : Type _) [Topolo
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.countable-power-admits-compatible-group» (X : Type _) [TopologicalSpace X] :
+    ((TopologyByExample.AdmitsTopologicalGroupStructure X) → (TopologyByExample.AdmitsTopologicalGroupStructure (ℕ → X))) :=
+  TopologyByExample.admitsTopologicalGroupStructure_power (ι := ℕ)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.countable-power-bihomogeneous» (X : Type _) [TopologicalSpace X] [TopologyByExample.BihomogeneousSpace X] :
     TopologyByExample.BihomogeneousSpace (ℕ → X) :=
   TopologyByExample.PolishSpaces.piNat_bihomogeneous
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.countable-power-closed-arc-dimension» (X : Type _) [TopologicalSpace X] :
+    ((T2Space X) → (TopologyByExample.FiniteDimensionalSpace (ℕ → X)) → (TopologyByExample.TotallyPathDisconnectedSpace X)) ∧ ((T2Space X) → (TopologyByExample.CountableDimensionalSpace (ℕ → X)) → (TopologyByExample.TotallyPathDisconnectedSpace X)) ∧ ((T2Space X) → (TopologyByExample.WeaklyInfiniteDimensionalSpace (ℕ → X)) → (TopologyByExample.TotallyPathDisconnectedSpace X)) :=
+  ⟨fun _ h ↦ Classical.byContradiction fun hn ↦ (TopologyByExample.countablePower_dimensions_of_not_totallyPathDisconnected hn).1 h, fun _ h ↦ Classical.byContradiction fun hn ↦ (TopologyByExample.countablePower_dimensions_of_not_totallyPathDisconnected hn).2.1 h, fun _ h ↦ Classical.byContradiction fun hn ↦ (TopologyByExample.countablePower_dimensions_of_not_totallyPathDisconnected hn).2.2 h⟩
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -2016,14 +2320,6 @@ theorem «conditional_rule.countable-power-discrete» (X : Type _) [TopologicalS
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.countable-power-group» (X : Type _) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
-    TopologyByExample.AdmitsTopologicalGroupStructure (ℕ → X) :=
-  TopologyByExample.PolishSpaces.piNat_admitsTopologicalGroupStructure
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
 theorem «conditional_rule.countable-power-has-closed-point» (X : Type _) [TopologicalSpace X] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint (ℕ → X))) :=
   TopologyByExample.countablePower_hasClosedPoint
@@ -2032,9 +2328,25 @@ theorem «conditional_rule.countable-power-has-closed-point» (X : Type _) [Topo
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.countable-power-hfpp-reflects» (X : Type _) [TopologicalSpace X] :
+    ((TopologyByExample.HomeomorphismFixedPointProperty (ℕ → X)) → (TopologyByExample.HomeomorphismFixedPointProperty X)) :=
+  TopologyByExample.power_hfpp_reflects (ι := ℕ)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.countable-power-homogeneous» (X : Type _) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] :
     TopologyByExample.HomogeneousSpace (ℕ → X) :=
   TopologyByExample.PolishSpaces.piNat_homogeneous
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.countable-power-locally-compact» (X : Type _) [TopologicalSpace X] :
+    ((LocallyCompactSpace (ℕ → X)) → (LocallyCompactSpace X)) ∧ ((LocallyCompactSpace (ℕ → X)) → (CompactSpace X)) ∧ ((LocallyCompactSpace X) → (CompactSpace X) → (LocallyCompactSpace (ℕ → X))) :=
+  ⟨fun h ↦ (TopologyByExample.locallyCompactSpace_pi_nat_iff.1 h).1, fun h ↦ (TopologyByExample.locallyCompactSpace_pi_nat_iff.1 h).2, fun h₁ h₂ ↦ TopologyByExample.locallyCompactSpace_pi_nat_iff.2 ⟨h₁, h₂⟩⟩
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -2075,14 +2387,6 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.countable-power-not-cds-of-not-td» (X : Type _) [TopologicalSpace X] :
     ((TopologyByExample.HasCountableDispersionSet (ℕ → X)) → (TotallyDisconnectedSpace X)) ∧ ((TopologyByExample.EmbeddableInRealLine (ℕ → X)) → (TotallyDisconnectedSpace X)) :=
   ⟨fun h ↦ Classical.byContradiction fun hntd ↦ TopologyByExample.PolishSpaces.piNat_not_hasCountableDispersionSet_of_not_totallyDisconnected hntd h, fun h ↦ Classical.byContradiction fun hntd ↦ TopologyByExample.PolishSpaces.piNat_not_embeddableInRealLine_of_not_totallyDisconnected hntd h⟩
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
-theorem «conditional_rule.countable-power-not-wid-of-not-tpd» (X : Type _) [TopologicalSpace X] :
-    ((T2Space X) → (TopologyByExample.WeaklyInfiniteDimensionalSpace (ℕ → X)) → (TopologyByExample.TotallyPathDisconnectedSpace X)) :=
-  fun ht2 h ↦ by let := ht2; exact Classical.byContradiction fun hntpd ↦ TopologyByExample.PolishSpaces.piNat_not_weaklyInfiniteDimensional_of_not_totallyPathDisconnected hntpd h
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -2272,6 +2576,14 @@ theorem «conditional_rule.cw-complex-implies-locally-connected» (X : Type _) [
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.cw-complex-implies-paracompact» (X : Type _) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
+    ParacompactSpace X :=
+  TopologyByExample.CWComplexes.cw_paracompact
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.cw-complex-implies-t2» (X : Type _) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
     T2Space X :=
   TopologyByExample.CWComplexes.cw_t2
@@ -2320,6 +2632,14 @@ theorem «conditional_rule.discrete-hfpp-implies-subsingleton» (X : Type _) [To
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.discrete-implies-compact-open-homeo-group» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.CompactOpenHomeoGroup X :=
+  TopologyByExample.HomeoGroups.discrete_compactOpenHomeoGroup
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.discrete-implies-completely-metrizable» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
     TopologicalSpace.IsCompletelyMetrizableSpace X :=
   TopologyByExample.isCompletelyMetrizableSpace_of_discreteTopology
@@ -2331,6 +2651,22 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.discrete-implies-countable-dense-homogeneous» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.CountableDenseHomogeneousSpace X :=
   TopologyByExample.PolishSpaces.countableDenseHomogeneous_of_discrete
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.discrete-implies-cw-complex» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.CWComplexSpace X :=
+  TopologyByExample.CWComplexes.discrete_cwComplexSpace
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.discrete-implies-fully-t4» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.FullyT4Space X :=
+  inferInstance
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -2440,6 +2776,14 @@ theorem «conditional_rule.embeddable-in-real-line-implies-has-countable-dispers
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.embeddable-in-real-line-implies-metrizable» (X : Type _) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] :
+    TopologicalSpace.MetrizableSpace X :=
+  TopologyByExample.embeddableInRealLine_metrizable
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.embeddable-in-real-line-implies-second-countable» (X : Type _) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] :
     SecondCountableTopology X :=
   TopologyByExample.embeddableInRealLine_secondCountable
@@ -2459,6 +2803,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.embeddable-in-real-line-nowhere-locally-compact-implies-zero-dimensional» (X : Type _) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.NowhereLocallyCompactSpace X] :
     ZeroDimensionalSpace X :=
   TopologyByExample.PolishSpaces.embeddableInRealLine_nowhereLocallyCompact_zeroDimensional
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.embeddable-in-real-line-tpd-implies-td» (X : Type _) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
+    TotallyDisconnectedSpace X :=
+  TopologyByExample.PolishSpaces.embeddableInRealLine_totallyPathDisconnected_totallyDisconnected
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -2544,6 +2896,14 @@ theorem «conditional_rule.fixed-point-property-implies-hfpp» (X : Type _) [Top
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.fully-t4-implies-normal» (X : Type _) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] :
+    NormalSpace X :=
+  inferInstance
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.has-isolated-point-implies-not-nowhere-locally-compact» (X : Type _) [TopologicalSpace X] [TopologyByExample.HasIsolatedPoint X] :
     ¬(TopologyByExample.NowhereLocallyCompactSpace X) :=
   TopologyByExample.PolishSpaces.hasIsolatedPoint_not_nowhereLocallyCompact
@@ -2555,6 +2915,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X : Type _) [TopologicalSpace X] [T2Space X] [LocallyPathConnectedSpace X] :
     TopologyByExample.LocallyArcConnectedSpace X :=
   TopologyByExample.locallyArcConnectedSpace_of_t2_locallyPathConnected
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.homogeneous-baire-cds-not-punctiform-implies-locally-connected» (X : Type _) [TopologicalSpace X] [T2Space X] [RegularSpace X] [SecondCountableTopology X] [BaireSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.HasCountableDispersionSet X] (h7 : ¬(TopologyByExample.PunctiformSpace X)) :
+    LocallyConnectedSpace X :=
+  TopologyByExample.PolishSpaces.locallyConnected_of_homogeneous_cds_not_punctiform h7
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -2672,14 +3040,6 @@ theorem «conditional_rule.indiscrete-nonempty-implies-admits-topological-group-
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.indiscrete-perfectly-normal» (X : Type _) [TopologicalSpace X] [IndiscreteTopology X] :
-    PerfectlyNormalSpace X :=
-  TopologyByExample.IndiscreteTopology.perfectlyNormalSpace
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
 theorem «conditional_rule.isolated-point-implies-second-category» (X : Type _) [TopologicalSpace X] [TopologyByExample.HasIsolatedPoint X] :
     ¬ IsMeagre (Set.univ : Set X) :=
   TopologyByExample.not_isMeagre_univ_of_hasIsolatedPoint
@@ -2760,6 +3120,14 @@ theorem «conditional_rule.locally-arc-connected-scattered-implies-discrete» (X
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.locally-compact-implies-core-compact» (X : Type _) [TopologicalSpace X] [LocallyCompactSpace X] :
+    TopologyByExample.CoreCompactSpace X :=
+  TopologyByExample.coreCompactSpace_of_locallyCompactSpace
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.locally-compact-implies-weakly-locally-compact» (X : Type _) [TopologicalSpace X] [LocallyCompactSpace X] :
     WeaklyLocallyCompactSpace X :=
   TopologyByExample.weaklyLocallyCompactSpace_of_locallyCompactSpace
@@ -2795,14 +3163,6 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X : Type _) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] :
     AlexandrovDiscrete X :=
   TopologyByExample.alexandrovDiscrete_of_locallyConnectedSpace
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
-theorem «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X : Type _) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] :
-    PerfectlyNormalSpace X :=
-  TopologyByExample.perfectlyNormalSpace_of_locallyConnected_zeroDimensional
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -2888,14 +3248,6 @@ theorem «conditional_rule.nlc-zero-dim-polish-nonempty-implies-cdh» (X : Type 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.nonempty-subsingleton-implies-admits-topological-group-structure» (X : Type _) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
-    TopologyByExample.AdmitsTopologicalGroupStructure X :=
-  TopologyByExample.PolishSpaces.nonempty_subsingleton_admitsTopologicalGroupStructure
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
 theorem «conditional_rule.nonempty-subsingleton-implies-contractible» (X : Type _) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
     ContractibleSpace X :=
   TopologyByExample.PolishSpaces.nonempty_subsingleton_contractible
@@ -2928,9 +3280,41 @@ theorem «conditional_rule.nonempty-subsingleton-implies-has-isolated-point» (X
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.nonempty-totally-path-disconnected-implies-not-euler-characteristic-zero» (X : Type _) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] [Nonempty X] :
+    ¬(TopologyByExample.EulerCharacteristicZeroSpace X) :=
+  TopologyByExample.TotallyPathDisconnectedSpace.not_eulerCharacteristicZeroSpace
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.nonempty-weakly-locally-compact-implies-not-nowhere-locally-compact» (X : Type _) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [Nonempty X] :
+    ¬(TopologyByExample.NowhereLocallyCompactSpace X) :=
+  TopologyByExample.not_nowhere_of_weaklyLocallyCompact
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.normal-finite-dimensional-implies-weakly-infinite-dimensional» (X : Type _) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.FiniteDimensionalSpace X] :
+    TopologyByExample.WeaklyInfiniteDimensionalSpace X :=
+  TopologyByExample.PolishSpaces.weaklyInfiniteDimensional_of_normal_finiteDimensional
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.normal-hausdorff-sigma-compact-totally-disconnected-implies-zero-dimensional» (X : Type _) [TopologicalSpace X] [NormalSpace X] [T2Space X] [SigmaCompactSpace X] [TotallyDisconnectedSpace X] :
     ZeroDimensionalSpace X :=
   TopologyByExample.SigmaCompactSeparation.zeroDimensionalSpace_of_sigmaCompactSpace
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.normal-less-than-continuum-implies-dim-at-most-one» (X : Type _) [TopologicalSpace X] [NormalSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) :
+    TopologyByExample.DimAtMostOneSpace X :=
+  TopologyByExample.PolishSpaces.dimAtMostOne_of_normal_small h2
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -2952,6 +3336,14 @@ theorem «conditional_rule.not-separable-implies-countable-dense-homogeneous» (
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.one-point-compactification-almost-discrete» (X : Type _) [TopologicalSpace X] :
+    ((DiscreteTopology X) → (Finite X) ∨ (TopologyByExample.AlmostDiscreteSpace (OnePoint X))) :=
+  fun hd ↦ or_iff_not_imp_left.mpr (TopologyByExample.OnePointActions.almostDiscrete hd)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.one-point-compactification-compact» (X : Type _) [TopologicalSpace X] :
     ((CompactSpace (OnePoint X))) :=
   inferInstance
@@ -2963,6 +3355,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.one-point-compactification-contains-beta-nat-reflects» (X : Type _) [TopologicalSpace X] :
     ((TopologyByExample.ContainsBetaNat (OnePoint X)) → (TopologyByExample.ContainsBetaNat X)) :=
   TopologyByExample.onePoint_containsBetaNat_reflects
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.one-point-compactification-core-compact» (X : Type _) [TopologicalSpace X] :
+    ((TopologyByExample.CoreCompactSpace (OnePoint X)) → (TopologyByExample.CoreCompactSpace X)) ∧ ((CompactSpace X) → (TopologyByExample.CoreCompactSpace X) → (TopologyByExample.CoreCompactSpace (OnePoint X))) ∧ ((TopologyByExample.KCSpace X) → (TopologyByExample.CoreCompactSpace X) → (TopologyByExample.CoreCompactSpace (OnePoint X))) :=
+  ⟨TopologyByExample.coreCompactSpace_of_onePoint, fun _ _ ↦ TopologyByExample.coreCompactSpace_onePoint_of_compact, fun _ _ ↦ TopologyByExample.coreCompactSpace_onePoint_of_kc⟩
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -3000,6 +3400,14 @@ theorem «conditional_rule.one-point-compactification-dim-at-most-one» (X : Typ
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.one-point-compactification-domain-transfers» (X : Type _) [TopologicalSpace X] :
+    ((T2Space X) → (TopologyByExample.SoberSpace (OnePoint X))) ∧ ((T2Space X) → (TopologyByExample.WellFilteredSpace (OnePoint X))) ∧ ((T2Space X) → (TopologyByExample.CoherentSpace (OnePoint X))) ∧ ((T2Space X) → (FirstCountableTopology X) → (TopologyByExample.KCSpace (OnePoint X))) ∧ ((LocallyCompactSpace (OnePoint X)) → (LocallyCompactSpace X)) ∧ ((BaireSpace (OnePoint X)) → (BaireSpace X)) :=
+  ⟨fun h ↦ @TopologyByExample.OnePoint.soberSpace_of_t2 X _ h, fun h ↦ @TopologyByExample.OnePoint.wellFilteredSpace_of_t2 X _ h, fun h ↦ @TopologyByExample.OnePoint.coherentSpace_of_t2 X _ h, fun h₁ h₂ ↦ @TopologyByExample.OnePoint.kcSpace_of_t2_of_firstCountable X _ h₁ h₂, fun h ↦ @TopologyByExample.OnePoint.locallyCompactSpace_of_onePoint X _ h, fun h ↦ @TopologyByExample.OnePoint.baireSpace_of_onePoint X _ h⟩
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.one-point-compactification-finite» (X : Type _) [TopologicalSpace X] :
     (Finite (OnePoint X)) ↔ (Finite X) :=
   TopologyByExample.OnePoint.finite_iff
@@ -3008,9 +3416,9 @@ theorem «conditional_rule.one-point-compactification-finite» (X : Type _) [Top
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.one-point-compactification-finite-dimensional» (X : Type _) [TopologicalSpace X] :
-    ((T2Space X) → (WeaklyLocallyCompactSpace X) → (TopologyByExample.FiniteDimensionalSpace X) → (TopologyByExample.FiniteDimensionalSpace (OnePoint X))) :=
-  fun ht2 hlc hfd ↦ by let := ht2; let := hlc; let := hfd; exact TopologyByExample.PolishSpaces.onePoint_finiteDimensional
+theorem «conditional_rule.one-point-compactification-finite-dimensional» (X : Type _) [TopologicalSpace X] [TopologyByExample.FiniteDimensionalSpace X] :
+    TopologyByExample.FiniteDimensionalSpace (OnePoint X) :=
+  TopologyByExample.onePoint_finiteDimensional_of_finiteDimensional
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -3040,9 +3448,9 @@ theorem «conditional_rule.one-point-compactification-polish-clauses» (X : Type
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.one-point-compactification-regular-iff» (X : Type _) [TopologicalSpace X] :
-    ((T1Space X) → (RegularSpace (OnePoint X)) → (T2Space X)) ∧ ((T1Space X) → (RegularSpace (OnePoint X)) → (WeaklyLocallyCompactSpace X)) ∧ ((T2Space X) → (WeaklyLocallyCompactSpace X) → (RegularSpace (OnePoint X))) :=
-  ⟨fun _ h ↦ (TopologyByExample.regularSpace_onePoint_iff.1 h).1, fun _ h ↦ (TopologyByExample.regularSpace_onePoint_iff.1 h).2, fun h₁ h₂ ↦ TopologyByExample.regularSpace_onePoint_iff.2 ⟨h₁, h₂⟩⟩
+theorem «conditional_rule.one-point-compactification-rigid» (X : Type _) [TopologicalSpace X] :
+    ((TopologyByExample.RigidSpace (OnePoint X)) → (TopologyByExample.RigidSpace X)) :=
+  (TopologyByExample.HomeoGroups.onePointExtension X).rigid
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -3160,6 +3568,14 @@ theorem «conditional_rule.path-dispersion-not-hyperconnected-implies-ultraconne
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.path-dispersion-not-locally-path-connected-implies-ultraconnected» (X : Type _) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.HasDispersionPoint X] (h3 : ¬(LocallyPathConnectedSpace X)) :
+    TopologyByExample.UltraconnectedSpace X :=
+  TopologyByExample.ultraconnectedSpace_of_path_dispersion_not_locallyPathConnected h3
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.perfectly-normal-implies-completely-normal» (X : Type _) [TopologicalSpace X] [PerfectlyNormalSpace X] :
     CompletelyNormalSpace X :=
   inferInstance
@@ -3168,9 +3584,25 @@ theorem «conditional_rule.perfectly-normal-implies-completely-normal» (X : Typ
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.perfectly-normal-implies-countably-paracompact» (X : Type _) [TopologicalSpace X] [PerfectlyNormalSpace X] :
+    TopologyByExample.CountablyParacompactSpace X :=
+  TopologyByExample.countablyParacompactSpace_of_perfectlyNormalSpace
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.polish-biconnected-implies-countable-dispersion-set» (X : Type _) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.BiconnectedSpace X] :
     TopologyByExample.HasCountableDispersionSet X :=
   inferInstance
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.polish-cdh-cds-locally-connected-implies-locally-compact» (X : Type _) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.HasCountableDispersionSet X] [LocallyConnectedSpace X] :
+    LocallyCompactSpace X :=
+  TopologyByExample.PolishSpaces.locallyCompact_of_polish_cdh_cds_locallyConnected
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -3218,14 +3650,6 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.product-compact.forward» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [CompactSpace X] [CompactSpace Y] :
     CompactSpace (X × Y) :=
   inferInstance
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
-theorem «conditional_rule.product-compact-perfectly-normal-second-countable-first» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] :
-    ((CompactSpace X) → (T2Space X) → (PerfectlyNormalSpace X) → (CompactSpace Y) → (T2Space Y) → (PerfectlyNormalSpace Y) → (SecondCountableTopology X) → (PerfectlyNormalSpace (X × Y))) :=
-  fun _ _ _ _ _ _ _ ↦ TopologyByExample.SuslinCantorCone.perfectlyNormalSpace_prod
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -3427,6 +3851,14 @@ theorem «conditional_rule.product-metrizable.forward» (X : Type _) (Y : Type _
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.product-normal-compact-regular-second-countable» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((NormalSpace X) → (TopologyByExample.CountablyParacompactSpace X) → (CompactSpace Y) → (RegularSpace Y) → (SecondCountableTopology Y) → (NormalSpace (X × Y))) ∧ ((CompactSpace X) → (RegularSpace X) → (SecondCountableTopology X) → (NormalSpace Y) → (TopologyByExample.CountablyParacompactSpace Y) → (NormalSpace (X × Y))) :=
+  ⟨fun _ _ _ _ _ ↦ TopologyByExample.normalSpace_prod_of_countablyParacompactSpace, fun _ _ _ _ _ ↦ TopologyByExample.normalSpace_prod_of_compact_regular_secondCountable_left⟩
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.product-not-fixed-point-property-clauses» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.FixedPointProperty (X × Y)) → (TopologyByExample.FixedPointProperty X)) ∧ ((TopologyByExample.FixedPointProperty (X × Y)) → (TopologyByExample.FixedPointProperty Y)) :=
   ⟨fun h ↦ by_contra fun hX ↦ TopologyByExample.PolishSpaces.prod_not_fixedPointProperty_of_left hX h, fun h ↦ by_contra fun hY ↦ TopologyByExample.PolishSpaces.prod_not_fixedPointProperty_of_right hY h⟩
@@ -3551,16 +3983,16 @@ theorem «conditional_rule.product-sigma-compact.forward» (X : Type _) (Y : Typ
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.product-sober» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
-    (TopologyByExample.SoberSpace (X × Y)) ↔ (TopologyByExample.SoberSpace X) ∧ (TopologyByExample.SoberSpace Y) :=
-  TopologyByExample.soberSpace_prod_iff
+theorem «conditional_rule.product-sigma-locally-finite-base» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    (TopologyByExample.SigmaLocallyFiniteBase (X × Y)) ↔ (TopologyByExample.SigmaLocallyFiniteBase X) ∧ (TopologyByExample.SigmaLocallyFiniteBase Y) :=
+  TopologyByExample.sigmaLocallyFiniteBase_prod_iff
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.product-sober.forward» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.SoberSpace X] [TopologyByExample.SoberSpace Y] :
-    TopologyByExample.SoberSpace (X × Y) :=
-  inferInstance
+theorem «conditional_rule.product-sigma-locally-finite-base.forward» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.SigmaLocallyFiniteBase X] [TopologyByExample.SigmaLocallyFiniteBase Y] :
+    TopologyByExample.SigmaLocallyFiniteBase (X × Y) :=
+  TopologyByExample.sigmaLocallyFiniteBase_prod
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -3672,9 +4104,17 @@ theorem «conditional_rule.product-weakly-locally-compact.forward» (X : Type _)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.product-with-discrete-first-factor-completely-normal» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
-    ((DiscreteTopology X) → (CompletelyNormalSpace Y) → (CompletelyNormalSpace (X × Y))) ∧ ((DiscreteTopology X) → (CompletelyNormalSpace (X × Y)) → (CompletelyNormalSpace Y)) :=
-  ⟨fun _ ↦ TopologyByExample.completelyNormalSpace_prod_iff_of_discreteTopology_left.2, fun _ ↦ TopologyByExample.completelyNormalSpace_prod_iff_of_discreteTopology_left.1⟩
+theorem «conditional_rule.product-well-filtered» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.WellFilteredSpace X] [TopologyByExample.WellFilteredSpace Y] :
+    TopologyByExample.WellFilteredSpace (X × Y) :=
+  TopologyByExample.wellFilteredSpace_prod
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.product-with-discrete-first-factor-normal» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((DiscreteTopology X) → (NormalSpace Y) → (NormalSpace (X × Y))) ∧ ((DiscreteTopology X) → (NormalSpace (X × Y)) → (NormalSpace Y)) :=
+  ⟨fun _ ↦ TopologyByExample.normalSpace_prod_iff_of_discreteTopology_left.2, fun _ ↦ TopologyByExample.normalSpace_prod_iff_of_discreteTopology_left.1⟩
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -3711,17 +4151,9 @@ theorem «conditional_rule.punctiform-implies-totally-path-disconnected» (X : T
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.realcompact-implies-completely-regular» (X : Type _) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X] :
-    CompletelyRegularSpace X :=
-  inferInstance
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
-theorem «conditional_rule.regular-t2-second-countable-implies-metrizable» (X : Type _) [TopologicalSpace X] [RegularSpace X] [T2Space X] [SecondCountableTopology X] :
-    TopologicalSpace.MetrizableSpace X :=
-  inferInstance
+theorem «conditional_rule.regular-sigma-locally-finite-base-implies-normal» (X : Type _) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
+    NormalSpace X :=
+  TopologyByExample.normalSpace_of_sigmaLocallyFiniteBase
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -3831,6 +4263,14 @@ theorem «conditional_rule.scattered-no-isolated-implies-nowhere-locally-compact
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.scattered-no-isolated-point-implies-subsingleton» (X : Type _) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
+    Subsingleton X :=
+  TopologyByExample.subsingleton_of_scatteredSpace_of_not_hasIsolatedPoint h2
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.scattered-second-countable-implies-countable» (X : Type _) [TopologicalSpace X] [SecondCountableTopology X] [TopologyByExample.ScatteredSpace X] :
     Countable X :=
   TopologyByExample.PolishSpaces.scattered_secondCountable_countable
@@ -3847,25 +4287,17 @@ theorem «conditional_rule.scattered-second-countable-implies-sigma-compact» (X
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.scattered-t1-abelian-homeo-implies-finite» (X : Type _) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] [TopologyByExample.AbelianHomeomorphismGroup X] :
+    Finite X :=
+  TopologyByExample.HomeoGroups.scattered_t1_abelian_finite
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.scattered-t1-implies-totally-disconnected» (X : Type _) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] :
     TotallyDisconnectedSpace X :=
   inferInstance
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
-theorem «conditional_rule.scattered-t1-rigid-implies-discrete» (X : Type _) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] [TopologyByExample.RigidSpace X] :
-    DiscreteTopology X :=
-  TopologyByExample.PolishSpaces.scattered_t1_rigid_discrete
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
-theorem «conditional_rule.scattered-t1-rigid-implies-subsingleton» (X : Type _) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] [TopologyByExample.RigidSpace X] :
-    Subsingleton X :=
-  TopologyByExample.PolishSpaces.scattered_t1_rigid_subsingleton
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -3895,9 +4327,25 @@ theorem «conditional_rule.second-countable-implies-separable» (X : Type _) [To
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.second-countable-implies-sigma-locally-finite-base» (X : Type _) [TopologicalSpace X] [SecondCountableTopology X] :
+    TopologyByExample.SigmaLocallyFiniteBase X :=
+  inferInstance
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.second-countable-linearly-orderable-implies-embeddable-in-real-line» (X : Type _) [TopologicalSpace X] [SecondCountableTopology X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologyByExample.EmbeddableInRealLine X :=
   TopologyByExample.PolishSpaces.secondCountable_linearlyOrderable_embeddableInRealLine h2
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.separable-cdh-abelian-implies-countable» (X : Type _) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] :
+    Countable X :=
+  TopologyByExample.HomeoGroups.separable_cdh_abelian_countable
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -3914,14 +4362,6 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.separable-metrizable-implies-second-countable» (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologicalSpace.SeparableSpace X] :
     SecondCountableTopology X :=
   letI := TopologicalSpace.pseudoMetrizableSpaceUniformity X; haveI := TopologicalSpace.pseudoMetrizableSpaceUniformity_countably_generated X; UniformSpace.secondCountable_of_separable X
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
-theorem «conditional_rule.separable-t1-cdh-torsion-implies-discrete» (X : Type _) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [T1Space X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.TorsionHomeomorphismGroup X] :
-    DiscreteTopology X :=
-  TopologyByExample.HomeoGroups.separable_t1_cdh_torsion_discrete
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -3959,14 +4399,6 @@ theorem «conditional_rule.sigma-compact-second-countable-t2-cdh-implies-locally
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.sigma-compact-t2-baire-nowhere-locally-compact-implies-not-contractible» (X : Type _) [TopologicalSpace X] [T2Space X] [BaireSpace X] [SigmaCompactSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
-    ¬(ContractibleSpace X) :=
-  TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_not_contractible
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
 theorem «conditional_rule.sigma-compact-t2-baire-nowhere-locally-compact-implies-not-fixed-point-property» (X : Type _) [TopologicalSpace X] [T2Space X] [BaireSpace X] [SigmaCompactSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
     ¬(TopologyByExample.FixedPointProperty X) :=
   TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_not_fixedPointProperty
@@ -3975,17 +4407,17 @@ theorem «conditional_rule.sigma-compact-t2-baire-nowhere-locally-compact-implie
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.sigma-compact-t2-baire-nowhere-locally-compact-implies-not-groupable» (X : Type _) [TopologicalSpace X] [T2Space X] [BaireSpace X] [SigmaCompactSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
-    ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) :=
-  TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_not_admitsTopologicalGroupStructure
+theorem «conditional_rule.sigma-compact-t2-baire-nowhere-locally-compact-implies-subsingleton» (X : Type _) [TopologicalSpace X] [T2Space X] [BaireSpace X] [SigmaCompactSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
+    Subsingleton X :=
+  TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_subsingleton
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.sigma-compact-t2-baire-nowhere-locally-compact-implies-subsingleton» (X : Type _) [TopologicalSpace X] [T2Space X] [BaireSpace X] [SigmaCompactSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
+theorem «conditional_rule.sigma-compact-t2-normal-biconnected-implies-subsingleton» (X : Type _) [TopologicalSpace X] [SigmaCompactSpace X] [T2Space X] [NormalSpace X] [TopologyByExample.BiconnectedSpace X] :
     Subsingleton X :=
-  TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_subsingleton
+  TopologyByExample.subsingleton_of_sigmaCompactSpace_of_t2Space_of_normalSpace_of_biconnectedSpace
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -4007,9 +4439,9 @@ theorem «conditional_rule.sigma-locally-compact-implies-weakly-locally-compact�
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.sober-implies-well-filtered» (X : Type _) [TopologicalSpace X] [TopologyByExample.SoberSpace X] :
-    TopologyByExample.WellFilteredSpace X :=
-  TopologyByExample.wellFilteredSpace_of_soberSpace
+theorem «conditional_rule.sober-core-compact-implies-locally-compact» (X : Type _) [TopologicalSpace X] [TopologyByExample.SoberSpace X] [TopologyByExample.CoreCompactSpace X] :
+    LocallyCompactSpace X :=
+  TopologyByExample.locallyCompactSpace_of_sober_of_coreCompact
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -4087,17 +4519,17 @@ theorem «conditional_rule.subsingleton-implies-finite» (X : Type _) [Topologic
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.subsingleton-implies-indiscrete» (X : Type _) [TopologicalSpace X] [Subsingleton X] :
-    IndiscreteTopology X :=
-  inferInstance
+theorem «conditional_rule.subsingleton-implies-torsion-homeomorphism-group» (X : Type _) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.TorsionHomeomorphismGroup X :=
+  TopologyByExample.HomeoGroups.subsingleton_torsionHomeomorphismGroup
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.subsingleton-implies-torsion-homeomorphism-group» (X : Type _) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.TorsionHomeomorphismGroup X :=
-  TopologyByExample.HomeoGroups.subsingleton_torsionHomeomorphismGroup
+theorem «conditional_rule.sum-aspherical».{uCarrier} (X Y : Type uCarrier) [TopologicalSpace X] [TopologicalSpace Y] :
+    (TopologyByExample.AsphericalSpace (X ⊕ Y)) ↔ (TopologyByExample.AsphericalSpace X) ∧ (TopologyByExample.AsphericalSpace Y) :=
+  TopologyByExample.CWComplexes.sum_aspherical_iff
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -4114,6 +4546,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.sum-completely-metrizable» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologicalSpace.IsCompletelyMetrizableSpace (X ⊕ Y)) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace X) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace Y) :=
   TopologyByExample.isCompletelyMetrizableSpace_sum_iff
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.sum-connected-homogeneous-compact-not-linearly-orderable» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
+    ((PreconnectedSpace X) → (TopologyByExample.HomogeneousSpace X) → (CompactSpace Y) → (∃ o : LinearOrder (X ⊕ Y), @OrderTopology (X ⊕ Y) _ o.toPreorder) → (CompactSpace X)) :=
+  fun hc hh hk ho ↦ Classical.byContradiction fun hn ↦ by let _ := hc; let _ := hh; let _ := hk; exact TopologyByExample.PolishSpaces.homogeneousSumCompact_not_linearlyOrderable hn ho
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -4191,6 +4631,14 @@ theorem «conditional_rule.sum-finite-dimensional» (X : Type _) (Y : Type _) [T
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.sum-finitely-generated-homology».{uCarrier} (X Y : Type uCarrier) [TopologicalSpace X] [TopologicalSpace Y] :
+    (TopologyByExample.FinitelyGeneratedHomologySpace (X ⊕ Y)) ↔ (TopologyByExample.FinitelyGeneratedHomologySpace X) ∧ (TopologyByExample.FinitelyGeneratedHomologySpace Y) :=
+  TopologyByExample.CWComplexes.sum_finitelyGeneratedHomology_iff
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.sum-has-countable-dispersion-set» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.HasCountableDispersionSet (X ⊕ Y)) ↔ (TopologyByExample.HasCountableDispersionSet X) ∧ (TopologyByExample.HasCountableDispersionSet Y) :=
   TopologyByExample.PolishSpaces.sum_hasCountableDispersionSet_iff
@@ -4202,6 +4650,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.sum-has-isolated-point-clauses» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasIsolatedPoint X) → (TopologyByExample.HasIsolatedPoint (X ⊕ Y))) ∧ ((TopologyByExample.HasIsolatedPoint Y) → (TopologyByExample.HasIsolatedPoint (X ⊕ Y))) ∧ ((TopologyByExample.HasIsolatedPoint (X ⊕ Y)) → (TopologyByExample.HasIsolatedPoint X) ∨ (TopologyByExample.HasIsolatedPoint Y)) :=
   ⟨fun h ↦ TopologyByExample.PolishSpaces.sum_hasIsolatedPoint_iff.2 (Or.inl h), fun h ↦ TopologyByExample.PolishSpaces.sum_hasIsolatedPoint_iff.2 (Or.inr h), fun h ↦ TopologyByExample.PolishSpaces.sum_hasIsolatedPoint_iff.1 h⟩
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.sum-hfpp-reflects» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.HomeomorphismFixedPointProperty (X ⊕ Y)) → (TopologyByExample.HomeomorphismFixedPointProperty X) ∨ (TopologyByExample.HomeomorphismFixedPointProperty Y)) :=
+  fun h ↦ Or.elim (Classical.em (TopologyByExample.HomeomorphismFixedPointProperty X)) Or.inl fun h1 ↦ Or.elim (Classical.em (TopologyByExample.HomeomorphismFixedPointProperty Y)) Or.inr fun h2 ↦ False.elim (TopologyByExample.HomeoGroups.sum_not_hfpp_of_both h1 h2 h)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -4226,6 +4682,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.sum-linearly-orderable-compact» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] :
     ((CompactSpace X) → (CompactSpace Y) → (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) → (∃ o : LinearOrder Y, @OrderTopology Y _ o.toPreorder) → (∃ o : LinearOrder (X ⊕ Y), @OrderTopology (X ⊕ Y) _ o.toPreorder)) ∧ ((CompactSpace X) → (CompactSpace Y) → (∃ o : LinearOrder (X ⊕ Y), @OrderTopology (X ⊕ Y) _ o.toPreorder) → (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder)) ∧ ((CompactSpace X) → (CompactSpace Y) → (∃ o : LinearOrder (X ⊕ Y), @OrderTopology (X ⊕ Y) _ o.toPreorder) → (∃ o : LinearOrder Y, @OrderTopology Y _ o.toPreorder)) :=
   ⟨fun h1 h2 hX hY ↦ by let := h1; let := h2; exact (TopologyByExample.CompactHausdorff.sum_linearlyOrderable_iff_of_compact).mpr ⟨hX, hY⟩, fun h1 h2 h ↦ by let := h1; let := h2; exact ((TopologyByExample.CompactHausdorff.sum_linearlyOrderable_iff_of_compact).mp h).1, fun h1 h2 h ↦ by let := h1; let := h2; exact ((TopologyByExample.CompactHausdorff.sum_linearlyOrderable_iff_of_compact).mp h).2⟩
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.sum-linearly-orderable-noncompact» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) → (∃ o : LinearOrder Y, @OrderTopology Y _ o.toPreorder) → (CompactSpace X) ∨ (CompactSpace Y) ∨ (∃ o : LinearOrder (X ⊕ Y), @OrderTopology (X ⊕ Y) _ o.toPreorder)) :=
+  fun hX hY ↦ or_iff_not_imp_left.mpr fun hnX ↦ or_iff_not_imp_left.mpr fun hnY ↦ TopologyByExample.PolishSpaces.sum_linearlyOrderable_of_noncompact hnX hnY hX hY
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -4407,6 +4871,14 @@ theorem «conditional_rule.sum-t1» (X : Type _) (Y : Type _) [TopologicalSpace 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.sum-t2» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] :
+    (T2Space (X ⊕ Y)) ↔ (T2Space X) ∧ (T2Space Y) :=
+  TopologyByExample.t2Space_sum_iff
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.sum-td-connected-symmetry» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nontrivial Y] :
     ((TopologicalSpace.SeparableSpace X) → (TopologicalSpace.SeparableSpace Y) → (TotallyDisconnectedSpace X) → (PreconnectedSpace Y) → (TopologyByExample.CountableDenseHomogeneousSpace (X ⊕ Y)) → (TopologyByExample.CountableDenseHomogeneousSpace X)) ∧ ((TopologicalSpace.SeparableSpace X) → (TopologicalSpace.SeparableSpace Y) → (TotallyDisconnectedSpace X) → (PreconnectedSpace Y) → (TopologyByExample.CountableDenseHomogeneousSpace (X ⊕ Y)) → (TopologyByExample.CountableDenseHomogeneousSpace Y)) ∧ ((TotallyDisconnectedSpace X) → (PreconnectedSpace Y) → (TopologyByExample.RigidSpace X) → (TopologyByExample.RigidSpace Y) → (TopologyByExample.RigidSpace (X ⊕ Y))) ∧ ((TotallyDisconnectedSpace X) → (PreconnectedSpace Y) → (TopologyByExample.HomogeneousSpace (X ⊕ Y)) → False) :=
   ⟨fun h1 h2 h3 h4 h5 ↦ by let := h1; let := h2; let := h3; let := h4; exact (TopologyByExample.PolishSpaces.sum_cdh_iff_of_totallyDisconnected_connected_nontrivial.1 h5).1, fun h1 h2 h3 h4 h5 ↦ by let := h1; let := h2; let := h3; let := h4; exact (TopologyByExample.PolishSpaces.sum_cdh_iff_of_totallyDisconnected_connected_nontrivial.1 h5).2, fun h1 h2 h3 h4 ↦ by let := h1; let := h2; exact TopologyByExample.PolishSpaces.sum_rigid_iff_of_totallyDisconnected_connected_nontrivial.2 ⟨h3, h4⟩, fun h1 h2 ↦ by let := h1; let := h2; exact TopologyByExample.PolishSpaces.sum_not_homogeneous_of_totallyDisconnected_connected_nontrivial⟩
@@ -4463,6 +4935,14 @@ theorem «conditional_rule.t1-biconnected-implies-totally-path-disconnected» (X
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.t1-dispersion-implies-hfpp» (X : Type _) [TopologicalSpace X] [T1Space X] [TopologyByExample.HasDispersionPoint X] :
+    TopologyByExample.HomeomorphismFixedPointProperty X :=
+  TopologyByExample.hasDispersionPoint_hfpp
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.t1-dispersion-point-implies-totally-path-disconnected» (X : Type _) [TopologicalSpace X] [T1Space X] [TopologyByExample.HasDispersionPoint X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
   TopologyByExample.totallyPathDisconnectedSpace_of_t1Space_of_hasDispersionPoint
@@ -4503,14 +4983,6 @@ theorem «conditional_rule.t2-implies-kc» (X : Type _) [TopologicalSpace X] [T2
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.t2-implies-sober» (X : Type _) [TopologicalSpace X] [T2Space X] :
-    TopologyByExample.SoberSpace X :=
-  TopologyByExample.soberSpace_of_t2Space
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
 theorem «conditional_rule.t2-implies-t1» (X : Type _) [TopologicalSpace X] [T2Space X] :
     T1Space X :=
   inferInstance
@@ -4546,6 +5018,22 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X : Type _) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
   inferInstance
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.totally-path-disconnected-finitely-generated-homology-implies-finite» (X : Type _) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] [TopologyByExample.FinitelyGeneratedHomologySpace X] :
+    Finite X :=
+  TopologyByExample.TotallyPathDisconnectedSpace.finite_of_finitelyGeneratedHomology
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.totally-path-disconnected-implies-aspherical» (X : Type _) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
+    TopologyByExample.AsphericalSpace X :=
+  TopologyByExample.TotallyPathDisconnectedSpace.asphericalSpace
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -4594,6 +5082,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.ultraconnected-dispersion-implies-compact» (X : Type _) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasDispersionPoint X] :
     CompactSpace X :=
   TopologyByExample.compactSpace_of_ultraconnectedSpace_of_hasDispersionPoint
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.weakly-locally-compact-nowhere-locally-compact-implies-subsingleton» (X : Type _) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
+    Subsingleton X :=
+  TopologyByExample.subsingleton_of_weaklyLocallyCompact_nowhere
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in

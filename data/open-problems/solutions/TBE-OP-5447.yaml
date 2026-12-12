@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5447
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5447.proved
+notes: 'We prove `FrontierMined.PolishSpacesRowMUA5x096NotLocallyConnectedAndNotTotallyPathDisconnectedAnHC6CAD6`
+  using the closed subset `S = {0} ∪ {1 / (n + 1) | n : ℕ} ∪ [2, ∞)` of `ℝ`. As a closed subset of `ℝ`,
+  `S` is locally compact and Polish; it is unbounded (non-compact), contains `[2, 3]` (not totally path-disconnected),
+  fails local connectedness at `0` (every neighborhood of `0` contains isolated points `1 / (n + 1)`),
+  and its subspace topology coincides with the order topology inherited from `ℝ`. Not checked by a human.
+  Not claimed as new.'

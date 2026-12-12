@@ -245,6 +245,8 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
                 "decision": "admit",
                 "tier": "B",
                 "importance_score": 78,
+                "difficulty": "D2",
+                "difficulty_reason": "A concrete construction is available.",
                 "logical_type": "Type A (ZFC)",
                 "domain": "general-ordered-topology",
                 "provenance": "frontier-mined",
@@ -297,6 +299,7 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
     assert "TBE-OP-0011" in loaded.by_id
     assert loaded.by_id["TBE-OP-0011"].tier == "B"
     assert loaded.by_id["TBE-OP-0011"].importance_score == 78
+    assert loaded.by_id["TBE-OP-0011"].points == 30
 
     # Re-admitting the same lean_name is rejected
     with pytest.raises(ValueError, match="already exists"):
@@ -336,6 +339,7 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
             }
         ]
     }
+    del fu_ok["decisions"][0]["importance_score"]  # Tier alone suffices.
     fu_res = admit_triaged_batch(
         fu_ok,
         catalogue_path=cat_path,
@@ -377,7 +381,7 @@ def test_frontier_skips_canonical_partial_profile_witnesses() -> None:
     }) not in queries
 
 
-def test_monograph_rows_helpers_and_ambient_inclusion() -> None:
+def test_monograph_rows_helpers_and_ambient_inclusion(tmp_path: Path) -> None:
     """Verify math-preserving lowercasing, quantified conjunct parenthesization, and idempotent coverage."""
     from topology_by_example.content import load_content
     from topology_by_example.expand_open_problems import (
@@ -398,10 +402,14 @@ def test_monograph_rows_helpers_and_ambient_inclusion() -> None:
     )
     assert "(∀ S : Set (Set X)," in prop_str
 
-    # All open rows in compact-hausdorff are now covered by unsolved problems in FrontierMined.lean
+    # Test the coverage of the admitted batch with its original unsolved status.
+    # Later resolutions deliberately make rows eligible for further questions.
+    solutions = tmp_path / "solutions"
+    solutions.mkdir()
     res = mine_monograph_rows(
         content,
         studies=("compact-hausdorff",),
+        solutions_path=solutions,
         include_partial_matches=False,
     )
     assert res["by_study"]["compact-hausdorff"]["uncovered_rows"] == 0

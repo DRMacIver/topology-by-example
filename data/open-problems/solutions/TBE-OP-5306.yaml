@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5306
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5306.proved
+notes: We prove the row using `ClosedPointWedge Helly.Space TopologistsSineCurveChain.Space`. Both summands
+  are normal, connected, separable, and weakly locally compact; `Helly.Space` is not perfectly normal,
+  while `TopologistsSineCurveChain.Space` is neither path connected nor countably compact. Not checked
+  by a human. Not claimed as new.

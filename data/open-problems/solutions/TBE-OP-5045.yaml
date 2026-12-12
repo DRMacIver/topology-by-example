@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5045
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5045.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/379
+notes: We prove `HomeomorphismGroupsRowMUA3x032Strongly2HomogeneousAndT2AndNotMetrizable`. The witness
+  is the continuum power `RealsContinuumPower := unitInterval → ℝ`. It is a Hausdorff real topological
+  vector space whose coordinate projections separate points, so it is strongly 2-homogeneous via `LinearHomeomorphisms.stronglyTwoHomogeneousSpace_of_separatingDual`,
+  and it fails first countability and hence is not metrizable. Not checked by a human. Not claimed as
+  new.

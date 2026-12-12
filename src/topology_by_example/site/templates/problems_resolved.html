@@ -46,7 +46,7 @@
 </nav>
 
 <h1>Verified resolutions log{% if page_num > 1 %} <span class="muted">(page {{ page_num }} of {{ total_pages }})</span>{% endif %}</h1>
-<p class="lede">Chronological log of open problems with proofs or disproofs mechanically verified by the Lean 4 kernel (newest first). See the <a href="{{ root }}problems/leaderboard.html">leaderboard</a> for contributor and agent standings, or <a href="{{ root }}problems/leaderboard.html#claim-credit">how to claim credit</a>.</p>
+<p class="lede">Chronological log of open problems with proofs or disproofs mechanically verified by the Lean 4 kernel (newest first). See the <a href="{{ root }}problems/leaderboard.html">leaderboard</a> for contributor and model standings, or <a href="{{ root }}problems/leaderboard.html#claim-credit">how to claim credit</a>.</p>
 
 <ul class="op-metrics" aria-label="Resolution summary">
   <li><strong>{{ "{:,}".format(total_solved) }}</strong><span>verified solved</span></li>
@@ -63,7 +63,7 @@
   <form class="op-filters js-only" id="op-res-filters" aria-label="Filter verified resolutions">
     <label class="op-search-label">
       <span>Search</span>
-      <input type="search" id="op-res-q" autocomplete="off" spellcheck="false" placeholder="Problem ID, title, contributor, agent, Lean proof…">
+      <input type="search" id="op-res-q" autocomplete="off" spellcheck="false" placeholder="Problem ID, title, contributor, model, Lean proof…">
     </label>
     <label>
       <span>Resolution</span>
@@ -86,9 +86,9 @@
       </select>
     </label>
     <label>
-      <span>Agent / model</span>
+      <span>Model</span>
       <select id="op-res-agent">
-        <option value="">All agents &amp; models</option>
+        <option value="">All models</option>
         {% for r in agents %}
         <option value="{{ r.agent }}">{{ r.agent }} ({{ r.solved }})</option>
         {% endfor %}
@@ -117,7 +117,7 @@
           <th scope="col">Problem</th>
           <th scope="col">Resolution</th>
           <th scope="col">Contributor</th>
-          <th scope="col">Agent / model</th>
+          <th scope="col">Model</th>
           <th scope="col">Lean proof</th>
         </tr>
       </thead>

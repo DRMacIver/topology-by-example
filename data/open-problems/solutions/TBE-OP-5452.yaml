@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5452
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5452.proved
+notes: We prove `FrontierMined.PolishSpacesRowMUA4x101ConnectedAndNotTotallyPathDisconnectedAndNotContraH544DD8`
+  using `Sweep30F2Witnesses.RigidRP2`, the rigid dendrite attachment over `RealProjectivePlane` along
+  a dense injective sequence. It is Polish, connected (via the fixed-point property), rigid, not contractible
+  (retracting onto `ℝP²`), and not totally path-disconnected (containing `ℝP²`). Not checked by a human.
+  Not claimed as new.

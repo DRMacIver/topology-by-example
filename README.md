@@ -100,14 +100,14 @@ deployment to the site (`monographs/README.md`):
     properties of $T_0$ spaces (1,117 / 1,897 candidates witnessed in ZFC, 0 unresolved pairs,
     6 complete layers), formalising Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's ABC,
     Day–Kelly exponentiability, Nachbin–Hochster patch duality, and Kleene's fixed-point theorem.
-  - ***Polish Spaces*** (`polish-spaces`, v0.3.0): 31 properties under the ambient Polish
-    hypothesis (3,420 candidates, 191 ZFC witnesses across all 6 dimension strata), formalising
+  - ***Polish Spaces*** (`polish-spaces`, v0.4.3): 31 properties under the ambient Polish
+    hypothesis (2,927 candidates, 230 ZFC witnesses across all 6 dimension strata), formalising
     Herrlich's orderability, Brouwer & Alexandroff–Urysohn characterisations, Hurewicz–Tumarkin,
     Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's homogeneity of the Hilbert cube, Bing's
     homogeneity of the pseudo-arc, Rubin–Schori–Walsh, and Pol's compactum.
-  - ***Homeomorphism Groups*** (`homeomorphism-groups`, v0.1.0): 23 properties of
+  - ***Homeomorphism Groups*** (`homeomorphism-groups`, v0.5.0): 23 properties of
     $\mathrm{Homeo}(X)$ for $T_0$ spaces (Arens's compact-open group theorems, Ford's strong
-    local homogeneity, CDH-torsion discreteness, 57 ZFC witnesses).
+    local homogeneity, CDH orbit and stabiliser obstructions, 62 ZFC witnesses among 4,655 candidates).
   - ***Other Properties*** (`other-properties`, v0.1.1): 26-property consolidation of the six
     earlier foundational studies (3,073 ZFC + 51 conditional out of 5,233 candidates).
 

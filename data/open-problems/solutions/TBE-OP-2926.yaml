@@ -1,0 +1,11 @@
+problem_id: TBE-OP-2926
+resolution: proved
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Bellamy.lewis135
+notes: >-
+  Apply the theorem of TBE-OP-0930 with n = 1. The bound of 2n + 1 gives three factors. Claude Opus
+  5.5 reviewed the Lean proof.

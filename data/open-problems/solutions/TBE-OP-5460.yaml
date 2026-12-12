@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5460
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5460.proved
+notes: We prove `FrontierMined.PolishSpacesRowMUA4x109NotConnectedAndTotallyPathDisconnectedAndSigmaCompH8DB798`
+  using `(ℕ → PseudoArcConstruction.Space) ⊕ PUnit`. It is compact (hence `σ`-compact), disconnected,
+  totally path-disconnected, Polish, and not weakly infinite-dimensional (hence not of dimension ≤ 1).
+  Not checked by a human. Not claimed as new.

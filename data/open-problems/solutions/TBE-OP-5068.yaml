@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5068
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5068.proved
+notes: We prove `HomeomorphismGroupsRowMUA3x055BihomogeneousAndNotStronglyLocallyHomogeneoH09EA65`. The
+  witness is the additive topological group `ℝ × ℚ`. It is bihomogeneous via `z ↦ x + y - z`, non-compact,
+  and fails strong local homogeneity because any homeomorphism supported in `(-1, 1) × ℚ` fixes `(2, 0)`
+  and hence preserves the connected component `ℝ × {0}` of `(0, 0)`. Not checked by a human. Not claimed
+  as new.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2828
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0864.not_freeClosed
+notes: >-
+  Comfort's Question 1B.9 requires a closed copy of each countably compact Tychonoff space in a free
+  countably compact abelian group. The subspace of βℕ constructed for TBE-OP-0864 rules out even a
+  closed embedding into a countably compact group. Claude Opus 5.5 reviewed the Lean proof.

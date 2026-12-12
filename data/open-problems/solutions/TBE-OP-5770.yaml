@@ -1,0 +1,10 @@
+problem_id: TBE-OP-5770
+resolution: disproved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5770.disproved
+notes: >-
+  Bihomogeneity would imply homogeneity, contradicted by the nonopen orbit of the foot.

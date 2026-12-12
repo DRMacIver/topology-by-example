@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5598
+resolution: proved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5598.proved
+notes: >-
+  In the either-or space every open set meeting the distinguished point is cofinite,
+  and every other open set consists of isolated points. These give finite tests for the
+  compact-open topology on its homeomorphism group.

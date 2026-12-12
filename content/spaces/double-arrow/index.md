@@ -5,6 +5,8 @@ cross_ids:
   steen-seebach: [95]
   pi-base: S000093
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.DoubleArrow
   module: TopologyByExample.Spaces.DoubleArrow

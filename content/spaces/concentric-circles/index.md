@@ -4,7 +4,9 @@ aliases: []
 cross_ids:
   steen-seebach: [97]
   pi-base: S000095
-construction: base
+construction:
+  operator: alexandroff-duplicate
+  args: [circle]
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5448
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5448.proved
+notes: We prove `FrontierMined.PolishSpacesRowMUA5x097ConnectedAndNotPathConnectedAndNotFixedPointProperH533203`
+  using `ClosedPointWedge Circle ClosedTopologistsSineCurve`. Both summands are compact connected Polish
+  spaces; `Circle` lacks the fixed-point property (antipodal map), `ClosedTopologistsSineCurve` is not
+  path-connected, and any non-basepoint on `Circle` is a non-cut point whereas the wedge point is a cut
+  point, breaking homogeneity. Not checked by a human. Not claimed as new.

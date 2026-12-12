@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5314
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5314.proved
+notes: Proves `FrontierMined.OtherPropertiesRowMUA8x200T0AndNormalAndNotConnectedAndNotLocallyConnecteHDC6D97`
+  using the disjoint union `(ℕ → LeftRay) ⊕ PseudoArcConstruction.Space`. Not checked by a human. Not
+  claimed as new.

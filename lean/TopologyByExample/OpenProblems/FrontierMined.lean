@@ -194,7 +194,8 @@ Every entry is stated as a Lean 4 `Prop` definition with explicit standing hypot
 `sorry`, and zero custom axioms.
 
 This file was written by Antigravity (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+David R. MacIver, who reviews it and is responsible for it. The two countable dense homogeneity
+follow-ups at the end were added by Claude (Anthropic's AI model) working under his direction.
 -/
 
 @[expose] public section
@@ -11493,5 +11494,26 @@ the property 'rigid' in ZFC? Resolving this undetermined cell tests whether Waż
 dendrite witnesses an open monograph row. -/
 def PartialMatchWazewskiUniversalDendriteHasRigid : Prop :=
   TopologyByExample.RigidSpace TopologyByExample.UniversalDendriteConstruction.Space
+
+/-- Countable dense homogeneous metric continua are strongly locally homogeneous
+[hrusak-van-mill-2018-cdh-open-problems, §2, Problem 1′, and §3.1, Problem 7, Topology Appl. 241
+(2018); Type A (ZFC)]. Is every countable dense homogeneous metrizable continuum (compact
+connected metrizable space) strongly locally homogeneous? -/
+def HrusakVanMillCDHMetricContinuumStronglyLocallyHomogeneous : Prop :=
+  ∀ (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X → ConnectedSpace X → TopologicalSpace.MetrizableSpace X →
+      TopologyByExample.CountableDenseHomogeneousSpace X →
+        TopologyByExample.StronglyLocallyHomogeneousSpace X
+
+/-- A connected separable metrizable countable dense homogeneous space that is not strongly
+2-homogeneous [hrusak-van-mill-2018-cdh-open-problems, §3.1, Problem 8 (van Mill), Topology Appl.
+241 (2018); Type A (ZFC)]. Is there a connected separable metrizable space that is countable dense
+homogeneous but not strongly 2-homogeneous (some bijection between two-point subsets does not
+extend to a homeomorphism)? -/
+def VanMillConnectedSeparableMetrizableCDHNotStronglyTwoHomogeneous : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    ConnectedSpace X ∧ TopologicalSpace.MetrizableSpace X ∧ TopologicalSpace.SeparableSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+        ¬ TopologyByExample.StronglyTwoHomogeneousSpace X
 
 end TopologyByExample.OpenProblems.FrontierMined

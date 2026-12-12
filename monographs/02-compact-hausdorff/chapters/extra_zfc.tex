@@ -1,0 +1,226 @@
+\section{Ten further unconditional witnesses}
+\label{sec:extra-zfc}
+
+\begin{theorem}\label{thm:oscillation}
+There is a nondegenerate separable continuum with no nontrivial
+convergent sequence.
+\end{theorem}
+
+\begin{proof}
+Write $I=[0,1]$. We describe the construction verified in
+\texttt{CompactOscillation}. The extra interval in the following step
+allows us to introduce many oscillating functions at once without
+disconnecting the space.
+
+\paragraph{A single step.}
+Let $X$ be a nonempty compact connected Hausdorff space. Consider all
+functions $g\colon X\times I\to I$ continuous outside a set of the form
+$C_g\times\{r_g\}$, with $C_g$ closed and nowhere dense in $X$.
+For each $x$ fix an ultrafilter $\mathcal U_x$ converging to $x$ and
+containing every dense open subset of $X$. Such a choice is possible
+since any finite intersection of dense open sets meets every
+neighbourhood of $x$. Set
+\[
+  \widehat g(x,t)=\lim_{y\to\mathcal U_x} g(y,t).
+\]
+At points of continuity this agrees with $g$.
+
+Take the closure of the simultaneous graph of all $\widehat g$.
+In any finite list of coordinates, put $D=X\setminus\bigcup_g C_g$
+and choose $r$ different from the finitely many $r_g$.
+The projected graph closure is the closure of the ordinary graph of
+the listed functions on
+\[
+ (D\times I)\cup (X\times\{r\}).
+\]
+Indeed the common ultrafilter approximates all the listed values
+simultaneously from $D$ at fixed $t$. Conversely on the displayed
+set the listed functions are continuous and agree with their lifts.
+The horizontal copy of $X$ meets every vertical interval, so this
+graph is connected. Moreover restricting the lifted graph to any
+dense subset of $X\times I$ gives the same closure. This follows
+by approximation on the open strips $D\times I$, which are dense in
+the displayed set.
+
+Both conclusions pass to the full graph closure. In a compact product
+any two disjoint closed sets have disjoint projections on some finite
+list of coordinates, by compactness of their product. Thus a
+disconnection would appear in a finite projection. Density can be
+tested on basic open sets, each using only finitely many coordinates.
+
+\paragraph{Iteration.}
+Start with the one-point space and use a fresh interval coordinate
+at each stage $\alpha<\omega_1$. More explicitly, all spaces are closures
+of evaluation images of the fixed cube $I^{\omega_1}$. At a stage take
+the closure $X$ for the union of the earlier coordinate families, then
+adjoin the lifted functions above, using the $\alpha$th cube coordinate
+as $t$. This includes the old coordinates and $t$ itself, since
+continuous functions are unchanged by lifting.
+
+Inductively, every dense subset of the cube has dense evaluation image
+in each space. To see why adjoining $t$ first gives a dense image in
+$X\times I$, fix a nonempty relatively open interval $V\subseteq I$
+and a dense set $S$ in the cube. The set of cube points which can be
+put in $S$ by changing coordinate $\alpha$ to some value in $V$ is
+dense, as one sees on basic boxes. Earlier functions ignore this
+coordinate. The single step now preserves density and connectedness.
+At limits both statements follow by finite projection, since each
+finite list appears at an earlier stage. In particular the final
+compactum is separable by separability of $I^{\omega_1}$, and it maps
+onto $I$.
+
+\paragraph{Excluding a convergent sequence.}
+Suppose distinct points converge, and discard any term equal to the
+limit. Choose one coordinate separating each pair among the terms and
+the limit. All these coordinates occur before some countable stage.
+They give a continuous map $q\colon X\to I^\N$ on that stage.
+After adjoining the next interval coordinate, the images
+$w_n=(q(x_n),t_n)$ converge to $z=(q(x),r)$, with all first coordinates
+distinct and different from $q(x)$.
+
+In the metrizable space $(I^\N\times I)\setminus\{z\}$ the odd terms
+form a closed set disjoint from the closed union of the even terms
+and the punctured vertical through $q(x)$. Choose a continuous
+$I$-valued function $f$ equal to one on the former and zero on the
+latter, and set $f(z)=0$. Then
+\[
+  g(y,t)=f(q(y),t)
+\]
+is continuous outside $\partial(q^{-1}\{q(x)\})\times\{r\}$, since
+it vanishes throughout the interior of the fibre times $I$.
+The boundary of this closed fibre is nowhere dense. Thus the next
+stage includes $\widehat g$. Over each $(x_n,t_n)$ its value is
+forced even in the graph closure, by continuity off that boundary.
+The resulting coordinate alternates between zero and one, contradicting
+convergence.
+\end{proof}
+
+Ten profiles in \cref{app:conditional} admit a second construction in
+$\ZFC$. We keep both constructions so that the numbering of the conditional
+examples stays fixed. The Lean module \texttt{CompactExtraProfiles} proves
+the following lower bound using the same $28$ coordinates as the table.
+
+\begin{theorem}
+At least $189$ distinct candidate profiles are realised in $\ZFC$.
+\end{theorem}
+
+\begin{proof}
+Let $H$ be the Higson compactification of the discrete ray. Explicitly,
+take all functions $a\colon\N\to[0,1]$ with $a(n+1)-a(n)\to0$, and take
+the closure of the evaluation image of $\N$ in the cube indexed by these
+functions. The module \texttt{SlowRay} proves that $H$ admits no nontrivial
+convergent sequence and is not zero-dimensional. For the latter conclusion,
+every clopen set has eventually constant trace on the ray, since the trace
+of its characteristic function has successive differences tending to zero.
+A clopen base at a cluster point would therefore force the ray to converge.
+
+Take the disjoint sum of $H$ with each of the following three spaces:
+\begin{enumerate}
+  \item $\beta\N$ with two distinct remainder points identified,
+  \item the sum of this quotient and the Stone space of the Lebesgue measure
+    algebra,
+  \item the sum of the quotient and the Stone space of the measure algebra
+    of the coin-toss product on $2^{2^{\cont}}$.
+\end{enumerate}
+Each partner contains $\beta\N$, fails to be an $F$-space, satisfies
+$\mathrm{ccc}$ and admits no nontrivial convergent sequence. These four
+facts persist in the sums because $H$ is separable and has no nontrivial
+convergent sequence. The sums are disconnected and fail zero-dimensionality.
+The first is separable, the second is non-separable of weight at most
+$\cont$, and the third has weight above $\cont$. Indeed $H$ has weight
+at most $\cont$ by separability. The candidate table leaves exactly one
+profile for each of these three specifications.
+
+For the fourth example take $D^2\times 2^\N$, where $D$ is the double
+arrow. This space is separable, first countable and zero-dimensional.
+The square $D^2$ cannot be perfectly normal, since a $G_\delta$ diagonal
+would make $D$ metrizable. Thus the product with Cantor space fails complete
+normality by \cref{thm:katetov-obstruction}. It also fails hereditary
+separability. For $0<x<1$ let $x^-<x^+$ be the two points over $x$.
+The pairs $(x^-,x^+)$ form an uncountable discrete subspace of $D^2$,
+since the open rectangle $(-\infty,x^+)\times(x^-,\infty)$ meets this
+family only at the indicated pair. Fixing the Cantor coordinate gives the
+same obstruction in the product. These five properties determine a unique
+candidate.
+
+The last three examples use the binary tree $T$ of
+\cref{con:todorcevic-c1-corson}. Fill the jumps between its initial segments
+by taking the following subspace $K$ of $[0,1]^T$:
+\[
+  \operatorname{supp}(x)\text{ is a chain},\qquad
+  s<t\text{ and }x_t>0 \implies x_s=1.
+\]
+These are closed conditions. Every chain is countable, so $K$ is Corson.
+The vertices $V$ are the indicators of all downward closed chains, including
+the empty one. They contain a closed copy of $Y(A)$, so $K$ is not Eberlein.
+At each $t$, the points satisfying $0<x_t<1$ form an open interval joining
+the indicators of $\{s:s<t\}$ and $\{s:s\le t\}$. These disjoint intervals
+exhaust $K\setminus V$ and show that $K$ fails $\mathrm{ccc}$.
+
+To check connectedness, suppose a clopen set misses the empty chain.
+If nonempty it contains a vertex, since it contains an entire closed edge
+whenever it meets its interior. A basic neighbourhood at a nonempty vertex
+contains the principal chain at the largest of its finitely many required
+nodes. There must be a required node since the empty chain is excluded.
+Choose such a principal chain minimal along its well-ordered predecessors.
+Its strict initial segment lies on the same edge and hence in the clopen
+set, contradicting minimality by the same neighbourhood argument.
+
+Each point is determined by countably many coordinates. Inside an open edge
+one coordinate suffices. For vertices, specify all members of the chain
+and exclude the root for the empty chain, both children for a chain with
+a last member, or the least upper bound for a bounded path without a last
+member. Such a bound exists by the path analysis in
+\cref{con:todorcevic-c1-corson}. An unbounded path admits no further node.
+Thus every singleton is a $G_\delta$, giving first countability by compactness.
+
+For hereditary paracompactness first retract $V$ onto $Y(A)$. The remaining
+vertices are isolated in $V$. Send the empty chain to a fixed path and each
+principal chain ending at $(s,w)$ to the path obtained by appending zeros
+indefinitely to $w$ with $s$ fixed. Each coordinate $(s,u)$ changes at only
+finitely many vertices, since $w$ must be a prefix of $u$. This proves
+continuity. In any open subspace of $V$, refine an open cover on the paths
+by a locally finite family. Pull the refinement back by the retraction and
+intersect each member with its original covering set. Local finiteness
+holds at the paths by continuity, and at each isolated point by point
+finiteness. The remaining uncovered vertices form a closed discrete set
+of isolated points, so adding their singletons finishes the refinement.
+
+Now take an open subspace $W$ of $K$. Refine a cover on $W\cap V$ as
+above. Round each coordinate at $1/2$ to obtain a map $K\to V$ continuous
+at the vertices and taking at most two values along each edge. Take interiors
+of inverse images of the refining sets and intersect with the original cover
+members. This is locally finite by the two properties of rounding and covers
+$W\cap V$. For each open edge meeting the uncovered remainder refine the
+cover on the corresponding closed edge intersected with $W$, a metrizable
+space, then restrict to the open edge. At a vertex a basic neighbourhood
+inside the part already covered involves only finitely many coordinates.
+An edge varying any other coordinate that meets this neighbourhood lies
+entirely inside it. Thus only finitely many edges needing refinement enter
+the neighbourhood, and local finiteness on each closed edge suffices.
+Every open subspace is paracompact, giving hereditary paracompactness.
+
+The space $K$ and its wedges with the compact uncountable and
+supercontinuum stars give respectively the first-countable, small
+non-first-countable, and large profiles in the connected, hereditarily
+paracompact, non-$\mathrm{ccc}$ Corson non-Eberlein family.
+The Lean module \texttt{CorsonTree} proves the construction, and the
+candidate table determines all remaining coordinates.
+
+Finally, use the continuum of \cref{thm:oscillation} as $Y$ in the
+pointed cone $(X\times Y)/(X\times\{y_0\})$ for each of the three
+partners $X$ from the first construction. The copies of $Y$ meet at
+the common vertex, giving connectedness. A convergent sequence projects
+to an eventually constant sequence in $Y$, so is eventually in one
+closed slice or at the vertex. Each nonvertex slice is a copy of $X$.
+Thus the cone admits no nontrivial convergent sequence and contains
+$\beta\N$. Separability of $Y$ preserves the countable chain condition
+in the product. Since $Y$ also has weight at most $\cont$, the three
+cones retain the separability and weight distinctions of the partners.
+These conditions determine the last three profiles uniquely.
+
+With the first coordinate in the least significant bit, the respective
+words are $16488$, $16456$, $16448$, $1064940$, $201539468$, $201539340$,
+$201539328$, $134234216$, $134234184$ and $134234176$. Direct comparison with
+the $179$ earlier words proves distinctness.
+\end{proof}

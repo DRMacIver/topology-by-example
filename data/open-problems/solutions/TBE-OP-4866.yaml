@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4866
+resolution: independent
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PerfectNormal.independent4866
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.PerfectNormal.models4864
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/396"
+notes: >-
+  A σ-compact space is Lindelöf, and a countably compact Lindelöf space is
+  compact. A compact space is itself σ-compact.
+  This equivalence in the ambient set universe transfers the independence
+  certificate for TBE-OP-4864. Its sentence holds in the diamond model and
+  fails in the Solovay–Tennenbaum model.

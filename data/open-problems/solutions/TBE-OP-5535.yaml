@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5535
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5535.disproved
+notes: '`Balogh.Arcs` is `CompleteArcSpace Balogh.Space`. Since `Balogh.Space` is uncountable (embedding
+  `Balogh.Index = Set ℕ` at height `0`), `Balogh.Arcs` has uncountably many pairwise disjoint open arcs
+  and is therefore not separable. This is. Not checked by a human. Not claimed as new.'

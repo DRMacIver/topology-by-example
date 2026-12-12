@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5299
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5299.proved
+notes: Witnessed by `Deep1OtherPropsSpaces.BetaHalfLine.Punctured = β[0, ∞) \ {remPt}` (for `remPt ∈ β[0,
+  ∞) \ [0, ∞)`). No sequence in `Punctured` converges to `remPt`, making it completely regular, connected,
+  separable, weakly locally compact, countably compact, and not Lindelöf. Not checked by a human. Not
+  claimed as new.

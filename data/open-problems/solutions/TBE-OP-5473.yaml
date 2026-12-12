@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5473
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5473.solution
+notes: 'Disproved by a general theorem: every locally connected Polish space of covering dimension <=
+  1 with the fixed-point property is contractible (without assuming compactness). Proves a 1-dimensional
+  circle extension theorem yielding `NoSimpleClosedCurve`, then builds unique arcs via `CompleteLocallyConnected`
+  and `DendriteArcs.arcHull` and contracts globally using a continuous strictly monotone `arcMeasure`.
+  Not checked by a human. Not claimed as new.'

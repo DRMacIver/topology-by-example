@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5626
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5626.disproved
+notes: '`HewittTPDRudinBernstein.Space` is `HewittTPDCondensation RudinBernsteinSpace`. Closing any countable
+  subset under corkscrew anchor indices leaves a nonempty open set of untouched corkscrew copies disjoint
+  from it, so the space is not separable. This is. Not checked by a human. Not claimed as new.'

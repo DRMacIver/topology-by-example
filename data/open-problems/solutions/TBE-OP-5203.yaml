@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5203
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5203.proved
+notes: We prove the row using `Sweep30E1.PCompactConvex`, the `p`-compact convex subspace of `ContinuumCube`
+  generated from a countable dense subset by transfinite recursion of length `ω₁`. It is completely regular,
+  locally connected (convex in the product), separable, countably compact (closed under `p`-limits), and
+  noncompact (dense proper subset of `ContinuumCube`), hence not Lindelöf. Not checked by a human. Not
+  claimed as new.

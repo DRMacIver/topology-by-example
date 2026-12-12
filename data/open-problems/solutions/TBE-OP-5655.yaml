@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5655
+resolution: disproved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5655.disproved
+notes: >-
+  A net of three-cycles converges to the identity in the compact-open topology.
+  Each inverse sends a point of a fixed convergent sequence into the closed zeroth
+  spine, so inversion is discontinuous at the identity.

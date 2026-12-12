@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5687
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5687.disproved
+notes: '`OpcHewittTelophase` is `OnePoint HewittTelophase`, where `HewittTelophase` is a `HewittBaseCondensation.Condensed`
+  space. Since `OnePoint.coe` embeds `HewittTelophase` openly into `OpcHewittTelophase`, separability
+  of `OpcHewittTelophase` would imply separability of `HewittTelophase`, contradicting `hewittBaseCondensation_not_separableSpace`.
+  This is. Not checked by a human. Not claimed as new.'

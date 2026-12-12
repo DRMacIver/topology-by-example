@@ -4,7 +4,7 @@ date: '2026-12-09'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4285.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/129
 notes: 'No. If f is a continuous weak selection on a Hausdorff space (X, τ), the selection topology τ_f

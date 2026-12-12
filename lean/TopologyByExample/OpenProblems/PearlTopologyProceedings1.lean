@@ -2271,7 +2271,7 @@ Does there exist a compact zero-dimensional Hausdorff topological quasigroup who
 topological space admits no topological group structure? -/
 def PearlL05CompactZeroDimQuasigroupNotGroupable : Prop :=
   ∃ (G : Type) (_ : TopologicalSpace G) (mul ldiv rdiv : G → G → G),
-    CompactSpace G ∧ T2Space G ∧ ZeroDimensionalSpace G ∧
+    Nonempty G ∧ CompactSpace G ∧ T2Space G ∧ ZeroDimensionalSpace G ∧
     Continuous (fun p : G × G => mul p.1 p.2) ∧
     Continuous (fun p : G × G => ldiv p.1 p.2) ∧
     Continuous (fun p : G × G => rdiv p.1 p.2) ∧
@@ -2554,7 +2554,9 @@ def PearlP10TwoPowCUltrafiltersDisjointLimitSets : Prop :=
   ∃ D : Set BetaNatRemainder, #D = (2 : Cardinal.{0}) ^ (𝔠 : Cardinal.{0}) ∧
     ∀ d ∈ D, ∀ d' ∈ D, d ≠ d' →
       ∀ (s t : ℕ → Ultrafilter ℕ) (x y : BetaNatRemainder),
-        Tendsto s (d.val : Filter ℕ) (𝓝 x.val) → Tendsto t (d'.val : Filter ℕ) (𝓝 y.val) → x ≠ y
+        Tendsto s (d.val : Filter ℕ) (𝓝 x.val) → (∀ᶠ n in (d.val : Filter ℕ), s n ≠ x.val) →
+        Tendsto t (d'.val : Filter ℕ) (𝓝 y.val) →
+        (∀ᶠ n in (d'.val : Filter ℕ), t n ≠ y.val) → x ≠ y
 
 /-- Saks's problem on `2^𝔠` weak P-points with countably isolated RK-image closure hulls
 [pearl-2003-topology-proceedings-problems, Contributed Problems P11, p. 47; Type A (ZFC)]. Does
@@ -2764,7 +2766,7 @@ nowhere rim-compact Tychonoff space admit a Hausdorff compactification with zero
 remainder? -/
 def PearlP42NowhereRimCompactZeroDimRemainderComp : Prop :=
   ∃ (X K : Type) (_ : TopologicalSpace X) (_ : TopologicalSpace K) (e : X → K),
-    T35Space X ∧ CompactSpace K ∧ T2Space K ∧ IsEmbedding e ∧ Dense (range e) ∧
+    Nonempty X ∧ T35Space X ∧ CompactSpace K ∧ T2Space K ∧ IsEmbedding e ∧ Dense (range e) ∧
     (∀ x : X, ¬ ∀ U : Set X, IsOpen U → x ∈ U →
       ∃ V : Set X, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ IsCompact (frontier V)) ∧
     ZeroDimensionalSpace ↥((range e)ᶜ)
@@ -2996,7 +2998,7 @@ def PearlS03ShiftOrbitClosuresBetaIntAscending : Prop :=
 [pearl-2003-topology-proceedings-problems, Contributed Problems S8, p. 54; Type A (ZFC)]. Is
 every Q-set linearly orderable? -/
 def PearlS08QSetLinearlyOrderable : Prop :=
-  ∀ (X : Type) [TopologicalSpace X], IsQSet X → IsLots X
+  ∀ (X : Type) [TopologicalSpace X], MetrizableSpace X → (∀ A : Set X, IsGδ A) → IsLots X
 
 /-- Yang's problem on Rudin–Keisler incomparable ultrafilters for families of size `< 2^𝔠`
 [pearl-2003-topology-proceedings-problems, Contributed Problems S15, p. 55; Type A (ZFC)]. For
@@ -3072,7 +3074,7 @@ there exist in ZFC a Hausdorff space `X` in which neither player has a winning s
 point-picking game `G_ω^P(X)`? -/
 def PearlY01NeutralPointPickingGameZfc : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    T2Space X ∧
+    Nonempty X ∧ T2Space X ∧
     (¬ ∃ σ : ∀ n : ℕ, (Fin n → X) → Set X,
       (∀ n h, IsOpen (σ n h) ∧ (σ n h).Nonempty) ∧
       ∀ x : ℕ → X, (∀ n, x n ∈ σ n (fun i : Fin n => x i.val)) → Dense (range x)) ∧

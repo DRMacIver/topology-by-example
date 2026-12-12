@@ -1,0 +1,11 @@
+problem_id: TBE-OP-3890
+resolution: proved
+date: "2026-12-11"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ProblemImplications.op3890
+notes: >-
+  Evgenii Pavlov’s proof of TBE-OP-2737 applies to every scattered compact Hausdorff space,
+  including those satisfying the additional Sokolov hypothesis.

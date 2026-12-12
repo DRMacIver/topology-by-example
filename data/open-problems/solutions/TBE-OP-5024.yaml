@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5024
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5024.proved
+notes: We prove `HomeomorphismGroupsRowMUA3x011NotFiniteHomeomorphismGroupAndCountableHomeH478E3B`. The
+  witness is `ZigzagChain.Pt := ℤ × Fin 3` with the upper-set topology of the partial order `(n, 0) <
+  (n, 1) < (n, 2)` and `(n, 0) < (n + 1, 2)`. Its autohomeomorphism group is `(ℤ, +)` (countably infinite)
+  and has the discrete compact-open topology since `{(k, 2)}` is open. Not checked by a human. Not claimed
+  as new.

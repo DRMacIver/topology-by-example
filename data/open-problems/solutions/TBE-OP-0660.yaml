@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0660
+resolution: proved
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Op0660.tychonoff_open_image
+notes: >-
+  Yes. Use a Boolean group of finite sets of instructions with levels indexed by natural numbers.
+  The evaluation reads the instructions in order. After the last occupied level, a single
+  instruction can reach any point of the required open neighborhood. This also proves the regular
+  and Hausdorff variants of Problem 5.3.7. Claude Opus 5.5 reviewed the Lean proof.

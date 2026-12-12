@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5190
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5190.proved
+notes: We prove the row using `ClosedTopologistsSineCurve ⊕ SeqCompactNonUrysohnHausdorff`. Both summands
+  are Hausdorff and countably compact, `ClosedTopologistsSineCurve` is not locally connected (hence not
+  locally path connected), and `SeqCompactNonUrysohnHausdorff` is not Urysohn. Not checked by a human.
+  Not claimed as new.

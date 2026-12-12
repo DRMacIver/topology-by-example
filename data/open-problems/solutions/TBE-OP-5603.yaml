@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5603
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5603.disproved
+notes: '`ErdosNormExtension` is second countable (hence separable), and neither `point` nor `ofErdos 0`
+  is isolated (if either singleton were open it would be clopen, contradicting `ErdosNormExtension.zero_mem_of_isClopen`).
+  Taking any countable dense set `D₀`, both `D₁ = insert point D₀` and `D₂ = D₀ \ {point, ofErdos 0}`
+  are countable dense subsets. By `TbeOp5605.image_point_mem_pair`, every autohomeomorphism maps `point`
+  into `{point, ofErdos 0}`, so no autohomeomorphism can carry `D₁` onto `D₂`. Not checked by a human.
+  Not claimed as new.'

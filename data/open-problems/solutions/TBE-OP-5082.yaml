@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5082
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5082.proved
+notes: We prove `HomeomorphismGroupsRowMUA4x069NotCountableHomeomorphismGroupAndNotFinitelH8EA109`. The
+  witness is `RigidDendrite ⊕ Circle`. Both summands are compact and Hausdorff, and every autohomeomorphism
+  preserves the two connected non-homeomorphic summands. Thus `RigidDendrite` contributes infinitely many
+  orbits and `Circle` contributes an uncountable homeomorphism group. Not checked by a human. Not claimed
+  as new.

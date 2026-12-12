@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2508
+resolution: literature_resolution
+date: '2026-12-10'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2508.proved
+notes: >-
+  Yes. This is Problem 3.3 of Chapter 65 in Open Problems in Topology II.
+  V. Gutev and V. Valov proved a stronger result in Open maps having the Bula
+  property, Fundamenta Mathematicae 205 (2009), 91–104, Theorem 1.1,
+  https://arxiv.org/abs/0801.1904. The formalization constructs finite
+  families of open sets which meet each fiber on both sides. The C-space
+  property supplies a cover with disjoint sets at each level, and the two
+  compatible choices give two disjoint closed sets mapping onto the base.

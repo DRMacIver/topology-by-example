@@ -4,7 +4,7 @@ date: '2026-12-08'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0201.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/71
 notes: 'Hrušák''s question (Open Problems in Topology II, Ch. 8 (Scheepers), Problem 7) asks for a MAD

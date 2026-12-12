@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5746
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5746.disproved
+notes: '`ScottArensBernsteinSpace` is `CompleteBernsteinSpace ScottArensSquare`. Since `ScottArensSquare`
+  is a nontrivial $T_1$ space, a single Bernstein edge contains an infinite closed discrete set, so the
+  space is not countably compact. This is. Not checked by a human. Not claimed as new.'

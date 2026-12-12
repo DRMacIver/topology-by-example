@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5732
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5732.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: No. The space is the product of Baire space with the rigid dendrite minus one point above each
+  member of a countable set of base points. Baire space is uncountable, so some base point carries no
+  deleted point and its whole fibre, a copy of the dendrite, lies in the space. That fibre is connected
+  and has more than one point. Not checked by a human. Not claimed as new.

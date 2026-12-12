@@ -690,7 +690,7 @@ bases. -/
 abbrev IsCountablyCompleteSpace (X : Type u) [TopologicalSpace X] : Prop :=
   ∃ B : ℕ → Set (Set X), (∀ n, IsTopologicalBasis (B n)) ∧
     ∀ (k : ℕ → ℕ) (U : ℕ → Set X), StrictMono k → (∀ n, U n ∈ B (k n)) →
-      (∀ F : Finset ℕ, (⋂ n ∈ F, U n).Nonempty) → (⋂ n, U n).Nonempty
+      (∀ F : Finset ℕ, (⋂ n ∈ F, U n).Nonempty) → (⋂ n, closure (U n)).Nonempty
 
 /-- The conjugate topology `t⁻¹` of a topology `t` on a group `G`, induced by inversion. -/
 abbrev conjugateTopology {G : Type u} [Group G] (t : TopologicalSpace G) : TopologicalSpace G :=
@@ -1092,7 +1092,7 @@ p. 496; Type A (ZFC)]. Does there exist in ZFC a crowded regular Baire space wit
 `G_δ`-diagonal satisfying `dis(X) < 𝔠`? -/
 def BellaZfcBaireGDeltaDiagonalDiscreteCoverLtContinuum : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    RegularSpace X ∧ T1Space X ∧ BaireSpace X ∧ IsCrowdedSpace X ∧
+    Nonempty X ∧ RegularSpace X ∧ T1Space X ∧ BaireSpace X ∧ IsCrowdedSpace X ∧
     HasGDeltaDiagonal X ∧ discreteCoverNum X < Cardinal.continuum.{0}
 
 /-- Discrete covering number bounds dispersion character for compact Hausdorff spaces
@@ -1662,7 +1662,7 @@ operator `T : C(F(𝒜)) → C(F(𝒜))` decomposes as `cI + S` where `range S` 
 Banach-isomorphic to `c₀`? -/
 def KoszmiderZfcPsiCompactFewOperators : Prop :=
   ∃ (𝒜 : Set (Set ℕ)) (K : Type) (_ : TopologicalSpace K) (infPt : K),
-    IsAlmostDisjointFamily 𝒜 ∧ 𝒜.Infinite ∧ CompactSpace K ∧ T2Space K ∧
+    IsAlmostDisjointFamily 𝒜 ∧ ¬ 𝒜.Countable ∧ CompactSpace K ∧ T2Space K ∧
     Nonempty (@Homeomorph (ℕ ⊕ 𝒜) {x : K // x ≠ infPt} (psiTopology 𝒜) _) ∧
     ∀ T : C(K, ℝ) → C(K, ℝ), IsBoundedLinearCK T →
       ∃ (c : ℝ) (i : C(OnePoint ℕ, ℝ) → C(K, ℝ)),
@@ -1769,7 +1769,8 @@ def DobrowolskiLHalfAbsoluteSelectorParacompact : Prop :=
     {x : ℕ → ℝ // ∃ M : ℝ, ∀ m : ℕ, (Finset.range m).sum (fun n => Real.sqrt |x n|) ≤ M}
   let tLHalf : TopologicalSpace LHalf := TopologicalSpace.generateFrom
     {U : Set LHalf | ∃ (x : LHalf) (ε : ℝ), 0 < ε ∧
-      U = {y : LHalf | ∀ m : ℕ, (Finset.range m).sum (fun n => Real.sqrt |x.val n - y.val n|) < ε}}
+      U = {y : LHalf | ∃ r < ε, ∀ m : ℕ,
+        (Finset.range m).sum (fun n => Real.sqrt |x.val n - y.val n|) ≤ r}}
   let isConv (S : Set LHalf) : Prop :=
     ∀ x ∈ S, ∀ y ∈ S, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
       ∃ z ∈ S, ∀ n : ℕ, z.val n = (1 - t) * x.val n + t * y.val n
@@ -1788,7 +1789,8 @@ def DobrowolskiLHalfAbsoluteSelectorCompactMetric : Prop :=
     {x : ℕ → ℝ // ∃ M : ℝ, ∀ m : ℕ, (Finset.range m).sum (fun n => Real.sqrt |x n|) ≤ M}
   let tLHalf : TopologicalSpace LHalf := TopologicalSpace.generateFrom
     {U : Set LHalf | ∃ (x : LHalf) (ε : ℝ), 0 < ε ∧
-      U = {y : LHalf | ∀ m : ℕ, (Finset.range m).sum (fun n => Real.sqrt |x.val n - y.val n|) < ε}}
+      U = {y : LHalf | ∃ r < ε, ∀ m : ℕ,
+        (Finset.range m).sum (fun n => Real.sqrt |x.val n - y.val n|) ≤ r}}
   let isConv (S : Set LHalf) : Prop :=
     ∀ x ∈ S, ∀ y ∈ S, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
       ∃ z ∈ S, ∀ n : ℕ, z.val n = (1 - t) * x.val n + t * y.val n
@@ -1905,7 +1907,7 @@ Sakai), p. 768; Type A (ZFC)]. For a Tychonoff space `X`, if `C_p(X)` has the Re
 def SakaiReznichenkoCpRemoveOmegaShrinkable : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     T35Space X →
-    (∀ (f : CpSpace X) (A : Set (CpSpace X)), f ∈ closure A →
+    (∀ (f : CpSpace X) (A : Set (CpSpace X)), f ∈ closure A → f ∉ A →
       ∃ F : ℕ → Finset (CpSpace X),
         (∀ n, (↑(F n) : Set (CpSpace X)) ⊆ A) ∧
         Pairwise (fun m n => Disjoint (F m) (F n)) ∧
@@ -2290,18 +2292,20 @@ def TkachenkoCountablyCompleteSeparableSemitopIsParatop : Prop :=
     IsSemitopologicalGroup G → RegularSpace G → T1Space G → IsCountablyCompleteSpace G →
     SeparableSpace G → IsParatopologicalGroup G
 
-/-- Paratopological group whose associated topological group is Lindelöf `Σ`
-[hart-van-mill-simon-2014-recent-progress-iii, Tkachenko, Problem 4.4, p. 843; Type A (ZFC)].
-If `G` is a Hausdorff paratopological group whose associated topological group `G^*` is a
-Lindelöf `Σ`-space, must `G` itself be a Hausdorff Lindelöf `Σ`-space? -/
+/-- A Lindelöf `Σ`-space in Nagami's sense has a cover by compact sets with a countable
+closed network for the cover. -/
+abbrev IsNagamiLindelofSigmaSpace (X : Type) [TopologicalSpace X] : Prop :=
+  ∃ 𝒦 𝒩 : Set (Set X),
+    (∀ K ∈ 𝒦, IsCompact K) ∧ ⋃₀ 𝒦 = univ ∧ 𝒩.Countable ∧ (∀ N ∈ 𝒩, IsClosed N) ∧
+    ∀ K ∈ 𝒦, ∀ U : Set X, IsOpen U → K ⊆ U → ∃ N ∈ 𝒩, K ⊆ N ∧ N ⊆ U
+
+/-- Tkachenko: does the Lindelöf `Σ` property pass from the associated topological group
+to the original Hausdorff paratopological group? -/
 def TkachenkoAssociatedLindelofSigmaGroupImpliesParatopLindelofSigma : Prop :=
   ∀ (G : Type) [Group G] [t : TopologicalSpace G],
     IsParatopologicalGroup G → T2Space G →
-    @IsLindelofSigmaSpace G (associatedGroupTopology t) →
-    ∃ (K M : Type) (_ : TopologicalSpace K) (_ : TopologicalSpace M)
-      (F : Set (K × M)) (f : F → G),
-      CompactSpace K ∧ T2Space K ∧ SeparableSpace M ∧ MetrizableSpace M ∧
-      IsClosed F ∧ Continuous f ∧ Surjective f
+    @IsNagamiLindelofSigmaSpace G (associatedGroupTopology t) →
+    IsNagamiLindelofSigmaSpace G
 
 /-- Every meager Hausdorff semitopological group is left meager
 [hart-van-mill-simon-2014-recent-progress-iii, Tkachenko, Sec. 4.3 (Banakh et al. [17,

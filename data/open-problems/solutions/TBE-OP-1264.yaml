@@ -4,7 +4,7 @@ date: '2026-12-08'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1264.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/86
 notes: 'Yes. R. R. Carvalho and V. de O. Rodrigues, "A Dowker P-space of cardinality ℵ₂ in ZFC", arXiv:2612.09821v1

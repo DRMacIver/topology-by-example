@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5539
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5539.disproved
+notes: '`BingHBernsteinSpace` is `CompleteBernsteinSpace BingExampleH.Space`. Because `BingExampleH.Space`
+  is an infinite Hausdorff space, diagonalizing collar radii across edges from a vertex to an infinite
+  closed subset shows that vertex has no countable neighbourhood base. This is. Not checked by a human.
+  Not claimed as new.'

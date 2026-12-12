@@ -2,6 +2,8 @@
 name: Countable metric hedgehog
 aliases: [metric hedgehog of spininess $\aleph_0$]
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.Spaces.CountableMetricHedgehog.not_compact)"}
 lean:
   type: TopologyByExample.Spaces.CountableMetricHedgehog.Hedgehog
   module: TopologyByExample.Spaces.CountableMetricHedgehog

@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5628
+resolution: disproved
+date: "2026-12-12"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DispersionDimension.op5628
+notes: "By TBE-OP-5630 this Polish space fails weak infinite dimensionality, a consequence of countable dimensionality and hence of finite dimensionality in Polish spaces."

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5027
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5027.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the sum of the upper (right order) topology on the integers and an isolated point. Every
+  homeomorphism fixes the isolated point, since the connected integer summand cannot be mapped into it.
+  The orbits are the integer summand (translations act transitively) and the point, both open, and the
+  integer summand is not T₁, so the space is not T₂. Not checked by a human. Not claimed as new.

@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5264
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5264.proved
+notes: Witnessed by `Deep1OtherPropsIteratedPseudoArc.IteratedPseudoArc`, a σ-compact metrizable space
+  that is locally connected yet totally path disconnected (hence not locally path connected). Not checked
+  by a human. Not claimed as new.

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-5381
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5381.proved
+notes: We prove `PolishSpacesRowMUA3x028NotLocallyCompactAndRigidAndWeaklyInfiniteDimensional` (in `FrontierMined`).
+  The witness is `Spaces.RigidNowhereLocallyCompactPolish.Space`, the punctured product of Baire space
+  with the rigid dendrite. It is Polish, rigid, nowhere locally compact (hence not locally compact), disconnected
+  (hence neither contractible nor having the fixed-point property), not locally connected (each connected
+  component lies inside a vertical fiber with empty interior), and weakly infinite-dimensional (it embeds
+  in `(ℕ → ℕ) × RigidDendrite`, which is countable-dimensional). Not checked by a human. Not claimed as
+  new.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5327
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5327.proved
+notes: We prove the row using `PointBlowUp` of `ClosedPointWedge (ClosedPointWedge ℝ Helly.Space) (OpenExtension
+  (WithDiscreteTopology ℝ))`. The three wedge summands are normal, connected, locally path connected,
+  first countable, Lindelöf, and weakly locally compact; `ℝ` is not compact, `Helly.Space` is not completely
+  normal, `OpenExtension (WithDiscreteTopology ℝ)` is not separable, and `PointBlowUp` destroys `T₀` while
+  preserving and reflecting the other properties. Not checked by a human. Not claimed as new.

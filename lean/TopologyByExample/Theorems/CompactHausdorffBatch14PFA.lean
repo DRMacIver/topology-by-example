@@ -39,7 +39,8 @@ of countable tightness:
 * Z. Balogh, *On compact Hausdorff spaces of countable tightness*, Proc. Amer. Math. Soc. 105
   (1989), 755–764.
 
-This file was written by Gemini (Google's AI model) working under the direction of
+This file was written by Gemini (Google's AI model) and extended by Codex (OpenAI's AI model)
+working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
 -/
 
@@ -406,12 +407,29 @@ private lemma ltModel_irrefl (M : RawModel Y) : ¬ltModel M M :=
 private lemma ltModel_asymm {M N : RawModel Y} (h : ltModel M N) : ¬ltModel N M :=
   (wellFounded_ltModel.asymm).asymm M N h
 
+/-- Countably many samples for each finite subfamily suffice to construct a side
+condition. The original Dow–Juhász application takes all points of each countable
+member. In the filter application, tightness supplies the samples. -/
+private def samples {Y : Type} (pick : Set (Set Y) → Set Y) (B : Set (Set Y)) : Set Y :=
+  ⋃ C ∈ {C | C.Finite ∧ C ⊆ B}, pick C
+
+private lemma sample_stage {Y : Type} {pick : Set (Set Y) → Set Y}
+    {B : ℕ → Set (Set Y)} (hm : Monotone B) {y : Y} (hy : y ∈ samples pick (⋃ n, B n)) :
+    ∃ n, ∀ B' : Set (Set Y), B n ⊆ B' → y ∈ samples pick B' := by
+  obtain ⟨C, ⟨hfin, hsub⟩, hc⟩ := mem_iUnion₂.mp hy
+  obtain ⟨I, hI, hCI⟩ := finite_subset_iUnion hfin hsub
+  obtain ⟨n, hn⟩ := hI.bddAbove
+  exact ⟨n, fun _ hs ↦ mem_iUnion₂.mpr ⟨C, ⟨hfin, hCI.trans
+    (iUnion₂_subset fun i hi ↦ (hm (hn hi)).trans hs)⟩, hc⟩⟩
+
 /-- Bundled hypotheses for Dow–Juhász Theorem 3.1. -/
 private structure DJData (X : Type u) [TopologicalSpace X] (Y : Type) where
   ι : Y → X
   𝒜 : Set (Set Y)
-  𝒜_countable : ∀ A ∈ 𝒜, A.Countable
-  Z_nonempty : ∀ 𝒜₀ ⊆ 𝒜, 𝒜₀.Countable → (⋂ A ∈ 𝒜₀, ι ⁻¹' closure (ι '' A)).Nonempty
+  pick : Set (Set Y) → Set Y
+  pick_countable : ∀ C, C.Finite → C ⊆ 𝒜 → (pick C).Countable
+  Z_nonempty : ∀ B ⊆ 𝒜, B.Countable →
+    (⋂ A ∈ B, ι ⁻¹' closure (ι '' (A ∩ samples pick B))).Nonempty
   U : Y → Set X
   A_of : Y → Set Y
   U_open : ∀ y, IsOpen (U y)
@@ -443,14 +461,18 @@ private def yOfFams (D : DJData X Y) (fams : Set (Set Y)) : Y :=
   else
     (defaultY D)
 
-private lemma yOfFams_mem_Z (D : DJData X Y) {fams : Set (Set Y)} (hsub : fams ⊆ D.𝒜)
-    (hcnt : fams.Countable) : yOfFams D fams ∈ Z D fams := by
+private lemma yOfFams_sample (D : DJData X Y) {B : Set (Set Y)} (hb : B ⊆ D.𝒜)
+    (hc : B.Countable) {A : Set Y} (ha : A ∈ B) :
+    D.ι (yOfFams D B) ∈ closure (D.ι '' (A ∩ samples D.pick B)) := by
   unfold yOfFams
-  have h : fams ⊆ D.𝒜 ∧ fams.Countable := ⟨hsub, hcnt⟩
-  rw [dite_eq_left_of_eq_true (eq_true h)]
-  exact (D.Z_nonempty fams hsub hcnt).choose_spec
+  rw [dite_eq_left_of_eq_true (eq_true (show B ⊆ D.𝒜 ∧ B.Countable from ⟨hb, hc⟩))]
+  exact mem_iInter₂.mp (D.Z_nonempty B hb hc).choose_spec A ha
 
-/-- Suitability predicate for a `RawModel Y`, defined by structural recursion on `RawModel Y`. -/
+private lemma yOfFams_mem_Z (D : DJData X Y) {B : Set (Set Y)} (hb : B ⊆ D.𝒜)
+    (hc : B.Countable) : yOfFams D B ∈ Z D B :=
+  mem_iInter₂.mpr fun _ ha ↦ closure_mono (image_mono inter_subset_left)
+    (D.yOfFams_sample hb hc ha)
+
 private def IsSuitable (D : DJData X Y) : RawModel Y → Prop
   | .empty => False
   | .mk pts fams trees ord sub =>
@@ -458,7 +480,7 @@ private def IsSuitable (D : DJData X Y) : RawModel Y → Prop
     fams.Countable ∧
     fams ⊆ D.𝒜 ∧
     trees.Countable ∧
-    (∀ A ∈ fams, A ⊆ pts) ∧
+    samples D.pick fams ⊆ pts ∧
     (∀ y ∈ pts, D.A_of y ∈ fams) ∧
     (∀ T ∈ trees, ∀ m : ℕ, prune D.𝒜 T m ∈ trees) ∧
     (∀ T ∈ trees, ∀ t : List Y, (∀ y ∈ t, y ∈ pts) →
@@ -508,13 +530,13 @@ private lemma SModel.trees_countable {D : DJData X Y} (M : (SModel D)) : M.val.t
 private lemma yOf_mem_Z (D : DJData X Y) (M : (SModel D)) : yOf D M ∈ Z D M.val.fams :=
   D.yOfFams_mem_Z (SModel.fams_sub M) (SModel.fams_countable M)
 
-private lemma SModel.fams_pts {D : DJData X Y} (M : (SModel D)) {A : Set Y} (hA : A ∈ M.val.fams) :
-    A ⊆ M.val.pts := by
+private lemma SModel.fams_pts {D : DJData X Y} (M : (SModel D)) :
+    samples D.pick M.val.fams ⊆ M.val.pts := by
   cases h : M.val with
   | empty => exact (SModel.ne_empty M h).elim
   | mk _ _ _ _ _ =>
     have hs := M.property; rw [h, IsSuitable] at hs
-    exact hs.2.2.2.2.1 A (by simpa [h, RawModel.fams] using hA)
+    exact hs.2.2.2.2.1
 
 private lemma SModel.closed_A_of {D : DJData X Y} (M : (SModel D)) {y : Y} (hy : y ∈ M.val.pts) :
     D.A_of y ∈ M.val.fams := by
@@ -667,7 +689,7 @@ private def closeStep (D : DJData X Y) (st : Set Y × Set (Set Y) × Set (Set (L
   let fams := st.2.1
   let trees := st.2.2
   let trees' := trees ∪ ⋃ T ∈ trees, ⋃ m : ℕ, {prune D.𝒜 T m}
-  let pts' := pts ∪ ⋃ A ∈ fams, A
+  let pts' := pts ∪ samples D.pick fams
   let badWitness (T : Set (List Y)) (t : List Y) : Set (Set Y) :=
     if h : ∃ 𝒜₀ ⊆ D.𝒜, 𝒜₀.Countable ∧ (suc T t ∩ Z D 𝒜₀ = ∅) then h.choose else ∅
   let hatWitness (T : Set (List Y)) (t : List Y) : Set (Set Y) :=
@@ -698,7 +720,8 @@ private lemma closeStep_props (D : DJData X Y) (st : Set Y × Set (Set Y) × Set
   dsimp only [closeStep]
   refine ⟨subset_union_left, subset_union_left.trans subset_union_left, subset_union_left,
     ?_, ?_, ?_, ?_⟩
-  · exact h1.union (h2.biUnion fun A hA ↦ D.𝒜_countable A (h3 hA))
+  · exact h1.union ((countable_ofPred_finite_subset h2).biUnion fun C hC ↦
+      D.pick_countable C hC.1 (hC.2.trans h3))
   · refine (h2.union (h1.image _)).union ?_
     refine h4.biUnion fun T _ ↦ (countable_lists_in h1).biUnion fun t _ ↦ ?_
     apply Set.Countable.union
@@ -793,10 +816,10 @@ private lemma exists_suitable_above (D : DJData X Y)
   have hN_suit : IsSuitable D rawN := by
     dsimp only [rawN, IsSuitable]
     refine ⟨hptsU, hfamsU, hfamsU_sub, htreesU, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · intro A hA
-      obtain ⟨n, hn⟩ := mem_iUnion.1 hA
-      intro y hy
-      exact mem_iUnion.2 ⟨n + 1, Or.inr (mem_iUnion₂.2 ⟨A, hn, hy⟩)⟩
+    · intro y hy
+      obtain ⟨n, hn⟩ := sample_stage (B := fun i ↦ (seq i).2.1)
+        (fun _ _ h ↦ (hseq_mono_le h).2.1) hy
+      exact mem_iUnion.mpr ⟨n + 1, Or.inr (hn _ Subset.rfl)⟩
     · intro y hy
       obtain ⟨n, hn⟩ := mem_iUnion.1 hy
       exact mem_iUnion.2 ⟨n + 1, Or.inl (Or.inr ⟨y, hn, rfl⟩)⟩
@@ -1371,12 +1394,12 @@ private lemma exists_master_model (D : DJData X Y) (p₀ : (DJPoset D))
   have hN_suit : IsSuitable D rawN := by
     dsimp only [rawN, IsSuitable]
     refine ⟨hptsU_cnt, hfamsU_cnt, hfamsU_sub, htreesU_cnt, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · intro A hA
-      obtain ⟨m, hm⟩ := mem_iUnion.1 hA
-      intro y hy
-      refine mem_iUnion.2 ⟨m + 1, ?_⟩
+    · intro y hy
+      obtain ⟨m, hm⟩ := sample_stage (B := fun i ↦ (st i).fams)
+        (fun _ _ h ↦ (hst_mono h).2.2.2.1) hy
+      refine mem_iUnion.mpr ⟨m + 1, ?_⟩
       rw [hst_succ m]; dsimp only [gameStep, closeStep]
-      exact Or.inr (mem_iUnion₂.2 ⟨A, Or.inl hm, hy⟩)
+      exact Or.inr (hm _ subset_union_left)
     · intro y hy
       obtain ⟨m, hm⟩ := mem_iUnion.1 hy
       refine mem_iUnion.2 ⟨m + 1, ?_⟩
@@ -1638,14 +1661,14 @@ private lemma exists_compatible_in_master (D : DJData X Y) (D_set Rplay : Set (D
         pruneTop_suc_has_mem (k + 1) le_rfl s hsT (by omega) (by omega)
       obtain ⟨A, hAN, hAsub⟩ :=
         SModel.closed_hatA N hT_final_N (fun y hy ↦ (hsprops y hy).1) hsuc_hatA
-      have hyN_cl : D.ι (yOf D N) ∈ closure (D.ι '' A) := mem_iInter₂.1 (yOf_mem_Z D N) A hAN
+      have hyN_cl := D.yOfFams_sample N.fams_sub N.fams_countable hAN
       obtain ⟨_, hwW, y, hyA, rfl⟩ :=
         mem_closure_iff.1 hyN_cl (W D p N) (isOpen_W D p N) (mem_W D p N)
-      refine ⟨s ++ [y], by simp [hslen], hAsub hyA, fun z hz ↦ ?_⟩
+      refine ⟨s ++ [y], by simp [hslen], hAsub hyA.1, fun z hz ↦ ?_⟩
       rcases List.mem_append.1 hz with hzs | hzy
       · exact hsprops z hzs
       · rcases List.mem_singleton.1 hzy with rfl
-        exact ⟨SModel.fams_pts N hAN hyA, hwW⟩
+        exact ⟨SModel.fams_pts N hyA.2, hwW⟩
   obtain ⟨s, hslen, hsT, hsprops⟩ := hbuild (k + 1) le_rfl
   have hs_L0 : s ∈ L0 D D_set pMinus k := by
     obtain ⟨s', hs'L0, hss'⟩ := pruneTop_subset D.𝒜 T_init k (k + 1) hsT
@@ -2225,8 +2248,17 @@ private theorem exists_freeSeq_of_hull_pfa (hPFA : PFA) {X : Type u} [Topologica
   let data : DJData X Y₀ :=
     { ι := ι
       𝒜 := 𝒜
-      𝒜_countable := fun _ hA ↦ hA.1
-      Z_nonempty := hZ_ne
+      pick := fun C ↦ ⋃₀ C
+      pick_countable := fun _ hf hs ↦ hf.countable.sUnion fun _ ha ↦ (hs ha).1
+      Z_nonempty := by
+        intro B hb hc
+        obtain ⟨y, hy⟩ := hZ_ne B hb hc
+        refine ⟨y, mem_iInter₂.mpr fun A ha ↦ ?_⟩
+        have hsub : A ⊆ samples (fun C ↦ ⋃₀ C) B := fun x hx ↦
+          mem_iUnion₂.mpr ⟨{A}, ⟨finite_singleton _, singleton_subset_iff.mpr ha⟩,
+            mem_sUnion.mpr ⟨A, mem_singleton _, hx⟩⟩
+        rw [inter_eq_left.mpr hsub]
+        exact mem_iInter₂.mp hy A ha
       U := U
       A_of := A_of
       U_open := hUo

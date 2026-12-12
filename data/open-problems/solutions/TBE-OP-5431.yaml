@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5431
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5431.solution
+notes: Witnessed by `CompleteErdosInfinity`, which is Polish, has a dispersion point (hence biconnected
+  and not path-preconnected), and satisfies the fixed-point property (proved via prefix-replacement cones
+  and a greedy l2-norm-maximizing Cauchy sequence in the preimage of the dispersion point). Not checked
+  by a human. Not claimed as new.

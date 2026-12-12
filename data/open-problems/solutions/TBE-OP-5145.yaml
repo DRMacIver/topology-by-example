@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5145
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5145.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: No such space exists. If a compact set K were not closed, first countability would give a sequence
+  in K converging to a point outside K, with each other point occurring only finitely often by T₁. The
+  tails of the sequence are compact by coherence and form a filtered family of compact saturated sets
+  with empty intersection, contradicting well-filteredness. Not checked by a human. Not claimed as new.

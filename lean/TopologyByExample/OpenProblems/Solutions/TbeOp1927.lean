@@ -298,8 +298,12 @@ groups. -/
 theorem disproved :
     ¬ ArhangelskiiTkachenkoGroups1.At518OmegaNarrowParaSubgroupOfProductLindelofPara := by
   intro h
-  obtain ⟨ι, H, _, _, e, hH, hhom, hemb⟩ :=
-    h G isParatopologicalGroup inferInstance isLeftOmegaNarrow
+  have hNarrow : ArhangelskiiTkachenkoGroups1.IsOmegaNarrowSubset (univ : Set G) := by
+    intro U hU h1
+    obtain ⟨C, hC, hcover⟩ := isLeftOmegaNarrow U hU h1
+    refine ⟨⟨C, hC, hcover.ge⟩, C, hC, ?_⟩
+    simpa only [mul_comm] using hcover.ge
+  obtain ⟨ι, H, _, _, e, hH, hhom, hemb⟩ := h G isParatopologicalGroup inferInstance hNarrow
   have he1 : ∀ i, e 1 i = 1 := fun i => by
     have h11 := hhom 1 1 i
     rw [one_mul] at h11

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5420
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5420.proved
+notes: We prove `PolishSpacesRowMUA5x068LocallyConnectedAndLocallyCompactAndNotHasIsolatedH3C675B` (in
+  `FrontierMined`). The witness is `ℝ ⊕ (ℝ × ℝ)`. It is Polish, locally compact, σ-compact, locally connected,
+  has no isolated points, and is countable dense homogeneous (both summands are). It is not homogeneous
+  (hence not bihomogeneous), because removing a point disconnects the `ℝ` component but leaves the `ℝ
+  × ℝ` component connected. Not checked by a human. Not claimed as new.

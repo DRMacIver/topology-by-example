@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5450
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5450.proved
+notes: We prove `FrontierMined.PolishSpacesRowMUA3x099NotContractibleAndFixedPointPropertyAndRigid` using
+  `Sweep30F2Witnesses.RigidRP2`, the rigid dendrite attachment over `RealProjectivePlane` along a dense
+  injective sequence. It is compact Polish and inherits the fixed-point property from `ℝP²`, is rigid
+  because punctured `ℝP²` is connected, and retracts onto the non-contractible space `ℝP²`. Not checked
+  by a human. Not claimed as new.

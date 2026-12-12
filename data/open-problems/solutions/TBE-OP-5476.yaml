@@ -1,0 +1,18 @@
+problem_id: TBE-OP-5476
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5476.proved
+notes: 'We prove `FrontierMined.PolishSpacesRowMUA3x125NotHasCountableDispersionSetAndRigidAndDimAtMostOne`
+  using `RigidNowhereLocallyCompactPolish.Space`, which is `(ℕ → ℕ) × RigidDendrite` with one point deleted
+  above each element of a countable dense sequence in `ℕ → ℕ`. It is already proved rigid and Polish.
+  We prove: 1. It has no countable dispersion set: there are uncountably many untouched full vertical
+  fibers `{q} × RigidDendrite` (`q ∉ range baseSeq`), each a nontrivial continuum, so any countable set
+  misses some fiber. 2. It has covering dimension ≤ 1: `RigidDendrite` is compact with a countable dispersion
+  set, so balls avoiding the dispersion set on their spheres form a basis with compact totally disconnected
+  (hence zero-dimensional) frontiers, giving `ind(RigidDendrite) ≤ 1`. Thus `RigidDendrite = S₁ ∪ S₂`
+  with `S₁, S₂` zero-dimensional, so `(ℕ → ℕ) × RigidDendrite` (and hence its subspace `Space`) is a union
+  of two zero-dimensional subspaces, yielding `dim ≤ 1`. Not checked by a human. Not claimed as new.'

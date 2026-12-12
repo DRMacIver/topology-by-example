@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5002
+resolution: proved
+date: "2026-12-11"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CorsonTree.op5002
+notes: >-
+  Fill the jumps between strict and weak principal initial segments with
+  intervals. The vertices contain a non-Eberlein compactum. Countable branches
+  give countable supports. Locally finite refinements on the vertices lift
+  by rounding, and only finitely many edges meeting the uncovered remainder
+  enter a sufficiently small neighbourhood of each vertex.

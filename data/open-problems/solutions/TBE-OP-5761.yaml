@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5761
+resolution: independent
+date: "2026-12-11"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.IndependentSpaceCells.op5761
+forcing_declaration: TopologyByExample.Forcing.powerAleph1EqContinuumIndependentOfZFC
+notes: >-
+  The weight of βD(ω₁) is at most the continuum exactly when 2^ℵ₁ equals the continuum. The
+  forcing certificate checks the corresponding cardinal sentence in two countable transitive
+  models of ZFC. Its equivalence with the topological statement is proved in Lean’s ambient set
+  universe.

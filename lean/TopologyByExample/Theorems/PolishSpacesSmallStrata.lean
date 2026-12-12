@@ -462,7 +462,7 @@ theorem embeddableInRealLine_totallyPathDisconnected_zeroDimensional
   exact embeddableInRealLine_punctiform_zeroDimensional
 
 /-- Helper: pulling back an order topology across a homeomorphism `e : X ≃ₜ Y`. -/
-private theorem orderTopology_lift_of_homeomorph {Y : Type*} [TopologicalSpace Y] (e : X ≃ₜ Y)
+theorem orderTopology_lift_of_homeomorph {Y : Type*} [TopologicalSpace Y] (e : X ≃ₜ Y)
     (oY : LinearOrder Y) (hordY : @OrderTopology Y _ oY.toPreorder) :
     @OrderTopology X _ (LinearOrder.lift' e e.injective).toPreorder := by
   let _ : LinearOrder Y := oY
@@ -1624,7 +1624,7 @@ private theorem baireSpace_orderable_hasMin_noMax :
 
 /-- Helper: when the right endpoint of `A` and the left endpoint of `B` match (either both exist
 or neither exists), the lexicographic order on `A ⊕ B` induces the disjoint-sum topology. -/
-private theorem sum_lex_orderTopology {A B : Type*}
+theorem sum_lex_orderTopology {A B : Type*}
     [TopologicalSpace A] [TopologicalSpace B]
     [LinearOrder A] [OrderTopology A] [LinearOrder B] [OrderTopology B]
     (hmatch : ((∃ mA : A, ∀ a, a ≤ mA) ∧ (∃ mB : B, ∀ b, mB ≤ b)) ∨
@@ -1797,7 +1797,7 @@ private theorem sum_lex_orderTopology {A B : Type*}
 
 /-- Simplified concatenation of two linearly ordered spaces whose boundary endpoints match,
 preserving the disjoint-sum topology and tracking lack of maximum. -/
-private theorem sum_linearlyOrderable_noMax {A B : Type*}
+theorem sum_linearlyOrderable_noMax {A B : Type*}
     [TopologicalSpace A] [TopologicalSpace B]
     (oA : LinearOrder A) (hA : @OrderTopology A _ oA.toPreorder)
     (oB : LinearOrder B) (hB : @OrderTopology B _ oB.toPreorder)

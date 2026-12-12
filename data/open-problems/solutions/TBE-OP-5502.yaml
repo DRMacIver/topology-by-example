@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5502
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5502.proved
+notes: We prove `FrontierMined.PolishSpacesRowMUA3x151ContractibleAndNotSigmaCompactAndWeaklyInfiniteDimH82E463`
+  using `UniformCone (ℕ → ℕ)`. It is contractible (`uniformCone_contractible`), contains Baire space `ℕ
+  → ℕ` as a closed base (hence not `σ`-compact), decomposes into `{apex}` and `(ℕ → ℕ) × (0, 1]` (hence
+  countable-dimensional and weakly infinite-dimensional), and carries the complete separable cone metric
+  `ρ((x, s), (y, t)) = |s - t| + min s t * d_B(x, y)` inducing the `UniformCone` topology. Not checked
+  by a human. Not claimed as new.

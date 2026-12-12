@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0229
+resolution: proved
+date: "2026-12-10"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0229.proved
+notes: >-
+  Every infinite bound on the size of open subcovers transfers between
+  t-equivalent Tychonoff spaces. For each compact subset of the output
+  remainder, the input bound controls the number of switches needed to exclude
+  all reverse labels there. The resulting cube has a basis of the same size.
+  Closures of its basic sets give compact pieces covered by finitely many
+  members of the original open cover.

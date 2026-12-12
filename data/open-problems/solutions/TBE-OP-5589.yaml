@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5589
+resolution: proved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5589.proved
+notes: >-
+  Every compact subset of the discrete sum of Sierpiński spaces is finite. Each
+  homeomorphism orbit is relatively discrete because the space is scattered.

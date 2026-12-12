@@ -1,0 +1,20 @@
+problem_id: TBE-OP-5035
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5035.proved
+notes: 'We prove `HomeomorphismGroupsRowMUA3x022NotCountableHomeomorphismGroupAndNotAbelianHD1A568`: there
+  exists a uniquely homogeneous `T₀` space whose homeomorphism group is uncountable and non-abelian. Witness:
+  an affine-scaled variant of `TopologyByExample.Spaces.RealLayeredSpace`. Points are pairs `(n, r) :
+  ℤ × ℝ` with the Alexandrov upper-set topology of the partial order `(n₁, r₁) ≤ (n₂, r₂)` iff `n₁ = n₂
+  ∧ r₁ ≤ r₂` or `n₁ < n₂ ∧ r₁ + 2^n₁ * cost (n₂ - n₁) ≤ r₂`, where `cost k = -((4^k - 4) + (3^k - 3) *
+  √2)`. Because `cost (i + j) < cost i + 2^i * cost j` for all `i, j ≥ 1`, order covers are precisely
+  the boundary pairs `(n, r) < (n + k, r + 2^n * cost k)`. Any autohomeomorphism fixing `(0, 0)` preserves
+  all levels, acts by the same continuous increasing bijection on every level (since `cost 1 = 0`), and
+  commutes with translations by `cost 2` and `cost 3` (which generate a dense subgroup containing `12`
+  and `6√2`), hence is the identity. The full affine group `(n, r) ↦ (n + m, 2^m * r + s)` (`ℤ ⋉ ℝ`) acts
+  sharply transitively and is uncountable and non-abelian. Adaptation of `TopologyByExample.Spaces.RealLayeredSpace`.
+  Not checked by a human. Not claimed as new.'

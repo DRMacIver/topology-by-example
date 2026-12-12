@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5432
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5432.proved
+notes: We prove `PolishSpacesRowMUA4x080NotConnectedAndNotLocallyConnectedAndNotTotallyPatHBB0DB5` (in
+  `FrontierMined`). The witness is `(S × ℝ) × Bool`, two disjoint copies of the product of the dyadic
+  solenoid `S` with the real line `ℝ`. It is Polish, disconnected, homogeneous (product of bihomogeneous
+  spaces), not locally connected (its open continuous image `S` is not), and neither totally path-disconnected
+  nor totally disconnected (it contains copies of `ℝ`). All facts are proved in `Sweep30F1Witnesses` and
+  `SolenoidProducts`. Not checked by a human. Not claimed as new.

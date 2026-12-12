@@ -160,6 +160,63 @@ their text is not reproduced.
   auxiliary group definitions made non-private; `mk_eq_mk_iff'` added. The adaptation was made by
   Claude (Anthropic's AI model) working under the direction of David R. MacIver.
 
+- **Ackerman, Freer and Knight, *A counterexample to Vaught's conjecture for infinitary logic***
+  (formalization by Cameron Freer, Apache-2.0, [upstream source](https://github.com/cameronfreer/vaught-conjecture-palomar/tree/032ccb7a25b0ff6227128aa0aeba549c5901ea9a)):
+  the 910 Lean modules reachable from `Palomar.Solution`, including that module, are
+  adapted in [lean/Vaught/](lean/Vaught/). The [license](lean/Vaught/LICENSE) and
+  [port description](lean/Vaught/README.md) accompany the code. Changes include removing
+  blueprint annotations, updating imports and API names, adjusting proof terms and
+  instance parameters for the Lean and Mathlib versions used here, and revising layout.
+  The topological applications are separate modules in `OpenProblems/Solutions/`.
+
+- **A. Dabrowski, Hilbert–Smith formalization** ([HSFormal source](https://github.com/adbrw/HS_proof/tree/b75523f0036bc857f31620ee18af970151036311),
+  [Apache 2.0](lean/HilbertSmith/LICENSE)). The 214 modules under
+  [HSFormal](lean/HilbertSmith/HSFormal/) and the assembly in
+  [Exclusion.lean](lean/TopologyByExample/OpenProblems/Solutions/HilbertSmith/Exclusion.lean)
+  adapt the p-adic exclusion proof. The five modules under `HSFormal/Brouwer` incorporate
+  [harfe's fixed-point formalization](https://github.com/harfe/fixed-point-theorems-lean4/tree/770940ddf9878cf61952ed53d910b92bca841838)
+  with its [MIT license](lean/HilbertSmith/HSFormal/Brouwer/LICENSE).
+  The 56 [Tau Ceti](lean/HilbertSmith/TauCeti/) modules required by the proof come from
+  [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti/tree/c7af81f021f76fa11afcd61c894e5fc861ab6e78)
+  under [Apache 2.0](lean/HilbertSmith/TauCeti/LICENSE), with original attribution preserved.
+  Changes include API updates for category endomorphisms, matrices, homology and filters,
+  elaboration and simplification changes, source notices, and restricting the final assembly
+  to p-adic exclusion. See the [port notes](lean/HilbertSmith/README.md).
+
+- **OpenAI, *Fixed Points of Nonexpansive Maps in Reflexive Banach Spaces*** (Copyright (c)
+  2026 OpenAI, Apache-2.0; <https://github.com/openai/math>, commit
+  `231fff3d84657fd4e36282e32c099d048bbe6b68`): the 86 Lean files reachable from
+  [`OAI.Analysis.Nonexpansive.Main`](https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Analysis/Nonexpansive),
+  including that file, adapted for TBE-OP-0074. OpenAI is the author of the original
+  mathematical proof and Lean formalization. Codex ported it under the direction of
+  Evgenii Pavlov, updating module visibility, imports, helper hypotheses, and proofs for
+  the catalogue's Lean and Mathlib versions. The files keep OpenAI's copyright in their
+  headers (`Copyright (c) 2026 OpenAI, Evgenii Pavlov`) and each identifies the adaptation.
+  The [port description](lean/OAI/README.md) records the
+  upstream commit, license, changes and verification command. Only Lean code is adapted.
+
+- **Left to Solve, `proofs/mo-124458.lean`** (<https://lefttosolve.com>; repository
+  <https://github.com/lefttosolve2/open-math-agents>, the file as merged by pull request #248867,
+  merge commit `3c48a9f21b9d3218d8aa15e9bcb33ebc8461d2f3`, 2026-12-11, identical apart from its
+  attribution header and line endings to the file at commit
+  `fdaa95dc943a050293b675e63b90bb3f0da850c2` of pull request #193514; Lean files
+  Apache-2.0, Copyright 2026 Guillaume Baud and the Left to Solve contributors, each proof credited
+  to the GitHub account named in its header). The formal statement of MathOverflow question 124458
+  is by the GitHub user jeremyfo; the proof is by the GitHub user UlteriorAI (upstream pull request
+  #193514), resubmitted by the GitHub user deetilya in pull request #248867. The proof was
+  produced by Codex (OpenAI's AI model, gpt-6.2-sol): both pull requests disclose that agent and
+  model. Adapted into
+  `lean/TopologyByExample/Spaces/BellLadderBoundedSpace.lean` (the bounded part of Bell's ladder
+  space), whose header keeps the original copyright and authors and adds the adapter. Changes:
+  namespace `OMA.S_mo_124458` moved to `TopologyByExample.BellLadder`; declarations made public
+  and every definition documented; the set `space` renamed `boundedSet` and several lemmas renamed
+  to Mathlib style; the space exposed as the named type `BoundedSpace` with its instances; Mathlib
+  deprecations and this project's linters (numeric projections, `open Classical`, line length,
+  flexible `simp`) addressed; the statement's definitions `CCC` and `CountablyCompact` kept in
+  `TopologyByExample.BellLadder.Upstream` and connected to the countable chain condition and to
+  Mathlib's `CountablyCompactSpace`. Added (our own): the `T2Space` instance, zero-dimensionality,
+  non-separability and nonemptiness. The file's Provenance section records the same.
+
 Any code adapted from other Apache-2.0 projects will be listed here, with its
 source and a statement of the changes made.
 

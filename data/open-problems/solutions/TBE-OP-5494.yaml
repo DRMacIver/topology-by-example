@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5494
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5494.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the topological sum of the disjoint union of the cubes [0,1] to the power n (n at least
+  1) with the Cantor set. It is Polish and locally compact, not compact, and has no isolated point. It
+  is not locally connected because the Cantor set is not, it is countable-dimensional, and it is not finite-dimensional
+  since it contains closed copies of every cube. Not checked by a human. Not claimed as new.

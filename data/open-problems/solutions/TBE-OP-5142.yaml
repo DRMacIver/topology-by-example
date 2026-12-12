@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5142
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5142.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the reals with the co-countable topology together with one extra point whose open neighbourhoods
+  are the cofinite sets containing it. The space is T₁ and compact, and a directedness argument using
+  finite complements shows it is well-filtered. Any two nonempty open sets intersect, so the space is
+  irreducible, but by T₁ it is not the closure of a point, so it is not sober. Not checked by a human.
+  Not claimed as new.

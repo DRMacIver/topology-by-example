@@ -45,7 +45,10 @@ have not been formalised there, and no study row is resolved by this audit.
 > Every completely metrizable, biconnected space without a dispersion point has at most one point:
 > $$\text{IsCompletelyMetrizableSpace}\ X \land \text{BiconnectedSpace}\ X \land \neg\text{HasDispersionPoint}\ X \implies \text{Subsingleton}\ X.$$
 
-Lipham's numbered question is **Question 1 in §7**, p. 13 of
+Lipham asked the unrestricted existence question in his 2016 dissertation,
+§2.2, Question 1, p. 22. [Auburn University dissertation](https://etd.auburn.edu/bitstream/handle/10415/5638/dissertation.pdf?sequence=2#page=27)
+
+Lipham's journal question is **Question 1 in §7**, p. 13 of
 [arXiv:1608.00292v8](https://arxiv.org/pdf/1608.00292), and explicitly assumes
 separability. The statement above also asks about nonseparable completely
 metrizable spaces. It is not a conjecture numbered 5 in that paper.
@@ -77,7 +80,7 @@ All three modules below compile with `lake build --wfail` (zero warnings, zero `
   - `isTotallyDisconnected_of_isCompact_of_biconnectedSpace` (line 115): every Hausdorff biconnected space is **punctiform** (every compact subset is totally disconnected).
   - `subsingleton_of_sigmaCompactSpace_of_t2Space_of_normalSpace_of_biconnectedSpace` (line 128): `[SigmaCompactSpace X] [T2Space X] [NormalSpace X] [BiconnectedSpace X] → Subsingleton X`.
   - `subsingleton_of_weaklyLocallyCompactSpace_of_t2Space_of_biconnectedSpace` (line 136): `[WeaklyLocallyCompactSpace X] [T2Space X] [BiconnectedSpace X] → Subsingleton X`.
-- **Miller's finite-removal theorem (1932, Theorem 4):**
+- **Miller's finite-removal theorem (1937, Theorem 4):**
   - `isPreconnected_compl_singleton_of_biconnected_not_dispersion` (line 272) and `not_hasDispersionPoint_compl_singleton_of_biconnected_not_dispersion` (line 310).
   - `isPreconnected_and_not_hasDispersionPoint_compl_finite` (line 452) and `isPreconnected_compl_finite_of_t1_nontrivial_biconnected_not_dispersion` (line 507): removing any finite subset from a nontrivial $T_1$ dispersion-free biconnected space leaves a preconnected, biconnected, dispersion-free space.
 - **Polish countable-separator obstruction (via Cantor–Bendixson + paired Bernstein recursion of length $\mathfrak{c}$):**

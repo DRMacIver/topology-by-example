@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5392
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5392.solution
+notes: Witnessed by `TreePol`, the quotient of `Cantor x [0, 1]` gluing `t = 0` via a Hausdorff-Alexandroff
+  surjection onto `PolCompactum`. Proved compact metrizable Polish (Urysohn metrization), locally connected,
+  not countable-dimensional (contains a closed copy of `PolCompactum`), and weakly infinite-dimensional
+  by separating `PolCompactum` on even indices and finite upper-tree subcompacta on odd indices. Not checked
+  by a human. Not claimed as new.

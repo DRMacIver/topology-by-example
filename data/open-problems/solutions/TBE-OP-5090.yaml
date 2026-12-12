@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5090
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5090.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: 'No such space exists: a T₀ space with finite homeomorphism group and open orbits is discrete,
+  hence homogeneous. Each orbit is open and finite. If a point and another point of its orbit were inseparable
+  by open sets, iterating the specialization along the finite order of a homeomorphism would make them
+  specialize each other, contradicting T₀. So each point is cut out of its orbit by finitely many open
+  sets and is isolated. Not checked by a human. Not claimed as new.'

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5205
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5205.proved
+notes: We prove the row using `(OnePoint LongRay × ℝ) × Prop`. The closed long ray `OnePoint LongRay`
+  is compact Hausdorff, connected, locally connected, and not path connected; multiplying by `ℝ` gives
+  a noncompact σ-compact normal connected locally connected non-path-connected space; multiplying by the
+  Sierpiński space `Prop` destroys regularity while preserving the remaining properties. Not checked by
+  a human. Not claimed as new.

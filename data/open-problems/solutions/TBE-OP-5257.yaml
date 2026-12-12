@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5257
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5257.proved
+notes: Proves `FrontierMined.OtherPropertiesRowMUA5x129CompletelyNormalAndConnectedAndNotPathConnectedHB7CFA7`
+  using `PointedTail PseudoArcConstruction.Space x₀ LeftRay`, where `PseudoArcConstruction.Space` is a
+  compact metrizable connected non-path-connected space and `LeftRay` is non-Lindelöf and totally ordered
+  under specialization. Not checked by a human. Not claimed as new.

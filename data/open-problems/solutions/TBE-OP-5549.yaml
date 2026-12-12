@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5549
+resolution: independent
+date: "2026-12-11"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.IndependentSpaceCells.op5549
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  The Cantor cube on ω₁ contains βℕ exactly under CH. The forcing certificate checks the
+  corresponding cardinal sentence in two countable transitive models of ZFC. Its equivalence
+  with the topological statement is proved in Lean’s ambient set universe.

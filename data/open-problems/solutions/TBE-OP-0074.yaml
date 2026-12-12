@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0074
+resolution: literature_resolution
+date: '2026-12-10'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0074.proved
+notes: >-
+  Yes. Every nonexpansive self-map of a nonempty closed bounded convex subset of a
+  reflexive real Banach space has a fixed point in the given norm, including in
+  nonseparable spaces. The mathematical result and original Lean proof are by OpenAI,
+  Fixed Points of Nonexpansive Maps in Reflexive Banach Spaces (24 September 2026),
+  https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Analysis/Nonexpansive.
+  This contribution ports that proof to the catalogue's Lean and Mathlib versions
+  and specializes it to the catalogue's unchanged statement.

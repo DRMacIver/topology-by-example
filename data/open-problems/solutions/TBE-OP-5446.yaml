@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5446
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5446.proved
+notes: We prove `FrontierMined.PolishSpacesRowMUA4x095NotHasCountableDispersionSetAndNotCompactAndLocallHB238D2`
+  using `RigidSquare ⊕ OpenRigidDendrite`. Both summands are locally compact connected rigid Polish spaces;
+  `RigidSquare` is compact and lacks a countable dispersion set, while `OpenRigidDendrite` is non-compact,
+  so no homeomorphism can swap the two components. Not checked by a human. Not claimed as new.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pick one or more open problems from the Topology by Example catalogue.
 
-Supports filtering by tier, domain, logical type, provenance, reference source,
+Supports filtering by tier, difficulty, domain, logical type, provenance, reference source,
 Lean module, score range, search substring, and status, plus weighted biasing
 modes (uniform, flagship, accessible, frontier, zfc, short) and copy-pasteable
 agent prompt output.
@@ -61,6 +61,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Path to solutions directory (data/open-problems/solutions) or legacy solutions.yaml",
     )
     p.add_argument("--id", dest="problem_id", help="Inspect a specific problem ID (e.g. TBE-OP-0001)")
+    p.add_argument("--difficulty", action="append", help="D1 to D5 or unknown (comma-separated or repeatable)")
     p.add_argument("--tier", action="append", help="Filter by tier(s): S, A, B, C (comma-separated or repeatable)")
     p.add_argument("--domain", action="append", help="Filter by domain slug(s) (see --list-domains)")
     p.add_argument(
@@ -121,8 +122,9 @@ def _format_text_entry(
     hist = describe_history_and_significance(entry, cit)
     lines = [
         f"{entry.id} — {entry.title}",
-        f"  Rank #{entry.rank} | Tier {entry.tier} ({entry.importance_score}/100) | "
+        f"  Importance {entry.tier} | Difficulty {entry.difficulty} | {entry.points} points | "
         f"{entry.logical_type} | {entry.provenance_label} | Status: {entry.status.upper()}",
+        *([f"  Assessment: {entry.difficulty_reason}"] if entry.difficulty_reason else []),
         f"  Domain: {entry.domain_label} ({entry.domain})",
         f"  Origin: {cit.formatted(entry.locator)}",
         f"  Lean:   {entry.lean_name} ({entry.lean_file}:{entry.lean_line})",
@@ -171,6 +173,9 @@ def _entry_to_json(entry: OpenProblemEntry, cat: OpenProblemsCatalogue, repo_roo
         "domain": entry.domain,
         "domain_label": entry.domain_label,
         "tier": entry.tier,
+        "difficulty": entry.difficulty,
+        "difficulty_reason": entry.assessment,
+        "points": entry.points,
         "importance_score": entry.importance_score,
         "logical_type": entry.logical_type,
         "provenance": entry.provenance,
@@ -233,6 +238,7 @@ def main(argv: list[str] | None = None) -> int:
         pool = filter_problems(
             cat,
             tiers=_split_multi(args.tier),
+            difficulties=_split_multi(args.difficulty),
             domains=_split_multi(args.domain),
             logical_types=_split_multi(args.logical_type),
             provenances=_split_multi(args.provenance),

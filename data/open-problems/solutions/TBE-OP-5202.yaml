@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5202
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5202.proved
+notes: 'We prove the row using `FRCofinite`, obtained by gluing `CofiniteTopology ℝ` to `FranklinRajagopalan`
+  along `ℕ` (identifying `nat n` with `(n : ℝ)`). The cofinite line is a dense open compact connected
+  separable subspace, so `FRCofinite` is connected and separable; every tower index `i` has the open compact
+  neighbourhood `ℝ ∪ f '''' downSet i`, giving weak local compactness; the space is a union of two sequentially
+  compact images, hence countably compact; it is `T₁`; and the open cover `{ℝ ∪ inr '''' Iic i}` has no
+  countable subcover. Not checked by a human. Not claimed as new.'

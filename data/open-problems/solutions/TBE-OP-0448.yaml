@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0448
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Op0646.disproved_sStable
+notes: >-
+  The compact metrizable space in TBE-OP-0646 fails S-stability. Two disjoint copies of the space in
+  its product with a convergent sequence give the same local obstruction. The published obstruction
+  to even a continuous linear surjection onto the square for a Cook continuum in Krupski and
+  Marciszewski (2016), Proposition 5.5, also implies this negative answer by restriction to two
+  slices. Claude Opus 5.5 reviewed the Lean proof.

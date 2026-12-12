@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5701
+resolution: proved
+date: "2026-12-12"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5701.proved
+notes: >-
+  A homeomorphism preserves lines. Fixing the four corners of the unit square
+  forces preservation of each of the horizontal, vertical and slope-one families.
+  Both coordinates then come from a single additive map on the rationals fixing
+  one, so the homeomorphism is the identity. The images of the four corners
+  determine an arbitrary homeomorphism.

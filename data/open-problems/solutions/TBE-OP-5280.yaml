@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5280
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5280.proved
+notes: We prove the row using `ClosedPointWedge LexicographicSquare TopologistsSineCurveChain.Space`.
+  Both summands are `T₁`, connected, first countable, Lindelöf, and weakly locally compact; `LexicographicSquare`
+  fails CCC (hence is not separable), while `TopologistsSineCurveChain.Space` is neither compact nor locally
+  connected. Not checked by a human. Not claimed as new.

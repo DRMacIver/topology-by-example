@@ -68,11 +68,15 @@ topological space, organised into four groups:
 Under the ambient $T_0$ hypothesis, implications among these twenty-three properties
 — including Arens's compact-open topological group theorems, Ford's strong local
 homogeneity theorem, finite-orbit and open-orbit obstructions, and subsingleton
-collapses — restrict every $T_0$ space to a cover of 5506 candidate combinations.
+collapses — restrict every $T_0$ space to a cover of 4655 candidate combinations.
+
+For example, a [countable homeomorphism group and finitely many orbits force countability](../theorems/countable-homeo-finitely-many-orbits-implies-countable.md).
+Under countable dense homogeneity this forces [discreteness](../theorems/countable-not-discrete-not-cdh.md),
+and then the countable homeomorphism group forces [finiteness](../theorems/discrete-countable-homeo-implies-finite.md).
 
 ## Examples in ZFC
 
-In ZFC, 57 of the 5506 candidate combinations are currently realised by named $T_0$
+In ZFC, 62 of the 4655 candidate combinations are currently realised by named $T_0$
 spaces and operator constructions built from them, spanning finite and discrete models
 ([two-point discrete space](../spaces/finite-discrete/index.md),
 [three-point discrete space](../spaces/three-point-discrete/index.md),
@@ -102,7 +106,7 @@ disjoint sums and extensions
 
 ## Status of the classification
 
-This is a work-in-progress partial classification: 57 of the 5506 candidate combinations
-are realised in ZFC and 5449 candidate combinations remain unresolved. An unresolved
+This is a work-in-progress partial classification: 62 of the 4655 candidate combinations
+are realised in ZFC and 4593 candidate combinations remain unresolved. An unresolved
 candidate records only the absence of an example or refutation here, not an open problem
 in the literature.

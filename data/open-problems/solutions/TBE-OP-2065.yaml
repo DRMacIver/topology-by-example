@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2065
+resolution: literature_resolution
+date: '2026-12-10'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2065.proved
+notes: >-
+  Yes. This is Problem 3.1 of Chapter 65 in Open Problems in Topology II.
+  V. Gutev and V. Valov, Open maps having the Bula property, Fundamenta
+  Mathematicae 205 (2009), 91–104, Theorem 5.1 and Corollary 5.4,
+  https://doi.org/10.4064/fm205-2-1, prove a stronger lifting theorem.
+  Recursively split each surjective open set into two surjective open sets
+  with disjoint closures contained in their parent. Every branch has a
+  point in each compact fiber. On a closed subset the branches give a
+  continuous map to Cantor space, hence onto the interval on every fiber.
+  Extend this interval coordinate to the entire domain by Tietze's theorem.

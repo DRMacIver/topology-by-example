@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5792
+resolution: disproved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5792.disproved
+notes: >-
+  The middle slice in coordinate zero together with a transverse edge is closed and nowhere
+  dense. If a group subspace contained both, truncating a distant coordinate and translating
+  along the edge would produce a cube self-map whose fixed point forces zero to equal one
+  in the truncated coordinate. This strengthens the slab counterexample for TBE-OP-0467.

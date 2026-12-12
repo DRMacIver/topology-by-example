@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0930
+resolution: proved
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Bellamy.bellamy_n_dim_hi
+notes: >-
+  Approximate lifting through interval surjections gives dense range for the bonding maps on spaces
+  of continuous cube maps. General position gives dense open sets of maps with small fibers. A
+  compatible sequence meeting those sets embeds the continuum in the required power of the
+  pseudo-arc. Claude Opus 5.5 reviewed the Lean proof.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5559
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5559.proved
+notes: '`CollapsedBernstein.Space` is the continuous image of `BernsteinPlane.carrier` under the quotient
+  map `Collapse.mk`. Since `BernsteinPlane.carrier` is a subspace of `ℝ × ℝ`, it is second countable and
+  hence separable, so its continuous surjective image `CollapsedBernstein.Space` is separable. This is.
+  Not checked by a human. Not claimed as new.'

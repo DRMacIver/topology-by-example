@@ -110,7 +110,7 @@ abbrev IsDieudonneCompleteSpace (X : Type u) [t : TopologicalSpace X] : Prop :=
 Lemma 7.7.2: `Y` is Dieudonné complete and `e` is a dense `P`-embedding). -/
 abbrev IsDieudonneCompletion (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y]
     (e : X → Y) : Prop :=
-  IsDieudonneCompleteSpace Y ∧ IsEmbedding e ∧ Dense (range e) ∧
+  T35Space Y ∧ IsDieudonneCompleteSpace Y ∧ IsEmbedding e ∧ Dense (range e) ∧
   ∀ d : X → X → ℝ,
     Continuous (fun p : X × X => d p.fst p.snd) →
     (∀ x, d x x = 0) → (∀ x y, d x y = d y x) → (∀ x y z, d x z ≤ d x y + d y z) →
@@ -497,10 +497,10 @@ abbrev IsDugundjiCompact (X : Type) [TopologicalSpace X] : Prop :=
         ∃ g : Z → X, Continuous g ∧ ∀ c : C, g c.val = f c)
 
 /-- A space `X` has *countable `i`-weight* (`iw(X) ≤ ω`) if it admits a continuous bijection onto
-a second-countable Hausdorff space. -/
+a second-countable Tychonoff space. -/
 abbrev HasCountableIWeight (X : Type) [TopologicalSpace X] : Prop :=
   ∃ (Y : Type) (_ : TopologicalSpace Y) (f : X → Y),
-    T2Space Y ∧ SecondCountableTopology Y ∧ Continuous f ∧ Bijective f
+    T35Space Y ∧ SecondCountableTopology Y ∧ Continuous f ∧ Bijective f
 
 /-! ### 1. Chapter 6: Moscow Spaces, Completions, and Bounded Subsets -/
 
@@ -1815,13 +1815,21 @@ def RegularPseudoAlephOneCompactParatopologicalPGroupRThreeFactorizable : Prop :
     IsParatopologicalGroup G → RegularSpace G → T1Space G →
     IsPSpace G → IsPseudoAlephOneCompact G → IsRThreeFactorizableParatop G
 
+/-- Each continuous real-valued function factors through a continuous homomorphism to
+a Hausdorff Moscow group. The homomorphism is unrestricted on its image. -/
+abbrev IsProjectivelyMoscow (G : Type) [Group G] [TopologicalSpace G] : Prop :=
+  ∀ f : G → ℝ, Continuous f →
+    ∃ (H : Type) (_ : Group H) (_ : TopologicalSpace H) (π : G →* H) (g : H → ℝ),
+      IsTopologicalGroup H ∧ T2Space H ∧ IsMoscowSpace H ∧
+        Continuous π ∧ Continuous g ∧ ∀ x : G, f x = g (π x)
+
 /-- Arhangel'skii--Tkachenko (2008), Ch. 8, §8.7, Open Problem 8.7.1, p. 565: Every strong PT-group
 is projectively Moscow. Is every Hausdorff strong PT-group projectively Moscow (i.e., factorizable
 over the class of Hausdorff Moscow topological groups)? -/
 def StrongPTGroupProjectivelyMoscow : Prop :=
   ∀ (G : Type) [Group G] [TopologicalSpace G],
     IsStrongPTGroup G →
-    IsFactorizableOver (fun (H : Type) [TopologicalSpace H] => IsMoscowSpace H) G
+    IsProjectivelyMoscow G
 
 /-- Arhangel'skii--Tkachenko (2008), Ch. 8, §8.7, Open Problem 8.7.2, p. 565: Every Raikov-complete
 topological group is projectively Moscow. Is every Raikov-complete Hausdorff topological group
@@ -1829,7 +1837,7 @@ projectively Moscow? -/
 def RaikovCompleteGroupProjectivelyMoscow : Prop :=
   ∀ (G : Type) [Group G] [TopologicalSpace G],
     IsRaikovCompleteGroup G →
-    IsFactorizableOver (fun (H : Type) [TopologicalSpace H] => IsMoscowSpace H) G
+    IsProjectivelyMoscow G
 
 /-- Arhangel'skii--Tkachenko (2008), Ch. 8, §8.7, Open Problem 8.7.3, p. 565: Every Raikov-complete
 abelian topological group is projectively Moscow. Is every Raikov-complete Hausdorff abelian
@@ -1837,7 +1845,7 @@ topological group projectively Moscow? -/
 def RaikovCompleteAbelianGroupProjectivelyMoscow : Prop :=
   ∀ (G : Type) [CommGroup G] [TopologicalSpace G],
     IsRaikovCompleteGroup G →
-    IsFactorizableOver (fun (H : Type) [TopologicalSpace H] => IsMoscowSpace H) G
+    IsProjectivelyMoscow G
 
 /-- Arhangel'skii--Tkachenko (2008), Ch. 8, §8.7, Open Problem 8.7.4, p. 565: Every abstract group
 admitting an omega-narrow topology admits an R-factorizable topology. If an abstract group G admits

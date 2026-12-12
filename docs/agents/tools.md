@@ -6,6 +6,21 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this befo
 
 Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
 
+- `solution_witness_search.py --all-pairs --deeper 90 --exclude-ids FILE` checks every ordered
+  pair of profiles (including self-pairs) under sum, product and wedge, and every
+  implemented unary operator on each profile. The fingerprint contains signed property facts and
+  side conditions. The second layer extends selected intermediates only. `--probe-instances`
+  uses the built Lean library to fill missing nonempty and nontrivial instances in memory.
+  With `--check-signatures`, Lean also checks each mined auxiliary lemma at its proposed canonical
+  type, allowing unqualified type names that would otherwise be skipped.
+  `near_misses` lists one or two unknown facts that would suffice for one or more targets.
+  `independence_leads` identifies named cells with opposite verified branches. For each such
+  lead, check a forcing certificate and the exact equivalence in Lean. Neither output establishes
+  a catalogue resolution by itself. The exclusions file has one pending problem ID per line.
+- `problem_implications.py --verify --exclude-file FILE` compares Type A literature statements,
+  checking candidate implications, incompatible pairs and exhaustive alternatives in Lean.
+  It tries recorded solution declarations with the required polarity. Use `--verify --lean` for
+  the checked Lean examples. With no verification flag it reports syntactic candidates only.
 - `literature_index.py find --query 'property,~other property' [--text TERM]
   [--source ID] [--direct] [--format json]`: retrieve unformalised textbook
   reference leads across all π-Base properties. `check --complete` validates
@@ -269,6 +284,98 @@ intermediate proofs, and optionally saves declaration mappings with
 `lake env lean FILE.lean` before counting new verified results. Search runs no
 Lean compilation per transition. Published study integration still uses the
 study certificate pipeline.
+
+## Search from open-problem solutions
+
+Run `uv run tools/solution_witness_search.py --rounds 2 --max-nodes 1200 > work/candidates.json`
+to look for unresolved `FrontierMined` existence statements and named-space questions.
+Use `--rounds 0` to inspect the starting spaces alone. Repeat `--seed SPACE-ID` to
+add canonical spaces, for instance `--seed hilbert-cube`.
+
+The search recognises explicit named witnesses in solution tuples, matches resolved
+space cells to their Lean statements and mines simple public theorem signatures.
+It adds these leads to a separate in-memory copy of the profiles as assumptions.
+The report lists the witness files, evidence by property, candidate recipes and
+skipped statements. For existence problems it matches the entire conjunction,
+including ambient assumptions. For named spaces it reports the proposed truth value.
+Each round interleaves sums, products and closed-point wedges. When a round
+reaches its share of the node budget, later rounds can still try nested constructions.
+
+These are leads for Lean proofs. Text matching can miss aliases, implicit hypotheses
+or names introduced by local notation. The default search excludes conditional seeds and uses textual signatures. Always check the underlying
+declarations and prove the actual catalogue proposition before recording a solution.
+
+### Mining the theory behind the catalogue
+
+Start at the repository root with the Lean library built for this checkout. Put pending
+solution IDs in `work/reserved.txt`, one per line. Use the changed-file lists of open PRs,
+including every page. The searches read the solutions already present in the checkout.
+For a worked run across six approaches, see the
+[campaign report](../../notes/open-problems-survey/theory-mining.md).
+
+**Constructions and missing theorems.** Enumerate all ordered pairs of base profiles,
+including each profile paired with itself, then extend a bounded selection of
+intermediate profiles. `--probe-instances` obtains side conditions in Lean.
+`--check-signatures` elaborates candidate auxiliary facts against the concrete space types.
+
+```sh
+uv run tools/solution_witness_search.py --all-pairs --deeper 180 --near-limit 800 \
+  --probe-instances --check-signatures --exclude-ids work/reserved.txt > work/profiles.json
+```
+
+The following replay uses every reported gap. For a shorter run, pass a profiles file with
+a smaller `near_misses` array. The tool tries parameterized declarations with
+each polarity and saves standalone Lean certificates for the successful applications.
+The ranking uses the full list of recipe gaps and can also use these checked facts.
+
+```sh
+uv run tools/theorem_applications.py work/profiles.json --per-sign 8 \
+  --exclude work/reserved.txt --probes work/Applications.lean \
+  --certificates work/ApplicationCertificates.lean --output work/applications.json
+uv run tools/rank_reuse.py work/profiles.json --applications work/applications.json > work/ranking.json
+```
+
+`row_progress` records the missing facts proved or refuted on each individual recipe.
+A refutation eliminates that recipe for the indicated question. The ranking counts distinct
+catalogue questions reachable with one rule or with a complementary pair. Its
+`hypothetical` and `after_checked_facts` entries still need proofs of the proposed rules.
+
+**Literature witnesses.** Try the registered function-space, group and continuum constructions
+against one-carrier existence questions and universal implications. `--controls` replays the
+source answers and writes their signed certificates and axiom lists. Use `--domain cp`,
+`--domain group` or `--domain continuum` for a targeted replay.
+
+```sh
+uv run tools/literature_witness_search.py --controls --reserved work/reserved.txt --out work/literature
+```
+
+A `SPECIALIZED` line means the witness satisfies the initial premises of a universal
+question. A `CONDITIONAL` line identifies an extra hypothesis that suffices for a witness.
+`PROVED` and `REFUTED` results have separate, compilable catalogue statements.
+
+**Relationships between questions.** Enable the canonical theory for implication search
+and try single-premise bridges adjacent to an existing solution. The second command follows
+the verified edges in both logical directions, including contraposition. It reports paths
+from recorded answers and the additional questions each possible answer would decide.
+
+```sh
+uv run tools/problem_implications.py --verify --canonical-theory --bridge-records \
+  --exclude-file work/reserved.txt > work/relations.json
+uv run tools/problem_consequences.py work/relations.json > work/consequences.json
+```
+
+For generated existence rows, compare each recorded witness with the properties required
+by unrecorded rows. This works even when the witness in Lean is an unnamed space obtained
+from an existential theorem. A recorded impossibility also rules out any target implying
+all its requirements.
+
+```sh
+uv run tools/row_transfers.py > work/row-transfers.json
+```
+
+The output gives the source, target and proposed sign. It uses the solution records in
+the checkout. Check the targets against pending submissions and elaborate the full signed
+statement in Lean before recording a transfer.
 
 ## Focused study witness search
 

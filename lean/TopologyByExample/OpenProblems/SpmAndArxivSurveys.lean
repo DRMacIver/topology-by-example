@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
+public import Mathlib.Topology.Instances.ENat
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TopologyByExample.Theorems.DispersionPoint
 
@@ -169,11 +170,13 @@ abbrev IsSigmaSigmaStarSpace (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ f : ℕ → C(X, ℝ), (∀ n x, 0 ≤ f n x) → (∀ x : X, Summable (fun n => f n x)) →
     ∃ ε : ℕ → ℝ, Summable ε ∧ ∀ x : X, ∀ᶠ n in atTop, f n x ≤ ε n
 
-/-- A space `X` is an *`E**_ω`-space* if every continuous image of `X` in `ℕ^ℕ` is eventually
-bounded by a countable set of functions under pointwise domination on a subsequence. -/
+/-- The Bukovský–Haleš property `E**_ω`: finite selections from successive countable
+open covers have unions that form either a gamma cover or a finite cover. -/
 abbrev IsEStarStarOmegaSpace (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ f : X → (ℕ → ℕ), Continuous f →
-    ∃ g : ℕ → (ℕ → ℕ), ∀ x : X, ∃ k : ℕ, {n : ℕ | f x n ≤ g k n}.Infinite
+  ∀ U : ℕ → Set (Set X), (∀ n, U n ∈ openCovers X ∧ (U n).Countable) →
+    ∃ V : ℕ → Set (Set X), (∀ n, (V n).Finite ∧ V n ⊆ U n) ∧
+      let W := range (fun n ↦ ⋃₀ V n)
+      IsGammaCover W ∨ W.Finite ∧ ⋃₀ W = univ
 
 /-- A space `X` has the *Pytkeev property* if whenever `x ∈ closure A \ A`, there is a sequence
 of infinite subsets of `A` forming a `π`-network at `x`. -/
@@ -186,7 +189,7 @@ abbrev HasPytkeevProperty (X : Type u) [TopologicalSpace X] : Prop :=
 `x ∈ closure A`, there is a pairwise disjoint sequence of finite subsets of `A` every
 neighborhood of `x` meets all but finitely many of. -/
 abbrev HasReznichenkoProperty (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ (A : Set X) (x : X), x ∈ closure A →
+  ∀ (A : Set X) (x : X), x ∈ closure A → x ∉ A →
     ∃ F : ℕ → Finset X, (∀ n, (F n : Set X) ⊆ A) ∧
       Pairwise (fun i j => Disjoint (F i) (F j)) ∧
       ∀ U : Set X, IsOpen U → x ∈ U → {n : ℕ | (F n : Set X) ∩ U = ∅}.Finite
@@ -272,9 +275,9 @@ the complement of an analytic (K-analytic / Souslin-`ℱ`) set; for separable me
 this means `X` embeds into `[0, 1]^ℕ` with analytic complement. -/
 abbrev IsCoAnalyticTychonoff (X : Type) [TopologicalSpace X] : Prop :=
   ∃ (K : Type) (_ : TopologicalSpace K) (_ : CompactSpace K) (_ : T2Space K)
-    (e : X → K) (F : (ℕ → ℕ) → ℕ → Set K),
-    IsEmbedding e ∧ (∀ α n, IsClosed (F α n)) ∧
-    (range e)ᶜ = ⋃ α : ℕ → ℕ, ⋂ n : ℕ, F α n
+    (e : X → K) (F : List ℕ → Set K),
+    IsEmbedding e ∧ (∀ s, IsClosed (F s)) ∧
+    (range e)ᶜ = ⋃ α : ℕ → ℕ, ⋂ n : ℕ, F ((List.range n).map α)
 
 /-- Two spaces `X` and `Y` are *`M`-equivalent* if their free Markov topological groups are
 topologically isomorphic (here represented via equivalent compact-open / Markov universal
@@ -322,8 +325,8 @@ abbrev IsRudinSet {X : Type u} [TopologicalSpace X] (F : Set X) : Prop :=
   F.Nonempty ∧ IsClosed F ∧ ∃ 𝒦 : Set (Set X), 𝒦.Nonempty ∧
     (∀ K ∈ 𝒦, K.Nonempty ∧ IsCompact K ∧ IsSaturatedSet K) ∧
     (∀ K₁ ∈ 𝒦, ∀ K₂ ∈ 𝒦, ∃ K₃ ∈ 𝒦, K₃ ⊆ K₁ ∩ K₂) ∧
-    (∀ U : Set X, IsOpen U → (F ∩ U).Nonempty → ∀ K ∈ 𝒦, (K ∩ U).Nonempty) ∧
-    (∀ U : Set X, IsOpen U → (∀ K ∈ 𝒦, (K ∩ U).Nonempty) → (F ∩ U).Nonempty)
+    (∀ K ∈ 𝒦, (F ∩ K).Nonempty) ∧
+    ∀ A : Set X, IsClosed A → A ⊆ F → (∀ K ∈ 𝒦, (A ∩ K).Nonempty) → F ⊆ A
 
 /-- A `T₀` space `X` is a *Rudin space* if every nonempty irreducible closed set is a Rudin
 set. -/
@@ -461,7 +464,7 @@ abbrev IsSigmaPointDiscrete {X : Type u} [TopologicalSpace X] (ℋ : Set (Set X)
 /-- A family `ℋ` of subsets of `X` is a *`cs*`-network* for `X`. -/
 abbrev IsCsStarNetwork {X : Type u} [TopologicalSpace X] (ℋ : Set (Set X)) : Prop :=
   ∀ (s : ℕ → X) (x : X) (U : Set X), Tendsto s atTop (𝓝 x) → IsOpen U → x ∈ U →
-    ∃ P ∈ ℋ, P ⊆ U ∧ {n : ℕ | s n ∈ P}.Infinite
+    ∃ P ∈ ℋ, x ∈ P ∧ P ⊆ U ∧ {n : ℕ | s n ∈ P}.Infinite
 
 /-- A family `ℋ` of subsets of `X` is a *`cfp`-network* (compact-finite-partition network). -/
 abbrev IsCfpNetwork {X : Type u} [TopologicalSpace X] (ℋ : Set (Set X)) : Prop :=
@@ -738,14 +741,13 @@ abbrev IsNilpotentGroup (G : Type u) [Group G] : Prop :=
 abbrev IsPowerHomogeneous (X : Type) [TopologicalSpace X] : Prop :=
   ∃ (κ : Type), Nonempty κ ∧ IsHomogeneousSpace (κ → X)
 
-/-- The *weak tightness* `wt(X)` (Carlson–Bella): the least infinite cardinal `κ` such that `X`
-is covered by at most `2^κ` subsets of tightness `≤ κ` whose union is dense (specifically
-`X = ⋃ 𝒞` with `|𝒞| ≤ 2^κ` and `∀ C ∈ 𝒞, t(C) ≤ κ` and `Dense C`, or equivalently the least
-`κ` with a cover of size `≤ 2^κ` by subsets of tightness `≤ κ` whose closures cover `X`). -/
+/-- The weak tightness of `X` is the least infinite `κ` for which a cover of size at most
+`2^κ` consists of spaces of tightness at most `κ`, each with full `2^κ`-closure in `X`. -/
 noncomputable abbrev weakTightness (X : Type) [TopologicalSpace X] : Cardinal.{0} :=
   sInf {κ : Cardinal.{0} | Cardinal.aleph0 ≤ κ ∧
     ∃ 𝒞 : Set (Set X), #𝒞 ≤ (2 : Cardinal.{0}) ^ κ ∧
-      (∀ C ∈ 𝒞, topTightness C ≤ κ) ∧ ⋃₀ 𝒞 = univ}
+      (∀ C ∈ 𝒞, topTightness C ≤ κ ∧
+        ∀ x : X, ∃ A ⊆ C, #A ≤ (2 : Cardinal.{0}) ^ κ ∧ x ∈ closure A) ∧ ⋃₀ 𝒞 = univ}
 
 /-- The *weak Lindelöf degree* `wL(X)`: the least infinite cardinal `κ` such that every open
 cover has a subfamily of size `≤ κ` with dense union. -/
@@ -954,7 +956,10 @@ def SpmPerfectlyNormalEStarStarOmegaNotMenger : Prop :=
 
 /-- Whether every `ΣΣ*`-space is a `QN`-space [spm-bulletin-03, Problem 2.2]. -/
 def SpmSigmaSigmaStarImpliesQN : Prop :=
-  ∀ (X : Type) [TopologicalSpace X], IsSigmaSigmaStarSpace X → IsQNSpace X
+  ∀ (X : Type) [TopologicalSpace X], IsSigmaSigmaStarSpace X →
+    ∀ (f : ℕ → C(X, ℝ)) (g : X → ℝ), (∀ x, Tendsto (fun n ↦ f n x) atTop (𝓝 (g x))) →
+      ∃ ε : ℕ → ℝ, (∀ n, 0 < ε n) ∧ Tendsto ε atTop (𝓝 0) ∧
+        ∀ x, ∀ᶠ n in atTop, |f n x - g x| ≤ ε n
 
 /-- Whether `S_fin(Γ, T)` implies `S₁(T, T)` for sets of reals [spm-bulletin-04, Problem 4.2]. -/
 def SpmSfinGammaTauImpliesS1TauTau : Prop :=
@@ -1188,9 +1193,9 @@ def XuZhaoCoreCompactT0IsRudin : Prop :=
 /-- Whether the product of two well-filtered determined subsets of `T₀` spaces is
 well-filtered determined [xu-zhao-2020-well-filtered-sober-problems, Question 5.23]. -/
 def XuZhaoProductWDSetsIsWD : Prop :=
-  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] [T0Space X] [T0Space Y]
-    (A : Set X) (B : Set Y),
-    IsWDSet A → IsWDSet B → IsWDSet (A ×ˢ B)
+  ∀ (ι : Type) (X : ι → Type) [∀ i, TopologicalSpace (X i)] [∀ i, T0Space (X i)]
+    (A : ∀ i, Set (X i)),
+    (∀ i, IsWDSet (A i)) → IsWDSet (univ.pi A)
 
 /-- Whether an arbitrary product of well-filtered determined spaces is well-filtered
 determined [xu-zhao-2020-well-filtered-sober-problems, Question 5.24]. -/
@@ -1245,8 +1250,8 @@ def XuZhaoDReflectionPreservesProducts : Prop :=
 def XuZhaoWellFilteredReflectionPreservesProducts : Prop :=
   ∀ (ι : Type) (X : ι → Type) [∀ i, TopologicalSpace (X i)] [∀ i, T0Space (X i)]
     (R : ι → Type) [∀ i, TopologicalSpace (R i)] (μ : ∀ i, X i → R i),
-    (∀ i, IsReflectionIn (fun Y t => @IsWellFilteredSpace Y t) (X i) (R i) (μ i)) →
-    IsReflectionIn (fun Y t => @IsWellFilteredSpace Y t)
+    (∀ i, IsReflectionIn (fun Y t => @T0Space Y t ∧ @IsWellFilteredSpace Y t) (X i) (R i) (μ i)) →
+    IsReflectionIn (fun Y t => @T0Space Y t ∧ @IsWellFilteredSpace Y t)
       (∀ i, X i) (∀ i, R i) (fun f i => μ i (f i))
 
 /-- Whether `KBSob` (the category of `k`-bounded sober spaces) is reflective in `Top_k`
@@ -1337,7 +1342,7 @@ def LinZhangKSpaceCompactCountableKNetworkClosedImage : Prop :=
 /-- Whether every sequential space with a compact-countable `cs*`-network has a
 point-countable `cfp`-network [lin-zhang-2015-point-countable-questions, Question 2.4(1)]. -/
 def LinZhangSequentialCompactCountableCsStarHasPointCountableCfp : Prop :=
-  ∀ (X : Type) [TopologicalSpace X] [SequentialSpace X],
+  ∀ (X : Type) [TopologicalSpace X] [T2Space X] [SequentialSpace X],
     (∃ ℋ : Set (Set X), IsCompactCountable ℋ ∧ IsCsStarNetwork ℋ) →
     ∃ 𝒬 : Set (Set X), IsPointCountableSet 𝒬 ∧ IsCfpNetwork 𝒬
 
@@ -1435,7 +1440,7 @@ def LinZhangSeqQuotientSImageLocSepMetricIsPseudoSeqCovering : Prop :=
 /-- Whether every closed Lindelöf subspace of a quotient `s`-image of a locally separable
 metric space is separable [lin-zhang-2015-point-countable-questions, Question 4.6]. -/
 def LinZhangQuotientSImageLocSepClosedLindelofSeparable : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
+  ∀ (X : Type) [TopologicalSpace X] [T2Space X],
     (∃ (M : Type) (_ : MetricSpace M) (f : M → X),
       IsLocallySeparable M ∧ IsQuotientSMap f) →
     ∀ F : Set X, IsClosed F → LindelofSpace F → SeparableSpace F
@@ -1849,7 +1854,8 @@ def BorodulinNadziejaSobotaGrothendieckBooleanAlgebraRandomEfimov : Prop :=
       (∀ a b c : M, a ⊓ (b ⊔ c) = (a ⊓ b) ⊔ (a ⊓ c)) →
       (∀ a, a ⊓ cmpl a = ⊥ ∧ a ⊔ cmpl a = ⊤) →
       (∀ a, 0 ≤ μ a) → μ ⊥ = 0 → μ ⊤ = 1 →
-      (∀ a b, a ⊓ b = ⊥ → μ (a ⊔ b) = μ a + μ b) →
+      (∀ a : ℕ → M, Pairwise (fun m n ↦ a m ⊓ a n = ⊥) →
+        HasSum (fun n ↦ μ (a n)) (μ (⨆ n, a n))) →
       (∀ a, μ a = 0 → a = ⊥) →
       ∀ (φ : ℕ → {U : Set K // IsClopen U} → M) (ψ : {U : Set K // IsClopen U} → M),
         (∀ n a b, φ n ⟨a.val ∩ b.val, a.property.inter b.property⟩ = φ n a ⊓ φ n b) →
@@ -2090,11 +2096,11 @@ def HartVanMillCharacterSpectrumGapAleph1Aleph3OmittingAleph2 : Prop :=
 nonempty intersection, there is a point in the intersection outside the closure of any
 countable discrete subset [hart-van-mill-2025, Problem 59]. -/
 def HartVanMillDecreasingChainBetaNatPointOutsideCountableDiscrete : Prop :=
-  ∀ (I : Type) [LinearOrder I] (K : I → Set BetaNatRemainder),
+  ∀ (κ : Ordinal.{0}) (K : κ.ToType → Set BetaNatRemainder),
+    κ.card ≤ 𝔠 → ℵ₀ < κ.cof →
     (∀ i, Nonempty (↥(K i) ≃ₜ StoneCech ℕ)) →
     (∀ i j, i < j → K j ⊂ K i) →
-    (⋂ i, K i).Nonempty →
-    ∃ p ∈ ⋂ i, K i, ∀ D : Set BetaNatRemainder, D.Countable → IsDiscrete D → p ∉ closure D \ D
+    ∃ p ∈ ⋂ i, K i, ∀ D ⊆ ⋂ i, K i, D.Countable → IsDiscrete D → p ∉ closure D \ D
 
 /-- Power-duality for subspaces `κ ⊆ X ⊆ βκ` with `[X]^{<κ} = X` and `β_X κ = X`
 [hart-van-mill-2025, Problem 65]. For a regular infinite cardinal `κ` and a noncompact subspace
@@ -2120,11 +2126,13 @@ def HartVanMillSubspaceBetweenKappaAndBetaKappaPowerDuality : Prop :=
 unbounded, union the eventually zero sequences) satisfies `S₁(Γ, Γ)`
 [tsaban-2003-selection-milestone, Problem 6.1]. -/
 def TsabanBScaleSpaceSatisfiesS1GammaGamma : Prop :=
-  ∀ (I : Type) [LinearOrder I] (f : I → (ℕ → ℕ)),
-    #I = boundingNumber →
-    (∀ i j, i < j → ∀ᶠ n in atTop, f i n < f j n) →
+  ∀ f : boundingNumber.ord.ToType → (ℕ → ℕ),
+    Injective f → (∀ i, StrictMono (f i)) →
+    (∀ i j, i < j → EventuallyLeNat (f i) (f j)) →
     (∀ g : ℕ → ℕ, ∃ i, ¬ EventuallyLeNat (f i) g) →
-    let H : Set (ℕ → ℕ) := range f ∪ {h : ℕ → ℕ | ∀ᶠ n in atTop, h n = 0}
+    let H : Set (ℕ → ℕ∞) :=
+      range (fun i n ↦ (f i n : ℕ∞)) ∪
+        {h | (∀ᶠ n in atTop, h n = ⊤) ∧ ∀ n, h n < ⊤ → h n < h (n + 1)}
     SelectionS1 (gammaCovers ↥H) (gammaCovers ↥H)
 
 /-- Whether `S₁(B_Ω, B_Ω)` for `X ⊆ ℝ` implies `S₁(B, B)` for all finite powers `X^k`
@@ -2277,8 +2285,8 @@ on dominating subsets of `ℕ^ℕ`) [tsaban-2006-selection-open-problems, Proble
 def TsabanCovMeagreLeAddAvoidingMiddles : Prop :=
   ∀ (κ : Cardinal.{0}) (Y : Set (ℕ → ℕ)),
     (∀ g : ℕ → ℕ, ∃ f ∈ Y, EventuallyLeNat g f) →
-    #Y = κ →
-    (∀ (ι : Type) (P : ι → Set (ℕ → ℕ)), #ι = κ → Y ⊆ ⋃ i, P i →
+    (∀ (ι : Type) (P : ι → Set (ℕ → ℕ)), #ι = κ →
+      (⋃ i, P i) = Y → Pairwise (fun i j ↦ Disjoint (P i) (P j)) →
       ∃ i, ∀ g : ℕ → ℕ,
         (∃ f ∈ P i, EventuallyLeNat g f) ∨
         ∃ f ∈ P i, ∃ h ∈ P i,

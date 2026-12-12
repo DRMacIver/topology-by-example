@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import TopologyByExample.OpenProblems.DefinitionsExt
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TopologyByExample.Spaces.PseudoArc
@@ -93,13 +94,13 @@ abbrev HasDensePointCountablePointedOpenCover (X : Type u) [TopologicalSpace X] 
 
 /-- A space `X` is a *`K₀`-space* (van Douwen) if for every closed subspace `F ⊆ X` there is a
 function `κ` mapping open subsets of `F` to open subsets of `X` with `κ(∅) = ∅`, `κ(U) ∩ F = U`,
-and `U ∩ V = ∅ → κ(U) ∩ κ(V) = ∅`. -/
+and `κ(U ∩ V) = κ(U) ∩ κ(V)` for open `U, V`. -/
 abbrev IsKZeroSpace (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ F : Set X, IsClosed F →
     ∃ κ : Set ↥F → Set X,
       (∀ U : Set ↥F, IsOpen U → IsOpen (κ U) ∧ (Subtype.val : ↥F → X) ⁻¹' (κ U) = U) ∧
       κ ∅ = ∅ ∧
-      ∀ U V : Set ↥F, IsOpen U → IsOpen V → Disjoint U V → Disjoint (κ U) (κ V)
+      ∀ U V : Set ↥F, IsOpen U → IsOpen V → κ (U ∩ V) = κ U ∩ κ V
 
 /-- A continuous surjection `f : X → Y` is *countable-compact-covering* if every countable compact
 subset of `Y` is the image of some compact subset of `X`. -/
@@ -900,11 +901,11 @@ plane [van-mill-reed-1990-open-problems, Ch. 19 (Cook–Ingram–Lelek), Problem
 Type A (ZFC)]. Do there exist two simple closed curves `J₁, J₂ ⊆ ℝ × ℝ` such that `J₁` lies in the
 bounded complementary domain of `J₂`, yet `σ(J₁) > σ(J₂)`? -/
 def CookIngramLelekNestedSimpleClosedCurvesSpan : Prop :=
-  ∃ J₁ J₂ : Set (ℝ × ℝ),
+  ∃ J₁ J₂ : Set (EuclideanSpace ℝ (Fin 2)),
     Nonempty (↥J₁ ≃ₜ Circle) ∧ Nonempty (↥J₂ ≃ₜ Circle) ∧
-    (∃ (U B : Set (ℝ × ℝ)), IsOpen U ∧ IsConnected U ∧ IsCompact B ∧
+    (∃ (U B : Set (EuclideanSpace ℝ (Fin 2))), IsOpen U ∧ IsConnected U ∧ IsCompact B ∧
       U ⊆ J₂ᶜ ∧ U ⊆ B ∧
-      (∀ W : Set (ℝ × ℝ), IsConnected W → U ⊆ W → W ⊆ J₂ᶜ → W = U) ∧ J₁ ⊆ U) ∧
+      (∀ W : Set (EuclideanSpace ℝ (Fin 2)), IsConnected W → U ⊆ W → W ⊆ J₂ᶜ → W = U) ∧ J₁ ⊆ U) ∧
     ∃ ε : ℝ, 0 < ε ∧ HasContinuumSpanGe (X := ↥J₁) ε ∧ ¬ HasContinuumSpanGe (X := ↥J₂) ε
 
 /-- Cook–Ingram–Lelek Problem 7: equality of span and symmetric span for plane continua
@@ -1130,11 +1131,10 @@ def RogersContinuousPlaneDecompositionHereditarilyIndecomposable : Prop :=
     (∀ y : Y, IsNonseparatingPlaneContinuum (π ⁻¹' {y}) ∧ (π ⁻¹' {y}).Nontrivial) →
     ∃ y : Y, IsHereditarilyIndecomposable ↥(π ⁻¹' {y})
 
-/-- Rogers Question 35: zero-dimensionality of the homeomorphism group of the pseudo-arc
-[van-mill-reed-1990-open-problems, Ch. 20 (Rogers), Question 35 (?473), p. 310; Type A (ZFC)]. Is
-the homeomorphism group of the pseudo-arc (with the compact-open topology) zero-dimensional? -/
-def RogersPseudoArcHomeoGroupZeroDimensional : Prop :=
-  ZeroDimensionalSpace (HomeoGroup TopologyByExample.PseudoArcConstruction.Space)
+/-- Rogers, Question 35 (OPIT I, Ch. 20, p. 310). Is the homeomorphism group of the pseudo-arc
+infinite-dimensional? -/
+def RogersPseudoArcHomeoGroupInfiniteDimensional : Prop :=
+  ∀ n : ℕ, ¬ CoveringDimLe n (HomeoGroup TopologyByExample.PseudoArcConstruction.Space)
 
 /-! ## Section 6: Topological Groups, Ultrafilter Compactness, and Fields (Ch. 21) -/
 
@@ -1496,23 +1496,47 @@ def DobrowolskiMogilskiHomeoBetweenCompactaExtendsMetricLinear : Prop :=
     ∀ (A B : Set E) (h : ↥A ≃ₜ ↥B), IsCompact A → IsCompact B →
       ∃ H : E ≃ₜ E, ∀ a : ↥A, H a.val = (h a).val
 
-/-- Dobrowolski–Mogilski Question 4.9: infinite-dimensional absorbing set in `ℝ^ℕ` admitting no
-topological group structure [van-mill-reed-1990-open-problems, Ch. 25 (Dobrowolski–Mogilski),
-Question 4.9 (?567), p. 418; Type A (ZFC)]. Does there exist an infinite-dimensional absorbing
-set `X ⊆ ℝ^ℕ` (a countable union of strong `Z`-sets that is strongly `ℱ₀(X)`-universal) admitting
-no topological group structure? -/
+/-- Postcompose a based cube loop with a continuous map. -/
+def mapAbsorberLoop {N A B : Type} [TopologicalSpace A] [TopologicalSpace B] {a : A}
+    (e : C(A, B)) (p : GenLoop N A a) : GenLoop N B (e a) :=
+  ⟨e.comp p.val, fun x hx ↦ congrArg e (p.property x hx)⟩
+
+/-- The inclusion of the absorbing set induces bijections on path components and based homotopy
+classes in every open subset of the ambient product. -/
+abbrev HasLocallyHomotopyNegligibleComplement (X : Set (ℕ → ℝ)) : Prop :=
+  ∀ U : Set (ℕ → ℝ), IsOpen U →
+    let e : C(↥(U ∩ X), ↥U) := ⟨fun a ↦ ⟨a.val, a.property.1⟩,
+      continuous_subtypeVal.subtype_mk _⟩
+    (∀ z : U, ∃ a : ↥(U ∩ X), Joined (e a) z) ∧
+    (∀ a b : ↥(U ∩ X), Joined (e a) (e b) → Joined a b) ∧
+    ∀ (a : ↥(U ∩ X)) (n : ℕ),
+      (∀ q : GenLoop (Fin (n + 1)) ↥U (e a), ∃ p : GenLoop (Fin (n + 1)) ↥(U ∩ X) a,
+        GenLoop.Homotopic (mapAbsorberLoop e p) q) ∧
+      ∀ p q : GenLoop (Fin (n + 1)) ↥(U ∩ X) a,
+        GenLoop.Homotopic (mapAbsorberLoop e p) (mapAbsorberLoop e q) → GenLoop.Homotopic p q
+
+/-- Dobrowolski–Mogilski, Question 4.9 (OPIT I, Ch. 25, p. 418).
+Can an infinite-dimensional absorbing set in the countable product of lines fail to admit a
+compatible topological group operation? -/
 def DobrowolskiMogilskiAbsorbingSetNoGroupStructure : Prop :=
-  ∃ X : Set (ℕ → ℝ),
-    (∀ n : ℕ, ¬ CoveringDimLe n ↥X) ∧
+  ∃ (𝒞 : ∀ (Y : Type) [TopologicalSpace Y], Prop) (X : Set (ℕ → ℝ)),
+    (∀ (A : Type) [TopologicalSpace A], 𝒞 A → SeparableSpace A ∧ MetrizableSpace A) ∧
+    (∀ (A B : Type) [TopologicalSpace A] [TopologicalSpace B], 𝒞 A →
+      Nonempty (A ≃ₜ B) → 𝒞 B) ∧
+    (∀ (A : Type) [TopologicalSpace A], 𝒞 A → ∀ S : Set A, IsClosed S → 𝒞 ↥S) ∧
+    (∀ (A : Type) [TopologicalSpace A] (S T : Set A), IsClosed S → IsClosed T →
+      S ∪ T = univ → 𝒞 ↥S → 𝒞 ↥T → 𝒞 A) ∧
+    (∀ n : ℕ, ¬ CoveringDimLe n ↥X) ∧ IsAbsoluteRetract ↥X ∧
     (∃ Z : ℕ → Set ↥X, (∀ n, IsStrongZSet (Z n)) ∧ ⋃ n, Z n = univ) ∧
-    (∀ (C : Set ↥X) (K : Set ↥C) (f : ↥C → ↥X) (𝒰 : Set (Set ↥X)),
-      IsClosed C → IsClosed K → Continuous f →
+    (∃ F : ℕ → Set ↥X, (∀ n, IsClosed (F n) ∧ 𝒞 ↥(F n)) ∧ ⋃ n, F n = univ) ∧
+    (∀ (A : Type) [TopologicalSpace A] (K : Set A) (f : A → ↥X) (𝒰 : Set (Set ↥X)),
+      𝒞 A → IsClosed K → Continuous f →
       (IsEmbedding (fun x : ↥K => f x.val) ∧ IsZSet (range (fun x : ↥K => f x.val))) →
       (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
-      ∃ g : ↥C → ↥X, IsEmbedding g ∧ IsZSet (range g) ∧
+      ∃ g : A → ↥X, IsEmbedding g ∧ IsZSet (range g) ∧
         (∀ x : ↥K, g x.val = f x.val) ∧
-        ∀ x : ↥C, ∃ U ∈ 𝒰, f x ∈ U ∧ g x ∈ U) ∧
-    ¬ ∃ (_ : Group ↥X), IsTopologicalGroup ↥X
+        ∀ x : A, ∃ U ∈ 𝒰, f x ∈ U ∧ g x ∈ U) ∧
+    HasLocallyHomotopyNegligibleComplement X ∧ ¬ ∃ (_ : Group ↥X), IsTopologicalGroup ↥X
 
 /-- Dobrowolski–Mogilski Question 4.12: representing linear absorbing sets of `ℝ^ℕ` inside `ℓ²`
 [van-mill-reed-1990-open-problems, Ch. 25 (Dobrowolski–Mogilski), Question 4.12 (?570), p. 419;
@@ -1739,7 +1763,7 @@ def DobrowolskiMogilskiFilterSpaceHomeoCountablePower : Prop :=
 pp. 423–424; Type A (ZFC)]. If two proper filters `ℱ₁, ℱ₂` on `ℕ` are Wadge-equivalent as subsets
 of the Cantor space `ℕ → Bool`, must `c_{ℱ₁}` and `c_{ℱ₂}` be homeomorphic? -/
 def DobrowolskiMogilskiWadgeEquivalentFiltersHomeoCF : Prop :=
-  ∀ ℱ₁ ℱ₂ : Filter ℕ, ℱ₁.NeBot → ℱ₂.NeBot →
+  ∀ ℱ₁ ℱ₂ : Filter ℕ, ℱ₁.NeBot → ℱ₂.NeBot → ℱ₁ ≤ cofinite → ℱ₂ ≤ cofinite →
     let S₁ : Set (ℕ → Bool) := {s | {n : ℕ | s n = true} ∈ ℱ₁}
     let S₂ : Set (ℕ → Bool) := {s | {n : ℕ | s n = true} ∈ ℱ₂}
     (∃ f₁ f₂ : (ℕ → Bool) → (ℕ → Bool),

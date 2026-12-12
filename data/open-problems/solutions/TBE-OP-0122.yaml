@@ -4,7 +4,7 @@ date: '2026-12-09'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0122.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/149
 notes: 'No: some continuous self-map of a tree-like continuum has no periodic point. P. Minc, A periodic

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-5605
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5605.disproved
+notes: 'By `ErdosNormExtension.zero_mem_of_isClopen`, every clopen neighbourhood of `point` contains `ErdosNormExtension.ofErdos
+  0`, so `point` cannot be separated from `ofErdos 0` by a clopen set. By contrast, any point `z ∉ {point,
+  ofErdos 0}` is the unique point in its fibre of the continuous map `ErdosNormExtension.coordinates :
+  ErdosNormExtension → (ℕ → dyadicValues)` into a zero-dimensional Hausdorff space, and therefore can
+  be separated from every other point by a clopen set. Since this property is preserved by homeomorphisms,
+  no autohomeomorphism maps `point` to any point outside `{point, ofErdos 0}`. Not checked by a human.
+  Not claimed as new.'

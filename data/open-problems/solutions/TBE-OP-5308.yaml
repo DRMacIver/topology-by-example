@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5308
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5308.disproved
+notes: We disprove the existence of a locally connected, zero-dimensional, separable space that is not
+  second countable. In a locally connected, zero-dimensional space, every connected component is open
+  and contained in every open set meeting it, so the connected components form a partition into open sets
+  that is a basis for the topology. A countable dense subset meets every component, so there are at most
+  countably many components and the space is second countable. Not checked by a human. Not claimed as
+  new.

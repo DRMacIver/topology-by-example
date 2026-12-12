@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4998
+resolution: proved
+date: "2026-12-11"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SlowRay.op4998
+notes: >-
+  The Higson compactification of the discrete ray is separable and hence ccc.
+  Slowly varying coordinates rule out injective convergent sequences on the ray
+  and in its remainder. Clopen traces stabilize, so a clopen neighbourhood basis
+  at a cluster point would force the entire ray to converge.

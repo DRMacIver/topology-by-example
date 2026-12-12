@@ -1,0 +1,10 @@
+problem_id: TBE-OP-5643
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5643.disproved
+notes: By TBE-OP-5642, `KModifiedHewittCorkscrew.Space` is not Lindelöf, so it cannot be σ-compact. This
+  is. Not checked by a human. Not claimed as new.

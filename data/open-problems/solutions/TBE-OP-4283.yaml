@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4283
+resolution: proved
+date: '2026-12-10'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4283.proved
+notes: >-
+  The ordered level space and its selector are from Lucas Wiman’s contribution
+  for TBE-OP-4517 (PR 291). Every nonempty closed set in that metric contains
+  a nearest point to each center. A closed set missing the tip has finitely many
+  occupied levels and finitely many distances to a fixed center. In a set
+  containing the tip, the center itself or the tip is a nearest point.
+  Consequently missing a closed ball is a strict point-to-set distance test.
+  The Ball-continuous selector from PR 291 is therefore Wijsman-continuous.
+  This gives a positive answer to the Wijsman case of V. Gutev’s Problem 5.31
+  in “Selections and hyperspaces” and Question 1 of V. Gutev and T. Nogura,
+  “Selections for Vietoris-like hyperspace topologies”. No claim of novelty is made.

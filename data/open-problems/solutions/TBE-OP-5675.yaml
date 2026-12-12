@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5675
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5675.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: 'No. Near the point (1/2, 0) of the first rectangle the space is a vertical segment, so that point
+  has arbitrarily small connected neighbourhoods. The point (1, 0) has none inside the neighbourhood x
+  > 3/4, |y| < 1/2: there the abscissae of points of the space lie in a countable set, so a connected
+  set lies on the line x = 1, while points of the space converge to (1, 0) from the side. A homeomorphism
+  would preserve small connected neighbourhoods. Not checked by a human. Not claimed as new.'

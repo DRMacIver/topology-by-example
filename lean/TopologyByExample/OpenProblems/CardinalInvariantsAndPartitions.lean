@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.OpenProblems.DefinitionsExt
 public import TopologyByExample.Theorems.Submetrizable
 
 /-!
@@ -608,18 +608,14 @@ first-countable Hausdorff space with precaliber `ℵ₁` be separable? -/
 def TallFirstCountablePrecaliberAlephOneSeparable : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     T2Space X → FirstCountableTopology X →
-    (∀ U : Set.Iio (Ordinal.omega 1 : Ordinal.{0}) → Set X,
-      (∀ α, IsOpen (U α) ∧ (U α).Nonempty) →
-      ∃ I : Set (Set.Iio (Ordinal.omega 1 : Ordinal.{0})), ¬ I.Countable ∧
-        ∀ F : Finset (Set.Iio (Ordinal.omega 1 : Ordinal.{0})),
-          (↑F : Set _) ⊆ I → (⋂ α ∈ F, U α).Nonempty) →
+    (∀ κ : Cardinal.{0}, ℵ₀ < κ → κ.IsRegular → HasCaliber X κ.ord.ToType) →
     SeparableSpace X
 
 /-- Tall's Question G5 on precaliber `ℵ₁` implying precaliber `ℵ_{ω+1}` under GCH
 [van-mill-reed-1990-open-problems, Ch. 3G, Question G5, p. 31; Type B (Consistency)]. Is it
 consistent with GCH that every Hausdorff space with precaliber `ℵ₁` has precaliber `ℵ_{ω+1}`? -/
 def TallPrecaliberAlephOneImpliesAlephOmegaPlusOneUnderGch : Prop :=
-  (∀ κ : Cardinal.{0}, ℵ₀ ≤ κ → (2 : Cardinal.{0}) ^ κ = Order.succ κ) →
+  (∀ κ : Cardinal.{0}, ℵ₀ ≤ κ → (2 : Cardinal.{0}) ^ κ = Order.succ κ) ∧
   ∀ (X : Type) [TopologicalSpace X], T2Space X →
     (∀ U : Set.Iio (Ordinal.omega 1 : Ordinal.{0}) → Set X,
       (∀ α, IsOpen (U α) ∧ (U α).Nonempty) →

@@ -4,7 +4,7 @@ date: '2026-12-09'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3854.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/188
 notes: 'H. Bennett and D. Lutzer, Measurements and G_delta-subsets of domains, Canad. Math. Bull. 54 (2011)

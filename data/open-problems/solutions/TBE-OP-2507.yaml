@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2507
+resolution: literature_resolution
+date: '2026-12-10'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2507.proved
+notes: >-
+  Yes. This is Problem 3.4 of Chapter 65 in Open Problems in Topology II.
+  See V. Gutev and V. Valov, Open maps having the Bula property,
+  Fundamenta Mathematicae 205 (2009), 91–104, Corollary 4.3,
+  https://arxiv.org/abs/0801.1904. The graph projects openly onto the base
+  with compact crowded fibers. Two disjoint closed sections allow one section
+  to be omitted while the other ensures that the complement still meets each
+  fiber. Successive locally finite refinements give a compact-valued upper
+  semicontinuous selection inside this complement.

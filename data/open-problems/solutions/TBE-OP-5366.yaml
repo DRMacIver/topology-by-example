@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5366
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5366.proved
+notes: We prove `PolishSpacesRowMUA3x011TotallyPathDisconnectedAndNotZeroDimensionalAndBihH6A04AE` (in
+  `FrontierMined`). The witness is `DyadicL2Group`, the closed additive subgroup of `ℓ²` consisting of
+  sequences with `n`-th coordinate in `(1 / 2^n) ℤ`. It is a separable complete topological group (hence
+  Polish and bihomogeneous), totally disconnected (hence totally path-disconnected), and not zero-dimensional
+  (every clopen neighborhood of the origin contains points of norm at least `1/2`, by the Erdős-type inductive
+  construction). Not checked by a human. Not claimed as new.

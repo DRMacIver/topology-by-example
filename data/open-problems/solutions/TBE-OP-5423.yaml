@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5423
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5423.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take two disjoint copies of the Hilbert cube. The space is compact metrizable and bihomogeneous,
+  being a product of bihomogeneous spaces, and it is disconnected. It is not countable-dimensional, since
+  the Hilbert cube is not weakly infinite-dimensional and embeds in it. Not checked by a human. Not claimed
+  as new.

@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5745
+resolution: disproved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ScatteredIntervalProperties.tail_not_weakly_locally_compact
+notes: A neighborhood of the first tail point projects onto a neighborhood of zero in the interval.
+  Compact subsets have projections with empty interior by the same minimal compact surjection argument
+  as for the base space.

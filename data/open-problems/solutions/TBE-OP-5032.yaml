@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5032
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5032.proved
+notes: 'We prove `HomeomorphismGroupsRowMUA3x019FiniteHomeomorphismGroupAndT1AndNotMetrizable`. The witness
+  is the one-point cofinite extension `CofiniteExt.Sp` of `RigidDendrite`: open sets restrict to open
+  sets on `RigidDendrite` and neighbourhoods of the added point are cofinite. It is `T₁`, not `T₂` (hence
+  not metrizable), and rigid (the added point is the unique point inseparable from every other point,
+  and `RigidDendrite` is rigid), so its homeomorphism group is finite. Not checked by a human. Not claimed
+  as new.'

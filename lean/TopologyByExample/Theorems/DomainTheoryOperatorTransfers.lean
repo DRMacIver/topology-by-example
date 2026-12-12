@@ -2328,6 +2328,45 @@ theorem cSpace_prod_iff [Nonempty X] [Nonempty Y] : CSpace (X × Y) ↔ CSpace X
     rw [saturation_singleton_prod, interior_prod_eq] at hint
     exact ⟨y', hy'V, hint.2⟩
 
+/-- The way-below relation is preserved by binary products. -/
+theorem WayBelowOpen.prod {U₀ U : Set X} {V₀ V : Set Y}
+    (hU₀U : WayBelowOpen U₀ U) (hV₀V : WayBelowOpen V₀ V) :
+    WayBelowOpen (U₀ ×ˢ V₀) (U ×ˢ V) := by
+  refine ⟨prod_mono hU₀U.1 hV₀V.1, fun 𝒰 h𝒰 hcov ↦ ?_⟩
+  have hslice : ∀ a ∈ U, ∃ (G : Set X) (ℱ : Set (Set (X × Y))),
+      IsOpen G ∧ a ∈ G ∧ ℱ ⊆ 𝒰 ∧ ℱ.Finite ∧ G ×ˢ V₀ ⊆ ⋃₀ ℱ := by
+    intro a haU
+    let 𝒱 : Set (Set Y) :=
+      {B : Set Y | IsOpen B ∧ ∃ A : Set X, IsOpen A ∧ a ∈ A ∧ ∃ O ∈ 𝒰, A ×ˢ B ⊆ O}
+    have h𝒱cov : V ⊆ ⋃₀ 𝒱 := fun b hbV ↦ by
+      obtain ⟨O, hO𝒰, habO⟩ := mem_sUnion.1 (hcov (mk_mem_prod haU hbV))
+      obtain ⟨A, B, hA, hB, haA, hbB, hABO⟩ := isOpen_prod_iff.1 (h𝒰 O hO𝒰) a b habO
+      exact mem_sUnion.2 ⟨B, ⟨hB, A, hA, haA, O, hO𝒰, hABO⟩, hbB⟩
+    obtain ⟨𝒢, h𝒢sub, h𝒢fin, hV₀cov⟩ := hV₀V.2 𝒱 (fun _ hB ↦ hB.1) h𝒱cov
+    have hch : ∀ B : 𝒢, ∃ A : Set X, IsOpen A ∧ a ∈ A ∧ ∃ O ∈ 𝒰, A ×ˢ B.val ⊆ O :=
+      fun B ↦ (h𝒢sub B.property).2
+    choose A hAopen haA hOex using hch
+    choose O hO𝒰 hABO using hOex
+    have : Finite 𝒢 := h𝒢fin.to_subtype
+    refine ⟨⋂ B : 𝒢, A B, range O, isOpen_iInter_of_finite hAopen, mem_iInter.2 haA,
+      by rintro _ ⟨B, rfl⟩; exact hO𝒰 B, finite_range O, fun ⟨x, y⟩ ⟨hxG, hyV₀⟩ ↦ ?_⟩
+    obtain ⟨B, hB𝒢, hyB⟩ := mem_sUnion.1 (hV₀cov hyV₀)
+    exact mem_sUnion.2 ⟨O ⟨B, hB𝒢⟩, mem_range_self _,
+      hABO ⟨B, hB𝒢⟩ ⟨mem_iInter.1 hxG ⟨B, hB𝒢⟩, hyB⟩⟩
+  let 𝒢_X : Set (Set X) :=
+    {G : Set X | IsOpen G ∧ ∃ ℱ ⊆ 𝒰, ℱ.Finite ∧ G ×ˢ V₀ ⊆ ⋃₀ ℱ}
+  have h𝒢Xcov : U ⊆ ⋃₀ 𝒢_X := fun a haU ↦ by
+    obtain ⟨G, ℱ, hGopen, haG, hℱsub, hℱfin, hGV₀⟩ := hslice a haU
+    exact mem_sUnion.2 ⟨G, ⟨hGopen, ℱ, hℱsub, hℱfin, hGV₀⟩, haG⟩
+  obtain ⟨ℋ, hℋsub, hℋfin, hU₀cov⟩ := hU₀U.2 𝒢_X (fun _ hG ↦ hG.1) h𝒢Xcov
+  have hch : ∀ G : ℋ, ∃ ℱ ⊆ 𝒰, ℱ.Finite ∧ G.val ×ˢ V₀ ⊆ ⋃₀ ℱ := fun G ↦ (hℋsub G.property).2
+  choose ℱ hℱsub hℱfin hGV₀ using hch
+  have : Finite ℋ := hℋfin.to_subtype
+  refine ⟨⋃ G : ℋ, ℱ G, iUnion_subset hℱsub, finite_iUnion hℱfin, fun ⟨x, y⟩ ⟨hxU₀, hyV₀⟩ ↦ ?_⟩
+  obtain ⟨G, hGℋ, hxG⟩ := mem_sUnion.1 (hU₀cov hxU₀)
+  obtain ⟨O, hOℱ, hxyO⟩ := mem_sUnion.1 (hGV₀ ⟨G, hGℋ⟩ ⟨hxG, hyV₀⟩)
+  exact mem_sUnion.2 ⟨O, mem_iUnion.2 ⟨⟨G, hGℋ⟩, hOℱ⟩, hxyO⟩
+
 /-- The product of two core-compact spaces is core-compact. -/
 instance [CoreCompactSpace X] [CoreCompactSpace Y] : CoreCompactSpace (X × Y) where
   exists_wayBelowOpen W hW p hp := by
@@ -2335,41 +2374,7 @@ instance [CoreCompactSpace X] [CoreCompactSpace Y] : CoreCompactSpace (X × Y) w
     obtain ⟨U₀, hU₀, hp₁U₀, hU₀U⟩ := CoreCompactSpace.exists_wayBelowOpen U hU p.1 hp₁
     obtain ⟨V₀, hV₀, hp₂V₀, hV₀V⟩ := CoreCompactSpace.exists_wayBelowOpen V hV p.2 hp₂
     refine ⟨U₀ ×ˢ V₀, hU₀.prod hV₀, ⟨hp₁U₀, hp₂V₀⟩, ?_⟩
-    refine (WayBelowOpen.mono subset_rfl ?_ hUV)
-    refine ⟨prod_mono hU₀U.1 hV₀V.1, fun 𝒰 h𝒰 hcov ↦ ?_⟩
-    have hslice : ∀ a ∈ U, ∃ (G : Set X) (ℱ : Set (Set (X × Y))),
-        IsOpen G ∧ a ∈ G ∧ ℱ ⊆ 𝒰 ∧ ℱ.Finite ∧ G ×ˢ V₀ ⊆ ⋃₀ ℱ := by
-      intro a haU
-      let 𝒱 : Set (Set Y) :=
-        {B : Set Y | IsOpen B ∧ ∃ A : Set X, IsOpen A ∧ a ∈ A ∧ ∃ O ∈ 𝒰, A ×ˢ B ⊆ O}
-      have h𝒱cov : V ⊆ ⋃₀ 𝒱 := fun b hbV ↦ by
-        obtain ⟨O, hO𝒰, habO⟩ := mem_sUnion.1 (hcov (mk_mem_prod haU hbV))
-        obtain ⟨A, B, hA, hB, haA, hbB, hABO⟩ := isOpen_prod_iff.1 (h𝒰 O hO𝒰) a b habO
-        exact mem_sUnion.2 ⟨B, ⟨hB, A, hA, haA, O, hO𝒰, hABO⟩, hbB⟩
-      obtain ⟨𝒢, h𝒢sub, h𝒢fin, hV₀cov⟩ := hV₀V.2 𝒱 (fun _ hB ↦ hB.1) h𝒱cov
-      have hch : ∀ B : 𝒢, ∃ A : Set X, IsOpen A ∧ a ∈ A ∧ ∃ O ∈ 𝒰, A ×ˢ B.val ⊆ O :=
-        fun B ↦ (h𝒢sub B.property).2
-      choose A hAopen haA hOex using hch
-      choose O hO𝒰 hABO using hOex
-      have : Finite 𝒢 := h𝒢fin.to_subtype
-      refine ⟨⋂ B : 𝒢, A B, range O, isOpen_iInter_of_finite hAopen, mem_iInter.2 haA,
-        by rintro _ ⟨B, rfl⟩; exact hO𝒰 B, finite_range O, fun ⟨x, y⟩ ⟨hxG, hyV₀⟩ ↦ ?_⟩
-      obtain ⟨B, hB𝒢, hyB⟩ := mem_sUnion.1 (hV₀cov hyV₀)
-      exact mem_sUnion.2 ⟨O ⟨B, hB𝒢⟩, mem_range_self _,
-        hABO ⟨B, hB𝒢⟩ ⟨mem_iInter.1 hxG ⟨B, hB𝒢⟩, hyB⟩⟩
-    let 𝒢_X : Set (Set X) :=
-      {G : Set X | IsOpen G ∧ ∃ ℱ ⊆ 𝒰, ℱ.Finite ∧ G ×ˢ V₀ ⊆ ⋃₀ ℱ}
-    have h𝒢Xcov : U ⊆ ⋃₀ 𝒢_X := fun a haU ↦ by
-      obtain ⟨G, ℱ, hGopen, haG, hℱsub, hℱfin, hGV₀⟩ := hslice a haU
-      exact mem_sUnion.2 ⟨G, ⟨hGopen, ℱ, hℱsub, hℱfin, hGV₀⟩, haG⟩
-    obtain ⟨ℋ, hℋsub, hℋfin, hU₀cov⟩ := hU₀U.2 𝒢_X (fun _ hG ↦ hG.1) h𝒢Xcov
-    have hch : ∀ G : ℋ, ∃ ℱ ⊆ 𝒰, ℱ.Finite ∧ G.val ×ˢ V₀ ⊆ ⋃₀ ℱ := fun G ↦ (hℋsub G.property).2
-    choose ℱ hℱsub hℱfin hGV₀ using hch
-    have : Finite ℋ := hℋfin.to_subtype
-    refine ⟨⋃ G : ℋ, ℱ G, iUnion_subset hℱsub, finite_iUnion hℱfin, fun ⟨x, y⟩ ⟨hxU₀, hyV₀⟩ ↦ ?_⟩
-    obtain ⟨G, hGℋ, hxG⟩ := mem_sUnion.1 (hU₀cov hxU₀)
-    obtain ⟨O, hOℱ, hxyO⟩ := mem_sUnion.1 (hGV₀ ⟨G, hGℋ⟩ ⟨hxG, hyV₀⟩)
-    exact mem_sUnion.2 ⟨O, mem_iUnion.2 ⟨⟨G, hGℋ⟩, hOℱ⟩, hxyO⟩
+    exact WayBelowOpen.mono subset_rfl (hU₀U.prod hV₀V) hUV
 
 /-- A product of nonempty spaces is core-compact if and only if both factors are core-compact. -/
 theorem coreCompactSpace_prod_iff [Nonempty X] [Nonempty Y] :

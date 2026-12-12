@@ -1,0 +1,10 @@
+problem_id: TBE-OP-5602
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5602.disproved
+notes: Every bihomogeneous space is homogeneous, and `ErdosNormExtension` is not homogeneous by TBE-OP-5605
+  (`TbeOp5605.disproved`). Not checked by a human. Not claimed as new.

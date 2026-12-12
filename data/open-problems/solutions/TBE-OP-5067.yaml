@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5067
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5067.proved
+notes: We prove `HomeomorphismGroupsRowMUA4x054NotRigidAndNotFinitelyManyOrbitsAndT1AndConnected`. The
+  witness is `RationalSlopeComb.Sp`, a path-connected subspace of `ℝ × ℝ` with `n` segments of distinct
+  rational slopes attached at `(n, 0)` for `n ≥ 1`. Removing `(n, 0)` leaves `n + 2` connected components
+  (giving infinitely many orbits), and swapping the two hairs at `(2, 0)` shows non-rigidity. Not checked
+  by a human. Not claimed as new.

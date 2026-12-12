@@ -5,6 +5,8 @@ cross_ids:
   steen-seebach: [98]
   pi-base: S000096
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.Appert.not_extremallyDisconnected)"}
 lean:
   type: TopologyByExample.Appert
   module: TopologyByExample.Spaces.AppertSpace

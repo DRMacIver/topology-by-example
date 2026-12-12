@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5606
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5606.disproved
+notes: Swapping coordinates `0` and `1` of `(ℕ → ℝ) × ℝ` via `(f, r) ↦ (f ∘ Equiv.swap 0 1, r)` is an
+  involutive autohomeomorphism of `(ℕ → ℝ) × ℝ` that fixes `(0, 1)`, preserves dyadic coordinates, and
+  preserves the `ℓ²`-norm. It therefore restricts to a nontrivial autohomeomorphism of `ErdosNormExtension`
+  (moving the graph point above `lp.single 2 0 1` to `lp.single 2 1 1`), showing that the space is not
+  rigid. Not checked by a human. Not claimed as new.

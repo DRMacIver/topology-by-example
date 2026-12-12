@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5578
+resolution: disproved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HedgehogSweep.op5578
+notes: Use the countable metric hedgehog and the previous solutions of TBE-OP-5579 to 5581. Its fixed-point property and local connectedness preclude local compactness.

@@ -24,11 +24,11 @@ open TopologyByExample.OpenProblems.TkachukCpOpenProblems
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp2318
 
 /-- Core: an infinite Hausdorff pseudocompact space has a countable set admitting no continuous
-extender `C_p(A) → C_p(X)`. Stated positively: continuous extenders from all countable sets plus
+extender `C*_p(A) → C_p(X)`. Stated positively: continuous extenders from all countable sets plus
 pseudocompactness and T2 force finiteness. Linearity is not used. -/
 theorem finite_of_continuousExtender (X : Type) [TopologicalSpace X] [T2Space X]
     (hpc : PseudocompactSpace X)
-    (hext : ∀ A : Set X, A.Countable → ∃ φ : CpSpace A → CpSpace X, IsContinuousExtender φ) :
+    (hext : ∀ A : Set X, A.Countable → ∃ φ : boundedCpSet A → CpSpace X, IsContinuousExtender φ) :
     Finite X := by
   by_contra hfin
   have : Infinite X := not_finite_iff_infinite.mp hfin
@@ -38,11 +38,14 @@ theorem finite_of_continuousExtender (X : Type) [TopologicalSpace X] [T2Space X]
   have : DiscreteTopology A := ha.toHomeomorph.symm.isEmbedding.discreteTopology
   obtain ⟨φ, hφc, hφe⟩ := hext A (countable_range a)
   -- the test functions
-  let y : ℕ → CpSpace A := fun n =>
-    ⟨fun z => Set.indicator (a '' {k | n < k}) (fun _ => (1 : ℝ)) z.val,
-      continuous_of_discreteTopology⟩
-  let y0 : CpSpace A := ⟨fun _ => 0, continuous_const⟩
-  have hy : ∀ n k, (y n).val ⟨a k, mem_range_self k⟩ = if n < k then 1 else 0 := by
+  let y : ℕ → boundedCpSet A := fun n =>
+    ⟨⟨fun z => Set.indicator (a '' {k | n < k}) (fun _ => (1 : ℝ)) z.val,
+        continuous_of_discreteTopology⟩, by
+      refine ⟨1, fun z ↦ ?_⟩
+      simp only [Set.indicator]
+      split <;> norm_num⟩
+  let y0 : boundedCpSet A := ⟨⟨fun _ => 0, continuous_const⟩, ⟨0, by simp⟩⟩
+  have hy : ∀ n k, (y n).val.val ⟨a k, mem_range_self k⟩ = if n < k then 1 else 0 := by
     intro n k
     simp only [y, Set.indicator, hinj.mem_set_image, mem_ofPred_eq]
   let h : ℕ → X → ℝ := fun n x => (φ (y n)).val x - (φ y0).val x
@@ -56,8 +59,9 @@ theorem finite_of_continuousExtender (X : Type) [TopologicalSpace X] [T2Space X]
   have htend : ∀ x, Tendsto (fun n => h n x) atTop (𝓝 0) := by
     intro x
     have hy_t : Tendsto y atTop (𝓝 y0) := by
-      have hind : IsInducing (fun g : CpSpace A => g.val) :=
-        ⟨rfl⟩
+      have hCp : IsInducing (fun g : CpSpace A => g.val) := ⟨rfl⟩
+      have hbounded : IsInducing (Subtype.val : boundedCpSet A → CpSpace A) := ⟨rfl⟩
+      have hind : IsInducing (fun g : boundedCpSet A => g.val.val) := hCp.comp hbounded
       rw [hind.tendsto_nhds_iff, tendsto_pi_nhds]
       rintro ⟨z, k, rfl⟩
       apply tendsto_atTop_of_eventually_const (i₀ := k)

@@ -1,6 +1,8 @@
 ---
 name: 'Lexicographic $\omega_1 \times \mathbb{Z}$ with a top point'
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.OpenProblemFrontierSpaces.LexOmegaOneIntTop
   module: TopologyByExample.Spaces.OpenProblemFrontierSpaces

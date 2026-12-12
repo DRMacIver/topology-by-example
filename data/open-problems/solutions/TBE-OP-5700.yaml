@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5700
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5700.solution
+notes: Disproved by constructing an infinite-order autohomeomorphism of the pseudo-arc via Bing's back-and-forth
+  (`homeomorph_of_stage0`), mapping the first link of a coarse taut chain strictly into a closed subset
+  avoiding a point `x0` in that link so `h^[k+1] x0 != x0` for all `k`. Not checked by a human. Not claimed
+  as new.

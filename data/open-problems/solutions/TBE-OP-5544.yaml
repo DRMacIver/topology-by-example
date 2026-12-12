@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5544
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5544.disproved
+notes: '`BridgeProfiles.Corkscrew` is `BiconnectedBridgeTree TychonoffCorkscrew.Space`. In every `BiconnectedBridgeTree
+  B`, every subset of the global apexes is closed, so the infinite set of apexes obstructs countable compactness.
+  This is. Not checked by a human. Not claimed as new.'

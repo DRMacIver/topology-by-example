@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5247
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5247.proved
+notes: We prove the row using `(ℕ → ℝ) ⊕ (OnePoint OpenLongRay × Prop)`. Both summands are T0, normal,
+  locally connected, and Lindelöf. The first summand is not σ-compact, while the second is not T1, not
+  first countable, and not locally path connected; the disjoint sum of two nonempty spaces is not connected.
+  Not checked by a human. Not claimed as new.

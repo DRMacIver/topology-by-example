@@ -928,7 +928,7 @@ def TallStationarilyAlephOneCwhNotAlephOneCwh : Prop :=
             (∀ α, ∃ β ∈ C, α ≤ β) → (T ∩ C).Nonempty) ∧
           ∃ U : T → Set X, (∀ a : T, IsOpen (U a) ∧ x a.val ∈ U a) ∧
             Pairwise (fun a b => Disjoint (U a) (U b))) ∧
-    ∃ D : Set X, IsClosed D ∧ IsDiscrete D ∧ #D ≤ Cardinal.aleph 1 ∧
+    ∃ D : Set X, IsClosed D ∧ IsDiscrete D ∧ #D = Cardinal.aleph 1 ∧
       ∀ U : D → Set X, (∀ a : D, IsOpen (U a) ∧ a.val ∈ U a) →
         ¬ Pairwise (fun a b => Disjoint (U a) (U b))
 
@@ -1332,8 +1332,9 @@ def GarrettIteratedAlmostContinuousRetractOfDiskFpp : Prop :=
   ∀ (Y Z : Type) [TopologicalSpace Y] [TopologicalSpace Z],
     IsMetricContinuum Y → IsMetricContinuum Z →
     (∃ (e₁ : Y → unitInterval × unitInterval) (r₁ : unitInterval × unitInterval → Y),
-      IsEmbedding e₁ ∧ IsAlmostContinuous r₁ ∧ ∀ y, r₁ (e₁ y) = y) →
-    (∃ (e₂ : Z → Y) (r₂ : Y → Z), IsEmbedding e₂ ∧ IsAlmostContinuous r₂ ∧ ∀ z, r₂ (e₂ z) = z) →
+      IsEmbedding e₁ ∧ IsAlmostContinuous (e₁ ∘ r₁) ∧ ∀ y, r₁ (e₁ y) = y) →
+    (∃ (e₂ : Z → Y) (r₂ : Y → Z),
+      IsEmbedding e₂ ∧ IsAlmostContinuous (e₂ ∘ r₂) ∧ ∀ z, r₂ (e₂ z) = z) →
     HasFixedPointProperty Z
 
 /-- Plane continua of type lambda with nonseparating FPP tranches [pearl-2007-open-problems-ii,
@@ -1866,12 +1867,12 @@ homeomorphic to the simple triod `T` whose space `K(X) = {C(p, X) | p ∈ X}` is
 def PellicerCovarrubiasSimpleTriodUniqueKSpace : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X), IsMetricContinuum X ∧
     ¬ Nonempty (X ≃ₜ SimpleModSpace 3) ∧
-    Nonempty
-      ({S : SubcontinuumHyperspace (SubcontinuumHyperspace X) //
-        ∃ p : X, S.val.val = {A : SubcontinuumHyperspace X | p ∈ A.val.val}} ≃ₜ
-       {S : SubcontinuumHyperspace (SubcontinuumHyperspace (SimpleModSpace 3)) //
-        ∃ p : SimpleModSpace 3,
-          S.val.val = {A : SubcontinuumHyperspace (SimpleModSpace 3) | p ∈ A.val.val}})
+    (∀ p : X, ∃ q : SimpleModSpace 3,
+      Nonempty ({A : SubcontinuumHyperspace X // p ∈ A.val.val} ≃ₜ
+        {B : SubcontinuumHyperspace (SimpleModSpace 3) // q ∈ B.val.val})) ∧
+    (∀ q : SimpleModSpace 3, ∃ p : X,
+      Nonempty ({A : SubcontinuumHyperspace X // p ∈ A.val.val} ≃ₜ
+        {B : SubcontinuumHyperspace (SimpleModSpace 3) // q ∈ B.val.val}))
 
 /-- Uniqueness of the hyperspace `K(G)` for finite graphs `G` [pearl-2007-open-problems-ii,
 Ch. 32 (Illanes), Problem 52, p. 287; Type A (ZFC)]. Does there exist a finite graph `G` and a
@@ -1879,11 +1880,10 @@ metric continuum `X` not homeomorphic to `G` such that `K(X) ≃ₜ K(G)`? -/
 def PellicerCovarrubiasFiniteGraphUniqueKSpace : Prop :=
   ∃ (G X : Type) (_ : TopologicalSpace G) (_ : TopologicalSpace X),
     IsFiniteGraphSpace G ∧ IsMetricContinuum X ∧ ¬ Nonempty (X ≃ₜ G) ∧
-    Nonempty
-      ({S : SubcontinuumHyperspace (SubcontinuumHyperspace X) //
-        ∃ p : X, S.val.val = {A : SubcontinuumHyperspace X | p ∈ A.val.val}} ≃ₜ
-       {S : SubcontinuumHyperspace (SubcontinuumHyperspace G) //
-        ∃ p : G, S.val.val = {A : SubcontinuumHyperspace G | p ∈ A.val.val}})
+    (∀ p : X, ∃ q : G, Nonempty ({A : SubcontinuumHyperspace X // p ∈ A.val.val} ≃ₜ
+      {B : SubcontinuumHyperspace G // q ∈ B.val.val})) ∧
+    (∀ q : G, ∃ p : X, Nonempty ({A : SubcontinuumHyperspace X // p ∈ A.val.val} ≃ₜ
+      {B : SubcontinuumHyperspace G // q ∈ B.val.val}))
 
 /-- Uncountably many non-homeomorphic ray compactifications with prescribed remainder
 [pearl-2007-open-problems-ii, Ch. 32 (Illanes), Problem 53, p. 287; Type A (ZFC)]. Does every
@@ -2408,7 +2408,7 @@ def MackowiakNonLocallyConnectedDendroidOpenSelection : Prop :=
 every nondegenerate dendrite `D`, is the space `Σ(D)` of continuous selections on `C(D)` (with the
 compact-open topology) homeomorphic to `ℝ^ℕ` (equivalently `ℓ²`)? -/
 def MartinezDendriteSelectionSpaceHomeoHilbertSpace : Prop :=
-  ∀ (D : Type) [TopologicalSpace D], DendriteSpace D →
+  ∀ (D : Type) [TopologicalSpace D], DendriteSpace D → Nontrivial D →
     Nonempty ({s : C(SubcontinuumHyperspace D, D) // ∀ K, s K ∈ K.val.val} ≃ₜ (ℕ → ℝ))
 
 /-- Common continuous model for the class of all dendroids [pearl-2007-open-problems-ii, Ch. 35

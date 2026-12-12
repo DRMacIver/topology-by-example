@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5525
+resolution: disproved
+date: "2026-12-12"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5525.disproved
+notes: "The unique lift of an unselected interior point cuts the iterated sine continuum. Moore's theorem supplies a non-cut point, ruling out homogeneity."

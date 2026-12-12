@@ -400,8 +400,8 @@ public import Mathlib.Topology.Basic
 `uv run python -m topology_by_example.remaining {sid}`. At integration this file moves out of `Wip/`
 (see docs/agents/lean.md, "`Wip/`, the holding directory").
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+{PLACEHOLDER}: Check the human author above and add the AI disclosure from AGENTS.md
+if applicable.
 -/
 
 @[expose] public section

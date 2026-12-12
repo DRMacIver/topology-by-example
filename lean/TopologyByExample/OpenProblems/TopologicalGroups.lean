@@ -907,8 +907,9 @@ def ComfortTrigosLcaHomeomorphicImpliesBohrHomeomorphic : Prop :=
 Does there exist an infinite precompact (totally bounded) Hausdorff abelian torsion topological
 group whose weight equals its cardinality and which has no proper dense subgroup? -/
 def ComfortPrecompactAbelianTorsionNoProperDenseSubgroup : Prop :=
+  ∀ κ : Cardinal.{0}, ℵ₀ ≤ κ →
   ∃ (G : Type) (_ : CommGroup G) (_ : TopologicalSpace G),
-    IsTopologicalGroup G ∧ T2Space G ∧ Infinite G ∧ IsPrecompactGroup G ∧
+    IsTopologicalGroup G ∧ T2Space G ∧ #G = κ ∧ IsPrecompactGroup G ∧
     (∀ g : G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) ∧
     topWeight G = #G ∧
     ∀ H : Subgroup G, Dense (H : Set G) → (H : Set G) = univ

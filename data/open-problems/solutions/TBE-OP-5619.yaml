@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5619
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5619.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Helly space is locally arc connected, being a convex subset of the locally convex space of
+  real functions on [0,1], and the space is its quotient by the closed embedded double arrow. Quotients
+  of locally path connected spaces are locally path connected. Not checked by a human. Not claimed as
+  new.

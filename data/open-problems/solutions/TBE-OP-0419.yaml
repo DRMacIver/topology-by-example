@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0419
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Op0419.not_michaelNagamiQuotientSImageCompactCovering
+notes: >-
+  H. Chen, Houston J. Math. 25 (1999), 297–309, gives the negative answer. This proof constructs a
+  quotient of a metrizable space by identifying pairs of points in a tree and a family of fans. A
+  continuous map from any metrizable space with separable fibers must fail to lift some countable
+  compact subset. Claude Opus 5.5 reviewed the Lean proof.

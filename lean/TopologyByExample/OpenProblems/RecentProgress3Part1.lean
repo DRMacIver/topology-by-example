@@ -643,7 +643,7 @@ space of a Hausdorff semitopological group by a closed subgroup?
 [hart-van-mill-simon-2014-recent-progress-iii, Ch. 1 (Arhangel'skii–van Mill), Problem 13.13,
 p. 51; Type A (ZFC)]. -/
 def HomogeneousTychonoffCosetOfSemitopologicalGroup : Prop :=
-  ∀ (X : Type) [TopologicalSpace X], T35Space X → IsHomogeneousSpace X →
+  ∀ (X : Type) [TopologicalSpace X], Nonempty X → T35Space X → IsHomogeneousSpace X →
     ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G),
       T2Space G ∧ IsSemitopologicalGroup G ∧ IsCosetSpaceOf X G
 
@@ -652,7 +652,7 @@ space of a Hausdorff left-topological group by a closed subgroup?
 [hart-van-mill-simon-2014-recent-progress-iii, Ch. 1 (Arhangel'skii–van Mill), Problem 13.13,
 p. 51; Type A (ZFC)]. -/
 def HomogeneousTychonoffCosetOfLeftTopologicalGroup : Prop :=
-  ∀ (X : Type) [TopologicalSpace X], T35Space X → IsHomogeneousSpace X →
+  ∀ (X : Type) [TopologicalSpace X], Nonempty X → T35Space X → IsHomogeneousSpace X →
     ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G),
       T2Space G ∧ IsLeftTopologicalGroup G ∧ IsCosetSpaceOf X G
 
@@ -767,7 +767,7 @@ semitopological group? [hart-van-mill-simon-2014-recent-progress-iii, Ch. 1
 (Arhangel'skii–van Mill), Problem 17.18, p. 69; Type A (ZFC)]. -/
 def TychonoffUniquelyHomogeneousNotHomeoSemitopologicalGroup : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    T35Space X ∧ IsUniquelyHomogeneous X ∧
+    Nonempty X ∧ T35Space X ∧ IsUniquelyHomogeneous X ∧
     ¬ ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G),
       IsSemitopologicalGroup G ∧ Nonempty (X ≃ₜ G)
 

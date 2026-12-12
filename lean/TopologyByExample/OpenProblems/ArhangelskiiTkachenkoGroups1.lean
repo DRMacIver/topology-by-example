@@ -794,7 +794,7 @@ regular `T₁` second-countable paratopological group? -/
 def At343RegularOmegaNarrowFirstCountableParaIsoRegularSecondCountable : Prop :=
   ∀ (G : Type) [Group G] [TopologicalSpace G],
     IsParatopologicalGroup G → RegularSpace G → T1Space G →
-    FirstCountableTopology G → IsLeftOmegaNarrow G →
+    FirstCountableTopology G → IsOmegaNarrowSubset (univ : Set G) →
     ∃ (H : Type) (_ : Group H) (_ : TopologicalSpace H) (f : G →* H),
       IsParatopologicalGroup H ∧ RegularSpace H ∧ T1Space H ∧
       SecondCountableTopology H ∧ Continuous f ∧ Bijective f
@@ -805,7 +805,7 @@ onto a Hausdorff second-countable paratopological group? -/
 def At343RegularOmegaNarrowFirstCountableParaIsoHausdorffSecondCountable : Prop :=
   ∀ (G : Type) [Group G] [TopologicalSpace G],
     IsParatopologicalGroup G → RegularSpace G → T1Space G →
-    FirstCountableTopology G → IsLeftOmegaNarrow G →
+    FirstCountableTopology G → IsOmegaNarrowSubset (univ : Set G) →
     ∃ (H : Type) (_ : Group H) (_ : TopologicalSpace H) (f : G →* H),
       IsParatopologicalGroup H ∧ T2Space H ∧ SecondCountableTopology H ∧
       Continuous f ∧ Bijective f
@@ -1410,7 +1410,7 @@ paratopological group topologically isomorphic to a subgroup of a product of Lin
 Hausdorff paratopological groups? -/
 def At518OmegaNarrowParaSubgroupOfProductLindelofPara : Prop :=
   ∀ (G : Type) [Group G] [TopologicalSpace G],
-    IsParatopologicalGroup G → T2Space G → IsLeftOmegaNarrow G →
+    IsParatopologicalGroup G → T2Space G → IsOmegaNarrowSubset (univ : Set G) →
     ∃ (ι : Type) (H : ι → Type) (_ : ∀ i, Group (H i)) (_ : ∀ i, TopologicalSpace (H i))
       (e : G → ∀ i, H i),
       (∀ i, IsParatopologicalGroup (H i) ∧ T2Space (H i) ∧ LindelofSpace (H i)) ∧
@@ -1804,7 +1804,7 @@ def At562ProductLindelofSigmaAndLindelofPGroupOmegaStable : Prop :=
 def At571RegularParacompactOmegaNarrowOTightParaLindelof : Prop :=
   ∀ (G : Type) [Group G] [TopologicalSpace G],
     IsParatopologicalGroup G → RegularSpace G → T1Space G →
-    ParacompactSpace G → IsLeftOmegaNarrow G → IsCountablyOTight G → LindelofSpace G
+    ParacompactSpace G → IsOmegaNarrowSubset (univ : Set G) → IsCountablyOTight G → LindelofSpace G
 
 /-- Open Problem 5.7.3 (Sec. 5.7, p. 343; semitopological case; Type A (ZFC)): does every
 Tychonoff semitopological group of countable pseudocharacter and countable cellularity admit a

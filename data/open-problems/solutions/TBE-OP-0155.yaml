@@ -4,7 +4,7 @@ date: '2026-12-09'
 contributor: Evgenii Pavlov
 github: ep599
 agent: Antigravity
-model: Gemini 4 Neon (XHigh)
+model: Gemini 4 Neon
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0155.disproved
 notes: >-
   Disproved in ZFC, formalizing the known resolution by G. A. Sokolov,

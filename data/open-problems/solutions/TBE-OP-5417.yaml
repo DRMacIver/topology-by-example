@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5417
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5417.proved
+notes: We prove `PolishSpacesRowMUA3x065PathConnectedAndNowhereLocallyCompactAndNotBihomogeneous` (in
+  `FrontierMined`). The witness is `ClosedPointWedge (ℕ → ℝ) (ℕ → ℝ)`, two copies of the countable product
+  of real lines joined at a point. It is Polish, locally connected, path connected, nowhere locally compact
+  (both summands are), and not homogeneous (hence not bihomogeneous), because the wedge point is a cut
+  point whereas no other point disconnects the space. Not checked by a human. Not claimed as new.

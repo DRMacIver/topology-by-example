@@ -202,7 +202,7 @@ class ConditionalProof:
             rule = self.fresh()
             self.lines.append(f'have {rule} : {statement} := by')
             keep = [pair[0][0] for pair in conds] + axiom_args
-            self.lines.append('  clear * - ' + ' '.join(keep))
+            self.lines.append(' '.join(['  clear * -', *keep]))
             self.lines += ['  '+line for line in local]
             if hyps:
                 self.lines.append('  intro '+' '.join('h'+str(i) for i in range(1,len(hyps)+1)))
@@ -299,19 +299,25 @@ def render_rules(c, ids, *, private=True):
             if not line.startswith('example '):
                 continue
             binders = line.removeprefix('example ').removesuffix(' :')
-            binders = re.sub(r'\(([XYZW ]+) : Type u\)',
-                             lambda m: ' '.join(f'({v} : Type _)' for v in m[1].split()), binders)
+            name = rule_name(tid, index > 0)
+            if t.shared_universe:
+                # Some proofs use a single universe throughout (e.g. singular homology).
+                name += '.{uCarrier}'
+                binders = binders.replace(' : Type u)', ' : Type uCarrier)')
+            else:
+                binders = re.sub(r'\(([XYZW ]+) : Type u\)',
+                                 lambda m: ' '.join(f'({v} : Type _)' for v in m[1].split()), binders)
             conclusion = lines[offset+1].strip().removesuffix(' :=')
             proof = lines[offset+2].strip()
             if private:
                 out += ['-- Retain uniform template binders, including unused topology instances for cardinality rules.',
                         '@[nolint unusedArguments]',
-                        f'private abbrev {rule_name(tid,index > 0)} :=',
+                        f'private abbrev {name} :=',
                         f'  fun {binders} ↦ ({proof} : {conclusion})']
             else:
                 out += ['-- Retain uniform template binders, including unused topology instances for cardinality rules.',
                         '@[nolint unusedArguments]',
-                        f'theorem {rule_name(tid,index > 0)} {binders} :',
+                        f'theorem {name} {binders} :',
                         f'    {conclusion} :=',
                         f'  {proof}']
             index += 1

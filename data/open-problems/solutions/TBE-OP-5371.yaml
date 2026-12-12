@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5371
+resolution: proved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5371.proved
+notes: >-
+  Attach copies of the pseudo-arc along a dense sequence in each piece. At each marked
+  point, the number of components left by its removal determines both its piece and its
+  index. All other punctures have one component, so every homeomorphism fixes the dense
+  set of marks. Coordinate projection shows that every path in this compact Polish
+  continuum is constant.

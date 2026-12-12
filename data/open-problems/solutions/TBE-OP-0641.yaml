@@ -1,0 +1,12 @@
+problem_id: TBE-OP-0641
+resolution: proved
+date: "2026-12-10"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0641.proved
+notes: >-
+  Restrict the ambient homeomorphism to the subspaces of continuous functions and
+  apply the cozero covering dimension theorem for t-equivalent Tychonoff spaces
+  (TBE-OP-0015) in both directions.

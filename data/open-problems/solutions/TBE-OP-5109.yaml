@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5109
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5109.proved
+notes: Witnessed by `RigidSquareChain.Chain = (ℤ × RigidSquare) / ((n, ptB) ~ (n + 1, ptA))`, a bi-infinite
+  chain of copies of `RigidSquare`. It is Hausdorff, integer shifts embed `ℤ` into its homeomorphism group,
+  and topological characterization of the gluing cut points plus rigidity of `RigidSquare` forces every
+  autohomeomorphism to be an integer shift (`Homeo(Chain) ≃ ℤ`). Not checked by a human. Not claimed as
+  new.

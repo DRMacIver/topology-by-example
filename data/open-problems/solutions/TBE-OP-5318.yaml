@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5318
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5318.proved
+notes: We prove the row using `ClosedPointWedge (ClosedPointWedge ContinuumCube DeletedRadius) BernsteinPlane.carrier`.
+  All three summands are Urysohn (`T₂.₅`), connected, locally connected, separable, and Lindelöf; `ContinuumCube`
+  is not first countable, `DeletedRadius` is not semiregular (hence not regular), and `BernsteinPlane.carrier`
+  is nontrivial and totally path disconnected (hence not path connected). Not checked by a human. Not
+  claimed as new.

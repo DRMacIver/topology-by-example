@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1612
+resolution: literature_resolution
+date: '2026-12-09'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1612.proved
+notes: >-
+  V. Gutev, Weak orderability of second countable spaces, Fund. Math. 196 (2007),
+  275–287, p. 276 and Remarks 5.5–5.6, https://doi.org/10.4064/fm196-3-4,
+  answers Gutev and Nogura's Question 17 affirmatively. The question uses clopen
+  separation of distinct points. A countable family of clopen sets separates
+  points, giving a continuous injection into the Cantor set. Minimizing the
+  induced real coordinate on compact sets yields a continuous selection. The
+  proof also shows that the earlier encoding using singleton connected
+  components has a countable counterexample.

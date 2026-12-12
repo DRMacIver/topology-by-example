@@ -721,6 +721,9 @@ def ClementinoHofmannTriquotientFactorization : Prop :=
         (Z : ι → Type) [∀ i, TopologicalSpace (Z i)]
         (π : ∀ i j, i ≤ j → Z j → Z i) (A : Type) [TopologicalSpace A] (p : ∀ i, A → Z i),
         (∀ i j (h : i ≤ j), Continuous (π i j h) ∧ P (Z j) (Z i) (π i j h)) →
+        (∀ i, π i i le_rfl = id) →
+        (∀ i j k (hij : i ≤ j) (hjk : j ≤ k),
+          π i k (hij.trans hjk) = π i j hij ∘ π j k hjk) →
         (∀ i, Continuous (p i)) →
         (∀ i j (h : i ≤ j) (a : A), π i j h (p j a) = p i a) →
         (∀ (W : Type) [TopologicalSpace W] (q : ∀ i, W → Z i),
@@ -756,41 +759,55 @@ def ClementinoHofmannConvDiscreteFibrationIsLocalHomeo : Prop :=
   ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y),
     IsDiscreteFibration f → IsConvDiscreteFibration f → IsLocalHomeoMap f
 
-/-- Clementino--Hofmann Question 12 (conjecture after Theorem 11): necessity of the
-ultrafilter-splitting criterion for exponentiable approach spaces
-[pearl-2007-open-problems-ii, Ch. 39, Question 12, p. 375; Type A (ZFC)].
-Does every exponentiable approach space `(X, a)` satisfy the ultrafilter-splitting condition
-of Theorem 11? -/
+/-- The numerical Barr extension of ultrafilter convergence. -/
+noncomputable abbrev approachLift {X : Type} (a : Ultrafilter X → X → ENNReal)
+    (Φ : Ultrafilter (Ultrafilter X)) (u : Ultrafilter X) : ENNReal :=
+  ⨆ (A : Set (Ultrafilter X)) (_ : A ∈ Φ) (B : Set X) (_ : B ∈ u),
+    ⨅ (v : A) (y : B), a v y
+
+/-- The relation between an ultrafilter of ultrafilters and its flattening. -/
+abbrev IsApproachUltrafilterJoin {X : Type} (Φ : Ultrafilter (Ultrafilter X))
+    (m : Ultrafilter X) : Prop :=
+  ∀ s : Set X, s ∈ m ↔ {v : Ultrafilter X | s ∈ v} ∈ Φ
+
+/-- Reflexive and transitive numerical convergence specifies an approach space. -/
+abbrev IsApproachConvergence {X : Type} (a : Ultrafilter X → X → ENNReal) : Prop :=
+  (∀ x : X, a (pure x) x = 0) ∧
+    ∀ (Φ : Ultrafilter (Ultrafilter X)) (u m : Ultrafilter X) (x : X),
+      IsApproachUltrafilterJoin Φ m → a m x ≤ approachLift a Φ u + a u x
+
+/-- Maps between approach spaces do not increase the numerical convergence values. -/
+abbrev IsApproachContraction {X Y : Type} (a : Ultrafilter X → X → ENNReal)
+    (b : Ultrafilter Y → Y → ENNReal) (f : X → Y) : Prop :=
+  ∀ u x, b (u.map f) (f x) ≤ a u x
+
+/-- Numerical convergence for the categorical product of approach spaces. -/
+abbrev approachProduct {X Y : Type} (a : Ultrafilter X → X → ENNReal)
+    (b : Ultrafilter Y → Y → ENNReal) (u : Ultrafilter (X × Y)) (x : X × Y) : ENNReal :=
+  max (a (u.map Prod.fst) x.1) (b (u.map Prod.snd) x.2)
+
+/-- An approach space is exponentiable when its product functor has exponentials.
+The exponential has the contractions as its underlying points, with evaluation and currying. -/
+abbrev IsExponentiableApproachConvergence {X : Type} (a : Ultrafilter X → X → ENNReal) :
+    Prop :=
+  ∀ (Y : Type) (b : Ultrafilter Y → Y → ENNReal), IsApproachConvergence b →
+    let E := {f : X → Y // IsApproachContraction a b f}
+    ∃ c : Ultrafilter E → E → ENNReal,
+      IsApproachConvergence c ∧
+      IsApproachContraction (approachProduct c a) b (fun p ↦ p.1.val p.2) ∧
+      ∀ (Z : Type) (d : Ultrafilter Z → Z → ENNReal) (f : Z × X → Y),
+        IsApproachConvergence d → IsApproachContraction (approachProduct d a) b f →
+        ∃! g : Z → E, IsApproachContraction d c g ∧ ∀ z x, (g z).val x = f (z, x)
+
+/-- Clementino–Hofmann, the conjecture following Theorem 11 (OPIT II, Ch. 39, p. 375).
+Does every exponentiable approach space satisfy the sufficient splitting condition? -/
 def ClementinoHofmannExponentiableApproachSpaceCriterion : Prop :=
   ∀ (X : Type) (a : Ultrafilter X → X → ENNReal),
-    (∀ x : X, a (pure x) x = 0) →
-    (∀ (Φ : Ultrafilter (Ultrafilter X)) (u m : Ultrafilter X) (x : X),
-      (∀ s : Set X, s ∈ m ↔ {v : Ultrafilter X | s ∈ v} ∈ Φ) →
-      (∀ (ε : ENNReal), 0 < ε →
-        ∃ (c : ENNReal), (∀ s ∈ u, {v : Ultrafilter X | ∃ y ∈ s, a v y ≤ c} ∈ Φ) ∧
-          a m x ≤ c + a u x + ε)) →
-    (∀ (Y : Type) (b : Ultrafilter Y → Y → ENNReal),
-      (∀ y : Y, b (pure y) y = 0) →
-      ∀ (Z : Type) (c : Ultrafilter Z → Z → ENNReal),
-        (∀ z : Z, c (pure z) z = 0) →
-        ∀ (f : Y → Z), (∀ (v : Ultrafilter Y) (y : Y), c (v.map f) (f y) ≤ b v y) →
-        (∀ (w : Ultrafilter Z) (z : Z),
-          c w z = sInf {r : ENNReal | ∃ (v : Ultrafilter Y) (y : Y),
-            v.map f = w ∧ f y = z ∧ b v y ≤ r}) →
-        ∀ (w : Ultrafilter (X × Z)) (p : X × Z),
-          max (a (w.map Prod.fst) p.1) (c (w.map Prod.snd) p.2) =
-            sInf {r : ENNReal | ∃ (v : Ultrafilter (X × Y)) (q : X × Y),
-              v.map (fun t => (t.1, f t.2)) = w ∧ q.1 = p.1 ∧ f q.2 = p.2 ∧
-              max (a (v.map Prod.fst) q.1) (b (v.map Prod.snd) q.2) ≤ r}) →
+    IsApproachConvergence a → IsExponentiableApproachConvergence a →
     ∀ (Φ : Ultrafilter (Ultrafilter X)) (m : Ultrafilter X) (x : X) (γ₀ γ₁ : ENNReal),
-      (∀ s : Set X, s ∈ m ↔ {v : Ultrafilter X | s ∈ v} ∈ Φ) →
-      a m x < ⊤ → γ₁ + γ₀ = a m x →
+      IsApproachUltrafilterJoin Φ m → a m x < ⊤ → γ₁ + γ₀ = a m x →
       ∀ ε : ENNReal, 0 < ε →
-        ∃ u : Ultrafilter X,
-          (∀ s ∈ u, {v : Ultrafilter X | ∃ y ∈ s, a v y ≤ γ₁ + ε} ∈ Φ) ∧
-          a u x ≤ γ₀ + ε
-
-/-! ### Chapter 40: Comfort, Dense Subgroups of Compact Groups -/
+        ∃ u : Ultrafilter X, approachLift a Φ u ≤ γ₁ + ε ∧ a u x ≤ γ₀ + ε
 
 /-- Comfort Question 2.4: countably compactable abelian group not `ω`-boundable in ZFC
 [pearl-2007-open-problems-ii, Ch. 40, Question 2.4, p. 379; Type A (ZFC)].
@@ -2388,6 +2405,7 @@ def KoszmiderBetaNatRemainderNotUniversalDensityC : Prop :=
 Is it consistent with ZFC that the Banach space `C([0, ω₂])` does not embed isomorphically
 into `C(ω*)`? -/
 def KoszmiderBetaNatRemainderOmitsOmegaTwo : Prop :=
+  (Cardinal.aleph 2 : Cardinal.{0}) ≤ Cardinal.continuum ∧
   ¬ ∃ T : C(Set.Iic (Ordinal.omega 2 : Ordinal.{0}), ℝ) → C(BetaNatRemainder, ℝ),
     IsBoundedLinearEmbeddingCK T
 

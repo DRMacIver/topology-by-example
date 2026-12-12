@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5233
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5233.proved
+notes: We prove the row using `LongRay ⊕ CompactUncountableStar`. Both summands are regular, completely
+  normal, locally arc connected (hence locally path connected), and weakly locally compact; `LongRay`
+  is not Lindelöf and `CompactUncountableStar` is not first countable. Not checked by a human. Not claimed
+  as new.

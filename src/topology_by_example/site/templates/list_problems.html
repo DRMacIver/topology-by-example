@@ -36,19 +36,29 @@
 
 <section class="op-browser js-only" id="problem-browser" aria-labelledby="browser-h" data-root="{{ root }}" data-index="{{ root }}static/problems-index.js">
   <h2 id="browser-h">Browse all {{ "{:,}".format(cat.total) }} formalized problems</h2>
+  <p>Importance measures impact. Difficulty estimates the work of solving the mathematics. <a href="{{ root }}problems/faq.html#ratings">See the rubric and points table</a>.</p>
   <form class="op-filters" id="op-filters" aria-label="Filter open problems">
     <label class="op-search-label">
       <span>Search</span>
       <input type="search" id="op-q" autocomplete="off" spellcheck="false" placeholder="ID, title, author, Lean name, source…">
     </label>
     <label>
-      <span>Tier</span>
+      <span>Importance</span>
       <select id="op-tier">
         <option value="">All tiers</option>
         <option value="S">Tier S ({{ tc.S }})</option>
         <option value="A">Tier A ({{ tc.A }})</option>
         <option value="B">Tier B ({{ tc.B }})</option>
         <option value="C">Tier C ({{ tc.C }})</option>
+      </select>
+    </label>
+    <label>
+      <span>Difficulty</span>
+      <select id="op-difficulty">
+        <option value="">All difficulties</option>
+        {% for level in site.difficulty_descriptions %}
+        <option value="{{ level }}">{{ level if level != "unknown" else "Unrated" }}</option>
+        {% endfor %}
       </select>
     </label>
     <label>
@@ -86,6 +96,16 @@
         <option value="solved">Solved</option>
       </select>
     </label>
+    <label>
+      <span>Order by</span>
+      <select id="op-order">
+        <option value="">Catalogue order</option>
+        <option value="easy">Easiest first</option>
+        <option value="hard">Hardest first</option>
+        <option value="points">Highest points</option>
+        <option value="importance">Highest importance</option>
+      </select>
+    </label>
   </form>
   <div class="op-toolbar" id="op-toolbar-top">
     <p class="op-count" id="op-count" aria-live="polite">Loading problem index…</p>
@@ -96,7 +116,9 @@
       <thead>
         <tr>
           <th scope="col">ID</th>
-          <th scope="col">Tier</th>
+          <th scope="col">Importance</th>
+          <th scope="col">Difficulty</th>
+          <th scope="col">Points</th>
           <th scope="col">Problem</th>
           <th scope="col">Domain</th>
           <th scope="col">Type</th>

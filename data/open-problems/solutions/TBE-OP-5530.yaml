@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5530
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5530.disproved
+notes: The Knaster–Kuratowski fan with an attached open point specializing to its apex has only one nontrivial
+  specialization pair, so every directed subset under its specialization preorder has a greatest element.
+  Hence any singleton `{base x}` with `x ≠ apexPt` is Scott-open in the specialization preorder, yet `{base
+  (toFan baseParam)}` is not open because `baseParam` is not isolated in the punctured fan. This is. Not
+  checked by a human. Not claimed as new.

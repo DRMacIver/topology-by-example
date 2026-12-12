@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5223
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5223.proved
+notes: We prove the row using `Gao.Space × Helly.Space`. Both factors are connected, locally connected,
+  first countable, separable, and weakly locally compact; `Gao.Space` is Lindelöf (being second countable),
+  not compact (not countably metacompact), and not locally path connected, while `Helly.Space` is compact
+  and not hereditarily separable (hence not second countable). Not checked by a human. Not claimed as
+  new.

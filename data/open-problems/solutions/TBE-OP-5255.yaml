@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5255
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5255.proved
+notes: We prove the row using `ClosedPointWedge (ClosedPointWedge ℝ (OpenExtension Butterfly)) (OpenExtension
+  BernsteinPlane.carrier)`. All three summands are completely normal, path connected, locally connected,
+  separable, and weakly locally compact; `ℝ` is not countably compact, `OpenExtension Butterfly` is not
+  second countable, and `OpenExtension BernsteinPlane.carrier` is not locally path connected. Not checked
+  by a human. Not claimed as new.

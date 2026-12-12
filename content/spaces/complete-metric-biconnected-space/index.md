@@ -17,6 +17,10 @@ lean:
   module: TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
 forms:
   subject: the complete metric dispersion-free biconnected space
+references:
+  - {source: lipham-2016-dissertation, locator: "Section 2.2, Question 1, p. 22", note: "poses the existence question without assuming separability"}
+  - {source: miller-1937-biconnected, locator: "Theorem 8, p. 128", note: "the planar biconnected construction adapted in the carrier"}
+  - {source: dijkstra-lipham-2021, locator: "Section 5.1", note: "the strip construction adapted for the attached pieces"}
 ---
 ## Definition
 

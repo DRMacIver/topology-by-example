@@ -15,4 +15,4 @@ If $X$ and $Y$ are nonempty, then $X \times Y$ is [sober](../properties/sober.md
 
 ## Proof
 
-Every irreducible closed subset of $X \times Y$ projects to irreducible closures in $X$ and $Y$ whose generic points form the unique generic point in $X \times Y$; conversely, each nonempty factor embeds as a closed retract. $\blacksquare$
+Every irreducible closed subset of $X \times Y$ projects to irreducible closures in $X$ and $Y$ whose generic points form the unique generic point in $X \times Y$. Conversely, fixing a point in the other factor exhibits each factor as a retract. $\blacksquare$

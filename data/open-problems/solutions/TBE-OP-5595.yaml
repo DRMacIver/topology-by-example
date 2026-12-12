@@ -1,0 +1,17 @@
+problem_id: TBE-OP-5595
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5595.proved
+notes: 'We prove `FrontierMined.PartialMatchDoubleArrowHasStrongly2Homogeneous`: any ordered pair of distinct
+  points of the double arrow space can be carried to any other ordered pair of distinct points by a self-homeomorphism.
+  Cutting the double arrow at a jump `(c, 0) ⋖ (c, 1)` splits it into two clopen intervals, each order-isomorphic
+  (by an affine change of the first coordinate) and hence homeomorphic to the whole space. Swapping the
+  two halves moves any point of the upper arrow to the least point, and the order-reversing homeomorphism
+  `(x, i) ↦ (1 - x, 1 - i)` handles points of the lower arrow. Given `p < q`, cutting at a jump between
+  them and moving `p` to the least point of the left half and `q` to the greatest point of the right half
+  carries `(p, q)` to (least point, greatest point); the reversal handles pairs in the opposite order.
+  Not checked by a human. Not claimed as new.'

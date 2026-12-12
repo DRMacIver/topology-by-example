@@ -35,11 +35,13 @@ disagree with the front matter, leave both alone and report it.
 
 ## Forbidden material
 
-Never write these; the lint (`uv run python -m topology_by_example.content check`) rejects most
-of them, and the disclaimers described under "Property" below:
+The following are editorial guidelines. Use ordinary mathematical vocabulary freely,
+including "slice", "base space", "instance", "derived set" and names such as "Kelley space".
+The automated checks cover Lean and Mathlib mentions, code spans, declaration names,
+Lean notation, π-Base IDs and mathematical typesetting.
 
-1. **Project-internal framing.** Slice ids (`S1`) and the words "slice", "base space", "top
-   space", "row" (say "combination of properties"); bit-strings (`101101`); "the algorithm";
+1. **Project-internal framing.** Avoid internal study ids (`S1`), terms for roles in the
+   project ("slice", "base space", "top space", "row"), bit-strings used as row ids,
    "asserted" and "derived" in the pipeline sense ("(both derived)"); transfer theorems,
    crosswalks, the tools. *Reason:* the
    reader is reading about mathematics, not about how this project stores and checks it; the
@@ -236,7 +238,7 @@ and which do not, and whether anything beyond ZFC is needed; and the examples: e
 space linked to its page, with exactly the properties it has and lacks, and how the examples
 combine (for instance by disjoint sums, linking the operator or the theorems). Every count or
 "none of these … can be omitted" must be exactly true of the listed examples. Write
-"combination of properties", "example", never "row", "slice" or "base space".
+"combination of properties" or "example" when describing the classification.
 
 ## Links
 

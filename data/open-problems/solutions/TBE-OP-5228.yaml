@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5228
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5228.proved
+notes: We prove the row using `LongRay × OnePoint OpenLongRay`. Both factors are regular, path connected,
+  sequentially compact, and weakly locally compact, while the product contains `OmegaOne × OnePoint OmegaOne`
+  as a closed subspace and is therefore not normal. Not checked by a human. Not claimed as new.

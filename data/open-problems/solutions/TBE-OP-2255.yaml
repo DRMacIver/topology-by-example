@@ -4,7 +4,7 @@ date: '2026-12-08'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2255.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/106
 notes: 'No: not every countable complete lattice with sober Scott space is C_sigma-determined (D. Zhao,

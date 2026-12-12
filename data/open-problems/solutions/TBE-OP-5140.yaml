@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5140
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5140.disproved
+notes: 'Immediate corollary of `TbeOp5139.secondCountableTopology_of_countable_of_coreCompact_of_scott`:
+  every locally compact space is core-compact, so every countable locally compact Scott space is second
+  countable. Not checked by a human. Not claimed as new.'

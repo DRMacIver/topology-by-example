@@ -22,6 +22,7 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BaireMetricC
 public import TopologyByExample.Spaces.BaloghSpaces
+public import TopologyByExample.Spaces.BasicSeparation
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
@@ -34,17 +35,20 @@ public import TopologyByExample.Spaces.ClosureComplementChart
 public import TopologyByExample.Spaces.ClosureComplementComplement
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.ClosureComplementSubsets
+public import TopologyByExample.Spaces.CoarseSeparation
 public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
 public import TopologyByExample.Spaces.CompactHausdorffOstaszewski
 public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
+public import TopologyByExample.Spaces.CountableScottLattice
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DispersionTailSolomonScattered
 public import TopologyByExample.Spaces.Ellentuck
 public import TopologyByExample.Spaces.EllentuckAlmostDisjoint
@@ -55,13 +59,19 @@ public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.HilbertCube
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
+public import TopologyByExample.Spaces.IncidenceActions
+public import TopologyByExample.Spaces.IncidenceExamples
+public import TopologyByExample.Spaces.IncidenceTopology
 public import TopologyByExample.Spaces.IndecomposableExamples
 public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.KirchSpace
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
+public import TopologyByExample.Spaces.KuleszaComplete
+public import TopologyByExample.Spaces.KuleszaComposition
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.ManyChainsTop
 public import TopologyByExample.Spaces.MillerDiamondCompactAttachment
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
@@ -99,6 +109,7 @@ public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SpecialLuzinSpace
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
+public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.UnitInterval
@@ -107,9 +118,12 @@ public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.ClopenHomeoGroup
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
@@ -159,6 +173,7 @@ public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
@@ -179,6 +194,7 @@ public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OverlappingIntervalArcs
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -200,9 +216,11 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
+public import TopologyByExample.Theorems.RealEmbeddings
 public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
+public import TopologyByExample.Theorems.ScottCompleteLattice
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -231,6 +249,7 @@ public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
+public import TopologyByExample.OpenProblems.Solutions.TbeOp5131
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -278,6 +297,60 @@ namespace TopologyByExample.Generated.ContentCheck.Spaces00
 
 /-! ## Spaces, families, asserted values, results, and side conditions -/
 
+-- incidence-spaces: Incidence spaces of groups
+noncomputable example (M : TopologyByExample.Spaces.Incidence.Model) : TopologicalSpace (TopologyByExample.Spaces.Incidence.Model.X M) := inferInstance
+-- Family value incidence-spaces/abelian-homeomorphism-group: abelian-homeomorphism-group = true when abelian
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) :
+    TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.Spaces.Incidence.Model.X M) :=
+    TopologyByExample.Spaces.Incidence.Model.comm M h_abelian
+-- Family value incidence-spaces/bihomogeneous: bihomogeneous = true when boolean
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_boolean : ∀ x : M.G, x⁻¹ = x) :
+    TopologyByExample.BihomogeneousSpace (TopologyByExample.Spaces.Incidence.Model.X M) :=
+    TopologyByExample.Spaces.Incidence.bihomogeneous h_boolean
+-- Family value incidence-spaces/compact-open-homeo-group: compact-open-homeo-group = true
+example (M : TopologyByExample.Spaces.Incidence.Model) :
+    TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.Spaces.Incidence.Model.X M) :=
+    TopologyByExample.Spaces.Incidence.compactOpen M.sharp
+-- Family value incidence-spaces/countable: countable = true
+example (M : TopologyByExample.Spaces.Incidence.Model) :
+    Countable (TopologyByExample.Spaces.Incidence.Model.X M) :=
+    inferInstance
+-- Family value incidence-spaces/hyperconnected: hyperconnected = true
+example (M : TopologyByExample.Spaces.Incidence.Model) :
+    PreirreducibleSpace (TopologyByExample.Spaces.Incidence.Model.X M) :=
+    TopologyByExample.Spaces.Incidence.hyperconnected M.labels M.fc
+-- Family value incidence-spaces/noetherian: noetherian = true
+example (M : TopologyByExample.Spaces.Incidence.Model) :
+    TopologicalSpace.NoetherianSpace (TopologyByExample.Spaces.Incidence.Model.X M) :=
+    TopologyByExample.Spaces.Incidence.noetherian
+-- Family value incidence-spaces/not-abelian-homeomorphism-group: abelian-homeomorphism-group = false when nonabelian
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) :
+    ¬(TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.Spaces.Incidence.Model.X M)) :=
+    TopologyByExample.Spaces.Incidence.Model.noncomm M h_nonabelian
+-- Family value incidence-spaces/not-bihomogeneous: bihomogeneous = false when nonboolean
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonboolean : ∃ x : M.G, x⁻¹ ≠ x) :
+    ¬(TopologyByExample.BihomogeneousSpace (TopologyByExample.Spaces.Incidence.Model.X M)) :=
+    TopologyByExample.Spaces.Incidence.Model.nonbool M h_nonboolean
+-- Family value incidence-spaces/not-finite: finite = false
+example (M : TopologyByExample.Spaces.Incidence.Model) :
+    ¬(Finite (TopologyByExample.Spaces.Incidence.Model.X M)) :=
+    TopologyByExample.Spaces.Incidence.Model.not_finite M
+-- Family value incidence-spaces/not-torsion-homeomorphism-group: torsion-homeomorphism-group = false when nontorsion
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    ¬(TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.Spaces.Incidence.Model.X M)) :=
+    TopologyByExample.Spaces.Incidence.Model.aperiodic M h_nontorsion
+-- Family value incidence-spaces/t1: t1 = true
+example (M : TopologyByExample.Spaces.Incidence.Model) :
+    T1Space (TopologyByExample.Spaces.Incidence.Model.X M) :=
+    inferInstance
+-- Family value incidence-spaces/torsion-homeomorphism-group: torsion-homeomorphism-group = true when torsion
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) :
+    TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.Spaces.Incidence.Model.X M) :=
+    TopologyByExample.Spaces.Incidence.torsion M.sharp h_torsion
+-- Family value incidence-spaces/uniquely-homogeneous: uniquely-homogeneous = true
+example (M : TopologyByExample.Spaces.Incidence.Model) :
+    TopologyByExample.UniquelyHomogeneousSpace (TopologyByExample.Spaces.Incidence.Model.X M) :=
+    TopologyByExample.Spaces.Incidence.unique M.sharp
 -- particular-point-topologies: Particular point topologies
 noncomputable example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] : TopologicalSpace (TopologyByExample.ClosedExtension X) := inferInstance
 -- Implication in particular-point-topologies: uncountable implies infinite
@@ -299,6 +372,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finit
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension X) :=
     TopologyByExample.ClosedExtension.hasDispersionPoint_iff.mpr inferInstance
+-- Family value particular-point-topologies/homeomorphism-fixed-point-property: homeomorphism-fixed-point-property = true
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.ClosedExtension X) :=
+    TopologyByExample.HomeoGroups.closedExtension_hfpp
 -- Family value particular-point-topologies/hyperconnected: hyperconnected = true
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     PreirreducibleSpace (TopologyByExample.ClosedExtension X) :=
@@ -493,6 +570,9 @@ example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Bridg
 -- bridge-tree-deleted-plank-balogh: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
     TopologyByExample.BridgeProfiles.DeletedPlankBalogh.not_hasDispersionPoint
+-- bridge-tree-deleted-plank-balogh: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
+    TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
 -- bridge-tree-deleted-plank-balogh: normal = false
 example : ¬(NormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
     TopologyByExample.BridgeProfiles.DeletedPlankBalogh.not_normalSpace
@@ -634,6 +714,9 @@ example : ¬(FirstCountableTopology TopologyByExample.CountableBouquet) :=
 -- countable-bouquet-of-circles: fixed-point-property = false
 example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.CountableBouquet) :=
     TopologyByExample.CountableBouquet.not_fixedPointProperty
+-- countable-bouquet-of-circles: frechet-urysohn = true
+example : FrechetUrysohnSpace TopologyByExample.CountableBouquet :=
+    TopologyByExample.CWComplexes.countableBouquet_frechet
 -- countable-bouquet-of-circles: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.CountableBouquet :=
     TopologyByExample.CountableBouquet.homeomorphismFixedPointProperty
@@ -676,8 +759,49 @@ assert_standard_axioms TopologyByExample.CountableBouquet.not_nonempty_homeomorp
 -- Condition nonempty of countable-bouquet-of-circles
 example : Nonempty TopologyByExample.CountableBouquet :=
     inferInstance
+-- countable-scott-lattice
+noncomputable example : TopologicalSpace TopologyByExample.CountableScottLattice.Space := inferInstance
+-- countable-scott-lattice: baire = true
+example : BaireSpace TopologyByExample.CountableScottLattice.Space :=
+    TopologyByExample.ScottCompleteLattice.baireSpace
+-- countable-scott-lattice: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.CountableScottLattice.Space :=
+    TopologyByExample.ScottCompleteLattice.coherentSpace
+-- countable-scott-lattice: compact = true
+example : CompactSpace TopologyByExample.CountableScottLattice.Space :=
+    TopologyByExample.ScottCompleteLattice.compactSpace
+-- countable-scott-lattice: countable = true
+example : Countable TopologyByExample.CountableScottLattice.Space :=
+    inferInstance
+-- countable-scott-lattice: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.CountableScottLattice.Space :=
+    TopologyByExample.CountableScottLattice.hasIsolatedPoint
+-- countable-scott-lattice: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.CountableScottLattice.Space :=
+    TopologyByExample.ScottCompleteLattice.preirreducibleSpace
+-- countable-scott-lattice: scott = true
+example : TopologyByExample.ScottTopologySpace TopologyByExample.CountableScottLattice.Space :=
+    TopologyByExample.ScottCompleteLattice.scottTopologySpace
+-- countable-scott-lattice: sober = false
+example : ¬(TopologyByExample.SoberSpace TopologyByExample.CountableScottLattice.Space) :=
+    TopologyByExample.CountableScottLattice.not_soberSpace
+-- countable-scott-lattice: t0 = true
+example : T0Space TopologyByExample.CountableScottLattice.Space :=
+    inferInstance
+-- countable-scott-lattice: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.CountableScottLattice.Space :=
+    TopologyByExample.CountableScottLattice.ultraconnectedSpace
+-- countable-scott-lattice: well-filtered = true
+example : TopologyByExample.WellFilteredSpace TopologyByExample.CountableScottLattice.Space :=
+    TopologyByExample.ScottCompleteLattice.wellFilteredSpace
+-- Condition nonempty of countable-scott-lattice
+example : Nonempty TopologyByExample.CountableScottLattice.Space :=
+    inferInstance
 -- dispersion-tail-solomon-scattered
 noncomputable example : TopologicalSpace TopologyByExample.DispersionTailSolomonScattered := inferInstance
+-- dispersion-tail-solomon-scattered: cardinality-c = true
+example : Cardinal.mk TopologyByExample.DispersionTailSolomonScattered = Cardinal.continuum :=
+    TopologyByExample.DispersionCardinality.solomon_card
 -- dispersion-tail-solomon-scattered: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.DispersionTailSolomonScattered) :=
     TopologyByExample.DispersionTailSolomonScattered.not_countablyMetacompactSpace
@@ -789,12 +913,18 @@ noncomputable example : TopologicalSpace TopologyByExample.ClosureComplementSubs
 -- fourteen-set-complement: cardinality-c = true
 example : Cardinal.mk TopologyByExample.ClosureComplementSubsets.ComplementSpace = Cardinal.continuum :=
     TopologyByExample.ClosureComplementSubsets.cardinality_complement
+-- fourteen-set-complement: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.ClosureComplementSubsets.ComplementSpace) :=
+    TopologyByExample.HomeoGroups.complement_not_compactOpenHomeoGroup
 -- fourteen-set-complement: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ClosureComplementSubsets.ComplementSpace :=
     TopologyByExample.ClosureComplementSubsets.completelyMetrizable_complement
 -- fourteen-set-complement: connected = false
 example : ¬(PreconnectedSpace TopologyByExample.ClosureComplementSubsets.ComplementSpace) :=
     TopologyByExample.ClosureComplementSubsets.not_preconnected_complement
+-- fourteen-set-complement: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine TopologyByExample.ClosureComplementSubsets.ComplementSpace :=
+    TopologyByExample.ClosureComplementSubsets.complement_embeddable
 -- fourteen-set-complement: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.ClosureComplementSubsets.ComplementSpace) :=
     TopologyByExample.ClosureComplementSubsets.not_locallyConnected_complement
@@ -848,6 +978,221 @@ assert_standard_axioms TopologyByExample.HilbertCube.exists_continuous_surjectiv
 -- Condition nonempty of hilbert-cube
 example : Nonempty (ℕ → unitInterval) :=
     inferInstance
+-- incidence-abelian-nontorsion
+noncomputable example : TopologicalSpace (TopologyByExample.Spaces.Incidence.Model.X TopologyByExample.Spaces.Incidence.cyclic) := inferInstance
+-- member incidence-abelian-nontorsion of incidence-spaces: hypothesis abelian, nontorsion; witness M := TopologyByExample.Spaces.Incidence.cyclic
+example : ∀ a b : TopologyByExample.Spaces.Incidence.cyclic.G, a * b = b * a :=
+    TopologyByExample.Spaces.Incidence.cyclic_comm
+example : ∃ g : TopologyByExample.Spaces.Incidence.cyclic.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1 :=
+    TopologyByExample.Spaces.Incidence.cyclic_order
+-- incidence-abelian-nontorsion: abelian-homeomorphism-group = true, from incidence-spaces/abelian-homeomorphism-group, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.Model.comm M h_abelian
+-- incidence-abelian-nontorsion: compact-open-homeo-group = true, from incidence-spaces/compact-open-homeo-group, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.compactOpen M.sharp
+-- incidence-abelian-nontorsion: countable = true, from incidence-spaces/countable, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    Countable (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact inferInstance
+-- incidence-abelian-nontorsion: hyperconnected = true, from incidence-spaces/hyperconnected, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    PreirreducibleSpace (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.hyperconnected M.labels M.fc
+-- incidence-abelian-nontorsion: noetherian = true, from incidence-spaces/noetherian, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    TopologicalSpace.NoetherianSpace (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.noetherian
+-- incidence-abelian-nontorsion: finite = false, from incidence-spaces/not-finite, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    ¬(Finite (TopologyByExample.Spaces.Incidence.Model.X M)) := by
+  exact TopologyByExample.Spaces.Incidence.Model.not_finite M
+-- incidence-abelian-nontorsion: torsion-homeomorphism-group = false, from incidence-spaces/not-torsion-homeomorphism-group, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    ¬(TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.Spaces.Incidence.Model.X M)) := by
+  exact TopologyByExample.Spaces.Incidence.Model.aperiodic M h_nontorsion
+-- incidence-abelian-nontorsion: t1 = true, from incidence-spaces/t1, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    T1Space (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact inferInstance
+-- incidence-abelian-nontorsion: uniquely-homogeneous = true, from incidence-spaces/uniquely-homogeneous, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    TopologyByExample.UniquelyHomogeneousSpace (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.unique M.sharp
+-- incidence-abelian-torsion
+noncomputable example : TopologicalSpace (TopologyByExample.Spaces.Incidence.Model.X TopologyByExample.Spaces.Incidence.ternary) := inferInstance
+-- member incidence-abelian-torsion of incidence-spaces: hypothesis abelian, torsion, nonboolean; witness M := TopologyByExample.Spaces.Incidence.ternary
+example : ∀ a b : TopologyByExample.Spaces.Incidence.ternary.G, a * b = b * a :=
+    TopologyByExample.Spaces.Incidence.ternary_comm
+example : ∀ g : TopologyByExample.Spaces.Incidence.ternary.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1 :=
+    TopologyByExample.Spaces.Incidence.ternary_torsion
+example : ∃ x : TopologyByExample.Spaces.Incidence.ternary.G, x⁻¹ ≠ x :=
+    TopologyByExample.Spaces.Incidence.ternary_nonbool
+-- incidence-abelian-torsion: abelian-homeomorphism-group = true, from incidence-spaces/abelian-homeomorphism-group, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) (h_nonboolean : ∃ x : M.G, x⁻¹ ≠ x) :
+    TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.Model.comm M h_abelian
+-- incidence-abelian-torsion: compact-open-homeo-group = true, from incidence-spaces/compact-open-homeo-group, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) (h_nonboolean : ∃ x : M.G, x⁻¹ ≠ x) :
+    TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.compactOpen M.sharp
+-- incidence-abelian-torsion: countable = true, from incidence-spaces/countable, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) (h_nonboolean : ∃ x : M.G, x⁻¹ ≠ x) :
+    Countable (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact inferInstance
+-- incidence-abelian-torsion: hyperconnected = true, from incidence-spaces/hyperconnected, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) (h_nonboolean : ∃ x : M.G, x⁻¹ ≠ x) :
+    PreirreducibleSpace (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.hyperconnected M.labels M.fc
+-- incidence-abelian-torsion: noetherian = true, from incidence-spaces/noetherian, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) (h_nonboolean : ∃ x : M.G, x⁻¹ ≠ x) :
+    TopologicalSpace.NoetherianSpace (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.noetherian
+-- incidence-abelian-torsion: bihomogeneous = false, from incidence-spaces/not-bihomogeneous, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) (h_nonboolean : ∃ x : M.G, x⁻¹ ≠ x) :
+    ¬(TopologyByExample.BihomogeneousSpace (TopologyByExample.Spaces.Incidence.Model.X M)) := by
+  exact TopologyByExample.Spaces.Incidence.Model.nonbool M h_nonboolean
+-- incidence-abelian-torsion: finite = false, from incidence-spaces/not-finite, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) (h_nonboolean : ∃ x : M.G, x⁻¹ ≠ x) :
+    ¬(Finite (TopologyByExample.Spaces.Incidence.Model.X M)) := by
+  exact TopologyByExample.Spaces.Incidence.Model.not_finite M
+-- incidence-abelian-torsion: t1 = true, from incidence-spaces/t1, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) (h_nonboolean : ∃ x : M.G, x⁻¹ ≠ x) :
+    T1Space (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact inferInstance
+-- incidence-abelian-torsion: torsion-homeomorphism-group = true, from incidence-spaces/torsion-homeomorphism-group, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) (h_nonboolean : ∃ x : M.G, x⁻¹ ≠ x) :
+    TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.torsion M.sharp h_torsion
+-- incidence-abelian-torsion: uniquely-homogeneous = true, from incidence-spaces/uniquely-homogeneous, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) (h_nonboolean : ∃ x : M.G, x⁻¹ ≠ x) :
+    TopologyByExample.UniquelyHomogeneousSpace (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.unique M.sharp
+-- incidence-boolean
+noncomputable example : TopologicalSpace (TopologyByExample.Spaces.Incidence.Model.X TopologyByExample.Spaces.Incidence.boolean) := inferInstance
+-- member incidence-boolean of incidence-spaces: hypothesis boolean; witness M := TopologyByExample.Spaces.Incidence.boolean
+example : ∀ x : TopologyByExample.Spaces.Incidence.boolean.G, x⁻¹ = x :=
+    TopologyByExample.Spaces.Incidence.boolean_inv
+-- incidence-boolean: bihomogeneous = true, from incidence-spaces/bihomogeneous, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_boolean : ∀ x : M.G, x⁻¹ = x) :
+    TopologyByExample.BihomogeneousSpace (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.bihomogeneous h_boolean
+-- incidence-boolean: compact-open-homeo-group = true, from incidence-spaces/compact-open-homeo-group, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_boolean : ∀ x : M.G, x⁻¹ = x) :
+    TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.compactOpen M.sharp
+-- incidence-boolean: countable = true, from incidence-spaces/countable, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_boolean : ∀ x : M.G, x⁻¹ = x) :
+    Countable (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact inferInstance
+-- incidence-boolean: hyperconnected = true, from incidence-spaces/hyperconnected, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_boolean : ∀ x : M.G, x⁻¹ = x) :
+    PreirreducibleSpace (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.hyperconnected M.labels M.fc
+-- incidence-boolean: noetherian = true, from incidence-spaces/noetherian, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_boolean : ∀ x : M.G, x⁻¹ = x) :
+    TopologicalSpace.NoetherianSpace (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.noetherian
+-- incidence-boolean: finite = false, from incidence-spaces/not-finite, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_boolean : ∀ x : M.G, x⁻¹ = x) :
+    ¬(Finite (TopologyByExample.Spaces.Incidence.Model.X M)) := by
+  exact TopologyByExample.Spaces.Incidence.Model.not_finite M
+-- incidence-boolean: t1 = true, from incidence-spaces/t1, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_boolean : ∀ x : M.G, x⁻¹ = x) :
+    T1Space (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact inferInstance
+-- incidence-boolean: uniquely-homogeneous = true, from incidence-spaces/uniquely-homogeneous, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_boolean : ∀ x : M.G, x⁻¹ = x) :
+    TopologyByExample.UniquelyHomogeneousSpace (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.unique M.sharp
+-- incidence-nonabelian-nontorsion
+noncomputable example : TopologicalSpace (TopologyByExample.Spaces.Incidence.Model.X TopologyByExample.Spaces.Incidence.mixed) := inferInstance
+-- member incidence-nonabelian-nontorsion of incidence-spaces: hypothesis nonabelian, nontorsion; witness M := TopologyByExample.Spaces.Incidence.mixed
+example : ∃ a b : TopologyByExample.Spaces.Incidence.mixed.G, a * b ≠ b * a :=
+    TopologyByExample.Spaces.Incidence.mixed_noncomm
+example : ∃ g : TopologyByExample.Spaces.Incidence.mixed.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1 :=
+    TopologyByExample.Spaces.Incidence.mixed_order
+-- incidence-nonabelian-nontorsion: compact-open-homeo-group = true, from incidence-spaces/compact-open-homeo-group, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.compactOpen M.sharp
+-- incidence-nonabelian-nontorsion: countable = true, from incidence-spaces/countable, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    Countable (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact inferInstance
+-- incidence-nonabelian-nontorsion: hyperconnected = true, from incidence-spaces/hyperconnected, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    PreirreducibleSpace (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.hyperconnected M.labels M.fc
+-- incidence-nonabelian-nontorsion: noetherian = true, from incidence-spaces/noetherian, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    TopologicalSpace.NoetherianSpace (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.noetherian
+-- incidence-nonabelian-nontorsion: abelian-homeomorphism-group = false, from incidence-spaces/not-abelian-homeomorphism-group, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    ¬(TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.Spaces.Incidence.Model.X M)) := by
+  exact TopologyByExample.Spaces.Incidence.Model.noncomm M h_nonabelian
+-- incidence-nonabelian-nontorsion: finite = false, from incidence-spaces/not-finite, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    ¬(Finite (TopologyByExample.Spaces.Incidence.Model.X M)) := by
+  exact TopologyByExample.Spaces.Incidence.Model.not_finite M
+-- incidence-nonabelian-nontorsion: torsion-homeomorphism-group = false, from incidence-spaces/not-torsion-homeomorphism-group, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    ¬(TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.Spaces.Incidence.Model.X M)) := by
+  exact TopologyByExample.Spaces.Incidence.Model.aperiodic M h_nontorsion
+-- incidence-nonabelian-nontorsion: t1 = true, from incidence-spaces/t1, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    T1Space (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact inferInstance
+-- incidence-nonabelian-nontorsion: uniquely-homogeneous = true, from incidence-spaces/uniquely-homogeneous, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    TopologyByExample.UniquelyHomogeneousSpace (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.unique M.sharp
+-- incidence-nonabelian-torsion
+noncomputable example : TopologicalSpace (TopologyByExample.Spaces.Incidence.Model.X TopologyByExample.Spaces.Incidence.periodic) := inferInstance
+-- member incidence-nonabelian-torsion of incidence-spaces: hypothesis nonabelian, torsion; witness M := TopologyByExample.Spaces.Incidence.periodic
+example : ∃ a b : TopologyByExample.Spaces.Incidence.periodic.G, a * b ≠ b * a :=
+    TopologyByExample.Spaces.Incidence.periodic_noncomm
+example : ∀ g : TopologyByExample.Spaces.Incidence.periodic.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1 :=
+    TopologyByExample.Spaces.Incidence.periodic_order
+-- incidence-nonabelian-torsion: compact-open-homeo-group = true, from incidence-spaces/compact-open-homeo-group, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) :
+    TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.compactOpen M.sharp
+-- incidence-nonabelian-torsion: countable = true, from incidence-spaces/countable, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) :
+    Countable (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact inferInstance
+-- incidence-nonabelian-torsion: hyperconnected = true, from incidence-spaces/hyperconnected, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) :
+    PreirreducibleSpace (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.hyperconnected M.labels M.fc
+-- incidence-nonabelian-torsion: noetherian = true, from incidence-spaces/noetherian, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) :
+    TopologicalSpace.NoetherianSpace (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.noetherian
+-- incidence-nonabelian-torsion: abelian-homeomorphism-group = false, from incidence-spaces/not-abelian-homeomorphism-group, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) :
+    ¬(TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.Spaces.Incidence.Model.X M)) := by
+  exact TopologyByExample.Spaces.Incidence.Model.noncomm M h_nonabelian
+-- incidence-nonabelian-torsion: finite = false, from incidence-spaces/not-finite, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) :
+    ¬(Finite (TopologyByExample.Spaces.Incidence.Model.X M)) := by
+  exact TopologyByExample.Spaces.Incidence.Model.not_finite M
+-- incidence-nonabelian-torsion: t1 = true, from incidence-spaces/t1, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) :
+    T1Space (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact inferInstance
+-- incidence-nonabelian-torsion: torsion-homeomorphism-group = true, from incidence-spaces/torsion-homeomorphism-group, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) :
+    TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.torsion M.sharp h_torsion
+-- incidence-nonabelian-torsion: uniquely-homogeneous = true, from incidence-spaces/uniquely-homogeneous, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) :
+    TopologyByExample.UniquelyHomogeneousSpace (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.unique M.sharp
 -- infinite-cage
 noncomputable example : TopologicalSpace TopologyByExample.InfiniteCage := inferInstance
 -- infinite-cage: completely-metrizable = true
@@ -926,6 +1271,12 @@ example : Nonempty TopologyByExample.KirchSpace :=
     inferInstance
 -- kulesza-space
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace := inferInstance
+-- kulesza-space: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace) :=
+    TopologyByExample.OpenProblems.Solutions.Kulesza.not_compactOpen
+-- kulesza-space: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace :=
+    TopologyByExample.OpenProblems.Solutions.Kulesza.completelyMetrizable
 -- kulesza-space: linearly-orderable = false
 example : ¬(∃ o : LinearOrder TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace, @OrderTopology TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace _ o.toPreorder) :=
     TopologyByExample.OpenProblemFrontierSpaces.kuleszaSpace_not_linearlyOrderable
@@ -938,6 +1289,9 @@ example : ¬(WeaklyLocallyCompactSpace TopologyByExample.OpenProblemFrontierSpac
 -- kulesza-space: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace :=
     TopologyByExample.OpenProblemFrontierSpaces.kuleszaSpace_zeroDimensional
+-- Condition nonempty of kulesza-space
+example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace :=
+    by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.kuleszaSpace_not_weaklyLocallyCompact)
 -- miller-diamond-compact-attachment
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.S2MillerRefinements.MillerDiamondCompact required_pos_diamond) := inferInstance
 -- miller-diamond-compact-attachment: biconnected = true
@@ -1060,9 +1414,18 @@ example : Nonempty TopologyByExample.Niemytzki :=
     inferInstance
 -- novak-cofinite-extension
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.NovakCofiniteExtension.Space := inferInstance
+-- novak-cofinite-extension: compact = false
+example : ¬(CompactSpace TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
+    TopologyByExample.Spaces.NovakCofiniteExtension.not_compactSpace
+-- novak-cofinite-extension: countable = false
+example : ¬(Countable TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
+    TopologyByExample.Spaces.NovakCofiniteExtension.not_countable
 -- novak-cofinite-extension: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
     TopologyByExample.Spaces.NovakCofiniteExtension.countablyCompactSpace
+-- novak-cofinite-extension: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
+    TopologyByExample.Spaces.NovakCofiniteExtension.preirreducibleSpace
 -- novak-cofinite-extension: t1 = true
 example : T1Space TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
     TopologyByExample.Spaces.NovakCofiniteExtension.t1Space
@@ -1094,6 +1457,14 @@ example : Countable (OnePoint ℚ × OnePoint ℚ) :=
 -- opc-rationals-square: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace (OnePoint ℚ × OnePoint ℚ)) :=
     TopologyByExample.OpcRationalsSquare.not_semiregularSpace
+-- open-extension-many-chains-top-scott
+noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop) := inferInstance
+-- Condition nonempty of open-extension-many-chains-top-scott
+example : Nonempty (TopologyByExample.OpenExtension TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop) :=
+    inferInstance
+-- Condition nontrivial of open-extension-many-chains-top-scott
+example : Nontrivial (TopologyByExample.OpenExtension TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop) :=
+    inferInstance
 -- ostaszewski-compactification
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact required_pos_diamond) := inferInstance
 -- ostaszewski-compactification: cardinality-at-most-c = true
@@ -1194,6 +1565,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Co
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
     TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension X) := by
   exact TopologyByExample.ClosedExtension.hasDispersionPoint_iff.mpr inferInstance
+-- particular-point-countable: homeomorphism-fixed-point-property = true, from particular-point-topologies/homeomorphism-fixed-point-property, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
+    TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.ClosedExtension X) := by
+  exact TopologyByExample.HomeoGroups.closedExtension_hfpp
 -- particular-point-countable: hyperconnected = true, from particular-point-topologies/hyperconnected, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
     PreirreducibleSpace (TopologyByExample.ClosedExtension X) := by
@@ -1248,6 +1623,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finit
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
     TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension X) := by
   exact TopologyByExample.ClosedExtension.hasDispersionPoint_iff.mpr inferInstance
+-- particular-point-finite: homeomorphism-fixed-point-property = true, from particular-point-topologies/homeomorphism-fixed-point-property, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+    TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.ClosedExtension X) := by
+  exact TopologyByExample.HomeoGroups.closedExtension_hfpp
 -- particular-point-finite: hyperconnected = true, from particular-point-topologies/hyperconnected, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
     PreirreducibleSpace (TopologyByExample.ClosedExtension X) := by
@@ -1279,6 +1658,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension X) := by
   exact TopologyByExample.ClosedExtension.hasDispersionPoint_iff.mpr inferInstance
+-- particular-point-uncountable: homeomorphism-fixed-point-property = true, from particular-point-topologies/homeomorphism-fixed-point-property, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.ClosedExtension X) := by
+  exact TopologyByExample.HomeoGroups.closedExtension_hfpp
 -- particular-point-uncountable: hyperconnected = true, from particular-point-topologies/hyperconnected, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     PreirreducibleSpace (TopologyByExample.ClosedExtension X) := by
@@ -1424,8 +1807,14 @@ example : ¬(TopologyByExample.TDSpace (PrimeSpectrum ℤ)) :=
 -- prime-ideal-topology: t0 = true
 example : T0Space (PrimeSpectrum ℤ) :=
     inferInstance
+-- Condition nonempty of prime-ideal-topology
+example : Nonempty (PrimeSpectrum ℤ) :=
+    inferInstance
 -- rationals-open-extension
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension ℚ) := inferInstance
+-- Condition nonempty of rationals-open-extension
+example : Nonempty (TopologyByExample.OpenExtension ℚ) :=
+    inferInstance
 -- rationals-power
 noncomputable example : TopologicalSpace (ℕ → ℚ) := inferInstance
 -- rationals-power: cardinality-c = true
@@ -1459,6 +1848,9 @@ example : TopologyByExample.CWComplexSpace TopologyByExample.RealDirectSum :=
 -- real-direct-sum: finite-dimensional = false
 example : ¬(TopologyByExample.FiniteDimensionalSpace TopologyByExample.RealDirectSum) :=
     TopologyByExample.RealDirectSum.not_finiteDimensionalSpace
+-- real-direct-sum: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.RealDirectSum) :=
+    TopologyByExample.RealDirectSum.not_firstCountable
 -- real-direct-sum: homeomorphism-fixed-point-property = false
 example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RealDirectSum) :=
     TopologyByExample.RealDirectSum.not_homeomorphismFixedPointProperty
@@ -1558,6 +1950,9 @@ example : PreconnectedSpace TopologyByExample.ScatteredOmegaOneInterval :=
 -- scattered-omega-one-interval: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.ScatteredOmegaOneInterval :=
     TopologyByExample.ScatteredOmegaOneInterval.countablyCompactSpace
+-- scattered-omega-one-interval: finite-cantor-bendixson-rank = false
+example : ¬(TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.ScatteredOmegaOneInterval) :=
+    TopologyByExample.ScatteredOmegaOneInterval.not_finiteRank
 -- scattered-omega-one-interval: normal = true
 example : NormalSpace TopologyByExample.ScatteredOmegaOneInterval :=
     TopologyByExample.ScatteredOmegaOneInterval.normalSpace
@@ -1587,6 +1982,9 @@ example : PreconnectedSpace TopologyByExample.ScatteredOmegaOneNatTail :=
 -- scattered-omega-one-nat-tail: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.ScatteredOmegaOneNatTail) :=
     TopologyByExample.ScatteredOmegaOneNatTail.not_countablyMetacompactSpace
+-- scattered-omega-one-nat-tail: finite-cantor-bendixson-rank = false
+example : ¬(TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.ScatteredOmegaOneNatTail) :=
+    TopologyByExample.ScatteredOmegaOneNatTail.not_finiteRank
 -- scattered-omega-one-nat-tail: normal = true
 example : NormalSpace TopologyByExample.ScatteredOmegaOneNatTail :=
     TopologyByExample.ScatteredOmegaOneNatTail.normalSpace
@@ -1619,6 +2017,12 @@ example : T2Space TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantor
 -- sigma-product-cantor-cube-powerset-reals: weight-at-most-c = false
 example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals) :=
     TopologyByExample.OpenProblemFrontierSpaces.sigmaProductCantorCube_not_weightLeC
+-- sigma-product-cantor-cube-powerset-reals: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals :=
+    TopologyByExample.BasicSeparation.sigmaProduct_zeroDimensional
+-- Condition nonempty of sigma-product-cantor-cube-powerset-reals
+example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals :=
+    ⟨⟨fun _ ↦ false, by change {i : Set ℝ | false = true}.Finite; simp⟩⟩
 -- single-ultrafilter
 noncomputable example : TopologicalSpace (TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ)) := inferInstance
 -- single-ultrafilter: almost-discrete = true
@@ -1642,6 +2046,9 @@ example : ¬(WeaklyLocallyCompactSpace (TopologyByExample.SingleUltrafilter (Fil
 -- Result single-ultrafilter/subspace-of-beta-n: A subspace of $\beta\mathbb{N}$
 noncomputable example := @TopologyByExample.SingleUltrafilter.isEmbedding_toUltrafilter_hyperfilter
 assert_standard_axioms TopologyByExample.SingleUltrafilter.isEmbedding_toUltrafilter_hyperfilter
+-- Condition nonempty of single-ultrafilter
+example : Nonempty (TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ)) :=
+    by nonempty_of_literal (TopologyByExample.SingleUltrafilter.not_weaklyLocallyCompactSpace_hyperfilter)
 -- solomon-repeated-isolated-levels
 noncomputable example : TopologicalSpace TopologyByExample.SolomonVariant.Space := inferInstance
 -- solomon-repeated-isolated-levels: completely-regular = true

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.WeakPPoints
 public import TopologyByExample.OpenProblems.Solutions.TbeOp1900
+import TopologyByExample.OpenProblems.Solutions.TbeOp2318
 
 /-!
 # Pseudocompactness of the weak P-points of the natural number remainder
@@ -166,11 +167,11 @@ theorem catalogue_properties : PseudocompactSpace CW ∧ Infinite CW := by
   exact (heq ▸ H : P target)
 
 /-- Some countable subset of the weak P-points of the natural number remainder
-admits no continuous extender on all real-valued functions. -/
+admits no continuous extender on bounded real-valued functions. -/
 theorem disproved :
     ¬ TkachukCpOpenProblems.WeakPPointsBetaNatRemainderCountableContinuousExtender := by
   intro h
-  have hfin := TbeOp1900.proved CW inferInstance catalogue_properties.1 h
+  have hfin := TbeOp2318.proved_continuousExtender CW inferInstance catalogue_properties.1 h
   exact (not_finite_iff_infinite.mpr catalogue_properties.2) hfin
 
 /-- The same countable-subspace obstruction excludes linear continuous extenders. -/

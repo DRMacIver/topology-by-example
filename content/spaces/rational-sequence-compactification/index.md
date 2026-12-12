@@ -4,6 +4,8 @@ aliases: []
 construction:
   operator: one-point-compactification
   args: [rational-sequence-topology]
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "OnePoint TopologyByExample.RationalSequence"
   module: TopologyByExample.Spaces.RationalSequenceCompactification

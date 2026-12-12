@@ -1,0 +1,18 @@
+problem_id: TBE-OP-5054
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5054.proved
+notes: 'We prove `HomeomorphismGroupsRowMUA3x041NotFinitelyManyOrbitsAndNotHomeomorphismFixHF6291A`: there
+  exists a connected `T₀` space with infinitely many homeomorphism orbits that fails the homeomorphism
+  fixed-point property. Witness: `Topology.WithUpperSet (ℕ ×ₗ ℤ)`, the Alexandrov upper-set topology on
+  the lexicographic product `ℕ ×ₗ ℤ`. Because `ℕ ×ₗ ℤ` is linearly ordered, any two nonempty open (upper)
+  sets meet at the maximum of two witnesses, so the space is connected (and `T₀`). The order automorphism
+  `(n, k) ↦ (n, k + 1)` is a fixed-point-free homeomorphism. Any autohomeomorphism is an order isomorphism
+  of `ℕ ×ₗ ℤ`, hence preserves the relation "the closed interval between `x` and `y` is finite", which
+  holds iff `x` and `y` share the same `ℕ`-coordinate; the induced order automorphism of `ℕ` is the identity,
+  so every homeomorphism preserves the `ℕ`-coordinate and there are infinitely many orbits. Standard construction.
+  Not checked by a human. Not claimed as new.'

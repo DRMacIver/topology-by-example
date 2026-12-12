@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5737
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5737.disproved
+notes: Disproved because the isolated seed points `range rswIso` are dense in `RSWSpace`, while every
+  point in the homeomorphism orbit of the non-isolated point `rswZero` is non-isolated, so that orbit
+  is disjoint from a dense set and cannot be open. Not checked by a human. Not claimed as new.

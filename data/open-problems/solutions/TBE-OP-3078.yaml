@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3078
+resolution: disproved
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Op0419.not_linRegularQuotientCompactImageIsCompactCoveringCompact
+notes: >-
+  The same regular Hausdorff quotient as in TBE-OP-0419 works. Every compact fiber in a metrizable
+  source is separable, so the obstruction to a compact-covering s-map applies. Claude Opus 5.5
+  reviewed the Lean proof.

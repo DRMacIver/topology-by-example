@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3261
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2829.not_freeAllSpaces
+notes: >-
+  Apply the obstruction for TBE-OP-2829 to a singleton. Uniqueness of extension to the target group
+  and its countably compact subgroups would force a countably compact infinite cyclic image. Claude
+  Opus 5.5 reviewed the Lean proof.

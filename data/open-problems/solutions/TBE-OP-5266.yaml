@@ -1,0 +1,10 @@
+problem_id: TBE-OP-5266
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5266.proved
+notes: Proves `FrontierMined.OtherPropertiesRowMUA5x144RegularAndLocallyPathConnectedAndFirstCountableH14BBCE`
+  using `ConnectedEberleinComb.Space`. Not checked by a human. Not claimed as new.

@@ -4,7 +4,7 @@ date: '2026-12-08'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2893.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/53
 notes: 'If a Hausdorff space has continuous selections on F_n(X) and on [X]^{n+1}, then it has one on

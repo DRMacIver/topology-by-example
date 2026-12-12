@@ -1,0 +1,15 @@
+problem_id: TBE-OP-5674
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5674.disproved
+notes: The nested rectangles space `TopologyByExample.NestedRectangles` contains the boundary of the first
+  rectangle `rect 0`, on which the three points `(1/2, 0)`, `(-1/2, 0)`, `(0, 1)` are pairwise joined
+  by connected polygonal arcs avoiding the third point. No continuous injective map from a space with
+  such a triple of points can land in a linearly ordered space with an order-closed topology, since the
+  image of the middle point separates the other two in the order while the avoiding arc has connected
+  image. In particular, `NestedRectangles` does not embed into `ℝ`. Not checked by a human. Not claimed
+  as new.

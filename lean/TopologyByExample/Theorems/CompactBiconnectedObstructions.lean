@@ -33,9 +33,10 @@ establishes a ZFC structural obstruction for Polish biconnected spaces.
   every weakly locally compact Hausdorff biconnected space has at most one point.
 * `isPreconnected_compl_finite_of_t1_nontrivial_biconnected_not_dispersion`:
   in a nontrivial T₁ biconnected space without a dispersion point, the complement
-  of any finite set is connected (Miller 1932, Theorem 4).
+  of any finite set is connected (Miller 1937, Theorem 4).
 * `exists_countable_closedSeparator_of_polishSpace_biconnected`:
   every nontrivial Polish biconnected space admits a countable closed separator.
+  See Lipham, *Compactifications of indecomposable topological spaces* (2016), §2.2, p. 22.
 * `not_countable_setOf_countable_closedSeparator_of_polishSpace_biconnected_not_dispersion`:
   a nontrivial Polish biconnected space without a dispersion point must have
   uncountably many countably infinite closed separators.
@@ -447,7 +448,7 @@ theorem not_hasDispersionPoint_compl_singleton_of_biconnected_not_dispersion [Bi
     hb_sub hyb (Or.inr (hs (mem_insert_of_mem q hyb) (mem_insert q b)))
   exact (BiconnectedSpace.subsingleton_or_subsingleton hpa_conn hqb_conn hdisj).elim hpa_n hqb_n
 
-/-- **Miller's Theorem 4 (1932):** Removing any finite subset from an infinite biconnected
+/-- **Miller's Theorem 4 (1937):** Removing any finite subset from an infinite biconnected
 space without a dispersion point leaves a connected space without a dispersion point. -/
 theorem isPreconnected_and_not_hasDispersionPoint_compl_finite [BiconnectedSpace X] [Infinite X]
     (hnd : ¬HasDispersionPoint X) {F : Set X} (hF : F.Finite) :

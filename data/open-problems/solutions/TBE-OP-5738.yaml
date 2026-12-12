@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5738
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5738.disproved
+notes: Disproved because `RSWSpace` is completely metrizable, so strong local homogeneity would imply
+  countable dense homogeneity (`StronglyLocallyHomogeneousCdh`), contradicting `rswSpace_not_countableDenseHomogeneous`.
+  Not checked by a human. Not claimed as new.

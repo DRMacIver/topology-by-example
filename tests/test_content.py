@@ -775,44 +775,41 @@ def test_lint_flags_each_category():
         "The book's Example 48 is this space (Steen and Seebach, p. 73); see π-Base S000041.\n"
     )
     rules = {(f.line, f.rule) for f in lint_body(body, "x.md")}
-    assert {(1, "lean-code"), (1, "lean-word"), (1, "lean-name"), (1, "lean-instance")} <= rules
-    assert {(2, "internal-slice-id"), (2, "internal-base"), (2, "internal-row"), (2, "internal-algorithm"),
-            (2, "internal-asserted"), (2, "internal-derived")} <= rules
-    assert {(3, "source-book"), (3, "source-example"), (3, "source-author"), (3, "source-page"),
-            (3, "source-pibase")} <= rules
+    assert rules == {(1, "lean-code"), (1, "lean-word"), (1, "lean-name"), (3, "source-pibase")}
 
 
 def test_lint_is_quiet_on_ordinary_mathematics():
     from topology_by_example.content_lint import lint_body
 
     body = (
+        "Each slice projects onto the base space. A π-base need not be a base.\n"
+        "In this instance the algorithm gives the asserted bound. Consider a Kelley space.\n"
+        "A transfer theorem applies to both instances. The estimate is derived via induction.\n"
         "A space with a countable base; for instance, the real line. Each row of the matrix\n"
         "is an instance of the lemma. The derived set $S1$ of $A$ is closed, and $$p. 3 + 1010$$.\n"
         "See [the theorem](../theorems/slices-1.md). For example, 3 points suffice; 1/2 and 0.1.\n"
     )
-    assert lint_body(body, "x.md") == []
+    assert lint_body(body, "properties/nice.md") == []
 
 
 def test_lint_exemptions(copy):
     from topology_by_example.content_lint import lint_content
 
-    toy = copy / "slices" / "toy.md"
-    toy.write_text(toy.read_text(encoding="utf-8").replace("Toy slice.", "Toy."), encoding="utf-8")
-    write(copy / "properties" / "alpha.md", "---\nname: Alpha\n" + forms("alpha") + "---\nSome authors (Engelking) differ.\n")
+    write(copy / "properties" / "alpha.md", "---\nname: Alpha\n" + forms("alpha") + "---\nSee Mathlib.\n")
     c = load_content(copy)
-    assert any("[source-author] 'Engelking'" in p for p in lint_content(c))
-    ok = [{"file": "properties/alpha.md", "rule": "source-author", "match": "Engelking", "reason": "a test"}]
+    assert any("[lean-word] 'Mathlib'" in p for p in lint_content(c))
+    ok = [{"file": "properties/alpha.md", "rule": "lean-word", "match": "Mathlib", "reason": "a test"}]
     assert lint_content(c, ok) == []
     stale = ok + [{"file": "properties/beta.md", "rule": "lean-word", "reason": "nothing to silence"}]
     assert any("silences nothing" in p for p in lint_content(c, stale))
     write(copy / "lint-exemptions.yaml",
-          "- {file: properties/alpha.md, rule: source-author, match: Engelking}\n"
+          "- {file: properties/alpha.md, rule: lean-word, match: Mathlib}\n"
           "- {file: properties/alpha.md, rule: no-such-rule, reason: x}\n")
     probs = lint_content(load_content(copy))
     assert any("needs a reason" in p for p in probs)
     assert any("known rule" in p for p in probs)
     write(copy / "lint-exemptions.yaml",
-          "- {file: properties/alpha.md, rule: source-author, match: Engelking, reason: a test}\n")
+          "- {file: properties/alpha.md, rule: lean-word, match: Mathlib, reason: a test}\n")
     assert lint_content(load_content(copy)) == []
 
 
@@ -833,8 +830,6 @@ def test_lint_flags_mathematics_outside_tex():
 def test_lint_checks_names_and_other_displayed_strings(copy):
     from topology_by_example.content_lint import lint_content
 
-    toy = copy / "slices" / "toy.md"
-    toy.write_text(toy.read_text(encoding="utf-8").replace("Toy slice.", "Toy."), encoding="utf-8")
     write(copy / "properties" / "alpha.md",
           "---\nname: Alpha G_δ\naliases: [X^ℕ, '$X^{\\mathbb{N}}$']\n" + forms("alpha") +
           "references:\n  - {source: toy, locator: p. 1, note: 'ω₁ ≤ 𝔱'}\n---\nAlpha.\n")
@@ -848,10 +843,10 @@ def test_lint_checks_names_and_other_displayed_strings(copy):
     assert lint_content(load_content(copy), ok) == []
 
 
-def test_fixture_lint_only_flags_the_slice_word(toy):
+def test_fixture_lint_clean(toy):
     from topology_by_example.content_lint import lint_content
 
-    assert [p for p in lint_content(toy) if "internal-slice]" not in p] == []
+    assert lint_content(toy) == []
 
 
 # ---------------------------------------------------------------------------
@@ -954,20 +949,6 @@ def test_render_lean_named_implication_with_non_class_hypothesis(copy):
     assert ("example (X : Type u) [TopologicalSpace X] [ToyAlpha X] (h2 : ∀ s : Set X, s.Countable) :\n"
             "    ToyBeta X :=\n    Toy.foo h2") in text
     assert "open Set Filter Topology Cardinal" in text
-
-
-def test_lint_flags_disclaimers_in_definitions_only():
-    from topology_by_example.content_lint import lint_body
-
-    body = ("## Definition\n\nA space is **nice** if every open cover has a countable subcover. No separation\n"
-            "axiom is included. Hausdorffness is not assumed, and a nice space need not be T₁.\n\n"
-            "## Conventions\n\n- Some authors additionally require nice spaces to be regular; such a space need\n"
-            "  not be normal.\n")
-    found = [(f.line, f.text) for f in lint_body(body, "properties/nice.md") if f.rule == "style-disclaimer"]
-    assert [t for _, t in found] == ["No separation\naxiom is included", "is not assumed", "need not be"]
-    # outside a property's definition section the same words are ordinary mathematics
-    assert not [f for f in lint_body(body, "spaces/x/index.md") if f.rule == "style-disclaimer"]
-    assert not [f for f in lint_body("A product of normal spaces need not be normal.\n", "theorems/t.md")]
 
 
 # ---------------------------------------------------------------------------

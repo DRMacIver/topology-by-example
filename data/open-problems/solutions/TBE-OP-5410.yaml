@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5410
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5410.proved
+notes: We prove `PolishSpacesRowMUA3x058NotLocallyConnectedAndNotLinearlyOrderableAndEmbedHA6A0DB` (in
+  `FrontierMined`). The witness is `ℝ ⊕ OnePoint ℕ`, the disjoint sum of the real line with the one-point
+  compactification of `ℕ`. It is Polish and embeds in `ℝ`, is not locally connected (at the limit point
+  `∞`), is not countable dense homogeneous (its set of isolated points is not closed), and is not linearly
+  orderable (a nonempty compact summand in an order topology on `ℝ ⊕ Y` would have an extreme point in
+  the closure of the `ℝ` summand). Not checked by a human. Not claimed as new.

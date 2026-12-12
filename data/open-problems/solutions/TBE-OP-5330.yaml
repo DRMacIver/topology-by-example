@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5330
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5330.disproved
+notes: We disprove the existence of a Lindelöf, locally path connected, zero-dimensional space that is
+  not second countable. Every locally path connected space is locally connected, and in a locally connected,
+  zero-dimensional space the connected components form an open partition that is a basis for the topology.
+  By the Lindelöf property, this open cover has a countable subcover, so there are at most countably many
+  components and the space is second countable. Not checked by a human. Not claimed as new.

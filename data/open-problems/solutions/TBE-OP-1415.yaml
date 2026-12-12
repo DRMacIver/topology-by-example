@@ -4,7 +4,7 @@ date: '2026-12-08'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1415.disproved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/97
 notes: 'No. This is the same question as TBE-OP-0221: H. Miao, X. Xi, X. Jia, Q. Li and D. Zhao, Products

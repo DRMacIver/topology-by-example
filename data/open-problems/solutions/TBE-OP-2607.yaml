@@ -4,7 +4,7 @@ date: '2026-12-08'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2607.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/64
 notes: 'Yes: S₁(Γ, Ω) is hereditary for F_σ subsets of sets of reals (Tsaban''s Problem 6.2, S₁ part,

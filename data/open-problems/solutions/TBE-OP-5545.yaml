@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5545
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5545.disproved
+notes: '`BridgeProfiles.Corkscrew` is `BiconnectedBridgeTree TychonoffCorkscrew.Space`. Since `TychonoffCorkscrew.Space`
+  is nonempty and $T_1$, `BiconnectedBridgeTree.not_firstCountableTopology` directly shows that `BridgeProfiles.Corkscrew`
+  is not first countable. This is. Not checked by a human. Not claimed as new.'

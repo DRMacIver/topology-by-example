@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0765
+resolution: literature_resolution
+date: "2026-12-10"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0765.disproved
+notes: >-
+  Negative. A Borel relation on the interval with comeager sections in both
+  directions need not contain even one Borel matching. The proof constructs the
+  relation directly by coding dense G-delta sets on a meagre set of rows. This
+  is the interval version of the Cantor-space counterexample of Debs and Saint
+  Raymond, as recorded in Mauldin and Schlee, Section 8, Example 2. Theorem 18
+  there requires dense G-delta sections in both directions.

@@ -13,7 +13,7 @@ import json
 import math
 import random
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
@@ -41,11 +41,39 @@ RESOLUTION_LABELS = {
 TIER_ORDER = {"S": 0, "A": 1, "B": 2, "C": 3}
 
 TIER_DESCRIPTIONS = {
-    "S": "Flagship open problems (score ≥ 93) with broad downstream impact across topology.",
-    "A": "Major open problems (score 86–92) central to their subfield.",
-    "B": "Substantial open problems (score 76–85) from classic surveys, monographs, and journals.",
-    "C": "Focused frontier and exploratory problems (score ≤ 75), often well-suited as first targets.",
+    "S": "Flagship question with consequences across several areas.",
+    "A": "Major question central to a subfield or classification programme.",
+    "B": "Substantial question with consequences for a family of results.",
+    "C": "Focused question about a particular example or boundary case.",
 }
+TIER_POINTS = {"S": 540, "A": 180, "B": 60, "C": 20}
+DIFFICULTY_DESCRIPTIONS = {
+    "D1": "Routine application of an identified result or example.",
+    "D2": "A concrete route using established techniques, with substantial details to check.",
+    "D3": "A plausible approach with a genuine mathematical gap.",
+    "D4": "A specific obstruction defeats the natural approaches.",
+    "D5": "Exceptional resistance despite substantial partial results or sustained attempts.",
+    "unknown": "Insufficient evidence for an estimate.",
+}
+# Multipliers in quarters. An unassessed problem earns its base value.
+DIFFICULTY_QUARTERS = {"D1": 1, "D2": 2, "D3": 4, "D4": 8, "D5": 16, "unknown": 4}
+ACCESSIBLE_WEIGHTS = {"D1": 1000, "D2": 100, "D3": 10, "D4": 1, "D5": 0.1, "unknown": 1}
+
+
+def problem_points(tier: str, difficulty: str) -> int:
+    return TIER_POINTS[tier] * DIFFICULTY_QUARTERS[difficulty] // 4
+
+
+def validate_difficulty(item: Mapping[str, Any]) -> None:
+    level = item.get("difficulty", "unknown")
+    reason = item.get("difficulty_reason", "")
+    if not isinstance(level, str) or level not in DIFFICULTY_DESCRIPTIONS:
+        raise ValueError(f"invalid difficulty {level!r}")
+    if not isinstance(reason, str):
+        raise ValueError("difficulty_reason must be text")
+    if level != "unknown" and not (reason.strip() or str(item.get("status_notes") or "").strip()):
+        raise ValueError("rated problems need a difficulty_reason or supporting status_notes")
+
 
 TYPE_SLUGS = {
     "Type A (ZFC)": "zfc",
@@ -82,8 +110,7 @@ class SolutionRecord:
 
     @property
     def agent_label(self) -> str:
-        parts = [p for p in (self.agent, self.model) if p]
-        return " / ".join(parts) if parts else "Unspecified"
+        return self.model or self.agent or "Unspecified"
 
 
 @dataclass(frozen=True)
@@ -137,6 +164,19 @@ class OpenProblemEntry:
     lean_line: int
     follow_up_to: str = ""
     solution: SolutionRecord | None = None
+    difficulty: str = "unknown"
+    difficulty_reason: str = ""
+    legacy_points: int | None = None
+
+    @property
+    def assessment(self) -> str:
+        return self.difficulty_reason or (self.status_notes if self.difficulty != "unknown" else "")
+
+    @property
+    def points(self) -> int:
+        if self.is_solved and self.legacy_points is not None:
+            return self.legacy_points
+        return problem_points(self.tier, self.difficulty)
 
     @property
     def is_solved(self) -> bool:
@@ -273,10 +313,20 @@ class OpenProblemsCatalogue:
                 grouped[p.solution.contributor].append((p, p.solution))
         raw_rows: list[LeaderboardRow] = []
         for contributor, items in grouped.items():
-            points = sum(p.importance_score for p, _ in items)
+            points = sum(p.points for p, _ in items)
             tiers = collections.Counter(p.tier for p, _ in items)
             github = next((s.github for _, s in items if s.github), "")
-            agents = tuple(sorted({s.agent_label for _, s in items if s.agent or s.model}))
+            agents = tuple(
+                sorted(
+                    {
+                        part.strip()
+                        for _, s in items
+                        if s.agent or s.model
+                        for part in s.agent_label.split("/")
+                        if part.strip()
+                    }
+                )
+            )
             latest = max((s.date for _, s in items), default="")
             raw_rows.append(
                 LeaderboardRow(
@@ -318,7 +368,7 @@ class OpenProblemsCatalogue:
                 grouped[p.solution.agent_label].append((p, p.solution))
         raw_rows: list[AgentLeaderboardRow] = []
         for agent, items in grouped.items():
-            points = sum(p.importance_score for p, _ in items)
+            points = sum(p.points for p, _ in items)
             tier_s = sum(1 for p, _ in items if p.tier == "S")
             contributors = len({s.contributor for _, s in items})
             raw_rows.append(
@@ -471,6 +521,22 @@ def _parse_solution_entry(
     )
 
 
+def _resolve_contributor_names(records: list[SolutionRecord]) -> list[SolutionRecord]:
+    """Expand handle-only credits when the same account has one unambiguous name."""
+    names: dict[str, set[str]] = collections.defaultdict(set)
+    for record in records:
+        login = record.github.casefold()
+        if login and record.contributor.casefold() != login:
+            names[login].add(record.contributor)
+
+    for i, record in enumerate(records):
+        login = record.github.casefold()
+        if record.contributor.casefold() == login and len(names[login]) == 1:
+            (name,) = names[login]
+            records[i] = replace(record, contributor=name)
+    return records
+
+
 def load_solutions(path: Path | None) -> list[SolutionRecord]:
     """Parse and validate verified resolutions from a per-problem directory
     (``data/open-problems/solutions/*.yaml``) or a legacy single ``solutions.yaml`` file."""
@@ -494,7 +560,7 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
                     expected_pid=f.stem,
                 )
             )
-        return out
+        return _resolve_contributor_names(out)
     if not path.is_file():
         return []
     raw = safe_load_yaml(path.read_text(encoding="utf-8"))
@@ -509,7 +575,7 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
         raise ValueError(f"{path}: 'solutions' must be a list")
     for idx, entry in enumerate(items, 1):
         out.append(_parse_solution_entry(entry, source=f"{path}: solutions[{idx}]", seen_ids=seen_ids))
-    return out
+    return _resolve_contributor_names(out)
 
 
 def load_open_problems_catalogue(
@@ -519,6 +585,9 @@ def load_open_problems_catalogue(
 ) -> OpenProblemsCatalogue:
     """Load the open-problems catalogue JSON and verified solutions YAML."""
     data = json.loads(catalogue_path.read_text(encoding="utf-8"))
+    legacy = data.get("legacy_points", {})
+    if not isinstance(legacy, dict) or any(type(n) is not int or not 55 <= n <= 99 for n in legacy.values()):
+        raise ValueError("legacy_points must map problem IDs to original scores from 55 to 99")
     solutions_list = load_solutions(solutions_path)
     sol_by_id = {s.problem_id: s for s in solutions_list}
     sources = _load_source_citations(repo_root)
@@ -531,6 +600,10 @@ def load_open_problems_catalogue(
 
     for raw in data.get("problems", []):
         pid = str(raw["id"]).strip()
+        try:
+            validate_difficulty(raw)
+        except ValueError as exc:
+            raise ValueError(f"{pid}: {exc}") from exc
         slug = pid.lower()
         dom = str(raw["domain"]).strip()
         dom_label = str(raw.get("domain_label") or dom).strip()
@@ -560,12 +633,17 @@ def load_open_problems_catalogue(
             lean_line=int(raw["lean_line"]),
             follow_up_to=str(raw.get("follow_up_to") or "").strip(),
             solution=sol_by_id.get(pid),
+            difficulty=raw.get("difficulty", "unknown"),
+            difficulty_reason=raw.get("difficulty_reason", "").strip(),
+            legacy_points=legacy.get(pid),
         )
         entries.append(entry)
         by_id[pid] = entry
         by_slug[slug] = entry
         domain_buckets[dom].append(entry)
 
+    if unknown_awards := sorted(set(legacy) - set(by_id)):
+        raise ValueError(f"legacy_points references unknown problem IDs {unknown_awards}")
     unknown_sols = sorted(set(sol_by_id) - set(by_id))
     if unknown_sols:
         raise ValueError(f"solutions ledger references unknown problem_id(s): {', '.join(unknown_sols)}")
@@ -675,7 +753,7 @@ def describe_history_and_significance(
         )
         origin_summary = " ".join(origin_parts)
         significance = (
-            f"Ranked #{entry.rank} (Tier {entry.tier}, importance score {entry.importance_score}/100) "
+            f"Tier {entry.tier} "
             f"in {entry.domain_label}. Resolving it both settles a literature open question and "
             "directly completes part of Topology by Example’s formal classification."
         )
@@ -687,7 +765,7 @@ def describe_history_and_significance(
         origin_summary = " ".join(origin_parts)
         tier_note = TIER_DESCRIPTIONS.get(entry.tier, "")
         significance = (
-            f"Ranked #{entry.rank} (Tier {entry.tier}, importance score {entry.importance_score}/100) "
+            f"Tier {entry.tier} "
             f"in {entry.domain_label}. {tier_note}"
         )
 
@@ -764,6 +842,7 @@ def filter_problems(
     catalogue: OpenProblemsCatalogue,
     *,
     tiers: Iterable[str] | None = None,
+    difficulties: Iterable[str] | None = None,
     domains: Iterable[str] | None = None,
     logical_types: Iterable[str] | None = None,
     provenances: Iterable[str] | None = None,
@@ -776,6 +855,7 @@ def filter_problems(
 ) -> list[OpenProblemEntry]:
     """Filter catalogue entries by tier, domain, logical type, provenance, source, status, etc."""
     tier_set = {t.strip().upper() for t in tiers if t.strip()} if tiers else None
+    difficulty_set = {d.strip().lower() for d in difficulties or () if d.strip()}
     domain_set = {d.strip().lower() for d in domains if d.strip()} if domains else None
     type_set = {t.strip().lower() for t in logical_types if t.strip()} if logical_types else None
     prov_set = {p.strip().lower() for p in provenances if p.strip()} if provenances else None
@@ -790,6 +870,8 @@ def filter_problems(
         if status == "solved" and not p.is_solved:
             continue
         if tier_set and p.tier.upper() not in tier_set:
+            continue
+        if difficulty_set and p.difficulty.lower() not in difficulty_set:
             continue
         if domain_set and p.domain.lower() not in domain_set:
             continue
@@ -844,22 +926,9 @@ def compute_weights(
     if b == "uniform":
         return [1.0] * len(entries)
     if b in ("flagship", "high", "importance"):
-        for p in entries:
-            # Exponential emphasis on high importance_score (e.g., 99 >> 85 >> 70)
-            norm = (p.importance_score - 55) / 44.0
-            weights.append(math.exp(4.0 * norm / temp))
-        return weights
+        return [TIER_POINTS[p.tier] ** (1 / temp) for p in entries]
     if b in ("accessible", "low", "easy"):
-        for p in entries:
-            # Favor lower-tier / frontier-mined / ZFC problems as approachable starter targets
-            inv = (100 - p.importance_score) / 45.0
-            w = math.exp(3.0 * inv / temp)
-            if p.provenance != "literature":
-                w *= 2.5
-            if p.type_slug == "zfc":
-                w *= 1.5
-            weights.append(w)
-        return weights
+        return [ACCESSIBLE_WEIGHTS[p.difficulty] ** (1 / temp) for p in entries]
     if b == "frontier":
         for p in entries:
             if p.provenance == "frontier-mined":
@@ -936,7 +1005,8 @@ def format_agent_prompt(
         )
     return (
         f"Work on open problem {entry.id}: {entry.title}\n\n"
-        f"- **Rank / Tier**: #{entry.rank} (Tier {entry.tier}, score {entry.importance_score}/100)\n"
+        f"- **Importance**: {entry.tier} · **Difficulty**: {entry.difficulty} · {entry.points} points\n"
+        f"{entry.assessment}\n"
         f"- **Domain**: {entry.domain_label} (`{entry.domain}`)\n"
         f"- **Logical type**: {entry.logical_type}\n"
         f"- **Origin**: {citation.formatted(entry.locator)}\n"
@@ -971,6 +1041,8 @@ def format_agent_prompt(
         "   ```\n"
         f"4. Record your verified proof in a new file `data/open-problems/solutions/{entry.id}.yaml` "
         "(a single YAML mapping with `problem_id`, `resolution`, `date`, `contributor`, `github`, "
-        "`agent`, `model`, `lean_declaration`, and `notes`; mark known-literature proofs as "
-        "`literature_resolution`) and open a pull request to claim credit on the leaderboard.\n"
+        "`agent`, `model`, `lean_declaration`, and `notes`; in `model`, list only the AI model name(s) "
+        "with version if known, separated by ` / ` in alphabetical order, with no harness name, effort "
+        "setting, or role parentheticals; mark known-literature proofs as `literature_resolution`) and "
+        "open a pull request to claim credit on the leaderboard.\n"
     )

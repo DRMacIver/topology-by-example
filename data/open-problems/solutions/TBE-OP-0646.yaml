@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0646
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Op0646.disproved
+notes: >-
+  Taking the embedded subspace A = X gives the square problem TBE-OP-1417, as in Arhangel’skiĭ,
+  Math. USSR-Sb. 70 (1991), Proposition 9. R. Pol, Mathematika 42 (1995), 49–55, gives a negative
+  answer for a Cook continuum. See also Krupski and Marciszewski, Israel J. Math. 214 (2016),
+  Proposition 5.5. This proof uses a different compact metrizable space built from finite graphs. A
+  linear homeomorphism with the function space on two copies would force a nonempty open set to
+  admit a continuous injection into its complement. The graph components rule this out. Claude Opus
+  5.5 reviewed the Lean proof.

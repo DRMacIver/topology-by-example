@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5132
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5132.proved
+notes: Witnessed by the disjoint sum `TbeOp4888.Copies HofmannLawsonSpace ⊕ NatTopScottSpace`. Both summands
+  are T0 core-compact d-spaces, the left summand is not locally compact, and `NatTopScottSpace` fails
+  T_D. Not checked by a human. Not claimed as new.

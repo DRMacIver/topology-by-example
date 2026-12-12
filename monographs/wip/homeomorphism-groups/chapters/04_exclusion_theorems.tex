@@ -148,6 +148,153 @@ contradicting $\mathrm{TorH}$. Since compact metrizable spaces are separable and
 corollary follows.
 \end{proof}
 
+\begin{theorem}[Orbits of countable dense homogeneous spaces]
+In a second-countable $\mathrm{CDH}$ space there are at most countably many orbits.
+Each is a clopen homogeneous $\mathrm{CDH}$ subspace. Every countable open subspace is discrete.
+\end{theorem}
+
+\begin{proof}
+If an orbit $O$ had empty interior, its complement would contain a countable set $D$ dense
+in the whole space, by second countability. For $x\in O$ no homeomorphism could take $D$
+onto $D\cup\{x\}$. Thus $O$ has interior, and translating this interior covers $O$.
+The orbits are open, so each has open complement and meets a fixed countable dense set.
+
+Homeomorphisms carrying one point of $O$ to another restrict to homeomorphisms of $O$.
+To match two countable dense subsets of $O$, adjoin to both the same countable dense
+subset of its complement. A homeomorphism matching the enlarged sets preserves $O$
+and hence matches the original sets.
+
+If $x$ lies in a countable open set $U$, the translates of $U$ cover its orbit.
+Countably many suffice by second countability, so the orbit is countable.
+By \Cref{thm:cdh-obstructions} it is discrete, and since it is open, $x$ is isolated.
+For example, $\Q\sqcup\N^{\N}$ fails $\mathrm{CDH}$ because of its open rational summand.
+\end{proof}
+
+\begin{theorem}[Small stabilisers and commutativity]
+A separable $\mathrm{CDH}$ space $X$ is discrete if some point has countable stabiliser
+or if $\Homeo(X)$ is abelian.
+\end{theorem}
+
+\begin{proof}
+Fix a countable dense set $D$. If $x$ has countable stabiliser, there are only countably
+many $h$ with $h(x)\in D$, since the maps taking $x$ to any given point form a coset
+of its stabiliser whenever such maps exist. For each $y\in X$, some $h$ carries
+$D\cup\{x,y\}$ onto $D$. The countably many sets $h^{-1}(D)$ therefore cover $X$.
+
+If $\Homeo(X)$ is abelian, fix $f\in\Homeo(X)$ and put $E=\bigcup_{n\geq 0}f^n(D)$.
+Choose $g$ carrying the countable dense set $E$ onto $D$. Then
+$f(D)=g(f(E))\subseteq D$. Taking $f$ to carry $D$ onto $D\cup\{y\}$ gives $y\in D$
+for every $y\in X$. In both cases $X$ is countable, so \Cref{thm:cdh-obstructions} applies.
+\end{proof}
+
+In particular, unique homogeneity gives trivial stabilisers. A countable homeomorphism
+group with finitely many orbits gives countability even without assuming separability,
+since each orbit is countable. Under $\mathrm{CDH}$ this forces discreteness and hence
+finiteness, since an infinite discrete space has uncountably many permutations.
+
+\begin{theorem}[Size of a pointwise stabiliser]
+Let $X$ be a non-discrete separable $\mathrm{CDH}$ space. For a finite subset $F$ of $X$,
+let $G_F$ consist of the homeomorphisms fixing every point of $F$. Then
+\[
+  |G_F| \ge |X|^{\aleph_0} \ge 2^{\aleph_0}.
+\]
+The first inequality is an equality if $X$ is Hausdorff. Both are equalities if $X$ is
+second-countable. Taking $F=\varnothing$ gives the same conclusions for $\Homeo(X)$.
+\end{theorem}
+
+\begin{proof}
+Choose a countable dense set $D$ containing $F$. By \Cref{thm:cdh-obstructions}, $X$ is
+uncountable. Fix a bijection $e\colon\N\times X\to X\setminus D$. To each sequence $s$ in $X$
+associate the countable dense set
+\[
+  A_s=D\cup\{e(n,s(n)):n\in\N\}.
+\]
+Choose $h_s$ carrying $A_s$ onto $D$. The map $h_s$ determines $A_s=h_s^{-1}(D)$,
+and decoding $A_s\setminus D$ gives the graph of $s$.
+
+Only countably many restrictions $r=h_s|_F$ occur, since $F$ is finite and $h_s(F)\subseteq D$.
+For each such $r$ choose one representative $g_r$ among the $h_s$. The pair
+$(r,g_r^{-1}\circ h_s)$ determines $s$, and its second entry belongs to $G_F$. Hence
+$|X|^{\aleph_0}\le\aleph_0\cdot |G_F|$. The left side is uncountable, so the countable
+factor can be dropped.
+
+If $X$ is Hausdorff, continuous self-maps agreeing on $D$ agree everywhere. Restriction to $D$
+therefore gives the upper bound $|X|^{\aleph_0}$. If $X$ is second-countable, take a
+countable basis $\mathcal B$. Encode $h$ by the pairs $(U,V)\in\mathcal B^2$ with
+$h(U)\subseteq V$. For fixed $V$ the union of the recorded $U$ is $h^{-1}(V)$. These
+preimages determine $h$ because basic opens distinguish points in a $\Tzero$ space.
+Every separable $\mathrm{CDH}$ space is $\Tzero$: if distinct points were indistinguishable,
+one could choose a countable dense set meeting each indistinguishability class at most
+once, then adjoin an indistinguishable pair to obtain an inequivalent countable dense set.
+Thus there are at most $2^{\aleph_0}$ possibilities for $h$.
+\end{proof}
+
+\subsection{Germs and convergent sequences}
+
+Two homeomorphisms have the same \emph{germ at $x$} if they agree on some neighbourhood
+of $x$. Having many homeomorphisms fixing $x$ might merely reflect freedom to move
+points far away. Countable dense homogeneity gives a way to distinguish maps arbitrarily
+close to $x$.
+
+\begin{theorem}[Germs under finite constraints]
+Let $x$ be a non-isolated point of a second-countable $\mathrm{CDH}$ space $X$ and
+$F\subseteq X$ finite. The homeomorphisms fixing $F\cup\{x\}$ pointwise realise
+$2^{\aleph_0}$ different germs at $x$. For any clopen neighbourhood $C$ of $x$,
+the same number of germs can be realised while fixing every point outside $C$ as well.
+\end{theorem}
+
+\begin{proof}
+Choose a countable dense set $D$ containing $F\cup\{x\}$. For each member $U$ of
+a countable open local basis at $x$ and each $n\in\N$, choose a point $p_{U,n}\in U\setminus D$,
+with all choices distinct. This is possible because any countable open subspace
+containing $x$ would be discrete, making $x$ isolated. For $s\subseteq\N$, let
+\[
+ A_s=D\cup\{p_{U,n}:n\in s,\ U\text{ in the local basis}\}.
+\]
+Every neighbourhood of $x$ contains a full row $(p_{U,n})_{n\in\N}$ and hence
+the trace of $A_s$ on that neighbourhood determines $s$.
+
+Choose $h_s$ carrying $A_s$ onto $D$. As in the preceding proof, for each restriction
+$r=h_s|_{F\cup\{x\}}$ choose a representative $g_r$. The map $g_r^{-1}\circ h_s$
+fixes $F\cup\{x\}$ pointwise. Its germ
+together with $r$ determines the germ of $h_s$, hence the trace of $h_s^{-1}(D)$
+on some neighbourhood of $x$. This recovers $s$. Since there are only countably
+many restrictions and the whole group has size continuum, the first assertion follows.
+
+For the second assertion it suffices to realise, inside $C$, the germs of all maps $g$
+fixing a suitable larger finite set. Let $P$ be the intersection of $C$ with the orbit
+of $x$. It is clopen by the orbit decomposition. If every clopen neighbourhood of $x$
+contains $P$, then $g(x)=x$ implies $g(P)=P$ by applying the containment to $g(P)$
+and $g^{-1}(P)$. Use $g$ on $P$ and the identity elsewhere.
+
+Otherwise partition $C$ into clopen sets $A,B$ with $x\in A$ and $h(x)\in B$ for
+some homeomorphism $h$. For a homeomorphism $t$, let $S_t$ exchange each point of
+$A\cap t^{-1}(B)$ with its image under $t$, fixing all remaining points. The two
+exchanged sets are disjoint and clopen, so $S_t$ is a homeomorphism.
+Require $g$ to fix $F\cup h^{-1}(F)\cup\{x\}$ pointwise. Then $h\circ g$ and $h$
+agree on $F$, as do their inverses. Thus $S_h^{-1}\circ S_{h\circ g}$ fixes $F$
+and every point outside $C$. Near $x$ the two exchanges take $z$ first to $h(g(z))$
+and then to $g(z)$, as required.
+\end{proof}
+
+\begin{corollary}
+Suppose $X$ is second-countable and $\mathrm{CDH}$ with no isolated points.
+\begin{enumerate}
+  \item If $X$ is disconnected, every convergent sequence together with its limit
+    has pointwise stabiliser of size continuum.
+  \item If $X$ is zero-dimensional, the pointwise stabiliser of a set is trivial
+    for dense sets and has size continuum for all other sets.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For (1), take a nonempty clopen set missing the limit. Only finitely many terms
+lie there. Apply the theorem at any point of that set, fixing the exceptional terms.
+For (2), any non-dense set misses some nonempty clopen set, so the same argument
+applies. A zero-dimensional $\Tzero$ space is Hausdorff, so fixing a dense set
+forces the identity.
+\end{proof}
+
 \section{Subsingleton and Finite Collapses}
 
 Under the ambient $\Tzero$ hypothesis, every finite $\Tone$ space is discrete (hence Hausdorff,

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0879
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PestovUnitary.proved
+notes: >-
+  Pestov's Question 13. Tsankov, Automatic continuity for the unitary group, Proc. Amer. Math. Soc.
+  141 (2013), 3673–3680, Theorem 1 and the paragraph before Corollary 2, gives the affirmative
+  answer. The Lean argument adapts the block argument of Lemmas 5–6. It obtains continuity for the
+  strong operator topology using finite frame stabilizers and unitary dilations, then proves the
+  fixed-point conclusion by a bounded-differences estimate for products of Haar probability
+  measures. Claude Opus 5.5 reviewed the Lean proof.

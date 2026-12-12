@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5270
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5270.proved
+notes: We prove the row using `ClosedPointWedge ℝ SplitIntervalPseudoArc.Space`. Both summands are perfectly
+  normal, connected, and weakly locally compact; `ℝ` is not compact, while `SplitIntervalPseudoArc.Space`
+  is nontrivial and totally path disconnected (hence not path connected) and regular `T₀` non-metrizable
+  (hence not second countable). Not checked by a human. Not claimed as new.

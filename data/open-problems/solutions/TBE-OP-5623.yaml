@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5623
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5623.disproved
+notes: '`HewittCondensedRudinArc` is `HewittBaseCondensation RudinArcSpace`. Any countable subset touches
+  only countably many corkscrew copies even after closing under anchor indices, leaving a nonempty open
+  set of untouched corkscrew copies disjoint from it. This is. Not checked by a human. Not claimed as
+  new.'

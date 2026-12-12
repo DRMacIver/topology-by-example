@@ -1,0 +1,20 @@
+problem_id: TBE-OP-0067
+resolution: proved
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.SeparableDowker.proved
+notes: >-
+  Juhász, Kunen and Rudin gave a hereditarily separable example under CH in
+  1976. For the ZFC proof we use R. R. Carvalho and V. de O. Rodrigues,
+  A Dowker P-space of cardinality ℵ₂ in ZFC (arXiv:2612.09821v1, unrefereed
+  preprint, 6 December 2026). Under CH we adapt their trace construction
+  (§§3–4). When CH fails we use the closed core of their walk space (§6)
+  via Lucas Wiman's DowkerAlephTwo formalization (TBE-OP-1264).
+  The preprint's Theorem D gives a nonseparable space. In each case we
+  find a family of at most continuum many clopen sets that separates every
+  pair of disjoint closed sets. The lemma of_separators then adjoins a countable
+  dense set of isolated points while preserving normality and keeping the
+  original Dowker space closed. No priority is claimed.

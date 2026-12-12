@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1414
+resolution: literature_resolution
+date: "2026-12-12"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HeSolutions.op1414
+notes: >-
+  Zhengmao He, A locally compact dcpo is not Scott sober, arXiv:2612.04077.
+  The formalization uses rational heights, finite alphabets and all admissible
+  blocks to obtain a locally compact nonsober Scott dcpo.

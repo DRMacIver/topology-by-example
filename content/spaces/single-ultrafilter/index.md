@@ -5,6 +5,8 @@ cross_ids:
   steen-seebach: [114]
   pi-base: S000111
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.SingleUltrafilter.not_weaklyLocallyCompactSpace_hyperfilter)"}
 lean:
   type: "TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ)"
   module: TopologyByExample.Spaces.SingleUltrafilter

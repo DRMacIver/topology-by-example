@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5295
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5295.proved
+notes: Witnessed by `Deep1OtherPropsSpaces.PrueferHalfPlane`, `(ℝ × (0, ∞)) ⊕ (ℝ × ℝ)` with slanted half-disk
+  charts along the boundary. It is completely regular (locally compact Hausdorff), connected, first countable,
+  separable, weakly locally compact, and not σ-compact. Not checked by a human. Not claimed as new.

@@ -1,6 +1,8 @@
 ---
 name: van Mill–Pol Baire space
 construction: base
+conditions:
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by by_contra! h; exact TopologyByExample.OpenProblemFrontierSpaces.vanMillPolBaireSpace_countablePower_not_baire inferInstance"}
 lean:
   type: TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace
   module: TopologyByExample.Spaces.OpenProblemFrontierSpaces
@@ -9,8 +11,15 @@ forms:
 ---
 ## Definition
 
-Fix a stationary co-stationary subset $B \subseteq \omega_1$ (from an Ulam partition of $\omega_1$). For any stationary set $S \subseteq \omega_1$, let $X(S)$ be the space of finite subsets of $\omega_1$ whose supremum lies in $S$ (in the appropriate stationary Baire topology). The **van Mill–Pol Baire space** is the disjoint sum $X(B) \sqcup X(\omega_1 \setminus B)$.
+Fix a stationary co-stationary subset $B$ of $\omega_1$ from an Ulam partition.
+Give $\omega_1$ the discrete topology. For $S\subseteq\omega_1$ let
+$$
+X(S)=\{x\in\omega_1^{\mathbb N}:\sup_n x_n\in S\}
+$$
+with the subspace topology from the product. The **van Mill–Pol Baire space**
+is the disjoint sum $X(B)\sqcup X(\omega_1\setminus B)$.
 
 ## Description
 
-Both summands $X(B)$ and $X(\omega_1 \setminus B)$ are Baire spaces, so their disjoint sum $X$ is a Baire space, yet its countable power $X^{\mathbb{N}}$ is not a Baire space.
+Both summands are Baire, so the [sum is Baire](baire.md), yet its
+[countable power fails to be Baire](../countable-power-van-mill-pol-baire-space/baire.md).

@@ -4,7 +4,7 @@ date: '2026-12-09'
 contributor: lucaswiman
 github: lucaswiman
 agent: Claude Code
-model: Claude Opus (workers) / Claude Fable 5.2 (coordinator)
+model: Claude Fable 5.2 / Claude Opus
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1757.proved
 pr_url: https://github.com/DRMacIver/topology-by-example/pull/118
 notes: 'Yes: if X ⊆ [0, 1] is null-additive in ℝ, then the set of all binary expansions of points of X

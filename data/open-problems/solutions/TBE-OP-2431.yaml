@@ -1,0 +1,22 @@
+problem_id: TBE-OP-2431
+resolution: disproved
+date: '2026-12-10'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AffineRotations.disproved
+notes: >-
+  The affine group of separable real Hilbert space is not minimal for the
+  operator norm topology on its linear part. More generally, this holds for
+  every infinite-dimensional real Hilbert space. This answers the Hilbert
+  case singled out in Question 6.6 of D. Dikranjan and M. Megrelishvili,
+  Minimality conditions in topological groups (2014), p. 290,
+  https://doi.org/10.2991/978-94-6239-024-9_6. The general classification
+  for normed spaces is not addressed. Averaging the projections onto
+  finite-dimensional spans of operator words gives almost commuting
+  contractions. Two suitably matched orthogonal copies yield a skew-adjoint
+  operator whose Cayley transform fixes prescribed translations, almost
+  commutes with finitely many linear tests, and stays a definite distance
+  from the identity. These isometries witness strict coarsening for a
+  Hausdorff group topology defined by conjugates of a continuous length.

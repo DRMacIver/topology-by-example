@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5775
+resolution: disproved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5775.disproved
+notes: >-
+  The foot of the first block has a nonopen orbit. Points on the nearby graph branch lie in
+  the interior of their path component, a property the foot lacks.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5676
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5676.disproved
+notes: Any linearly ordered topological space has an order-closed topology, so the identity map on `TopologyByExample.NestedRectangles`
+  would be a continuous injection into a linearly ordered space with an order-closed topology, contradicting
+  `TopologyByExample.OpenProblems.Solutions.TbeOp5674.not_continuous_injective_orderClosed`. Not checked
+  by a human. Not claimed as new.

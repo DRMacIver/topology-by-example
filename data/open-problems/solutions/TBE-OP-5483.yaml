@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5483
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5483.proved
+notes: 'We prove `FrontierMined.PolishSpacesRowMUA3x132NotHasCountableDispersionSetAndContractibleAndDimAH5DC970`
+  using the geometric Cantor fan `{(t * f c, t) | c : ℕ → Bool, t ∈ [0, 1]} ⊆ ℝ × ℝ`, where `f : (ℕ →
+  Bool) → ℝ` is an embedding of the Cantor set into `ℝ`. The fan is compact Polish, straight-line contractible
+  to `(0, 0)`, has uncountably many pairwise disjoint open rays (so no countable dispersion set), and
+  splits into rational-height and irrational-height zero-dimensional subspaces (giving covering dimension
+  ≤ 1). Not checked by a human. Not claimed as new.'

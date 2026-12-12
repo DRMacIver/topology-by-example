@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5385
+resolution: proved
+date: "2026-12-11"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5385.proved
+notes: "The witness is the wedge of the Hilbert cube, the closed sine curve and the complete rational-branching tree, which inherits the fixed-point property from its summands. The Hilbert-cube summand contains disjoint nontrivial connected sets and the tree retract prevents sigma-compactness."

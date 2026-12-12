@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5304
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5304.proved
+notes: Witnessed by `Deep1OtherPropsIteratedPseudoArc.IteratedPseudoArc`, which is second countable, metrizable
+  (hence normal), σ-compact, connected, locally connected, and totally path disconnected (hence not path
+  connected). Not checked by a human. Not claimed as new.

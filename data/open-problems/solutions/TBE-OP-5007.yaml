@@ -1,0 +1,15 @@
+problem_id: TBE-OP-5007
+resolution: independent
+date: "2026-12-11"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CardinalRowReuse.op5007
+forcing_declaration: TopologyByExample.Forcing.powerAleph1EqContinuumIndependentOfZFC
+notes: >-
+  An extremally disconnected compact Hausdorff space of weight at most the continuum can fail
+  the countable chain condition exactly when 2^ℵ₁ equals the continuum. The positive witness is
+  βD(ω₁). The forcing certificate checks the corresponding cardinal sentence in two countable
+  transitive models of ZFC. Its equivalence with the topological statement is proved in Lean’s
+  ambient set universe.

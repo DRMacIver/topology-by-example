@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5562
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5562.disproved
+notes: Disproved by topologically characterizing branch points of `CombSpace` as `foot n = (1/(n+1), 0)`
+  for `n >= 1` and distinguishing their homeomorphism orbits by the finite branch-point count `n - 1`
+  of the right component. Not checked by a human. Not claimed as new.

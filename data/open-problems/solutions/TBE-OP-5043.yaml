@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5043
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5043.proved
+notes: Witnessed by `IrrationalShiftOrbit.Space`, the orbit of a recursively constructed sequence of bump
+  functions and `(0, 0)` in `(ℤ → C(ℝ, ℝ)) × (AddCircle 1 × AddCircle 1)` under the commuting group of
+  index shifts and irrational torus flows. It is metrizable and homogeneous, while covering-space lifts
+  along the irrational flow show path components are the integer levels `P_n` with `(1, 0) ∈ closure P_0`
+  and `P_1` separated, ruling out bihomogeneity. Not checked by a human. Not claimed as new.

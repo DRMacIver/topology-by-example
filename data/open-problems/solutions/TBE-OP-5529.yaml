@@ -1,0 +1,15 @@
+problem_id: TBE-OP-5529
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5529.disproved
+notes: By `ArensSquare.eq_of_continuous`, every continuous real-valued function on `ArensSquare` takes
+  the same value at the two corners `(0, 0)` and `(1, 0)`. By contrast, the ordinary rational point `q₀
+  = (1/8, 1/2)` can be separated from any other point `z ≠ q₀` by a clopen neighbourhood `{w | |w.x -
+  1/8| < δ ∧ |w.y - 1/2| < δ}` with irrational `δ ∈ (0, 1/16)` (since every point of the Arens square
+  in that box is rational, its coordinates never lie on the boundary). Thus no autohomeomorphism maps
+  `(0, 0)` to `q₀`, so `ArensSquare` is not homogeneous and in particular not bihomogeneous. Not checked
+  by a human. Not claimed as new.

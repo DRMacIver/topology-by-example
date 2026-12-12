@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5285
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5285.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: 'Yes. Take the sum of the Sierpiński square, the butterfly space and Bernstein''s connected set
+  in the plane. Each is normal, locally connected, first countable, separable and Lindelöf, and a finite
+  sum inherits these. Each forbidden property fails in some summand: the Sierpiński square is neither
+  regular nor completely normal, the butterfly space is not second countable, and Bernstein''s set is
+  not σ-compact. The sum is disconnected. Not checked by a human. Not claimed as new.'

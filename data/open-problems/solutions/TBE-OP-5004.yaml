@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5004
+resolution: independent
+date: "2026-12-11"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CardinalRowReuse.op5004
+forcing_declaration: TopologyByExample.Forcing.splittingNumberEqAleph1IndependentOfZFC
+notes: >-
+  A dyadic compactum can be sequentially compact without being first countable exactly when the
+  splitting number exceeds ℵ₁. The forcing certificate checks the corresponding cardinal
+  sentence in two countable transitive models of ZFC. Its equivalence with the topological
+  statement is proved in Lean’s ambient set universe.

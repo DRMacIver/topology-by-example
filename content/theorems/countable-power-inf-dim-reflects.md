@@ -15,4 +15,11 @@ If the [countable power](../operators/countable-power.md) $X^{\mathbb{N}}$ is [c
 
 ## Proof
 
-Both properties pass to closed subspaces, and $X$ embeds closed along the diagonal of $X^{\mathbb{N}}$. $\blacksquare$
+The diagonal map embeds $X$ into its countable power, and countable
+dimension passes to all subspaces. For weak infinite-dimensionality,
+pull the sequence of disjoint closed pairs back along the zeroth
+projection. Take separating partitions with empty total intersection
+in the power, then take inverse images of the partitions and their
+separating open sets along the diagonal. Since the zeroth projection
+undoes the diagonal map, the resulting partitions separate the original
+pairs and still have empty total intersection. $\blacksquare$

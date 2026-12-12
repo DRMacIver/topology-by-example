@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5404
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5404.proved
+notes: We prove `PolishSpacesRowMUA4x052ConnectedAndNotLocallyConnectedAndNotDimAtMostOneAHBEDAF2` (in
+  `FrontierMined`). The witness is `ClosedPointWedge CombSpace (I × I)`, the one-point union of the compact
+  planar comb space with the closed unit square. It is compact metrizable (hence Polish), connected, not
+  locally connected (the comb space is not), has the fixed-point property (wedge of two spaces with the
+  fixed-point property), is finite-dimensional (hence countable-dimensional), and has covering dimension
+  greater than one (it contains `I × I`). Not checked by a human. Not claimed as new.

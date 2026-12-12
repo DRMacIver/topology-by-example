@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5342
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5342.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: 'Yes. Take the sum of Bernstein''s connected set in the plane, the compact uncountable star and
+  the Sierpiński space. Each is T₀, completely normal, locally connected and Lindelöf, and a finite sum
+  inherits these. Each forbidden property fails in some summand: Sierpiński is not Hausdorff, Bernstein''s
+  set is neither locally path connected nor weakly locally compact, and the star is not first countable.
+  The sum is disconnected. Not checked by a human. Not claimed as new.'

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1417
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Op0646.disproved_square
+notes: >-
+  R. Pol, Mathematika 42 (1995), 49–55, gives a negative answer using a Cook continuum. For the
+  graph example of TBE-OP-0646, applying the same local obstruction to the two summands rules out a
+  linear homeomorphism of the pointwise function space with its square. Claude Opus 5.5 suggested
+  and reviewed this corollary.

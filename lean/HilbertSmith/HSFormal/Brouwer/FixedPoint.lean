@@ -1,0 +1,72 @@
+/-
+Copyright (c) 2026 Lucas Wiman. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: harfe, A. Dabrowski, Lucas Wiman
+-/
+module
+
+/-
+Copyright (c) 2026 harfe. Released under the MIT license; see `HSFormal/Brouwer/LICENSE`.
+
+Ported from `FixedPointTheorems/brouwer.lean` of https://github.com/harfe/fixed-point-theorems-lean4
+(commit 770940ddf9878cf61952ed53d910b92bca841838) to the Lean/mathlib versions pinned by this
+project. Changes: module paths renamed, all declarations placed in the namespace
+`HSFormal.Brouwer`.
+-/
+
+public import HSFormal.Brouwer.ApplyCubicalSperner
+public import HSFormal.Brouwer.ConvexHomeos
+public import Mathlib.Dynamics.FixedPoints.Basic
+
+/-!
+# HSFormal.Brouwer.FixedPoint
+
+Adapted from A. Dabrowski’s HSFormal for the pinned Lean and Mathlib versions.
+This port was written by Codex (OpenAI's AI model) working under the direction of Lucas Wiman.
+-/
+
+@[expose] public section
+
+namespace HSFormal.Brouwer
+
+
+
+
+/- Brouwer fixed-point theorem:
+Every continuous function mapping a nonempty compact convex set to itself has a fixed point
+(the set should be a subset of a finite dimensional vector space).
+
+https://en.wikipedia.org/wiki/Brouwer_fixed-point_theorem
+-/
+
+
+theorem brouwer_fixed_point {V : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    : ∀ (s : Set V), Convex ℝ s → IsCompact s → Set.Nonempty s →
+    ∀ (f : C(s, s)), ∃ x, f x = x := by {
+  intro s hcvx hcmpct hne f
+  obtain ⟨k, ⟨e⟩ ⟩ := homeo_unit_cube_of_convex_compact s hcvx hcmpct hne
+  let g := (ContinuousMap.ofClass e).comp (f.comp (ContinuousMap.ofClass e.symm))
+  obtain ⟨y, hy⟩ := @fixed_point_unit_cube k g
+  use (ContinuousMap.ofClass e.symm) y
+  have h1 : e.symm (e (f (e.symm y))) = e.symm y := congrArg e.symm hy
+  rwa [e.symm_apply_apply] at h1
+}
+
+/-- Brouwer's fixed-point theorem stated with mathlib's `Function.IsFixedPt` vocabulary. -/
+theorem brouwer_fixed_point_isFixedPt {V : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    (s : Set V) (hcvx : Convex ℝ s) (hcmpct : IsCompact s) (hne : Set.Nonempty s)
+    (f : C(s, s)) :
+    ∃ x, Function.IsFixedPt f x := by
+  simpa [Function.IsFixedPt] using brouwer_fixed_point s hcvx hcmpct hne f
+
+/-- The fixed-point set of a continuous self-map on a Brouwer domain is nonempty. -/
+theorem brouwer_fixedPoints_nonempty {V : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    (s : Set V) (hcvx : Convex ℝ s) (hcmpct : IsCompact s) (hne : Set.Nonempty s)
+    (f : C(s, s)) :
+    (Function.fixedPoints f).Nonempty := by
+  exact brouwer_fixed_point_isFixedPt s hcvx hcmpct hne f
+
+end HSFormal.Brouwer

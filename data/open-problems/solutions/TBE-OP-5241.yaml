@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5241
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5241.proved
+notes: We prove the row using `ReverseNatTail (Butterfly ⊕ BernsteinPlane.carrier)`, obtained by adjoining
+  a tail `ℕ` whose open sets are open subsets of the base `X` together with `X ∪ {k | k ≤ n}` and `univ`.
+  The base `X` is a completely normal, locally connected, separable open subspace that is neither locally
+  path connected (via `BernsteinPlane.carrier`) nor second countable (via `Butterfly`). Every point lies
+  in an open compact connected neighbourhood `X ∪ {k | k ≤ n}`, and the tail renders the space connected,
+  completely normal, noncompact, and weakly locally compact. Not checked by a human. Not claimed as new.

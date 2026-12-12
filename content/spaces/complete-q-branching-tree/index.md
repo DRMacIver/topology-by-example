@@ -1,6 +1,8 @@
 ---
 name: 'Complete $\mathbb{Q}$-branching metric tree'
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.completeQBranchingTree_not_sigmaCompact)"}
 lean:
   type: TopologyByExample.OpenProblemFrontierSpaces.CompleteQBranchingTree
   module: TopologyByExample.Spaces.OpenProblemFrontierSpaces

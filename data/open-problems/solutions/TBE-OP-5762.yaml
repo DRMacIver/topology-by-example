@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5762
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5762.disproved
+notes: '`SwingleArensGlobal` maps continuously and bijectively onto `RadialGraph Swingle.basePoint (NaturalsContinuumPower
+  ⊕ ArensSquare)` via `DenseFilterExpansion.Data.continuous_forget`. If `SwingleArensGlobal` were countably
+  compact, then the `RadialGraph` space would be countably compact, hence its closed subspace `NaturalsContinuumPower
+  ⊕ ArensSquare` (`RadialGraph.isClosedEmbedding_fibre`), its closed subspace `NaturalsContinuumPower`,
+  and its continuous surjective projection onto the discrete natural numbers `ℕ` would all be countably
+  compact, a contradiction. This is. Not checked by a human. Not claimed as new.'

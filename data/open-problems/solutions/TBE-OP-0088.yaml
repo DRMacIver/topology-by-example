@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0088
+resolution: proved
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.TierS.Op0088.lewis
+notes: >-
+  A vertical selection argument transfers interval maps with arbitrarily
+  small fibres to the hereditarily indecomposable image of a chainable
+  continuum. Bing's chain argument identifies the resulting continuum
+  with the pseudo-arc. The comparison of two spaces adapts the chain
+  construction in PolishSpacesPseudoArc, written by Gemini under the direction
+  of David R. MacIver. The literature search for weakly chainable hereditarily
+  indecomposable continua found no general proof we could verify. No priority
+  is claimed.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5162
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5162.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the product of the compact uncountable star (compact, Hausdorff, locally arc connected,
+  not separable) with the real line carrying the cofinite topology (compact, T₁, locally path connected,
+  not normal). The product is compact, locally path connected and T₁. Complete normality of the product
+  would pass to the cofinite line, and a dense countable set would project to one in the star. Not checked
+  by a human. Not claimed as new.

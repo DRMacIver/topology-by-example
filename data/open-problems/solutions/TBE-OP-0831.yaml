@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0831
+resolution: disproved
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.TierA.Op0831.not_discretely_countable_pseudocharacter
+notes: >-
+  No. A coloring on ω₂ yields a dense subspace of a binary cube. A discrete family of continuous
+  real functions has size at most ℵ₁, so all its members depend on a common bounded set of columns.
+  Countably many evaluations then distinguish the members of its closure. No countable set of
+  evaluations suffices on the whole function space. Claude Opus 5.5 reviewed the Lean proof.

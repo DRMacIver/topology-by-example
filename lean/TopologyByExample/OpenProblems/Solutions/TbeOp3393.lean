@@ -10,15 +10,11 @@ public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 
 /-!
-# TBE-OP-3393: Todorčević's Ramsey Forcing Axiom (`RFA`)
+# The finite-clique restriction of Martin’s axiom
 
-TBE-OP-3393 (Todorčević, *Partition Problems in Topology*, Ch. 7, p. 73) asks for the consistency
-of the Ramsey Forcing Axiom (`RamseyForcingAxiomConsistent`): for every symmetric 2-coloring
-`c : X → X → Bool` whose poset `P` of finite `true`-homogeneous subsets (ordered by reverse
-inclusion) satisfies the countable chain condition, every family of at most `ℵ₁` dense subsets of
-`P` is met by a filter on `P`.
-
-This file packages a `SplitByConsistentHypotheses` certificate for `RamseyForcingAxiomConsistent`:
+These results concern the finite-clique restriction of Martin’s axiom that was previously
+associated with TBE-OP-3393. It asks for a filter meeting at most `ℵ₁` dense sets in the ccc
+poset of finite monochromatic cliques of a symmetric two-coloring.
 
 * **Positive under `MA(ℵ₁)` (`of_maAlephOne`):** every finite-clique poset `P` ordered by inclusion
   is a nonempty ccc preorder (containing `∅`), so Martin's axiom at `ℵ₁` directly yields a filter
@@ -31,15 +27,14 @@ This file packages a `SplitByConsistentHypotheses` certificate for `RamseyForcin
 * Both `MA(ℵ₁)` and `CH` are certified consistent with ZFC as first-order sentences faithful at the
   ambient universe `ZFSet.{0}` (`split`).
 
-As for every `SplitByConsistentHypotheses` bundle, this certifies that `RFA` follows in Lean from
-one ZFC-consistent hypothesis and fails under another; it is not a proof that a set-theoretic
-sentence expressing `RFA` is independent of ZFC (see `TopologyByExample.Forcing.Bridge.Basic`).
+Todorčević’s question concerns reflection of the existence of an uncountable homogeneous set
+from a forcing extension. The independent split below is for the finite-clique principle.
 
 ## Main results
 
-* `of_maAlephOne`: `MartinsAxiomKappa (Cardinal.aleph 1) → RamseyForcingAxiomConsistent`.
-* `not_of_ch`: `Cardinal.continuum.{0} = Cardinal.aleph 1 → ¬ RamseyForcingAxiomConsistent`.
-* `split`: `SplitByConsistentHypotheses RamseyForcingAxiomConsistent`.
+* `of_maAlephOne`: `MartinsAxiomKappa (Cardinal.aleph 1) → FiniteCliqueForcingAxiom`.
+* `not_of_ch`: `Cardinal.continuum.{0} = Cardinal.aleph 1 → ¬ FiniteCliqueForcingAxiom`.
+* `split`: `SplitByConsistentHypotheses FiniteCliqueForcingAxiom`.
 
 This file was written by Antigravity (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -52,10 +47,23 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp3393
 open Cardinal Set TopologyByExample.Forcing TopologyByExample.SetTheory
 open TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 
-/-- Under `MA(ℵ₁)`, Todorčević's Ramsey Forcing Axiom holds: each ccc finite-clique poset is a
+/-- Martin’s axiom for at most `ℵ₁` dense sets in ccc posets of finite monochromatic cliques. -/
+def FiniteCliqueForcingAxiom : Prop :=
+  ∀ (X : Type) (c : X → X → Bool), (∀ x y, c x y = c y x) →
+    let P := {F : Finset X // ∀ x ∈ F, ∀ y ∈ F, x ≠ y → c x y = true}
+    let le (p q : P) : Prop := q.val ⊆ p.val
+    (∀ A : Set P, (∀ p ∈ A, ∀ q ∈ A, p ≠ q → ¬ ∃ r : P, le r p ∧ le r q) → A.Countable) →
+    ∀ 𝒟 : Set (Set P), #𝒟 ≤ ℵ₁ →
+      (∀ D ∈ 𝒟, ∀ p : P, ∃ d ∈ D, le d p) →
+      ∃ G : Set P, G.Nonempty ∧
+        (∀ p ∈ G, ∀ q ∈ G, ∃ r ∈ G, le r p ∧ le r q) ∧
+        (∀ p ∈ G, ∀ q : P, le p q → q ∈ G) ∧
+        ∀ D ∈ 𝒟, (G ∩ D).Nonempty
+
+/-- Under `MA(ℵ₁)`, the finite-clique forcing axiom holds: each ccc finite-clique poset is a
 nonempty ccc preorder under inclusion, so `MA(ℵ₁)` directly supplies a generic filter. -/
 theorem of_maAlephOne (hMA : MartinsAxiomKappa (Cardinal.aleph 1)) :
-    RamseyForcingAxiomConsistent := by
+    FiniteCliqueForcingAxiom := by
   intro X c _hc P le hccc 𝒟 h𝒟card h𝒟dense
   let : Preorder P :=
     { le := fun p q => p.val ⊆ q.val
@@ -76,11 +84,11 @@ theorem of_maAlephOne (hMA : MartinsAxiomKappa (Cardinal.aleph 1)) :
     fun p hp q hpq => hGlow hpq hp,
     hGmeet⟩
 
-/-- Under `CH`, Todorčević's Ramsey Forcing Axiom fails: the compatibility graph on `ℕ × Bool`
+/-- Under `CH`, the finite-clique forcing axiom fails: the compatibility graph on `ℕ × Bool`
 realises Cohen forcing `Add(ω, 1)` as a countable (hence ccc) clique poset whose `𝔠 = ℵ₁` dense
 sets forcing domain totality and disagreement with every `f : ℕ → Bool` admit no filter. -/
 theorem not_of_ch (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) :
-    ¬ RamseyForcingAxiomConsistent := by
+    ¬ FiniteCliqueForcingAxiom := by
   classical
   intro hRFA
   let c : (ℕ × Bool) → (ℕ × Bool) → Bool := fun a b => decide (a.1 ≠ b.1 ∨ a.2 = b.2)
@@ -161,11 +169,9 @@ theorem not_of_ch (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) :
   simp only [c, ne_eq, not_true_eq_false, false_or, decide_eq_true_eq] at hcompat
   exact hne hcompat.symm
 
-/-- TBE-OP-3393 (`RamseyForcingAxiomConsistent`) holds under `MA(ℵ₁)` and fails under `CH`; both
-hypotheses are certified consistent with ZFC as first-order sentences faithful at the ambient
-universe `ZFSet.{0}`. This is not a proof that a set-theoretic sentence expressing `RFA` is
-independent of ZFC, nor that Lean leaves it undecided. -/
-def split : SplitByConsistentHypotheses RamseyForcingAxiomConsistent where
+/-- The finite-clique forcing axiom holds under `MA(ℵ₁)` and fails under `CH`.
+Both hypotheses are certified consistent with ZFC. -/
+def split : SplitByConsistentHypotheses FiniteCliqueForcingAxiom where
   pos := MartinsAxiomKappa (Cardinal.aleph 1)
   neg := Cardinal.continuum.{0} = Cardinal.aleph 1
   posConsistent := martinAxiomAleph1IndependentOfZFC.toConsistentWithZFC

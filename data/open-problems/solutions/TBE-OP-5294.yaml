@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5294
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5294.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the sum of two copies of the sequentially compact Tychonoff corkscrew, which is regular,
+  sequentially compact (hence countably compact) and not completely regular. Regularity and countable
+  compactness pass to a finite sum, complete regularity passes back to a summand, and a sum of two nonempty
+  spaces is never connected. Not checked by a human. Not claimed as new.

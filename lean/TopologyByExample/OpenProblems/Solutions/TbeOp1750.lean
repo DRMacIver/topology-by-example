@@ -21,6 +21,10 @@ homeomorphism between `μ(r)` and `μ(r²)` substitutes the complete prefix code
 other, so the upper bound follows from the classification of mutual continuous images in
 `TbeOp2156` (problem TBE-OP-2156).
 
+The four known homeomorphic measures are due to Navarro-Bermúdez and Oxtoby,
+*Four topologically equivalent measures in the Cantor space*, Proc. Amer. Math. Soc.
+104 (1988), 859–860. See TBE-OP-2156 for the link to the exceptional-unit classification.
+
 The proof was written by an AI model (OpenAI's Codex, GPT-6.2 Astra) and checked by Claude
 agents and by Lean.
 

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4828
+resolution: independent
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PerfectNormal.independent4828
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.PerfectNormal.models4827
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/396"
+notes: >-
+  Countably compact perfectly normal spaces are first countable, hence sequentially
+  compact. The converse compactness implication holds in every space. This
+  equivalence in the ambient universe transfers the independence certificate for
+  TBE-OP-4827, whose sentence holds in the diamond model and fails in the
+  Solovay–Tennenbaum model.

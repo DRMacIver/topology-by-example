@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5458
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5458.proved
+notes: We prove `FrontierMined.PolishSpacesRowMUA3x107TotallyPathDisconnectedAndNotPunctiformAndNowhereLH466978`
+  using `(ℕ → ℕ) × PseudoArcConstruction.Space`. Baire space `ℕ → ℕ` is nowhere locally compact and totally
+  path-disconnected, while the pseudo-arc is a nontrivial compact connected totally path-disconnected
+  Polish space (hence not punctiform). Not checked by a human. Not claimed as new.

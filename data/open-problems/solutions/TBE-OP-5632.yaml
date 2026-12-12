@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5632
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5632.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: 'Yes. The Hilbert cube is locally bumpable: each point can be moved to every point of a small neighbourhood
+  by homeomorphisms supported in any prescribed neighbourhood. It is locally connected, and in a connected
+  open set the homeomorphisms supported in that set act transitively, because their orbits are open. Not
+  checked by a human. Not claimed as new.'

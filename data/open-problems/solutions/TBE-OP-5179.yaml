@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5179
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5179.proved
+notes: 'We prove the row using the punctured continuum cube `{f : ContinuumCube // f ≠ fun _ ↦ 1}`. As
+  an open subspace of the compact Hausdorff separable space `ContinuumCube = [0, 1]^{[0, 1]}`, it is regular,
+  locally compact (hence weakly locally compact), and separable. Every point joins to the constant `0`
+  function along the straight line `t ↦ t • f` avoiding `fun _ ↦ 1`, so it is path connected; the open
+  cover `{f | f r ≠ 1}` (`r ∈ [0, 1]`) has no countable subcover. Not checked by a human. Not claimed
+  as new.'

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-5760
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5760.disproved
+notes: 'Using `StationaryGraph.exists_above_height`, build two interleaved strictly increasing sequences
+  `a, b : ℕ → StationaryGraph.Base` with `idx (a n) < idx (b n) < idx (a (n + 1))`, constant height `1
+  / 4` along `a`, and constant height `3 / 4` along `b`. Both sequences stay in closed fibres disjoint
+  from `fibre 0 ∪ fibre 1`. If `StationaryGraph.SpaceNotTS` were countably compact, then each sequence
+  would have an accumulation point in `Base`, which must be the least upper bound of its ordinal indices
+  in `StationaryOrdinal.Index` and have the corresponding height. Interleaving forces both least upper
+  bounds to coincide, yielding `1 / 4 = 3 / 4`, a contradiction. This is. Not checked by a human. Not
+  claimed as new.'

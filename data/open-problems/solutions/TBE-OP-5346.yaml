@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5346
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5346.proved
+notes: Witnessed by `Deep1OtherPropsSpaces.AlteredContinuumCube.AlteredContinuumProduct = AlteredContinuumCube
+  × PseudoArc`, which is Urysohn (finer than `ContinuumCube × PseudoArc`), not completely regular, connected,
+  not path connected, separable, countably compact, and not sequentially compact. Not checked by a human.
+  Not claimed as new.

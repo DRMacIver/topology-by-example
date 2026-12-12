@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5772
+resolution: proved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5772.proved
+notes: >-
+  The chain is locally compact and second countable, hence sigma-compact. Its countable
+  dispersion set gives the dimension bound by the project’s sigma-compact dimension theorem.

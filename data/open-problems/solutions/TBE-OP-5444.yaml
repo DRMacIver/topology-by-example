@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5444
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5444.proved
+notes: We prove `FrontierMined.PolishSpacesRowMUA4x093TotallyPathDisconnectedAndNotFixedPointPropertyAndH8F8C2E`
+  using `(ℕ → PseudoArcConstruction.Space) ⊕ PUnit`. The countable power of the pseudo-arc is a compact
+  strongly infinite-dimensional totally path-disconnected Polish space; adding an isolated point breaks
+  the fixed-point property while preserving compactness and total path-disconnectedness. Not checked by
+  a human. Not claimed as new.

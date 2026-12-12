@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5030
+resolution: proved
+date: '2026-12-11'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OrbitReuse.op5030
+notes: Use the compact T₁ example with discontinuous inversion and a fixed apex.

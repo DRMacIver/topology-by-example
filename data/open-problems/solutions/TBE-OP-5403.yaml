@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5403
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5403.proved
+notes: We prove `PolishSpacesRowMUA3x051NotLocallyCompactAndSigmaCompactAndRigid` (in `FrontierMined`).
+  The witness is `RigidHedgehogI`, the rigid dendrite-attachment space over `Hedgehog × I`. It is Polish,
+  rigid, σ-compact (as a countable union of compact base subsets and attached dendrite subtrees), and
+  not locally compact (it contains the non-locally-compact closed subspace `Hedgehog × I`). Not checked
+  by a human. Not claimed as new.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5039
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5039.proved
+notes: We prove `HomeomorphismGroupsRowMUA3x026NotCountableHomeomorphismGroupAndStrongly2HHF4216B`. The
+  witness is `RealCoLine.Sp`, the real affine plane `ℝ × ℝ` with complements of affine lines as a subbasis.
+  It is `T₁`, strongly 2-homogeneous via affine automorphisms, fails strong local homogeneity (homeomorphisms
+  preserve lines), and has uncountably many horizontal translations. Not checked by a human. Not claimed
+  as new.

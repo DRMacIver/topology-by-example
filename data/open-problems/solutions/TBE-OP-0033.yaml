@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0033
+resolution: literature_resolution
+date: '2026-12-10'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0033.proved
+notes: >-
+  Yes. For every infinite compact Hausdorff space X, the cardinality o(X) of
+  its family of open subsets satisfies o(X)^ℵ₀ = o(X). This is the compact case
+  of Saharon Shelah, Remarks on the numbers of ideals of Boolean algebra and
+  open sets of a topology, Conclusion 2.13(2), p. 167. The proof counts open
+  sets using traces on families of basic neighborhoods and bounds the relevant
+  cardinal powers using discrete subspaces. The countable directedness of
+  discrete cardinalities follows the argument of István Juhász, Cardinal
+  Functions in Topology: Ten Years Later (1980), Theorem 4.3(b). No additional set-theoretic
+  hypothesis is needed.

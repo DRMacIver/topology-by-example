@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5206
+resolution: proved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.VaughanCharges.op5206
+notes: >-
+  Bounded-support probability charges on the clopens of Vaughan’s space form a locally path
+  connected convex subspace of a real product. Every countable set lies in a compact face.
+  Restricting to a supporting cut gives first countability, and the closed subspace of point
+  masses is nonnormal.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0467
+resolution: disproved
+date: "2026-12-10"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0467.disproved
+notes: >-
+  The closed slab defined by x(0) ≤ 1/2 cannot lie in a subspace of the
+  Hilbert cube admitting a compatible topological group structure. Clipping a
+  distant coordinate gives a perturbation of the identity. A translated
+  perturbation maps the cube back into the slab, where a fixed point would
+  force the clipped coordinate to equal one.

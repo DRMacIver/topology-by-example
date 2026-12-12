@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4244
+resolution: disproved
+date: "2026-12-09"
+contributor: "Evgenii Pavlov"
+github: ep599
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4244.disproved"
+notes: >
+  Disproves QagtPartQ2.MegaritisUnmetrizableWeightGtAlephZeroKernelFSigma (Megaritis, QAGT 35(2),
+  Question 5.6, p. 86). The compact Hausdorff one-point compactification X = OnePoint (D × [0, 1])
+  with D = ℕ → Bool discrete has topWeight X ≥ #D = 𝔠 > ℵ₀, exact small inductive dimension
+  ind(X) = 1 (with ind_∞(X) = 0 and ind_{(d, t)}(X) = 1 for all (d, t)), and dimensional kernel
+  K(X) = X \ {∞}. Any closed subset of X contained in X \ {∞} is compact in D × [0, 1] and thus
+  projects onto a finite subset of D, so K(X) cannot be a countable union of closed subsets.
+  The construction was previously described in the discussion of PR 222. Codex verified
+  the original Gemini proof against the source question. No claim of novelty is made.

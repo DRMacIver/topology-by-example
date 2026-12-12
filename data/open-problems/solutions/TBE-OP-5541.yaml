@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5541
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5541.disproved
+notes: '`BridgeProfiles.BaloghOnly` is `BiconnectedBridgeTree Balogh.Space`. Since `Balogh.Space` is uncountable,
+  the strict descendant subtrees of distinct base points form uncountably many pairwise disjoint nonempty
+  open sets, so `BridgeProfiles.BaloghOnly` is not separable. This is. Not checked by a human. Not claimed
+  as new.'

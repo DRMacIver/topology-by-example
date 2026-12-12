@@ -5,6 +5,8 @@ cross_ids:
   steen-seebach: [56]
   pi-base: S000048
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: PrimeSpectrum ℤ
   module: TopologyByExample.Spaces.PrimeIdealTopology

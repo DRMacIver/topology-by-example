@@ -2,6 +2,8 @@
 name: Dow–van Mill extremally disconnected Dowker space
 aliases: [extremally disconnected Dowker space]
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.OpenProblemLiteratureSpaces.dowVanMillEDDowker_not_countablyParacompact)"}
 lean:
   type: TopologyByExample.OpenProblemLiteratureSpaces.DowVanMillExtremallyDisconnectedDowker
   module: TopologyByExample.Spaces.OpenProblemLiteratureSpaces

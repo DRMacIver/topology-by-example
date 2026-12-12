@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5042
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5042.proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/358
+notes: Yes. Take the sum of the upper (right order) topology on the integers and an isolated point. Homeomorphisms
+  preserve the connected summand and so fix the isolated point; the orbits are open. The space is countable
+  and not discrete, so removing a non-isolated point leaves a countable dense set not equivalent to the
+  whole space. Not checked by a human. Not claimed as new.

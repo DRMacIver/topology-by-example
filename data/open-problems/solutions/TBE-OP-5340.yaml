@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5340
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5340.proved
+notes: We prove the row using `PointBlowUp` of `ClosedPointWedge ℝ (OpenExtension ConeLexicographicSquare)`.
+  Both wedge summands are normal, path connected, locally connected, first countable, σ-compact, and weakly
+  locally compact; `ℝ` is not countably compact, `OpenExtension ConeLexicographicSquare` is not completely
+  regular, not completely normal, and not separable, and `PointBlowUp` destroys `T₀` while preserving
+  and reflecting the other properties. Not checked by a human. Not claimed as new.

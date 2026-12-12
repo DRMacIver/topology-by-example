@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5740
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5740.disproved
+notes: '`RudinBernsteinSpace` is `CompleteBernsteinSpace RudinDowker.Space`. Since `RudinDowker.Space`
+  is an infinite Hausdorff space (having cardinality at least the continuum), `completeBernsteinSpace_not_weaklyLocallyCompactSpace`
+  rules out weak local compactness. This is. Not checked by a human. Not claimed as new.'

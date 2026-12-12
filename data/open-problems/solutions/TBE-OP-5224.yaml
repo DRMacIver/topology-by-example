@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5224
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5224.proved
+notes: We prove the row using `PUnit ⊕ CompactUncountableStar`. Both summands are regular, locally path
+  connected, and sequentially compact; the disjoint sum is disconnected, and `CompactUncountableStar`
+  is not first countable. Not checked by a human. Not claimed as new.

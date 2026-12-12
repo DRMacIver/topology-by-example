@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5451
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5451.proved
+notes: We prove `FrontierMined.PolishSpacesRowMUA4x100NotCompactAndSigmaCompactAndRigidAndNotDimAtMostOne`
+  using `RigidSquare ⊕ OpenRigidDendrite`. Both summands are `σ`-compact connected rigid Polish spaces;
+  `RigidSquare` is compact and contains a closed copy of `I × I` (so not dim ≤ 1), while `OpenRigidDendrite`
+  is non-compact, preventing any homeomorphism from exchanging the components. Not checked by a human.
+  Not claimed as new.

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.ConnectednessExtremes
 import Mathlib.Topology.Order.UpperLowerSetTopology
 
 /-!
@@ -27,6 +28,8 @@ The set of neighbors of zero on the other side excludes reversal. The incidence
 relation then fixes the entire second level. This propagates in both directions.
 
 This file was written by Codex (OpenAI, GPT-6) under the direction of Evgenii Pavlov.
+The additional profile results were written by Codex (OpenAI's AI model) working
+under the direction of David R. MacIver, who reviews them and is responsible for them.
 -/
 @[expose] public section
 
@@ -306,5 +309,47 @@ public theorem t0Space : T0Space X :=
   (t0Space_iff_inseparable _).2 fun _ _ hab ↦
     le_antisymm (Topology.IsUpperSet.specializes_iff_le.mp hab.symm.specializes)
       (Topology.IsUpperSet.specializes_iff_le.mp hab.specializes)
+
+/-- There are just eight points on each integer level. -/
+public theorem countable : Countable X :=
+  Injective.countable (f := fun x : X ↦ (x.n, x.i)) fun _ _ h ↦
+    extX (congrArg Prod.fst h) (congrArg Prod.snd h)
+
+/-- Any two nonempty open sets contain all points of each sufficiently high level. -/
+public theorem hyperconnected : PreirreducibleSpace X where
+  isPreirreducible_univ := by
+    rintro U V hu hv ⟨x, -, hx⟩ ⟨y, -, hy⟩
+    let z : X := ⟨max x.n y.n + 2, 0⟩
+    refine ⟨z, trivial, Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hu ?_ hx,
+      Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hv ?_ hy⟩
+    · exact Or.inr (Or.inr (by dsimp [z]; omega))
+    exact Or.inr (Or.inr (by dsimp [z]; omega))
+
+/-- Any two points have a common lower bound two levels below the lower one. -/
+public theorem ultraconnected : UltraconnectedSpace X := by
+  apply ultraconnectedSpace_iff_exists_specializes.mpr
+  intro x y
+  let z : X := ⟨min x.n y.n - 2, 0⟩
+  refine ⟨z, ?_, ?_⟩ <;> apply Topology.IsUpperSet.specializes_iff_le.mpr <;>
+    exact Or.inr (Or.inr (by dsimp [z]; omega))
+
+/-- The upward shift specialises to the identity but its inverse does not. -/
+public theorem not_compactOpenHomeoGroup : ¬ CompactOpenHomeoGroup X := by
+  intro h
+  let : TopologicalSpace (X ≃ₜ X) := compactOpenHomeoTopology X
+  have hi : IsInducing (Homeomorph.toContinuousMap : (X ≃ₜ X) → C(X, X)) := ⟨rfl⟩
+  have hs : shift 2 ⤳ Homeomorph.refl X := by
+    rw [← hi.specializes_iff, ← ContinuousMap.specializes_coe, specializes_pi]
+    intro z
+    change shift 2 z ⤳ z
+    exact Topology.IsUpperSet.specializes_iff_le.mpr (Or.inr (Or.inr
+      (show z.n + 1 < z.n + 2 by omega)))
+  have he := hs.map h.continuous_symm
+  rw [← hi.specializes_iff, ← ContinuousMap.specializes_coe, specializes_pi] at he
+  have hb : base ≤ (shift 2).symm base := Topology.IsUpperSet.specializes_iff_le.mp (he base)
+  rcases hb with hh | ⟨hh, -⟩ | hh
+  · exact (by decide : (0 : ℤ) ≠ -2) (congrArg X.n hh)
+  · exact (by decide : (-2 : ℤ) ≠ 0 + 1) hh
+  exact (by decide : ¬(0 : ℤ) + 1 < -2) hh
 
 end TopologyByExample.Spaces.SharpLayeredSpace

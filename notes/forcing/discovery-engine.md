@@ -104,16 +104,16 @@ Live bridge coverage in `Axioms/Independence/` now stands at **22 / 22 forcing a
      (Model 7b: $2^{\aleph_1} \ne \mathfrak{c}$ forces $\mathfrak{t} = \aleph_1 \ne \mathfrak{s}$).
    * `split : SplitByConsistentHypotheses RealConvergenceNumberEqualsTowerNumber` certified by Models 1 and 7b.
 
-2. **`TBE-OP-3393` (`PorterWoodsMonkSetTheory.RamseyForcingAxiomConsistent`)** —
-   `lean/TopologyByExample/OpenProblems/Solutions/TbeOp3393.lean`:
-   * Tier B (score 80), Type C (Consistency), Todorčević (*Partition Problems in Topology*, Ch. 7,
-     p. 73).
+2. **The finite-clique restriction of Martin’s axiom**
+   (`lean/TopologyByExample/OpenProblems/Solutions/TbeOp3393.lean`).
+   This was the earlier formulation of TBE-OP-3393. Todorčević’s question concerns reflection
+   from a forcing extension, so the split below applies to the earlier principle.
    * `of_maAlephOne`: holds under $\mathsf{MA}(\aleph_1)$ (every ccc finite-clique poset is a
      nonempty ccc preorder under inclusion).
    * `not_of_ch`: fails under $\mathsf{CH}$ (the compatibility graph on $\mathbb{N} \times \mathrm{Bool}$
      realises Cohen forcing $\mathrm{Add}(\omega, 1)$ as a countable clique poset whose $\mathfrak{c} = \aleph_1$
      totality and anti-diagonal dense sets admit no generic filter).
-   * `split : SplitByConsistentHypotheses RamseyForcingAxiomConsistent` certified by Models 4 and 1.
+   * `split : SplitByConsistentHypotheses FiniteCliqueForcingAxiom` certified by Models 4 and 1.
 
 3. **`TBE-OP-4521` (`FrontierMined.ChFrontier01CccAndNotCountTightAndT5`)** —
    `lean/TopologyByExample/OpenProblems/Solutions/TbeOp4521.lean`:

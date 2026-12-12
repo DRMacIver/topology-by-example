@@ -1,0 +1,10 @@
+problem_id: TBE-OP-5334
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5334.proved
+notes: Proves `FrontierMined.OtherPropertiesRowMUA5x220CompletelyRegularAndLocallyPathConnectedAndFirsH3B800E`
+  using `ConnectedEberleinComb.Space`. Not checked by a human. Not claimed as new.

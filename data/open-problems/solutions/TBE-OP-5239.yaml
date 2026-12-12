@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5239
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5239.proved
+notes: We prove the row using `LongLexicographicRay × Prop`. The long lexicographic ray is connected,
+  locally connected, T₁, normal, not path connected, not Lindelöf, and sequentially compact; multiplying
+  by the Sierpiński space `Prop` destroys complete normality while preserving these properties. Not checked
+  by a human. Not claimed as new.

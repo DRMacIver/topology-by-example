@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5369
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5369.proved
+notes: Witnessed by the dyadic l2-group `DyadicL2Group = {x in l2(N, R) | forall n, x n in 2^(-n) Z}`,
+  a closed additive subgroup of l2(N, R) with finitely supported elements countable dense (Polish). Countable
+  coordinate projections make it totally disconnected (hence totally path-disconnected), an Erdos-style
+  orthogonal walk shows it is not zero-dimensional (hence not linearly orderable), and a complete-metric
+  back-and-forth with clopen cylinder translations proves countable dense homogeneity. Not checked by
+  a human. Not claimed as new.

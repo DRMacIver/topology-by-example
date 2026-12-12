@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5648
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5648.disproved
+notes: '`KnasterNonUrysohnBouquet` is `KnasterDowkerBouquet NonUrysohn`. Since `NonUrysohn` is nonempty
+  and $T_1$, `KnasterKuratowskiFan` embeds as a closed subspace of `KnasterNonUrysohnBouquet`, ruling
+  out countable compactness. This is. Not checked by a human. Not claimed as new.'

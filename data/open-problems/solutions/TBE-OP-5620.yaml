@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5620
+resolution: disproved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5620.disproved
+notes: Choosing one ordinary point per natural-numbered corkscrew index gives an infinite subset of `HewittBernsteinTPD.Space`
+  all of whose subsets are closed by `HewittBernsteinTPD.isClosed_of_injOn_index`. Hence the space is
+  not countably compact. This is. Not checked by a human. Not claimed as new.

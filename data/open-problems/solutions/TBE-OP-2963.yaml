@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2963
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0532.not_universal
+notes: >-
+  No. The ZFC first-countable omega-bounded Hausdorff example has a dense sigma-compact subset
+  with noncompact closure. Aurichi, Topology Appl. 156 (2009), 775–782,
+  doi:10.1016/j.topol.2008.09.015. Our proof uses a graph compactification along the lines of
+  Juhász, van Mill and Weiss, Israel J. Math. 194 (2013), 745–766, Thms. 3.4 and 4.1–4.3,
+  doi:10.1007/s11856-012-0062-8.

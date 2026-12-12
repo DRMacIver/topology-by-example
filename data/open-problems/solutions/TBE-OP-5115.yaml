@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5115
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5115.proved
+notes: We prove `HomeomorphismGroupsRowMUA3x102NotStronglyLocallyHomogeneousAndAdmitsTopolH333EA5`. The
+  witness is the additive topological group `ℝ × ℚ`, which is non-compact and fails strong local homogeneity
+  because any homeomorphism supported in `(-1, 1) × ℚ` fixes `(2, 0)` and preserves the connected component
+  `ℝ × {0}`. Not checked by a human. Not claimed as new.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5218
+resolution: proved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.VaughanCharges.op5218
+notes: >-
+  The bounded-support charge space on Vaughan’s space is regular and locally path connected.
+  It is first countable and countably compact, hence sequentially compact, and contains a
+  closed copy of the nonnormal Vaughan space.

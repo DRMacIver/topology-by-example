@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5303
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5303.proved
+notes: We prove the row using `ClosedPointWedge (ClosedPointWedge (ℕ → ℝ) KirchSpace) CompactUncountableStar`.
+  All three summands are Hausdorff, connected, locally connected, and Lindelöf; `ℕ → ℝ` is not σ-compact,
+  `KirchSpace` is neither path connected nor Urysohn (`T₂.₅`), and `CompactUncountableStar` fails CCC
+  (hence is not separable). Not checked by a human. Not claimed as new.

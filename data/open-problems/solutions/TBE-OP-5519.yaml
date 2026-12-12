@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5519
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5519.proved
+notes: Every compact subset of Appert space is finite (`Appert.anticompactSpace`). Its special point `0`
+  is the unique non-isolated point, so every autohomeomorphism fixes `0`, while every other point is isolated.
+  Hence every point-evaluation fibre `{h | h x = h₀ x}` is open in the compact-open topology (being `univ`
+  for `x = 0` and `[{x}, {h₀ x}]` otherwise), so the pointwise criterion applies. Not checked by a human.
+  Not claimed as new.

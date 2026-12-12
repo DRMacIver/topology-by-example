@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5682
+resolution: disproved
+date: '2026-12-11'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5682.disproved
+notes: >-
+  The lift to a closed extension preserves and reflects compact-open convergence and
+  commutes with inversion. Continuity on the extension would therefore contradict
+  discontinuity of inversion on the first uncountable ordinal.

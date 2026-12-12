@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1298
+resolution: literature_resolution
+date: "2026-12-11"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1298.disproved
+notes: >-
+  A negative answer following Tkachenko, Tkachuk, Wilson and Yaschenko,
+  No submaximal topology on a countable set is T₁-complementary,
+  Proc. Amer. Math. Soc. 128 (2000), 287–297, Theorem 3.6.
+  Construct a crowded Hausdorff refinement on the rationals in which discrete
+  sets are closed. A T₁-complement would have a minimal infinite closed set,
+  discrete in the original topology, contradicting the common closed sets
+  condition and crowdedness.

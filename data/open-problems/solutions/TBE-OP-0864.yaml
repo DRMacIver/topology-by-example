@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0864
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0864.disproved
+notes: >-
+  Extend Novák's selection in βℕ (Fund. Math. 40, 1953, Theorem 3) to choose one free ultrafilter
+  from each orbit of the adjacent swap. The original and permuted sequences of principal
+  ultrafilters have complementary sets of free limits. In a closed subspace of a countably compact
+  group, the product sequence has a limit along some free ultrafilter in the ambient group.
+  Cancellation then makes convergence of the two factors equivalent along that ultrafilter. Claude
+  Opus 5.5 reviewed the Lean proof.

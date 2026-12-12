@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
+public import TopologyByExample.OpenProblems.Opit2Ch01To17
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Theorems.Submetrizable
@@ -421,20 +422,21 @@ abbrev IsUltrafilterNatAdd (p q r : Ultrafilter ℕ) : Prop :=
   ∀ A : Set ℕ, A ∈ r ↔ {m : ℕ | {n : ℕ | m + n ∈ A} ∈ q} ∈ p
 
 /-- `(uG, ι, mul)` is the *`LUC`-compactification* of a Hausdorff topological group `G`: a compact
-Hausdorff right-topological semigroup containing `G` densely via `ι` so that every left
-translation by `ι g` is continuous and `uG` is universal for continuous maps from `G` into
-compact right-topological semigroups with continuous left translations by the image of `G`. -/
+Hausdorff right-topological semigroup containing `G` densely via `ι`. The left action of `G`
+on `uG` is jointly continuous, and the compactification is universal for continuous
+homomorphisms into compact Hausdorff right-topological semigroups with a jointly continuous
+left action induced by the homomorphism. -/
 abbrev IsLUCCompactification (G : Type) [Group G] [TopologicalSpace G] (uG : Type)
     [Semigroup uG] [TopologicalSpace uG] (ι : G → uG) : Prop :=
   CompactSpace uG ∧ T2Space uG ∧ Dense (range ι) ∧ Continuous ι ∧
   (∀ g h : G, ι (g * h) = ι g * ι h) ∧
   (∀ y : uG, Continuous (fun x : uG => x * y)) ∧
-  (∀ g : G, Continuous (fun y : uG => ι g * y)) ∧
+  Continuous (fun p : G × uG => ι p.1 * p.2) ∧
   ∀ (T : Type) [Semigroup T] [TopologicalSpace T] (f : G → T),
     CompactSpace T → T2Space T → Continuous f →
     (∀ g h : G, f (g * h) = f g * f h) →
     (∀ y : T, Continuous (fun x : T => x * y)) →
-    (∀ g : G, Continuous (fun y : T => f g * y)) →
+    Continuous (fun p : G × T => f p.1 * p.2) →
     ∃ φ : uG → T, Continuous φ ∧ (∀ x y : uG, φ (x * y) = φ x * φ y) ∧
       ∀ g : G, φ (ι g) = f g
 
@@ -564,37 +566,7 @@ abbrev filterSpaceTop (ℱ : Filter ℕ) : TopologicalSpace (Option ℕ) :=
 homeomorphic to the subspace of maximal elements of a Scott domain `(D, ≤)` with its Scott
 topology. -/
 abbrev IsScottDomainRepresentable (X : Type u) [TopologicalSpace X] : Prop :=
-  ∃ (D : Type u) (po : PartialOrder D),
-    let isDir (S : Set D) : Prop :=
-      S.Nonempty ∧ ∀ a ∈ S, ∀ b ∈ S, ∃ c ∈ S, po.le a c ∧ po.le b c
-    let hasSup (S : Set D) (s : D) : Prop :=
-      (∀ a ∈ S, po.le a s) ∧ ∀ u : D, (∀ a ∈ S, po.le a u) → po.le s u
-    let isCompactEl (k : D) : Prop :=
-      ∀ S : Set D, ∀ s : D, isDir S → hasSup S s → po.le k s → ∃ a ∈ S, po.le k a
-    let tScott : TopologicalSpace D :=
-      { IsOpen := fun U =>
-          (∀ a ∈ U, ∀ b : D, po.le a b → b ∈ U) ∧
-          ∀ S : Set D, ∀ s : D, isDir S → hasSup S s → s ∈ U → (S ∩ U).Nonempty
-        isOpen_univ := ⟨fun _ _ _ _ => trivial, fun _ _ hS _ _ =>
-          let ⟨a, ha⟩ := hS.1; ⟨a, ha, trivial⟩⟩
-        isOpen_inter := fun _ _ hU hV =>
-          ⟨fun a ha b hab => ⟨hU.1 a ha.1 b hab, hV.1 a ha.2 b hab⟩,
-           fun S s hS hs hUV =>
-            let ⟨a, haS, haU⟩ := hU.2 S s hS hs hUV.1
-            let ⟨b, hbS, hbV⟩ := hV.2 S s hS hs hUV.2
-            let ⟨c, hcS, hac, hbc⟩ := hS.2 a haS b hbS
-            ⟨c, hcS, hU.1 a haU c hac, hV.1 b hbV c hbc⟩⟩
-        isOpen_sUnion := fun _ h𝒮 =>
-          ⟨fun a ⟨U, hU, haU⟩ b hab => ⟨U, hU, (h𝒮 U hU).1 a haU b hab⟩,
-           fun S s hS hs ⟨U, hU, hsU⟩ =>
-            let ⟨a, haS, haU⟩ := (h𝒮 U hU).2 S s hS hs hsU
-            ⟨a, haS, U, hU, haU⟩⟩ }
-    (∀ S : Set D, isDir S → ∃ s : D, hasSup S s) ∧
-    (∀ S : Set D, (∃ u : D, ∀ a ∈ S, po.le a u) → ∃ s : D, hasSup S s) ∧
-    (∀ d : D, isDir {k : D | isCompactEl k ∧ po.le k d} ∧
-      hasSup {k : D | isCompactEl k ∧ po.le k d} d) ∧
-    Nonempty (@Homeomorph X {d : D // ∀ e : D, po.le d e → e = d} _
-      (@instTopologicalSpaceSubtype D _ tScott))
+  Opit2Ch01To17.IsScottDomainRepresentable X
 
 /-- A topological space `X` has *Haver's property C* (Addis--Gresham) if for every sequence `𝒰_n`
 of open covers of `X` there is a sequence `𝒱_n` of pairwise disjoint open collections such that
@@ -1027,12 +999,20 @@ def ArhangelskiiExtremallyDisconnectedGroupSquareCountableOTightness : Prop :=
     IsTopologicalGroup G → T2Space G → ExtremallyDisconnected G →
     HasCountableOTightness (G × G)
 
-/-- Yashchenko / Arhangel'skii Problem 6.24 (p. 31): Does every Moscow Hausdorff topological
-group have countable `o`-tightness? -/
+/-- A group has countable `g`-tightness if each point of the closure of a regular open set
+is in the closure of a subset that can be right-multiplied by a single `G_δ` through the identity
+without leaving that open set. -/
+abbrev HasCountableGTightness (G : Type) [Group G] [TopologicalSpace G] : Prop :=
+  ∀ U : Set G, U = interior (closure U) → ∀ x ∈ closure U,
+    ∃ A : Set G, ∃ P : Set G, x ∈ closure A ∧ IsGδ P ∧ (1 : G) ∈ P ∧
+      ∀ a ∈ A, ∀ p ∈ P, a * p ∈ U
+
+/-- Yaschenko's question (Arhangel’skii, Problem 3.26): must a Moscow topological group
+have countable `g`-tightness? -/
 def YashchenkoMoscowGroupCountableOTightness : Prop :=
   ∀ (G : Type) [Group G] [TopologicalSpace G],
     IsTopologicalGroup G → T2Space G → IsMoscowSpace G →
-    HasCountableOTightness G
+    HasCountableGTightness G
 
 /-- Arhangel'skii Problem 6.25 (p. 31): Does every dense subgroup of a Hausdorff topological
 group of countable `o`-tightness also have countable `o`-tightness? -/
@@ -1053,14 +1033,15 @@ def ArhangelskiiFreeAbelianGroupFirstCountableIsMoscow : Prop :=
   ∀ (X A : Type) [TopologicalSpace X] [CommGroup A] [TopologicalSpace A] (ι : X → A),
     FirstCountableTopology X → IsFreeAbelianTopologicalGroup X A ι → IsMoscowSpace A
 
-/-- Arhangel'skii Problem 7.28 (p. 36): If `X` is a first-countable Tychonoff space, is `F(X)`
-`C`-embedded in its Dieudonné completion (equivalently, is `F(X)` a `PT`-group or `C`-embedded
-in `F(μX)`)? -/
+/-- Arhangel'skii Problem 7.28 (p. 36): If `X` is first countable, is its free topological
+group `C`-embedded in the free topological group of its Dieudonné completion? -/
 def ArhangelskiiFreeGroupFirstCountableCEmbeddedInDieudonne : Prop :=
-  ∀ (X F μF : Type) [TopologicalSpace X] [Group F] [TopologicalSpace F]
-    [TopologicalSpace μF] (ι : X → F) (i : F → μF),
-    FirstCountableTopology X → IsFreeTopologicalGroup X F ι →
-    IsDieudonneCompletion F μF i → IsCEmbedded (range i)
+  ∀ (X μX F Fμ : Type) [TopologicalSpace X] [TopologicalSpace μX]
+    [Group F] [Group Fμ] [TopologicalSpace F] [TopologicalSpace Fμ]
+    (i : X → μX) (ι : X → F) (j : μX → Fμ) (φ : F →* Fμ),
+    FirstCountableTopology X → IsDieudonneCompletion X μX i →
+    IsFreeTopologicalGroup X F ι → IsFreeTopologicalGroup μX Fμ j →
+    Continuous φ → (∀ x, φ (ι x) = j (i x)) → IsCEmbedded (range φ)
 
 /-- Arhangel'skii Problem 7.31(a) (p. 37): If `X` is a paracompact `p`-space, must its Markov
 free topological group `F(X)` be paracompact? -/
@@ -1282,7 +1263,7 @@ subset admit a Tychonoff connectification (a connected Tychonoff space containin
 -/
 def GruenhageMetrizableNoCompactOpenTychonoffConnectification : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
-    MetrizableSpace X → (∀ U : Set X, IsOpen U → U.Nonempty → ¬ IsCompact U) →
+    Nonempty X → MetrizableSpace X → (∀ U : Set X, IsOpen U → U.Nonempty → ¬ IsCompact U) →
     ∃ (Y : Type) (_ : TopologicalSpace Y) (e : X → Y),
       T35Space Y ∧ ConnectedSpace Y ∧ IsEmbedding e ∧ Dense (range e)
 
@@ -1561,7 +1542,7 @@ def KunziDevelopableQuasiMetrizableIsNonArchimedean : Prop :=
 spaces and `X` is completely metrizable, must `Y` also be completely metrizable? -/
 def MarciszewskiPelantUEquivPreservesCompleteMetrizability : Prop :=
   ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y],
-    T35Space X → T35Space Y → AreUEquivalent X Y →
+    T35Space X → T35Space Y → MetrizableSpace Y → AreUEquivalent X Y →
     IsCompletelyMetrizableSpace X → IsCompletelyMetrizableSpace Y
 
 /-- Marciszewski--Pelant Problem 2.18(b) (p. 351): If `X` and `Y` are Tychonoff spaces, `X` is
@@ -1569,7 +1550,7 @@ completely metrizable, and there is a uniformly continuous surjection `C_p(X) �
 `Y` be completely metrizable? -/
 def MarciszewskiPelantUnifContSurjectionCpPreservesCompleteMetrizability : Prop :=
   ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (Φ : CpSpace X → CpSpace Y),
-    T35Space X → T35Space Y → IsCompletelyMetrizableSpace X →
+    T35Space X → T35Space Y → MetrizableSpace Y → IsCompletelyMetrizableSpace X →
     IsCpUnifCont Φ → Surjective Φ →
     IsCompletelyMetrizableSpace Y
 
@@ -1589,7 +1570,7 @@ def MarciszewskiTEquivPreservesAbsoluteFSigmaDelta : Prop :=
 space preserved by `u`-equivalence? -/
 def MarciszewskiUEquivPreservesScatteredMetrizable : Prop :=
   ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y],
-    T35Space X → T35Space Y → AreUEquivalent X Y →
+    T35Space X → T35Space Y → MetrizableSpace Y → AreUEquivalent X Y →
     MetrizableSpace X → ScatteredSpace X →
     MetrizableSpace Y ∧ ScatteredSpace Y
 
@@ -1890,7 +1871,7 @@ def VanDeVelNormalUniformConvexSystemCompactSelection : Prop :=
   ∀ (X Y : Type) [TopologicalSpace X] [MetricSpace Y] (𝒞 : Set (Set Y)) (Φ : X → Set Y),
     NormalSpace X → T1Space X →
     (∀ y : Y, {y} ∈ 𝒞) →
-    (∀ 𝒜 : Set (Set Y), 𝒜.Nonempty → 𝒜 ⊆ 𝒞 → ⋂₀ 𝒜 ∈ 𝒞) →
+    (∀ 𝒜 : Set (Set Y), 𝒜.Nonempty → 𝒜 ⊆ 𝒞 → (⋂₀ 𝒜).Nonempty → ⋂₀ 𝒜 ∈ 𝒞) →
     (∀ 𝒜 : Set (Set Y), 𝒜.Nonempty → 𝒜 ⊆ 𝒞 →
       (∀ A ∈ 𝒜, ∀ B ∈ 𝒜, A ⊆ B ∨ B ⊆ A) → ⋃₀ 𝒜 ∈ 𝒞) →
     (∀ C ∈ 𝒞, IsConnected C) →
@@ -1913,7 +1894,7 @@ def VanDeVelParacompactUniformConvexSystemClosedSelection : Prop :=
   ∀ (X Y : Type) [TopologicalSpace X] [MetricSpace Y] (𝒞 : Set (Set Y)) (Φ : X → Set Y),
     ParacompactSpace X → T2Space X → CompleteSpace Y →
     (∀ y : Y, {y} ∈ 𝒞) →
-    (∀ 𝒜 : Set (Set Y), 𝒜.Nonempty → 𝒜 ⊆ 𝒞 → ⋂₀ 𝒜 ∈ 𝒞) →
+    (∀ 𝒜 : Set (Set Y), 𝒜.Nonempty → 𝒜 ⊆ 𝒞 → (⋂₀ 𝒜).Nonempty → ⋂₀ 𝒜 ∈ 𝒞) →
     (∀ 𝒜 : Set (Set Y), 𝒜.Nonempty → 𝒜 ⊆ 𝒞 →
       (∀ A ∈ 𝒜, ∀ B ∈ 𝒜, A ⊆ B ∨ B ⊆ A) → ⋃₀ 𝒜 ∈ 𝒞) →
     (∀ C ∈ 𝒞, IsConnected C) →
@@ -2127,7 +2108,7 @@ def HjorthTurbulenceDichotomyAllPolishGroupActions : Prop :=
   ∀ (G X : Type) [Group G] [TopologicalSpace G] [tX : TopologicalSpace X] (act : G → X → X),
     IsTopologicalGroup G → PolishSpace G → PolishSpace X → IsContinuousAction act →
     (∃ (Y : Set X) (τ : TopologicalSpace Y),
-      IsBorelSet Y ∧ (∀ g : G, ∀ y ∈ Y, act g y ∈ Y) ∧
+      Y.Nonempty ∧ IsBorelSet Y ∧ (∀ g : G, ∀ y ∈ Y, act g y ∈ Y) ∧
       @PolishSpace Y τ ∧
       (∀ U : Set Y, (@instTopologicalSpaceSubtype X _ tX).IsOpen U → τ.IsOpen U) ∧
       ∃ actY : G → Y → Y, (∀ g : G, ∀ y : Y, (actY g y).val = act g y.val) ∧

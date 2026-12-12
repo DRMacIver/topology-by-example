@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0056
+resolution: proved
+date: "2026-12-10"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0056.proved
+notes: >-
+  For compact metrizable spaces, t-equivalence preserves every finite upper bound
+  on covering dimension. Closed coordinate matchings cover one base by countably
+  many compact subsets that embed in the other. Closed-subspace monotonicity and the
+  countable closed sum theorem transfer each bound. Apply the same argument to the
+  inverse homeomorphism to obtain equality.

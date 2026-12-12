@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5260
+resolution: proved
+date: '2026-12-11'
+contributor: lucaswiman
+github: lucaswiman
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5260.proved
+notes: We prove the row using the disjoint sum `ℝ ⊕ CompactUncountableStar`. Both summands are regular,
+  completely normal, locally path connected, and weakly locally compact; `ℝ` is not compact and `CompactUncountableStar`
+  is not first countable. Not checked by a human. Not claimed as new.
