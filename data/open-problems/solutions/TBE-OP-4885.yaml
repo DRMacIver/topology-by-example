@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4885
+resolution: proved
+date: "2026-12-12"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4885.proved
+notes: >-
+  A countable T₁ example on rational heights. Lowering the cutoff in a basic open set
+  gives a way-below neighbourhood. Almost disjoint closed branches ensure that every
+  compact set has empty interior.

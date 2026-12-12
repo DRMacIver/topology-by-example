@@ -24,7 +24,6 @@ public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02
-public import TopologyByExample.Spaces.BrianStack
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.ClosedRealRayProperties
@@ -46,6 +45,7 @@ public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Spaces.KhalimskyOmegaOne
 public import TopologyByExample.Spaces.KnasterNyikosBouquet
 public import TopologyByExample.Spaces.LongLine
+public import TopologyByExample.Spaces.LongOrderBounds
 public import TopologyByExample.Spaces.LongSpaceCardinalities
 public import TopologyByExample.Spaces.MisraPart02
 public import TopologyByExample.Spaces.MisraPart03
@@ -109,7 +109,6 @@ public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
-public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -130,7 +129,6 @@ public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.KatetovMetacompact
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
-public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.ManifoldArcs
@@ -160,6 +158,7 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -179,11 +178,11 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UniformCone
-public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -350,32 +349,6 @@ example : Nonempty TopologyByExample.BingHArcSpace :=
     inferInstance
 -- Condition nontrivial of bing-h-arc-space
 example : Nontrivial TopologyByExample.BingHArcSpace :=
-    inferInstance
--- brian-stack
-noncomputable example : TopologicalSpace TopologyByExample.BrianStack.Space := inferInstance
--- brian-stack: cardinality-c = true
-example : Cardinal.mk TopologyByExample.BrianStack.Space = Cardinal.continuum :=
-    TopologyByExample.BrianStack.cardinality
--- brian-stack: first-countable = true
-example : FirstCountableTopology TopologyByExample.BrianStack.Space :=
-    TopologyByExample.BrianStack.first_countable
--- brian-stack: lindelof = true
-example : LindelofSpace TopologyByExample.BrianStack.Space :=
-    TopologyByExample.BrianStack.lindelof
--- brian-stack: pseudocompact = false
-example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.BrianStack.Space) :=
-    TopologyByExample.BrianStack.not_pseudocompact
--- brian-stack: scattered = true
-example : TopologyByExample.ScatteredSpace TopologyByExample.BrianStack.Space :=
-    TopologyByExample.BrianStack.scattered
--- brian-stack: submetrizable = true
-example : TopologyByExample.SubmetrizableSpace TopologyByExample.BrianStack.Space :=
-    TopologyByExample.BrianStack.submetrizable
--- Condition nonempty of brian-stack
-example : Nonempty TopologyByExample.BrianStack.Space :=
-    inferInstance
--- Condition nontrivial of brian-stack
-example : Nontrivial TopologyByExample.BrianStack.Space :=
     inferInstance
 -- butterfly-space
 noncomputable example : TopologicalSpace TopologyByExample.Butterfly := inferInstance
@@ -748,6 +721,9 @@ example : ∃ o : LinearOrder TopologyByExample.LongLine, @OrderTopology Topolog
 -- long-line: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LongLine :=
     TopologyByExample.LongLine.locallyArcConnectedSpace
+-- long-line: omega-bounded = true
+example : ∀ s : Set TopologyByExample.LongLine, s.Countable → IsCompact (closure s) :=
+    TopologyByExample.LongLine.omegaBounded
 -- long-line: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.LongLine :=
     TopologyByExample.LongLine.instPathPreconnectedSpace
@@ -757,9 +733,6 @@ example : ¬(PerfectlyNormalSpace TopologyByExample.LongLine) :=
 -- long-line: sequentially-compact = true
 example : SeqCompactSpace TopologyByExample.LongLine :=
     TopologyByExample.LongLine.instSeqCompactSpace
--- long-line: weakly-lindelof = false
-example : ¬(TopologyByExample.WeaklyLindelofSpace TopologyByExample.LongLine) :=
-    TopologyByExample.WeaklyLindelofSpace.not_of_bounded (fun hs ↦ (TopologyByExample.LongLine.bddAbove_bddBelow_of_countable hs).1)
 -- long-line: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.LongLine :=
     TopologyByExample.LongLine.instWeaklyLocallyCompactSpace
@@ -960,12 +933,18 @@ example : ¬(CompletelyNormalSpace TopologyByExample.OmegaOneTailKhalimskyOmegaO
 -- omega-one-tail-khalimsky-omega-one: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne :=
     TopologyByExample.OmegaOneTailKhalimskyOmegaOne.countablyCompactSpace
+-- omega-one-tail-khalimsky-omega-one: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailKhalimskyOmegaOne :=
+    TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-khalimsky-omega-one: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne :=
     TopologyByExample.OmegaOneTailKhalimskyOmegaOne.locallyConnectedSpace
 -- omega-one-tail-khalimsky-omega-one: locally-path-connected = false
 example : ¬(LocallyPathConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) :=
     TopologyByExample.OmegaOneTailKhalimskyOmegaOne.not_locallyPathConnectedSpace
+-- omega-one-tail-khalimsky-omega-one: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailKhalimskyOmegaOne, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-khalimsky-omega-one: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne :=
     TopologyByExample.OmegaOneTailKhalimskyOmegaOne.scatteredSpace
@@ -1024,9 +1003,6 @@ example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.Rational
 -- rational-sequence-topology: first-countable = true
 example : FirstCountableTopology TopologyByExample.RationalSequence :=
     TopologyByExample.RationalSequence.instFirstCountableTopology
--- rational-sequence-topology: locally-countable = true
-example : TopologyByExample.LocallyCountableSpace TopologyByExample.RationalSequence :=
-    TopologyByExample.RationalSequence.locallyCountable
 -- rational-sequence-topology: pseudocompact = false
 example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.RationalSequence) :=
     TopologyByExample.RationalSequence.not_pseudocompactSpace
@@ -1112,9 +1088,6 @@ example : TopologyByExample.CWComplexSpace (Metric.sphere (0 : EuclideanSpace �
 -- sphere: dim-at-most-one = false
 example : ¬(TopologyByExample.DimAtMostOneSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
     TopologyByExample.PolishSpaces.not_dimAtMostOneSpace_sphere
--- sphere: embeddable-in-euclidean-space = true
-example : TopologyByExample.EuclideanEmbeddable (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
-    TopologyByExample.EuclideanEmbeddable.euclidean_subspace
 -- sphere: euler-characteristic-zero = false
 example : ¬(TopologyByExample.EulerCharacteristicZeroSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
     TopologyByExample.CWManifolds.sphere_not_eulerCharacteristicZero
