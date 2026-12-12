@@ -55,6 +55,7 @@ public import TopologyByExample.Spaces.VanMill.General
 public import TopologyByExample.Theorems.AbelianMinimal
 public import TopologyByExample.Theorems.AbelianOrbitFinite
 public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.AntiSequential
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcIndiscreteProduct
 public import TopologyByExample.Theorems.ArcLikePlanarity
@@ -186,6 +187,7 @@ public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.FunctionHomeoFixed
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HahnMazurkiewicz
+public import TopologyByExample.Theorems.HarvestedImplications
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HereditarilyDecomposable
 public import TopologyByExample.Theorems.HereditarilyUnicoherentSubcontinua
@@ -200,6 +202,7 @@ public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteFactorArcs
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -256,6 +259,7 @@ public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PointwiseHSpace
 public import TopologyByExample.Theorems.PointwiseSeparation
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishGraph
 public import TopologyByExample.Theorems.PolishLineCompact
 public import TopologyByExample.Theorems.PolishLineSums
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
@@ -341,6 +345,8 @@ public import TopologyByExample.Theorems.UniformConeCovering
 public import TopologyByExample.Theorems.UniformConeLocalProperties
 public import TopologyByExample.Theorems.UniformConeTransfers
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.WeakConvergence
+public import TopologyByExample.Theorems.WeakSeparationPFA
 public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WellOrder
@@ -515,10 +521,18 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] [T1Space X] :
     ZeroDimensionalSpace X :=
     TopologyByExample.zeroDimensional_of_almostDiscrete
+-- anticompact-implies-no-injective-convergent-sequence: Anticompact spaces have no nontrivial convergent sequence
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] :
+    ¬(TopologyByExample.HasNontrivialConvergentSequence X) :=
+    TopologyByExample.not_hasNontrivialConvergentSequence_of_anticompactSpace
 -- anticompact-t1-weakly-locally-compact-implies-discrete: Weakly locally compact T₁ anticompact spaces are discrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [T1Space X] [WeaklyLocallyCompactSpace X] :
     DiscreteTopology X :=
     TopologyByExample.discreteTopology_of_anticompactSpace_of_t1Space_of_weaklyLocallyCompactSpace
+-- anticompact-weakly-locally-compact-implies-alexandrov: Weakly locally compact anticompact spaces are Alexandrov
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [WeaklyLocallyCompactSpace X] :
+    AlexandrovDiscrete X :=
+    TopologyByExample.alexandrovDiscrete_of_anticompactSpace_of_weaklyLocallyCompactSpace
 -- arc-connected-less-than-continuum-implies-subsingleton: Arc-connected spaces smaller than continuum have at most one point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) :
     Subsingleton X :=
@@ -799,6 +813,10 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.Ho
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] :
     ∀ s : Set X, s.Countable → IsCompact (closure s) :=
     fun _ _ ↦ isClosed_closure.isCompact
+-- compact-kc-square-implies-t2: A compact space with a KC square is Hausdorff
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.KCSquare X] :
+    T2Space X :=
+    TopologyByExample.t2Space_of_compactSpace_of_kcSquare
 -- compact-metric-no-separated-sequence: Compact metric sets contain no infinite uniformly separated sequence
 noncomputable example := @TopologyByExample.CompleteErdos.no_compact_separated_sequence
 assert_standard_axioms TopologyByExample.CompleteErdos.no_compact_separated_sequence
@@ -1297,6 +1315,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteFundamentalGr
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteHomeomorphismGroup X] :
     TopologyByExample.CountableHomeomorphismGroup X :=
     TopologyByExample.HomeoGroups.finiteHomeomorphismGroup_countableHomeomorphismGroup
+-- finite-implies-anticompact: Finite spaces are anticompact
+example (X : Type u) [TopologicalSpace X] [Finite X] :
+    TopologyByExample.AnticompactSpace X :=
+    TopologyByExample.AnticompactSpace.of_finite
 -- finite-implies-compact: Finite spaces are compact
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     CompactSpace X :=
@@ -1576,6 +1598,10 @@ example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X] [T
 -- locally-connected-nested-subcontinua-degenerate: Local connectedness and nested subcontinua
 noncomputable example := @TopologyByExample.HasNestedSubcontinua.subsingleton_of_locallyConnected
 assert_standard_axioms TopologyByExample.HasNestedSubcontinua.subsingleton_of_locallyConnected
+-- locally-connected-zero-dimensional-separable-implies-second-countable: Locally connected zero-dimensional separable spaces are second countable
+example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] [TopologicalSpace.SeparableSpace X] :
+    SecondCountableTopology X :=
+    TopologyByExample.HarvestedImplications.secondCountable_of_locallyConnected_zeroDimensional_separable
 -- locally-injective-final-locally-arc-connected: Local arc connectedness for final topologies given by locally injective maps
 noncomputable example := @TopologyByExample.locallyArcConnectedSpace_of_final
 assert_standard_axioms TopologyByExample.locallyArcConnectedSpace_of_final
@@ -1617,6 +1643,10 @@ assert_standard_axioms TopologyByExample.HasNestedSubcontinua.totallyPathDisconn
 -- no-circle-connected-sets-contain-arcs: Connected subsets contain their endpoint arcs
 noncomputable example := @TopologyByExample.NoSimpleClosedCurve.arc_subset_of_isPreconnected
 assert_standard_axioms TopologyByExample.NoSimpleClosedCurve.arc_subset_of_isPreconnected
+-- noetherian-d-space-first-countable-implies-countable: First-countable Noetherian $d$-spaces are countable
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.DSpace X] [FirstCountableTopology X] :
+    Countable X :=
+    TopologyByExample.HarvestedImplications.countable_of_noetherian_dSpace_firstCountable
 -- noetherian-implies-compact-open-basis: Noetherian spaces have a basis of compact open sets
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
     PrespectralSpace X :=
@@ -1902,6 +1932,10 @@ example (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
 -- pfa-implies-ma-aleph-one: The Proper Forcing Axiom implies Martin’s axiom at $\aleph_1$
 noncomputable example := @TopologyByExample.SetTheory.martinsAxiomKappa_alephOne_of_pfa
 assert_standard_axioms TopologyByExample.SetTheory.martinsAxiomKappa_alephOne_of_pfa
+-- pfa-tower-anticompact: Countable tightness and sequential discreteness with KC square under PFA and the tower hypothesis
+example (a1 : TopologyByExample.SetTheory.PFA) (a2 : TopologyByExample.towerNumber = Cardinal.continuum) (X : Type u) [TopologicalSpace X] [TopologyByExample.KCSquare X] [TopologyByExample.CountablyTightSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
+    TopologyByExample.AnticompactSpace X :=
+    TopologyByExample.CompactHausdorff.anticompact_of_pfa_tower_kcSquare a1 a2
 -- point-finite-generated-topology-alexandrov: A topology generated by a point-finite family is Alexandrov
 noncomputable example := @TopologyByExample.alexandrovDiscrete_generateFrom
 assert_standard_axioms TopologyByExample.alexandrovDiscrete_generateFrom
@@ -2328,6 +2362,10 @@ assert_standard_axioms TopologyByExample.SequentialInverseLimit.nonempty_carrier
 example (X : Type u) [TopologicalSpace X] [SequentialSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
     DiscreteTopology X :=
     TopologyByExample.discreteTopology_of_sequentialSpace_of_sequentiallyDiscreteSpace
+-- sequential-unique-sequential-limits-implies-kc: Sequential spaces with unique sequential limits are KC
+example (X : Type u) [TopologicalSpace X] [SequentialSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
+    TopologyByExample.KCSpace X :=
+    TopologyByExample.kcSpace_of_sequentialSpace_uniqueSequentialLimitsSpace
 -- sequentially-discrete-implies-totally-path-disconnected: Sequentially discrete spaces are totally path disconnected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
@@ -2715,6 +2753,10 @@ example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.HasDisp
 example (X : Type u) [TopologicalSpace X] [T1Space X] [LocallyConnectedSpace X] [TopologyByExample.BiconnectedSpace X] :
     PreirreducibleSpace X :=
     TopologyByExample.preirreducibleSpace_of_t1Space_of_locallyConnectedSpace_of_biconnectedSpace
+-- t1-p-space-scattered-implies-compact-open-homeo-group: The compact-open topology on the homeomorphism group of a scattered T₁ P-space
+example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.PSpace X] [TopologyByExample.ScatteredSpace X] :
+    TopologyByExample.CompactOpenHomeoGroup X :=
+    TopologyByExample.HarvestedImplications.compactOpenHomeoGroup_of_t1_pSpace_scattered
 -- t2-radial-separable-implies-cardinality-at-most-c: Hausdorff radial separable spaces have cardinality at most continuum
 example (X : Type u) [TopologicalSpace X] [T2Space X] [TopologyByExample.RadialSpace X] [TopologicalSpace.SeparableSpace X] :
     Cardinal.mk X ≤ Cardinal.continuum :=

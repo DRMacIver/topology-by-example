@@ -1807,6 +1807,8 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{rel} is up to date.")
             continue
         path.parent.mkdir(parents=True, exist_ok=True)
+        if path.is_file() and path.read_bytes() == text.encode("utf-8"):
+            continue
         path.write_text(text, encoding="utf-8")
         print(f"wrote {rel}")
     if content_shard_dir.is_dir():

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1792
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0607.disproved1792
+notes: >-
+  Identify the ordered compactification with the split Cantor space from Hernández-Gutiérrez, Hrušák
+  and van Mill, Fund. Math. 226 (2014), Theorems 5.5 and 5.7, formalized by Lucas Wiman in
+  TBE-OP-0149. Binary expansion identifies the ordered fibres. The compact space is countable dense
+  homogeneous and nonmetrizable. Claude Opus 5.5 reviewed the Lean proof.

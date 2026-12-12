@@ -65,3 +65,14 @@
 - cardinality-at-most-2-to-c
 - metacompact
 - countably-metacompact
+# Weak separation and compact subsets
+- unique-sequential-limits
+- kc-space
+- kc-square
+- locally-compact
+- coherent
+- anticompact
+- frechet-urysohn
+- sequential
+- sequentially-discrete
+- countable-tightness

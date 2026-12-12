@@ -1,7 +1,6 @@
 ---
 name: Locally compact
 aliases: []
-role: secondary
 cross_ids:
   pi-base: P000130
   mathlib: LocallyCompactSpace

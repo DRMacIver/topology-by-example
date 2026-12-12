@@ -123,3 +123,7 @@
   - source: kunen-1980-independence-proofs
     locator: Chapter VII, Exercise H10
   note: Adding one Cohen real over $L$, forcing with the finite-support ccc product of copies of $P(A,C)$ over ground-model clubs (preserving a ground-model binary Souslin tree by product commutativity), and following with a length-$\omega_2$ finite-support iteration of $\sigma$-centred forcings yields a binary Souslin tree, $\mathsf{MA}(\sigma\text{-centred})$, $\neg\mathrm{CH}$, $\mathfrak{c} = 2^{\aleph_1} = \aleph_2$, and a $\sigma$-centred NSV tower simultaneously.
+- axioms: [pfa, tower-number-continuum]
+  references:
+  - {source: handbook-set-theoretic-topology, locator: 'Chapter 21 (Baumgartner), Section 3, Theorem 3.1'}
+  note: 'Relative to a supercompact cardinal, the proper forcing iteration gives PFA with $\mathfrak c=\aleph_2$. Martin’s axiom for $\aleph_1$ dense sets then gives $\aleph_1<\mathfrak p\le\mathfrak t\le\mathfrak c$.'

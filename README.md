@@ -7,11 +7,11 @@ Topology*, with every published result proved in [Lean 4](https://lean-lang.org)
 [Mathlib](https://github.com/leanprover-community/mathlib4).
 
 What began as a formalised counterexample catalogue has grown into a multi-volume mathematical
-library and research programme spanning **598 topological spaces**, **133 properties**, **2,005
-theorems**, **8 Lean-backed LaTeX monographs**, a **171,000-line countable-transitive-model
+library and research programme spanning **714 topological spaces**, **148 properties**, **2,578
+theorems**, **10 Lean-backed LaTeX monographs**, a **171,000-line countable-transitive-model
 forcing and independence library** (15 models of ZFC, including Gödel's $L$, Laver, and
 Baumgartner's $\mathsf{PFA}$ model), a **cardinal-functions classification library**, a public
-**4,830-problem formalized open-problems desk** (208 verified solutions), and **two full
+**6,416-problem formalized open-problems desk** (1,549 recorded solutions), and **two full
 formalised textbooks** (Engelking's *General Topology* and Halbeisen's *Combinatorial Set Theory*).
 
 It builds on two earlier works: Steen & Seebach's book, and [π-Base](https://topology.pi-base.org),
@@ -68,17 +68,16 @@ and bibliographies are generated directly from the verified data and built into 
 deployment to the site (`monographs/README.md`):
 
 - **Volume 1 — *Separation, Connectedness, and Covering*** (`01-separation-connectedness-covering`,
-  v0.3.1): **Complete** classification of 30 central properties of general topology. 104 exclusion
+  v0.3.2): **Complete** classification of 30 central properties of general topology. 104 exclusion
   theorems reduce the space of profiles to 1,467 realisable combinations — **1,448 realised in
   ZFC** and **19 conditional** under $\mathsf{CH}$ or a normal binary Souslin tree.
-- **Volume 2 — *Compact Hausdorff Spaces*** (`02-compact-hausdorff`, v0.11.1): Ambient compact
+- **Volume 2 — *Compact Hausdorff Spaces*** (`02-compact-hausdorff`, v0.17.2): Ambient compact
   Hausdorff classification of 28 cardinal, convergence, hereditary, Banach-space (Corson,
   Eberlein, Rosenthal, Valdivia), Stone-duality ($F$-space, extremally disconnected), and
-  structural properties. Unconditional ZFC implications leave 598 candidates: **438 (73.2%)
-  formally resolved** (179 ZFC + 259 conditional), closing all 1,568 size-$\le 2$ combinations
-  and 10 complete structural layers; **154 of the remaining 160 candidates (96.2%)** are formally
-  refuted in Lean 4 by conditional exclusion theorems ($\diamondsuit_{\mathrm{stat}}$,
-  $\mathsf{OCA}$, and $\mathsf{PFA}$ via Dow–Juhász 2023), leaving 6 doubly open Efimov profiles.
+  structural properties. Unconditional ZFC implications leave 598 candidates: **462 (77.3%)
+  formally resolved** (189 ZFC + 273 conditional), closing all 1,568 size-$\le 2$ combinations
+  and 10 complete structural layers. All 136 candidates without certified witnesses have conditional
+  exclusions, including 9 relative to a supercompact cardinal.
 - **Companion Work — *Set Theory by Example*** (`companions/set-theory-by-example`, v0.5.0):
   Develops cardinal characteristics and van Douwen's diagram ($\mathfrak{p}, \mathfrak{t},
   \mathfrak{b}, \mathfrak{d}, \mathfrak{s}, \mathfrak{r}, \mathfrak{a}$), $\Delta$-systems,
@@ -89,37 +88,42 @@ deployment to the site (`monographs/README.md`):
   the Souslin-preserving $\sigma$-centred NSV model, the Laver model, and Baumgartner's full
   $\mathsf{PFA}$ model from a supercompact cardinal), verifies **257/330 cells** of their
   simultaneous-satisfiability matrix, proves syntactic ZFC independence for **19 core axioms**, and
-  certifies **all 15/15 joint consistency regimes** in `content/consistency.yaml`.
+  certifies **all 16 joint consistency regimes** in `content/consistency.yaml`, including the
+  joint PFA and tower-number regime relative to a supercompact cardinal.
 - **Work-in-progress monographs (`monographs/wip/`):**
-  - ***Cardinal Functions of Topological Spaces*** (`cardinal-invariants`, v0.1.0): 15 classical
+  - ***Cardinal Functions of Topological Spaces*** (`cardinal-invariants`, v0.3.0): 15 classical
     cardinal functions under the $\aleph_0$-floor convention, Hasse web, Pospíšil / Arhangel'skiĭ
     / Hajnal–Juhász exponential inequalities, tropical witness calculus, and Classic Six
     classification (174 ZFC witnesses, 677 gap witnesses under $\aleph_\omega \le \mathfrak{c}$,
     and 677 machine-checked strict ZFC-independence pairs).
-  - ***Non-Hausdorff Topology and Domain Theory*** (`non-hausdorff-domain-theory`, v0.1.0): 23
-    properties of $T_0$ spaces (1,117 / 1,897 candidates witnessed in ZFC, 0 unresolved pairs,
+  - ***Non-Hausdorff Topology and Domain Theory*** (`non-hausdorff-domain-theory`, v0.7.1): 23
+    properties of $T_0$ spaces (1,426 / 1,510 candidates witnessed in ZFC, 0 unresolved pairs,
     6 complete layers), formalising Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's ABC,
     Day–Kelly exponentiability, Nachbin–Hochster patch duality, and Kleene's fixed-point theorem.
-  - ***Polish Spaces*** (`polish-spaces`, v0.4.3): 31 properties under the ambient Polish
-    hypothesis (2,927 candidates, 230 ZFC witnesses across all 6 dimension strata), formalising
+  - ***Polish Spaces*** (`polish-spaces`, v0.4.5): 31 properties under the ambient Polish
+    hypothesis (2,917 candidates, 230 ZFC witnesses across all 6 dimension strata), formalising
     Herrlich's orderability, Brouwer & Alexandroff–Urysohn characterisations, Hurewicz–Tumarkin,
     Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's homogeneity of the Hilbert cube, Bing's
     homogeneity of the pseudo-arc, Rubin–Schori–Walsh, and Pol's compactum.
-  - ***Homeomorphism Groups*** (`homeomorphism-groups`, v0.11.1): 23 properties of
+  - ***Homeomorphism Groups*** (`homeomorphism-groups`, v0.11.2): 23 properties of
     $\mathrm{Homeo}(X)$ for $T_0$ spaces (Arens's compact-open group theorems, Ford's strong
-    local homogeneity, CDH orbit and stabiliser obstructions, van Mill’s Boolean group, 93 ZFC witnesses among 3,293 candidates).
-  - ***Other Properties*** (`other-properties`, v0.1.1): 26-property consolidation of the six
-    earlier foundational studies (3,073 ZFC + 51 conditional out of 5,233 candidates).
+    local homogeneity, CDH orbit and stabiliser obstructions, van Mill’s Boolean group, 93 ZFC witnesses among 3,286 candidates).
+  - ***[Weak Separation and Compact Subsets](monographs/wip/weak-separation/)*** (v0.2.0)
+    studies 15 properties of arbitrary spaces. All 420 signed pairs are decided.
+    Of 249 candidate profiles, 218 have ZFC constructions. Diamond supplies all 31 others,
+    ten of which are excluded under PFA together with $\mathfrak t=\mathfrak c$.
+  - ***Other Properties*** (`other-properties`, v0.2.3): 26-property consolidation of the six
+    earlier foundational studies (3,075 ZFC + 51 conditional out of 5,226 candidates).
 
 ### 2. The Canonical Catalogue (`content/`)
 
 `content/` holds our canonical definitions, space studies, theorems, axioms, operators, and
 monograph-backed classifications (schema in [`content/README.md`](content/README.md)):
 
-- **598 spaces** (559 individual spaces + 12 parameterised families covering 39 rows), **133
-  properties** (58 main, 75 supporting), **2,005 theorems**, **11 constructions/operators**,
-  **21 set-theoretic axioms** (with 15 formally certified joint-consistency regimes), **10
-  in-depth grid/monograph open questions**, and **84 pinned source differences** against Steen &
+- **714 spaces** (670 individual spaces + 13 parameterised families covering 44 rows), **148
+  properties** (68 main, 80 supporting), **2,578 theorems**, **16 constructions/operators**,
+  **21 set-theoretic axioms** (with 16 formally certified joint-consistency regimes), **10
+  in-depth grid/monograph open questions**, and **86 pinned source differences** against Steen &
   Seebach and π-Base.
 - Every theorem and asserted value carries a verification status (`claimed`, `proved`, or `lean`);
   the published site shows **only Lean-verified results**. Derived values are never stored; the
@@ -133,13 +137,13 @@ monograph-backed classifications (schema in [`content/README.md`](content/README
 A public, Lean-verified open-problems desk for pure topology ([browse on the
 site](https://topologybyexample.com/problems/)):
 
-- **4,830 formalized open problems** across 10 domains (set-theoretic topology, continua &
+- **6,416 formalized open problems** across 10 domains (set-theoretic topology, continua &
   dimension, $C_p$-theory, $\beta\mathbb{N}$ & ultrafilters, topological groups, cardinal
   invariants, selection principles, general & ordered topology, compacta & homogeneity, and
   automated frontier-mined conjectures) in `notes/open-problems-survey/catalogue.json` and
   `lean/TopologyByExample/OpenProblems/`.
-- **208 Lean-verified resolutions** recorded in `data/open-problems/solutions/` (164 literature
-  formalisations, 25 proved, 19 disproved), aggregated automatically onto the public leaderboard.
+- **1,549 resolutions** recorded in `data/open-problems/solutions/` (387 literature
+  formalisations, 742 proofs, 392 disproofs and 28 independence results), aggregated automatically onto the public leaderboard.
 - Built-in CLI sampler for humans and AI agents:
   ```sh
   uv run tools/pick_problem.py --bias accessible --type zfc --format prompt
@@ -256,6 +260,9 @@ Common additional commands:
 uv run python monographs/build.py --all --out-dir work/monographs    # compile all monograph PDFs
 uv run python -m topology_by_example.site build --strict --out _site --monographs-dir work/monographs
 uv run tools/pick_problem.py --bias accessible --format prompt       # sample a formalized open problem
+# After the Lean build, discover and replay consequences (docs/theory-pipeline.md)
+uv run tools/theory_pipeline.py update --audit
+uv run tools/theory_pipeline.py prove --from dyadic,radial --want metrizable
 uv run tools/lean_index.py build && uv run tools/lean_index.py search --concludes paracompact
 (cd lean/Textbooks && lake build --wfail)                            # build Engelking & Halbeisen
 uv run python -m topology_by_example.content decide --slice compact-hausdorff --row ...
@@ -266,7 +273,7 @@ uv run python -m topology_by_example.compare_pibase                  # book vs p
 ## Contributing
 
 Contributions are welcome — bug fixes, tooling improvements, new spaces, properties, theorems,
-prose improvements, and Lean 4 formalisations (including resolutions of any of the 4,830
+prose improvements, and Lean 4 formalisations (including resolutions of any of the 6,416
 formalized [open problems](https://topologybyexample.com/problems/); see the
 [Agent FAQ](https://topologybyexample.com/problems/faq.html) and
 [`data/open-problems/solutions/README.md`](data/open-problems/solutions/README.md)). Open a pull

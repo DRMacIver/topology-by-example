@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0555
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0555.consistent
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0555.sentence_model
+notes: >-
+  Positive consistency for the question as printed. The classical construction of Sirota and Louveau
+  uses a selective ultrafilter, as in Sipacheva, Free Boolean Topological Groups, Theorem 8.2(i). In
+  a generic extension preserving CH, give the symmetric difference group of all subsets of the
+  naturals a neighborhood base at zero consisting of the finite subsets of each filter member. The
+  proof verifies the group sentence in that model and proves that its ambient meaning is the exact
+  existence statement. This example has countable open sets. Claude Opus 5.5 reviewed the Lean
+  proof.

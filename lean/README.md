@@ -288,6 +288,8 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   to the topological properties. `Theorems/FinitePosetDimension.lean` gives the
   minimal-element formula for covering dimension, and `Slices/FiniteT0/Maps.lean`
   gives decidable order tests for fixed points and symmetry.
+  `Theorems/FiniteKrullDimension.lean` relates Krull dimension to the specialization
+  order and characterizes dimensions at most zero and at most one by singleton tests.
 - `TopologyByExample/Slices/Sparse.lean`: checked decision-tree certificates covering projected
   candidate rows under arbitrary signed clauses, without enumerating every full assignment.
   `Certificate.checkMask` (sound by `Certificate.coversMask`) keeps the partial assignment as two
@@ -1170,6 +1172,8 @@ arc connectedness of indiscrete locally arc-connected spaces.
 `Theorems/BiconnectedStrong.lean` proves that locally connected or path-connected biconnected spaces are strongly connected.
 - `TopologyByExample/Theorems/LongOrderArcs.lean` and `ManifoldArcs.lean`: local
   arcs in long orders, the sphere and the real projective plane.
+- `TopologyByExample/Theorems/ChartedParacompact.lean` proves hereditary paracompactness
+  for σ-compact Hausdorff spaces with locally compact second-countable chart models.
 - `TopologyByExample/Theorems/OrdinalRayArcs.lean` and `RealRayArcs.lean`: countable
   path images obstruct ordinal arcs; real intervals retain injective paths.
 - `TopologyByExample/Theorems/TangentDiscArcs.lean`: local arcs in the Niemytzki
@@ -1467,6 +1471,11 @@ compact regular second-countable second factor.
 
 `Theorems/Selective{Ultrafilters,Diagonal,Points}.lean` distinguish function
 selectivity, finite Ramsey properties and topological P-points.
+`Theorems/DistanceRamsey.lean` proves that on free ultrafilters on ℕ, two-colour
+tests on distances alone characterize selectivity and hence imply the P-point property.
+It also proves selectivity on ℤ by passage to a half-line.
+`Vendor/TallIdeal/Main.lean` gives Mira's obstruction to tall analytic Ramsey ideals.
+`Theorems/SelectiveAvoidance.lean` applies it to nowhere dense families of selective points.
 `Theorems/SpecialPoints.lean` treats P-points, weak P-points and punctures.
 `Theorems/Mathias{Cones,Decision,Sigma,Envelope,Analytic}.lean` prove the
 analytic/coanalytic partition theorem for free selective ultrafilters on
@@ -2010,6 +2019,12 @@ metacompact separation ladder.
 requiring the removed set to be closed or nonempty, and proves its basic
 implications and homeomorphism invariance. `Theorems/PolishBiconnectedDispersion`
 proves that every Polish biconnected space has this property.
+`Theorems/InfiniteRemoval` thins any prescribed infinite set to a countably
+infinite deletion preserving preconnectedness under finite-deletion stability,
+second countability and complete normality. For a nontrivial Polish biconnected
+space without a dispersion point the remainder retains all these properties.
+`Theorems/PolishGraph` proves a coordinatewise criterion for Polish graphs
+and a transfer theorem for total disconnectedness on Gδ sets.
 
 `Spaces/OscillatoryGraph` constructs the connected Polish punctiform graph of
 an explicit sum of rational-pole sine functions. `Spaces/ClopenTransversalSeed`

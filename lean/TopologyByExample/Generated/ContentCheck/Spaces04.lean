@@ -29,6 +29,7 @@ public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
+public import TopologyByExample.Spaces.CoCompact
 public import TopologyByExample.Spaces.CofiniteLeftRayRat
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
@@ -62,6 +63,7 @@ public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatHewittStar
 public import TopologyByExample.Spaces.PolishInterlace
 public import TopologyByExample.Spaces.PolishInterlaceExamples
+public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
@@ -188,6 +190,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
@@ -442,6 +445,46 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of ch-compact-s-space
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CHCompactSSpace.Space required_pos_ch) :=
     TopologyByExample.CHCompactSSpace.nontrivial
+-- co-punctured-fedorchuk
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.PuncturedFedorchuk.CoSpace required_pos_diamond) := inferInstance
+-- co-punctured-fedorchuk: coherent = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CoherentSpace (TopologyByExample.PuncturedFedorchuk.CoSpace required_pos_diamond) :=
+    TopologyByExample.PuncturedFedorchuk.coCoherentSpace required_pos_diamond
+-- co-punctured-fedorchuk: compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (TopologyByExample.PuncturedFedorchuk.CoSpace required_pos_diamond) :=
+    TopologyByExample.PuncturedFedorchuk.coCompactSpace required_pos_diamond
+-- co-punctured-fedorchuk: countable-tightness = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.PuncturedFedorchuk.CoSpace required_pos_diamond) :=
+    TopologyByExample.PuncturedFedorchuk.coCountablyTightSpace required_pos_diamond
+-- co-punctured-fedorchuk: kc-space = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.KCSpace (TopologyByExample.PuncturedFedorchuk.CoSpace required_pos_diamond)) :=
+    TopologyByExample.PuncturedFedorchuk.coNot_kcSpace required_pos_diamond
+-- co-punctured-fedorchuk: locally-compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyCompactSpace (TopologyByExample.PuncturedFedorchuk.CoSpace required_pos_diamond) :=
+    TopologyByExample.PuncturedFedorchuk.coLocallyCompactSpace required_pos_diamond
+-- co-punctured-fedorchuk: sequentially-discrete = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.SequentiallyDiscreteSpace (TopologyByExample.PuncturedFedorchuk.CoSpace required_pos_diamond) :=
+    TopologyByExample.PuncturedFedorchuk.coSequentiallyDiscreteSpace required_pos_diamond
+-- co-weak-p-point-deletion
+noncomputable example : TopologicalSpace TopologyByExample.CoWeakPPointDeletion := inferInstance
+-- co-weak-p-point-deletion: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.CoWeakPPointDeletion :=
+    TopologyByExample.CoWeakPPointDeletion.coherentSpace
+-- co-weak-p-point-deletion: compact = true
+example : CompactSpace TopologyByExample.CoWeakPPointDeletion :=
+    TopologyByExample.CoWeakPPointDeletion.compactSpace
+-- co-weak-p-point-deletion: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.CoWeakPPointDeletion) :=
+    TopologyByExample.CoWeakPPointDeletion.not_countablyTightSpace
+-- co-weak-p-point-deletion: kc-space = false
+example : ¬(TopologyByExample.KCSpace TopologyByExample.CoWeakPPointDeletion) :=
+    TopologyByExample.CoWeakPPointDeletion.not_kcSpace
+-- co-weak-p-point-deletion: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.CoWeakPPointDeletion :=
+    TopologyByExample.CoWeakPPointDeletion.locallyCompactSpace
+-- co-weak-p-point-deletion: sequentially-discrete = true
+example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CoWeakPPointDeletion :=
+    TopologyByExample.CoWeakPPointDeletion.sequentiallyDiscreteSpace
 -- cofinite-point-cofinite-left-ray-rationals
 noncomputable example : TopologicalSpace (TopologyByExample.CofinitePoint TopologyByExample.CofiniteLeftRayRat) := inferInstance
 -- Condition nonempty of cofinite-point-cofinite-left-ray-rationals

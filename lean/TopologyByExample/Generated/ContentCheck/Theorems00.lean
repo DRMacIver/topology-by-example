@@ -40,6 +40,7 @@ public import TopologyByExample.Spaces.HewittBands
 public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlmostDisjointFamily
+public import TopologyByExample.Theorems.AntiSequential
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcLikeApproximation
 public import TopologyByExample.Theorems.ArcLikeCharacterization
@@ -168,6 +169,7 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GreedyAverage
 public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.HarvestedImplications
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
 public import TopologyByExample.Theorems.HereditarilyDecomposableInverseLimits
@@ -252,6 +254,7 @@ public import TopologyByExample.Theorems.PlaneClosedCover
 public import TopologyByExample.Theorems.PointwiseSeparation
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishCdhDispersion
+public import TopologyByExample.Theorems.PolishGraph
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCore
@@ -330,6 +333,8 @@ public import TopologyByExample.Theorems.UniformSmallPaths
 public import TopologyByExample.Theorems.UniqueArcs
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.UniqueTranslations
+public import TopologyByExample.Theorems.WeakConvergenceSum
+public import TopologyByExample.Theorems.WeakOnePoint
 public import TopologyByExample.Theorems.WeakPPoints
 public import TopologyByExample.Theorems.WellOrder
 public import TopologyByExample.Theorems.WithTopology
@@ -457,6 +462,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] (h2 : ¬(TopologyByExample.SemiregularSpace X)) :
     ExtremallyDisconnected X :=
     TopologyByExample.extremallyDisconnected_of_almostDiscreteSpace_of_not_semiregularSpace h2
+-- anticompact-sequentially-compact-implies-finite: Sequentially compact anticompact spaces are finite
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [SeqCompactSpace X] :
+    Finite X :=
+    TopologyByExample.finite_of_anticompactSpace_of_seqCompactSpace
 -- approximate-interval-factorization: Approximate factorization through fine interval maps
 noncomputable example := @TopologyByExample.ArcLike.exists_approximate_interval_factor
 assert_standard_axioms TopologyByExample.ArcLike.exists_approximate_interval_factor
@@ -895,6 +904,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizab
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [LocallyConnectedSpace X] :
     LocallyPathConnectedSpace X :=
     TopologyByExample.locallyPathConnectedSpace_of_completelyMetrizable_locallyConnected
+-- completely-metrizable-strongly-locally-homogeneous-implies-cdh: Completely metrizable strongly locally homogeneous spaces are countable dense homogeneous
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] :
+    TopologyByExample.CountableDenseHomogeneousSpace X :=
+    TopologyByExample.HarvestedImplications.cdh_of_completelyMetrizable_stronglyLocallyHomogeneous
 -- completely-metrizable-union: A metrizable space that is the union of two completely metrizable subspaces is completely metrizable
 noncomputable example := @TopologyByExample.isCompletelyMetrizableSpace_of_union_eq_univ
 assert_standard_axioms TopologyByExample.isCompletelyMetrizableSpace_of_union_eq_univ
@@ -1770,6 +1783,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.HereditarilySeparableSpace (OnePoint X)) ↔ (TopologyByExample.HereditarilySeparableSpace X) :=
     TopologyByExample.CompactHausdorff.onePoint_hereditarilySeparable_iff
+-- one-point-compactification-kc-implies-unique-sequential-limits: The one-point compactification of a KC space has unique sequential limits
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.KCSpace X) → (TopologyByExample.UniqueSequentialLimitsSpace (OnePoint X))) :=
+    fun h ↦ @TopologyByExample.uniqueSequentialLimitsSpace_onePoint_of_kcSpace X _ h
 -- one-point-compactification-noetherian-reflects: One-point compactification reflects Noetherianity
 example (X : Type u) [TopologicalSpace X] :
     ((TopologicalSpace.NoetherianSpace (OnePoint X)) → (TopologicalSpace.NoetherianSpace X)) :=
@@ -2676,6 +2693,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.TrivialFirstHomologySpace (X ⊕ Y)) ↔ (TopologyByExample.TrivialFirstHomologySpace X) ∧ (TopologyByExample.TrivialFirstHomologySpace Y) :=
     TopologyByExample.CWComplexes.sum_trivialFirstHomology_iff
+-- sum-unique-sequential-limits: Uniqueness of sequential limits in disjoint sums
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    (TopologyByExample.UniqueSequentialLimitsSpace (X ⊕ Y)) ↔ (TopologyByExample.UniqueSequentialLimitsSpace X) ∧ (TopologyByExample.UniqueSequentialLimitsSpace Y) :=
+    TopologyByExample.uniqueSequentialLimitsSpace_sum_iff
 -- sum-well-filtered: A disjoint sum is well-filtered iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.WellFilteredSpace (X ⊕ Y)) ↔ (TopologyByExample.WellFilteredSpace X) ∧ (TopologyByExample.WellFilteredSpace Y) :=
