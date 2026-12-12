@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6"
 lean_declaration: TopologyByExample.ComplexPlane.tbe_op_4969
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/443"
 notes: >-
   Yes. The complex projective plane has rational homology of rank one in
   degrees zero, two and four, and zero in the remaining degrees.
