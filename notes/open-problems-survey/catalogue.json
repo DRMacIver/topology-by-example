@@ -24068,8 +24068,8 @@
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 9.5, p. 625",
-      "axioms_or_forcing_note": "ZFC question; consistent examples constructed under CH.",
-      "status_notes": "Bridges almost disjoint families and Banach space geometry of C(K) spaces with few operators. Literature check 2026-12-09: reported resolved (yes, in ZFC) by P. Koszmider and N. J. Laustsen, A Banach space induced by an almost disjoint family, admitting only few operators and decompositions, Adv. Math. 381 (2021) 107613; full text audited; not yet formalised here. Formalization corrected on 2026-12-11 (issue #46). The almost-disjoint family is uncountable.",
+      "axioms_or_forcing_note": "ZFC. The family is uncountable, as required by the formal statement.",
+      "status_notes": "The construction of Koszmider and Laustsen (Adv. Math. 381 (2021), 107613, Theorem 2) gives the scalar decomposition in ZFC. The formal statement requires the family to be uncountable following the correction in issue #46.",
       "rank": 752,
       "id": "TBE-OP-0752"
     },
