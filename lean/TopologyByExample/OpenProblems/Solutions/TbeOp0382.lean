@@ -16,7 +16,9 @@ public import TopologyByExample.OpenProblems.Solutions.TbeOp0382.Labels
 For Dow's question (TBE-OP-0382), use countably many copies of the same compact
 space of edge labels. A remote point would force a bound on each label, varying
 with the copy. The obstruction in `triangle_bounds` rules this out. The same
-space is Lindelöf, giving a negative answer to TBE-OP-2153.
+space is Lindelöf, giving a negative answer to TBE-OP-2153. It also refutes the
+conclusion of TBE-OP-0985 in ZFC, so that implication is equivalent to the
+negation of the continuum hypothesis.
 
 For background on the finite choices for remote points and ultrapower cofinality,
 see Alan Dow, *Two results on special points*, §§1–2.
@@ -168,20 +170,28 @@ private theorem ccc_image {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     rintro _ ⟨U, hU, rfl⟩ _ ⟨V, hV, rfl⟩ ⟨x, hx, hy⟩
     exact congrArg (preimage f) (pairwiseDisjoint_iff.mp hdisj hU hV ⟨f x, hx, hy⟩)
 
-/-- Reduction for TBE-OP-0985. The whole space is the required open ccc subspace.
-This identifies the conditional assertion with the failure of CH. -/
-theorem dow_conditional_iff_not_ch :
-    PearlTopologyProceedings1.PearlNewClassicDowChOpenCccHasRemotePoints ↔
-      (𝔠 : Cardinal.{0}) ≠ Cardinal.aleph 1 := by
-  refine ⟨fun h hCH => ?_, fun h hCH => False.elim (h hCH)⟩
+/-- The conclusion in Dow's question fails in ZFC, hence also assuming CH. -/
+theorem not_remote_of_open_ccc :
+    ¬ ∀ (X : Type) [TopologicalSpace X], T35Space X → ¬ PseudocompactSpace X →
+      (∃ U : Set X, IsOpen U ∧ U.Nonempty ∧ topCellularity ↥U ≤ (ℵ₀ : Cardinal.{0}) ∧
+        ¬ PseudocompactSpace ↥(closure U)) →
+      ∃ p : StoneCech X, IsRemotePoint p := by
+  intro h
   obtain ⟨K, hK, hne, hc, h₂, hccc, hp⟩ := compact_example
   let e := Homeomorph.Set.univ (ℕ × K)
   have hn : ¬ PseudocompactSpace (closure (univ : Set (ℕ × K))) := by
     rw [closure_univ]
     intro h'
     exact unbounded K (PseudocompactSpace.of_surjective e.continuous e.surjective)
-  obtain ⟨p, hremote⟩ := h hCH (ℕ × K) inferInstance (unbounded K)
+  obtain ⟨p, hremote⟩ := h (ℕ × K) inferInstance (unbounded K)
     ⟨univ, isOpen_univ, univ_nonempty, ccc_image hccc e.symm.continuous e.symm.surjective, hn⟩
   exact hp p hremote
+
+/-- Reduction for TBE-OP-0985. The whole space is the required open ccc subspace.
+This identifies the conditional assertion with the failure of CH. -/
+theorem dow_conditional_iff_not_ch :
+    PearlTopologyProceedings1.PearlNewClassicDowChOpenCccHasRemotePoints ↔
+      (𝔠 : Cardinal.{0}) ≠ Cardinal.aleph 1 := by
+  exact ⟨fun h hCH => not_remote_of_open_ccc (h hCH), fun h hCH => False.elim (h hCH)⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp0382

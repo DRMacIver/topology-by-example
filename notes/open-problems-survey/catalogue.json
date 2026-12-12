@@ -30578,8 +30578,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "New Classic Problems (Dow), Question 1, p. 99",
-      "axioms_or_forcing_note": "Conditional ZFC implication from explicit set-theoretic hypotheses (e.g. CH, MA + not-CH, or p > aleph_1).",
-      "status_notes": "Open in Pearl (2003), New Classic Problems (Dow), Question 1, p. 99; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "The counterexample is unconditional. Independence concerns the material implication as encoded, via the negation of the CH sentence.",
+      "status_notes": "The answer under CH is negative. The ccc counterexample of TBE-OP-0382 refutes the conclusion in ZFC. The formal implication with antecedent CH is therefore equivalent to the negation of CH.",
       "rank": 985,
       "id": "TBE-OP-0985"
     },
