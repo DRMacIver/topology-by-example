@@ -45,9 +45,11 @@ public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
 public import TopologyByExample.Spaces.DiscreteNat
+public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.ExtensionCardinality
+public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.FilippovDisk
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
@@ -140,6 +142,7 @@ public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.EmbeddedDoubleLimits
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -155,6 +158,8 @@ public import TopologyByExample.Theorems.IndiscreteCardinality
 public import TopologyByExample.Theorems.IndiscreteFactorArcs
 public import TopologyByExample.Theorems.IntervalGaps
 public import TopologyByExample.Theorems.IrrationalSlopeBiconnected
+public import TopologyByExample.Theorems.KCSquare
+public import TopologyByExample.Theorems.KCSquareAttachments
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -169,6 +174,7 @@ public import TopologyByExample.Theorems.Morita.Balogh.Setup
 public import TopologyByExample.Theorems.Morita.BingH
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
+public import TopologyByExample.Theorems.MultipleLimits
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenLongRayMetacompact
@@ -193,6 +199,7 @@ public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RightOrderLeftRay
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
+public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -446,6 +453,9 @@ example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.CircleDo
 -- circle-doubled-sequence: t1 = true
 example : T1Space TopologyByExample.CircleDoubledSequence :=
     TopologyByExample.CircleDoubledSequence.t1Space
+-- circle-doubled-sequence: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.CircleDoubledSequence) :=
+    TopologyByExample.EmbeddedDoubleLimits.circleBase
 -- Condition nonempty of circle-doubled-sequence
 example : Nonempty TopologyByExample.CircleDoubledSequence :=
     inferInstance
@@ -545,6 +555,9 @@ example : TopologyByExample.StronglyConnectedSpace TopologyByExample.CofiniteRea
 -- cofinite-real-chain: t1 = true
 example : T1Space TopologyByExample.CofiniteRealChain :=
     TopologyByExample.CofiniteRealChain.t1Space
+-- cofinite-real-chain: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.CofiniteRealChain) :=
+    TopologyByExample.MultipleLimits.chain ℝ
 -- Condition nonempty of cofinite-real-chain
 example : Nonempty TopologyByExample.CofiniteRealChain :=
     inferInstance
@@ -559,6 +572,9 @@ example : TopologyByExample.CoherentSpace TopologyByExample.CoherentFan :=
 -- coherent-fan: compact = true
 example : CompactSpace TopologyByExample.CoherentFan :=
     TopologyByExample.CoherentFan.instCompactSpace
+-- coherent-fan: countable = true
+example : Countable TopologyByExample.CoherentFan :=
+    TopologyByExample.CoherentFan.countable
 -- coherent-fan: first-countable = true
 example : FirstCountableTopology TopologyByExample.CoherentFan :=
     TopologyByExample.CoherentFan.instFirstCountableTopology
@@ -1381,6 +1397,21 @@ example : TopologyByExample.DSpace TopologyByExample.NonCoherentAlexandrovSpace 
 -- non-coherent-alexandrov: finite = false
 example : ¬(Finite TopologyByExample.NonCoherentAlexandrovSpace) :=
     TopologyByExample.NonCoherentAlexandrovSpace.not_finite
+-- non-coherent-alexandrov: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.NonCoherentAlexandrovSpace :=
+    TopologyByExample.NonCoherentAlexandrovSpace.hasIsolatedPoint
+-- non-coherent-alexandrov: hyperconnected = false
+example : ¬(PreirreducibleSpace TopologyByExample.NonCoherentAlexandrovSpace) :=
+    TopologyByExample.NonCoherentAlexandrovSpace.not_preirreducibleSpace
+-- non-coherent-alexandrov: normal = false
+example : ¬(NormalSpace TopologyByExample.NonCoherentAlexandrovSpace) :=
+    TopologyByExample.NonCoherentAlexandrovSpace.not_normalSpace
+-- non-coherent-alexandrov: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.NonCoherentAlexandrovSpace :=
+    TopologyByExample.NonCoherentAlexandrovSpace.pathPreconnectedSpace
+-- non-coherent-alexandrov: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.NonCoherentAlexandrovSpace :=
+    TopologyByExample.ScatteredGaps.alex
 -- non-coherent-alexandrov: t0 = true
 example : T0Space TopologyByExample.NonCoherentAlexandrovSpace :=
     inferInstance
@@ -1952,6 +1983,9 @@ example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.Ultrafil
 -- ultrafilter-attachment-punctured-fan-point: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCap.fanPoint) :=
     TopologyByExample.UltrafilterCap.not_hasDispersionPoint
+-- ultrafilter-attachment-punctured-fan-point: kc-square = true
+example : TopologyByExample.KCSquare TopologyByExample.UltrafilterCap.fanPoint :=
+    TopologyByExample.KCSquareAttachments.fan_point
 -- ultrafilter-attachment-punctured-fan-point: paracompact = false
 example : ¬(ParacompactSpace TopologyByExample.UltrafilterCap.fanPoint) :=
     TopologyByExample.CompactParacompactProfiles.ultrafilterAttachmentPuncturedFanPoint_not_paracompactSpace

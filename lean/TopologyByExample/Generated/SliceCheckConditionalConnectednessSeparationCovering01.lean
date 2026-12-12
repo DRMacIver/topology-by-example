@@ -1281,29 +1281,41 @@ theorem fact80 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
   have _h141 : Nonempty unitInterval := (condition49 branchAxiom1)
   propLogic58 _ _ _ (fact79 branchAxiom1) («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Y := (unitInterval)))
 @[nolint unusedArguments]
-theorem fact81 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) :=
-  propLogic0 _ _ (fact10 branchAxiom1) (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
+theorem fact81 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  first
+  | infer_instance
+  |
+    have h146 : (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) → (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+      clear * -
+      let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+      intro h1 h2
+      let : PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+      first
+      | exact («conditional_rule.linearly-orderable-perfectly-normal-implies-first-countable» (X := X) (h2 := h2) : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+      | exact («conditional_rule.linearly-orderable-perfectly-normal-implies-first-countable» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+    have h145 : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic61 (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (fact29 branchAxiom1) (fact41 branchAxiom1) h146
+    exact h145
 @[nolint unusedArguments]
-theorem fact82 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) :=
-  propLogic3 _ _ _ (fact81 branchAxiom1) (fact29 branchAxiom1) (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
-@[nolint unusedArguments]
-theorem fact83 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) :=
+theorem fact82 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) :=
   propLogic6 _ _ (fact43 branchAxiom1) (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact84 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) :=
-  propLogic96 _ _ _ _ _ (fact10 branchAxiom1) (fact0 branchAxiom1) (fact82 branchAxiom1) (fact83 branchAxiom1) (fun _ _ _ _ ↦ «conditional_rule.compact-t2-scattered-first-countable-implies-countable» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
+theorem fact83 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) :=
+  propLogic96 _ _ _ _ _ (fact10 branchAxiom1) (fact0 branchAxiom1) (fact81 branchAxiom1) (fact82 branchAxiom1) (fun _ _ _ _ ↦ «conditional_rule.compact-t2-scattered-first-countable-implies-countable» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact85 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval))) :=
-  have _h152 : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := (condition48 branchAxiom1)
-  have _h153 : Nonempty unitInterval := (condition49 branchAxiom1)
-  propLogic58 _ _ _ (fact84 branchAxiom1) («conditional_rule.product-scattered» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Y := (unitInterval)))
+theorem fact84 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval))) :=
+  have _h150 : Nonempty (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := (condition48 branchAxiom1)
+  have _h151 : Nonempty unitInterval := (condition49 branchAxiom1)
+  propLogic58 _ _ _ (fact83 branchAxiom1) («conditional_rule.product-scattered» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Y := (unitInterval)))
 @[nolint unusedArguments]
-theorem fact86 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(DiscreteTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval))) :=
-  have _h156 : Nonempty unitInterval := (condition49 branchAxiom1)
+theorem fact85 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(DiscreteTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval))) :=
+  have _h154 : Nonempty unitInterval := (condition49 branchAxiom1)
   propLogic34 _ _ (fact45 branchAxiom1) («conditional_rule.product-discrete-first-factor» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Y := (unitInterval)))
 @[nolint unusedArguments]
+theorem fact86 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) :=
+  propLogic0 _ _ (fact10 branchAxiom1) (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
+@[nolint unusedArguments]
 theorem fact87 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) :=
-  propLogic43 _ _ _ (fact81 branchAxiom1) (fact63 branchAxiom1) (fun _ _ ↦ «conditional_rule.countably-compact-sigma-locally-finite-base-implies-second-countable» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
+  propLogic43 _ _ _ (fact86 branchAxiom1) (fact63 branchAxiom1) (fun _ _ ↦ «conditional_rule.countably-compact-sigma-locally-finite-base-implies-second-countable» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact88 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) :=
   propLogic6 _ _ (fact87 branchAxiom1) (fun _ ↦ «conditional_rule.metrizable-implies-sigma-locally-finite-base» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
@@ -1341,7 +1353,7 @@ theorem fact97 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
 end conditionalProof42
 open conditionalProof42 in
 theorem conditionalWitness42 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : (T0Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval))) ∧ (T1Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval))) ∧ (T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval))) ∧ (T25Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval))) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval))) ∧ (RegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval))) ∧ (CompletelyRegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval))) ∧ (NormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval))) ∧ (CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval))) ∧ (PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval))) ∧ (PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval)))) ∧ (LocallyConnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval)))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval)))) ∧ (¬(DiscreteTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval))) ∧ (CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval))) ∧ (ParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) × (unitInterval))) :=
-  ⟨(fact7 branchAxiom1), (fact8 branchAxiom1), (fact9 branchAxiom1), (fact17 branchAxiom1), (fact21 branchAxiom1), (fact23 branchAxiom1), (fact27 branchAxiom1), (fact33 branchAxiom1), (fact36 branchAxiom1), (fact35 branchAxiom1), (fact40 branchAxiom1), (fact50 branchAxiom1), (fact51 branchAxiom1), (fact55 branchAxiom1), (fact56 branchAxiom1), (fact57 branchAxiom1), (fact61 branchAxiom1), (fact62 branchAxiom1), (fact66 branchAxiom1), (fact72 branchAxiom1), (fact74 branchAxiom1), (fact76 branchAxiom1), (fact80 branchAxiom1), (fact85 branchAxiom1), (fact86 branchAxiom1), (fact89 branchAxiom1), (fact91 branchAxiom1), (fact94 branchAxiom1), (fact95 branchAxiom1), (fact97 branchAxiom1)⟩
+  ⟨(fact7 branchAxiom1), (fact8 branchAxiom1), (fact9 branchAxiom1), (fact17 branchAxiom1), (fact21 branchAxiom1), (fact23 branchAxiom1), (fact27 branchAxiom1), (fact33 branchAxiom1), (fact36 branchAxiom1), (fact35 branchAxiom1), (fact40 branchAxiom1), (fact50 branchAxiom1), (fact51 branchAxiom1), (fact55 branchAxiom1), (fact56 branchAxiom1), (fact57 branchAxiom1), (fact61 branchAxiom1), (fact62 branchAxiom1), (fact66 branchAxiom1), (fact72 branchAxiom1), (fact74 branchAxiom1), (fact76 branchAxiom1), (fact80 branchAxiom1), (fact84 branchAxiom1), (fact85 branchAxiom1), (fact89 branchAxiom1), (fact91 branchAxiom1), (fact94 branchAxiom1), (fact95 branchAxiom1), (fact97 branchAxiom1)⟩
 
 namespace conditionalProof43
 @[nolint unusedArguments]
@@ -1855,11 +1867,22 @@ theorem fact72 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
 theorem fact73 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) :=
   propLogic58 _ _ _ (fact72 branchAxiom1) («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Y := (unitInterval)))
 @[nolint unusedArguments]
-theorem fact74 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) :=
-  propLogic0 _ _ (fact10 branchAxiom1) (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
+theorem fact74 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder := by exact TopologyByExample.CompactHausdorff.compactSuslinInterval_linearlyOrderable branchAxiom1
 @[nolint unusedArguments]
-theorem fact75 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) :=
-  propLogic3 _ _ _ (fact74 branchAxiom1) (fact33 branchAxiom1) (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
+theorem fact75 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := by
+  first
+  | infer_instance
+  |
+    have h130 : (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) → (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) → (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) := by
+      clear * -
+      let X : Type _ := TopologyByExample.SuslinProductCone.Interval branchAxiom1
+      intro h1 h2
+      let : PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := h1
+      first
+      | exact («conditional_rule.linearly-orderable-perfectly-normal-implies-first-countable» (X := X) (h2 := h2) : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+      | exact («conditional_rule.linearly-orderable-perfectly-normal-implies-first-countable» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1))
+    have h129 : FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) := propLogic61 (FirstCountableTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (∃ o : LinearOrder (TopologyByExample.SuslinProductCone.Interval branchAxiom1), @OrderTopology (TopologyByExample.SuslinProductCone.Interval branchAxiom1) _ o.toPreorder) (PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (fact33 branchAxiom1) (fact74 branchAxiom1) h130
+    exact h129
 @[nolint unusedArguments]
 theorem fact76 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(Countable (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) :=
   propLogic6 _ _ (fact48 branchAxiom1) (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
@@ -1873,51 +1896,54 @@ theorem fact78 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinT
 theorem fact79 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(DiscreteTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) :=
   propLogic58 _ _ _ (fact50 branchAxiom1) («conditional_rule.sum-discrete» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Y := (unitInterval)))
 @[nolint unusedArguments]
-theorem fact80 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) :=
-  propLogic43 _ _ _ (fact74 branchAxiom1) (fact71 branchAxiom1) (fun _ _ ↦ «conditional_rule.countably-compact-sigma-locally-finite-base-implies-second-countable» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
+theorem fact80 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CountablyCompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) :=
+  propLogic0 _ _ (fact10 branchAxiom1) (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact81 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) :=
-  propLogic6 _ _ (fact80 branchAxiom1) (fun _ ↦ «conditional_rule.metrizable-implies-sigma-locally-finite-base» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
+theorem fact81 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) :=
+  propLogic43 _ _ _ (fact80 branchAxiom1) (fact71 branchAxiom1) (fun _ _ ↦ «conditional_rule.countably-compact-sigma-locally-finite-base-implies-second-countable» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact82 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) :=
-  propLogic58 _ _ _ (fact81 branchAxiom1) («conditional_rule.sum-metrizable» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Y := (unitInterval)))
+theorem fact82 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) :=
+  propLogic6 _ _ (fact81 branchAxiom1) (fun _ ↦ «conditional_rule.metrizable-implies-sigma-locally-finite-base» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact83 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) :=
+theorem fact83 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) :=
+  propLogic58 _ _ _ (fact82 branchAxiom1) («conditional_rule.sum-metrizable» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Y := (unitInterval)))
+@[nolint unusedArguments]
+theorem fact84 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) :=
   propLogic97 _ _ _ _ (fact43 branchAxiom1) (fact47 branchAxiom1) (fact50 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.locally-connected-completely-metrizable-totally-path-disconnected-implies-discrete» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact84 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) :=
-  propLogic58 _ _ _ (fact83 branchAxiom1) («conditional_rule.sum-completely-metrizable» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Y := (unitInterval)))
+theorem fact85 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) :=
+  propLogic58 _ _ _ (fact84 branchAxiom1) («conditional_rule.sum-completely-metrizable» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Y := (unitInterval)))
 @[nolint unusedArguments]
-theorem fact85 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.CountablyParacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) :=
+theorem fact86 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.CountablyParacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) :=
   propLogic1 _ _ (fact33 branchAxiom1) (fun _ ↦ «conditional_rule.perfectly-normal-implies-countably-paracompact» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact86 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) :=
-  propLogic1 _ _ (fact85 branchAxiom1) (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
+theorem fact87 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) :=
+  propLogic1 _ _ (fact86 branchAxiom1) (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact87 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.CountablyParacompactSpace unitInterval :=
+theorem fact88 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.CountablyParacompactSpace unitInterval :=
   propLogic1 _ _ (fact36 branchAxiom1) (fun _ ↦ «conditional_rule.perfectly-normal-implies-countably-paracompact» (X := (unitInterval)))
 @[nolint unusedArguments]
-theorem fact88 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.CountablyMetacompactSpace unitInterval :=
-  propLogic1 _ _ (fact87 branchAxiom1) (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (unitInterval)))
+theorem fact89 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.CountablyMetacompactSpace unitInterval :=
+  propLogic1 _ _ (fact88 branchAxiom1) (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (unitInterval)))
 @[nolint unusedArguments]
-theorem fact89 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)) :=
-  propLogic55 _ _ _ (fact86 branchAxiom1) (fact88 branchAxiom1) («conditional_rule.sum-countably-metacompact» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Y := (unitInterval)))
+theorem fact90 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)) :=
+  propLogic55 _ _ _ (fact87 branchAxiom1) (fact89 branchAxiom1) («conditional_rule.sum-countably-metacompact» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Y := (unitInterval)))
 @[nolint unusedArguments]
-theorem fact90 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)) :=
+theorem fact91 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)) :=
   propLogic55 _ _ _ (fact10 branchAxiom1) (fact24 branchAxiom1) («conditional_rule.sum-compact» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Y := (unitInterval)))
 @[nolint unusedArguments]
-theorem fact91 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ParacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) :=
+theorem fact92 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ParacompactSpace (TopologyByExample.SuslinProductCone.Interval branchAxiom1) :=
   propLogic0 _ _ (fact10 branchAxiom1) (fun _ ↦ «conditional_rule.compact-implies-paracompact» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact92 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ParacompactSpace unitInterval :=
+theorem fact93 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ParacompactSpace unitInterval :=
   propLogic0 _ _ (fact3 branchAxiom1) (fun _ ↦ «conditional_rule.metrizable-implies-paracompact» (X := (unitInterval)))
 @[nolint unusedArguments]
-theorem fact93 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)) :=
-  propLogic55 _ _ _ (fact91 branchAxiom1) (fact92 branchAxiom1) («conditional_rule.sum-paracompact» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Y := (unitInterval)))
+theorem fact94 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)) :=
+  propLogic55 _ _ _ (fact92 branchAxiom1) (fact93 branchAxiom1) («conditional_rule.sum-paracompact» (X := (TopologyByExample.SuslinProductCone.Interval branchAxiom1)) (Y := (unitInterval)))
 end conditionalProof47
 open conditionalProof47 in
 theorem conditionalWitness47 (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : (T0Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) ∧ (T1Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) ∧ (T2Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) ∧ (T25Space ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) ∧ (RegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) ∧ (CompletelyRegularSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) ∧ (NormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) ∧ (CompletelyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) ∧ (PerfectlyNormalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) ∧ (¬(PreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)))) ∧ (LocallyConnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(DiscreteTopology ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) ∧ (CompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) ∧ (ParacompactSpace ((TopologyByExample.SuslinProductCone.Interval branchAxiom1) ⊕ (unitInterval))) :=
-  ⟨(fact7 branchAxiom1), (fact8 branchAxiom1), (fact9 branchAxiom1), (fact17 branchAxiom1), (fact21 branchAxiom1), (fact23 branchAxiom1), (fact27 branchAxiom1), (fact32 branchAxiom1), (fact35 branchAxiom1), (fact37 branchAxiom1), (fact40 branchAxiom1), (fact41 branchAxiom1), (fact42 branchAxiom1), (fact46 branchAxiom1), (fact52 branchAxiom1), (fact54 branchAxiom1), (fact55 branchAxiom1), (fact62 branchAxiom1), (fact63 branchAxiom1), (fact61 branchAxiom1), (fact66 branchAxiom1), (fact68 branchAxiom1), (fact73 branchAxiom1), (fact78 branchAxiom1), (fact79 branchAxiom1), (fact82 branchAxiom1), (fact84 branchAxiom1), (fact89 branchAxiom1), (fact90 branchAxiom1), (fact93 branchAxiom1)⟩
+  ⟨(fact7 branchAxiom1), (fact8 branchAxiom1), (fact9 branchAxiom1), (fact17 branchAxiom1), (fact21 branchAxiom1), (fact23 branchAxiom1), (fact27 branchAxiom1), (fact32 branchAxiom1), (fact35 branchAxiom1), (fact37 branchAxiom1), (fact40 branchAxiom1), (fact41 branchAxiom1), (fact42 branchAxiom1), (fact46 branchAxiom1), (fact52 branchAxiom1), (fact54 branchAxiom1), (fact55 branchAxiom1), (fact62 branchAxiom1), (fact63 branchAxiom1), (fact61 branchAxiom1), (fact66 branchAxiom1), (fact68 branchAxiom1), (fact73 branchAxiom1), (fact78 branchAxiom1), (fact79 branchAxiom1), (fact83 branchAxiom1), (fact85 branchAxiom1), (fact90 branchAxiom1), (fact91 branchAxiom1), (fact94 branchAxiom1)⟩
 
 namespace conditionalProof52
 @[nolint unusedArguments]

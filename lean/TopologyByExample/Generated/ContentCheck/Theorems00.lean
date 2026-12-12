@@ -38,6 +38,7 @@ public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.GenericLuzinSelection
 public import TopologyByExample.Spaces.HewittBands
 public import TopologyByExample.Spaces.StarMetrization
+public import TopologyByExample.Theorems.AbelianSummands
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlmostDisjointFamily
 public import TopologyByExample.Theorems.AntiSequential
@@ -220,6 +221,7 @@ public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.NestedSubcontinua
 public import TopologyByExample.Theorems.NoetherianAction
 public import TopologyByExample.Theorems.NoetherianScott
+public import TopologyByExample.Theorems.NoetherianValues
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.NormalDimension
 public import TopologyByExample.Theorems.NormalParacompactScattered
@@ -299,6 +301,7 @@ public import TopologyByExample.Theorems.SigmaBasisProduct
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineResolutionAtomic
+public import TopologyByExample.Theorems.SinglePointUnique
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
@@ -1727,6 +1730,14 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizab
 -- no-circle-unique-arcs: Uniqueness of arcs without simple closed curves
 noncomputable example := @TopologyByExample.NoSimpleClosedCurve.range_eq
 assert_standard_axioms TopologyByExample.NoSimpleClosedCurve.range_eq
+-- noetherian-connected-implies-strongly-connected: Connected Noetherian spaces are strongly connected
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [PreconnectedSpace X] :
+    TopologyByExample.StronglyConnectedSpace X :=
+    TopologyByExample.NoetherianValues.stronglyConnected
+-- noetherian-implies-sequentially-compact: Noetherian spaces are sequentially compact
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
+    SeqCompactSpace X :=
+    TopologyByExample.NoetherianValues.sequentiallyCompact
 -- noetherian-second-countable-t0-implies-countable: Second countable Noetherian T₀ spaces are countable
 example (X : Type u) [TopologicalSpace X] [T0Space X] [TopologicalSpace.NoetherianSpace X] [SecondCountableTopology X] :
     Countable X :=
@@ -1876,6 +1887,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.PSpace (OnePoint X)) → (TopologyByExample.PSpace X)) :=
     fun _ ↦ TopologyByExample.OnePointTransfers.pSpace_reflect
+-- one-point-compactification-reflects-unique-sequential-limits: The one-point compactification reflects uniqueness of sequential limits
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.UniqueSequentialLimitsSpace (OnePoint X)) → (TopologyByExample.UniqueSequentialLimitsSpace X)) :=
+    fun h ↦ @TopologyByExample.SinglePointUnique.opc X _ h
 -- one-point-compactification-scattered: A one-point compactification is scattered iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.ScatteredSpace (OnePoint X)) ↔ (TopologyByExample.ScatteredSpace X) :=
@@ -2654,6 +2669,17 @@ assert_standard_axioms TopologyByExample.isOpen_singleton_succ
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.AbelianHomeomorphismGroup (X ⊕ Y)) → (TopologyByExample.AbelianHomeomorphismGroup X)) ∧ ((TopologyByExample.AbelianHomeomorphismGroup (X ⊕ Y)) → (TopologyByExample.AbelianHomeomorphismGroup Y)) :=
     ⟨fun h ↦ (let _ := h; (TopologyByExample.HomeoGroups.sum_abelian_reflects (X := X) (Y := Y)).1), fun h ↦ (let _ := h; (TopologyByExample.HomeoGroups.sum_abelian_reflects (X := X) (Y := Y)).2)⟩
+-- sum-abelian-summand-finitely-many-orbits-left: Sums distinguished by commutativity reflect finitely many orbits to the left
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((PreconnectedSpace X) → (TopologyByExample.AbelianHomeomorphismGroup Y) → (TopologyByExample.FinitelyManyOrbitsSpace (X ⊕ Y)) → (TopologyByExample.AbelianHomeomorphismGroup X) ∨ (TopologyByExample.FinitelyManyOrbitsSpace X)) :=
+    fun hc ha h0 ↦ Or.elim (Classical.em (TopologyByExample.AbelianHomeomorphismGroup X)) Or.inl fun hn ↦ Or.inr (by let _ := hc; let _ := ha; let _ := h0; exact (TopologyByExample.HomeoGroups.sum_finitelyManyOrbits_reflects_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_nonabelian_abelian (X := X) (Y := Y) hn)).1)
+-- sum-abelian-summand-invariance: Distinguishing summands by commutativity of their homeomorphism groups
+noncomputable example := @TopologyByExample.HomeoGroups.sum_preserves_inl_of_nonabelian_abelian
+assert_standard_axioms TopologyByExample.HomeoGroups.sum_preserves_inl_of_nonabelian_abelian
+-- sum-abelian-summand-torsion-homeo: Sums distinguished by commutativity preserve torsion homeomorphism groups
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((PreconnectedSpace X) → (TopologyByExample.AbelianHomeomorphismGroup Y) → (TopologyByExample.TorsionHomeomorphismGroup X) → (TopologyByExample.TorsionHomeomorphismGroup Y) → (TopologyByExample.AbelianHomeomorphismGroup X) ∨ (TopologyByExample.TorsionHomeomorphismGroup (X ⊕ Y))) :=
+    fun hc ha h0 h1 ↦ Or.elim (Classical.em (TopologyByExample.AbelianHomeomorphismGroup X)) Or.inl fun hn ↦ Or.inr (by let _ := hc; let _ := ha; let _ := h0; let _ := h1; exact TopologyByExample.HomeoGroups.sum_torsion_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_nonabelian_abelian (X := X) (Y := Y) hn))
 -- sum-cardinality-at-most-2-to-c-reflection: Bounds on cardinality for disjoint sums at $2^{\mathfrak{c}}$
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((Cardinal.mk (X ⊕ Y) ≤ 2 ^ Cardinal.continuum) → (Cardinal.mk X ≤ 2 ^ Cardinal.continuum)) ∧ ((Cardinal.mk (X ⊕ Y) ≤ 2 ^ Cardinal.continuum) → (Cardinal.mk Y ≤ 2 ^ Cardinal.continuum)) :=

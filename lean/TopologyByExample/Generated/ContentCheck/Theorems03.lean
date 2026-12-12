@@ -47,6 +47,7 @@ public import TopologyByExample.Spaces.RationalsPower
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Theorems.AbelianCog
 public import TopologyByExample.Theorems.AbelianOpenOrbits
+public import TopologyByExample.Theorems.AbelianSummands
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AnticompactCoherent
 public import TopologyByExample.Theorems.ArcConnectedExamples
@@ -2425,6 +2426,26 @@ assert_standard_axioms Topology.IsInducing.completelyNormalSpace
 -- subspace-urysohn: Subspaces of Urysohn spaces are Urysohn
 noncomputable example := @Topology.IsEmbedding.t25Space
 assert_standard_axioms Topology.IsEmbedding.t25Space
+-- sum-abelian-summand-compact-open: Sums distinguished by commutativity preserve compact-open group continuity
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((PreconnectedSpace X) → (TopologyByExample.AbelianHomeomorphismGroup Y) → (TopologyByExample.CompactOpenHomeoGroup X) → (TopologyByExample.CompactOpenHomeoGroup Y) → (TopologyByExample.AbelianHomeomorphismGroup X) ∨ (TopologyByExample.CompactOpenHomeoGroup (X ⊕ Y))) :=
+    fun hc ha h0 h1 ↦ Or.elim (Classical.em (TopologyByExample.AbelianHomeomorphismGroup X)) Or.inl fun hn ↦ Or.inr (by let _ := hc; let _ := ha; let _ := h0; let _ := h1; exact TopologyByExample.HomeoGroups.sum_compactOpenHomeoGroup_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_nonabelian_abelian (X := X) (Y := Y) hn))
+-- sum-abelian-summand-hfpp-left: Sums distinguished by commutativity inherit the homeomorphism fixed-point property from the left
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((PreconnectedSpace X) → (TopologyByExample.AbelianHomeomorphismGroup Y) → (TopologyByExample.HomeomorphismFixedPointProperty X) → (TopologyByExample.AbelianHomeomorphismGroup X) ∨ (TopologyByExample.HomeomorphismFixedPointProperty (X ⊕ Y))) :=
+    fun hc ha h0 ↦ Or.elim (Classical.em (TopologyByExample.AbelianHomeomorphismGroup X)) Or.inl fun hn ↦ Or.inr (by let _ := hc; let _ := ha; let _ := h0; exact TopologyByExample.HomeoGroups.sum_hfpp_of_left_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_nonabelian_abelian (X := X) (Y := Y) hn))
+-- sum-abelian-summand-not-homogeneous: Nonhomogeneity of sums distinguished by commutativity
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    ((PreconnectedSpace X) → (TopologyByExample.AbelianHomeomorphismGroup Y) → (TopologyByExample.HomogeneousSpace (X ⊕ Y)) → (TopologyByExample.AbelianHomeomorphismGroup X)) :=
+    fun hc ha h0 ↦ Classical.byContradiction fun hn ↦ by let _ := hc; let _ := ha; exact TopologyByExample.HomeoGroups.sum_not_homogeneous_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_nonabelian_abelian (X := X) (Y := Y) hn) h0
+-- sum-abelian-summand-open-orbits-left: Sums distinguished by commutativity reflect open orbits to the left
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((PreconnectedSpace X) → (TopologyByExample.AbelianHomeomorphismGroup Y) → (TopologyByExample.OpenOrbitsSpace (X ⊕ Y)) → (TopologyByExample.AbelianHomeomorphismGroup X) ∨ (TopologyByExample.OpenOrbitsSpace X)) :=
+    fun hc ha h0 ↦ Or.elim (Classical.em (TopologyByExample.AbelianHomeomorphismGroup X)) Or.inl fun hn ↦ Or.inr (by let _ := hc; let _ := ha; let _ := h0; exact (TopologyByExample.HomeoGroups.sum_openOrbits_reflects_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_nonabelian_abelian (X := X) (Y := Y) hn)).1)
+-- sum-abelian-summand-open-orbits-right: Sums distinguished by commutativity reflect open orbits to the right
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((PreconnectedSpace X) → (TopologyByExample.AbelianHomeomorphismGroup Y) → (TopologyByExample.OpenOrbitsSpace (X ⊕ Y)) → (TopologyByExample.AbelianHomeomorphismGroup X) ∨ (TopologyByExample.OpenOrbitsSpace Y)) :=
+    fun hc ha h0 ↦ Or.elim (Classical.em (TopologyByExample.AbelianHomeomorphismGroup X)) Or.inl fun hn ↦ Or.inr (by let _ := hc; let _ := ha; let _ := h0; exact (TopologyByExample.HomeoGroups.sum_openOrbits_reflects_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_nonabelian_abelian (X := X) (Y := Y) hn)).2)
 -- sum-anticompact: Anticompactness and disjoint sums
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.AnticompactSpace (X ⊕ Y)) ↔ (TopologyByExample.AnticompactSpace X) ∧ (TopologyByExample.AnticompactSpace Y) :=

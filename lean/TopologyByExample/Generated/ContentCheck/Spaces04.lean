@@ -158,6 +158,7 @@ public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.ParaIsolated
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
@@ -183,6 +184,7 @@ public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.StationaryGraphTail
+public import TopologyByExample.Theorems.StationaryGraphTightness
 public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
 public import TopologyByExample.Theorems.StoneCechConstruction
@@ -1342,12 +1344,18 @@ example : Nontrivial (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     TopologyByExample.Sphere.nontrivial
 -- stationary-graph-double-quotient
 noncomputable example : TopologicalSpace TopologyByExample.StationaryGraph.SpaceNotTS := inferInstance
+-- stationary-graph-double-quotient: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.StationaryGraph.SpaceNotTS) :=
+    TopologyByExample.StationaryGraph.SpaceNotTS.not_countablyTightSpace
 -- stationary-graph-double-quotient: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.StationaryGraph.SpaceNotTS :=
     inferInstance
 -- stationary-graph-double-quotient: normal = true
 example : NormalSpace TopologyByExample.StationaryGraph.SpaceNotTS :=
     inferInstance
+-- stationary-graph-double-quotient: perfectly-normal = false
+example : ¬(PerfectlyNormalSpace TopologyByExample.StationaryGraph.SpaceNotTS) :=
+    TopologyByExample.StationaryGraph.SpaceNotTS.not_perfectlyNormalSpace
 -- stationary-graph-double-quotient: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.StationaryGraph.SpaceNotTS :=
     inferInstance
@@ -1448,6 +1456,9 @@ example : TopologyByExample.CoherentSpace TopologyByExample.UltrafilterCofinite 
 -- ultrafilter-cofinite: countable = true
 example : Countable TopologyByExample.UltrafilterCofinite :=
     inferInstance
+-- ultrafilter-cofinite: paracompact = true
+example : ParacompactSpace TopologyByExample.UltrafilterCofinite :=
+    TopologyByExample.UltrafilterCofinite.paracompactSpace
 -- ultrafilter-cofinite: t1 = true
 example : T1Space TopologyByExample.UltrafilterCofinite :=
     inferInstance

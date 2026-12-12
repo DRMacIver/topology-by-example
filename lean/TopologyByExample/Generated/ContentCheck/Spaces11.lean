@@ -42,12 +42,14 @@ public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DispersionCardinality
+public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DoubleUltrafilter
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.Earring
 public import TopologyByExample.Spaces.ExtensionCardinality
+public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -97,6 +99,7 @@ public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CWPunctures
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
@@ -166,7 +169,9 @@ public import TopologyByExample.Theorems.Morita.Balogh.Setup
 public import TopologyByExample.Theorems.Morita.BingH
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
+public import TopologyByExample.Theorems.MultipleLimits
 public import TopologyByExample.Theorems.MultipleOriginArcs
+public import TopologyByExample.Theorems.NoetherianValues
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OrderScott
@@ -175,6 +180,7 @@ public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalRayArcs
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.ParaDirected
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
@@ -192,6 +198,7 @@ public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.RightRayArcs
+public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -701,6 +708,9 @@ example : Nontrivial (TopologyByExample.CofinitePoint TopologyByExample.Ultrafil
     inferInstance
 -- compact-injective-mad
 noncomputable example : TopologicalSpace TopologyByExample.InjectiveMAD.Compactification := inferInstance
+-- compact-injective-mad: cardinality-c = true
+example : Cardinal.mk TopologyByExample.InjectiveMAD.Compactification = Cardinal.continuum :=
+    TopologyByExample.InjectiveMAD.cardinality_compactification
 -- compact-injective-mad: compact = true
 example : CompactSpace TopologyByExample.InjectiveMAD.Compactification :=
     TopologyByExample.InjectiveMAD.compactSpace
@@ -1339,6 +1349,9 @@ example : CompactSpace TopologyByExample.HawaiianEarring :=
 -- hawaiian-earring: contractible = false
 example : ¬(ContractibleSpace TopologyByExample.HawaiianEarring) :=
     TopologyByExample.PolishSpaces.hawaiianEarring_not_contractible
+-- hawaiian-earring: cw-complex = false
+example : ¬(TopologyByExample.CWComplexSpace TopologyByExample.HawaiianEarring) :=
+    TopologyByExample.CWComplexes.hawaiianEarring_not_cw
 -- hawaiian-earring: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.HawaiianEarring) :=
     TopologyByExample.PolishSpaces.hawaiianEarring_not_embeddableInRealLine
@@ -1445,6 +1458,9 @@ example : ¬(Finite TopologyByExample.JohnstoneDcpoSpace) :=
 -- johnstone-dcpo: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.JohnstoneDcpoSpace) :=
     TopologyByExample.JohnstoneDcpoSpace.not_firstCountableTopology
+-- johnstone-dcpo: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.JohnstoneDcpoSpace :=
+    TopologyByExample.JohnstoneDcpoSpace.preirreducibleSpace
 -- johnstone-dcpo: scott = true
 example : TopologyByExample.ScottTopologySpace TopologyByExample.JohnstoneDcpoSpace :=
     inferInstance
@@ -1693,6 +1709,9 @@ example : ¬(TopologyByExample.DSpace TopologyByExample.OmegaOneTwoCopiesAlexSpa
 -- omega-one-two-copies-alexandrov: finite = false
 example : ¬(Finite TopologyByExample.OmegaOneTwoCopiesAlexSpace) :=
     TopologyByExample.OmegaOneTwoCopiesAlexSpace.not_finite
+-- omega-one-two-copies-alexandrov: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.OmegaOneTwoCopiesAlexSpace :=
+    TopologyByExample.OmegaOneTwoCopiesAlexSpace.preirreducibleSpace
 -- omega-one-two-copies-alexandrov: noetherian = true
 example : TopologicalSpace.NoetherianSpace TopologyByExample.OmegaOneTwoCopiesAlexSpace :=
     TopologyByExample.OmegaOneTwoCopiesAlexSpace.instNoetherianSpace
@@ -1705,6 +1724,9 @@ example : T0Space TopologyByExample.OmegaOneTwoCopiesAlexSpace :=
 -- omega-one-two-copies-alexandrov: t1 = false
 example : ¬(T1Space TopologyByExample.OmegaOneTwoCopiesAlexSpace) :=
     TopologyByExample.OmegaOneTwoCopiesAlexSpace.not_t1Space
+-- omega-one-two-copies-alexandrov: ultraconnected = false
+example : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOneTwoCopiesAlexSpace) :=
+    TopologyByExample.OmegaOneTwoCopiesAlexSpace.not_ultraconnectedSpace
 -- Condition nonempty of omega-one-two-copies-alexandrov
 example : Nonempty TopologyByExample.OmegaOneTwoCopiesAlexSpace :=
     inferInstance
@@ -1794,18 +1816,42 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
     TopologyByExample.PuncturedFedorchuk.t2Space required_pos_diamond
 -- rank-extension
 noncomputable example : TopologicalSpace TopologyByExample.RankExtension := inferInstance
+-- rank-extension: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.RankExtension ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.RankExtension.cardinality
+-- Case 1 of rank-extension/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.RankExtension = Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.RankExtension.cardinality
+-- Case 2 of rank-extension/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.RankExtension = Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.RankExtension.cardinality
+-- Case 1 of rank-extension/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.RankExtension < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.RankExtension.cardinality
+-- Case 2 of rank-extension/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.RankExtension < Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.RankExtension.cardinality
 -- rank-extension: coherent = false
 example : ¬(TopologyByExample.CoherentSpace TopologyByExample.RankExtension) :=
     TopologyByExample.RankExtension.not_coherentSpace
 -- rank-extension: compact = true
 example : CompactSpace TopologyByExample.RankExtension :=
     TopologyByExample.RankExtension.compactSpace
+-- rank-extension: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.RankExtension), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.RankExtension.not_ccc
 -- rank-extension: countable-tightness = true
 example : TopologyByExample.CountablyTightSpace TopologyByExample.RankExtension :=
     TopologyByExample.RankExtension.countablyTightSpace
+-- rank-extension: finite-cantor-bendixson-rank = false
+example : ¬(TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.RankExtension) :=
+    TopologyByExample.RankExtension.not_finiteRank
 -- rank-extension: locally-compact = false
 example : ¬(LocallyCompactSpace TopologyByExample.RankExtension) :=
     TopologyByExample.RankExtension.not_locallyCompactSpace
+-- rank-extension: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.RankExtension :=
+    TopologyByExample.ScatteredGaps.rank
 -- rank-extension: unique-sequential-limits = true
 example : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.RankExtension :=
     TopologyByExample.RankExtension.uniqueSequentialLimitsSpace
@@ -1900,6 +1946,9 @@ example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top
 -- right-order-bounded-real: countable = true
 example : Countable (Topology.WithUpper (WithTop ℕ)) :=
     TopologyByExample.CardinalitySpaceCoverage.rightOrderBounded_countable
+-- right-order-bounded-real: noetherian = true
+example : TopologicalSpace.NoetherianSpace (Topology.WithUpper (WithTop ℕ)) :=
+    TopologyByExample.NoetherianValues.upper (WithTop ℕ)
 -- right-order-naturals
 noncomputable example : TopologicalSpace (Topology.WithUpper ℕ) := inferInstance
 -- member right-order-naturals of right-order-topologies: hypothesis countable, has-bot, no-top, nontrivial; witness X := ℕ
@@ -1958,6 +2007,9 @@ example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : �
 -- right-order-naturals: countable-dense-homogeneous = false
 example : ¬(TopologyByExample.CountableDenseHomogeneousSpace (Topology.WithUpper ℕ)) :=
     TopologyByExample.HomeoGroups.rightOrderNat_not_cdh
+-- right-order-naturals: noetherian = true
+example : TopologicalSpace.NoetherianSpace (Topology.WithUpper ℕ) :=
+    TopologyByExample.NoetherianValues.upper ℕ
 -- right-order-naturals: rigid = true
 example : TopologyByExample.RigidSpace (Topology.WithUpper ℕ) :=
     TopologyByExample.HomeoGroups.rightOrderNat_rigid
@@ -2034,6 +2086,9 @@ example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk (Topo
 -- right-order-omega-one: locally-arc-connected = false
 example : ¬(TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpper TopologyByExample.OmegaOne)) :=
     TopologyByExample.OrdinalRayArcs.right.2
+-- right-order-omega-one: noetherian = true
+example : TopologicalSpace.NoetherianSpace (Topology.WithUpper TopologyByExample.OmegaOne) :=
+    TopologyByExample.NoetherianValues.upper TopologyByExample.OmegaOne
 -- Result right-order-omega-one/cardinality: Cardinality
 noncomputable example := @TopologyByExample.OrdinalCardinalities.rightOrder
 assert_standard_axioms TopologyByExample.OrdinalCardinalities.rightOrder
@@ -2090,6 +2145,9 @@ example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top
 -- right-order-omega-plus-one-plus-reverse-omega: countable = true
 example : Countable (Topology.WithUpper TopologyByExample.RightOrderSourceRepresentatives.JoinedOrder) :=
     TopologyByExample.RightOrderSourceRepresentatives.joined_countable
+-- right-order-omega-plus-one-plus-reverse-omega: noetherian = false
+example : ¬(TopologicalSpace.NoetherianSpace (Topology.WithUpper TopologyByExample.RightOrderSourceRepresentatives.JoinedOrder)) :=
+    TopologyByExample.NoetherianValues.joined
 -- right-order-rational-unit-interval
 noncomputable example : TopologicalSpace (Topology.WithUpper (Icc (0 : ℚ) 1)) := inferInstance
 -- member right-order-rational-unit-interval of right-order-topologies: hypothesis has-bot, has-top, not-reverse-well-ordered, embeds-in-reals; witness X := Icc (0 : ℚ) 1
@@ -2615,6 +2673,9 @@ example : T1Space TopologyByExample.T1NonLocallyConnectedBiconnected.Ultrafilter
 -- ultrafilter-doubled-rationals: t2 = false
 example : ¬(T2Space TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals) :=
     TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals.not_t2Space
+-- ultrafilter-doubled-rationals: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals) :=
+    TopologyByExample.MultipleLimits.rationals
 -- Condition nonempty of ultrafilter-doubled-rationals
 example : Nonempty TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals :=
     inferInstance

@@ -50,6 +50,7 @@ public import TopologyByExample.Spaces.RudinPart02
 public import TopologyByExample.Spaces.RudinPart03
 public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.TodorcevicStrongS
+public import TopologyByExample.Theorems.AbelianSummands
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlmostDisjointFamily
 public import TopologyByExample.Theorems.AntiSequential
@@ -207,6 +208,7 @@ public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
 public import TopologyByExample.Theorems.HereditaryUnicoherence
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HewittSequential
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
@@ -242,6 +244,7 @@ public import TopologyByExample.Theorems.Morita.BingH
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.NaturalsPowerMetacompact
+public import TopologyByExample.Theorems.NoetherianValues
 public import TopologyByExample.Theorems.NormalArcObstruction
 public import TopologyByExample.Theorems.NormalDimension
 public import TopologyByExample.Theorems.NormalRealProduct
@@ -259,6 +262,8 @@ public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.ParaDirected
+public import TopologyByExample.Theorems.ParaIsolated
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PathDispersion
 public import TopologyByExample.Theorems.PathToArc
@@ -301,6 +306,7 @@ public import TopologyByExample.Theorems.RefinementSequence
 public import TopologyByExample.Theorems.RefinementSequences
 public import TopologyByExample.Theorems.RetractMetacompactness
 public import TopologyByExample.Theorems.ScatteredActions
+public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredObstructions
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
@@ -1620,6 +1626,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.KCSpace X] :
     Finite X :=
     TopologyByExample.finite_of_noetherian_of_kcSpace
+-- noetherian-scattered-implies-finite: Scattered Noetherian spaces are finite
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.ScatteredSpace X] :
+    Finite X :=
+    TopologyByExample.NoetherianValues.finite_of_scattered
 -- noetherian-t-d-d-space-first-countable-implies-countable: Noetherian $T_D$ d-spaces that are first-countable are countable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.TDSpace X] [TopologyByExample.DSpace X] [FirstCountableTopology X] :
     Countable X :=
@@ -1754,6 +1764,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CoherentSpace (OnePoint X)) → (TopologyByExample.CoherentSpace X)) :=
     TopologyByExample.coherentSpace_of_onePoint
+-- one-point-compactification-sequential-kc: The one-point compactification of a sequential KC space is KC
+example (X : Type u) [TopologicalSpace X] :
+    ((SequentialSpace X) → (TopologyByExample.KCSpace X) → (TopologyByExample.KCSpace (OnePoint X))) :=
+    fun h k ↦ @TopologyByExample.kcSpace_onePoint_of_sequential X _ h k
 -- one-point-compactification-urysohn: A one-point compactification is Urysohn iff the space is Hausdorff and weakly locally compact
 example (X : Type u) [TopologicalSpace X] :
     ((T25Space (OnePoint X)) → (T2Space X)) ∧ ((T25Space (OnePoint X)) → (WeaklyLocallyCompactSpace X)) ∧ ((T2Space X) → (WeaklyLocallyCompactSpace X) → (T25Space (OnePoint X))) :=
@@ -1909,6 +1923,9 @@ assert_standard_axioms TopologyByExample.PSpace.of_isQuotientMap
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [RegularSpace X] :
     ZeroDimensionalSpace X :=
     TopologyByExample.PSpace.zeroDimensionalSpace
+-- paracompact-dense-compact-subset: Paracompact spaces with dense compact subsets are compact
+noncomputable example := @TopologyByExample.compactSpace_of_dense_compact
+assert_standard_axioms TopologyByExample.compactSpace_of_dense_compact
 -- patch-topology-stably-compact: Patch topology of a stably compact space is compact Hausdorff
 noncomputable example := @TopologyByExample.patchTopology_compact_t2
 assert_standard_axioms TopologyByExample.patchTopology_compact_t2
@@ -2335,6 +2352,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.RigidSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.RigidSpace X] (h2 : ¬(TopologyByExample.HomeomorphismFixedPointProperty X)) :
     ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) :=
     TopologyByExample.HomeoGroups.rigid_not_hfpp_not_admitsGroup h2
+-- scattered-implies-t-d: Scattered spaces are $T_D$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] :
+    TopologyByExample.TDSpace X :=
+    TopologyByExample.ScatteredGaps.td
 -- scattered-implies-t0: Scattered spaces are T₀
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] :
     T0Space X :=
@@ -2465,6 +2486,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((T0Space (TopologyByExample.SmythPowerdomain X))) :=
     TopologyByExample.SmythPowerdomain.t0Space
+-- smyth-powerdomain-ultraconnected: The Smyth powerdomain is ultraconnected
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.UltraconnectedSpace (TopologyByExample.SmythPowerdomain X))) :=
+    TopologyByExample.SmythPowerdomain.ultraconnectedSpace
 -- sneider-compact-t2-gdelta-diagonal-metrizable: Compact Hausdorff spaces with a G-delta diagonal are metrizable (Šneider’s theorem)
 noncomputable example := @TopologyByExample.CompactHausdorff.compact_t2_gDelta_diagonal_metrizable
 assert_standard_axioms TopologyByExample.CompactHausdorff.compact_t2_gDelta_diagonal_metrizable
@@ -2532,6 +2557,14 @@ assert_standard_axioms TopologyByExample.zeroDimensional_of_succOrder
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.AbelianFundamentalGroupSpace (X ⊕ Y)) ↔ (TopologyByExample.AbelianFundamentalGroupSpace X) ∧ (TopologyByExample.AbelianFundamentalGroupSpace Y) :=
     TopologyByExample.CWComplexes.sum_abelianFundamentalGroup_iff
+-- sum-abelian-summand-countable-homeo: Sums distinguished by commutativity preserve countable homeomorphism groups
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((PreconnectedSpace X) → (TopologyByExample.AbelianHomeomorphismGroup Y) → (TopologyByExample.CountableHomeomorphismGroup X) → (TopologyByExample.CountableHomeomorphismGroup Y) → (TopologyByExample.AbelianHomeomorphismGroup X) ∨ (TopologyByExample.CountableHomeomorphismGroup (X ⊕ Y))) :=
+    fun hc ha h0 h1 ↦ Or.elim (Classical.em (TopologyByExample.AbelianHomeomorphismGroup X)) Or.inl fun hn ↦ Or.inr (by let _ := hc; let _ := ha; let _ := h0; let _ := h1; exact TopologyByExample.HomeoGroups.sum_countableHomeo_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_nonabelian_abelian (X := X) (Y := Y) hn))
+-- sum-abelian-summand-hfpp-right: Sums distinguished by commutativity inherit the homeomorphism fixed-point property from the right
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((PreconnectedSpace X) → (TopologyByExample.AbelianHomeomorphismGroup Y) → (TopologyByExample.HomeomorphismFixedPointProperty Y) → (TopologyByExample.AbelianHomeomorphismGroup X) ∨ (TopologyByExample.HomeomorphismFixedPointProperty (X ⊕ Y))) :=
+    fun hc ha h0 ↦ Or.elim (Classical.em (TopologyByExample.AbelianHomeomorphismGroup X)) Or.inl fun hn ↦ Or.inr (by let _ := hc; let _ := ha; let _ := h0; exact TopologyByExample.HomeoGroups.sum_hfpp_of_right_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_nonabelian_abelian (X := X) (Y := Y) hn))
 -- sum-coherent: A disjoint sum is coherent iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.CoherentSpace (X ⊕ Y)) ↔ (TopologyByExample.CoherentSpace X) ∧ (TopologyByExample.CoherentSpace Y) :=
@@ -2672,10 +2705,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (SeqCompactSpace (X ⊕ Y)) ↔ (SeqCompactSpace X) ∧ (SeqCompactSpace Y) :=
     TopologyByExample.seqCompactSpace_sum_iff
--- sum-strongly-locally-homogeneous: Disjoint sum of strongly locally homogeneous spaces is strongly locally homogeneous
-example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.StronglyLocallyHomogeneousSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace Y] :
-    TopologyByExample.StronglyLocallyHomogeneousSpace (X ⊕ Y) :=
-    TopologyByExample.HomeoGroups.sum_slh
+-- sum-strongly-locally-homogeneous: Strong local homogeneity in disjoint sums
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    (TopologyByExample.StronglyLocallyHomogeneousSpace (X ⊕ Y)) ↔ (TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧ (TopologyByExample.StronglyLocallyHomogeneousSpace Y) :=
+    TopologyByExample.HomeoGroups.sum_slh_iff
 -- sum-totally-disconnected: A disjoint sum is totally disconnected iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TotallyDisconnectedSpace (X ⊕ Y)) ↔ (TotallyDisconnectedSpace X) ∧ (TotallyDisconnectedSpace Y) :=

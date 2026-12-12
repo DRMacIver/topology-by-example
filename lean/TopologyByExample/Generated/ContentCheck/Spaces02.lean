@@ -41,6 +41,7 @@ public import TopologyByExample.Spaces.DeletedIntegerContinuum
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.ErdosStars
 public import TopologyByExample.Spaces.ExtensionCardinality
@@ -83,6 +84,7 @@ public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
+public import TopologyByExample.Spaces.TorsionNormal
 public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.UniformCorkscrewCone
@@ -98,6 +100,7 @@ public import TopologyByExample.Theorems.BridgeClassical
 public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CWPunctures
 public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -130,6 +133,7 @@ public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.EmbeddedDoubleLimits
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -163,6 +167,7 @@ public import TopologyByExample.Theorems.Morita.BingH
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.MultipleOriginArcs
+public import TopologyByExample.Theorems.NoetherianValues
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
@@ -170,6 +175,7 @@ public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OriginsMetacompact
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.ParaClosures
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
@@ -186,6 +192,7 @@ public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
+public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -213,6 +220,7 @@ public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
@@ -477,6 +485,9 @@ example : ¬(TopologyByExample.CoreCompactSpace TopologyByExample.BranchingChain
 -- branching-chains-scott: countable = true
 example : Countable TopologyByExample.BranchingChains.Point :=
     inferInstance
+-- branching-chains-scott: paracompact = false
+example : ¬(ParacompactSpace TopologyByExample.BranchingChains.Point) :=
+    TopologyByExample.BranchingChains.not_paracompactSpace
 -- branching-chains-scott: scott = true
 example : TopologyByExample.ScottTopologySpace TopologyByExample.BranchingChains.Point :=
     inferInstance
@@ -687,6 +698,9 @@ example : TopologyByExample.HomogeneousSpace TopologyByExample.OpenProblemFronti
 -- compact-t1-homogeneous-non-bihomogeneous-int: hyperconnected = true
 example : PreirreducibleSpace TopologyByExample.OpenProblemFrontierSpaces.CompactT1HomogeneousNonBihomogeneousInt :=
     TopologyByExample.OpenProblems.Solutions.TbeOp4927.preirreducibleSpace
+-- compact-t1-homogeneous-non-bihomogeneous-int: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.OpenProblemFrontierSpaces.CompactT1HomogeneousNonBihomogeneousInt :=
+    TopologyByExample.NoetherianValues.integers
 -- compact-t1-homogeneous-non-bihomogeneous-int: t1 = true
 example : T1Space TopologyByExample.OpenProblemFrontierSpaces.CompactT1HomogeneousNonBihomogeneousInt :=
     inferInstance
@@ -1288,6 +1302,9 @@ example : T1Space TopologyByExample.HewittStarDoubledCircle :=
 -- hewitt-star-doubled-circle: t2 = false
 example : ¬(T2Space TopologyByExample.HewittStarDoubledCircle) :=
     TopologyByExample.HewittStarDoubledCircle.not_t2Space
+-- hewitt-star-doubled-circle: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.HewittStarDoubledCircle) :=
+    TopologyByExample.EmbeddedDoubleLimits.circle
 -- Condition nonempty of hewitt-star-doubled-circle
 example : Nonempty TopologyByExample.HewittStarDoubledCircle :=
     inferInstance
@@ -2432,9 +2449,27 @@ example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.To
 -- torsion-homeo-non-compact-open-space: compact = true
 example : CompactSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point :=
     TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.compact
+-- torsion-homeo-non-compact-open-space: connected = true
+example : PreconnectedSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.preconnectedSpace
 -- torsion-homeo-non-compact-open-space: countable = true
 example : Countable TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point :=
     TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.countable
+-- torsion-homeo-non-compact-open-space: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.hasIsolatedPoint
+-- torsion-homeo-non-compact-open-space: hyperconnected = false
+example : ¬(PreirreducibleSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point) :=
+    TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.not_preirreducibleSpace
+-- torsion-homeo-non-compact-open-space: noetherian = false
+example : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point) :=
+    TopologyByExample.NoetherianValues.leaves
+-- torsion-homeo-non-compact-open-space: normal = false
+example : ¬(NormalSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point) :=
+    TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.not_normalSpace
+-- torsion-homeo-non-compact-open-space: scattered = false
+example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point) :=
+    TopologyByExample.ScatteredGaps.markers
 -- torsion-homeo-non-compact-open-space: t-d = true
 example : TopologyByExample.TDSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point :=
     TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.td
@@ -2567,6 +2602,9 @@ example : TopologyByExample.DSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
 -- two-omega-one-top-scott: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.TwoOmegaOneTopScottSpace) :=
     TopologyByExample.TwoOmegaOneTopScottSpace.not_firstCountableTopology
+-- two-omega-one-top-scott: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.preirreducibleSpace
 -- two-omega-one-top-scott: noetherian = true
 example : TopologicalSpace.NoetherianSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
     TopologyByExample.TwoOmegaOneTopScottSpace.instNoetherianSpace
@@ -2582,6 +2620,9 @@ example : ¬(TopologyByExample.TDSpace TopologyByExample.TwoOmegaOneTopScottSpac
 -- two-omega-one-top-scott: t0 = true
 example : T0Space TopologyByExample.TwoOmegaOneTopScottSpace :=
     TopologyByExample.TwoOmegaOneTopScottSpace.instT0Space
+-- two-omega-one-top-scott: ultraconnected = false
+example : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.TwoOmegaOneTopScottSpace) :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.not_ultraconnectedSpace
 -- Condition nonempty of two-omega-one-top-scott
 example : Nonempty TopologyByExample.TwoOmegaOneTopScottSpace :=
     inferInstance
@@ -2670,6 +2711,9 @@ example : ContractibleSpace TopologyByExample.UniversalDendriteConstruction.Spac
 -- wazewski-universal-dendrite: countable-dense-homogeneous = false
 example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space) :=
     TopologyByExample.PolishSpaces.universalDendrite_not_countableDenseHomogeneous
+-- wazewski-universal-dendrite: cw-complex = false
+example : ¬(TopologyByExample.CWComplexSpace TopologyByExample.UniversalDendriteConstruction.Space) :=
+    TopologyByExample.CWComplexes.universalDendrite_not_cw
 -- wazewski-universal-dendrite: dim-at-most-one = true
 example : TopologyByExample.DimAtMostOneSpace TopologyByExample.UniversalDendriteConstruction.Space :=
     TopologyByExample.PolishSpaces.universalDendrite_dimAtMostOne

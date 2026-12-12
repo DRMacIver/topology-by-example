@@ -53,6 +53,7 @@ public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Theorems.AbelianMinimal
 public import TopologyByExample.Theorems.AbelianOrbitFinite
+public import TopologyByExample.Theorems.AbelianSummands
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AntiSequential
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -186,6 +187,7 @@ public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
+public import TopologyByExample.Theorems.FullParacompact
 public import TopologyByExample.Theorems.FunctionHomeoFixed
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HahnMazurkiewicz
@@ -226,6 +228,7 @@ public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.NestedSubcontinua
 public import TopologyByExample.Theorems.NoetherianParacompact
+public import TopologyByExample.Theorems.NoetherianValues
 public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.OnePointCompactification
@@ -244,9 +247,14 @@ public import TopologyByExample.Theorems.OrderSeqCompact
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderTopologyIllustrations
 public import TopologyByExample.Theorems.OrderedOrbitCounts
+public import TopologyByExample.Theorems.OrdinalPerfectNormality
 public import TopologyByExample.Theorems.PPointHomogeneity
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.ParaClosures
+public import TopologyByExample.Theorems.ParaDirected
+public import TopologyByExample.Theorems.ParaIsolated
+public import TopologyByExample.Theorems.ParaOrigins
 public import TopologyByExample.Theorems.ParacompactScattered
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PartitionTopology
@@ -311,6 +319,7 @@ public import TopologyByExample.Theorems.SigmaCompactMetacompact
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineResolutionAtomic
+public import TopologyByExample.Theorems.SinglePointUnique
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
@@ -770,6 +779,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (T1Space (TopologyByExample.CofinitePoint X)) ↔ (T1Space X) :=
     TopologyByExample.CofinitePoint.t1Space_iff
+-- cofinite-point-unique-sequential-limits: Unique sequential limits in a cofinite-point extension
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.UniqueSequentialLimitsSpace (TopologyByExample.CofinitePoint X)) → (TopologyByExample.SequentiallyDiscreteSpace X)) ∧ ((TopologyByExample.SequentiallyDiscreteSpace X) → (TopologyByExample.UniqueSequentialLimitsSpace (TopologyByExample.CofinitePoint X))) :=
+    ⟨TopologyByExample.SinglePointUnique.cofinitePoint_iff.mp, TopologyByExample.SinglePointUnique.cofinitePoint_iff.mpr⟩
 -- cofinite-refinement-anticompact: Anticompactness and cofinite refinement
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.AnticompactSpace (TopologyByExample.CofiniteRefinement X)) ↔ (TopologyByExample.AnticompactSpace X) :=
@@ -877,6 +890,9 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [NormalSpace X] [Topo
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.ScatteredSpace X] :
     SeqCompactSpace X :=
     TopologyByExample.OpenProblemTheorems.seqCompactSpace_of_compact_scattered
+-- compact-set-plus-isolated-points-paracompact: A compact set together with isolated points gives a paracompact space
+noncomputable example := @TopologyByExample.paracompactSpace_of_compact_and_isolated
+assert_standard_axioms TopologyByExample.paracompactSpace_of_compact_and_isolated
 -- compact-t2-frechet-urysohn-ccc-implies-cardinality-at-most-c: Compact Hausdorff Fréchet–Urysohn ccc spaces have cardinality at most continuum
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [FrechetUrysohnSpace X] (h4 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     Cardinal.mk X ≤ Cardinal.continuum :=
@@ -1422,6 +1438,10 @@ assert_standard_axioms TopologyByExample.FullyT4Space.disjoint_open_expansion
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] :
     NormalSpace X :=
     inferInstance
+-- fully-t4-implies-paracompact: Fully T₄ spaces are paracompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] :
+    ParacompactSpace X :=
+    TopologyByExample.FullyT4Space.paracompactSpace
 -- functionally-hausdorff-implies-urysohn: Functionally Hausdorff spaces are Urysohn
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] :
     T25Space X :=
@@ -1642,6 +1662,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTop
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     T2Space X :=
     TopologyByExample.t2Space_of_exists_linearOrder h1
+-- linearly-orderable-perfectly-normal-implies-first-countable: Perfectly normal linearly orderable spaces are first countable
+example (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    FirstCountableTopology X :=
+    TopologyByExample.firstCountable_of_linearlyOrderable_perfectlyNormal h2
 -- locally-compact-implies-core-compact: Locally compact spaces are core-compact
 example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] :
     TopologyByExample.CoreCompactSpace X :=
@@ -1710,6 +1734,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
     TopologyByExample.HereditarilyParacompactSpace X :=
     TopologyByExample.hereditarilyParacompactSpace_of_noetherianSpace
+-- noetherian-unique-sequential-limits-implies-finite: Noetherian spaces with unique sequential limits are finite
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
+    Finite X :=
+    TopologyByExample.NoetherianValues.finite
 -- nonempty-subsingleton-implies-fixed-point-property: Every one-point space has the fixed-point property
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
     TopologyByExample.FixedPointProperty X :=
@@ -1959,10 +1987,20 @@ assert_standard_axioms TopologyByExample.PSpace.isClosed_of_isLindelof
 -- p-space-subspace: Subspaces of P-spaces are P-spaces
 noncomputable example := @TopologyByExample.PSpace.subtype
 assert_standard_axioms TopologyByExample.PSpace.subtype
+-- paracompact-compact-parameter: Paracompactness from a compact parameter space
+noncomputable example := @TopologyByExample.paracompact_of_compact_parameter
+assert_standard_axioms TopologyByExample.paracompact_of_compact_parameter
+-- paracompact-hyperconnected-implies-compact: Paracompact hyperconnected spaces are compact
+example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [PreirreducibleSpace X] :
+    CompactSpace X :=
+    TopologyByExample.compactSpace_of_paracompact_hyperconnected
 -- paracompact-implies-metacompact: Paracompact implies metacompact
 example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] :
     TopologyByExample.MetacompactSpace X :=
     inferInstance
+-- paracompact-point-closures-compact: Point closures in paracompact spaces are compact
+noncomputable example := @TopologyByExample.compact_point_closure_of_paracompact
+assert_standard_axioms TopologyByExample.compact_point_closure_of_paracompact
 -- paracompact-regular-implies-normal: Paracompact regular spaces are normal
 example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [RegularSpace X] :
     NormalSpace X :=
@@ -2517,6 +2555,10 @@ assert_standard_axioms TopologyByExample.SineInsertion.projection_eq_of_joined
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] [T1Space X] [PreconnectedSpace X] (h4 : ¬(TopologyByExample.TotallyPathDisconnectedSpace X)) :
     TopologyByExample.PathPreconnectedSpace X :=
     TopologyByExample.HomeoGroups.slh_t1_connected_not_totallyPathDisconnected_pathPreconnected h4
+-- smyth-powerdomain-compact: Compactness of the Smyth powerdomain
+example (X : Type u) [TopologicalSpace X] :
+    (CompactSpace (TopologyByExample.SmythPowerdomain X)) ↔ (CompactSpace X) :=
+    TopologyByExample.SmythPowerdomain.compactSpace_iff
 -- smyth-powerdomain-scott: The Smyth powerdomain of a metrizable space is a Scott space
 example (X : Type u) [TopologicalSpace X] :
     ((TopologicalSpace.MetrizableSpace X) → (TopologyByExample.ScottTopologySpace (TopologyByExample.SmythPowerdomain X))) :=
@@ -2596,6 +2638,14 @@ assert_standard_axioms Topology.IsInducing.completelyRegularSpace
 -- subspace-regular: Subspaces of regular spaces are regular
 noncomputable example := @Topology.IsInducing.regularSpace
 assert_standard_axioms Topology.IsInducing.regularSpace
+-- sum-abelian-summand-finite-homeo: Sums distinguished by commutativity preserve finite homeomorphism groups
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((PreconnectedSpace X) → (TopologyByExample.AbelianHomeomorphismGroup Y) → (TopologyByExample.FiniteHomeomorphismGroup X) → (TopologyByExample.FiniteHomeomorphismGroup Y) → (TopologyByExample.AbelianHomeomorphismGroup X) ∨ (TopologyByExample.FiniteHomeomorphismGroup (X ⊕ Y))) :=
+    fun hc ha h0 h1 ↦ Or.elim (Classical.em (TopologyByExample.AbelianHomeomorphismGroup X)) Or.inl fun hn ↦ Or.inr (by let _ := hc; let _ := ha; let _ := h0; let _ := h1; exact TopologyByExample.HomeoGroups.sum_finiteHomeo_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_nonabelian_abelian (X := X) (Y := Y) hn))
+-- sum-abelian-summand-finitely-many-orbits-right: Sums distinguished by commutativity reflect finitely many orbits to the right
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((PreconnectedSpace X) → (TopologyByExample.AbelianHomeomorphismGroup Y) → (TopologyByExample.FinitelyManyOrbitsSpace (X ⊕ Y)) → (TopologyByExample.AbelianHomeomorphismGroup X) ∨ (TopologyByExample.FinitelyManyOrbitsSpace Y)) :=
+    fun hc ha h0 ↦ Or.elim (Classical.em (TopologyByExample.AbelianHomeomorphismGroup X)) Or.inl fun hn ↦ Or.inr (by let _ := hc; let _ := ha; let _ := h0; exact (TopologyByExample.HomeoGroups.sum_finitelyManyOrbits_reflects_of_inv (TopologyByExample.HomeoGroups.sum_preserves_inl_of_nonabelian_abelian (X := X) (Y := Y) hn)).2)
 -- sum-alexandrov: A disjoint sum is Alexandrov iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (AlexandrovDiscrete (X ⊕ Y)) ↔ (AlexandrovDiscrete X) ∧ (AlexandrovDiscrete Y) :=

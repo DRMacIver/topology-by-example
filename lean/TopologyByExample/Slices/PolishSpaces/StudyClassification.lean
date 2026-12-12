@@ -54,13 +54,13 @@ theorem upper_bound : TopologyByExample.Slices.PolishSpaces.Witnesses.realisedRo
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem bounds : TopologyByExample.Slices.PolishSpaces.Witnesses.realisedRows.ncard ∈ Set.Icc 237 2660 :=
+theorem bounds : TopologyByExample.Slices.PolishSpaces.Witnesses.realisedRows.ncard ∈ Set.Icc 262 2660 :=
   ⟨TopologyByExample.Slices.PolishSpaces.Witnesses.lower_bound, upper_bound⟩
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- Classify an assignment using the selected witnesses and the exhaustive candidate cover. -/
-def classify (r : Fin 31 → Bool) : TopologyByExample.Slices.Sparse.Outcome 237 2660 :=
+def classify (r : Fin 31 → Bool) : TopologyByExample.Slices.Sparse.Outcome 262 2660 :=
   TopologyByExample.Slices.Sparse.classify TopologyByExample.Slices.PolishSpaces.Witnesses.witnessRows TopologyByExample.Slices.PolishSpaces.Candidates.candidates r
 
 set_option maxHeartbeats 0 in

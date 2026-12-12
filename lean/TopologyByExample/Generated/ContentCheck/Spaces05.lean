@@ -43,6 +43,8 @@ public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DomainFullT4
+public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.FranklinRajagopalanPoint
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -142,6 +144,7 @@ public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteCardinality
 public import TopologyByExample.Theorems.IntervalGaps
 public import TopologyByExample.Theorems.KCSquare
+public import TopologyByExample.Theorems.KCSquareAttachments
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -155,6 +158,8 @@ public import TopologyByExample.Theorems.Morita.Balogh.Setup
 public import TopologyByExample.Theorems.Morita.BingH
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
+public import TopologyByExample.Theorems.MultipleLimits
+public import TopologyByExample.Theorems.NoetherianValues
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
@@ -162,6 +167,8 @@ public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.ParaDirected
+public import TopologyByExample.Theorems.ParaIsolated
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
@@ -542,15 +549,27 @@ example : Nonempty TopologyByExample.CombSpace :=
     inferInstance
 -- cross-fan
 noncomputable example : TopologicalSpace TopologyByExample.CrossFan := inferInstance
+-- cross-fan: cardinality-c = true
+example : Cardinal.mk TopologyByExample.CrossFan = Cardinal.continuum :=
+    TopologyByExample.CrossFan.cardinality
+-- cross-fan: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.CrossFan), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.CrossFan.not_ccc
 -- cross-fan: countably-compact = false
 example : ¬(CountablyCompactSpace TopologyByExample.CrossFan) :=
     TopologyByExample.CrossFan.not_countablyCompactSpace
+-- cross-fan: finite-cantor-bendixson-rank = true
+example : TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.CrossFan :=
+    TopologyByExample.CrossFan.finiteRank
 -- cross-fan: frechet-urysohn = true
 example : FrechetUrysohnSpace TopologyByExample.CrossFan :=
     TopologyByExample.CrossFan.instFrechetUrysohnSpace
 -- cross-fan: kc-square = true
 example : TopologyByExample.KCSquare TopologyByExample.CrossFan :=
     TopologyByExample.CrossFan.instKCSquare
+-- cross-fan: paracompact = true
+example : ParacompactSpace TopologyByExample.CrossFan :=
+    TopologyByExample.CrossFan.paracompactSpace
 -- cross-fan: t2 = false
 example : ¬(T2Space TopologyByExample.CrossFan) :=
     TopologyByExample.CrossFan.not_t2Space
@@ -934,6 +953,9 @@ example : ¬(FirstCountableTopology TopologyByExample.HartModifiedCocountable) :
 -- hart-modified-cocountable: hyperconnected = true
 example : PreirreducibleSpace TopologyByExample.HartModifiedCocountable :=
     inferInstance
+-- hart-modified-cocountable: kc-square = true
+example : TopologyByExample.KCSquare TopologyByExample.HartModifiedCocountable :=
+    TopologyByExample.KCSquareAttachments.hart
 -- hart-modified-cocountable: lindelof = true
 example : LindelofSpace TopologyByExample.HartModifiedCocountable :=
     inferInstance
@@ -1028,6 +1050,9 @@ example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.In
 -- integer-broom: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.IntegerBroom) :=
     TopologyByExample.IntegerBroom.not_locallyConnectedSpace
+-- integer-broom: noetherian = false
+example : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.IntegerBroom) :=
+    TopologyByExample.NoetherianValues.broom
 -- integer-broom: second-category = false
 example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.IntegerBroom)) :=
     TopologyByExample.IntegerBroom.not_not_isMeagre_univ
@@ -1318,12 +1343,18 @@ example : Finite TopologyByExample.SierpinskiCube :=
 -- sierpinski-cube: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.SierpinskiCube :=
     TopologyByExample.SierpinskiCube.hfpp
+-- sierpinski-cube: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.SierpinskiCube :=
+    TopologyByExample.SierpinskiCube.preirreducibleSpace
 -- sierpinski-cube: t0 = true
 example : T0Space TopologyByExample.SierpinskiCube :=
     TopologyByExample.SierpinskiCube.t0Space
 -- sierpinski-cube: t1 = false
 example : ¬(T1Space TopologyByExample.SierpinskiCube) :=
     TopologyByExample.SierpinskiCube.not_t1Space
+-- sierpinski-cube: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.SierpinskiCube :=
+    TopologyByExample.SierpinskiCube.ultraconnectedSpace
 -- Condition nonempty of sierpinski-cube
 example : Nonempty TopologyByExample.SierpinskiCube :=
     inferInstance
@@ -1421,6 +1452,9 @@ example : T1Space TopologyByExample.Spaces.SparseGapGrid.X :=
 -- sparse-gap-grid: torsion-homeomorphism-group = false
 example : ¬(TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) :=
     TopologyByExample.Spaces.SparseGapGrid.not_torsion
+-- sparse-gap-grid: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.Spaces.SparseGapGrid.X) :=
+    TopologyByExample.MultipleLimits.grid
 -- stone-cech-uncountable
 noncomputable example : TopologicalSpace TopologyByExample.StoneCechUncountable.Space := inferInstance
 -- stone-cech-uncountable: compact = true
@@ -1484,6 +1518,9 @@ example : ¬(CompactSpace TopologyByExample.OpenProblemFrontierSpaces.Uncountabl
 -- uncountable-johnstone-dcpo: countable = false
 example : ¬(Countable TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo) :=
     TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo.not_countable
+-- uncountable-johnstone-dcpo: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo :=
+    TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo.preirreducibleSpace
 -- uncountable-johnstone-dcpo: scott = true
 example : TopologyByExample.ScottTopologySpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo :=
     TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo.scottTopologySpace

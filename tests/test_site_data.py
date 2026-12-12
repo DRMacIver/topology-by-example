@@ -222,12 +222,12 @@ def test_front_page_lists(built, content):
             assert "160 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == POLISH_SPACES_STUDY:
-            assert "237 combinations have examples in ZFC" in block
-            assert "2423 candidates remain unresolved" in block
+            assert "262 combinations have examples in ZFC" in block
+            assert "2398 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == HOMEO_GROUPS_STUDY:
-            assert "183 combinations have examples in ZFC" in block
-            assert "3074 candidates remain unresolved" in block
+            assert "202 combinations have examples in ZFC" in block
+            assert "3055 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == COMPACT_CW_STUDY:
             assert "16 combinations have examples in ZFC" in block
@@ -245,9 +245,9 @@ def test_front_page_lists(built, content):
             assert "Incomplete classification" not in block
             assert "10 combinations have opposite answers under different axioms" in block
         else:
-            assert "3170 combinations have examples in ZFC" in block
+            assert "3171 combinations have examples in ZFC" in block
             assert "51 further combinations have conditional examples" in block
-            assert "2005 candidates remain unresolved" in block
+            assert "2004 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         assert sorted(occ) == sorted(w['pattern'] for w in s.sparse.manifest['witnesses'])
         assert 'class="decide' in page and "decide-data" in page

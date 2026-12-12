@@ -43,6 +43,7 @@ public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.CountableScottLattice
+public import TopologyByExample.Spaces.CubeCovering
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
@@ -60,6 +61,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.HilbertCube
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.IncidenceActions
+public import TopologyByExample.Spaces.IncidenceBases
 public import TopologyByExample.Spaces.IncidenceExamples
 public import TopologyByExample.Spaces.IncidenceTopology
 public import TopologyByExample.Spaces.IndecomposableExamples
@@ -125,6 +127,7 @@ public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CantorBendixsonRank
+public import TopologyByExample.Theorems.CantorDoubleLimits
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClopenHomeoGroup
@@ -196,7 +199,9 @@ public import TopologyByExample.Theorems.Morita.Balogh.Setup
 public import TopologyByExample.Theorems.Morita.BingH
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
+public import TopologyByExample.Theorems.MultipleLimits
 public import TopologyByExample.Theorems.MultipleOriginArcs
+public import TopologyByExample.Theorems.NormalityObstructions
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OrderedOrbitCounts
@@ -225,6 +230,7 @@ public import TopologyByExample.Theorems.RealEmbeddings
 public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
+public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.ScottCompleteLattice
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
@@ -233,6 +239,7 @@ public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SigmaProductNormality
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
@@ -250,10 +257,12 @@ public import TopologyByExample.Theorems.TangentDiscArcs
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
+public import TopologyByExample.OpenProblems.Solutions.SigmaProductCantorCube
 public import TopologyByExample.OpenProblems.Solutions.TbeOp5131
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
@@ -344,6 +353,10 @@ example (M : TopologyByExample.Spaces.Incidence.Model) :
 example (M : TopologyByExample.Spaces.Incidence.Model) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
     ¬(TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.Spaces.Incidence.Model.X M)) :=
     TopologyByExample.Spaces.Incidence.Model.aperiodic M h_nontorsion
+-- Family value incidence-spaces/second-countable: second-countable = true
+example (M : TopologyByExample.Spaces.Incidence.Model) :
+    SecondCountableTopology (TopologyByExample.Spaces.Incidence.Model.X M) :=
+    TopologyByExample.Spaces.Incidence.second M.S
 -- Family value incidence-spaces/t1: t1 = true
 example (M : TopologyByExample.Spaces.Incidence.Model) :
     T1Space (TopologyByExample.Spaces.Incidence.Model.X M) :=
@@ -1042,6 +1055,10 @@ example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.
 example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
     ¬(TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.Spaces.Incidence.Model.X M)) := by
   exact TopologyByExample.Spaces.Incidence.Model.aperiodic M h_nontorsion
+-- incidence-abelian-nontorsion: second-countable = true, from incidence-spaces/second-countable, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    SecondCountableTopology (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.second M.S
 -- incidence-abelian-nontorsion: t1 = true, from incidence-spaces/t1, for every parameter of the hypothesis
 example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
     T1Space (TopologyByExample.Spaces.Incidence.Model.X M) := by
@@ -1087,6 +1104,10 @@ example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.
 example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) (h_nonboolean : ∃ x : M.G, x⁻¹ ≠ x) :
     ¬(Finite (TopologyByExample.Spaces.Incidence.Model.X M)) := by
   exact TopologyByExample.Spaces.Incidence.Model.not_finite M
+-- incidence-abelian-torsion: second-countable = true, from incidence-spaces/second-countable, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) (h_nonboolean : ∃ x : M.G, x⁻¹ ≠ x) :
+    SecondCountableTopology (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.second M.S
 -- incidence-abelian-torsion: t1 = true, from incidence-spaces/t1, for every parameter of the hypothesis
 example (M : TopologyByExample.Spaces.Incidence.Model) (h_abelian : ∀ a b : M.G, a * b = b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) (h_nonboolean : ∃ x : M.G, x⁻¹ ≠ x) :
     T1Space (TopologyByExample.Spaces.Incidence.Model.X M) := by
@@ -1128,6 +1149,10 @@ example (M : TopologyByExample.Spaces.Incidence.Model) (h_boolean : ∀ x : M.G,
 example (M : TopologyByExample.Spaces.Incidence.Model) (h_boolean : ∀ x : M.G, x⁻¹ = x) :
     ¬(Finite (TopologyByExample.Spaces.Incidence.Model.X M)) := by
   exact TopologyByExample.Spaces.Incidence.Model.not_finite M
+-- incidence-boolean: second-countable = true, from incidence-spaces/second-countable, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_boolean : ∀ x : M.G, x⁻¹ = x) :
+    SecondCountableTopology (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.second M.S
 -- incidence-boolean: t1 = true, from incidence-spaces/t1, for every parameter of the hypothesis
 example (M : TopologyByExample.Spaces.Incidence.Model) (h_boolean : ∀ x : M.G, x⁻¹ = x) :
     T1Space (TopologyByExample.Spaces.Incidence.Model.X M) := by
@@ -1171,6 +1196,10 @@ example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b :
 example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
     ¬(TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.Spaces.Incidence.Model.X M)) := by
   exact TopologyByExample.Spaces.Incidence.Model.aperiodic M h_nontorsion
+-- incidence-nonabelian-nontorsion: second-countable = true, from incidence-spaces/second-countable, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
+    SecondCountableTopology (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.second M.S
 -- incidence-nonabelian-nontorsion: t1 = true, from incidence-spaces/t1, for every parameter of the hypothesis
 example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_nontorsion : ∃ g : M.G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1) :
     T1Space (TopologyByExample.Spaces.Incidence.Model.X M) := by
@@ -1210,6 +1239,10 @@ example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b :
 example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) :
     ¬(Finite (TopologyByExample.Spaces.Incidence.Model.X M)) := by
   exact TopologyByExample.Spaces.Incidence.Model.not_finite M
+-- incidence-nonabelian-torsion: second-countable = true, from incidence-spaces/second-countable, for every parameter of the hypothesis
+example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) :
+    SecondCountableTopology (TopologyByExample.Spaces.Incidence.Model.X M) := by
+  exact TopologyByExample.Spaces.Incidence.second M.S
 -- incidence-nonabelian-torsion: t1 = true, from incidence-spaces/t1, for every parameter of the hypothesis
 example (M : TopologyByExample.Spaces.Incidence.Model) (h_nonabelian : ∃ a b : M.G, a * b ≠ b * a) (h_torsion : ∀ g : M.G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) :
     T1Space (TopologyByExample.Spaces.Incidence.Model.X M) := by
@@ -1312,6 +1345,9 @@ example : ¬(∃ o : LinearOrder TopologyByExample.OpenProblemFrontierSpaces.Kul
 -- kulesza-space: metrizable = true
 example : TopologicalSpace.MetrizableSpace TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace :=
     TopologyByExample.OpenProblemFrontierSpaces.kuleszaSpace_metrizable
+-- kulesza-space: scattered = false
+example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace) :=
+    TopologyByExample.ScatteredGaps.kulesza
 -- kulesza-space: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace) :=
     TopologyByExample.OpenProblemFrontierSpaces.kuleszaSpace_not_weaklyLocallyCompact
@@ -1458,6 +1494,12 @@ example : PreirreducibleSpace TopologyByExample.Spaces.NovakCofiniteExtension.Sp
 -- novak-cofinite-extension: t1 = true
 example : T1Space TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
     TopologyByExample.Spaces.NovakCofiniteExtension.t1Space
+-- novak-cofinite-extension: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
+    TopologyByExample.MultipleLimits.novak
+-- Condition nonempty of novak-cofinite-extension
+example : Nonempty TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
+    inferInstance
 -- omega-one-times-continuum-cube
 noncomputable example : TopologicalSpace (TopologyByExample.OmegaOne × TopologyByExample.ContinuumCube) := inferInstance
 -- omega-one-times-continuum-cube: cardinality-c = false
@@ -1483,6 +1525,9 @@ noncomputable example : TopologicalSpace (OnePoint ℚ × OnePoint ℚ) := infer
 -- opc-rationals-square: countable = true
 example : Countable (OnePoint ℚ × OnePoint ℚ) :=
     inferInstance
+-- opc-rationals-square: kc-space = false
+example : ¬(TopologyByExample.KCSpace (OnePoint ℚ × OnePoint ℚ)) :=
+    TopologyByExample.CantorDoubleLimits.rationalSquare
 -- opc-rationals-square: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace (OnePoint ℚ × OnePoint ℚ)) :=
     TopologyByExample.OpcRationalsSquare.not_semiregularSpace
@@ -1505,6 +1550,9 @@ example : FrechetUrysohnSpace TopologyByExample.OrdinalFan :=
 -- ordinal-fan: kc-square = true
 example : TopologyByExample.KCSquare TopologyByExample.OrdinalFan :=
     TopologyByExample.OrdinalFan.instKCSquare
+-- ordinal-fan: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.OrdinalFan :=
+    TopologyByExample.ScatteredGaps.ordinal
 -- ordinal-fan: t2 = false
 example : ¬(T2Space TopologyByExample.OrdinalFan) :=
     TopologyByExample.OrdinalFan.not_t2Space
@@ -2054,6 +2102,12 @@ example : ∀ S : Set (Set TopologyByExample.OpenProblemFrontierSpaces.SigmaProd
 -- sigma-product-cantor-cube-powerset-reals: frechet-urysohn = true
 example : FrechetUrysohnSpace TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals :=
     inferInstance
+-- sigma-product-cantor-cube-powerset-reals: perfectly-normal = false
+example : ¬(PerfectlyNormalSpace TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals) :=
+    TopologyByExample.OpenProblems.Solutions.SigmaProductCantorCube.not_perfectlyNormalSpace_powerset
+-- sigma-product-cantor-cube-powerset-reals: sigma-compact = true
+example : SigmaCompactSpace TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals :=
+    TopologyByExample.OpenProblemFrontierSpaces.sigmaCompact_powerset
 -- sigma-product-cantor-cube-powerset-reals: t2 = true
 example : T2Space TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals :=
     inferInstance
@@ -2100,6 +2154,9 @@ example : CompletelyRegularSpace TopologyByExample.SolomonVariant.Space :=
 -- solomon-repeated-isolated-levels: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SolomonVariant.Space :=
     TopologyByExample.SolomonVariant.countablyMetacompactSpace
+-- solomon-repeated-isolated-levels: normal = false
+example : ¬(NormalSpace TopologyByExample.SolomonVariant.Space) :=
+    TopologyByExample.SolomonVariant.not_normalSpace
 -- solomon-repeated-isolated-levels: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.SolomonVariant.Space :=
     TopologyByExample.SolomonVariant.scatteredSpace

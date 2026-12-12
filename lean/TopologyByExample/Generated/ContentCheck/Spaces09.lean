@@ -57,6 +57,7 @@ public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DispersionDouble
 public import TopologyByExample.Spaces.DivisorMetacompactness
 public import TopologyByExample.Spaces.DivisorTopology
+public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.ErdosBoundary
@@ -114,6 +115,7 @@ public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.BroomOrbits
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CantorBendixsonRank
+public import TopologyByExample.Theorems.CantorDoubleLimits
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClopenPiBaseObstruction
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -175,6 +177,7 @@ public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.ParaDirected
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
@@ -216,6 +219,7 @@ public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -555,6 +559,9 @@ example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactD
 -- compact-dispersion-cantor: t1 = true
 example : T1Space TopologyByExample.CompactDispersionCantor :=
     TopologyByExample.CompactDispersionCantor.t1Space
+-- compact-dispersion-cantor: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.CompactDispersionCantor) :=
+    TopologyByExample.CantorDoubleLimits.dispersion
 -- Condition nonempty of compact-dispersion-cantor
 example : Nonempty TopologyByExample.CompactDispersionCantor :=
     inferInstance
@@ -1429,6 +1436,9 @@ example : TopologyByExample.DSpace TopologyByExample.OmegaOneSuccScottSpace :=
 -- omega-one-succ-scott: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.OmegaOneSuccScottSpace) :=
     TopologyByExample.OmegaOneSuccScottSpace.not_firstCountableTopology
+-- omega-one-succ-scott: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.OmegaOneSuccScottSpace :=
+    TopologyByExample.OmegaOneSuccScottSpace.preirreducibleSpace
 -- omega-one-succ-scott: noetherian = true
 example : TopologicalSpace.NoetherianSpace TopologyByExample.OmegaOneSuccScottSpace :=
     inferInstance
@@ -1438,6 +1448,9 @@ example : ¬(TopologyByExample.TDSpace TopologyByExample.OmegaOneSuccScottSpace)
 -- omega-one-succ-scott: t0 = true
 example : T0Space TopologyByExample.OmegaOneSuccScottSpace :=
     inferInstance
+-- omega-one-succ-scott: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOneSuccScottSpace :=
+    TopologyByExample.OmegaOneSuccScottSpace.ultraconnectedSpace
 -- Condition nonempty of omega-one-succ-scott
 example : Nonempty TopologyByExample.OmegaOneSuccScottSpace :=
     inferInstance
@@ -1689,6 +1702,9 @@ example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.
 -- right-order-integers: countable-homeomorphism-group = true
 example : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.RightOrderIntegers :=
     TopologyByExample.RightOrderIntegers.countableHomeo
+-- right-order-integers: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.RightOrderIntegers :=
+    TopologyByExample.RightOrderIntegers.preirreducibleSpace
 -- right-order-integers: t0 = true
 example : T0Space TopologyByExample.RightOrderIntegers :=
     inferInstance
@@ -1698,6 +1714,9 @@ example : ¬(T1Space TopologyByExample.RightOrderIntegers) :=
 -- right-order-integers: torsion-homeomorphism-group = false
 example : ¬(TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.RightOrderIntegers) :=
     TopologyByExample.RightOrderIntegers.not_torsion
+-- right-order-integers: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.RightOrderIntegers :=
+    TopologyByExample.RightOrderIntegers.ultraconnectedSpace
 -- right-order-integers: uniquely-homogeneous = true
 example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.RightOrderIntegers :=
     TopologyByExample.RightOrderIntegers.uniquelyHomogeneous

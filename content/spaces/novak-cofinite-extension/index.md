@@ -1,6 +1,8 @@
 ---
 name: Cofinite extension of Novák's space
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Spaces.NovakCofiniteExtension.Space
   module: TopologyByExample.Spaces.NovakCofiniteExtension

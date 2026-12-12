@@ -48,6 +48,7 @@ public import TopologyByExample.Spaces.DoubleNovak
 public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.DyadicSolenoid
 public import TopologyByExample.Spaces.DyadicSolenoidArcs
+public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.HewittBands
@@ -101,6 +102,8 @@ public import TopologyByExample.Theorems.BridgeClassical
 public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CantorBendixsonRank
+public import TopologyByExample.Theorems.CantorDoubleLimits
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClopenHomeoGroup
@@ -169,8 +172,11 @@ public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Theorems.OrdinalPerfectNormality
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.ParaClosures
+public import TopologyByExample.Theorems.ParaOrigins
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
@@ -188,6 +194,7 @@ public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealEmbeddings
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
+public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -368,6 +375,9 @@ example : FirstCountableTopology TopologyByExample.BellLadder.BoundedSpace :=
 -- bell-ladder-bounded-space: normal = true
 example : NormalSpace TopologyByExample.BellLadder.BoundedSpace :=
     TopologyByExample.BellLadder.instNormalSpace
+-- bell-ladder-bounded-space: perfectly-normal = false
+example : ¬(PerfectlyNormalSpace TopologyByExample.BellLadder.BoundedSpace) :=
+    TopologyByExample.BellLadder.not_perfectlyNormalSpace
 -- bell-ladder-bounded-space: separable = false
 example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BellLadder.BoundedSpace) :=
     TopologyByExample.BellLadder.not_separableSpace
@@ -602,6 +612,9 @@ example : ¬(TopologyByExample.CountableDimensionalSpace (ℕ → TopologyByExam
 -- countable-power-line-two-origins: finite-dimensional = false
 example : ¬(TopologyByExample.FiniteDimensionalSpace (ℕ → TopologyByExample.LineWithOrigins Bool)) :=
     (TopologyByExample.LineWithOrigins.countablePower_dimensions (I := Bool)).1
+-- countable-power-line-two-origins: paracompact = true
+example : ParacompactSpace (ℕ → TopologyByExample.LineWithOrigins Bool) :=
+    TopologyByExample.LineWithOrigins.paracompact_countable_power
 -- Condition nonempty of countable-power-line-two-origins
 example : Nonempty (ℕ → TopologyByExample.LineWithOrigins Bool) :=
     inferInstance
@@ -616,6 +629,9 @@ example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.DoubleNovak
 -- double-novak: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.DoubleNovak.Space :=
     TopologyByExample.DoubleNovak.countablyCompactSpace
+-- double-novak: scattered = false
+example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.DoubleNovak.Space) :=
+    TopologyByExample.ScatteredGaps.doubleNovak
 -- double-novak: t1 = true
 example : T1Space TopologyByExample.DoubleNovak.Space :=
     TopologyByExample.DoubleNovak.t1Space
@@ -1009,6 +1025,9 @@ example : ¬(TopologyByExample.DSpace TopologyByExample.HofmannLawsonSpace) :=
 -- hofmann-lawson-space: locally-compact = false
 example : ¬(LocallyCompactSpace TopologyByExample.HofmannLawsonSpace) :=
     TopologyByExample.HofmannLawsonSpace.not_locallyCompactSpace
+-- hofmann-lawson-space: paracompact = false
+example : ¬(ParacompactSpace TopologyByExample.HofmannLawsonSpace) :=
+    TopologyByExample.HofmannLawsonSpace.not_paracompactSpace
 -- hofmann-lawson-space: scott = false
 example : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.HofmannLawsonSpace) :=
     TopologyByExample.HofmannLawsonSpace.not_scottTopologySpace
@@ -1275,6 +1294,9 @@ example : ¬(TopologyByExample.SemiregularSpace (TopologyByExample.ModifiedFort 
 -- modified-fort: t1 = true
 example : T1Space (TopologyByExample.ModifiedFort ℝ) :=
     TopologyByExample.ModifiedFort.t1Space
+-- modified-fort: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace (TopologyByExample.ModifiedFort ℝ)) :=
+    TopologyByExample.CantorDoubleLimits.fort
 -- modified-fort: weight-at-most-c = true
 example : TopologyByExample.WeightAtMostContinuum (TopologyByExample.ModifiedFort ℝ) :=
     TopologyByExample.ModifiedFort.weightAtMostContinuum
@@ -1298,6 +1320,12 @@ example : ¬(TopologyByExample.CoherentSpace TopologyByExample.MultiFan) :=
 -- multi-fan: compact = true
 example : CompactSpace TopologyByExample.MultiFan :=
     TopologyByExample.MultiFan.instCompactSpace
+-- multi-fan: countable = true
+example : Countable TopologyByExample.MultiFan :=
+    TopologyByExample.MultiFan.countable
+-- multi-fan: finite-cantor-bendixson-rank = true
+example : TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.MultiFan :=
+    TopologyByExample.MultiFan.finiteRank
 -- multi-fan: first-countable = true
 example : FirstCountableTopology TopologyByExample.MultiFan :=
     TopologyByExample.MultiFan.instFirstCountableTopology
@@ -1570,6 +1598,9 @@ example : ¬(FirstCountableTopology TopologyByExample.OpenProblemLiteratureSpace
 -- t1-core-compact-non-locally-compact: locally-compact = false
 example : ¬(LocallyCompactSpace TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact) :=
     TopologyByExample.OpenProblemLiteratureSpaces.t1CoreCompact_not_locallyCompact
+-- t1-core-compact-non-locally-compact: paracompact = false
+example : ¬(ParacompactSpace TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact) :=
+    TopologyByExample.CopiesCoherence.not_paracompactSpace
 -- t1-core-compact-non-locally-compact: t1 = true
 example : T1Space TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact :=
     inferInstance
