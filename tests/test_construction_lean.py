@@ -265,3 +265,14 @@ def test_discovered_rules_and_named_facts_are_scoped_to_one_replay(toy):
     assert 'discovery.0' not in toy.theorems
     with pytest.raises(ValueError):
         render_witnesses(toy, request)
+
+
+def test_order_topology_uses_the_quantified_order_on_concrete_carriers(toy):
+    pid = 'complete-linearly-orderable'
+    original = '∃ o : CompleteLinearOrder X, letI := o; OrderTopology X'
+    toy.properties[pid] = replace(toy.properties['alpha'], id=pid, lean=original)
+    values = toy.spaces['s001'].values
+    values[pid] = replace(values['alpha'], property=pid)
+    source, _ = render_witnesses(toy, [witness(assignment=((pid, True),))])
+    assert '@OrderTopology Toy.s001 inferInstance o.toLinearOrder.toPartialOrder.toPreorder' in source
+    assert toy.properties[pid].lean == original

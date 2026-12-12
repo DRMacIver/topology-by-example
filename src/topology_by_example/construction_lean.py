@@ -559,6 +559,14 @@ def render_witnesses(content: Content, witnesses, *, assume=(), checked_rules=()
             raise ValueError(f'axiom lacks a Lean statement: {axiom}')
     assumptions = tuple(dict.fromkeys(supplied_assumptions))
     view, templates = discovery_view(content, checked_rules)
+    # On a concrete carrier an existing partial order can win typeclass
+    # search over the quantified complete linear order (SharpLayeredSpace).
+    # Pin the preorder to the witness, as in the abstract invariant theorem.
+    orderable = view.properties.get('complete-linearly-orderable')
+    if orderable and orderable.lean == '∃ o : CompleteLinearOrder X, letI := o; OrderTopology X':
+        view.properties[orderable.id] = replace(
+            orderable, lean='∃ o : CompleteLinearOrder X, '
+            '@OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder')
     closure = axiom_closure(view, assumptions)
     if any('~' + a in closure for a in closure if not a.startswith('~')):
         raise ValueError('contradictory axiom assumptions')
