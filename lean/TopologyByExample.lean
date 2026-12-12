@@ -741,6 +741,7 @@ public import TopologyByExample.Theorems.ClopenDispersionTreeCore
 public import TopologyByExample.Theorems.ClopenDispersionTreeCuts
 public import TopologyByExample.Theorems.ClopenDispersionTreePorts
 public import TopologyByExample.Theorems.ClopenDispersionTreeTopology
+public import TopologyByExample.Theorems.ClopenFixedOrbit
 public import TopologyByExample.Theorems.ClopenFunctionSpaceCover
 public import TopologyByExample.Theorems.ClopenFunctionSpaceReflection
 public import TopologyByExample.Theorems.ClopenFunctionSpaceSeed
