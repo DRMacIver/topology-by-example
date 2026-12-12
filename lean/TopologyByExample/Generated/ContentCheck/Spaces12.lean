@@ -26,6 +26,10 @@ public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CWWedgeLandmarks
+public import TopologyByExample.Spaces.ChenCore
+public import TopologyByExample.Spaces.ChenDcpo
+public import TopologyByExample.Spaces.ChenScott
+public import TopologyByExample.Spaces.ChenTopology
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CodedCylinderSpace
@@ -194,6 +198,8 @@ public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.WeightBounds
+public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -410,6 +416,35 @@ example : ¬(ZeroDimensionalSpace TopologyByExample.CantorTwoOriginsSpace) :=
 -- Condition nonempty of cantor-two-origins
 example : Nonempty TopologyByExample.CantorTwoOriginsSpace :=
     inferInstance
+-- chen-dcpo
+noncomputable example : TopologicalSpace TopologyByExample.ChenDcpo := inferInstance
+-- chen-dcpo: baire = false
+example : ¬(BaireSpace TopologyByExample.ChenDcpo) :=
+    TopologyByExample.ChenDcpo.not_baireSpace
+-- chen-dcpo: compact = true
+example : CompactSpace TopologyByExample.ChenDcpo :=
+    inferInstance
+-- chen-dcpo: core-compact = true
+example : TopologyByExample.CoreCompactSpace TopologyByExample.ChenDcpo :=
+    inferInstance
+-- chen-dcpo: d-space = true
+example : TopologyByExample.DSpace TopologyByExample.ChenDcpo :=
+    inferInstance
+-- chen-dcpo: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.ChenDcpo :=
+    inferInstance
+-- chen-dcpo: scott = true
+example : TopologyByExample.ScottTopologySpace TopologyByExample.ChenDcpo :=
+    inferInstance
+-- chen-dcpo: second-countable = true
+example : SecondCountableTopology TopologyByExample.ChenDcpo :=
+    inferInstance
+-- chen-dcpo: sober = false
+example : ¬(TopologyByExample.SoberSpace TopologyByExample.ChenDcpo) :=
+    TopologyByExample.ChenDcpo.not_soberSpace
+-- Condition nonempty of chen-dcpo
+example : Nonempty TopologyByExample.ChenDcpo :=
+    inferInstance
 -- closed-square
 noncomputable example : TopologicalSpace (unitInterval × unitInterval) := inferInstance
 -- closed-square: dim-at-most-one = false
@@ -576,6 +611,9 @@ example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.CountableCompleme
 -- countable-complement-extension: submetrizable = true
 example : TopologyByExample.SubmetrizableSpace TopologyByExample.CountableComplementExtension :=
     TopologyByExample.CountableComplementExtension.submetrizableSpace
+-- countable-complement-extension: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.CountableComplementExtension :=
+    TopologyByExample.CountableComplementExtension.weightAtMostContinuum
 -- Result countable-complement-extension/open-sets: The open sets are the sets $U \setminus C$
 noncomputable example := @TopologyByExample.CountableComplementExtension.isOpen_iff
 assert_standard_axioms TopologyByExample.CountableComplementExtension.isOpen_iff
@@ -601,6 +639,9 @@ noncomputable example : TopologicalSpace TopologyByExample.DeletedTychonoffCorks
 -- deleted-tychonoff-corkscrew: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.DeletedTychonoffCorkscrew.Space ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.DeletedTychonoffCorkscrew.cardinality
+-- deleted-tychonoff-corkscrew: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.DeletedTychonoffCorkscrew.Space ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.DeletedTychonoffCorkscrew.cardinality
 -- Case 1 of deleted-tychonoff-corkscrew/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.DeletedTychonoffCorkscrew.Space = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.DeletedTychonoffCorkscrew.cardinality
@@ -1661,6 +1702,9 @@ noncomputable example : TopologicalSpace TopologyByExample.VaughanSpace := infer
 -- vaughan-space: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.VaughanSpace ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.OrdinalCardinalityRemainder.vaughan
+-- vaughan-space: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.VaughanSpace ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.OrdinalCardinalityRemainder.vaughan
 -- Case 1 of vaughan-space/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.VaughanSpace = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalityRemainder.vaughan

@@ -10,7 +10,10 @@ public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
+public import TopologyByExample.Operators.CofiniteSober
+public import TopologyByExample.Operators.CoherentRetract
 public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.DomainPowers
 public import TopologyByExample.Operators.DuplicateSeparation
 public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.OnePoint
@@ -109,6 +112,7 @@ public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.CountableExtentCover
 public import TopologyByExample.Theorems.CountableExtentEmbeddings
+public import TopologyByExample.Theorems.CountableOpenOrbits
 public import TopologyByExample.Theorems.CountableRemainderMetacompact
 public import TopologyByExample.Theorems.CountableScottSobriety
 public import TopologyByExample.Theorems.CountablyCompactRegular
@@ -205,6 +209,7 @@ public import TopologyByExample.Theorems.OnePointCompletelyNormal
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenExtensionArcs
 public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.OpenOrbitDomain
 public import TopologyByExample.Theorems.OpenOrbitSeparation
 public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.OrderIntervals
@@ -274,6 +279,7 @@ public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SorgenfreyPerfectProducts
 public import TopologyByExample.Theorems.SorgenfreyResidual
 public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
+public import TopologyByExample.Theorems.SpecializationContractions
 public import TopologyByExample.Theorems.SplitInverseSequenceDensity
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
@@ -390,6 +396,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
     LocallyPathConnectedSpace X :=
     inferInstance
+-- alexandrov-r0-implies-zero-dimensional: Alexandrov R₀ spaces are zero-dimensional
+example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] [R0Space X] :
+    ZeroDimensionalSpace X :=
+    TopologyByExample.zeroDimensional_of_alexandrov_r0
 -- alexandrov-t1-implies-discrete: Alexandrov T₁ spaces are discrete
 example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] [T1Space X] :
     DiscreteTopology X :=
@@ -620,6 +630,10 @@ assert_standard_axioms TopologyByExample.closure_mem_nhds_consequences
 example (X : Type u) [TopologicalSpace X] :
     (BaireSpace (TopologyByExample.CofinitePoint X)) ↔ (BaireSpace X) :=
     TopologyByExample.CofinitePoint.baireSpace_iff
+-- cofinite-point-coherent-kc-implies-anticompact: A KC space with coherent cofinite-point extension is anticompact
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.KCSpace X) → (TopologyByExample.CoherentSpace (TopologyByExample.CofinitePoint X)) → (TopologyByExample.AnticompactSpace X)) :=
+    fun _ ↦ TopologyByExample.CofinitePoint.anticompact_of_coherent
 -- cofinite-point-compact: Every cofinite-point extension is compact
 example (X : Type u) [TopologicalSpace X] :
     ((CompactSpace (TopologyByExample.CofinitePoint X))) :=
@@ -632,6 +646,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((PreirreducibleSpace (TopologyByExample.CofinitePoint X)) → (PreirreducibleSpace X)) ∧ ((PreirreducibleSpace X) → (Finite X) ∨ (PreirreducibleSpace (TopologyByExample.CofinitePoint X))) :=
     ⟨TopologyByExample.CofinitePoint.reflectHyperconnected, fun h ↦ or_iff_not_imp_left.mpr (fun hn ↦ by have : Infinite X := ⟨hn⟩; exact TopologyByExample.CofinitePoint.hyperconnected)⟩
+-- cofinite-point-sober: A cofinite-point extension is sober iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.SoberSpace (TopologyByExample.CofinitePoint X)) ↔ (TopologyByExample.SoberSpace X) :=
+    TopologyByExample.CofinitePoint.soberSpace_iff
 -- collapse-not-first-countable: Collapsing a set containing an infinite closed discrete set of non-interior points destroys first countability
 noncomputable example := @TopologyByExample.Collapse.not_firstCountableTopology
 assert_standard_axioms TopologyByExample.Collapse.not_firstCountableTopology
@@ -739,6 +757,10 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [Topologi
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.UniquelyHomogeneousSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
     DiscreteTopology X :=
     TopologyByExample.HomeoGroups.compact_t2_uniquelyHomogeneous_admitsGroup_discrete
+-- compact-ultraconnected-nonempty-implies-contractible: Nonempty compact ultraconnected spaces are contractible
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.UltraconnectedSpace X] [Nonempty X] :
+    ContractibleSpace X :=
+    TopologyByExample.SpecializationContractions.compact_ultraconnected_contractible
 -- completely-metrizable-implies-baire: Completely metrizable spaces are Baire spaces
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] :
     BaireSpace X :=
@@ -855,6 +877,10 @@ assert_standard_axioms TopologyByExample.countableExtent_of_countable_countablyC
 -- countable-dense-interval-matching: Matching countable dense subsets of an interval
 noncomputable example := @TopologyByExample.DendriteTheory.exists_interval_homeomorph_countable_dense
 assert_standard_axioms TopologyByExample.DendriteTheory.exists_interval_homeomorph_countable_dense
+-- countable-homeo-open-orbits-implies-finitely-many-orbits: Open orbits of a countable homeomorphism group are finite in number
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableHomeomorphismGroup X] [TopologyByExample.OpenOrbitsSpace X] :
+    TopologyByExample.FinitelyManyOrbitsSpace X :=
+    TopologyByExample.HomeoGroups.finitelyManyOrbits_of_countableHomeo_openOrbits
 -- countable-locally-compact-t2-implies-second-countable: Countable locally compact Hausdorff spaces are second countable
 example (X : Type u) [TopologicalSpace X] [Countable X] [LocallyCompactSpace X] [T2Space X] :
     SecondCountableTopology X :=
@@ -927,10 +953,18 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.PseudocompactSpace (ℕ → X)) → (TopologyByExample.PseudocompactSpace X)) :=
     fun _ ↦ TopologyByExample.pseudocompactSpace_of_pseudocompactSpace_pi_nat
+-- countable-power-reflects-coherent: Coherence of a countable power implies coherence of the factor
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CoherentSpace (ℕ → X)) → (TopologyByExample.CoherentSpace X)) :=
+    TopologyByExample.coherentSpace_of_countablePower
 -- countable-power-sigma-compact: A countable power is σ-compact iff the space is compact
 example (X : Type u) [TopologicalSpace X] :
     ((SigmaCompactSpace (ℕ → X)) → (CompactSpace X)) ∧ ((CompactSpace X) → (SigmaCompactSpace (ℕ → X))) :=
     ⟨TopologyByExample.sigmaCompactSpace_pi_nat_iff.1, TopologyByExample.sigmaCompactSpace_pi_nat_iff.2⟩
+-- countable-power-t-d: A countable power is $T_D$ iff its factor is T₁
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.TDSpace (ℕ → X)) → (T1Space X)) ∧ ((T1Space X) → (TopologyByExample.TDSpace (ℕ → X))) :=
+    ⟨TopologyByExample.tdSpace_countablePower_iff.mp, TopologyByExample.tdSpace_countablePower_iff.mpr⟩
 -- countable-power-t0: A countable power is T₀ iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (T0Space (ℕ → X)) ↔ (T0Space X) :=
@@ -1031,6 +1065,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [LocallyCompactSpace X] :
     TopologicalSpace.IsCompletelyMetrizableSpace X :=
     (TopologyByExample.CWComplexes.cw_connected_locallyCompact_polish (X := X)).1
+-- d-space-open-orbits-implies-t1: $d$-spaces with open homeomorphism orbits are T₁
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.DSpace X] [TopologyByExample.OpenOrbitsSpace X] :
+    T1Space X :=
+    TopologyByExample.t1Space_of_dSpace_openOrbits
 -- decreasing-compact-connected-intersection: Decreasing intersections of compact connected sets
 noncomputable example := @TopologyByExample.CompactLimits.isConnected_iInter
 assert_standard_axioms TopologyByExample.CompactLimits.isConnected_iInter
@@ -1211,6 +1249,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X]
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
     TopologyByExample.countableChainCondition_of_preirreducibleSpace
+-- hyperconnected-isolated-point-implies-contractible: Hyperconnected spaces with an isolated point are contractible
+example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [TopologyByExample.HasIsolatedPoint X] :
+    ContractibleSpace X :=
+    TopologyByExample.SpecializationContractions.hyperconnected_isolated_contractible
 -- indecomposable-subcontinua-nowhere-dense: Proper subcontinua of indecomposable continua are nowhere dense
 noncomputable example := @TopologyByExample.IndecomposableSpace.isNowhereDense
 assert_standard_axioms TopologyByExample.IndecomposableSpace.isNowhereDense
@@ -2210,6 +2252,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] [TopologyByExample.CoreCompactSpace X] :
     LocallyCompactSpace X :=
     TopologyByExample.locallyCompactSpace_of_sober_of_coreCompact
+-- sober-hyperconnected-implies-baire: Sober hyperconnected spaces are Baire
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] [PreirreducibleSpace X] :
+    BaireSpace X :=
+    TopologyByExample.SpecializationContractions.sober_hyperconnected_baire
 -- stone-cech-evaluation-compactification: The evaluation construction of the Stone–Čech compactification
 noncomputable example := @TopologyByExample.StoneCechConstruction.evaluation_compactification
 assert_standard_axioms TopologyByExample.StoneCechConstruction.evaluation_compactification
@@ -2492,6 +2538,10 @@ assert_standard_axioms TopologyByExample.ord_towerNumber
 -- tychonoff: Tychonoff's theorem
 noncomputable example := @isCompact_univ_pi
 assert_standard_axioms isCompact_univ_pi
+-- ultraconnected-closed-point-d-space-implies-fixed-point-property: Ultraconnected $d$-spaces with a closed point have the fixed-point property
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasClosedPoint X] [TopologyByExample.DSpace X] :
+    TopologyByExample.FixedPointProperty X :=
+    TopologyByExample.SpecializationContractions.ultraconnected_closedPoint_fixedPoint
 -- ultraconnected-closed-point-implies-h-space: Ultraconnected spaces with a closed point admit H-space structures
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasClosedPoint X] :
     TopologyByExample.AdmitsHSpaceStructure X :=

@@ -23,6 +23,7 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.AlteredLongRay
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
+public import TopologyByExample.Spaces.BranchingChains
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.Circle
@@ -200,6 +201,7 @@ public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -443,6 +445,38 @@ noncomputable example := @TopologyByExample.AlteredLongRay.not_regular_at_infty
 assert_standard_axioms TopologyByExample.AlteredLongRay.not_regular_at_infty
 -- Condition nonempty of altered-long-ray
 example : Nonempty TopologyByExample.AlteredLongRay :=
+    inferInstance
+-- branching-chains-scott
+noncomputable example : TopologicalSpace TopologyByExample.BranchingChains.Point := inferInstance
+-- branching-chains-scott: baire = false
+example : ¬(BaireSpace TopologyByExample.BranchingChains.Point) :=
+    TopologyByExample.BranchingChains.not_baire
+-- branching-chains-scott: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.BranchingChains.Point :=
+    inferInstance
+-- branching-chains-scott: compact = false
+example : ¬(CompactSpace TopologyByExample.BranchingChains.Point) :=
+    TopologyByExample.BranchingChains.not_compact
+-- branching-chains-scott: core-compact = false
+example : ¬(TopologyByExample.CoreCompactSpace TopologyByExample.BranchingChains.Point) :=
+    TopologyByExample.BranchingChains.not_coreCompact
+-- branching-chains-scott: countable = true
+example : Countable TopologyByExample.BranchingChains.Point :=
+    inferInstance
+-- branching-chains-scott: scott = true
+example : TopologyByExample.ScottTopologySpace TopologyByExample.BranchingChains.Point :=
+    inferInstance
+-- branching-chains-scott: sober = true
+example : TopologyByExample.SoberSpace TopologyByExample.BranchingChains.Point :=
+    inferInstance
+-- Result branching-chains-scott/separating-tips: Separating the tips
+noncomputable example := @TopologyByExample.BranchingChains.separate_tips
+assert_standard_axioms TopologyByExample.BranchingChains.separate_tips
+-- Condition nonempty of branching-chains-scott
+example : Nonempty TopologyByExample.BranchingChains.Point :=
+    inferInstance
+-- Condition nontrivial of branching-chains-scott
+example : Nontrivial TopologyByExample.BranchingChains.Point :=
     inferInstance
 -- bridge-tree-balogh
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.BaloghOnly := inferInstance
@@ -759,6 +793,9 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 -- discrete-ordinal-limit-successors: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.DiscreteSourceCardinalities.ordinalSpace_atMost
+-- discrete-ordinal-limit-successors: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.DiscreteSourceCardinalities.ordinalSpace_cardinal
 -- Case 1 of discrete-ordinal-limit-successors/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace = Cardinal.continuum) :=
     TopologyByExample.DiscreteSourceCardinalities.ordinalSpace_continuum_of_ch
@@ -1507,6 +1544,9 @@ example : ¬(Cardinal.mk (TopologyByExample.LineWithOrigins (Set ℝ)) = Cardina
 -- line-power-set-many-origins: cardinality-less-than-c = false
 example : ¬(Cardinal.mk (TopologyByExample.LineWithOrigins (Set ℝ)) < Cardinal.continuum) :=
     TopologyByExample.ManyOriginsCardinality.not_less
+-- line-power-set-many-origins: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum (TopologyByExample.LineWithOrigins (Set ℝ))) :=
+    TopologyByExample.ManyOriginsCardinality.not_weightAtMostContinuum
 -- Result line-power-set-many-origins/cardinality: Cardinality
 noncomputable example := @TopologyByExample.ManyOriginsCardinality.cardinal
 assert_standard_axioms TopologyByExample.ManyOriginsCardinality.cardinal
@@ -2298,6 +2338,9 @@ noncomputable example : TopologicalSpace TopologyByExample.TychonoffCorkscrew.Sp
 -- tychonoff-corkscrew: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.TychonoffCorkscrew.Space ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.TychonoffCorkscrew.cardinality
+-- tychonoff-corkscrew: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.TychonoffCorkscrew.Space ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.TychonoffCorkscrew.cardinality
 -- Case 1 of tychonoff-corkscrew/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.TychonoffCorkscrew.Space = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.TychonoffCorkscrew.cardinality

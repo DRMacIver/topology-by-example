@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-  "input_sha256": "e09205a12d54d102a36007085841aa08b8a4f72eb12f1e8206d9ef3a0fed050d",
+  "input_sha256": "4b80920156042b38ba4605fcc6546cc35ef5d68c13c1bcedc8e14bf1b9ac14dc",
   "properties": [
     "rigid",
     "finite-homeomorphism-group",
@@ -2400,38 +2400,6 @@
     "00100000000010101100100",
     "00100000000010101101000",
     "00100000000010101101100",
-    "00100000000100000000000",
-    "00100000000100001000000",
-    "00100000000100001100000",
-    "00100000000100001100100",
-    "00100000000100100000000",
-    "00100000000100101000000",
-    "00100000000100101100000",
-    "00100000000100101100100",
-    "00100000000101000000000",
-    "00100000000101001000000",
-    "00100000000101001100000",
-    "00100000000101001100100",
-    "00100000000101100000000",
-    "00100000000101101000000",
-    "00100000000101101100000",
-    "00100000000101101100100",
-    "00100000000110000000000",
-    "00100000000110001000000",
-    "00100000000110001100000",
-    "00100000000110001100100",
-    "00100000000110100000000",
-    "00100000000110101000000",
-    "00100000000110101100000",
-    "00100000000110101100100",
-    "00100000000111000000000",
-    "00100000000111001000000",
-    "00100000000111001100000",
-    "00100000000111001100100",
-    "00100000000111100000000",
-    "00100000000111101000000",
-    "00100000000111101100000",
-    "00100000000111101100100",
     "00100000001000000000000",
     "00100000001000000001000",
     "00100000001000000010000",
@@ -2514,8 +2482,6 @@
     "00100011001100001011000",
     "00100011001100001100000",
     "00100011001100001101000",
-    "00100011001100011100000",
-    "00100011001100011101000",
     "00100011001101001000000",
     "00100011001101001001000",
     "00100011001101001010000",
@@ -2525,7 +2491,6 @@
     "00100011001101001101000",
     "00100011001101011100000",
     "00100011001101011100100",
-    "00100011001101011101000",
     "00100011001110001000000",
     "00100011001110001001000",
     "00100011001110001011000",
@@ -2541,8 +2506,6 @@
     "00100011101100001011000",
     "00100011101100001100000",
     "00100011101100001101000",
-    "00100011101100011100000",
-    "00100011101100011101000",
     "00100011101101001001000",
     "00100011101101001011000",
     "00100011101101001100000",
@@ -2550,7 +2513,6 @@
     "00100011101101001101000",
     "00100011101101011100000",
     "00100011101101011100100",
-    "00100011101101011101000",
     "00100011101110001001000",
     "00100011101110001011000",
     "00100011101110001100000",
@@ -2620,38 +2582,6 @@
     "00100100000010101101100",
     "00100100000010101110000",
     "00100100000010101111000",
-    "00100100000100000000000",
-    "00100100000100001000000",
-    "00100100000100001100000",
-    "00100100000100001100100",
-    "00100100000100100000000",
-    "00100100000100101000000",
-    "00100100000100101100000",
-    "00100100000100101100100",
-    "00100100000101000000000",
-    "00100100000101001000000",
-    "00100100000101001100000",
-    "00100100000101001100100",
-    "00100100000101100000000",
-    "00100100000101101000000",
-    "00100100000101101100000",
-    "00100100000101101100100",
-    "00100100000110000000000",
-    "00100100000110001000000",
-    "00100100000110001100000",
-    "00100100000110001100100",
-    "00100100000110100000000",
-    "00100100000110101000000",
-    "00100100000110101100000",
-    "00100100000110101100100",
-    "00100100000111000000000",
-    "00100100000111001000000",
-    "00100100000111001100000",
-    "00100100000111001100100",
-    "00100100000111100000000",
-    "00100100000111101000000",
-    "00100100000111101100000",
-    "00100100000111101100100",
     "00100100001000000000000",
     "00100100001000000001000",
     "00100100001000000010000",
@@ -2734,16 +2664,12 @@
     "00100111001100001011000",
     "00100111001100001100000",
     "00100111001100001101000",
-    "00100111001100011100000",
-    "00100111001100011101000",
     "00100111001101001000000",
     "00100111001101001001000",
     "00100111001101001010000",
     "00100111001101001011000",
     "00100111001101001100000",
     "00100111001101001101000",
-    "00100111001101011100000",
-    "00100111001101011101000",
     "00100111001110001000000",
     "00100111001110001001000",
     "00100111001110001011000",
@@ -2758,12 +2684,9 @@
     "00100111101100001011000",
     "00100111101100001100000",
     "00100111101100001101000",
-    "00100111101100011100000",
-    "00100111101100011101000",
     "00100111101101001001000",
     "00100111101101001011000",
     "00100111101101001101000",
-    "00100111101101011101000",
     "00100111101110001001000",
     "00100111101110001011000",
     "00100111101110001100000",
@@ -2819,30 +2742,6 @@
     "00101000000010101100100",
     "00101000000010101101000",
     "00101000000010101101100",
-    "00101000000100001000000",
-    "00101000000100001100000",
-    "00101000000100001100100",
-    "00101000000100101000000",
-    "00101000000100101100000",
-    "00101000000100101100100",
-    "00101000000101001000000",
-    "00101000000101001100000",
-    "00101000000101001100100",
-    "00101000000101101000000",
-    "00101000000101101100000",
-    "00101000000101101100100",
-    "00101000000110001000000",
-    "00101000000110001100000",
-    "00101000000110001100100",
-    "00101000000110101000000",
-    "00101000000110101100000",
-    "00101000000110101100100",
-    "00101000000111001000000",
-    "00101000000111001100000",
-    "00101000000111001100100",
-    "00101000000111101000000",
-    "00101000000111101100000",
-    "00101000000111101100100",
     "00101000001000000000000",
     "00101000001000000001000",
     "00101000001000000010000",
@@ -2912,8 +2811,6 @@
     "00101011001100001011000",
     "00101011001100001100000",
     "00101011001100001101000",
-    "00101011001100011100000",
-    "00101011001100011101000",
     "00101011001101001000000",
     "00101011001101001001000",
     "00101011001101001010000",
@@ -2923,7 +2820,6 @@
     "00101011001101001101000",
     "00101011001101011100000",
     "00101011001101011100100",
-    "00101011001101011101000",
     "00101011001110001000000",
     "00101011001110001001000",
     "00101011001110001011000",
@@ -2939,8 +2835,6 @@
     "00101011101100001011000",
     "00101011101100001100000",
     "00101011101100001101000",
-    "00101011101100011100000",
-    "00101011101100011101000",
     "00101011101101001001000",
     "00101011101101001011000",
     "00101011101101001100000",
@@ -2948,7 +2842,6 @@
     "00101011101101001101000",
     "00101011101101011100000",
     "00101011101101011100100",
-    "00101011101101011101000",
     "00101011101110001001000",
     "00101011101110001011000",
     "00101011101110001100000",
@@ -3018,30 +2911,6 @@
     "00101100000010101101100",
     "00101100000010101110000",
     "00101100000010101111000",
-    "00101100000100001000000",
-    "00101100000100001100000",
-    "00101100000100001100100",
-    "00101100000100101000000",
-    "00101100000100101100000",
-    "00101100000100101100100",
-    "00101100000101001000000",
-    "00101100000101001100000",
-    "00101100000101001100100",
-    "00101100000101101000000",
-    "00101100000101101100000",
-    "00101100000101101100100",
-    "00101100000110001000000",
-    "00101100000110001100000",
-    "00101100000110001100100",
-    "00101100000110101000000",
-    "00101100000110101100000",
-    "00101100000110101100100",
-    "00101100000111001000000",
-    "00101100000111001100000",
-    "00101100000111001100100",
-    "00101100000111101000000",
-    "00101100000111101100000",
-    "00101100000111101100100",
     "00101100001000000000000",
     "00101100001000000001000",
     "00101100001000000010000",
@@ -3111,16 +2980,12 @@
     "00101111001100001011000",
     "00101111001100001100000",
     "00101111001100001101000",
-    "00101111001100011100000",
-    "00101111001100011101000",
     "00101111001101001000000",
     "00101111001101001001000",
     "00101111001101001010000",
     "00101111001101001011000",
     "00101111001101001100000",
     "00101111001101001101000",
-    "00101111001101011100000",
-    "00101111001101011101000",
     "00101111001110001000000",
     "00101111001110001001000",
     "00101111001110001011000",
@@ -3135,12 +3000,9 @@
     "00101111101100001011000",
     "00101111101100001100000",
     "00101111101100001101000",
-    "00101111101100011100000",
-    "00101111101100011101000",
     "00101111101101001001000",
     "00101111101101001011000",
     "00101111101101001101000",
-    "00101111101101011101000",
     "00101111101110001001000",
     "00101111101110001011000",
     "00101111101110001100000",
@@ -3196,22 +3058,6 @@
     "00110000000010101100100",
     "00110000000010101101000",
     "00110000000010101101100",
-    "00110000000100000000000",
-    "00110000000100001000000",
-    "00110000000100001100000",
-    "00110000000100001100100",
-    "00110000000100100000000",
-    "00110000000100101000000",
-    "00110000000100101100000",
-    "00110000000100101100100",
-    "00110000000110000000000",
-    "00110000000110001000000",
-    "00110000000110001100000",
-    "00110000000110001100100",
-    "00110000000110100000000",
-    "00110000000110101000000",
-    "00110000000110101100000",
-    "00110000000110101100100",
     "00110000001000000000000",
     "00110000001000000001000",
     "00110000001000000010000",
@@ -3306,22 +3152,6 @@
     "00110100000010101101100",
     "00110100000010101110000",
     "00110100000010101111000",
-    "00110100000100000000000",
-    "00110100000100001000000",
-    "00110100000100001100000",
-    "00110100000100001100100",
-    "00110100000100100000000",
-    "00110100000100101000000",
-    "00110100000100101100000",
-    "00110100000100101100100",
-    "00110100000110000000000",
-    "00110100000110001000000",
-    "00110100000110001100000",
-    "00110100000110001100100",
-    "00110100000110100000000",
-    "00110100000110101000000",
-    "00110100000110101100000",
-    "00110100000110101100100",
     "00110100001000000000000",
     "00110100001000000001000",
     "00110100001000000010000",
@@ -3406,18 +3236,6 @@
     "00111000000010101100100",
     "00111000000010101101000",
     "00111000000010101101100",
-    "00111000000100001000000",
-    "00111000000100001100000",
-    "00111000000100001100100",
-    "00111000000100101000000",
-    "00111000000100101100000",
-    "00111000000100101100100",
-    "00111000000110001000000",
-    "00111000000110001100000",
-    "00111000000110001100100",
-    "00111000000110101000000",
-    "00111000000110101100000",
-    "00111000000110101100100",
     "00111000001000000000000",
     "00111000001000000001000",
     "00111000001000000010000",
@@ -3452,7 +3270,6 @@
     "00111011011100001001000",
     "00111011011100001011000",
     "00111011011100001101000",
-    "00111011011100011101000",
     "00111100000000000000000",
     "00111100000000000001000",
     "00111100000000000010000",
@@ -3513,18 +3330,6 @@
     "00111100000010101101100",
     "00111100000010101110000",
     "00111100000010101111000",
-    "00111100000100001000000",
-    "00111100000100001100000",
-    "00111100000100001100100",
-    "00111100000100101000000",
-    "00111100000100101100000",
-    "00111100000100101100100",
-    "00111100000110001000000",
-    "00111100000110001100000",
-    "00111100000110001100100",
-    "00111100000110101000000",
-    "00111100000110101100000",
-    "00111100000110101100100",
     "00111100001000000000000",
     "00111100001000000001000",
     "00111100001000000010000",
@@ -3559,7 +3364,6 @@
     "00111111011100001001000",
     "00111111011100001011000",
     "00111111011100001101000",
-    "00111111011100011101000",
     "01101100000000000000000",
     "01101100000000000001000",
     "01101100000000000010000",
@@ -4102,9 +3906,9 @@
       "proof_index": 56
     }
   ],
-  "candidate_count": 3695,
+  "candidate_count": 3499,
   "witness_count": 75,
-  "unresolved_candidate_count": 3620,
+  "unresolved_candidate_count": 3424,
   "lean": {
     "module": "TopologyByExample.Slices.HomeomorphismGroups.StudyClassification",
     "correctness": "TopologyByExample.Slices.HomeomorphismGroups.Classification.classify_correct",
@@ -4119,38 +3923,38 @@
     "classify": "TopologyByExample.Slices.HomeomorphismGroups.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "1896f98890b31c8eb1dadbfb08bc3a6ba51a367a128096b0ba4dedbde41755ff",
-    "CandidateCoverage.lean": "bab47c95e6a09543c3ea400aee530903637bc1e8413976c403934a0f58543211",
-    "WitnessCore.lean": "0f310de96026b37b5f7c20abcaed4b9ecea214274f50a94a690af1e53e421864",
-    "WitnessShared00.lean": "3d56654d5a59426d85bcb7ba7e7705a4a964ca51880f16015b78cacd0b1cf68e",
-    "WitnessShared01.lean": "910d55aa2f8fc54365621ce45a7bea97837fb92bd452bdd46d5729555b9c6955",
-    "WitnessShared02.lean": "e82457b07f380abba5405ed14755163f773672a9049e599bd887aa6bebf7a121",
-    "WitnessShared03.lean": "e482ebce6e94faf6b81756411624f03ab1bbc298eb4875e2d54870d3f587a3d5",
-    "WitnessShard00.lean": "7f3544b4035fc17e98c840f61758bef5c7576be80da36b86b5d1a4b7521e1a8d",
-    "WitnessShard01.lean": "94b276aed37b6cf5389e0f32e64b3949016719101f7feeb1caebe6f45cde7120",
-    "WitnessShard02.lean": "0a1d7821276e99493152623cc5939a0c13be92e0c98504518100d5e793fb8d27",
-    "WitnessShard03.lean": "eb83d5d6fd08972c80880a8f9d1c0f2d8d4f01d10bf33fb38287858162af8ad7",
-    "WitnessShard04.lean": "87a32dc1a05472e922fdf77a2bf6784f6aa584a697f64b92ae469b6ca6e369dd",
-    "WitnessShard05.lean": "8f434a12632e2ebebb9f210c28d484ff07cfff73570dbd1e1667fca940ef6a7f",
-    "WitnessShard06.lean": "9b3f0ba535a121709b8bbadbca575ed6f863133b9a3702760595136efc692f56",
-    "WitnessShard07.lean": "a8a8bc0f2321868604b3d455649ac162ebe596f50bb8a1978f99961ee4ae8532",
-    "WitnessShard08.lean": "d685948243b9a45104947f03cd896fa74c202be8df4d6d873e631c7c195e9fee",
-    "WitnessShard09.lean": "ae56a8587bd994295ad15f1bb5926884af04bb1f9efc97d9f2b39c027aa5f67e",
-    "WitnessShard10.lean": "d39eabbaab1da2dd09fae51dea3ed8b91eaaa28422eebe5aece2f61dc755b101",
-    "WitnessShard11.lean": "3a8e2030c96f8e6404b05ba92747dca9cdf6edd4016f9c48498ebdc72ac2b88b",
-    "WitnessShard12.lean": "3baf2741097958449ddd1c6ea351ef44cb65869597ad541cdcf40bddae434cee",
-    "WitnessShard13.lean": "98d6f3ebff422e54efd33fc9c504e33f9944a5c8ffdd80db590eec7721a551eb",
-    "WitnessShard14.lean": "1b0f46bf4b2ac55b082bae5c9c8efaccd19260e479a10f7f27339ad0b953d8f4",
-    "WitnessShard15.lean": "d6a167a3e514e320ecbd090bc1270a78c1c88276e051e0458c75e8537ce381f9",
+    "CandidateTable.lean": "574895dc74e2be74d697ded69ca82f238faab9a2e1041fb6e9d5fb0caf302515",
+    "CandidateCoverage.lean": "257095136462a2fd9ae962006f6e2a8489b50a0b56acdcda765ac4d235844bb5",
+    "WitnessCore.lean": "f3313f7b1ade3977b617f59e12b3f0c218f4fdd7ae10c7b89a3990e74cf71c0a",
+    "WitnessShared00.lean": "2240148eacbfad14abd0912457fa07abb136c68c24a0efb35335f9fe24fd0b3f",
+    "WitnessShared01.lean": "b4ed9503d5a98263120d06812eccefaaa3cf230e2b7649d043f1064cc4e83f9a",
+    "WitnessShared02.lean": "0313e278117e25d4134331b6c43a1b1fdc8afccc31343ca8229678fbb97c72ec",
+    "WitnessShared03.lean": "fa425e90689aae02f5a78902ec3d12f3a03c41235752c3032a4add78ddf3569d",
+    "WitnessShard00.lean": "fa2829e947b62c6d3fe234f5cd5a7b9e89cd088437542aa33a66a3a2d83ecece",
+    "WitnessShard01.lean": "b7add1b9f0bd791bdf50743f202fd5a678a18e7478ce68f071431107fff9895d",
+    "WitnessShard02.lean": "e36da7604c5ba6afe91a390ca8714cd4f60089a0cd1099fa8b5de7219842b891",
+    "WitnessShard03.lean": "d5ef02e44f90bf170721fe9bed697baa6ed3973d289dd978bd75f13a22fb4d7a",
+    "WitnessShard04.lean": "d22873412eec4c8ba736876b5654d2a1cdeb53f381c2da2238b0704fd2eaaac6",
+    "WitnessShard05.lean": "9f00e00d4247e781717466951fbe1aebd32e186e11010d47836ccea6a909051e",
+    "WitnessShard06.lean": "322867b54d5f5ad3e53fe8bc1cb5cb1775a914b35eeebc1cb150e252f16ff492",
+    "WitnessShard07.lean": "18a12fbcec316d72b1e39e34c92cb0b9927653753bf2103cdd34efa2475f0d5b",
+    "WitnessShard08.lean": "27dfb247364a8af7748c1f95db02d5059ba944a0479b2b2e8b4975bd1a341c54",
+    "WitnessShard09.lean": "47bfb9e2defd7b1025a27827e0ae3eda793daceade8a3d1c5e7b9ab6820f6bbb",
+    "WitnessShard10.lean": "2cf563af28f835b2eca343a506cc20a2c9fff05019849feb962ee4c50515aad6",
+    "WitnessShard11.lean": "0769a6913206ca1e8e22b1950b83e519f6db7adf864455f2fcd734e238ed4ddf",
+    "WitnessShard12.lean": "6a9c0273022ec6bd7841fe40656a35d8f7825942101f34aed86a7d715dd57e0e",
+    "WitnessShard13.lean": "5c34690f760e4f8db3778fd6e13009a6e5f4e346d5ffc25df57e29fee963c882",
+    "WitnessShard14.lean": "39ff76de72f1124631d34b76996da9967f049dfa6da2591a6d729e16cee2120c",
+    "WitnessShard15.lean": "5820025e9b4df8a1556d824a100fe49abc46a75afb0d892d4ebc5e757cf3b791",
     "AllWitnessRows.lean": "4098c3d0f86c289a9380b3d102198e0e516f1e9bd097a8c0ac5bdadbcc9ba9fa",
-    "StudyClassification.lean": "e1b1be787ae83b546071accec84cd79517cc87ab486ca4847db42da037370f65"
+    "StudyClassification.lean": "068680e35d4bac9a2de68f1096b4f597eeae11bb1f79319660152914936cd35a"
   },
   "ambient": [
     "t0"
   ],
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "74a8d8ffeee3da35598494c0f613c3ef94a49b378c82b4a5bf4bfc3da0471cf9"
+    "source_sha256": "7d0f148f74cd1532ef764c435eb0f666427755d21d6be82322947de5e7c08f93"
   },
   "import_plan": {
     "format": 1,
@@ -4158,7 +3962,7 @@
       "CandidateTable.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "7aa92e5594683556773194d6753856d1398e0a2c5af1d37bab8c4c1ca30348b0",
+        "body_sha256": "de9d736d66d6c7908be6f18713f7eaefc6d454e67f7b8eb0c9e92c123cc7da91",
         "imports": [
           {
             "kind": "public import",
@@ -4169,7 +3973,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "a63ebfdde72a844b165b3923f796f89da9471476404160486b334b8a5a508a55",
+        "body_sha256": "7779e41a63dea169212e5327743a90d00babde2509f5d1d90e068bf640ad76af",
         "imports": [
           {
             "kind": "public import",
@@ -4196,7 +4000,7 @@
       "WitnessCore.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "f201ec5fe8224fdebbb92c02ed3119092e3a660479a88cfaf0cbbfd0bd9039f4",
+        "body_sha256": "fbc2518768361d7cf5e1987b456450564941dcd0da5c0b186096aeb8b858d0a8",
         "imports": [
           {
             "kind": "public import",
@@ -4288,10 +4092,6 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Theorems.CccSigmaLocallyFiniteBase"
-          },
-          {
-            "kind": "import",
             "module": "TopologyByExample.Theorems.CdhOrbits"
           },
           {
@@ -4369,6 +4169,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.CompactnessVariants"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.CompatibleGroupSeparation"
           },
           {
             "kind": "public import",
@@ -4687,7 +4491,7 @@
             "module": "TopologyByExample.Theorems.SigmaDiscreteBase"
           },
           {
-            "kind": "public import",
+            "kind": "import",
             "module": "TopologyByExample.Theorems.SigmaLocallyFiniteBase"
           },
           {
@@ -4731,7 +4535,7 @@
             "module": "TopologyByExample.Theorems.StoneFiniteCode"
           },
           {
-            "kind": "public import",
+            "kind": "import",
             "module": "TopologyByExample.Theorems.Submetrizable"
           },
           {
@@ -4776,6 +4580,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.WeightBounds"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.WithTopology"
           },
           {
@@ -4791,7 +4599,7 @@
       "WitnessShared00.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "f9c0b23cb3ea7cbda65d49315dd54fc32eeab37bdacc583ccc411458a81d6608",
+        "body_sha256": "92944f237cf21b4e468e5440bee93beaa72e203c14cb9912ba0b9d95ed7b91e2",
         "imports": [
           {
             "kind": "public import",
@@ -4859,15 +4667,11 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.ClosureComplementOriginal"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.CocountableReals"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.CollapsedBernstein"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.HomeomorphismGroupSpaces"
           },
           {
             "kind": "public import",
@@ -4887,15 +4691,7 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.SplitIntervalPseudoArc"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.Telophase"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.UnitInterval"
+            "module": "TopologyByExample.Spaces.RigidDendrite"
           },
           {
             "kind": "import",
@@ -4930,7 +4726,7 @@
             "module": "TopologyByExample.Theorems.ClosedSetMetricCollapse"
           },
           {
-            "kind": "public import",
+            "kind": "import",
             "module": "TopologyByExample.Theorems.CocountableTopology"
           },
           {
@@ -5126,6 +4922,10 @@
             "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.OpenProblemSpaceProperties"
+          },
+          {
             "kind": "import",
             "module": "TopologyByExample.Theorems.PSpaces"
           },
@@ -5282,7 +5082,7 @@
       "WitnessShared01.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "e9d7f60bce32db08d9e5ae79fe2da92af9a24f91187c19bd65539b537b8b132d",
+        "body_sha256": "851c637036cfa6effd352d66a73a9f903be2213f0d6057096f72576fde02f16e",
         "imports": [
           {
             "kind": "public import",
@@ -5338,19 +5138,15 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.ClosureComplementOriginal"
-          },
-          {
-            "kind": "public import",
             "module": "TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces"
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.HomeomorphismGroupSpaces"
+            "module": "TopologyByExample.Spaces.HalfOpenInterval"
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.Rationals"
+            "module": "TopologyByExample.Spaces.HomeomorphismGroupSpaces"
           },
           {
             "kind": "public import",
@@ -5361,7 +5157,7 @@
             "module": "TopologyByExample.Theorems.AlexandrovSpaces"
           },
           {
-            "kind": "import",
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.ArcConnectedness"
           },
           {
@@ -5413,12 +5209,16 @@
             "module": "TopologyByExample.Theorems.CompactnessVariants"
           },
           {
-            "kind": "import",
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.Connectedness"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.ConnectednessExtremes"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.ConvexLocalArcs"
           },
           {
             "kind": "import",
@@ -5503,6 +5303,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.HewittRealcompactification"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.HomeomorphismGroupExamples"
           },
           {
             "kind": "public import",
@@ -5657,7 +5461,7 @@
             "module": "TopologyByExample.Theorems.SigmaDiscreteBase"
           },
           {
-            "kind": "public import",
+            "kind": "import",
             "module": "TopologyByExample.Theorems.SigmaLocallyFiniteBase"
           },
           {
@@ -5737,7 +5541,7 @@
       "WitnessShared02.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "d328a821ba79cdedac5f947f0f870818ce4ed472f36df90e5a64789bf8b501eb",
+        "body_sha256": "6eacb1d591edb95eaba0670773b0d7de4810b1df6a150063186dff628cd7ee6c",
         "imports": [
           {
             "kind": "public import",
@@ -5805,7 +5609,11 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.HalfOpenInterval"
+            "module": "TopologyByExample.Spaces.ClosureComplementOriginal"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.CocountableReals"
           },
           {
             "kind": "public import",
@@ -5822,6 +5630,18 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.RigidDendrite"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.SplitIntervalPseudoArc"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.Telophase"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.UnitInterval"
           },
           {
             "kind": "public import",
@@ -5860,7 +5680,7 @@
             "module": "TopologyByExample.Theorems.ClosedSetMetricCollapse"
           },
           {
-            "kind": "import",
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.CocountableTopology"
           },
           {
@@ -5894,10 +5714,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.ConnectednessExtremes"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.ConvexLocalArcs"
           },
           {
             "kind": "import",
@@ -6224,7 +6040,7 @@
       "WitnessShared03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "7e475a2da4fd4567e1bfc0b37827940c8b5c1b5a8ffefc7fc9716cd1b0bb0c66",
+        "body_sha256": "0cde153ecd85808c1e984d8ae03567730c085b87c4327785c16db45fb11b0e53",
         "imports": [
           {
             "kind": "public import",
@@ -6284,6 +6100,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.ClosureComplementOriginal"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.DiscreteNat"
           },
           {
@@ -6293,10 +6113,6 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.FranklinRajagopalanSums"
-          },
-          {
-            "kind": "public import",
-            "module": "TopologyByExample.Spaces.HomeomorphismGroupSpaces"
           },
           {
             "kind": "public import",
@@ -6312,11 +6128,11 @@
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
+            "module": "TopologyByExample.Spaces.Rationals"
           },
           {
             "kind": "public import",
-            "module": "TopologyByExample.Spaces.RigidDendrite"
+            "module": "TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces"
           },
           {
             "kind": "public import",
@@ -6559,10 +6375,6 @@
             "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
-            "kind": "public import",
-            "module": "TopologyByExample.Theorems.OpenProblemSpaceProperties"
-          },
-          {
             "kind": "import",
             "module": "TopologyByExample.Theorems.PSpaces"
           },
@@ -6715,7 +6527,7 @@
       "WitnessShard00.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "bb223ba4fffca276970dde7c8a303907a95dee065224915a9e6a4527bb61b53e",
+        "body_sha256": "62574136dc4a18d40c602281d595bf681667ec5def4e89fe947db8b02b6da537",
         "imports": [
           {
             "kind": "public import",
@@ -7206,7 +7018,7 @@
       "WitnessShard01.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "9e804e8dc5c9377febab0fd5c564d13e65312f4dbe91720230a95766299ebad2",
+        "body_sha256": "d2edf1e93d78ea39990b49d95f2426993962da08330771860a2dc4cc55cb9b6c",
         "imports": [
           {
             "kind": "public import",
@@ -7681,7 +7493,7 @@
       "WitnessShard02.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "ab0a6474b8cb47f2f17cee730fcf06f5e536a9f53720cce4800cdcda5a954e87",
+        "body_sha256": "00d1e6c89c4738934a75444e17aec9eaa64b256776d867bb2c95fac221cdd4b0",
         "imports": [
           {
             "kind": "public import",
@@ -8216,7 +8028,7 @@
       "WitnessShard03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "b0536d68bd323d7af3111ddb31ea18bdb906f691c94f75ca72e0ecc50aea8ac1",
+        "body_sha256": "d6d875471999dd3c7f615ffe9f8e27b49d76feb5b71ab4c5dd0532f10ffdf53f",
         "imports": [
           {
             "kind": "public import",
@@ -8225,10 +8037,6 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessCore"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared00"
           },
           {
             "kind": "import",
@@ -8699,7 +8507,7 @@
       "WitnessShard04.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "e2b8a126b8e4d9bf759f0545016e1319cc61c6cc16ba8360cc913271610f882f",
+        "body_sha256": "fd5096821124ea44d30a7e1f63f101746609c1909b75f0e0612c6eefbf94dd15",
         "imports": [
           {
             "kind": "public import",
@@ -8708,6 +8516,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessCore"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared00"
           },
           {
             "kind": "import",
@@ -9170,7 +8982,7 @@
       "WitnessShard05.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "5bfaaa81f37e9c34324fdc0685292b99ac6e3070d06f82f74adac649ef67ee64",
+        "body_sha256": "d9dcfe8bb88b528491b052502157eec1f73611c95b45a1fd22e354b3e448c0c9",
         "imports": [
           {
             "kind": "public import",
@@ -9187,10 +8999,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared01"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared02"
           },
           {
             "kind": "import",
@@ -9633,7 +9441,7 @@
       "WitnessShard06.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "e957f0127faf654ebf25416350ab3922ad0d55271b775486e9edc6854cdb6952",
+        "body_sha256": "cf02c316b9a9624f972a9bcb3af10a5960e8a4d8b9565764d853a05b6a47d605",
         "imports": [
           {
             "kind": "public import",
@@ -10092,7 +9900,7 @@
       "WitnessShard07.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "106833a217fba56d1cd2c804992661735dc4b8ab0f8e09c9b5e2f8693caf4c09",
+        "body_sha256": "b2f2b2c6018114f141ff3815a890f8608d50178b254bd63337e63705196f4b4b",
         "imports": [
           {
             "kind": "public import",
@@ -10105,10 +9913,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared00"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared01"
           },
           {
             "kind": "import",
@@ -10595,7 +10399,7 @@
       "WitnessShard08.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "22ef329cfa254ed1b517f4894e28c447968341b6a12787c09d67b44b68703944",
+        "body_sha256": "0dd81ff20baf1041957a1ce9d26753b41a293f03c371317b3ad7676ea76ba742",
         "imports": [
           {
             "kind": "public import",
@@ -10611,7 +10415,7 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared01"
+            "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared03"
           },
           {
             "kind": "import",
@@ -11070,7 +10874,7 @@
       "WitnessShard09.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "73bc96fdb6427b70fcfee486c4316463e5f050788ad5cefcac49fa43f4afcf0b",
+        "body_sha256": "d56636cf3cac4786cdf00c4ff87463cea2104289e1dfaedbc2fc6fb761257f35",
         "imports": [
           {
             "kind": "public import",
@@ -11581,7 +11385,7 @@
       "WitnessShard10.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "1b611958f095708149b5b4b7c22188175a746c79898e2b5b06bc9164c10dca21",
+        "body_sha256": "60414b56202541fb5765bc10c84ceda5cedf3eedcaaa23434f1fba3f91be3d45",
         "imports": [
           {
             "kind": "public import",
@@ -11593,7 +11397,7 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared00"
+            "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared02"
           },
           {
             "kind": "import",
@@ -12028,7 +11832,7 @@
       "WitnessShard11.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "d8a2ad8b05c6b9aee57e9be26f5369cb5b084d3e8061cad38374493cff95bf0a",
+        "body_sha256": "242fc3be861641cefc97ac9814c1b307b9f4decc0ff504e539097cbf440b09db",
         "imports": [
           {
             "kind": "public import",
@@ -12040,11 +11844,11 @@
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared01"
+            "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared00"
           },
           {
             "kind": "import",
-            "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared02"
+            "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared01"
           },
           {
             "kind": "import",
@@ -12487,7 +12291,7 @@
       "WitnessShard12.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "05d34a7e13168b23b7b096a6b95adabfd76309dfc3770b5795af5c2527f86dc8",
+        "body_sha256": "e003be8e1f5aafec69a215cc35a287fd524454d3f1fcd034c646e4e59da4be0e",
         "imports": [
           {
             "kind": "public import",
@@ -12500,14 +12304,6 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared00"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared02"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared03"
           },
           {
             "kind": "import",
@@ -12938,7 +12734,7 @@
       "WitnessShard13.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "0814bd488b4be8920bcc37340b00ae170717233c7b7b0d8f545a36f5eff031cf",
+        "body_sha256": "4e92dcac4a9755cee5eb9b0947a600d0c955398bcc5509cce0cc48d8e7eb4378",
         "imports": [
           {
             "kind": "public import",
@@ -12950,15 +12746,15 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared00"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared01"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared02"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared03"
           },
           {
             "kind": "import",
@@ -13405,7 +13201,7 @@
       "WitnessShard14.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "28576f30bcc44ba36e11ce3f83cb9547abba891d72b0dd3e634f4def50e5e74d",
+        "body_sha256": "55b51b15df3263b73462f893487c55af40f4da2caebceb0596b2e9cb3b169754",
         "imports": [
           {
             "kind": "public import",
@@ -13417,15 +13213,15 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared00"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared01"
           },
           {
             "kind": "import",
             "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared02"
-          },
-          {
-            "kind": "import",
-            "module": "TopologyByExample.Slices.HomeomorphismGroups.WitnessShared03"
           },
           {
             "kind": "import",
@@ -13852,7 +13648,7 @@
       "WitnessShard15.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "68d2c6f4d9ca3d3ea314b09b1436d99f9910c6c7ee18df058cd9d3e09afa2b77",
+        "body_sha256": "99e5d2d2c7b88854334050cbae2d59ea8c898b12997ceebd5d459b2460ad0345",
         "imports": [
           {
             "kind": "public import",
@@ -14442,7 +14238,7 @@
       "StudyClassification.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "191bc1f48214ef7eb215e9d1567bbcac39804cb7235cd7dd74fa075c13bcb722",
+        "body_sha256": "2ddb442d1f7ceda1a680a38ab7ab75858a2cd5c4ff72b56c89517d37c9900c66",
         "imports": [
           {
             "kind": "public import",

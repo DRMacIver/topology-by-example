@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4889
+resolution: literature_resolution
+date: "2026-12-12"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ChenSolutions.op4889
+notes: >-
+  Yuxu Chen, A non-sober core-compact meet-continuous dcpo, arXiv:2610.22033,
+  Theorem 6.4. The formalization uses faster growing finite alphabets and a
+  fixed-length block argument to construct a second-countable core-compact
+  Scott dcpo that fails sobriety, local compactness and well-filteredness.

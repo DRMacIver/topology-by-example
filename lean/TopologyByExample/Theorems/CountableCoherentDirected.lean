@@ -114,6 +114,36 @@ private theorem directed_clusters [CoherentSpace X] {K : Set X} (hK : IsSaturate
     · exact (hmiss z (isSaturated_iff_forall_specLE.mp hK _ (hs i) z he) hcl).elim
   exact ⟨z, hcl, above x hz.1, above y hz.2⟩
 
+/-- A nonempty family of open sets has compact intersection if the intersection is
+way below every member, in a countable coherent d-space. -/
+theorem isCompact_sInter_of_wayBelow [Countable X] [CoherentSpace X] [DSpace X]
+    {B : Set (Set X)} (hne : B.Nonempty) (ho : ∀ O ∈ B, IsOpen O)
+    (way : ∀ O ∈ B, WayBelowOpen (⋂₀ B) O) : IsCompact (⋂₀ B) := by
+  obtain ⟨U, hu⟩ := hne
+  let K := ⋂₀ B
+  have hk : IsSaturated K := isSaturated_sInter fun O h ↦ IsOpen.isSaturated (ho O h)
+  refine (Set.to_countable K).isLindelof.isCompact (IsCountablyCompact.of_seq_clusterPt ?_)
+  intro s hs
+  obtain ⟨f, hf, hfK⟩ := exists_seq_forall_of_frequently hs.frequently
+  obtain ⟨φ, hφ, hlim⟩ := exists_subsequence_converging_at_cluster_points (s ∘ f)
+  let t := (s ∘ f) ∘ φ
+  have ht : ∀ n, t n ∈ K := fun n ↦ hfK (φ n)
+  let D := {p | MapClusterPt p atTop t}
+  have meet (O : Set X) (h : O ∈ B) : ∃ p ∈ O, p ∈ D :=
+    (way O h).exists_mapClusterPt (Eventually.of_forall ht)
+  by_contra! hbad
+  have hmiss : ∀ p ∈ K, ¬ MapClusterPt p atTop t :=
+    fun p hp h ↦ hbad p hp (h.of_comp (hf.comp hφ))
+  obtain ⟨p, _, hp⟩ := meet U hu
+  obtain ⟨q, hq, hqc⟩ := DSpace.exists_lub_and_mem_closure D ⟨p, hp⟩
+    (directed_clusters hk ht hlim hmiss)
+  have hd : IsClosed D := isClosed_setOfPred_clusterPt
+  rw [hd.closure_eq] at hqc
+  apply hmiss q _ hqc
+  intro O hO
+  obtain ⟨z, hz, hzd⟩ := meet O hO
+  exact specLE_iff_forall_isOpen.mp (hq.1 z hzd) O (ho O hO) hz
+
 /-- A countable coherent core-compact d-space is locally compact. -/
 theorem locallyCompactSpace_of_dSpace [Countable X] [CoherentSpace X] [CoreCompactSpace X]
     [DSpace X] : LocallyCompactSpace X where
@@ -122,34 +152,13 @@ theorem locallyCompactSpace_of_dSpace [Countable X] [CoherentSpace X] [CoreCompa
     obtain ⟨V, hv, hxv, hw⟩ := CoreCompactSpace.exists_wayBelowOpen _ ho x hx
     let B := {O : Set X | IsOpen O ∧ WayBelowOpen V O}
     let K := ⋂₀ B
-    have hk : IsSaturated K := isSaturated_sInter fun _ h ↦ IsOpen.isSaturated h.1
     have hvk : V ⊆ K := fun _ hy _ h ↦ h.2.1 hy
     have hku : K ⊆ U := fun _ hy ↦ hy U ⟨ho, hw⟩
     have way (O : Set X) (h : O ∈ B) : WayBelowOpen K O := by
       obtain ⟨W, hW, hvw, hwo⟩ := CoreCompactSpace.interpolate h.1 h.2
       exact WayBelowOpen.mono (fun _ hy ↦ hy W ⟨hW, hvw⟩) hwo subset_rfl
-    refine ⟨K, mem_of_superset (hv.mem_nhds hxv) hvk, hku.trans hu,
-      (Set.to_countable K).isLindelof.isCompact (IsCountablyCompact.of_seq_clusterPt ?_)⟩
-    intro s hs
-    obtain ⟨f, hf, hfK⟩ := exists_seq_forall_of_frequently hs.frequently
-    obtain ⟨φ, hφ, hlim⟩ := exists_subsequence_converging_at_cluster_points (s ∘ f)
-    let t := (s ∘ f) ∘ φ
-    have ht : ∀ n, t n ∈ K := fun n ↦ hfK (φ n)
-    let D := {p | MapClusterPt p atTop t}
-    have meet (O : Set X) (h : O ∈ B) : ∃ p ∈ O, p ∈ D :=
-      (way O h).exists_mapClusterPt (Eventually.of_forall ht)
-    by_contra! hbad
-    have hmiss : ∀ p ∈ K, ¬ MapClusterPt p atTop t :=
-      fun p hp h ↦ hbad p hp (h.of_comp (hf.comp hφ))
-    obtain ⟨p, _, hp⟩ := meet U ⟨ho, hw⟩
-    obtain ⟨q, hq, hqc⟩ := DSpace.exists_lub_and_mem_closure D ⟨p, hp⟩
-      (directed_clusters hk ht hlim hmiss)
-    have hd : IsClosed D := isClosed_setOfPred_clusterPt
-    rw [hd.closure_eq] at hqc
-    apply hmiss q _ hqc
-    intro O hO
-    obtain ⟨z, hz, hzd⟩ := meet O hO
-    exact specLE_iff_forall_isOpen.mp (hq.1 z hzd) O hO.1 hz
+    exact ⟨K, mem_of_superset (hv.mem_nhds hxv) hvk, hku.trans hu,
+      isCompact_sInter_of_wayBelow (B := B) ⟨U, ho, hw⟩ (fun _ h ↦ h.1) way⟩
 
 /-- In particular every countable coherent core-compact T₁ space is locally compact. -/
 theorem locallyCompactSpace_of_t1Space [Countable X] [CoherentSpace X] [CoreCompactSpace X]

@@ -211,6 +211,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -714,6 +715,9 @@ noncomputable example : TopologicalSpace TopologyByExample.DeletedOrdinalSquare 
 -- deleted-ordinal-square: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.DeletedOrdinalSquare ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.DeletedOrdinalSquare.cardinalityAtMostTwoToContinuum
+-- deleted-ordinal-square: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.DeletedOrdinalSquare ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.DeletedOrdinalSquare.cardinality
 -- Case 1 of deleted-ordinal-square/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.DeletedOrdinalSquare = Cardinal.continuum) :=
     TopologyByExample.DeletedOrdinalSquare.cardinalityContinuum_of_ch
@@ -770,6 +774,9 @@ example : Nontrivial TopologyByExample.DeletedOrdinalSquare :=
     inferInstance
 -- dieudonne-plank-aleph-one
 noncomputable example : TopologicalSpace TopologyByExample.DieudonnePlankCardinality.AlephOnePlank := inferInstance
+-- dieudonne-plank-aleph-one: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.DieudonnePlankCardinality.alephOne_cardinality
 -- dieudonne-plank-aleph-one: completely-normal = false
 example : ¬(CompletelyNormalSpace TopologyByExample.DieudonnePlankCardinality.AlephOnePlank) :=
     TopologyByExample.DieudonnePlankCardinality.alephOne_not_completelyNormal
