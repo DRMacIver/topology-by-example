@@ -133,5 +133,100 @@ The warning-free build completed 29,988 jobs. The root and both added
 modules passed lint. The Python suite passed 1,624 tests with the optional
 π-Base clone check skipped.
 
+## Closing the theory and testing conjectures
+
+The [guide](../docs/theory-pipeline.md#ask-what-would-change) gives commands
+for repeating the search. The underlying content, solution records and
+catalogue have the same fingerprints as the preceding experiment.
+
+### What changed the result
+
+A search by exact conclusion, followed by Lean checking, found 13 catalogue
+answers outside the current solution records. Several of these are alternative
+CW proofs whose credit was deliberately reserved for earlier work. We used
+the declarations as mathematical inputs and left the records alone. Together
+with recorded disproofs, they supplied 17 checked exclusions of existence
+profiles. All 87 proposed rules passed, and 32 individually added information
+to the canonical theory.
+
+The 11,816 active profile goals comprised 11,620 study rows and 196 catalogue
+questions. We also evaluated 18 open named cells. Another 232 unrecorded
+catalogue questions participate via links alone. The remaining 3,903 were
+outside both the active link graph and the profile model.
+
+The search compared 1,044 named or existential sources and 5,449 distinct
+additional study constructions. Reusing constructions across studies
+increased full matches from 17 to 33. For instance, the sum of the rationals
+and the cofinite natural numbers realizes homeomorphism profile
+`00000000001101001000000`. The 922 additional signed facts on the first
+1,044 sources include 212 inputs from named cells, 519 further named facts
+and 191 facts on existential witnesses. We do not count every intermediate
+fact about an expression in these totals.
+
+| Study | Exclusions | Matches |
+| --- | ---: | ---: |
+| Compact connected CW complexes | 734 | 2 |
+| Homeomorphism groups | 228 | 14 |
+| Polish spaces | 26 | 2 |
+| Other properties | 0 | 11 |
+| Non-Hausdorff topology and domain theory | 0 | 4 |
+
+All 1,021 answers in this comparison are study consequences. No unanswered
+catalogue problem acquired an unconditional solution. The generated proofs
+are review material. Integrating a study exclusion requires checking the
+study's own universe and assumption policy, especially for obstructions
+proved on small carriers.
+
+### Which proof would help?
+
+The link library has 311 implications and 10 incompatible or exhaustive
+pairs, including 139 implications obtained by profile reasoning. Of the
+194 structural or explicit candidates, Lean accepted 182. The refreshed
+index has 536 directed signed consequences among 336 unanswered questions,
+with five pairs of equivalent or opposite statements. A witness for
+TBE-OP-5013 would settle six further questions. A negative answer to
+TBE-OP-5003 has 43 outgoing consequences, but there are conditional
+witnesses, for instance the connected Fedorchuk compactum under diamond.
+The ranking discounts this direction as a strategy for a ZFC disproof.
+
+With unconditional examples alone, the leading exclusion would have
+ruled out a compact completely normal space failing sequential compactness.
+The same conditional example vetoes this suggestion. Screening 511
+conditional profiles removed all six leading candidates of that first run.
+The highest remaining score was the conjecture that every completely
+normal Corson compactum is hereditarily paracompact. Lean checked the
+conditional implication to each of 26 negative answers. The matching 26
+study rows repeat the catalogue targets. Neither the search nor the
+conditional proofs establish the conjecture or its status in the literature.
+
+Closing each one-fact proposal before scoring it found 52 further
+source–target pairs. For example, a perfectly normal witness of TBE-OP-5322
+would answer six catalogue questions and, after propagation, realize the
+other-properties pattern `11111111100100001011011111`. A separate MiniSat
+run checked all 383 retained obligations against the open profiles. It
+also added each of the twelve ranked conjectures as a clause, checked
+the predicted catalogue exclusions and tested all 7,004 screened profiles
+for compatibility, totalling 84,048 checks of possible counterexamples.
+
+### Validation
+
+A cold run and a cached run agreed on all source profiles, changes relative
+to the canonical theory, 988 exclusions, 33 witnesses and generated proof
+digests. Each audit compared 1,920,758 queries with an independent cold
+solver pass. In the cached run the three profile searches reused 71,290,
+68,143 and 152,047 queries respectively, with zero fresh solves in those
+passes. Ranking and Lean replay still run. All 759 certificate records
+matched the generated files, including 55 implications conditional on
+conjectures. A separate comparison matched the source, property and sign
+of every predicted gain and the exact sets of excluded and witnessed rows.
+
+The comparison used the mathematical inputs at `32f038cbb` (Lean
+`b2cde45a`). After regenerating the links with the additional disproofs
+and including indirect gains in the obligation score, we verified
+`e79512af1` (Lean `bdd74e6d`, Python source `52fa9d64`). Regeneration
+reproduced the link module byte for byte. The warning-free build completed
+29,990 jobs. Lint passed on the root and links module. The full suite passed
+1,634 tests with the optional π-Base clone check skipped.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

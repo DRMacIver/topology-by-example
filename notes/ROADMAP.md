@@ -24,8 +24,10 @@ cardinal functions, an open-problems desk, and two formalised foundational textb
 
 The [theorem pipeline](../docs/theory-pipeline.md) checks potential implications
 and named-space facts, recomputes the study and catalogue consequences and
-emits Lean proofs. See the [first integration](theory-pipeline.md) for the
-measured changes and verification inputs.
+emits Lean proofs. The [theory guide](../docs/theory-pipeline.md#ask-what-would-change)
+ranks conjectures, follows both signs of catalogue answers and simulates
+extra assumptions. See the [measurements](theory-pipeline.md#closing-the-theory-and-testing-conjectures)
+for coverage, counterexample screening and verification inputs.
 
 ### Monograph series status
 

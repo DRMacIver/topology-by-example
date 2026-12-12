@@ -14,6 +14,111 @@ local path connectedness would answer six catalogue questions. The generated
 theorem proves the conjunction of their actual Lean statements under those
 hypotheses. The existence of such a space is a separate question.
 
+## Ask what would change
+
+Run these queries after an update, or point `--output` at an extracted
+`theory-discovery` artifact. Queries read the snapshot without modifying it.
+
+```sh
+uv run tools/theory_guide.py --problem TBE-OP-5013
+uv run tools/theory_guide.py --answer '~TBE-OP-5003'
+uv run tools/theory_guide.py --space half-disc --want weight-at-most-c
+uv run tools/theory_guide.py --problem homeomorphism-groups/00000000001101001000000
+uv run tools/theory_guide.py --rank conjectures --limit 3
+uv run tools/theory_guide.py --rank hubs
+uv run tools/theory_guide.py --rank obligations
+uv run tools/theory_guide.py --forbid 'completely-normal,corson-compact,~hereditarily-paracompact'
+uv run tools/theory_guide.py --witness 'compact,locally-connected,~locally-path-connected,perfectly-normal,separable,t0'
+```
+
+The sign always refers to the exact formal proposition. A positive answer
+to a profile question introduces one witness satisfying every literal.
+A negative answer forbids that conjunction on every carrier. A named
+cell changes just that space. Questions without a property translation
+can still participate through checked logical links. An undetermined property
+on a known space yields `null`. The lookup includes existing replay
+certificates where available. Use `prove` below to request a fresh proof.
+
+The [engine](../src/topology_by_example/theory_engine.py) alternates these
+operations until no answer changes. Implication, incompatibility and
+exhaustive alternatives each give two signed edges. A path from an answer
+to its own negation rules out that answer. Every other step either follows
+an edge, uses a whole witness, reads a cell or refutes a conjunction.
+The solver closes both signs under all supported clauses at once. A
+strengthening of one witness cannot silently strengthen a different one.
+This is a fixed point for these operations. It does not enumerate arbitrary
+Lean proofs, fresh constructions, infinite chains or joint case splits
+on unrelated questions.
+
+For consistency questions these operations concern the object-level
+statement in a single model. A negative answer in one model cannot
+establish inconsistency. Conditional profiles are kept in a separate
+index, labelled with their assumptions. They can veto a proposed ZFC
+exclusion and flag an answer requiring care. They never supply an
+unconditional witness. Conditional screening uses the sparse study recipes,
+named space requirements and explicit value cases with recorded consistency.
+It does not search all possible sets of axioms.
+
+### Reading a ranking
+
+* `hubs` counts distinct further questions reachable from each sign along
+  theorem links. Paths include intermediate answers. Mutual reachability
+  is recorded under `equivalent_to`. A conditional witness discounts the
+  negative direction in the ranking. It remains available for inspection.
+* `obligations` asks for one missing literal on one source. On a named
+  space it asks for a fact. On an existential it asks for a strengthened
+  witness. Each trial closes the strengthened profile before counting
+  compatible targets. The `indirect` field lists the ones that required
+  further deductions. A conditional counterexample on that named carrier
+  disqualifies the proposed fact.
+* `conjectures` proposes excluding a conjunction of up to three signed
+  literals drawn from an unanswered catalogue profile. For instance, ruling
+  out a completely normal Corson compactum failing hereditary paracompactness
+  would imply that every completely normal Corson compactum is hereditarily
+  paracompact. Each deletion from a proposed conjunction has a known witness,
+  shown under `counterexamples_to_weaker`. The entire conjunction has none
+  in the screened profiles. This test measures usefulness, without estimating
+  the probability that a conjecture holds.
+
+A consistent target G becomes impossible on adding the exclusion of C
+exactly when the old theory with G entails every literal of C. This gives
+the direct catalogue score without rerunning a full search per conjecture.
+Candidates with identical target sets are grouped as alternatives. Their
+other consequences may differ. Use `--forbid` for a full simulation with
+study effects and changes to individual profiles. The same pattern can occur
+both as a catalogue question and in a study. The counts are separate.
+`proofs/Conjectures.lean` checks the implications from the proposed
+obstructions to the exact negated catalogue statements. The obstruction
+remains a hypothesis throughout.
+
+### Extend the engine
+
+The [query inventory](../src/topology_by_example/discovery.py) includes all
+unconditionally available named spaces, proved existence profiles and
+distinct recipes from the sparse study manifests. The index intersects
+sets of carriers so every property is witnessed by the same space.
+`engine.json.gz` contains the signed inputs. In `guidance.json`,
+`coverage` distinguishes study questions, catalogue profiles, named cells,
+link-only statements and unsupported opaque questions. `derived` gives the
+first reason for each answer outside the input records. Research outputs
+are separate from the published library.
+
+To add a statement family, extend the exact recognizers in
+[reconstruction.py](../src/topology_by_example/reconstruction.py) and test
+the Lean application on its actual binder order. Direct proofs found in
+the signature index are rechecked against the proposition even when credit
+has no current record. A disproof of existence in `Type` yields a rule
+restricted to that universe. Do not strengthen it to every universe.
+
+To publish more links, extend the shape comparisons in
+[problem_implications.py](../tools/problem_implications.py) or the
+single-carrier proofs. After a strict update run
+`uv run tools/gen_problem_links.py`, review the generated
+[Links module](../lean/TopologyByExample/OpenProblems/Links.lean), build
+and lint Lean, then update again. The site indexes theorem statements
+directly and checks the names and signs against the catalogue. It links
+each step to the Lean theorem. No local discovery cache is needed for Pages.
+
 ## Request a proof
 
 ```sh
@@ -81,6 +186,7 @@ only for nonempty targets needs an empty-case proof for each conclusion.
   latter come from exact matches to generated catalogue propositions, with
   the sign determined by a proof or disproof. Independence, unspecified
   directions and missing assumptions cannot seed unconditional deductions.
+  The `answers` field records checked answers found outside the credits ledger.
 * `report.json` separates `impact` relative to the current canonical theory
   from `since_last` relative to the previous successful scan in this workspace.
   `excluded` lists inconsistent assignments, `matches` lists single carriers
@@ -97,8 +203,8 @@ only for nonempty targets needs an empty-case proof for each conclusion.
   asserts its conclusions together on one witness. The `unreconstructed`
   section lists leads beyond the proof search. Check for diagnostics and a
   non-null certificate before relying on any individual result.
-* `obligations` ranks pairs of one source and one missing signed property by
-  how many compatible goals they would cover. Two existential sources may
+* In `report.json`, `obligations` and the SQLite table below give the direct
+  one-fact gaps. The guide filters and closes these before ranking them. Two existential sources may
   denote different spaces even if their known properties agree. A missing
   property can be false. For an existential source, the proposed strengthening
   asks whether *some* witness also has the extra property.
