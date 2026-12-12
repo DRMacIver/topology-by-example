@@ -950,6 +950,7 @@ public import TopologyByExample.Theorems.FrechetProductMetric
 public import TopologyByExample.Theorems.FullNormalSeparable
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
+public import TopologyByExample.Theorems.FunctionHomeoFixed
 public import TopologyByExample.Theorems.GapExtension
 public import TopologyByExample.Theorems.GdeltaSplitting
 public import TopologyByExample.Theorems.GreedyAverage
