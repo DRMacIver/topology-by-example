@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2653
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2653.proved
+notes: >-
+  Take a weak P-point and a point accumulating a countable set in the open copy of ℕ*. At the former
+  point, sequential discreteness forces each coordinate of a homeomorphism taking its constant tuple
+  to the other tuple to be fixed by fixing finitely many input coordinates. Apply the inverse to
+  diagonal tuples from the countable set. The weak P-point property gives simultaneous agreement on
+  the required coordinates, a contradiction. The proof uses the existing formalization of Kunen’s
+  weak P-point theorem. Claude Opus 5.5 reviewed the Lean proof.

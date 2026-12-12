@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0648
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0648.ccc_metrizable
+notes: >-
+  Choose pairwise disjoint open refinements with dense union at each stage. Mark a point in each
+  open set. Child closures decide a growing list of closed network sets indexed by finite subsets of
+  ancestral marks. Compactness and the network at a cluster point of those marks force the
+  intersection along each branch to be a singleton. The countable chain condition makes the levels
+  countable, so the marks form a countable dense set. Its countable network on the whole space gives
+  metrizability. Claude Opus 5.5 reviewed the Lean proof.

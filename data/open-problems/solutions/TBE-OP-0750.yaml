@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0750
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0750.nyikosZfcCountableProductFrechetNotFrechet
+notes: >-
+  Use the sequential fan followed by countably many discrete two-point factors, as described by
+  Lucas Wiman in issue #46. In the full product, pair every point of a row with the binary sequence
+  supported on the row index. The vertex with the zero sequence belongs to the closure. Convergence
+  to the vertex forces the row indices to stay bounded, while convergence to the zero sequence
+  forces them to escape every finite set. This answers Nyikos, Proximal and semi-proximal spaces,
+  Problem 18 as printed. Claude Opus 5.5 reviewed the Lean proof.
