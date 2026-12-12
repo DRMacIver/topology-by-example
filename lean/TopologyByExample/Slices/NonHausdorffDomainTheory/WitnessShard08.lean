@@ -588,7 +588,7 @@ private theorem fact156 : TopologyByExample.PSpace TopologyByExample.MisraSparse
 private theorem fact157 : ¬(DiscreteTopology TopologyByExample.MisraSparse.EnumeratedLimit) :=
   propLogic1 _ _ fact146 (fun _ ↦ «conditional_rule.discrete-implies-locally-connected» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
 private theorem fact158 : ¬(WeaklyLocallyCompactSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
-  propLogic169 _ _ _ _ fact156 fact131 fact157 (fun _ _ _ ↦ «conditional_rule.p-space-weakly-locally-compact-discrete» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
+  propLogic170 _ _ _ _ fact156 fact131 fact157 (fun _ _ _ ↦ «conditional_rule.p-space-weakly-locally-compact-discrete» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
 private theorem fact159 : ¬(LocallyCompactSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
   propLogic1 _ _ fact158 (fun _ ↦ «conditional_rule.locally-compact-implies-weakly-locally-compact» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)))
 private theorem fact160 : ¬(TopologyByExample.CoreCompactSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
@@ -1081,7 +1081,7 @@ private theorem fact356 : TopologyByExample.CoherentSpace TopologyByExample.Misr
 private theorem fact357 : TopologyByExample.CoherentSpace (sp79) :=
   have _h782 : Nonempty TopologyByExample.MisraSparse.EnumeratedLimit := condition134
   have _h783 : Nonempty Prop := condition341
-  propLogic160 _ _ _ _ _ fact356 Shared01.fact1338 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)) (Y := (Prop)))
+  propLogic161 _ _ _ _ _ fact356 Shared01.fact1338 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.MisraSparse.EnumeratedLimit)) (Y := (Prop)))
 private theorem fact358 : ¬(TopologicalSpace.NoetherianSpace (sp79)) :=
   have _h786 : Nonempty TopologyByExample.MisraSparse.EnumeratedLimit := condition134
   have _h787 : Nonempty Prop := condition341

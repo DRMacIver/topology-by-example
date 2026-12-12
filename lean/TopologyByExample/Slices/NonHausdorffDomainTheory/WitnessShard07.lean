@@ -409,7 +409,7 @@ private theorem fact72 : ¬(ParacompactSpace TopologyByExample.OpenLongRay) := T
 private theorem fact73 : ¬(LindelofSpace TopologyByExample.OpenLongRay) :=
   propLogic51 _ _ _ fact71 fact72 (fun _ _ ↦ «conditional_rule.lindelof-countably-paracompact-implies-paracompact» (X := (TopologyByExample.OpenLongRay)))
 private theorem fact74 : ¬(FirstCountableTopology (sp80)) :=
-  propLogic164 _ _ _ Shared03.fact940 fact73 («conditional_rule.one-point-compactification-not-first-countable» (X := (TopologyByExample.OpenLongRay)))
+  propLogic165 _ _ _ Shared03.fact940 fact73 («conditional_rule.one-point-compactification-not-first-countable» (X := (TopologyByExample.OpenLongRay)))
 private theorem fact75 : ¬(FirstCountableTopology (sp25)) :=
   propLogic66 _ _ _ fact74 («conditional_rule.sum-first-countable» (X := (sp80)) (Y := (sp61)))
 private theorem fact76 : ¬(SecondCountableTopology TopologyByExample.OpenLongRay) :=
@@ -1475,7 +1475,7 @@ private theorem fact570 : ¬(TopologyByExample.BSpace TopologyByExample.KirchSpa
 private theorem fact571 : ¬(TopologyByExample.CoreCompactSpace TopologyByExample.KirchSpace) :=
   propLogic17 _ _ _ fact106 fact567 (fun _ _ ↦ «conditional_rule.sober-core-compact-implies-locally-compact» (X := (TopologyByExample.KirchSpace)))
 private theorem fact572 : ¬(CountablyCompactSpace TopologyByExample.KirchSpace) :=
-  propLogic168 _ _ _ _ fact565 fact94 fact120 (fun _ _ _ ↦ «conditional_rule.first-countable-t2-countably-compact-implies-regular» (X := (TopologyByExample.KirchSpace)))
+  propLogic169 _ _ _ _ fact565 fact94 fact120 (fun _ _ _ ↦ «conditional_rule.first-countable-t2-countably-compact-implies-regular» (X := (TopologyByExample.KirchSpace)))
 private theorem fact573 : ¬(CompactSpace TopologyByExample.KirchSpace) :=
   propLogic1 _ _ fact572 (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.KirchSpace)))
 private theorem fact574 : ¬(PrespectralSpace TopologyByExample.KirchSpace) :=
@@ -4127,15 +4127,15 @@ private theorem fact1702 : PreconnectedSpace (sp54) :=
 private theorem fact1703 : ¬(TotallyDisconnectedSpace (sp78)) :=
   propLogic68 _ _ _ Shared02.fact38 («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.KhalimskyLine)) (Y := (CofiniteTopology ℕ)))
 private theorem fact1704 : ¬(TopologyByExample.HasDispersionPoint (sp54)) :=
-  propLogic161 _ _ fact1703 («conditional_rule.open-extension-dispersion-point» (X := (sp78)))
+  propLogic162 _ _ fact1703 («conditional_rule.open-extension-dispersion-point» (X := (sp78)))
 private theorem fact1705 : ¬(CompletelyNormalSpace (sp78)) :=
   propLogic68 _ _ _ Shared01.fact464 («conditional_rule.sum-completely-normal» (X := (TopologyByExample.KhalimskyLine)) (Y := (CofiniteTopology ℕ)))
 private theorem fact1706 : ¬(CompletelyNormalSpace (sp54)) :=
   propLogic21 _ _ fact1705 («conditional_rule.open-extension-completely-normal» (X := (sp78)))
 private theorem fact1707 : ¬(TopologyByExample.BiconnectedSpace (sp54)) :=
-  propLogic163 _ _ _ _ fact729 fact1704 fact1706 (fun h1 _ h3 ↦ «conditional_rule.not-t1-biconnected-not-dispersion-implies-completely-normal» (X := (sp54)) (h1 := h1) (h3 := h3))
+  propLogic164 _ _ _ _ fact729 fact1704 fact1706 (fun h1 _ h3 ↦ «conditional_rule.not-t1-biconnected-not-dispersion-implies-completely-normal» (X := (sp54)) (h1 := h1) (h3 := h3))
 private theorem fact1708 : ¬(TopologyByExample.BiconnectedSpace (sp24)) :=
-  propLogic164 _ _ _ fact1702 fact1707 («conditional_rule.closed-extension-biconnected-reflection» (X := (sp54)))
+  propLogic165 _ _ _ fact1702 fact1707 («conditional_rule.closed-extension-biconnected-reflection» (X := (sp54)))
 private theorem fact1709 : ¬(Subsingleton (sp24)) :=
   propLogic3 _ _ fact1708 (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (sp24)))
 private theorem fact1710 : ¬(T1Space (sp24)) :=

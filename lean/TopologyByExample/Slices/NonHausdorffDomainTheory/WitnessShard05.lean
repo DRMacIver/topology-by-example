@@ -3432,10 +3432,10 @@ private theorem fact1423 : ¬(TotallyDisconnectedSpace TopologyByExample.HalfDis
 private theorem fact1424 : ¬(TotallyDisconnectedSpace (sp57)) :=
   propLogic19 _ _ _ fact1423 («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.HalfDisc)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1425 : ¬(TopologyByExample.HasDispersionPoint (sp31)) :=
-  propLogic161 _ _ fact1424 («conditional_rule.open-extension-dispersion-point» (X := (sp57)))
+  propLogic162 _ _ fact1424 («conditional_rule.open-extension-dispersion-point» (X := (sp57)))
 private theorem fact1426 : TopologicalSpace.SeparableSpace TopologyByExample.HalfDisc := TopologyByExample.HalfDisc.separableSpace
 private theorem fact1427 : ¬(NormalSpace TopologyByExample.HalfDisc) :=
-  propLogic162 _ _ _ fact1426 fact438 (fun _ h2 ↦ «conditional_rule.jones-lemma-implies-not-normal» (X := (TopologyByExample.HalfDisc)) (h2 := h2))
+  propLogic163 _ _ _ fact1426 fact438 (fun _ h2 ↦ «conditional_rule.jones-lemma-implies-not-normal» (X := (TopologyByExample.HalfDisc)) (h2 := h2))
 private theorem fact1428 : ¬(CompletelyNormalSpace TopologyByExample.HalfDisc) :=
   propLogic1 _ _ fact1427 (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.HalfDisc)))
 private theorem fact1429 : ¬(CompletelyNormalSpace (sp57)) :=
@@ -3443,9 +3443,9 @@ private theorem fact1429 : ¬(CompletelyNormalSpace (sp57)) :=
 private theorem fact1430 : ¬(CompletelyNormalSpace (sp31)) :=
   propLogic21 _ _ fact1429 («conditional_rule.open-extension-completely-normal» (X := (sp57)))
 private theorem fact1431 : ¬(TopologyByExample.BiconnectedSpace (sp31)) :=
-  propLogic163 _ _ _ _ fact634 fact1425 fact1430 (fun h1 _ h3 ↦ «conditional_rule.not-t1-biconnected-not-dispersion-implies-completely-normal» (X := (sp31)) (h1 := h1) (h3 := h3))
+  propLogic164 _ _ _ _ fact634 fact1425 fact1430 (fun h1 _ h3 ↦ «conditional_rule.not-t1-biconnected-not-dispersion-implies-completely-normal» (X := (sp31)) (h1 := h1) (h3 := h3))
 private theorem fact1432 : ¬(TopologyByExample.BiconnectedSpace (sp9)) :=
-  propLogic164 _ _ _ fact1420 fact1431 («conditional_rule.closed-extension-biconnected-reflection» (X := (sp31)))
+  propLogic165 _ _ _ fact1420 fact1431 («conditional_rule.closed-extension-biconnected-reflection» (X := (sp31)))
 private theorem fact1433 : ¬(Subsingleton (sp9)) :=
   propLogic3 _ _ fact1432 (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (sp9)))
 private theorem fact1434 : ¬(T1Space (sp9)) :=
@@ -4362,15 +4362,15 @@ private theorem fact1832 : PreconnectedSpace (sp66) :=
 private theorem fact1833 : ¬(TotallyDisconnectedSpace (sp84)) :=
   propLogic68 _ _ _ Shared02.fact38 («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.HalfDisc)) (Y := (CofiniteTopology ℕ)))
 private theorem fact1834 : ¬(TopologyByExample.HasDispersionPoint (sp66)) :=
-  propLogic161 _ _ fact1833 («conditional_rule.open-extension-dispersion-point» (X := (sp84)))
+  propLogic162 _ _ fact1833 («conditional_rule.open-extension-dispersion-point» (X := (sp84)))
 private theorem fact1835 : ¬(CompletelyNormalSpace (sp84)) :=
   propLogic68 _ _ _ Shared01.fact464 («conditional_rule.sum-completely-normal» (X := (TopologyByExample.HalfDisc)) (Y := (CofiniteTopology ℕ)))
 private theorem fact1836 : ¬(CompletelyNormalSpace (sp66)) :=
   propLogic21 _ _ fact1835 («conditional_rule.open-extension-completely-normal» (X := (sp84)))
 private theorem fact1837 : ¬(TopologyByExample.BiconnectedSpace (sp66)) :=
-  propLogic163 _ _ _ _ fact905 fact1834 fact1836 (fun h1 _ h3 ↦ «conditional_rule.not-t1-biconnected-not-dispersion-implies-completely-normal» (X := (sp66)) (h1 := h1) (h3 := h3))
+  propLogic164 _ _ _ _ fact905 fact1834 fact1836 (fun h1 _ h3 ↦ «conditional_rule.not-t1-biconnected-not-dispersion-implies-completely-normal» (X := (sp66)) (h1 := h1) (h3 := h3))
 private theorem fact1838 : ¬(TopologyByExample.BiconnectedSpace (sp36)) :=
-  propLogic164 _ _ _ fact1832 fact1837 («conditional_rule.closed-extension-biconnected-reflection» (X := (sp66)))
+  propLogic165 _ _ _ fact1832 fact1837 («conditional_rule.closed-extension-biconnected-reflection» (X := (sp66)))
 private theorem fact1839 : ¬(Subsingleton (sp36)) :=
   propLogic3 _ _ fact1838 (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (sp36)))
 private theorem fact1840 : ¬(T1Space (sp36)) :=
@@ -5166,7 +5166,7 @@ private theorem fact2184 : ¬(Finite TopologyByExample.HeDcpo) :=
 private theorem fact2185 : ¬(SecondCountableTopology TopologyByExample.HeDcpo) :=
   propLogic3 _ _ fact2163 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.HeDcpo)))
 private theorem fact2186 : ¬(Countable TopologyByExample.HeDcpo) :=
-  propLogic165 _ _ _ _ fact2177 fact2162 fact2185 (fun _ _ _ ↦ «conditional_rule.countable-core-compact-scott-implies-second-countable» (X := (TopologyByExample.HeDcpo)))
+  propLogic166 _ _ _ _ fact2177 fact2162 fact2185 (fun _ _ _ ↦ «conditional_rule.countable-core-compact-scott-implies-second-countable» (X := (TopologyByExample.HeDcpo)))
 private theorem fact2187 : T0Space TopologyByExample.HeDcpo :=
   propLogic10 _ _ fact2171 (fun _ ↦ «conditional_rule.d-space-implies-t0» (X := (TopologyByExample.HeDcpo)))
 private theorem fact2188 : ¬(TopologyByExample.TDSpace (sp82)) :=
@@ -5294,7 +5294,7 @@ private theorem fact2243 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp80))
   have _h4778 : Nonempty TopologyByExample.HeDcpo := condition2189
   propLogic28 _ («conditional_rule.closed-extension-not-locally-arc-connected» (X := (TopologyByExample.HeDcpo)))
 private theorem fact2244 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp60)) :=
-  propLogic166 _ _ _ fact2243 («conditional_rule.open-extension-locally-arc-connected» (X := (sp80)))
+  propLogic167 _ _ _ fact2243 («conditional_rule.open-extension-locally-arc-connected» (X := (sp80)))
 private theorem fact2245 : ¬(T2Space (sp60)) :=
   propLogic15 _ _ _ fact2242 fact2244 (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (sp60)))
 private theorem fact2246 : TopologyByExample.DSpace (sp60) :=

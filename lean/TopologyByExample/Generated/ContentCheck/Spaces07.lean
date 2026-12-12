@@ -118,6 +118,7 @@ public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BoundedMetricExamples
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
@@ -180,6 +181,7 @@ public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
+public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.PSpaces
@@ -225,6 +227,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TailActions
 public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.ThomasMetacompact
 public import TopologyByExample.Theorems.TriageBatch4Theorems
@@ -236,6 +239,7 @@ public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
+public import TopologyByExample.OpenProblems.Solutions.TailSweep
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -1202,6 +1206,9 @@ example : ¬(∀ S : Set (Set TopologyByExample.OmegaOnePlusOneDoubledEndpoint),
 -- omega-one-plus-one-doubled-endpoint: extremally-disconnected = false
 example : ¬(ExtremallyDisconnected TopologyByExample.OmegaOnePlusOneDoubledEndpoint) :=
     TopologyByExample.OmegaOnePlusOneDoubledEndpoint.not_extremallyDisconnected
+-- omega-one-plus-one-doubled-endpoint: finite-cantor-bendixson-rank = false
+example : ¬(TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint) :=
+    TopologyByExample.OmegaOnePlusOneDoubledEndpoint.not_finiteRank
 -- omega-one-plus-one-doubled-endpoint: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint :=
     TopologyByExample.OmegaOnePlusOneDoubledEndpoint.scatteredSpace
@@ -1237,9 +1244,18 @@ example : ¬(CompactSpace TopologyByExample.OmegaOneTailBernstein) :=
 -- omega-one-tail-bernstein: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.OmegaOneTailBernstein :=
     TopologyByExample.OmegaOneTailBernstein.completelyNormalSpace
+-- omega-one-tail-bernstein: contractible = true
+example : ContractibleSpace TopologyByExample.OmegaOneTailBernstein :=
+    TopologyByExample.RightOrderOmegaOneTail.contractible
 -- omega-one-tail-bernstein: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailBernstein :=
     TopologyByExample.OmegaOneTailBernstein.countablyCompactSpace
+-- omega-one-tail-bernstein: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.OmegaOneTailBernstein) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_finitelyManyOrbits
+-- omega-one-tail-bernstein: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.OmegaOneTailBernstein :=
+    TopologyByExample.RightOrderOmegaOneTail.admitsHSpace
 -- omega-one-tail-bernstein: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailBernstein :=
     TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
@@ -1255,12 +1271,18 @@ example : ¬(∀ s : Set TopologyByExample.OmegaOneTailBernstein, s.Countable �
 -- omega-one-tail-bernstein: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneTailBernstein) :=
     TopologyByExample.OmegaOneTailBernstein.not_scatteredSpace
+-- omega-one-tail-bernstein: sequentially-compact = true
+example : SeqCompactSpace TopologyByExample.OmegaOneTailBernstein :=
+    TopologyByExample.OpenProblems.Solutions.TailSweep.seqCompact
 -- omega-one-tail-bernstein: t0 = true
 example : T0Space TopologyByExample.OmegaOneTailBernstein :=
     TopologyByExample.OmegaOneTailBernstein.t0Space
 -- omega-one-tail-bernstein: ultraconnected = true
 example : TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOneTailBernstein :=
     TopologyByExample.OmegaOneTailBernstein.ultraconnectedSpace
+-- omega-one-tail-bernstein: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailBernstein :=
+    TopologyByExample.OpenProblems.Solutions.TailSweep.weaklyLocallyCompact
 -- Condition nonempty of omega-one-tail-bernstein
 example : Nonempty TopologyByExample.OmegaOneTailBernstein :=
     TopologyByExample.OmegaOneTailBernstein.nonempty
@@ -1292,12 +1314,18 @@ example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OpenNatKhalims
 -- open-nat-khalimsky-omega-one: completely-normal = false
 example : ¬(CompletelyNormalSpace TopologyByExample.OpenNatKhalimskyOmegaOne) :=
     TopologyByExample.OpenNatKhalimskyOmegaOne.not_completelyNormalSpace
+-- open-nat-khalimsky-omega-one: contractible = true
+example : ContractibleSpace TopologyByExample.OpenNatKhalimskyOmegaOne :=
+    TopologyByExample.OpenNatExtension.contractible
 -- open-nat-khalimsky-omega-one: countable = false
 example : ¬(Countable TopologyByExample.OpenNatKhalimskyOmegaOne) :=
     TopologyByExample.ExtensionCardinality.open_khalimsky
 -- open-nat-khalimsky-omega-one: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.OpenNatKhalimskyOmegaOne) :=
     TopologyByExample.OpenNatKhalimskyOmegaOne.not_countablyMetacompactSpace
+-- open-nat-khalimsky-omega-one: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.OpenNatKhalimskyOmegaOne :=
+    TopologyByExample.OpenNatExtension.admitsHSpace
 -- open-nat-khalimsky-omega-one: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.OpenNatKhalimskyOmegaOne :=
     TopologyByExample.OpenNatKhalimskyOmegaOne.locallyConnectedSpace
@@ -1310,6 +1338,9 @@ example : TopologyByExample.ScatteredSpace TopologyByExample.OpenNatKhalimskyOme
 -- open-nat-khalimsky-omega-one: ultraconnected = true
 example : TopologyByExample.UltraconnectedSpace TopologyByExample.OpenNatKhalimskyOmegaOne :=
     TopologyByExample.OpenNatKhalimskyOmegaOne.ultraconnectedSpace
+-- open-nat-khalimsky-omega-one: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.OpenNatKhalimskyOmegaOne :=
+    TopologyByExample.OpenNatExtension.weaklyLocallyCompact
 -- Condition nonempty of open-nat-khalimsky-omega-one
 example : Nonempty TopologyByExample.OpenNatKhalimskyOmegaOne :=
     TopologyByExample.OpenNatKhalimskyOmegaOne.nonempty

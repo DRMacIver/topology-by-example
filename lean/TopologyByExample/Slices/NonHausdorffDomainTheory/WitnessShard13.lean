@@ -3454,7 +3454,7 @@ private theorem fact1432 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp77))
   have _h3057 : Nonempty TopologyByExample.ScaleDcpo := condition1329
   propLogic28 _ («conditional_rule.closed-extension-not-locally-arc-connected» (X := (TopologyByExample.ScaleDcpo)))
 private theorem fact1433 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp57)) :=
-  propLogic166 _ _ _ fact1432 («conditional_rule.open-extension-locally-arc-connected» (X := (sp77)))
+  propLogic167 _ _ _ fact1432 («conditional_rule.open-extension-locally-arc-connected» (X := (sp77)))
 private theorem fact1434 : ¬(T2Space (sp57)) :=
   propLogic15 _ _ _ fact1431 fact1433 (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (sp57)))
 private theorem fact1435 : TopologyByExample.DSpace (sp57) :=

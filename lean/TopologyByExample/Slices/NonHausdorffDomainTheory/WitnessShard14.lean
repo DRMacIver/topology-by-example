@@ -1033,7 +1033,7 @@ private theorem fact322 : ¬(PrespectralSpace (sp77)) :=
 private theorem fact323 : TopologyByExample.CoherentSpace (sp77) :=
   have _h717 : Nonempty TopologyByExample.Tangora := condition169
   have _h718 : Nonempty Prop := condition308
-  propLogic160 _ _ _ _ _ Shared00.fact1754 Shared01.fact1338 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.Tangora)) (Y := (Prop)))
+  propLogic161 _ _ _ _ _ Shared00.fact1754 Shared01.fact1338 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.Tangora)) (Y := (Prop)))
 private theorem fact324 : ¬(TopologicalSpace.NoetherianSpace (sp77)) :=
   have _h721 : Nonempty TopologyByExample.Tangora := condition169
   have _h722 : Nonempty Prop := condition308

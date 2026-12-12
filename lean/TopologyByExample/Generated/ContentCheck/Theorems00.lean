@@ -102,6 +102,7 @@ public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.CompactInterior
 public import TopologyByExample.Theorems.CompactLimits
 public import TopologyByExample.Theorems.CompactOpenHomeoProducts
+public import TopologyByExample.Theorems.CompactOrbitCounts
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactSupportBounds
@@ -393,6 +394,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
     Subsingleton X :=
     TopologyByExample.HomeoGroups.admitsGroup_hfpp_subsingleton
+-- alexandroff-duplicate-cardinality-less-than-c: Alexandroff duplicates and cardinality less than $\mathfrak c$
+example (X : Type u) [TopologicalSpace X] :
+    (Cardinal.mk (TopologyByExample.AlexandroffDuplicate X) < Cardinal.continuum) ↔ (Cardinal.mk X < Cardinal.continuum) :=
+    TopologyByExample.AlexandroffDuplicate.ltContinuum_iff
 -- alexandroff-duplicate-coherent-implies-unique-sequential-limits: A T₁ space with coherent Alexandroff duplicate has unique sequential limits
 example (X : Type u) [TopologicalSpace X] :
     ((T1Space X) → (TopologyByExample.CoherentSpace (TopologyByExample.AlexandroffDuplicate X)) → (TopologyByExample.UniqueSequentialLimitsSpace X)) :=
@@ -444,6 +449,10 @@ example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] [T1Space X] :
 -- algebraic-domain-characterisation: Characterisation of algebraic domains as sober $B$-spaces
 noncomputable example := @TopologyByExample.bSpace_dSpace_iff_algebraicDcpo_scott
 assert_standard_axioms TopologyByExample.bSpace_dSpace_iff_algebraicDcpo_scott
+-- almost-discrete-implies-finitely-many-orbits: Almost discrete spaces have finitely many homeomorphism orbits
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
+    TopologyByExample.FinitelyManyOrbitsSpace X :=
+    TopologyByExample.HomeoGroups.finite_orbits_of_almostDiscrete
 -- almost-discrete-not-semiregular-implies-extremally-disconnected: Almost discrete spaces that are not semiregular are extremally disconnected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] (h2 : ¬(TopologyByExample.SemiregularSpace X)) :
     ExtremallyDisconnected X :=
@@ -1340,6 +1349,9 @@ example (X : Type u) [TopologicalSpace X] [Finite X] :
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     TopologyByExample.HereditarilyParacompactSpace X :=
     TopologyByExample.finite_hereditarilyParacompactSpace
+-- finite-nonisolated-implies-finitely-many-orbits: Finitely many nonisolated points suffice for finitely many orbits
+noncomputable example := @TopologyByExample.HomeoGroups.finite_orbits_of_finite_exceptions
+assert_standard_axioms TopologyByExample.HomeoGroups.finite_orbits_of_finite_exceptions
 -- finite-sorgenfrey-powers-closed-gdelta: Closed G-delta sets in finite Sorgenfrey powers
 noncomputable example := @TopologyByExample.SorgenfreyPower.isGδ_closed_fin
 assert_standard_axioms TopologyByExample.SorgenfreyPower.isGδ_closed_fin
@@ -1718,6 +1730,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((Countable X) → (DiscreteTopology X) → (∃ o : LinearOrder (OnePoint X), @OrderTopology (OnePoint X) _ o.toPreorder)) :=
     fun _ _ ↦ TopologyByExample.CompactHausdorff.onePoint_countable_discrete_linearlyOrderable
+-- one-point-compactification-countable-homeomorphism-group: Countability of the homeomorphism group descends from the one-point compactification
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CountableHomeomorphismGroup (OnePoint X)) → (TopologyByExample.CountableHomeomorphismGroup X)) :=
+    (TopologyByExample.HomeoGroups.onePointExtension X).countableGroup
 -- one-point-compactification-countable-tightness-reflection: One-point compactification reflects countable tightness
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CountablyTightSpace (OnePoint X)) → (TopologyByExample.CountablyTightSpace X)) :=
@@ -1730,6 +1746,14 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteDimensionalSpace X] :
     TopologyByExample.FiniteDimensionalSpace (OnePoint X) :=
     TopologyByExample.onePoint_finiteDimensional_of_finiteDimensional
+-- one-point-compactification-finite-homeomorphism-group: Finiteness of the homeomorphism group descends from the one-point compactification
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.FiniteHomeomorphismGroup (OnePoint X)) → (TopologyByExample.FiniteHomeomorphismGroup X)) :=
+    (TopologyByExample.HomeoGroups.onePointExtension X).finiteGroup
+-- one-point-compactification-finitely-many-orbits: Finite orbit counts pass to the one-point compactification
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FinitelyManyOrbitsSpace X] :
+    TopologyByExample.FinitelyManyOrbitsSpace (OnePoint X) :=
+    TopologyByExample.OnePointActions.finiteOrbits
 -- one-point-compactification-first-countable-sequentially-compact: The one-point compactification of a first countable space is sequentially compact
 example (X : Type u) [TopologicalSpace X] :
     ((FirstCountableTopology X) → (SeqCompactSpace (OnePoint X))) :=

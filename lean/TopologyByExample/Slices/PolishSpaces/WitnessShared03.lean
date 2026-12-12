@@ -667,7 +667,7 @@ theorem fact207 : TopologyByExample.DimAtMostOneSpace ((ℕ → Bool) × (ℕ)) 
   propLogic21 _ _ _ fact205 fact206 (fun _ _ ↦ «conditional_rule.zero-dimensional-lindelof-implies-dim-at-most-one» (X := ((ℕ → Bool) × (ℕ))))
 theorem fact208 : ¬(DiscreteTopology ((ℕ → Bool) × (ℕ))) :=
   have _h373 : Nonempty ℕ := condition194
-  propLogic112 _ _ fact171 («conditional_rule.product-discrete-first-factor» (X := (ℕ → Bool)) (Y := (ℕ)))
+  propLogic90 _ _ fact171 («conditional_rule.product-discrete-first-factor» (X := (ℕ → Bool)) (Y := (ℕ)))
 theorem fact209 : SecondCountableTopology ((ℕ → Bool) × (ℕ)) :=
   propLogic39 _ _ _ fact185 fact27 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (ℕ → Bool)) (Y := (ℕ)))
 theorem fact210 : T1Space ((ℕ → Bool) × (ℕ)) :=
@@ -681,7 +681,7 @@ theorem fact213 : TopologyByExample.HasCountableDispersionSet (ℕ → Bool) :=
 theorem fact214 : TopologyByExample.HasCountableDispersionSet ((ℕ → Bool) × (ℕ)) :=
   have _h386 : Nonempty (ℕ → Bool) := condition173
   have _h387 : Nonempty ℕ := condition194
-  propLogic113 _ _ _ _ _ _ _ _ _ _ _ _ _ fact213 fact17 fact42 («conditional_rule.product-cds-polish-clauses» (X := (ℕ → Bool)) (Y := (ℕ)))
+  propLogic112 _ _ _ _ _ _ _ _ _ _ _ _ _ fact213 fact17 fact42 («conditional_rule.product-cds-polish-clauses» (X := (ℕ → Bool)) (Y := (ℕ)))
 theorem fact215 : ¬(TopologyByExample.HasIsolatedPoint ((ℕ → Bool) × (ℕ))) :=
   propLogic61 _ _ _ fact172 («conditional_rule.product-has-isolated-point» (X := (ℕ → Bool)) (Y := (ℕ)))
 set_option maxHeartbeats 0 in
@@ -732,7 +732,7 @@ theorem fact228 : ¬(TopologyByExample.RigidSpace (ℕ → Bool)) :=
 theorem fact229 : ¬(TopologyByExample.RigidSpace ((ℕ → Bool) × (ℕ))) :=
   have _h422 : Nonempty (ℕ → Bool) := condition173
   have _h423 : Nonempty ℕ := condition194
-  propLogic114 _ _ _ fact228 («conditional_rule.product-rigid-reflects» (X := (ℕ → Bool)) (Y := (ℕ)))
+  propLogic113 _ _ _ fact228 («conditional_rule.product-rigid-reflects» (X := (ℕ → Bool)) (Y := (ℕ)))
 theorem fact230 : ¬(TopologyByExample.ScatteredSpace (ℕ → Bool)) :=
   propLogic7 _ _ fact170 («conditional_rule.countable-power-scattered» (X := (Bool)))
 theorem fact231 : ¬(TopologyByExample.ScatteredSpace ((ℕ → Bool) × (ℕ))) :=
@@ -783,9 +783,9 @@ theorem fact249 : T2Space ((ℕ → Bool) × (TopologyByExample.MetricFan)) :=
 theorem fact250 : ¬(LocallyCompactSpace ((ℕ → Bool) × (TopologyByExample.MetricFan))) :=
   have _h470 : Nonempty (ℕ → Bool) := condition173
   have _h471 : Nonempty TopologyByExample.MetricFan := condition243
-  propLogic115 _ _ _ fact102 («conditional_rule.product-locally-compact-factors» (X := (ℕ → Bool)) (Y := (TopologyByExample.MetricFan)))
+  propLogic114 _ _ _ fact102 («conditional_rule.product-locally-compact-factors» (X := (ℕ → Bool)) (Y := (TopologyByExample.MetricFan)))
 theorem fact251 : ¬(TopologyByExample.CountableDenseHomogeneousSpace ((ℕ → Bool) × (TopologyByExample.MetricFan))) :=
-  propLogic116 _ _ _ _ _ fact246 fact247 fact249 fact250 (fun _ _ _ _ ↦ «conditional_rule.sigma-compact-second-countable-t2-cdh-implies-locally-compact» (X := ((ℕ → Bool) × (TopologyByExample.MetricFan))))
+  propLogic115 _ _ _ _ _ fact246 fact247 fact249 fact250 (fun _ _ _ _ ↦ «conditional_rule.sigma-compact-second-countable-t2-cdh-implies-locally-compact» (X := ((ℕ → Bool) × (TopologyByExample.MetricFan))))
 theorem fact252 : TopologyByExample.CountableDimensionalSpace ((ℕ → Bool) × (TopologyByExample.MetricFan)) :=
   propLogic39 _ _ _ fact152 fact116 (fun _ _ ↦ «conditional_rule.product-countable-dimensional-preserves» (X := (ℕ → Bool)) (Y := (TopologyByExample.MetricFan)))
 theorem fact253 : LindelofSpace ((ℕ → Bool) × (TopologyByExample.MetricFan)) :=
@@ -796,7 +796,7 @@ theorem fact255 : TopologyByExample.DimAtMostOneSpace ((ℕ → Bool) × (Topolo
   propLogic21 _ _ _ fact253 fact254 (fun _ _ ↦ «conditional_rule.zero-dimensional-lindelof-implies-dim-at-most-one» (X := ((ℕ → Bool) × (TopologyByExample.MetricFan))))
 theorem fact256 : ¬(DiscreteTopology ((ℕ → Bool) × (TopologyByExample.MetricFan))) :=
   have _h483 : Nonempty TopologyByExample.MetricFan := condition243
-  propLogic112 _ _ fact171 («conditional_rule.product-discrete-first-factor» (X := (ℕ → Bool)) (Y := (TopologyByExample.MetricFan)))
+  propLogic90 _ _ fact171 («conditional_rule.product-discrete-first-factor» (X := (ℕ → Bool)) (Y := (TopologyByExample.MetricFan)))
 theorem fact257 : TopologyByExample.FiniteDimensionalSpace ((ℕ → Bool) × (TopologyByExample.MetricFan)) :=
   propLogic6 _ _ fact255 (fun _ ↦ «conditional_rule.dim-at-most-one-implies-finite-dimensional» (X := ((ℕ → Bool) × (TopologyByExample.MetricFan))))
 theorem fact258 : ¬(TopologyByExample.HasIsolatedPoint ((ℕ → Bool) × (TopologyByExample.MetricFan))) :=
@@ -812,7 +812,7 @@ theorem fact261 : ¬(TopologyByExample.NowhereLocallyCompactSpace ((ℕ → Bool
 theorem fact262 : ¬(TopologyByExample.RigidSpace ((ℕ → Bool) × (TopologyByExample.MetricFan))) :=
   have _h498 : Nonempty (ℕ → Bool) := condition173
   have _h499 : Nonempty TopologyByExample.MetricFan := condition243
-  propLogic114 _ _ _ fact228 («conditional_rule.product-rigid-reflects» (X := (ℕ → Bool)) (Y := (TopologyByExample.MetricFan)))
+  propLogic113 _ _ _ fact228 («conditional_rule.product-rigid-reflects» (X := (ℕ → Bool)) (Y := (TopologyByExample.MetricFan)))
 theorem fact263 : ¬(TopologyByExample.ScatteredSpace ((ℕ → Bool) × (TopologyByExample.MetricFan))) :=
   have _h502 : Nonempty (ℕ → Bool) := condition173
   have _h503 : Nonempty TopologyByExample.MetricFan := condition243
@@ -880,7 +880,7 @@ theorem fact293 : ¬(TopologyByExample.CountableDimensionalSpace (ℕ → unitIn
 theorem fact294 : ¬(TopologyByExample.CountableDimensionalSpace ((ℕ → unitInterval) × (TopologyByExample.RationalTangentDisc))) :=
   have _h550 : Nonempty (ℕ → unitInterval) := condition278
   have _h551 : Nonempty TopologyByExample.RationalTangentDisc := condition279
-  propLogic114 _ _ _ fact293 («conditional_rule.product-countable-dimensional-reflects» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
+  propLogic113 _ _ _ fact293 («conditional_rule.product-countable-dimensional-reflects» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
 theorem fact295 : ¬(TopologyByExample.FiniteDimensionalSpace (ℕ → unitInterval)) :=
   propLogic36 _ _ _ _ _ fact287 fact292 («conditional_rule.countable-power-closed-arc-dimension» (X := (unitInterval)))
 theorem fact296 : ¬(TopologyByExample.DimAtMostOneSpace (ℕ → unitInterval)) :=
@@ -888,7 +888,7 @@ theorem fact296 : ¬(TopologyByExample.DimAtMostOneSpace (ℕ → unitInterval))
 theorem fact297 : ¬(TopologyByExample.DimAtMostOneSpace ((ℕ → unitInterval) × (TopologyByExample.RationalTangentDisc))) :=
   have _h558 : Nonempty (ℕ → unitInterval) := condition278
   have _h559 : Nonempty TopologyByExample.RationalTangentDisc := condition279
-  propLogic114 _ _ _ fact296 («conditional_rule.product-dim-at-most-one-reflects» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
+  propLogic113 _ _ _ fact296 («conditional_rule.product-dim-at-most-one-reflects» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
 theorem fact298 : ¬(TopologyByExample.AbelianHomeomorphismGroup unitInterval) := TopologyByExample.HomeoGroups.unitInterval_not_abelian
 theorem fact299 : ¬(Subsingleton unitInterval) :=
   propLogic4 _ _ fact298 (fun _ ↦ «conditional_rule.subsingleton-implies-abelian-homeomorphism-group» (X := (unitInterval)))
@@ -896,7 +896,7 @@ theorem fact300 : ¬(DiscreteTopology (ℕ → unitInterval)) :=
   propLogic7 _ _ fact299 («conditional_rule.countable-power-discrete» (X := (unitInterval)))
 theorem fact301 : ¬(DiscreteTopology ((ℕ → unitInterval) × (TopologyByExample.RationalTangentDisc))) :=
   have _h566 : Nonempty TopologyByExample.RationalTangentDisc := condition279
-  propLogic112 _ _ fact300 («conditional_rule.product-discrete-first-factor» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
+  propLogic90 _ _ fact300 («conditional_rule.product-discrete-first-factor» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
 theorem fact302 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (ℕ → unitInterval)) :=
   propLogic3 _ _ fact292 («conditional_rule.countable-power-totally-path-disconnected» (X := (unitInterval)))
 theorem fact303 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RationalTangentDisc := TopologyByExample.RationalTangentDisc.locallyArcConnectedSpace
@@ -909,14 +909,14 @@ theorem fact306 : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByEx
 theorem fact307 : ¬(TopologyByExample.EmbeddableInRealLine ((ℕ → unitInterval) × (TopologyByExample.RationalTangentDisc))) :=
   have _h577 : Nonempty (ℕ → unitInterval) := condition278
   have _h578 : Nonempty TopologyByExample.RationalTangentDisc := condition279
-  propLogic117 _ _ _ fact302 fact306 («conditional_rule.product-not-tpd-not-embeddable-in-real-line» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
+  propLogic116 _ _ _ fact302 fact306 («conditional_rule.product-not-tpd-not-embeddable-in-real-line» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
 theorem fact308 : ¬(TopologyByExample.FiniteDimensionalSpace ((ℕ → unitInterval) × (TopologyByExample.RationalTangentDisc))) :=
   have _h581 : Nonempty (ℕ → unitInterval) := condition278
   have _h582 : Nonempty TopologyByExample.RationalTangentDisc := condition279
-  propLogic114 _ _ _ fact295 («conditional_rule.product-finite-dimensional-reflects» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
+  propLogic113 _ _ _ fact295 («conditional_rule.product-finite-dimensional-reflects» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
 theorem fact309 : ¬(TopologyByExample.FixedPointProperty TopologyByExample.RationalTangentDisc) := TopologyByExample.PolishSpaces.rationalTangentDisc_not_fixedPointProperty
 theorem fact310 : ¬(TopologyByExample.FixedPointProperty ((ℕ → unitInterval) × (TopologyByExample.RationalTangentDisc))) :=
-  propLogic115 _ _ _ fact309 («conditional_rule.product-not-fixed-point-property-clauses» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
+  propLogic114 _ _ _ fact309 («conditional_rule.product-not-fixed-point-property-clauses» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
 theorem fact311 : TopologyByExample.BihomogeneousSpace (ℕ → unitInterval) := TopologyByExample.PolishSpaces.hilbertCube_bihomogeneous
 theorem fact312 : TopologyByExample.HomogeneousSpace (ℕ → unitInterval) :=
   propLogic6 _ _ fact311 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (ℕ → unitInterval)))
@@ -928,7 +928,7 @@ theorem fact315 : ¬(LocallyCompactSpace TopologyByExample.RationalTangentDisc) 
 theorem fact316 : ¬(LocallyCompactSpace ((ℕ → unitInterval) × (TopologyByExample.RationalTangentDisc))) :=
   have _h593 : Nonempty (ℕ → unitInterval) := condition278
   have _h594 : Nonempty TopologyByExample.RationalTangentDisc := condition279
-  propLogic115 _ _ _ fact315 («conditional_rule.product-locally-compact-factors» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
+  propLogic114 _ _ _ fact315 («conditional_rule.product-locally-compact-factors» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
 theorem fact317 : TopologyByExample.CWComplexSpace unitInterval := TopologyByExample.CWManifolds.unitInterval_cwComplexSpace
 theorem fact318 : LocallyConnectedSpace unitInterval :=
   propLogic6 _ _ fact317 (fun _ ↦ «conditional_rule.cw-complex-implies-locally-connected» (X := (unitInterval)))
@@ -958,12 +958,12 @@ theorem fact330 : ¬(TopologyByExample.PunctiformSpace (ℕ → unitInterval)) :
 theorem fact331 : ¬(TopologyByExample.PunctiformSpace ((ℕ → unitInterval) × (TopologyByExample.RationalTangentDisc))) :=
   have _h620 : Nonempty (ℕ → unitInterval) := condition278
   have _h621 : Nonempty TopologyByExample.RationalTangentDisc := condition279
-  propLogic114 _ _ _ fact330 («conditional_rule.product-punctiform-reflects» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
+  propLogic113 _ _ _ fact330 («conditional_rule.product-punctiform-reflects» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
 theorem fact332 : ¬(TopologyByExample.RigidSpace (ℕ → unitInterval)) := TopologyByExample.PolishSpaces.hilbertCube_not_rigid
 theorem fact333 : ¬(TopologyByExample.RigidSpace ((ℕ → unitInterval) × (TopologyByExample.RationalTangentDisc))) :=
   have _h624 : Nonempty (ℕ → unitInterval) := condition278
   have _h625 : Nonempty TopologyByExample.RationalTangentDisc := condition279
-  propLogic114 _ _ _ fact332 («conditional_rule.product-rigid-reflects» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
+  propLogic113 _ _ _ fact332 («conditional_rule.product-rigid-reflects» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
 theorem fact334 : ¬(TopologyByExample.ScatteredSpace (ℕ → unitInterval)) :=
   propLogic7 _ _ fact299 («conditional_rule.countable-power-scattered» (X := (unitInterval)))
 theorem fact335 : ¬(TopologyByExample.ScatteredSpace ((ℕ → unitInterval) × (TopologyByExample.RationalTangentDisc))) :=
@@ -1036,7 +1036,7 @@ theorem fact366 : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace (ℕ → u
 theorem fact367 : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace ((ℕ → unitInterval) × (TopologyByExample.RationalTangentDisc))) :=
   have _h692 : Nonempty (ℕ → unitInterval) := condition278
   have _h693 : Nonempty TopologyByExample.RationalTangentDisc := condition279
-  propLogic114 _ _ _ fact366 («conditional_rule.product-weakly-infinite-dimensional-reflects» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
+  propLogic113 _ _ _ fact366 («conditional_rule.product-weakly-infinite-dimensional-reflects» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
 theorem fact368 : ¬(WeaklyLocallyCompactSpace ((ℕ → unitInterval) × (TopologyByExample.RationalTangentDisc))) :=
   have _h696 : Nonempty (ℕ → unitInterval) := condition278
   have _h697 : Nonempty TopologyByExample.RationalTangentDisc := condition279
@@ -1167,7 +1167,7 @@ theorem fact437 : LocallyCompactSpace TopologyByExample.CompactCubes :=
   propLogic21 _ _ _ fact434 fact436 (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (TopologyByExample.CompactCubes)))
 theorem fact438 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactCubes) := TopologyByExample.PolishSpaces.compactCubes_not_countableDenseHomogeneous
 theorem fact439 : ¬(TopologyByExample.CountableDenseHomogeneousSpace ((ℕ → ℕ) ⊕ (TopologyByExample.CompactCubes))) :=
-  propLogic118 _ _ _ _ _ _ _ _ _ _ fact19 fact432 fact22 fact437 fact438 («conditional_rule.sum-nlc-lc-symmetry» (X := (ℕ → ℕ)) (Y := (TopologyByExample.CompactCubes)))
+  propLogic117 _ _ _ _ _ _ _ _ _ _ fact19 fact432 fact22 fact437 fact438 («conditional_rule.sum-nlc-lc-symmetry» (X := (ℕ → ℕ)) (Y := (TopologyByExample.CompactCubes)))
 theorem fact440 : TopologyByExample.CountableDimensionalSpace TopologyByExample.CompactCubes := TopologyByExample.CompactCubes.countableDimensionalSpace
 theorem fact441 : TopologyByExample.CountableDimensionalSpace ((ℕ → ℕ) ⊕ (TopologyByExample.CompactCubes)) :=
   propLogic78 _ _ _ fact25 fact440 («conditional_rule.sum-countable-dimensional» (X := (ℕ → ℕ)) (Y := (TopologyByExample.CompactCubes)))
@@ -1238,7 +1238,7 @@ theorem fact477 : TopologicalSpace.SeparableSpace TopologyByExample.DisjointCube
 theorem fact478 : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.DisjointCubes) := TopologyByExample.DisjointCubes.not_hasIsolatedPoint
 theorem fact479 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.DisjointCubes) := TopologyByExample.PolishSpaces.disjointCubes_not_countableDenseHomogeneous
 theorem fact480 : ¬(TopologyByExample.CountableDenseHomogeneousSpace ((TopologyByExample.DisjointCubes) ⊕ (Bool))) :=
-  propLogic119 _ _ _ _ _ _ _ _ _ _ fact477 fact188 fact478 fact147 fact479 («conditional_rule.sum-crowded-discrete-symmetry» (X := (TopologyByExample.DisjointCubes)) (Y := (Bool)))
+  propLogic118 _ _ _ _ _ _ _ _ _ _ fact477 fact188 fact478 fact147 fact479 («conditional_rule.sum-crowded-discrete-symmetry» (X := (TopologyByExample.DisjointCubes)) (Y := (Bool)))
 theorem fact481 : TopologyByExample.CountableDimensionalSpace TopologyByExample.DisjointCubes := TopologyByExample.DisjointCubes.countableDimensionalSpace
 theorem fact482 : TopologyByExample.CountableDimensionalSpace Bool :=
   propLogic0 _ _ fact183 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-countable-dimensional» (X := (Bool)))

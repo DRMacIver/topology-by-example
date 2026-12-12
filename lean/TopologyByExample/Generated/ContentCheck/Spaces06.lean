@@ -21,6 +21,7 @@ public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
+public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.CodedCylinderSpace
 public import TopologyByExample.Spaces.CofiniteLeftRayRat
 public import TopologyByExample.Spaces.CofiniteNat
@@ -91,6 +92,7 @@ public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.SequentialFan
+public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TodorcevicStrongSResults
@@ -203,6 +205,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TailActions
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
@@ -1568,12 +1571,18 @@ example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OpenNatTychono
 -- open-nat-tychonoff-plank: completely-normal = false
 example : ¬(CompletelyNormalSpace TopologyByExample.OpenNatTychonoffPlank) :=
     TopologyByExample.OpenNatTychonoffPlank.not_completelyNormalSpace
+-- open-nat-tychonoff-plank: contractible = true
+example : ContractibleSpace TopologyByExample.OpenNatTychonoffPlank :=
+    TopologyByExample.OpenNatExtension.contractible
 -- open-nat-tychonoff-plank: countable = false
 example : ¬(Countable TopologyByExample.OpenNatTychonoffPlank) :=
     TopologyByExample.ExtensionCardinality.open_plank
 -- open-nat-tychonoff-plank: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.OpenNatTychonoffPlank) :=
     TopologyByExample.OpenNatTychonoffPlank.not_countablyMetacompactSpace
+-- open-nat-tychonoff-plank: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.OpenNatTychonoffPlank :=
+    TopologyByExample.OpenNatExtension.admitsHSpace
 -- open-nat-tychonoff-plank: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.OpenNatTychonoffPlank) :=
     TopologyByExample.OpenNatTychonoffPlank.not_locallyConnectedSpace
@@ -1583,6 +1592,9 @@ example : TopologyByExample.ScatteredSpace TopologyByExample.OpenNatTychonoffPla
 -- open-nat-tychonoff-plank: ultraconnected = true
 example : TopologyByExample.UltraconnectedSpace TopologyByExample.OpenNatTychonoffPlank :=
     TopologyByExample.OpenNatTychonoffPlank.ultraconnectedSpace
+-- open-nat-tychonoff-plank: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.OpenNatTychonoffPlank :=
+    TopologyByExample.OpenNatExtension.weaklyLocallyCompact
 -- Condition nonempty of open-nat-tychonoff-plank
 example : Nonempty TopologyByExample.OpenNatTychonoffPlank :=
     TopologyByExample.OpenNatTychonoffPlank.nonempty

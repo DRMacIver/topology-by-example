@@ -1434,7 +1434,7 @@ private theorem fact531 : FirstCountableTopology (sp41) :=
   propLogic24 _ _ _ Shared03.fact472 fact530 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := (sp73)))
 private theorem fact532 : T0Space TopologyByExample.OmegaOneTwoCopiesAlexSpace := TopologyByExample.OmegaOneTwoCopiesAlexSpace.instT0Space
 private theorem fact533 : ¬(SecondCountableTopology TopologyByExample.OmegaOneTwoCopiesAlexSpace) :=
-  propLogic170 _ _ _ _ fact532 fact511 fact526 (fun _ _ _ ↦ «conditional_rule.noetherian-second-countable-t0-implies-countable» (X := (TopologyByExample.OmegaOneTwoCopiesAlexSpace)))
+  propLogic160 _ _ _ _ fact532 fact511 fact526 (fun _ _ _ ↦ «conditional_rule.noetherian-second-countable-t0-implies-countable» (X := (TopologyByExample.OmegaOneTwoCopiesAlexSpace)))
 private theorem fact534 : ¬(SecondCountableTopology (sp73)) :=
   have _h1106 : Nonempty (CofiniteTopology ℕ) := condition491
   propLogic14 _ _ fact533 («conditional_rule.product-second-countable-second-factor» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.OmegaOneTwoCopiesAlexSpace)))

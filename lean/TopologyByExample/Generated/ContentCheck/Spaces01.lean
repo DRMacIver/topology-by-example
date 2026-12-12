@@ -99,6 +99,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -159,6 +160,7 @@ public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.NaturalsPowerMetacompact
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -188,6 +190,7 @@ public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineCurveArcs
+public import TopologyByExample.Theorems.SineOrbits
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
@@ -200,6 +203,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TailActions
 public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
@@ -209,6 +213,7 @@ public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
+public import TopologyByExample.OpenProblems.Solutions.TailSweep
 public import TopologyByExample.OpenProblems.Solutions.TbeOp5701
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
@@ -1062,9 +1067,15 @@ example : ∃ o : CompleteLinearOrder TopologyByExample.OmegaOnePlusOnePlusRever
 -- omega-one-plus-one-plus-reverse-omega: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.OmegaOnePlusOnePlusReverseOmega), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.OmegaOnePlusOnePlusReverseOmega.not_countableChainCondition
+-- omega-one-plus-one-plus-reverse-omega: finite-cantor-bendixson-rank = false
+example : ¬(TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.OmegaOnePlusOnePlusReverseOmega) :=
+    TopologyByExample.OmegaOnePlusOnePlusReverseOmega.not_finiteRank
 -- omega-one-plus-one-plus-reverse-omega: hereditarily-paracompact = false
 example : ¬(TopologyByExample.HereditarilyParacompactSpace TopologyByExample.OmegaOnePlusOnePlusReverseOmega) :=
     TopologyByExample.CompactHausdorff.omegaOnePlusOnePlusReverseOmega_not_hereditarilyParacompact
+-- omega-one-plus-one-plus-reverse-omega: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOnePlusOnePlusReverseOmega :=
+    TopologyByExample.OmegaOnePlusOnePlusReverseOmega.hfpp
 -- omega-one-plus-one-plus-reverse-omega: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOnePlusOnePlusReverseOmega :=
     TopologyByExample.OmegaOnePlusOnePlusReverseOmega.scatteredSpace
@@ -1114,9 +1125,18 @@ example : ¬(CompactSpace TopologyByExample.OmegaOneTailComb) :=
 -- omega-one-tail-comb: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.OmegaOneTailComb :=
     TopologyByExample.OmegaOneTailComb.completelyNormalSpace
+-- omega-one-tail-comb: contractible = true
+example : ContractibleSpace TopologyByExample.OmegaOneTailComb :=
+    TopologyByExample.RightOrderOmegaOneTail.contractible
 -- omega-one-tail-comb: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailComb :=
     TopologyByExample.OmegaOneTailComb.countablyCompactSpace
+-- omega-one-tail-comb: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.OmegaOneTailComb) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_finitelyManyOrbits
+-- omega-one-tail-comb: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.OmegaOneTailComb :=
+    TopologyByExample.RightOrderOmegaOneTail.admitsHSpace
 -- omega-one-tail-comb: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailComb :=
     TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
@@ -1126,6 +1146,9 @@ example : ¬(LocallyConnectedSpace TopologyByExample.OmegaOneTailComb) :=
 -- omega-one-tail-comb: omega-bounded = false
 example : ¬(∀ s : Set TopologyByExample.OmegaOneTailComb, s.Countable → IsCompact (closure s)) :=
     TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
+-- omega-one-tail-comb: sequentially-compact = true
+example : SeqCompactSpace TopologyByExample.OmegaOneTailComb :=
+    TopologyByExample.OpenProblems.Solutions.TailSweep.seqCompact
 -- omega-one-tail-comb: t0 = true
 example : T0Space TopologyByExample.OmegaOneTailComb :=
     TopologyByExample.OmegaOneTailComb.t0Space
@@ -1152,9 +1175,18 @@ example : ¬(CompactSpace TopologyByExample.OmegaOneTailIndiscretePair) :=
 -- omega-one-tail-indiscrete-pair: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.OmegaOneTailIndiscretePair :=
     TopologyByExample.OmegaOneTailIndiscretePair.completelyNormalSpace
+-- omega-one-tail-indiscrete-pair: contractible = true
+example : ContractibleSpace TopologyByExample.OmegaOneTailIndiscretePair :=
+    TopologyByExample.RightOrderOmegaOneTail.contractible
 -- omega-one-tail-indiscrete-pair: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailIndiscretePair :=
     TopologyByExample.OmegaOneTailIndiscretePair.countablyCompactSpace
+-- omega-one-tail-indiscrete-pair: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.OmegaOneTailIndiscretePair) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_finitelyManyOrbits
+-- omega-one-tail-indiscrete-pair: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.OmegaOneTailIndiscretePair :=
+    TopologyByExample.RightOrderOmegaOneTail.admitsHSpace
 -- omega-one-tail-indiscrete-pair: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailIndiscretePair :=
     TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
@@ -1167,12 +1199,18 @@ example : ¬(∀ s : Set TopologyByExample.OmegaOneTailIndiscretePair, s.Countab
 -- omega-one-tail-indiscrete-pair: regular = false
 example : ¬(RegularSpace TopologyByExample.OmegaOneTailIndiscretePair) :=
     TopologyByExample.OmegaOneTailIndiscretePair.not_regularSpace
+-- omega-one-tail-indiscrete-pair: sequentially-compact = true
+example : SeqCompactSpace TopologyByExample.OmegaOneTailIndiscretePair :=
+    TopologyByExample.OpenProblems.Solutions.TailSweep.seqCompact
 -- omega-one-tail-indiscrete-pair: t0 = false
 example : ¬(T0Space TopologyByExample.OmegaOneTailIndiscretePair) :=
     TopologyByExample.OmegaOneTailIndiscretePair.not_t0Space
 -- omega-one-tail-indiscrete-pair: ultraconnected = true
 example : TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOneTailIndiscretePair :=
     TopologyByExample.OmegaOneTailIndiscretePair.ultraconnectedSpace
+-- omega-one-tail-indiscrete-pair: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailIndiscretePair :=
+    TopologyByExample.OpenProblems.Solutions.TailSweep.weaklyLocallyCompact
 -- Condition nonempty of omega-one-tail-indiscrete-pair
 example : Nonempty TopologyByExample.OmegaOneTailIndiscretePair :=
     TopologyByExample.OmegaOneTailIndiscretePair.nonempty
@@ -1193,9 +1231,18 @@ example : ¬(CompactSpace TopologyByExample.OmegaOneTailKirchIndiscrete) :=
 -- omega-one-tail-kirch-indiscrete: completely-normal = false
 example : ¬(CompletelyNormalSpace TopologyByExample.OmegaOneTailKirchIndiscrete) :=
     TopologyByExample.OmegaOneTailKirchIndiscrete.not_completelyNormalSpace
+-- omega-one-tail-kirch-indiscrete: contractible = true
+example : ContractibleSpace TopologyByExample.OmegaOneTailKirchIndiscrete :=
+    TopologyByExample.RightOrderOmegaOneTail.contractible
 -- omega-one-tail-kirch-indiscrete: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailKirchIndiscrete :=
     TopologyByExample.OmegaOneTailKirchIndiscrete.countablyCompactSpace
+-- omega-one-tail-kirch-indiscrete: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.OmegaOneTailKirchIndiscrete) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_finitelyManyOrbits
+-- omega-one-tail-kirch-indiscrete: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.OmegaOneTailKirchIndiscrete :=
+    TopologyByExample.RightOrderOmegaOneTail.admitsHSpace
 -- omega-one-tail-kirch-indiscrete: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailKirchIndiscrete :=
     TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
@@ -1211,12 +1258,18 @@ example : ¬(∀ s : Set TopologyByExample.OmegaOneTailKirchIndiscrete, s.Counta
 -- omega-one-tail-kirch-indiscrete: regular = false
 example : ¬(RegularSpace TopologyByExample.OmegaOneTailKirchIndiscrete) :=
     TopologyByExample.OmegaOneTailKirchIndiscrete.not_regularSpace
+-- omega-one-tail-kirch-indiscrete: sequentially-compact = true
+example : SeqCompactSpace TopologyByExample.OmegaOneTailKirchIndiscrete :=
+    TopologyByExample.OpenProblems.Solutions.TailSweep.seqCompact
 -- omega-one-tail-kirch-indiscrete: t0 = false
 example : ¬(T0Space TopologyByExample.OmegaOneTailKirchIndiscrete) :=
     TopologyByExample.OmegaOneTailKirchIndiscrete.not_t0Space
 -- omega-one-tail-kirch-indiscrete: ultraconnected = true
 example : TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOneTailKirchIndiscrete :=
     TopologyByExample.OmegaOneTailKirchIndiscrete.ultraconnectedSpace
+-- omega-one-tail-kirch-indiscrete: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailKirchIndiscrete :=
+    TopologyByExample.OpenProblems.Solutions.TailSweep.weaklyLocallyCompact
 -- Condition nonempty of omega-one-tail-kirch-indiscrete
 example : Nonempty TopologyByExample.OmegaOneTailKirchIndiscrete :=
     TopologyByExample.OmegaOneTailKirchIndiscrete.nonempty
@@ -1237,9 +1290,18 @@ example : ¬(CompactSpace TopologyByExample.OmegaOneTailRationals) :=
 -- omega-one-tail-rationals: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.OmegaOneTailRationals :=
     TopologyByExample.OmegaOneTailRationals.completelyNormalSpace
+-- omega-one-tail-rationals: contractible = true
+example : ContractibleSpace TopologyByExample.OmegaOneTailRationals :=
+    TopologyByExample.RightOrderOmegaOneTail.contractible
 -- omega-one-tail-rationals: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailRationals :=
     TopologyByExample.OmegaOneTailRationals.countablyCompactSpace
+-- omega-one-tail-rationals: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.OmegaOneTailRationals) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_finitelyManyOrbits
+-- omega-one-tail-rationals: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.OmegaOneTailRationals :=
+    TopologyByExample.RightOrderOmegaOneTail.admitsHSpace
 -- omega-one-tail-rationals: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailRationals :=
     TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
@@ -1252,12 +1314,18 @@ example : ¬(∀ s : Set TopologyByExample.OmegaOneTailRationals, s.Countable �
 -- omega-one-tail-rationals: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneTailRationals) :=
     TopologyByExample.OmegaOneTailRationals.not_scatteredSpace
+-- omega-one-tail-rationals: sequentially-compact = true
+example : SeqCompactSpace TopologyByExample.OmegaOneTailRationals :=
+    TopologyByExample.OpenProblems.Solutions.TailSweep.seqCompact
 -- omega-one-tail-rationals: t0 = true
 example : T0Space TopologyByExample.OmegaOneTailRationals :=
     TopologyByExample.OmegaOneTailRationals.t0Space
 -- omega-one-tail-rationals: ultraconnected = true
 example : TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOneTailRationals :=
     TopologyByExample.OmegaOneTailRationals.ultraconnectedSpace
+-- omega-one-tail-rationals: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailRationals :=
+    TopologyByExample.OpenProblems.Solutions.TailSweep.weaklyLocallyCompact
 -- Condition nonempty of omega-one-tail-rationals
 example : Nonempty TopologyByExample.OmegaOneTailRationals :=
     TopologyByExample.OmegaOneTailRationals.nonempty
@@ -1686,6 +1754,9 @@ example : ¬(ContractibleSpace TopologyByExample.WarsawCircle) :=
 -- warsaw-circle: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.WarsawCircle) :=
     TopologyByExample.PolishSpaces.warsawCircle_not_embeddableInRealLine
+-- warsaw-circle: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.WarsawCircle :=
+    TopologyByExample.HomeoGroups.SineOrbits.warsaw_finitelyManyOrbits
 -- warsaw-circle: fixed-point-property = true
 example : TopologyByExample.FixedPointProperty TopologyByExample.WarsawCircle :=
     TopologyByExample.PolishSpaces.warsawCircle_fixedPointProperty

@@ -4702,15 +4702,15 @@ private theorem fact1999 : PreconnectedSpace (sp60) :=
 private theorem fact2000 : ¬(TotallyDisconnectedSpace (sp81)) :=
   propLogic68 _ _ _ Shared02.fact38 («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.KTopology)) (Y := (CofiniteTopology ℕ)))
 private theorem fact2001 : ¬(TopologyByExample.HasDispersionPoint (sp60)) :=
-  propLogic161 _ _ fact2000 («conditional_rule.open-extension-dispersion-point» (X := (sp81)))
+  propLogic162 _ _ fact2000 («conditional_rule.open-extension-dispersion-point» (X := (sp81)))
 private theorem fact2002 : ¬(CompletelyNormalSpace (sp81)) :=
   propLogic68 _ _ _ Shared01.fact464 («conditional_rule.sum-completely-normal» (X := (TopologyByExample.KTopology)) (Y := (CofiniteTopology ℕ)))
 private theorem fact2003 : ¬(CompletelyNormalSpace (sp60)) :=
   propLogic21 _ _ fact2002 («conditional_rule.open-extension-completely-normal» (X := (sp81)))
 private theorem fact2004 : ¬(TopologyByExample.BiconnectedSpace (sp60)) :=
-  propLogic163 _ _ _ _ fact975 fact2001 fact2003 (fun h1 _ h3 ↦ «conditional_rule.not-t1-biconnected-not-dispersion-implies-completely-normal» (X := (sp60)) (h1 := h1) (h3 := h3))
+  propLogic164 _ _ _ _ fact975 fact2001 fact2003 (fun h1 _ h3 ↦ «conditional_rule.not-t1-biconnected-not-dispersion-implies-completely-normal» (X := (sp60)) (h1 := h1) (h3 := h3))
 private theorem fact2005 : ¬(TopologyByExample.BiconnectedSpace (sp29)) :=
-  propLogic164 _ _ _ fact1999 fact2004 («conditional_rule.closed-extension-biconnected-reflection» (X := (sp60)))
+  propLogic165 _ _ _ fact1999 fact2004 («conditional_rule.closed-extension-biconnected-reflection» (X := (sp60)))
 private theorem fact2006 : ¬(Subsingleton (sp29)) :=
   propLogic3 _ _ fact2005 (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (sp29)))
 private theorem fact2007 : ¬(T1Space (sp29)) :=
@@ -4880,7 +4880,7 @@ private theorem fact2081 : T0Space (sp79) :=
 private theorem fact2082 : LindelofSpace TopologyByExample.IrregularLattice :=
   propLogic6 _ _ fact1627 (fun _ ↦ «conditional_rule.second-countable-implies-lindelof» (X := (TopologyByExample.IrregularLattice)))
 private theorem fact2083 : ¬(TopologyByExample.PSpace TopologyByExample.IrregularLattice) :=
-  propLogic167 _ _ _ _ fact1596 fact2082 fact1622 (fun _ _ _ ↦ «conditional_rule.p-space-lindelof-regular» (X := (TopologyByExample.IrregularLattice)))
+  propLogic168 _ _ _ _ fact1596 fact2082 fact1622 (fun _ _ _ ↦ «conditional_rule.p-space-lindelof-regular» (X := (TopologyByExample.IrregularLattice)))
 private theorem fact2084 : ¬(AlexandrovDiscrete TopologyByExample.IrregularLattice) :=
   propLogic1 _ _ fact2083 (fun _ ↦ «conditional_rule.alexandrov-implies-p-space» (X := (TopologyByExample.IrregularLattice)))
 private theorem fact2085 : FirstCountableTopology TopologyByExample.IrregularLattice :=
@@ -5080,7 +5080,7 @@ private theorem fact2181 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp78))
   have _h4632 : Nonempty TopologyByExample.JiaDcpo := condition2127
   propLogic28 _ («conditional_rule.closed-extension-not-locally-arc-connected» (X := (TopologyByExample.JiaDcpo)))
 private theorem fact2182 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp56)) :=
-  propLogic166 _ _ _ fact2181 («conditional_rule.open-extension-locally-arc-connected» (X := (sp78)))
+  propLogic167 _ _ _ fact2181 («conditional_rule.open-extension-locally-arc-connected» (X := (sp78)))
 private theorem fact2183 : ¬(T2Space (sp56)) :=
   propLogic15 _ _ _ fact2180 fact2182 (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (sp56)))
 private theorem fact2184 : TopologyByExample.DSpace (sp56) :=
