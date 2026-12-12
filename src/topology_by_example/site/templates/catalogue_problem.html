@@ -73,6 +73,9 @@
 {% if answers %}
 <section class="op-section" aria-labelledby="consequences-h">
   <h2 id="consequences-h">Consequences for other questions</h2>
+  <p>These implications concern the formal statements. For a consistency question,
+    the statement describes a witness in the same model of set theory.
+    Failure in one model leaves open whether a witness exists in another.</p>
   {% for positive, targets in answers %}
   <h3>If the answer is {{ "yes" if positive else "no" }}</h3>
   <ul>

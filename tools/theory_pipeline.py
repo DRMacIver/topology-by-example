@@ -12,6 +12,7 @@ import argparse
 from contextlib import closing
 from dataclasses import asdict
 import fcntl
+import gzip
 import json
 from pathlib import Path
 import subprocess
@@ -20,16 +21,19 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 
-from topology_by_example.consequences import implication, plan, witness
+from topology_by_example.consequences import conditional_exclusion, implication, plan, witness
 from topology_by_example.construct import parse_assignment
 from topology_by_example.construction_knowledge import lean_only_content
 from topology_by_example.construction_lean import discovery_view, render_witnesses
 from topology_by_example.content import evaluate, load_content, space_row
 from topology_by_example.construction_queries import parse_recipe
-from topology_by_example.discovery import Store, changes, inventory, join, signed, solve
+from topology_by_example.discovery import Store, changes, inventory, join, signed, solve, study_sources
 from topology_by_example.frontier import Theory
 from topology_by_example.harvesting import LEAN, Checker, candidates, certificate, harvest_answers, harvest_cells
 from topology_by_example.lean_index import LeanIndex
+from topology_by_example.open_problems import DEFAULT_CATALOGUE_PATH
+from topology_by_example.problem_links import library_links
+from topology_by_example.theory_engine import guidance, guarded_profiles, snapshot
 from topology_by_example.reconstruction import (
     canonical_rules, catalogue_targets, _solution, failed_literal, propagate,
 )
@@ -72,7 +76,7 @@ def profiles_to_prove(content, view, catalogue, sources, extra, report, items, u
                 items.append((cert, dict(kind='existential profile', source=key, conclusions=wanted)))
         else:
             gains = [(p, sign) for p, sign in gains if (key, p) not in checker.cell_modules]
-            facts = space_row(view, key).derivations
+            facts = evaluate(view, parse_recipe(key)).derivations
             wanted = [(p, sign) for p, sign in gains if p in facts and facts[p].value == sign]
             if wanted:
                 recipes.append(dict(recipe=key, assignment=wanted, query_index=len(recipes)))
@@ -82,7 +86,7 @@ def profiles_to_prove(content, view, catalogue, sources, extra, report, items, u
         for key in report['matches'][q]:
             if key in rows:
                 continue
-            facts = space_row(view, key).derivations
+            facts = evaluate(view, parse_recipe(key)).derivations
             goal = report['matched_goals'][q]
             if all(p in facts and facts[p].value == sign for p, sign in goal):
                 recipes.append(dict(recipe=key, assignment=goal, query_index=len(recipes), goal=q))
@@ -155,7 +159,53 @@ def refutations(content, checker, extra, requests):
     return accepted, records
 
 
-def update(content, enriched, cells, checker, extra, args, catalogue):
+def check_conjectures(guide, content, rows, names, extra, checker):
+    """Check the payoff of a hypothetical lemma, without assuming it in discovery."""
+    batch = []
+    for i, lead in enumerate(guide['conjectures']):
+        lead['proofs'] = {}
+        forbidden = parse_assignment(content, ','.join(lead['forbid']))
+        for key in lead['goals']:
+            label = f'conjecture-{i}-{key}'
+            try:
+                cert, deps = conditional_exclusion(content, rows[key], names[key], forbidden, extra, label)
+            except ValueError as err:
+                lead['proofs'][key] = dict(error=str(err))
+                continue
+            batch.append(cert)
+            lead['proofs'][key] = dict(label=label, dependencies=deps)
+    checker.check(batch, 'Conjectures')
+    for lead in guide['conjectures']:
+        for item in lead['proofs'].values():
+            if 'label' in item:
+                item['certificate'] = checker.files.get(item['label'])
+                if not item['certificate']:
+                    item['error'] = checker.errors[item['label']]
+
+
+def build_guide(out, models, profiles, goals, cells, known, ranking, view, content, rows, extra, checker):
+    problems = json.loads(DEFAULT_CATALOGUE_PATH.read_text())['problems']
+    names = {p['id']: p['lean_name'] for p in problems}
+    consistency = [p['id'] for p in problems if p['logical_type'].startswith('Type C')]
+    guarded = guarded_profiles(view, models['variables'], models['clauses'])
+    links = library_links(names, LEAN / 'TopologyByExample/OpenProblems/Links.lean')
+    data = snapshot(models['variables'], models['clauses'], profiles, goals,
+                    cells['open_cells'], names, known, links, guarded, consistency)
+    guide = guidance(data)
+    check_conjectures(guide, content, rows, names, extra, checker)
+    closed = {answer.lstrip('~') for answer in guide['derived']} | set(guide['conditional_matches'])
+    obligations = [dict(item, goals=sorted(set(item['goals']) - closed)) for item in ranking]
+    guide['obligations'] = sorted((item for item in obligations if item['goals']),
+                                  key=lambda item: (-len(item['goals']), item['source'], item['missing']))
+    path = out / 'engine.json.gz'
+    tmp = out / 'engine.tmp'
+    tmp.write_bytes(gzip.compress(json.dumps(data, separators=(',', ':')).encode(), compresslevel=3, mtime=0))
+    tmp.replace(path)
+    save(out / 'guidance.json', guide)
+    return guide
+
+
+def update(content, enriched, cells, checker, extra, args, catalogue, known):
     out = args.output
     goals, original_sources, skipped = inventory(content, catalogue)
     view, _ = discovery_view(enriched, extra)
@@ -167,16 +217,24 @@ def update(content, enriched, cells, checker, extra, args, catalogue):
         baseline, base_models, base_stats = solve(content, [], goals, original_sources, store.get('baseline'))
         current, models, stats = solve(content, extra, goals, sources, store.get('expanded') or base_models)
         checks = audit(content, extra, goals, sources, current) if args.audit else None
-        profiles = {k: set(v) for k, v in current['profiles'].items()}
+        recipes = study_sources(view)
+        constructions, construction_models, recipe_stats = solve(
+            content, extra, {}, recipes, store.get('constructions'))
+        if args.audit:
+            checks += audit(content, extra, {}, recipes, constructions)
+        all_profiles = {**current['profiles'], **constructions['profiles']}
+        profiles = {k: set(v) for k, v in all_profiles.items()}
         live = {k: goals[k] for k in goals.keys() - set(current['excluded'])}
         matches, ranking = join(profiles, live, content.properties)
         cell_matches = {q: (sid, prop, sign) for q, (sid, prop) in cells['open_cells'].items()
                         for sign in (True, False) if (prop, sign) in profiles.get(sid, ())}
-        report = dict(cell_matches=cell_matches, queries=len(goals), sources=len(sources), omitted_sources=skipped,
+        report = dict(cell_matches=cell_matches, queries=len(goals), sources=len(sources),
+                      recipes=len(recipes), recipe_stats=recipe_stats, omitted_sources=skipped,
                       baseline=base_stats, expanded=stats, cold_audit_calls=checks,
                       excluded=current['excluded'], matches=matches, obligations=ranking,
                       matched_goals={q: rows.get(q, sorted(goals[q])) for q in matches},
                       impact=changes(baseline, current), since_last=changes(previous, current))
+        sources.update(recipes)
         requests = [(sources[key], facts) for key, facts in report['impact']['added'].items()]
         requests.extend((sources[key], goals[q]) for q, keys in matches.items() for key in keys)
         learned, report['refutations'] = refutations(content, checker, extra, requests)
@@ -198,13 +256,17 @@ def update(content, enriched, cells, checker, extra, args, catalogue):
         old_matches = previous.get('matches', {})
         report['since_last']['new_matches'] = sorted(current['matches'].keys() - old_matches.keys())
         report['since_last']['removed_matches'] = sorted(old_matches.keys() - current['matches'].keys())
-        store.save({'baseline': base_models, 'expanded': models, 'results': current}, ranking)
+        guide = build_guide(out, models, all_profiles, goals, cells, known, ranking, view,
+                            content, rows, extra, checker)
+        store.save({'baseline': base_models, 'expanded': models,
+                    'constructions': construction_models, 'results': current}, ranking)
         save(out / 'report.json', report)
     summary = [
         '# Theory discovery', '',
+        f'The witness search also evaluated {len(recipes):,} distinct study constructions.',
         f"Of {len(goals):,} active goals, {len(current['excluded']):,} have SAT exclusions and "
         f"{len(matches):,} have matching profiles.",
-        f"Across {len(sources):,} unconditional sources, "
+        f"Across {len(original_sources):,} unconditional sources, "
         f"{sum(map(len, report['impact']['added'].values())):,} extra signed facts follow from checked proposals.",
         f"The expanded search reused {stats['reused']:,} queries and solved {stats['solves']:,}.",
         f"Lean checked {len(checker.files)} declarations. {len(checker.errors)} proposals failed.",
@@ -224,15 +286,26 @@ def update(content, enriched, cells, checker, extra, args, catalogue):
         '', '## Shared obligations', '',
         'Each row asks for one more fact on a common witness. These are research leads.', '',
     ]
-    for gap in ranking[:10]:
+    for gap in guide['obligations'][:10]:
         summary.append(f"- {gap['source']} with `{signed(gap['missing'])}` would cover "
                        + ', '.join(gap['goals']))
     for item in report['proofs']:
         if item['kind'] == 'sufficient condition' and item['certificate']:
             summary.append('\nA witness with ' + ', '.join(map(signed, item['premises'])) +
                            ' suffices for ' + ', '.join(item['goals']) + '.')
+    summary += ['', '## Consequences of possible answers', '']
+    for hub in guide['hubs'][:5]:
+        caveat = (f" A conditional witness is {hub['conditional_witness']}."
+                  if 'conditional_witness' in hub else '')
+        summary.append(f"- {hub['id']} implies {len(hub['if_proved'])} further answers "
+                       f"if true and {len(hub['if_disproved'])} if false." + caveat)
+    summary += ['', '## Conjectures to test', '',
+                'These exclusions are hypothetical. Each survived screening against the known profiles.', '']
+    for lead in guide['conjectures'][:5]:
+        summary.append(f"- Ruling out `{','.join(lead['forbid'])}` would exclude "
+                       f"{len(lead['goals'])} open catalogue profiles.")
     (out / 'summary.md').write_text('\n'.join(summary) + '\n')
-    print('\n'.join(summary[:6]))
+    print('\n'.join(summary[:7]))
 
 
 def prove(content, checker, extra, args, catalogue):
@@ -304,7 +377,7 @@ def run(args):
     save(args.output / 'rules.json', dict(proposals=records, skipped=skipped, cells=cells, answers=checked))
     if args.cmd == 'prove':
         return prove(enriched, checker, extra, args, catalogue)
-    update(content, enriched, cells, checker, extra, args, catalogue)
+    update(content, enriched, cells, checker, extra, args, catalogue, known)
     if proposed and not accepted:
         raise RuntimeError('No application survived Lean verification. See rules.json.')
     if checker.errors:

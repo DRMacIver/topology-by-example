@@ -352,6 +352,8 @@ jobs:
             work/theory/rules.json
             work/theory/summary.md
             work/theory/report.json
+            work/theory/guidance.json
+            work/theory/engine.json.gz
             work/theory/proofs/
 
       - name: Save theory queries

@@ -50,8 +50,8 @@ class IncrementalSAT:
     """Reuse models across runs and between canonical and expanded theory."""
     def __init__(self, variables, clauses, previous=None):
         self.variables = variables
-        self.clauses = set(clauses)
-        self.solver = Solver(name='g4', bootstrap_with=sorted(clauses))
+        self.clauses = set(map(tuple, clauses))
+        self.solver = Solver(name='g4', bootstrap_with=sorted(self.clauses))
         self.calls = self.hits = 0
         self.cache = {}
         self.previous = {}
@@ -143,35 +143,80 @@ def inventory(content, catalogue=None):
     return goals, sources, skipped
 
 
-def join(profiles, goals, properties):
-    """Index missing facts on *one* witness. Exclude contradicted or completed targets."""
-    bits = {p: 2*i for i, p in enumerate(properties)}
+def study_sources(view):
+    """Re-evaluate every unconditional construction used anywhere in the sparse studies."""
+    from .construction_queries import parse_recipe
+    from .content import evaluate
+    from .recipe_validation import validate_recipe
+    from .sparse_studies import solution_id
 
-    def mask(facts):
-        return sum(1 << (bits[p] + sign) for p, sign in facts)
-
-    targets = [(q, mask(facts), facts) for q, facts in sorted(goals.items())]
-    matches = defaultdict(list)
-    gaps = defaultdict(set)
-    for key, facts in sorted(profiles.items()):
-        yes = mask(facts)
-        no = mask(map(opposite, facts))
-        for q, wanted, goal in targets:
-            if wanted & no:
+    sources = {}
+    for study in view.slices.values():
+        if study.sparse is None:
+            continue
+        for witness in study.sparse.manifest['witnesses']:
+            key = witness['recipe']
+            if key in view.spaces or key in sources or solution_id(key):
                 continue
-            missing = wanted & ~yes
-            if not missing:
-                matches[q].append(key)
-            elif missing.bit_count() == 1:
-                lit, = goal - facts
-                gaps[key, lit].add(q)
-    ranking = []
-    for (key, lit), qs in gaps.items():
-        remaining = sorted(qs - matches.keys())
-        if remaining:
-            ranking.append(dict(source=key, missing=lit, goals=remaining))
+            expr = parse_recipe(key)
+            validate_recipe(view, expr)
+            row = evaluate(view, expr)
+            if row.contradictions:
+                raise ValueError(f'Inconsistent study witness {key}: {row.contradictions}')
+            sources[key] = set(_row_bool_map(row).items())
+    return sources
+
+
+class Support:
+    """Index a set of profiles by literal. Each bit denotes one whole carrier."""
+    def __init__(self, profiles):
+        self.keys = sorted(profiles)
+        self.all = (1 << len(self.keys)) - 1
+        self.bits = defaultdict(int)
+        for i, key in enumerate(self.keys):
+            for lit in profiles[key]:
+                self.bits[tuple(lit)] |= 1 << i
+
+    def containing(self, facts):
+        bits = self.all
+        for lit in facts:
+            bits &= self.bits[lit]
+            if not bits:
+                break
+        return bits
+
+    def members(self, bits):
+        while bits:
+            bit = bits & -bits
+            yield self.keys[bit.bit_length() - 1]
+            bits ^= bit
+
+
+def join(profiles, goals, properties):
+    """Match all goals and rank one-fact gaps using prefix and suffix intersections."""
+    support = Support(profiles)
+    matches = {}
+    gaps = defaultdict(list)
+    for q, goal in sorted(goals.items()):
+        literals = sorted(goal)
+        prefix = [support.all]
+        for lit in literals:
+            prefix.append(prefix[-1] & support.bits[lit])
+        if prefix[-1]:
+            matches[q] = list(support.members(prefix[-1]))
+            continue
+        suffix = support.all
+        for i in reversed(range(len(literals))):
+            lit = literals[i]
+            possible = prefix[i] & suffix & ~support.bits[opposite(lit)]
+            for key in support.members(possible):
+                gaps[key, lit].append(q)
+            suffix &= support.bits[lit]
+            if not suffix:
+                break
+    ranking = [dict(source=k, missing=l, goals=qs) for (k, l), qs in gaps.items()]
     ranking.sort(key=lambda r: (-len(r['goals']), r['source'], r['missing']))
-    return dict(matches), ranking
+    return matches, ranking
 
 
 def solve(content, rules, goals, sources, previous=None):

@@ -114,3 +114,15 @@ def plan(content, rows, goals, sources, report, extra, *, limit, catalogue=None)
         items.append((cert, dict(kind='sufficient condition', premises=seed, goals=questions,
                                  dependencies=deps)))
     return items, unsupported
+
+
+def conditional_exclusion(content, row, goal_name, forbidden, extra, label):
+    """If a conjectured obstruction holds, this exact catalogue statement fails."""
+    imports, text, deps = reconstruct(content, row, forbidden, extra=extra)
+    args = [f'a{i}' for i in range(len(row))]
+    target = '∃ (X : Type) (_ : TopologicalSpace X), ' + conjunction(content, forbidden)
+    text += (f'\ntheorem result (obstruction : ¬ ({target})) :\n    ¬ {goal_name} := by\n'
+             f"  rintro ⟨X, t, {', '.join(args)}⟩\n"
+             f"  exact obstruction ⟨X, t, deriveProfile X {' '.join(args)}⟩\n")
+    imports.append(goal_name.rsplit('.', 1)[0])
+    return Certificate(label, tuple(imports), text, 'result'), deps
