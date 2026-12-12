@@ -74,6 +74,9 @@ The [uniform colouring argument](two-core-uniform-colours.md) iterates
 on closed remainders. It gives a single separator test on a subcandidate
 or partitions any opposite countable dispersion set into infinitely
 many dispersion sets after at most one common puncture.
+The [two-cover grid](two-core-grid.md) combines both colourings
+when the separator alternative fails. Choosing one row colour
+independently in each column gives a dispersion set missing both cores.
 The [affine cut obstruction](two-core-affine.md) rules out bounded
 finite endpoint words and some unbounded ones in a proposed
 infinite-subspace construction for the two-piece case.
