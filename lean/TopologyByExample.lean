@@ -832,6 +832,7 @@ public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CorkscrewDispersionTree
 public import TopologyByExample.Theorems.CorkscrewDispersionTreeSeparation
+public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableClopenExtension
 public import TopologyByExample.Theorems.CountableClosedMetacompactCover
