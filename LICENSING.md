@@ -156,6 +156,20 @@ their text is not reproduced.
   instance parameters for the Lean and Mathlib versions used here, and revising layout.
   The topological applications are separate modules in `OpenProblems/Solutions/`.
 
+- **A. Dabrowski, Hilbert–Smith formalization** ([HSFormal source](https://github.com/adbrw/HS_proof/tree/b75523f0036bc857f31620ee18af970151036311),
+  [Apache 2.0](lean/HilbertSmith/LICENSE)). The 214 modules under
+  [HSFormal](lean/HilbertSmith/HSFormal/) and the assembly in
+  [Exclusion.lean](lean/TopologyByExample/OpenProblems/Solutions/HilbertSmith/Exclusion.lean)
+  adapt the p-adic exclusion proof. The five modules under `HSFormal/Brouwer` incorporate
+  [harfe's fixed-point formalization](https://github.com/harfe/fixed-point-theorems-lean4/tree/770940ddf9878cf61952ed53d910b92bca841838)
+  with its [MIT license](lean/HilbertSmith/HSFormal/Brouwer/LICENSE).
+  The 56 [Tau Ceti](lean/HilbertSmith/TauCeti/) modules required by the proof come from
+  [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti/tree/c7af81f021f76fa11afcd61c894e5fc861ab6e78)
+  under [Apache 2.0](lean/HilbertSmith/TauCeti/LICENSE), with original attribution preserved.
+  Changes include API updates for category endomorphisms, matrices, homology and filters,
+  elaboration and simplification changes, source notices, and restricting the final assembly
+  to p-adic exclusion. See the [port notes](lean/HilbertSmith/README.md).
+
 - **OpenAI, *Fixed Points of Nonexpansive Maps in Reflexive Banach Spaces*** (Copyright (c)
   2026 OpenAI, Apache-2.0; <https://github.com/openai/math>, commit
   `231fff3d84657fd4e36282e32c099d048bbe6b68`): the 86 Lean files reachable from
