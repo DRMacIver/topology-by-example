@@ -367,6 +367,10 @@ class SharedProof(ConditionalProof):
         if d.asserted and not d.family and sp.values[pid].value != 'independent':
             v = sp.values[pid]
             term = _proof(v.lean, v.lean_proof)
+            if d.value and pid == 'complete-linearly-orderable' and '@OrderTopology' in target:
+                # A recorded proof may concern the carrier's ambient order.
+                # In that case prove the quantified statement directly.
+                term = f'by first | exact {term} | exact ⟨inferInstance, inferInstance⟩'
             name = 'fact' + str(len(self.declarations))
             self.declarations.append(
                 f'theorem {name}{_binders(self.c, self.axioms)} : {target} := {term}'

@@ -275,4 +275,5 @@ def test_order_topology_uses_the_quantified_order_on_concrete_carriers(toy):
     values[pid] = replace(values['alpha'], property=pid)
     source, _ = render_witnesses(toy, [witness(assignment=((pid, True),))])
     assert '@OrderTopology Toy.s001 inferInstance o.toLinearOrder.toPartialOrder.toPreorder' in source
+    assert 'first | exact Toy.s001_alpha | exact ⟨inferInstance, inferInstance⟩' in source
     assert toy.properties[pid].lean == original
