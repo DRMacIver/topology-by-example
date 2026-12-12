@@ -102640,8 +102640,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 10, §10.2, Open Problem 10.2.3 (k_R-space case), p. 715",
-      "axioms_or_forcing_note": "ZFC (known for first-countable Dieudonné complete X by Problem 10.2.N).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC. The completion group and embedding homomorphism are given in the statement.",
+      "status_notes": "Yes in ZFC. For the given topological group structure on the Dieudonné completion, extend each orbit separately. Density and the action law imply joint continuity. Only the Tychonoff part of the k_R hypothesis is needed.",
       "rank": 3567,
       "id": "TBE-OP-3567"
     },
@@ -102669,8 +102669,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 10, §10.2, Open Problem 10.2.3 (locally pseudocompact case), p. 715",
-      "axioms_or_forcing_note": "ZFC (group actions and completions).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC. The completion group and embedding homomorphism are given in the statement.",
+      "status_notes": "Yes in ZFC. The same orbit extension as in TBE-OP-3567 works for every Dieudonné complete Tychonoff space. Local pseudocompactness is unnecessary.",
       "rank": 3568,
       "id": "TBE-OP-3568"
     },
