@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.AsphericalCW.tbe_op_4981
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/420"
 notes: >-
   No. A contraction extends over successive skeleta. On each disk, first
   extend the boundary homotopy, then contract the resulting map relative

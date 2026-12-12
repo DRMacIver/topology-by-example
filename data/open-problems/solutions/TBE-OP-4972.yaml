@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.AsphericalCW.tbe_op_4972
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/420"
 notes: >-
   No. The path-class covering is contractible. A nontrivial finite cyclic
   subgroup of the fundamental group would give finitely many equivariant

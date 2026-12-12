@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.AsphericalCW.tbe_op_4991
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/420"
 notes: >-
   No. A simply connected aspherical compact CW complex is contractible
   by extending a contraction over the cells. Its reduced integral singular
