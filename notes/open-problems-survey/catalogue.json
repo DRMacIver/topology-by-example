@@ -21047,8 +21047,8 @@
       ],
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.2.22, p. 654",
-      "axioms_or_forcing_note": "Open in ZFC; affirmative when X and Y are l-equivalent.",
-      "status_notes": "Published in Arhangel'skii and Choban (1989).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Two countable Tychonoff spaces have homeomorphic spaces of continuous real functions in the pointwise topology but only one of their weak duals is hemicompact.",
       "rank": 644,
       "id": "TBE-OP-0644"
     },
