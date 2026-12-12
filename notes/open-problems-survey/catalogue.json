@@ -6888,8 +6888,8 @@
       ],
       "source_id": "srivastava-1998-borel-sets",
       "locator": "Ch. 5, p. 239",
-      "axioms_or_forcing_note": "Open in ZFC (trivial under CH, genuinely open under not CH and in ZFC); equivalent to ruling out orbit equivalence relations with exactly aleph_1 < c orbits.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "Independent of ZFC via the equivalence with CH.",
+      "status_notes": "The weak topological Vaught conjecture is equivalent to the continuum hypothesis.",
       "rank": 140,
       "id": "TBE-OP-0140"
     },
