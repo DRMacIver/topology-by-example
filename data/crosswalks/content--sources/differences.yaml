@@ -92,6 +92,18 @@
 - slice: null
   source: grid
   kind: cell
+  subject: excluded-point-countable/anticompact
+  ours: 'true'
+  theirs: pi-base#S000012 says false, we say true
+  note: >-
+    The countable family includes both finite and countably infinite examples.
+    Our witness has three points (BasicSeparation.excludedPoint_finite), so every
+    subset is finite. π-Base S000012 uses a countably infinite set. The only open
+    neighbourhood of the excluded point is the whole space, so the whole space
+    is an infinite compact subset in that example.
+- slice: null
+  source: grid
+  kind: cell
   subject: fort-uncountable/countable-chain-condition
   ours: 'false'
   theirs: steen-seebach-2e#24 says true, we say false
