@@ -7392,8 +7392,8 @@
       ],
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.1.2, p. 540",
-      "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii and Calbrix (1999); flagship test case for Open Problem 4.1.1 since P is not sigma-compact.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The pointwise function space on the irrationals does not embed into any analytic space.",
       "rank": 158,
       "id": "TBE-OP-0158"
     },
@@ -11567,8 +11567,8 @@
       ],
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.1.1, p. 540",
-      "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii and Calbrix (1999); closely tied to the problem of whether every cosmic space embeds into an analytic space.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "If the pointwise function space on X embeds into an analytic space, X is σ-compact.",
       "rank": 306,
       "id": "TBE-OP-0306"
     },
@@ -33701,8 +33701,8 @@
       ],
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.1.3, p. 540",
-      "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii and Calbrix (1999).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The iterated pointwise function space on the irrationals does not embed into any analytic space.",
       "rank": 1097,
       "id": "TBE-OP-1097"
     },
