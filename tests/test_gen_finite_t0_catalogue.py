@@ -155,7 +155,7 @@ def test_concrete_catalogue():
                 assert x in seen
                 right = gen.row(plan.direct[x])
                 assert term == (f"DoubleCylinder.KleinAttachment.wedgeModel {right}\n"
-                                f"    {gen.CHECK} {gen.CHECK}")
+                                f"    {gen.CHECK} attachmentWalk")
             elif w == 345515200:
                 assert term == "DoubleCylinder.KleinAttachment.asphericalModel"
             else:

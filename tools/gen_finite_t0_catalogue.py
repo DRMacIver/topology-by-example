@@ -204,7 +204,7 @@ def recipes(p: compact.Plan) -> dict[int, str]:
             if term == "attachedWedge":
                 right = compact.row(p.direct[compact.ATTACHMENT_SUMMAND])
                 entries[w] = (f"DoubleCylinder.KleinAttachment.wedgeModel {right}\n"
-                              f"    {compact.CHECK} {compact.CHECK}")
+                              f"    {compact.CHECK} attachmentWalk")
             else:
                 assert term == "DoubleCylinder.KleinAttachment.asphericalRow"
                 entries[w] = "DoubleCylinder.KleinAttachment.asphericalModel"
@@ -375,22 +375,31 @@ namespace TopologyByExample.FinitePoset.Catalogue
 
 set_option Elab.async true
 """]
+    # Start the expensive walk check asynchronously, before the row definitions.
+    if "attachmentWalk" in entries.get(337126592, ""):
+        right = compact.row(p.direct[compact.ATTACHMENT_SUMMAND])
+        lines.extend(["theorem attachmentWalk :",
+                      f"    DoubleCylinder.KleinAttachment.Valid {right} {compact.CHECK} :=",
+                      "  by decide +kernel", ""])
     for w in sorted({x for x, _ in compact.MARKED_WEDGES.values()}):
         lines.extend([f"theorem euler{w} : FixedWedge.unitEuler {compact.row(p.direct[w])} :=",
                       "  by decide +kernel", ""])
     for w, term in entries.items():
         lines.extend([f"/-- A finite model of profile {w}. -/",
                       f"def row{w} : Certified {w} :=", "  " + term, ""])
-    parts = []
     words = sorted(entries, key=lambda w: (w | 1024, not (w & 1024)))
-    for i in range(0, len(words), 40):
-        name = f"block{i // 40}"
-        parts.append(name)
-        items = ",\n   ".join(f"⟨{w}, fun _ ↦ row{w}⟩" for w in words[i:i + 40])
-        lines.extend([f"/-- Block {i // 40} of the enumeration. -/",
-                      f"def {name} : List (Σ w, Unit → Certified w) :=", f"  [{items}]", ""])
+    # Share the tail by name. Kernel checks can read each cons directly
+    # without reducing an append at every block boundary.
+    tail = "[]"
+    for i in reversed(range(0, len(words), 40)):
+        name = f"suffix{i}"
+        lines.extend([f"/-- The enumeration from index {i} onwards. -/",
+                      f"def {name} : List (Σ w, Unit → Certified w) :="])
+        lines.extend(f"  ⟨{w}, fun _ ↦ row{w}⟩ ::" for w in words[i:i + 40])
+        lines.extend([f"  {tail}", ""])
+        tail = name
     lines.extend(["/-- The concrete models, paired with the profiles they realise. -/",
-                  "def models : List (Σ w, Unit → Certified w) :=", "  " + " ++\n    ".join(parts), "",
+                  f"def models : List (Σ w, Unit → Certified w) := {tail}", "",
                   f"theorem count : models.length = {len(words)} := by decide +kernel", "",
                   "theorem distinct : (models.map Sigma.fst).Nodup :=",
                   "  (Compact.orderedFrom_sound (lo := 0) (by decide +kernel)).1", "",

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0Concrete
-import TopologyByExample.Wip.FiniteT0FastJoinRows
+import TopologyByExample.Wip.FiniteT0FastRationalEuler
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

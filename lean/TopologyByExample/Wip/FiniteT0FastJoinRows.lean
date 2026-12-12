@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0FastJoin
+public import TopologyByExample.Wip.FiniteT0FastRationalEuler
 public import TopologyByExample.Wip.FiniteT0FastDegreeRows
 public import TopologyByExample.Wip.FiniteT0FastFixedCircle
 public import TopologyByExample.Wip.FiniteT0FastAttachmentRows
@@ -125,22 +126,6 @@ theorem fromCylinder (p : Edge.FixedModel Punctured.fullOrderModel) :
   have := h.homotopy.aspherical.mpr rfl
   exact add (l := true) (r := true) start start.model start.anchor h.homotopy.trivialFirstHomology
     start.facts.2 h.homotopy.torsionFreeHomology h.number rfl
-
-theorem rational_euler {Y : Type} [TopologicalSpace Y] [Finite Y] [T0Space Y]
-    (hq : RationallyAcyclicSpace Y) : eulerNumber Y = 1 := by
-  have := hq.pathConnected
-  rw [← ratEulerSum_card_eq_eulerNumber]
-  obtain ⟨n, hn⟩ := Nat.exists_eq_add_of_le'
-    (show 1 ≤ Nat.card Y from Nat.card_pos)
-  rw [hn]
-  unfold ratEulerSum
-  rw [Finset.sum_range_succ']
-  have h0 : finrank ℚ (SingularHomology ℚ Y 0) = 1 := by
-    rw [(pathConnectedSingularHomologyZeroEquiv ℚ (X := Y)).finrank_eq, finrank_self]
-  have hpos (m : ℕ) : finrank ℚ (SingularHomology ℚ Y (m + 1)) = 0 := by
-    have := hq.vanish (m + 1) (by omega)
-    exact finrank_zero_of_subsingleton
-  simp [h0, hpos]
 
 /-- Attach the Degree cylinder at its first maximum. -/
 @[expose] def torsion {n : ℤ} (a : Fixed true n) : Fixed false n true := by
