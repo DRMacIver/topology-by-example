@@ -44,16 +44,32 @@ theorem seam_open : IsOpen (range seam) := by
   obtain ⟨t, rfl⟩ := Topology.IsUpperSet.isOpen_iff_isUpperSet.mp hc hx (mem_range_self _)
   exact ⟨t, rfl⟩
 
-theorem seam_injective : PiOneInjective (range seam) := by
+private theorem seam_label :
+    ∃ ψ : Multiplicative ℤ →* HigmanModel, Injective ψ ∧
+      pullLabel seam hopLabel = mapLabel ψ circle6Label := by
   let i := Monoid.PushoutI.of (φ := higmanφ) false
-  refine piOneInjective_range isCocycle_hopLabel seam isCocycle_circle6Label
-    bijective_circle6 (i.comp xaGlue.ψ)
-    ((Monoid.PushoutI.of_injective higmanφ_injective false).comp xaGlue.ψ_injective) ?_
+  refine ⟨i.comp xaGlue.ψ,
+    (Monoid.PushoutI.of_injective higmanφ_injective false).comp xaGlue.ψ_injective, ?_⟩
   change pullLabel circleXAEmb (pullLabel (xaHop false) hopLabel) = _
   rw [pullLabel_xaHop]
   change mapLabel i (pullLabel circleXAEmb xaLabel) = _
   rw [pullLabel_circleXA]
   rfl
+
+theorem seam_injective : PiOneInjective (range seam) := by
+  obtain ⟨ψ, hi, he⟩ := seam_label
+  exact piOneInjective_range isCocycle_hopLabel seam isCocycle_circle6Label
+    bijective_circle6 ψ hi he
+
+theorem seam_map_injective (x : circle6Code.Space) :
+    Injective (FundamentalGroup.map (embMap seam) x) := by
+  obtain ⟨ψ, hi, he⟩ := seam_label
+  have h : Injective (loopHom (holonomy (isCocycle_pullLabel seam isCocycle_hopLabel)) x) := by
+    rw [holonomy_congr he _ (isCocycle_mapLabel ψ isCocycle_circle6Label),
+      loopHom_holonomy_mapLabel ψ isCocycle_circle6Label]
+    exact hi.comp (bijective_circle6 x).1
+  rw [loopHom_holonomy_pullLabel seam isCocycle_hopLabel] at h
+  exact fun _ _ e ↦ h (congrArg (loopHom (holonomy isCocycle_hopLabel) (seam x)) e)
 
 theorem seam_connected : IsPathConnected (range seam) := by
   rw [isPathConnected_iff_pathConnectedSpace]

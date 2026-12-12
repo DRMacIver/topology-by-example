@@ -50,6 +50,42 @@ private theorem flip_mono : Monotone flip := by unfold Monotone; decide +kernel
 private theorem twice : ∀ x, flip (flip x) = x := by decide +kernel
 private theorem free : ∀ x, flip x ≠ x := by decide +kernel
 
+/-- A four-point attaching circle in the acyclic model. -/
+def attachment : circle4Code.Space →o hopCode.Space where
+  toFun x := seam (inc x)
+  monotone' := seam.monotone.comp inc_mono
+
+open CategoryTheory in
+theorem attachment_injective (x : circle4Code.Space) :
+    Function.Injective (FundamentalGroup.map
+      (⟨attachment, IsUpperSet.monotone_iff_continuous.mp attachment.monotone⟩ :
+        C(circle4Code.Space, hopCode.Space)) x) := by
+  let i : C(circle4Code.Space, circle6Code.Space) :=
+    ⟨inc, IsUpperSet.monotone_iff_continuous.mp inc_mono⟩
+  let r : C(circle6Code.Space, circle4Code.Space) :=
+    ⟨back, IsUpperSet.monotone_iff_continuous.mp back_mono⟩
+  have ri : r.comp i = ContinuousMap.id _ := ContinuousMap.ext back_inc
+  have h : Function.Injective (FundamentalGroup.map i x) := by
+    intro u v huv
+    have he := congrArg (FundamentalGroup.map r (i x)) huv
+    have hc : (FundamentalGroupoid.map i ⋙ FundamentalGroupoid.map r) =
+        𝟭 (FundamentalGroupoid circle4Code.Space) := by
+      rw [← FundamentalGroupoid.map_comp, ri, FundamentalGroupoid.map_id]
+    have hf : (FundamentalGroupoid.map i ⋙ FundamentalGroupoid.map r).Faithful :=
+      hc.symm ▸ inferInstanceAs (𝟭 (FundamentalGroupoid circle4Code.Space)).Faithful
+    exact CategoryTheory.End.ext (hf.map_injective (congrArg CategoryTheory.End.asHom he))
+  intro u v he
+  apply h
+  apply seam_map_injective (i x)
+  have comp (p : FundamentalGroup circle4Code.Space x) :
+      FundamentalGroup.map (embMap seam) (i x) (FundamentalGroup.map i x p) =
+        FundamentalGroup.map (⟨attachment, IsUpperSet.monotone_iff_continuous.mp
+          attachment.monotone⟩ : C(circle4Code.Space, hopCode.Space)) x p := by
+    obtain ⟨q⟩ := p
+    refine Quotient.inductionOn q fun γ ↦ ?_
+    rfl
+  rwa [comp, comp]
+
 /-- The twisted diagonal, with the two orders reversed. -/
 def diag : circle4Code.Spaceᵒᵈ →o (hopCode.Space × hopCode.Space)ᵒᵈ where
   toFun x := OrderDual.toDual (seam (inc x), seam (inc (flip x)))
