@@ -256,6 +256,34 @@ unions. The second comprises nine simple attachments, eight attachments
 with trees, three joint covers, eight covered negative examples with
 torsion, four five-bundle examples and four unions.
 
+### Fundamental group of the 80-point order
+
+Run `uv run tools/gen_finite_t0_seifert_group.py --check` to reproduce the
+presentation certificate, then build `TopologyByExample.Wip.FiniteT0SeifertEnds`.
+The certificate starts with the comparability graph of `SmallOrders.sphere`,
+uses the spanning tree rooted at point 66, and verifies two changes of
+presentation in both directions. The result is
+$\langle a,b \mid aba=bab, (ab)^3=a^7\rangle$.
+
+The common power commutes with $a$ and $ab$, hence with both generators.
+To detect it, `FiniteT0SeifertAction` gives an action on 42 copies of
+$\mathbb Z^2$. Each generator permutes the sheets and acts on lattice
+coordinates by $(x,y)\mapsto(x+u,y+vx+w)$. The two relations hold on
+the affine coefficients. The common power translates vertically by four
+on every sheet, so it has infinite order. The word $ab^3a^3b^3a^2$
+preserves sheet zero and translates it by $(2,16)$, so the central
+cyclic subgroup has infinite index.
+
+The theorem `sphere_one_end` says that a function on the fundamental group
+which differs from each right translate on only finitely many elements
+is constant off a finite set. Indeed, one orbit of the central cyclic
+subgroup avoids the exceptional set for the central generator. On that
+orbit the function is constant. Right translation compares every orbit
+with this one, and only finitely many orbits meet the exceptional set.
+This proves one-endedness. Applying it to top-dimensional chain
+coefficients on the universal cover still requires a proof of the local
+incidence and filling arguments.
+
 ### Remaining mathematical work
 
 Lean checks both orders, path connectedness, the fixed-point-free symmetry
