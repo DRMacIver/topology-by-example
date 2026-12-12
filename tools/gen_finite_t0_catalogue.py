@@ -6,10 +6,13 @@ Run with the project Python environment. No old Lean reference index is needed.
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
+import subprocess
 
 import gen_finite_t0_compact as compact
 
+LIMIT = 1000
 OUTPUT = compact.doubles.DIRECTORY / "FiniteT0Catalogue.lean"
 
 
@@ -17,8 +20,8 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
     """Find short derivations with known point and maximum counts.
 
     Keep the coverage proof as a fallback for constructions outside this cost
-    model. Caps consume the maximum count, so use it to break ties. The other
-    unary operations below have costs depending only on the point count.
+    model. Caps and rigid completions use the maximum count, so retain
+    it alongside the size. This is a heuristic for choosing witnesses.
     """
     roots = p.direct.keys() - compact.MARKED - compact.STRUCTURAL.keys() - compact.FIXED_WEDGES.keys()
     sources = {w: p.direct[w] for w in sorted(roots)}
@@ -33,7 +36,7 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
         costs[w] = len(down), len(down) - below.bit_count()
 
     def offer(w: int | None, n: int, m: int, edges: dict, source: int | tuple[int, int]) -> None:
-        if w is None or w in p.direct or n > 1000 or (n, m) >= costs.get(w, (1001, 0)):
+        if w is None or w in roots or n > LIMIT or (n, m) >= costs.get(w, (LIMIT + 1, 0)):
             return
         assert w in allowed
         for group in vars(result).values():
@@ -54,6 +57,11 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
         for w in compact.unions.caps({x}):
             offer(w, n + m, m, result.caps, x)
         offer(compact.doubles.double(x, connected_only=False), 2 * n, 2 * m, result.copies, x)
+        if x & 64 and not x & 4096:
+            # Rigid inputs need no orbit labels. Connected ones have no isolated
+            # points and can omit the first set of leaves.
+            size, maxima = (4 * n - m, 2 * n) if x & 8192 else (7 * n, 4 * n)
+            offer(compact.rigid(x), size, maxima, result.rigid, x)
         offer(compact.twin(x), 3 * n, 2 * n, result.twins, x)
         offer(compact.circle(x, False), 12 * n, 8 * n, result.circles, x)
         offer(compact.sphere(x, False), 18 * n, 12 * n, result.spheres, x)
@@ -70,6 +78,8 @@ def recipes(p: compact.Plan) -> dict[int, str]:
             assert term.startswith("(pair_word ")
             entries[w] = term[1:-1].replace("pair_word ", "Certified.pair ", 1)
     for w, (module, term, _) in sorted(compact.STRUCTURAL.items()):
+        if w not in p.direct:
+            continue
         if module in {
             "FastFixedAbelian", "FastFixedCircle", "FastDegreeRows", "FastPuncturedRows",
             "FastJoinRows",
@@ -88,12 +98,12 @@ def recipes(p: compact.Plan) -> dict[int, str]:
             else:
                 assert term == "DoubleCylinder.KleinAttachment.asphericalRow"
                 entries[w] = "DoubleCylinder.KleinAttachment.asphericalModel"
-    rigid = p.rigid | compact.MARKED_EXTENSIONS
+    rigid = {w: x for w, x in compact.MARKED_EXTENSIONS.items() if w in p.direct} | p.rigid
     assert all(w & 1024 for w in rigid)
     while True:
         before = len(entries)
         for w, (x, y) in sorted(compact.FIXED_WEDGES.items()):
-            if x in roots and y in roots:
+            if w in p.direct and x in roots and y in roots:
                 entries[w] = (f"FixedWedge.certified {compact.row(p.direct[x])} "
                               f"{compact.row(p.direct[y])}\n    {compact.CHECK} {compact.CHECK}")
         for w, (x, y) in sorted(compact.MARKED_WEDGES.items()):
@@ -104,7 +114,8 @@ def recipes(p: compact.Plan) -> dict[int, str]:
                             ("cap", p.caps), ("rigid", rigid)]:
             for w, x in sorted(edges.items()):
                 if x in entries and w not in entries:
-                    entries[w] = f".{name} row{x} {compact.CHECK}"
+                    op = "Rigidify.completeRigid" if name == "rigid" and x & 64 else f".{name}"
+                    entries[w] = f"{op} row{x} {compact.CHECK}"
         for w, (x, y) in sorted(p.pairs.items()):
             if w not in entries and x in entries and y in entries:
                 assert x in compact.MARKED or y in compact.MARKED
@@ -218,21 +229,56 @@ set_option Elab.async true
     return "\n".join(lines)
 
 
+def check_sizes(p: compact.Plan) -> None:
+    """Compare the planner with the built Lean enumerations, avoiding unbounded expansions."""
+    plan, costs = smaller_plan(p)
+    # Small structural examples outside the planner. Include their first
+    # derivatives to check where these families cross the size limit.
+    extra = {75506688, 75505664, 2778211520, 2778210496, 1057984}
+    words = costs.keys() | extra
+    lean = compact.doubles.DIRECTORY.parents[1]
+    export = lean.parent / "tools/export_finite_t0_catalogue.lean"
+    result = subprocess.run(
+        ["lake", "env", "lean", "--run", str(export), "--sizes", *map(str, sorted(words))],
+        cwd=lean, text=True, stdout=subprocess.PIPE, check=True,
+    )
+    rows = [json.loads(line) for line in result.stdout.splitlines()]
+    sizes = {entry["word"]: entry["size"] for entry in rows}
+    if sizes.keys() != words or len(rows) != len(words):
+        raise ValueError("Lean returned missing, unexpected or duplicate words")
+    for w, (n, _) in costs.items():
+        if sizes[w] != n:
+            raise ValueError(f"Word {w} has {sizes[w]} points, predicted {n}")
+    small = sum(n < 200 for n in sizes.values())
+    within = sum(n <= LIMIT for n in sizes.values())
+    skipped = len(plan.words() - words)
+    print(f"Lean enumerated {len(words)} witnesses, {small} below 200, {within} at most {LIMIT}.")
+    print(f"Skipped {skipped} witnesses outside the size model.")
+    if any(n > LIMIT for w, n in sizes.items() if w in costs):
+        raise ValueError("A planned witness exceeded the point limit")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--check-sizes", action="store_true",
+                        help="check freshness and compare bounded recipes with built Lean models")
     parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
+    if args.check_sizes and args.output != OUTPUT:
+        parser.error("--check-sizes requires the project's catalogue")
     plan = compact.plan()
     files = {args.output: generate(plan)}
     if args.output == OUTPUT:
         files[OUTPUT.with_name("FiniteT0Compact.lean")] = compact.classification(plan)
     for path, text in files.items():
-        if args.check:
+        if args.check or args.check_sizes:
             if not path.exists() or path.read_text() != text:
                 parser.error(f"missing or stale file: {path}")
         else:
             path.write_text(text)
+    if args.check_sizes:
+        check_sizes(plan)
 
 
 if __name__ == "__main__":

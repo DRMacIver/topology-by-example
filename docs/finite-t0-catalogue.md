@@ -42,6 +42,27 @@ can contain hundreds of thousands of points. Keep the lightweight index
 separate from matrix requests. The optional `--all-sizes` mode evaluates
 every construction in a single process and can require substantial memory.
 
+## Checking witness sizes
+
+After building the catalogue, run this from the repository root.
+
+```sh
+uv run tools/gen_finite_t0_catalogue.py --check-sizes
+```
+
+The planner reads the seed orders and tracks both the number of points and
+the number of maxima. For a rigid connected input with $n$ points and $m$
+maxima, the semiregular completion adds a lower leaf at every point, then an
+upper leaf at each of the $2n-m$ nonmaxima. It has $4n-m$ points and $2n$
+maxima. Disconnected inputs may have isolated points, so the construction
+first adds an upper leaf at each point. This gives $7n$ points and $4n$ maxima.
+
+The command compares predicted sizes with the lengths of the actual Lean
+enumerations. It also samples some structural witnesses outside the planner.
+The 1,000-point limit is still a work in progress. The command reports how
+many witnesses it skips because constructing them could exhaust memory.
+A successful comparison only covers the planned sizes.
+
 ## What Lean checks
 
 In the namespace `TopologyByExample.FinitePoset`, the declaration

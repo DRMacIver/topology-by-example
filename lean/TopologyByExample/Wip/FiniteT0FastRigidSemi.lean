@@ -248,6 +248,55 @@ theorem semi_word {w v : ℕ} (hw : wordRow32 w ∈ realisedRows)
 
 assert_standard_axioms semi_word
 
+private theorem noIsolated [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X]
+    [PreconnectedSpace X] (hn : ¬ NormalSpace X) (x : X) (hx : IsMax x) : ¬ IsMin x := by
+  intro h
+  have hc : IsClopen ({x} : Set X) := by
+    constructor
+    · apply Topology.IsUpperSet.isClosed_iff_isLower.mpr
+      rintro a b hab rfl
+      exact le_antisymm hab (h hab)
+    · apply Topology.IsUpperSet.isOpen_iff_isUpperSet.mpr
+      rintro a b hab rfl
+      exact le_antisymm (hx hab) hab
+  have hu := (isClopen_iff.mp hc).resolve_left (singleton_nonempty x).ne_empty
+  have eq (a : X) : a = x := show a ∈ ({x} : Set X) from hu.symm ▸ mem_univ a
+  apply hn
+  exact normalSpace_iff_unique_minimum_below.mpr fun _ a b _ _ _ _ ↦ (eq a).trans (eq b).symm
+
+/-- Complete a rigid space without orbit labels. -/
+@[expose] def completion (p : Model) (connected : Bool) : Model :=
+  if connected then finish p else finish (p.decorate univ fun _ ↦ isTrue trivial)
+
+theorem completion_agrees {w v : ℕ} (h : Certified w)
+    (hc : w.testBit 6 = true ∧ w.testBit 8 = false ∧ w.testBit 11 = false ∧
+      w.testBit 12 = false ∧ (1024 ||| word w) = v) :
+    (completion h.model (w.testBit 13)).Realises v := by
+  have hr : OrderRigid h.model.carrier := rigidSpace_iff.mp ((h.correct 6).mpr hc.1)
+  let m : Marking h.model.carrier true [] :=
+    ⟨Equiv.refl _, fun _ _ ↦ Iff.rfl, fun _ ↦ rfl, fun _ ↦ iff_of_true rfl rfl,
+      by simp, fun f hf _ x ↦ Or.inl (hr f hf x)⟩
+  obtain ⟨_, hn, he, hd, rfl⟩ := hc
+  unfold completion
+  split <;> rename_i conn
+  · unfold Model.Realises
+    rw [← semi_eq]
+    have : PreconnectedSpace h.model.carrier := (h.correct 13).mpr conn
+    exact belowRow h.correct hn he hd m
+      (noIsolated fun n ↦ Bool.false_ne_true (hn.symm.trans ((h.correct 8).mp n)))
+  · unfold Model.Realises
+    rw [← semi_eq]
+    exact finish_agrees h.correct hn he hd .refl m
+
+/-- A connected nonnormal input has no isolated point and can also skip
+the preliminary upper leaves. -/
+@[expose] def completeRigid {w v : ℕ} (h : Certified w)
+    (hc : w.testBit 6 = true ∧ w.testBit 8 = false ∧ w.testBit 11 = false ∧
+      w.testBit 12 = false ∧ (1024 ||| word w) = v) : Certified v :=
+  ⟨completion h.model (w.testBit 13), completion_agrees h hc⟩
+
+assert_standard_axioms completeRigid
+
 end TopologyByExample.FinitePoset.Rigidify
 
 namespace TopologyByExample.FinitePoset.Certified

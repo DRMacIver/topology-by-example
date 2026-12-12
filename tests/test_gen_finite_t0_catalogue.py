@@ -13,15 +13,15 @@ def test_concrete_catalogue():
     initial = gen.plan()
     plan, costs = catalogue.smaller_plan(initial)
     assert initial.words() == plan.words()
-    assert len(costs) >= 1648
-    assert sum(n < 200 for n, _ in costs.values()) >= 1369
+    assert len(costs) >= 1669
+    assert sum(n < 200 for n, _ in costs.values()) >= 1383
     assert all(0 <= m <= n <= 1000 for n, m in costs.values())
     assert costs[2776642688] == (6, 4)
     assert costs[2776641664] == (10, 4)
     recipes = catalogue.recipes(plan)
     assert catalogue.OUTPUT.read_text() == catalogue.generate(initial)
     root = catalogue.OUTPUT.with_name("FiniteT0Compact.lean")
-    assert root.read_text() == gen.classification(plan)
+    assert root.read_text() == gen.classification(initial)
     assert "Catalogue.exhaustive" in root.read_text()
     assert recipes.keys() == gen.doubles.allowed()
     seen = set()
@@ -30,7 +30,12 @@ def test_concrete_catalogue():
         if w in gen.MARKED_EXTENSIONS or w in plan.rigid:
             x = (gen.MARKED_EXTENSIONS | plan.rigid)[w]
             assert x in seen
-            assert term == f".rigid row{x} {gen.CHECK}"
+            op = "Rigidify.completeRigid" if x & 64 else ".rigid"
+            assert term == f"{op} row{x} {gen.CHECK}"
+            if w in costs:
+                n, m = costs[x]
+                assert x & 64 and gen.rigid(x) == w
+                assert costs[w] == ((4 * n - m, 2 * n) if x & 8192 else (7 * n, 4 * n))
             kinds["rigid"] += 1
         elif w in plan.circles or w in plan.spheres:
             x = (plan.circles | plan.spheres)[w]
@@ -83,7 +88,35 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=158, pair=330, double=417, twins=439, cap=749, rigid=33,
-                         product=72, wedge=30, structural=32)
+    assert kinds == dict(code=158, pair=325, double=417, twins=439, cap=749, rigid=40,
+                         product=72, wedge=28, structural=32)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)
+
+
+def test_size_check_reads_built_models(monkeypatch, capsys):
+    import json
+    from types import SimpleNamespace
+
+    import pytest
+
+    plan = SimpleNamespace(words=lambda: {17, 18, 19})
+    monkeypatch.setattr(catalogue, "smaller_plan", lambda p: (p, {17: (6, 4), 18: (10, 4)}))
+    sizes = {17: 6, 18: 10}
+
+    def export(args, *, cwd, **kwargs):
+        assert (cwd / "lakefile.toml").exists()
+        assert args[:4] == ["lake", "env", "lean", "--run"]
+        assert Path(args[4]).is_file()
+        assert args[5] == "--sizes"
+        words = list(map(int, args[6:]))
+        assert 17 in words and 18 in words and 19 not in words
+        return SimpleNamespace(stdout="".join(
+            json.dumps({"word": w, "size": sizes.get(w, 1234)}) + "\n" for w in words))
+
+    monkeypatch.setattr(catalogue.subprocess, "run", export)
+    catalogue.check_sizes(plan)
+    assert "Skipped 1 " in capsys.readouterr().out
+    sizes[18] = 11
+    with pytest.raises(ValueError, match="Word 18 has 11 points"):
+        catalogue.check_sizes(plan)
