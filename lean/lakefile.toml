@@ -49,3 +49,17 @@ name = "InfinitaryLogic"
 srcDir = "Vaught"
 globs = ["InfinitaryLogic.+"]
 leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, backward.privateInPublic = false, weak.linter.mathlibStandardSet = false }
+
+# The p-adic Hilbert–Smith proof and its homology dependencies use the
+# source libraries' elaboration settings and Lean's default linters.
+[[lean_lib]]
+name = "HSFormal"
+srcDir = "HilbertSmith"
+globs = ["HSFormal.+"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = false }
+
+[[lean_lib]]
+name = "TauCeti"
+srcDir = "HilbertSmith"
+globs = ["TauCeti.+"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = false }

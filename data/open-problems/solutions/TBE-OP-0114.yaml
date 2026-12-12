@@ -1,0 +1,11 @@
+problem_id: TBE-OP-0114
+resolution: literature_resolution
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.HilbertSmith.free
+notes: >-
+  No such free action exists. A free action on a nonempty manifold is
+  effective, so the p-adic exclusion theorem used for TBE-OP-0028 applies.
