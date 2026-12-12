@@ -512,6 +512,7 @@ public import TopologyByExample.Spaces.OpenNatSierpinskiCircle
 public import TopologyByExample.Spaces.OpenNatTychonoffPlank
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
+public import TopologyByExample.Spaces.OrdinalSupportHomeo
 public import TopologyByExample.Spaces.OscillatoryGraph
 public import TopologyByExample.Spaces.OverlappingInterval
 public import TopologyByExample.Spaces.ParacompactCantorChains
