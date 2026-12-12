@@ -1178,6 +1178,7 @@ public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.OpenRefinementMetacompact
 public import TopologyByExample.Theorems.OrdConnectedCofinal
 public import TopologyByExample.Theorems.OrderEndpoints
+public import TopologyByExample.Theorems.OrderHSpace
 public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.OrderJumps
 public import TopologyByExample.Theorems.OrderRefinement
