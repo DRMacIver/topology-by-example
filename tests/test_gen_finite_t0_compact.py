@@ -43,7 +43,7 @@ def test_compact_plan():
     old = {w: s for w, s in base.items()
            if s.namespace not in {"FastFreeCross", "FastPerfectRows", "FastKleinRows",
                                "FastTorsionRows", "FastFixedRows", "FastAttachmentRows",
-                               "FastPuncturedRows", "FastDegreeRows"}}
+                               "FastPuncturedRows", "FastDegreeRows", "FastJoinRows"}}
     prior = legacy(old.keys() | gen.unions.candidates(gen.unions.metrics(old)).keys())
     assert len(prior - extended - spheres) == 72
     assert prior <= p.words()
@@ -83,8 +83,12 @@ def test_compact_plan():
     attached = gen.closure({345515200, 337126592}) - klein - torsion - fixed
     punctured = gen.closure({2081957056}) - klein - torsion - fixed - attached
     prior = klein | torsion | fixed | attached | punctured
-    degree = p.words() - prior
-    assert degree == gen.closure({1419257024}) - prior
+    degree = gen.closure({1419257024}) - prior
+    assert degree <= p.words()
+    joins = p.words() - prior - degree
+    assert joins == {w for w in gen.doubles.allowed()
+                     if (w >> 22 & 511) in {274, 402} and w & (1 << 19)}
+    assert len(joins) == 24
     assert len(degree) == 6
     assert all(w & (1 << 19) and w >> 22 == 338 for w in degree)
     assert len(punctured) == 6
@@ -108,7 +112,9 @@ def test_compact_plan():
     assert sum((w >> 22) & 511 == 498 for w in new) == 6
     assert sum((w >> 22) & 511 in (272, 400, 402) for w in new) == 40
     assert p.words() <= gen.doubles.allowed()
-    assert len(p.direct) <= 198
+    join_seeds = {3835176128, 1687692480, 3298305216, 1150821568}
+    assert p.direct.keys() & joins == join_seeds
+    assert len(p.direct.keys() - join_seeds) <= 198
     assert {2181047424, 33563776} <= p.spheres.keys()
     assert all(base[w] == s for w, s in p.direct.items())
     assert all(gen.doubles.double(x, connected_only=False) == w for w, x in p.copies.items())

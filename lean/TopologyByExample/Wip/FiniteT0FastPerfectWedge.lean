@@ -88,13 +88,15 @@ theorem torsion (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y) :
 
 variable [Finite T] [T0Space T]
 
-theorem agrees (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y)
-    {l r perfect : Bool} (hx : (values l perfect).Agrees X) (hy : (values r perfect).Agrees Y) :
+theorem agreesRight (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y)
+    {l r perfect : Bool} (hx : (values l perfect).Agrees X) (hy : AsphericalSpace Y)
+    (h1y : perfect = true → TrivialFirstHomologySpace Y)
+    (ty : TorsionFreeHomologySpace Y ↔ r = true) :
     (values (l && r) perfect).Agrees T := by
   have hu := hx.of_homotopyEquiv a.toHomotopyEquiv
-  have hv := hy.of_homotopyEquiv b.toHomotopyEquiv
+  have hv := (asphericalSpace_iff_of_homotopyEquiv b.toHomotopyEquiv).mpr hy
   have ha := h.asphericalSpace_iff_finite.mpr
-    ⟨hu.aspherical.mpr rfl, hv.aspherical.mpr rfl⟩
+    ⟨hu.aspherical.mpr rfl, hv⟩
   have nab : ¬ AbelianFundamentalGroupSpace T :=
     fun hp ↦ Bool.false_ne_true (hu.abelianFundamentalGroup.mp (h.abelian_left hp))
   have nf : ¬ FiniteFundamentalGroupSpace T :=
@@ -120,15 +122,21 @@ theorem agrees (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y)
     intro he
     subst perfect
     have := (hx.trivialFirstHomology.mpr rfl).out
-    have := (hy.trivialFirstHomology.mpr rfl).out
+    have := (h1y rfl).out
     exact ⟨(split h a b ℤ 0).toEquiv.subsingleton⟩
   exact ⟨iff_of_false (fun _ ↦ nab ⟨fun _ _ _ ↦ Subsingleton.elim _ _⟩) Bool.false_ne_true,
     iff_of_true ha rfl, iff_of_false nab Bool.false_ne_true, iff_of_false nf Bool.false_ne_true,
     iff_of_true torsionFreeFundamentalGroupSpace_of_aspherical rfl,
     iff_of_false (fun _ ↦ nq acyclic_rationallyAcyclic) Bool.false_ne_true,
     iff_of_false nq Bool.false_ne_true,
-    (torsion h a b).trans ((and_congr hx.torsionFreeHomology hy.torsionFreeHomology).trans
+    (torsion h a b).trans ((and_congr hx.torsionFreeHomology ty).trans
       (by simp [values])), h1⟩
+
+theorem agrees (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y)
+    {l r perfect : Bool} (hx : (values l perfect).Agrees X) (hy : (values r perfect).Agrees Y) :
+    (values (l && r) perfect).Agrees T := by
+  exact agreesRight h a b hx (hy.aspherical.mpr rfl) hy.trivialFirstHomology.mpr
+    hy.torsionFreeHomology
 
 theorem euler [Finite X] [Finite Y] [T0Space X] [T0Space Y]
     (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y) :

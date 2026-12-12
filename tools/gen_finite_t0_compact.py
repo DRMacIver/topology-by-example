@@ -59,10 +59,21 @@ FIXED_WEDGES = {
 
 # The mapping cylinder has 16 + 4 + 161 points before marking.
 ATTACHMENT_SUMMAND = 1465398464
+# Each of the N + 3 rounds subdivides two edges, adding four points.
+TORUS_SIZE = 2 * 161 * 4 + 16
+FIXED_TORUS = TORUS_SIZE + 4 * (TORUS_SIZE + 3)
+DEGREE_SIZE = 8 * 161 + 16 + 32 + 161 + 4
 STRUCTURAL = {
+    **{word: ("FastJoinRows", f"DoubleCylinder.JoinRows.{name}", symmetry_cost(size, True))
+       for word, name, size in [
+           (3835176128, "freeZero", FIXED_TORUS),
+           (1687692480, "freeNegative", 2 * FIXED_TORUS - 1),
+           (3298305216, "torsionZero", FIXED_TORUS + DEGREE_SIZE - 1),
+           (1150821568, "torsionNegative", 2 * FIXED_TORUS + DEGREE_SIZE - 2),
+       ]},
     # The degree-two torus cylinder and the final Higman attachment.
     1419257024: ("FastDegreeRows", "DoubleCylinder.Degree.witness",
-                 symmetry_cost(8 * 161 + 16 + 32 + 161 + 4, True)),
+                 symmetry_cost(DEGREE_SIZE, True)),
     # Two products of the Higman model with a circle and the seven-point overlap.
     2081957056: ("FastPuncturedRows", "DoubleCylinder.Punctured.witness",
                  symmetry_cost(2 * 161 * 4 + 7, True)),
