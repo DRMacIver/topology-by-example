@@ -17,5 +17,5 @@ Take the product of the [two-sphere](../sphere/index.md) and the
 ## Description
 
 The antipodal map on the two-sphere and the identity on the other
-factor give a [fixed-point-free homeomorphism](homeomorphism-fixed-point-property.md).
+factor give a [fixed-point-free homeomorphism](index.md).
 The [Euler characteristic](euler-characteristic-zero.md) is two.
