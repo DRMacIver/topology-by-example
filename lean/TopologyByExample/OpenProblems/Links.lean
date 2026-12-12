@@ -36,6 +36,7 @@ public import TopologyByExample.OpenProblems.RecentProgress3Part1
 public import TopologyByExample.OpenProblems.RecentProgress3Part2
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.OpenProblems.Solutions.AsphericalCW.Torsion
+public import TopologyByExample.OpenProblems.Solutions.Lefschetz.Results
 public import TopologyByExample.OpenProblems.Solutions.PseudoArcSwaps
 public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
 public import TopologyByExample.OpenProblems.TkachukCpVol4
@@ -55,6 +56,7 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.CWCompactTheorems
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.Category
@@ -98,6 +100,7 @@ public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormalSeparable
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.HarvestedImplications
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
@@ -128,6 +131,8 @@ public import TopologyByExample.Theorems.PolishHomogeneousDispersion
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCompactDim
 public import TopologyByExample.Theorems.PolishSpacesCore
+public import TopologyByExample.Theorems.PolishSpacesDimDecomp
+public import TopologyByExample.Theorems.PolishSpacesExclusionsV3
 public import TopologyByExample.Theorems.PolishSpacesOrderDim
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
@@ -1410,28 +1415,6 @@ public theorem implies4965_4966 :
     exact ⟨X, t, implies4965_4966Proof.deriveProfile X a0 a1 a2 a3 a4⟩
 assert_standard_axioms implies4965_4966
 
-namespace implies4978_4968Proof
-private theorem deriveProfileRule0 (X : Type u) [TopologicalSpace X] [TopologyByExample.FixedPointProperty X] :
-    TopologyByExample.HomeomorphismFixedPointProperty X :=
-    TopologyByExample.HomeoGroups.fixedPointProperty_hfpp
-private theorem deriveProfile (X : Type) [t : TopologicalSpace X] (h0 : CompactSpace X) (h1 : PreconnectedSpace X) (h2 : TopologyByExample.CWComplexSpace X) (h3 : ¬(TopologyByExample.HomeomorphismFixedPointProperty X)) (h4 : TopologyByExample.RationallyAcyclicSpace X) :
-    (CompactSpace X) ∧
-    (PreconnectedSpace X) ∧
-    (TopologyByExample.CWComplexSpace X) ∧
-    (¬(TopologyByExample.FixedPointProperty X)) ∧
-    (TopologyByExample.RationallyAcyclicSpace X) := by
-  have h5 : ¬(TopologyByExample.FixedPointProperty X) := (fun hx ↦ h3 (@deriveProfileRule0 X t hx))
-  exact ⟨h0, h1, h2, h5, h4⟩
-end implies4978_4968Proof
-
-/-- Catalogue relationship between TBE-OP-4978 and TBE-OP-4968. -/
-public theorem implies4978_4968 :
-    TopologyByExample.OpenProblems.FrontierMined.CompactConnectedCwComplexesRowMUA2x017RationallyAcyclicAndNotHomeomorphisH3744E9 → TopologyByExample.OpenProblems.FrontierMined.CompactConnectedCwComplexesRowMUA2x007RationallyAcyclicAndNotFixedPointProperty :=
-  by
-    rintro ⟨X, t, a0, a1, a2, a3, a4⟩
-    exact ⟨X, t, implies4978_4968Proof.deriveProfile X a0 a1 a2 a3 a4⟩
-assert_standard_axioms implies4978_4968
-
 namespace implies4980_4969Proof
 private theorem deriveProfileRule0 (X : Type u) [TopologicalSpace X] [TopologyByExample.RationallyAcyclicSpace X] :
     ¬(TopologyByExample.EulerCharacteristicZeroSpace X) :=
@@ -1481,50 +1464,162 @@ public theorem implies4982_4985 :
     exact ⟨X, t, implies4982_4985Proof.deriveProfile X a0 a1 a2 a3 a4 a5⟩
 assert_standard_axioms implies4982_4985
 
-namespace implies4989_4968Proof
-private theorem deriveProfileRule0 (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] :
+namespace implies4995_4975Proof
+private theorem deriveProfileRule0 (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
+    Subsingleton X :=
+    TopologyByExample.HomeoGroups.admitsGroup_hfpp_subsingleton
+private theorem deriveProfileRule1 (X : Type) [TopologicalSpace X] (h0 : CompactSpace X) (h1 : PreconnectedSpace X) (h2 : TopologyByExample.CWComplexSpace X) (h3 : ¬(TopologyByExample.HomeomorphismFixedPointProperty X)) :
+    ¬(TopologyByExample.RationallyAcyclicSpace X) := (fun hx ↦ TopologyByExample.Lefschetz.tbe_op_4978 ⟨X, inferInstance, h0, h1, h2, h3, hx⟩)
+
+private theorem deriveProfileRule2 (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
     TopologyByExample.RationallyAcyclicSpace X :=
-    TopologyByExample.CWComplexes.acyclic_rationallyAcyclic
-private theorem deriveProfile (X : Type) [t : TopologicalSpace X] (h0 : TopologyByExample.AcyclicSpace X) (h1 : CompactSpace X) (h2 : PreconnectedSpace X) (h3 : TopologyByExample.CWComplexSpace X) (h4 : ¬(TopologyByExample.FixedPointProperty X)) :
+    TopologyByExample.CWComplexes.contractible_rationallyAcyclic
+private theorem deriveProfileRule3 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [ContractibleSpace X] :
+    TopologyByExample.AdmitsHSpaceStructure X :=
+    TopologyByExample.CWComplexes.cw_compact_contractible_admitsHSpaceStructure
+private theorem deriveProfile (X : Type) [t : TopologicalSpace X] (h0 : CompactSpace X) (h1 : PreconnectedSpace X) (h2 : ContractibleSpace X) (h3 : TopologyByExample.CWComplexSpace X) (h4 : TopologyByExample.HomogeneousSpace X) (h5 : ¬(Subsingleton X)) :
+    (¬(TopologyByExample.AdmitsTopologicalGroupStructure X)) ∧
     (CompactSpace X) ∧
     (PreconnectedSpace X) ∧
     (TopologyByExample.CWComplexSpace X) ∧
-    (¬(TopologyByExample.FixedPointProperty X)) ∧
-    (TopologyByExample.RationallyAcyclicSpace X) := by
-  have h5 : TopologyByExample.RationallyAcyclicSpace X := (@deriveProfileRule0 X t h0)
-  exact ⟨h1, h2, h3, h4, h5⟩
-end implies4989_4968Proof
+    (TopologyByExample.AdmitsHSpaceStructure X) ∧
+    (TopologyByExample.HomogeneousSpace X) := by
+  have h6 : TopologyByExample.RationallyAcyclicSpace X := (@deriveProfileRule2 X t h2)
+  have h7 : TopologyByExample.HomeomorphismFixedPointProperty X := Classical.byContradiction (fun hx ↦ (@deriveProfileRule1 X t h0 h1 h3 hx) h6)
+  have h8 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) := (fun hx ↦ h5 (@deriveProfileRule0 X t hx h7))
+  have h9 : TopologyByExample.AdmitsHSpaceStructure X := (@deriveProfileRule3 X t h3 h0 h2)
+  exact ⟨h8, h0, h1, h3, h9, h4⟩
+end implies4995_4975Proof
 
-/-- Catalogue relationship between TBE-OP-4989 and TBE-OP-4968. -/
-public theorem implies4989_4968 :
-    TopologyByExample.OpenProblems.FrontierMined.CompactConnectedCwComplexesRowMUA2x028AcyclicAndNotFixedPointProperty → TopologyByExample.OpenProblems.FrontierMined.CompactConnectedCwComplexesRowMUA2x007RationallyAcyclicAndNotFixedPointProperty :=
-  by
-    rintro ⟨X, t, a0, a1, a2, a3, a4⟩
-    exact ⟨X, t, implies4989_4968Proof.deriveProfile X a0 a1 a2 a3 a4⟩
-assert_standard_axioms implies4989_4968
-
-namespace implies4991_4981Proof
-private theorem deriveProfileRule0 (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
-    TopologyByExample.AcyclicSpace X :=
-    TopologyByExample.CWComplexes.contractible_acyclic
-private theorem deriveProfile (X : Type) [t : TopologicalSpace X] (h0 : ¬(TopologyByExample.AcyclicSpace X)) (h1 : TopologyByExample.AsphericalSpace X) (h2 : CompactSpace X) (h3 : PreconnectedSpace X) (h4 : TopologyByExample.CWComplexSpace X) (h5 : SimplyConnectedSpace X) :
-    (TopologyByExample.AsphericalSpace X) ∧
-    (CompactSpace X) ∧
-    (PreconnectedSpace X) ∧
-    (¬(ContractibleSpace X)) ∧
-    (TopologyByExample.CWComplexSpace X) ∧
-    (SimplyConnectedSpace X) := by
-  have h6 : ¬(ContractibleSpace X) := (fun hx ↦ h0 (@deriveProfileRule0 X t hx))
-  exact ⟨h1, h2, h3, h6, h4, h5⟩
-end implies4991_4981Proof
-
-/-- Catalogue relationship between TBE-OP-4991 and TBE-OP-4981. -/
-public theorem implies4991_4981 :
-    TopologyByExample.OpenProblems.FrontierMined.CompactConnectedCwComplexesRowMUA3x030SimplyConnectedAndAsphericalAndNotAcyclic → TopologyByExample.OpenProblems.FrontierMined.CompactConnectedCwComplexesRowMUA3x020NotContractibleAndSimplyConnectedAnH573429 :=
+/-- Catalogue relationship between TBE-OP-4995 and TBE-OP-4975. -/
+public theorem implies4995_4975 :
+    TopologyByExample.OpenProblems.FrontierMined.CompactConnectedCwComplexesRowMUA3x034ContractibleAndNotSubsingletonAndHoH052892 → TopologyByExample.OpenProblems.FrontierMined.CompactConnectedCwComplexesRowMUA3x014HSpaceAndHomogeneousAndNotAdmitsTopH956207 :=
   by
     rintro ⟨X, t, a0, a1, a2, a3, a4, a5⟩
-    exact ⟨X, t, implies4991_4981Proof.deriveProfile X a0 a1 a2 a3 a4 a5⟩
-assert_standard_axioms implies4991_4981
+    exact ⟨X, t, implies4995_4975Proof.deriveProfile X a0 a1 a2 a3 a4 a5⟩
+assert_standard_axioms implies4995_4975
+
+namespace implies4995_5492Proof
+private theorem deriveProfileRule0 (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
+    Subsingleton X :=
+    TopologyByExample.HomeoGroups.admitsGroup_hfpp_subsingleton
+private theorem deriveProfileRule1 (X : Type) [TopologicalSpace X] (h0 : CompactSpace X) (h1 : PreconnectedSpace X) (h2 : TopologyByExample.CWComplexSpace X) (h3 : ¬(TopologyByExample.HomeomorphismFixedPointProperty X)) :
+    ¬(TopologyByExample.RationallyAcyclicSpace X) := (fun hx ↦ TopologyByExample.Lefschetz.tbe_op_4978 ⟨X, inferInstance, h0, h1, h2, h3, hx⟩)
+
+private theorem deriveProfileRule2 (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
+    TopologyByExample.RationallyAcyclicSpace X :=
+    TopologyByExample.CWComplexes.contractible_rationallyAcyclic
+private theorem deriveProfileRule3 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [LocallyCompactSpace X] :
+    TopologicalSpace.IsCompletelyMetrizableSpace X :=
+    (TopologyByExample.CWComplexes.cw_connected_locallyCompact_polish (X := X)).1
+private theorem deriveProfileRule4 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] :
+    LocallyCompactSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_locallyCompact
+private theorem deriveProfileRule5 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] :
+    TopologyByExample.FiniteDimensionalSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_finiteDimensional
+private theorem deriveProfileRule6 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] :
+    TopologicalSpace.SeparableSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_separable
+private theorem deriveProfile (X : Type) [t : TopologicalSpace X] (h0 : CompactSpace X) (h1 : PreconnectedSpace X) (h2 : ContractibleSpace X) (h3 : TopologyByExample.CWComplexSpace X) (h4 : TopologyByExample.HomogeneousSpace X) (h5 : ¬(Subsingleton X)) :
+    (¬(TopologyByExample.AdmitsTopologicalGroupStructure X)) ∧
+    (TopologicalSpace.IsCompletelyMetrizableSpace X) ∧
+    (ContractibleSpace X) ∧
+    (TopologyByExample.FiniteDimensionalSpace X) ∧
+    (TopologyByExample.HomogeneousSpace X) ∧
+    (TopologicalSpace.SeparableSpace X) := by
+  have h6 : TopologyByExample.RationallyAcyclicSpace X := (@deriveProfileRule2 X t h2)
+  have h7 : TopologyByExample.HomeomorphismFixedPointProperty X := Classical.byContradiction (fun hx ↦ (@deriveProfileRule1 X t h0 h1 h3 hx) h6)
+  have h8 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) := (fun hx ↦ h5 (@deriveProfileRule0 X t hx h7))
+  have h9 : LocallyCompactSpace X := (@deriveProfileRule4 X t h3 h0)
+  have h10 : TopologicalSpace.IsCompletelyMetrizableSpace X := (@deriveProfileRule3 X t h3 h1 h9)
+  have h11 : TopologyByExample.FiniteDimensionalSpace X := (@deriveProfileRule5 X t h3 h0)
+  have h12 : TopologicalSpace.SeparableSpace X := (@deriveProfileRule6 X t h3 h0)
+  exact ⟨h8, h10, h2, h11, h4, h12⟩
+end implies4995_5492Proof
+
+/-- Catalogue relationship between TBE-OP-4995 and TBE-OP-5492. -/
+public theorem implies4995_5492 :
+    TopologyByExample.OpenProblems.FrontierMined.CompactConnectedCwComplexesRowMUA3x034ContractibleAndNotSubsingletonAndHoH052892 → TopologyByExample.OpenProblems.FrontierMined.PolishSpacesRowMUA4x141ContractibleAndHomogeneousAndNotAdmitsTopologicalGHB7372F :=
+  by
+    rintro ⟨X, t, a0, a1, a2, a3, a4, a5⟩
+    exact ⟨X, t, implies4995_5492Proof.deriveProfile X a0 a1 a2 a3 a4 a5⟩
+assert_standard_axioms implies4995_5492
+
+namespace implies4995_5506Proof
+private theorem deriveProfileRule0 (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
+    Subsingleton X :=
+    TopologyByExample.HomeoGroups.admitsGroup_hfpp_subsingleton
+private theorem deriveProfileRule1 (X : Type) [TopologicalSpace X] (h0 : CompactSpace X) (h1 : PreconnectedSpace X) (h2 : TopologyByExample.CWComplexSpace X) (h3 : ¬(TopologyByExample.HomeomorphismFixedPointProperty X)) :
+    ¬(TopologyByExample.RationallyAcyclicSpace X) := (fun hx ↦ TopologyByExample.Lefschetz.tbe_op_4978 ⟨X, inferInstance, h0, h1, h2, h3, hx⟩)
+
+private theorem deriveProfileRule2 (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
+    TopologyByExample.RationallyAcyclicSpace X :=
+    TopologyByExample.CWComplexes.contractible_rationallyAcyclic
+private theorem deriveProfileRule3 (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [TopologicalSpace.SeparableSpace X] [PreconnectedSpace X] [LocallyCompactSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+    TopologyByExample.BihomogeneousSpace X :=
+    TopologyByExample.PolishSpaces.connected_locallyCompact_polish_cdh_bihomogeneous
+private theorem deriveProfileRule4 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [LocallyCompactSpace X] :
+    TopologicalSpace.IsCompletelyMetrizableSpace X :=
+    (TopologyByExample.CWComplexes.cw_connected_locallyCompact_polish (X := X)).1
+private theorem deriveProfileRule5 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] :
+    LocallyCompactSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_locallyCompact
+private theorem deriveProfileRule6 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] :
+    TopologicalSpace.SeparableSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_separable
+private theorem deriveProfileRule7 (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] :
+    TopologyByExample.CountableDenseHomogeneousSpace X :=
+    TopologyByExample.HarvestedImplications.cdh_of_completelyMetrizable_stronglyLocallyHomogeneous
+private theorem deriveProfileRule8 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [TopologyByExample.FiniteDimensionalSpace X] [TopologyByExample.HomogeneousSpace X] :
+    TopologyByExample.StronglyLocallyHomogeneousSpace X :=
+    TopologyByExample.CWComplexes.cw_finiteDimensional_homogeneous_stronglyLocallyHomogeneous
+private theorem deriveProfileRule9 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] :
+    TopologyByExample.FiniteDimensionalSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_finiteDimensional
+private theorem deriveProfileRule10 (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteDimensionalSpace X] [SecondCountableTopology X] [RegularSpace X] :
+    TopologyByExample.CountableDimensionalSpace X :=
+    TopologyByExample.PolishSpaces.finiteDimensional_secondCountable_regular_countableDimensional
+private theorem deriveProfileRule11 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologicalSpace.SeparableSpace X] :
+    SecondCountableTopology X :=
+    letI := TopologicalSpace.pseudoMetrizableSpaceUniformity X; haveI := TopologicalSpace.pseudoMetrizableSpaceUniformity_countably_generated X; UniformSpace.secondCountable_of_separable X
+private theorem deriveProfileRule12 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] :
+    TopologicalSpace.MetrizableSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_metrizable
+private theorem deriveProfileRule13 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
+    RegularSpace X :=
+    inferInstance
+private theorem deriveProfile (X : Type) [t : TopologicalSpace X] (h0 : CompactSpace X) (h1 : PreconnectedSpace X) (h2 : ContractibleSpace X) (h3 : TopologyByExample.CWComplexSpace X) (h4 : TopologyByExample.HomogeneousSpace X) (h5 : ¬(Subsingleton X)) :
+    (¬(TopologyByExample.AdmitsTopologicalGroupStructure X)) ∧
+    (TopologyByExample.BihomogeneousSpace X) ∧
+    (TopologicalSpace.IsCompletelyMetrizableSpace X) ∧
+    (ContractibleSpace X) ∧
+    (TopologyByExample.CountableDimensionalSpace X) ∧
+    (TopologicalSpace.SeparableSpace X) := by
+  have h6 : TopologyByExample.RationallyAcyclicSpace X := (@deriveProfileRule2 X t h2)
+  have h7 : TopologyByExample.HomeomorphismFixedPointProperty X := Classical.byContradiction (fun hx ↦ (@deriveProfileRule1 X t h0 h1 h3 hx) h6)
+  have h8 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) := (fun hx ↦ h5 (@deriveProfileRule0 X t hx h7))
+  have h9 : LocallyCompactSpace X := (@deriveProfileRule5 X t h3 h0)
+  have h10 : TopologicalSpace.IsCompletelyMetrizableSpace X := (@deriveProfileRule4 X t h3 h1 h9)
+  have h11 : TopologicalSpace.SeparableSpace X := (@deriveProfileRule6 X t h3 h0)
+  have h12 : TopologyByExample.FiniteDimensionalSpace X := (@deriveProfileRule9 X t h3 h0)
+  have h13 : TopologyByExample.StronglyLocallyHomogeneousSpace X := (@deriveProfileRule8 X t h3 h12 h4)
+  have h14 : TopologyByExample.CountableDenseHomogeneousSpace X := (@deriveProfileRule7 X t h10 h13)
+  have h15 : TopologyByExample.BihomogeneousSpace X := (@deriveProfileRule3 X t h10 h11 h1 h9 h14)
+  have h16 : TopologicalSpace.MetrizableSpace X := (@deriveProfileRule12 X t h3 h0)
+  have h17 : SecondCountableTopology X := (@deriveProfileRule11 X t h16 h11)
+  have h18 : RegularSpace X := (@deriveProfileRule13 X t h16)
+  have h19 : TopologyByExample.CountableDimensionalSpace X := (@deriveProfileRule10 X t h12 h17 h18)
+  exact ⟨h8, h15, h10, h2, h19, h11⟩
+end implies4995_5506Proof
+
+/-- Catalogue relationship between TBE-OP-4995 and TBE-OP-5506. -/
+public theorem implies4995_5506 :
+    TopologyByExample.OpenProblems.FrontierMined.CompactConnectedCwComplexesRowMUA3x034ContractibleAndNotSubsingletonAndHoH052892 → TopologyByExample.OpenProblems.FrontierMined.PolishSpacesRowMUA4x155ContractibleAndBihomogeneousAndNotAdmitsTopologicaH419A3E :=
+  by
+    rintro ⟨X, t, a0, a1, a2, a3, a4, a5⟩
+    exact ⟨X, t, implies4995_5506Proof.deriveProfile X a0 a1 a2 a3 a4 a5⟩
+assert_standard_axioms implies4995_5506
 
 namespace implies4999_5003Proof
 private theorem deriveProfileRule0 (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] [T2Space X] :

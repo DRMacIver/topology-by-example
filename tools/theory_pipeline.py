@@ -191,12 +191,8 @@ def build_guide(out, models, profiles, goals, cells, known, ranking, view, conte
     links = library_links(names, LEAN / 'TopologyByExample/OpenProblems/Links.lean')
     data = snapshot(models['variables'], models['clauses'], profiles, goals,
                     cells['open_cells'], names, known, links, guarded, consistency)
-    guide = guidance(data)
+    guide = guidance(data, gaps=ranking)
     check_conjectures(guide, content, rows, names, extra, checker)
-    closed = {answer.lstrip('~') for answer in guide['derived']} | set(guide['conditional_matches'])
-    obligations = [dict(item, goals=sorted(set(item['goals']) - closed)) for item in ranking]
-    guide['obligations'] = sorted((item for item in obligations if item['goals']),
-                                  key=lambda item: (-len(item['goals']), item['source'], item['missing']))
     path = out / 'engine.json.gz'
     tmp = out / 'engine.tmp'
     tmp.write_bytes(gzip.compress(json.dumps(data, separators=(',', ':')).encode(), compresslevel=3, mtime=0))

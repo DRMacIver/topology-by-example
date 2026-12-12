@@ -175,6 +175,33 @@ class Engine:
                 if q.kind == 'existence' and k not in self.conditional
                 and k not in baseline.answers and negate(k) not in baseline.answers}
 
+    def obligations(self, baseline, gaps):
+        """Close each single-carrier strengthening before measuring its impact."""
+        guarded = defaultdict(set)
+        for label, facts in self.guarded.items():
+            key = label.partition(' assuming ')[0]
+            guarded[key].update(facts)
+        targets = self.open_rows(baseline)
+        trials = {}
+        with closing(IncrementalSAT(self.variables, baseline.clauses)) as sat:
+            for i, gap in enumerate(gaps):
+                key, lit = gap['source'], tuple(gap['missing'])
+                facts = baseline.profiles[key]
+                if lit in facts or opposite(lit) in facts or opposite(lit) in guarded[key]:
+                    continue
+                trials[i] = sat.closure(facts | {lit}, self.properties)
+        support = Support(trials)
+        gains = defaultdict(list)
+        for q, facts in sorted(targets.items()):
+            for i in support.members(support.containing(facts)):
+                gains[i].append(q)
+        result = []
+        for i, goals in gains.items():
+            gap = gaps[i]
+            extra = sorted(set(goals) - set(gap['goals']))
+            result.append(dict(gap, goals=goals, indirect=extra))
+        return sorted(result, key=lambda item: (-len(item['goals']), item['source'], item['missing']))
+
     def conjectures(self, baseline, *, width=3, limit=12):
         """Rank minimal absent conjunctions drawn from open catalogue rows.
 
@@ -262,7 +289,7 @@ def snapshot(variables, clauses, profiles, goals, cells, names, records, links, 
                 without_direction=sorted(k for k in records if k not in known and negate(k) not in known))
 
 
-def guidance(data, *, limit=12):
+def guidance(data, *, limit=12, gaps=()):
     from .problem_links import consequences
 
     engine = Engine.load(data)
@@ -291,6 +318,7 @@ def guidance(data, *, limit=12):
             kind = 'links_only'
         coverage[kind].append(key)
     return dict(coverage=dict(coverage), rounds=baseline.rounds, hubs=hubs,
+                obligations=engine.obligations(baseline, gaps),
                 conditional_matches=engine.conditional, guarded_profiles=len(engine.guarded),
                 derived={k: baseline.answers[k] for k in sorted(baseline.answers.keys() - set(engine.known))},
                 conjectures=engine.conjectures(baseline, limit=limit))

@@ -122,3 +122,12 @@ def test_coverage_keeps_unsupported_questions_and_excludes_settled_targets():
     assert report['hubs'][0]['equivalent_to'] == ['Q']
     assert [c['goals'] for c in report['conjectures']] == [['P']]
     assert Engine.load(data).close().rounds == 1
+
+
+def test_obligation_counts_indirect_gain_and_checks_the_correct_carrier():
+    engine = Engine(VARS, [(-1, -2, 3)], {'x': [A], 'y': [A]},
+                    [Question('both', (A, B)), Question('indirect', (A, C))], {},
+                    guarded={'x assuming CH': [('b', False)]})
+    gaps = [dict(source=k, missing=B, goals=['both']) for k in ('x', 'y')]
+    assert engine.obligations(engine.close(), gaps) == [
+        dict(source='y', missing=B, goals=['both', 'indirect'], indirect=['indirect'])]
