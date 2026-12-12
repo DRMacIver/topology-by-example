@@ -91,8 +91,15 @@ def compose(direct: dict[int, doubles.Source], data: dict[int, tuple[int, int]])
     return p
 
 
-def plan() -> Plan:
+def sources() -> dict[int, doubles.Source]:
     base = doubles.sources()
+    klein = doubles.sources("FastKlein")
+    assert base.keys().isdisjoint(klein)
+    return base | klein
+
+
+def plan() -> Plan:
+    base = sources()
     data = unions.metrics(base)
     target = closure(base.keys() | unions.candidates(data).keys())
     assert target <= doubles.allowed()
@@ -280,7 +287,8 @@ def extract(p: Plan) -> tuple[list[str], str]:
             require(dep)
 
     for source in p.direct.values():
-        require(PREFIX + row(source))
+        if source.namespace.startswith("Reduced"):
+            require(PREFIX + row(source))
     require(PREFIX + "ReducedBuckets.lowerBound_of_checks")
     all_lines = {m: set() for m in order}
     selected = {m: set() for m in order}
@@ -313,6 +321,7 @@ module
 
 {chr(10).join(imports)}
 public import TopologyByExample.Wip.FiniteT0FastTwins
+public import TopologyByExample.Wip.FiniteT0FastKlein
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

@@ -10,24 +10,29 @@ import gen_finite_t0_compact as gen  # noqa: E402
 
 def test_compact_plan():
     p = gen.plan()
-    base = gen.doubles.sources()
-    known = base.keys() | gen.doubles.additions(base).keys()
+    original = gen.doubles.sources()
+    known = original.keys() | gen.doubles.additions(original).keys()
     previous = gen.unions.OUTPUT.read_text()
     additions = previous.split("def additional : List ℕ :=", 1)[1].split("]", 1)[0]
     known.update(map(int, re.findall(r"\d+", additions)))
-    assert len(p.words() - known) == 14
-    assert p.words() == gen.closure(known)
+    earlier = gen.closure(known)
+    assert len(earlier) == 1617
+    assert earlier <= p.words()
+    assert len(p.words() - earlier) == 50
+    assert all((w >> 22) & 511 == 18 for w in p.words() - earlier)
     assert p.words() <= gen.doubles.allowed()
-    assert len(p.direct) <= 219
+    assert len(p.direct) <= 221
+    base = gen.sources()
     assert all(base[w] == s for w, s in p.direct.items())
     assert all(gen.doubles.double(x) == w for w, x in p.copies.items())
     assert all(gen.twin(x) == w for w, x in p.twins.items())
+    edges = p.caps | p.copies | p.twins
     for w in p.words():
         path = set()
         while w not in p.direct and w not in p.pairs:
             assert w not in path
             path.add(w)
-            w = (p.caps | p.copies | p.twins)[w]
+            w = edges[w]
     data = gen.unions.metrics(p.direct)
     for w, (x, y) in p.pairs.items():
         assert w in gen.unions.candidates({x: data[x], y: data[y]})
