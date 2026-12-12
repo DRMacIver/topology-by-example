@@ -4262,8 +4262,8 @@
       ],
       "source_id": "encyclopedia-general-topology",
       "locator": "Section h-9, p. 388",
-      "axioms_or_forcing_note": "Open in ZFC; Scottish Book Problem 54 for general (non-locally-convex) Hausdorff TVSs.",
-      "status_notes": "Open in ZFC as of 2026. Established for locally convex spaces by Tychonoff (1935) and intensely studied in non-locally-convex spaces, with the general Hausdorff TVS case still open.",
+      "axioms_or_forcing_note": "ZFC. This version of Scottish Book Problem 54 allows arbitrary Hausdorff real topological vector spaces, without assuming local convexity.",
+      "status_notes": "Tychonoff proved the locally convex case in 1935. Robert Cauty proposed a proof in Fund. Math. 170 (2001), 231–246. In arXiv:1010.2401, §1, p. 2, he identifies an error in the proof of Lemma 3 of that paper and describes a different argument using his 2005 work on algebraic neighbourhood retracts.",
       "rank": 49,
       "id": "TBE-OP-0049"
     },

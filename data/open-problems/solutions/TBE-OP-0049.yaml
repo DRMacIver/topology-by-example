@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0049
+resolution: proved
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Schauder.schauder
+notes: >-
+  In arXiv:1010.2401, §1, Robert Cauty reports an error in his 2001 proof
+  and outlines a different approach. We use the strategy of controlled
+  chain maps and a Lefschetz trace from his Rétractes absolus de voisinage
+  algébriques (2005). We obtain the local degree bound from midpoint symmetry
+  and a splitting of mod-two cochains on finite unions of squares. This lets
+  us construct the finite-rank chain approximation directly, without invoking
+  Cauty's algebraic retract theorem. No priority is claimed. During review,
+  Claude Opus 5.5 suggested applying the argument directly to the original set.
