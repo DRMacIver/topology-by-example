@@ -2,6 +2,7 @@
 name: The hereditary Lindelöf property and closed-point wedges
 kind: transfer
 operator: wedge
+lean_universe: shared
 clauses:
 - - ~arg1.has-closed-point
   - ~arg2.has-closed-point

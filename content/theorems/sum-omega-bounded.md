@@ -2,6 +2,7 @@
 name: ω-boundedness and disjoint sums
 kind: transfer
 operator: sum
+lean_universe: shared
 rule: iff-all
 property: omega-bounded
 status: lean

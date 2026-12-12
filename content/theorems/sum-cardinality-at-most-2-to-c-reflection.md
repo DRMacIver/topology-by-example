@@ -2,6 +2,7 @@
 name: Bounds on cardinality for disjoint sums at $2^{\mathfrak{c}}$
 kind: transfer
 operator: sum
+lean_universe: shared
 clauses:
 - - ~result.cardinality-at-most-2-to-c
   - arg1.cardinality-at-most-2-to-c

@@ -2,6 +2,7 @@
 name: Unique sequential limits in disjoint sums
 kind: transfer
 operator: sum
+lean_universe: shared
 rule: iff-all
 property: unique-sequential-limits
 status: lean

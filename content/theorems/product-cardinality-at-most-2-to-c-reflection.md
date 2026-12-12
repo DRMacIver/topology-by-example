@@ -2,6 +2,7 @@
 name: Bounds on cardinality for products at $2^{\mathfrak{c}}$
 kind: transfer
 operator: product
+lean_universe: shared
 conditions:
 - arg1.nonempty
 - arg2.nonempty

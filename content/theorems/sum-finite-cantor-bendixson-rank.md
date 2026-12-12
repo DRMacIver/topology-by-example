@@ -2,6 +2,7 @@
 name: Finite Cantor–Bendixson rank and disjoint sums
 kind: transfer
 operator: sum
+lean_universe: shared
 rule: iff-all
 property: finite-cantor-bendixson-rank
 status: lean

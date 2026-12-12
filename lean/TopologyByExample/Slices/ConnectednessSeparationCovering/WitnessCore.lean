@@ -8355,7 +8355,7 @@ theorem «conditional_rule.wedge-locally-path-connected» (X : Type _) (Y : Type
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.wedge-locally-relatively-compact» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] :
+theorem «conditional_rule.wedge-locally-relatively-compact».{uCarrier} (X Y : Type uCarrier) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.LocallyRelativelyCompactSpace X) → (TopologyByExample.LocallyRelativelyCompactSpace Y) → (TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.LocallyRelativelyCompactSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.LocallyRelativelyCompactSpace Y)) :=
   ⟨fun _ _ hx hy ↦ (TopologyByExample.Factors.ClosedCover.wedge (X := X) (Y := Y)).locallyRelativelyCompact_iff.mpr ⟨hx,hy⟩, fun _ _ h ↦ ((TopologyByExample.Factors.ClosedCover.wedge (X := X) (Y := Y)).locallyRelativelyCompact_iff.mp h).1, fun _ _ h ↦ ((TopologyByExample.Factors.ClosedCover.wedge (X := X) (Y := Y)).locallyRelativelyCompact_iff.mp h).2⟩
 

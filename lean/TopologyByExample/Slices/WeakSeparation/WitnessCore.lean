@@ -2674,7 +2674,7 @@ theorem «conditional_rule.subsingleton-implies-biconnected» (X : Type _) [Topo
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.sum-anticompact» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] :
+theorem «conditional_rule.sum-anticompact».{uCarrier} (X Y : Type uCarrier) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.AnticompactSpace (X ⊕ Y)) ↔ (TopologyByExample.AnticompactSpace X) ∧ (TopologyByExample.AnticompactSpace Y) :=
   (TopologyByExample.Factors.ClosedCover.sum (X := X) (Y := Y)).anti_iff
 
@@ -2786,7 +2786,7 @@ theorem «conditional_rule.sum-t2» (X : Type _) (Y : Type _) [TopologicalSpace 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.sum-unique-sequential-limits» (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] :
+theorem «conditional_rule.sum-unique-sequential-limits».{uCarrier} (X Y : Type uCarrier) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.UniqueSequentialLimitsSpace (X ⊕ Y)) ↔ (TopologyByExample.UniqueSequentialLimitsSpace X) ∧ (TopologyByExample.UniqueSequentialLimitsSpace Y) :=
   (TopologyByExample.Factors.ClosedCover.sum (X := X) (Y := Y)).unique_iff
 

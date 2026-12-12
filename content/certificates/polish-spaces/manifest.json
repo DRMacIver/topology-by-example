@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-  "input_sha256": "f3180bcf34c2ce1d37f35d8646d774a54249135359399afc83b08656982c82a9",
+  "input_sha256": "4bd8a65fa261ea3059e897b9bceb413014f404f6ed9b91ece75ca59d388a8517",
   "properties": [
     "connected",
     "path-connected",
@@ -3904,7 +3904,7 @@
   "source_sha256": {
     "CandidateTable.lean": "e675a906a4df156b1192e41643dcdea3e57fb251f7834883495ab084f1be5e92",
     "CandidateCoverage.lean": "76a0515e5f09d8886d697f46373cd7612036db6208cf7ab491324b8519858de3",
-    "WitnessCore.lean": "cfedea1280780ce722a98e5b1f377a62f6bd837c150ef9ba30e76484cf63f74d",
+    "WitnessCore.lean": "c423c6d25b08c36a742321fe0a143701a9e72304d75e58f1815997b225b3ee1e",
     "WitnessShared00.lean": "e2873a643f56e8d81d63aa0184271d70f5e770439fbdef47292339c3983fc749",
     "WitnessShared01.lean": "b346a00e2d5a7c88b8e4026319f5678a03d056d680dea948b98c89074e5ccb7c",
     "WitnessShared02.lean": "0afb9399c21e6ce09cbe786094c3045bb8a9f21d0a2103f23d11302b329ac6a8",
@@ -3980,7 +3980,7 @@
       "WitnessCore.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "d6e6f821df5bfee068f781b35a9bd5fb291a115fdfe3318241bb8481385a7b0c",
+        "body_sha256": "8887954adaf4d4f8ef3aa20df7362ab780df86f66177c1abc9f85ad3c7ec9fce",
         "imports": [
           {
             "kind": "public import",
