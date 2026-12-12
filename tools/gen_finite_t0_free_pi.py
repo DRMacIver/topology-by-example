@@ -637,11 +637,17 @@ open MapSearch Pi1Cert.Examples
     return finite.row_body(body, namespace, cores, ROWS, list(ROWS)[index::ROW_PARTS])
 
 
+def with_bucket_check(header: str) -> str:
+    """Keep the duplicate checker private to avoid changing what row modules import."""
+    return header.replace("module\n\n", "module\n\nimport TopologyByExample.Wip.FiniteT0ReducedBuckets\n", 1)
+
+
 def aggregate() -> str:
     parts = [f"{PREFIX}{i}" for i in range(ROW_PARTS)]
     result = header([finite.PREFIX, *parts], "Free fundamental groups and higher homology",
                     """Check that the new words are distinct from one another and from
 all the earlier certified words.""")
+    result = with_bucket_check(result)
     parts.append(finite.PREFIX)
     words = " ++\n    ".join(f"{m}.words" for m in parts)
     proof = " <|\n    ".join(f"{m}.allRealised.append" for m in parts[:-1])
@@ -659,7 +665,7 @@ theorem allRealised : AllRealised32 words :=
     {parts[-1]}.allRealised
 
 theorem lowerBound : {total} ≤ realisedRows.ncard :=
-  ReducedFinitePi.lowerBound_of_checks allRealised (by decide +kernel) (by decide +kernel)
+  ReducedBuckets.lowerBound_of_checks allRealised (by decide +kernel) (by decide +kernel)
     (by decide +kernel)
 
 end TopologyByExample.FinitePoset.{PREFIX}

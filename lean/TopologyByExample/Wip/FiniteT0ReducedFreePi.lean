@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+import TopologyByExample.Wip.FiniteT0ReducedBuckets
 public import TopologyByExample.Wip.FiniteT0ReducedFinitePi
 public import TopologyByExample.Wip.FiniteT0ReducedFreePi0
 public import TopologyByExample.Wip.FiniteT0ReducedFreePi1
@@ -50,7 +51,7 @@ theorem allRealised : AllRealised32 words :=
     ReducedFinitePi.allRealised
 
 theorem lowerBound : 857 ≤ realisedRows.ncard :=
-  ReducedFinitePi.lowerBound_of_checks allRealised (by decide +kernel) (by decide +kernel)
+  ReducedBuckets.lowerBound_of_checks allRealised (by decide +kernel) (by decide +kernel)
     (by decide +kernel)
 
 end TopologyByExample.FinitePoset.ReducedFreePi

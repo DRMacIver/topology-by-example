@@ -618,6 +618,7 @@ def aggregate() -> str:
 
 def combine(result: str, namespace: str, parts: list[str], total: int) -> str:
     """Append earlier batches last to keep elaboration shallow."""
+    result = free.with_bucket_check(result)
     words = " ++\n    ".join(f"{m}.words" for m in parts)
     proof = " <|\n    ".join(f"{m}.allRealised.append" for m in parts[:-1])
     return result + f"""
@@ -632,7 +633,7 @@ theorem allRealised : AllRealised32 words :=
     {parts[-1]}.allRealised
 
 theorem lowerBound : {total} ≤ realisedRows.ncard :=
-  ReducedFinitePi.lowerBound_of_checks allRealised (by decide +kernel) (by decide +kernel)
+  ReducedBuckets.lowerBound_of_checks allRealised (by decide +kernel) (by decide +kernel)
     (by decide +kernel)
 
 end TopologyByExample.FinitePoset.{namespace}
