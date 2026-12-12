@@ -94,6 +94,15 @@ def canonical_rules(content):
             yield Rule(t.id, t.hypotheses, t.conclusion, '', (), 'canonical')
 
 
+class UnitConflict(ValueError):
+    """A complete forbidden clause and the proof graph immediately before the conflict."""
+
+    def __init__(self, rule, facts):
+        super().__init__(f'Contradiction via {rule.source}')
+        self.rule = rule
+        self.facts = facts
+
+
 def propagate(rules, seed):
     """Return each signed literal's first justification, in topological order."""
     facts = dict.fromkeys(seed)
@@ -105,7 +114,7 @@ def propagate(rules, seed):
         for rule, bad in clauses:
             missing = [lit for lit in bad if lit not in facts]
             if not missing:
-                raise ValueError(f'Contradiction via {rule.source}')
+                raise UnitConflict(rule, facts)
             if len(missing) == 1:
                 facts.setdefault(opposite(missing[0]), rule)
         if n == len(facts):
@@ -129,6 +138,10 @@ def reconstruct(content, seed, wanted, *, extra=(), name='deriveProfile', univer
     Helper names are local to this block and stable under unrelated additions.
     """
     facts = propagate([*canonical_rules(content), *extra], seed)
+    return _render_derivation(content, seed, wanted, facts, name, universe)
+
+
+def _render_derivation(content, seed, wanted, facts, name, universe, conflict=None):
     names = {lit: f'h{i}' for i, lit in enumerate(seed)}
     helpers, steps, modules = {}, [], set()
 
@@ -141,6 +154,12 @@ def reconstruct(content, seed, wanted, *, extra=(), name='deriveProfile', univer
         rule = facts.get(lit)
         if not rule:
             raise ValueError(f'No reconstruction for {lit}')
+        term = apply_rule(rule, lit)
+        names[lit] = f'h{len(names)}'
+        steps.append(f"  have {names[lit]} : {_lit(content, *lit, 'X')} := {term}")
+        return names[lit]
+
+    def apply_rule(rule, lit=None):
         if rule not in helpers:
             tag = f'{name}Rule{len(helpers)}'
             if rule.kind == 'canonical':
@@ -151,29 +170,79 @@ def reconstruct(content, seed, wanted, *, extra=(), name='deriveProfile', univer
             modules.update(rule.imports)
             helpers[rule] = tag, decl
         tag = helpers[rule][0]
-        missing = opposite(lit)
+        missing = opposite(lit) if lit else None
         args = ['hx' if b == missing else prove(b) for b in rule.premises]
         term = f"(@{tag} X t {' '.join(args)})"
         if lit != rule.conclusion:
             if rule.conclusion:
                 neg = prove(opposite(rule.conclusion))
                 term = f'{neg} {term}' if rule.conclusion[1] else f'{term} {neg}'
-            term = ('Classical.byContradiction ' if lit[1] else '') + f'(fun hx ↦ {term})'
-        names[lit] = f'h{len(names)}'
-        steps.append(f"  have {names[lit]} : {_lit(content, *lit, 'X')} := {term}")
-        return names[lit]
+            if lit:
+                term = ('Classical.byContradiction ' if lit[1] else '') + f'(fun hx ↦ {term})'
+        return term
 
-    terms = _tuple([prove(lit) for lit in wanted])
+    terms = apply_rule(conflict) if conflict else _tuple([prove(lit) for lit in wanted])
+    result = 'False' if conflict else conjunction(content, wanted)
     # The caller supplies the original profile in catalogue order. A smaller
     # conclusion may use only part of it, leaving some binders intentionally unused.
     args = ' '.join(f"({'' if l in used else '_'}h{i} : {_lit(content, *l, 'X')})"
                     for i, l in enumerate(seed))
     body = '\n'.join(decl for _, decl in helpers.values())
     body += f'\ntheorem {name} (X : Type{universe}) [t : TopologicalSpace X] {args} :\n'
-    body += f'    {conjunction(content, wanted)} := by\n'
+    body += f'    {result} := by\n'
     body += '\n'.join(steps) + f'\n  exact {terms}\n'
     modules.update(needed_hand_written_modules(body))
     return sorted(modules), body, [r.source for r in helpers]
+
+
+def failed_literal(content, seed, goal, extra):
+    """Turn a refutation of seed + ¬goal into a reusable implication template.
+
+    Deletion minimization is local to this unit-propagation proof. The template
+    is still a proposal and must pass the ordinary Lean checker before reuse.
+    """
+    from textwrap import indent
+
+    rules = [*canonical_rules(content), *extra]
+    negative = opposite(goal)
+
+    def conflict(premises):
+        try:
+            propagate(rules, [*premises, negative])
+        except UnitConflict as err:
+            return err
+
+    core = sorted(set(seed))
+    if goal in core or negative in core:
+        return None
+    # Discard premises outside the first conflict's dependency graph before
+    # testing individual deletions on a potentially long space profile.
+    initial = conflict(core)
+    if initial is None:
+        return None
+    needed = set()
+    stack = list(initial.rule.forbidden)
+    while stack:
+        lit = stack.pop()
+        if lit in needed:
+            continue
+        needed.add(lit)
+        reason = initial.facts[lit]
+        if reason:
+            stack.extend(x for x in reason.forbidden if x != opposite(lit))
+    core = [x for x in core if x in needed]
+    for premise in core.copy():
+        trial = [x for x in core if x != premise]
+        if conflict(trial):
+            core = trial
+    final = conflict(core)
+    imports, block, deps = _render_derivation(
+        content, [*core, negative], (), final.facts, 'deny', ' u', final.rule)
+    local = re.sub(r'^theorem ', 'have ', block.strip(), flags=re.M)
+    args = ' '.join(f'h{i}' for i in range(len(core)))
+    finish = f'deny X {args}' if not goal[1] else f'Classical.byContradiction (deny X {args})'
+    proof = 'by\n' + indent(local, '  ') + '\n  exact ' + finish
+    return Rule(' / '.join(deps), tuple(core), goal, proof, tuple(imports), 'refutation')
 
 
 def generated_targets(content, problems, directory=REPO_ROOT / "lean/TopologyByExample/OpenProblems"):

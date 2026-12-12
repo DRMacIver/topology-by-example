@@ -48,3 +48,21 @@ def test_row_recognition_keeps_ambient_and_rejects_unknown_tail(toy):
 def test_partial_profile_retains_unused_inputs_in_catalogue_order(toy):
     _, proof, _ = reconstruct(toy, [('gamma', False), ('alpha', True)], [('beta', True)])
     assert '(_h0 :' in proof and '(h1 :' in proof and ' X t h1)' in proof
+
+
+@pytest.mark.parametrize('sign', [False, True])
+def test_failed_literal_proof_uses_only_the_conflict_core(toy, sign):
+    from topology_by_example.reconstruction import failed_literal
+
+    toy.theorems.clear()
+    a, b, c = ('alpha', sign), ('beta', True), ('gamma', True)
+    left = Rule('left', (a,), b, 'Toy.left h0', ('Toy.Left',))
+    right = Rule('right', (a,), ('beta', False), 'Toy.right h0', ('Toy.Right',))
+    goal = ('alpha', not sign)
+    assert goal not in propagate([left, right], [c])
+    assert failed_literal(toy, [c], goal, [left]) is None
+    learned = failed_literal(toy, [c], goal, [left, right])
+    assert learned.conclusion == goal and learned.premises == ()
+    assert {'Toy.Left', 'Toy.Right'} <= set(learned.imports)
+    assert ('Classical.byContradiction' in learned.proof) == (not sign)
+    assert 'have deny' in learned.proof

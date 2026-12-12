@@ -24,12 +24,15 @@ from topology_by_example.consequences import implication, plan, witness
 from topology_by_example.construct import parse_assignment
 from topology_by_example.construction_knowledge import lean_only_content
 from topology_by_example.construction_lean import discovery_view, render_witnesses
-from topology_by_example.content import load_content, space_row
+from topology_by_example.content import evaluate, load_content, space_row
+from topology_by_example.construction_queries import parse_recipe
 from topology_by_example.discovery import Store, changes, inventory, join, signed, solve
 from topology_by_example.frontier import Theory
 from topology_by_example.harvesting import LEAN, Checker, candidates, certificate, harvest_cells
 from topology_by_example.lean_index import LeanIndex
-from topology_by_example.reconstruction import canonical_rules, catalogue_rows, propagate
+from topology_by_example.reconstruction import (
+    canonical_rules, catalogue_rows, existence_profile, failed_literal, propagate,
+)
 
 
 def save(path, value):
@@ -133,6 +136,25 @@ def replay_recipes(content, checker, extra, recipes, stem, results):
     replay_recipes(content, checker, extra, recipes[mid:], stem + 'R', results)
 
 
+def refutations(content, checker, extra, requests):
+    """Compile failed-literal proofs for targets missed by forward propagation."""
+    rules = [*canonical_rules(content), *extra]
+    candidates = {}
+    for seed, wanted in requests:
+        missing = set(wanted) - set(seed)
+        if not missing:
+            continue
+        for goal in sorted(missing - propagate(rules, seed).keys()):
+            rule = failed_literal(content, seed, goal, extra)
+            if rule is not None:
+                candidates[rule] = certificate(content, rule)
+    checker.check(list(candidates.values()), 'Refutations')
+    accepted = [r for r, c in candidates.items() if c.label in checker.files]
+    records = [dict(asdict(r), certificate=checker.files.get(c.label), error=checker.errors.get(c.label))
+               for r, c in candidates.items()]
+    return accepted, records
+
+
 def update(content, enriched, cells, checker, extra, args):
     out = args.output
     goals, original_sources, skipped = inventory(content)
@@ -155,6 +177,12 @@ def update(content, enriched, cells, checker, extra, args):
                       excluded=current['excluded'], matches=matches, obligations=ranking,
                       matched_goals={q: rows.get(q, sorted(goals[q])) for q in matches},
                       impact=changes(baseline, current), since_last=changes(previous, current))
+        requests = [(sources[key], facts) for key, facts in report['impact']['added'].items()]
+        requests.extend((sources[key], goals[q]) for q, keys in matches.items() for key in keys)
+        learned, report['refutations'] = refutations(content, checker, extra, requests)
+        if learned:
+            extra = [*extra, *learned]
+            view, _ = discovery_view(enriched, extra)
         items, unsupported = plan(content, rows, goals, sources, report, extra, limit=args.limit)
         profiles_to_prove(enriched, view, (rows, records), sources, extra, report, items, unsupported, checker)
         checker.check([cert for cert, _ in items], 'Consequences')
@@ -210,6 +238,17 @@ def update(content, enriched, cells, checker, extra, args):
 def prove(content, checker, extra, args):
     wanted = parse_assignment(content, args.want)
     if args.recipe:
+        view, _ = discovery_view(content, extra)
+        row = evaluate(view, parse_recipe(args.recipe), args.assume)
+        seed = [(p, v.value) for p, v in row.derivations.items()]
+    elif args.solution:
+        seed = existence_profile(content, args.solution)
+    else:
+        seed = parse_assignment(content, args.premises)
+    learned, records = refutations(content, checker, extra, [(seed, wanted)])
+    save(checker.output / 'refutations.json', records)
+    extra = [*extra, *learned]
+    if args.recipe:
         request = dict(query_index=0, recipe=args.recipe, assignment=wanted)
         source, manifest = render_witnesses(content, [request], assume=args.assume,
                                             checked_rules=extra, cell_modules=checker.cell_modules)
@@ -224,7 +263,6 @@ def prove(content, checker, extra, args):
     if args.solution:
         cert = witness(content, args.solution, wanted, extra, 'request')
     else:
-        seed = parse_assignment(content, args.premises)
         cert, _ = implication(content, seed, wanted, extra, 'request')
     checker.check([cert], 'Requested')
     if 'request' in checker.errors:
