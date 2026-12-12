@@ -920,9 +920,15 @@ def test_missing_lean_declaration_fails_the_build(tmp_path):
 
 
 def test_prose_lint_runs_in_the_build(tmp_path):
-    """The real content's build lints the prose; the fixture (which talks of slices) opts in here."""
-    with pytest.raises(SiteError, match="prose lint"):
-        build_site(tmp_path / "site", FIXTURE, SiteConfig(lint=True), with_sources=False)
+    content = _copy_fixture(tmp_path)
+    page = content / "slices" / "toy.md"
+    with page.open("a", encoding="utf-8") as f:
+        f.write("\nThe derived set of a slice of the base space.\n")
+    build_site(tmp_path / "ok", content, SiteConfig(lint=True), with_sources=False)
+    with page.open("a", encoding="utf-8") as f:
+        f.write("\nSee TopologyByExample.Toy.\n")
+    with pytest.raises(SiteError, match="lean-name"):
+        build_site(tmp_path / "site", content, SiteConfig(lint=True), with_sources=False)
 
 
 def test_facts(tmp_path):

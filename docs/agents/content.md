@@ -76,7 +76,8 @@ argument of a construction, and it heads the member's column on the family page)
 - **Prose** follows `content/STYLE.md`: mathematical exposition for a mathematician, with no
   project-internal framing (slices, base spaces, rows, "asserted"/"derived"), no inline citations
   and no talk of Lean or Mathlib; the prose lint (`content_lint.py`, run by `content check` and the
-  data tests) enforces it, with rare exemptions in `content/lint-exemptions.yaml`. Citations go in
+  data tests) checks Lean and Mathlib mentions, code, π-Base IDs and typesetting.
+  Review vocabulary in context. A derived set or the base space of a bundle is ordinary mathematics. Citations go in
   each record's `references` (`{source, locator, note?}`, shown at the bottom of the page together
   with those implied by its cross-ids; `content_references.record_references`). *Counterexamples
   in Topology* is cited as `steen-seebach-2e`; the `steen-seebach` cross-id key names the book and
