@@ -439,3 +439,25 @@ within the cap. Lean enumerated 2,198 sizes at most 1,000, including
 1,904 below 200, with 62 profiles still outside the size calculation.
 Check the extra leaf in the 114-point variant with
 `uv run tools/gen_finite_t0_split_marked.py --check`.
+
+### A fixed-point model of the Klein bottle
+
+The 23-point order has an exhaustive certificate excluding fixed-point-free
+endomorphisms. To compute its homotopy properties we compare it to the
+16-point Klein bottle using four monotone maps
+
+```text
+23 ← 26 → 24 ← 30 → 16.
+```
+
+The first map contracts labels 15 through 18 to label 15. For each map,
+Lean checks the inverse image of every principal ideal and replays beat
+deletions reducing it to a point. The fibre theorem then gives equality
+of all nine weak homotopy coordinates in either direction. The fixed-point
+property requires its own proof since the comparison only supplies weak
+homotopy information.
+
+Adding ten maximal beat points gives a semiregular 33-point model.
+These two orders and four extensions cover six profiles, each on at
+most 36 points. Reproduce the comparison and fixed-point certificates
+with `uv run tools/gen_finite_t0_small_klein.py --check`.

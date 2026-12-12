@@ -15,9 +15,11 @@ import gen_finite_t0_compact as compact
 import gen_finite_t0_seifert_rows as seifert
 import gen_finite_t0_joined_row as joined
 import gen_finite_t0_split_sphere as split
+import gen_finite_t0_small_klein as small_klein
 
 LIMIT = 1000
 SMALL_ORDERS = {
+    "SmallKlein": small_klein.rows,
     "SeifertRows": seifert.rows,
     "JoinedRow": joined.rows,
     "SplitRows": split.rows,

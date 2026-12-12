@@ -36,16 +36,15 @@ theorem HomotopyValues.Agrees.of_sameCoordinates {v : HomotopyValues} {X Y : Typ
   trivialFirstHomology := (e .trivialFirstHomology rfl).trans h.trivialFirstHomology
 
 /-- A mask, a surviving point and beat deletions for each inverse principal ideal. -/
-theorem Code.agrees_of_fibres {c d : Code} {v : HomotopyValues} (h : v.Agrees d.Space)
+theorem Code.same_of_fibres {c d : Code}
     (f : c.Space →o d.Space) (ups : List ℕ) (hu : c.upsOK ups = true)
     (entry : d.Space → ℕ × ℕ × List (ℕ × ℕ))
     (ht : ∀ a, (entry a).2.1 < c.n)
     (hm : ∀ a y, y ∈ c.maskSet (entry a).1 ↔ f y ≤ a)
     (hd : ∀ a, c.checkDismantle ups (entry a).1 (entry a).2.2 (2 ^ (entry a).2.1) = true) :
-    v.Agrees c.Space := by
+    SameWeakHomotopyCoordinates c.Space d.Space := by
   have fibres (a : d.Space) : ContractibleSpace (OfFinite (f ⁻¹' Iic a)) :=
     Code.contractible_mask_realization hu (hm a) ⟨_, ht a⟩ (hd a)
-  apply h.of_sameCoordinates
   apply (SameWeakHomotopyCoordinates.of_homeomorph
     (Topology.IsUpperSet.WithUpperSetHomeomorph (α := c.Space)).symm).trans
   exact (sameWeakHomotopyCoordinates_of_homotopyEquiv_realizations
@@ -53,6 +52,16 @@ theorem Code.agrees_of_fibres {c d : Code} {v : HomotopyValues} (h : v.Agrees d.
       (SameWeakHomotopyCoordinates.of_homeomorph
         (Topology.IsUpperSet.WithUpperSetHomeomorph (α := d.Space)))
 
+theorem Code.agrees_of_fibres {c d : Code} {v : HomotopyValues} (h : v.Agrees d.Space)
+    (f : c.Space →o d.Space) (ups : List ℕ) (hu : c.upsOK ups = true)
+    (entry : d.Space → ℕ × ℕ × List (ℕ × ℕ))
+    (ht : ∀ a, (entry a).2.1 < c.n)
+    (hm : ∀ a y, y ∈ c.maskSet (entry a).1 ↔ f y ≤ a)
+    (hd : ∀ a, c.checkDismantle ups (entry a).1 (entry a).2.2 (2 ^ (entry a).2.1) = true) :
+    v.Agrees c.Space :=
+  h.of_sameCoordinates (Code.same_of_fibres f ups hu entry ht hm hd)
+
+assert_standard_axioms Code.same_of_fibres
 assert_standard_axioms Code.agrees_of_fibres
 
 end TopologyByExample.FinitePoset

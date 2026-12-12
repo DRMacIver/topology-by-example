@@ -162,3 +162,18 @@ def test_split_marked():
     import gen_finite_t0_split_marked as marked
 
     assert marked.OUTPUT.read_text() == marked.generate()
+
+
+def test_small_klein():
+    import gen_finite_t0_small_klein as klein
+
+    assert klein.OUTPUT.read_text() == klein.generate()
+    orders = dict(core00=klein.CORE, refined=klein.REFINED, common=klein.COMMON,
+                  subdivision=klein.TRIANGULATED, kleinQuotientCode=klein.KLEIN)
+    for _, src, dst, labels in klein.comparisons():
+        domain, target = orders[src], orders[dst]
+        assert len(labels) == len(domain)
+        assert set(labels) == set(range(len(target)))
+        for i, mask in enumerate(domain):
+            assert all(target[labels[i]] >> labels[j] & 1
+                       for j in range(len(domain)) if mask >> j & 1)
