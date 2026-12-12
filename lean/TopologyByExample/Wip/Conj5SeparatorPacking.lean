@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Wip.Conj5SeparatorObstruction
 public import TopologyByExample.Wip.Conj5RestorationBasic
+public import Mathlib.Topology.Compactness.LocallyFinite
 
 /-!
 # Countable families of sets supporting separators
@@ -135,9 +136,10 @@ def Spread (D F : Set X) : Prop :=
       (∀ i j, i < j → S i ∩ S j ⊆ F) ∧
       ∀ x ∉ F, ∃ A ∈ 𝓝 x, {n | (S n ∩ A).Nonempty}.Finite
 
-private theorem spread_of_piece (hnd : ¬HasDispersionPoint X)
-    {D : Set X} (hT : IsClosed T) (ht : T.Countable) (htd : T ⊆ D)
-    (hf : F ⊆ T) (h : Piece T F H) : Spread D F := by
+private theorem Piece.boundaries (h : Piece T F H) (hT : IsClosed T) (ht : T.Countable) :
+    ∃ S : ℕ → Set X, (∀ n, ClosedSeparator (S n) ∧ S n ⊆ T) ∧
+      (∀ i j, i < j → S i ∩ S j ⊆ F) ∧
+      ∀ x ∉ F, ∃ A ∈ 𝓝 x, {n | (S n ∩ A).Nonempty}.Finite := by
   obtain ⟨U, hu, hd, hloc⟩ := h.sequence hT ht
   let S (n : ℕ) := closure (U n) \ U n
   have hn (n : ℕ) : (closure (U n))ᶜ.Nonempty := by
@@ -153,19 +155,24 @@ private theorem spread_of_piece (hnd : ¬HasDispersionPoint X)
     refine ⟨A, ha, hfin.subset ?_⟩
     rintro n ⟨y, hy, hya⟩
     exact ⟨y, ⟨hy.1, (hu n).bd hy⟩, hya⟩
-  refine ⟨T, hT, ht, htd, hf, S, fun n ↦ ?_, fun i j hij _ hx ↦
+  refine ⟨S, fun n ↦ ?_, fun i j hij _ hx ↦
     hd i j hij ⟨hx.1.1, hx.2.1⟩, hlf⟩
   have ho := (hu n).op
   have hdis : Disjoint (U n) (closure (U n))ᶜ :=
     disjoint_compl_right.mono_left subset_closure
-  refine ⟨⟨isClosed_closure.inter ho.isClosed_compl, U n, _, ho, isClosed_closure.isOpen_compl,
-    hdis, (hu n).ne, hn n, he n⟩, ?_, (hu n).bd⟩
+  exact ⟨⟨isClosed_closure.inter ho.isClosed_compl, U n, _, ho, isClosed_closure.isOpen_compl,
+    hdis, (hu n).ne, hn n, he n⟩, (hu n).bd⟩
+
+private theorem spread_of_piece (hnd : ¬HasDispersionPoint X)
+    {D : Set X} (hT : IsClosed T) (ht : T.Countable) (htd : T ⊆ D)
+    (hf : F ⊆ T) (h : Piece T F H) : Spread D F := by
+  obtain ⟨S, hs, hd, hloc⟩ := h.boundaries hT ht
+  refine ⟨T, hT, ht, htd, hf, S, fun n ↦ ⟨(hs n).1, ?_, (hs n).2⟩, hd, hloc⟩
+  obtain ⟨_, U, V, hu, hv, hdis, ⟨x, hx⟩, ⟨y, hy⟩, he⟩ := (hs n).1
   intro hsmall
   have hp := isPreconnected_compl_finite_of_t1_nontrivial_biconnected_not_dispersion hnd hsmall
-  rw [← he n] at hp
-  obtain ⟨x, hx⟩ := (hu n).ne
-  obtain ⟨y, hy⟩ := hn n
-  rcases hp.subset_or_subset ho isClosed_closure.isOpen_compl hdis Subset.rfl with h | h
+  rw [← he] at hp
+  rcases hp.subset_or_subset hu hv hdis Subset.rfl with h | h
   · exact disjoint_left.mp hdis (h (.inr hy)) hy
   · exact disjoint_left.mp hdis hx (h (.inl hx))
 
@@ -416,6 +423,45 @@ theorem compact_transversal_iff [PolishSpace X] (hnd : ¬HasDispersionPoint X)
     (∀ R : Set X, ClosedSeparator R → R.Countable → (R ∩ K).Nonempty) ↔
       ∃ p ∈ K, ∀ R : Set X, ClosedSeparator R → R.Countable → p ∈ R := by
   simpa only [subset_univ, forall_true_left] using (hasPacking_univ hnd).compact_iff hk
+
+omit [T1Space X] in
+/-- Even in the presence of a dispersion point, a compact set meeting every
+countable closed separator contains a point that meets them all. -/
+theorem compact_transversal [PolishSpace X] {K : Set X} (hk : IsCompact K)
+    (hhit : ∀ R : Set X, ClosedSeparator R → R.Countable → (R ∩ K).Nonempty) :
+    ∃ p ∈ K, ∀ R : Set X, ClosedSeparator R → R.Countable → p ∈ R := by
+  by_cases hnd : HasDispersionPoint X
+  swap
+  · exact (compact_transversal_iff hnd hk).mp hhit
+  obtain ⟨p, hp⟩ := hnd
+  have hpK : p ∈ K := by
+    by_contra h
+    have hc : IsPreconnected ({p}ᶜ : Set X) := by
+      apply isPreconnected_of_forall_closedSeparator_inter_nonempty
+      intro R hR
+      by_contra hmiss
+      have hs : R ⊆ {p} := fun z hz ↦ by_contra fun hn ↦ hmiss ⟨z, hn, hz⟩
+      obtain ⟨x, hx, hxk⟩ := hhit R hR ((countable_singleton p).mono hs)
+      exact h (mem_singleton_iff.mp (hs hx) ▸ hxk)
+    have hs := hp _ Subset.rfl hc
+    have : Infinite X := infinite_of_t1_nontrivial_preconnected
+    exact (infinite_univ.sdiff (finite_singleton p))
+      (by simpa only [compl_eq_univ_sdiff] using hs.finite)
+  refine ⟨p, hpK, ?_⟩
+  rintro R ⟨hR, U, V, hu, hv, hd, hnu, hnv, he⟩ hr
+  by_contra hm
+  have aux {A B : Set X} (ha : IsOpen A) (hb : IsOpen B) (hne : A.Nonempty)
+      (hdis : Disjoint A B) (hab : A ∪ B = Rᶜ) (hpb : p ∈ B) : False := by
+    have hm : p ∉ closure A := disjoint_right.mp (hdis.closure_left hb) hpb
+    have h : Piece R ∅ A := by
+      refine ⟨ha, hne, disjoint_empty _, side_boundary hb hdis hab, ?_⟩
+      exact fun s hs ↦ hp s (fun z hz heq ↦ hm (mem_singleton_iff.mp heq ▸ (hs hz).1))
+    obtain ⟨S, hs, _, hloc⟩ := h.boundaries hR hr
+    have hf : LocallyFinite S := fun x ↦ hloc x (notMem_empty _)
+    obtain ⟨n, hn⟩ := (hf.finite_nonempty_inter_compact hk).exists_notMem
+    exact hn (hhit _ (hs n).1 (hr.mono (hs n).2))
+  have hmem : p ∈ U ∪ V := he.symm ▸ (show p ∈ Rᶜ from hm)
+  exact hmem.elim (aux hv hu hnv hd.symm (by rw [union_comm, he])) (aux hu hv hnu hd he)
 
 omit [T1Space X] [Nontrivial X] [BiconnectedSpace X] in
 private theorem separator_restrict {R : Set X} (h : ClosedSeparator R) (hf : F ⊆ R) :
