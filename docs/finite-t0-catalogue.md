@@ -171,8 +171,8 @@ each agreement theorem.
 ```sh
 uv run tools/gen_finite_t0_small_cores.py --check --homology work/small-check
 cd lean
-lake build --wfail TopologyByExample.Wip.FiniteT0SmallHolonomy TopologyByExample.Wip.FiniteT0FullHomologyCertValues
-lake lint -- --no-build TopologyByExample.Wip.FiniteT0SmallHolonomy TopologyByExample.Wip.FiniteT0SmallCircles TopologyByExample.Wip.FiniteT0SmallOrders
+lake build --wfail TopologyByExample.Wip.FiniteT0SmallBundle
+lake lint -- --no-build TopologyByExample.Wip.FiniteT0SmallBundle TopologyByExample.Wip.FiniteT0Periodic TopologyByExample.Wip.FiniteT0SmallHolonomy TopologyByExample.Wip.FiniteT0SmallCircles TopologyByExample.Wip.FiniteT0SmallOrders
 lake env lean ../work/small-check/Free80.lean
 lake env lean ../work/small-check/Bundle70.lean
 ```
@@ -213,11 +213,24 @@ loop through 2, 75, 7, 10 have noncommuting images. This proves the marked
 loop is nontrivial and the fundamental groups of the 80-point order and
 the cylinder are nonabelian. These conclusions hold without asphericity.
 
-`SmallOrders.Sheets.aspherical_of_cores` reduces asphericity of the
-cylinder to asphericity of both orders. Asphericity implies torsion-freeness
-here, so the nontrivial loop would have infinite order. Proving asphericity
-of the two cores remains open in this development. The historical cell
-moves are still unchecked in Lean.
+The 70-point order has a direct proof of asphericity. Number the layers
+of the projection around the four-point circle, with the two lower points
+numbered 0 and 2. Unwrap the circle into an infinite fence. The pullback
+covers the original order. Every compact subset lies in a finite strip
+starting at a copy of layer 2, a product of two four-point circles.
+The inclusion of a shorter strip has contractible inverse principal
+ideals or filters, according to the parity of the new layer. Lean checks
+all 70 local contractions by beat deletions. Repeated use of the fibre
+theorem gives asphericity of each such strip, which suffices since the
+images of the cubes representing homotopy classes are compact.
+
+The generated `Bundle70.homotopy` combines this with the homology
+certificate to prove all nine homotopy coordinates. In particular,
+homology torsion excludes an abelian fundamental group for a finite
+aspherical space. This route bypasses the entire history of cell moves.
+`SmallOrders.Bundle.joined_of_sphere` leaves only asphericity of the
+80-point order to prove asphericity of the 154-point gluing. In that
+case the detected loop has infinite order by torsion-freeness.
 
 The archived 146-point gluing identifies the circles directly.
 Transport to that order, the tree identifications and the remaining
@@ -231,6 +244,8 @@ the largest individual checks were the degree-two chain identities
 70-point side (2.76 s). Reuse the homology of each core across gluings
 to avoid repeating those checks for each profile.
 
-With profiling off and the imports cached, the final standalone checks
-including axiom audits took 25.13 s for Free80 and 16.34 s for Bundle70.
+Lake reported 2.9 s for the periodic covering theorem and 4.1 s for
+its application. With profiling off and imports cached, the standalone
+checks including axiom audits took 25.13 s for Free80 and 14.01 s for
+Bundle70 including its nine-coordinate profile.
 These are individual Lean process times, excluding certificate generation.

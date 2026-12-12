@@ -198,7 +198,18 @@ set_option linter.longDeclaration false
         cert = cert.removesuffix(f"end {name}\n")
         if f"end {name}" in cert:
             raise ValueError("Unexpected certificate footer")
-        cert += f"{link}\n\nassert_standard_axioms agrees\n\nend {name}\n"
+        cert += f"{link}\n\nassert_standard_axioms agrees\n\n"
+        if model == "bundle":
+            header = header.replace("FiniteT0SmallOrders", "FiniteT0SmallBundle")
+            cert += """theorem homotopy :
+    (⟨false, true, false, false, true, false, false, false, false⟩ :
+      HomotopyValues).Agrees SmallOrders.bundle.Space :=
+  SmallOrders.Bundle.homotopy (same_order ▸ agrees)
+
+assert_standard_axioms homotopy
+
+"""
+        cert += f"end {name}\n"
         (directory / f"{name}.lean").write_text(
             header + "set_option maxRecDepth 8192\n\n" + cert
             + "\nend TopologyByExample.FinitePoset.HomologyCert\n"
