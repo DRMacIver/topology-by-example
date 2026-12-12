@@ -15524,8 +15524,8 @@
       ],
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.4.7 (S-stability part), p. 657",
-      "axioms_or_forcing_note": "Open in ZFC; X x (omega + 1) is always S-stable.",
-      "status_notes": "Published in Arhangel'skii (1991); linear-equivalence strengthening of CompactMetrizableTEquivProdConvergentSeq.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The counterexample to linear stability in TBE-OP-0646 also fails S-stability.",
       "rank": 448,
       "id": "TBE-OP-0448"
     },
@@ -21066,8 +21066,8 @@
       ],
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.4.7 (l-stability part), p. 657",
-      "axioms_or_forcing_note": "Open in ZFC; S-stability implies l-stability for metrizable spaces.",
-      "status_notes": "Published in Arhangel'skii (1991).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The answer is negative. The failure of a linear homeomorphism of Cₚ(X) with its square already suffices, by taking the closed subspace to be X itself.",
       "rank": 646,
       "id": "TBE-OP-0646"
     },
@@ -42617,8 +42617,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 31, Problem 4 (compact metrizable linear case), p. 605",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Krupski and Marciszewski (2016) refuted the non-compact metrizable version; the compact metrizable case remains open. Literature check 2026-12-09: reported resolved (no, in ZFC) by R. Pol, On metrizable E with C_p(E) not homeomorphic to C_p(E) x C_p(E), Mathematika 42 (1995) 49-55, Thms 3.1/4.1 (Cook continuum case); full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The negative answer is due to R. Pol (1995). The compact metrizable space in TBE-OP-0646 also gives a counterexample.",
       "rank": 1417,
       "id": "TBE-OP-1417"
     },
@@ -44421,8 +44421,8 @@
       ],
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.4.8 (l-stability part), p. 657",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Published in Arhangel'skii (1991).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "A compact metrizable counterexample already suffices, as in TBE-OP-0646.",
       "rank": 1482,
       "id": "TBE-OP-1482"
     },
