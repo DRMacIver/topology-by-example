@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4489
+resolution: literature_resolution
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.CoverTests.tbe_op_4489
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/587"
+notes: >-
+  The closed-pair case of Fedorchuk, Weakly infinite-dimensional spaces
+  (2007), Proposition 1.32 and Remark 1.48.
+  Extend each closed pair in the given subspace by taking ambient closures.
+  Removing the intersection of each pair of closures leaves a Gδ subspace
+  where the pairs are disjoint. Restrict its separating open sets back to
+  the original subspace.
