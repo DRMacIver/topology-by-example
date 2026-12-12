@@ -3,7 +3,7 @@ series: Topology by Example
 status: wip
 title: Homeomorphism Groups
 subtitle: A Work-in-Progress Partial Classification of Twenty-Three Properties of Homeomorphism Groups of T0 Spaces
-version: "0.4.0"
+version: "0.5.0"
 date: "2026-12-11"
 slice: homeomorphism-groups
 summary: >-
@@ -20,7 +20,7 @@ summary: >-
   theorems---including Arens's compact Hausdorff and locally compact locally
   connected compact-open group theorems, Ford's strong local homogeneity
   theorem, the separable T1 CDH-torsion discreteness theorem, orbit and
-  stabiliser bounds, and subsingleton collapses---restrict all T0 spaces from
+  stabiliser bounds, clopen localisation, and subsingleton collapses---restrict all T0 spaces from
   8,388,608 truth assignments to 4,655 candidate profiles, while 62 verified ZFC
   witnesses spanning finite posets, right-order topologies, cofinite and
   cocountable spaces, manifolds, solenoids, zero-dimensional metric spaces, and
