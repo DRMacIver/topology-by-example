@@ -71439,8 +71439,8 @@
       ],
       "source_id": "spm-bulletin-21",
       "locator": "Problem 4.1",
-      "axioms_or_forcing_note": "Conditional on CH; tracked as Unsolved Issue 21 throughout SPM Bulletin.",
-      "status_notes": "Open through SPM Bulletin Issue 34+.",
+      "axioms_or_forcing_note": "ZFC implication assuming CH, as in the question.",
+      "status_notes": "Under CH there is a subgroup of the countable power of the integers which is Rothberger as a space and whose square fails to be Menger-bounded.",
       "rank": 2447,
       "id": "TBE-OP-2447"
     },
