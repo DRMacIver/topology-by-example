@@ -114,9 +114,13 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
             offer(pair, n + 2, m + 1, result.fans, (x, 2))
             offer(compact.twin(pair), n + 3, m + 2, result.fans, (x, 3))
         offer(compact.twin(x), 3 * n, 2 * n, result.twins, x)
-        if x & 1088 == 1088:
-            offer(compact.circle(x, True), 8 * n - 2 * m, 4 * n, result.circles, x)
-            offer(compact.sphere(x, True), 12 * n - 2 * m, 6 * n, result.spheres, x)
+        # Recover the rigid second factor, or lift noncommuting automorphisms.
+        if x & 1088 == 1088 or not x & 128:
+            for op, f, edges in ((compact.circle, 4, result.circles),
+                                 (compact.sphere, 6, result.spheres)):
+                if (w := op(x, bool(x & 128))) is not None:
+                    offer(w & ~1024, f * n, 2 * m, edges, x)
+                    offer(w, 2 * f * n - 2 * m, f * n, edges, x)
         offer(compact.circle(x, False), 12 * n, 8 * n, result.circles, x)
         offer(compact.sphere(x, False), 18 * n, 12 * n, result.spheres, x)
     return result, costs
@@ -197,11 +201,11 @@ def recipes(p: compact.Plan) -> dict[int, str]:
         for circle, edges in [(True, p.circles), (False, p.spheres)]:
             for w, x in sorted(edges.items()):
                 if x in entries and w not in entries:
-                    if w & 128 and x & 1088 == 1088:
-                        op = f"SphereProduct.layeredCertified {str(circle).lower()}"
+                    args = f"{str(circle).lower()} {str(bool(w & 128)).lower()}"
+                    if (x & 1088 == 1088 if w & 128 else not x & 128):
+                        op = f"SphereProduct.layeredCertified {args} {str(bool(w & 1024)).lower()}"
                         entries[w] = f"{op} row{x} {compact.CHECK}"
                         continue
-                    args = f"{str(circle).lower()} {str(bool(w & 128)).lower()}"
                     entries[w] = f"SphereProduct.certified {args} row{x} {compact.CHECK}"
         if len(entries) == before:
             assert entries.keys() == compact.doubles.allowed()

@@ -195,13 +195,42 @@ private theorem circleLayers : Layers circleFrame := by
 @[expose] def spread (p : Model) : Model :=
   p.decorate {x | ¬ IsMax x} (fun x ↦ @instDecidableNot _ (p.maxDec x))
 
-private theorem spread_agrees (a y : Model) [PathConnectedSpace a.carrier]
+omit [Finite Y] in
+private theorem notSemi [TopologicalSpace A] [Topology.IsUpperSet A] [Nonempty Y] (l : Layers F) :
+    ¬ SemiregularSpace (A × Y) := by
+  intro h
+  obtain ⟨y⟩ := ‹Nonempty Y›
+  have cmp : (F.a, y) ≤ (F.b, y) := by
+    apply semiregularSpace_iff_common_upper_bounds.mp h
+    intro z hz
+    obtain ⟨a, za, ma⟩ :=
+      Finite.exists_le_maximal (p := fun _ : A ↦ True) (a := z.1) trivial
+    exact ⟨(a, z.2), ⟨l.above _ (fun _ le ↦ ma.2 trivial le), hz.2⟩, za, le_rfl⟩
+  exact F.ab (le_antisymm cmp.1 (F.mb cmp.1))
+
+omit [Finite Y] [Finite A] [TopologicalSpace Y] [Topology.IsUpperSet Y] in
+private theorem noncommuting (a : A) (h : ¬ OrderAutomorphismsCommute Y) :
+    ¬ OrderAutomorphismsCommute (A × Y) := by
+  intro hc
+  apply h
+  intro e f he hf y
+  exact congrArg Prod.snd (hc (Equiv.prodCongr (Equiv.refl A) e)
+    (Equiv.prodCongr (Equiv.refl A) f) (fun p q ↦ and_congr Iff.rfl (he p.2 q.2))
+    (fun p q ↦ and_congr Iff.rfl (hf p.2 q.2)) (a, y))
+
+private def Symmetry (Y : Type) [PartialOrder Y] [TopologicalSpace Y] (ab : Bool) :=
+  if ab then SemiregularSpace Y ∧ OrderRigid Y else ¬ OrderAutomorphismsCommute Y
+
+/-- Add leaves exactly when a semiregular output is requested. -/
+@[expose] def prepare (reg : Bool) (p : Model) := if reg then spread p else p
+
+private theorem spread_agrees (abelian regular : Bool) (a y : Model) [PathConnectedSpace a.carrier]
     [PathConnectedSpace y.carrier] (F : Frame a.carrier) (l : Layers F)
-    (hs : SemiregularSpace y.carrier) (hr : OrderRigid y.carrier)
+    (sym : Symmetry y.carrier abelian)
     (nn : ¬ NormalSpace y.carrier) {v : HomotopyValues} (hh : v.Agrees (a.carrier × y.carrier))
     {eu : Bool} (he : EulerCharacteristicZeroSpace (a.carrier × y.carrier) ↔ eu = true) :
-    ∀ i, (coordinate i).holds (spread (product a y)).carrier ↔
-      profile v eu true true i = true := by
+    ∀ i, (coordinate i).holds (prepare regular (product a y)).carrier ↔
+      profile v eu abelian regular i = true := by
   let P := a.carrier × y.carrier
   let turn : Equiv.Perm P := turnFirst a y F
   have ho : PreservesOrder turn := fun x y ↦ and_congr (F.order x.1 y.1) Iff.rfl
@@ -216,40 +245,68 @@ private theorem spread_agrees (a y : Model) [PathConnectedSpace a.carrier]
     exact free x hx
   obtain ⟨ab, reg, hp⟩ := rawSymmetry (product a y) n8 n11 n12 hh he
     (iff_of_true inferInstance rfl) (iff_of_false nx Bool.false_ne_true) turn ho free
-  let m := (marking l hs hr).semi (noBeat l)
   let S : Set P := {p | ¬ IsMax p}
-  have nf : ¬ OrderAutomorphismFixedPointProperty (Decoration P S) := by
-    intro h
-    obtain ⟨x, hx⟩ := h _ m.order
-    exact Bool.false_ne_true ((m.fixed x).mp hx)
-  have nr : ¬ OrderRigid (Decoration P S) := by
-    intro h
-    obtain ⟨x⟩ := (inferInstance : Nonempty P)
-    exact nf (fun e he ↦ ⟨of x, h e he (of x)⟩)
-  have eq : FastCap.decoratedRow (profile v eu ab reg) false true true false =
-      profile v eu true true := by
-    funext i
-    fin_cases i <;> rfl
-  rw [← eq]
-  exact FastCap.decorated (S := S) hp rfl rfl (iff_of_false nr Bool.false_ne_true)
-    (iff_of_true m.commutes rfl)
-    (iff_of_true (Decoration.semiregularSpace fun _ ↦ Iff.rfl) rfl)
-    (iff_of_false nf Bool.false_ne_true)
+  have comm : (OrderAutomorphismsCommute P ↔ abelian = true) ∧
+      (OrderAutomorphismsCommute (Decoration P S) ↔ abelian = true) := by
+    cases abelian with
+    | true =>
+      have h : SemiregularSpace y.carrier ∧ OrderRigid y.carrier := sym
+      let m := marking l h.1 h.2
+      exact ⟨iff_of_true m.commutes rfl, iff_of_true (m.semi (noBeat l)).commutes rfl⟩
+    | false =>
+      have hn : ¬ OrderAutomorphismsCommute P := noncommuting F.a sym
+      exact ⟨iff_of_false hn Bool.false_ne_true, iff_of_false
+        (Decoration.not_orderAutomorphismsCommute (fun _ ↦ Iff.rfl) hn) Bool.false_ne_true⟩
+  cases regular with
+  | false =>
+    have e : ab = abelian := Bool.eq_iff_iff.mpr
+      ((hp 7).symm.trans (show AbelianHomeomorphismGroup P ↔ _ from
+        abelianHomeomorphismGroup_iff.trans comm.1))
+    have t : reg = false := Bool.eq_false_iff.mpr fun h ↦ notSemi (Y := y.carrier) l ((hp 10).mpr h)
+    subst ab reg
+    exact hp
+  | true =>
+    have keep : ∀ p, turn p ∈ S ↔ p ∈ S :=
+      fun p ↦ not_congr (isMax_apply_iff_of_preservesOrder ho p)
+    have nf : ¬ OrderAutomorphismFixedPointProperty (Decoration P S) := by
+      intro h
+      obtain ⟨x, hx⟩ := h (extend turn keep) (preservesOrder_extend _ ho)
+      cases x with
+      | of x => exact free x (of_injective hx)
+      | top u => exact free u.val (congrArg Subtype.val (top.inj hx))
+    have nr : ¬ OrderRigid (Decoration P S) := by
+      intro h
+      obtain ⟨x⟩ := (inferInstance : Nonempty P)
+      exact nf (fun e he ↦ ⟨of x, h e he (of x)⟩)
+    have eq : FastCap.decoratedRow (profile v eu ab reg) false abelian true false =
+        profile v eu abelian true := by
+      funext i
+      fin_cases i <;> rfl
+    rw [← eq]
+    exact FastCap.decorated (S := S) hp rfl rfl (iff_of_false nr Bool.false_ne_true)
+      comm.2 (iff_of_true (Decoration.semiregularSpace fun _ ↦ Iff.rfl) rfl)
+      (iff_of_false nf Bool.false_ne_true)
 
 /-- A rigid semiregular second factor needs no orbit labels. -/
-@[expose] def layered (circle : Bool) (y : Model) : Model :=
-  if circle then spread (product (.ofCode circle4Code) y)
-  else spread (product (.ofCode sphereCode) y)
+@[expose] def layered (circle regular : Bool) (y : Model) : Model :=
+  if circle then prepare regular (product (.ofCode circle4Code) y)
+  else prepare regular (product (.ofCode sphereCode) y)
 
 private theorem layerTransfer {p : Model} {t u : Slices.Row 32}
     (ht : ∀ i, (coordinate i).holds p.carrier ↔ t i = true) (h : t = u) :
     ∀ i, (coordinate i).holds p.carrier ↔ u i = true := h ▸ ht
 
-theorem layer_agrees (circle : Bool) {w v : ℕ} (p : Model)
-    (h : p.Realises w) (rig : w.testBit 6 = true) (semi : w.testBit 10 = true)
+/-- Profile of the product, with independent group and semiregularity flags. -/
+@[expose] def layerWord (circle abelian regular : Bool) (w : ℕ) :=
+  (if regular then 1024 else 0) ||| (if abelian then 128 else 0) ||| 8192 |||
+    (if circle then 2147483648 ||| (629145600 &&& w) else 3879731200 &&& w)
+
+theorem layer_agrees (circle abelian regular : Bool) {w v : ℕ} (p : Model)
+    (h : p.Realises w) (cond : if abelian then w.testBit 6 = true ∧ w.testBit 10 = true
+      else w.testBit 7 = false)
     (hc : w.testBit 8 = false ∧ w.testBit 13 = true ∧ (circle = true ∨ w.testBit 23 = false) ∧
-      word circle true w = v) :
-    (layered circle p).Realises v := by
+      layerWord circle abelian regular w = v) :
+    (layered circle regular p).Realises v := by
   let Y := p.carrier
   let r := wordRow32 w
   have nn : ¬ NormalSpace Y := fun hp ↦ Bool.false_ne_true (hc.1.symm.trans ((h 8).mp hp))
@@ -261,8 +318,15 @@ theorem layer_agrees (circle : Bool) {w v : ℕ} (p : Model)
   have : PathConnectedSpace Y := PathPreconnectedSpace.pathConnectedSpace
   have hv : (⟨r 22, r 23, r 24, r 25, r 26, r 27, r 28, r 29, r 30⟩ :
       HomotopyValues).Agrees Y := ⟨h 22, h 23, h 24, h 25, h 26, h 27, h 28, h 29, h 30⟩
-  have hs : SemiregularSpace Y := (h 10).mpr semi
-  have hr : OrderRigid Y := rigidSpace_iff.mp ((h 6).mpr rig)
+  have sym : Symmetry Y abelian := by
+    cases abelian with
+    | true =>
+      simp only [ite_true] at cond
+      exact ⟨(h 10).mpr cond.2, rigidSpace_iff.mp ((h 6).mpr cond.1)⟩
+    | false =>
+      simp only [Bool.false_eq_true, ite_false] at cond
+      exact fun hc ↦ Bool.false_ne_true (cond.symm.trans
+        ((h 7).mp (abelianHomeomorphismGroup_iff.mpr hc)))
   rw [← hc.2.2.2]
   cases circle with
   | true =>
@@ -270,13 +334,13 @@ theorem layer_agrees (circle : Bool) {w v : ℕ} (p : Model)
     have he : EulerCharacteristicZeroSpace (circle4Code.Space × Y) ↔ true = true :=
       iff_of_true ((eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero _).mpr
         CircleProduct.euler) rfl
-    have hr := spread_agrees (.ofCode circle4Code) p circleFrame circleLayers hs hr nn
+    have hr := spread_agrees abelian regular (.ofCode circle4Code) p circleFrame circleLayers sym nn
       (CircleProduct.values hv) he
-    apply layerTransfer (p := layered true p) hr
+    apply layerTransfer (p := layered true regular p) hr
     funext i
-    unfold word wordRow32
+    unfold layerWord wordRow32
     simp only [ite_true, Nat.testBit_or, Nat.testBit_and]
-    fin_cases i <;> rfl
+    cases regular <;> cases abelian <;> fin_cases i <;> rfl
   | false =>
     have : PathConnectedSpace (Model.ofCode sphereCode).carrier := sphere_pathConnectedSpace
     have ha : r 23 = false := hc.2.2.1.resolve_left Bool.false_ne_true
@@ -285,20 +349,20 @@ theorem layer_agrees (circle : Bool) {w v : ℕ} (p : Model)
       rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero,
         eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, euler]
       omega
-    have hr := spread_agrees (.ofCode sphereCode) p sphereFrame sphereLayers hs hr nn
+    have hr := spread_agrees abelian regular (.ofCode sphereCode) p sphereFrame sphereLayers sym nn
       (values hv ha) he
-    apply layerTransfer (p := layered false p) hr
+    apply layerTransfer (p := layered false regular p) hr
     funext i
-    unfold word wordRow32
+    unfold layerWord wordRow32
     simp only [Bool.false_eq_true, ite_false, Nat.testBit_or, Nat.testBit_and]
-    fin_cases i <;> first | rfl | exact ha
+    cases regular <;> cases abelian <;> fin_cases i <;> first | rfl | exact ha
 
-/-- A semiregular product with commuting automorphisms and a free involution. -/
-@[expose] def layeredCertified (circle : Bool) {w v : ℕ} (h : Certified w)
-    (hc : w.testBit 6 = true ∧ w.testBit 10 = true ∧ w.testBit 8 = false ∧
-      w.testBit 13 = true ∧ (circle = true ∨ w.testBit 23 = false) ∧ word circle true w = v) :
-    Certified v :=
-  ⟨layered circle h.model, layer_agrees circle h.model h.correct hc.1 hc.2.1 hc.2.2⟩
+/-- Use the product directly or add leaves to make it semiregular. -/
+@[expose] def layeredCertified (circle abelian regular : Bool) {w v : ℕ} (h : Certified w)
+    (hc : (if abelian then w.testBit 6 = true ∧ w.testBit 10 = true else w.testBit 7 = false) ∧
+      w.testBit 8 = false ∧ w.testBit 13 = true ∧ (circle = true ∨ w.testBit 23 = false) ∧
+      layerWord circle abelian regular w = v) : Certified v :=
+  ⟨layered circle regular h.model, layer_agrees circle abelian regular h.model h.correct hc.1 hc.2⟩
 
 assert_standard_axioms layeredCertified
 

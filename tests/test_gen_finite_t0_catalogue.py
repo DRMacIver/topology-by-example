@@ -13,8 +13,8 @@ def test_concrete_catalogue():
     initial = gen.plan()
     plan, costs = catalogue.smaller_plan(initial)
     assert initial.words() == plan.words()
-    assert len(costs) >= 1953
-    assert sum(n < 200 for n, _ in costs.values()) >= 1651
+    assert len(costs) >= 1976
+    assert sum(n < 200 for n, _ in costs.values()) >= 1678
     assert all(0 <= m <= n <= 1000 for n, m in costs.values())
     assert costs[2776642688] == (6, 4)
     assert costs[2776641664] == (10, 4)
@@ -54,13 +54,13 @@ def test_concrete_catalogue():
             x = (plan.circles | plan.spheres)[w]
             assert x in seen
             args = f"{str(w in plan.circles).lower()} {str(bool(w & 128)).lower()}"
-            if w & 128 and x & 1088 == 1088:
-                op = f"SphereProduct.layeredCertified {str(w in plan.circles).lower()}"
+            if (x & 1088 == 1088 if w & 128 else not x & 128):
+                op = f"SphereProduct.layeredCertified {args} {str(bool(w & 1024)).lower()}"
                 assert term == f"{op} row{x} {gen.CHECK}"
                 if w in costs:
                     n, m = costs[x]
                     f = 4 if w in plan.circles else 6
-                    assert costs[w] == (2 * f * n - 2 * m, f * n)
+                    assert costs[w] == ((2 * f * n - 2 * m, f * n) if w & 1024 else (f * n, 2 * m))
             else:
                 assert term == f"SphereProduct.certified {args} row{x} {gen.CHECK}"
             kinds["product"] += 1
@@ -119,8 +119,8 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=158, pair=306, double=420, twins=192, cap=762, rigid=34,
-                         fan=254, product=72, wedge=30, structural=32)
+    assert kinds == dict(code=158, pair=306, double=421, twins=192, cap=699, rigid=34,
+                         fan=254, product=134, wedge=30, structural=32)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)
 

@@ -83,10 +83,15 @@ same second coordinate precisely when they share a lower bound with a
 distinct partner having the same strict upper set. Semiregularity then
 recovers each second coordinate from the maxima above it. Rigidity fixes
 these coordinates, leaving only swaps within two-point levels, which
-commute. Adding a leaf above each nonmaximal point makes the product
-semiregular while preserving the free involution. For a first factor of
-size $f$ and a second with $n$ points and $m$ maxima, this gives
-$2fn-2m$ points. See [the product proof](../lean/TopologyByExample/Wip/FiniteT0FastProductLayers.lean).
+commute. To obtain a nonabelian group, choose a second factor with two
+noncommuting automorphisms and lift them to the product.
+
+The product itself fails semiregularity because the two bottom points of
+the first factor have the same maximal upper bounds. Adding a leaf above
+each nonmaximal point makes it semiregular while preserving the free
+involution and whether the automorphism group is abelian. For a first
+factor of size $f$ and a second with $n$ points and $m$ maxima, the two
+constructions give $fn$ and $2fn-2m$ points, respectively. See [the product proof](../lean/TopologyByExample/Wip/FiniteT0FastProductLayers.lean).
 
 The command compares predicted sizes with the lengths of the actual Lean
 enumerations. It also samples some structural witnesses outside the planner.
