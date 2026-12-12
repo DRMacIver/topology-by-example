@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0464
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0464.not_poguntkeEvaluationDenseInChuQuasiDual
+notes: >-
+  Modify the identity inside a small ball to obtain a null-homotopic map. Each representation has
+  only finitely many exceptional points, as disjointly supported noncommuting pairs give linearly
+  independent matrices. A local commutator formula makes evaluation independent of the choice of
+  admissible ball. The resulting continuous quasi-representation restricts to the identity on the
+  family of point representations. Every evaluation instead encounters an antipode, a closed
+  condition. This answers Poguntke’s question in Galindo, Hernández and Wu, Chapter 42, Question 3.
+  Claude Opus 5.5 reviewed the Lean proof.

@@ -16005,8 +16005,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 42 (Galindo-Hernandez-Wu), Question 3, p. 413",
-      "axioms_or_forcing_note": "ZFC open; an affirmative answer implies Wu's Question 4 (bG = b(G^{xx})).",
-      "status_notes": "Open in ZFC since Poguntke (1976).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "For the discrete group of null-homotopic maps of the unit quaternion sphere to itself, the evaluation image is not dense in the Chu quasi-dual with its compact-open topology.",
       "rank": 464,
       "id": "TBE-OP-0464"
     },
@@ -35204,8 +35204,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 42 (Galindo-Hernandez-Wu), Question 4, p. 413",
-      "axioms_or_forcing_note": "ZFC open; originally asserted by Chu (1966) with an incomplete proof.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "For the group used in TBE-OP-0464, evaluation does not induce a compatible isomorphism of the two Bohr compactifications.",
       "rank": 1151,
       "id": "TBE-OP-1151"
     },
