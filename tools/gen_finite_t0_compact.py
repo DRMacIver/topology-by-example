@@ -223,6 +223,18 @@ def prune(lines: list[str], declarations: set[int], selected: set[int]) -> str:
     return "\n".join(out)
 
 
+def group_literals(text: str) -> str:
+    """Replace generated closed constructor trees with equivalent JSON literals."""
+    def encode(m: re.Match[str]) -> str:
+        prefix, tree = m.groups()
+        literal = tree.replace("⟨", "[").replace("⟩", "]")
+        json.loads(literal)  # Only the generator's literal fragment is supported.
+        return f'{prefix}groupCert% "{literal}"'
+
+    return re.sub(r"(def \w+ : (?:Pres|Derivation|Tietze) :=\s*)(⟨.*?⟩)(?=\n)",
+                  encode, text, flags=re.S)
+
+
 def column_checks(text: str) -> str:
     """Check transposes and explicit maps with packed column operations."""
     text = re.sub(r"(theorem w\d+_ups : w\d+\.upsOK w\d+Ups = true :=) by decide \+kernel",
@@ -307,7 +319,8 @@ def generate(p: Plan, seeds: bool) -> str:
         # AsphericalFree and Aspherical.Acyclicity are now in scope together.
         body = body.replace("(acyclic_of_simplyConnected_aspherical ha)",
                             "(TopologyByExample.acyclic_of_simplyConnected_aspherical ha)")
-        body = column_checks(body)
+        imports.append("import TopologyByExample.Wip.FiniteT0FastLiteral")
+        body = group_literals(column_checks(body))
     else:
         imports = ["public import TopologyByExample.Wip.FiniteT0" + doubles.BASE,
                    "public import " + MODULE + "Buckets"]

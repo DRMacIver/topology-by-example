@@ -67,3 +67,20 @@ def test_compact_column_checks():
         assert f"Code.not_order{name}_of_columns {args}" in result
     source = "theorem w002_ups : w002.upsOK w002Ups = true := by decide +kernel"
     assert "Code.upsOK_of_transposeOK" in gen.column_checks(source)
+
+
+def test_group_literals():
+    source = """def edge : Pres := ⟨1, [[0]]⟩
+def d : Derivation :=
+  ⟨[[[0]]],
+   [[⟨[], 0, false⟩]]⟩
+def t : Tietze := ⟨[[0]], [[0]], [], [], [], []⟩
+def alias : Pres := edge
+"""
+    assert gen.group_literals(source) == """def edge : Pres := groupCert% "[1, [[0]]]"
+def d : Derivation :=
+  groupCert% "[[[[0]]],
+   [[[[], 0, false]]]]"
+def t : Tietze := groupCert% "[[[0]], [[0]], [], [], [], []]"
+def alias : Pres := edge
+"""
